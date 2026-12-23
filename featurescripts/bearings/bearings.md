@@ -3,7 +3,8 @@
 ## Summary
 
 FRCDesign's library bearings, generated for FRCDesignApp: `libraryBearing`, built in one Part Studio whose
-configuration sets every parameter, in place of FRCDesign's hand-made Flanged Radial Bearing and Radial Bearing, and of
+configuration sets every parameter, in place of FRCDesign's hand-made Flanged Radial Bearing, Radial Bearing, and Thrust
+Bearing, and of
 ConfigLib's goBILDA Radial Bearing for FTC. Files: `bearings.fs` (the feature), `bearingTables.ts` (the catalog, read
 from FRCDesign's two bearings in `vendor/frcdesign-bearings.json` and refreshed by `npx tsx
 featurescripts/bearings/bearingTables.ts fetch`, and FTC's vendors' bearings: the enums and data in
@@ -19,9 +20,9 @@ vendors' bearings alone.
 
 Unreleased. They're part sets (`[parts.bearings]` and `[parts.ftcBearings]`, see docs/featurescripts/parts.md), not
 released to the frontend document: each Part Studio is built from its definition's `STUDIOS`, never by hand. FRC's set
-has two, Bearing and Specialty Bearing (below), FTC's one, Bearing.
+has three, Bearing, Specialty Bearing, and Thrust Bearing (below), FTC's one, Bearing.
 
-Each Part Studio fixes the feature's Catalog (FRC, FRC specialty, or FTC) to its own. The feature looks its bearing
+Each Part Studio fixes the feature's Catalog (FRC, FRC specialty, FRC thrust, or FTC) to its own. The feature looks its bearing
 up in that catalog's alone (`catalogBearings`, by each bearing's `catalogs` in `BEARINGS`). A configuration hides an
 input where its studio makes one option, and the feature resolves it to that one, which it couldn't from every
 studio's bearings, where another studio can make more there.
@@ -44,7 +45,7 @@ The configuration only offers what's made, so these show only in the feature's o
 
 | Part | Name |
 | --- | --- |
-| Bearing | `<size> <bore> <type> Bearing (<OD> OD x <width>)`, with any seal but shields after its dimensions: `1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)`, `3/8 in Round Radial Bearing (0.875 in OD x 0.281 in, Sealed)`, `8 mm Round Flanged Bearing (16 mm OD x 5 mm)`, `8 mm REX Flanged Bearing (14 mm OD x 5 mm)`; R166ZZEE's dimensions are `0.375 in OD x 0.156 in (extended inner race)` |
+| Bearing | `<size> <bore> <type> Bearing (<OD> OD x <width>)`, with any seal but shields after its dimensions: `1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)`, `3/8 in Round Radial Bearing (0.875 in OD x 0.281 in, Sealed)`, `8 mm Round Flanged Bearing (16 mm OD x 5 mm)`, `8 mm REX Flanged Bearing (14 mm OD x 5 mm)`, `8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)`, `5/16 in Round Thrust Needle Roller Bearing (0.75 in OD x 0.078 in)`; R166ZZEE's dimensions are `0.375 in OD x 0.156 in (extended inner race)` |
 
 Every ball bearing has the same colors, whatever its vendor's model has or it's made of: its races in the standards' steel grey
 (#B3B3B3), with bearing recess (#CAC1A4) shields or black seals between them. Each is steel, but some of McMaster-Carr's, which are 440C stainless.
@@ -65,7 +66,13 @@ FRCDesignApp's list groups each studio's bearings by size and bore. A group hold
 (`FRC_COMMON`: 1,000 uses a year or more; `FTC_COMMON`: ConfigLib's two 8 x 14 x 5 mm flanged ones) goes under Common,
 which each of their records says (`common`), as each says what its configuration hides (`locked`).
 
-Each configuration asks Vendor, then Type (Flanged or Radial), Bore (Hex, Rounded hex, Round, or REX), Size
+Thrust bearings, which take a load along a shaft, are a third studio, Thrust Bearing, and in FTC's Bearing. A thrust
+ball bearing is sold with its two washers, and built with them, as one part: WCP-0040, goBILDA's 1613 series, and
+McMaster-Carr's 6655K and 7806K. A thrust needle roller bearing is its cage alone, as its washers are sold separately:
+AndyMark's am-2345 and McMaster-Carr's 5909K. Neither is in Robot bearing's list, as neither sits in a bore. WCP's and
+AndyMark's sizes are from their stores.
+
+Each configuration asks Vendor, then Type (Flanged, Radial, Thrust ball, or Thrust needle roller), Bore (Hex, Rounded hex, Round, or REX), Size
 (1/2 in and 3/8 in, then the rest from smallest), Dimensions (outer diameter by width), and Seal (Shielded, Sealed,
 or Open), each laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's "Configured Part Studios"): an
 input shows only where the vendor makes more than one of its options with the choices before it, so Dimensions shows
@@ -118,6 +125,9 @@ designation's standard. None is assumed.
    flanged bearing's flange is above the origin and the rest below it, so the origin is the flange's underside; a
    radial bearing is below the origin, its top face there. R166ZZEE's inner race (0.156 in) stands out of both faces of
    its outer race (0.125 in).
+   A thrust bearing is above the origin, its bottom face there, as it lies on a face: its section (`thrustProfile`)
+   is around its bore, a ball one's cage recessed between its washers, each 0.26 of its width, as goBILDA's models have
+   them, and a needle roller one's rims recessed from its rollers. Their cage or rollers are bearing recess.
 3. Cuts the bore through (`cutBore`): a circle, or a hexagon across its flats, with a round of `diameter` where its
    corners are rounded (13.75 mm for a 1/2 in rounded hex, 10.25 mm for 3/8 in, as Robot shaft rounds its shafts); the
    bore is the sketch region around the axis. goBILDA's 8 mm REX bore
@@ -139,6 +149,9 @@ There are no `try`s.
 
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
 - AndyMark's FR82RS model (am-4465) is 0.375 in wide; AndyMark lists it, and FRCDesign has it, 0.313 in, as built.
+- No vendor's model gives a needle roller cage's rims, so their width is assumed (`NEEDLE_RIM_FRACTION`); its overall
+  size is as listed.
+- goBILDA lists 1613-0516-0008 15.5 mm OD, as built; its model's washers are 15.72 mm.
 - goBILDA's 12 x 32 x 10 mm flanged bearing (1601-1032-0012) narrows between its body and its 2.3 mm flange in its STEP
   file, and the vendors' 1.125 in OD flanged bearings are undercut under their flanges; both are built as a plain step.
 - McMaster-Carr's shielded radial bearings are transcribed for 5 and 7 mm bores and the sizes the other vendors sell;

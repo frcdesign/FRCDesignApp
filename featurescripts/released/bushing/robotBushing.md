@@ -35,7 +35,7 @@ Robot bearing's, with "Choose a different bushing." for a saved Bushing path tha
 Robot bearing's (see `../bearing/robotBearing.md`), in its order, with Auto assembly body in Other options. It has no
 Style or Bore fit: a COTS bushing is pressed in, so its bore is its outside diameter, and its flange sits on the face.
 
-1. The bushing (`chosenBushing`): its `bushingTable` entry (Vendor, Bore, Size, Material, and Dimensions, skipping a
+1. The bushing (`chosenBushing`): its `bushingTable` entry (Vendor, Type, Bore, Size, Material, and Dimensions, skipping a
    level with one option), looked up in the bushings set's `BUSHINGS` for its outside diameter, width, and flange,
    with its hole at its bore's corners (the bearings' `boreRadius`), as a `BearingPart`.
 2. The planes, and `placeBearings`, declaring each as a bushing, with its top and bottom connectors beside it. Until the bushings set is released, its studio has no

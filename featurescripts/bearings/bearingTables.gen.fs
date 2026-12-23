@@ -31,7 +31,11 @@ export enum BearingType
     annotation { "Name" : "Flanged" }
     FLANGED,
     annotation { "Name" : "Radial" }
-    RADIAL
+    RADIAL,
+    annotation { "Name" : "Thrust ball" }
+    THRUST_BALL,
+    annotation { "Name" : "Thrust needle roller" }
+    THRUST_NEEDLE
 }
 
 export enum BearingBore
@@ -58,10 +62,20 @@ export enum BearingSize
     NO_10,
     annotation { "Name" : "1/4 in" }
     IN_1_4,
+    annotation { "Name" : "5/16 in" }
+    IN_5_16,
     annotation { "Name" : "5/8 in" }
     IN_5_8,
     annotation { "Name" : "3/4 in" }
     IN_3_4,
+    annotation { "Name" : "7/8 in" }
+    IN_7_8,
+    annotation { "Name" : "1 in" }
+    IN_1,
+    annotation { "Name" : "1 1/4 in" }
+    IN_1_1_4,
+    annotation { "Name" : "1 1/2 in" }
+    IN_1_1_2,
     annotation { "Name" : "4 mm" }
     MM_4,
     annotation { "Name" : "5 mm" }
@@ -80,6 +94,8 @@ export enum BearingSize
     MM_12,
     annotation { "Name" : "15 mm" }
     MM_15,
+    annotation { "Name" : "16 mm" }
+    MM_16,
     annotation { "Name" : "17 mm" }
     MM_17,
     annotation { "Name" : "25 mm" }
@@ -106,26 +122,66 @@ export enum BearingDimensions
     OD_0_5_X_0_156,
     annotation { "Name" : "0.5 in OD x 0.188 in" }
     OD_0_5_X_0_188,
+    annotation { "Name" : "0.5 in OD x 0.193 in" }
+    OD_0_5_X_0_193,
     annotation { "Name" : "0.5 in OD x 0.196 in" }
     OD_0_5_X_0_196,
+    annotation { "Name" : "0.5625 in OD x 0.193 in" }
+    OD_0_5625_X_0_193,
+    annotation { "Name" : "0.625 in OD x 0.193 in" }
+    OD_0_625_X_0_193,
     annotation { "Name" : "0.625 in OD x 0.196 in" }
     OD_0_625_X_0_196,
+    annotation { "Name" : "0.6875 in OD x 0.078 in" }
+    OD_0_6875_X_0_078,
+    annotation { "Name" : "0.75 in OD x 0.078 in" }
+    OD_0_75_X_0_078,
     annotation { "Name" : "0.75 in OD x 0.281 in" }
     OD_0_75_X_0_281,
+    annotation { "Name" : "0.8125 in OD x 0.078 in" }
+    OD_0_8125_X_0_078,
+    annotation { "Name" : "0.8125 in OD x 0.249 in" }
+    OD_0_8125_X_0_249,
     annotation { "Name" : "0.875 in OD x 0.219 in" }
     OD_0_875_X_0_219,
     annotation { "Name" : "0.875 in OD x 0.281 in" }
     OD_0_875_X_0_281,
+    annotation { "Name" : "0.9375 in OD x 0.078 in" }
+    OD_0_9375_X_0_078,
+    annotation { "Name" : "0.9375 in OD x 0.249 in" }
+    OD_0_9375_X_0_249,
     annotation { "Name" : "1 in OD x 0.281 in" }
     OD_1_X_0_281,
+    annotation { "Name" : "1.125 in OD x 0.078 in" }
+    OD_1_125_X_0_078,
     annotation { "Name" : "1.125 in OD x 0.25 in" }
     OD_1_125_X_0_25,
     annotation { "Name" : "1.125 in OD x 0.313 in" }
     OD_1_125_X_0_313,
+    annotation { "Name" : "1.125 in OD x 0.342 in" }
+    OD_1_125_X_0_342,
     annotation { "Name" : "1.125 in OD x 0.375 in" }
     OD_1_125_X_0_375,
+    annotation { "Name" : "1.25 in OD x 0.078 in" }
+    OD_1_25_X_0_078,
+    annotation { "Name" : "1.25 in OD x 0.342 in" }
+    OD_1_25_X_0_342,
+    annotation { "Name" : "1.375 in OD x 0.342 in" }
+    OD_1_375_X_0_342,
     annotation { "Name" : "1.375 in OD x 0.438 in" }
     OD_1_375_X_0_438,
+    annotation { "Name" : "1.4375 in OD x 0.078 in" }
+    OD_1_4375_X_0_078,
+    annotation { "Name" : "1.5625 in OD x 0.078 in" }
+    OD_1_5625_X_0_078,
+    annotation { "Name" : "1.625 in OD x 0.437 in" }
+    OD_1_625_X_0_437,
+    annotation { "Name" : "1.875 in OD x 0.437 in" }
+    OD_1_875_X_0_437,
+    annotation { "Name" : "1.9375 in OD x 0.078 in" }
+    OD_1_9375_X_0_078,
+    annotation { "Name" : "2.125 in OD x 0.437 in" }
+    OD_2_125_X_0_437,
     annotation { "Name" : "8 mm OD x 2 mm" }
     MM_8_X_2,
     annotation { "Name" : "8 mm OD x 2.5 mm" }
@@ -134,6 +190,8 @@ export enum BearingDimensions
     MM_9_X_2_5,
     annotation { "Name" : "9 mm OD x 3 mm" }
     MM_9_X_3,
+    annotation { "Name" : "9 mm OD x 4 mm" }
+    MM_9_X_4,
     annotation { "Name" : "10 mm OD x 2.5 mm" }
     MM_10_X_2_5,
     annotation { "Name" : "10 mm OD x 3 mm" }
@@ -150,6 +208,10 @@ export enum BearingDimensions
     MM_12_X_3_5,
     annotation { "Name" : "12 mm OD x 4 mm" }
     MM_12_X_4,
+    annotation { "Name" : "12 mm OD x 4.5 mm" }
+    MM_12_X_4_5,
+    annotation { "Name" : "12 mm OD x 4.92 mm" }
+    MM_12_X_4_92,
     annotation { "Name" : "13 mm OD x 3.5 mm" }
     MM_13_X_3_5,
     annotation { "Name" : "13 mm OD x 4 mm" }
@@ -158,12 +220,20 @@ export enum BearingDimensions
     MM_13_X_5,
     annotation { "Name" : "14 mm OD x 4 mm" }
     MM_14_X_4,
+    annotation { "Name" : "14 mm OD x 4.92 mm" }
+    MM_14_X_4_92,
     annotation { "Name" : "14 mm OD x 5 mm" }
     MM_14_X_5,
+    annotation { "Name" : "15 mm OD x 2 mm" }
+    MM_15_X_2,
     annotation { "Name" : "15 mm OD x 5 mm" }
     MM_15_X_5,
+    annotation { "Name" : "15.5 mm OD x 5 mm" }
+    MM_15_5_X_5,
     annotation { "Name" : "16 mm OD x 4 mm" }
     MM_16_X_4,
+    annotation { "Name" : "16 mm OD x 4.92 mm" }
+    MM_16_X_4_92,
     annotation { "Name" : "16 mm OD x 5 mm" }
     MM_16_X_5,
     annotation { "Name" : "16 mm OD x 6.3 mm" }
@@ -172,20 +242,32 @@ export enum BearingDimensions
     MM_17_X_5,
     annotation { "Name" : "17 mm OD x 6 mm" }
     MM_17_X_6,
+    annotation { "Name" : "19 mm OD x 2 mm" }
+    MM_19_X_2,
     annotation { "Name" : "19 mm OD x 6 mm" }
     MM_19_X_6,
+    annotation { "Name" : "21 mm OD x 2 mm" }
+    MM_21_X_2,
     annotation { "Name" : "21 mm OD x 4 mm" }
     MM_21_X_4,
     annotation { "Name" : "21 mm OD x 5 mm" }
     MM_21_X_5,
+    annotation { "Name" : "21 mm OD x 6.35 mm" }
+    MM_21_X_6_35,
     annotation { "Name" : "22 mm OD x 7 mm" }
     MM_22_X_7,
     annotation { "Name" : "23 mm OD x 4 mm" }
     MM_23_X_4,
+    annotation { "Name" : "24 mm OD x 2 mm" }
+    MM_24_X_2,
     annotation { "Name" : "24 mm OD x 5 mm" }
     MM_24_X_5,
     annotation { "Name" : "24 mm OD x 6 mm" }
     MM_24_X_6,
+    annotation { "Name" : "24 mm OD x 6.35 mm" }
+    MM_24_X_6_35,
+    annotation { "Name" : "26 mm OD x 2 mm" }
+    MM_26_X_2,
     annotation { "Name" : "26 mm OD x 5 mm" }
     MM_26_X_5,
     annotation { "Name" : "26 mm OD x 8 mm" }
@@ -194,12 +276,16 @@ export enum BearingDimensions
     MM_28_X_7,
     annotation { "Name" : "28 mm OD x 8 mm" }
     MM_28_X_8,
+    annotation { "Name" : "28 mm OD x 8.74 mm" }
+    MM_28_X_8_74,
     annotation { "Name" : "32 mm OD x 10 mm" }
     MM_32_X_10,
     annotation { "Name" : "37 mm OD x 7 mm" }
     MM_37_X_7,
     annotation { "Name" : "39 mm OD x 5 mm" }
     MM_39_X_5,
+    annotation { "Name" : "41 mm OD x 11.11 mm" }
+    MM_41_X_11_11,
     annotation { "Name" : "42 mm OD x 7 mm" }
     MM_42_X_7,
     annotation { "Name" : "47 mm OD x 7 mm" }
@@ -226,6 +312,8 @@ export enum BearingCatalog
     FRC,
     annotation { "Name" : "FRC specialty" }
     FRC_SPECIALTY,
+    annotation { "Name" : "FRC thrust" }
+    FRC_THRUST,
     annotation { "Name" : "FTC" }
     FTC
 }
@@ -246,7 +334,13 @@ export const BEARING_BORES = {
         BearingSize.IN_3_16 : { "diameter" : 0.1875 * inch },
         BearingSize.NO_10 : { "diameter" : 0.19 * inch },
         BearingSize.IN_1_4 : { "diameter" : 0.25 * inch },
+        BearingSize.IN_5_16 : { "diameter" : 0.3125 * inch },
         BearingSize.IN_5_8 : { "diameter" : 0.625 * inch },
+        BearingSize.IN_3_4 : { "diameter" : 0.75 * inch },
+        BearingSize.IN_7_8 : { "diameter" : 0.875 * inch },
+        BearingSize.IN_1 : { "diameter" : 1 * inch },
+        BearingSize.IN_1_1_4 : { "diameter" : 1.25 * inch },
+        BearingSize.IN_1_1_2 : { "diameter" : 1.5 * inch },
         BearingSize.MM_4 : { "diameter" : 4 * millimeter },
         BearingSize.MM_5 : { "diameter" : 5 * millimeter },
         BearingSize.MM_6 : { "diameter" : 6 * millimeter },
@@ -256,6 +350,7 @@ export const BEARING_BORES = {
         BearingSize.MM_10 : { "diameter" : 10 * millimeter },
         BearingSize.MM_12 : { "diameter" : 12 * millimeter },
         BearingSize.MM_15 : { "diameter" : 15 * millimeter },
+        BearingSize.MM_16 : { "diameter" : 16 * millimeter },
         BearingSize.MM_17 : { "diameter" : 17 * millimeter },
         BearingSize.MM_25 : { "diameter" : 25 * millimeter },
         BearingSize.MM_30 : { "diameter" : 30 * millimeter },
@@ -661,6 +756,191 @@ export const BEARINGS = {
                     }
                 }
             }
+        },
+        BearingType.THRUST_BALL : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1_2 : {
+                    BearingDimensions.OD_0_9375_X_0_249 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.9375 * inch, "width" : 0.249 * inch, "name" : "1/2 in Round Thrust Ball Bearing (0.9375 in OD x 0.249 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_0_8125_X_0_249 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.8125 * inch, "width" : 0.249 * inch, "name" : "3/8 in Round Thrust Ball Bearing (0.8125 in OD x 0.249 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_16 : {
+                    BearingDimensions.OD_0_5_X_0_193 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.5 * inch, "width" : 0.193 * inch, "name" : "3/16 in Round Thrust Ball Bearing (0.5 in OD x 0.193 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_4 : {
+                    BearingDimensions.OD_0_5625_X_0_193 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.5625 * inch, "width" : 0.193 * inch, "name" : "1/4 in Round Thrust Ball Bearing (0.5625 in OD x 0.193 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_625_X_0_193 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.625 * inch, "width" : 0.193 * inch, "name" : "5/16 in Round Thrust Ball Bearing (0.625 in OD x 0.193 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_8 : {
+                    BearingDimensions.OD_1_125_X_0_342 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.125 * inch, "width" : 0.342 * inch, "name" : "5/8 in Round Thrust Ball Bearing (1.125 in OD x 0.342 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_25_X_0_342 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.25 * inch, "width" : 0.342 * inch, "name" : "3/4 in Round Thrust Ball Bearing (1.25 in OD x 0.342 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_7_8 : {
+                    BearingDimensions.OD_1_375_X_0_342 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.375 * inch, "width" : 0.342 * inch, "name" : "7/8 in Round Thrust Ball Bearing (1.375 in OD x 0.342 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_625_X_0_437 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.625 * inch, "width" : 0.437 * inch, "name" : "1 in Round Thrust Ball Bearing (1.625 in OD x 0.437 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_1_4 : {
+                    BearingDimensions.OD_1_875_X_0_437 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.875 * inch, "width" : 0.437 * inch, "name" : "1 1/4 in Round Thrust Ball Bearing (1.875 in OD x 0.437 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_1_2 : {
+                    BearingDimensions.OD_2_125_X_0_437 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 2.125 * inch, "width" : 0.437 * inch, "name" : "1 1/2 in Round Thrust Ball Bearing (2.125 in OD x 0.437 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_4 : {
+                    BearingDimensions.MM_9_X_4 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 9 * millimeter, "width" : 4 * millimeter, "name" : "4 mm Round Thrust Ball Bearing (9 mm OD x 4 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_5 : {
+                    BearingDimensions.MM_12_X_4 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 4 * millimeter, "name" : "5 mm Round Thrust Ball Bearing (12 mm OD x 4 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    },
+                    BearingDimensions.MM_12_X_4_92 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 4.92 * millimeter, "name" : "5 mm Round Thrust Ball Bearing (12 mm OD x 4.92 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_6 : {
+                    BearingDimensions.MM_12_X_4_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 4.5 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (12 mm OD x 4.5 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    },
+                    BearingDimensions.MM_14_X_4_92 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 14 * millimeter, "width" : 4.92 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (14 mm OD x 4.92 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    },
+                    BearingDimensions.MM_14_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 14 * millimeter, "width" : 5 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (14 mm OD x 5 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_16_X_4_92 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 16 * millimeter, "width" : 4.92 * millimeter, "name" : "8 mm Round Thrust Ball Bearing (16 mm OD x 4.92 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    },
+                    BearingDimensions.MM_16_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 16 * millimeter, "width" : 5 * millimeter, "name" : "8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_10 : {
+                    BearingDimensions.MM_21_X_6_35 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 6.35 * millimeter, "name" : "10 mm Round Thrust Ball Bearing (21 mm OD x 6.35 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_12 : {
+                    BearingDimensions.MM_24_X_6_35 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 24 * millimeter, "width" : 6.35 * millimeter, "name" : "12 mm Round Thrust Ball Bearing (24 mm OD x 6.35 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_16 : {
+                    BearingDimensions.MM_28_X_8_74 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 28 * millimeter, "width" : 8.74 * millimeter, "name" : "16 mm Round Thrust Ball Bearing (28 mm OD x 8.74 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_25 : {
+                    BearingDimensions.MM_41_X_11_11 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 41 * millimeter, "width" : 11.11 * millimeter, "name" : "25 mm Round Thrust Ball Bearing (41 mm OD x 11.11 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                }
+            }
+        },
+        BearingType.THRUST_NEEDLE : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1_2 : {
+                    BearingDimensions.OD_0_9375_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.9375 * inch, "width" : 0.078 * inch, "name" : "1/2 in Round Thrust Needle Roller Bearing (0.9375 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_0_8125_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.8125 * inch, "width" : 0.078 * inch, "name" : "3/8 in Round Thrust Needle Roller Bearing (0.8125 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_4 : {
+                    BearingDimensions.OD_0_6875_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.6875 * inch, "width" : 0.078 * inch, "name" : "1/4 in Round Thrust Needle Roller Bearing (0.6875 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_75_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.75 * inch, "width" : 0.078 * inch, "name" : "5/16 in Round Thrust Needle Roller Bearing (0.75 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_8 : {
+                    BearingDimensions.OD_1_125_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.125 * inch, "width" : 0.078 * inch, "name" : "5/8 in Round Thrust Needle Roller Bearing (1.125 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_25_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.25 * inch, "width" : 0.078 * inch, "name" : "3/4 in Round Thrust Needle Roller Bearing (1.25 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_7_8 : {
+                    BearingDimensions.OD_1_4375_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.4375 * inch, "width" : 0.078 * inch, "name" : "7/8 in Round Thrust Needle Roller Bearing (1.4375 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_5625_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.5625 * inch, "width" : 0.078 * inch, "name" : "1 in Round Thrust Needle Roller Bearing (1.5625 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_1_4 : {
+                    BearingDimensions.OD_1_9375_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.9375 * inch, "width" : 0.078 * inch, "name" : "1 1/4 in Round Thrust Needle Roller Bearing (1.9375 in OD x 0.078 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_5 : {
+                    BearingDimensions.MM_15_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 15 * millimeter, "width" : 2 * millimeter, "name" : "5 mm Round Thrust Needle Roller Bearing (15 mm OD x 2 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_6 : {
+                    BearingDimensions.MM_19_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 19 * millimeter, "width" : 2 * millimeter, "name" : "6 mm Round Thrust Needle Roller Bearing (19 mm OD x 2 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_21_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 2 * millimeter, "name" : "8 mm Round Thrust Needle Roller Bearing (21 mm OD x 2 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_10 : {
+                    BearingDimensions.MM_24_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 24 * millimeter, "width" : 2 * millimeter, "name" : "10 mm Round Thrust Needle Roller Bearing (24 mm OD x 2 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_12 : {
+                    BearingDimensions.MM_26_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 26 * millimeter, "width" : 2 * millimeter, "name" : "12 mm Round Thrust Needle Roller Bearing (26 mm OD x 2 mm)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                }
+            }
         }
     },
     BearingVendor.WCP : {
@@ -816,6 +1096,15 @@ export const BEARINGS = {
                     }
                 }
             }
+        },
+        BearingType.THRUST_BALL : {
+            BearingBore.ROUND : {
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_16_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 16 * millimeter, "width" : 5 * millimeter, "name" : "8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)", "vendor" : "WCP", "partNumber" : "WCP-0040", "url" : "https://wcproducts.com/products/wcp-0040", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                }
+            }
         }
     },
     BearingVendor.ANDYMARK : {
@@ -934,6 +1223,15 @@ export const BEARINGS = {
                 BearingSize.MM_8 : {
                     BearingDimensions.MM_22_X_7 : {
                         BearingSeal.SHIELDED : { "outerDiameter" : 22 * millimeter, "width" : 7 * millimeter, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm)", "vendor" : "AndyMark", "partNumber" : "am-4456", "url" : "https://andymark.com/am-4456", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.THRUST_NEEDLE : {
+            BearingBore.ROUND : {
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_75_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.75 * inch, "width" : 0.078 * inch, "name" : "5/16 in Round Thrust Needle Roller Bearing (0.75 in OD x 0.078 in)", "vendor" : "AndyMark", "partNumber" : "am-2345", "url" : "https://andymark.com/products/thrust-bearing-needle-roller-5-16-in-id-3-4-in-od-5-64-in-thick", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
                     }
                 }
             }
@@ -1356,6 +1654,191 @@ export const BEARINGS = {
                     }
                 }
             }
+        },
+        BearingType.THRUST_BALL : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1_2 : {
+                    BearingDimensions.OD_0_9375_X_0_249 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.9375 * inch, "width" : 0.249 * inch, "name" : "1/2 in Round Thrust Ball Bearing (0.9375 in OD x 0.249 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K17", "url" : "https://www.mcmaster.com/6655K17/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_0_8125_X_0_249 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.8125 * inch, "width" : 0.249 * inch, "name" : "3/8 in Round Thrust Ball Bearing (0.8125 in OD x 0.249 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K15", "url" : "https://www.mcmaster.com/6655K15/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_16 : {
+                    BearingDimensions.OD_0_5_X_0_193 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.5 * inch, "width" : 0.193 * inch, "name" : "3/16 in Round Thrust Ball Bearing (0.5 in OD x 0.193 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K12", "url" : "https://www.mcmaster.com/6655K12/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_4 : {
+                    BearingDimensions.OD_0_5625_X_0_193 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.5625 * inch, "width" : 0.193 * inch, "name" : "1/4 in Round Thrust Ball Bearing (0.5625 in OD x 0.193 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K13", "url" : "https://www.mcmaster.com/6655K13/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_625_X_0_193 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.625 * inch, "width" : 0.193 * inch, "name" : "5/16 in Round Thrust Ball Bearing (0.625 in OD x 0.193 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K14", "url" : "https://www.mcmaster.com/6655K14/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_8 : {
+                    BearingDimensions.OD_1_125_X_0_342 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.125 * inch, "width" : 0.342 * inch, "name" : "5/8 in Round Thrust Ball Bearing (1.125 in OD x 0.342 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K18", "url" : "https://www.mcmaster.com/6655K18/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_25_X_0_342 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.25 * inch, "width" : 0.342 * inch, "name" : "3/4 in Round Thrust Ball Bearing (1.25 in OD x 0.342 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K19", "url" : "https://www.mcmaster.com/6655K19/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_7_8 : {
+                    BearingDimensions.OD_1_375_X_0_342 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.375 * inch, "width" : 0.342 * inch, "name" : "7/8 in Round Thrust Ball Bearing (1.375 in OD x 0.342 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K21", "url" : "https://www.mcmaster.com/6655K21/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_625_X_0_437 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.625 * inch, "width" : 0.437 * inch, "name" : "1 in Round Thrust Ball Bearing (1.625 in OD x 0.437 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K22", "url" : "https://www.mcmaster.com/6655K22/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_1_4 : {
+                    BearingDimensions.OD_1_875_X_0_437 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.875 * inch, "width" : 0.437 * inch, "name" : "1 1/4 in Round Thrust Ball Bearing (1.875 in OD x 0.437 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K24", "url" : "https://www.mcmaster.com/6655K24/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_1_2 : {
+                    BearingDimensions.OD_2_125_X_0_437 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 2.125 * inch, "width" : 0.437 * inch, "name" : "1 1/2 in Round Thrust Ball Bearing (2.125 in OD x 0.437 in)", "vendor" : "McMaster-Carr", "partNumber" : "6655K25", "url" : "https://www.mcmaster.com/6655K25/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_4 : {
+                    BearingDimensions.MM_9_X_4 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 9 * millimeter, "width" : 4 * millimeter, "name" : "4 mm Round Thrust Ball Bearing (9 mm OD x 4 mm)", "vendor" : "McMaster-Carr", "partNumber" : "7806K54", "url" : "https://www.mcmaster.com/7806K54/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_5 : {
+                    BearingDimensions.MM_12_X_4 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 4 * millimeter, "name" : "5 mm Round Thrust Ball Bearing (12 mm OD x 4 mm)", "vendor" : "McMaster-Carr", "partNumber" : "7806K57", "url" : "https://www.mcmaster.com/7806K57/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_12_X_4_92 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 4.92 * millimeter, "name" : "5 mm Round Thrust Ball Bearing (12 mm OD x 4.92 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K51", "url" : "https://www.mcmaster.com/6655K51/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_6 : {
+                    BearingDimensions.MM_12_X_4_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 4.5 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (12 mm OD x 4.5 mm)", "vendor" : "McMaster-Carr", "partNumber" : "7806K58", "url" : "https://www.mcmaster.com/7806K58/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_14_X_4_92 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 14 * millimeter, "width" : 4.92 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (14 mm OD x 4.92 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K52", "url" : "https://www.mcmaster.com/6655K52/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_14_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 14 * millimeter, "width" : 5 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (14 mm OD x 5 mm)", "vendor" : "McMaster-Carr", "partNumber" : "7806K59", "url" : "https://www.mcmaster.com/7806K59/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_16_X_4_92 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 16 * millimeter, "width" : 4.92 * millimeter, "name" : "8 mm Round Thrust Ball Bearing (16 mm OD x 4.92 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K54", "url" : "https://www.mcmaster.com/6655K54/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_16_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 16 * millimeter, "width" : 5 * millimeter, "name" : "8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)", "vendor" : "McMaster-Carr", "partNumber" : "7806K63", "url" : "https://www.mcmaster.com/7806K63/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_10 : {
+                    BearingDimensions.MM_21_X_6_35 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 6.35 * millimeter, "name" : "10 mm Round Thrust Ball Bearing (21 mm OD x 6.35 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K55", "url" : "https://www.mcmaster.com/6655K55/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_12 : {
+                    BearingDimensions.MM_24_X_6_35 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 24 * millimeter, "width" : 6.35 * millimeter, "name" : "12 mm Round Thrust Ball Bearing (24 mm OD x 6.35 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K56", "url" : "https://www.mcmaster.com/6655K56/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_16 : {
+                    BearingDimensions.MM_28_X_8_74 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 28 * millimeter, "width" : 8.74 * millimeter, "name" : "16 mm Round Thrust Ball Bearing (28 mm OD x 8.74 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K57", "url" : "https://www.mcmaster.com/6655K57/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_25 : {
+                    BearingDimensions.MM_41_X_11_11 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 41 * millimeter, "width" : 11.11 * millimeter, "name" : "25 mm Round Thrust Ball Bearing (41 mm OD x 11.11 mm)", "vendor" : "McMaster-Carr", "partNumber" : "6655K59", "url" : "https://www.mcmaster.com/6655K59/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                }
+            }
+        },
+        BearingType.THRUST_NEEDLE : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1_2 : {
+                    BearingDimensions.OD_0_9375_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.9375 * inch, "width" : 0.078 * inch, "name" : "1/2 in Round Thrust Needle Roller Bearing (0.9375 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K31", "url" : "https://www.mcmaster.com/5909K31/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_0_8125_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.8125 * inch, "width" : 0.078 * inch, "name" : "3/8 in Round Thrust Needle Roller Bearing (0.8125 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K25", "url" : "https://www.mcmaster.com/5909K25/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_4 : {
+                    BearingDimensions.OD_0_6875_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.6875 * inch, "width" : 0.078 * inch, "name" : "1/4 in Round Thrust Needle Roller Bearing (0.6875 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K23", "url" : "https://www.mcmaster.com/5909K23/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_75_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.75 * inch, "width" : 0.078 * inch, "name" : "5/16 in Round Thrust Needle Roller Bearing (0.75 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K24", "url" : "https://www.mcmaster.com/5909K24/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_5_8 : {
+                    BearingDimensions.OD_1_125_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.125 * inch, "width" : 0.078 * inch, "name" : "5/8 in Round Thrust Needle Roller Bearing (1.125 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K32", "url" : "https://www.mcmaster.com/5909K32/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_25_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.25 * inch, "width" : 0.078 * inch, "name" : "3/4 in Round Thrust Needle Roller Bearing (1.25 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K33", "url" : "https://www.mcmaster.com/5909K33/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_7_8 : {
+                    BearingDimensions.OD_1_4375_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.4375 * inch, "width" : 0.078 * inch, "name" : "7/8 in Round Thrust Needle Roller Bearing (1.4375 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K34", "url" : "https://www.mcmaster.com/5909K34/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_5625_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.5625 * inch, "width" : 0.078 * inch, "name" : "1 in Round Thrust Needle Roller Bearing (1.5625 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K36", "url" : "https://www.mcmaster.com/5909K36/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.IN_1_1_4 : {
+                    BearingDimensions.OD_1_9375_X_0_078 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.9375 * inch, "width" : 0.078 * inch, "name" : "1 1/4 in Round Thrust Needle Roller Bearing (1.9375 in OD x 0.078 in)", "vendor" : "McMaster-Carr", "partNumber" : "5909K38", "url" : "https://www.mcmaster.com/5909K38/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST] }
+                    }
+                },
+                BearingSize.MM_5 : {
+                    BearingDimensions.MM_15_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 15 * millimeter, "width" : 2 * millimeter, "name" : "5 mm Round Thrust Needle Roller Bearing (15 mm OD x 2 mm)", "vendor" : "McMaster-Carr", "partNumber" : "5909K2", "url" : "https://www.mcmaster.com/5909K2/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_6 : {
+                    BearingDimensions.MM_19_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 19 * millimeter, "width" : 2 * millimeter, "name" : "6 mm Round Thrust Needle Roller Bearing (19 mm OD x 2 mm)", "vendor" : "McMaster-Carr", "partNumber" : "5909K29", "url" : "https://www.mcmaster.com/5909K29/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_21_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 2 * millimeter, "name" : "8 mm Round Thrust Needle Roller Bearing (21 mm OD x 2 mm)", "vendor" : "McMaster-Carr", "partNumber" : "5909K3", "url" : "https://www.mcmaster.com/5909K3/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_10 : {
+                    BearingDimensions.MM_24_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 24 * millimeter, "width" : 2 * millimeter, "name" : "10 mm Round Thrust Needle Roller Bearing (24 mm OD x 2 mm)", "vendor" : "McMaster-Carr", "partNumber" : "5909K11", "url" : "https://www.mcmaster.com/5909K11/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_12 : {
+                    BearingDimensions.MM_26_X_2 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 26 * millimeter, "width" : 2 * millimeter, "name" : "12 mm Round Thrust Needle Roller Bearing (26 mm OD x 2 mm)", "vendor" : "McMaster-Carr", "partNumber" : "5909K12", "url" : "https://www.mcmaster.com/5909K12/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_THRUST, BearingCatalog.FTC] }
+                    }
+                }
+            }
         }
     },
     BearingVendor.GOBILDA : {
@@ -1431,6 +1914,25 @@ export const BEARINGS = {
                 BearingSize.MM_120 : {
                     BearingDimensions.MM_136_X_8 : {
                         BearingSeal.SHIELDED : { "outerDiameter" : 136 * millimeter, "width" : 8 * millimeter, "name" : "120 mm Round Radial Bearing (136 mm OD x 8 mm)", "vendor" : "goBILDA", "partNumber" : "1600-0001-0120", "url" : "https://www.gobilda.com/120mm-non-flanged-ball-bearing-136mm-od-8mm-thickness/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                }
+            }
+        },
+        BearingType.THRUST_BALL : {
+            BearingBore.ROUND : {
+                BearingSize.MM_6 : {
+                    BearingDimensions.MM_14_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 14 * millimeter, "width" : 5 * millimeter, "name" : "6 mm Round Thrust Ball Bearing (14 mm OD x 5 mm)", "vendor" : "goBILDA", "partNumber" : "1613-0514-0006", "url" : "https://www.gobilda.com/1613-series-thrust-ball-bearing-6mm-id-x-14mm-od-5mm-thickness/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_15_5_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 15.5 * millimeter, "width" : 5 * millimeter, "name" : "8 mm Round Thrust Ball Bearing (15.5 mm OD x 5 mm)", "vendor" : "goBILDA", "partNumber" : "1613-0516-0008", "url" : "https://www.gobilda.com/8mm-id-thrust-ball-bearing-15-5mm-od-5mm-thickness/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_12 : {
+                    BearingDimensions.MM_21_X_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 5 * millimeter, "name" : "12 mm Round Thrust Ball Bearing (21 mm OD x 5 mm)", "vendor" : "goBILDA", "partNumber" : "1613-0521-0012", "url" : "https://www.gobilda.com/12mm-id-thrust-ball-bearing-12mm-id-x-21mm-od-5mm-thickness/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
                     }
                 }
             }

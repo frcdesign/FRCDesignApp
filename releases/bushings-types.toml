@@ -1,0 +1,3 @@
+name = "bushings"
+bump = "minor"
+description = "Adds sleeve and thrust bushings, and McMaster-Carr's, AndyMark's, REV's, and WCP's printed ones"

@@ -1,5 +1,5 @@
 /**
- * FRCDesign's library bearings, generated for FRCDesignApp: flanged and radial ball bearings, by vendor, type, bore,
+ * FRCDesign's library bearings, generated for FRCDesignApp: flanged, radial, and thrust bearings, by vendor, type, bore,
  * size, dimensions, and seal, FRC's (`FRC`) and FTC's (`FTC`, whose Part Studio ftcBearingTables.ts configures as a part
  * set of its own). Run `npm run fs -- gen` after editing.
  *
@@ -132,7 +132,12 @@ const VENDOR_NAMES: Record<string, string> = {
     "Swerve Drive Specialties": "SDS"
 };
 
-export const BearingType = new Enum("BearingType", ["FLANGED", "RADIAL"], { FLANGED: "Flanged", RADIAL: "Radial" });
+export const BearingType = new Enum("BearingType", ["FLANGED", "RADIAL", "THRUST_BALL", "THRUST_NEEDLE"], {
+    FLANGED: "Flanged",
+    RADIAL: "Radial",
+    THRUST_BALL: "Thrust ball",
+    THRUST_NEEDLE: "Thrust needle roller"
+});
 
 export const BearingBore = new Enum("BearingBore", ["HEX", "ROUNDED_HEX", "ROUND", "REX"], {
     HEX: "Hex",
@@ -144,9 +149,10 @@ export const BearingBore = new Enum("BearingBore", ["HEX", "ROUNDED_HEX", "ROUND
 export const BearingSeal = new Enum("BearingSeal", ["SHIELDED", "SEALED", "OPEN"], { SHIELDED: "Shielded", SEALED: "Sealed", OPEN: "Open" });
 // Which studio's bearings the feature builds from: each Part Studio fixes it, so an input it hides resolves to the one
 // bearing that studio makes there, though another studio makes more
-export const BearingCatalog = new Enum("BearingCatalog", ["FRC", "FRC_SPECIALTY", "FTC"], {
+export const BearingCatalog = new Enum("BearingCatalog", ["FRC", "FRC_SPECIALTY", "FRC_THRUST", "FTC"], {
     FRC: "FRC",
     FRC_SPECIALTY: "FRC specialty",
+    FRC_THRUST: "FRC thrust",
     FTC: "FTC"
 });
 // Each bearing's material, as robotProperties.fs's constant and as Onshape names it: steel, but some of McMaster-Carr's
@@ -176,9 +182,14 @@ export const SIZES = [
     // REV's #10 clearance bearing (4.8 mm) and R166ZZEE (0.190 in)
     new Size("NO_10", "#10 (0.19 in)", 0.19),
     new Size("IN_1_4", "1/4 in", 0.25),
+    new Size("IN_5_16", "5/16 in", 0.3125),
     new Size("IN_5_8", "5/8 in", 0.625),
     new Size("IN_3_4", "3/4 in", 0.75),
-    ...[4, 5, 6, 7, 8, 9, 10, 12, 15, 17, 25, 30, 32, 35, 80, 120].map((value) => new Size(`MM_${value}`, `${value} mm`, value, "mm"))
+    new Size("IN_7_8", "7/8 in", 0.875),
+    new Size("IN_1", "1 in", 1),
+    new Size("IN_1_1_4", "1 1/4 in", 1.25),
+    new Size("IN_1_1_2", "1 1/2 in", 1.5),
+    ...[4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 25, 30, 32, 35, 80, 120].map((value) => new Size(`MM_${value}`, `${value} mm`, value, "mm"))
 ];
 export const SIZES_BY_ID: Record<string, Size> = Object.fromEntries(SIZES.map((size) => [size.id, size]));
 export const BearingSize = new Enum(
@@ -486,8 +497,15 @@ const ANDYMARK_FTC: StoreRow[] = [
     ["FLANGED", "ROUND", "MM_15", "21", "4", "SHIELDED", "am-5536", "/15-mm-id-21-mm-od-shielded-flanged-bearing-f6702zz"],
     ["RADIAL", "ROUND", "MM_5", "13", "4", "SHIELDED", "am-4724", "/5-mm-id-13-mm-od-shielded-bearing-695zz"]
 ];
+// goBILDA's thrust ball bearings, their two washers included, from its store: 1613-0516-0008's is 15.5 mm OD there, its
+// STEP file's 15.72 mm
+const GOBILDA_THRUST: StoreRow[] = [
+    ["THRUST_BALL", "ROUND", "MM_6", "14", "5", "OPEN", "1613-0514-0006", "/1613-series-thrust-ball-bearing-6mm-id-x-14mm-od-5mm-thickness/"],
+    ["THRUST_BALL", "ROUND", "MM_8", "15.5", "5", "OPEN", "1613-0516-0008", "/8mm-id-thrust-ball-bearing-15-5mm-od-5mm-thickness/"],
+    ["THRUST_BALL", "ROUND", "MM_12", "21", "5", "OPEN", "1613-0521-0012", "/12mm-id-thrust-ball-bearing-12mm-id-x-21mm-od-5mm-thickness/"]
+];
 const FTC_STORES: [string, [StoreRow[], string]][] = [
-    ["GOBILDA", [GOBILDA, GOBILDA_STORE]],
+    ["GOBILDA", [[...GOBILDA, ...GOBILDA_THRUST], GOBILDA_STORE]],
     ["REV", [REV_FTC, REV_STORE]],
     ["ANDYMARK", [ANDYMARK_FTC, ANDYMARK_STORE]]
 ];
@@ -508,6 +526,25 @@ function ftcStoreBearings(): Bearings {
 }
 
 export const FTC_STORE_BEARINGS = ftcStoreBearings();
+
+// FRC's vendors' thrust bearings, from their stores: WCP's ball one, its two washers included, and AndyMark's needle-roller
+// cage, whose washers are sold separately
+const FRC_THRUST_BEARINGS: Bearings = bearingsMap(
+    (
+        [
+            [
+                "WCP",
+                new Bearing("THRUST_BALL", "ROUND", "MM_8", new Dimensions("16", "5", "mm"), "OPEN"),
+                new Stock("WCP-0040", "https://wcproducts.com/products/wcp-0040")
+            ],
+            [
+                "ANDYMARK",
+                new Bearing("THRUST_NEEDLE", "ROUND", "IN_5_16", new Dimensions("0.75", "0.078"), "OPEN"),
+                new Stock("am-2345", `${ANDYMARK_STORE}/thrust-bearing-needle-roller-5-16-in-id-3-4-in-od-5-64-in-thick`)
+            ]
+        ] as [string, Bearing, Stock][]
+    ).map(([vendor, bearing, stock]) => [[vendor, ...bearing.key], [bearing, stock]])
+);
 
 // McMaster-Carr's, from vendor/mcmaster-bearings.json, the rows transcribed so far: a row joins once it has its part
 // number, and a flanged one its flange, which its own table gives
@@ -562,7 +599,7 @@ for (const row of MCMASTER_SNAPSHOT.bearings) {
  * every bearing any vendor makes.
  */
 function frcBearings(): Bearings {
-    const stocked = bearingsMap([...FRC_VENDOR_BEARINGS, ...MCMASTER_BEARINGS]);
+    const stocked = bearingsMap([...FRC_VENDOR_BEARINGS, ...FRC_THRUST_BEARINGS, ...MCMASTER_BEARINGS]);
     const designations = new KeyMap<Key, string>(keyOf, STANDARD_BEARINGS.items().map(([key, [, designation]]) => [key, designation]));
     const made = new KeyMap<Key, Bearing>(keyOf, stocked.items().map(([key, [bearing]]) => [key.slice(1), bearing]));
     for (const [key, [bearing]] of STANDARD_BEARINGS) made.set(key, bearing);
@@ -601,8 +638,18 @@ export const BearingDimensions = new Enum(
 // What each part is called and sold as: the feature sets these, and FRCDesignApp indexes the same records
 
 const BORE_WORDS: Record<string, string> = { HEX: "Hex", ROUNDED_HEX: "Rounded Hex", ROUND: "Round", REX: "REX" };
-const TYPE_WORDS: Record<string, string> = { FLANGED: "Flanged Bearing", RADIAL: "Radial Bearing" };
+const TYPE_WORDS: Record<string, string> = {
+    FLANGED: "Flanged Bearing",
+    RADIAL: "Radial Bearing",
+    THRUST_BALL: "Thrust Ball Bearing",
+    THRUST_NEEDLE: "Thrust Needle Roller Bearing"
+};
 const SIZE_WORDS: Record<string, string> = { NO_10: "0.19 in" };
+
+/** Whether a type takes a load along its shaft, lying on a face; no seal is said of one. */
+export function isThrust(type: string): boolean {
+    return type.startsWith("THRUST");
+}
 
 /**
  * e.g. `1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)`, with any seal but shields after its dimensions:
@@ -610,7 +657,7 @@ const SIZE_WORDS: Record<string, string> = { NO_10: "0.19 in" };
  */
 export function bearingName(bearing: Bearing): string {
     const size = SIZE_WORDS[bearing.size] ?? SIZES_BY_ID[bearing.size]!.name;
-    const described = [bearing.dimensions.name, ...(bearing.seal === "SHIELDED" ? [] : [BearingSeal.names![bearing.seal]!])];
+    const described = [bearing.dimensions.name, ...(bearing.seal === "SHIELDED" || isThrust(bearing.type) ? [] : [BearingSeal.names![bearing.seal]!])];
     return `${size} ${BORE_WORDS[bearing.bore]} ${TYPE_WORDS[bearing.type]} (${described.join(", ")})`;
 }
 
@@ -865,8 +912,15 @@ export const FRC = new Catalog(FRC_BEARINGS, [
         name: "specialtyBearing",
         tab: "Specialty Bearing",
         catalog: "FRC_SPECIALTY",
-        offers: (key) => !isStandard(key),
+        offers: (key) => !isStandard(key) && !isThrust(key[1]!),
         defaults: ["GENERIC", "FLANGED", "ROUND", "MM_8", "MM_22_X_7", "SHIELDED"]
+    },
+    {
+        name: "thrustBearing",
+        tab: "Thrust Bearing",
+        catalog: "FRC_THRUST",
+        offers: (key) => isThrust(key[1]!),
+        defaults: ["GENERIC", "THRUST_BALL", "ROUND", "MM_8", "MM_16_X_5", "OPEN"]
     }
 ], FRC_COMMON);
 export const FTC = new Catalog(
@@ -942,7 +996,7 @@ function bearingFields([bearing, record, catalogs]: [Bearing, Record_, string[]]
         width: length(dimensions.width, unit)
     };
     if (dimensions.outerWidth) result.outerWidth = length(dimensions.outerWidth, unit);
-    if (bearing.type !== "RADIAL") {
+    if (bearing.type === "FLANGED") {
         const [diameter, thickness] = flange(record.vendor, bearing.size, dimensions.id);
         result.flangeDiameter = length(diameter, unit);
         result.flangeThickness = length(thickness, unit);
@@ -1024,7 +1078,7 @@ export function manifest(
                 dimensions,
                 outerDiameter: bearing.dimensions.meters(bearing.dimensions.outerDiameter),
                 width: bearing.dimensions.meters(bearing.dimensions.width),
-                ...(type !== "RADIAL"
+                ...(type === "FLANGED"
                     ? { flangeDiameter: bearing.dimensions.meters(flange(vendor!, size!, dimensions!)[0]) }
                     : {}),
                 seal,

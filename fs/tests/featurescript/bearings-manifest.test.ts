@@ -4,6 +4,8 @@
 import * as fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as DEFINITION from "../../../featurescripts/bearings/bearingTables.ts";
+import * as BUSHING_SET from "../../../featurescripts/bushings/bushingTables.ts";
+import { bearingNode, bushingNode } from "../../../featurescripts/released/bearing/robotBearingTables.ts";
 import { type ConfiguredStudio, inputShows, shows } from "../../src/cli/configured-studios.ts";
 
 const FOLDER = new URL("../../../featurescripts/bearings/", import.meta.url);
@@ -232,14 +234,28 @@ describe("bearings manifest", () => {
         expect(FTC_BEARINGS.keys().filter((key) => key[0] === "REV" && key[2] === "HEX")).toEqual([]);
     });
 
-    it("FRC's bearings split into standard and specialty studios", () => {
+    it("thrust bearings are a studio of their own, and in no bore", () => {
+        const thrust = DEFINITION.RECORDS.thrustBearing!;
+        expect(thrust.get(["WCP", "THRUST_BALL", "ROUND", "MM_8", "MM_16_X_5", "OPEN"])!.name).toBe(
+            "8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)"
+        );
+        expect(thrust.get(["ANDYMARK", "THRUST_NEEDLE", "ROUND", "IN_5_16", "OD_0_75_X_0_078", "OPEN"])!.stock.partNumber).toBe("am-2345");
+        expect(DEFINITION.STUDIOS.thrustBearing!.problems()).toEqual([]);
+        // FTC's are in its one studio: goBILDA's, and McMaster-Carr's metric ones
+        expect(FTC_BEARINGS.has(["GOBILDA", "THRUST_BALL", "ROUND", "MM_12", "MM_21_X_5", "OPEN"])).toBe(true);
+        expect(JSON.stringify(bearingNode())).not.toContain("THRUST");
+    });
+
+    it("FRC's bearings split into standard, specialty and thrust studios", () => {
         const records = DEFINITION.RECORDS;
-        expect(new Set(Object.keys(records))).toEqual(new Set(["bearing", "specialtyBearing"]));
+        expect(new Set(Object.keys(records))).toEqual(new Set(["bearing", "specialtyBearing", "thrustBearing"]));
         const standardKeys = new Set(records.bearing!.keys().map(keyOf));
         const specialtyKeys = new Set(records.specialtyBearing!.keys().map(keyOf));
         // Each bearing is in exactly one
         expect([...standardKeys].filter((key) => specialtyKeys.has(key))).toEqual([]);
-        expect(new Set([...standardKeys, ...specialtyKeys])).toEqual(new Set(BEARINGS.keys().map(keyOf)));
+        const thrustKeys = records.thrustBearing!.keys().map(keyOf);
+        expect(thrustKeys.length).toBe(BEARINGS.size - standardKeys.size - specialtyKeys.size);
+        expect(new Set([...standardKeys, ...specialtyKeys, ...thrustKeys])).toEqual(new Set(BEARINGS.keys().map(keyOf)));
         // The flanged bearings clearing a #10 screw, and the 1/4 in bores, are standard
         const standard = records.bearing!.keys().map((key) => key.slice(1, 5));
         const has = (key: string[]) => standard.some((each) => keyOf(each) === keyOf(key));
@@ -250,12 +266,82 @@ describe("bearings manifest", () => {
         // A specialty bearing is never in the standard studio's lists
         expect(records.specialtyBearing!.has(["GENERIC", "FLANGED", "ROUND", "MM_6", "MM_17_X_6", "SHIELDED"])).toBe(true);
         const studios = MANIFEST.studios;
-        expect(new Set(Object.keys(studios))).toEqual(new Set(["bearing", "specialtyBearing"]));
+        expect(new Set(Object.keys(studios))).toEqual(new Set(["bearing", "specialtyBearing", "thrustBearing"]));
         expect(Object.values<any>(studios).every((studio) => studio.feature === "libraryBearing")).toBe(true);
         expect(DEFINITION.STUDIOS.specialtyBearing!.tabName).toBe("Specialty Bearing");
         for (const [name, studio] of Object.entries(DEFINITION.STUDIOS)) {
             const values = (studios[name].records as any[]).map((record) => sortedJson(record.values)).sort();
             expect(values).toEqual(studio.combinations().map(sortedJson).sort());
         }
+    });
+});
+
+describe("bushings manifest", () => {
+    const { BUSHINGS, RECORDS, STUDIOS, manifest } = BUSHING_SET;
+    const records = (manifest() as any).studios.bushing.records as any[];
+    const partOf = (key: string[]) => BUSHINGS.get(key)?.[1].partNumber;
+
+    it("a configuration saved before Type was asked still makes its bushing", () => {
+        // Every option id released on 2026-11-16's studio, which documents hold
+        const released = {
+            vendor: ["GENERIC", "WCP", "THRIFTYBOT"],
+            bore: ["ROUNDED_HEX", "ROUND"],
+            size: ["IN_1_2", "IN_3_8", "IN_1_4", "IN_3_4", "IN_7_8", "IN_1"],
+            material: ["BRONZE", "NYLON"],
+            dimensions: [
+                "OD_0_5_X_0_313",
+                "OD_0_625_X_0_313",
+                "OD_0_625_X_0_375",
+                "OD_0_75_X_0_313",
+                "OD_0_75_X_0_333",
+                "OD_0_75_X_0_375",
+                "OD_0_875_X_0_313",
+                "OD_1_125_X_0_313",
+                "OD_1_125_X_0_333"
+            ]
+        };
+        for (const [id, options] of Object.entries(released)) {
+            const offered = STUDIOS.bushing.inputs.find((input) => input.id === id)!.options.map((option) => option.id);
+            expect(offered).toEqual(expect.arrayContaining(options));
+        }
+        expect(STUDIOS.bushing.defaults()).toEqual({
+            vendor: "GENERIC",
+            type: "FLANGED",
+            bore: "ROUNDED_HEX",
+            size: "IN_1_2",
+            material: "BRONZE",
+            dimensions: "OD_0_75_X_0_313"
+        });
+        expect(STUDIOS.bushing.problems()).toEqual([]);
+    });
+
+    it("Generic makes every bushing a vendor does", () => {
+        const sold = BUSHINGS.keys().filter((key) => key[0] !== "GENERIC").map((key) => keyOf(key.slice(1)));
+        const generic = BUSHINGS.keys().filter((key) => key[0] === "GENERIC").map((key) => keyOf(key.slice(1)));
+        expect(new Set(generic)).toEqual(new Set(sold));
+    });
+
+    it("each vendor's bushings are its own parts", () => {
+        expect(partOf(["WCP", "FLANGED", "ROUND", "MM_16", "PLASTIC", "OD_0_875_X_0_375"])).toBe("WCP-2468");
+        expect(partOf(["WCP", "FLANGED", "ROUND", "IN_3_8", "BRONZE", "HEX_0_5_X_0_313"])).toBe("WCP-0567");
+        expect(partOf(["REV", "FLANGED", "ROUND", "IN_3_4", "BRONZE", "OD_1_X_0_563_STEPPED"])).toBe("REV-21-2396");
+        expect(partOf(["ANDYMARK", "FLANGED", "ROUND", "IN_0_425", "ACETAL", "OD_0_6875_X_0_5"])).toBe("am-5021");
+        expect(partOf(["MCMASTER", "THRUST", "ROUND", "IN_1_4", "BRONZE", "OD_0_625_X_0_0625"])).toBe("5906K531");
+        // Of two only their flanges tell apart, the cheapest
+        expect(partOf(["MCMASTER", "FLANGED", "ROUND", "IN_3_8", "BRONZE", "OD_0_5_X_0_5"])).toBe("6338K415");
+    });
+
+    it("names, and a sleeve's top connector, its seat", () => {
+        const named = (name: string) => records.find((record) => record.name === name && record.vendor === "McMaster-Carr");
+        expect(named("1/4 in Round Bronze Thrust Bushing (0.625 in OD x 0.0625 in)")).not.toHaveProperty("topMateConnector");
+        expect(named("1/4 in Round Bronze Sleeve Bushing (0.375 in OD x 0.5 in)").topMateConnector).toBe("mateConnector");
+        expect(named("1/4 in Round Flanged Nylon Bushing (0.375 in OD x 0.375 in)").partNumber).toBe("6389K627");
+        expect(records).toHaveLength(RECORDS.bushing!.size);
+    });
+
+    it("Robot bushing offers only those a round bore takes", () => {
+        const table = JSON.stringify(bushingNode());
+        expect(table).toContain("SLEEVE");
+        for (const id of ["THRUST", "HEX_0_5", "STEPPED"]) expect(table).not.toContain(id);
     });
 });
