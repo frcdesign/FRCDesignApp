@@ -227,6 +227,27 @@ export class Input {
     }
 }
 
+/** The vendor option for a part nobody's in particular: it offers everything any vendor makes. */
+export const GENERIC = "GENERIC";
+
+/**
+ * Everything a studio makes, each a row of its inputs' options in `ids`' order: its definition's own table, since the
+ * configuration leaves out an input with one choice, which would hide what Generic is missing.
+ */
+export interface Made {
+    readonly ids: readonly string[];
+    readonly rows: readonly (readonly string[])[];
+    /** An input whose options are ranges, which vendors split differently: Generic's need only cover each of theirs. */
+    readonly range?: OptionRange | undefined;
+}
+
+export interface OptionRange {
+    readonly id: string;
+    readonly ends: (option: string) => readonly [number, number];
+    /** How far apart two ranges' ends may be and still meet. */
+    readonly tolerance: number;
+}
+
 export interface ConfiguredStudioFields {
     /** Its key in the definition, like `screw`. */
     name: string;
@@ -243,6 +264,8 @@ export interface ConfiguredStudioFields {
     topMateConnector?: string | undefined;
     /** The id its feature gives a mate connector on its bottom, where it sits on another part. */
     bottomMateConnector?: string | undefined;
+    /** What it makes, which a studio with a Generic vendor needs (see `genericProblems`). */
+    made?: Made | undefined;
 }
 
 /** A Part Studio exposing `feature` through `inputs`. */
@@ -255,6 +278,8 @@ export class ConfiguredStudio {
     readonly mateConnector?: string | undefined;
     readonly topMateConnector?: string | undefined;
     readonly bottomMateConnector?: string | undefined;
+    // Private, so a studio written as JSON leaves its table out
+    readonly #made?: Made | undefined;
 
     constructor(fields: ConfiguredStudioFields) {
         this.name = fields.name;
@@ -265,6 +290,7 @@ export class ConfiguredStudio {
         this.mateConnector = fields.mateConnector ?? undefined;
         this.topMateConnector = fields.topMateConnector ?? undefined;
         this.bottomMateConnector = fields.bottomMateConnector ?? undefined;
+        this.#made = fields.made;
         this.check();
     }
 
@@ -273,7 +299,7 @@ export class ConfiguredStudio {
     }
 
     replace(changes: Partial<ConfiguredStudioFields>): ConfiguredStudio {
-        return new ConfiguredStudio({ ...this, ...changes });
+        return new ConfiguredStudio({ ...this, made: this.#made, ...changes });
     }
 
     private check(): void {
@@ -329,12 +355,46 @@ export class ConfiguredStudio {
         }
     }
 
+    /** What a vendor makes that Generic doesn't, where Generic is one of its vendors. `fs gen` refuses any. */
+    genericProblems(): string[] {
+        const vendors = this.inputs.find((input) => input.id === "vendor")?.options ?? [];
+        if (!vendors.some((vendor) => vendor.id === GENERIC)) return [];
+        const made = this.#made;
+        if (made === undefined) return [`${this.name}: it has a Generic vendor, so it needs \`made\`, everything it makes`];
+        const unlisted = this.inputs.filter((input) => !input.fixed && !input.typed && !made.ids.includes(input.id));
+        if (unlisted.length) {
+            return [`${this.name}: \`made\` leaves out ${unlisted.map((input) => input.id).join(", ")}`];
+        }
+
+        const { ids, rows, range } = made;
+        const vendorAt = ids.indexOf("vendor");
+        const rangeAt = range === undefined ? -1 : ids.indexOf(range.id);
+        const part = (row: readonly string[]) => keyOf(row.filter((_, index) => index !== vendorAt && index !== rangeAt));
+        const ends = (row: readonly string[]) => range!.ends(row[rangeAt]!);
+        const generic = new Map<string, (readonly string[])[]>();
+        for (const row of rows) {
+            if (row[vendorAt] === GENERIC) generic.set(part(row), [...(generic.get(part(row)) ?? []), row]);
+        }
+        const offers = (row: readonly string[]): boolean => {
+            const same = generic.get(part(row));
+            if (same === undefined || rangeAt < 0) return same !== undefined;
+            return covers(same.map(ends), ends(row), range!.tolerance);
+        };
+        return rows
+            .filter((row) => row[vendorAt] !== GENERIC && !offers(row))
+            .map((row) => {
+                const vendor = vendors.find((option) => option.id === row[vendorAt])?.name ?? row[vendorAt];
+                const combination = Object.fromEntries(ids.flatMap((id, index) => (index === vendorAt ? [] : [[id, row[index]!]])));
+                return `${this.name}: ${vendor} makes ${repr(combination)}, and Generic doesn't`;
+            });
+    }
+
     /**
      * What breaks a rule of docs/featurescripts/fs-cli.md's "Configured Part Studios" in the configuration as it's
      * written, beyond what constructing the studio checks.
      */
     problems(): string[] {
-        const found: string[] = [];
+        const found = this.genericProblems();
         const parameters: Json[] = this.configurationBody().configurationParameters;
         const options: Record<string, string[]> = {};
         for (const parameter of parameters) {
@@ -451,6 +511,15 @@ export class ConfiguredStudio {
     }
 }
 
+/** Whether `ranges` together hold everything from `min` to `max`. */
+function covers(ranges: (readonly [number, number])[], [min, max]: readonly [number, number], tolerance: number): boolean {
+    let reached = min;
+    for (const [from, to] of [...ranges].sort(([a], [b]) => a - b)) {
+        if (from <= reached + tolerance) reached = Math.max(reached, to);
+    }
+    return reached + tolerance >= max;
+}
+
 /** A studio's fields as JSON gave them back, as a `ConfiguredStudio`. */
 export function reviveStudio(fields: ConfiguredStudioFields): ConfiguredStudio {
     return new ConfiguredStudio({
@@ -470,14 +539,16 @@ const keyOf = (value: unknown): string => JSON.stringify(value);
  * An input shows where more than one of its options is made with the choices shown before it, and is hidden where only
  * one is. An input never shown is fixed. A configuration of the table is the choices it shows (`shown`).
  */
-export class LookupTable {
+export class LookupTable implements Made {
     readonly ids: string[];
+    readonly rows: readonly (readonly string[])[];
     // For each input, the options made in each context: the choices shown before it
     private madeIn: Map<string, { context: [string, string][]; values: string[] }>[] = [];
     private shownBy: Map<string, [string, string][]>;
 
     constructor(ids: readonly string[], made: readonly (readonly string[])[]) {
         this.ids = [...ids];
+        this.rows = made;
         let contexts = new Map<string, { key: readonly string[]; context: [string, string][] }>();
         for (const key of made) {
             const id = keyOf(key);
@@ -1020,16 +1091,7 @@ export async function build(
     }
     const partStudio = ElementPath.fromInstance(workspace, tabId);
 
-    let featureList = await getFeatures(api, partStudio);
-    const matching = (featureList.features as Json[]).filter((feature) => feature.featureType === studio.feature);
-    if (matching.length > 1) {
-        throw new ConfigureError(`${studio.tabName} has ${matching.length} ${studio.feature} features; keep one.`);
-    }
-    if (matching.length) {
-        await step(`delete the ${studio.feature} a build inserted before`, () =>
-            deleteFeature(api, partStudio, matching[0]!.featureId)
-        );
-    }
+    await step(`delete the ${studio.feature} a build inserted before`, () => deleteInserted(api, partStudio, studio));
     // Configured parameters name the configuration's inputs, so it comes before the feature
     const written = await step("write the configuration", () =>
         updateConfiguration(api, partStudio, studio.configurationBody())
@@ -1047,8 +1109,7 @@ export async function build(
         })
     );
     // Its configuration, or its insert, changed its microversion
-    const [list, feature] = await readInserted(api, partStudio, inserted.feature.featureId);
-    featureList = list;
+    const [featureList, feature] = await readInserted(api, partStudio, inserted.feature.featureId);
     if (feature === undefined) {
         throw new ConfigureError(
             `Onshape's feature list for ${studio.tabName} still doesn't show the ${studio.feature} just inserted; ` +
@@ -1083,6 +1144,25 @@ export async function build(
 // the feature deleted before it), a second apart
 export const FEATURE_LIST_READS = 5;
 export const featureListWait = { ms: 1000 };
+
+/** Deletes the feature a build inserted before, if there is one, reading the list again while it names one that's gone. */
+async function deleteInserted(api: Api, partStudio: ElementPath, studio: ConfiguredStudio): Promise<void> {
+    for (let attempt = 1; ; attempt++) {
+        const featureList = await getFeatures(api, partStudio);
+        const matching = (featureList.features as Json[]).filter((feature) => feature.featureType === studio.feature);
+        if (matching.length > 1) {
+            throw new ConfigureError(`${studio.tabName} has ${matching.length} ${studio.feature} features; keep one.`);
+        }
+        if (!matching.length) return;
+        try {
+            return await deleteFeature(api, partStudio, matching[0]!.featureId);
+        } catch (error) {
+            const gone = error instanceof ApiError && error.statusCode === 404;
+            if (!gone || attempt === FEATURE_LIST_READS) throw error;
+        }
+        await new Promise((resolve) => setTimeout(resolve, featureListWait.ms));
+    }
+}
 
 /** A Part Studio's feature list, and in it the feature just inserted, by its id; undefined when it never shows. */
 async function readInserted(api: Api, partStudio: ElementPath, featureId: string): Promise<[Json, Json | undefined]> {

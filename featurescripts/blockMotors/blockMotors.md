@@ -19,15 +19,11 @@ released.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `blockMotor` | Block motor | A low-detail motor from FRCDesign's library, its mounting face at the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [blockMotors.strings.txt](blockMotors.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Pinion is past the end of the shaft, reduce its offset. (error) | The pinion starts past the shaft's end, so would be a part of its own | Pinion offset | none |
+| Pinion is past the end of the shaft, reduce its offset. | The pinion starts past the shaft's end, so would be a part of its own | Pinion offset | none |
 
 | Motor | Name | Vendor | Part number | Mass |
 | --- | --- | --- | --- | --- |

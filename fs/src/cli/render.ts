@@ -14,6 +14,7 @@ import { Evaluator } from "../eval/index.ts";
 import { displayPath, mkdirs, readText, rglob, writeBytes, writeText } from "../util/node-io.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { dirname, join } from "../util/path.ts";
+import { PICTURE_VIEWS, type AuditPart, type OpenSettings } from "./audit.ts";
 import { type Config, type PartSet } from "./config.ts";
 import { configuredStudios, type Combination, type ConfiguredStudio } from "./configured-studios.ts";
 import { loadDefinition } from "./definitions.ts";
@@ -175,7 +176,8 @@ export async function geometryEvaluator(config: Config): Promise<Evaluator> {
 
 /**
  * Writes a built configuration's files into `output` as `stem` and `.json` (its metadata), the PNGs (with
- * `thumbnails`, each `stem.WxH.png`, of the first view; else one `stem.png`), and with `step`, `.step`. Returns its
+ * `thumbnails`, each `stem.WxH.png`, of the first view; else one `stem.png`, with its mate connectors), and with
+ * `step`, `.step`. Returns its
  * files by kind (`WxH`, `png`, `step`, `json`) and its metadata.
  */
 export function writeConfiguration(
@@ -191,7 +193,7 @@ export function writeConfiguration(
     for (const [width, height] of options.thumbnails ?? [[options.size, options.size] as const]) {
         const kind = options.thumbnails ? `${width}x${height}` : "png";
         const file = options.thumbnails ? `${stem}.${kind}.png` : `${stem}.png`;
-        writeBytes(join(output, file), png(render(mesh, options.view, width, height)));
+        writeBytes(join(output, file), png(render(mesh, options.view, width, height, undefined, options.thumbnails ? 0 : options.size / 640)));
         files[kind] = file;
     }
     if (options.step) {
@@ -383,25 +385,89 @@ export async function featureStudios(config: Config, path: string, feature?: str
     return refs.filter((ref) => nodeFiles.resolve(ref.featureModule) === resolved && (feature == null || ref.studio.feature === feature));
 }
 
+/** The size of the audit page's pictures, in pixels: twice what a phone shows them at, so their mate connectors are too. */
+const PICTURE_SIZE = 720;
+
+const millimeters = (meters: number): string => String(Number((meters * 1000).toPrecision(4)));
+
+/** What a built part is, as the audit page lists it. */
+function partFacts(info: Record<string, unknown>): AuditPart["facts"] {
+    const part = ((info.parts as Record<string, unknown>[])[0] ?? {}) as {
+        vendor?: string;
+        partNumber?: string;
+        description?: string;
+        material?: string;
+        mass?: number;
+        threads?: { size: string; external: boolean }[];
+    };
+    const link = /^https?:/.test(part.description ?? "") ? part.description : undefined;
+    const size = (info.bounds as { size: number[] }).size;
+    const mates = info.mateConnectors as { id: string }[];
+    const facts: AuditPart["facts"] = [];
+    if (part.vendor) facts.push(["Vendor", part.vendor]);
+    if (part.partNumber) facts.push(link ? ["Part number", part.partNumber, link] : ["Part number", part.partNumber]);
+    else if (link) facts.push(["Link", link.replace(/^https?:\/\/(www\.)?/, ""), link]);
+    if (part.material) facts.push(["Material", part.material]);
+    if (part.mass) facts.push(["Mass", `${(part.mass * 1000).toFixed(2)} g`]);
+    facts.push(["Size", `${size.map(millimeters).join(" × ")} mm`]);
+    if (part.threads?.length) facts.push(["Threads", part.threads.map((thread) => `${thread.size} ${thread.external ? "external" : "internal"}`).join(", ")]);
+    if (mates.length) facts.push(["Mate connectors", mates.map((mate) => mate.id).join(", ")]);
+    return facts;
+}
+
+function auditPart(evaluator: Evaluator, ref: StudioRef, combination: Combination): AuditPart {
+    const part: AuditPart = { target: label(ref), configuration: combination, name: configurationName(ref.studio, combination), facts: [], pictures: {} };
+    let model: GeometryModel;
+    try {
+        model = build(evaluator, ref, combination);
+    } catch (caught) {
+        if (!(caught instanceof RenderError)) throw caught;
+        return { ...part, error: caught.message };
+    }
+    const mesh = meshPart(model);
+    const info = metadata(model);
+    for (const [view] of PICTURE_VIEWS) {
+        const bytes = png(render(mesh, view, PICTURE_SIZE, PICTURE_SIZE, 2, 2));
+        part.pictures[view] = `data:image/png;base64,${Buffer.from(bytes).toString("base64")}`;
+    }
+    return { ...part, name: ((info.parts as { name?: string }[])[0]?.name ?? part.name), facts: partFacts(info) };
+}
+
 /**
- * For `fs audit` of a part set's Feature Studio: a viewer page (its data inline) of each of its studios' default
- * configurations, which shows the one its configuration panels choose; undefined for any other file.
+ * For `fs audit` of a part set's Feature Studio: what each of its studios builds with `choices`, and by default, and
+ * what their panels open at. A studio which doesn't offer the choices has its default alone; if none does, that's an
+ * error. Undefined for any other file.
  */
-export async function featurePartsPage(config: Config, path: string, feature?: string | null): Promise<string | undefined> {
+export async function featureParts(
+    config: Config,
+    path: string,
+    feature?: string | null,
+    choices: Readonly<Record<string, string>> = {}
+): Promise<{ parts: AuditPart[]; open: OpenSettings } | undefined> {
     const refs = await featureStudios(config, path, feature);
     if (!refs.length) return undefined;
-    const evaluator = await geometryEvaluator(config);
-    const entries: PageEntry[] = [];
-    for (const ref of refs) {
-        const combination = configuration(ref.studio);
-        try {
-            entries.push(pageEntry(build(evaluator, ref, combination), ref, combination));
-        } catch (caught) {
-            if (!(caught instanceof RenderError)) throw caught;
-            console.log(`Note: ${caught.message}`);
+    checkInputs(refs, choices);
+    const chosen = new Map<StudioRef, Combination>();
+    let refusal: RenderError | undefined;
+    if (Object.keys(choices).length) {
+        for (const ref of refs) {
+            try {
+                chosen.set(ref, configuration(ref.studio, choices));
+            } catch (caught) {
+                if (!(caught instanceof RenderError)) throw caught;
+                refusal ??= caught;
+            }
         }
+        if (!chosen.size) throw refusal!;
     }
-    return entries.length ? partPage(pageTitle(refs), entries).page : undefined;
+    const evaluator = await geometryEvaluator(config);
+    const parts = refs.flatMap((ref) => {
+        const standard = configuration(ref.studio);
+        const own = chosen.get(ref);
+        const combinations = own !== undefined && JSON.stringify(own) !== JSON.stringify(standard) ? [own, standard] : [standard];
+        return combinations.map((combination) => auditPart(evaluator, ref, combination));
+    });
+    return { parts, open: Object.fromEntries([...chosen].map(([ref, combination]) => [label(ref), combination])) };
 }
 
 /** The configuration a configuration panel shows: its settings the studio offers, the rest as `configuration` picks them. */

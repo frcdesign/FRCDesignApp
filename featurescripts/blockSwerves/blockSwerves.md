@@ -23,21 +23,9 @@ Unreleased.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `sdsMk4iBlock` | Block MK4i | A low-detail MK4i swerve module. |
-| `sdsMk4nBlock` | Block MK4n | A low-detail MK4n swerve module. |
-| `sdsMk4cBlock` | Block MK4c | A low-detail MK4c swerve module. |
-| `sdsMk4Block` | Block MK4 | A low-detail MK4 swerve module. |
-| `sdsMk5iBlock` | Block MK5i | A low-detail MK5i swerve module. |
-| `sdsMk5nBlock` | Block MK5n | A low-detail MK5n swerve module. |
-| `revMaxSwerveBlock` | Block MAXSwerve | A low-detail MAXSwerve module. |
-| `thriftySwerveBlock` | Block Thrifty Swerve | A low-detail Thrifty Swerve module. |
-| `thriftySwerveNarrowBlock` | Block Thrifty Swerve Narrow | A low-detail Thrifty Swerve Narrow module. |
-| `wcpX2Block` | Block Swerve X2 | A low-detail Swerve X2, X2i, X2t or X2c module. |
-| `wcpX2sBlock` | Block Swerve X2S | A low-detail Swerve X2S or X2St module. |
+Its labels, descriptions and messages are in [blockSwerves.strings.txt](blockSwerves.strings.txt), which `fs gen` writes.
 
-Each description ends with the credit. Each SDS part is named `<module> Swerve Module`, and its vendor is Swerve Drive
+Each SDS part is named `<module> Swerve Module`, and its vendor is Swerve Drive
 Specialties.
 
 ## MK4 modules

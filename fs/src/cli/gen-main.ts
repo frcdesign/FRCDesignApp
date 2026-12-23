@@ -1,9 +1,10 @@
-/** `fs gen`: regenerates the .gen.fs files, icons and exports from their definitions (no API calls). */
+/** `fs gen`: regenerates the .gen.fs files, icons and exports from their definitions, and strings files (no API calls). */
 
 import type { Files } from "../util/files.ts";
 import { join, relative } from "../util/path.ts";
 import type { Config } from "./config.ts";
 import { GenerateError, generate } from "./gen.ts";
+import { stringsFiles } from "./strings.ts";
 
 export interface GenOptions {
     files: Files;
@@ -53,8 +54,18 @@ export async function runGen(options: GenOptions): Promise<number> {
             print(`Updated ${show(result.output)}`);
         }
     }
-    if (!generated.length) print("No definitions found.");
-    else if (!changed.length) print("Every generated file is up to date.");
-    else if (!dryRun) print("Run `fs push` to push them.");
+    // Once the .gen.fs files they read are written
+    const project = config.project(files);
+    const strings = stringsFiles(project, project.modules());
+    for (const { path, text } of strings.filter((each) => each.changed)) {
+        if (dryRun) print(`Would update ${show(path)}`);
+        else {
+            write(path, text);
+            print(`Updated ${show(path)}`);
+        }
+    }
+    if (!generated.length && !strings.length) print("No definitions found.");
+    else if (!changed.length && !strings.some((each) => each.changed)) print("Every generated file is up to date.");
+    else if (!dryRun && changed.length) print("Run `fs push` to push them.");
     return 0;
 }

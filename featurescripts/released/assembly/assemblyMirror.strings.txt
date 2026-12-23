@@ -1,0 +1,29 @@
+Generated from assemblyMirror.fs by `fs gen` -- DO NOT EDIT
+
+Assembly mirror
+===============
+Create mate connectors which can be used to orient parts in their mirrored position in an assembly.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Mirror type: Part center | World origin
+    Entity to mirror
+    Mirror plane
+    Transform: Linear | Z axis | Y axis | X axis
+    Custom coordinate system
+    Reference coordinate system
+        "Specify a coordinate system to make transforms relative to."
+    Show transform result
+        "Whether to show the result of assembling a copy of the part using the created mate connectors."
+    Verify transform
+        "Whether to actively check if the transform correctly mirrors the part across the mirror plane."
+    Create surface
+        "Create a surface representation of the transformed part."
+
+Messages
+    error:   Select parts to mirror.  (Onshape's)
+    error:   Select a mirror plane.  (Onshape's)
+    error:   Select a coordinate system to make transforms relative to.
+    info:    Surface body transforms cannot be verified automatically.
+    warning: The specified transform does not map the selected entity to its mirror.
+    info:    The selected reference coordinate system is equivalent to the world coordinate system and will not affect behavior.

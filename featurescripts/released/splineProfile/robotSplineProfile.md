@@ -41,22 +41,15 @@ from the center to a tooth of the outside profiles, which didn't change the sket
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot spline profile | feature name |
-| Create MAXSpline, SplineXL, and SplineXS profiles. `<CREDIT>` | feature description |
-
-### Descriptions and hidden parameters
-
-None of its parameters have descriptions.
+Its labels, descriptions and messages are in [robotSplineProfile.strings.txt](robotSplineProfile.strings.txt), which `fs gen` writes.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Select a sketch point, circle, or mate connector to use. | error | no location | `location` |
-| Failed to fit the spline profile. | error | offsetting the extruded faces fails (too big a clearance) | `fit`, `fitClearance` |
-| std's extrude and boolean errors | error | the extrude or boolean fails (std's `extrude` as a subfeature, `processNewBodyIfNeeded`) | (std's) |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Select a sketch point, circle, or mate connector to use. | no location | `location` |
+| Failed to fit the spline profile. | offsetting the extruded faces fails (too big a clearance) | `fit`, `fitClearance` |
+| std's extrude and boolean errors | the extrude or boolean fails (std's `extrude` as a subfeature, `processNewBodyIfNeeded`) | (std's) |
 
 `splineProfileCommon.fs` also has `<spline> shafts are solid, so have no inside profile.`, but this feature never
 sketches an inside profile, so never shows it.

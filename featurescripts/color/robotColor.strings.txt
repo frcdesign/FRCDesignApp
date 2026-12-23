@@ -1,0 +1,59 @@
+Generated from robotColor.fs by `fs gen` -- DO NOT EDIT
+
+Robot color
+===========
+Give parts one of FRCDesign's standard appearances, or any color by hex code or RGB.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Parts: Selected | All
+    Parts to color
+    Custom color
+    Color
+        "A hex code, like #373737, #FFF or #37373780 with opacity, or RGB from 0 to 255, like 55, 55, 55."
+    Standard color:
+        | General white (#FFFFFF)
+        | Light grey (#E6E6E6)
+        | Medium grey (#C6C6C6)
+        | Steel & neodymium grey (#B3B3B3)
+        | Lighter black (#404040)
+        | General black (#373737)
+        | Dark black (#191919)
+        | Clear polycarbonate (#E6E6E6, 80% opaque)
+        | Smoked polycarbonate grey (#404040, 80% opaque)
+        | Machined brass yellow (#FDE086)
+        | Brass yellow (#F6D681)
+        | Brass/gold (#FFC10E)
+        | Dark yellow (#D7A01E)
+        | REV orange (#FE8B00)
+        | Red (#C90202)
+        | Dark red (#B11919)
+        | PCB green (#008000)
+        | Copper (#FCBC84)
+        | Bearing recess (#CAC1A4)
+        | CAN high (#FFD80E)
+        | CAN low (#59B031)
+        | Blue nitrile (#2D5DC5)
+        | Limelight camera lens (#48473D)
+        | Robot status light (#F88701)
+        | Slightly yellowed plastic (#FDFBE0)
+        | WCP aluminum gears (#DFD4B6)
+        | RedLine body (#CFDBE5)
+        | AndyMark aluminum gears (#A69E96)
+        | Zinc-coated steel (nuts) (#E1E7EC)
+        | Dark grey (#787880)
+        | Aluminum gears (#DED3B5)
+        | Wedgetop tread (#EDC57F)
+        | Bronze bushings (#EBCDA6)
+        | Brass pneumatics (#CFA650)
+        | 3D printed green (#4DD188)
+        | Uncoated steel (#B8C0D4)
+        | Construction blue (#6B9EDB, 50% opaque)
+        | Light blue (#56A0F5)
+        | Purple (#8344C4)
+        | Pink (#F07AB4)
+
+Messages
+    error:   Select parts to color.
+    info:    There are no parts to color.
+    error:   Enter a hex code, like #373737, or RGB from 0 to 255, like 55, 55, 55.

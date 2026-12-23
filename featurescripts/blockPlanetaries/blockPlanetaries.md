@@ -20,12 +20,7 @@ released yet.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `blockMaxPlanetary` | Block MAXPlanetary | A simplified MAXPlanetary from FRCDesign's library. |
-| `blockPlanetaryX` | Block PlanetaryX | A simplified PlanetaryX from FRCDesign's library. |
-
-Both descriptions end with the credit. Neither feature reports a message.
+Its labels, descriptions and messages are in [blockPlanetaries.strings.txt](blockPlanetaries.strings.txt), which `fs gen` writes. Neither feature reports a message.
 
 | Part Studio | Input | Options (the default in bold) |
 | --- | --- | --- |

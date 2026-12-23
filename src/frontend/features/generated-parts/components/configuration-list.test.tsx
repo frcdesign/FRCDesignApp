@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { InsertableOut } from "@backend/features/library/contract";
@@ -60,6 +60,7 @@ function insertable(id: string, vendors: Vendor[]): InsertableOut {
 
 const SCREW = insertable("screw", [Vendor.MCM]);
 const BOLT = insertable("bolt", [Vendor.MCM]);
+const ODD_BOLT = insertable("odd-bolt", [Vendor.MCM]);
 const LENGTH_FIRST = insertable("length-first", [Vendor.MCM]);
 const NUT = insertable("nut", [Vendor.MCM]);
 const PRINTED_BELT = insertable("belt", [Vendor.CUSTOM]);
@@ -165,11 +166,44 @@ const BOLTS: ConfigurationResult = {
     )
 };
 
+// The bolts, #10-32 sockets common, and two sizes sold in one length each.
+const [HEAD, SIZE, LENGTH] = BOLT_PARAMETERS;
+const ODD_BOLT_PARAMETERS = [
+    HEAD,
+    {
+        ...SIZE,
+        options: [
+            ...SIZE.options,
+            { id: "N12", name: "#12-24" },
+            { id: "N14", name: "#14-20" }
+        ]
+    },
+    LENGTH
+];
+const ODD_BOLTS: ConfigurationResult = {
+    parameters: ODD_BOLT_PARAMETERS,
+    records: [
+        ...BOLTS.records.map((record) => ({
+            ...record,
+            isCommon:
+                record.values.head === "SOCKET" && record.values.size === "N10"
+        })),
+        ...["N12", "N14"].map((size) => ({
+            values: { head: "SOCKET", size, length: LENGTH_IDS[0] },
+            configurationKey: `odd-${size}`
+        }))
+    ]
+};
+
 function seededClient() {
     const queryClient = createTestQueryClient();
     queryClient.setQueryData(configurationQueryKey(SCREW.id, "mv"), SCREWS);
     queryClient.setQueryData(configurationQueryKey(NUT.id, "mv"), NUTS);
     queryClient.setQueryData(configurationQueryKey(BOLT.id, "mv"), BOLTS);
+    queryClient.setQueryData(
+        configurationQueryKey(ODD_BOLT.id, "mv"),
+        ODD_BOLTS
+    );
     // The bolts, with their lengths declared first.
     const [head, size, length] = BOLT_PARAMETERS;
     queryClient.setQueryData(configurationQueryKey(LENGTH_FIRST.id, "mv"), {
@@ -247,9 +281,9 @@ describe("ConfigurationList", () => {
 
         // A few options show as pills, each counting the rows it would keep.
         const pill = await screen.findByRole<HTMLInputElement>("radio", {
-            name: /McMaster-Carr/
+            name: /MCM/
         });
-        expect(pill.labels?.[0].textContent).toBe("McMaster-Carr1");
+        expect(pill.labels?.[0].textContent).toBe("MCM1");
         await user.click(pill);
 
         expect(rows()).toHaveLength(1);
@@ -281,22 +315,43 @@ describe("ConfigurationList", () => {
         expect(filterLabels()).toEqual(["Vendor", "Length", "Head", "Size"]);
     });
 
+    it("opens a dropdown's list without the keyboard on a touchscreen", async () => {
+        const matchMedia = vi.spyOn(window, "matchMedia").mockImplementation(
+            (query) =>
+                ({
+                    matches: query === "(pointer: coarse)",
+                    media: query,
+                    addEventListener: () => undefined,
+                    removeEventListener: () => undefined
+                }) as unknown as MediaQueryList
+        );
+        onTestFinished(() => matchMedia.mockRestore());
+        const user = userEvent.setup();
+        renderList(BOLT);
+
+        const length = await screen.findByRole<HTMLInputElement>("combobox", {
+            name: "Length"
+        });
+        // A read-only field takes focus without opening the keyboard.
+        expect(length.readOnly).toBe(true);
+        await user.click(length);
+        await user.click(await screen.findByRole("option", { name: /^L3/ }));
+
+        await vi.waitFor(() => expect(rows()).toHaveLength(4));
+    });
+
     it("hides and shows the filters", async () => {
         const user = userEvent.setup();
         renderList();
-        await screen.findByRole("radio", { name: /McMaster-Carr/ });
+        await screen.findByRole("radio", { name: /MCM/ });
 
         await user.click(screen.getByTitle("Filters"));
         await vi.waitFor(() =>
-            expect(
-                screen.queryByRole("radio", { name: /McMaster-Carr/ })
-            ).toBeNull()
+            expect(screen.queryByRole("radio", { name: /MCM/ })).toBeNull()
         );
 
         await user.click(screen.getByTitle("Filters"));
-        expect(
-            await screen.findByRole("radio", { name: /McMaster-Carr/ })
-        ).toBeDefined();
+        expect(await screen.findByRole("radio", { name: /MCM/ })).toBeDefined();
     });
 
     it("picks a row's configuration, and marks the one on screen", async () => {
@@ -308,6 +363,7 @@ describe("ConfigurationList", () => {
         expect(link.getAttribute("href")).toBe(
             "https://www.mcmaster.com/92196A275/"
         );
+        expect(link.querySelector("svg")).not.toBeNull();
         expect(rows().find((row) => row.dataset.selected)?.dataset.rowId).toBe(
             MCMASTER_1_IN
         );
@@ -321,7 +377,8 @@ describe("ConfigurationList", () => {
 
     it("shows more parts than a list holds as a card per head and size, listing a card's parts once picked", async () => {
         const user = userEvent.setup();
-        renderList(BOLT);
+        // Its first configuration is on screen, which marks no card.
+        renderList(BOLT, BOLTS.records[0].configurationKey);
 
         const cards = await vi.waitFor(() => {
             const found = document.querySelectorAll("[data-category-id]");
@@ -334,6 +391,7 @@ describe("ConfigurationList", () => {
             "Button head#8-32MCM15 parts",
             "Button head#10-32MCM15 parts"
         ]);
+        expect(cards.some((card) => card.dataset.selected)).toBe(false);
         expect(screen.queryAllByRole("row")).toEqual([]);
         // Two heads are pills; fifteen lengths, a dropdown.
         expect(
@@ -350,6 +408,35 @@ describe("ConfigurationList", () => {
         ).toHaveProperty("checked", true);
         // A list of one category says nothing its filters don't.
         expect(rows()[0].textContent).toBe("MCML0");
+    });
+
+    it("puts common cards first, and lists the small sizes from one card", async () => {
+        const user = userEvent.setup();
+        renderList(ODD_BOLT);
+
+        const lessCommon = await screen.findByText("Less common");
+        const cards = [
+            ...document.querySelectorAll<HTMLElement>("[data-category-id]")
+        ];
+        expect(cards.map((card) => card.textContent)).toEqual([
+            "Socket head#10-32MCM15 parts",
+            "Socket head#8-32MCM15 parts",
+            "Button head#8-32MCM15 parts",
+            "Button head#10-32MCM15 parts",
+            "Other sizesMCM2 parts"
+        ]);
+        expect(lessCommon.compareDocumentPosition(cards[0])).toBe(
+            Node.DOCUMENT_POSITION_PRECEDING
+        );
+        expect(lessCommon.compareDocumentPosition(cards[1])).toBe(
+            Node.DOCUMENT_POSITION_FOLLOWING
+        );
+
+        await user.click(cards[4]);
+        await vi.waitFor(() => expect(rows()).toHaveLength(2));
+
+        await user.click(screen.getByTitle("Clear filters"));
+        expect(await screen.findByText("Other sizes")).toBeDefined();
     });
 
     it("says when the search leaves no parts", async () => {

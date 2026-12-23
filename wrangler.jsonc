@@ -168,6 +168,13 @@
                     "bucket_name": "frc-design-app-parts-staging"
                 }
             ],
+            // Timings; see scripts/performance/README.md.
+            "analytics_engine_datasets": [
+                {
+                    "binding": "PERFORMANCE",
+                    "dataset": "frc_design_app_performance"
+                }
+            ],
             // The analytics event log; see scripts/event-log/README.md.
             "pipelines": [
                 {
@@ -260,6 +267,13 @@
                     // The parts cache: this environment's renders of generated parts; see generated-parts.md.
                     "binding": "PARTS",
                     "bucket_name": "frc-design-app-parts"
+                }
+            ],
+            // Timings; see scripts/performance/README.md.
+            "analytics_engine_datasets": [
+                {
+                    "binding": "PERFORMANCE",
+                    "dataset": "frc_design_app_performance"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.

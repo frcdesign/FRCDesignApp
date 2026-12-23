@@ -1,0 +1,25 @@
+Generated from robotEdit.fs by `fs gen` -- DO NOT EDIT
+
+Robot edit
+==========
+Edit parts directly: change holes' diameters or tap them, or delete pockets.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Edit type: Modify hole | Delete pocket
+    Holes to modify
+        "A face of each hole."
+    Hole type: Simple | Clearance | Tapped
+    Hole table: Size | Threads/inch | Pitch
+    Hole table: Size | Fastener fit
+    Hole diameter
+    Pockets to delete
+        "A face of each pocket. Every face tangent to it is deleted too."
+
+Messages
+    error:   Select holes to modify.
+    error:   Some selected faces aren't holes.
+    error:   Counterbored and countersunk holes can't be modified.
+    error:   Failed to change the hole's diameter.
+    error:   Select pockets to delete.
+    error:   Failed to delete pocket.

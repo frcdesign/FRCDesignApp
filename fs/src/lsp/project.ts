@@ -29,6 +29,7 @@ import {
     bisectLeft,
     pushTo
 } from "./symbol-index.ts";
+import { wordingProblems } from "./wording.ts";
 import { getCloseMatches } from "../util/difflib.ts";
 import type { Files } from "../util/files.ts";
 import { basename, comparePaths, isInside, join, relativeTo } from "../util/path.ts";
@@ -100,7 +101,7 @@ export const PARAMETER_PREDICATES: Record<string, string> = {
     isButton: "button"
 };
 
-export type Severity = "error" | "warning";
+export type Severity = "error" | "warning" | "info";
 
 export class Problem {
     constructor(
@@ -936,6 +937,7 @@ export class Project {
         problems.push(...this.tolerantParameterProblems(module));
         problems.push(...this.nestedPredicateProblems(module, providers));
         problems.push(...parameterFieldProblems(module, this.preconditionPredicates()));
+        problems.push(...wordingProblems(this, module));
         for (const usage of this.usages([module])) {
             if (!usage.exported && usage.unused) {
                 const token = usage.declaration.token;
@@ -3307,17 +3309,23 @@ function annotationAsciiProblems(module: Module): Problem[] {
     return problems;
 }
 
+/** Whether a problem is one of wording.ts's, which are for the user to judge. */
+export function isWording(code: string): boolean {
+    return code.startsWith("wording-");
+}
+
 const IGNORE = /\/\/\s*fs check: ignore ([\w, -]+)/;
 
 /**
  * Whether a problem is ignored by a comment on its line, or alone on the line before it:
- * `// fs check: ignore keyword-key` (codes separated by commas), with why.
+ * `// fs check: ignore keyword-key` (codes separated by commas), with why. `wording` is every `wording-` code.
  */
 export function isIgnored(module: Module, problem: Problem): boolean {
     const line = module.position(problem.start)[0];
     for (const text of [module.lineText(line), module.lineText(line - 1)]) {
         const match = IGNORE.exec(text);
-        if (match && match[1]!.split(",").map((code) => code.trim()).includes(problem.code)) return true;
+        const codes = match?.[1]!.split(",").map((code) => code.trim()) ?? [];
+        if (codes.includes(problem.code) || (codes.includes("wording") && isWording(problem.code))) return true;
     }
     return false;
 }

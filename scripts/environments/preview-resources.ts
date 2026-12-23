@@ -164,7 +164,8 @@ export function previewMigrationsConfig(
 /**
  * One Preview's config: the base Worker, with no Workflows, deploying the
  * build as it is, and a `previews` block pointing at this Preview's D1, KV
- * and R2, and at staging's buckets to read. Its Workflows run in
+ * and R2, at staging's buckets to read, and at the timings' dataset. Its
+ * Workflows run in
  * `PREVIEW_WORKFLOW_RUNNER`.
  */
 export function previewConfig(
@@ -230,6 +231,13 @@ export function previewConfig(
                     bucket_name: stagingBucket(base, "PARTS")
                 }
             ],
+            // One dataset for every environment, which each point names.
+            ...("analytics_engine_datasets" in staging(base)
+                ? {
+                      analytics_engine_datasets:
+                          staging(base).analytics_engine_datasets
+                  }
+                : {}),
             durable_objects: durableObjects
         }
     };

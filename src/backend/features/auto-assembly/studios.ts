@@ -5,7 +5,7 @@
  * the client builds its options from these.
  *
  * A studio shows an input only where it offers a choice, and leaves one with
- * a single option anywhere out (the nut's vendor), so a choice's hidden and
+ * a single option anywhere out (the nut's finish), so a choice's hidden and
  * fixed values come from the catalog, as the feature resolves them.
  */
 import {
@@ -360,8 +360,9 @@ export function partVendors(
 
 /**
  * A washer or nut for a screw, as its studio allows it: in the screw's size,
- * and from a vendor making it there: the vendor chosen, else the screw's, else
- * Generic, else the first making it.
+ * and from a vendor making it there: the vendor chosen, else a washer's screw's,
+ * else Generic, else the first making it. A nut skips the screw's vendor, as
+ * some make only thin nylocks.
  * Undefined when nobody makes it in the size.
  */
 export function settlePart(
@@ -371,7 +372,11 @@ export function settlePart(
     screw: Pick<ScrewChoice, "vendor" | "size">
 ): PartChoice | undefined {
     const vendors = partVendors(set, kind, screw.size);
-    const vendor = [choice[StudioInput.VENDOR], screw.vendor, GENERIC];
+    const vendor = [
+        choice[StudioInput.VENDOR],
+        kind === FastenerKind.NUT ? undefined : screw.vendor,
+        GENERIC
+    ];
     const picked =
         vendor.find((each) => each !== undefined && vendors.includes(each)) ??
         vendors[0];

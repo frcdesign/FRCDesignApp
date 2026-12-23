@@ -14,10 +14,6 @@
     background-color: var(--mantine-color-default-hover);
 }
 
-.category[data-selected] {
-    border-color: var(--mantine-primary-color-filled);
-}
-
 /* What the grid's height is measured against. */
 .results {
     container-type: size;

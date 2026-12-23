@@ -1,0 +1,28 @@
+Generated from blockMotors.fs by `fs gen` -- DO NOT EDIT
+
+Block motor
+===========
+A low-detail motor from FRCDesign's library, its mounting face at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Powerpole board
+    Spacer
+    Pinion
+    Pinion offset
+    Pinion effective teeth
+    Pinion length
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.

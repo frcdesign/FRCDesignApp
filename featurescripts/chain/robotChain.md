@@ -20,47 +20,38 @@ Unreleased.
 
 ## Strings
 
+Its labels, descriptions and messages are in [robotChain.strings.txt](robotChain.strings.txt), which `fs gen` writes.
+
 | String | Where |
 | --- | --- |
-| Robot chain | feature name |
-| Create #25, #35, and 8mm roller chain around sprockets and idlers, and check its length. `<br>`See also the Robot sprocket and Robot tensioner FeatureScripts, which work with this feature directly. `<CREDIT>` | feature description |
 | `<links>` Link `<#25, #35, or 8mm>` Chain | part name |
 
 Its material is steel, and its appearance steel gray.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Location (`location`) | Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket. |
-| Location type (`selectionType`) | What the location is. Set from what's selected: a circle the size of a pitch circle is one. |
-| Idler diameter (`idlerDiameter`) | The diameter the chain's rollers run on. |
-| Chain side (`chainSide`) | Which side of the chain it's on: inside its loop, or outside it. |
-| Select closest links (`selectClosestLinks`) | Sets Links to the even number of links nearest the length of the path around the sprockets. |
-| Chain fit adjustment (`fitAdjustment`) | How much longer the path around the sprockets should be than the chain: positive for a looser chain. |
+### Hidden parameters
 
 No parameters are hidden. Editing logic sets the shown Location type (see Execution order).
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Add the sprockets and idlers the chain goes around. | error | no sprockets | `sprockets` |
-| Add at least two sprockets. | error | one sprocket | `sprockets` |
-| Select the sprocket's or idler's center, pitch circle, or Robot sprocket. | error | a sprocket's location is empty | its `location` |
-| Select a sprocket made by Robot sprocket, or one of its mate connectors. | error | Robot sprocket, but the selection has no `SprocketAttribute` | its `location`, the selection |
-| Select a circle the size of the sprocket's pitch circle. | error | Pitch circle, but the location isn't a circle | its `location`, the selection |
-| The selected pitch circle is too small for the chain. | error | the pitch circle's diameter is a pitch or less | its `location`, the selection |
-| Select a sketch point, mate connector, circle, or cylinder (or set the location type to Robot sprocket). | error | a center that isn't one | its `location`, the selection |
-| Two of the pulleys, sprockets, or circles the path goes around are in the same place. | error | two sprockets' centers coincide (`core/boundary.fs`) | |
-| The path can't go around a pulley, sprocket, or circle inside another. | error | one sprocket's circle is inside another's (`core/boundary.fs`) | |
-| A selected pitch circle isn't the size of a sprocket with a whole number of teeth: it's used as the nearest one. | warning | a pitch circle's radius isn't the nearest whole number of teeth's, within std's length tolerance | those `location`s |
-| A selected Robot sprocket is for another type of chain. | warning | its chain type isn't the chain's | those `location`s |
-| A selected sprocket or idler isn't lined up with the first: the chain goes around where it is in the first one's plane. | warning | a sprocket's plane isn't the first's (or coplanar with it) | those `location`s |
-| The `<links>` link chain fits the sprockets.`<odd>` | info | the path is the chain's length (to the display's precision) | |
-| The `<links>` link chain is `<distance>` too `<long or short>` for the sprockets: `<closest>` links are closest. Get the distance close, then use Robot tensioner to make it exact.`<odd>` | warning | it isn't | `links` |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Add the sprockets and idlers the chain goes around. | no sprockets | `sprockets` |
+| Add at least two sprockets. | one sprocket | `sprockets` |
+| Select the sprocket's or idler's center, pitch circle, or Robot sprocket. | a sprocket's location is empty | its `location` |
+| Select a sprocket made by Robot sprocket, or one of its mate connectors. | Robot sprocket, but the selection has no `SprocketAttribute` | its `location`, the selection |
+| Select a circle the size of the sprocket's pitch circle. | Pitch circle, but the location isn't a circle | its `location`, the selection |
+| The selected pitch circle is too small for the chain. | the pitch circle's diameter is a pitch or less | its `location`, the selection |
+| Select a sketch point, mate connector, circle, or cylinder (or set the location type to Robot sprocket). | a center that isn't one | its `location`, the selection |
+| Two of the pulleys, sprockets, or circles the path goes around are in the same place. | two sprockets' centers coincide (`core/boundary.fs`) | |
+| The path can't go around a pulley, sprocket, or circle inside another. | one sprocket's circle is inside another's (`core/boundary.fs`) | |
+| A selected pitch circle isn't the size of a sprocket with a whole number of teeth: it's used as the nearest one. | a pitch circle's radius isn't the nearest whole number of teeth's, within std's length tolerance | those `location`s |
+| A selected Robot sprocket is for another type of chain. | its chain type isn't the chain's | those `location`s |
+| A selected sprocket or idler isn't lined up with the first: the chain goes around where it is in the first one's plane. | a sprocket's plane isn't the first's (or coplanar with it) | those `location`s |
+| The `<links>` link chain fits the sprockets. | the path is the chain's length (to the display's precision) | |
+| The `<links>` link chain is `<distance>` too long for the sprockets: `<closest>` links are closest. Get the distance close, then use Robot tensioner to make it exact. | it isn't (or "too short") | `links` |
 
-`<odd>` is " An odd number of links needs an offset link." for an odd number of links, or nothing.
+Both end with "An odd number of links needs an offset link." for an odd number of links.
 
 Each warning and the info are reported where they come up. Of several, the last of the most severe shows (see the
 style guide's "An id has one status at a time"): the length's warning, if it's too long or short, over the sprockets'
