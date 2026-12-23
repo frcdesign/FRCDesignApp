@@ -1,7 +1,7 @@
 /**
  * Wheels whose tread is a ring over a hub of another color: AndyMark's Stealth wheels and Sushi rollers, a TPU tread in
- * the durometer's color molded over a black polycarbonate hub. Each model's hub diameter, in millimeters, is its hub
- * solid's in AndyMark's STEP file (`fs/src/cli/measure-solids.ts`), and the hub's color is that file's.
+ * the durometer's color molded over a black polycarbonate hub. Each model's hub diameter, in millimeters, and its
+ * hub's color are measured once off the hub solid in AndyMark's STEP file.
  */
 
 const ANDYMARK_HUB = "#191919";

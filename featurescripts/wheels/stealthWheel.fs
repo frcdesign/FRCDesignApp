@@ -11,8 +11,9 @@ import(path : "wheels/wheelGeometry.fs", version : "");
  *
  * Its rim is `rimWidth` wide, its faces rounding at `faceDiameter` into a crown from `edgeDiameter`, `edgeWidth` apart,
  * to `diameter`. A rim narrower than `width` sits on a hub `hubDiameter` across, chamfered out to `hubBaseDiameter`.
- * Each of `recesses` is an annulus sunk `depth` into the face on its `side`, its walls drafted. `pockets` are windows
- * (`windowSection`) cut between each of their `depths`, round a boss at each hole they reach, and `holes` go through.
+ * Each of `recesses` is an annulus between radii `inner` and `outer`, sunk `depth` into the face on its `side`. `pockets`
+ * are windows (`windowSection`) cut between each of their `depths`, round a boss at each hole they reach, and `holes` go
+ * through.
  */
 export function buildStealthWheel(context is Context, id is Id, model is map) returns Query
 {
@@ -52,7 +53,6 @@ function stealthBody(context is Context, id is Id, model is map) returns Query
 /** The wheel's half section through its axis, as `skSection` draws it: around from the axis at its bottom face. */
 export function stealthProfile(model is map) returns array
 {
-    const half = model.width / millimeter / 2;
     // Each point is reached by a line, or by an arc through `mid`
     var path = faceProfile(model, -1);
     for (var side in [-1, 1])
@@ -76,7 +76,7 @@ export function stealthProfile(model is map) returns array
     {
         path = append(path, top[i]);
     }
-    path = append(path, vector(0, -half));
+    path = append(path, path[0]);
 
     var entities = [];
     var at = path[0];
@@ -96,13 +96,16 @@ export function stealthProfile(model is map) returns array
     return entities;
 }
 
+// How far a hub's faces are sunk below its tread's, in millimeters: flush, they'd merge into one face, of one color
+const HUB_STEP = 0.02;
+
 /**
  * A face's points from the axis out to the rim, in millimeters: down into its recess, or out along its hub, and to where its
  * tread meets its hub.
  */
 function faceProfile(model is map, side is number) returns array
 {
-    const half = model.width / millimeter / 2;
+    const half = model.width / millimeter / 2 - (model.treadDiameter == undefined ? 0 : HUB_STEP);
     const rim = model.rimWidth / millimeter / 2;
     const face = model.faceDiameter / millimeter / 2;
     var points = [vector(0, side * half)];
@@ -110,11 +113,11 @@ function faceProfile(model is map, side is number) returns array
     {
         if (recess.side == side)
         {
-            const floor = side * (half - recess.depth / millimeter);
+            const floor = side * (model.width / 2 - recess.depth) / millimeter;
             points = concatenateArrays([points, [
                             vector(recess.inner / millimeter, side * half),
-                            vector(recess.innerFloor / millimeter, floor),
-                            vector(recess.outerFloor / millimeter, floor),
+                            vector(recess.inner / millimeter, floor),
+                            vector(recess.outer / millimeter, floor),
                             vector(recess.outer / millimeter, side * half)
                         ]]);
         }
@@ -126,6 +129,7 @@ function faceProfile(model is map, side is number) returns array
     }
     if (model.treadDiameter != undefined)
     {
+        points = append(points, vector(model.treadDiameter / millimeter / 2, side * half));
         points = append(points, vector(model.treadDiameter / millimeter / 2, side * rim));
     }
     return append(points, vector(face, side * rim));
