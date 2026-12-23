@@ -199,6 +199,53 @@ describe("CardThumbnail", () => {
         );
     });
 
+    it("waits on a configuration with a spinner, not the default's picture", async () => {
+        const configured = (configurationKey: string) => (
+            <CardThumbnail
+                smallThumbnailUrl={STORED_URL}
+                target={{
+                    ...generated,
+                    configurationKey,
+                    renderSource: undefined
+                }}
+            />
+        );
+        let miss: () => void = () => undefined;
+        vi.mocked(loadImage).mockImplementation((url) => {
+            if (url === STORED_URL || url.includes("10_32")) {
+                return Promise.resolve(url);
+            }
+            return new Promise((_, reject) => {
+                miss = () => reject(new ImageLoadError(404));
+            });
+        });
+        const { rerender } = renderWithProviders(
+            configured("size=8_32"),
+            signedOutClient()
+        );
+
+        await waitFor(() => expect(loadImage).toHaveBeenCalled());
+        expect(screen.queryByRole("img")).toBeNull();
+        expect(loadImage).not.toHaveBeenCalledWith(
+            STORED_URL,
+            expect.anything()
+        );
+
+        // A configuration switched in place keeps the last picture until it misses.
+        rerender(configured("size=10_32"));
+        const src = () => screen.getByRole("img").getAttribute("src");
+        await waitFor(() => expect(src()).toContain("10_32"));
+        rerender(configured("size=6_32"));
+        expect(src()).toContain("10_32");
+        await waitFor(
+            () => {
+                miss();
+                expect(src()).toBe(STORED_URL);
+            },
+            { timeout: 5000 }
+        );
+    });
+
     it("shows a search hit's model in its hover", async () => {
         vi.mocked(loadMesh).mockResolvedValue(MESH);
         const user = userEvent.setup();
@@ -215,7 +262,10 @@ describe("CardThumbnail", () => {
             signedOutClient()
         );
 
-        await user.hover(await screen.findByRole("img"));
+        // The default's picture, once the hit's own has missed.
+        await user.hover(
+            await screen.findByRole("img", undefined, { timeout: 5000 })
+        );
 
         expect(await screen.findByTestId("part-model")).toBeDefined();
         expect(loadMesh).toHaveBeenCalledWith(

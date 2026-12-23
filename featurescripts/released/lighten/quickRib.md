@@ -26,14 +26,11 @@ the skipped warning. One file again: the ribs moved into `quickRib.fs` from `qui
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Quick rib | feature name |
-| Quickly sketch ribs for use in part lightening. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [quickRib.strings.txt](quickRib.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
+### Hidden parameters
 
-No parameter has a description. Two are hidden, set by editing logic and the toggle points: Deleting ribs
+Two are hidden, set by editing logic and the toggle points: Deleting ribs
 (`deletingRibs`, whether ribs are being chosen to delete; it shows Finish deleting ribs in place of Start deleting
 ribs), and Ribs to delete (`ribsToDelete`, those chosen so far, by index into `getQuickRibs`'s ribs). Ribs to delete is
 `isAnything`, so it's a number until set, which `ribIndices` reads as none. Quick add, Chains, Hub and spokes, Edge ribs, and
@@ -46,13 +43,13 @@ Location.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights | Closest std error |
-| --- | --- | --- | --- | --- |
-| Select a face to use. | error | no Face to use | `face` | Select faces to remove. |
-| Add chains, hubs, or edge ribs to sketch ribs. | error | nothing makes a rib, nor would Quick add | `chains`, `hubs`, `edgeRibs` | Select face or sketch region to extrude. |
-| Some quick ribs are skipped because they're incomplete. | warning | a chain with fewer than two points, a hub without a hub or spokes, or an edge rib without an edge or points | `chains`, `hubs`, `edgeRibs` | Some selected parts could not be deleted. |
-| Click add ribs to add the highlighted ribs. | info | Quick add makes ribs (highlighted in blue), unless deleting ribs (reported after it) or the warning above (more severe) | | Select faces to remove. |
-| Select ribs to delete. | info | while deleting ribs (the warning above shows instead, being more severe) | | Select faces to remove. |
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Select a face to use. | no Face to use | `face` | Select faces to remove. |
+| Add chains, hubs, or edge ribs to sketch ribs. | nothing makes a rib, nor would Quick add | `chains`, `hubs`, `edgeRibs` | Select face or sketch region to extrude. |
+| Some quick ribs are skipped because they're incomplete. | a chain with fewer than two points, a hub without a hub or spokes, or an edge rib without an edge or points | `chains`, `hubs`, `edgeRibs` | Some selected parts could not be deleted. |
+| Click add ribs to add the highlighted ribs. | Quick add makes ribs (highlighted in blue), unless deleting ribs (reported after it) or the warning above (more severe) | | Select faces to remove. |
+| Select ribs to delete. | while deleting ribs (the warning above shows instead, being more severe) | | Select faces to remove. |
 
 ## How it works
 

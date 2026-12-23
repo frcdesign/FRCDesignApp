@@ -1,0 +1,73 @@
+Generated from robotMotor.fs by `fs gen` -- DO NOT EDIT
+
+Robot motor
+===========
+Cut the mounting holes of a motor or gearbox, and model a block motor.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Program: FRC | FTC
+    Component type: Motor | Gearbox
+    [Motor]
+        Motor: Motor | Hole pattern | Version
+        Motor: Motor | Speed | Hole pattern
+    [Gearbox]
+        Gearbox: Gearbox
+        Gearbox: Gearbox | Hole pattern
+    [Position]
+        Sketch point to place motor
+        Flip primary axis
+        Reorient secondary axis
+        Angle reference
+        Angle
+        Opposite direction
+        Starting offset
+        [Starting offset]
+            Depth
+            Opposite direction
+            Start offset reference
+            Reference entity
+                "A reference point, planar edge, or plane to measure the offset from."
+    [Holes]
+        Fit: Free | Close | None | Custom
+        Clearance
+        Bore fit: Free | Close | None | Custom
+        Bore clearance
+        Merge scope
+        Skip holes
+        [Skip holes]
+            Holes to skip
+                Each item: hole, #index
+                Index
+    Auto assembly body
+        "Model a simple body where the part goes, which FRCDesign's Auto Assembly swaps for the part."
+    [Other options]
+        Allow simplification
+            "Build less while the Part Studio's Simplified configuration is on."
+
+Messages
+    info:    The <part name> has <positions> holes, so holes to skip past <positions> are ignored.
+    error:   There's no block model of the <part name>.
+    error:   No target parts selected for hole.  (Onshape's)
+    error:   The parts to cut aren't behind the sketch point. Flip the primary axis.
+    error:   Failed to cut the mounting holes.
+    error:   Failed to bring in FRCDesign's Block Motor.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/fit.fs
+    error:   There's no clearance hole for a <fastener size> fastener.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/mounting.fs
+    error:   The angle reference is on the axis, so it doesn't give an angle.
+    error:   The angle reference must be parallel to the location's plane.
+    error:   The angle reference must be a point, circle, or line.
+
+Messages from core/startOffset.fs
+    error:   Selected start offset bound entity is not planar.  (Onshape's)
+    error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
+    error:   Select a valid start offset entity.

@@ -1,0 +1,1244 @@
+{
+ "source": "https://app.frcdesign.org/api/configuration/insertable/{id}?v=1797823943768 (frc-design-lib, Fasteners group), 2026-12-23",
+ "parts": [
+  {
+   "insertableId": "0d9f36ef-b212-40e2-9b7a-9a1d98a1cc89",
+   "name": "Shoulder Bolt - Standard Profile (MCM)",
+   "vendors": [
+    "MCM"
+   ],
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "versionId": "9dc50e5092e6c52392b34c02",
+   "elementId": "49327f17967c7e1e58dbd8e0",
+   "parameters": [
+    {
+     "id": "List_2sswTZ1OWoyIX7",
+     "name": "Thread Type",
+     "type": "enum",
+     "default": "_20_32",
+     "options": [
+      {
+       "id": "Default",
+       "name": "#10-24"
+      },
+      {
+       "id": "_20_32",
+       "name": "#10-32"
+      }
+     ],
+     "optionConditions": []
+    },
+    {
+     "id": "List_CJDIOF06DjIkjJ",
+     "name": "Length",
+     "type": "enum",
+     "default": "_1_4__Round_1__L_Shoulder___10_24_",
+     "options": [
+      {
+       "id": "_1",
+       "name": "1/4\" Round 1/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3/16\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_0",
+       "name": "1/4\" Round 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_5_16__L_Shoulder___10_24_",
+       "name": "1/4\" Round 5/16\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_5_16__L_Shoulder___10_24_0",
+       "name": "1/4\" Round 3/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_7_16__L_Shoulder___10_24_",
+       "name": "1/4\" Round 7/16\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_5_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 5/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_7_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 7/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_1_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 1/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_3_16__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 3/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_1_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_5_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 5/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_3_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 3/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_7_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 7/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_2_1_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 2 1/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_2_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 2 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_2_1_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 2 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_2_3_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 2 3/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_1_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_3_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3 3/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_4_1_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 4 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_5__L_Shoulder___10_24_",
+       "name": "1/4\" Round 5\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_5_1_2__L_Shoulder___10_24_",
+       "name": "1/4\" Round 5 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_6__L_Shoulder___10_24_",
+       "name": "1/4\" Round 6\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1/4\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_5_16__L_Shoulder___10_32_",
+       "name": "1/4\" Round 5/16\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_3_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 3/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_7_16__L_Shoulder___10_32_",
+       "name": "1/4\" Round 7/16\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_2__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1/2\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_9_16__L_Shoulder___10_32_",
+       "name": "1/4\" Round 9/16\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_5_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 5/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_11_16__L_Shoulder___10_32_",
+       "name": "1/4\" Round 11/16\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_3_4__L_Shoulder___10_32_",
+       "name": "1/4\" Round 3/4\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_13_16__L_Shoulder___10_32_",
+       "name": "1/4\" Round 13/16\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_7_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 7/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_15_16__L_Shoulder___10_32_",
+       "name": "1/4\" Round 15/16\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_1_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 1/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_1_4__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 1/4\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_3_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 3/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_1_2__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 1/2\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_5_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 5/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_3_4__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 3/4\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_1_7_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round 1 7/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_2__L_Shoulder___10_32_",
+       "name": "1/4\" Round 2\" L Shoulder (#10-32)"
+      }
+     ],
+     "optionConditions": [
+      {
+       "type": "list",
+       "controlledOptions": [
+        "_1",
+        "_1_4__Round_1_4__L_Shoulder___10_24_",
+        "_1_4__Round_1_4__L_Shoulder___10_24_0",
+        "_1_4__Round_5_16__L_Shoulder___10_24_",
+        "_1_4__Round_5_16__L_Shoulder___10_24_0",
+        "_1_4__Round_7_16__L_Shoulder___10_24_",
+        "_1_4__Round_1_2__L_Shoulder___10_24_",
+        "_1_4__Round_3_4__L_Shoulder___10_24_",
+        "_1_4__Round_7_8__L_Shoulder___10_24_",
+        "_1_4__Round_1__L_Shoulder___10_24_",
+        "_1_4__Round_1_1_8__L_Shoulder___10_24_",
+        "_1_4__Round_1_1_4__L_Shoulder___10_24_",
+        "_1_4__Round_1_3_16__L_Shoulder___10_24_",
+        "_1_4__Round_1_1_2__L_Shoulder___10_24_",
+        "_1_4__Round_1_5_8__L_Shoulder___10_24_",
+        "_1_4__Round_1_3_4__L_Shoulder___10_24_",
+        "_1_4__Round_1_7_8__L_Shoulder___10_24_",
+        "_1_4__Round_2__L_Shoulder___10_24_",
+        "_1_4__Round_2_1_8__L_Shoulder___10_24_",
+        "_1_4__Round_2_1_4__L_Shoulder___10_24_",
+        "_1_4__Round_2_1_2__L_Shoulder___10_24_",
+        "_1_4__Round_2_3_4__L_Shoulder___10_24_",
+        "_1_4__Round_3__L_Shoulder___10_24_",
+        "_1_4__Round_3_1_4__L_Shoulder___10_24_",
+        "_1_4__Round_3_1_2__L_Shoulder___10_24_",
+        "_1_4__Round_3_3_4__L_Shoulder___10_24_",
+        "_1_4__Round_4__L_Shoulder___10_24_",
+        "_1_4__Round_4_1_2__L_Shoulder___10_24_",
+        "_1_4__Round_5__L_Shoulder___10_24_",
+        "_1_4__Round_5_1_2__L_Shoulder___10_24_",
+        "_1_4__Round_6__L_Shoulder___10_24_"
+       ],
+       "condition": {
+        "type": "logical",
+        "operation": "AND",
+        "children": [
+         {
+          "type": "logical",
+          "operation": "OR",
+          "children": [
+           {
+            "type": "equal",
+            "id": "List_2sswTZ1OWoyIX7",
+            "value": "Default"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "list",
+       "controlledOptions": [
+        "_1_4__Round_1_4__L_Shoulder___10_32_",
+        "_1_4__Round_5_16__L_Shoulder___10_32_",
+        "_1_4__Round_3_8__L_Shoulder___10_32_",
+        "_1_4__Round_7_16__L_Shoulder___10_32_",
+        "_1_4__Round_1_2__L_Shoulder___10_32_",
+        "_1_4__Round_9_16__L_Shoulder___10_32_",
+        "_1_4__Round_5_8__L_Shoulder___10_32_",
+        "_1_4__Round_11_16__L_Shoulder___10_32_",
+        "_1_4__Round_3_4__L_Shoulder___10_32_",
+        "_1_4__Round_13_16__L_Shoulder___10_32_",
+        "_1_4__Round_7_8__L_Shoulder___10_32_",
+        "_1_4__Round_15_16__L_Shoulder___10_32_",
+        "_1_4__Round_1__L_Shoulder___10_32_",
+        "_1_4__Round_1_1_8__L_Shoulder___10_32_",
+        "_1_4__Round_1_1_4__L_Shoulder___10_32_",
+        "_1_4__Round_1_3_8__L_Shoulder___10_32_",
+        "_1_4__Round_1_1_2__L_Shoulder___10_32_",
+        "_1_4__Round_1_5_8__L_Shoulder___10_32_",
+        "_1_4__Round_1_3_4__L_Shoulder___10_32_",
+        "_1_4__Round_1_7_8__L_Shoulder___10_32_",
+        "_1_4__Round_2__L_Shoulder___10_32_"
+       ],
+       "condition": {
+        "type": "logical",
+        "operation": "AND",
+        "children": [
+         {
+          "type": "logical",
+          "operation": "OR",
+          "children": [
+           {
+            "type": "equal",
+            "id": "List_2sswTZ1OWoyIX7",
+            "value": "_20_32"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "partNumber": "91259A169",
+     "name": "1/4\" OD x 1/8\" LG Shoulder (#10-24 x 0.5\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A169/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1"
+    },
+    {
+     "partNumber": "91259A422",
+     "name": "1/4\" OD x 3/16\" LG Shoulder (#10-24 x 0.5625\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A422/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A533",
+     "name": "1/4\" OD x 1/4\" LG Shoulder (#10-24 x 0.625\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A533/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_4__L_Shoulder___10_24_0"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_4__L_Shoulder___10_24_0"
+    },
+    {
+     "partNumber": "91259A534",
+     "name": "1/4\" OD x 5/16\" LG Shoulder (#10-24 x 0.6875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A534/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_5_16__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_5_16__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A535",
+     "name": "1/4\" OD x 3/8\" LG Shoulder (#10-24 x 0.75\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A535/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_5_16__L_Shoulder___10_24_0"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_5_16__L_Shoulder___10_24_0"
+    },
+    {
+     "partNumber": "91259A469",
+     "name": "1/4\" OD x 7/16\" LG Shoulder (#10-24 x 0.8125\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A469/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_7_16__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_7_16__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A537",
+     "name": "1/4\" OD x 1/2\" LG Shoulder (#10-24 x 0.875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A537/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A540",
+     "name": "1/4\" OD x 3/4\" LG Shoulder (#10-24 x 1.125\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A540/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_3_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A541",
+     "name": "1/4\" OD x 7/8\" LG Shoulder (#10-24 x 1.25\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A541/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_7_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_7_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A542",
+     "name": "1/4\" OD x 1\" LG Shoulder (#10-24 x 1.375\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A542/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default"
+    },
+    {
+     "partNumber": "91259A509",
+     "name": "1/4\" OD x 1 1/8\" LG Shoulder (#10-24 x 1.5\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A509/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_1_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_1_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A544",
+     "name": "1/4\" OD x 1 1/4\" LG Shoulder (#10-24 x 1.625\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A544/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A471",
+     "name": "1/4\" OD x 1 3/8\" LG Shoulder (#10-24 x 1.75\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A471/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_3_16__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_3_16__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A546",
+     "name": "1/4\" OD x 1 1/2\" LG Shoulder (#10-24 x 1.875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A546/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_1_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_1_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A472",
+     "name": "1/4\" OD x 1 5/8\" LG Shoulder (#10-24 x 2\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A472/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_5_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_5_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A102",
+     "name": "1/4\" OD x 1 3/4\" LG Shoulder (#10-24 x 2.125\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A102/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_3_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_3_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A510",
+     "name": "1/4\" OD x 1 7/8\" LG Shoulder (#10-24 x 2.25\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A510/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_7_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_1_7_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A103",
+     "name": "1/4\" OD x 2\" LG Shoulder (#10-24 x 2.375\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A103/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A474",
+     "name": "1/4\" OD x 2 1/8\" LG Shoulder (#10-24 x 2.5\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A474/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_2_1_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_2_1_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A104",
+     "name": "1/4\" OD x 2 1/4\" LG Shoulder (#10-24 x 2.625\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A104/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_2_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_2_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A105",
+     "name": "1/4\" OD x 2 1/2\" LG Shoulder (#10-24 x 2.875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A105/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_2_1_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_2_1_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A500",
+     "name": "1/4\" OD x 2 3/4\" LG Shoulder (#10-24 x 3.125\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A500/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_2_3_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_2_3_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A106",
+     "name": "1/4\" OD x 3\" LG Shoulder (#10-24 x 3.375\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A106/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_3__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A101",
+     "name": "1/4\" OD x 3 1/4\" LG Shoulder (#10-24 x 3.625\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A101/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_3_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A110",
+     "name": "1/4\" OD x 3 1/2\" LG Shoulder (#10-24 x 3.875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A110/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3_1_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_3_1_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A107",
+     "name": "1/4\" OD x 3 3/4\" LG Shoulder (#10-24 x 4.125\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A107/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3_3_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_3_3_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A115",
+     "name": "1/4\" OD x 4\" LG Shoulder (#10-24 x 4.375\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A115/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A424",
+     "name": "1/4\" OD x 4 1/2\" LG Shoulder (#10-24 x 4.875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A424/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_4_1_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_4_1_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A425",
+     "name": "1/4\" OD x 5\" LG Shoulder (#10-24 x 5.375\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A425/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_5__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_5__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A461",
+     "name": "1/4\" OD x 5 1/2\" LG Shoulder (#10-24 x 5.875\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A461/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_5_1_2__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_5_1_2__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A462",
+     "name": "1/4\" OD x 6\" LG Shoulder (#10-24 x 6.375\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A462/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "Default",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_6__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_2sswTZ1OWoyIX7=Default;List_CJDIOF06DjIkjJ=_1_4__Round_6__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "91259A171",
+     "name": "1/4\" OD x 1/4\" LG Shoulder (#10-32 x 0.5\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A171/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_4__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_4__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A311",
+     "name": "1/4\" OD x 5/16\" LG Shoulder (#10-32 x 0.469\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A311/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_5_16__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_5_16__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A112",
+     "name": "1/4\" OD x 3/8\" LG Shoulder (#10-32 x 0.531\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A112/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_3_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A312",
+     "name": "1/4\" OD x 7/16\" LG Shoulder (#10-32 x 0.594\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A312/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_7_16__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_7_16__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "91259A172",
+     "name": "1/4\" OD x 1/2\" LG Shoulder (#10-32 x 0.75\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A172/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_2__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_2__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A313",
+     "name": "1/4\" OD x 9/16\" LG Shoulder (#10-32 x 0.719\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A313/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_9_16__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_9_16__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A114",
+     "name": "1/4\" OD x 5/8\" LG Shoulder (#10-32 x 0.781\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A114/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_5_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_5_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A314",
+     "name": "1/4\" OD x 11/16\" LG Shoulder (#10-32 x 0.844\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A314/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_11_16__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_11_16__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "91259A173",
+     "name": "1/4\" OD x 3/4\" LG Shoulder (#10-32 x 1\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A173/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_3_4__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_3_4__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A315",
+     "name": "1/4\" OD x 13/16\" LG Shoulder (#10-32 x 0.969\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A315/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_13_16__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_13_16__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A316",
+     "name": "1/4\" OD x 7/8\" LG Shoulder (#10-32 x 1.031\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A316/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_7_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_7_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A317",
+     "name": "1/4\" OD x 15/16\" LG Shoulder (#10-32 x 1.094\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A317/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_15_16__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_15_16__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "91259A174",
+     "name": "1/4\" OD x 1\" LG Shoulder (#10-32 x 1.25\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/91259A174/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A318",
+     "name": "1/4\" OD x 1 1/8\" LG Shoulder (#10-32 x 1.281\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A318/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_1_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_1_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A117",
+     "name": "1/4\" OD x 1 1/4\" LG Shoulder (#10-32 x 1.406\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A117/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_1_4__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_1_4__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A319",
+     "name": "1/4\" OD x 1 3/8\" LG Shoulder (#10-32 x 1.531\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A319/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_3_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_3_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A118",
+     "name": "1/4\" OD x 1 1/2\" LG Shoulder (#10-32 x 1.656\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A118/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_1_2__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_1_2__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A321",
+     "name": "1/4\" OD x 1 5/8\" LG Shoulder (#10-32 x 1.781\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A321/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_5_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_5_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A322",
+     "name": "1/4\" OD x 1 3/4\" LG Shoulder (#10-32 x 1.906\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A322/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_3_4__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_3_4__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A323",
+     "name": "1/4\" OD x 1 7/8\" LG Shoulder (#10-32 x 2.031\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A323/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_1_7_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_1_7_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "94361A119",
+     "name": "1/4\" OD x 2\" LG Shoulder (#10-32 x 2.156\" LG, Standard Profile)",
+     "url": "https://www.mcmaster.com/94361A119/",
+     "values": {
+      "List_2sswTZ1OWoyIX7": "_20_32",
+      "List_CJDIOF06DjIkjJ": "_1_4__Round_2__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_CJDIOF06DjIkjJ=_1_4__Round_2__L_Shoulder___10_32_"
+    }
+   ]
+  },
+  {
+   "insertableId": "2068c5f5-b787-456a-9d8e-170b52999434",
+   "name": "Shoulder Bolt - Ultra Low Profile (WCP)",
+   "vendors": [
+    "WCP"
+   ],
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "versionId": "9ce53707b26da327a5190f03",
+   "elementId": "8719781393cd948e29579bca",
+   "parameters": [
+    {
+     "id": "List_45LLBH8ofgXo1q",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "6mm Round x 4mm L Shoulder (#8-32)"
+      },
+      {
+       "id": "_1_4__Round_x_3_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round x 3/8\" L Shoulder (#10-32)"
+      },
+      {
+       "id": "_1_4__Round_x_7_8__L_Shoulder___10_32_",
+       "name": "1/4\" Round x 7/8\" L Shoulder (#10-32)"
+      }
+     ],
+     "optionConditions": []
+    }
+   ],
+   "records": [
+    {
+     "partNumber": "WCP-0574",
+     "name": "6mm Round x 4mm L Shoulder Bolt (#8-32 x 10.35mm L, Steel, Ultra Low Profile)",
+     "url": "https://wcproducts.com/products/wcp-0574",
+     "values": {},
+     "configurationKey": ""
+    },
+    {
+     "partNumber": "WCP-0473",
+     "name": "1/4\" Round x 3/8\" L Shoulder Bolt (#10-32 x 0.75\" L, Steel, Ultra Low Profile)",
+     "url": "https://wcproducts.com/products/wcp-0473",
+     "values": {
+      "List_45LLBH8ofgXo1q": "_1_4__Round_x_3_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_45LLBH8ofgXo1q=_1_4__Round_x_3_8__L_Shoulder___10_32_"
+    },
+    {
+     "partNumber": "WCP-0474",
+     "name": "1/4\" Round x 7/8\" L Shoulder Bolt (#10-32 x 1.25\" L, Steel, Ultra Low Profile)",
+     "url": "https://wcproducts.com/products/wcp-0474",
+     "values": {
+      "List_45LLBH8ofgXo1q": "_1_4__Round_x_7_8__L_Shoulder___10_32_"
+     },
+     "configurationKey": "List_45LLBH8ofgXo1q=_1_4__Round_x_7_8__L_Shoulder___10_32_"
+    }
+   ]
+  },
+  {
+   "insertableId": "d179944b-68ec-4a65-ae44-ef52ef8556c4",
+   "name": "Shoulder Bolt - Low Profile (MCM)",
+   "vendors": [
+    "MCM"
+   ],
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "versionId": "9ce53707b26da327a5190f03",
+   "elementId": "368281283d9ee29884376762",
+   "parameters": [
+    {
+     "id": "List_usQDsAUrwzTThm",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "_1_4__Round_1_8__L_Shoulder___10_24_",
+     "options": [
+      {
+       "id": "_1_4__Round_1_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_0",
+       "name": "1/4\" Round 5/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_1",
+       "name": "1/4\" Round 1 1/2\" L Shoulder (#10-24)"
+      }
+     ],
+     "optionConditions": []
+    }
+   ],
+   "records": [
+    {
+     "partNumber": "94328A911",
+     "name": "1/4\" Round x 1/4\" L Shoulder (#10-24 x 0.625\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A911/",
+     "values": {},
+     "configurationKey": ""
+    },
+    {
+     "partNumber": "94328A914",
+     "name": "1/4\" Round x 3/8\" L Shoulder (#10-24 x 0.75\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A914/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_3_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_3_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "94328A917",
+     "name": "1/4\" Round x 1/2\" L Shoulder (#10-24 x 0.875\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A917/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "94328A920",
+     "name": "1/4\" Round x 5/8\" L Shoulder (#10-24 x 1\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A920/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_4__L_Shoulder___10_24_0"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_4__L_Shoulder___10_24_0"
+    },
+    {
+     "partNumber": "94328A923",
+     "name": "1/4\" Round x 3/4\" L Shoulder (#10-24 x 1.125\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A923/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_3_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_3_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "94328A926",
+     "name": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A926/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "94328A929",
+     "name": "1/4\" Round x 1 1/4\" L Shoulder (#10-24 x 1.625\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A929/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "94328A932",
+     "name": "1/4\" Round x 1 1/2\" L Shoulder (#10-24 x 1.875\" L, Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/94328A932/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_4__L_Shoulder___10_24_1"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_4__L_Shoulder___10_24_1"
+    }
+   ]
+  },
+  {
+   "insertableId": "2ac5a2c8-f973-4cc6-8fda-036efad60d5e",
+   "name": "Shoulder Bolt - Low Profile (WCP)",
+   "vendors": [
+    "WCP"
+   ],
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "versionId": "9ce53707b26da327a5190f03",
+   "elementId": "a7afe23149fe348854613851",
+   "parameters": [
+    {
+     "id": "List_oL6iMTWDsnEI0v",
+     "name": "Type",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "3/8\" Round x 5/16\" L Shoulder (5/16\"-18)"
+      },
+      {
+       "id": "_3_8__Round_x_3_8__L_Shoulder__5_16__18_",
+       "name": "3/8\" Round x 3/8\" L Shoulder (5/16\"-18)"
+      },
+      {
+       "id": "_3_8__Round_x_3_8__L_Shoulder__5_16__24_",
+       "name": "3/8\" Round x 3/8\" L Shoulder (5/16\"-24)"
+      }
+     ],
+     "optionConditions": []
+    }
+   ],
+   "records": [
+    {
+     "partNumber": "WCP-0106",
+     "name": "3/8\" Round x 5/16\" L Shoulder (5/16\"-18 x 0.8125\" L, Steel, Black Oxide)",
+     "url": "https://wcproducts.com/products/wcp-0106",
+     "values": {},
+     "configurationKey": ""
+    },
+    {
+     "partNumber": "WCP-0351",
+     "name": "3/8\" Round x 3/8\" L Shoulder (5/16\"-18 x 0.875\", Steel, Black Oxide)",
+     "url": "https://wcproducts.com/products/wcp-0351",
+     "values": {
+      "List_oL6iMTWDsnEI0v": "_3_8__Round_x_3_8__L_Shoulder__5_16__18_"
+     },
+     "configurationKey": "List_oL6iMTWDsnEI0v=_3_8__Round_x_3_8__L_Shoulder__5_16__18_"
+    },
+    {
+     "partNumber": "WCP-0352",
+     "name": "3/8\" Round x 3/8\" L Shoulder (5/16\"-24 x 0.875\", Steel, Black Oxide)",
+     "url": "https://wcproducts.com/products/wcp-0352",
+     "values": {
+      "List_oL6iMTWDsnEI0v": "_3_8__Round_x_3_8__L_Shoulder__5_16__24_"
+     },
+     "configurationKey": "List_oL6iMTWDsnEI0v=_3_8__Round_x_3_8__L_Shoulder__5_16__24_"
+    }
+   ]
+  },
+  {
+   "insertableId": "59ea52f9-e6aa-4d11-bdc2-47f49d51ce1d",
+   "name": "Shoulder Bolt - Ultra Low Profile (MCM)",
+   "vendors": [
+    "MCM"
+   ],
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "versionId": "9ce53707b26da327a5190f03",
+   "elementId": "74c2c626009c0f47b570c64c",
+   "parameters": [
+    {
+     "id": "List_usQDsAUrwzTThm",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "_1_4__Round_1_8__L_Shoulder___10_24_",
+     "options": [
+      {
+       "id": "_1_4__Round_1_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_8__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1/2\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_0",
+       "name": "1/4\" Round 5/8\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_3_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 3/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_1_4__L_Shoulder___10_24_",
+       "name": "1/4\" Round 1 1/4\" L Shoulder (#10-24)"
+      },
+      {
+       "id": "_1_4__Round_1_4__L_Shoulder___10_24_1",
+       "name": "1/4\" Round 1 1/2\" L Shoulder (#10-24)"
+      }
+     ],
+     "optionConditions": []
+    }
+   ],
+   "records": [
+    {
+     "partNumber": "90969A110",
+     "name": "1/4\" Round x 1/4\" L Shoulder (#10-24 x 0.625\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A110/",
+     "values": {},
+     "configurationKey": ""
+    },
+    {
+     "partNumber": "90969A120",
+     "name": "1/4\" Round x 3/8\" L Shoulder (#10-24 x 0.75\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A120/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_3_8__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_3_8__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "90969A130",
+     "name": "1/4\" Round x 1/2\" L Shoulder (#10-24 x 0.875\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A130/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "90969A140",
+     "name": "1/4\" Round x 5/8\" L Shoulder (#10-24 x 1\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A140/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_4__L_Shoulder___10_24_0"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_4__L_Shoulder___10_24_0"
+    },
+    {
+     "partNumber": "90969A150",
+     "name": "1/4\" Round x 3/4\" L Shoulder (#10-24 x 1.125\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A150/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_3_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_3_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "90969A160",
+     "name": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A160/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "90969A170",
+     "name": "1/4\" Round x 1 1/4\" L Shoulder (#10-24 x 1.625\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A170/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_1_4__L_Shoulder___10_24_"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_1_4__L_Shoulder___10_24_"
+    },
+    {
+     "partNumber": "90969A180",
+     "name": "1/4\" Round x 1 1/2\" L Shoulder (#10-24 x 1.875\" L, Ultra Low Profile, Steel, Black Oxide)",
+     "url": "https://www.mcmaster.com/90969A180/",
+     "values": {
+      "List_usQDsAUrwzTThm": "_1_4__Round_1_4__L_Shoulder___10_24_1"
+     },
+     "configurationKey": "List_usQDsAUrwzTThm=_1_4__Round_1_4__L_Shoulder___10_24_1"
+    }
+   ]
+  }
+ ]
+}

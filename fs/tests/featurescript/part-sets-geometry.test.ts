@@ -50,6 +50,25 @@ it.each([
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
 
+it.each([
+    ["IN_1_4", "STANDARD", "NO_10_24", "IN_1", "91259A542"],
+    ["IN_1_4", "STANDARD", "NO_10_32", "IN_0_375", "94361A112"],
+    ["IN_1_4", "LOW", "NO_10_24", "IN_0_25", "94328A911"],
+    ["IN_1_4", "ULTRA_LOW", "NO_10_24", "IN_0_25", "90969A110"],
+    ["IN_3_8", "STANDARD", "IN_5_16_18", "IN_1", "91259A624"],
+    ["IN_3_8", "LOW", "IN_5_16_18", "IN_0_375", "94328A962"],
+    ["IN_3_8", "ULTRA_LOW", "IN_5_16_18", "IN_0_25", "90969A280"],
+    ["IN_1_4", "STANDARD", "QUARTER_20", "IN_0_375", "REV-29-1237"]
+])("a shoulder screw measures its vendor's model (%s %s %s %s, %s)", async (diameter, head, thread, length, partNumber) => {
+    const ref = (await partSetStudios(config, "fasteners")).find(({ studio }) => studio.name === "shoulderScrew")!;
+    const vendor = partNumber.startsWith("REV") ? "REV" : "MCMASTER";
+    const model = build(evaluator, ref, configuration(ref.studio, { vendor, diameter, head, thread, length }));
+    const [lo, hi] = model.solids.bounds(model.parts().map((body) => body.shape!.solid!));
+    const [overall, headDiameter] = diameterAndWidth((await readStep(fs.readFileSync(join(config.codeDir, "fasteners", "vendor", `${partNumber}.STEP`)))).bounds);
+    expect(Math.abs(hi[2] - lo[2] - overall / 1000)).toBeLessThan(0.05e-3);
+    expect(Math.abs(hi[0] - lo[0] - headDiameter / 1000)).toBeLessThan(0.05e-3);
+}, 60_000);
+
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
     const code = await renderCommand(config, {

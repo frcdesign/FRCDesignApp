@@ -515,9 +515,9 @@ feature shows what failed itself (see "Failing, and carrying on").
   forms: "Select faces to remove.", "Failed to fillet selections.", "Could not offset selected faces as requested.",
   "Limit face must be parallel to face being moved.", "Selected offset is too large, decrease the value.",
   "Selections do not enclose a region."; sentence case throughout, parameters' names too ("change wall thickness
-  slightly"), no leading "The", and "highlighted" for what's shown in red. Say what failed, not how the result's
-  off (that's for the writeup). The feature's writeup lists each one's closest std error in its
-  errors table ("Closest std error"; "none" where nothing's close). Robot lighten's is an example.
+  slightly"), and "highlighted" for what's shown in red. Say what failed, not how the result's off (that's for the
+  writeup): "The bore is bigger than the part." The feature's writeup lists each one's closest std error in its errors
+  table ("Closest std error"; "none" where nothing's close). Robot lighten's is an example.
 - **What rolls back when something throws**: a feature, all of it, when it fails. A `try` rolls nothing back: FsDoc's
   "Exceptions" (https://cad.onshape.com/FsDoc/exceptions.html) says a `try` block is aborted when something's thrown,
   and operations in it before the one which threw stay done. To try a sequence of operations and undo it, run it in a
@@ -754,6 +754,12 @@ Onshape warns about a variable which is set but never used. Name one you don't n
 - No keywords as map keys (see "Keywords as map keys"); `x.type` is an error.
 - Functions and predicates with the same name and parameter types as another in the file or its imports, and groups
   in array parameters' items, which Onshape rejects.
+- No word twice in a row in a string (`repeated-word`).
+- Notes on wording to review, which don't fail it (see [Strings files](fs-cli.md#strings-files)): a capital in a label or
+  message which isn't a name's (`wording-case`), no period at the end of a description or message (`wording-period`),
+  filler like "whether to" and "in order to" (`wording-filler`), over 120 characters (`wording-length`), a second idea
+  tacked on by "so", "which" or "rather than" (`wording-clause`), a description which says no more than its label
+  (`wording-restates`), and a message starting with "The" (`wording-the`).
 - No map keys written as bare names which are also constants or variables (`{ KEY : 1 }` is the string `"KEY"`;
   write `{ (KEY) : 1 }` to use KEY's value).
 

@@ -1,0 +1,70 @@
+Generated from robotLighten.fs by `fs gen` -- DO NOT EDIT
+
+Robot lighten
+=============
+Quickly and robustly cut lightening patterns into parts.
+FeatureScript by Alex Kempen.
+
+Dialog
+    [Selections]
+        Face to lighten
+        Ignore faces
+        [Ignore faces]
+            Faces to ignore
+            Add walls around ignored faces
+        Ribs to use
+        Exclude construction lines
+    Wall thickness
+    Rib thickness
+    Fillet corners
+    Fillet radius
+    Override rib thickness
+    [Override rib thickness]
+        Rib overrides
+            Each item: override, #overrideThickness ribs
+            Ribs
+            Rib thickness
+    Override wall thickness
+    [Override wall thickness]
+        Wall overrides
+            Each item: override, #overrideWall walls
+            Faces
+            Wall thickness
+    End type: Through all | Blind
+    Depth
+    Exact pockets
+        "If false, created pockets will be adjusted a slight amount in order to prevent issues with non-manifold geometry."
+    Cut additional bodies
+    [Cut additional bodies]
+        Bodies to cut
+
+Messages
+    error:   Failed to extrude face to lighten, check input.
+    error:   Regions to ignore cover the whole face to lighten.
+    error:   Failed to cut ribs from pockets. Try toggling the exact pockets option.
+    error:   Walls and ribs do not leave room for pockets.
+    error:   Failed to cut pockets from part. Try toggling the exact pockets option.
+    info:    Weight reduced by <lightened>%.
+    info:    Some parts are loose.
+    error:   Select a face to lighten.
+    error:   Select faces to ignore.
+    error:   Select bodies to cut.
+    error:   Override faces must be adjacent to the face to lighten.
+    error:   Face to lighten must be parallel to the ribs.
+    error:   Cannot find a part to lighten where the feature is mirrored or patterned.
+    error:   Failed to ignore selected regions, check input.
+    error:   Failed to create walls along highlighted faces.
+    error:   Could not offset override faces as requested.
+    error:   Failed to create walls around highlighted holes.
+    error:   Failed to fillet inside corners of walls.
+    error:   <Wall thickness plus fillet radius|Wall thickness> is too large, <decrease them.|decrease the value.>
+    error:   Failed to create pocket inside highlighted walls.
+    error:   <Wall thickness plus fillet radius|Wall thickness> is too large for highlighted holes, <decrease them.|decrease the value.>
+    error:   Failed to cut walls around holes from pockets.
+    error:   Walls around highlighted holes would make a non-manifold part. Try toggling the exact pockets option.
+    error:   Walls do not enclose a region for pockets, <decrease them.|decrease the value.>
+    error:   Failed to create a rib from highlighted edge.
+    warning: Failed to fillet highlighted pocket corner.
+    error:   A narrow side needs a side either side of it.
+    warning: Failed to fillet highlighted pocket.
+    warning: Could not offset pockets to fillet radius. Try toggling the exact pockets option.

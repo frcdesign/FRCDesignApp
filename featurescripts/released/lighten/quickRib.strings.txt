@@ -1,0 +1,46 @@
+Generated from quickRib.fs by `fs gen` -- DO NOT EDIT
+
+Quick rib
+=========
+Quickly sketch ribs for use in part lightening.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Face to use
+    [Quick add]
+        Type: Chain | Hub and spokes
+        Points
+        Closed
+        Hub
+        Spokes
+        Add circle
+        Add ribs
+    [Chains]
+        Chains
+            Each item: chain, #chainPoints
+            Points
+            Closed
+    [Hub and spokes]
+        Hub and spokes
+            Each item: hub, #hub
+            Hub
+            Spokes
+            Add circle
+    [Edge ribs]
+        Edge ribs
+            Each item: edge rib, #ribEnd
+            End: Perpendicular to edge | Manipulator
+            Edge
+            Points
+            Location
+    [Delete ribs]
+        Start deleting ribs
+        Finish deleting ribs
+    Clear invalid selections
+
+Messages
+    error:   Select a face to use.
+    error:   Add chains, hubs, or edge ribs to sketch ribs.
+    info:    Click add ribs to add the highlighted ribs.
+    info:    Select ribs to delete.
+    warning: Some quick ribs are skipped because they're incomplete.

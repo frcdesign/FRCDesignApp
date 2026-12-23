@@ -1,8 +1,6 @@
 import "@mantine/data-grid/styles.layer.css";
 import {
     ActionIcon,
-    Anchor,
-    Badge,
     Box,
     Card,
     Center,
@@ -38,7 +36,7 @@ import {
     DEFAULT_CONFIGURATION_KEY,
     type Selection
 } from "@backend/features/configurations/contract";
-import { parseVendor } from "@backend/features/library/vendors";
+import { vendorLabel } from "@backend/features/library/vendors";
 import { useConfigurationQuery } from "../../insert/queries";
 import { SectionError } from "../../../components/app-notice";
 import {
@@ -46,7 +44,10 @@ import {
     PrimaryColor,
     StatusColor
 } from "../../../lib/style-constants";
+import { useSearchesSelects } from "../../../lib/layout";
 import { AppIcon } from "../../../components/app-icon";
+import { PartNumber } from "../../../components/part-number";
+import { VendorBadge } from "../../../components/vendor-badge";
 import { CardThumbnail } from "../../thumbnails/components/thumbnail";
 import { updateUiState, useUiState } from "../../../lib/ui-state";
 import { m } from "../../../paraglide/messages";
@@ -98,6 +99,7 @@ const CELL_PADDING = 20;
 const SORT_ICON_WIDTH = 20;
 const BADGE_CHARACTER_WIDTH = 7.5;
 const BADGE_PADDING = 16;
+const LINK_ICON_WIDTH = 18;
 
 function textWidth(text: string | undefined): number {
     return Math.ceil((text?.length ?? 0) * CHARACTER_WIDTH);
@@ -174,10 +176,12 @@ function CatalogList(props: CatalogListProps): ReactNode {
     const showFilters = useUiState((state) => state.catalogFilters);
     const [search, setSearch] = useState("");
     const [choices, setChoices] = useState<CatalogChoices>({});
+    // The rows of a chosen category no filter names, such as the other sizes.
+    const [categoryRows, setCategoryRows] = useState<CatalogRow[]>();
 
     const searched = useMemo(
-        () => searchCatalogRows(catalog, search),
-        [catalog, search]
+        () => searchCatalogRows(categoryRows ?? catalog.rows, search),
+        [catalog.rows, categoryRows, search]
     );
     const shown = useMemo(
         () => chosenRows(searched, choices),
@@ -194,6 +198,7 @@ function CatalogList(props: CatalogListProps): ReactNode {
 
     const hasFilters =
         search !== "" ||
+        categoryRows !== undefined ||
         Object.values(choices).some((option) => option !== undefined);
 
     const header = (
@@ -204,7 +209,10 @@ function CatalogList(props: CatalogListProps): ReactNode {
                 placeholder={m.catalogSearch()}
                 leftSection={<MagnifyingGlassIcon />}
                 value={search}
-                onChange={(event) => setSearch(event.currentTarget.value)}
+                onChange={(event) => {
+                    setSearch(event.currentTarget.value);
+                    setCategoryRows(undefined);
+                }}
             />
             <ActionIcon
                 size="input-xs"
@@ -222,6 +230,7 @@ function CatalogList(props: CatalogListProps): ReactNode {
                 onClick={() => {
                     setSearch("");
                     setChoices({});
+                    setCategoryRows(undefined);
                 }}
             >
                 <FunnelXIcon />
@@ -254,11 +263,14 @@ function CatalogList(props: CatalogListProps): ReactNode {
             insertable={insertable}
             catalog={catalog}
             categories={categories}
-            selectedKey={selectedKey}
             height={resultsHeight}
-            onChoose={(category) =>
-                setChoices((current) => chooseCategory(current, category))
-            }
+            onChoose={(category) => {
+                if (category.isChosenByCells) {
+                    setChoices((current) => chooseCategory(current, category));
+                } else {
+                    setCategoryRows(category.rows);
+                }
+            }}
         />
     ) : (
         <CatalogGrid
@@ -339,6 +351,7 @@ interface ColumnFilterProps {
 
 function ColumnFilter(props: ColumnFilterProps): ReactNode {
     const { column, rows, chosen, onChange } = props;
+    const searchable = useSearchesSelects();
     const countOf = new Map(
         optionCounts(column, rows).map(({ option, count }) => [option, count])
     );
@@ -361,12 +374,15 @@ function ColumnFilter(props: ColumnFilterProps): ReactNode {
                                 key={option}
                                 value={option}
                                 size="xs"
+                                title={option}
                                 // A radio doesn't uncheck itself, so a second click takes the choice back.
                                 onClick={() => {
                                     if (option === chosen) onChange(undefined);
                                 }}
                             >
-                                {option}
+                                {isVendorColumn(column)
+                                    ? vendorLabel(option)
+                                    : option}
                                 {/* Faded, not dimmed, so it reads on a checked pill's fill too */}
                                 <Text span size="xs" ml={6} opacity={0.6}>
                                     {countOf.get(option) ?? 0}
@@ -387,7 +403,7 @@ function ColumnFilter(props: ColumnFilterProps): ReactNode {
             data={data}
             value={chosen ?? null}
             onChange={(option) => onChange(option ?? undefined)}
-            searchable
+            searchable={searchable}
             clearable
             renderOption={({ option }) => (
                 <Group justify="space-between" wrap="nowrap" flex={1}>
@@ -405,8 +421,6 @@ interface CategoryCardsProps {
     insertable: InsertableOut;
     catalog: Catalog;
     categories: CatalogCategory[];
-    /** The configuration on screen, whose category is marked. */
-    selectedKey: ConfigurationKey | undefined;
     /** The most it takes before it scrolls. */
     height: number | string;
     onChoose: (category: CatalogCategory) => void;
@@ -414,32 +428,42 @@ interface CategoryCardsProps {
 
 /** Too many rows to list: a card per kind of part, which narrows the filters to it. */
 function CategoryCards(props: CategoryCardsProps): ReactNode {
-    const { insertable, catalog, categories, selectedKey, height, onChoose } =
-        props;
+    const { insertable, catalog, categories, height, onChoose } = props;
     const vendorColumn = catalog.columns.find(isVendorColumn);
-    const selectedId =
-        selectedKey === undefined ? undefined : catalogRowId(selectedKey);
+    const common = categories.filter((category) => category.isCommon);
+    const lessCommon = categories.filter((category) => !category.isCommon);
+
+    const cards = (shown: CatalogCategory[]) => (
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
+            {shown.map((category) => (
+                <CategoryCard
+                    key={category.id}
+                    insertable={insertable}
+                    category={category}
+                    example={categoryExample(catalog.columns, category.rows)}
+                    vendorColumn={vendorColumn}
+                    onChoose={() => onChoose(category)}
+                />
+            ))}
+        </SimpleGrid>
+    );
 
     return (
         <ScrollArea.Autosize mah={height}>
-            <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
-                {categories.map((category) => (
-                    <CategoryCard
-                        key={category.id}
-                        insertable={insertable}
-                        category={category}
-                        example={categoryExample(
-                            catalog.columns,
-                            category.rows
-                        )}
-                        vendorColumn={vendorColumn}
-                        isSelected={category.rows.some(
-                            (row) => row.id === selectedId
-                        )}
-                        onChoose={() => onChoose(category)}
-                    />
-                ))}
-            </SimpleGrid>
+            {common.length > 0 && lessCommon.length > 0 ? (
+                <Stack gap="xs">
+                    <Text size="sm" fw={500}>
+                        {m.catalogCommon()}
+                    </Text>
+                    {cards(common)}
+                    <Text size="sm" fw={500} mt="xs">
+                        {m.catalogLessCommon()}
+                    </Text>
+                    {cards(lessCommon)}
+                </Stack>
+            ) : (
+                cards(categories)
+            )}
         </ScrollArea.Autosize>
     );
 }
@@ -450,20 +474,15 @@ interface CategoryCardProps {
     /** The part its thumbnail shows. */
     example: CatalogRow;
     vendorColumn: CatalogColumn | undefined;
-    isSelected: boolean;
     onChoose: () => void;
 }
 
 function CategoryCard(props: CategoryCardProps): ReactNode {
-    const {
-        insertable,
-        category,
-        example,
-        vendorColumn,
-        isSelected,
-        onChoose
-    } = props;
-    const [title, ...details] = category.cells;
+    const { insertable, category, example, vendorColumn, onChoose } = props;
+    const [first, ...details] = category.cells;
+    const title = category.isOther
+        ? m.catalogOtherSizes()
+        : (first?.option ?? insertable.name);
     const vendors = vendorColumn
         ? [
               ...new Set(
@@ -479,7 +498,6 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
             p="xs"
             className={classes.category}
             data-category-id={category.id}
-            data-selected={isSelected || undefined}
             onClick={onChoose}
         >
             <Group gap="sm" wrap="nowrap">
@@ -502,7 +520,7 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
                 />
                 <Stack gap={2} miw={0}>
                     <Group gap={6} align="baseline" wrap="wrap">
-                        <Text fw={500}>{title?.option ?? insertable.name}</Text>
+                        <Text fw={500}>{title}</Text>
                         {details.map(({ column, option }) => (
                             <Text key={column.id} c={StatusColor.DIMMED}>
                                 {option}
@@ -512,7 +530,7 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
                     {vendors.length > 0 && (
                         <Group gap={4} wrap="wrap" mt={2}>
                             {vendors.map((vendor) => (
-                                <VendorBadge key={vendor} name={vendor} />
+                                <VendorBadge key={vendor} vendor={vendor} />
                             ))}
                         </Group>
                     )}
@@ -524,32 +542,6 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
                 </Stack>
             </Group>
         </Card>
-    );
-}
-
-interface VendorBadgeProps {
-    /** The Vendor option's name. */
-    name: string;
-}
-
-/** A known vendor's code, as tags show it elsewhere; Generic's own name. */
-function vendorBadgeText(name: string): string {
-    return parseVendor(name) ?? name;
-}
-
-function VendorBadge(props: VendorBadgeProps): ReactNode {
-    const { name } = props;
-    return (
-        <Badge
-            size="sm"
-            color={StatusColor.INFO}
-            variant="light"
-            title={name}
-            // Its label ellipsizes, which otherwise lets a narrow grid squeeze its column.
-            miw="max-content"
-        >
-            {vendorBadgeText(name)}
-        </Badge>
     );
 }
 
@@ -618,7 +610,7 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
                         header,
                         isVendorColumn(column)
                             ? column.options.map((option) =>
-                                  badgeWidth(vendorBadgeText(option))
+                                  badgeWidth(vendorLabel(option))
                               )
                             : column.options.map(textWidth)
                     ),
@@ -632,7 +624,7 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
                 if (isVendorColumn(column)) {
                     definition.cell = ({ row }) => {
                         const name = row.original.cells[column.id];
-                        return name && <VendorBadge name={name} />;
+                        return name && <VendorBadge vendor={name} />;
                     };
                 }
                 return definition;
@@ -642,22 +634,20 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
                 header: m.catalogPartNumber(),
                 size: columnWidth(
                     m.catalogPartNumber(),
-                    catalog.rows.map((row) => textWidth(row.partNumber))
+                    catalog.rows.map(
+                        (row) =>
+                            textWidth(row.partNumber) +
+                            (row.url ? LINK_ICON_WIDTH : 0)
+                    )
                 ),
                 accessorFn: (row) => row.partNumber ?? "",
                 enableSorting: true,
                 cell: ({ row }) =>
-                    row.original.url ? (
-                        <Anchor
-                            href={row.original.url}
-                            target="_blank"
-                            size="sm"
-                            onClick={(event) => event.stopPropagation()}
-                        >
-                            {row.original.partNumber}
-                        </Anchor>
-                    ) : (
-                        row.original.partNumber
+                    row.original.partNumber && (
+                        <PartNumber
+                            partNumber={row.original.partNumber}
+                            url={row.original.url}
+                        />
                     )
             }
         ],

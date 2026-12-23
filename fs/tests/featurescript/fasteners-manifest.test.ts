@@ -114,14 +114,20 @@ describe("fasteners manifest", () => {
         expect(revButton.get(F(3, 8))!.get(new Variant("ZINC_PLATED"))!.partNumber).toBe("REV-29-1221-PK100");
         // REV only makes #10-32
         sameSet(screws.keys().filter(([vendor]) => vendor === "REV").map(([, size]) => size), ["NO_10_32"]);
-        // Generic makes every length anyone does, without part numbers, black and stainless
+        // Generic makes every length anyone does, without part numbers, in every finish anyone does
         const generic = screws.get(["GENERIC", "NO_10_32", "BUTTON"])!;
         const genericLengths = new Set(generic.keys().map(String));
         const stainless = new Variant("STAINLESS");
         expect(revButton.keys().every((length) => genericLengths.has(String(length)))).toBe(true);
-        expect(generic.values().every((variants) => joined(variants.keys()) === joined([STANDARD, stainless]))).toBe(true);
+        const finishes = [STANDARD, new Variant("ZINC_PLATED"), stainless, new Variant("ALUMINUM")];
+        expect(generic.values().every((variants) => joined(variants.keys()) === joined(finishes))).toBe(true);
         expect(generic.values().every((variants) => variants.values().every((stock) => stock.partNumber === null))).toBe(true);
-        expect(generic.get(F(1, 2))!.get(stainless)!.material.name).toBe("Stainless Steel");
+        expect(finishes.map((finish) => generic.get(F(1, 2))!.get(finish)!.material.name)).toEqual([
+            "Steel",
+            "Steel",
+            "Stainless Steel",
+            "Aluminum - 6061"
+        ]);
     });
 
     it("McMaster-Carr's long socket heads come fully threaded too", () => {
@@ -129,6 +135,11 @@ describe("fasteners manifest", () => {
         expect(socket.get(F(2))!.get(STANDARD)!.partNumber).toBe("91251A205");
         expect(socket.get(F(2))!.get(new Variant(undefined, true))!.partNumber).toBe("90044A113");
         expect(socket.get(F(1, 2))!.keys()).toEqual([STANDARD, new Variant("ZINC_PLATED")]);
+        // So Generic's do, in the finish sold so
+        const generic = DEFINITION.SCREWS.get(["GENERIC", "NO_8_32", "SOCKET"])!;
+        expect(generic.get(F(2))!.keys().filter((variant) => variant.fullThread)).toEqual([new Variant(undefined, true)]);
+        expect(generic.get(F(2))!.get(new Variant(undefined, true))!.fullThread).toBe(true);
+        expect(generic.get(F(1, 2))!.keys().some((variant) => variant.fullThread)).toBe(false);
     });
 
     it.each(SETS)("every McMaster-Carr part has a part number of its own, and its link (%s)", (partSet) => {
@@ -176,7 +187,12 @@ describe("fasteners manifest", () => {
         expect(screw.inputs.map((input) => input.id)).toEqual(["vendor", "size", "head", "finish", "length", "fullyThreaded"]);
         const finish = screw.inputs[3]!;
         const generic = { vendor: "GENERIC", size: "NO_10_32", head: "BUTTON" };
-        expect(finish.options.filter((option) => shows(option, generic)).map((option) => option.id)).toEqual(["BLACK", "STAINLESS"]);
+        expect(finish.options.filter((option) => shows(option, generic)).map((option) => option.id)).toEqual([
+            "BLACK",
+            "ZINC_PLATED",
+            "ALUMINUM",
+            "STAINLESS"
+        ]);
         const mcmaster = { vendor: "MCMASTER", size: "NO_10_32", head: "BUTTON" };
         expect(finish.options.filter((option) => shows(option, mcmaster)).map((option) => option.id)).toEqual([
             "BLACK",
@@ -209,11 +225,13 @@ describe("fasteners manifest", () => {
         expect(records.get(joined(["MCMASTER", "NO_10_32", "OD_7_16_X_0_03", "STAINLESS"])).name).toBe(
             "#10 Washer (7/16 in OD x 0.03 in, Stainless steel)"
         );
-        // Generic makes SAE washers and every other one made in a size, in one finish, which is hidden
-        const generic = MANIFEST.studios.washer.records
-            .map((record: any) => Object.values(record.values) as string[])
-            .filter((values: string[]) => values[0] === "GENERIC" && values[1] === "NO_10_32");
-        expect(generic.length === 8 && generic.every((values: string[]) => values.length === 3)).toBe(true);
+        // Generic makes SAE washers, in black alone, and every other one made in a size, in black and each finish it's made in
+        const generic = (type: string) => DEFINITION.FRC.washerFinishes("GENERIC", "NO_10_32", type);
+        expect(generic("OD_1_2_X_0_049")).toEqual(["BLACK"]);
+        expect(generic("OD_7_16_X_0_03")).toEqual(["BLACK", "STAINLESS"]);
+        expect(generic("OD_3_4_X_0_062")).toEqual(["BLACK", "ZINC_PLATED"]);
+        const stainless = records.get(joined(["GENERIC", "NO_10_32", "OD_7_16_X_0_03", "STAINLESS"]));
+        expect([stainless.material, "partNumber" in stainless]).toEqual(["Stainless Steel", false]);
         expect(records.get(joined(["GENERIC", "NO_10_32", "OD_1_2_X_0_049"])).name).toBe("#10 Washer (1/2 in OD x 0.049 in)");
     });
 
@@ -354,7 +372,7 @@ describe("fastener configuration rules", () => {
         sameSet(DEFINITION.FRC.screws.keys().map((key) => key[1]), DEFINITION.IMPERIAL);
         sameSet(DEFINITION.FTC.screws.keys().map((key) => key[1]), DEFINITION.METRIC);
         expect(FTC_MANIFEST.sizes.map((size: any) => size.id)).toEqual(["M3", "M4"]);
-        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet"]);
+        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet", "shoulderScrew"]);
         sameSet(Object.keys(FTC_DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
         const retainers = (catalog: typeof DEFINITION.FRC) => new Set(catalog.retainers.keys().map((key) => joined(key.slice(1))));
         expect(retainers(DEFINITION.FRC)).toEqual(
@@ -490,7 +508,7 @@ describe("fastener configuration rules", () => {
             length: "IN_0_5",
             fullyThreaded: "false"
         });
-        expect(DEFINITION.STUDIOS.nut!.defaults()).toEqual({ size: "NO_10_32", type: "NYLOCK" });
+        expect(DEFINITION.STUDIOS.nut!.defaults()).toEqual({ vendor: "MCMASTER", size: "NO_10_32", type: "NYLOCK" });
         expect(DEFINITION.STUDIOS.washer!.defaults()).toEqual({
             vendor: "MCMASTER",
             size: "NO_10_32",
@@ -499,22 +517,34 @@ describe("fastener configuration rules", () => {
         });
     });
 
-    it("one nut vendor is fixed", () => {
-        const vendor = DEFINITION.STUDIOS.nut!.inputs[0]!;
-        expect(vendor.fixed && vendor.options[0]!.id === "MCMASTER").toBe(true);
-        expect(MANIFEST.studios.nut.records.every((record: any) => !("vendor" in record.values))).toBe(true);
+    it("FRC's nuts are McMaster-Carr's and the stores', and Generic's of the same", () => {
+        expect(DEFINITION.STUDIOS.nut!.inputs[0]!.options.map((option) => option.id)).toEqual(["GENERIC", "MCMASTER", "REV", "WCP", "ANDYMARK"]);
+        const made = (vendor: string) => DEFINITION.FRC.nuts.keys().filter((key) => key[0] === vendor).map((key) => joined(key.slice(1)));
+        expect(made("GENERIC")).toEqual(made("MCMASTER"));
+        const generic = recordsByValues(MANIFEST, "nut").get(joined(["GENERIC", "NO_10_32", "NYLOCK"]));
+        expect([generic.name, "vendor" in generic, "partNumber" in generic]).toEqual(["#10-32 Nylock Nut", false, false]);
+        // REV makes one nut, so its size and type are fixed
+        const nuts = recordsByValues(MANIFEST, "nut");
+        const rev = nuts.get(joined(["REV"]));
+        expect([rev.name, rev.partNumber, rev.url]).toEqual(["#10-32 Thin Nylock Nut", "REV-29-1016-PK100", "https://www.revrobotics.com/rev-29-1016/"]);
+        expect(nuts.get(joined(["WCP", "NO_8_32"])).partNumber).toBe("WCP-0325");
+        expect(nuts.get(joined(["ANDYMARK", "NO_10_32", "NYLOCK"])).partNumber).toBe("am-1042");
+        // AndyMark's are as tall as its store says, and McMaster-Carr's where it doesn't
+        const height = (vendor: string, size: string, type: string) => Number(DEFINITION.nutDimensions(vendor, size, type).height);
+        expect(height("ANDYMARK", "NO_10_32", "NYLOCK")).toBe(0.249);
+        expect(height("ANDYMARK", "QUARTER_20", "NYLOCK")).toBe(height("MCMASTER", "QUARTER_20", "NYLOCK"));
     });
 
     // FRCDesignApp fastens to a generated studio's connectors by the ids the manifest names, so its feature makes each
     // once, and no other
-    it.each(KINDS)("each feature makes the mate connectors its studio names (%s)", (kind) => {
+    it.each([...KINDS, "shoulderScrew"])("each feature makes the mate connectors its studio names (%s)", (kind) => {
         const studio = DEFINITION.STUDIOS[kind]!;
         const code = read("fasteners.fs");
         const start = code.indexOf(`export const ${studio.feature} = defineFeature(`);
         expect(start).toBeGreaterThanOrEqual(0);
         const end = code.indexOf("\n    });\n", start);
         const body = code.slice(start, end);
-        const named = [studio.mateConnector, studio.topMateConnector].filter(Boolean) as string[];
+        const named = [studio.mateConnector, studio.topMateConnector, studio.bottomMateConnector].filter(Boolean) as string[];
         const count = (text: string) => body.split(text).length - 1;
         expect(count("opMateConnector(") + count("addSeatMateConnector(")).toBe(named.length);
         for (const id of named) expect(body).toContain(`id + "${id}"`);
@@ -543,7 +573,13 @@ describe("rivets", () => {
             )
         );
         for (const rivet of generic) {
-            expect(rivet.grips.map((grip: any) => grip.id)).toEqual(["GRIP_1_8", "GRIP_3_16", "GRIP_1_4", "GRIP_3_8", "GRIP_1_2"]);
+            // As long as the longest any vendor sells in the size
+            const longer = ["GRIP_5_8", "GRIP_3_4", "GRIP_7_8", "GRIP_1_1", "GRIP_9_8", "GRIP_5_4"];
+            const count = { IN_1_8: 3, IN_5_32: 0, IN_3_16: 6 }[rivet.size as string];
+            expect(rivet.grips.map((grip: any) => grip.id)).toEqual([
+                ...["GRIP_1_8", "GRIP_3_16", "GRIP_1_4", "GRIP_3_8", "GRIP_1_2"],
+                ...longer.slice(0, count)
+            ]);
             for (const [shorter, longer] of rivet.grips.slice(1).map((grip: any, i: number) => [rivet.grips[i], grip])) {
                 expect(longer.minGrip).toBeCloseTo(shorter.maxGrip, 9);
             }
@@ -602,6 +638,7 @@ describe("rivets", () => {
             name: "3/16 in Rivet (3/16 to 1/4 in grip)",
             material: "Aluminum - 5052"
         });
+        expect(record("GENERIC", "IN_3_16", "GRIP_9_8").name).toBe("3/16 in Rivet (1 to 1-1/8 in grip)");
         expect(record("MCMASTER", "IN_3_16", "GRIP_876_1000")).toMatchObject({
             name: "3/16 in Rivet (0.876 to 1.000 in grip)",
             partNumber: "97447A072",
@@ -632,6 +669,48 @@ describe("rivets", () => {
     it("is FRC's alone", () => {
         expect(FTC_MANIFEST.rivets ?? []).toEqual([]);
         expect(FTC_MANIFEST.studios.rivet).toBeUndefined();
+    });
+});
+
+describe("shoulder screws", () => {
+    const records = MANIFEST.studios.shoulderScrew.records;
+    const byPart = (partNumber: string) => records.find((each: any) => each.partNumber === partNumber);
+
+    it("sells each part once, under its own part number", () => {
+        const partNumbers = records.map((each: any) => each.partNumber);
+        expect(partNumbers.every(Boolean)).toBe(true);
+        expect(new Set(partNumbers).size).toBe(partNumbers.length);
+    });
+
+    it("offers every shoulder screw FRCDesign has a part number for", () => {
+        const group = JSON.parse(read("vendor/frcdesign-shoulder-screws.json"));
+        const partNumbers = JSON.stringify(group).match(/\b\d{5}A\d{3}\b|\bWCP-\d{4}\b/g)!;
+        expect(partNumbers.length).toBeGreaterThan(0);
+        expect([...new Set(partNumbers)].filter((each) => !byPart(each))).toEqual([]);
+    });
+
+    it("names each by its head, and its stainless steel", () => {
+        expect(byPart("91259A542")).toMatchObject({ name: "1/4 x 1 in Shoulder Screw (#10-24)", material: "Steel" });
+        expect(byPart("90337A196")).toMatchObject({
+            name: "1/4 x 1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+            material: "Stainless Steel"
+        });
+        expect(byPart("WCP-0574").name).toBe("6 x 4 mm Ultra Low Profile Shoulder Screw (#8-32)");
+        expect(byPart("am-1617").name).toBe("3/8 x 3/8 in Shoulder Screw (5/16-18)");
+    });
+
+    it("prefers McMaster-Carr's standard thread length to its short one", () => {
+        const threadLength = (partNumber: string) =>
+            DEFINITION.SHOULDER_SCREWS.values().find((screw) => screw.stock.partNumber === partNumber)?.threadLength;
+        expect(threadLength("91259A542")).toBe(3 / 8);
+        expect(threadLength("94361A112")).toBe(5 / 32);
+        const half = DEFINITION.SHOULDER_SCREWS.get(["MCMASTER", "IN_1_4", "STANDARD", "NO_10_32", "IN_0_5"])!;
+        expect(half.stock.partNumber).toMatch(/^91259A/);
+        expect(half.threadLength).toBe(1 / 4);
+    });
+
+    it("is FRC's alone", () => {
+        expect(FTC_MANIFEST.studios.shoulderScrew).toBeUndefined();
     });
 });
 
@@ -705,13 +784,21 @@ describe("FTC fasteners", () => {
         expect(nuts.get(joined(["MCMASTER", "M4", "NYLOCK", "STAINLESS"])).name).toBe("M4 Nylock Nut (Stainless steel)");
         // goBILDA makes M4 alone
         expect(nuts.get(joined(["GOBILDA", "SQUARE"])).partNumber).toBe("2803-0007-0007");
-        // Generic's nuts have no vendor or part number, and one finish, which is hidden
-        const generic = nuts.get(joined(["GENERIC", "M3", "HEX"]));
+        // Generic's nuts have no vendor or part number, in every type and finish a vendor makes
+        const generic = nuts.get(joined(["GENERIC", "M3", "HEX", "ZINC_PLATED"]));
         expect(generic.name).toBe("M3 Hex Nut");
-        expect(generic.values).toEqual({ vendor: "GENERIC", size: "M3", type: "HEX" });
+        expect(nuts.get(joined(["GENERIC", "M3", "HEX", "STAINLESS"])).material).toBe("Stainless Steel");
+        expect(nuts.has(joined(["GENERIC", "M4", "SQUARE"])) && nuts.has(joined(["GENERIC", "M3", "THIN_HEX"]))).toBe(true);
         expect("partNumber" in generic || "vendor" in generic).toBe(false);
         const washers = recordsByValues(FTC_MANIFEST, "washer");
         expect(washers.get(joined(["MCMASTER", "M3", "BLACK"])).partNumber).toBe("98269A420");
+        expect(washers.get(joined(["GENERIC", "M4", "MM_9_X_0_9", "STAINLESS"])).name).toBe("M4 Washer (9 mm OD x 0.9 mm, Stainless steel)");
+        expect(DEFINITION.FTC.studios.washer!.defaults()).toEqual({
+            vendor: "GENERIC",
+            size: "M4",
+            type: "MM_9_X_0_8",
+            finish: "ZINC_PLATED"
+        });
         // REV makes one washer, so its size is fixed
         expect(washers.get(joined(["REV"])).name).toBe("M3 Washer (7 mm OD x 0.5 mm, Stainless steel)");
         // FRC's nuts come in one finish, so their configuration doesn't ask

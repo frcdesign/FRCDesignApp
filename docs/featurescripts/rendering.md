@@ -41,6 +41,22 @@ Choices are checked against what the configuration offers, so a mistyped or unof
 studios, each takes the `--set` and `--each` inputs it has, and an input none of them has is an error. At most
 `--limit` (60) configurations render at once. `--check-all` builds them all and draws nothing.
 
+## Running a feature
+
+`fs run` runs one of the repo's features and draws what it makes, with the same files and page:
+
+```
+npm run fs -- run featurescripts/released/frame/robotFrame.fs --scene fs/tests/featurescript/scenes/edge.fs
+npm run fs -- run featurescripts/released/belt/robotBelt.fs --scene fs/tests/featurescript/scenes/pulleys.fs
+```
+
+It goes as someone adding the feature would (`runFeature` in `fs/src/cli/run-feature.ts`). The dialog takes its defaults
+and editing logic runs. Then each selection and `--set` choice is made in turn, with editing logic after each. Editing
+logic that throws leaves the definition alone and is reported.
+
+A scene is a `.fs` file for what the feature is added to. It exports `scene(context, id)`, which builds sketches or
+parts and returns a map of selections by parameter. Without one, every selection is empty.
+
 ## The 3D page
 
 `index.html` (`fs/src/cli/part-page.ts`) shows the configurations rendered in 3D, drawn with three.js from jsDelivr:
@@ -115,39 +131,55 @@ fails.
   that crosses another curve is an error. `qSketchRegion`'s `filterInnerLoops` leaves out the
   regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
   which every part set's are.
-- **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
-  deleting bodies, and construction planes and points. A boolean's result keeps the identity of what it changed (a
-  union's first tool, a subtraction's targets); an intersection's is new. Faces it splits or trims keep their creator,
-  found by the surface they're on.
-- **Queries**: transient, nothing, everything, union, intersection, subtraction, created by, sketch region, cap
-  entity, body type, entity filter, owned by body, owner body, sketch and construction filters, nth element, geometry
-  type, and contains point.
-- **Evaluations, properties and attributes**: `evSurfaceDefinition` (planes, cylinders, cones, spheres and tori, made
-  with std's own constructors), `setProperty` and `getProperty` (on bodies and faces), and attributes.
+- **Operations**: extrude (blind, through all), revolve, boolean, transform, pattern, fillet, chamfer (equal offsets),
+  split by a plane, offset wire, offset face, mate connectors, deleting bodies, polylines, and construction planes and points. A
+  boolean's result keeps the identity of what it changed (a union's first tool, a subtraction's targets). An
+  intersection's is new. Faces it splits or trims keep their creator, found by the surface they're on, and tracking
+  queries follow them.
+- **Offset face** (`offset-faces.ts`) moves the faces' surfaces, and every edge and corner to where they then meet. It
+  can't remove or add a face, as Onshape can: a face shrinking to nothing, or a rounded edge offset without the sides
+  it goes into, is an error. A freeform face has to be a spline extruded straight, and is written as a spline within
+  1e-7 mm of its offset.
+- **Queries**: std's, but for a few that name what isn't modeled. `queries.ts` lists them by query type.
+- **Evaluations**: planes, lines, axes, surfaces, curves and tangents, distances and boxes, lengths, areas and volumes,
+  convexity, collisions, and raycasts at faces. `evaluations.ts` lists them.
+- **Properties and attributes**: `setProperty` and `getProperty` (on bodies and faces), and attributes.
+- **What only Onshape shows** does nothing: manipulators, debug entities, and a pattern's instance data.
 
-What it doesn't model is an error naming the built-in or query (`@opFillet isn't available in the evaluator`,
-`Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in
-`geometry.ts`, with a test in `fs/tests/geometry.test.ts`. Threads are cosmetic, as in Onshape.
+What it doesn't model is an error naming the built-in or query (`@opShell isn't available in the evaluator`), so a
+FeatureScript using something new fails loudly. The largest gaps:
 
-Two things about brepkit shape how it's used:
+- `opDeleteFace`, `opMoveFace`, `opShell` and `opThicken`, which change a solid's existing faces. Robot lighten needs
+  the first and third.
+- `opSweep`, `opLoft` and `opHelix`.
+- Extruding up to a face, body or vertex.
+- Sheet metal, sketch constraints, and parts derived from other documents (Robot motor's Block Motor).
+
+Add one in the module for its kind (`operations.ts`, `queries.ts` or `evaluations.ts`), with a test in
+`fs/tests/geometry.test.ts`. Threads are cosmetic, as in Onshape.
+
+Three things about brepkit shape how it's used:
 
 - **It can't intersect surfaces that only just touch**, like a cone tangent to a flat. It answers with a triangle mesh,
   which `Solids` makes an error. Move one surface slightly past the other in the FeatureScript, as nuts' chamfers are
   (`chamferStart` in `featurescripts/fasteners/fasteners.fs`).
 - **Its revolve splits a profile with an arc in it into quarters.** `fs/src/eval/revolved.ts` writes such a profile's
   full revolve as STEP, its faces whole, which brepkit reads.
+- **It can't chamfer around a polygonal hole's corners.** `Solids.chamfer` cuts those with a tapered tool instead.
 
 ## Checking it
 
-`fs/tests/geometry.test.ts` tests the operations, queries, rollback and errors on FeatureScript of its own: regions with
-and without inner loops, a revolved cut, arcs, an intersection, and measured volumes.
+`fs/tests/geometry.test.ts` tests the operations, queries, evaluations, rollback and errors on FeatureScript of its
+own, against sizes worked out by hand. `fs/tests/featurescript/run-features.test.ts` runs Robot frame, Robot belt and
+Robot spline profile.
+Neither compares a feature with what Onshape makes of it.
 
 ## Rendering for FRCDesignApp
 
 FRCDesignApp never asks Onshape for a generated part's thumbnails or STEP files: it renders them with this renderer.
 `fs/src/cli/render-part.ts` is the part of it that runs anywhere, on the same code as the command. The browser's Web
 Worker and the renderer Container run it, as `fs render` does (see
-[generated-parts.md](../architecture/generated-parts.md#rendering-and-the-parts-cache)).
+[generated-parts.md](../architecture/generated-parts.md)).
 
 - **The render source.** A part set's release record holds it (`renderSource` in
   `fs/src/cli/render-source.ts`). It holds every file building each studio's default reads, std's included, and each

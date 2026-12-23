@@ -43,14 +43,11 @@ Since v1.0.0 (`fs changes robotNutStrip`).
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot nut strip | feature name |
-| Add a nut strip along an edge or a face, such as inside a tube, or between holes, or extrude one from a point. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotNutStrip.strings.txt](robotNutStrip.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
+### Hidden parameters
 
-None of its own; see [linearStock.md](../core/linearStock.md#descriptions-and-hidden-parameters).
+None of its own; see [linearStock.md](../core/linearStock.md#hidden-parameters).
 
 ### Errors, warnings, and info
 

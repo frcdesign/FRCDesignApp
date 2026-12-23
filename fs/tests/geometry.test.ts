@@ -11,6 +11,7 @@ import { stepFile } from "../src/cli/part-step.ts";
 import { png, render } from "../src/cli/raster.ts";
 import { geometryType, type Body, type GeometryModel } from "../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
+import { toPlain } from "../src/eval/geometry-values.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { tempRepo, writeFile } from "./cli-helpers.ts";
@@ -175,10 +176,379 @@ export const broken = defineFeature(function(context is Context, id is Id, defin
     });
 `;
 
+/** Each returns a number, or an array of them, in millimeters and degrees */
+const MEASURES = `FeatureScript 2960;
+import(path : "onshape/std/common.fs", version : "2960.0");
+
+function bodies(id is Id) returns Query
+{
+    return qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
+}
+
+function mm3(context is Context, body is Query) returns number
+{
+    return evVolume(context, { "entities" : body }) / millimeter ^ 3;
+}
+
+/** A box, from one corner to the other, in millimeters. */
+function box(context is Context, id is Id, from is Vector, to is Vector) returns Query
+{
+    fCuboid(context, id, { "corner1" : from * millimeter, "corner2" : to * millimeter });
+    return bodies(id);
+}
+
+/** A 20 x 20 x 5 mm plate centered on the origin, with a hexagon 4 mm across its corners' radius cut through it. */
+function hexPlate(context is Context, id is Id) returns Query
+{
+    const plate = box(context, id + "plate", vector(-10, -10, 0), vector(10, 10, 5));
+    const sketch = newSketchOnPlane(context, id + "hex", { "sketchPlane" : XY_PLANE });
+    skRegularPolygon(sketch, "hex", { "center" : vector(0, 0) * millimeter, "firstVertex" : vector(4, 0) * millimeter, "sides" : 6 });
+    skSolve(sketch);
+    opExtrude(context, id + "tool", { "entities" : qSketchRegion(id), "direction" : Z_DIRECTION, "endBound" : BoundingType.THROUGH_ALL, "startBound" : BoundingType.THROUGH_ALL });
+    opBoolean(context, id + "cut", { "tools" : bodies(id + "tool"), "targets" : plate, "operationType" : BooleanOperationType.SUBTRACTION });
+    return plate;
+}
+
+/** An L: a 10 mm deep, 10 x 2 mm foot with a 2 x 10 mm leg on it. */
+function bracket(context is Context, id is Id) returns Query
+{
+    const foot = box(context, id + "foot", vector(0, 0, 0), vector(10, 10, 2));
+    const leg = box(context, id + "leg", vector(0, 0, 0), vector(2, 10, 10));
+    opBoolean(context, id + "join", { "tools" : qUnion([foot, leg]), "operationType" : BooleanOperationType.UNION });
+    return foot;
+}
+
+function edgeAt(body is Query, point is Vector) returns Query
+{
+    return qOwnedByBody(body, EntityType.EDGE)->qContainsPoint(point * millimeter);
+}
+
+/** How many of the hexagon's walls face its middle, and how many there are. */
+export function wallsFacingIn(context is Context, id is Id)
+{
+    hexPlate(context, id);
+    var facing = 0;
+    const walls = evaluateQuery(context, qCreatedBy(id + "cut", EntityType.FACE));
+    for (var wall in walls)
+    {
+        const plane = evPlane(context, { "face" : wall });
+        facing += dot(plane.normal, plane.origin) < 0 * meter ? 1 : 0;
+    }
+    return [facing, size(walls)];
+}
+
+export function filletedEdge(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opFillet(context, id + "fillet", { "entities" : edgeAt(body, vector(0, 0, 5)), "radius" : 2 * millimeter });
+    return mm3(context, body);
+}
+
+export function chamferedEdge(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opChamfer(context, id + "chamfer", { "entities" : edgeAt(body, vector(0, 0, 5)), "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
+    return mm3(context, body);
+}
+
+/** With an outside edge too, which is chamfered with the hexagon's top. */
+export function chamferedHexagon(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const before = mm3(context, plate);
+    const topFace = qOwnedByBody(plate, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, false);
+    const top = qIntersection([qCreatedBy(id + "cut", EntityType.EDGE), qAdjacent(topFace, AdjacencyType.EDGE, EntityType.EDGE)]);
+    opChamfer(context, id + "chamfer", {
+                "entities" : qUnion([top, edgeAt(plate, vector(10, 10, 2.5))]),
+                "chamferType" : ChamferType.EQUAL_OFFSETS,
+                "width" : 1 * millimeter
+            });
+    return before - mm3(context, plate);
+}
+
+export function patterned(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(1, 2, 3));
+    opPattern(context, id + "pattern", {
+                "entities" : body,
+                "transforms" : [transform(vector(5, 0, 0) * millimeter), transform(vector(10, 0, 0) * millimeter)],
+                "instanceNames" : ["a", "b"]
+            });
+    const all = qUnion([body, bodies(id + "pattern")]);
+    const bounds = evBox3d(context, { "topology" : all, "tight" : true });
+    return [size(evaluateQuery(context, all)), mm3(context, all), bounds.maxCorner[0] / millimeter];
+}
+
+/** Mirrored across a plane 1 mm off, which takes a number times a matrix. */
+export function mirrored(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(2, 0, 0), vector(3, 2, 3));
+    opTransform(context, id + "mirror", { "bodies" : body, "transform" : mirrorAcross(plane(vector(1, 0, 0) * millimeter, X_DIRECTION)) });
+    const bounds = evBox3d(context, { "topology" : body, "tight" : true });
+    return [bounds.minCorner[0] / millimeter, bounds.maxCorner[0] / millimeter, mm3(context, body)];
+}
+
+export function split(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opPlane(context, id + "plane", { "plane" : plane(vector(3, 0, 0) * millimeter, X_DIRECTION) });
+    opSplitPart(context, id + "split", { "targets" : body, "tool" : qCreatedBy(id + "plane", EntityType.FACE) });
+    const pieces = evaluateQuery(context, qUnion([body, bodies(id + "split")]));
+    return sort(mapArray(pieces, function(piece) { return mm3(context, piece); }), function(a, b) { return a - b; });
+}
+
+/** From 30 degrees behind the profile's plane to 60 in front: a quarter of a 2 mm high, 3 mm radius disk. */
+export function revolvedPartway(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
+    skRectangle(sketch, "profile", { "firstCorner" : vector(0, 0) * millimeter, "secondCorner" : vector(3, 2) * millimeter });
+    skSolve(sketch);
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                "angleForward" : 60 * degree,
+                "angleBack" : 330 * degree
+            });
+    return mm3(context, bodies(id + "revolve"));
+}
+
+/** Out of the plate, then its other side: past the hexagon, then through it. */
+export function raycasts(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const cast = function(from is Vector, options is map) returns array
+        {
+            const hits = evRaycast(context, mergeMaps({ "entities" : plate, "ray" : line(from * millimeter, -Z_DIRECTION) }, options));
+            return mapArray(hits, function(hit) { return hit.distance / millimeter; });
+        };
+    return concatenateArrays([
+                cast(vector(8, 8, 9), {}),
+                cast(vector(8, 8, 9), { "closest" : false }),
+                cast(vector(8, 8, 2), { "closest" : false }),
+                cast(vector(8, 8, 2), { "closest" : false, "includeIntersectionsBehind" : true }),
+                cast(vector(0, 0, 9), { "closest" : false })
+            ]);
+}
+
+export function raycastRound(context is Context, id is Id)
+{
+    fCylinder(context, id + "rod", { "topCenter" : vector(0, 0, 9) * millimeter, "bottomCenter" : WORLD_ORIGIN, "radius" : 5 * millimeter });
+    const hits = evRaycast(context, { "entities" : bodies(id + "rod"), "closest" : false, "ray" : line(vector(-10, 3, 4) * millimeter, X_DIRECTION) });
+    return mapArray(hits, function(hit) { return hit.distance / millimeter; });
+}
+
+export function apart(context is Context, id is Id)
+{
+    const a = box(context, id + "a", vector(0, 0, 0), vector(1, 1, 1));
+    const b = box(context, id + "b", vector(4, 5, 0), vector(6, 6, 1));
+    return evDistance(context, { "side0" : a, "side1" : b }).distance / millimeter;
+}
+
+/** An edge owns no edges, so it's only its own length. */
+export function edgeLengths(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(1, 2, 3));
+    const edge = edgeAt(body, vector(0, 1, 0));
+    return [evLength(context, { "entities" : edge }) / millimeter, evLength(context, { "entities" : body }) / millimeter,
+            evaluateQueryCount(context, qOwnedByBody(edge, EntityType.EDGE))];
+}
+
+/** The inside corner is concave, and fillets by adding to it. */
+export function bracketCorners(context is Context, id is Id)
+{
+    const body = bracket(context, id);
+    const inside = edgeAt(body, vector(2, 5, 2));
+    const outside = edgeAt(body, vector(0, 5, 0));
+    const before = mm3(context, body);
+    const kinds = [evEdgeConvexity(context, { "edge" : inside }) == EdgeConvexityType.CONCAVE, evEdgeConvexity(context, { "edge" : outside }) == EdgeConvexityType.CONVEX];
+    const concave = evaluateQueryCount(context, qOwnedByBody(body, EntityType.EDGE)->qEdgeConvexityTypeFilter(EdgeConvexityType.CONCAVE));
+    opFillet(context, id + "fillet", { "entities" : inside, "radius" : 1 * millimeter });
+    return [kinds == [true, true] ? 1 : 0, concave, mm3(context, body) - before];
+}
+
+export function faceQueries(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const faces = qOwnedByBody(plate, EntityType.FACE);
+    const top = faces->qParallelPlanes(Z_DIRECTION, false);
+    const count = function(query is Query) returns number { return evaluateQueryCount(context, query); };
+    return [
+            count(faces->qParallelPlanes(Z_DIRECTION, true)),
+            count(top),
+            count(qAdjacent(top, AdjacencyType.EDGE, EntityType.FACE)),
+            count(qLoopEdges(top)),
+            count(qLargest(faces)),
+            count(faces->qFarthestAlong(X_DIRECTION)->qGeometry(GeometryType.PLANE)),
+            count(qOwnedByBody(plate, EntityType.EDGE)->qParallelEdges(Z_DIRECTION)),
+            count(faces->qClosestTo(vector(0, 20, 2) * millimeter))
+        ];
+}
+
+/** A face a cut splits, one it leaves, and the first's new half alone, as tracking finds what comes of it but not itself. */
+export function tracked(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 5));
+    const faces = qOwnedByBody(body, EntityType.FACE);
+    const top = makeRobustQuery(context, faces->qParallelPlanes(Z_DIRECTION, false));
+    const bottom = makeRobustQuery(context, faces->qParallelPlanes(-Z_DIRECTION, false));
+    const half = startTracking(context, faces->qParallelPlanes(Z_DIRECTION, false));
+    const slot = box(context, id + "slot", vector(4, -1, 3), vector(6, 11, 6));
+    opBoolean(context, id + "cut", { "tools" : slot, "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
+    return [evaluateQueryCount(context, top), evaluateQueryCount(context, bottom), evaluateQueryCount(context, half),
+            evaluateQueryCount(context, qCreatedBy(id + "cut", EntityType.FACE))];
+}
+
+/** A sketch point's axis is its sketch's normal, only when asked for. */
+export function sketchPointAxis(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(vector(0, 0, 7) * millimeter, Z_DIRECTION) });
+    skPoint(sketch, "point", { "position" : vector(1, 2) * millimeter });
+    skSolve(sketch);
+    const point = sketchEntityQuery(id + "sketch", EntityType.VERTEX, "point");
+    const axis = evAxis(context, { "axis" : point, "allowSketchPoints" : true });
+    const without = try silent(evAxis(context, { "axis" : point }));
+    return concatenateArrays([axis.origin / millimeter, axis.direction, [without == undefined ? 1 : 0]]);
+}
+
+/** A 3 mm radius arc and a line on from it, offset 1 mm each way: the band between the offsets, with flat ends. */
+export function offsetWire(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    skArc(sketch, "arc", { "start" : vector(-3, 3) * millimeter, "mid" : 3 * vector(-sqrt(0.5), 1 - sqrt(0.5)) * millimeter, "end" : vector(0, 0) * millimeter });
+    skLineSegment(sketch, "line", { "start" : vector(0, 0) * millimeter, "end" : vector(4, 0) * millimeter });
+    skSolve(sketch);
+    opOffsetWire(context, id + "offset", {
+                "edges" : qCreatedBy(id + "sketch", EntityType.EDGE),
+                "normal" : Z_DIRECTION,
+                "offset1" : 1 * millimeter,
+                "offset2" : 1 * millimeter,
+                "makeRegions" : true
+            });
+    return evArea(context, { "entities" : qCreatedBy(id + "offset", EntityType.FACE) }) / millimeter ^ 2;
+}
+
+function offsetBy(context is Context, id is Id, faces is Query, distance is number)
+{
+    opOffsetFace(context, id, { "moveFaces" : faces, "offsetDistance" : distance * millimeter });
+}
+
+/** A hexagonal hole's walls moved in, then what they're still found by: what made them, and an attribute. */
+export function offsetHole(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const walls = qCreatedBy(id + "cut", EntityType.FACE);
+    const wall = evaluateQuery(context, walls)[0];
+    setAttribute(context, { "entities" : wall, "name" : "wall", "attribute" : 7 });
+    offsetBy(context, id + "offset", walls, 0.5);
+    return [mm3(context, plate), size(evaluateQuery(context, walls)), getAttribute(context, { "entity" : wall, "name" : "wall" })];
+}
+
+/** A box with a rounded edge: its sides moved out, then its top down. */
+export function offsetRounded(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opFillet(context, id + "fillet", { "entities" : edgeAt(body, vector(0, 0, 5)), "radius" : 2 * millimeter });
+    const faces = qOwnedByBody(body, EntityType.FACE);
+    const ends = faces->qParallelPlanes(Z_DIRECTION, true);
+    offsetBy(context, id + "sides", qSubtraction(faces, ends), 1);
+    const sides = mm3(context, body);
+    offsetBy(context, id + "top", faces->qParallelPlanes(Z_DIRECTION, false), -4);
+    return [sides, mm3(context, body)];
+}
+
+/** A 1 mm chamfer moved in until it's 2 mm. */
+export function offsetChamfer(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opChamfer(context, id + "chamfer", { "entities" : edgeAt(body, vector(0, 0, 5)), "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
+    offsetBy(context, id + "offset", qCreatedBy(id + "chamfer", EntityType.FACE), -sqrt(0.5));
+    return mm3(context, body);
+}
+
+/** The side of a cone from 5 to 2 mm radius, 4 mm high, moved out 0.8 mm: a 3-4-5 triangle's slope, so both grow 1 mm. */
+export function offsetCone(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
+    skPolyline(sketch, "half", { "points" : [vector(0, 0) * millimeter, vector(5, 0) * millimeter, vector(2, 4) * millimeter, vector(0, 4) * millimeter, vector(0, 0) * millimeter] });
+    skSolve(sketch);
+    opRevolve(context, id + "cone", { "entities" : qSketchRegion(id + "sketch"), "axis" : line(WORLD_ORIGIN, Z_DIRECTION), "angleForward" : 2 * PI * radian });
+    const body = bodies(id + "cone");
+    offsetBy(context, id + "offset", qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.CONE), 0.8);
+    return mm3(context, body);
+}
+
+/** Every face of a 5 mm radius, 4 mm high disk whose top edge is rounded by 1 mm, moved out 1 mm. */
+export function offsetRoundedDisk(context is Context, id is Id)
+{
+    fCylinder(context, id + "disk", { "bottomCenter" : vector(0, 0, 0) * millimeter, "topCenter" : vector(0, 0, 4) * millimeter, "radius" : 5 * millimeter });
+    const body = bodies(id + "disk");
+    opFillet(context, id + "fillet", { "entities" : edgeAt(body, vector(5, 0, 4)), "radius" : 1 * millimeter });
+    const before = mm3(context, body);
+    offsetBy(context, id + "offset", qOwnedByBody(body, EntityType.FACE), 1);
+    return [before, mm3(context, body)];
+}
+
+/** A parabola's wall moved in, then the flat top moved up, with the spline going along. */
+export function offsetSplineWall(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    skFitSpline(sketch, "spline", { "points" : [vector(-3, 0) * millimeter, vector(0, 2) * millimeter, vector(3, 0) * millimeter] });
+    skLineSegment(sketch, "line", { "start" : vector(3, 0) * millimeter, "end" : vector(-3, 0) * millimeter });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(id + "sketch"), "direction" : Z_DIRECTION, "endBound" : BoundingType.BLIND, "endDepth" : 3 * millimeter });
+    const body = bodies(id + "extrude");
+    const area = mm3(context, body) / 3;
+    offsetBy(context, id + "top", qCapEntity(id + "extrude", CapType.END, EntityType.FACE), 2);
+    const taller = mm3(context, body) / area;
+    const wall = qSubtraction(qNonCapEntity(id + "extrude", EntityType.FACE), qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.PLANE));
+    offsetBy(context, id + "wall", wall, -0.5);
+    const bounds = evBox3d(context, { "topology" : body, "tight" : true });
+    return [taller, bounds.maxCorner[1] / millimeter, bounds.minCorner[1] / millimeter];
+}
+
+/** Which offsets fail, leaving the body as it was. */
+export function offsetsTooFar(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const walls = qCreatedBy(id + "cut", EntityType.FACE);
+    const top = qOwnedByBody(plate, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, false);
+    const side = qOwnedByBody(plate, EntityType.FACE)->qParallelPlanes(X_DIRECTION, false);
+    const block = box(context, id + "block", vector(20, 0, 0), vector(30, 10, 10));
+    opFillet(context, id + "fillet", { "entities" : edgeAt(block, vector(20, 0, 5)), "radius" : 2 * millimeter });
+    // A blind hole, whose bottom is moved out the far side of the block
+    fCylinder(context, id + "drill", { "bottomCenter" : vector(26, 6, 5) * millimeter, "topCenter" : vector(26, 6, 10) * millimeter, "radius" : 1 * millimeter });
+    opBoolean(context, id + "blind", { "tools" : bodies(id + "drill"), "targets" : block, "operationType" : BooleanOperationType.SUBTRACTION });
+    const bottom = qCreatedBy(id + "blind", EntityType.FACE)->qGeometry(GeometryType.PLANE);
+    const before = [mm3(context, plate), mm3(context, block)];
+    const attempts = [
+            // The hole closes up, grows past the plate, and is passed by the plate's top and side
+            [walls, 4], [walls, -7], [top, -6], [side, -7],
+            // The rounded edge without the sides it goes into
+            [qCreatedBy(id + "fillet", EntityType.FACE), 1],
+            [bottom, -6]
+        ];
+    var failed = [];
+    for (var i, attempt in attempts)
+    {
+        try silent
+        {
+            offsetBy(context, id + ("offset" ~ i), attempt[0], attempt[1]);
+            failed = append(failed, 0);
+        }
+        catch
+        {
+            failed = append(failed, 1);
+        }
+    }
+    return append(failed, before == [mm3(context, plate), mm3(context, block)] ? 1 : 0);
+}
+`;
+
 beforeAll(async () => {
     repo = tempRepo();
     writeFile(`${repo}/fs.toml`, `documents.backend = { role = "backend", url = "https://cad.onshape.com/documents/d/w/w" }\nstd = "${STD}"\n`);
     writeFile(`${repo}/featurescripts/parts.fs`, FEATURES);
+    writeFile(`${repo}/featurescripts/measures.fs`, MEASURES);
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, repo, { geometry: true });
 }, 60_000);
@@ -232,6 +602,49 @@ it("builds arcs as arcs, and intersects bodies", () => {
     const common = onlyPart(commonModel);
     expect(volume(commonModel, common)).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
     expect(common.createdBy).toEqual(["slot", "common"]);
+});
+
+/** The area of a hexagon, from its corners' radius. */
+const hexagon = (radius: number) => (3 * Math.sqrt(3) * radius ** 2) / 2;
+/** A frustum of 1 mm between areas. */
+const frustum = (a: number, b: number) => (a + b + Math.sqrt(a * b)) / 3;
+/** The volume of a disk whose top edge is rounded, by Pappus's theorem. */
+const roundedDisk = (radius: number, height: number, round: number) => {
+    const corner = (1 - Math.PI / 4) * round ** 2;
+    return Math.PI * radius ** 2 * height - 2 * Math.PI * corner * (radius - round + round / (6 * (1 - Math.PI / 4)));
+};
+
+it.each<[string, number | number[]]>([
+    ["wallsFacingIn", [6, 6]],
+    ["filletedEdge", 1000 - (4 - Math.PI) * 10],
+    ["chamferedEdge", 1000 - 5],
+    ["chamferedHexagon", frustum(hexagon(4), hexagon(4 + 2 / Math.sqrt(3))) - hexagon(4) + 2.5],
+    ["patterned", [3, 18, 11]],
+    ["mirrored", [-1, 0, 6]],
+    ["split", [300, 700]],
+    ["revolvedPartway", (Math.PI * 9 * 2) / 4],
+    ["raycasts", [4, 4, 9, 2, -3, 2]],
+    ["raycastRound", [6, 14]],
+    ["apart", 5],
+    ["edgeLengths", [2, 24, 0]],
+    ["bracketCorners", [1, 1, (1 - Math.PI / 4) * 10]],
+    ["faceQueries", [2, 1, 10, 4, 2, 5, 10, 1]],
+    ["tracked", [2, 1, 1, 3]],
+    ["sketchPointAxis", [1, 2, 7, 0, 0, 1, 1]],
+    ["offsetWire", 2 * ((Math.PI / 2) * 3 + 4)],
+    ["offsetHole", [2000 - 5 * hexagon(4 - 1 / Math.sqrt(3)), 6, 7]],
+    ["offsetRounded", [1440 - (1 - Math.PI / 4) * 90, (144 - (1 - Math.PI / 4) * 9) * 6]],
+    ["offsetChamfer", 980],
+    ["offsetCone", 84 * Math.PI],
+    ["offsetRoundedDisk", [roundedDisk(5, 4, 1), roundedDisk(6, 6, 2)]],
+    ["offsetSplineWall", [5, 1.5, 0]],
+    ["offsetsTooFar", [1, 1, 1, 1, 1, 1, 1]]
+])("%s measures %j", (name, expected) => {
+    const context = evaluator.eval("newContextWithDefaults()");
+    const found = toPlain(evaluator.eval(`${name}(context, makeId("test"))`, "measures.fs", { context }));
+    const [values, wanted] = [found, expected].map((each) => (Array.isArray(each) ? each : [each]) as number[]) as [number[], number[]];
+    expect(values).toHaveLength(wanted.length);
+    values.forEach((value, i) => expect(value).toBeCloseTo(wanted[i]!, 5));
 });
 
 it("writes a part as STEP, in millimeters, that another kernel reads", async () => {

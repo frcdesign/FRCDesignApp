@@ -61,6 +61,44 @@ it("local files are only checked when named", async () => {
     expect(capsys.readouterr().out).toContain("triple isn't defined");
 });
 
+it("check notes wording, and fails on a strings file which is out of date", async () => {
+    const feature = (message: string): string =>
+        `FeatureScript 1;\nimport(path : "onshape/std/common.fs", version : "1.0");\n` +
+        `annotation { "Feature Type Name" : "Widget" }\n` +
+        `export const widget = defineFeature(function(context is Context, id is Id, definition is map)\n` +
+        `    precondition {}\n    { throw regenError("${message}"); });\n`;
+    const strings = `${repo}/featurescripts/feature.strings.txt`;
+    writeFile(`${repo}/featurescripts/feature.fs`, feature("Select an edge"));
+    expect(await main(["check"])).toBe(1);
+    let out = capsys.readouterr().out;
+    expect(out).toContain("feature.strings.txt: error: isn't the strings feature.fs shows");
+    expect(out).toContain("1 error in 1 file");
+    expect(out).toContain("1 note on wording to review; `fs check --wording` lists them");
+
+    expect(await main(["gen"])).toBe(0);
+    expect(readFile(strings)).toContain("    error:   Select an edge\n");
+    capsys.readouterr();
+    expect(await main(["check"])).toBe(0);
+    expect(capsys.readouterr().out).not.toContain("[wording-period]");
+    expect(await main(["check", "--wording"])).toBe(0);
+    expect(capsys.readouterr().out).toContain('info: "Select an edge" doesn\'t end with a period. [wording-period]');
+
+    const ignored = feature("Select an edge").replace("{ throw", "// fs check: ignore wording (why)\n    { throw");
+    writeFile(`${repo}/featurescripts/feature.fs`, ignored);
+    expect(await main(["check"])).toBe(0);
+    expect(capsys.readouterr().out).not.toContain("to review");
+
+    writeFile(`${repo}/featurescripts/feature.fs`, feature("Select an an edge."));
+    expect(await main(["check", "--fix"])).toBe(1);
+    expect(capsys.readouterr().out).toContain("[repeated-word]");
+
+    fs.renameSync(strings, `${repo}/featurescripts/old.strings.txt`);
+    expect(await main(["gen"])).toBe(0);
+    capsys.readouterr();
+    expect(await main(["check"])).toBe(1);
+    expect(capsys.readouterr().out).toContain("old.strings.txt: error: has no feature beside it");
+});
+
 it("check refuses two featurescripts with the same file name", async () => {
     writeFile(`${repo}/featurescripts/other/utils.fs`, "FeatureScript 1;\n");
     expect(await main(["check"])).toBe(1);

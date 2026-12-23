@@ -12,6 +12,7 @@ import {
     showSuccessToast,
     showWarningToast
 } from "../../lib/notifications";
+import { reportRun } from "../../lib/timing";
 import { useTargetWorkspace } from "../../lib/onshape-params";
 import { queryClient } from "../../lib/query-client";
 import { workspaceLinksQueryKey } from "../../lib/query-keys";
@@ -70,5 +71,7 @@ export function useVersionJobToasts(): void {
             });
         }
         wasRunning.current = isRunning;
+        const outcome = jobOutcome(data);
+        if (outcome) reportRun(data?.jobId, outcome);
     }, [data, workspace]);
 }

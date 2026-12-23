@@ -58,16 +58,9 @@ Since v1.2.0 (`fs changes robotFrame`).
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot frame | feature name |
-| Add tube, channel, angle, or extrusion along an edge, on a face, or between holes, or extrude it from a point. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotFrame.strings.txt](robotFrame.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Hole start distance (`holeStart`) | The distance from the start of the frame to its first hole. |
+### Hidden parameters
 
 `customSize` is hidden: editing logic sets it (its "Set By" function, `isCustomSizeFrame`) for the Custom size, and it
 shows Width, Height, and the Add top holes and Add side holes groups (each with its face's rows and row distance), in
@@ -79,11 +72,11 @@ to where its holes start as it's sold (unless it's been set).
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| This frame's holes are `<diameter>`, so holes can't be smaller. | error | FRC COTS: Hole diameter is smaller than the frame's holes | `holeDiameter` |
-| The walls are too thick for the frame. | error | Custom: two walls are as thick as the frame is wide or high | `customFrame`, `width`, `height`, `wallThickness` |
-| The rows of holes don't fit across the frame's faces. | error | Custom: a face's rows (and a hole's diameter) are wider than the face inside its walls | `customFrame`, `width`, `height`, `topRows`, `sideRows`, `topRowSpacing`, `sideRowSpacing`, `tableTopRowSpacing`, `tableSideRowSpacing`, `holeDiameter` |
+| Message | When | Highlights |
+| --- | --- | --- |
+| This frame's holes are `<diameter>`, so holes can't be smaller. | FRC COTS: Hole diameter is smaller than the frame's holes | `holeDiameter` |
+| The walls are too thick for the frame. | Custom: two walls are as thick as the frame is wide or high | `customFrame`, `width`, `height`, `wallThickness` |
+| The rows of holes don't fit across the frame's faces. | Custom: a face's rows (and a hole's diameter) are wider than the face inside its walls | `customFrame`, `width`, `height`, `topRows`, `sideRows`, `topRowSpacing`, `sideRowSpacing`, `tableTopRowSpacing`, `tableSideRowSpacing`, `holeDiameter` |
 
 And linear stock's, with `<name>` "frame".
 

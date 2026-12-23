@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterAll, describe, expect, it } from "vitest";
 
-import { type Audit, auditFeature } from "../src/cli/audit.ts";
+import { type Audit, auditFeature, auditPage, auditSections } from "../src/cli/audit.ts";
 import { openInVsCode } from "../src/cli/audit-node.ts";
 import { loadConfig } from "../src/cli/config.ts";
 import { loadPartSetViews } from "../src/cli/configurations-node.ts";
@@ -69,6 +69,21 @@ describe("fs audit", () => {
         const frame = dialogPage(page);
         expect(frame).toContain("const CONDITIONS = [");
         expect(frame).toContain("function renderList(");
+    });
+
+    it("lists wording apart from other problems", () => {
+        const unused: [number, number, string] = [1, 0, "2:1: warning: x isn't used. [unused-variable]"];
+        const wording: [number, number, string] = [2, 0, '3:1: info: "Pick" doesn\'t end with a period. [wording-period]'];
+        const [problems, review] = auditSections(null, [wording, unused], []).problems.split("Wording to review");
+        expect(problems).toContain("[unused-variable]");
+        expect(problems).not.toContain("[wording-period]");
+        expect(review).toContain("[wording-period]");
+        expect(auditSections(null, [unused], []).problems).not.toContain("Wording to review");
+        // Nor does the page count it as a problem
+        const badge = (problems: [number, number, string][]) =>
+            auditPage({ title: "", source: "", shell: "", script: "", writeup: null, problems, theme: "dark" });
+        expect(badge([wording, unused])).toContain('<details id="problems" open><summary>Problems<span class="count bad">1</span>');
+        expect(badge([wording])).toContain('<details id="problems"><summary>Problems<span class="count">1 on wording</span>');
     });
 
     it("command shows lookup tables", () => {

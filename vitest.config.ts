@@ -9,7 +9,7 @@ import { defineConfig } from "vitest/config";
 import { alias } from "./vite.config";
 import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
-// `.env` is for driving the app locally (see AGENTS.md); letting it reach the
+// `.env` is for driving the app locally (see docs/RUNNING.md); letting it reach the
 // test Worker would make FORCE_SIGNED_IN rewrite what the auth tests assert.
 process.env.CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV = "false";
 

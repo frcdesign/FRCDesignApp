@@ -457,6 +457,9 @@
             }
         }
     ],
+    "catalogCommon": "Common",
+    "catalogLessCommon": "Less common",
+    "catalogOtherSizes": "Other sizes",
     "catalogLoadFailed": "Failed to load parts",
     "catalogVendor": "Vendor",
     "catalogPartNumber": "Part number",

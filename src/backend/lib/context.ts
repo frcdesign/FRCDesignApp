@@ -37,6 +37,8 @@ export interface AppBindings {
     PUSH_BRANCH_WORKFLOW?: Workflow<PushBranchParams>;
     /** The event log's Pipelines stream; unbound in local dev and tests. See `event-log.ts`. */
     EVENT_LOG?: EventLog;
+    /** Timings, in Workers Analytics Engine; unbound in local dev and tests. See `telemetry.ts`. */
+    PERFORMANCE?: AnalyticsEngineDataset;
     /** The frontend document FeatureScript records are taken for; unset takes none. */
     FEATURESCRIPTS_DOCUMENT_ID?: string;
     /** Relays pushes to open clients; see `features/push`. */

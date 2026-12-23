@@ -19,7 +19,7 @@ import { getOnshapeApiFromSessionId } from "../auth/request-auth";
 import { ONSHAPE_STEP_RETRIES } from "../load/steps";
 import { getDb } from "../../db/client";
 import { isRateLimited, isTransient } from "../../lib/onshape/failures";
-import { isLongRateLimit } from "../../lib/workflow-steps";
+import { countWorkflow, isLongRateLimit } from "../../lib/workflow-steps";
 import {
     AssemblyJobState,
     AssemblyRunKind,
@@ -117,7 +117,20 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
     AppBindings,
     AssemblyJobParams
 > {
-    async run(
+    run(
+        event: WorkflowEvent<AssemblyJobParams>,
+        step: WorkflowStep
+    ): Promise<AssemblyJobStatus> {
+        return countWorkflow(
+            this.env,
+            "auto-assembly",
+            "auto-assembly",
+            step,
+            (counted) => this.runJob(event, counted)
+        );
+    }
+
+    private async runJob(
         event: WorkflowEvent<AssemblyJobParams>,
         step: WorkflowStep
     ): Promise<AssemblyJobStatus> {

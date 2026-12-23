@@ -14,16 +14,19 @@ import {
     toEnvironmentKind
 } from "./features/environments/environment";
 import type { AppBindings } from "./lib/context";
-import { setOnshapeEmulator } from "./lib/onshape/client";
+import { setOnshapeEmulator, setOnshapeObserver } from "./lib/onshape/client";
 import { EmulatedOnshape } from "./lib/onshape/emulated/emulated-onshape";
 import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
 import { withStagingReads } from "./lib/staging-reads";
+import { recordOnshapeRequest } from "./lib/telemetry";
 
 setOnshapeEmulator(
     emulatesOnshape(toEnvironmentKind(env.ENVIRONMENT))
         ? new EmulatedOnshape()
         : undefined
 );
+
+setOnshapeObserver((request) => recordOnshapeRequest(env, request));
 
 const app = createApp(productionAuth);
 

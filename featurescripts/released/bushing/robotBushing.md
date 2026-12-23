@@ -16,17 +16,13 @@ First release.
 
 ## Strings
 
+Its labels, descriptions and messages are in [robotBushing.strings.txt](robotBushing.strings.txt), which `fs gen` writes.
+
 | String | Where |
 | --- | --- |
-| Robot bushing | feature name |
-| Cut bores for bushings. `<CREDIT>` | feature description |
 | `<bushing's library name>` | each Auto Assembly body's part name |
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Auto assembly body | Model a simple body where the part goes, which FRCDesign's Auto Assembly swaps for the part. (`core/autoAssembly.fs`'s) |
+### Hidden parameters
 
 Editing logic sets the Merge scope and Opposite direction (`bearingEditLogic`).
 

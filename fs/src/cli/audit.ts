@@ -106,6 +106,19 @@ export function featureTables(config: Config, project: Project, module: Module):
     return tables;
 }
 
+/** The problems with wording, which are for the user to judge, and the others. */
+export function splitWording(problems: readonly AuditProblem[]): [wording: AuditProblem[], others: AuditProblem[]] {
+    const wording = problems.filter(([, , text]) => / \[wording-\w+\]$/.test(text));
+    return [wording, problems.filter((problem) => !wording.includes(problem))];
+}
+
+function problemList(problems: readonly AuditProblem[]): string {
+    const items = problems.map(
+        ([line, character, text]) => `<li data-line='${line}' data-character='${character}'><code>${htmlEscape(text)}</code></li>`
+    );
+    return `<ul class='problems'>${items.join("")}</ul>`;
+}
+
 /**
  * The HTML of the sections beside the dialog, styled by `SECTION_STYLE`: `tables` (every option of the lookup tables
  * its parameters use, with a filter), `writeup`, and `problems` (each with its `data-line` and `data-character`).
@@ -127,13 +140,13 @@ export function auditSections(
     } else {
         tablesHtml = "<p>Its parameters use no lookup tables.</p>";
     }
-    const problemsHtml = problems.length
-        ? "<ul class='problems'>" +
-          problems
-              .map(([line, character, text]) => `<li data-line='${line}' data-character='${character}'><code>${htmlEscape(text)}</code></li>`)
-              .join("") +
-          "</ul>"
-        : "<p>No problems found.</p>";
+    const [wording, others] = splitWording(problems);
+    const problemsHtml =
+        (others.length ? problemList(others) : "<p>No problems found.</p>") +
+        (wording.length
+            ? "<h3>Wording to review</h3><p>These may be fine as they are. <code>// fs check: ignore wording (why)</code> stops flagging one.</p>" +
+              problemList(wording)
+            : "");
     const writeupHtml = writeup !== null ? renderMarkdown(writeup) : "<p>It has no writeup (a <code>.md</code> beside it).</p>";
     return { tables: tablesHtml, writeup: writeupHtml, problems: problemsHtml };
 }
@@ -222,14 +235,17 @@ export function auditPage(page: AuditPage): string {
     // A part set's audit says so, as its feature's name is often a FeatureScript's too (Bearing, Robot bearing)
     const heading = htmlEscape(configurations.length ? `${page.title} part` : page.title);
     const sections = auditSections(page.writeup, page.problems, tables);
-    const count = page.problems.length;
+    const [wording, others] = splitWording(page.problems);
+    const count = others.length
+        ? `<span class="count bad">${others.length}</span>`
+        : `<span class="count">${wording.length ? `${wording.length} on wording` : "None"}</span>`;
     const data = parts.map((part) => ({ ...part, facts: factsHtml(part) }));
     const body = `<main data-file="${htmlEscape(source, true)}">
 <h1>${heading}</h1>
 <p class="source">${htmlEscape(source)}</p>
 <section class="bench">
 ${tabs}${bench}</section>
-${section("problems", "Problems", sections.problems, count ? `<span class="count bad">${count}</span>` : '<span class="count">None</span>', count > 0)}${
+${section("problems", "Problems", sections.problems, count, others.length > 0)}${
         tables.length ? section("tables", "Lookup tables", sections.tables, `<span class="count">${tables.length}</span>`) : ""
     }${page.writeup !== null ? section("writeup", "Writeup", sections.writeup) : ""}</main>
 <script type="application/json" id="parts-data">${safe(JSON.stringify(data))}</script>
@@ -404,5 +420,7 @@ export function auditFeature(config: Config, project: Project, path: string, opt
     const shown = configurations.length
         ? `${configurations.length} Part Studio configurations`
         : `${data.parameters.size} parameters, ${conditions.split("(v) =>").length - 1} conditions`;
-    return { page, data, conditions, problems, configurations, parts: options.parts ?? [], warnings, summary: `${shown}, ${problems.length} problems.` };
+    const [wording, others] = splitWording(problems);
+    const review = wording.length ? ` ${wording.length} notes on wording.` : "";
+    return { page, data, conditions, problems, configurations, parts: options.parts ?? [], warnings, summary: `${shown}, ${others.length} problems.${review}` };
 }

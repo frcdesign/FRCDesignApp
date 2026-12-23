@@ -20,18 +20,14 @@ them (`featurescripts/released/bearing/`).
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryBearingHat` | Bearing hat | A bearing hat from FRCDesign's library, seated at the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [bearingHats.strings.txt](bearingHats.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this type of plate, change the type. (error) | The vendor makes none of this type | Type | none |
-| Selected vendor does not make this style of hat, change the style. (error) | The vendor makes none of this type in this style | Style | none |
-| Selected vendor does not make this hat in this size, change the size. (error) | The vendor makes none of this style for this bearing | Bearing size | none |
-| Selected vendor does not make this hat with these centers, change the centers. (error) | The vendor makes none of this size at these centers | Center to center | none |
+| Selected vendor does not make this type of plate, change the type. | The vendor makes none of this type | Type | none |
+| Selected vendor does not make this style of hat, change the style. | The vendor makes none of this type in this style | Style | none |
+| Selected vendor does not make this hat in this size, change the size. | The vendor makes none of this style for this bearing | Bearing size | none |
+| Selected vendor does not make this hat with these centers, change the centers. | The vendor makes none of this size at these centers | Center to center | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

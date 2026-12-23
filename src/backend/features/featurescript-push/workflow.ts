@@ -17,7 +17,7 @@ import { getDb } from "../../db/client";
 import { releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
 import type { OnshapeApi } from "../../lib/onshape/client";
-import { failFastOnLongLimits } from "../../lib/workflow-steps";
+import { countWorkflow, failFastOnLongLimits } from "../../lib/workflow-steps";
 import {
     build,
     ConfigureError,
@@ -86,7 +86,20 @@ export class PushBranchWorkflow extends WorkflowEntrypoint<
     AppBindings,
     PushBranchParams
 > {
-    async run(
+    run(
+        event: WorkflowEvent<PushBranchParams>,
+        step: WorkflowStep
+    ): Promise<PushBranchOutput> {
+        return countWorkflow(
+            this.env,
+            "featurescript-push",
+            "push-branch",
+            step,
+            (counted) => this.push(event, counted)
+        );
+    }
+
+    private async push(
         event: WorkflowEvent<PushBranchParams>,
         step: WorkflowStep
     ): Promise<PushBranchOutput> {

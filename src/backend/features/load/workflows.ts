@@ -48,7 +48,7 @@ import { flagFailedLoads } from "./flag";
 import { releaseHold } from "./holds";
 import { loadGroup } from "./load-group";
 import { ONSHAPE_STEP_RETRIES, prefixSteps } from "./steps";
-import { failFastOnLongLimits } from "../../lib/workflow-steps";
+import { countWorkflow, failFastOnLongLimits } from "../../lib/workflow-steps";
 import { ensureWebhook } from "../webhooks/registration";
 import { type PlacementGroup, placeReleasedSets } from "../releases/place";
 
@@ -61,7 +61,17 @@ export class ReloadLibraryWorkflow extends WorkflowEntrypoint<
     AppBindings,
     ReloadParams
 > {
-    async run(
+    run(event: WorkflowEvent<ReloadParams>, step: WorkflowStep): Promise<void> {
+        return countWorkflow(
+            this.env,
+            "load",
+            "reload-library",
+            step,
+            (counted) => this.reload(event, counted)
+        );
+    }
+
+    private async reload(
         event: WorkflowEvent<ReloadParams>,
         step: WorkflowStep
     ): Promise<void> {
