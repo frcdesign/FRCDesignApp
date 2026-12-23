@@ -12,13 +12,13 @@ import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
-import { vendorEnum } from "../../fs/src/cli/vendors.ts";
+import { VENDORS, type VendorId, vendorEnum } from "../../fs/src/cli/vendors.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
 export const INCH = 0.0254;
 
-export const TubePlugVendor = vendorEnum("TubePlugVendor", ["WCP", "REV", "TTB", "SWYFT", "SDS", "LAI"]);
+export const TubePlugVendor = vendorEnum("TubePlugVendor", ["WCP", "REV", "THRIFTYBOT", "SWYFT", "SDS", "LAI"]);
 
 // Each tube's outside, width by height, in inches
 export const TUBES: Record<string, [string, number, number]> = {
@@ -89,10 +89,8 @@ function sides(tube: string, axes: readonly ("X" | "Y")[] = ["X", "Y"]): SideHol
     return axes.flatMap((axis) => row(axis === "X" ? height : width).map((offset): SideHole => [axis, offset]));
 }
 
-/** sRGB, 0 to 255 */
-export type Rgb = readonly [number, number, number];
-export const BLACK_ANODIZE: Rgb = [55, 55, 55];
-export const CLEAR_ALUMINUM: Rgb = [230, 230, 230];
+/** The plug's finish, by robotProperties.fs's color. */
+export type Appearance = "BLACK" | "LIGHT_GRAY";
 
 export class Plug {
     constructor(
@@ -101,7 +99,7 @@ export class Plug {
         readonly section: [number, number],
         readonly endHoles: EndHole[],
         readonly sideHoles: SideHole[],
-        readonly color: Rgb,
+        readonly appearance: Appearance,
         /** Sold for a thicker wall, with a printed sleeve for this one: the aluminum plug's section, in inches. */
         readonly core?: [number, number],
         readonly lightened = false
@@ -112,11 +110,6 @@ export class Plug {
     }
 }
 
-// Every plug is 0.75 in long, its side holes 0.5 in into the tube, as each vendor's drawings or pages have them
-export const LENGTH = 0.75;
-export const SIDE_HOLE_DEPTH = 0.5;
-// The block's corners, rounded to sit past the tube's inside corners
-export const CORNER_RADIUS = 0.06;
 // What a plug's section leaves of the tube's inside, where its vendor doesn't publish it: Last Anvil's and The Thrifty
 // Bot's, 0.0075 in a side
 const CLEARANCE = 0.015;
@@ -139,12 +132,12 @@ function wcp(tube: string, wall: string, partNumber: string): [Key, Plug] {
         TUBE_2X2: five(1)
     };
     // WCP calls its fit slip to light press
-    return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.005), ends[tube]!, sides(tube), CLEAR_ALUMINUM)];
+    return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.005), ends[tube]!, sides(tube), "LIGHT_GRAY")];
 }
 
 function rev(tube: string, wall: string, partNumber: string, section: [number, number]): [Key, Plug] {
     const [, width] = TUBES[tube]!;
-    return [["REV", tube, wall], new Plug(partNumber, section, endRow(width), sides(tube), BLACK_ANODIZE)];
+    return [["REV", tube, wall], new Plug(partNumber, section, endRow(width), sides(tube), "BLACK")];
 }
 
 function thriftyBot(tube: string, wall: string): [Key, Plug] {
@@ -156,25 +149,25 @@ function thriftyBot(tube: string, wall: string): [Key, Plug] {
         TUBE_2X2: [-0.5, 0, 0.5].flatMap((y) => endRow(2).map(([x]): EndHole => [x, y, true]))
     };
     const core = wall === "WALL_1_8" ? undefined : fits(tube, "WALL_1_8");
-    return [["TTB", tube, wall], new Plug(partNumbers[tube], fits(tube, wall), ends[tube]!, sides(tube), BLACK_ANODIZE, core)];
+    return [["THRIFTYBOT", tube, wall], new Plug(partNumbers[tube], fits(tube, wall), ends[tube]!, sides(tube), "BLACK", core)];
 }
 
 function swyft(tube: string, wall: string, partNumber: string, { sleeve = false, lightened = false } = {}): [Key, Plug] {
     const [, width] = TUBES[tube]!;
     const ends = tube === "TUBE_1X1" ? five(0.375) : endRow(width);
     const core = sleeve ? fits(tube, "WALL_1_8") : undefined;
-    return [["SWYFT", tube, wall], new Plug(partNumber, fits(tube, wall), ends, sides(tube), BLACK_ANODIZE, core, lightened)];
+    return [["SWYFT", tube, wall], new Plug(partNumber, fits(tube, wall), ends, sides(tube), "BLACK", core, lightened)];
 }
 
 function sds(tube: string): [Key, Plug] {
     const [, width] = TUBES[tube]!;
     // Tapped through the 1 in direction only, so long screws pass through
-    return [["SDS", tube, "WALL_1_16"], new Plug(undefined, fits(tube, "WALL_1_16"), endRow(width), sides(tube, ["Y"]), CLEAR_ALUMINUM)];
+    return [["SDS", tube, "WALL_1_16"], new Plug(undefined, fits(tube, "WALL_1_16"), endRow(width), sides(tube, ["Y"]), "LIGHT_GRAY")];
 }
 
 function lai(tube: string, wall: string, partNumber: string, section: [number, number]): [Key, Plug] {
     const ends = tube === "TUBE_1X1" ? five(0.375) : endRow(2);
-    return [["LAI", tube, wall], new Plug(partNumber, section, ends, sides(tube), CLEAR_ALUMINUM)];
+    return [["LAI", tube, wall], new Plug(partNumber, section, ends, sides(tube), "LIGHT_GRAY")];
 }
 
 /**
@@ -268,6 +261,11 @@ export function plugName([, tube, wall]: Key, plug: Plug): string {
     return `${kind} (${TUBES[tube]![0]}, ${wallName(wall)})`;
 }
 
+/** The plug's Vendor property. */
+function company([vendor]: Key): string {
+    return VENDORS[vendor as VendorId].company;
+}
+
 // A sleeved plug's material, as tubePlugs.fs names it
 export const SLEEVED_MATERIAL = "Aluminum - 6061 and PLA";
 
@@ -311,7 +309,7 @@ export class Record_ {
     manifest(): Record<string, unknown> {
         return partManifest(this.values, {
             name: this.name,
-            vendor: TubePlugVendor.names![this.key[0]],
+            vendor: company(this.key),
             partNumber: this.plug.partNumber || undefined,
             material: this.plug.sleeve ? SLEEVED_MATERIAL : "Aluminum - 6061",
             mass: publishedMass(this.plug)
@@ -340,17 +338,14 @@ function plugFields(key: Key, plug: Plug): string {
     return fsFields({
         width: inch(plug.section[0]),
         height: inch(plug.section[1]),
-        length: inch(LENGTH),
-        cornerRadius: inch(CORNER_RADIUS),
         endHoles: list(plug.endHoles.map(([x, y, tapped]) => list([inch(x), inch(y), String(tapped)]))),
         sideHoles: list(plug.sideHoles.map(([axis, offset]) => list([string(axis), inch(offset)]))),
-        sideHoleDepth: inch(SIDE_HOLE_DEPTH),
         name: string(plugName(key, plug)),
-        vendor: string(TubePlugVendor.names![key[0]]!),
+        vendor: string(company(key)),
         ...(plug.partNumber ? { partNumber: string(plug.partNumber) } : {}),
         ...(plug.core ? { core: list(plug.core.map(inch)) } : {}),
         ...(publishedMass(plug) === undefined ? {} : { mass: `${number(publishedMass(plug)!)} * kilogram` }),
-        color: list(plug.color.map((c) => number(Math.round((c / 255) * 1e4) / 1e4)))
+        appearance: string(plug.appearance)
     });
 }
 

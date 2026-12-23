@@ -33,11 +33,12 @@ The configuration only offers what's made, so these show only in the feature's o
 
 Every plug is 6061 aluminum, at `ALUMINUM`'s density. REV's have REV's published weight (`publishedMass`) as their
 mass override, since the block leaves out their pockets. No other vendor publishes a weight, so the rest weigh what
-their aluminum does. A sleeved plug is `Aluminum - 6061 and PLA`, at the density of a 1/8 in wall plug
-in a PLA sleeve (`plugMaterial`).
+their aluminum does. A sleeved plug is `Aluminum - 6061 and PLA`, at the density of the sections of a 1/8 in wall plug
+and its PLA sleeve together (`plugMaterial`).
 
-REV's, The Thrifty Bot's and Swyft's are black anodized (sRGB 55, 55, 55); WCP's, SDS's and Last Anvil's are clear
-aluminum (230, 230, 230). Each has its vendor's short name as its Vendor, and its part number where the vendor has one.
+REV's, The Thrifty Bot's and Swyft's are black anodized (`BLACK`); WCP's, SDS's and Last Anvil's are bare aluminum
+(`LIGHT_GRAY`). Each has its vendor's full name as its Vendor (`West Coast Products`, from `fs/src/cli/vendors.ts`), and
+its part number where the vendor has one.
 
 ## How it works
 
@@ -47,7 +48,7 @@ more than one. SDS makes plugs for 1/16 in wall only, so its Wall never shows. T
 enums, with no conditions.
 
 No vendor's plug has a cap: each is a block 0.75 in long, flush with the tube's end, tapped #10-32. Holes go down its end
-face, and across it 0.5 in into the tube, through the tube's walls at 0.5 in apart. Each is modeled from what its
+face, and across it 0.5 in into the tube, 0.5 in apart. Each is modeled from what its
 vendor publishes (`PLUGS`), not from its model:
 
 | Vendor | Source | Section | End face holes |
@@ -65,13 +66,16 @@ normal 2 x 1's broad sides, which are 1/8 in (`inside`).
 
 `libraryTubePlug`:
 
-1. Resolves each choice with the bearings' `resolveChoices`: a hidden input keeps whatever it was last set to, so it
+1. Resolves each choice with `resolveChoices` (`core/choices.fs`): a hidden input keeps whatever it was last set to, so it
    stands for the one option made there. Anything else not made is an error.
 2. Extrudes its section down from the origin, its corners rounded 0.06 in (`skRoundedRectangle`).
-3. Cuts its holes through the block (`cutHoles`): one sketch of every hole for each way they're drilled (down the end,
-   across along X, across along Y), each extruded, then one subtraction. It finds each hole's faces among the
-   cylinders the group made, by axis and diameter, since holes cross. It marks them as the std Hole feature would:
-   tapped #10-32 through, with a cosmetic thread, or a #10 clearance hole.
+3. Cuts its holes (`cutHoles`): one sketch for each way they're drilled (`holeGroups`), each extruded, then one
+   subtraction.
+   - Holes down the end and along Y go through.
+   - Holes along X are tapped in from each side, stopping 0.1 in short of the axis of the outermost hole along Y. The
+     outside is the same as a through hole's.
+   - A through hole's faces are found by axis and diameter, since holes cross, and a blind one's by its start.
+   - Each is marked as the std Hole feature would: tapped #10-32, with a cosmetic thread, or a #10 clearance hole.
 4. Adds a mate connector at the origin pointing up out of the tube (`mateConnector`), and one on its bottom pointing down
    (`bottomMateConnector`). Then it deletes the sketches and sets the part's properties.
 
@@ -79,6 +83,9 @@ There are no `try`s.
 
 ## Issues found
 
+- Every configuration builds offline as one solid (`fs/tests/featurescript/tube-plugs.test.ts`).
+- The real plugs' holes along X go through. They stop short here because brepkit can't cut three holes crossing at one
+  point, so a plug without a published weight weighs a little more than it would.
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
 - Pockets aren't modeled: REV's end face pockets, WCP's 2 x 2 pockets, Last Anvil's 2 x 1 recess, and Swyft's lightened
   plugs are solid blocks here.
@@ -86,7 +93,7 @@ There are no `try`s.
 - Swyft's page lists one SKU, SR-ENDCAP-01, not the SR-TUBEBLOCK part numbers here, and its printed adapters are
   for teams to print, not sold with the plug.
 - `skRoundedRectangle` draws what the elevator blocks' `roundedRect` does; a shared builder should replace both.
-- Hole depths aren't published by WCP, The Thrifty Bot or Swyft, so every hole goes through.
+- Hole depths aren't published by WCP, The Thrifty Bot or Swyft, so their end face holes go through.
 - REV lists REV-21-2711 as the 2 x 1 Light and REV-21-2710 as the normal, the reverse of FRCDesignLib's records; this
   follows REV.
 - WCP's 2 x 1 corner holes' ±0.25 in spacing is scaled from its diagram, and Swyft's holes are read from photos.
