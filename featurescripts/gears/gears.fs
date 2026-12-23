@@ -8,9 +8,7 @@ import(path : "core/robotProperties.fs", version : "");
 import(path : "core/bore.fs", version : "");
 // SPLINE_XS_BORE_CLEARANCES, its close fit
 import(path : "core/boreProfiles.gen.fs", version : "");
-import(path : "core/text.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
-import(path : "gears/turnedGear.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "gears/gearTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
@@ -20,11 +18,9 @@ import(path : "core/choices.fs", version : "");
  * configuration sets every parameter and offers only what's made (see gearTables.ts), so this dialog is a flat list of
  * enums.
  *
- * Each gear is built as its vendor's STEP file has it, centered on the origin along the Z axis, its teeth's faces about
- * the origin. WCP's 20 DP SplineXS, hex and HXL gears are built from what's measured of them: their teeth, hub, bore,
- * pocket, MotionX holes and engraving, each where WCP's model puts it. Every other gear is turned about its axis from
- * the dimensions measured of its kind (`buildTurnedGear`). It has a mate connector at the origin pointing up, and one on
- * each end, pointing out.
+ * Each gear is built from its named dimensions, centered on the origin along the Z axis, its teeth's faces about the
+ * origin: its teeth, joined to a center turned about the axis, with its bore and holes cut through. It has a mate
+ * connector at the origin pointing up, and one on each end, pointing out.
  */
 annotation { "Feature Type Name" : "Gear",
         "Feature Type Description" : "A gear from FRCDesign's library, centered on the origin." ~ CREDIT }
@@ -57,85 +53,51 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
         {
             throw regenError("Selected vendor does not make this gear with these teeth, change the teeth.", ["teeth"]);
         }
-        const gear = choices.made;
+        const vendor = choices.definition.vendor;
+        const gear = mergeMaps(choices.made, {
+                    "vendor" : GEAR_VENDOR_NAMES[vendor],
+                    "diametralPitch" : DIAMETRAL_PITCHES[choices.definition.pitch]
+                });
+
+        const cuts = qUnion([boreTools(context, id + "bore", choices.definition.bore, gear), holeTools(context, id + "holes", gear)]);
+        const center = buildCenter(context, id + "center", gear);
+        const teeth = buildTeeth(context, id + "teeth", gear);
+        const hasRim = rimRadius(gear) != undefined;
+        const body = hasRim ? center : teeth;
+        if (hasRim)
+        {
+            // Cut before the teeth are joined, as a boolean on a few faces is far faster than on every tooth's
+            subtract(context, id + "cut", center, cuts);
+        }
+        if (!isQueryEmpty(context, center))
+        {
+            opBoolean(context, id + "join", {
+                        "tools" : hasRim ? qUnion([center, teeth]) : qUnion([teeth, center]),
+                        "operationType" : BooleanOperationType.UNION
+                    });
+        }
+        if (!hasRim)
+        {
+            subtract(context, id + "cut", body, cuts);
+        }
+
         const ends = gearEnds(gear);
-
-        var body;
-        if (gear.kind != undefined)
-        {
-            // 1. Turned about its axis, its bore, notches and holes cut through
-            body = buildTurnedGear(context, id, gear, libraryGearForm(gear));
-            for (var i, engraving in gear.text)
-            {
-                engrave(context, id + ("text" ~ i), body, engraving);
-            }
-        }
-        else
-        {
-            // 1. Its teeth, and its hub
-            body = buildGearBody(context, id, gear);
-
-            // 2. Its pocket, MotionX holes, hub notch and engraving
-            if (gear.pocket != undefined)
-            {
-                cutPocket(context, id + "pocket", body, gear);
-            }
-            if (gear.motionX != undefined)
-            {
-                cutMotionX(context, id + "motionX", body, gear);
-            }
-            if (gear.notch != undefined)
-            {
-                cutNotch(context, id + "notch", body, gear);
-            }
-            for (var i, engraving in gear.text)
-            {
-                engrave(context, id + ("text" ~ i), body, engraving);
-            }
-
-            // 3. Its bore
-            cutBores(context, id + "bore", gearBore(choices.definition.bore, gear), [rotatedPlane(gear.bore.angle)], [undefined], [body],
-                function(rebuildId is Id)
-                {
-                    buildGearBody(context, rebuildId, gear);
-                });
-        }
-
-        // 4. Seat it, and mark its ends, each pointing out
-        opMateConnector(context, id + "mateConnector", {
-                    "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
-                    "owner" : body
-                });
-        opMateConnector(context, id + "topMateConnector", {
-                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, ends.top), X_DIRECTION, Z_DIRECTION),
-                    "owner" : body
-                });
-        opMateConnector(context, id + "bottomMateConnector", {
-                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, ends.bottom), X_DIRECTION, -Z_DIRECTION),
-                    "owner" : body
-                });
-
+        addEndConnectors(context, id, body, 0 * meter, ends.bottom, ends.top);
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        const made = gearMaterial(gear, choices.definition.vendor);
+        const made = gearMaterial(gear, vendor);
         setPartProperties(context, body, gear, made.material, made.appearance);
     });
 
-// A fillet's radius, as a fraction of the full round's: vendors' are as full as fits below the involute
-const ROOT_FILLET = 1;
+const DIAMETRAL_PITCHES = { (GearPitch.DP_10) : 10, (GearPitch.DP_20) : 20, (GearPitch.DP_32) : 32 };
 
 /**
- * Where a gear ends along Z: its hub's or its teeth's ends about the origin, or a sectioned gear's own.
+ * Where a gear ends along Z: its hubs' ends, or its teeth's faces.
  *
  * @returns {{ "top" : ValueWithUnits, "bottom" : ValueWithUnits }}
  */
 export function gearEnds(gear is map) returns map
 {
-    if (gear.top != undefined)
-    {
-        return { "top" : gear.top, "bottom" : gear.bottom };
-    }
-    const top = max(gear.faceWidth, gear.hubLength ?? 0 * meter) / 2;
-    return { "top" : top, "bottom" : -top };
+    return { "top" : gear.hubs?.top?.end ?? gear.faceWidth / 2, "bottom" : -(gear.hubs?.bottom?.end ?? gear.faceWidth / 2) };
 }
 
 /**
@@ -144,10 +106,10 @@ export function gearEnds(gear is map) returns map
  */
 export function libraryGearForm(gear is map) returns map
 {
-    var form = getGearForm(inch / gear.diametralPitch, gear.teeth, gear.pressureAngle, ROOT_FILLET, gear.flankOffset);
+    var form = getGearForm(inch / gear.diametralPitch, gear.teeth, gear.pressureAngle, 0, gear.flankOffset);
     form.tipRadius = gear.tipRadius;
     form.rootRadius = gear.rootRadius;
-    // Vendors' involutes reach down to the base circle (or the root, above it), with the largest fillet below that fits
+    // Where its involutes start: the base circle, or the root, above it
     form.contactRadius = max(form.baseRadius, form.rootRadius);
     // A pinion thickened to mesh at a larger center distance is nearly pointed: where its involutes would meet below
     // its tip, its tip is where they're TIP_LAND apart
@@ -186,230 +148,316 @@ function rotatedPlane(angle is ValueWithUnits) returns Plane
     return plane(WORLD_ORIGIN, Z_DIRECTION, vector(cos(angle), sin(angle), 0));
 }
 
-function buildGearBody(context is Context, id is Id, gear is map) returns Query
+/** Extrudes `entities` along Z from `bottom` to `top`, sketched in the XY plane. */
+function extrudeBetween(context is Context, id is Id, entities is Query, bottom is ValueWithUnits, top is ValueWithUnits) returns Query
 {
-    sketchGearProfile(context, id + "profile", rotatedPlane(gear.toothAngle), libraryGearForm(gear), undefined);
-    opExtrude(context, id + "teeth", {
-                "entities" : qCreatedBy(id + "profile", EntityType.FACE),
+    opExtrude(context, id, {
+                "entities" : entities,
                 "direction" : Z_DIRECTION,
                 "endBound" : BoundingType.BLIND,
-                "endDepth" : gear.faceWidth / 2,
+                "endDepth" : top,
                 "startBound" : BoundingType.BLIND,
-                "startDepth" : gear.faceWidth / 2
+                "startDepth" : -bottom
             });
-    const body = qCreatedBy(id + "teeth", EntityType.BODY);
-    if (gear.hubLength != undefined)
-    {
-        const sketch = newSketchOnPlane(context, id + "hubSketch", { "sketchPlane" : XY_PLANE });
-        skCircle(sketch, "hub", { "center" : vector(0, 0) * meter, "radius" : gear.hubDiameter / 2 });
-        skSolve(sketch);
-        opExtrude(context, id + "hub", {
-                    "entities" : qCreatedBy(id + "hubSketch", EntityType.FACE),
-                    "direction" : Z_DIRECTION,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : gear.hubLength / 2,
-                    "startBound" : BoundingType.BLIND,
-                    "startDepth" : gear.hubLength / 2
-                });
-        opBoolean(context, id + "joinHub", {
-                    "tools" : qUnion([body, qCreatedBy(id + "hub", EntityType.BODY)]),
-                    "operationType" : BooleanOperationType.UNION
-                });
-    }
-    cleanup(context, id + "deleteProfile", qUnion([qCreatedBy(id + "profile", EntityType.BODY), qCreatedBy(id + "hubSketch", EntityType.BODY)]));
-    return body;
+    return qCreatedBy(id, EntityType.BODY);
 }
 
 /**
- * The pocket's cross section, in the plane of the axis (x out from it, y along it): between its walls, down from a face
- * to the web, its inner and outer corners filleted. A one sided pocket opens up or down, its web on the other face; a two
- * sided one is open both ways, about a web in the middle.
- *
- * @returns {array} : Each side's outline, as points and the fillets' middles: `{ "points", "fillets" }`.
+ * The teeth, their faces about the origin: solid to the axis, or a rim in to `rimRadius`.
  */
-export function pocketSections(gear is map) returns array
+function buildTeeth(context is Context, id is Id, gear is map) returns Query
 {
-    const pocket = gear.pocket;
-    const inner = pocket.innerDiameter / 2;
-    const outer = pocket.outerDiameter / 2;
-    const face = gear.faceWidth / 2;
-    const floors = pocket.sides == 2 ? [pocket.web / 2, -pocket.web / 2] : [pocket.opensUp ? pocket.web - face : face - pocket.web];
-    var sections = [];
-    for (var floor in floors)
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    const form = libraryGearForm(gear);
+    const profile = toothProfile(form);
+    const pitch = 360 * degree / form.teeth;
+    const at = function(corner is array, angle is ValueWithUnits) returns Vector
+        {
+            return corner[0] * vector(cos(angle + corner[1]), sin(angle + corner[1]));
+        };
+    for (var tooth = 0; tooth < form.teeth; tooth += 1)
     {
-        const up = pocket.sides == 1 ? (pocket.opensUp ? 1 : -1) : (floor > 0 * meter ? 1 : -1);
-        // Past the face, so the cut leaves no sliver
-        const open = up * (face + 0.01 * inch);
-        const r = pocket.fillet;
-        const corner = function(x is ValueWithUnits, sign is number) returns map
-            {
-                // The fillet's center is r in from the wall and r off the floor
-                const center = vector(x + sign * r, floor + up * r);
-                return {
-                        "start" : vector(x, floor + up * r),
-                        "mid" : center + vector(-sign * cos(45 * degree), -up * sin(45 * degree)) * r,
-                        "end" : vector(x + sign * r, floor)
-                    };
-            };
-        sections = append(sections, {
-                    "open" : open,
-                    "inner" : corner(inner, 1),
-                    "outer" : corner(outer, -1),
-                    "innerRadius" : inner,
-                    "outerRadius" : outer
-                });
+        for (var i, arc in profile)
+        {
+            const angle = gear.toothAngle + tooth * pitch;
+            skArc(sketch, "tooth" ~ tooth ~ "_" ~ i, { "start" : at(arc[0], angle), "mid" : at(arc[1], angle), "end" : at(arc[2], angle) });
+        }
     }
-    return sections;
-}
-
-function cutPocket(context is Context, id is Id, body is Query, gear is map)
-{
-    // Sketched in the XZ plane: x out from the axis, y along it
-    const sectionPlane = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
-    var tools = [];
-    for (var i, section in pocketSections(gear))
+    const rim = rimRadius(gear);
+    if (rim != undefined)
     {
-        const sketchId = id + ("section" ~ i);
-        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : sectionPlane });
-        skLineSegment(sketch, "innerWall", { "start" : vector(section.innerRadius, section.open), "end" : section.inner.start });
-        skArc(sketch, "innerFillet", section.inner);
-        skLineSegment(sketch, "floor", { "start" : section.inner.end, "end" : section.outer.end });
-        skArc(sketch, "outerFillet", { "start" : section.outer.end, "mid" : section.outer.mid, "end" : section.outer.start });
-        skLineSegment(sketch, "outerWall", { "start" : section.outer.start, "end" : vector(section.outerRadius, section.open) });
-        skLineSegment(sketch, "open", { "start" : vector(section.outerRadius, section.open), "end" : vector(section.innerRadius, section.open) });
-        skSolve(sketch);
-        opRevolve(context, id + ("revolve" ~ i), {
-                    "entities" : qCreatedBy(sketchId, EntityType.FACE),
-                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
-                    "angleForward" : 360 * degree
-                });
-        tools = append(tools, qCreatedBy(id + ("revolve" ~ i), EntityType.BODY));
+        skCircle(sketch, "rim", { "center" : vector(0, 0) * meter, "radius" : rim });
     }
-    opBoolean(context, id + "cut", {
-                "tools" : qUnion(tools),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-}
-
-function cutMotionX(context is Context, id is Id, body is Query, gear is map)
-{
-    const depth = max(gear.faceWidth, gear.hubLength ?? 0 * meter);
-    cutHoles(context, id, body, { "bottom" : -depth, "top" : depth, "shapes" : MOTION_X_HOLES[gear.motionX] });
-}
-
-/**
- * The notch: a slot `NOTCH_WIDTH` wide from the axis out, a little way into an end: down the hub to the teeth's face,
- * or into the face itself.
- */
-const NOTCH_WIDTH = 0.0625 * inch;
-
-function cutNotch(context is Context, id is Id, body is Query, gear is map)
-{
-    const notch = gear.notch;
-    const up = notch.top ? 1 : -1;
-    const along = vector(cos(notch.angle), sin(notch.angle), 0);
-    const end = plane(vector(0 * meter, 0 * meter, up * max(gear.faceWidth, gear.hubLength ?? 0 * meter) / 2), up * Z_DIRECTION, along);
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : end });
-    skRectangle(sketch, "slot", {
-                "firstCorner" : vector(0 * meter, -NOTCH_WIDTH / 2),
-                "secondCorner" : vector(notch.outerRadius, NOTCH_WIDTH / 2)
-            });
     skSolve(sketch);
-    opExtrude(context, id + "tool", {
-                "entities" : qCreatedBy(id + "sketch", EntityType.FACE),
-                "direction" : -end.normal,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : notch.depth,
-                "startBound" : BoundingType.BLIND,
-                "startDepth" : 0.01 * inch
-            });
-    opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "tool", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
+    return extrudeBetween(context, id + "extrude", qSketchRegion(id + "sketch", true), -gear.faceWidth / 2, gear.faceWidth / 2);
 }
 
 /**
- * The way an engraving's face points, out of the gear: it's read from there.
+ * A tooth about angle 0, as four arcs, each its start, middle and end as a radius and angle: up a flank, across its tip,
+ * down the other flank, and along the root to the next tooth. A flank is one arc through its involute's middle and tip,
+ * and its foot on the root circle, straight down from where the involute starts.
  */
-export function engravingNormal(engraving is map) returns Vector
+export function toothProfile(form is map) returns array
 {
-    return engraving.top ? Z_DIRECTION : -Z_DIRECTION;
+    const flank = function(radius is ValueWithUnits) returns ValueWithUnits
+        {
+            return toothHalfAngle(form, max(radius, form.contactRadius));
+        };
+    const root = form.rootRadius;
+    const middle = (form.contactRadius + form.tipRadius) / 2;
+    const tip = form.tipRadius;
+    const pitch = 360 * degree / form.teeth;
+    return [
+            [[root, -flank(root)], [middle, -flank(middle)], [tip, -flank(tip)]],
+            [[tip, -flank(tip)], [tip, 0 * degree], [tip, flank(tip)]],
+            [[tip, flank(tip)], [middle, flank(middle)], [root, flank(root)]],
+            [[root, flank(root)], [root, pitch / 2], [root, pitch - flank(root)]]
+        ];
 }
+
+// A gear without pockets, but with roots this far out, has a rim this deep: outside any holes
+const RIM_ROOT_RADIUS = 1 * inch;
+const RIM_DEPTH = 0.1 * inch;
 
 /**
- * Engraves a run of text as WCP does: round the circle, its letters' tops facing out, sketched on the engraving's floor
- * (a little into its face, where WCP's model has it) and cut from there out of the face.
+ * The inside of the rim the teeth are built on, joined to a center built apart from them: a pocketed gear's pockets'
+ * outer wall, or a large gear's just inside its roots. A small gear has none (`undefined`).
  */
-function engrave(context is Context, id is Id, body is Query, engraving is map)
+function rimRadius(gear is map)
 {
-    const normal = engravingNormal(engraving);
-    const regions = arcTextFacing(context, id + "text", engraving.text, engraving.radius, engraving.height, engraving.z, engraving.angle, normal);
-    opExtrude(context, id + "tool", {
-                "entities" : regions,
-                "direction" : normal,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : 0.01 * inch
-            });
-    opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "tool", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-    cleanup(context, id + "deleteText", qCreatedBy(id + "text", EntityType.BODY));
+    const pocket = gear.pockets?.top ?? gear.pockets?.bottom;
+    if (pocket != undefined)
+    {
+        return pocket.outerDiameter / 2;
+    }
+    return gear.rootRadius > RIM_ROOT_RADIUS ? gear.rootRadius - RIM_DEPTH : undefined;
 }
 
-/**
- * A gear's bore, as `cutBores` cuts it: a hex as WCP sizes it (its corners rounded, for a rounded hex), WCP's HXL bore,
- * or a SplineXS spline at a close fit.
- */
-export function gearBore(bore is GearBore, gear is map) returns Bore
+/** What's about the axis: the hubs, and out into a rim, the web. Nothing, for a gear with neither. */
+function buildCenter(context is Context, id is Id, gear is map) returns Query
 {
-    if (bore == GearBore.SPLINE_XS)
+    if (gear.hubs == undefined && rimRadius(gear) == undefined)
     {
-        return {
-                    "shape" : BoreShape.SPLINE,
-                    "across" : splineDiameter(SplineType.SPLINE_XS),
-                    "splineType" : SplineType.SPLINE_XS,
-                    "clearance" : SPLINE_XS_BORE_CLEARANCES[Fit.CLOSE],
-                    "fit" : Fit.CLOSE,
-                    "parameters" : ["bore"],
-                    "chamferParameters" : []
-                } as Bore;
+        return qNothing();
     }
-    if (bore == GearBore.HXL)
-    {
-        return hxlBore(undefined, ["bore"]);
-    }
-    return {
-                "shape" : BoreShape.HEX,
-                "across" : gear.bore.across,
-                "clearance" : 0 * meter,
-                "roundedDiameter" : gear.bore.roundedDiameter,
-                "parameters" : ["bore"],
-                "chamferParameters" : []
-            } as Bore;
+    return revolvePolygons(context, id, [concatenateArrays([centerSide(gear, "bottom"), reverse(centerSide(gear, "top"))])]);
 }
 
-const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
+// How far the web reaches into the rim, and a cut starts outside the face it opens through
+const OVERLAP = 0.03 * inch;
 
-/**
- * A gear's material and color: WCP's aluminum is 7075-T6, and AndyMark doesn't say, so its is 6061; steel is 4140,
- * black but for AndyMark's, which is zinc plated.
- *
- * @returns {{ "material" : Material, "appearance" : Color }}
- */
-export function gearMaterial(gear is map, vendor is GearVendor) returns map
+const SIDES = { "bottom" : -1, "top" : 1 };
+
+/** One side of the center's section through the axis (x out from it, y along it), from the axis out. */
+export function centerSide(gear is map, side is string) returns array
 {
-    if (gear.material == GearMaterial.ALUMINUM)
+    const sign = SIDES[side];
+    const face = gear.faceWidth / 2;
+    const hub = gear.hubs?[side];
+    const pocket = gear.pockets?[side];
+    var points = [];
+    if (hub != undefined)
     {
-        return { "material" : vendor == GearVendor.WCP ? ALUMINUM_7075 : ALUMINUM, "appearance" : vendor == GearVendor.AM ? ANDYMARK_ALUMINUM_GEAR : WCP_ALUMINUM_GEAR };
+        const chamfer = hub.chamfer ?? 0 * meter;
+        points = [vector(hub.diameter / 2 - chamfer, hub.end), vector(hub.diameter / 2, hub.end - chamfer)];
     }
-    if (gear.material == GearMaterial.BRASS)
+    if (pocket != undefined)
     {
-        return { "material" : BRASS, "appearance" : BRASS_YELLOW };
+        if (hub == undefined || !tolerantEquals(hub.diameter, pocket.innerDiameter))
+        {
+            // A boss about the axis up to the face, wider than the hub on it
+            points = concatenateArrays([points, hub == undefined ? [] : [vector(hub.diameter / 2, face)], [vector(pocket.innerDiameter / 2, face)]]);
+        }
+        points = concatenateArrays([points, [vector(pocket.innerDiameter / 2, pocket.floor), vector(rimRadius(gear) + OVERLAP, pocket.floor)]]);
     }
-    return { "material" : STEEL, "appearance" : vendor == GearVendor.AM ? MEDIUM_GRAY : BLACK };
-}
+    else if (rimRadius(gear) != undefined)
+    {
+        // The web's face, flush with the teeth's
+        points = concatenateArrays([points, hub == undefined ? [] : [vector(hub.diameter / 2, face)], [vector(rimRadius(gear) + OVERLAP, face)]]);
+    }
+    else if (hub == undefined)
+    {
+        // Ends inside the teeth
+        points = [vector(gear.hubs[side == "top" ? "bottom" : "top"].diameter / 2, 0 * meter)];
+    }
+    points = concatenateArrays([[vector(0 * meter, points[0][1])], points]);
+    var distinct = [];
+    for (var point in points)
+    {
+        const placed = vector(point[0], sign * point[1]);
+        if (distinct == [] || !tolerantEquals(placed, distinct[size(distinct) - 1]))
+        {
+            distinct = append(distinct, placed);
+        }
+    }
+    return distinct;
+    }
+
+    /** What cuts the bore: `gearBore`, and a round one's counterbore, up from the bottom. */
+    function boreTools(context is Context, id is Id, bore is GearBore, gear is map) returns Query
+    {
+        const ends = gearEnds(gear);
+        var cut = gearBore(bore, gear);
+        cut.depth = max(ends.top, -ends.bottom) + OVERLAP;
+        const tool = boreTool(context, id + "bore", cut, rotatedPlane(gear.bore?.angle ?? 0 * degree));
+        const counterbore = gear.bore?.counterbore;
+        if (counterbore == undefined)
+        {
+            return tool;
+        }
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skCircle(sketch, "counterbore", { "center" : vector(0, 0) * meter, "radius" : counterbore.diameter / 2 });
+        skSolve(sketch);
+        const wide = extrudeBetween(context, id + "counterbore", qSketchRegion(id + "sketch"), ends.bottom - OVERLAP, counterbore.top);
+        return qUnion([tool, wide]);
+    }
+
+    /** What cuts the holes through the web: each a circle, or a slot between two alike. */
+    function holeTools(context is Context, id is Id, gear is map) returns Query
+    {
+        if (gear.holes == undefined)
+        {
+            return qNothing();
+        }
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        for (var i, hole in GEAR_HOLES[gear.holes])
+        {
+            const start = vector(hole[0][0], hole[0][1]) * inch;
+            const radius = hole[0][2] * inch;
+            if (size(hole) == 1)
+            {
+                skCircle(sketch, "hole" ~ i, { "center" : start, "radius" : radius });
+                continue;
+            }
+            const end = vector(hole[1][0], hole[1][1]) * inch;
+            const along = normalize(end - start) * radius;
+            const across = vector(-along[1], along[0]);
+            skLineSegment(sketch, "left" ~ i, { "start" : start + across, "end" : end + across });
+            skArc(sketch, "end" ~ i, { "start" : end + across, "mid" : end + along, "end" : end - across });
+            skLineSegment(sketch, "right" ~ i, { "start" : end - across, "end" : start - across });
+            skArc(sketch, "start" ~ i, { "start" : start - across, "mid" : start - along, "end" : start + across });
+        }
+        skSolve(sketch);
+        const ends = gearEnds(gear);
+        return extrudeBetween(context, id + "extrude", qSketchRegion(id + "sketch"), ends.bottom - OVERLAP, ends.top + OVERLAP);
+    }
+
+    /**
+     * A gear's bore: a spline or HXL bore as core/bore.fs has it, or a hex (its corners rounded, for a rounded hex), keyed,
+     * Falcon spline or round bore of its vendor's sizes.
+     */
+    export function gearBore(bore is GearBore, gear is map) returns Bore
+    {
+        if (bore == GearBore.HXL)
+        {
+            return hxlBore(undefined, ["bore"]);
+        }
+        if (bore == GearBore.SPLINE_XS)
+        {
+            return libraryBore({
+                        "shape" : BoreShape.SPLINE,
+                        "across" : splineDiameter(SplineType.SPLINE_XS),
+                        "splineType" : SplineType.SPLINE_XS,
+                        "clearance" : SPLINE_XS_BORE_CLEARANCES[Fit.CLOSE],
+                        "fit" : Fit.CLOSE
+                    });
+        }
+        if (bore == GearBore.SPLINE_XL)
+        {
+            return libraryBore({ "shape" : BoreShape.SPLINE, "across" : splineDiameter(SplineType.SPLINE_XL), "splineType" : SplineType.SPLINE_XL });
+        }
+        const sizes = gear.bore;
+        if (sizes.across != undefined)
+        {
+            return libraryBore({ "shape" : BoreShape.HEX, "across" : sizes.across, "roundedDiameter" : sizes.roundedDiameter });
+        }
+        if (sizes.grooves != undefined)
+        {
+            return libraryBore({ "shape" : BoreShape.ROUND, "across" : sizes.minorDiameter, "outline" : falconOutline(sizes) });
+        }
+        return libraryBore({
+                    "shape" : BoreShape.ROUND,
+                    "across" : sizes.diameter,
+                    "outline" : sizes.keyWidth == undefined ? undefined : keyOutline(sizes)
+                });
+    }
+
+    function libraryBore(bore is map) returns Bore
+    {
+        return mergeMaps({ "clearance" : 0 * meter, "parameters" : ["bore"], "chamferParameters" : [] }, bore) as Bore;
+    }
+
+    /** A keyed bore's outline, as `skSection` draws it: its circle, and its key's slot along X. */
+    export function keyOutline(bore is map) returns array
+    {
+        const r = bore.diameter / 2 / millimeter;
+        const side = bore.keyWidth / 2 / millimeter;
+        const reach = bore.keyReach / millimeter;
+        const meets = sqrt(r ^ 2 - side ^ 2);
+        return [
+                [1, meets, side, -r, 0, meets, -side],
+                [0, meets, -side, reach, -side],
+                [0, reach, -side, reach, side],
+                [0, reach, side, meets, side]
+            ];
+    }
+
+    /**
+     * A Falcon spline bore's outline, as `skSection` draws it: its grooves, the first along X, between arcs `minorAngle` wide
+     * of its minor circle. A groove's flanks run straight to an arc `majorAngle` wide of its major circle, or with none, it's
+     * one arc.
+     */
+    export function falconOutline(bore is map) returns array
+    {
+        const minor = bore.minorDiameter / 2 / millimeter;
+        const major = bore.majorDiameter / 2 / millimeter;
+        const pitch = 360 * degree / bore.grooves;
+        // Each groove's half width at the minor circle
+        const half = (pitch - bore.minorAngle) / 2;
+        const at = function(radius is number, angle is ValueWithUnits) returns array
+            {
+                return [radius * cos(angle), radius * sin(angle)];
+            };
+        var entities = [];
+        for (var k = 0; k < bore.grooves; k += 1)
+        {
+            const middle = k * pitch;
+            const start = at(minor, middle - half);
+            const end = at(minor, middle + half);
+            if (bore.majorAngle > 0 * degree)
+            {
+                const flankStart = at(major, middle - bore.majorAngle / 2);
+                const flankEnd = at(major, middle + bore.majorAngle / 2);
+                entities = append(entities, concatenateArrays([[0], start, flankStart]));
+                entities = append(entities, concatenateArrays([[1], flankStart, at(major, middle), flankEnd]));
+                entities = append(entities, concatenateArrays([[0], flankEnd, end]));
+            }
+            else
+            {
+                entities = append(entities, concatenateArrays([[1], start, at(major, middle), end]));
+            }
+            entities = append(entities, concatenateArrays([[1], end, at(minor, middle + pitch / 2), at(minor, middle + pitch - half)]));
+        }
+        return entities;
+    }
+
+    const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
+
+    /**
+     * A gear's material and color: WCP's aluminum is 7075-T6, and AndyMark doesn't say, so its is 6061; steel is 4140,
+     * black but for AndyMark's, which is zinc plated.
+     *
+     * @returns {{ "material" : Material, "appearance" : Color }}
+     */
+    export function gearMaterial(gear is map, vendor is GearVendor) returns map
+    {
+        if (gear.material == GearMaterial.ALUMINUM)
+        {
+            return { "material" : vendor == GearVendor.WCP ? ALUMINUM_7075 : ALUMINUM, "appearance" : vendor == GearVendor.AM ? ANDYMARK_ALUMINUM_GEAR : WCP_ALUMINUM_GEAR };
+        }
+        if (gear.material == GearMaterial.BRASS)
+        {
+            return { "material" : BRASS, "appearance" : BRASS_YELLOW };
+        }
+        return { "material" : STEEL, "appearance" : vendor == GearVendor.AM ? MEDIUM_GRAY : BLACK };
+    }
