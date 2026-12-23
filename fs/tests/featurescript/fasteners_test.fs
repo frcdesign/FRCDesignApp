@@ -357,3 +357,64 @@ function expectRetainerPoint(retainer is map, measured is Vector)
     }
     expectMatchesModel(nearest, measured);
 }
+export function testCountersunkRivetHeadMeetsBodyAtCountersinkAngle()
+{
+    const size = RIVET_SIZES[RivetSize.IN_3_16];
+    // 120 degrees
+    expectTolerantEquals(countersunkRivetHeadHeight(size), (0.348 - 0.1875) / 2 / tan(60 * degree) * inch);
+}
+
+export function testCountersunkRivetProfileIsFlushAndClosed()
+{
+    for (var sizeId, rivet in RIVET_SIZES)
+    {
+        const length = 0.5 * inch;
+        const points = countersunkRivetProfile(rivet, length);
+        const zero = 0 * meter;
+        // Closed, from its head's top edge at the origin's plane
+        expectEqual(points[0], points[size(points) - 1]);
+        expectEqual(points[0], vector(rivet.countersunkHeadDiameter / 2, zero));
+        expectTolerantEquals(points[1], vector(rivet.diameter / 2, -countersunkRivetHeadHeight(rivet)));
+        expectTrue(isIn(vector(zero, -length), points), "It reaches its tail on the axis.");
+        // Nothing stands above the top
+        for (var point in points)
+        {
+            expectTrue(point[1] <= zero, "It stands no higher than its top.");
+        }
+    }
+}
+
+export function testShoulderScrewProfileStepsInAtItsNeck()
+{
+    for (var vendor, diameters in SHOULDER_SCREWS)
+    {
+        for (var diameterId, profiles in diameters)
+        {
+            for (var profile, threads in profiles)
+            {
+                for (var threadId, lengths in threads)
+                {
+                    for (var lengthId, screw in lengths)
+                    {
+                        expectShoulderScrew(SHOULDER_DIAMETERS[diameterId], SHOULDER_HEADS[diameterId][profile],
+                            SHOULDER_THREADS[threadId], SHOULDER_LENGTHS[lengthId], screw.threadLength);
+                    }
+                }
+            }
+        }
+    }
+}
+
+function expectShoulderScrew(diameter is ValueWithUnits, head is map, thread is map, length is ValueWithUnits,
+    threadLength is ValueWithUnits)
+{
+    const points = shoulderScrewProfile(diameter, head, thread, length, threadLength);
+    expectEqual(points[0], points[size(points) - 1]);
+    const end = indexOf(points, vector(diameter / 2, -length));
+    expectTrue(end > 0, "Its shoulder ends at its length.");
+    // The neck keeps a shoulder and thread of one diameter apart
+    expectTrue(points[end + 1][0] < min(diameter, thread.majorDiameter) / 2, "Its neck is narrower than both.");
+    expectTolerantEquals(points[end + 2][1], -length - neckLength(thread));
+    expectTrue(isIn(vector(0 * meter, -length - threadLength), points), "It reaches its tip on the axis.");
+    expectTrue(head.socketDepth < head.headHeight + length, "Its socket ends inside it.");
+}

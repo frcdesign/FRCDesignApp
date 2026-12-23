@@ -18,13 +18,19 @@
  *   those configurations in documents, so never rename or remove a released option id (as with enums stored in
  *   documents); add new ones.
  *
- * What each vendor makes, and its part numbers, come from FRCDesign's own Fasteners group
- * (vendor/frcdesign-fasteners.json, a snapshot of its configurations from FRCDesign's public API): screws,
- * McMaster-Carr's nuts, and McMaster-Carr's, WCP's, and AndyMark's washers. A screw's Fully threaded shows only where a
- * length is sold both ways, and is partly threaded otherwise. The screws of vendors whose stores list them (`STORES`:
- * WCP and AndyMark) come from their stores instead (vendor/stores.json), since a store is current where the group may
- * not be. `npx tsx featurescripts/fasteners/fastenerTables.ts fetch` refreshes both. Generic offers every screw length
- * any vendor makes, black and stainless, and every washer any vendor makes besides SAE ones, without part numbers.
+ * What each vendor makes, and its part numbers, come from:
+ *
+ * - McMaster-Carr's screws, nuts and rivets: its tables (vendor/mcmaster-inch.json). A screw's Fully threaded shows only
+ *   where a length is sold both ways, and is partly threaded otherwise.
+ * - WCP's and AndyMark's screws, and WCP's, AndyMark's and REV's rivets: their stores (`STORES`, `STORE_RIVETS`;
+ *   featurescripts/stores, which `fs stores sync` refreshes).
+ * - REV's screws, and every washer: FRCDesign's own Fasteners group (vendor/frcdesign-fasteners.json, a snapshot of its
+ *   configurations from FRCDesign's public API, which `npx tsx featurescripts/fasteners/fastenerTables.ts fetch`
+ *   refreshes).
+ * - Shoulder screws: McMaster-Carr's tables (vendor/mcmaster-shoulder-screws.json), and REV's, WCP's and AndyMark's, listed
+ *   here (`VENDOR_SHOULDER_SCREWS`; docs/featurescripts/shoulder-screws.md). Generic has none.
+ * - Generic's have no part numbers: every screw length any vendor makes, black and stainless, every washer any vendor
+ *   makes besides SAE ones, and rivets in every size, head, material, and grip.
  *
  * Each part has one mate connector, where it seats: FRCDesign fastens a screw or nut to the top edge of the washer it
  * sits on, or to the hole's own edge, so any washer goes under any screw or nut of its size.
@@ -37,6 +43,7 @@
  * (`ANSI_V2ClearanceHoleTable`), and tap drills std's 75% engagement ones.
  */
 
+import { loadStore, type StoreSnapshot } from "../../fs/src/cli/stores.ts";
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Constant, Import } from "../../fs/src/cli/gen.ts";
@@ -47,7 +54,6 @@ import { jsonDumps } from "../../fs/src/util/text.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const SNAPSHOT_PATH = join(FOLDER, "vendor", "frcdesign-fasteners.json");
-export const STORES_SNAPSHOT = join(FOLDER, "vendor", "stores.json");
 
 export const INCH = 0.0254;
 
@@ -272,6 +278,14 @@ export class Stock {
     ) {}
 }
 
+export function mcmasterUrl(partNumber: string): string {
+    return `https://www.mcmaster.com/${partNumber}/`;
+}
+
+function mcmasterPart(partNumber: string, material: Material = STEEL, fullThread = false): Stock {
+    return new Stock(partNumber, mcmasterUrl(partNumber), material, fullThread);
+}
+
 const SCREW = /^(#\d+-\d+|1\/4-20)\s+x\s+([\d\-/.]+)"\s*L\s+(SHCS|BHCS|FHCS)\s*\(([^)]*)\)/;
 
 /** `1-1/4`, `3/8`, `2`, or `0.031`, in inches. */
@@ -281,6 +295,12 @@ export function parseInches(text: string): Fraction {
     return Fraction.from(text);
 }
 
+/** A length a store rounds to thousandths, like WCP's `.313"`, as the sixty-fourth it stands for. */
+export function nominalInches(length: Fraction): Fraction {
+    const nearest = Fraction.from(Math.round(length.toNumber() * 64)).div(Fraction.from(64));
+    return Math.abs(nearest.toNumber() - length.toNumber()) <= 0.0006 ? nearest : length;
+}
+
 function vendorOf(part: any): string {
     if (part.vendors.length !== 1) throw new Error(`${part.name} has ${part.vendors.length} vendors`);
     return VENDOR_CODES[part.vendors[0]]!;
@@ -288,6 +308,22 @@ function vendorOf(part: any): string {
 
 // Vendors' Shopify stores, whose screws replace the group's: each store's vendor, and how its screws are titled
 export const STORES: Record<string, string> = { "wcproducts.com": "WCP", "andymark.com": "ANDYMARK" };
+
+/** A vendor's synced store (featurescripts/stores), which `fs stores sync` writes. */
+export function storeSnapshot(vendor: string): StoreSnapshot {
+    const snapshot = loadStore(definitionFiles(), dirname(FOLDER), vendor);
+    if (!snapshot) throw new Error(`${vendor}'s store isn't synced: run \`npm run fs -- stores sync ${vendor}\`.`);
+    return snapshot;
+}
+
+/** The stores' products, each as its first variant: what `storeScrew` and `metricStoreScrew` read. */
+export function storeProducts(): { store: string; title: string; sku: string; url: string }[] {
+    return Object.entries(STORES).flatMap(([store, vendor]) =>
+        storeSnapshot(vendor).products.flatMap((product) =>
+            product.variants.length ? [{ store, title: product.title, sku: product.variants[0]!.sku, url: product.url }] : []
+        )
+    );
+}
 export const STORE_SCREWS: Record<string, RegExp> = {
     // `#10-32 x .375" L BHCS (Steel, Black Oxide) (50-Pack)`, `#10-32 x .250" L BHCS (Aluminum, Anodized)`; not ultra
     // low profile ones, whose heads aren't standard, or a Kraken's spares, `#4-40 x 1/4" BHCS (IP8, ...)`, whose drive
@@ -358,7 +394,7 @@ export function storeScrew(product: any): StoreScrew | null {
     const [material, finish] = parseFinish(finishText);
     return {
         key: [vendor, SIZES_BY_NAME[size]!.id, STORE_HEADS[groups.head!]!],
-        length: parseInches(groups.length!),
+        length: nominalInches(parseInches(groups.length!)),
         variant: new Variant(finish),
         hasPatch: Boolean(groups.patch),
         stock: new Stock(product.sku, product.url, material)
@@ -368,7 +404,7 @@ export function storeScrew(product: any): StoreScrew | null {
 /** The screws chosen from a store's products: one per length and variant, one without a thread lock patch where both. */
 function chooseStoreScrews(read: (product: any) => StoreScrew | null): Screws {
     const chosen = new Map<string, StoreScrew>();
-    for (const product of readJson(STORES_SNAPSHOT).products) {
+    for (const product of storeProducts()) {
         const screw = read(product);
         if (screw === null) continue;
         const slot = keyOf([keyOf(screw.key), screw.length, screw.variant]);
@@ -390,49 +426,24 @@ function storeScrews(): Screws {
     return chooseStoreScrews(storeScrew);
 }
 
-/** The names of a record's options in its group's configuration, its parameters' defaults where it has none. */
-function optionNames(part: any, record: any): string[] {
-    const chosen = new Map<string, string>();
-    for (const entry of (record.configurationKey as string).split(";")) {
-        if (!entry) continue;
-        const index = entry.indexOf("=");
-        chosen.set(entry.slice(0, index), entry.slice(index + 1));
-    }
-    const names: string[] = [];
-    for (const parameter of part.parameters) {
-        for (const option of parameter.options) {
-            if (option.id === (chosen.get(parameter.id) ?? parameter.default)) names.push(option.name);
-        }
-    }
-    return names;
-}
+// McMaster-Carr's inch screws, nuts and rivets, transcribed from its tables
+export const MCMASTER_INCH = readJson(join(FOLDER, "vendor", "mcmaster-inch.json"));
 
-// McMaster-Carr's 18-8 stainless screws the library has none of, transcribed from its tables: each length's small-pack
-// part number, threaded its whole length
-const MCMASTER_STAINLESS_SCREWS: [Key, [string, string][]][] = [
-    [
-        ["NO_10_32", "BUTTON"],
-        [
-            ["1/8", "92949A432"], ["3/16", "92949A259"], ["1/4", "92949A261"], ["5/16", "92949A262"], ["3/8", "92949A263"],
-            ["7/16", "92949A264"], ["1/2", "92949A265"], ["5/8", "92949A267"], ["3/4", "92949A269"], ["7/8", "92949A270"],
-            ["1", "92949A271"], ["1-1/8", "92949A826"], ["1-1/4", "92949A272"], ["1-3/8", "92949A827"], ["1-1/2", "92949A273"],
-            ["1-5/8", "92949A828"], ["1-3/4", "92949A274"], ["2", "92949A275"], ["2-1/4", "92949A829"], ["2-1/2", "92949A277"],
-            ["3", "92949A279"], ["3-1/2", "92949A830"], ["4", "92949A831"]
-        ]
-    ]
-];
-
-function mcmasterStainlessScrews(): Screws {
+/** A length it sells both ways is partly threaded as standard, and fully threaded as a variant. */
+function mcmasterInchScrews(): Screws {
     const screws = screwsMap();
-    for (const [[size, head], lengths] of MCMASTER_STAINLESS_SCREWS) {
-        const byLength = lengthsMap();
-        for (const [length, part] of lengths) {
-            byLength.set(
-                parseInches(length),
-                variantsMap([[new Variant("STAINLESS"), new Stock(part, `https://www.mcmaster.com/${part}/`, MATERIALS["Stainless Steel"], true)]])
-            );
+    for (const [head, sizes] of Object.entries<any>(MCMASTER_INCH.screws)) {
+        for (const [size, finishes] of Object.entries<any>(sizes)) {
+            const lengths = screws.setDefault(["MCMASTER", size, head], lengthsMap);
+            for (const [finish, rows] of Object.entries<any>(finishes)) {
+                for (const { length, threading, partNumber } of rows) {
+                    const full = threading === "FULL";
+                    lengths
+                        .setDefault(parseInches(length), () => variantsMap())
+                        .set(new Variant(finish, full), mcmasterPart(partNumber, finish === "STAINLESS" ? MATERIALS["Stainless Steel"] : STEEL, full));
+                }
+            }
         }
-        screws.set(["MCMASTER", size!, head!], byLength);
     }
     return screws;
 }
@@ -459,26 +470,19 @@ function stockedScrews(): Screws {
     for (const part of SNAPSHOT.parts) {
         if (!part.name.includes(" Bolt (")) continue;
         const vendor = vendorOf(part);
-        if (Object.values(STORES).includes(vendor)) continue;
+        if (vendor === "MCMASTER" || Object.values(STORES).includes(vendor)) continue;
         for (const record of part.records) {
             const match = SCREW.exec(record.name);
             if (!match) throw new Error(record.name);
             const [, size, length, head, finishText] = match as unknown as [string, string, string, string, string];
             const [material, finish] = parseFinish(finishText);
-            // McMaster-Carr sells some long socket heads both partly threaded, its standard, and fully threaded
-            const fullThread = optionNames(part, record).some((name) => name.includes("Full Thread"));
             const key = [vendor, SIZES_BY_NAME[size]!.id, HEAD_CODES[head]!];
             const variants = stocked.setDefault(key, lengthsMap).setDefault(parseInches(length), () => variantsMap());
-            variants.set(new Variant(finish, fullThread), new Stock(record.partNumber, record.url ?? null, material));
+            variants.set(new Variant(finish), new Stock(record.partNumber, record.url ?? null, material));
         }
     }
     for (const [key, lengths] of storeScrews()) stocked.set(key, lengths);
-    for (const [key, lengths] of mcmasterStainlessScrews()) {
-        for (const [length, variants] of lengths) {
-            const into = stocked.setDefault(key, lengthsMap).setDefault(length, () => variantsMap());
-            for (const [variant, stock] of variants) into.set(variant, stock);
-        }
-    }
+    for (const [key, lengths] of mcmasterInchScrews()) stocked.set(key, lengths);
     for (const lengths of stocked.values()) {
         for (const variants of lengths.values()) {
             // Where a length is only sold fully threaded, that's its standard
@@ -518,10 +522,6 @@ export const MCMASTER_METRIC = readJson(join(FOLDER, "vendor", "mcmaster-metric.
 export const STAINLESS = MATERIALS["Stainless Steel"]!;
 // A finish's material, where a vendor's table names none
 const FINISH_MATERIALS: Record<string, Material> = { STAINLESS };
-
-export function mcmasterUrl(partNumber: string): string {
-    return `https://www.mcmaster.com/${partNumber}/`;
-}
 
 /**
  * The supply a team orders: the small pack, imported or United States origin, cheapest by the piece; a large pack only
@@ -705,7 +705,7 @@ export const ScrewLength = new Enum(
     Object.fromEntries(LENGTHS.map((length) => [lengthId(length), lengthName(length)]))
 );
 
-// Nuts: McMaster-Carr's alone, like `#10-32 Thin Nylon-Insert Locknut`
+// Nuts: McMaster-Carr's alone
 
 export const NutType = new Enum("NutType", ["NYLOCK", "THIN_NYLOCK", "HEX", "THIN_HEX", "SQUARE"], {
     NYLOCK: "Nylock",
@@ -714,14 +714,6 @@ export const NutType = new Enum("NutType", ["NYLOCK", "THIN_NYLOCK", "HEX", "THI
     THIN_HEX: "Thin hex",
     SQUARE: "Square"
 });
-export const NUT_CODES: Record<string, string> = {
-    "Nylon-Insert Locknut": "NYLOCK",
-    "Thin Nylon-Insert Locknut": "THIN_NYLOCK",
-    "Hex Nut": "HEX",
-    "Thin Hex Nut": "THIN_HEX",
-    "Square Nut": "SQUARE"
-};
-
 type Measure = number | Fraction;
 const toNumber = (value: Measure | string): number =>
     value instanceof Fraction ? value.toNumber() : typeof value === "string" ? Number(value) : value;
@@ -748,41 +740,45 @@ function nylock(acrossFlats: number, height: number): Nut {
 
 const F = (numerator: number, denominator: number): Fraction => new Fraction(numerator, denominator);
 
-// Measured from McMaster-Carr's models where there's a Fraction; the rest are nominal
+// As McMaster-Carr lists them, and nylocks with a Fraction measured from its models. A thin hex nut below 1/4-20 is its
+// narrow one, thinner and narrower than a hex nut.
 export const NUT_DIMENSIONS: Record<string, Record<string, Nut>> = {
     NO_4_40: {
         NYLOCK: nylock(0.25, 0.141),
         THIN_NYLOCK: nylock(0.25, 0.109),
         HEX: new Nut(0.25, 0.094),
-        THIN_HEX: new Nut(0.25, 0.063)
+        THIN_HEX: new Nut(F(3, 16), F(1, 16)),
+        SQUARE: new Nut(F(1, 4), F(3, 32))
     },
     NO_6_32: {
         NYLOCK: new Nut(F(5, 16), F(11, 64), F(55, 384), 0.183127),
         THIN_NYLOCK: new Nut(F(5, 16), F(1, 8), F(5, 48), 0.190939),
         HEX: new Nut(F(5, 16), F(7, 64)),
-        THIN_HEX: new Nut(F(1, 4), F(3, 32))
+        THIN_HEX: new Nut(F(1, 4), F(3, 32)),
+        SQUARE: new Nut(F(5, 16), F(7, 64))
     },
     NO_8_32: {
-        NYLOCK: nylock(0.34375, 0.203),
-        THIN_NYLOCK: nylock(0.34375, 0.141),
+        NYLOCK: nylock(0.34375, 0.234375),
+        THIN_NYLOCK: nylock(0.34375, 0.171875),
         HEX: new Nut(0.34375, 0.125),
+        THIN_HEX: new Nut(F(5, 16), F(7, 64)),
         SQUARE: new Nut(0.34375, 0.125)
     },
     NO_10_32: {
         NYLOCK: new Nut(F(3, 8), F(15, 64), F(25, 128), 0.228966),
         THIN_NYLOCK: new Nut(F(3, 8), F(11, 64), F(17, 128), 0.228966),
         HEX: new Nut(F(3, 8), F(1, 8)),
+        THIN_HEX: new Nut(F(5, 16), F(7, 64)),
         SQUARE: new Nut(F(3, 8), F(1, 8))
     },
     QUARTER_20: {
         NYLOCK: nylock(0.4375, 0.312),
         THIN_NYLOCK: nylock(0.4375, 0.203),
         HEX: new Nut(0.4375, 0.219),
-        SQUARE: new Nut(F(7, 16), F(7, 32))
+        THIN_HEX: new Nut(F(7, 16), F(5, 32)),
+        SQUARE: new Nut(F(7, 16), F(3, 16))
     }
 };
-
-const NUT = /^(#\d+-\d+|1\/4-20)\s+(.+)$/;
 
 // Nuts come in finishes, FRC's in McMaster-Carr's zinc plating alone
 export const NutFinish = new Enum("NutFinish", ["ZINC_PLATED", "STAINLESS", "BLACK"], FINISH_NAMES);
@@ -792,14 +788,8 @@ const nutsMap = (entries: Iterable<[Key, Stock]> = []): KeyMap<Key, Stock> => ne
 
 function stockedNuts(): KeyMap<Key, Stock> {
     const stocked = nutsMap();
-    for (const part of SNAPSHOT.parts) {
-        if (!part.name.endsWith(" Nut")) continue;
-        for (const record of part.records) {
-            const match = NUT.exec(record.name);
-            if (!match) throw new Error(record.name);
-            const [, size, kind] = match as unknown as [string, string, string];
-            stocked.set(["MCMASTER", SIZES_BY_NAME[size]!.id, NUT_CODES[kind]!, FRC_NUT_FINISH], new Stock(record.partNumber, record.url ?? null));
-        }
+    for (const [type, sizes] of Object.entries<any>(MCMASTER_INCH.nuts)) {
+        for (const [size, partNumber] of Object.entries<string>(sizes)) stocked.set(["MCMASTER", size, type, FRC_NUT_FINISH], mcmasterPart(partNumber));
     }
     const have = new Set(stocked.keys().map(([, size, type]) => keyOf([size, type])));
     const need = new Set(Object.entries(NUT_DIMENSIONS).flatMap(([size, types]) => Object.keys(types).map((type) => keyOf([size, type]))));
@@ -1211,6 +1201,400 @@ export function retainerName(type: string, size: string): string {
     return `${RetainerSize.names![size]} ${RETAINER_NAMES[type]}`;
 }
 
+// Rivets: FRC's blind rivets, dome headed or countersunk, aluminum or steel, by diameter and grip range. Dimensions are
+// IFI-114's, within 0.02 in of REV's model of its 3/16 in rivets. IFI-114 gives a countersunk head's height only as a
+// maximum, which its sharp cone stays under. The body is one diameter past the longest grip, between REV's model (0.85)
+// and AndyMark's listed 3/16 in, 0.126 to 0.250 in rivet (1.07)
+
+export class RivetDimensions {
+    constructor(
+        readonly diameter: Fraction,
+        readonly headDiameter: number,
+        readonly headHeight: number,
+        /** The drill its hole takes, which it fits through */
+        readonly holeDiameter: number,
+        /** Of the mandrel's stem, whose broken end sits in the head */
+        readonly mandrelDiameter: number,
+        /** A countersunk head's, at its top */
+        readonly countersunkHeadDiameter: number
+    ) {}
+
+    /** How deep a countersunk head's cone goes, from its top down to the body. */
+    get countersunkHeadHeight(): number {
+        return (this.countersunkHeadDiameter - this.diameter.toNumber()) / 2 / Math.tan(((RIVET_COUNTERSINK_ANGLE / 2) * Math.PI) / 180);
+    }
+
+    /** What its body stands past its longest grip, to make its tail. */
+    get tailAllowance(): number {
+        return this.diameter.toNumber();
+    }
+}
+
+/** A countersunk rivet's, in degrees, as IFI-114's and FRCDesignLib's are. */
+export const RIVET_COUNTERSINK_ANGLE = 120;
+
+export const RIVET_SIZES: Record<string, RivetDimensions> = {
+    // #30, #20, and #11 drills
+    IN_1_8: new RivetDimensions(F(1, 8), 0.25, 0.04, 0.1285, 0.076, 0.22),
+    IN_5_32: new RivetDimensions(F(5, 32), 0.312, 0.05, 0.161, 0.095, 0.281),
+    IN_3_16: new RivetDimensions(F(3, 16), 0.375, 0.06, 0.191, 0.114, 0.348)
+};
+const RIVET_DIAMETER_NAMES: Record<string, string> = { IN_1_8: "1/8 in", IN_5_32: "5/32 in", IN_3_16: "3/16 in" };
+// The screw whose clearance hole each fits, which is how FRC names a hole
+const RIVET_HOLE_NAMES: Record<string, string> = { IN_1_8: "#4", IN_5_32: "#8", IN_3_16: "#10" };
+/** e.g. `3/16 in (#10)`. */
+export const RivetSize = new Enum(
+    "RivetSize",
+    Object.keys(RIVET_SIZES),
+    Object.fromEntries(Object.keys(RIVET_SIZES).map((id) => [id, `${RIVET_DIAMETER_NAMES[id]} (${RIVET_HOLE_NAMES[id]})`]))
+);
+export const RivetHead = new Enum("RivetHead", ["DOME", "COUNTERSUNK"], { DOME: "Dome", COUNTERSUNK: "Countersunk" });
+export const RivetMaterial = new Enum("RivetMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
+
+/** The thickness of what a rivet holds together. */
+export class RivetGripRange {
+    /** Its option id: a vendor's by its ends, in thousandths. */
+    readonly id: string;
+
+    constructor(
+        readonly min: Fraction,
+        readonly max: Fraction,
+        /** Generic's, named in fractions */
+        private readonly genericId?: string
+    ) {
+        const thousandths = (end: Fraction) => String(Math.round(end.toNumber() * 1000)).padStart(3, "0");
+        this.id = genericId ?? `GRIP_${thousandths(min)}_${thousandths(max)}`;
+    }
+
+    /** Generic's in fractions; a vendor's in thousandths, as vendors write them. */
+    get name(): string {
+        const end = (value: Fraction) => (this.genericId ? value.toString() : value.toNumber().toFixed(3));
+        return `${end(this.min)} to ${end(this.max)} in`;
+    }
+}
+
+// Generic's: each past the last's longest, up to its own, and named for it, as IFI-114's dash numbers are
+const GENERIC_GRIPS = [
+    [F(1, 32), F(1, 8)],
+    [F(1, 8), F(3, 16)],
+    [F(3, 16), F(1, 4)],
+    [F(1, 4), F(3, 8)],
+    [F(3, 8), F(1, 2)]
+].map(([min, max]) => new RivetGripRange(min!, max!, `GRIP_${max!.numerator}_${max!.denominator}`));
+
+// Each body's material and finish: aluminum is 5052, and steel zinc plated, as FRCDesignLib's are. The mandrel left in
+// the head is too little to weigh. The table defines 5052's constant.
+export const RIVET_MATERIALS: Record<string, Material> = {
+    ALUMINUM: new Material("Aluminum - 5052", "ALUMINUM_5052"),
+    STEEL: CARBON_STEEL
+};
+const RIVET_FINISHES: Record<string, string> = { ALUMINUM: "ALUMINUM", STEEL: "ZINC_PLATED" };
+
+/** A vendor's rivet: its vendor, size, head, material, grip, and stock. */
+interface VendorRivet {
+    vendor: string;
+    size: string;
+    head: string;
+    material: string;
+    grip: RivetGripRange;
+    stock: Stock;
+}
+
+const RIVET_DIAMETERS: Record<string, string> = { "1/8": "IN_1_8", "5/32": "IN_5_32", "3/16": "IN_3_16" };
+
+// Each store's blind rivets, by title, all dome headed: their grips in thousandths, and a material where the store names
+// one. WCP's High Strength (structural) rivets and AndyMark's plastic push rivets are another kind of rivet.
+const STORE_RIVETS: Record<string, RegExp> = {
+    // `.125" - .250" Grip Length, 3/16" Blind Rivet (Aluminum) (100-Pack)`
+    WCP: /^(?<min>\.\d+)" - (?<max>\.\d+)" Grip Length, (?<size>[\d/]+)" Blind Rivet \((?<material>Aluminum) ?\)/,
+    // `3/16 in. Diameter 0.126 to 0.25 in. Grip Steel Rivet`, `1/8 in. Diameter 0.251-0.312 in. Grip Steel Rivet`,
+    // `3/16 in. Diameter 0.876 - 1 in. Grip Range 1.2 in. Long Aluminum Rivet`
+    ANDYMARK:
+        /^(?<size>[\d/]+) in\. Diameter (?<min>[\d.]+) ?(?:to|-) ?(?<max>[\d.]+) in\. Grip (?:Range [\d.]+ in\. Long )?(?<material>Aluminum|Steel) Rivet$/,
+    // Each variant of `3/16in Rivets`: `3/16in Rivet - 0.126-0.250in Grip Length - 100 Pack`, aluminum per its page
+    REV: /^(?<size>[\d/]+)in Rivet - (?<min>[\d.]+)-(?<max>[\d.]+)in Grip Length/
+};
+
+/** Each store's rivets in a size the catalog has. */
+export function storeRivets(): VendorRivet[] {
+    const found = new Map<string, VendorRivet>();
+    for (const [vendor, pattern] of Object.entries(STORE_RIVETS)) {
+        for (const product of storeSnapshot(vendor).products) {
+            for (const variant of product.variants) {
+                const title = variant.title === "Default Title" ? product.title : variant.title;
+                const groups = pattern.exec(title)?.groups;
+                const size = groups && RIVET_DIAMETERS[groups.size!];
+                if (!groups || !size || !variant.sku) continue;
+                const grip = new RivetGripRange(Fraction.from(groups.min!), Fraction.from(groups.max!));
+                const material = groups.material === "Steel" ? "STEEL" : "ALUMINUM";
+                const stock = new Stock(variant.sku, product.url, RIVET_MATERIALS[material]);
+                const rivet = { vendor, size, head: "DOME", material, grip, stock };
+                found.set(keyOf([vendor, size, "DOME", material, grip.id]), rivet);
+            }
+        }
+    }
+    return [...found.values()];
+}
+
+// McMaster-Carr's, but its aluminum rivets with steel mandrels
+function mcmasterRivets(): VendorRivet[] {
+    return Object.entries<any>(MCMASTER_INCH.rivets).flatMap(([head, byMaterial]) =>
+        Object.entries<any>(byMaterial).flatMap(([material, sizes]) =>
+            Object.entries<any>(sizes).flatMap(([size, rows]) =>
+                rows.map(({ min, max, partNumber }: any) => ({
+                    vendor: "MCMASTER",
+                    size,
+                    head,
+                    material,
+                    grip: new RivetGripRange(Fraction.from(min), Fraction.from(max)),
+                    stock: mcmasterPart(partNumber, RIVET_MATERIALS[material])
+                }))
+            )
+        )
+    );
+}
+
+const VENDOR_RIVET_LIST = [...mcmasterRivets(), ...storeRivets()];
+
+// Every grip any vendor sells, shortest first: the Grip option's ids
+export const RIVET_GRIPS: Record<string, RivetGripRange> = Object.fromEntries(
+    sortedByKey(
+        [...new Map([...GENERIC_GRIPS, ...VENDOR_RIVET_LIST.map((rivet) => rivet.grip)].map((grip) => [grip.id, grip])).values()],
+        (grip) => [grip.max.toNumber(), grip.min.toNumber()]
+    ).map((grip) => [grip.id, grip])
+);
+export const RivetGrip = new Enum(
+    "RivetGrip",
+    Object.keys(RIVET_GRIPS),
+    Object.fromEntries(Object.entries(RIVET_GRIPS).map(([id, grip]) => [id, grip.name]))
+);
+
+/** A rivet's body, under a dome head or from a countersunk head's top: its longest grip and its tail. */
+export function rivetLength(size: string, grip: string): number {
+    return RIVET_GRIPS[grip]!.max.toNumber() + RIVET_SIZES[size]!.tailAllowance;
+}
+
+// By vendor, size, head, material, and grip. Generic, without part numbers, makes every size, head, and material in its
+// own grips
+export const RIVET_STOCK = new KeyMap<Key, Stock>(
+    keyOf,
+    sortedByKey(
+        [
+            ...Object.keys(RIVET_SIZES).flatMap((size) =>
+                RivetHead.values.flatMap((head) =>
+                    RivetMaterial.values.flatMap((material) =>
+                        GENERIC_GRIPS.map((grip): [Key, Stock] => [
+                            ["GENERIC", size, head, material, grip.id],
+                            new Stock(null, null, RIVET_MATERIALS[material])
+                        ])
+                    )
+                )
+            ),
+            ...VENDOR_RIVET_LIST.map((rivet): [Key, Stock] => [[rivet.vendor, rivet.size, rivet.head, rivet.material, rivet.grip.id], rivet.stock])
+        ],
+        ([[vendor, size, head, material, grip]]) => [
+            FastenerVendor.values.indexOf(vendor!),
+            Object.keys(RIVET_SIZES).indexOf(size!),
+            RivetHead.values.indexOf(head!),
+            RivetMaterial.values.indexOf(material!),
+            Object.keys(RIVET_GRIPS).indexOf(grip!)
+        ]
+    )
+);
+
+export const RivetVendor = new Enum(
+    "RivetVendor",
+    FastenerVendor.values.filter((vendor) => RIVET_STOCK.keys().some((key) => key[0] === vendor)),
+    FastenerVendor.names
+);
+
+/** e.g. `3/16 in Rivet (1/8 to 3/16 in grip)`, or `3/16 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)`. */
+export function rivetName(size: string, head: string, material: string, grip: string): string {
+    const kind = head === "COUNTERSUNK" ? "Countersunk Rivet" : "Rivet";
+    const steel = material === "STEEL" ? `, ${RivetMaterial.names![material]}` : "";
+    return `${RIVET_DIAMETER_NAMES[size]} ${kind} (${RIVET_GRIPS[grip]!.name} grip${steel})`;
+}
+
+// Shoulder screws: FRC's, by shoulder diameter, head, thread, and shoulder length. Dimensions are McMaster-Carr's, which
+// REV's model and WCP's drawing match (docs/featurescripts/shoulder-screws.md)
+
+export class ShoulderHead {
+    constructor(
+        readonly diameter: number,
+        readonly height: number,
+        /** Across the flats of its hex socket */
+        readonly socket: number,
+        /** From the head's top: an ultra low head's goes on into its shoulder */
+        readonly socketDepth: number = height / 2
+    ) {}
+}
+
+export const SHOULDER_DIAMETERS: Record<string, Length> = {
+    MM_6: new Millimeters(6),
+    IN_1_4: F(1, 4),
+    IN_5_16: F(5, 16),
+    IN_3_8: F(3, 8)
+};
+export const ShoulderDiameter = new Enum(
+    "ShoulderDiameter",
+    Object.keys(SHOULDER_DIAMETERS),
+    Object.fromEntries(Object.entries(SHOULDER_DIAMETERS).map(([id, diameter]) => [id, lengthName(diameter)]))
+);
+export const HeadProfile = new Enum("HeadProfile", ["STANDARD", "LOW", "ULTRA_LOW"], {
+    STANDARD: "Standard",
+    LOW: "Low",
+    ULTRA_LOW: "Ultra low"
+});
+export const SHOULDER_HEADS: Record<string, Record<string, ShoulderHead>> = {
+    // WCP's: its socket is unpublished, and taken as a 1/4 in shoulder's
+    MM_6: { ULTRA_LOW: new ShoulderHead(3 / 8, 1 / 16, 1 / 8, 0.095) },
+    IN_1_4: {
+        STANDARD: new ShoulderHead(3 / 8, 3 / 16, 1 / 8),
+        LOW: new ShoulderHead(3 / 8, 1 / 8, 1 / 8),
+        ULTRA_LOW: new ShoulderHead(3 / 8, 1 / 16, 1 / 8, 0.095)
+    },
+    IN_5_16: {
+        STANDARD: new ShoulderHead(7 / 16, 7 / 32, 5 / 32),
+        LOW: new ShoulderHead(7 / 16, 9 / 64, 5 / 32),
+        ULTRA_LOW: new ShoulderHead(7 / 16, 5 / 64, 5 / 32, 0.125)
+    },
+    IN_3_8: {
+        STANDARD: new ShoulderHead(9 / 16, 1 / 4, 3 / 16),
+        LOW: new ShoulderHead(9 / 16, 11 / 64, 3 / 16),
+        ULTRA_LOW: new ShoulderHead(9 / 16, 5 / 64, 3 / 16, 0.157)
+    }
+};
+
+export class ShoulderThreadSize {
+    constructor(
+        readonly name: string,
+        /** As in std's hole tables */
+        readonly holeTableSize: string,
+        readonly threadsPerInch: number,
+        readonly majorDiameter: number,
+        /** As std's ANSI_ExternalThreadTable has it */
+        readonly minorDiameter: number
+    ) {}
+}
+
+// Apart from `SIZES`, whose every size is one Auto Assembly picks screws for
+export const SHOULDER_THREADS: Record<string, ShoulderThreadSize> = {
+    NO_8_32: new ShoulderThreadSize("#8-32", "#8", 32, 0.164, 0.1259),
+    NO_10_24: new ShoulderThreadSize("#10-24", "#10", 24, 0.19, 0.1394),
+    NO_10_32: new ShoulderThreadSize("#10-32", "#10", 32, 0.19, 0.1528),
+    QUARTER_20: new ShoulderThreadSize("1/4-20", "1/4", 20, 0.25, 0.1894),
+    IN_5_16_18: new ShoulderThreadSize("5/16-18", "5/16", 18, 0.3125, 0.2451),
+    IN_5_16_24: new ShoulderThreadSize("5/16-24", "5/16", 24, 0.3125, 0.2629)
+};
+export const ShoulderThread = new Enum(
+    "ShoulderThread",
+    Object.keys(SHOULDER_THREADS),
+    Object.fromEntries(Object.entries(SHOULDER_THREADS).map(([id, thread]) => [id, thread.name]))
+);
+
+export interface ShoulderScrew {
+    vendor: string;
+    diameter: string;
+    profile: string;
+    thread: string;
+    length: Length;
+    /** In inches */
+    threadLength: number;
+    finish: string;
+    stock: Stock;
+}
+
+export const MCMASTER_SHOULDER = readJson(join(FOLDER, "vendor", "mcmaster-shoulder-screws.json"));
+const MCMASTER_SHOULDER_DIAMETERS: Record<string, string> = { "1/4": "IN_1_4", "5/16": "IN_5_16", "3/8": "IN_3_8" };
+const shoulderThreadId = (name: string): string => Object.keys(SHOULDER_THREADS).find((id) => SHOULDER_THREADS[id]!.name.replace("#", "") === name)!;
+
+function mcmasterShoulderScrews(): ShoulderScrew[] {
+    return MCMASTER_SHOULDER.series.flatMap((series: any) => {
+        const isStainless = series.material.includes("stainless");
+        return series.lengths.map(({ length: shoulderLength, partNumber }: any) => ({
+            vendor: "MCMASTER",
+            diameter: MCMASTER_SHOULDER_DIAMETERS[series.shoulderDiameter]!,
+            profile: series.profile,
+            thread: shoulderThreadId(series.thread),
+            length: parseInches(shoulderLength),
+            threadLength: parseInches(series.threadLength).toNumber(),
+            finish: isStainless ? "STAINLESS" : "BLACK",
+            stock: mcmasterPart(partNumber, isStainless ? STAINLESS : STEEL)
+        }));
+    });
+}
+
+// Their stores' titles leave out dimensions, so each is listed: vendor, part number, shoulder diameter, head, thread,
+// shoulder length, and thread length. REV's store has no page for its own
+const VENDOR_SHOULDER_SCREWS: [string, string, string, string, string, Length, number][] = [
+    ["REV", "REV-29-1237", "IN_1_4", "STANDARD", "QUARTER_20", F(3, 8), 3 / 8],
+    ["WCP", "WCP-0574", "MM_6", "ULTRA_LOW", "NO_8_32", new Millimeters(4), 1 / 4],
+    ["WCP", "WCP-0473", "IN_1_4", "ULTRA_LOW", "NO_10_32", F(3, 8), 3 / 8],
+    ["WCP", "WCP-0524", "IN_1_4", "ULTRA_LOW", "NO_10_32", F(21, 32), 3 / 8],
+    ["WCP", "WCP-2170", "IN_1_4", "ULTRA_LOW", "NO_10_32", F(23, 32), 3 / 8],
+    ["WCP", "WCP-0474", "IN_1_4", "ULTRA_LOW", "NO_10_32", F(7, 8), 3 / 8],
+    ["WCP", "WCP-0106", "IN_3_8", "LOW", "IN_5_16_18", F(5, 16), 1 / 2],
+    ["WCP", "WCP-0351", "IN_3_8", "LOW", "IN_5_16_18", F(3, 8), 1 / 2],
+    ["WCP", "WCP-0352", "IN_3_8", "LOW", "IN_5_16_24", F(3, 8), 1 / 2],
+    ["ANDYMARK", "am-1617", "IN_3_8", "STANDARD", "IN_5_16_18", F(3, 8), 1 / 2]
+];
+
+function vendorShoulderScrews(): ShoulderScrew[] {
+    return VENDOR_SHOULDER_SCREWS.map(([vendor, partNumber, diameter, profile, thread, shoulderLength, shoulderThreadLength]) => {
+        const product = storeSnapshot(vendor).products.find((each) => each.variants.some((variant) => variant.sku === partNumber));
+        return {
+            vendor,
+            diameter,
+            profile,
+            thread,
+            length: shoulderLength,
+            threadLength: shoulderThreadLength,
+            finish: STANDARD_FINISH,
+            stock: new Stock(partNumber, product?.url ?? null)
+        };
+    });
+}
+
+const shoulderKey = (screw: ShoulderScrew): Key => [screw.vendor, screw.diameter, screw.profile, screw.thread, lengthId(screw.length)];
+
+/** By vendor, shoulder diameter, head, thread, and length: the first listed where a vendor sells two thread lengths. */
+export const SHOULDER_SCREWS = ((): KeyMap<Key, ShoulderScrew> => {
+    const chosen = new KeyMap<Key, ShoulderScrew>(keyOf);
+    for (const screw of [...mcmasterShoulderScrews(), ...vendorShoulderScrews()]) chosen.setDefault(shoulderKey(screw), () => screw);
+    return new KeyMap(
+        keyOf,
+        sortedByKey(chosen.items(), ([, screw]) => [
+            FastenerVendor.values.indexOf(screw.vendor),
+            ShoulderDiameter.values.indexOf(screw.diameter),
+            HeadProfile.values.indexOf(screw.profile),
+            ShoulderThread.values.indexOf(screw.thread),
+            lengthMeters(screw.length)
+        ])
+    );
+})();
+
+const SHOULDER_LENGTHS = [...new Map(SHOULDER_SCREWS.values().map((screw) => [lengthId(screw.length), screw.length])).values()].sort(
+    (a, b) => lengthMeters(a) - lengthMeters(b)
+);
+export const ShoulderLength = new Enum(
+    "ShoulderLength",
+    SHOULDER_LENGTHS.map(lengthId),
+    Object.fromEntries(SHOULDER_LENGTHS.map((each) => [lengthId(each), lengthName(each)]))
+);
+export const ShoulderScrewVendor = new Enum(
+    "ShoulderScrewVendor",
+    FastenerVendor.values.filter((vendor) => SHOULDER_SCREWS.keys().some((key) => key[0] === vendor)),
+    FastenerVendor.names
+);
+
+/** e.g. `1/4 x 1/2 in Shoulder Screw (#10-32)`, or `1/4 x 1 in Low Profile Shoulder Screw (#10-32, Stainless steel)`. */
+export function shoulderScrewName(screw: ShoulderScrew): string {
+    const diameter = lengthName(SHOULDER_DIAMETERS[screw.diameter]!).replace(/ (in|mm)$/, "");
+    const head = screw.profile === "STANDARD" ? "" : `${screw.profile === "LOW" ? "Low" : "Ultra Low"} Profile `;
+    const described = [SHOULDER_THREADS[screw.thread]!.name, ...(screw.finish === STANDARD_FINISH ? [] : [FINISH_NAMES[screw.finish]!])];
+    return `${diameter} x ${lengthName(screw.length)} ${head}Shoulder Screw (${described.join(", ")})`;
+}
+
 // What each part is called and sold as: the features set these, and FRCDesignApp indexes the same records
 
 export const SIZES_BY_ID: Record<string, Size | MetricSize> = Object.fromEntries(ALL_SIZES.map((size) => [size.id, size]));
@@ -1319,6 +1703,10 @@ export interface Defaults {
     nut: [string, string, string, string];
     washer: [string, string, string, string];
     retainer: [string, string, string];
+    /** FRC's alone: FTC's part sets make no rivets. */
+    rivet?: [string, string, string, string, string];
+    /** FRC's alone, too. */
+    shoulderScrew?: [string, string, string, string, string];
 }
 
 type RecordKey = readonly (string | boolean)[];
@@ -1336,10 +1724,14 @@ export class Catalog {
     readonly nuts: KeyMap<Key, Stock>;
     readonly washers: KeyMap<Key, Washer>;
     readonly retainers: KeyMap<Key, Stock>;
+    readonly rivets: KeyMap<Key, Stock>;
     readonly screwTable: LookupTable;
     readonly nutTable: LookupTable;
     readonly washerTable: LookupTable;
     readonly retainerTable: LookupTable;
+    readonly rivetTable: LookupTable | null;
+    readonly shoulderScrews: KeyMap<Key, ShoulderScrew>;
+    readonly shoulderScrewTable: LookupTable | null;
     readonly studios: Record<string, ConfiguredStudio>;
     readonly records: Record<string, Records>;
 
@@ -1369,6 +1761,12 @@ export class Catalog {
         this.nutTable = new LookupTable(["vendor", "size", "type", "finish"], this.nuts.keys());
         this.washerTable = new LookupTable(["vendor", "size", "type", "finish"], this.washers.keys());
         this.retainerTable = new LookupTable(["vendor", "type", "size"], this.retainers.keys());
+        this.rivets = nutsMap(defaults.rivet ? RIVET_STOCK.items() : []);
+        this.rivetTable = defaults.rivet ? new LookupTable(["vendor", "size", "head", "material", "grip"], this.rivets.keys()) : null;
+        this.shoulderScrews = new KeyMap(keyOf, defaults.shoulderScrew ? SHOULDER_SCREWS.items() : []);
+        this.shoulderScrewTable = defaults.shoulderScrew
+            ? new LookupTable(["vendor", "diameter", "head", "thread", "length"], this.shoulderScrews.keys())
+            : null;
         this.studios = {
             // Nearly every length is in one finish, so Length's conditions are smallest split by finish first
             screw: new ConfiguredStudio({
@@ -1393,14 +1791,43 @@ export class Catalog {
                 tab: "Retention ring",
                 mateConnector: "mateConnector",
                 topMateConnector: "topMateConnector"
-            })
+            }),
+            ...(defaults.rivet
+                ? {
+                      rivet: new ConfiguredStudio({
+                          name: "rivet",
+                          feature: "fastenerRivet",
+                          inputs: this.rivetInputs(defaults.rivet),
+                          mateConnector: "mateConnector"
+                      })
+                  }
+                : {}),
+            ...(defaults.shoulderScrew
+                ? {
+                      shoulderScrew: new ConfiguredStudio({
+                          name: "shoulderScrew",
+                          feature: "fastenerShoulderScrew",
+                          inputs: this.shoulderScrewInputs(defaults.shoulderScrew),
+                          tab: "Shoulder screw",
+                          mateConnector: "mateConnector",
+                          bottomMateConnector: "bottomMateConnector"
+                      })
+                  }
+                : {})
         };
         this.records = {
             screw: this.screwRecords(),
             nut: this.nutRecords(),
             washer: this.washerRecords(),
-            retainer: this.retainerRecords()
+            retainer: this.retainerRecords(),
+            rivet: this.rivetRecords(),
+            shoulderScrew: this.shoulderScrewRecords()
         };
+    }
+
+    /** The fastener kinds it has studios for: FTC's has no rivet or shoulder screw. */
+    get kinds(): string[] {
+        return FASTENER_KINDS.filter((kind) => kind in this.studios);
     }
 
     private screwInputs([vendor, size, head, finish, length]: Defaults["screw"]): Input[] {
@@ -1460,6 +1887,28 @@ export class Catalog {
             table.input(list("vendor", "Vendor", RetainerVendor, "vendor", vendor)),
             table.input(list("type", "Type", RetainerType, "retainerType", type)),
             table.input(list("size", "Shaft size", RetainerSize, "size", size))
+        ];
+    }
+
+    private rivetInputs([vendor, size, head, material, grip]: NonNullable<Defaults["rivet"]>): Input[] {
+        const table = this.rivetTable!;
+        return [
+            table.input(list("vendor", "Vendor", RivetVendor, "vendor", vendor)),
+            table.input(list("size", "Size", RivetSize, "size", size)),
+            table.input(list("head", "Head", RivetHead, "rivetHead", head)),
+            table.input(list("material", "Material", RivetMaterial, "material", material)),
+            table.input(list("grip", "Grip", RivetGrip, "grip", grip))
+        ];
+    }
+
+    private shoulderScrewInputs([vendor, diameter, head, thread, length]: NonNullable<Defaults["shoulderScrew"]>): Input[] {
+        const table = this.shoulderScrewTable!;
+        return [
+            table.input(list("vendor", "Vendor", ShoulderScrewVendor, "vendor", vendor)),
+            table.input(list("diameter", "Shoulder diameter", ShoulderDiameter, "shoulderDiameter", diameter)),
+            table.input(list("head", "Head profile", HeadProfile, "headProfile", head)),
+            table.input(list("thread", "Thread", ShoulderThread, "thread", thread)),
+            table.input(list("length", "Shoulder length", ShoulderLength, "shoulderLength", length))
         ];
     }
 
@@ -1552,6 +2001,28 @@ export class Catalog {
         );
     }
 
+    private rivetRecords(): Records {
+        return recordsMap(
+            this.rivets.items().map(([key, stock]): [RecordKey, Record_] => {
+                const [vendor, size, head, material, grip] = key as [string, string, string, string, string];
+                const name = rivetName(size, head, material, grip);
+                return [key, new Record_(this.rivetTable!.shown(key), name, vendor, stock, RIVET_FINISHES[material])];
+            })
+        );
+    }
+
+    private shoulderScrewRecords(): Records {
+        return recordsMap(
+            this.shoulderScrews.items().map(([key, screw]): [RecordKey, Record_] => {
+                const table = this.shoulderScrewTable!;
+                return [
+                    key,
+                    new Record_(table.shown(key), shoulderScrewName(screw), screw.vendor, screw.stock, screw.finish, null, table.locked(key))
+                ];
+            })
+        );
+    }
+
     washerFinishes(vendor: string, size: string, type: string): string[] {
         return this.washers.keys().filter(([v, s, t]) => v === vendor && s === size && t === type).map((key) => key[3]!);
     }
@@ -1570,7 +2041,11 @@ export const FRC = new Catalog(IMPERIAL, {
     nut: ["MCMASTER", "NO_10_32", "NYLOCK", FRC_NUT_FINISH],
     washer: ["MCMASTER", "NO_10_32", "OD_7_16_X_0_03", "STAINLESS"],
     // FRCDesign's E-Clip's size
-    retainer: ["GENERIC", "E_CLIP", "IN_1_2"]
+    retainer: ["GENERIC", "E_CLIP", "IN_1_2"],
+    // Through a 1/8 in plate and a 1/8 in tube wall
+    rivet: ["GENERIC", "IN_3_16", "DOME", "ALUMINUM", "GRIP_1_4"],
+    // FRCDesign's most inserted, on the thread FRC taps for its other screws
+    shoulderScrew: ["MCMASTER", "IN_1_4", "STANDARD", "NO_10_32", lengthId(new Fraction(1, 2))]
 });
 // FTC's, from what's inserted most from ConfigLib (docs/featurescripts/ftc-fasteners.md): M4 socket heads, nylocks and washers, from the
 // first vendor making each, in its cheapest finish; ConfigLib doesn't count lengths
@@ -1592,9 +2067,9 @@ export const SCREW_TABLE = FRC.screwTable;
 export const NUT_TABLE = FRC.nutTable;
 export const WASHER_TABLE = FRC.washerTable;
 // Which studios each kind of part set releases: fasteners into the fasteners documents, retainers into the shafts'
-export const FASTENER_KINDS = ["screw", "nut", "washer"];
+export const FASTENER_KINDS = ["screw", "nut", "washer", "rivet", "shoulderScrew"];
 export const RETAINER_KINDS = ["retainer"];
-export const STUDIOS = Object.fromEntries(FASTENER_KINDS.map((kind) => [kind, FRC.studios[kind]!]));
+export const STUDIOS = Object.fromEntries(FRC.kinds.map((kind) => [kind, FRC.studios[kind]!]));
 export const RECORDS = FRC.records;
 export const SCREW_RECORDS = RECORDS.screw!;
 export const NUT_RECORDS = RECORDS.nut!;
@@ -1750,6 +2225,10 @@ function retainerFields([key, record]: [RecordKey, Record_]): string {
     return fields({ ...result, ...record.fields() });
 }
 
+function shoulderMeasure(value: Length): string {
+    return value instanceof Millimeters ? mm(value.value) : inches(value);
+}
+
 function documented(doc: string, name: string, expression: string): Code {
     return new Code(`/** ${doc} */\nexport const ${name} = ${expression};`);
 }
@@ -1768,6 +2247,16 @@ export const CONTENTS = [
     RetainerType,
     RetainerVendor,
     RetainerSize,
+    RivetVendor,
+    RivetSize,
+    RivetHead,
+    RivetMaterial,
+    RivetGrip,
+    ShoulderScrewVendor,
+    ShoulderDiameter,
+    HeadProfile,
+    ShoulderThread,
+    ShoulderLength,
     new Constant("FASTENER_SIZES", map(ALL_SIZES.map((size) => [FastenerSize.get(size.id), sizeFields(size)]), 8)),
     new Constant(
         "SCREW_HEADS",
@@ -1818,12 +2307,105 @@ export const CONTENTS = [
         map(RetainerSize.values.map((id) => [RetainerSize.get(id), fields({ metric: String(METRIC_E_CLIP_SIZES.has(id)) })]), 8)
     ),
     new Constant("CARBON_STEEL", 'material("Carbon Steel", 0.284 * pound / inch ^ 3)'),
+    new Constant("ALUMINUM_5052", 'material("Aluminum - 5052", 0.097 * pound / inch ^ 3)'),
+    new Constant("RIVET_COUNTERSINK_ANGLE", `${RIVET_COUNTERSINK_ANGLE} * degree`),
     new Constant(
         "RETAINERS",
         nested(
             ALL_RECORDS.retainer!.items().map(([key, record]): [RecordKey, [RecordKey, Record_]] => [key, [key, record]]),
             [RetainerVendor, RetainerType, RetainerSize],
             retainerFields
+        )
+    ),
+    documented(
+        "Each rivet size's body, dome and countersunk heads, the drill its hole takes, and its mandrel.",
+        "RIVET_SIZES",
+        map(
+            Object.entries(RIVET_SIZES).map(([id, size]) => [
+                RivetSize.get(id),
+                fields({
+                    name: string(RivetSize.names![id]!),
+                    diameter: inches(size.diameter),
+                    headDiameter: inches(size.headDiameter),
+                    headHeight: inches(size.headHeight),
+                    holeDiameter: inches(size.holeDiameter),
+                    mandrelDiameter: inches(size.mandrelDiameter),
+                    countersunkHeadDiameter: inches(size.countersunkHeadDiameter)
+                })
+            ]),
+            8
+        )
+    ),
+    documented(
+        "The thickness each grip range holds together.",
+        "RIVET_GRIPS",
+        map(
+            Object.entries(RIVET_GRIPS).map(([id, grip]) => [
+                RivetGrip.get(id),
+                fields({ name: string(grip.name), minGrip: inches(grip.min), maxGrip: inches(grip.max) })
+            ]),
+            8
+        )
+    ),
+    documented(
+        "What each vendor makes, by vendor, size, head, material, and grip: each rivet's body length, and its properties.",
+        "RIVETS",
+        nested(
+            ALL_RECORDS.rivet!.items().map(([key, record]): [RecordKey, [RecordKey, Record_]] => [key, [key, record]]),
+            [RivetVendor, RivetSize, RivetHead, RivetMaterial, RivetGrip],
+            ([key, record]) => fields({ length: inches(rivetLength(key[1] as string, key[4] as string)), ...record.fields() })
+        )
+    ),
+    new Constant(
+        "SHOULDER_DIAMETERS",
+        map(Object.entries(SHOULDER_DIAMETERS).map(([id, diameter]) => [ShoulderDiameter.get(id), shoulderMeasure(diameter)]), 8)
+    ),
+    documented(
+        "Each shoulder diameter's heads, and how deep each one's socket goes from its top.",
+        "SHOULDER_HEADS",
+        nested(
+            Object.entries(SHOULDER_HEADS).flatMap(([diameter, heads]) =>
+                Object.entries(heads).map(([profile, head]): [Key, ShoulderHead] => [[diameter, profile], head])
+            ),
+            [ShoulderDiameter, HeadProfile],
+            (head) =>
+                fields({
+                    headDiameter: inches(head.diameter),
+                    headHeight: inches(head.height),
+                    socketSize: inches(head.socket),
+                    socketDepth: inches(head.socketDepth)
+                })
+        )
+    ),
+    new Constant(
+        "SHOULDER_THREADS",
+        map(
+            Object.entries(SHOULDER_THREADS).map(([id, thread]) => [
+                ShoulderThread.get(id),
+                fields({
+                    name: string(thread.name),
+                    size: string(thread.holeTableSize),
+                    pitch: string(`${thread.threadsPerInch} tpi`),
+                    threadPitch: `inch / ${thread.threadsPerInch}`,
+                    majorDiameter: inches(thread.majorDiameter),
+                    minorDiameter: inches(thread.minorDiameter)
+                })
+            ]),
+            8
+        )
+    ),
+    new Constant(
+        "SHOULDER_LENGTHS",
+        map(SHOULDER_LENGTHS.map((each) => [ShoulderLength.get(lengthId(each)), shoulderMeasure(each)]), 8)
+    ),
+    documented(
+        "What each vendor makes, by vendor, shoulder diameter, head, thread, and shoulder length: each shoulder screw's" +
+            " thread length, and its properties.",
+        "SHOULDER_SCREWS",
+        nested(
+            ALL_RECORDS.shoulderScrew!.items().map(([key, record]): [RecordKey, [RecordKey, Record_]] => [key, [key, record]]),
+            [ShoulderScrewVendor, ShoulderDiameter, HeadProfile, ShoulderThread, ShoulderLength],
+            ([key, record]) => fields({ threadLength: inches(SHOULDER_SCREWS.get(key as Key)!.threadLength), ...record.fields() })
         )
     )
 ];
@@ -1873,7 +2455,7 @@ export function manifest(
     const screwFinishes = [...first, ...ScrewFinish.values.filter((finish) => !first.includes(finish))];
     return {
         source: `featurescripts/fasteners/${source}`,
-        studios: studioManifests(catalog, FASTENER_KINDS, locations),
+        studios: studioManifests(catalog, catalog.kinds, locations),
         vendors: FastenerVendor.values.filter((id) => vendors.has(id)).map((id) => ({ id, name: FastenerVendor.names![id] })),
         sizes: sizes.map((size) => ({
             id: size.id,
@@ -1944,14 +2526,54 @@ export function manifest(
                 outerDiameter: meters(washer.outerDiameter, washer.unit),
                 thickness: meters(washer.thickness, washer.unit),
                 finishes: catalog.washerFinishes(vendor!, size!, type!)
+            })),
+        ...(catalog.rivetTable ? rivetCatalog(catalog) : {})
+    };
+}
+
+/** The rivets' sizes, heads, and grips, which Auto Assembly picks a rivet for each hole by. */
+function rivetCatalog(catalog: Catalog): Record<string, unknown> {
+    const byKind = new KeyMap<Key, Key[]>(keyOf);
+    for (const key of catalog.rivets.keys()) byKind.setDefault(key.slice(0, 4), () => []).push(key);
+    return {
+        rivetSizes: Object.entries(RIVET_SIZES).map(([id, size]) => ({
+            id,
+            name: RivetSize.names![id],
+            diameter: meters(size.diameter),
+            holeDiameter: meters(size.holeDiameter)
+        })),
+        rivetHeads: RivetHead.values.map((head) => ({
+            id: head,
+            name: RivetHead.names![head],
+            sizes: Object.fromEntries(
+                Object.entries(RIVET_SIZES).map(([id, size]) => [
+                    id,
+                    head === "COUNTERSUNK"
+                        ? { diameter: meters(size.countersunkHeadDiameter), height: meters(size.countersunkHeadHeight), countersunk: true }
+                        : { diameter: meters(size.headDiameter), height: meters(size.headHeight), countersunk: false }
+                ])
+            )
+        })),
+        rivets: byKind.items().map(([[vendor, size, head, material], keys]) => ({
+            vendor,
+            size,
+            head,
+            material,
+            grips: keys.map(([, , , , grip]) => ({
+                id: grip,
+                name: RivetGrip.names![grip!],
+                minGrip: meters(RIVET_GRIPS[grip!]!.min),
+                maxGrip: meters(RIVET_GRIPS[grip!]!.max),
+                length: meters(rivetLength(size!, grip!))
             }))
+        }))
     };
 }
 
 export const EXPORTS = { "fasteners.gen.json": jsonDumps(manifest(), 2) + "\n" };
 
-// Refreshing vendor/frcdesign-fasteners.json and vendor/stores.json, which only `fetch` does: `fs gen` loads this file
-// without it, and makes no requests
+// Refreshing vendor/frcdesign-fasteners.json, which only `fetch` does: `fs gen` loads this file without it, and makes no
+// requests
 
 export const LIBRARY_API = "https://app.frcdesign.org/api";
 // The Fasteners group's parts whose configurations are read: standard screws, nuts, and metal washers
@@ -2003,30 +2625,6 @@ export async function fetchLibrary(): Promise<void> {
     console.log(`Wrote ${parts.length} parts to vendor/frcdesign-fasteners.json.`);
 }
 
-/**
- * Writes each store's products which are catalog screws (`storeScrew`, `metricStoreScrew`) to vendor/stores.json, from
- * Shopify's product list.
- */
-export async function fetchStores(): Promise<void> {
-    const products: { store: string; title: string; sku: string; url: string }[] = [];
-    for (const store of Object.keys(STORES)) {
-        for (let page = 1; page < 100; page++) {
-            // Stores refuse some clients' default user agents
-            const listed = (await getJson(`https://${store}/products.json?limit=250&page=${page}`)).products;
-            if (!listed.length) break;
-            for (const product of listed) {
-                if (!product.variants.length) continue;
-                const entry = { store, title: product.title, sku: product.variants[0].sku, url: `https://${store}/products/${product.handle}` };
-                if (storeScrew(entry) !== null || metricStoreScrew(entry) !== null) products.push(entry);
-            }
-        }
-    }
-    const sorted = sortedByKey(products, (product) => [product.store, product.sku, product.title]);
-    const snapshot = { source: "Each store's /products.json, by fastenerTables.py fetch", products: sorted };
-    await writeFile(STORES_SNAPSHOT, jsonDumps(snapshot, 1) + "\n");
-    console.log(`Wrote ${sorted.length} products to ${STORES_SNAPSHOT}.`);
-}
-
 const script = scriptArguments(import.meta.url);
 if (script !== null) {
     if (script.join(" ") !== "fetch") {
@@ -2034,5 +2632,4 @@ if (script !== null) {
         process.exit(1);
     }
     await fetchLibrary();
-    await fetchStores();
 }

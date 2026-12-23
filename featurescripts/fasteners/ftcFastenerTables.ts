@@ -12,11 +12,11 @@ import { readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { basename } from "../../fs/src/util/path.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import { FASTENER_KINDS, FTC, manifest } from "./fastenerTables.ts";
+import { FTC, manifest } from "./fastenerTables.ts";
 
 export { FTC };
 
-export const STUDIOS = Object.fromEntries(FASTENER_KINDS.map((kind) => [kind, FTC.studios[kind]!]));
+export const STUDIOS = Object.fromEntries(FTC.kinds.map((kind) => [kind, FTC.studios[kind]!]));
 export const RECORDS = FTC.records;
 
 // Where each studio was last released: `fs release ftcFasteners` records it beside this file

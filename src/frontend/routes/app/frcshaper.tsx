@@ -7,6 +7,7 @@ import { useIsSignedIn } from "../../features/auth/access-level";
 import { useMarkHintSeen } from "../../features/hints/queries";
 import {
     FRCSHAPER_CLICK_MESSAGE,
+    frcShaperPageUrl,
     recordFrcShaperClick
 } from "../../features/frcshaper/queries";
 import { m } from "../../paraglide/messages";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/app/frcshaper")({
     }
 });
 
-/** FRCShaper's own hero and parts, a page of their own so their window-wide code stays as the site has it. */
+/** FRCShaper's homepage, from its own site. */
 function FrcShaperPage(): ReactNode {
     const theme = useUiState((state) => state.theme);
     const isSignedIn = useIsSignedIn();
@@ -45,7 +46,7 @@ function FrcShaperPage(): ReactNode {
         <iframe
             ref={frame}
             key={theme}
-            src={`/frcshaper/index.html?theme=${theme}`}
+            src={frcShaperPageUrl(theme)}
             title={m.frcShaperTabName()}
             style={{
                 flex: 1,

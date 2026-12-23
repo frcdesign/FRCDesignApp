@@ -280,6 +280,7 @@ function StepRow(props: StepRowProps): ReactNode {
 
 /** Where a screw's parts are listed, whatever order they were inserted in. */
 const ROLE_ORDER = [
+    RunPartRole.RIVET,
     RunPartRole.SCREW,
     RunPartRole.SCREW_WASHER,
     RunPartRole.NUT,
@@ -296,6 +297,8 @@ function partLabel(role: RunPartRole): string {
             return m.autoAssemblyTaskAddNut();
         case RunPartRole.NUT_WASHER:
             return m.autoAssemblyTaskAddNutWasher();
+        case RunPartRole.RIVET:
+            return m.autoAssemblyTaskInsertRivet();
     }
 }
 
@@ -349,7 +352,9 @@ function ScrewSteps(props: ScrewStepsProps): ReactNode {
     return (
         <Stack gap={6}>
             <Text size="xs" c={StatusColor.DIMMED}>
-                {m.autoAssemblyScrewTasks({ index: index + 1 })}
+                {screw.parts.some((part) => part.role === RunPartRole.RIVET)
+                    ? m.autoAssemblyRivetTasks({ index: index + 1 })
+                    : m.autoAssemblyScrewTasks({ index: index + 1 })}
             </Text>
             {screw.isUpdate && remove && (
                 <StepRow

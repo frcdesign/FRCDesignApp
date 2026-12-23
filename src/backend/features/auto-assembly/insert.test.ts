@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FastenerKind } from "./studios";
 import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
-import { HoleEnd, HoleStatus } from "./contract";
+import { HoleEnd, HoleStatus, RunPartRole } from "./contract";
 import { partMate, placements } from "./insert";
 import { type HolePlan } from "./planner";
 
@@ -95,6 +95,38 @@ describe("placements", () => {
                 { ...PLAN, planned: { key: "x", status: HoleStatus.NO_FIT } }
             ])
         ).toEqual([]);
+    });
+});
+
+describe("rivet placements", () => {
+    it("sits a rivet alone on the hole's edge, its head pointing out", () => {
+        const [rivet, ...rest] = placements(FASTENER_SET, [
+            {
+                circularEdge: PLAN.circularEdge,
+                planned: {
+                    key: "plate|E",
+                    status: HoleStatus.READY,
+                    end: HoleEnd.THROUGH,
+                    depth: 0.25 * INCH,
+                    rivet: {
+                        vendor: "GENERIC",
+                        size: "IN_1_8",
+                        head: "DOME",
+                        material: "ALUMINUM",
+                        grip: "GRIP_1_4"
+                    }
+                }
+            }
+        ]);
+        expect(rest).toEqual([]);
+        expect(rivet).toMatchObject({
+            kind: FastenerKind.RIVET,
+            role: RunPartRole.RIVET,
+            seat: { edge: { occurrencePath: ["plate"], edgeId: "E" } },
+            configuration: { size: "IN_1_8" }
+        });
+        expect(rivet.transform[10]).toBeCloseTo(1);
+        expect(rivet.transform[11]).toBeCloseTo(0);
     });
 });
 

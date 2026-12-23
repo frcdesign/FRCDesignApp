@@ -1,7 +1,7 @@
 /**
  * Answers every Onshape call naming the emulated document, in place of
  * Onshape. The Worker's entry sets it outside production (`setOnshapeEmulator`).
- * See docs/architecture/environments.md, "Emulating Onshape".
+ * See docs/architecture/environments.md.
  */
 import { HttpStatus } from "http-status-ts";
 import { handledError } from "../../api-error";

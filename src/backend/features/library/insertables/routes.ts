@@ -545,7 +545,7 @@ insertableRoutes.post(
                               body.targets,
                               body.excluded,
                               await getFastenerSet(getDb(c.env.DB)),
-                              [],
+                              undefined,
                               undefined,
                               undefined,
                               IndexScope.PICKS

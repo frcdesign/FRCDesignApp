@@ -13,7 +13,7 @@ import type {
     PickMethod,
     StackVendors
 } from "../auto-assembly/run-summary";
-import type { ProblemKind } from "../auto-assembly/contract";
+import type { FastenerType, ProblemKind } from "../auto-assembly/contract";
 import type { FastenerKind } from "../auto-assembly/studios";
 
 /** Every target is listed, so an unused one reads as zero. They sum to the uses. */
@@ -70,9 +70,12 @@ export interface DailyMetricPoint {
     targets: UseTargets;
 }
 
+/** A source the dashboard lists: a FeatureScript parts run counts as Auto Assembly. */
+export type ListedUseSource = Exclude<UseSource, UseSource.FEATURESCRIPT_PARTS>;
+
 /** Lifetime uses started from one part of the app. */
 export interface UseSourceUsage {
-    source: UseSource;
+    source: ListedUseSource;
     count: number;
     /** How many of those were quick inserts, from a row's own Insert or Derive button. */
     quickInsertCount: number;
@@ -190,12 +193,18 @@ export interface AutoAssemblyUsageOut {
     sizings: Record<AssemblySizing, number>;
     /** Of `runs`. */
     flips: Record<FlipKind, number>;
+    /** Runs by what they put in; none for those recorded before rivets. */
+    fasteners: Record<FastenerType, number>;
     /** Automatic runs by their max thread depth, shallowest first. */
     maxThreadDepths: AssemblySettingUsage[];
     /** Runs under the Max length stop condition by their max length, shortest first. */
     maxLengths: AssemblySettingUsage[];
     /** Every hole a run planned, those it left out included. */
     holes: Record<HoleResult, number>;
+    /** Parts put in holes someone picked. */
+    pickedInserts: number;
+    /** Parts FeatureScripts declared, which no run summary counts. */
+    declaredInserts: number;
     /** Most inserted first. */
     stacks: AssemblyStackUsage[];
     /** The catalog's name for each vendor id in `stacks`; an id it no longer has stands for itself. */

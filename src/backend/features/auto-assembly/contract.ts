@@ -2,7 +2,18 @@
 import type { Program } from "../library/program";
 import { type ElementPath } from "../../lib/onshape/path";
 import { type Selection } from "../configurations/contract";
-import { type PartChoice, type ScrewChoice, type StudioInput } from "./studios";
+import {
+    type PartChoice,
+    type RivetChoice,
+    type ScrewChoice,
+    type StudioInput
+} from "./studios";
+
+/** What goes in each hole: a screw, with its washers and nut, or a rivet. */
+export enum FastenerType {
+    SCREW = "screw",
+    RIVET = "rivet"
+}
 
 export enum FastenerMode {
     /** Long enough for each hole, from what it goes through. */
@@ -27,6 +38,8 @@ export const DEFAULT_MAX_THREAD_DEPTH = 0.5 * 0.0254;
 
 export interface FastenerOptions {
     program: Program;
+    /** A screw when absent. */
+    fastener?: FastenerType;
     mode: FastenerMode;
     /** Its length is the preset's, and automatic picks one in its place. */
     screw: ScrewChoice;
@@ -41,9 +54,11 @@ export interface FastenerOptions {
     maxLength?: number;
     /** Metres; the farthest an automatic screw goes past where threads, or a blind hole, start. */
     maxThreadDepth: number;
+    /** With `FastenerType.RIVET` only: its grip is the preset's, and automatic picks one in its place. */
+    rivet?: RivetChoice;
 }
 
-/** What the picks are: faces to fasten every hole in, the holes' own edges, or library screws to replace. */
+/** What the picks are: faces to fasten every hole in, the holes' own edges, or library screws or rivets to replace. */
 export enum SelectionMode {
     FACES = "faces",
     LOCATIONS = "locations",
@@ -72,7 +87,7 @@ export interface AutoAssemblyIn {
     targets: SelectedEntity[];
     /** The edges of holes in `targets` to leave out; faces only. */
     excluded: SelectedEntity[];
-    /** Picks on library screws to take out, with their washers and nuts, and fasten again. */
+    /** Picks on library screws to take out, with their washers and nuts, or on rivets, by `options.fastener`; each is fastened again. */
     replaced: SelectedEntity[];
     /** The planar face `StopCondition.FACE` stops at; only with it. */
     stopFace?: SelectedEntity;
@@ -154,6 +169,8 @@ export interface PickCheckOut {
     isHoleCountersunk?: boolean;
     /** The first screw to update and what's on it: what the form follows until it's chosen by hand. */
     existingScrew?: ExistingScrew;
+    /** The first rivet to update, as its studio's inputs: what the form follows until it's chosen by hand. */
+    existingRivet?: Selection;
 }
 
 /** A library screw in the assembly and the washers and nut on its axis, each as its studio's inputs; absent where there's none. */
@@ -218,6 +235,8 @@ export interface PlannedHole {
     screwWasher?: PartChoice;
     nut?: PartChoice;
     nutWasher?: PartChoice;
+    /** In place of a screw and its parts, on a rivet run. */
+    rivet?: RivetChoice;
 }
 
 /** Places the parts FeatureScripts in the assembly declared. */
@@ -340,7 +359,9 @@ export enum RunPartRole {
     SCREW_WASHER = "screw-washer",
     SCREW = "screw",
     NUT_WASHER = "nut-washer",
-    NUT = "nut"
+    NUT = "nut",
+    /** Alone in its hole. */
+    RIVET = "rivet"
 }
 
 /** A part a run inserts, as it goes. */

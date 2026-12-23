@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { Button, Checkbox, Group, Stack, Text } from "@mantine/core";
 import { ArrowRightIcon } from "@phosphor-icons/react";
+import { FastenerType } from "@backend/features/auto-assembly/contract";
 import { FastenerKind } from "@backend/features/auto-assembly/studios";
 import { type ElementPath } from "@backend/lib/onshape/path";
 import { QueryList } from "../../../components/query-list";
@@ -27,6 +28,22 @@ interface EditPartsPickerProps {
     onCancel: () => void;
 }
 
+/** The fastener Auto Assembly updates a part as, if it updates it at all. */
+function autoAssemblyFastener(
+    kind: FastenerKind | undefined
+): FastenerType | undefined {
+    switch (kind) {
+        case FastenerKind.SCREW:
+            return FastenerType.SCREW;
+        case FastenerKind.RIVET:
+            return FastenerType.RIVET;
+        case FastenerKind.WASHER:
+        case FastenerKind.NUT:
+        case undefined:
+            return undefined;
+    }
+}
+
 /** Under the context bar: the part to edit, whether to take every copy configured the same, and Edit. */
 export function EditPartsPicker(props: EditPartsPickerProps): ReactNode {
     const { assembly, onCancel } = props;
@@ -46,17 +63,17 @@ export function EditPartsPicker(props: EditPartsPickerProps): ReactNode {
         check?.insertableId === undefined
             ? undefined
             : library.data?.insertables[check.insertableId];
-    // A screw is edited with its washers and nut, in Auto Assembly
-    const isScrew = check?.fastener === FastenerKind.SCREW;
+    // A screw is edited with its washers and nut, and a rivet sized to its hole, in Auto Assembly
+    const fastener = autoAssemblyFastener(check?.fastener);
     const isElsewhere =
-        !isScrew && check?.insertableId !== undefined && !insertable;
+        !fastener && check?.insertableId !== undefined && !insertable;
 
     const problem = (entity: OnshapeSelection) =>
         problems.get(selectionKey(entity));
 
     const edit = () => {
-        if (isScrew) {
-            useAutoAssemblyStore.getState().updateScrew(parts[0]);
+        if (fastener) {
+            useAutoAssemblyStore.getState().updateFastener(parts[0], fastener);
             setEditParts([]);
             navigateToTab(UtilityTab.AUTO_ASSEMBLY);
         } else if (check && insertable) {
@@ -83,7 +100,7 @@ export function EditPartsPicker(props: EditPartsPickerProps): ReactNode {
                     {m.editPartsOtherLibrary()}
                 </Text>
             )}
-            {!isScrew && (
+            {!fastener && (
                 <Checkbox
                     label={m.editPartsApplyToAll()}
                     checked={applyToAll}
@@ -99,7 +116,9 @@ export function EditPartsPicker(props: EditPartsPickerProps): ReactNode {
                 <Button
                     size="compact-sm"
                     rightSection={<ArrowRightIcon />}
-                    disabled={!check || (!insertable && !isScrew) || isChecking}
+                    disabled={
+                        !check || (!insertable && !fastener) || isChecking
+                    }
                     onClick={edit}
                 >
                     {m.editPartsEdit()}

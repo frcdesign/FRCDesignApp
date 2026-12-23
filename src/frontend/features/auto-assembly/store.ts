@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import {
     type ExistingScrew,
     type FastenerMode,
+    FastenerType,
     SelectionMode
 } from "@backend/features/auto-assembly/contract";
 import { StudioInput } from "@backend/features/auto-assembly/studios";
@@ -11,8 +12,8 @@ import { type OnshapeSelection } from "../../lib/selection";
 import { type Choices, defaultChoices, Part } from "./options";
 import { FormInput } from "./parameters";
 
-/** Whose input: the screw's, or a washer's or the nut's. */
-export type InputOwner = "screw" | Part;
+/** Whose input: the screw's, the rivet's, or a washer's or the nut's. */
+export type InputOwner = "screw" | "rivet" | Part;
 
 /** An input someone set by hand, as `<owner>.<input id>`. */
 export function specifiedKey(owner: InputOwner, id: string): string {
@@ -25,7 +26,7 @@ const ADDED = "added";
 interface AutoAssemblyState extends Choices {
     targets: OnshapeSelection[];
     excluded: OnshapeSelection[];
-    /** Screws to take out and fasten again. */
+    /** Screws or rivets to take out and fasten again. */
     replaced: OnshapeSelection[];
     /** The planar face the Face stop condition stops at: one at most. */
     stopFace: OnshapeSelection[];
@@ -40,12 +41,15 @@ interface AutoAssemblyState extends Choices {
     setForm: (id: FormInput, value: string) => void;
     setMode: (mode: FastenerMode) => void;
     setScrew: (id: string, value: string) => void;
+    setRivet: (id: string, value: string) => void;
+    /** The rivet's inputs as the picks say, but those specified. */
+    followRivet: (rivet: Record<string, string>) => void;
     /** The screw's inputs as the picks say, but those specified. */
     followScrew: (screw: Record<string, string>) => void;
     /** Each washer and the nut added as the existing screw has it, configured as its own, but for what's specified. */
     followParts: (existing: ExistingScrew) => void;
-    /** Updates this screw alone, with nothing specified, so everything follows it. */
-    updateScrew: (screw: OnshapeSelection) => void;
+    /** Updates this screw or rivet alone, with nothing specified, so everything follows it. */
+    updateFastener: (part: OnshapeSelection, fastener: FastenerType) => void;
     /** Picks cleared, and nothing specified, after a run starts. */
     finishRun: () => void;
     setPart: (part: Part, id: string, value: string) => void;
@@ -134,6 +138,10 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                     // Picks of one kind mean nothing as the other
                     ...(id === FormInput.SELECT_BY && state.form[id] !== value
                         ? { targets: [], excluded: [], replaced: [] }
+                        : {}),
+                    // Screws to update aren't rivets to update
+                    ...(id === FormInput.FASTENER && state.form[id] !== value
+                        ? { replaced: [] }
                         : {})
                 })),
             setMode: (mode) => set({ mode }),
@@ -159,17 +167,43 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                         ? {}
                         : withScrew(state, followed);
                 }),
+            setRivet: (id, value) =>
+                set((state) => ({
+                    rivet: { ...state.rivet, [id]: value },
+                    specified: withSpecified(
+                        state.specified,
+                        specifiedKey("rivet", id)
+                    )
+                })),
+            followRivet: (rivet) =>
+                set((state) => {
+                    const followed = Object.entries(rivet).filter(
+                        ([id, value]) =>
+                            !state.specified.includes(
+                                specifiedKey("rivet", id)
+                            ) && state.rivet[id] !== value
+                    );
+                    return followed.length === 0
+                        ? {}
+                        : {
+                              rivet: {
+                                  ...state.rivet,
+                                  ...Object.fromEntries(followed)
+                              }
+                          };
+                }),
             followParts: (existing) =>
                 set((state) => followedParts(state, existing) ?? {}),
-            updateScrew: (screw) =>
+            updateFastener: (part, fastener) =>
                 set((state) => ({
                     form: {
                         ...state.form,
-                        [FormInput.SELECT_BY]: SelectionMode.SCREWS
+                        [FormInput.SELECT_BY]: SelectionMode.SCREWS,
+                        [FormInput.FASTENER]: fastener
                     },
                     targets: [],
                     excluded: [],
-                    replaced: [screw],
+                    replaced: [part],
                     specified: []
                 })),
             finishRun: () =>
@@ -208,6 +242,7 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                 form: state.form,
                 mode: state.mode,
                 screw: state.screw,
+                rivet: state.rivet,
                 parts: state.parts,
                 added: state.added
             }),

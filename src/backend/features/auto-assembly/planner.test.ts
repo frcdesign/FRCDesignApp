@@ -6,6 +6,7 @@ import {
     DEFAULT_MAX_LENGTH,
     DEFAULT_MAX_THREAD_DEPTH,
     FastenerMode,
+    FastenerType,
     type FastenerOptions,
     HoleEnd,
     HoleStatus,
@@ -18,7 +19,12 @@ import {
     planHoles,
     type PlacedScrew
 } from "./planner";
-import { FastenerKind, type PartChoice, type ScrewChoice } from "./studios";
+import {
+    FastenerKind,
+    type PartChoice,
+    type ScrewChoice,
+    studioOf
+} from "./studios";
 import { type DeclaredPlan, type DeclaredProduct } from "./declared";
 import { planScrews } from "./declared-screws";
 import { ElementType } from "../../lib/onshape/element-type";
@@ -603,7 +609,7 @@ describe("planScrews", () => {
         versionId: "libv",
         elementId: `${kind}Studio`,
         elementType: ElementType.PART_STUDIO,
-        parameters: FASTENER_SET.studios[kind].parameters,
+        parameters: studioOf(FASTENER_SET, kind).parameters,
         mateConnectorId: `${kind}MC`
     });
     const NUT = {
@@ -699,5 +705,130 @@ describe("planScrews", () => {
         );
         expect(short.status).toBe(DeclaredPartStatus.UNPLACEABLE);
         expect(short.reason).toContain("too short");
+    });
+});
+
+describe("planHoles with rivets", () => {
+    const RIVET = {
+        vendor: "GENERIC",
+        size: "IN_3_16",
+        head: "DOME",
+        material: "ALUMINUM",
+        grip: "GRIP_1_4"
+    };
+
+    function rivetPlan(holes: AssemblyHole[], extra: ExtraOptions = {}) {
+        return plan(holes, {
+            fastener: FastenerType.RIVET,
+            rivet: RIVET,
+            nut: undefined,
+            stop: StopCondition.ALL_HOLES,
+            ...extra
+        });
+    }
+
+    it("picks the shortest grip that holds the stack", () => {
+        const { planned } = rivetPlan([
+            hole("top", 0, 0.125, 0.191),
+            hole("bottom", 0.125, 0.3, 0.191)
+        ]);
+        expect(planned).toMatchObject({
+            status: HoleStatus.READY,
+            end: HoleEnd.THROUGH,
+            madeFor: "IN_3_16",
+            rivet: { ...RIVET, grip: "GRIP_3_8" }
+        });
+        expect(planned.depth).toBeCloseTo(0.3 * INCH);
+        expect(planned.warning).toBeUndefined();
+    });
+
+    it("takes a countersunk hole for a countersunk rivet, gripping the stack from the countersink's rim", () => {
+        const sunk = [
+            hole("top", 0.04, 0.125, 0.191, { countersunk: true }),
+            hole("bottom", 0.125, 0.25, 0.191)
+        ];
+        const countersunk = rivetPlan(sunk, {
+            rivet: { ...RIVET, head: "COUNTERSUNK" }
+        }).planned;
+        expect(countersunk).toMatchObject({
+            status: HoleStatus.READY,
+            isCountersunk: true,
+            rivet: { ...RIVET, head: "COUNTERSUNK", grip: "GRIP_1_4" }
+        });
+        expect(countersunk.depth).toBeCloseTo(0.25 * INCH);
+        expect(countersunk.warning).toBeUndefined();
+
+        expect(rivetPlan(sunk).planned.warning).toBe(
+            "The hole is countersunk for a countersunk rivet."
+        );
+        expect(
+            rivetPlan([hole("top", 0, 0.25, 0.191)], {
+                rivet: { ...RIVET, head: "COUNTERSUNK" }
+            }).planned.warning
+        ).toBe("The hole isn't countersunk for a countersunk rivet.");
+    });
+
+    it("holds a manual grip to the stack, too short or loose", () => {
+        const short = rivetPlan([hole("top", 0, 0.3, 0.191)], {
+            mode: FastenerMode.PRESET
+        }).planned;
+        expect(short.status).toBe(HoleStatus.NO_FIT);
+        expect(short.reason).toMatch(
+            /^The 3\/16 to 1\/4 in grip rivet is .* too short/
+        );
+
+        const loose = rivetPlan([hole("top", 0, 0.125, 0.191)], {
+            mode: FastenerMode.PRESET
+        }).planned;
+        expect(loose.status).toBe(HoleStatus.READY);
+        expect(loose.warning).toMatch(/too long to set tight/);
+    });
+
+    it("won't go into a blind hole, or past the longest grip", () => {
+        const blind = rivetPlan([
+            hole("top", 0, 0.125, 0.191, { closedAtEnd: true })
+        ]).planned;
+        expect(blind.reason).toBe(
+            "The hole is blind, and a rivet goes through."
+        );
+
+        const thick = rivetPlan([hole("top", 0, 0.75, 0.191)]).planned;
+        expect(thick.status).toBe(HoleStatus.NO_FIT);
+        expect(thick.reason).toMatch(/^The longest rivet/);
+    });
+
+    it("holds only the parts that touch, stopping at a gap", () => {
+        const { planned } = rivetPlan([
+            hole("top", 0, 0.125, 0.191),
+            hole("bottom", 0.5, 0.625, 0.191)
+        ]);
+        expect(planned.depth).toBeCloseTo(0.125 * INCH);
+        expect(planned.rivet?.grip).toBe("GRIP_1_8");
+    });
+
+    it("says a hole is made for another size, and fits no smaller one", () => {
+        const other = rivetPlan([hole("top", 0, 0.125, 0.1285)]).planned;
+        expect(other.status).toBe(HoleStatus.NO_FIT);
+        expect(other.madeFor).toBe("IN_1_8");
+
+        const loose = rivetPlan([hole("top", 0, 0.125, 0.25)]).planned;
+        expect(loose.warning).toBe(
+            "The hole is loose for a 3/16 in (#10) rivet."
+        );
+    });
+
+    it("skips a face's holes made for another size", () => {
+        const [only] = planHoles(
+            [{ ...CIRCULAR_EDGE, isFromFace: true }],
+            [hole("top", 0, 0.125, 0.1285)],
+            [],
+            options({
+                fastener: FastenerType.RIVET,
+                rivet: RIVET,
+                stop: StopCondition.ALL_HOLES
+            }),
+            FASTENER_SET.catalog
+        );
+        expect(only.planned.status).toBe(HoleStatus.SKIPPED);
     });
 });

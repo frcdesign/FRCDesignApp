@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import type { AutoAssemblyUsageOut } from "@backend/features/analytics/contract";
 import {
+    FastenerType,
     ProblemKind,
     RunPartRole
 } from "@backend/features/auto-assembly/contract";
@@ -37,6 +38,7 @@ const USAGE: AutoAssemblyUsageOut = {
     pickMethods: { ...zeroed(PickMethod), [PickMethod.FACES_EXCLUDING]: 4 },
     sizings: { ...zeroed(AssemblySizing), [AssemblySizing.MANUAL]: 4 },
     flips: { ...zeroed(FlipKind), [FlipKind.HOLES]: 1, [FlipKind.NONE]: 3 },
+    fasteners: { [FastenerType.SCREW]: 3, [FastenerType.RIVET]: 1 },
     maxThreadDepths: [
         { value: 0.25, runs: 1 },
         { value: 0.5, runs: 3 }
@@ -60,6 +62,8 @@ const USAGE: AutoAssemblyUsageOut = {
     ],
     vendorNames: { GENERIC: "Generic", MCMASTER: "McMaster-Carr" },
     checkProblems: { ...zeroed(ProblemKind), [ProblemKind.NO_FIT]: 6 },
+    pickedInserts: 13,
+    declaredInserts: 7,
     errorPicks: 6,
     errorUsers: 1,
     studios: [
@@ -87,6 +91,15 @@ describe("AssemblyUsage", () => {
         expect(screen.getByText("Screws flipped")).toBeTruthy();
         expect(screen.getByText("0.25 in")).toBeTruthy();
         expect(screen.getByText("0.5 in (default)")).toBeTruthy();
+    });
+
+    it("splits parts in picked holes from FeatureScript parts", () => {
+        renderWithProviders(<AssemblyUsage usage={USAGE} />);
+
+        expect(screen.getByText("Picked holes")).toBeTruthy();
+        expect(screen.getByText("13 (65.0%)")).toBeTruthy();
+        expect(screen.getByText("FeatureScript parts")).toBeTruthy();
+        expect(screen.getByText("7 (35.0%)")).toBeTruthy();
     });
 
     it("links to each fastener studio's own dashboard, and leaves the card out before they load", () => {

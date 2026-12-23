@@ -14,6 +14,7 @@ import {
     AssemblyJobState,
     AssemblyRunKind,
     FastenerMode,
+    FastenerType,
     type AssemblyJobStatus,
     assemblyKey,
     type DeclaredCheckOut,
@@ -27,7 +28,7 @@ import { getFastenerSet } from "./fastener-set";
 import { getJobStatus, reportJob } from "./jobs";
 import { declaredPart, MAX_DECLARED_PARTS } from "./declared";
 import { indexDeclared } from "./index-declared";
-import { IndexScope, indexHoles } from "./index-holes";
+import { IndexScope, indexHoles, replacedOf } from "./index-holes";
 import { planHoles } from "./planner";
 import { isFollowing, pickedHole, pickProblems } from "./check";
 import { trackAssemblyCheck } from "../analytics/tracking";
@@ -43,6 +44,7 @@ import {
     type FastenerSet,
     isMade,
     type PartChoice,
+    type RivetChoice,
     type ScrewChoice,
     StudioInput
 } from "./studios";
@@ -71,15 +73,31 @@ const partSchema = z.object({
     finish: optionId.optional()
 });
 
+const rivetSchema = z.object({
+    vendor: optionId,
+    size: optionId,
+    head: optionId,
+    material: optionId,
+    grip: optionId
+});
+
 function isEveryPartMade(
     set: FastenerSet,
     options: {
+        fastener?: FastenerType;
         screw: ScrewChoice;
         screwWasher?: PartChoice;
         nut?: PartChoice;
         nutWasher?: PartChoice;
+        rivet?: RivetChoice;
     }
 ): boolean {
+    if (options.fastener === FastenerType.RIVET) {
+        return (
+            options.rivet !== undefined &&
+            isMade(set, FastenerKind.RIVET, options.rivet)
+        );
+    }
     const parts: [FastenerKind, PartChoice | undefined][] = [
         [FastenerKind.WASHER, options.screwWasher],
         [FastenerKind.NUT, options.nut],
@@ -98,6 +116,7 @@ function isEveryPartMade(
 const optionsSchema = z
     .object({
         program: z.enum(Program),
+        fastener: z.enum(FastenerType).optional(),
         mode: z.enum(FastenerMode),
         screw: screwSchema,
         screwWasher: partSchema.optional(),
@@ -105,7 +124,8 @@ const optionsSchema = z
         nutWasher: partSchema.optional(),
         stop: z.enum(StopCondition),
         maxLength: z.number().positive().max(MAX_LENGTH_LIMIT).optional(),
-        maxThreadDepth: z.number().positive().max(MAX_LENGTH_LIMIT)
+        maxThreadDepth: z.number().positive().max(MAX_LENGTH_LIMIT),
+        rivet: rivetSchema.optional()
     })
     .refine(
         (options) =>
@@ -116,6 +136,12 @@ const optionsSchema = z
     .refine(
         (options) => !options.nutWasher || options.nut,
         "A nut washer goes under a nut."
+    )
+    .refine(
+        (options) =>
+            (options.fastener === FastenerType.RIVET) ===
+            (options.rivet !== undefined),
+        "A rivet goes with the Rivet type."
     );
 
 /** An assembly in a workspace: fasteners are only ever added to one. */
@@ -170,7 +196,7 @@ const insertBody = z
     .refine(hasStopFace, STOP_FACE_MESSAGE)
     .refine(
         (body) => body.targets.length > 0 || body.replaced.length > 0,
-        "Select holes to fasten or screws to update."
+        "Select holes to fasten or fasteners to update."
     );
 
 const checkBody = z
@@ -240,7 +266,7 @@ autoAssemblyRoutes.post(
             targets,
             excluded,
             set,
-            replaced,
+            replacedOf(request),
             request.stopFace,
             { flipped: request.flipped, flipScrews: request.flipScrews },
             // Nothing is planned, so only the picks' own edges matter
@@ -266,7 +292,10 @@ autoAssemblyRoutes.post(
             : undefined;
         const follow = {
             ...(planned ? pickedHole(request, indexed, planned) : {}),
-            ...(indexed.firstScrew ? { existingScrew: indexed.firstScrew } : {})
+            ...(indexed.firstScrew
+                ? { existingScrew: indexed.firstScrew }
+                : {}),
+            ...(indexed.firstRivet ? { existingRivet: indexed.firstRivet } : {})
         };
         // The form takes another screw and checks again; what this one found is about to change
         if (canPlan && isFollowing(set, options, request.followed, follow)) {
@@ -315,7 +344,9 @@ autoAssemblyRoutes.post(
         const set = await requireFastenerSet(getDb(c.env.DB));
         if (!isEveryPartMade(set, request.options)) {
             throw handledError(
-                "Every part must be one its vendor makes, in the screw's size.",
+                request.options.fastener === FastenerType.RIVET
+                    ? "The rivet must be one its vendor makes."
+                    : "Every part must be one its vendor makes, in the screw's size.",
                 HttpStatus.BAD_REQUEST
             );
         }

@@ -350,6 +350,248 @@ export enum RetainerSize
     MM_12
 }
 
+export enum RivetVendor
+{
+    annotation { "Name" : "Generic" }
+    GENERIC,
+    annotation { "Name" : "McMaster-Carr" }
+    MCMASTER,
+    annotation { "Name" : "REV" }
+    REV,
+    annotation { "Name" : "WCP" }
+    WCP,
+    annotation { "Name" : "AndyMark" }
+    ANDYMARK
+}
+
+export enum RivetSize
+{
+    annotation { "Name" : "1/8 in (#4)" }
+    IN_1_8,
+    annotation { "Name" : "5/32 in (#8)" }
+    IN_5_32,
+    annotation { "Name" : "3/16 in (#10)" }
+    IN_3_16
+}
+
+export enum RivetHead
+{
+    annotation { "Name" : "Dome" }
+    DOME,
+    annotation { "Name" : "Countersunk" }
+    COUNTERSUNK
+}
+
+export enum RivetMaterial
+{
+    annotation { "Name" : "Aluminum" }
+    ALUMINUM,
+    annotation { "Name" : "Steel" }
+    STEEL
+}
+
+export enum RivetGrip
+{
+    annotation { "Name" : "0.032 to 0.062 in" }
+    GRIP_032_062,
+    annotation { "Name" : "0.030 to 0.125 in" }
+    GRIP_030_125,
+    annotation { "Name" : "1/32 to 1/8 in" }
+    GRIP_1_8,
+    annotation { "Name" : "0.062 to 0.125 in" }
+    GRIP_062_125,
+    annotation { "Name" : "0.063 to 0.125 in" }
+    GRIP_063_125,
+    annotation { "Name" : "0.092 to 0.125 in" }
+    GRIP_092_125,
+    annotation { "Name" : "0.090 to 0.159 in" }
+    GRIP_090_159,
+    annotation { "Name" : "0.126 to 0.187 in" }
+    GRIP_126_187,
+    annotation { "Name" : "1/8 to 3/16 in" }
+    GRIP_3_16,
+    annotation { "Name" : "0.125 to 0.188 in" }
+    GRIP_125_188,
+    annotation { "Name" : "0.125 to 0.250 in" }
+    GRIP_125_250,
+    annotation { "Name" : "0.126 to 0.250 in" }
+    GRIP_126_250,
+    annotation { "Name" : "0.159 to 0.250 in" }
+    GRIP_159_250,
+    annotation { "Name" : "3/16 to 1/4 in" }
+    GRIP_1_4,
+    annotation { "Name" : "0.188 to 0.250 in" }
+    GRIP_188_250,
+    annotation { "Name" : "0.251 to 0.312 in" }
+    GRIP_251_312,
+    annotation { "Name" : "1/4 to 3/8 in" }
+    GRIP_3_8,
+    annotation { "Name" : "0.251 to 0.375 in" }
+    GRIP_251_375,
+    annotation { "Name" : "0.313 to 0.375 in" }
+    GRIP_313_375,
+    annotation { "Name" : "0.250 to 0.438 in" }
+    GRIP_250_438,
+    annotation { "Name" : "3/8 to 1/2 in" }
+    GRIP_1_2,
+    annotation { "Name" : "0.375 to 0.500 in" }
+    GRIP_375_500,
+    annotation { "Name" : "0.376 to 0.500 in" }
+    GRIP_376_500,
+    annotation { "Name" : "0.501 to 0.625 in" }
+    GRIP_501_625,
+    annotation { "Name" : "0.626 to 0.750 in" }
+    GRIP_626_750,
+    annotation { "Name" : "0.751 to 0.875 in" }
+    GRIP_751_875,
+    annotation { "Name" : "0.876 to 1.000 in" }
+    GRIP_876_1000,
+    annotation { "Name" : "1.001 to 1.125 in" }
+    GRIP_1001_1125,
+    annotation { "Name" : "1.126 to 1.250 in" }
+    GRIP_1126_1250
+}
+
+export enum ShoulderScrewVendor
+{
+    annotation { "Name" : "McMaster-Carr" }
+    MCMASTER,
+    annotation { "Name" : "REV" }
+    REV,
+    annotation { "Name" : "WCP" }
+    WCP,
+    annotation { "Name" : "AndyMark" }
+    ANDYMARK
+}
+
+export enum ShoulderDiameter
+{
+    annotation { "Name" : "6 mm" }
+    MM_6,
+    annotation { "Name" : "1/4 in" }
+    IN_1_4,
+    annotation { "Name" : "5/16 in" }
+    IN_5_16,
+    annotation { "Name" : "3/8 in" }
+    IN_3_8
+}
+
+export enum HeadProfile
+{
+    annotation { "Name" : "Standard" }
+    STANDARD,
+    annotation { "Name" : "Low" }
+    LOW,
+    annotation { "Name" : "Ultra low" }
+    ULTRA_LOW
+}
+
+export enum ShoulderThread
+{
+    annotation { "Name" : "#8-32" }
+    NO_8_32,
+    annotation { "Name" : "#10-24" }
+    NO_10_24,
+    annotation { "Name" : "#10-32" }
+    NO_10_32,
+    annotation { "Name" : "1/4-20" }
+    QUARTER_20,
+    annotation { "Name" : "5/16-18" }
+    IN_5_16_18,
+    annotation { "Name" : "5/16-24" }
+    IN_5_16_24
+}
+
+export enum ShoulderLength
+{
+    annotation { "Name" : "1/8 in" }
+    IN_0_125,
+    annotation { "Name" : "4 mm" }
+    MM_4,
+    annotation { "Name" : "3/16 in" }
+    IN_0_1875,
+    annotation { "Name" : "1/4 in" }
+    IN_0_25,
+    annotation { "Name" : "5/16 in" }
+    IN_0_3125,
+    annotation { "Name" : "3/8 in" }
+    IN_0_375,
+    annotation { "Name" : "7/16 in" }
+    IN_0_4375,
+    annotation { "Name" : "1/2 in" }
+    IN_0_5,
+    annotation { "Name" : "9/16 in" }
+    IN_0_5625,
+    annotation { "Name" : "5/8 in" }
+    IN_0_625,
+    annotation { "Name" : "21/32 in" }
+    IN_0_65625,
+    annotation { "Name" : "11/16 in" }
+    IN_0_6875,
+    annotation { "Name" : "23/32 in" }
+    IN_0_71875,
+    annotation { "Name" : "3/4 in" }
+    IN_0_75,
+    annotation { "Name" : "13/16 in" }
+    IN_0_8125,
+    annotation { "Name" : "7/8 in" }
+    IN_0_875,
+    annotation { "Name" : "15/16 in" }
+    IN_0_9375,
+    annotation { "Name" : "1 in" }
+    IN_1,
+    annotation { "Name" : "1-1/8 in" }
+    IN_1_125,
+    annotation { "Name" : "1-1/4 in" }
+    IN_1_25,
+    annotation { "Name" : "1-3/8 in" }
+    IN_1_375,
+    annotation { "Name" : "1-1/2 in" }
+    IN_1_5,
+    annotation { "Name" : "1-5/8 in" }
+    IN_1_625,
+    annotation { "Name" : "1-3/4 in" }
+    IN_1_75,
+    annotation { "Name" : "1-7/8 in" }
+    IN_1_875,
+    annotation { "Name" : "2 in" }
+    IN_2,
+    annotation { "Name" : "2-1/8 in" }
+    IN_2_125,
+    annotation { "Name" : "2-1/4 in" }
+    IN_2_25,
+    annotation { "Name" : "2-1/2 in" }
+    IN_2_5,
+    annotation { "Name" : "2-3/4 in" }
+    IN_2_75,
+    annotation { "Name" : "3 in" }
+    IN_3,
+    annotation { "Name" : "3-1/4 in" }
+    IN_3_25,
+    annotation { "Name" : "3-1/2 in" }
+    IN_3_5,
+    annotation { "Name" : "3-3/4 in" }
+    IN_3_75,
+    annotation { "Name" : "4 in" }
+    IN_4,
+    annotation { "Name" : "4-1/4 in" }
+    IN_4_25,
+    annotation { "Name" : "4-1/2 in" }
+    IN_4_5,
+    annotation { "Name" : "4-3/4 in" }
+    IN_4_75,
+    annotation { "Name" : "5 in" }
+    IN_5,
+    annotation { "Name" : "5-1/2 in" }
+    IN_5_5,
+    annotation { "Name" : "6 in" }
+    IN_6,
+    annotation { "Name" : "6-1/2 in" }
+    IN_6_5,
+    annotation { "Name" : "7 in" }
+    IN_7
+}
+
 export const FASTENER_SIZES = {
             FastenerSize.NO_4_40 : { "name" : "#4-40", "size" : "#4", "pitch" : "40 tpi", "threadPitch" : inch / 40, "majorDiameter" : 0.112 * inch, "minorDiameter" : 0.0814 * inch, "tapDrillDiameter" : 0.089 * inch, "closeClearanceDiameter" : 0.116 * inch, "freeClearanceDiameter" : 0.1285 * inch, "threadAllowance" : 0.5 * inch, "metric" : false },
             FastenerSize.NO_6_32 : { "name" : "#6-32", "size" : "#6", "pitch" : "32 tpi", "threadPitch" : inch / 32, "majorDiameter" : 0.138 * inch, "minorDiameter" : 0.1 * inch, "tapDrillDiameter" : 0.1065 * inch, "closeClearanceDiameter" : 0.144 * inch, "freeClearanceDiameter" : 0.1495 * inch, "threadAllowance" : 0.5 * inch, "metric" : false },
@@ -654,7 +896,8 @@ export const SCREWS = {
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2_75 : { "standard" : { "name" : "#6-32 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#6-32 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_09375 : { "standard" : { "name" : "#6-32 x 3/32 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -684,7 +927,8 @@ export const SCREWS = {
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_2_75 : { "standard" : { "name" : "#6-32 x 2-3/4 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#6-32 x 4 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     }
                 },
                 ScrewHead.BUTTON : {
@@ -702,7 +946,11 @@ export const SCREWS = {
                         ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -718,7 +966,11 @@ export const SCREWS = {
                         ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     }
                 },
                 ScrewHead.FLAT : {
@@ -738,7 +990,10 @@ export const SCREWS = {
                         ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -756,7 +1011,10 @@ export const SCREWS = {
                         ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     }
                 }
             },
@@ -1683,20 +1941,20 @@ export const SCREWS = {
             FastenerSize.NO_4_40 : {
                 ScrewHead.SOCKET : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#4-40 x 3/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A231", "url" : "https://www.mcmaster.com/91251A231/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A018", "url" : "https://www.mcmaster.com/91864A018/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#4-40 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A232", "url" : "https://www.mcmaster.com/91251A232/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A105", "url" : "https://www.mcmaster.com/91251A105/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A106", "url" : "https://www.mcmaster.com/91251A106/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A107", "url" : "https://www.mcmaster.com/91251A107/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A108", "url" : "https://www.mcmaster.com/91251A108/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A081", "url" : "https://www.mcmaster.com/91864A081/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A110", "url" : "https://www.mcmaster.com/91251A110/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A028", "url" : "https://www.mcmaster.com/91864A028/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A112", "url" : "https://www.mcmaster.com/91251A112/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A113", "url" : "https://www.mcmaster.com/91251A113/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A114", "url" : "https://www.mcmaster.com/91251A114/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A115", "url" : "https://www.mcmaster.com/91251A115/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#4-40 x 1 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A111", "url" : "https://www.mcmaster.com/90044A111/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#4-40 x 3/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A231", "url" : "https://www.mcmaster.com/91251A231/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A018", "url" : "https://www.mcmaster.com/91864A018/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#4-40 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A232", "url" : "https://www.mcmaster.com/91251A232/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A105", "url" : "https://www.mcmaster.com/91251A105/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A106", "url" : "https://www.mcmaster.com/91251A106/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A107", "url" : "https://www.mcmaster.com/91251A107/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A108", "url" : "https://www.mcmaster.com/91251A108/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A081", "url" : "https://www.mcmaster.com/91864A081/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A110", "url" : "https://www.mcmaster.com/91251A110/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A028", "url" : "https://www.mcmaster.com/91864A028/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A112", "url" : "https://www.mcmaster.com/91251A112/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A113", "url" : "https://www.mcmaster.com/91251A113/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A114", "url" : "https://www.mcmaster.com/91251A114/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A115", "url" : "https://www.mcmaster.com/91251A115/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#4-40 x 1 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A111", "url" : "https://www.mcmaster.com/90044A111/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A029", "url" : "https://www.mcmaster.com/91864A029/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A078", "url" : "https://www.mcmaster.com/91251A078/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#4-40 x 1-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A210", "url" : "https://www.mcmaster.com/91251A210/", "material" : STEEL, "appearance" : BLACK } },
@@ -1707,21 +1965,21 @@ export const SCREWS = {
                         ScrewLength.IN_2_25 : { "standard" : { "name" : "#4-40 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A211", "url" : "https://www.mcmaster.com/91251A211/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#4-40 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A834", "url" : "https://www.mcmaster.com/91251A834/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2_75 : { "standard" : { "name" : "#4-40 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A513", "url" : "https://www.mcmaster.com/91251A513/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#4-40 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A212", "url" : "https://www.mcmaster.com/91251A212/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#4-40 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A212", "url" : "https://www.mcmaster.com/91251A212/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#4-40 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A291", "url" : "https://www.mcmaster.com/90044A291/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#4-40 x 4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A292", "url" : "https://www.mcmaster.com/90044A292/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A102", "url" : "https://www.mcmaster.com/90128A102/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A105", "url" : "https://www.mcmaster.com/90128A105/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A106", "url" : "https://www.mcmaster.com/90128A106/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A107", "url" : "https://www.mcmaster.com/90128A107/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A108", "url" : "https://www.mcmaster.com/90128A108/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A311", "url" : "https://www.mcmaster.com/90128A311/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A110", "url" : "https://www.mcmaster.com/90128A110/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A112", "url" : "https://www.mcmaster.com/90128A112/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A113", "url" : "https://www.mcmaster.com/90128A113/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A114", "url" : "https://www.mcmaster.com/90128A114/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A102", "url" : "https://www.mcmaster.com/90128A102/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A105", "url" : "https://www.mcmaster.com/90128A105/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A106", "url" : "https://www.mcmaster.com/90128A106/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A107", "url" : "https://www.mcmaster.com/90128A107/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A108", "url" : "https://www.mcmaster.com/90128A108/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A311", "url" : "https://www.mcmaster.com/90128A311/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A110", "url" : "https://www.mcmaster.com/90128A110/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A112", "url" : "https://www.mcmaster.com/90128A112/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A113", "url" : "https://www.mcmaster.com/90128A113/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A114", "url" : "https://www.mcmaster.com/90128A114/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A115", "url" : "https://www.mcmaster.com/90128A115/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A119", "url" : "https://www.mcmaster.com/90128A119/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A123", "url" : "https://www.mcmaster.com/90128A123/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
@@ -1730,82 +1988,81 @@ export const SCREWS = {
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A103", "url" : "https://www.mcmaster.com/91255A103/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A105", "url" : "https://www.mcmaster.com/91255A105/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A106", "url" : "https://www.mcmaster.com/91255A106/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A107", "url" : "https://www.mcmaster.com/91255A107/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A108", "url" : "https://www.mcmaster.com/91255A108/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A021", "url" : "https://www.mcmaster.com/91255A021/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A110", "url" : "https://www.mcmaster.com/91255A110/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A022", "url" : "https://www.mcmaster.com/91255A022/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A112", "url" : "https://www.mcmaster.com/91255A112/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A113", "url" : "https://www.mcmaster.com/91255A113/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A115", "url" : "https://www.mcmaster.com/91255A115/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A103", "url" : "https://www.mcmaster.com/91255A103/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A105", "url" : "https://www.mcmaster.com/91255A105/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A106", "url" : "https://www.mcmaster.com/91255A106/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A107", "url" : "https://www.mcmaster.com/91255A107/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A108", "url" : "https://www.mcmaster.com/91255A108/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A021", "url" : "https://www.mcmaster.com/91255A021/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A110", "url" : "https://www.mcmaster.com/91255A110/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A022", "url" : "https://www.mcmaster.com/91255A022/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A112", "url" : "https://www.mcmaster.com/91255A112/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A113", "url" : "https://www.mcmaster.com/91255A113/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A115", "url" : "https://www.mcmaster.com/91255A115/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A116", "url" : "https://www.mcmaster.com/91255A116/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A117", "url" : "https://www.mcmaster.com/91255A117/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A023", "url" : "https://www.mcmaster.com/91255A023/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#4-40 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A118", "url" : "https://www.mcmaster.com/91255A118/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A117", "url" : "https://www.mcmaster.com/91255A117/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A023", "url" : "https://www.mcmaster.com/91255A023/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#4-40 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A118", "url" : "https://www.mcmaster.com/91255A118/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A253", "url" : "https://www.mcmaster.com/91306A253/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A711", "url" : "https://www.mcmaster.com/91306A711/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A311", "url" : "https://www.mcmaster.com/91306A311/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A315", "url" : "https://www.mcmaster.com/91306A315/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A318", "url" : "https://www.mcmaster.com/91306A318/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A254", "url" : "https://www.mcmaster.com/91306A254/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A255", "url" : "https://www.mcmaster.com/91306A255/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A253", "url" : "https://www.mcmaster.com/91306A253/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A711", "url" : "https://www.mcmaster.com/91306A711/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A311", "url" : "https://www.mcmaster.com/91306A311/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A315", "url" : "https://www.mcmaster.com/91306A315/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A318", "url" : "https://www.mcmaster.com/91306A318/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A254", "url" : "https://www.mcmaster.com/91306A254/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A255", "url" : "https://www.mcmaster.com/91306A255/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } }
                     }
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#4-40 x 5/32 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A375", "url" : "https://www.mcmaster.com/91263A375/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A376", "url" : "https://www.mcmaster.com/91263A376/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A136", "url" : "https://www.mcmaster.com/91263A136/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A501", "url" : "https://www.mcmaster.com/91263A501/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A503", "url" : "https://www.mcmaster.com/91263A503/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A961", "url" : "https://www.mcmaster.com/91263A961/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A962", "url" : "https://www.mcmaster.com/91263A962/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A102", "url" : "https://www.mcmaster.com/91253A102/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#4-40 x 5/32 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A111", "url" : "https://www.mcmaster.com/91253A111/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A104", "url" : "https://www.mcmaster.com/91253A104/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A106", "url" : "https://www.mcmaster.com/91253A106/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A107", "url" : "https://www.mcmaster.com/91253A107/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A108", "url" : "https://www.mcmaster.com/91253A108/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A109", "url" : "https://www.mcmaster.com/91253A109/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A110", "url" : "https://www.mcmaster.com/91253A110/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A116", "url" : "https://www.mcmaster.com/91253A116/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A112", "url" : "https://www.mcmaster.com/91253A112/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A113", "url" : "https://www.mcmaster.com/91253A113/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A114", "url" : "https://www.mcmaster.com/91253A114/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A115", "url" : "https://www.mcmaster.com/91253A115/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A118", "url" : "https://www.mcmaster.com/91253A118/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A117", "url" : "https://www.mcmaster.com/91253A117/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A119", "url" : "https://www.mcmaster.com/91253A119/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A375", "url" : "https://www.mcmaster.com/91263A375/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A376", "url" : "https://www.mcmaster.com/91263A376/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A136", "url" : "https://www.mcmaster.com/91263A136/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A501", "url" : "https://www.mcmaster.com/91263A501/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A503", "url" : "https://www.mcmaster.com/91263A503/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A961", "url" : "https://www.mcmaster.com/91263A961/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A962", "url" : "https://www.mcmaster.com/91263A962/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A375", "url" : "https://www.mcmaster.com/91263A375/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A376", "url" : "https://www.mcmaster.com/91263A376/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A136", "url" : "https://www.mcmaster.com/91263A136/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A501", "url" : "https://www.mcmaster.com/91263A501/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A503", "url" : "https://www.mcmaster.com/91263A503/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A961", "url" : "https://www.mcmaster.com/91263A961/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A962", "url" : "https://www.mcmaster.com/91263A962/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } }
                     }
                 }
             },
             FastenerSize.NO_6_32 : {
                 ScrewHead.SOCKET : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#6-32 x 3/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A268", "url" : "https://www.mcmaster.com/91251A268/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A084", "url" : "https://www.mcmaster.com/91864A084/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#6-32 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A269", "url" : "https://www.mcmaster.com/91251A269/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A085", "url" : "https://www.mcmaster.com/91864A085/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A144", "url" : "https://www.mcmaster.com/91251A144/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A019", "url" : "https://www.mcmaster.com/91864A019/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A146", "url" : "https://www.mcmaster.com/91251A146/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A023", "url" : "https://www.mcmaster.com/91864A023/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A148", "url" : "https://www.mcmaster.com/91251A148/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A086", "url" : "https://www.mcmaster.com/91864A086/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A150", "url" : "https://www.mcmaster.com/91251A150/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A151", "url" : "https://www.mcmaster.com/91251A151/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A152", "url" : "https://www.mcmaster.com/91251A152/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A153", "url" : "https://www.mcmaster.com/91251A153/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A870", "url" : "https://www.mcmaster.com/91251A870/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A155", "url" : "https://www.mcmaster.com/91251A155/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A112", "url" : "https://www.mcmaster.com/90044A112/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#6-32 x 3/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A268", "url" : "https://www.mcmaster.com/91251A268/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A084", "url" : "https://www.mcmaster.com/91864A084/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#6-32 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A269", "url" : "https://www.mcmaster.com/91251A269/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A085", "url" : "https://www.mcmaster.com/91864A085/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A144", "url" : "https://www.mcmaster.com/91251A144/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A019", "url" : "https://www.mcmaster.com/91864A019/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A146", "url" : "https://www.mcmaster.com/91251A146/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A023", "url" : "https://www.mcmaster.com/91864A023/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A148", "url" : "https://www.mcmaster.com/91251A148/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A086", "url" : "https://www.mcmaster.com/91864A086/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A150", "url" : "https://www.mcmaster.com/91251A150/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A151", "url" : "https://www.mcmaster.com/91251A151/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A152", "url" : "https://www.mcmaster.com/91251A152/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A153", "url" : "https://www.mcmaster.com/91251A153/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A870", "url" : "https://www.mcmaster.com/91251A870/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A155", "url" : "https://www.mcmaster.com/91251A155/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A112", "url" : "https://www.mcmaster.com/90044A112/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#6-32 x 1-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A874", "url" : "https://www.mcmaster.com/91251A874/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A157", "url" : "https://www.mcmaster.com/91251A157/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "#6-32 x 1-5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A875", "url" : "https://www.mcmaster.com/91251A875/", "material" : STEEL, "appearance" : BLACK } },
@@ -1816,113 +2073,125 @@ export const SCREWS = {
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A871", "url" : "https://www.mcmaster.com/91251A871/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2_75 : { "standard" : { "name" : "#6-32 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A872", "url" : "https://www.mcmaster.com/91251A872/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A873", "url" : "https://www.mcmaster.com/91251A873/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A295", "url" : "https://www.mcmaster.com/90044A295/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A295", "url" : "https://www.mcmaster.com/90044A295/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#6-32 x 4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A296", "url" : "https://www.mcmaster.com/90044A296/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A118", "url" : "https://www.mcmaster.com/90128A118/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A121", "url" : "https://www.mcmaster.com/90128A121/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A144", "url" : "https://www.mcmaster.com/90128A144/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A145", "url" : "https://www.mcmaster.com/90128A145/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A146", "url" : "https://www.mcmaster.com/90128A146/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A312", "url" : "https://www.mcmaster.com/90128A312/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A148", "url" : "https://www.mcmaster.com/90128A148/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A150", "url" : "https://www.mcmaster.com/90128A150/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A151", "url" : "https://www.mcmaster.com/90128A151/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A152", "url" : "https://www.mcmaster.com/90128A152/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A118", "url" : "https://www.mcmaster.com/90128A118/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A121", "url" : "https://www.mcmaster.com/90128A121/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A144", "url" : "https://www.mcmaster.com/90128A144/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A145", "url" : "https://www.mcmaster.com/90128A145/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A146", "url" : "https://www.mcmaster.com/90128A146/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A312", "url" : "https://www.mcmaster.com/90128A312/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A148", "url" : "https://www.mcmaster.com/90128A148/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A150", "url" : "https://www.mcmaster.com/90128A150/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A151", "url" : "https://www.mcmaster.com/90128A151/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A152", "url" : "https://www.mcmaster.com/90128A152/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A153", "url" : "https://www.mcmaster.com/90128A153/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A160", "url" : "https://www.mcmaster.com/90128A160/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A164", "url" : "https://www.mcmaster.com/90128A164/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_875 : { "standard" : { "name" : "#6-32 x 1-7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A168", "url" : "https://www.mcmaster.com/90128A168/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A172", "url" : "https://www.mcmaster.com/90128A172/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     }
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A140", "url" : "https://www.mcmaster.com/91255A140/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A142", "url" : "https://www.mcmaster.com/91255A142/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A144", "url" : "https://www.mcmaster.com/91255A144/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A145", "url" : "https://www.mcmaster.com/91255A145/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A146", "url" : "https://www.mcmaster.com/91255A146/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A133", "url" : "https://www.mcmaster.com/91255A133/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A148", "url" : "https://www.mcmaster.com/91255A148/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A134", "url" : "https://www.mcmaster.com/91255A134/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A150", "url" : "https://www.mcmaster.com/91255A150/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A151", "url" : "https://www.mcmaster.com/91255A151/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A152", "url" : "https://www.mcmaster.com/91255A152/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A153", "url" : "https://www.mcmaster.com/91255A153/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#6-32 x 1 in Button Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A135", "url" : "https://www.mcmaster.com/91255A135/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A155", "url" : "https://www.mcmaster.com/91255A155/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A140", "url" : "https://www.mcmaster.com/91255A140/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A142", "url" : "https://www.mcmaster.com/91255A142/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A144", "url" : "https://www.mcmaster.com/91255A144/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A145", "url" : "https://www.mcmaster.com/91255A145/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A146", "url" : "https://www.mcmaster.com/91255A146/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A133", "url" : "https://www.mcmaster.com/91255A133/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A148", "url" : "https://www.mcmaster.com/91255A148/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A134", "url" : "https://www.mcmaster.com/91255A134/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A150", "url" : "https://www.mcmaster.com/91255A150/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A151", "url" : "https://www.mcmaster.com/91255A151/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A152", "url" : "https://www.mcmaster.com/91255A152/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A153", "url" : "https://www.mcmaster.com/91255A153/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A135", "url" : "https://www.mcmaster.com/91255A135/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A155", "url" : "https://www.mcmaster.com/91255A155/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A157", "url" : "https://www.mcmaster.com/91255A157/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A136", "url" : "https://www.mcmaster.com/91255A136/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A137", "url" : "https://www.mcmaster.com/91255A137/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A228", "url" : "https://www.mcmaster.com/91255A228/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A259", "url" : "https://www.mcmaster.com/91306A259/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A260", "url" : "https://www.mcmaster.com/91306A260/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A320", "url" : "https://www.mcmaster.com/91306A320/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A322", "url" : "https://www.mcmaster.com/91306A322/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A262", "url" : "https://www.mcmaster.com/91306A262/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A324", "url" : "https://www.mcmaster.com/91306A324/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A327", "url" : "https://www.mcmaster.com/91306A327/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A263", "url" : "https://www.mcmaster.com/91306A263/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A259", "url" : "https://www.mcmaster.com/91306A259/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A260", "url" : "https://www.mcmaster.com/91306A260/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A320", "url" : "https://www.mcmaster.com/91306A320/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A261", "url" : "https://www.mcmaster.com/91306A261/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A322", "url" : "https://www.mcmaster.com/91306A322/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A262", "url" : "https://www.mcmaster.com/91306A262/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A324", "url" : "https://www.mcmaster.com/91306A324/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A327", "url" : "https://www.mcmaster.com/91306A327/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A263", "url" : "https://www.mcmaster.com/91306A263/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A712", "url" : "https://www.mcmaster.com/91306A712/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } }
                     }
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#6-32 x 5/32 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A505", "url" : "https://www.mcmaster.com/91263A505/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A512", "url" : "https://www.mcmaster.com/91263A512/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A506", "url" : "https://www.mcmaster.com/91263A506/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A514", "url" : "https://www.mcmaster.com/91263A514/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A516", "url" : "https://www.mcmaster.com/91263A516/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A507", "url" : "https://www.mcmaster.com/91263A507/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A518", "url" : "https://www.mcmaster.com/91263A518/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A520", "url" : "https://www.mcmaster.com/91263A520/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A163", "url" : "https://www.mcmaster.com/91253A163/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#6-32 x 5/32 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A164", "url" : "https://www.mcmaster.com/91253A164/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A165", "url" : "https://www.mcmaster.com/91253A165/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A144", "url" : "https://www.mcmaster.com/91253A144/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A145", "url" : "https://www.mcmaster.com/91253A145/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A146", "url" : "https://www.mcmaster.com/91253A146/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A147", "url" : "https://www.mcmaster.com/91253A147/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A148", "url" : "https://www.mcmaster.com/91253A148/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A166", "url" : "https://www.mcmaster.com/91253A166/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A150", "url" : "https://www.mcmaster.com/91253A150/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A151", "url" : "https://www.mcmaster.com/91253A151/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A152", "url" : "https://www.mcmaster.com/91253A152/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A153", "url" : "https://www.mcmaster.com/91253A153/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A155", "url" : "https://www.mcmaster.com/91253A155/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A157", "url" : "https://www.mcmaster.com/91253A157/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A158", "url" : "https://www.mcmaster.com/91253A158/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A159", "url" : "https://www.mcmaster.com/91253A159/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A167", "url" : "https://www.mcmaster.com/91253A167/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A168", "url" : "https://www.mcmaster.com/91253A168/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A505", "url" : "https://www.mcmaster.com/91263A505/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A512", "url" : "https://www.mcmaster.com/91263A512/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A506", "url" : "https://www.mcmaster.com/91263A506/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A514", "url" : "https://www.mcmaster.com/91263A514/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A516", "url" : "https://www.mcmaster.com/91263A516/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A507", "url" : "https://www.mcmaster.com/91263A507/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A518", "url" : "https://www.mcmaster.com/91263A518/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A505", "url" : "https://www.mcmaster.com/91263A505/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A512", "url" : "https://www.mcmaster.com/91263A512/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A506", "url" : "https://www.mcmaster.com/91263A506/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A514", "url" : "https://www.mcmaster.com/91263A514/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A516", "url" : "https://www.mcmaster.com/91263A516/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A507", "url" : "https://www.mcmaster.com/91263A507/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A518", "url" : "https://www.mcmaster.com/91263A518/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A520", "url" : "https://www.mcmaster.com/91263A520/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } }
                     }
                 }
             },
             FastenerSize.NO_8_32 : {
                 ScrewHead.SOCKET : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#8-32 x 3/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A271", "url" : "https://www.mcmaster.com/91251A271/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A179", "url" : "https://www.mcmaster.com/91251A179/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A272", "url" : "https://www.mcmaster.com/91251A272/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A180", "url" : "https://www.mcmaster.com/91251A180/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A190", "url" : "https://www.mcmaster.com/91251A190/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A191", "url" : "https://www.mcmaster.com/91251A191/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A192", "url" : "https://www.mcmaster.com/91251A192/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A024", "url" : "https://www.mcmaster.com/91864A024/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A194", "url" : "https://www.mcmaster.com/91251A194/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A033", "url" : "https://www.mcmaster.com/91864A033/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A196", "url" : "https://www.mcmaster.com/91251A196/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "#8-32 x 11/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A421", "url" : "https://www.mcmaster.com/90044A421/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A197", "url" : "https://www.mcmaster.com/91251A197/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A198", "url" : "https://www.mcmaster.com/91251A198/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A199", "url" : "https://www.mcmaster.com/91251A199/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A025", "url" : "https://www.mcmaster.com/91864A025/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#8-32 x 3/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A271", "url" : "https://www.mcmaster.com/91251A271/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A179", "url" : "https://www.mcmaster.com/91251A179/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A272", "url" : "https://www.mcmaster.com/91251A272/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A180", "url" : "https://www.mcmaster.com/91251A180/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A190", "url" : "https://www.mcmaster.com/91251A190/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A191", "url" : "https://www.mcmaster.com/91251A191/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A192", "url" : "https://www.mcmaster.com/91251A192/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A024", "url" : "https://www.mcmaster.com/91864A024/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A194", "url" : "https://www.mcmaster.com/91251A194/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A033", "url" : "https://www.mcmaster.com/91864A033/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A196", "url" : "https://www.mcmaster.com/91251A196/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "#8-32 x 11/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A421", "url" : "https://www.mcmaster.com/90044A421/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A197", "url" : "https://www.mcmaster.com/91251A197/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A198", "url" : "https://www.mcmaster.com/91251A198/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A199", "url" : "https://www.mcmaster.com/91251A199/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A025", "url" : "https://www.mcmaster.com/91864A025/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A201", "url" : "https://www.mcmaster.com/91251A201/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A026", "url" : "https://www.mcmaster.com/91864A026/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A203", "url" : "https://www.mcmaster.com/91251A203/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A511", "url" : "https://www.mcmaster.com/90044A511/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A203", "url" : "https://www.mcmaster.com/91251A203/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A511", "url" : "https://www.mcmaster.com/90044A511/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "#8-32 x 1-5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A027", "url" : "https://www.mcmaster.com/91864A027/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A082", "url" : "https://www.mcmaster.com/91251A082/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A512", "url" : "https://www.mcmaster.com/90044A512/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A082", "url" : "https://www.mcmaster.com/91251A082/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A512", "url" : "https://www.mcmaster.com/90044A512/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_875 : { "standard" : { "name" : "#8-32 x 1-7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A188", "url" : "https://www.mcmaster.com/91251A188/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A205", "url" : "https://www.mcmaster.com/91251A205/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A113", "url" : "https://www.mcmaster.com/90044A113/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A184", "url" : "https://www.mcmaster.com/91251A184/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A513", "url" : "https://www.mcmaster.com/90044A513/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A207", "url" : "https://www.mcmaster.com/91251A207/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A514", "url" : "https://www.mcmaster.com/90044A514/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A827", "url" : "https://www.mcmaster.com/91251A827/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A515", "url" : "https://www.mcmaster.com/90044A515/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A086", "url" : "https://www.mcmaster.com/91251A086/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 3 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A516", "url" : "https://www.mcmaster.com/90044A516/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A205", "url" : "https://www.mcmaster.com/91251A205/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A113", "url" : "https://www.mcmaster.com/90044A113/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A184", "url" : "https://www.mcmaster.com/91251A184/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A513", "url" : "https://www.mcmaster.com/90044A513/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A207", "url" : "https://www.mcmaster.com/91251A207/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A514", "url" : "https://www.mcmaster.com/90044A514/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A827", "url" : "https://www.mcmaster.com/91251A827/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A515", "url" : "https://www.mcmaster.com/90044A515/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A086", "url" : "https://www.mcmaster.com/91251A086/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 3 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A516", "url" : "https://www.mcmaster.com/90044A516/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3_25 : { "standard" : { "name" : "#8-32 x 3-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A189", "url" : "https://www.mcmaster.com/91251A189/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#8-32 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A186", "url" : "https://www.mcmaster.com/91251A186/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_75 : { "standard" : { "name" : "#8-32 x 3-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A285", "url" : "https://www.mcmaster.com/91251A285/", "material" : STEEL, "appearance" : BLACK } },
@@ -1931,98 +2200,99 @@ export const SCREWS = {
                         ScrewLength.IN_5 : { "standard" : { "name" : "#8-32 x 5 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A298", "url" : "https://www.mcmaster.com/90044A298/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A122", "url" : "https://www.mcmaster.com/90128A122/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A124", "url" : "https://www.mcmaster.com/90128A124/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A191", "url" : "https://www.mcmaster.com/90128A191/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A125", "url" : "https://www.mcmaster.com/90128A125/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A192", "url" : "https://www.mcmaster.com/90128A192/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A313", "url" : "https://www.mcmaster.com/90128A313/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A194", "url" : "https://www.mcmaster.com/90128A194/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A314", "url" : "https://www.mcmaster.com/90128A314/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A196", "url" : "https://www.mcmaster.com/90128A196/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A197", "url" : "https://www.mcmaster.com/90128A197/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A198", "url" : "https://www.mcmaster.com/90128A198/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A199", "url" : "https://www.mcmaster.com/90128A199/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A122", "url" : "https://www.mcmaster.com/90128A122/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A124", "url" : "https://www.mcmaster.com/90128A124/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A191", "url" : "https://www.mcmaster.com/90128A191/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A125", "url" : "https://www.mcmaster.com/90128A125/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A192", "url" : "https://www.mcmaster.com/90128A192/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A313", "url" : "https://www.mcmaster.com/90128A313/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A194", "url" : "https://www.mcmaster.com/90128A194/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A314", "url" : "https://www.mcmaster.com/90128A314/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A196", "url" : "https://www.mcmaster.com/90128A196/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A197", "url" : "https://www.mcmaster.com/90128A197/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A198", "url" : "https://www.mcmaster.com/90128A198/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A199", "url" : "https://www.mcmaster.com/90128A199/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A126", "url" : "https://www.mcmaster.com/90128A126/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A201", "url" : "https://www.mcmaster.com/90128A201/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A203", "url" : "https://www.mcmaster.com/90128A203/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A206", "url" : "https://www.mcmaster.com/90128A206/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A209", "url" : "https://www.mcmaster.com/90128A209/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A213", "url" : "https://www.mcmaster.com/90128A213/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     }
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A162", "url" : "https://www.mcmaster.com/91255A162/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A163", "url" : "https://www.mcmaster.com/91255A163/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A189", "url" : "https://www.mcmaster.com/91255A189/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A190", "url" : "https://www.mcmaster.com/91255A190/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A191", "url" : "https://www.mcmaster.com/91255A191/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A192", "url" : "https://www.mcmaster.com/91255A192/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A164", "url" : "https://www.mcmaster.com/91255A164/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A194", "url" : "https://www.mcmaster.com/91255A194/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A165", "url" : "https://www.mcmaster.com/91255A165/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A196", "url" : "https://www.mcmaster.com/91255A196/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A197", "url" : "https://www.mcmaster.com/91255A197/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A166", "url" : "https://www.mcmaster.com/91255A166/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A199", "url" : "https://www.mcmaster.com/91255A199/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A167", "url" : "https://www.mcmaster.com/91255A167/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A201", "url" : "https://www.mcmaster.com/91255A201/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A168", "url" : "https://www.mcmaster.com/91255A168/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A203", "url" : "https://www.mcmaster.com/91255A203/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A169", "url" : "https://www.mcmaster.com/91255A169/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A205", "url" : "https://www.mcmaster.com/91255A205/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A206", "url" : "https://www.mcmaster.com/91255A206/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A162", "url" : "https://www.mcmaster.com/91255A162/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A163", "url" : "https://www.mcmaster.com/91255A163/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A189", "url" : "https://www.mcmaster.com/91255A189/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A190", "url" : "https://www.mcmaster.com/91255A190/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A191", "url" : "https://www.mcmaster.com/91255A191/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A192", "url" : "https://www.mcmaster.com/91255A192/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A164", "url" : "https://www.mcmaster.com/91255A164/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A194", "url" : "https://www.mcmaster.com/91255A194/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A165", "url" : "https://www.mcmaster.com/91255A165/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A196", "url" : "https://www.mcmaster.com/91255A196/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A197", "url" : "https://www.mcmaster.com/91255A197/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A166", "url" : "https://www.mcmaster.com/91255A166/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A199", "url" : "https://www.mcmaster.com/91255A199/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A167", "url" : "https://www.mcmaster.com/91255A167/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A201", "url" : "https://www.mcmaster.com/91255A201/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A168", "url" : "https://www.mcmaster.com/91255A168/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A203", "url" : "https://www.mcmaster.com/91255A203/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A169", "url" : "https://www.mcmaster.com/91255A169/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A205", "url" : "https://www.mcmaster.com/91255A205/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A206", "url" : "https://www.mcmaster.com/91255A206/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A811", "url" : "https://www.mcmaster.com/91255A811/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A812", "url" : "https://www.mcmaster.com/91255A812/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A264", "url" : "https://www.mcmaster.com/91306A264/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A333", "url" : "https://www.mcmaster.com/91306A333/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A265", "url" : "https://www.mcmaster.com/91306A265/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A335", "url" : "https://www.mcmaster.com/91306A335/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A266", "url" : "https://www.mcmaster.com/91306A266/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A337", "url" : "https://www.mcmaster.com/91306A337/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A338", "url" : "https://www.mcmaster.com/91306A338/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A339", "url" : "https://www.mcmaster.com/91306A339/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A267", "url" : "https://www.mcmaster.com/91306A267/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A340", "url" : "https://www.mcmaster.com/91306A340/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A268", "url" : "https://www.mcmaster.com/91306A268/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A264", "url" : "https://www.mcmaster.com/91306A264/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A333", "url" : "https://www.mcmaster.com/91306A333/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A265", "url" : "https://www.mcmaster.com/91306A265/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A335", "url" : "https://www.mcmaster.com/91306A335/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A266", "url" : "https://www.mcmaster.com/91306A266/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A337", "url" : "https://www.mcmaster.com/91306A337/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A338", "url" : "https://www.mcmaster.com/91306A338/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A339", "url" : "https://www.mcmaster.com/91306A339/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A267", "url" : "https://www.mcmaster.com/91306A267/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A340", "url" : "https://www.mcmaster.com/91306A340/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A268", "url" : "https://www.mcmaster.com/91306A268/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } }
                     }
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A521", "url" : "https://www.mcmaster.com/91263A521/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A523", "url" : "https://www.mcmaster.com/91263A523/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A522", "url" : "https://www.mcmaster.com/91263A522/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A524", "url" : "https://www.mcmaster.com/91263A524/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A525", "url" : "https://www.mcmaster.com/91263A525/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A526", "url" : "https://www.mcmaster.com/91263A526/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A527", "url" : "https://www.mcmaster.com/91263A527/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A528", "url" : "https://www.mcmaster.com/91263A528/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A142", "url" : "https://www.mcmaster.com/91263A142/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A145", "url" : "https://www.mcmaster.com/91263A145/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#8-32 x 1-5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A185", "url" : "https://www.mcmaster.com/91253A185/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A186", "url" : "https://www.mcmaster.com/91253A186/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A189", "url" : "https://www.mcmaster.com/91253A189/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A190", "url" : "https://www.mcmaster.com/91253A190/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A192", "url" : "https://www.mcmaster.com/91253A192/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A193", "url" : "https://www.mcmaster.com/91253A193/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A194", "url" : "https://www.mcmaster.com/91253A194/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A187", "url" : "https://www.mcmaster.com/91253A187/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A196", "url" : "https://www.mcmaster.com/91253A196/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A197", "url" : "https://www.mcmaster.com/91253A197/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A198", "url" : "https://www.mcmaster.com/91253A198/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A199", "url" : "https://www.mcmaster.com/91253A199/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A188", "url" : "https://www.mcmaster.com/91253A188/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A201", "url" : "https://www.mcmaster.com/91253A201/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A202", "url" : "https://www.mcmaster.com/91253A202/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A204", "url" : "https://www.mcmaster.com/91253A204/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#8-32 x 1-5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A203", "url" : "https://www.mcmaster.com/91253A203/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A206", "url" : "https://www.mcmaster.com/91253A206/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A209", "url" : "https://www.mcmaster.com/91253A209/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A211", "url" : "https://www.mcmaster.com/91253A211/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A213", "url" : "https://www.mcmaster.com/91253A213/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A217", "url" : "https://www.mcmaster.com/91253A217/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A521", "url" : "https://www.mcmaster.com/91263A521/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A523", "url" : "https://www.mcmaster.com/91263A523/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A522", "url" : "https://www.mcmaster.com/91263A522/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A524", "url" : "https://www.mcmaster.com/91263A524/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A525", "url" : "https://www.mcmaster.com/91263A525/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A526", "url" : "https://www.mcmaster.com/91263A526/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A527", "url" : "https://www.mcmaster.com/91263A527/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A528", "url" : "https://www.mcmaster.com/91263A528/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A521", "url" : "https://www.mcmaster.com/91263A521/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A523", "url" : "https://www.mcmaster.com/91263A523/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A522", "url" : "https://www.mcmaster.com/91263A522/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A524", "url" : "https://www.mcmaster.com/91263A524/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A525", "url" : "https://www.mcmaster.com/91263A525/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A526", "url" : "https://www.mcmaster.com/91263A526/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A527", "url" : "https://www.mcmaster.com/91263A527/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A528", "url" : "https://www.mcmaster.com/91263A528/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A142", "url" : "https://www.mcmaster.com/91263A142/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A145", "url" : "https://www.mcmaster.com/91263A145/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     }
@@ -2031,32 +2301,32 @@ export const SCREWS = {
             FastenerSize.NO_10_32 : {
                 ScrewHead.SOCKET : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#10-32 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A518", "url" : "https://www.mcmaster.com/91251A518/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A901", "url" : "https://www.mcmaster.com/91251A901/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A338", "url" : "https://www.mcmaster.com/91251A338/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A337", "url" : "https://www.mcmaster.com/91251A337/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A340", "url" : "https://www.mcmaster.com/91251A340/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A350", "url" : "https://www.mcmaster.com/91251A350/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A342", "url" : "https://www.mcmaster.com/91251A342/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A356", "url" : "https://www.mcmaster.com/91251A356/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A344", "url" : "https://www.mcmaster.com/91251A344/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "#10-32 x 11/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A201", "url" : "https://www.mcmaster.com/90044A201/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A345", "url" : "https://www.mcmaster.com/91251A345/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A346", "url" : "https://www.mcmaster.com/91251A346/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A347", "url" : "https://www.mcmaster.com/91251A347/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A348", "url" : "https://www.mcmaster.com/91251A348/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#10-32 x 5/32 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A518", "url" : "https://www.mcmaster.com/91251A518/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A901", "url" : "https://www.mcmaster.com/91251A901/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A338", "url" : "https://www.mcmaster.com/91251A338/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A337", "url" : "https://www.mcmaster.com/91251A337/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A340", "url" : "https://www.mcmaster.com/91251A340/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A350", "url" : "https://www.mcmaster.com/91251A350/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A342", "url" : "https://www.mcmaster.com/91251A342/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A356", "url" : "https://www.mcmaster.com/91251A356/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A344", "url" : "https://www.mcmaster.com/91251A344/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "#10-32 x 11/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A201", "url" : "https://www.mcmaster.com/90044A201/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A345", "url" : "https://www.mcmaster.com/91251A345/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A346", "url" : "https://www.mcmaster.com/91251A346/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A347", "url" : "https://www.mcmaster.com/91251A347/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A348", "url" : "https://www.mcmaster.com/91251A348/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A349", "url" : "https://www.mcmaster.com/91251A349/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A202", "url" : "https://www.mcmaster.com/90044A202/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A351", "url" : "https://www.mcmaster.com/91251A351/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A118", "url" : "https://www.mcmaster.com/90044A118/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A351", "url" : "https://www.mcmaster.com/91251A351/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A118", "url" : "https://www.mcmaster.com/90044A118/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A287", "url" : "https://www.mcmaster.com/91251A287/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A352", "url" : "https://www.mcmaster.com/91251A352/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A119", "url" : "https://www.mcmaster.com/90044A119/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A352", "url" : "https://www.mcmaster.com/91251A352/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A119", "url" : "https://www.mcmaster.com/90044A119/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_875 : { "standard" : { "name" : "#10-32 x 1-7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A288", "url" : "https://www.mcmaster.com/91251A288/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A353", "url" : "https://www.mcmaster.com/91251A353/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A120", "url" : "https://www.mcmaster.com/90044A120/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A354", "url" : "https://www.mcmaster.com/91251A354/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A523", "url" : "https://www.mcmaster.com/90044A523/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A355", "url" : "https://www.mcmaster.com/91251A355/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A121", "url" : "https://www.mcmaster.com/90044A121/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A359", "url" : "https://www.mcmaster.com/91251A359/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A524", "url" : "https://www.mcmaster.com/90044A524/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A360", "url" : "https://www.mcmaster.com/91251A360/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 3 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A122", "url" : "https://www.mcmaster.com/90044A122/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A361", "url" : "https://www.mcmaster.com/91251A361/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A525", "url" : "https://www.mcmaster.com/90044A525/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A353", "url" : "https://www.mcmaster.com/91251A353/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A120", "url" : "https://www.mcmaster.com/90044A120/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A354", "url" : "https://www.mcmaster.com/91251A354/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A523", "url" : "https://www.mcmaster.com/90044A523/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A355", "url" : "https://www.mcmaster.com/91251A355/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A121", "url" : "https://www.mcmaster.com/90044A121/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A359", "url" : "https://www.mcmaster.com/91251A359/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A524", "url" : "https://www.mcmaster.com/90044A524/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A360", "url" : "https://www.mcmaster.com/91251A360/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 3 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A122", "url" : "https://www.mcmaster.com/90044A122/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A361", "url" : "https://www.mcmaster.com/91251A361/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A525", "url" : "https://www.mcmaster.com/90044A525/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3_75 : { "standard" : { "name" : "#10-32 x 3-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A289", "url" : "https://www.mcmaster.com/91251A289/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A364", "url" : "https://www.mcmaster.com/91251A364/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "#10-32 x 4-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A357", "url" : "https://www.mcmaster.com/91251A357/", "material" : STEEL, "appearance" : BLACK } },
@@ -2067,17 +2337,17 @@ export const SCREWS = {
                         ScrewLength.IN_7 : { "standard" : { "name" : "#10-32 x 7 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A263", "url" : "https://www.mcmaster.com/90044A263/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A129", "url" : "https://www.mcmaster.com/90128A129/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A932", "url" : "https://www.mcmaster.com/90128A932/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A131", "url" : "https://www.mcmaster.com/90128A131/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A940", "url" : "https://www.mcmaster.com/90128A940/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A315", "url" : "https://www.mcmaster.com/90128A315/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A942", "url" : "https://www.mcmaster.com/90128A942/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A316", "url" : "https://www.mcmaster.com/90128A316/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A944", "url" : "https://www.mcmaster.com/90128A944/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A945", "url" : "https://www.mcmaster.com/90128A945/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A946", "url" : "https://www.mcmaster.com/90128A946/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A947", "url" : "https://www.mcmaster.com/90128A947/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A129", "url" : "https://www.mcmaster.com/90128A129/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A932", "url" : "https://www.mcmaster.com/90128A932/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A131", "url" : "https://www.mcmaster.com/90128A131/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A940", "url" : "https://www.mcmaster.com/90128A940/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A315", "url" : "https://www.mcmaster.com/90128A315/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A942", "url" : "https://www.mcmaster.com/90128A942/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A316", "url" : "https://www.mcmaster.com/90128A316/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A944", "url" : "https://www.mcmaster.com/90128A944/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A945", "url" : "https://www.mcmaster.com/90128A945/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A946", "url" : "https://www.mcmaster.com/90128A946/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A947", "url" : "https://www.mcmaster.com/90128A947/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A948", "url" : "https://www.mcmaster.com/90128A948/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A132", "url" : "https://www.mcmaster.com/90128A132/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A951", "url" : "https://www.mcmaster.com/90128A951/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
@@ -2093,28 +2363,28 @@ export const SCREWS = {
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#10-32 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A024", "url" : "https://www.mcmaster.com/91255A024/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A025", "url" : "https://www.mcmaster.com/91255A025/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A261", "url" : "https://www.mcmaster.com/91255A261/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A262", "url" : "https://www.mcmaster.com/91255A262/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A263", "url" : "https://www.mcmaster.com/91255A263/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A026", "url" : "https://www.mcmaster.com/91255A026/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A265", "url" : "https://www.mcmaster.com/91255A265/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A027", "url" : "https://www.mcmaster.com/91255A027/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A267", "url" : "https://www.mcmaster.com/91255A267/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A269", "url" : "https://www.mcmaster.com/91255A269/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A271", "url" : "https://www.mcmaster.com/91255A271/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A273", "url" : "https://www.mcmaster.com/91255A273/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A028", "url" : "https://www.mcmaster.com/91255A028/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A274", "url" : "https://www.mcmaster.com/91255A274/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A272", "url" : "https://www.mcmaster.com/91255A272/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#10-32 x 1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A024", "url" : "https://www.mcmaster.com/91255A024/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A025", "url" : "https://www.mcmaster.com/91255A025/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A261", "url" : "https://www.mcmaster.com/91255A261/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A262", "url" : "https://www.mcmaster.com/91255A262/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A263", "url" : "https://www.mcmaster.com/91255A263/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A026", "url" : "https://www.mcmaster.com/91255A026/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A265", "url" : "https://www.mcmaster.com/91255A265/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A027", "url" : "https://www.mcmaster.com/91255A027/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A267", "url" : "https://www.mcmaster.com/91255A267/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A269", "url" : "https://www.mcmaster.com/91255A269/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A271", "url" : "https://www.mcmaster.com/91255A271/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A273", "url" : "https://www.mcmaster.com/91255A273/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A028", "url" : "https://www.mcmaster.com/91255A028/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A274", "url" : "https://www.mcmaster.com/91255A274/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A272", "url" : "https://www.mcmaster.com/91255A272/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A275", "url" : "https://www.mcmaster.com/91255A275/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A277", "url" : "https://www.mcmaster.com/91255A277/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A277", "url" : "https://www.mcmaster.com/91255A277/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A276", "url" : "https://www.mcmaster.com/91255A276/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A278", "url" : "https://www.mcmaster.com/91255A278/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A815", "url" : "https://www.mcmaster.com/91255A815/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A029", "url" : "https://www.mcmaster.com/91255A029/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A030", "url" : "https://www.mcmaster.com/91255A030/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A029", "url" : "https://www.mcmaster.com/91255A029/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A030", "url" : "https://www.mcmaster.com/91255A030/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#10-32 x 1/8 in Button Head Screw (Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "92949A432", "url" : "https://www.mcmaster.com/92949A432/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY, "fullyThreaded" : true } },
@@ -2142,93 +2412,93 @@ export const SCREWS = {
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Button Head Screw (Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "92949A831", "url" : "https://www.mcmaster.com/92949A831/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY, "fullyThreaded" : true } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A352", "url" : "https://www.mcmaster.com/91306A352/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A272", "url" : "https://www.mcmaster.com/91306A272/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A354", "url" : "https://www.mcmaster.com/91306A354/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A273", "url" : "https://www.mcmaster.com/91306A273/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A356", "url" : "https://www.mcmaster.com/91306A356/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A274", "url" : "https://www.mcmaster.com/91306A274/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A358", "url" : "https://www.mcmaster.com/91306A358/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A275", "url" : "https://www.mcmaster.com/91306A275/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A276", "url" : "https://www.mcmaster.com/91306A276/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A714", "url" : "https://www.mcmaster.com/91306A714/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A277", "url" : "https://www.mcmaster.com/91306A277/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A352", "url" : "https://www.mcmaster.com/91306A352/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A272", "url" : "https://www.mcmaster.com/91306A272/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A354", "url" : "https://www.mcmaster.com/91306A354/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A273", "url" : "https://www.mcmaster.com/91306A273/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A356", "url" : "https://www.mcmaster.com/91306A356/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A274", "url" : "https://www.mcmaster.com/91306A274/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A358", "url" : "https://www.mcmaster.com/91306A358/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A275", "url" : "https://www.mcmaster.com/91306A275/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A276", "url" : "https://www.mcmaster.com/91306A276/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A714", "url" : "https://www.mcmaster.com/91306A714/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A277", "url" : "https://www.mcmaster.com/91306A277/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A715", "url" : "https://www.mcmaster.com/91306A715/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     }
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A540", "url" : "https://www.mcmaster.com/91263A540/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A157", "url" : "https://www.mcmaster.com/91263A157/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A542", "url" : "https://www.mcmaster.com/91263A542/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A544", "url" : "https://www.mcmaster.com/91263A544/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A543", "url" : "https://www.mcmaster.com/91263A543/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A546", "url" : "https://www.mcmaster.com/91263A546/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A547", "url" : "https://www.mcmaster.com/91263A547/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A548", "url" : "https://www.mcmaster.com/91263A548/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A160", "url" : "https://www.mcmaster.com/91263A160/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A550", "url" : "https://www.mcmaster.com/91263A550/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A163", "url" : "https://www.mcmaster.com/91263A163/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A265", "url" : "https://www.mcmaster.com/91253A265/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A002", "url" : "https://www.mcmaster.com/91253A002/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A025", "url" : "https://www.mcmaster.com/91253A025/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A001", "url" : "https://www.mcmaster.com/91253A001/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A266", "url" : "https://www.mcmaster.com/91253A266/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A003", "url" : "https://www.mcmaster.com/91253A003/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A267", "url" : "https://www.mcmaster.com/91253A267/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A006", "url" : "https://www.mcmaster.com/91253A006/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A008", "url" : "https://www.mcmaster.com/91253A008/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A009", "url" : "https://www.mcmaster.com/91253A009/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A010", "url" : "https://www.mcmaster.com/91253A010/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A268", "url" : "https://www.mcmaster.com/91253A268/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A012", "url" : "https://www.mcmaster.com/91253A012/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A269", "url" : "https://www.mcmaster.com/91253A269/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A014", "url" : "https://www.mcmaster.com/91253A014/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A271", "url" : "https://www.mcmaster.com/91253A271/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A016", "url" : "https://www.mcmaster.com/91253A016/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A018", "url" : "https://www.mcmaster.com/91253A018/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A020", "url" : "https://www.mcmaster.com/91253A020/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A022", "url" : "https://www.mcmaster.com/91253A022/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A024", "url" : "https://www.mcmaster.com/91253A024/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A471", "url" : "https://www.mcmaster.com/91253A471/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A474", "url" : "https://www.mcmaster.com/91253A474/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A540", "url" : "https://www.mcmaster.com/91263A540/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A157", "url" : "https://www.mcmaster.com/91263A157/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A542", "url" : "https://www.mcmaster.com/91263A542/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A544", "url" : "https://www.mcmaster.com/91263A544/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A543", "url" : "https://www.mcmaster.com/91263A543/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A546", "url" : "https://www.mcmaster.com/91263A546/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A547", "url" : "https://www.mcmaster.com/91263A547/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A548", "url" : "https://www.mcmaster.com/91263A548/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A160", "url" : "https://www.mcmaster.com/91263A160/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A540", "url" : "https://www.mcmaster.com/91263A540/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A157", "url" : "https://www.mcmaster.com/91263A157/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A542", "url" : "https://www.mcmaster.com/91263A542/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A544", "url" : "https://www.mcmaster.com/91263A544/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A543", "url" : "https://www.mcmaster.com/91263A543/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A546", "url" : "https://www.mcmaster.com/91263A546/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A547", "url" : "https://www.mcmaster.com/91263A547/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A548", "url" : "https://www.mcmaster.com/91263A548/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A160", "url" : "https://www.mcmaster.com/91263A160/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A550", "url" : "https://www.mcmaster.com/91263A550/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A163", "url" : "https://www.mcmaster.com/91263A163/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     }
                 }
             },
             FastenerSize.QUARTER_20 : {
                 ScrewHead.SOCKET : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A533", "url" : "https://www.mcmaster.com/91251A533/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A061", "url" : "https://www.mcmaster.com/91864A061/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A535", "url" : "https://www.mcmaster.com/91251A535/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A062", "url" : "https://www.mcmaster.com/91864A062/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A537", "url" : "https://www.mcmaster.com/91251A537/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A538", "url" : "https://www.mcmaster.com/91251A538/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A539", "url" : "https://www.mcmaster.com/91251A539/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "1/4-20 x 11/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A423", "url" : "https://www.mcmaster.com/90044A423/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A540", "url" : "https://www.mcmaster.com/91251A540/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A541", "url" : "https://www.mcmaster.com/91251A541/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A542", "url" : "https://www.mcmaster.com/91251A542/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A560", "url" : "https://www.mcmaster.com/91251A560/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A544", "url" : "https://www.mcmaster.com/91251A544/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A543", "url" : "https://www.mcmaster.com/91251A543/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A123", "url" : "https://www.mcmaster.com/90044A123/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A533", "url" : "https://www.mcmaster.com/91251A533/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A061", "url" : "https://www.mcmaster.com/91864A061/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A535", "url" : "https://www.mcmaster.com/91251A535/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91864A062", "url" : "https://www.mcmaster.com/91864A062/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A537", "url" : "https://www.mcmaster.com/91251A537/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A538", "url" : "https://www.mcmaster.com/91251A538/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A539", "url" : "https://www.mcmaster.com/91251A539/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "1/4-20 x 11/16 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A423", "url" : "https://www.mcmaster.com/90044A423/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A540", "url" : "https://www.mcmaster.com/91251A540/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A541", "url" : "https://www.mcmaster.com/91251A541/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A542", "url" : "https://www.mcmaster.com/91251A542/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A560", "url" : "https://www.mcmaster.com/91251A560/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A544", "url" : "https://www.mcmaster.com/91251A544/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A543", "url" : "https://www.mcmaster.com/91251A543/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A546", "url" : "https://www.mcmaster.com/91251A546/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A123", "url" : "https://www.mcmaster.com/90044A123/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A527", "url" : "https://www.mcmaster.com/91251A527/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A124", "url" : "https://www.mcmaster.com/90044A124/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_875 : { "standard" : { "name" : "1/4-20 x 1-7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A548", "url" : "https://www.mcmaster.com/91251A548/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A125", "url" : "https://www.mcmaster.com/90044A125/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A126", "url" : "https://www.mcmaster.com/90044A126/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A548", "url" : "https://www.mcmaster.com/91251A548/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A124", "url" : "https://www.mcmaster.com/90044A124/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "1/4-20 x 1-7/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A424", "url" : "https://www.mcmaster.com/90044A424/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A550", "url" : "https://www.mcmaster.com/91251A550/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A125", "url" : "https://www.mcmaster.com/90044A125/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A551", "url" : "https://www.mcmaster.com/91251A551/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A126", "url" : "https://www.mcmaster.com/90044A126/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2_375 : { "standard" : { "name" : "1/4-20 x 2-3/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A425", "url" : "https://www.mcmaster.com/90044A425/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A127", "url" : "https://www.mcmaster.com/90044A127/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A552", "url" : "https://www.mcmaster.com/91251A552/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A127", "url" : "https://www.mcmaster.com/90044A127/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2_625 : { "standard" : { "name" : "1/4-20 x 2-5/8 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A426", "url" : "https://www.mcmaster.com/90044A426/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A128", "url" : "https://www.mcmaster.com/90044A128/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A129", "url" : "https://www.mcmaster.com/90044A129/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A526", "url" : "https://www.mcmaster.com/90044A526/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A316", "url" : "https://www.mcmaster.com/90044A316/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_75 : { "standard" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A527", "url" : "https://www.mcmaster.com/90044A527/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A131", "url" : "https://www.mcmaster.com/90044A131/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A553", "url" : "https://www.mcmaster.com/91251A553/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A128", "url" : "https://www.mcmaster.com/90044A128/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A554", "url" : "https://www.mcmaster.com/91251A554/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A129", "url" : "https://www.mcmaster.com/90044A129/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A555", "url" : "https://www.mcmaster.com/91251A555/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A526", "url" : "https://www.mcmaster.com/90044A526/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A556", "url" : "https://www.mcmaster.com/91251A556/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A316", "url" : "https://www.mcmaster.com/90044A316/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_75 : { "standard" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A087", "url" : "https://www.mcmaster.com/91251A087/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A527", "url" : "https://www.mcmaster.com/90044A527/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A558", "url" : "https://www.mcmaster.com/91251A558/", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 4 in Socket Head Screw (Fully threaded)", "vendor" : "McMaster-Carr", "partNumber" : "90044A131", "url" : "https://www.mcmaster.com/90044A131/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_4_25 : { "standard" : { "name" : "1/4-20 x 4-1/4 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A559", "url" : "https://www.mcmaster.com/91251A559/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "1/4-20 x 4-1/2 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A089", "url" : "https://www.mcmaster.com/91251A089/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91251A090", "url" : "https://www.mcmaster.com/91251A090/", "material" : STEEL, "appearance" : BLACK } },
@@ -2246,22 +2516,21 @@ export const SCREWS = {
                         ScrewLength.IN_10 : { "standard" : { "name" : "1/4-20 x 10 in Socket Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "90044A312", "url" : "https://www.mcmaster.com/90044A312/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A239", "url" : "https://www.mcmaster.com/90128A239/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A241", "url" : "https://www.mcmaster.com/90128A241/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A317", "url" : "https://www.mcmaster.com/90128A317/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A242", "url" : "https://www.mcmaster.com/90128A242/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A318", "url" : "https://www.mcmaster.com/90128A318/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A243", "url" : "https://www.mcmaster.com/90128A243/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A245", "url" : "https://www.mcmaster.com/90128A245/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A246", "url" : "https://www.mcmaster.com/90128A246/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A247", "url" : "https://www.mcmaster.com/90128A247/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A133", "url" : "https://www.mcmaster.com/90128A133/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A250", "url" : "https://www.mcmaster.com/90128A250/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A301", "url" : "https://www.mcmaster.com/90128A301/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A239", "url" : "https://www.mcmaster.com/90128A239/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A241", "url" : "https://www.mcmaster.com/90128A241/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A317", "url" : "https://www.mcmaster.com/90128A317/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A242", "url" : "https://www.mcmaster.com/90128A242/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A318", "url" : "https://www.mcmaster.com/90128A318/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A243", "url" : "https://www.mcmaster.com/90128A243/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A245", "url" : "https://www.mcmaster.com/90128A245/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A246", "url" : "https://www.mcmaster.com/90128A246/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A247", "url" : "https://www.mcmaster.com/90128A247/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A133", "url" : "https://www.mcmaster.com/90128A133/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A250", "url" : "https://www.mcmaster.com/90128A250/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A301", "url" : "https://www.mcmaster.com/90128A301/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A251", "url" : "https://www.mcmaster.com/90128A251/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A319", "url" : "https://www.mcmaster.com/90128A319/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A252", "url" : "https://www.mcmaster.com/90128A252/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_875 : { "standard" : { "name" : "1/4-20 x 1-7/8 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90044A424", "url" : "https://www.mcmaster.com/90044A424/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A253", "url" : "https://www.mcmaster.com/90128A253/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A254", "url" : "https://www.mcmaster.com/90128A254/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "90128A255", "url" : "https://www.mcmaster.com/90128A255/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
@@ -2279,87 +2548,87 @@ export const SCREWS = {
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "1/4-20 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A521", "url" : "https://www.mcmaster.com/91255A521/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A533", "url" : "https://www.mcmaster.com/91255A533/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A522", "url" : "https://www.mcmaster.com/91255A522/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A535", "url" : "https://www.mcmaster.com/91255A535/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A523", "url" : "https://www.mcmaster.com/91255A523/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A537", "url" : "https://www.mcmaster.com/91255A537/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A524", "url" : "https://www.mcmaster.com/91255A524/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A539", "url" : "https://www.mcmaster.com/91255A539/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A540", "url" : "https://www.mcmaster.com/91255A540/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A541", "url" : "https://www.mcmaster.com/91255A541/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A542", "url" : "https://www.mcmaster.com/91255A542/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A525", "url" : "https://www.mcmaster.com/91255A525/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A544", "url" : "https://www.mcmaster.com/91255A544/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A526", "url" : "https://www.mcmaster.com/91255A526/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A546", "url" : "https://www.mcmaster.com/91255A546/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A527", "url" : "https://www.mcmaster.com/91255A527/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A548", "url" : "https://www.mcmaster.com/91255A548/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "1/4-20 x 3/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A521", "url" : "https://www.mcmaster.com/91255A521/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A533", "url" : "https://www.mcmaster.com/91255A533/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A522", "url" : "https://www.mcmaster.com/91255A522/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A535", "url" : "https://www.mcmaster.com/91255A535/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A523", "url" : "https://www.mcmaster.com/91255A523/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A537", "url" : "https://www.mcmaster.com/91255A537/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A524", "url" : "https://www.mcmaster.com/91255A524/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A539", "url" : "https://www.mcmaster.com/91255A539/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A540", "url" : "https://www.mcmaster.com/91255A540/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A541", "url" : "https://www.mcmaster.com/91255A541/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A542", "url" : "https://www.mcmaster.com/91255A542/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A525", "url" : "https://www.mcmaster.com/91255A525/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A544", "url" : "https://www.mcmaster.com/91255A544/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A526", "url" : "https://www.mcmaster.com/91255A526/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A546", "url" : "https://www.mcmaster.com/91255A546/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A527", "url" : "https://www.mcmaster.com/91255A527/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A548", "url" : "https://www.mcmaster.com/91255A548/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A545", "url" : "https://www.mcmaster.com/91255A545/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A528", "url" : "https://www.mcmaster.com/91255A528/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A528", "url" : "https://www.mcmaster.com/91255A528/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A547", "url" : "https://www.mcmaster.com/91255A547/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A529", "url" : "https://www.mcmaster.com/91255A529/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A529", "url" : "https://www.mcmaster.com/91255A529/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A549", "url" : "https://www.mcmaster.com/91255A549/", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A819", "url" : "https://www.mcmaster.com/91255A819/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A531", "url" : "https://www.mcmaster.com/91255A531/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A532", "url" : "https://www.mcmaster.com/91255A532/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A531", "url" : "https://www.mcmaster.com/91255A531/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Button Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91255A532", "url" : "https://www.mcmaster.com/91255A532/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A371", "url" : "https://www.mcmaster.com/91306A371/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A278", "url" : "https://www.mcmaster.com/91306A278/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A373", "url" : "https://www.mcmaster.com/91306A373/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A375", "url" : "https://www.mcmaster.com/91306A375/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A377", "url" : "https://www.mcmaster.com/91306A377/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A379", "url" : "https://www.mcmaster.com/91306A379/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A279", "url" : "https://www.mcmaster.com/91306A279/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A383", "url" : "https://www.mcmaster.com/91306A383/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A280", "url" : "https://www.mcmaster.com/91306A280/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A384", "url" : "https://www.mcmaster.com/91306A384/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A281", "url" : "https://www.mcmaster.com/91306A281/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A282", "url" : "https://www.mcmaster.com/91306A282/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A716", "url" : "https://www.mcmaster.com/91306A716/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A717", "url" : "https://www.mcmaster.com/91306A717/", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A371", "url" : "https://www.mcmaster.com/91306A371/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A278", "url" : "https://www.mcmaster.com/91306A278/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A373", "url" : "https://www.mcmaster.com/91306A373/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A375", "url" : "https://www.mcmaster.com/91306A375/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A377", "url" : "https://www.mcmaster.com/91306A377/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A379", "url" : "https://www.mcmaster.com/91306A379/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A279", "url" : "https://www.mcmaster.com/91306A279/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A383", "url" : "https://www.mcmaster.com/91306A383/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A280", "url" : "https://www.mcmaster.com/91306A280/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A384", "url" : "https://www.mcmaster.com/91306A384/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A281", "url" : "https://www.mcmaster.com/91306A281/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A282", "url" : "https://www.mcmaster.com/91306A282/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A716", "url" : "https://www.mcmaster.com/91306A716/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Button Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91306A717", "url" : "https://www.mcmaster.com/91306A717/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } }
                     }
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
-                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A551", "url" : "https://www.mcmaster.com/91263A551/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A553", "url" : "https://www.mcmaster.com/91263A553/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A556", "url" : "https://www.mcmaster.com/91263A556/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A559", "url" : "https://www.mcmaster.com/91263A559/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A560", "url" : "https://www.mcmaster.com/91263A560/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A562", "url" : "https://www.mcmaster.com/91263A562/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A166", "url" : "https://www.mcmaster.com/91263A166/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A563", "url" : "https://www.mcmaster.com/91263A563/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A564", "url" : "https://www.mcmaster.com/91263A564/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A565", "url" : "https://www.mcmaster.com/91263A565/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A566", "url" : "https://www.mcmaster.com/91263A566/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A567", "url" : "https://www.mcmaster.com/91263A567/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A568", "url" : "https://www.mcmaster.com/91263A568/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A569", "url" : "https://www.mcmaster.com/91263A569/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A570", "url" : "https://www.mcmaster.com/91263A570/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A169", "url" : "https://www.mcmaster.com/91263A169/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91263A172", "url" : "https://www.mcmaster.com/91263A172/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_6 : { "standard" : { "name" : "1/4-20 x 6 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "null", "url" : "https://www.mcmaster.com/null/", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A533", "url" : "https://www.mcmaster.com/91253A533/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A535", "url" : "https://www.mcmaster.com/91253A535/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A288", "url" : "https://www.mcmaster.com/91253A288/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A537", "url" : "https://www.mcmaster.com/91253A537/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A289", "url" : "https://www.mcmaster.com/91253A289/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A539", "url" : "https://www.mcmaster.com/91253A539/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A540", "url" : "https://www.mcmaster.com/91253A540/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A536", "url" : "https://www.mcmaster.com/91253A536/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A542", "url" : "https://www.mcmaster.com/91253A542/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A291", "url" : "https://www.mcmaster.com/91253A291/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A544", "url" : "https://www.mcmaster.com/91253A544/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A545", "url" : "https://www.mcmaster.com/91253A545/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A546", "url" : "https://www.mcmaster.com/91253A546/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A292", "url" : "https://www.mcmaster.com/91253A292/", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A548", "url" : "https://www.mcmaster.com/91253A548/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A550", "url" : "https://www.mcmaster.com/91253A550/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A554", "url" : "https://www.mcmaster.com/91253A554/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A556", "url" : "https://www.mcmaster.com/91253A556/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A558", "url" : "https://www.mcmaster.com/91253A558/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A560", "url" : "https://www.mcmaster.com/91253A560/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A562", "url" : "https://www.mcmaster.com/91253A562/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A564", "url" : "https://www.mcmaster.com/91253A564/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A566", "url" : "https://www.mcmaster.com/91253A566/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A477", "url" : "https://www.mcmaster.com/91253A477/", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_6 : { "standard" : { "name" : "1/4-20 x 6 in Flat Head Screw", "vendor" : "McMaster-Carr", "partNumber" : "91253A480", "url" : "https://www.mcmaster.com/91253A480/", "material" : STEEL, "appearance" : BLACK } }
                     },
                     ScrewFinish.ZINC_PLATED : {
-                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A551", "url" : "https://www.mcmaster.com/91263A551/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A553", "url" : "https://www.mcmaster.com/91263A553/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A556", "url" : "https://www.mcmaster.com/91263A556/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A559", "url" : "https://www.mcmaster.com/91263A559/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A560", "url" : "https://www.mcmaster.com/91263A560/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A562", "url" : "https://www.mcmaster.com/91263A562/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A166", "url" : "https://www.mcmaster.com/91263A166/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A563", "url" : "https://www.mcmaster.com/91263A563/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A564", "url" : "https://www.mcmaster.com/91263A564/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A551", "url" : "https://www.mcmaster.com/91263A551/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A553", "url" : "https://www.mcmaster.com/91263A553/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A556", "url" : "https://www.mcmaster.com/91263A556/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A559", "url" : "https://www.mcmaster.com/91263A559/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A560", "url" : "https://www.mcmaster.com/91263A560/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A562", "url" : "https://www.mcmaster.com/91263A562/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A166", "url" : "https://www.mcmaster.com/91263A166/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A563", "url" : "https://www.mcmaster.com/91263A563/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A564", "url" : "https://www.mcmaster.com/91263A564/", "material" : STEEL, "appearance" : MEDIUM_GRAY, "fullyThreaded" : true } },
                         ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A565", "url" : "https://www.mcmaster.com/91263A565/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A566", "url" : "https://www.mcmaster.com/91263A566/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Flat Head Screw (Zinc plated)", "vendor" : "McMaster-Carr", "partNumber" : "91263A567", "url" : "https://www.mcmaster.com/91263A567/", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
@@ -2821,12 +3090,14 @@ export const SCREWS = {
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0272", "url" : "https://wcproducts.com/products/wcp-0272", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0273", "url" : "https://wcproducts.com/products/wcp-0273", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "#10-32 x 4-1/2 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0274", "url" : "https://wcproducts.com/products/wcp-0274", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_5 : { "standard" : { "name" : "#10-32 x 5 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0275", "url" : "https://wcproducts.com/products/wcp-0275", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_5 : { "standard" : { "name" : "#10-32 x 5 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0275", "url" : "https://wcproducts.com/products/wcp-0275", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_6 : { "standard" : { "name" : "#10-32 x 6 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-1381", "url" : "https://wcproducts.com/products/wcp-1381", "material" : STEEL, "appearance" : BLACK } }
                     }
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
                         ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0251", "url" : "https://wcproducts.com/products/wcp-0251", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-1632", "url" : "https://wcproducts.com/products/wcp-1632", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0252", "url" : "https://wcproducts.com/products/wcp-0252", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0253", "url" : "https://wcproducts.com/products/wcp-0253", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-1631", "url" : "https://wcproducts.com/products/wcp-1631", "material" : STEEL, "appearance" : BLACK } },
@@ -2931,10 +3202,12 @@ export const SCREWS = {
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1798", "url" : "https://andymark.com/products/10-32-x-0375-in-hex-drive-flat-head-cap-screw-with-nylon-patch", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1404", "url" : "https://andymark.com/products/10-32-x-0-5-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1252", "url" : "https://andymark.com/products/10-32-x-0-625-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1170", "url" : "https://andymark.com/products/10-32-x-0-75-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1324", "url" : "https://andymark.com/products/10-32-x-1-in-flat-head-cap-screw-1", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1790", "url" : "https://andymark.com/products/10-32-x-125-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1756", "url" : "https://andymark.com/products/10-32-x-1-500-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1383", "url" : "https://andymark.com/products/10-32-x-2-in-flat-head-cap-screw-black-oxide", "material" : STEEL, "appearance" : BLACK } }
                     }
@@ -3107,32 +3380,41 @@ export const NUTS = {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.094 * inch, "name" : "#4-40 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90480A005", "url" : "https://www.mcmaster.com/90480A005/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.THIN_HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.063 * inch, "name" : "#4-40 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90760A005", "url" : "https://www.mcmaster.com/90760A005/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.1875 * inch, "height" : 0.0625 * inch, "name" : "#4-40 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90760A005", "url" : "https://www.mcmaster.com/90760A005/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.09375 * inch, "name" : "#4-40 Square Nut", "vendor" : "McMaster-Carr", "partNumber" : "94855A281", "url" : "https://www.mcmaster.com/94855A281/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     }
                 },
                 FastenerSize.NO_6_32 : {
                     NutType.NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.143229 * inch, "insertDiameter" : 0.183127 * inch, "name" : "#6-32 Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90631A007", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.143229 * inch, "insertDiameter" : 0.183127 * inch, "name" : "#6-32 Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90631A007", "url" : "https://www.mcmaster.com/90631A007/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.THIN_NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.125 * inch, "hexHeight" : 0.104167 * inch, "insertDiameter" : 0.190939 * inch, "name" : "#6-32 Thin Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90633A007", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.125 * inch, "hexHeight" : 0.104167 * inch, "insertDiameter" : 0.190939 * inch, "name" : "#6-32 Thin Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90633A007", "url" : "https://www.mcmaster.com/90633A007/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#6-32 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90480A007", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#6-32 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90480A007", "url" : "https://www.mcmaster.com/90480A007/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.THIN_HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.09375 * inch, "name" : "#6-32 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90760A007", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.09375 * inch, "name" : "#6-32 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90760A007", "url" : "https://www.mcmaster.com/90760A007/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#6-32 Square Nut", "vendor" : "McMaster-Carr", "partNumber" : "94855A201", "url" : "https://www.mcmaster.com/94855A201/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     }
                 },
                 FastenerSize.NO_8_32 : {
                     NutType.NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.203 * inch, "hexHeight" : 0.169167 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90631A009", "url" : "https://www.mcmaster.com/90631A009/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.234375 * inch, "hexHeight" : 0.195312 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90631A009", "url" : "https://www.mcmaster.com/90631A009/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.THIN_NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.141 * inch, "hexHeight" : 0.1175 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Thin Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90633A009", "url" : "https://www.mcmaster.com/90633A009/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.143229 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Thin Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90633A009", "url" : "https://www.mcmaster.com/90633A009/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.HEX : {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.125 * inch, "name" : "#8-32 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90480A009", "url" : "https://www.mcmaster.com/90480A009/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#8-32 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90760A199", "url" : "https://www.mcmaster.com/90760A199/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.SQUARE : {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.125 * inch, "name" : "#8-32 Square Nut", "vendor" : "McMaster-Carr", "partNumber" : "94855A216", "url" : "https://www.mcmaster.com/94855A216/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
@@ -3148,6 +3430,9 @@ export const NUTS = {
                     NutType.HEX : {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.125 * inch, "name" : "#10-32 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90480A195", "url" : "https://www.mcmaster.com/90480A195/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#10-32 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90760A411", "url" : "https://www.mcmaster.com/90760A411/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
                     NutType.SQUARE : {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.125 * inch, "name" : "#10-32 Square Nut", "vendor" : "McMaster-Carr", "partNumber" : "94855A283", "url" : "https://www.mcmaster.com/94855A283/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     }
@@ -3160,10 +3445,13 @@ export const NUTS = {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.203 * inch, "hexHeight" : 0.169167 * inch, "insertDiameter" : 0.266875 * inch, "name" : "1/4-20 Thin Nylock Nut", "vendor" : "McMaster-Carr", "partNumber" : "90566A029", "url" : "https://www.mcmaster.com/90566A029/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.219 * inch, "name" : "1/4-20 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90494A029", "url" : "https://www.mcmaster.com/90494A029/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.219 * inch, "name" : "1/4-20 Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "90473A029", "url" : "https://www.mcmaster.com/90473A029/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.15625 * inch, "name" : "1/4-20 Thin Hex Nut", "vendor" : "McMaster-Carr", "partNumber" : "94846A029", "url" : "https://www.mcmaster.com/94846A029/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     },
                     NutType.SQUARE : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.21875 * inch, "name" : "1/4-20 Square Nut", "vendor" : "McMaster-Carr", "partNumber" : "90043A029", "url" : "https://www.mcmaster.com/90043A029/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.1875 * inch, "name" : "1/4-20 Square Nut", "vendor" : "McMaster-Carr", "partNumber" : "94855A247", "url" : "https://www.mcmaster.com/94855A247/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     }
                 },
                 FastenerSize.M3 : {
@@ -3473,6 +3761,10 @@ export const RETAINER_SIZES = {
 
 export const CARBON_STEEL = material("Carbon Steel", 0.284 * pound / inch ^ 3);
 
+export const ALUMINUM_5052 = material("Aluminum - 5052", 0.097 * pound / inch ^ 3);
+
+export const RIVET_COUNTERSINK_ANGLE = 120 * degree;
+
 export const RETAINERS = {
             RetainerVendor.GENERIC : {
                 RetainerType.E_CLIP : {
@@ -3521,6 +3813,712 @@ export const RETAINERS = {
                 RetainerType.E_CLIP : {
                     RetainerSize.MM_8 : { "outerDiameter" : 12.3 * millimeter, "innerDiameter" : 6 * millimeter, "pocketDiameter" : 8.8052 * millimeter, "thickness" : 0.7 * millimeter, "filletRadius" : 0.42 * millimeter, "prongFilletRadius" : 0 * millimeter, "prongAngle" : 20.7058 * degree, "openingAngle" : 38.5 * degree, "opening" : 0.6926, "pocketAngle" : 0 * degree, "endFilletRadius" : 0.6393 * millimeter, "name" : "8 mm E-Clip", "vendor" : "goBILDA", "material" : CARBON_STEEL, "appearance" : BLACK },
                     RetainerSize.MM_12 : { "outerDiameter" : 18 * millimeter, "innerDiameter" : 9.1 * millimeter, "pocketDiameter" : 14.2 * millimeter, "thickness" : 1 * millimeter, "filletRadius" : 0.8 * millimeter, "prongFilletRadius" : 0.5 * millimeter, "prongAngle" : 16.9998 * degree, "openingAngle" : 16.2496 * degree, "opening" : 0.90336, "pocketAngle" : -17.0175 * degree, "name" : "12 mm E-Clip", "vendor" : "goBILDA", "material" : CARBON_STEEL, "appearance" : BLACK }
+                }
+            }
+        };
+
+/** Each rivet size's body, dome and countersunk heads, the drill its hole takes, and its mandrel. */
+export const RIVET_SIZES = {
+            RivetSize.IN_1_8 : { "name" : "1/8 in (#4)", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.076 * inch, "countersunkHeadDiameter" : 0.22 * inch },
+            RivetSize.IN_5_32 : { "name" : "5/32 in (#8)", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.095 * inch, "countersunkHeadDiameter" : 0.281 * inch },
+            RivetSize.IN_3_16 : { "name" : "3/16 in (#10)", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.114 * inch, "countersunkHeadDiameter" : 0.348 * inch }
+        };
+
+/** The thickness each grip range holds together. */
+export const RIVET_GRIPS = {
+            RivetGrip.GRIP_032_062 : { "name" : "0.032 to 0.062 in", "minGrip" : 0.032 * inch, "maxGrip" : 0.062 * inch },
+            RivetGrip.GRIP_030_125 : { "name" : "0.030 to 0.125 in", "minGrip" : 0.03 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_1_8 : { "name" : "1/32 to 1/8 in", "minGrip" : 0.03125 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_062_125 : { "name" : "0.062 to 0.125 in", "minGrip" : 0.062 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_063_125 : { "name" : "0.063 to 0.125 in", "minGrip" : 0.063 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_092_125 : { "name" : "0.092 to 0.125 in", "minGrip" : 0.092 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_090_159 : { "name" : "0.090 to 0.159 in", "minGrip" : 0.09 * inch, "maxGrip" : 0.159 * inch },
+            RivetGrip.GRIP_126_187 : { "name" : "0.126 to 0.187 in", "minGrip" : 0.126 * inch, "maxGrip" : 0.187 * inch },
+            RivetGrip.GRIP_3_16 : { "name" : "1/8 to 3/16 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.1875 * inch },
+            RivetGrip.GRIP_125_188 : { "name" : "0.125 to 0.188 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.188 * inch },
+            RivetGrip.GRIP_125_250 : { "name" : "0.125 to 0.250 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_126_250 : { "name" : "0.126 to 0.250 in", "minGrip" : 0.126 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_159_250 : { "name" : "0.159 to 0.250 in", "minGrip" : 0.159 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_1_4 : { "name" : "3/16 to 1/4 in", "minGrip" : 0.1875 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_188_250 : { "name" : "0.188 to 0.250 in", "minGrip" : 0.188 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_251_312 : { "name" : "0.251 to 0.312 in", "minGrip" : 0.251 * inch, "maxGrip" : 0.312 * inch },
+            RivetGrip.GRIP_3_8 : { "name" : "1/4 to 3/8 in", "minGrip" : 0.25 * inch, "maxGrip" : 0.375 * inch },
+            RivetGrip.GRIP_251_375 : { "name" : "0.251 to 0.375 in", "minGrip" : 0.251 * inch, "maxGrip" : 0.375 * inch },
+            RivetGrip.GRIP_313_375 : { "name" : "0.313 to 0.375 in", "minGrip" : 0.313 * inch, "maxGrip" : 0.375 * inch },
+            RivetGrip.GRIP_250_438 : { "name" : "0.250 to 0.438 in", "minGrip" : 0.25 * inch, "maxGrip" : 0.438 * inch },
+            RivetGrip.GRIP_1_2 : { "name" : "3/8 to 1/2 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_375_500 : { "name" : "0.375 to 0.500 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_376_500 : { "name" : "0.376 to 0.500 in", "minGrip" : 0.376 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_501_625 : { "name" : "0.501 to 0.625 in", "minGrip" : 0.501 * inch, "maxGrip" : 0.625 * inch },
+            RivetGrip.GRIP_626_750 : { "name" : "0.626 to 0.750 in", "minGrip" : 0.626 * inch, "maxGrip" : 0.75 * inch },
+            RivetGrip.GRIP_751_875 : { "name" : "0.751 to 0.875 in", "minGrip" : 0.751 * inch, "maxGrip" : 0.875 * inch },
+            RivetGrip.GRIP_876_1000 : { "name" : "0.876 to 1.000 in", "minGrip" : 0.876 * inch, "maxGrip" : 1 * inch },
+            RivetGrip.GRIP_1001_1125 : { "name" : "1.001 to 1.125 in", "minGrip" : 1.001 * inch, "maxGrip" : 1.125 * inch },
+            RivetGrip.GRIP_1126_1250 : { "name" : "1.126 to 1.250 in", "minGrip" : 1.126 * inch, "maxGrip" : 1.25 * inch }
+        };
+
+/** What each vendor makes, by vendor, size, head, material, and grip: each rivet's body length, and its properties. */
+export const RIVETS = {
+            RivetVendor.GENERIC : {
+                RivetSize.IN_1_8 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.25 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.25 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.25 * inch, "name" : "1/8 in Countersunk Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.25 * inch, "name" : "1/8 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                },
+                RivetSize.IN_5_32 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.28125 * inch, "name" : "5/32 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.34375 * inch, "name" : "5/32 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.40625 * inch, "name" : "5/32 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.53125 * inch, "name" : "5/32 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65625 * inch, "name" : "5/32 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.28125 * inch, "name" : "5/32 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.34375 * inch, "name" : "5/32 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.40625 * inch, "name" : "5/32 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.53125 * inch, "name" : "5/32 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65625 * inch, "name" : "5/32 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.28125 * inch, "name" : "5/32 in Countersunk Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.34375 * inch, "name" : "5/32 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.40625 * inch, "name" : "5/32 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.53125 * inch, "name" : "5/32 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65625 * inch, "name" : "5/32 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.28125 * inch, "name" : "5/32 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.34375 * inch, "name" : "5/32 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.40625 * inch, "name" : "5/32 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.53125 * inch, "name" : "5/32 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65625 * inch, "name" : "5/32 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "3/16 in Countersunk Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "3/16 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            },
+            RivetVendor.MCMASTER : {
+                RivetSize.IN_1_8 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_032_062 : { "length" : 0.187 * inch, "name" : "1/8 in Rivet (0.032 to 0.062 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A010", "url" : "https://www.mcmaster.com/97447A010/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_063_125 : { "length" : 0.25 * inch, "name" : "1/8 in Rivet (0.063 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A015", "url" : "https://www.mcmaster.com/97447A015/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.312 * inch, "name" : "1/8 in Rivet (0.126 to 0.187 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A020", "url" : "https://www.mcmaster.com/97447A020/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (0.188 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A025", "url" : "https://www.mcmaster.com/97447A025/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_312 : { "length" : 0.437 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A125", "url" : "https://www.mcmaster.com/97447A125/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_313_375 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (0.313 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A130", "url" : "https://www.mcmaster.com/97447A130/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A135", "url" : "https://www.mcmaster.com/97447A135/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.75 * inch, "name" : "1/8 in Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A145", "url" : "https://www.mcmaster.com/97447A145/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.875 * inch, "name" : "1/8 in Rivet (0.626 to 0.750 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A183", "url" : "https://www.mcmaster.com/97447A183/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1 * inch, "name" : "1/8 in Rivet (0.751 to 0.875 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A151", "url" : "https://www.mcmaster.com/97447A151/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_032_062 : { "length" : 0.187 * inch, "name" : "1/8 in Rivet (0.032 to 0.062 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A010", "url" : "https://www.mcmaster.com/97519A010/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_063_125 : { "length" : 0.25 * inch, "name" : "1/8 in Rivet (0.063 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A015", "url" : "https://www.mcmaster.com/97519A015/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.312 * inch, "name" : "1/8 in Rivet (0.126 to 0.187 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A020", "url" : "https://www.mcmaster.com/97519A020/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (0.188 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A025", "url" : "https://www.mcmaster.com/97519A025/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_312 : { "length" : 0.437 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A026", "url" : "https://www.mcmaster.com/97519A026/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_313_375 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (0.313 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A130", "url" : "https://www.mcmaster.com/97519A130/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A140", "url" : "https://www.mcmaster.com/97519A140/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.75 * inch, "name" : "1/8 in Rivet (0.501 to 0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A145", "url" : "https://www.mcmaster.com/97519A145/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.875 * inch, "name" : "1/8 in Rivet (0.626 to 0.750 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A228", "url" : "https://www.mcmaster.com/97519A228/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1 * inch, "name" : "1/8 in Rivet (0.751 to 0.875 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A242", "url" : "https://www.mcmaster.com/97519A242/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_092_125 : { "length" : 0.25 * inch, "name" : "1/8 in Countersunk Rivet (0.092 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A210", "url" : "https://www.mcmaster.com/97447A210/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.312 * inch, "name" : "1/8 in Countersunk Rivet (0.126 to 0.187 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A215", "url" : "https://www.mcmaster.com/97447A215/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.375 * inch, "name" : "1/8 in Countersunk Rivet (0.188 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A220", "url" : "https://www.mcmaster.com/97447A220/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_312 : { "length" : 0.437 * inch, "name" : "1/8 in Countersunk Rivet (0.251 to 0.312 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A711", "url" : "https://www.mcmaster.com/97447A711/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_313_375 : { "length" : 0.5 * inch, "name" : "1/8 in Countersunk Rivet (0.313 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A712", "url" : "https://www.mcmaster.com/97447A712/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.75 * inch, "name" : "1/8 in Countersunk Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A168", "url" : "https://www.mcmaster.com/97447A168/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_092_125 : { "length" : 0.25 * inch, "name" : "1/8 in Countersunk Rivet (0.092 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A096", "url" : "https://www.mcmaster.com/97519A096/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.312 * inch, "name" : "1/8 in Countersunk Rivet (0.126 to 0.187 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A097", "url" : "https://www.mcmaster.com/97519A097/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.375 * inch, "name" : "1/8 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A098", "url" : "https://www.mcmaster.com/97519A098/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_312 : { "length" : 0.437 * inch, "name" : "1/8 in Countersunk Rivet (0.251 to 0.312 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A222", "url" : "https://www.mcmaster.com/97519A222/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_313_375 : { "length" : 0.5 * inch, "name" : "1/8 in Countersunk Rivet (0.313 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A232", "url" : "https://www.mcmaster.com/97519A232/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A223", "url" : "https://www.mcmaster.com/97519A223/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                },
+                RivetSize.IN_5_32 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_063_125 : { "length" : 0.28125 * inch, "name" : "5/32 in Rivet (0.063 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A030", "url" : "https://www.mcmaster.com/97447A030/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.34325 * inch, "name" : "5/32 in Rivet (0.126 to 0.187 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A032", "url" : "https://www.mcmaster.com/97447A032/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.40625 * inch, "name" : "5/32 in Rivet (0.188 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A035", "url" : "https://www.mcmaster.com/97447A035/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.53125 * inch, "name" : "5/32 in Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A040", "url" : "https://www.mcmaster.com/97447A040/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.65625 * inch, "name" : "5/32 in Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A041", "url" : "https://www.mcmaster.com/97447A041/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_063_125 : { "length" : 0.28125 * inch, "name" : "5/32 in Rivet (0.063 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A030", "url" : "https://www.mcmaster.com/97519A030/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.34325 * inch, "name" : "5/32 in Rivet (0.126 to 0.187 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A031", "url" : "https://www.mcmaster.com/97519A031/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.40625 * inch, "name" : "5/32 in Rivet (0.188 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A035", "url" : "https://www.mcmaster.com/97519A035/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.53125 * inch, "name" : "5/32 in Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A040", "url" : "https://www.mcmaster.com/97519A040/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.65625 * inch, "name" : "5/32 in Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A042", "url" : "https://www.mcmaster.com/97519A042/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_062_125 : { "length" : 0.28125 * inch, "name" : "5/32 in Countersunk Rivet (0.062 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A169", "url" : "https://www.mcmaster.com/97447A169/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_187 : { "length" : 0.34325 * inch, "name" : "5/32 in Countersunk Rivet (0.126 to 0.187 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A171", "url" : "https://www.mcmaster.com/97447A171/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.40625 * inch, "name" : "5/32 in Countersunk Rivet (0.188 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A172", "url" : "https://www.mcmaster.com/97447A172/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.53125 * inch, "name" : "5/32 in Countersunk Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A173", "url" : "https://www.mcmaster.com/97447A173/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.65625 * inch, "name" : "5/32 in Countersunk Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A174", "url" : "https://www.mcmaster.com/97447A174/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_126_187 : { "length" : 0.34325 * inch, "name" : "5/32 in Countersunk Rivet (0.126 to 0.187 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A224", "url" : "https://www.mcmaster.com/97519A224/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.40625 * inch, "name" : "5/32 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A233", "url" : "https://www.mcmaster.com/97519A233/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_063_125 : { "length" : 0.3125 * inch, "name" : "3/16 in Rivet (0.063 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A045", "url" : "https://www.mcmaster.com/97447A045/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A050", "url" : "https://www.mcmaster.com/97447A050/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A055", "url" : "https://www.mcmaster.com/97447A055/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A060", "url" : "https://www.mcmaster.com/97447A060/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.8125 * inch, "name" : "3/16 in Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A065", "url" : "https://www.mcmaster.com/97447A065/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.9375 * inch, "name" : "3/16 in Rivet (0.626 to 0.750 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A070", "url" : "https://www.mcmaster.com/97447A070/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1.0625 * inch, "name" : "3/16 in Rivet (0.751 to 0.875 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A071", "url" : "https://www.mcmaster.com/97447A071/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.1875 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A072", "url" : "https://www.mcmaster.com/97447A072/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1001_1125 : { "length" : 1.3125 * inch, "name" : "3/16 in Rivet (1.001 to 1.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A152", "url" : "https://www.mcmaster.com/97447A152/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1126_1250 : { "length" : 1.4375 * inch, "name" : "3/16 in Rivet (1.126 to 1.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A153", "url" : "https://www.mcmaster.com/97447A153/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_063_125 : { "length" : 0.3125 * inch, "name" : "3/16 in Rivet (0.063 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A045", "url" : "https://www.mcmaster.com/97519A045/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A050", "url" : "https://www.mcmaster.com/97519A050/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A055", "url" : "https://www.mcmaster.com/97519A055/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A060", "url" : "https://www.mcmaster.com/97519A060/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.8125 * inch, "name" : "3/16 in Rivet (0.501 to 0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A065", "url" : "https://www.mcmaster.com/97519A065/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.9375 * inch, "name" : "3/16 in Rivet (0.626 to 0.750 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A070", "url" : "https://www.mcmaster.com/97519A070/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1.0625 * inch, "name" : "3/16 in Rivet (0.751 to 0.875 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A072", "url" : "https://www.mcmaster.com/97519A072/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.1875 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A073", "url" : "https://www.mcmaster.com/97519A073/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1001_1125 : { "length" : 1.3125 * inch, "name" : "3/16 in Rivet (1.001 to 1.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A243", "url" : "https://www.mcmaster.com/97519A243/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1126_1250 : { "length" : 1.4375 * inch, "name" : "3/16 in Rivet (1.126 to 1.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A244", "url" : "https://www.mcmaster.com/97519A244/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_188_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Countersunk Rivet (0.188 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A230", "url" : "https://www.mcmaster.com/97447A230/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Countersunk Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A240", "url" : "https://www.mcmaster.com/97447A240/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A175", "url" : "https://www.mcmaster.com/97447A175/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.8125 * inch, "name" : "3/16 in Countersunk Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A176", "url" : "https://www.mcmaster.com/97447A176/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.9375 * inch, "name" : "3/16 in Countersunk Rivet (0.626 to 0.750 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A177", "url" : "https://www.mcmaster.com/97447A177/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1.0625 * inch, "name" : "3/16 in Countersunk Rivet (0.751 to 0.875 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A178", "url" : "https://www.mcmaster.com/97447A178/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.1875 * inch, "name" : "3/16 in Countersunk Rivet (0.876 to 1.000 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A179", "url" : "https://www.mcmaster.com/97447A179/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_063_125 : { "length" : 0.3125 * inch, "name" : "3/16 in Countersunk Rivet (0.063 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A234", "url" : "https://www.mcmaster.com/97519A234/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A204", "url" : "https://www.mcmaster.com/97519A204/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Countersunk Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A208", "url" : "https://www.mcmaster.com/97519A208/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A225", "url" : "https://www.mcmaster.com/97519A225/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.8125 * inch, "name" : "3/16 in Countersunk Rivet (0.501 to 0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A226", "url" : "https://www.mcmaster.com/97519A226/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.9375 * inch, "name" : "3/16 in Countersunk Rivet (0.626 to 0.750 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A227", "url" : "https://www.mcmaster.com/97519A227/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            },
+            RivetVendor.REV : {
+                RivetSize.IN_3_16 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_126_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2971-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2972-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            },
+            RivetVendor.WCP : {
+                RivetSize.IN_5_32 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_030_125 : { "length" : 0.28125 * inch, "name" : "5/32 in Rivet (0.030 to 0.125 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0445", "url" : "https://wcproducts.com/products/wcp-0445", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_125_188 : { "length" : 0.34425 * inch, "name" : "5/32 in Rivet (0.125 to 0.188 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0446", "url" : "https://wcproducts.com/products/wcp-0446", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_159_250 : { "length" : 0.40625 * inch, "name" : "5/32 in Rivet (0.159 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0447", "url" : "https://wcproducts.com/products/wcp-0447", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_090_159 : { "length" : 0.3465 * inch, "name" : "3/16 in Rivet (0.090 to 0.159 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0448", "url" : "https://wcproducts.com/products/wcp-0448", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_125_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (0.125 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0449", "url" : "https://wcproducts.com/products/wcp-0449", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_250_438 : { "length" : 0.6255 * inch, "name" : "3/16 in Rivet (0.250 to 0.438 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0450", "url" : "https://wcproducts.com/products/wcp-0450", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_375_500 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (0.375 to 0.500 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0451", "url" : "https://wcproducts.com/products/wcp-0451", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            },
+            RivetVendor.ANDYMARK : {
+                RivetSize.IN_1_8 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_188_250 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (0.188 to 0.250 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1128", "url" : "https://andymark.com/products/1-8-in-diameter-0-188-to-0-25-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_312 : { "length" : 0.437 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1363", "url" : "https://andymark.com/products/1-8-in-diameter-0-251-to-0-312-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_313_375 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (0.313 to 0.375 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1410", "url" : "https://andymark.com/products/1-8-in-diameter-0-313-to-0-375-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_251_312 : { "length" : 0.437 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1471", "url" : "https://andymark.com/products/1-8-in-diameter-0-251-0-312-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_376_500 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1340", "url" : "https://andymark.com/products/3-16-in-diameter-0-376-to-0-5-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.1875 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1353", "url" : "https://andymark.com/products/3-16-in-diameter-0-876-1-in-grip-range-1-2-in-long-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_126_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1226", "url" : "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1528", "url" : "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            }
+        };
+
+export const SHOULDER_DIAMETERS = {
+            ShoulderDiameter.MM_6 : 6 * millimeter,
+            ShoulderDiameter.IN_1_4 : 0.25 * inch,
+            ShoulderDiameter.IN_5_16 : 0.3125 * inch,
+            ShoulderDiameter.IN_3_8 : 0.375 * inch
+        };
+
+/** Each shoulder diameter's heads, and how deep each one's socket goes from its top. */
+export const SHOULDER_HEADS = {
+            ShoulderDiameter.MM_6 : {
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.375 * inch, "headHeight" : 0.0625 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.095 * inch }
+            },
+            ShoulderDiameter.IN_1_4 : {
+                HeadProfile.STANDARD : { "headDiameter" : 0.375 * inch, "headHeight" : 0.1875 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.09375 * inch },
+                HeadProfile.LOW : { "headDiameter" : 0.375 * inch, "headHeight" : 0.125 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.0625 * inch },
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.375 * inch, "headHeight" : 0.0625 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.095 * inch }
+            },
+            ShoulderDiameter.IN_5_16 : {
+                HeadProfile.STANDARD : { "headDiameter" : 0.4375 * inch, "headHeight" : 0.21875 * inch, "socketSize" : 0.15625 * inch, "socketDepth" : 0.109375 * inch },
+                HeadProfile.LOW : { "headDiameter" : 0.4375 * inch, "headHeight" : 0.140625 * inch, "socketSize" : 0.15625 * inch, "socketDepth" : 0.070312 * inch },
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.4375 * inch, "headHeight" : 0.078125 * inch, "socketSize" : 0.15625 * inch, "socketDepth" : 0.125 * inch }
+            },
+            ShoulderDiameter.IN_3_8 : {
+                HeadProfile.STANDARD : { "headDiameter" : 0.5625 * inch, "headHeight" : 0.25 * inch, "socketSize" : 0.1875 * inch, "socketDepth" : 0.125 * inch },
+                HeadProfile.LOW : { "headDiameter" : 0.5625 * inch, "headHeight" : 0.171875 * inch, "socketSize" : 0.1875 * inch, "socketDepth" : 0.085938 * inch },
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.5625 * inch, "headHeight" : 0.078125 * inch, "socketSize" : 0.1875 * inch, "socketDepth" : 0.157 * inch }
+            }
+        };
+
+export const SHOULDER_THREADS = {
+            ShoulderThread.NO_8_32 : { "name" : "#8-32", "size" : "#8", "pitch" : "32 tpi", "threadPitch" : inch / 32, "majorDiameter" : 0.164 * inch, "minorDiameter" : 0.1259 * inch },
+            ShoulderThread.NO_10_24 : { "name" : "#10-24", "size" : "#10", "pitch" : "24 tpi", "threadPitch" : inch / 24, "majorDiameter" : 0.19 * inch, "minorDiameter" : 0.1394 * inch },
+            ShoulderThread.NO_10_32 : { "name" : "#10-32", "size" : "#10", "pitch" : "32 tpi", "threadPitch" : inch / 32, "majorDiameter" : 0.19 * inch, "minorDiameter" : 0.1528 * inch },
+            ShoulderThread.QUARTER_20 : { "name" : "1/4-20", "size" : "1/4", "pitch" : "20 tpi", "threadPitch" : inch / 20, "majorDiameter" : 0.25 * inch, "minorDiameter" : 0.1894 * inch },
+            ShoulderThread.IN_5_16_18 : { "name" : "5/16-18", "size" : "5/16", "pitch" : "18 tpi", "threadPitch" : inch / 18, "majorDiameter" : 0.3125 * inch, "minorDiameter" : 0.2451 * inch },
+            ShoulderThread.IN_5_16_24 : { "name" : "5/16-24", "size" : "5/16", "pitch" : "24 tpi", "threadPitch" : inch / 24, "majorDiameter" : 0.3125 * inch, "minorDiameter" : 0.2629 * inch }
+        };
+
+export const SHOULDER_LENGTHS = {
+            ShoulderLength.IN_0_125 : 0.125 * inch,
+            ShoulderLength.MM_4 : 4 * millimeter,
+            ShoulderLength.IN_0_1875 : 0.1875 * inch,
+            ShoulderLength.IN_0_25 : 0.25 * inch,
+            ShoulderLength.IN_0_3125 : 0.3125 * inch,
+            ShoulderLength.IN_0_375 : 0.375 * inch,
+            ShoulderLength.IN_0_4375 : 0.4375 * inch,
+            ShoulderLength.IN_0_5 : 0.5 * inch,
+            ShoulderLength.IN_0_5625 : 0.5625 * inch,
+            ShoulderLength.IN_0_625 : 0.625 * inch,
+            ShoulderLength.IN_0_65625 : 0.65625 * inch,
+            ShoulderLength.IN_0_6875 : 0.6875 * inch,
+            ShoulderLength.IN_0_71875 : 0.71875 * inch,
+            ShoulderLength.IN_0_75 : 0.75 * inch,
+            ShoulderLength.IN_0_8125 : 0.8125 * inch,
+            ShoulderLength.IN_0_875 : 0.875 * inch,
+            ShoulderLength.IN_0_9375 : 0.9375 * inch,
+            ShoulderLength.IN_1 : 1 * inch,
+            ShoulderLength.IN_1_125 : 1.125 * inch,
+            ShoulderLength.IN_1_25 : 1.25 * inch,
+            ShoulderLength.IN_1_375 : 1.375 * inch,
+            ShoulderLength.IN_1_5 : 1.5 * inch,
+            ShoulderLength.IN_1_625 : 1.625 * inch,
+            ShoulderLength.IN_1_75 : 1.75 * inch,
+            ShoulderLength.IN_1_875 : 1.875 * inch,
+            ShoulderLength.IN_2 : 2 * inch,
+            ShoulderLength.IN_2_125 : 2.125 * inch,
+            ShoulderLength.IN_2_25 : 2.25 * inch,
+            ShoulderLength.IN_2_5 : 2.5 * inch,
+            ShoulderLength.IN_2_75 : 2.75 * inch,
+            ShoulderLength.IN_3 : 3 * inch,
+            ShoulderLength.IN_3_25 : 3.25 * inch,
+            ShoulderLength.IN_3_5 : 3.5 * inch,
+            ShoulderLength.IN_3_75 : 3.75 * inch,
+            ShoulderLength.IN_4 : 4 * inch,
+            ShoulderLength.IN_4_25 : 4.25 * inch,
+            ShoulderLength.IN_4_5 : 4.5 * inch,
+            ShoulderLength.IN_4_75 : 4.75 * inch,
+            ShoulderLength.IN_5 : 5 * inch,
+            ShoulderLength.IN_5_5 : 5.5 * inch,
+            ShoulderLength.IN_6 : 6 * inch,
+            ShoulderLength.IN_6_5 : 6.5 * inch,
+            ShoulderLength.IN_7 : 7 * inch
+        };
+
+/** What each vendor makes, by vendor, shoulder diameter, head, thread, and shoulder length: each shoulder screw's thread length, and its properties. */
+export const SHOULDER_SCREWS = {
+            ShoulderScrewVendor.MCMASTER : {
+                ShoulderDiameter.IN_1_4 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.NO_10_24 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A169", "url" : "https://www.mcmaster.com/91259A169/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/16 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A422", "url" : "https://www.mcmaster.com/91259A422/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A533", "url" : "https://www.mcmaster.com/91259A533/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/16 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A534", "url" : "https://www.mcmaster.com/91259A534/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A535", "url" : "https://www.mcmaster.com/91259A535/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 7/16 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A469", "url" : "https://www.mcmaster.com/91259A469/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A537", "url" : "https://www.mcmaster.com/91259A537/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A539", "url" : "https://www.mcmaster.com/91259A539/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A540", "url" : "https://www.mcmaster.com/91259A540/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 7/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A541", "url" : "https://www.mcmaster.com/91259A541/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A542", "url" : "https://www.mcmaster.com/91259A542/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A509", "url" : "https://www.mcmaster.com/91259A509/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A544", "url" : "https://www.mcmaster.com/91259A544/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-3/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A471", "url" : "https://www.mcmaster.com/91259A471/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A546", "url" : "https://www.mcmaster.com/91259A546/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-5/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A472", "url" : "https://www.mcmaster.com/91259A472/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A102", "url" : "https://www.mcmaster.com/91259A102/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-7/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A510", "url" : "https://www.mcmaster.com/91259A510/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A103", "url" : "https://www.mcmaster.com/91259A103/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-1/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A474", "url" : "https://www.mcmaster.com/91259A474/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A104", "url" : "https://www.mcmaster.com/91259A104/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A105", "url" : "https://www.mcmaster.com/91259A105/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A500", "url" : "https://www.mcmaster.com/91259A500/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A106", "url" : "https://www.mcmaster.com/91259A106/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3-1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A101", "url" : "https://www.mcmaster.com/91259A101/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A110", "url" : "https://www.mcmaster.com/91259A110/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3-3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A107", "url" : "https://www.mcmaster.com/91259A107/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A115", "url" : "https://www.mcmaster.com/91259A115/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 4-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A424", "url" : "https://www.mcmaster.com/91259A424/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A425", "url" : "https://www.mcmaster.com/91259A425/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A461", "url" : "https://www.mcmaster.com/91259A461/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 6 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A462", "url" : "https://www.mcmaster.com/91259A462/", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A171", "url" : "https://www.mcmaster.com/91259A171/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 5/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A311", "url" : "https://www.mcmaster.com/94361A311/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 3/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A112", "url" : "https://www.mcmaster.com/94361A112/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 7/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A312", "url" : "https://www.mcmaster.com/94361A312/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/2 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A172", "url" : "https://www.mcmaster.com/91259A172/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5625 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 9/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A313", "url" : "https://www.mcmaster.com/94361A313/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 5/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A114", "url" : "https://www.mcmaster.com/94361A114/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_6875 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 11/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A314", "url" : "https://www.mcmaster.com/94361A314/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A173", "url" : "https://www.mcmaster.com/91259A173/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_8125 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 13/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A315", "url" : "https://www.mcmaster.com/94361A315/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 7/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A316", "url" : "https://www.mcmaster.com/94361A316/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_9375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 15/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A317", "url" : "https://www.mcmaster.com/94361A317/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A174", "url" : "https://www.mcmaster.com/91259A174/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-1/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A318", "url" : "https://www.mcmaster.com/94361A318/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-1/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A117", "url" : "https://www.mcmaster.com/94361A117/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-3/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A319", "url" : "https://www.mcmaster.com/94361A319/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-1/2 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A118", "url" : "https://www.mcmaster.com/94361A118/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-5/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A321", "url" : "https://www.mcmaster.com/94361A321/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-3/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A322", "url" : "https://www.mcmaster.com/94361A322/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-7/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A323", "url" : "https://www.mcmaster.com/94361A323/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 2 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A119", "url" : "https://www.mcmaster.com/94361A119/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.LOW : {
+                        ShoulderThread.NO_10_24 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/4 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A911", "url" : "https://www.mcmaster.com/94328A911/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A914", "url" : "https://www.mcmaster.com/94328A914/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/2 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A917", "url" : "https://www.mcmaster.com/94328A917/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/8 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A920", "url" : "https://www.mcmaster.com/94328A920/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/4 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A923", "url" : "https://www.mcmaster.com/94328A923/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A926", "url" : "https://www.mcmaster.com/94328A926/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/4 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A929", "url" : "https://www.mcmaster.com/94328A929/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/2 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A932", "url" : "https://www.mcmaster.com/94328A932/", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A191", "url" : "https://www.mcmaster.com/90337A191/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A192", "url" : "https://www.mcmaster.com/90337A192/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/4 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A193", "url" : "https://www.mcmaster.com/90337A193/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A194", "url" : "https://www.mcmaster.com/90337A194/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A195", "url" : "https://www.mcmaster.com/90337A195/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A196", "url" : "https://www.mcmaster.com/90337A196/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_5625 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 9/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A322", "url" : "https://www.mcmaster.com/90337A322/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A197", "url" : "https://www.mcmaster.com/90337A197/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_6875 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 11/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A323", "url" : "https://www.mcmaster.com/90337A323/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A439", "url" : "https://www.mcmaster.com/90337A439/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1-1/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A441", "url" : "https://www.mcmaster.com/90337A441/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1-1/4 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A442", "url" : "https://www.mcmaster.com/90337A442/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1-1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A443", "url" : "https://www.mcmaster.com/90337A443/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
+                        }
+                    },
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.NO_10_24 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/4 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A110", "url" : "https://www.mcmaster.com/90969A110/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A120", "url" : "https://www.mcmaster.com/90969A120/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/2 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A130", "url" : "https://www.mcmaster.com/90969A130/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/8 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A140", "url" : "https://www.mcmaster.com/90969A140/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/4 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A150", "url" : "https://www.mcmaster.com/90969A150/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A160", "url" : "https://www.mcmaster.com/90969A160/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/4 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A170", "url" : "https://www.mcmaster.com/90969A170/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/2 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A180", "url" : "https://www.mcmaster.com/90969A180/", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/4 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A401", "url" : "https://www.mcmaster.com/90318A401/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/16 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A505", "url" : "https://www.mcmaster.com/90318A505/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A402", "url" : "https://www.mcmaster.com/90318A402/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/2 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A403", "url" : "https://www.mcmaster.com/90318A403/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/8 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A506", "url" : "https://www.mcmaster.com/90318A506/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/4 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A507", "url" : "https://www.mcmaster.com/90318A507/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A508", "url" : "https://www.mcmaster.com/90318A508/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_5_16 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A501", "url" : "https://www.mcmaster.com/91259A501/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/16 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A427", "url" : "https://www.mcmaster.com/91259A427/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A574", "url" : "https://www.mcmaster.com/91259A574/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/16 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A175", "url" : "https://www.mcmaster.com/91259A175/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A576", "url" : "https://www.mcmaster.com/91259A576/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 7/16 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A475", "url" : "https://www.mcmaster.com/91259A475/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A578", "url" : "https://www.mcmaster.com/91259A578/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A580", "url" : "https://www.mcmaster.com/91259A580/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A581", "url" : "https://www.mcmaster.com/91259A581/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 7/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A582", "url" : "https://www.mcmaster.com/91259A582/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A583", "url" : "https://www.mcmaster.com/91259A583/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A476", "url" : "https://www.mcmaster.com/91259A476/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A585", "url" : "https://www.mcmaster.com/91259A585/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-3/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A477", "url" : "https://www.mcmaster.com/91259A477/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A587", "url" : "https://www.mcmaster.com/91259A587/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-5/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A478", "url" : "https://www.mcmaster.com/91259A478/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A589", "url" : "https://www.mcmaster.com/91259A589/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-7/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A479", "url" : "https://www.mcmaster.com/91259A479/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A591", "url" : "https://www.mcmaster.com/91259A591/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-1/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A480", "url" : "https://www.mcmaster.com/91259A480/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A108", "url" : "https://www.mcmaster.com/91259A108/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A109", "url" : "https://www.mcmaster.com/91259A109/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A428", "url" : "https://www.mcmaster.com/91259A428/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A111", "url" : "https://www.mcmaster.com/91259A111/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3-1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A429", "url" : "https://www.mcmaster.com/91259A429/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A225", "url" : "https://www.mcmaster.com/91259A225/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3-3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A430", "url" : "https://www.mcmaster.com/91259A430/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A121", "url" : "https://www.mcmaster.com/91259A121/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 4-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A911", "url" : "https://www.mcmaster.com/91259A911/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A914", "url" : "https://www.mcmaster.com/91259A914/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A506", "url" : "https://www.mcmaster.com/91259A506/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 6 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A464", "url" : "https://www.mcmaster.com/91259A464/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.LOW : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/4 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A935", "url" : "https://www.mcmaster.com/94328A935/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/8 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A938", "url" : "https://www.mcmaster.com/94328A938/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/2 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A941", "url" : "https://www.mcmaster.com/94328A941/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/8 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A944", "url" : "https://www.mcmaster.com/94328A944/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/4 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A947", "url" : "https://www.mcmaster.com/94328A947/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A950", "url" : "https://www.mcmaster.com/94328A950/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/4 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A953", "url" : "https://www.mcmaster.com/94328A953/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/2 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A956", "url" : "https://www.mcmaster.com/94328A956/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/4 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A190", "url" : "https://www.mcmaster.com/90969A190/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/8 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A210", "url" : "https://www.mcmaster.com/90969A210/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/2 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A220", "url" : "https://www.mcmaster.com/90969A220/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/8 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A230", "url" : "https://www.mcmaster.com/90969A230/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/4 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A240", "url" : "https://www.mcmaster.com/90969A240/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A250", "url" : "https://www.mcmaster.com/90969A250/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/4 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A260", "url" : "https://www.mcmaster.com/90969A260/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/2 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A270", "url" : "https://www.mcmaster.com/90969A270/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_3_8 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A431", "url" : "https://www.mcmaster.com/91259A431/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/16 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A432", "url" : "https://www.mcmaster.com/91259A432/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A615", "url" : "https://www.mcmaster.com/91259A615/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/16 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A177", "url" : "https://www.mcmaster.com/91259A177/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A617", "url" : "https://www.mcmaster.com/91259A617/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 7/16 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A481", "url" : "https://www.mcmaster.com/91259A481/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A619", "url" : "https://www.mcmaster.com/91259A619/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A621", "url" : "https://www.mcmaster.com/91259A621/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A622", "url" : "https://www.mcmaster.com/91259A622/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 7/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A623", "url" : "https://www.mcmaster.com/91259A623/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A624", "url" : "https://www.mcmaster.com/91259A624/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A482", "url" : "https://www.mcmaster.com/91259A482/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A626", "url" : "https://www.mcmaster.com/91259A626/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-3/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A483", "url" : "https://www.mcmaster.com/91259A483/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A628", "url" : "https://www.mcmaster.com/91259A628/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-5/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A484", "url" : "https://www.mcmaster.com/91259A484/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A630", "url" : "https://www.mcmaster.com/91259A630/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-7/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A485", "url" : "https://www.mcmaster.com/91259A485/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A632", "url" : "https://www.mcmaster.com/91259A632/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-1/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A486", "url" : "https://www.mcmaster.com/91259A486/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A633", "url" : "https://www.mcmaster.com/91259A633/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A634", "url" : "https://www.mcmaster.com/91259A634/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A635", "url" : "https://www.mcmaster.com/91259A635/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A636", "url" : "https://www.mcmaster.com/91259A636/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A637", "url" : "https://www.mcmaster.com/91259A637/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A638", "url" : "https://www.mcmaster.com/91259A638/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A639", "url" : "https://www.mcmaster.com/91259A639/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A642", "url" : "https://www.mcmaster.com/91259A642/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A433", "url" : "https://www.mcmaster.com/91259A433/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A112", "url" : "https://www.mcmaster.com/91259A112/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A434", "url" : "https://www.mcmaster.com/91259A434/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A183", "url" : "https://www.mcmaster.com/91259A183/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A651", "url" : "https://www.mcmaster.com/91259A651/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 6 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A214", "url" : "https://www.mcmaster.com/91259A214/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 6-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A660", "url" : "https://www.mcmaster.com/91259A660/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_7 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 7 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A664", "url" : "https://www.mcmaster.com/91259A664/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.LOW : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/4 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A959", "url" : "https://www.mcmaster.com/94328A959/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A962", "url" : "https://www.mcmaster.com/94328A962/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/2 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A965", "url" : "https://www.mcmaster.com/94328A965/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/8 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A968", "url" : "https://www.mcmaster.com/94328A968/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/4 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A971", "url" : "https://www.mcmaster.com/94328A971/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A974", "url" : "https://www.mcmaster.com/94328A974/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/4 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A977", "url" : "https://www.mcmaster.com/94328A977/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/2 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A980", "url" : "https://www.mcmaster.com/94328A980/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/4 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A280", "url" : "https://www.mcmaster.com/90969A280/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A290", "url" : "https://www.mcmaster.com/90969A290/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/2 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A310", "url" : "https://www.mcmaster.com/90969A310/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/8 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A320", "url" : "https://www.mcmaster.com/90969A320/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/4 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A330", "url" : "https://www.mcmaster.com/90969A330/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A340", "url" : "https://www.mcmaster.com/90969A340/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/4 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A350", "url" : "https://www.mcmaster.com/90969A350/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/2 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A360", "url" : "https://www.mcmaster.com/90969A360/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                }
+            },
+            ShoulderScrewVendor.REV : {
+                ShoulderDiameter.IN_1_4 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Shoulder Screw (1/4-20)", "vendor" : "REV", "partNumber" : "REV-29-1237", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                }
+            },
+            ShoulderScrewVendor.WCP : {
+                ShoulderDiameter.MM_6 : {
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.NO_8_32 : {
+                            ShoulderLength.MM_4 : { "threadLength" : 0.25 * inch, "name" : "6 x 4 mm Ultra Low Profile Shoulder Screw (#8-32)", "vendor" : "WCP", "partNumber" : "WCP-0574", "url" : "https://wcproducts.com/products/wcp-0574", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_1_4 : {
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-0473", "url" : "https://wcproducts.com/products/wcp-0473", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_65625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 21/32 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-0524", "url" : "https://wcproducts.com/products/wcp-0524", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_71875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 23/32 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-2170", "url" : "https://wcproducts.com/products/wcp-2170", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 7/8 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-0474", "url" : "https://wcproducts.com/products/wcp-0474", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_3_8 : {
+                    HeadProfile.LOW : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/16 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "WCP", "partNumber" : "WCP-0106", "url" : "https://wcproducts.com/products/wcp-0106", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "WCP", "partNumber" : "WCP-0351", "url" : "https://wcproducts.com/products/wcp-0351", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.IN_5_16_24 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-24)", "vendor" : "WCP", "partNumber" : "WCP-0352", "url" : "https://wcproducts.com/products/wcp-0352", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                }
+            },
+            ShoulderScrewVendor.ANDYMARK : {
+                ShoulderDiameter.IN_3_8 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Shoulder Screw (5/16-18)", "vendor" : "AndyMark", "partNumber" : "am-1617", "url" : "https://andymark.com/products/5-16-18-x-0-5-in-shoulder-bolt-with-nylon-patch", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
                 }
             }
         };

@@ -27,7 +27,8 @@ import {
     FastenerKind,
     type FastenerSet,
     type PartChoice,
-    studioConfiguration
+    studioConfiguration,
+    studioOf
 } from "./studios";
 
 /** What a part is fastened to: an edge in the assembly, or the top of a washer placed with it. */
@@ -63,7 +64,7 @@ export async function namePlacements(
     for (const kind of new Set(parts.map((part) => part.kind))) {
         stored.set(
             kind,
-            await readStoredParts(db, set.studios[kind].insertableId)
+            await readStoredParts(db, studioOf(set, kind).insertableId)
         );
     }
     return parts.map((part) => {
@@ -81,7 +82,8 @@ export async function namePlacements(
 }
 
 /**
- * Where every part of each ready hole goes. A screw and the washer under it
+ * Where every part of each ready hole goes. A rivet sits on the circular edge,
+ * its head pointing out of the part, alone. A screw and the washer under it
  * sit on the circular edge, pointing out of the part; a nut and its washer on the far
  * side, pointing the other way, each part on top of the one under it.
  */
@@ -91,7 +93,7 @@ export function placements(
 ): PartPlacement[] {
     const parts: PartPlacement[] = [];
     for (const { planned, circularEdge, exit } of plans) {
-        if (planned.status !== HoleStatus.READY || !planned.screw) {
+        if (planned.status !== HoleStatus.READY) {
             continue;
         }
         const out = circularEdge.normal;
@@ -99,6 +101,25 @@ export function placements(
             occurrencePath: circularEdge.occurrencePath,
             edgeId: circularEdge.edgeId
         };
+        if (planned.rivet) {
+            parts.push({
+                kind: FastenerKind.RIVET,
+                role: RunPartRole.RIVET,
+                hole: planned.key,
+                configuration: studioConfiguration(
+                    set,
+                    FastenerKind.RIVET,
+                    planned.rivet
+                ),
+                transform: frameTransform(circularEdge.center, out),
+                seat: { edge: entry },
+                name: "Auto Assembly rivet"
+            });
+            continue;
+        }
+        if (!planned.screw) {
+            continue;
+        }
         let screwSeat: PartSeat = { edge: entry };
         if (planned.screwWasher) {
             screwSeat = { washer: parts.length };
@@ -183,7 +204,7 @@ export function insertGroups(
     parts: PartPlacement[]
 ): { instances: object[]; transform: number[] }[] {
     return parts.map((part) => {
-        const { location } = set.studios[part.kind];
+        const { location } = studioOf(set, part.kind);
         return {
             instances: [
                 {

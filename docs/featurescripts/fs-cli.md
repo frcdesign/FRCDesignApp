@@ -223,7 +223,7 @@ Every command takes the same kinds of targets as `fs push`, and `--help` lists e
 It names the branch and the content hash of what was pushed, without the line. It's written in the same call as the
 code, so it costs nothing and can't race another push. Pull, `fs diff` and every comparison strip it, so it never
 reaches git; `fs check` reports one that did, and `fs check --fix` removes it. Push FeatureScripts in a Preview
-writes the same line (see [environments.md](../architecture/environments.md#push-featurescripts)).
+writes the same line (see [environments.md](../architecture/environments.md)).
 
 A push sends only what its branch changed: files that differ from the merge-base with `main_branch` (B), uncommitted
 changes, and new files. On `main_branch` or `publish_branch`, without a `main_branch`, or with no merge-base, it
@@ -420,6 +420,7 @@ npm run fs -- eval "getSprocketRadius(0.25 * inch, 16) / inch" -m chain/robotCha
 npm run fs -- table featurescripts/released/shaft --name frcShaft   # lookup tables as rows (--md, or --html page.html)
 npm run fs -- audit featurescripts/released/lighten/robotLighten.fs   # one page: its working dialog, writeup, and problems (--open: in VS Code)
 npm run fs -- cots 'hex shaft' --details   # how often teams use COTS parts, from FRCDesign (see docs/featurescripts/cots-research.md)
+npm run fs -- stores search 3/16 rivet   # vendors' products, from their synced stores (see docs/featurescripts/stores.md)
 npm run fs -- step REV-21-2162.STEP featurescripts/frame/vendor/REV-21-2162.STEP   # keep only a vendor STEP file's cross section
 ```
 

@@ -7,6 +7,7 @@ import {
     type AutoAssemblyIn,
     assemblyJobOutcome,
     FastenerMode,
+    FastenerType,
     HoleEnd,
     HoleStatus,
     type PlannedHole,
@@ -45,6 +46,8 @@ export enum FlipKind {
 
 /** A run's setting that has a value of its own, counted per value. */
 export enum AssemblyOption {
+    /** Screw or rivet (`FastenerType`). */
+    FASTENER = "fastener",
     FLIP = "flip",
     /** In inches. */
     MAX_THREAD_DEPTH = "max-thread-depth",
@@ -70,6 +73,8 @@ export enum HoleResult {
     TAPPED = "tapped",
     /** A screw went in, to the bottom of a hole without threads. */
     BLIND = "blind",
+    /** A rivet went in. */
+    RIVETED = "riveted",
     /** It had a plan, but the run stopped before its screw went in. */
     NOT_INSERTED = "not-inserted",
     NO_FIT = "no-fit",
@@ -84,6 +89,7 @@ export const INSERTED_HOLE_RESULTS = [
     HoleResult.THROUGH,
     HoleResult.TAPPED,
     HoleResult.BLIND,
+    HoleResult.RIVETED,
     HoleResult.NOT_INSERTED
 ] as const;
 
@@ -111,6 +117,8 @@ export interface AssemblyStackCount {
 /** A finished run, as the event log keeps it. */
 export interface AssemblyRunSummary {
     pickMethod: PickMethod;
+    /** Absent from runs recorded before rivets, which were all screws. */
+    fastener?: FastenerType;
     sizing: AssemblySizing;
     flip: FlipKind;
     end: RunEnd;
@@ -158,6 +166,11 @@ export function summarizeRun(
         const inserted = screw.parts
             .filter((part) => part.path !== undefined)
             .map((part) => part.role);
+        // A rivet goes in alone, and makes no stack
+        if (hole && inserted.includes(RunPartRole.RIVET)) {
+            insertedHoles.add(hole.key);
+            continue;
+        }
         const vendors = hole && stackVendors(inserted, hole);
         if (!hole || !vendors) continue;
         insertedHoles.add(hole.key);
@@ -177,6 +190,7 @@ export function summarizeRun(
     const sizing = sizingOf(request);
     return {
         pickMethod: pickMethodOf(request),
+        fastener: options.fastener ?? FastenerType.SCREW,
         sizing,
         flip: flipOf(request),
         end: runEnd(status),
@@ -255,7 +269,8 @@ function flipOf(request: AutoAssemblyIn): FlipKind {
 function holeResult(hole: PlannedHole, inserted: boolean): HoleResult {
     switch (hole.status) {
         case HoleStatus.READY:
-            return inserted ? endResult(hole.end) : HoleResult.NOT_INSERTED;
+            if (!inserted) return HoleResult.NOT_INSERTED;
+            return hole.rivet ? HoleResult.RIVETED : endResult(hole.end);
         case HoleStatus.NO_FIT:
             return HoleResult.NO_FIT;
         case HoleStatus.FASTENED:
@@ -323,6 +338,8 @@ function choiceOf(
             return hole.nut;
         case RunPartRole.NUT_WASHER:
             return hole.nutWasher;
+        case RunPartRole.RIVET:
+            return undefined;
     }
 }
 

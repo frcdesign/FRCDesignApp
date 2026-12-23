@@ -10,7 +10,7 @@ import(path : "core/robotProperties.fs", version : "");
 export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
 /**
- * FRCDesign's library fasteners: its screws, washers, nuts, and retainers, generated for FRCDesignApp, FRC's imperial and FTC's
+ * FRCDesign's library fasteners: its screws, washers, nuts, retainers, rivets, and shoulder screws, generated for FRCDesignApp, FRC's imperial and FTC's
  * metric. Each is made in a Part Studio of its own, whose configuration sets every parameter and offers only what's
  * made (see fastenerTables.ts), FRC's and FTC's studios each their own sizes, so these dialogs are rarely seen: each
  * is a flat list of enums, with no conditions, which the configuration filters.
@@ -32,6 +32,8 @@ const NUT_CHAMFER_ANGLE = 30 * degree;
 const NYLOCK_CHAMFER_ANGLE = 25 * degree;
 // How far a nylock's nylon insert sits below the top of its dome
 const NYLON_RECESS = 0.009 * inch;
+// The neck between a shoulder and its thread, in threads
+const SHOULDER_NECK = 1.3;
 
 annotation { "Feature Type Name" : "Screw",
         "Feature Type Description" : "A standard screw from FRCDesign's library, seated at the origin." ~ CREDIT }
@@ -102,11 +104,14 @@ export const fastenerScrew = defineFeature(function(context is Context, id is Id
         // 2. Cut its hex socket down from the top of its head; a hex head has none
         if (!isHex)
         {
-            addSocket(context, id + "socket", screw, size, head, definition.head);
+            const top = definition.head == ScrewHead.FLAT ? 0 * meter : head.headHeight;
+            addSocket(context, id + "socket", screw, head.socketSize, top, socketDepth(size, head, definition.head));
         }
 
         // 3. Thread its shank up from its tip
-        addScrewThread(context, id + "thread", screw, size, head, definition.head, length.length, fullThread);
+        addScrewThread(context, id + "thread", screw, size, length.length,
+            threadLength(size, head, definition.head, length.length, true),
+            threadLength(size, head, definition.head, length.length, fullThread));
 
         // 4. Seat it, under its head
         addSeatMateConnector(context, id + "mateConnector", screw);
@@ -116,18 +121,17 @@ export const fastenerScrew = defineFeature(function(context is Context, id is Id
     });
 
 /**
- * Cuts a screw's hex socket down from the top of its head.
+ * Cuts a screw's hex socket, `socketSize` across its flats, down from the top of its head.
  */
-function addSocket(context is Context, socketId is Id, screw is Query, size is map, head is map, headType is ScrewHead)
+function addSocket(context is Context, socketId is Id, screw is Query, socketSize is ValueWithUnits, top is ValueWithUnits,
+    depth is ValueWithUnits)
 {
-    const isFlat = headType == ScrewHead.FLAT;
-    const top = isFlat ? 0 * meter : head.headHeight;
     const socketSketch = newSketchOnPlane(context, socketId + "sketch", {
                 "sketchPlane" : plane(vector(0 * meter, 0 * meter, top), Z_DIRECTION)
             });
     skRegularPolygon(socketSketch, "hex", {
                 "center" : vector(0, 0) * meter,
-                "firstVertex" : vector(head.socketSize / sqrt(3), 0 * meter),
+                "firstVertex" : vector(socketSize / sqrt(3), 0 * meter),
                 "sides" : 6
             });
     skSolve(socketSketch);
@@ -135,7 +139,7 @@ function addSocket(context is Context, socketId is Id, screw is Query, size is m
                 "entities" : qSketchRegion(socketId + "sketch"),
                 "direction" : -Z_DIRECTION,
                 "endBound" : BoundingType.BLIND,
-                "endDepth" : socketDepth(size, head, headType)
+                "endDepth" : depth
             });
     opBoolean(context, socketId + "cut", {
                 "tools" : qCreatedBy(socketId + "extrude", EntityType.BODY),
@@ -424,6 +428,172 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
         cleanup(context, id + "deleteSketches", qCreatedBy(sketchId, EntityType.BODY));
         setFastenerProperties(context, body, retainer);
     });
+
+/**
+ * A blind rivet, as it's put in: a dome head above the origin, or a countersunk head's top at it, its body below, and the
+ * recess its mandrel breaks off in down its head. Its body is as long as it's sold, unset: its longest grip and the tail
+ * that's pulled up to set it, from under a dome head or from a countersunk head's top.
+ */
+annotation { "Feature Type Name" : "Rivet",
+        "Feature Type Description" : "A blind rivet from FRCDesign's library, seated at the origin." ~ CREDIT }
+export const fastenerRivet = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is RivetVendor;
+
+        annotation { "Name" : "Size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.size is RivetSize;
+
+        annotation { "Name" : "Head", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.rivetHead is RivetHead;
+
+        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.material is RivetMaterial;
+
+        annotation { "Name" : "Grip", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.grip is RivetGrip;
+    }
+    {
+        const choices = resolveChoices(RIVETS, definition, ["vendor", "size", "rivetHead", "material", "grip"]);
+        if (choices.unmade != undefined)
+        {
+            throw regenError("Selected vendor does not make this rivet, change the grip.", ["grip"]);
+        }
+        const rivet = choices.made;
+        const size = RIVET_SIZES[choices.definition.size];
+
+        // 1. Revolve its section
+        const sketchId = id + "profile";
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
+        if (choices.definition.rivetHead == RivetHead.COUNTERSUNK)
+        {
+            skPolyline(sketch, "profile", { "points" : countersunkRivetProfile(size, rivet.length) });
+        }
+        else
+        {
+            skPolyline(sketch, "profile", { "points" : rivetProfile(size, rivet.length) });
+            skArc(sketch, "dome", rivetDome(size));
+        }
+        skSolve(sketch);
+        opRevolve(context, id + "revolve", {
+                    "entities" : qSketchRegion(sketchId),
+                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                    "angleForward" : 2 * PI * radian
+                });
+        const body = qCreatedBy(id + "revolve", EntityType.BODY);
+
+        // 2. Seat it, under a dome head or at a countersunk head's top
+        addSeatMateConnector(context, id + "mateConnector", body);
+
+        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        setFastenerProperties(context, body, rivet);
+    });
+
+/**
+ * A shoulder screw, its head above the origin and its shoulder below, then its thread past a neck.
+ */
+annotation { "Feature Type Name" : "Shoulder screw",
+        "Feature Type Description" : "A shoulder screw from FRCDesign's library, seated at the origin." ~ CREDIT }
+export const fastenerShoulderScrew = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is ShoulderScrewVendor;
+
+        annotation { "Name" : "Shoulder diameter", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.shoulderDiameter is ShoulderDiameter;
+
+        annotation { "Name" : "Head profile", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.headProfile is HeadProfile;
+
+        annotation { "Name" : "Thread", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.thread is ShoulderThread;
+
+        annotation { "Name" : "Shoulder length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.shoulderLength is ShoulderLength;
+    }
+    {
+        const choices = resolveChoices(SHOULDER_SCREWS, definition,
+            ["vendor", "shoulderDiameter", "headProfile", "thread", "shoulderLength"]);
+        if (choices.unmade != undefined)
+        {
+            throw regenError("Selected vendor does not make this shoulder screw, change the shoulder length.", ["shoulderLength"]);
+        }
+        definition = choices.definition;
+        const stock = choices.made;
+        const diameter = SHOULDER_DIAMETERS[definition.shoulderDiameter];
+        const head = SHOULDER_HEADS[definition.shoulderDiameter][definition.headProfile];
+        const thread = SHOULDER_THREADS[definition.thread];
+        const length = SHOULDER_LENGTHS[definition.shoulderLength];
+
+        // 1. Revolve its profile, and cut its socket down from the top of its head
+        const sketchId = id + "profile";
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
+        skPolyline(sketch, "profile", { "points" : shoulderScrewProfile(diameter, head, thread, length, stock.threadLength) });
+        skSolve(sketch);
+        opRevolve(context, id + "revolve", {
+                    "entities" : qSketchRegion(sketchId),
+                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                    "angleForward" : 2 * PI * radian
+                });
+        const screw = qCreatedBy(id + "revolve", EntityType.BODY);
+        addSocket(context, id + "socket", screw, head.socketSize, head.headHeight, head.socketDepth);
+
+        // 2. Thread it from its tip up to its neck
+        const shank = stock.threadLength - neckLength(thread);
+        addScrewThread(context, id + "thread", screw, thread, length + stock.threadLength, shank, shank);
+
+        // 3. Seat it under its head, and mark its shoulder's end, each pointing out of it
+        addSeatMateConnector(context, id + "mateConnector", screw);
+        opMateConnector(context, id + "bottomMateConnector", {
+                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, -length), X_DIRECTION, -Z_DIRECTION),
+                    "owner" : screw
+                });
+
+        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        setFastenerProperties(context, screw, stock);
+    });
+
+/**
+ * How long the neck between a shoulder and its thread is.
+ */
+export function neckLength(thread is map) returns ValueWithUnits
+{
+    return SHOULDER_NECK * thread.threadPitch;
+}
+
+/**
+ * A shoulder screw's closed profile in `PROFILE_PLANE`: from its head's top on the axis, down its head and shoulder, in at
+ * its neck to its thread's minor diameter, and down its thread to its chamfered tip.
+ */
+export function shoulderScrewProfile(diameter is ValueWithUnits, head is map, thread is map, length is ValueWithUnits,
+    threadLength is ValueWithUnits) returns array
+{
+    const zero = 0 * meter;
+    const headRadius = head.headDiameter / 2;
+    const headChamfer = SOCKET_HEAD_CHAMFER * head.headDiameter;
+    const threadRadius = thread.majorDiameter / 2;
+    const neckRadius = thread.minorDiameter / 2;
+    const neckEnd = -length - neckLength(thread);
+    const tip = -length - threadLength;
+    const chamfer = tipChamfer(thread);
+    return [
+            vector(zero, head.headHeight),
+            vector(headRadius - headChamfer, head.headHeight),
+            vector(headRadius, head.headHeight - headChamfer),
+            vector(headRadius, zero),
+            vector(diameter / 2, zero),
+            vector(diameter / 2, -length),
+            vector(neckRadius, -length),
+            vector(neckRadius, neckEnd),
+            vector(threadRadius, neckEnd),
+            vector(threadRadius, tip + chamfer),
+            vector(threadRadius - chamfer, tip),
+            vector(zero, tip),
+            vector(zero, head.headHeight)
+        ];
+}
 
 predicate vendorPredicate(definition is map)
 {
@@ -840,15 +1010,19 @@ export function buttonDome(head is map) returns map
 /**
  * Threads a screw's shank from the edge above its tip chamfer, as std's External thread does: its hole attribute on the
  * shank and that edge, and on the chamfer as its chamfer, and a cosmetic thread on the shank.
+ *
+ * @param length : How far its tip is below the origin.
+ * @param shankLength : How far its shank runs up from its tip.
+ * @param threadedLength : How far its threads do.
  */
-function addScrewThread(context is Context, id is Id, screw is Query, size is map, head is map, headType is ScrewHead,
-    length is ValueWithUnits, fullThread is boolean)
+function addScrewThread(context is Context, id is Id, screw is Query, size is map, length is ValueWithUnits,
+    shankLength is ValueWithUnits, threadedLength is ValueWithUnits)
 {
     const radius = size.majorDiameter / 2;
     const tip = tipChamfer(size);
     const start = vector(0 * meter, 0 * meter, -length + tip);
-    const shaft = threadLength(size, head, headType, length, true) - tip;
-    const threaded = threadLength(size, head, headType, length, fullThread) - tip;
+    const shaft = shankLength - tip;
+    const threaded = threadedLength - tip;
     const faces = qOwnedByBody(screw, EntityType.FACE);
     const shank = faces->qGeometry(GeometryType.CYLINDER)->qContainsPoint(start + vector(radius, 0 * meter, shaft / 2));
     const edge = qOwnedByBody(screw, EntityType.EDGE)->qGeometry(GeometryType.CIRCLE)->qContainsPoint(start + vector(radius, 0 * meter, 0 * meter));
@@ -915,6 +1089,69 @@ function addNutThread(context is Context, id is Id, nut is Query, size is map, h
 
     addCosmeticThreadAttribute(context, bore, createCosmeticThreadDataFromEntity(
                 coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), height / meter, size.threadPitch / meter));
+}
+
+// A rivet's head: its rim's height, of the head's, below the dome; its mandrel's recess, of the head's height
+const RIVET_HEAD_RIM = 0.2;
+const RIVET_RECESS = 0.5;
+// Its tail's chamfer, of its diameter
+const RIVET_TAIL_CHAMFER = 0.05;
+
+/**
+ * A rivet's profile in `PROFILE_PLANE`: from its head's rim, down under its head and its body, up the axis into its
+ * mandrel's recess, and out to where `rivetDome` meets it.
+ */
+export function rivetProfile(size is map, length is ValueWithUnits) returns array
+{
+    const zero = 0 * meter;
+    const radius = size.diameter / 2;
+    const chamfer = RIVET_TAIL_CHAMFER * size.diameter;
+    const dome = rivetDome(size);
+    const recess = dome.start[1] - RIVET_RECESS * size.headHeight;
+    return [dome.end, vector(size.headDiameter / 2, zero), vector(radius, zero), vector(radius, -length + chamfer),
+            vector(radius - chamfer, -length), vector(zero, -length), vector(zero, recess), vector(size.mandrelDiameter / 2, recess),
+            dome.start];
+}
+
+/** How deep a countersunk rivet's head goes, from its top down to its body at `RIVET_COUNTERSINK_ANGLE`. */
+export function countersunkRivetHeadHeight(size is map) returns ValueWithUnits
+{
+    return (size.countersunkHeadDiameter - size.diameter) / 2 / tan(RIVET_COUNTERSINK_ANGLE / 2);
+}
+
+/**
+ * A countersunk rivet's closed profile in `PROFILE_PLANE`: from its head's top edge, down its cone and its body, up the
+ * axis into its mandrel's recess, and out along its flat top.
+ */
+export function countersunkRivetProfile(size is map, length is ValueWithUnits) returns array
+{
+    const zero = 0 * meter;
+    const radius = size.diameter / 2;
+    const chamfer = RIVET_TAIL_CHAMFER * size.diameter;
+    const headHeight = countersunkRivetHeadHeight(size);
+    const recess = -RIVET_RECESS * headHeight;
+    return [vector(size.countersunkHeadDiameter / 2, zero), vector(radius, -headHeight), vector(radius, -length + chamfer),
+            vector(radius - chamfer, -length), vector(zero, -length), vector(zero, recess), vector(size.mandrelDiameter / 2, recess),
+            vector(size.mandrelDiameter / 2, zero), vector(size.countersunkHeadDiameter / 2, zero)];
+}
+
+/**
+ * A rivet's dome: an arc centered on the axis, peaking at the head's height, from the mandrel's recess out to the top of
+ * its rim.
+ */
+export function rivetDome(size is map) returns map
+{
+    const rimRadius = size.headDiameter / 2;
+    const rim = RIVET_HEAD_RIM * size.headHeight;
+    // Equally far from the rim's top and the dome's peak on the axis
+    const height = (size.headHeight ^ 2 - rimRadius ^ 2 - rim ^ 2) / (2 * (size.headHeight - rim));
+    const radius = size.headHeight - height;
+    const inner = size.mandrelDiameter / 2;
+    const start = vector(inner, height + sqrt(radius ^ 2 - inner ^ 2));
+    const end = vector(rimRadius, rim);
+    const center = vector(0 * meter, height);
+    const middle = center + radius * normalize(normalize(start - center) + normalize(end - center));
+    return { "start" : start, "mid" : middle, "end" : end };
 }
 
 /**

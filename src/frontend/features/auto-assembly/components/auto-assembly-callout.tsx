@@ -18,6 +18,8 @@ function alsoAvailable(kind: FastenerKind): string {
             return m.autoAssemblyWashersAvailable();
         case FastenerKind.NUT:
             return m.autoAssemblyNutsAvailable();
+        case FastenerKind.RIVET:
+            return m.autoAssemblyRivetsAvailable();
     }
 }
 
@@ -27,7 +29,7 @@ interface AutoAssemblyCalloutProps {
     onOpen: () => void;
 }
 
-/** Points a library screw, washer or nut being inserted into an assembly at Auto Assembly, which places them for every hole. */
+/** Points a library screw, washer, nut or rivet being inserted into an assembly at Auto Assembly, which places them for every hole. */
 export function AutoAssemblyCallout(
     props: AutoAssemblyCalloutProps
 ): ReactNode {
@@ -39,7 +41,7 @@ export function AutoAssemblyCallout(
     const kind =
         set &&
         Object.values(FastenerKind).find(
-            (each) => set.studios[each].insertableId === insertableId
+            (each) => set.studios[each]?.insertableId === insertableId
         );
     if (!kind || target?.elementType !== ElementType.ASSEMBLY) {
         return null;
