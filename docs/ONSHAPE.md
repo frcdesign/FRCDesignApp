@@ -126,6 +126,10 @@ The testbench's **Copy tab** tries both
   `isTappedHole` with its `majorDiameter`. Its edges carry none, but in sheet
   metal. Std's source (`hole.fs`, `holeAttribute.fs`) says so; std's types are
   internal, so this can change — _documented_.
+- **A Part Studio's feature list can name a feature that's gone.** Deleting the
+  one it named answered 404, "Feature not found", an hour after the tab was last
+  built, with no other write to it by `fs` between — _observed_ (2026-12-23). That
+  the list was behind is _unverified_.
 
 ## Configurations
 
@@ -459,6 +463,23 @@ What the panel's window messages say about what's picked, in `SELECTION` and
   resumes a selection request it cancelled. _Observed._
 - A highlight of a whole instance, as an `OCCURRENCE` selection with its
   `occurrencePath` alone, lights that instance up. _Unverified._
+
+What the web client does with the messages the panel sends, read from its
+bundle on 2026-12-23. All _observed_:
+
+- `requestSelection` reads `messageId`, `requiredSelectionCount`,
+  `entityTypeSpecifier`, `bodyTypeSpecifier` and `geometryTypeSpecifier`, and
+  ignores anything else. It takes no `selections`, so a request can't start
+  with picks lit up, and there is no filter by `selectionType`.
+- Each specifier is an array. A pick has to match any one value of every array
+  given. Values the client doesn't know are skipped, and a request left with
+  none is refused. As a geometry type, `CIRCLE` is a closed circle and `ARC` an
+  open one.
+- `requestSelectionHighlight` cancels a pending request before anything else. An
+  empty `selections` clears what's selected, unless a selection list has focus,
+  and gets no answer.
+- The answer to `stopRequest` names the request it stopped as
+  `stoppedRequestId`, not the `stoppedMessageId` Onshape documents.
 
 ## Custom toolbar
 

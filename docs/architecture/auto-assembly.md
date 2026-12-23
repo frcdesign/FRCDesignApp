@@ -190,11 +190,11 @@ parses its answer.
   focused list takes what was added and drops what was deselected, and ignores
   what its own highlights and requests made the window select. A focused list
   also holds a `requestSelection`, which only limits what the Onshape window
-  lets be picked, in the form Onshape answers to (array specifiers per level)
-  rather than the one it documents. A highlight replaces what the window shows
-  selected and cancels any pending request, and a request clears what the
-  window shows, so the two can't be up together: leaving a hovered row lights
-  the focused list's picks up, and clicking the list limits picks again. Tried
+  lets be picked ([ONSHAPE.md](../ONSHAPE.md#selection-messages)). A highlight
+  replaces what the window shows selected and cancels any pending request, and
+  a request clears what the window shows, so the two can't be up together:
+  leaving a hovered row lights the focused list's picks up, and clicking the
+  list limits picks again. Tried
   and dropped: a highlight carrying the filter, in Onshape's documented fields
   for a selection, which doesn't limit picks; and stopping the highlight then
   sending the request again under its own id, which a highlight has already

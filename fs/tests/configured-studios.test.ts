@@ -741,6 +741,45 @@ describe("configured studios", () => {
         );
     });
 
+    it("build reads the feature list again when it names a feature that's gone", async () => {
+        featureListWait.ms = 0;
+        const gone = { featureId: "F0", featureType: "fastenerScrew", namespace: "efs::mold", parameters: [] };
+
+        class Stale extends FakeApi {
+            constructor(
+                features: Json[],
+                public staleReads: number
+            ) {
+                super({ Screw: features });
+            }
+
+            override async get<T = any>(path: string): Promise<T> {
+                if (path.endsWith("/features") && this.staleReads > 0) {
+                    this.staleReads -= 1;
+                    return { features: [gone], sourceMicroversion: "stale" } as T;
+                }
+                return super.get(path);
+            }
+
+            override async delete<T = any>(path: string): Promise<T> {
+                if (path.endsWith("/F0")) throw new ApiError("Feature not found", 404);
+                return super.delete(path);
+            }
+        }
+
+        // The one it holds now is deleted instead, or none when it holds none
+        for (const held of [[{ ...gone, featureId: "F1" }], []]) {
+            const api = new Stale(held, 2);
+            await build(api, WORKSPACE, studio(), "fs", "fsmv");
+            expect(api.tabs.get("e0")![1].map((feature) => feature.featureId)).toEqual(["F"]);
+        }
+
+        // One it keeps naming stops the build before it writes anything
+        const always = new Stale([], Infinity);
+        await expect(build(always, WORKSPACE, studio(), "fs", "fsmv")).rejects.toThrow(/refused to delete the fastenerScrew/);
+        expect(always.requests.filter(([method]) => method === "POST")).toEqual([]);
+    });
+
     it("build configures a feature in the namespaces Onshape stored", async () => {
         // As from a Feature Studio re-exporting another document's: Onshape stores where it's defined
         const stored = "dback::vver::eback::mbackmv";

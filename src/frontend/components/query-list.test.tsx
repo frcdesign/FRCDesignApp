@@ -123,7 +123,6 @@ describe("QueryList", () => {
             expect.objectContaining({
                 messageName: "requestSelection",
                 entityTypeSpecifier: ["EDGE"],
-                selectionTypeSpecifier: ["GEOMETRY"],
                 geometryTypeSpecifier: ["CIRCLE"]
             })
         );

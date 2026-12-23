@@ -1,0 +1,79 @@
+/* The audit page's own styles (audit.ts); its dialogs, in frames, have Onshape's */
+:root {
+  --bg: #ffffff; --fg: #1d2129; --muted: #6b7280; --line: #e5e7eb; --head: #f3f4f6; --code: #f3f4f6; --accent: #2563eb;
+  --empty: #b45309; --stage-top: #ffffff; --stage-bottom: #cfd8e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181d; --fg: #e5e7eb; --muted: #9ca3af; --line: #2d3139; --head: #1f2229; --code: #23262d; --accent: #60a5fa;
+    --empty: #f59e0b; --stage-top: #8b949f; --stage-bottom: #59616b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181d; --fg: #e5e7eb; --muted: #9ca3af; --line: #2d3139; --head: #1f2229; --code: #23262d; --accent: #60a5fa;
+  --empty: #f59e0b; --stage-top: #8b949f; --stage-bottom: #59616b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, sans-serif; padding-block: 12px 32px;
+  padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 20px; line-height: 1.3; margin: 0; }
+.source { color: var(--muted); font: 12px ui-monospace, monospace; margin: 2px 0 12px; overflow-wrap: anywhere; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Its Part Studios, one shown at a time */
+.studios, .views { display: flex; gap: 2px; padding: 2px; background: var(--head); border-radius: 8px; }
+.studios { margin-bottom: 12px; overflow-x: auto; }
+.studios button, .views button {
+  flex: 1 0 auto; min-height: 34px; padding: 4px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted);
+}
+.studios button[aria-pressed="true"], .views button[aria-pressed="true"] { background: var(--bg); color: var(--fg); font-weight: 600; }
+
+/* A dialog and what it makes, side by side */
+.studio { display: grid; gap: 12px 20px; align-items: start; }
+.studio.built { grid-template-columns: 320px minmax(0, 1fr); grid-template-areas: "dialog picture" "dialog facts"; grid-template-rows: auto 1fr; }
+.dialog-frame { grid-area: dialog; width: 100%; max-width: 420px; height: 600px; border: 1px solid var(--line); border-radius: 8px; display: block; }
+.studio:not(.built) .dialog-frame { grid-area: auto; }
+.picture { grid-area: picture; margin: 0; background: var(--bg); }
+.stage {
+  position: relative; height: min(56vh, 520px); border-radius: 8px; overflow: hidden;
+  background: linear-gradient(var(--stage-top), var(--stage-bottom));
+}
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage.stale img { opacity: 0.25; }
+.stage .status { position: relative; padding: 8px 12px; background: #fff3cd; color: #1d2129; font-weight: 600; overflow-wrap: anywhere; }
+.stage .status[data-type="ERROR"] { background: #ffe0e0; }
+.request {
+  position: absolute; inset: auto 8px 8px; padding: 8px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px;
+}
+.request button { flex: none; min-height: 34px; padding: 4px 12px; border: 0; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; }
+.views { margin-top: 6px; }
+.facts { grid-area: facts; }
+.facts.stale { opacity: 0.4; }
+.facts h2 { font-size: 15px; margin: 0 0 6px; }
+.facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts a { color: var(--accent); }
+
+/* What's read less often, closed until it's wanted */
+details { border-top: 1px solid var(--line); }
+.studio + details, .bench + details { margin-top: 20px; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { padding: 12px 2px; font-size: 15px; font-weight: 600; cursor: pointer; }
+summary .count { color: var(--muted); font-weight: 400; margin-left: 6px; }
+summary .count.bad { color: var(--empty); }
+.section { padding: 0 2px 20px; }
+.section > :first-child { margin-top: 0; }
+
+/* A phone: the picture stays in view while the dialog scrolls under it */
+@media (max-width: 760px) {
+  .studio.built { grid-template-columns: minmax(0, 1fr); grid-template-areas: "picture" "dialog" "facts"; grid-template-rows: none; }
+  .studio.built .picture { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .stage { height: 34svh; min-height: 200px; }
+  .dialog-frame { max-width: none; }
+}

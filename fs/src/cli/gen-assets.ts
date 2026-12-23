@@ -20,6 +20,8 @@ export const ASSETS: [string, string][] = [
     ["LIVE_DIALOG_RUNTIME", "live-dialog-runtime.js"],
     ["CONFIGURATIONS_RUNTIME", "configurations-runtime.js"],
     ["AUDIT_DIALOG_SCRIPT", "audit-dialog.js"],
+    ["AUDIT_PAGE_STYLE", "audit-page.css"],
+    ["AUDIT_PAGE_SCRIPT", "audit-page.js"],
     ["PART_PAGE_STYLE", "part-page.css"],
     ["PART_PAGE_SCRIPT", "part-page.js"]
 ];
