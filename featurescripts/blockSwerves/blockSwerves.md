@@ -59,6 +59,8 @@ the tube's center line. A left is its right's mirror image across y = -x.
 - Plate Offset always shows, as a typed length can't be hidden. It does nothing without the support plate.
 - The X2t's and X2c's upper housings are measured from renders, to about 0.02 in.
 - The post between the X2t's deck and its gusset is inferred.
+- The deck's screw holes stop 0.05 in above the motors, and the round spacer is 0.36 in, where the block document's is
+  0.375 in. The offline evaluator can't join them otherwise.
 - The motor pads are square to the module. The block document's are turned about a degree.
 - Aluminum is the solid block's weight, not the module's.
 - None has run in Onshape.

@@ -29,6 +29,8 @@ const MOTOR_DECK_RADIUS = 1.1875 * inch;
 const X44_DECK_RADIUS = 0.875 * inch;
 const DECK_BOTTOM = 1.25 * inch;
 const DECK_TOP = 1.5 * inch;
+// Short of the motors: the offline evaluator can't join a round one to a deck with holes through it
+const DECK_HOLE_DEPTH = 0.2 * inch;
 const GEAR_CENTER = vector(-2.6, 4.895) * inch;
 const GEAR_DIAMETER = 1.88 * inch;
 const GEAR_TOP = 2 * inch;
@@ -91,12 +93,13 @@ const SUPPORT_SIDE = [
         vector(0, 6.75) * inch,
         vector(-0.9537, 6.75) * inch,
         arcTo(vector(-2.9698, 7.6725) * inch, vector(-2.5, 5.5058) * inch),
-        vector(-4.8522, 4.9957) * inch
+        pointOnCircle(CORNER, CORNER_DIAMETER / 2, vector(-4.8522, 4.9957) * inch)
     ];
 const SUPPORT_WHEEL_HOLE_DIAMETER = 4.6 * inch;
 const SUPPORT_HEAD_DIAMETER = 0.38 * inch;
 const SUPPORT_HEAD_DEPTH = 0.19 * inch;
 const FRAME_CORNER_SCREW = vector(-0.5, 0.5) * inch;
+const ROUND_SPACER_DIAMETER = 0.36 * inch;
 const HEX_SPACER_WIDTH = 0.375 * inch;
 
 // The X2t's gusset, under its plate, on a post from its deck
@@ -459,7 +462,7 @@ function buildHangingHousing(context is Context, id is Id, frame is map, layout 
     {
         const center = [FIRST_MOTOR, deck.second][i];
         const centers = concatenateArrays([onCircle(center, 1 * inch, holes.outer), onCircle(center, 0.6875 * inch, holes.inner)]);
-        cutHoles(context, id + ("deckHoles" ~ i), frame, deckBody, centers, WCP_CLEARANCE_DIAMETER, DECK_BOTTOM, DECK_TOP);
+        cutHoles(context, id + ("deckHoles" ~ i), frame, deckBody, centers, WCP_CLEARANCE_DIAMETER, DECK_TOP - DECK_HOLE_DEPTH, DECK_TOP);
     }
     if (deck.screws != [])
     {
@@ -508,7 +511,7 @@ function buildSupport(context is Context, id is Id, frame is map, offset is Valu
     {
         const hexagon = onCircle(FRAME_CORNER_SCREW, HEX_SPACER_WIDTH / sqrt(3), [0, 60, 120, 180, 240, 300]);
         extrudeOutline(context, id + "hexSpacer", frame, hexagon, top, 0 * inch);
-        extrudeCylinders(context, id + "roundSpacer", frame, [CORNER], CORNER_DIAMETER, top, 0 * inch);
+        extrudeCylinders(context, id + "roundSpacer", frame, [CORNER], ROUND_SPACER_DIAMETER, top, 0 * inch);
     }
 }
 
