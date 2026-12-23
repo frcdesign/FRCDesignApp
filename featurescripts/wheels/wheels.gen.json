@@ -604,6 +604,41 @@
         {
           "values": {
             "vendor": "WCP",
+            "wheelType": "COLSON",
+            "bore": "ROUND_7_16"
+          },
+          "name": "Colson Performa (3\" x 0.875\", 0.4375\" Delrin Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1532",
+          "material": "Rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "COLSON",
+            "bore": "ROUND_1_1875",
+            "size": "D5_W1_5"
+          },
+          "name": "Colson Performa (5\" x 1.5\", 1.1875\" Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1535",
+          "material": "Rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "COLSON",
+            "bore": "ROUND_1_1875",
+            "size": "D6_W1_5"
+          },
+          "name": "Colson Performa (6\" x 1.5\", 1.1875\" Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1536",
+          "material": "Rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
             "wheelType": "VECTORED_INTAKE",
             "size": "D2_W1_LEFT"
           },
@@ -2296,6 +2331,66 @@
         {
           "values": {
             "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_5MM",
+            "durometer": "A35"
+          },
+          "name": "1 in. Sushi Roller, 5 mm Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4592_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_5MM",
+            "durometer": "A40"
+          },
+          "name": "1 in. Sushi Roller, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4592_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_5MM",
+            "durometer": "A50"
+          },
+          "name": "1 in. Sushi Roller, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4592_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_5MM",
+            "durometer": "A60"
+          },
+          "name": "1 in. Sushi Roller, 5 mm Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4592_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_5MM",
+            "durometer": "A80"
+          },
+          "name": "1 in. Sushi Roller, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4592_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
             "wheelType": "OMNI",
             "bore": "HEX_1_2",
             "durometer": "A35"
@@ -2847,6 +2942,47 @@
           "values": {
             "vendor": "REV",
             "wheelType": "GRIP",
+            "bore": "HEX_1_2",
+            "size": "D1_W0_5",
+            "durometer": "A30"
+          },
+          "name": "ION Grip Wheel - 1in - 1/2in Hex - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2048-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "HEX_1_2",
+            "size": "D1_W0_5",
+            "durometer": "A45"
+          },
+          "name": "ION Grip Wheel - 1in - 1/2in Hex - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2047-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "HEX_1_2",
+            "size": "D1_W0_5",
+            "durometer": "A60"
+          },
+          "name": "ION Grip Wheel - 1in - 1/2in Hex - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2024-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
             "durometer": "A30"
           },
           "name": "ION Grip Wheel - 2in - 1/2in Hex - Soft",
@@ -2858,6 +2994,8 @@
           "values": {
             "vendor": "REV",
             "wheelType": "GRIP",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
             "durometer": "A45"
           },
           "name": "ION Grip Wheel - 2in - 1/2in Hex - Medium",
@@ -2869,11 +3007,127 @@
           "values": {
             "vendor": "REV",
             "wheelType": "GRIP",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
             "durometer": "A60"
           },
           "name": "ION Grip Wheel - 2in - 1/2in Hex - Hard",
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2026-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D2_W1",
+            "durometer": "A30"
+          },
+          "name": "ION Grip Wheel - 2in - MAXSpline - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2432-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D2_W1",
+            "durometer": "A45"
+          },
+          "name": "ION Grip Wheel - 2in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2437-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "ION Grip Wheel - 2in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2442-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1_5",
+            "durometer": "A30"
+          },
+          "name": "ION Grip Wheel - 3in - MAXSpline - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2433",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1_5",
+            "durometer": "A45"
+          },
+          "name": "ION Grip Wheel - 3in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2438",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1_5",
+            "durometer": "A60"
+          },
+          "name": "ION Grip Wheel - 3in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2443",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D4_W1_5"
+          },
+          "name": "ION Grip Wheel - 4in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2444",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D5_W1_5"
+          },
+          "name": "ION Grip Wheel - 5in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2445",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": "D6_W1_5"
+          },
+          "name": "ION Grip Wheel - 6in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2446",
           "material": "TPE"
         },
         {
@@ -3090,6 +3344,30 @@
           "values": {
             "vendor": "TTB",
             "wheelType": "SOLID_RUBBER",
+            "size": "D1_W1",
+            "durometer": "A45"
+          },
+          "name": "1 Inch Solid Urethane Wheel - 45A durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0333",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D1_W1",
+            "durometer": "A60"
+          },
+          "name": "1 Inch Solid Urethane Wheel - 60A durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0371",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
             "size": "D2_W1",
             "durometer": "A45"
           },
@@ -3132,6 +3410,30 @@
           "name": "3 Inch Solid Urethane Wheel - 60A durometer",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0367",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D4_W1_5",
+            "durometer": "A45"
+          },
+          "name": "4\" Solid Urethane Wheel 1/2\" Hex Bore - 45A Durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0106",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D4_W1_5",
+            "durometer": "A60"
+          },
+          "name": "4\" Solid Urethane Wheel 1/2\" Hex Bore - 60A Durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0368",
           "material": "Urethane"
         },
         {
@@ -3651,6 +3953,36 @@
       "diameter": 0.101346,
       "width": 0.0127,
       "partNumber": "WCP-2818"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_7_16",
+      "wheelType": "COLSON",
+      "size": "D3_W0_875",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.022225,
+      "partNumber": "WCP-1532"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_1875",
+      "wheelType": "COLSON",
+      "size": "D5_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.127,
+      "width": 0.0381,
+      "partNumber": "WCP-1535"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_1875",
+      "wheelType": "COLSON",
+      "size": "D6_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "WCP-1536"
     },
     {
       "vendor": "WCP",
@@ -4973,6 +5305,56 @@
     },
     {
       "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A35",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4592_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A40",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4592_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A50",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4592_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A60",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4592_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A80",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4592_gray"
+    },
+    {
+      "vendor": "AM",
       "bore": "HEX_1_2",
       "wheelType": "OMNI",
       "size": "D2_W1_08",
@@ -5435,6 +5817,36 @@
       "vendor": "REV",
       "bore": "HEX_1_2",
       "wheelType": "GRIP",
+      "size": "D1_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0254,
+      "width": 0.0127,
+      "partNumber": "REV-21-2048-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "GRIP",
+      "size": "D1_W0_5",
+      "durometer": "A45",
+      "diameter": 0.0254,
+      "width": 0.0127,
+      "partNumber": "REV-21-2047-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "GRIP",
+      "size": "D1_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0254,
+      "width": 0.0127,
+      "partNumber": "REV-21-2024-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "GRIP",
       "size": "D2_W0_5",
       "durometer": "A30",
       "diameter": 0.0508,
@@ -5460,6 +5872,96 @@
       "diameter": 0.0508,
       "width": 0.0127,
       "partNumber": "REV-21-2026-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D2_W1",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2432-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D2_W1",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2437-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2442-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D3_W1_5",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0381,
+      "partNumber": "REV-21-2433"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D3_W1_5",
+      "durometer": "A45",
+      "diameter": 0.0762,
+      "width": 0.0381,
+      "partNumber": "REV-21-2438"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D3_W1_5",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0381,
+      "partNumber": "REV-21-2443"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D4_W1_5",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0381,
+      "partNumber": "REV-21-2444"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D5_W1_5",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0381,
+      "partNumber": "REV-21-2445"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "GRIP",
+      "size": "D6_W1_5",
+      "durometer": "A60",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "REV-21-2446"
     },
     {
       "vendor": "REV",
@@ -5645,6 +6147,26 @@
       "vendor": "TTB",
       "bore": "HEX_1_2",
       "wheelType": "SOLID_RUBBER",
+      "size": "D1_W1",
+      "durometer": "A45",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "TTB-0333"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D1_W1",
+      "durometer": "A60",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "TTB-0371"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
       "size": "D2_W1",
       "durometer": "A45",
       "diameter": 0.0508,
@@ -5680,6 +6202,26 @@
       "diameter": 0.0762,
       "width": 0.0254,
       "partNumber": "TTB-0367"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D4_W1_5",
+      "durometer": "A45",
+      "diameter": 0.1016,
+      "width": 0.0381,
+      "partNumber": "TTB-0106"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D4_W1_5",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0381,
+      "partNumber": "TTB-0368"
     },
     {
       "vendor": "TTB",

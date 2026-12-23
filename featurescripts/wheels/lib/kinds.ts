@@ -1,5 +1,6 @@
 /** Every kind of wheel, each built by its own FeatureScript (see kind.ts). Every model the catalog lists is in one. */
 
+import { COLSON } from "./colson.ts";
 import { FLEX } from "./flex.ts";
 import { FLYWHEEL } from "./flywheel.ts";
 import type { WheelKind } from "./kind.ts";
@@ -10,7 +11,7 @@ import { REVOLVED } from "./revolved.ts";
 import { STAR } from "./star.ts";
 import { STEALTH } from "./stealth.ts";
 
-export const KINDS: readonly WheelKind[] = [REVOLVED, FLEX, STAR, STEALTH, FLYWHEEL, MOLDED, OMNI, MECANUM];
+export const KINDS: readonly WheelKind[] = [REVOLVED, FLEX, STAR, STEALTH, COLSON, FLYWHEEL, MOLDED, OMNI, MECANUM];
 
 const BY_MODEL = new Map<string, WheelKind>();
 for (const kind of KINDS) {

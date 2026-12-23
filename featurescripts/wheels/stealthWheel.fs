@@ -3,26 +3,27 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/sketchData.fs", version : "");
+import(path : "wheels/moldedWheel.fs", version : "");
 import(path : "wheels/wheelGeometry.fs", version : "");
 
 /**
- * A crowned tread over a recessed, pocketed hub (`lib/stealth.ts`): AndyMark's Stealth wheels, The Thrifty Bot's 3 in
- * solid wheel and REV's 2 in ION grip wheels.
+ * A crowned tread over a recessed, pocketed hub (`lib/stealth.ts`): AndyMark's Stealth wheels, The Thrifty Bot's 3 and
+ * 4 in solid wheels and REV's ION grip wheels.
  *
  * Its rim is `rimWidth` wide, its faces rounding at `faceDiameter` into a crown from `edgeDiameter`, `edgeWidth` apart,
  * to `diameter`. A rim narrower than `width` sits on a hub `hubDiameter` across, chamfered out to `hubBaseDiameter`.
- * Each of `recesses` is an annulus between radii `inner` and `outer`, sunk `depth` into the face on its `side`. `pockets`
- * are windows (`windowSection`) cut between each of their `depths`, round a boss at each hole they reach, and `holes` go
- * through.
+ * Each of `recesses` is an annulus between radii `inner` and `outer`, sunk `depth` into the face on its `side`.
+ * Each of `pockets` is a ring of `count` windows (`windowSection`), or of slots (`slotSection`) where it has a
+ * `slotWidth`, cut between each of its `depths`, round a boss at each hole they reach. `holes` go through.
  */
 export function buildStealthWheel(context is Context, id is Id, model is map) returns Query
 {
     const body = stealthBody(context, id + "body", model);
-    if (model.pockets != undefined)
+    for (var i, pockets in model.pockets)
     {
-        for (var i = 0; i < size(model.pockets.depths); i += 1)
+        for (var j, depth in pockets.depths)
         {
-            cutPockets(context, id + ("pockets" ~ i), body, model, model.pockets.depths[i]);
+            cutPockets(context, id + ("pockets" ~ i ~ "_" ~ j), body, pockets, model.holes, depth);
         }
     }
     if (size(model.holes) > 0)
@@ -114,9 +115,10 @@ function faceProfile(model is map, side is number) returns array
         if (recess.side == side)
         {
             const floor = side * (model.width / 2 - recess.depth) / millimeter;
+            // One round the axis has no inner wall
+            points = recess.inner == 0 * meter ? [vector(0, floor)] :
+                concatenateArrays([points, [vector(recess.inner / millimeter, side * half), vector(recess.inner / millimeter, floor)]]);
             points = concatenateArrays([points, [
-                            vector(recess.inner / millimeter, side * half),
-                            vector(recess.inner / millimeter, floor),
                             vector(recess.outer / millimeter, floor),
                             vector(recess.outer / millimeter, side * half)
                         ]]);
@@ -136,26 +138,25 @@ function faceProfile(model is map, side is number) returns array
 }
 
 /**
- * Cuts `pockets` between `depth.bottom` and `depth.top`, as `cutWindows` cuts windows, leaving a boss `pockets.boss`
+ * Cuts a ring of `pockets` between `depth.bottom` and `depth.top`, as `cutWindows` cuts windows, leaving a boss `pockets.boss`
  * across round each hole they reach.
  */
-function cutPockets(context is Context, id is Id, body is Query, model is map, depth is map)
+function cutPockets(context is Context, id is Id, body is Query, pockets is map, holes is array, depth is map)
 {
-    const pockets = model.pockets;
-    const section = windowSection(pockets);
+    const section = pockets.slotWidth == undefined ? windowSection(pockets) : slotSection(pockets);
     const sketchPlane = plane(vector(0 * meter, 0 * meter, depth.bottom), Z_DIRECTION, X_DIRECTION);
     const extrude = { "direction" : Z_DIRECTION, "endBound" : BoundingType.BLIND, "endDepth" : depth.top - depth.bottom };
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
     for (var k = 0; k < pockets.count; k += 1)
     {
-        skTurnedSection(sketch, "window" ~ k ~ "_", section, pockets.angle + k * 360 * degree / pockets.count);
+        skTurnedSection(sketch, "pocket" ~ k ~ "_", section, pockets.angle + k * 360 * degree / pockets.count);
     }
     skSolve(sketch);
     opExtrude(context, id + "extrude", mergeMaps(extrude, { "entities" : qSketchRegion(id + "sketch") }));
     const tools = qCreatedBy(id + "extrude", EntityType.BODY);
 
     var bossed = [];
-    for (var hole in model.holes)
+    for (var hole in holes)
     {
         if (pockets.boss != undefined && hole.distance > pockets.inner && hole.distance < pockets.outer)
         {
