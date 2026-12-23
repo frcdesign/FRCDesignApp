@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterAll, describe, expect, it } from "vitest";
 
-import { type Audit, auditFeature, auditSections } from "../src/cli/audit.ts";
+import { type Audit, auditFeature, auditPage, auditSections } from "../src/cli/audit.ts";
 import { openInVsCode } from "../src/cli/audit-node.ts";
 import { loadConfig } from "../src/cli/config.ts";
 import { loadPartSetViews } from "../src/cli/configurations-node.ts";
@@ -61,7 +61,8 @@ describe("fs audit", () => {
     it("command", () => {
         expect(written.summary).toMatch(/\d+ parameters, \d+ conditions, \d+ problems\./);
         expect(page).toContain("<h1>UI test bench</h1>");
-        expect(page).toContain("It has no writeup");
+        // It has no writeup, so no section for one
+        expect(page).not.toContain('<details id="writeup">');
         // The dialog's parameters, each with its HTML for each value, and its conditions, compiled
         const data = dialogData(page);
         expect(new Set(Object.keys(data.parameters.checkbox!.html))).toEqual(new Set(["true", "false"]));
@@ -78,6 +79,11 @@ describe("fs audit", () => {
         expect(problems).not.toContain("[wording-period]");
         expect(review).toContain("[wording-period]");
         expect(auditSections(null, [unused], []).problems).not.toContain("Wording to review");
+        // Nor does the page count it as a problem
+        const badge = (problems: [number, number, string][]) =>
+            auditPage({ title: "", source: "", shell: "", script: "", writeup: null, problems, theme: "dark" });
+        expect(badge([wording, unused])).toContain('<details id="problems" open><summary>Problems<span class="count bad">1</span>');
+        expect(badge([wording])).toContain('<details id="problems"><summary>Problems<span class="count">1 on wording</span>');
     });
 
     it("command shows lookup tables", () => {
@@ -169,6 +175,61 @@ describe("fs audit", () => {
             [true, "true"],
             [false, null]
         ]);
+    });
+
+    it.skipIf(!chromium())("a panel shows its choice's part, or saves it for Claude to build", async () => {
+        const path = `${ROOT}/featurescripts/bearingHats/bearingHats.fs`;
+        const views = await loadPartSetViews(config, nodeFiles, path);
+        const target = views[0]!.target;
+        const part = (vendor: string) => ({ target, configuration: { vendor }, name: vendor, facts: [], pictures: { iso: `data:,${vendor}`, top: `data:,${vendor}-top` } });
+        const { page: hats } = auditFeature(config, config.project(nodeFiles), path, { views, parts: [part("WCP"), part("TTB")] });
+        const script = `
+        const stage = document.querySelector(".stage"), asked = document.querySelector(".request");
+        const results = [];
+        const record = () => results.push([stage.querySelector("img").getAttribute("src"), stage.classList.contains("stale"), asked.hidden ? null : asked.textContent]);
+        const choose = (vendor) => window.dispatchEvent(new MessageEvent("message", {
+          data: { fsChosen: { vendor } }, source: document.querySelector(".dialog-frame").contentWindow
+        }));
+        record();
+        choose("TTB");
+        record();
+        choose("REV");
+        record();
+        document.querySelector('.views [data-view="top"]').click();
+        choose("WCP");
+        record();
+        choose("REV");
+        setTimeout(() => {
+          document.body.dataset.results = JSON.stringify({ results, saved, height: document.querySelector(".dialog-frame").style.height });
+        }, 1500);
+        `;
+        const database = `
+        const saved = [];
+        window.claude = { use: async () => ({ doc: (path) => ({ set: async ({ target, values }) => { saved.push([path, target, values]); } }) }) };
+        `;
+        const run = (before: string) => {
+            const file = join(scratch, "hats.html");
+            writeFileSync(file, hats.replace("<body>", () => `<body><script>${before}</script>`).replace("</body>\n</html>", () => `<script>${script}</script></body></html>`));
+            const dom = spawnSync(findChromium()[0], ["--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000", "--dump-dom", pathToFileURL(file).href], {
+                encoding: "utf-8",
+                timeout: 120_000,
+                maxBuffer: 1 << 28
+            }).stdout;
+            return JSON.parse(unescape(/data-results="(.*?)"/.exec(dom)![1]!)) as { results: unknown[][]; saved: unknown[]; height: string };
+        };
+        const withDatabase = run(database);
+        expect(withDatabase.results.slice(0, 2)).toEqual([["data:,WCP", false, null], ["data:,TTB", false, null]]);
+        expect(withDatabase.results[2]!.slice(0, 2)).toEqual(["data:,TTB", true]);
+        // The view chosen stays, from part to part
+        expect(withDatabase.results[3]).toEqual(["data:,WCP-top", false, null]);
+        // Saved once, as chosen last
+        expect(withDatabase.saved).toEqual([[`choices/${target.replace("/", "-")}`, target, { vendor: "REV" }]]);
+        // Its frame fits the dialog
+        expect(parseInt(withDatabase.height)).toBeGreaterThan(100);
+        // Without a database, there's a request to copy
+        const without = run("const saved = [];");
+        expect(without.results[2]![2]).toBe("Not built yet.Copy for Claude");
+        expect(without.saved).toEqual([]);
     });
 
     it.skipIf(!chromium())("tapping a typed value's label focuses its field", () => {

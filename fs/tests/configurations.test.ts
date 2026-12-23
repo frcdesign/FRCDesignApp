@@ -182,17 +182,25 @@ describe("configurations", () => {
         const configuration = parseConfiguration(studio().configurationBody());
         const shell = splitPage(configurationPage("Part", configuration, new Map()))[0];
         const script = configurationScript(configuration);
-        const page = auditPage("Feature", "feature.fs", "", "", null, [], "dark", [], false, [
-            ["Parts: Part", shell, script],
-            ["FTC Parts: Part", shell, script]
-        ]);
+        const panel = { title: "Feature", source: "feature.fs", shell: "", script: "", writeup: null, problems: [], theme: "dark" };
+        const page = auditPage({
+            ...panel,
+            configurations: [
+                ["Parts: Part", shell, script, "parts/part"],
+                ["FTC Parts: Part", shell, script, "ftcParts/part"]
+            ]
+        });
         expect(page.split('class="dialog-frame"').length - 1).toBe(2);
-        expect(page).toContain("<h2>Configurations</h2>");
-        expect(page).toContain("<h3>FTC Parts: Part</h3>");
-        expect(page).not.toContain("<h2>Dialog</h2>");
-        expect(page).not.toContain('class="parts-frame"');
-        // With its parts, each panel names its studio, which the Parts section knows its parts by
-        const withParts = auditPage("Feature", "feature.fs", "", "", null, [], "dark", [], false, [["Parts: Part", shell, script, "parts/part"]], "<p>parts</p>");
-        expect(withParts).toContain('data-target="parts/part"');
-        expect(withParts).toContain('<iframe class="parts-frame" title="Parts" srcdoc="&lt;p&gt;parts&lt;/p&gt;">');    });
+        // One at a time, chosen by its label
+        expect(page).toContain('aria-pressed="false">FTC Parts: Part</button>');
+        expect(page).toContain('data-target="ftcParts/part" hidden>');
+        // A panel whose studio's part was built has its picture
+        expect(page).not.toContain('<figure class="picture">');
+        const part = { target: "parts/part", configuration: { size: "A" }, name: "<Part>", facts: [], pictures: { iso: "data:image/png;base64," } };
+        const withParts = auditPage({ ...panel, configurations: [["Parts: Part", shell, script, "parts/part"]], parts: [part], open: { "parts/part": { size: "A" } } });
+        expect(withParts).toContain('<figure class="picture">');
+        expect(withParts).not.toContain('class="studios"');
+        expect(withParts).toContain("OPEN_SETTINGS = {&quot;size&quot;:&quot;A&quot;};");
+        expect(withParts).toContain("&lt;Part&gt;");
+    });
 });

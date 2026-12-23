@@ -22,7 +22,8 @@ check a new one by rendering some of each part set's configurations with both.
 To `.fs-render/<targets>/` (or `-o`), for each configuration (`<set>-<studio>-<choices>`):
 
 - `.png`: the part drawn from `--view` (`iso` by default), `--size` pixels square, shaded, with its edges, on a
-  transparent background. It's fitted to its outline, not its bounding box, with a small margin. It's drawn
+  transparent background, and its mate connectors as Onshape draws them (`fs/src/cli/mate-glyph.ts`, measured from
+  Onshape's own geometry; a catalog's thumbnails leave them out). It's fitted to its outline, not its bounding box, with a small margin. It's drawn
   in software (`fs/src/cli/raster.ts`), so it needs no browser or GPU and draws the same anywhere.
 - `.json`: what it is: name, vendor, part number, material, density, appearance, volume, mass, center of mass, size,
   threads and mate connectors. Threads come from the hole attributes threading it, as std's External thread and Hole
@@ -62,7 +63,7 @@ parts and returns a map of selections by parameter. Without one, every selection
 
 - the part, turned, zoomed and panned by mouse or touch, with its edges, in Onshape's graphics area: lit from the
   viewer, on a gradient, with a view cube whose faces turn to that view, and Home for the isometric one;
-- its mate connectors, drawn as Onshape draws them: orange under the pointer, and the selected one blue with its triad;
+- its mate connectors, drawn as Onshape draws them, axes and all: orange under the pointer, and the selected one blue;
 - a list of the configurations, to step through;
 - its spec sheet: name, vendor, part number, material, appearance, mass, size, volume and threads.
 
@@ -71,11 +72,9 @@ The controls around the view are styled as Mantine's default theme styles FRCDes
 Its data is inline, so it opens from disk. With `--artifact`, it's a claude.ai Artifact's page instead: no document
 around it, its data in `parts.json` beside it, to publish.
 
-`fs audit` of a part set's Feature Studio shows the same page in a **Parts** section, with each studio's default
-configuration (`featurePartsPage` in `fs/src/cli/render.ts`). Choosing an option in a configuration panel shows that
-configuration's part, where the page has it, or the `fs render` command that builds it. VS Code's preview builds the
-configuration its panel chooses, through the language server's `featurescript/buildPart` request (`PartBuilder`),
-from the files on disk.
+VS Code's preview of a part set's Feature Studio shows this page in its **Parts** section, with the configuration its
+panel chooses, built through the language server's `featurescript/buildPart` request (`PartBuilder`) from the files on
+disk. `fs audit`'s page has pictures instead (see [fs-cli.md](fs-cli.md)'s `fs audit`), drawn as the `.png` is.
 
 ## A catalog for FRCDesignApp
 
