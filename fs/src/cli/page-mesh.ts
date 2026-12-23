@@ -4,6 +4,7 @@
  */
 
 import type { FeatureStatus } from "../eval/build-part.ts";
+import type { CosmeticThread } from "./cosmetic-thread.ts";
 import type { PartMesh, Primitive } from "./part-mesh.ts";
 
 interface PagePrimitive {
@@ -11,6 +12,7 @@ interface PagePrimitive {
     positions: string;
     normals: string;
     indices: string;
+    thread?: CosmeticThread;
 }
 
 /** A mesh as the viewer loads it: each primitive's arrays, and its edges', base64 encoded. */
@@ -41,7 +43,8 @@ function pagePrimitive(primitive: Primitive): PagePrimitive {
         color: [...primitive.color],
         positions: floats(primitive.positions, 1e-6),
         normals: floats(primitive.normals, 1e-4),
-        indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer))
+        indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer)),
+        ...(primitive.thread && { thread: primitive.thread })
     };
 }
 

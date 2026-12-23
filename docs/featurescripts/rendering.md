@@ -157,7 +157,11 @@ FeatureScript using something new fails loudly. The largest gaps:
 - Sheet metal, sketch constraints, and parts derived from other documents (Robot motor's Block Motor).
 
 Add one in the module for its kind (`operations.ts`, `queries.ts` or `evaluations.ts`), with a test in
-`fs/tests/geometry.test.ts`. Threads are cosmetic, as in Onshape.
+`fs/tests/geometry.test.ts`.
+
+Threads are cosmetic, as in Onshape: a face with std's cosmetic thread attribute stays smooth, and is shaded as its
+helix, from the attribute's origin, pitch and depth. `fs/src/cli/cosmetic-thread.ts` holds that shading twice, for the
+rasterizer and as GLSL for both 3D viewers (`part-page.js` and FRCDesignApp's `part-viewer.tsx`): change both together.
 
 Three things about brepkit shape how it's used:
 

@@ -19,6 +19,10 @@ import {
     WebGLRenderer
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import {
+    type CosmeticThread,
+    THREAD_SHADER
+} from "../../../../../fs/src/cli/cosmetic-thread.ts";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 
 export interface PartViewerProps {
@@ -47,6 +51,38 @@ function bytes(base64: string): ArrayBuffer {
     return out.buffer;
 }
 
+function insertAfterIncludes(
+    source: string,
+    parts: Record<string, string>
+): string {
+    return Object.entries(parts).reduce(
+        (code, [name, part]) =>
+            code.replace(`#include <${name}>`, (line) => `${line}\n${part}`),
+        source
+    );
+}
+
+/** Draws a cosmetic thread on its face, as the thumbnail does. */
+function addThread(material: Material, thread: CosmeticThread): void {
+    material.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, {
+            threadOrigin: { value: new Vector3(...thread.origin) },
+            threadAxis: { value: new Vector3(...thread.axis) },
+            threadXAxis: { value: new Vector3(...thread.xAxis) },
+            threadPitch: { value: thread.pitch },
+            threadDepth: { value: thread.depth }
+        });
+        shader.vertexShader = insertAfterIncludes(
+            shader.vertexShader,
+            THREAD_SHADER.vertex
+        );
+        shader.fragmentShader = insertAfterIncludes(
+            shader.fragmentShader,
+            THREAD_SHADER.fragment
+        );
+    };
+}
+
 function buildPart(mesh: PageMesh): Group {
     const part = new Group();
     for (const primitive of mesh.primitives) {
@@ -63,20 +99,19 @@ function buildPart(mesh: PageMesh): Group {
             new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
         );
         const [r = 0.7, g = 0.7, b = 0.7] = primitive.color;
-        part.add(
-            new Mesh(
-                geometry,
-                new MeshStandardMaterial({
-                    color: new Color().setRGB(r, g, b, SRGBColorSpace),
-                    metalness: mesh.metallic * 0.8,
-                    roughness: 0.42,
-                    // Keeps the edges drawn over the faces they bound.
-                    polygonOffset: true,
-                    polygonOffsetFactor: 1,
-                    polygonOffsetUnits: 1
-                })
-            )
-        );
+        const material = new MeshStandardMaterial({
+            color: new Color().setRGB(r, g, b, SRGBColorSpace),
+            metalness: mesh.metallic * 0.8,
+            roughness: 0.42,
+            // Keeps the edges drawn over the faces they bound.
+            polygonOffset: true,
+            polygonOffsetFactor: 1,
+            polygonOffsetUnits: 1
+        });
+        if (primitive.thread) {
+            addThread(material, primitive.thread);
+        }
+        part.add(new Mesh(geometry, material));
     }
     if (mesh.edges) {
         const geometry = new BufferGeometry();
