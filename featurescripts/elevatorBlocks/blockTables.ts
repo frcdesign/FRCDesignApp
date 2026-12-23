@@ -16,7 +16,7 @@ import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-export const ElevatorBlockVendor = vendorEnum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "TTB"]);
+export const ElevatorBlockVendor = vendorEnum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "THRIFTYBOT"]);
 
 const TYPES: Record<string, string> = {
     BELT_IN_TUBE: "Belt in tube",
@@ -163,7 +163,7 @@ const TTB = [
     { version: "V1", fields: { nuts: false, headDiameter: 0.375, headHeight: 0.098 }, weight: modeled(0.0743) }
 ].map(
     ({ version, fields, weight }): Block => ({
-        vendor: "TTB",
+        vendor: "THRIFTYBOT",
         type: "BEARING",
         choices: { version },
         name: `Sliding Elevator Bearing Block ${version}`,

@@ -86,7 +86,7 @@
         },
         {
           "values": {
-            "vendor": "TTB"
+            "vendor": "THRIFTYBOT"
           },
           "name": "#25 Chain Tensioner",
           "vendor": "The Thrifty Bot",
@@ -107,7 +107,7 @@
       "name": "REV"
     },
     {
-      "id": "TTB",
+      "id": "THRIFTYBOT",
       "name": "ThriftyBot"
     }
   ],
@@ -155,7 +155,7 @@
       "partNumber": "REV-21-3705"
     },
     {
-      "vendor": "TTB",
+      "vendor": "THRIFTYBOT",
       "tensioner": "TURNBUCKLE_25",
       "kind": "turnbuckle",
       "partNumber": "ELEV-DRIVE-007"

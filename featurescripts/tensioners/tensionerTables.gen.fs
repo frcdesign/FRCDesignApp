@@ -10,7 +10,7 @@ export enum TensionerVendor
     annotation { "Name" : "REV" }
     REV,
     annotation { "Name" : "ThriftyBot" }
-    TTB
+    THRIFTYBOT
 }
 
 export enum TensionerType
@@ -40,7 +40,7 @@ export const TENSIONERS = {
         TensionerType.TURNBUCKLE_25 : { "kind" : "turnbuckle", "bodyLength" : 31.75 * millimeter, "bodyFlats" : 9.525 * millimeter, "rodDiameter" : 4.826 * millimeter, "nuts" : 1, "nutColor" : "BLACK", "nutFlats" : 9.525 * millimeter, "nutThickness" : 3.175 * millimeter, "standoff" : 4.763 * millimeter, "tabWidth" : 5.892 * millimeter, "tabThickness" : 4.445 * millimeter, "tabLength" : 6.121 * millimeter, "pinDiameter" : 2.329 * millimeter, "material" : "ALUMINUM", "mass" : 14 * gram, "url" : "https://www.revrobotics.com/rev-21-2617/", "name" : "#25 Chain Turnbuckle", "vendor" : "REV Robotics", "partNumber" : "REV-21-2617" },
         TensionerType.TURNBUCKLE_35 : { "kind" : "turnbuckle", "bodyLength" : 38.1 * millimeter, "bodyFlats" : 9.525 * millimeter, "rodDiameter" : 6 * millimeter, "nuts" : 1, "nutColor" : "BLACK", "nutFlats" : 9.525 * millimeter, "nutThickness" : 3.175 * millimeter, "standoff" : 0.203 * millimeter, "tabWidth" : 7.81 * millimeter, "tabThickness" : 7.46 * millimeter, "tabLength" : 8.668 * millimeter, "pinDiameter" : 3.496 * millimeter, "material" : "STEEL", "mass" : 33 * gram, "url" : "https://www.revrobotics.com/rev-21-3705/", "name" : "#35 Chain Turnbuckle", "vendor" : "REV Robotics", "partNumber" : "REV-21-3705" }
     },
-    TensionerVendor.TTB : {
+    TensionerVendor.THRIFTYBOT : {
         TensionerType.TURNBUCKLE_25 : { "kind" : "turnbuckle", "bodyLength" : 25.4 * millimeter, "bodyFlats" : 9.525 * millimeter, "rodDiameter" : 6.35 * millimeter, "nuts" : 2, "nutColor" : "ZINC", "nutFlats" : 9.525 * millimeter, "nutThickness" : 3.175 * millimeter, "standoff" : 0.794 * millimeter, "tabWidth" : 6.35 * millimeter, "tabThickness" : 5.207 * millimeter, "tabLength" : 6.35 * millimeter, "pinDiameter" : 2.388 * millimeter, "material" : "STEEL", "mass" : 45 * gram, "url" : "https://www.thethriftybot.com/products/qty-1-25-chain-tensioner", "name" : "#25 Chain Tensioner", "vendor" : "The Thrifty Bot", "partNumber" : "ELEV-DRIVE-007" }
     }
 };

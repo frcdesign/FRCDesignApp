@@ -36,7 +36,7 @@ const MEASURED: [string, string, number, number | undefined, number][] = [
     ["WCP", "TURNBUCKLE_35", 59.64, undefined, 6549],
     ["REV", "TURNBUCKLE_25", 56.693, undefined, 3116],
     ["REV", "TURNBUCKLE_35", 58.813, undefined, 4251],
-    ["TTB", "TURNBUCKLE_25", 46.038, undefined, 3210]
+    ["THRIFTYBOT", "TURNBUCKLE_25", 46.038, undefined, 3210]
 ];
 
 // The STEP files' solids overlap where a rod threads into its body, and small steps and necks aren't modeled

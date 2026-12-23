@@ -12,7 +12,7 @@ export enum ElevatorBlockVendor
     annotation { "Name" : "SDS" }
     SDS,
     annotation { "Name" : "ThriftyBot" }
-    TTB
+    THRIFTYBOT
 }
 
 export enum ElevatorBlockType
@@ -409,7 +409,7 @@ export const ELEVATOR_BLOCKS = {
             }
         }
     },
-    ElevatorBlockVendor.TTB : {
+    ElevatorBlockVendor.THRIFTYBOT : {
         ElevatorBlockType.BEARING : {
             ElevatorBlockPulleyType.NONE : {
                 ElevatorBlockHardstop.NONE : {

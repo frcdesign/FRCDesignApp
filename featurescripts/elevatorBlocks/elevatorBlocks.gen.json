@@ -278,7 +278,7 @@
         },
         {
           "values": {
-            "vendor": "TTB",
+            "vendor": "THRIFTYBOT",
             "version": "V2"
           },
           "name": "Sliding Elevator Bearing Block V2",
@@ -289,7 +289,7 @@
         },
         {
           "values": {
-            "vendor": "TTB",
+            "vendor": "THRIFTYBOT",
             "version": "V1"
           },
           "name": "Sliding Elevator Bearing Block V1",
@@ -372,7 +372,7 @@
       "name": "SDS"
     },
     {
-      "id": "TTB",
+      "id": "THRIFTYBOT",
       "name": "ThriftyBot"
     }
   ],
@@ -640,7 +640,7 @@
       "mountingHardware": "NONE"
     },
     {
-      "vendor": "TTB",
+      "vendor": "THRIFTYBOT",
       "blockType": "BEARING",
       "pulleyType": "NONE",
       "hardstop": "NONE",
@@ -652,7 +652,7 @@
       "partNumber": "TTB-ELEV-SLIDE"
     },
     {
-      "vendor": "TTB",
+      "vendor": "THRIFTYBOT",
       "blockType": "BEARING",
       "pulleyType": "NONE",
       "hardstop": "NONE",

@@ -69,7 +69,7 @@ it("has its vendor's short name", () => {
     expect(vendors("WCP")).toEqual(new Set(["WCP"]));
     expect(vendors("REV")).toEqual(new Set(["REV"]));
     expect(vendors("SDS")).toEqual(new Set(["SDS"]));
-    expect(vendors("TTB")).toEqual(new Set(["ThriftyBot"]));
+    expect(vendors("THRIFTYBOT")).toEqual(new Set(["ThriftyBot"]));
 });
 
 it("is its vendor's size", () => {

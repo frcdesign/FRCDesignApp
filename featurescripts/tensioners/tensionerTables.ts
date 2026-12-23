@@ -14,7 +14,7 @@ import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-export const TensionerVendor = vendorEnum("TensionerVendor", ["WCP", "REV", "TTB"]);
+export const TensionerVendor = vendorEnum("TensionerVendor", ["WCP", "REV", "THRIFTYBOT"]);
 export const TensionerType = new Enum("TensionerType", ["SPARTAN_25", "SPARTAN_35", "TURNBUCKLE_25", "MINI_TURNBUCKLE_25", "TURNBUCKLE_35"], {
     SPARTAN_25: "#25 Spartan",
     SPARTAN_35: "#35 Spartan",
@@ -258,7 +258,7 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
         }
     ],
     [
-        ["TTB", "TURNBUCKLE_25"],
+        ["THRIFTYBOT", "TURNBUCKLE_25"],
         {
             kind: "turnbuckle",
             partNumber: "ELEV-DRIVE-007",
