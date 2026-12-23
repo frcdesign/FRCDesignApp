@@ -3,12 +3,24 @@
  * reads it as a part file (`mesh`). A leaf with no page assets, so it runs in the browser's render worker.
  */
 
-import type { PartMesh } from "./part-mesh.ts";
+import type { FeatureStatus } from "../eval/build-part.ts";
+import type { PartMesh, Primitive } from "./part-mesh.ts";
+
+interface PagePrimitive {
+    color: number[];
+    positions: string;
+    normals: string;
+    indices: string;
+}
 
 /** A mesh as the viewer loads it: each primitive's arrays, and its edges', base64 encoded. */
 export interface PageMesh {
-    primitives: { color: number[]; positions: string; normals: string; indices: string }[];
+    primitives: PagePrimitive[];
     edges: string;
+    /** What the feature shows with its status, its colors with their opacity. */
+    highlights?: { primitives: PagePrimitive[]; lines: { color: number[]; edges: string }[] };
+    /** The feature's warning or info, each parameter an input of the configuration's. */
+    status?: FeatureStatus;
     mateConnectors: PartMesh["mateConnectors"];
     bounds: PartMesh["bounds"];
     metallic: number;
@@ -24,19 +36,37 @@ function base64(bytes: Uint8Array): string {
 const floats = (values: readonly number[], step: number): string =>
     base64(new Uint8Array(Float32Array.from(values, (value) => Math.round(value / step) * step).buffer));
 
-export function pageMesh(mesh: PartMesh): PageMesh {
+function pagePrimitive(primitive: Primitive): PagePrimitive {
+    return {
+        color: [...primitive.color],
+        positions: floats(primitive.positions, 1e-6),
+        normals: floats(primitive.normals, 1e-4),
+        indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer))
+    };
+}
+
+function segments(lines: PartMesh["edges"]): string {
     const edges: number[] = [];
-    for (const line of mesh.edges) {
+    for (const line of lines) {
         for (let i = 0; i + 1 < line.length; i++) edges.push(...line[i]!, ...line[i + 1]!);
     }
+    return floats(edges, 1e-6);
+}
+
+export function pageMesh(mesh: PartMesh, status?: FeatureStatus): PageMesh {
+    const { highlights } = mesh;
     return {
-        primitives: mesh.primitives.map((primitive) => ({
-            color: [...primitive.color],
-            positions: floats(primitive.positions, 1e-6),
-            normals: floats(primitive.normals, 1e-4),
-            indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer))
-        })),
-        edges: floats(edges, 1e-6),
+        primitives: mesh.primitives.map(pagePrimitive),
+        edges: segments(mesh.edges),
+        ...(highlights === undefined
+            ? {}
+            : {
+                  highlights: {
+                      primitives: highlights.primitives.map(pagePrimitive),
+                      lines: highlights.lines.map(({ color, edges }) => ({ color: [...color], edges: segments(edges) }))
+                  }
+              }),
+        ...(status === undefined ? {} : { status }),
         mateConnectors: mesh.mateConnectors,
         bounds: mesh.bounds,
         metallic: mesh.metallic
