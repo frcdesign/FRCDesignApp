@@ -4,6 +4,7 @@ import { beforeAll, expect, it } from "vitest";
 import { REVOLVED } from "../../../featurescripts/wheels/lib/revolved.ts";
 import { FLYWHEEL } from "../../../featurescripts/wheels/lib/flywheel.ts";
 import { MOLDED } from "../../../featurescripts/wheels/lib/molded.ts";
+import { TREADS } from "../../../featurescripts/wheels/lib/treads.ts";
 import { CATALOG, RECORDS } from "../../../featurescripts/wheels/wheelTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { metadata } from "../../src/cli/part-mesh.ts";
@@ -39,6 +40,16 @@ it.each(models)(
         const [part] = metadata(built).parts as { volume: number; name: string }[];
         expect(part!.name).toBe(wheel.name);
         expect(Math.abs((part!.volume * 1e9) / size.volume - 1)).toBeLessThan(kind.tolerance);
+        const tread = TREADS[model];
+        if (!tread) return;
+        // Its tread's faces stop where the hub starts
+        const painted = [...built.faceProperties.keys()].map((tid) => built.entities.get(tid)!.handle);
+        for (const side of [-1, 1]) {
+            const nearest = (radius: number) =>
+                Math.min(...painted.map((face) => built.solids.distance("FACE", face, [radius / 1000, 0, (side * size.width) / 2000])));
+            expect(nearest(tread.diameter / 2 + 1)).toBeLessThan(1e-6);
+            expect(nearest(tread.diameter / 2 - 1)).toBeGreaterThan(0.5e-3);
+        }
     },
     120_000
 );
