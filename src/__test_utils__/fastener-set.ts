@@ -44,8 +44,8 @@ const RIVET_HEAD_SIZES: Record<string, Record<string, [number, number]>> = {
         IN_3_16: [0.375, 0.06]
     },
     COUNTERSUNK: {
-        IN_1_8: [0.225, 0.0289],
-        IN_5_32: [0.286, 0.0375],
+        IN_1_8: [0.22, 0.0274],
+        IN_5_32: [0.281, 0.036],
         IN_3_16: [0.348, 0.0463]
     }
 };

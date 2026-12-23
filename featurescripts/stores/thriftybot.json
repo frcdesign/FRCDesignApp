@@ -13,7 +13,7 @@
      "sku": "TTB-0435",
      "title": "9.5mm Wide 15 Tooth 1/2\" Hex",
      "price": "12.99",
-     "available": true
+     "available": false
     },
     {
      "sku": "TTB-0058",
@@ -1240,6 +1240,21 @@
    ]
   },
   {
+   "title": "5 Pack CAN Termination Board",
+   "url": "https://www.thethriftybot.com/products/can-termination-board",
+   "type": "",
+   "tags": [],
+   "description": "This board contains a 120 ohm resistor (1%) wired directly to a toolless WAGO connector, in a molded case with a #10 mounting hole.\nWeight: 4.5g",
+   "variants": [
+    {
+     "sku": "TTB-0449",
+     "title": "Black",
+     "price": "20.00",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "22 AWG CAN Wire Heat Shrink Tubing",
    "url": "https://www.thethriftybot.com/products/can-wire-heat-shrink-tubing",
    "type": "",
@@ -1478,7 +1493,7 @@
    "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit",
    "type": "",
    "tags": [],
-   "description": "Overall Kit Weight: 12 oz or .75 lbs.\nThis includes enoug hardware to run 1 length of dyneema cable with all the included pulleys, brackets, clamping plates and dyneema cable. If you want to run 2 separate lengths of dyneema cable, please purchase 2 kits.\nElevator Dyneema Pulley Kit\nQTY\nTTB-ELEV-PULLEY\n4mm Dyneema Cable Pulley Bracket\n2\nELEV-PULLEY-001\n4mmDyneemaCablePulleyAssembly\n2\nELEV-PULLEY-002\nDyneema Tensioning CAM\n2\nELEV-PULLEY-003\nCable Clamp Base Plate\n1\nELEV-PULLEY-004\nCable Clamp Top Plate\n1\nELEV-PULLEY-005\n25 FT Dyneema Cable 4mm Diameter\n1\nTTB-0056\nSocket Head 10-32 Bolt 1.25\" Long\n4\n5019\nButton head 10-32 bolt 3/8\" Long\n6\n13113\nSocket head 10-32 Bolt 2.5\" Long\n2\n8231\nSocket Head 10-32 Bolt 3\" Long\n2\n8233\n#10 Washer\n2\n7618\n10-32 Thin Locknut\n2\n18196\nSocket Head 1/4-20 Bolt 1.25\" Long\n2\n5028\n1/4-20 Thin Locknut\n2\n18197",
+   "description": "Overall Kit Weight: 12 oz or .75 lbs.\nThis includes enoug hardware to run 1 length of dyneema cable with all the included pulleys, brackets, clamping plates and dyneema cable. If you want to run 2 separate lengths of dyneema cable, please purchase 2 kits.\nElevator Dyneema Pulley Kit\nQTY\nTTB-ELEV-PULLEY\n4mm Dyneema Cable Pulley Bracket\n2\nELEV-PULLEY-001\n4mm Dyneema Cable Pulley Assembly\n2\nELEV-PULLEY-002\nDyneema Tensioning CAM\n2\nELEV-PULLEY-003\nCable Clamp Base Plate\n1\nELEV-PULLEY-004\nCable Clamp Top Plate\n1\nELEV-PULLEY-005\n25 FT Dyneema Cable 4mm Diameter\n1\nTTB-0056\nSocket Head 10-32 Bolt 1.25\" Long\n4\n5019\nButton head 10-32 bolt 3/8\" Long\n6\n13113\nSocket head 10-32 Bolt 2.5\" Long\n2\n8231\nSocket Head 10-32 Bolt 3\" Long\n2\n8233\n#10 Washer\n2\n7618\n10-32 Thin Locknut\n2\n18196\nSocket Head 1/4-20 Bolt 1.25\" Long\n2\n5028\n1/4-20 Thin Locknut\n2\n18197",
    "variants": [
     {
      "sku": "TTB-ELEV-PULLEY",
@@ -4625,7 +4640,7 @@
      "sku": "TTB-0440",
      "title": "Default Title",
      "price": "24.99",
-     "available": true
+     "available": false
     }
    ]
   },

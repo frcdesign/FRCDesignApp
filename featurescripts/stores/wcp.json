@@ -1969,6 +1969,40 @@
    ]
   },
   {
+   "title": "WCP Block Squad Elevator Block Bundle",
+   "url": "https://wcproducts.com/products/bnd-0074",
+   "type": "",
+   "tags": [
+    "IGNORE"
+   ],
+   "description": "This Page is for Reference Only",
+   "variants": [
+    {
+     "sku": "BND-0074",
+     "title": "Default Title",
+     "price": "729.99",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "CNC Router Collet + Endmill Set Bundle",
+   "url": "https://wcproducts.com/products/bnd-0075",
+   "type": "",
+   "tags": [
+    "IGNORE"
+   ],
+   "description": "This Page is for Reference Only",
+   "variants": [
+    {
+     "sku": "BND-0075",
+     "title": "Default Title",
+     "price": "249.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "Button Head Bolts",
    "url": "https://wcproducts.com/products/bolts",
    "type": "",
@@ -2586,7 +2620,7 @@
     "New2026",
     "Radio"
    ],
-   "description": "Vivid Technologies is excited to announce the Robot Radio V2. The V2 project has allowed Vivid Technologies to address some of the common requests received from teams, as well as improve the robustness and overall user experience.\nFeatures:\n4.5-60VDC Compatible\nGigabit on every port\nRedesigned status lights for improved visibility from different viewing angles\n2.4 GHz / 5 GHz / 6 GHz Support\n2.4 GHz AP or Robot Radio\n5 GHz (AP or Robot Radio) OR 6 GHz (AP* or Robot Radio)\n* = Must be powered from a wall in order to run in 6 GHz AP mode\nImproved Thermal Performance\nOne of the many points of feedback we received on the V1 radios was how hot they got. We\u2019ve helped address this concern in the housing design of the V2 radios. Our testing shows that after 12 hours of running the temperature of a V2 radio is about 20*C cooler than the V1 radios.\nImproved 6 GHz Wireless Performance\nRobot Radio V2 has improved 6 GHz wireless performance compared to the V1/V1.5 radios.\nImproved PoE Support\nPassive PoE Input capable\n802.3at PoE on AUX1 & AUX2 when powered by 12VDC\n802.3at PoE input on ROBOT port\nNOTE: The Robot Radio V2 (WCP-2212) can also act as an access point. The VH-113 (WCP-0395) still works with Radio V2.",
+   "description": "Vivid Technologies is excited to announce the Robot Radio V2. The V2 project has allowed Vivid Technologies to address some of the common requests received from teams, as well as improve the robustness and overall user experience.\nFeatures:\n4.5-60VDC Compatible\nGigabit on every port\nRedesigned status lights for improved visibility from different viewing angles\n2.4 GHz / 5 GHz / 6 GHz Support\n2.4 GHz AP or Robot Radio\n5 GHz (AP or Robot Radio) OR 6 GHz (AP* or Robot Radio)\n* = Must be powered from a wall in order to run in 6 GHz AP mode\nImproved Thermal Performance\nOne of the many points of feedback we received on the V1 radios was how hot they got. We\u2019ve helped address this concern in the housing design of the V2 radios. Our testing shows that after 12 hours of running the temperature of a V2 radio is about 20*C cooler than the V1 radios.\nImproved 6 GHz Wireless Performance\nRobot Radio V2 has improved 6 GHz wireless performance compared to the V1/V1.5 radios.\nImproved PoE Support\nPassive PoE Input capable\n802.3at PoE on AUX1 & AUX2 when powered by 12VDC\n802.3at PoE input on ROBOT port\nNOTE: The Robot Radio V2 (WCP-2212) can also act as an access point. The VH-113 (WCP-0395) still works with Radio V2.\nFRC Radio V2 MSRP is $749.99, FIRST Robotics Competition teams qualify for an educational discount, and the FRC Radio V2 is $214.99. For all other inquiries, please contact support@wcproducts.com.",
    "variants": [
     {
      "sku": "",
@@ -3809,7 +3843,7 @@
     "New2023",
     "brushless"
    ],
-   "description": "The Kraken motor line consists of the X60 & X44; high-performance motors developed by WestCoast Products to deliver elite performance in a robust package for FRC teams. The Kraken motors have several features that set them apart from other brushless motors in the FRC market:\nBoth motors feature:\nNew SplineXS shaft (8mm OD Spline Shaft)\nNon-replaceable output shaft\nRobust mechanical design\nHigh-Resolution Encoder with 0.18-degree precision integrated into the motor\nIntegrated Talon FX controller\nPowered by Talon FX, the integrated Kraken motors utilize CTR Electronics' latest brushless motor controller technology built into the motor\u2019s back. Not only do you get the power and performance of a Kraken motor, but you also benefit from seamless integration with CTR's software and hardware ecosystem.\nAccess User Guide, Kit Contents & More!\nKraken X60 Powered by TalonFX\nKraken X44 Powered by TalonFX\nKraken X60 / X44 MSRP is $399.99, FIRST Robotics Competition teams qualify for an educational discount and Kraken X60 / X44 is $217.99. For all other inquiries please contact support@wcproducts.com.\n-Get $50 off CANivore with at least 10 Kraken X44/X60 motors purchased\n-Get 10 FREE Kraken wrist bands with an order of 10+ Kraken X44/X60 motors\n-Get 20 FREE Kraken wrist bands with an order of 20+ Kraken X44/X60 motors\n-Through Dec 31: Get 1 FREE 'Remove Before Cookin' Keychain Tag for every 2 motors purchased\n-Through Dec 31: Get a FREE Pit Corgi plushie with an order of 20+ Kraken X44/X60 motors\nKRAKEN QTYS FROM THE BUNDLE COUNT TOWARD THE FREE SWAG",
+   "description": "The Kraken motor line consists of the X60 & X44; high-performance motors developed by WestCoast Products to deliver elite performance in a robust package for FRC teams. The Kraken motors have several features that set them apart from other brushless motors in the FRC market:\nBoth motors feature:\nNew SplineXS shaft (8mm OD Spline Shaft)\nNon-replaceable output shaft\nRobust mechanical design\nHigh-Resolution Encoder with 0.18-degree precision integrated into the motor\nIntegrated Talon FX controller\nPowered by Talon FX, the integrated Kraken motors utilize CTR Electronics' latest brushless motor controller technology built into the motor\u2019s back. Not only do you get the power and performance of a Kraken motor, but you also benefit from seamless integration with CTR's software and hardware ecosystem.\nAccess User Guide, Kit Contents & More!\nKraken X60 Powered by TalonFX\nKraken X44 Powered by TalonFX\nKraken X60 / X44 MSRP is $399.99, FIRST Robotics Competition teams qualify for an educational discount and Kraken X60 / X44 is $217.99. For all other inquiries please contact support@wcproducts.com.\n-Get $50 off CANivore with at least 10 Kraken X44/X60 motors purchased\n-Get 10 FREE Kraken wrist bands with an order of 10+ Kraken X44/X60 motors\n-Get 20 FREE Kraken wrist bands with an order of 20+ Kraken X44/X60 motors\n-Through Dec 31: Get 1 FREE 'Remove Before Cookin' Keychain Tag for every 2 motors purchased while supplies last\n-Through Dec 31: Get a FREE Pit Corgi plushie with an order of 20+ Kraken X44/X60 motors\nKRAKEN QTYS FROM THE BUNDLE COUNT TOWARD THE FREE SWAG",
    "variants": [
     {
      "sku": "",
@@ -5126,7 +5160,7 @@
     "Swerve",
     "SwerveX2"
    ],
-   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE",
+   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE\nNew to Swerve X2?\nSee the whole Swerve X2 family up close: all four modules, converting between them, picking your speed, and the mounting options.\nINTRODUCING SWERVE X2 \u2192",
    "variants": [
     {
      "sku": "",
@@ -5174,7 +5208,7 @@
     "Swerve",
     "SwerveX2"
    ],
-   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor & Kraken X44to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE",
+   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor & Kraken X44to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE\nNew to Swerve X2?\nSee the whole Swerve X2 family up close: all four modules, converting between them, picking your speed, and the mounting options.\nINTRODUCING SWERVE X2 \u2192",
    "variants": [
     {
      "sku": "",
@@ -5198,7 +5232,7 @@
     "Swerve",
     "SwerveX2"
    ],
-   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE",
+   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE\nNew to Swerve X2?\nSee the whole Swerve X2 family up close: all four modules, converting between them, picking your speed, and the mounting options.\nINTRODUCING SWERVE X2 \u2192",
    "variants": [
     {
      "sku": "",
@@ -5246,7 +5280,7 @@
     "Swerve",
     "SwerveX2"
    ],
-   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE",
+   "description": "WCP\u2019s newest generation of the swerve drive module, designed from the ground up to utilize the powerful Kraken X60 brushless motor to improve performance and remove complexity. This new design features a wider wheel, reduces complexity, is more versatile than our previous modules, and truly makes omnidirectional driving as simple as plug and play.\nAccepts CIM, Neo, & Kraken X60/X44\nNatively supports CAN and Mag Encoder\nLess hardware required for easy assembly\nOn-axis encoder mounting\nTube & Corner Mounting Styles\nWider wheel for improved traction and acceleration\nREAD MORE\nNew to Swerve X2?\nSee the whole Swerve X2 family up close: all four modules, converting between them, picking your speed, and the mounting options.\nINTRODUCING SWERVE X2 \u2192",
    "variants": [
     {
      "sku": "",
@@ -17286,7 +17320,7 @@
      "sku": "WCP-0955",
      "title": "Default Title",
      "price": "3.99",
-     "available": false
+     "available": true
     }
    ]
   },
@@ -34697,7 +34731,7 @@
      "sku": "WCP-2272",
      "title": "Default Title",
      "price": "5.99",
-     "available": true
+     "available": false
     }
    ]
   },
@@ -36792,7 +36826,7 @@
      "sku": "WCP-2457",
      "title": "Default Title",
      "price": "7.25",
-     "available": false
+     "available": true
     }
    ]
   },

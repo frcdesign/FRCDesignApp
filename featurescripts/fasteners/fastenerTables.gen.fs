@@ -3060,9 +3060,9 @@ export const RETAINERS = {
 
 /** Each rivet size's body, dome and countersunk heads, the drill its hole takes, and its mandrel. */
 export const RIVET_SIZES = {
-            RivetSize.IN_1_8 : { "name" : "1/8 in (#4)", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.077 * inch, "countersunkHeadDiameter" : 0.225 * inch },
-            RivetSize.IN_5_32 : { "name" : "5/32 in (#8)", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.09 * inch, "countersunkHeadDiameter" : 0.286 * inch },
-            RivetSize.IN_3_16 : { "name" : "3/16 in (#10)", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.11 * inch, "countersunkHeadDiameter" : 0.348 * inch }
+            RivetSize.IN_1_8 : { "name" : "1/8 in (#4)", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.076 * inch, "countersunkHeadDiameter" : 0.22 * inch },
+            RivetSize.IN_5_32 : { "name" : "5/32 in (#8)", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.095 * inch, "countersunkHeadDiameter" : 0.281 * inch },
+            RivetSize.IN_3_16 : { "name" : "3/16 in (#10)", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.114 * inch, "countersunkHeadDiameter" : 0.348 * inch }
         };
 
 /** The thickness each grip range holds together. */

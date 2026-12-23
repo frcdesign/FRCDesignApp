@@ -3578,13 +3578,13 @@
      "sku": "26-484809",
      "title": "100 ft Spool / White & Green",
      "price": "39.99",
-     "available": false
+     "available": true
     },
     {
      "sku": "26-484812",
      "title": "100 ft Spool / Pink & Green",
      "price": "39.99",
-     "available": false
+     "available": true
     },
     {
      "sku": "22-505348",
@@ -4362,7 +4362,7 @@
      "sku": "WCP-KIT-0049",
      "title": "Extra Stage",
      "price": "259.99",
-     "available": false
+     "available": true
     }
    ]
   },
@@ -4547,7 +4547,13 @@
    "title": "Interstate SLA1116 Battery (2-Pack): High-Performance Sealed Lead Acid",
    "url": "https://store.ctr-electronics.com/products/interstate-sla-battery-x-2",
    "type": "",
-   "tags": [],
+   "tags": [
+    "SLA 1116",
+    "Sealed Lead Acid",
+    "batteries",
+    "battery",
+    "interstate battery"
+   ],
    "description": "Power your projects with the Interstate SLA1116 Sealed Lead Acid (SLA) battery 2-pack. Featuring low internal resistance and high-quality lead, this battery is a top choice for demanding applications, including FIRST\u00ae Robotics Competition (FRC) teams, robotics projects, backup power systems, and various portable electronics. This offering includes two (2) Interstate SLA1116 batteries, delivering reliable and consistent power. Batteries ship in a dedicated package, weighing approximately 26 lbs for the pair, separate from other ordered items.\nThis product does NOT qualify for free or international shipping.",
    "variants": [
     {
@@ -6480,7 +6486,7 @@
      "sku": "23-494848",
      "title": "100 ft Spool - $0.30 per foot - Qty = number of spools",
      "price": "31.49",
-     "available": false
+     "available": true
     }
    ]
   },
@@ -8217,7 +8223,7 @@
      "sku": "BDL-SX2TR1",
      "title": "X2 / Tube Mount / X1/X2",
      "price": "274.98",
-     "available": false
+     "available": true
     },
     {
      "sku": "BDL-SX2TR3",
@@ -8229,7 +8235,7 @@
      "sku": "BDL-SX2iCR1",
      "title": "X2i / Corner Mount / X1/X2",
      "price": "299.98",
-     "available": false
+     "available": true
     },
     {
      "sku": "BDL-SX2iCR3",
@@ -8286,7 +8292,7 @@
      "sku": "WCP-KIT-0099",
      "title": "X1/X2",
      "price": "74.99",
-     "available": false
+     "available": true
     },
     {
      "sku": "WCP-KIT-0100",

@@ -11103,6 +11103,21 @@
    ]
   },
   {
+   "title": "1x80A Motor Controller",
+   "url": "https://www.gobilda.com/1x80a-motor-controller/",
+   "type": "",
+   "tags": [],
+   "description": "This beast of a motor controller is ready to proportionally control the speed and direction of your brushed DC motor!\nIts single channel can handle 80A continuously and up to 200A peak! The 43mm width coincides perfectly with the inside width of goBILDA&reg; Channel for ease of mounting. Whether you fasten it from the sides using the threaded holes, or utilize the thru-holes and mount it to a flat surface, the required hardware is conveniently provided with the motor controller so that you can attach it how you&rsquo;d like.\nPower Input:Supply anywhere between 9 - 30V to the XT90 connector to power your motor. The voltage you provide to the motor controller will be passed on to the motor that you intend to control.\nSignal Input:Plug an R/C receiver, Arduino, or any source of a standard PWM signal into the channel port. We&rsquo;ve provided male-to-male servo extensions to make wiring clean and simple. The beefy BEC will supply 6V and 6A out to the servo controller generating the PWM signal via the + pin so that you can drive servos and other devices from any remaining available channels on your servo controller.\nOutput:The motor controller is able to handle 80A of continuous current and 120A of burst! While the motor controller has built-in over-current protection to protect it from damage, we recommend that you pair it with a motor (or, motors, in the scenario where you're running multiple motors with the single channel) that will pull less than the rated continuous current of 80A. The motor controller includes male 6mm bullet connectors so that you can solder them to the wires of your chosen motor(s). The bullets are able to accept up to 10awg wire. When choosing wire, be sure to pair the wire gauge according to the current draw of the motor.\nSafety Features:\nReverse-Voltage Protection\nOver-Current / Short-Circuit Protection\nOver-Temperature Protection\nSignal Arm Zone\nIncluded Components:\nSKU\nQty\nName\nN/A\n1\n2x80A Motor Controller\n2800-0004-0012\n4\nM4 x 0.7mm Zinc-Plated Socket Head Screw (12mm Length)\n2800-0004-0016\n4\nM4 x 0.7mm Zinc-Plated Socket Head Screw (16mm Length)\n2812-0004-0007\n4\nM4 x 0.7mm Nylock Nut\n3804-1717-0100\n1\n4\" Length Male to Male Servo Extension\nN/A\n2\n6mm Male Bullet Connector\nN/A\n1\nBlack Heat Shrink",
+   "variants": [
+    {
+     "sku": "3105-0101-0080",
+     "title": "Default Title",
+     "price": "69.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "2:1 Ratio Bevel Gear Set (6mm D-Bore Pinion Gear)",
    "url": "https://www.gobilda.com/2-1-ratio-bevel-gear-set-6mm-d-bore-pinion-gear/",
    "type": "",
@@ -14743,6 +14758,21 @@
      "sku": "3105-0201-0040",
      "title": "Default Title",
      "price": "139.99",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "2x80A Motor Controller",
+   "url": "https://www.gobilda.com/2x80a-motor-controller-v2/",
+   "type": "",
+   "tags": [],
+   "description": "This beast of a motor controller is ready to proportionally control the speed and direction of your brushed DC motors!\nEach of the two channels can handle 80A continuously and up to 160A peak! The 43mm width coincides perfectly with the inside width of goBILDA&reg; Channel for ease of mounting. Whether you fasten it from the sides using the threaded holes, or utilize the thru-holes and mount it to a flat surface, the required hardware is conveniently provided with the motor controller so that you can attach it how you&rsquo;d like.\nPower Input:Supply anywhere between 9 - 30V to the XT90 connector to power your motors. The voltage you provide to the motor controller will be passed on to the motor(s) that you intend to control.\nSignal Input:Plug an R/C receiver, Arduino, or any source of a standard PWM signal into the Channel 1 and/or Channel 2 ports. We&rsquo;ve provided male-to-male servo extensions to make wiring clean and simple. The beefy BEC will supply 6V and 6A out to the device generating the PWM signal via the + pins so that you can drive servos and other devices from any remaining available channels on your servo controller.\nOutput:Each channel of the motor controller can handle up to 80A! You can plug in motors (as many as you&rsquo;d like) to each of the two channels, so long as you do not surpass the current limit of that channel. This motor controller comes with bullet connectors: you can solder them onto the wires of your motor, or build a harness to supply power to multiple motors.\nSaftey Features:\nReverse-Voltage Protection\nOver-Current / Short-Circuit Protection\nOver-Temperature Protection\nSignal Arm Zone\nIncluded Components:\nSKU\nQty\nName\nN/A\n1\n2x80A Motor Controller\n2800-0004-0012\n4\nM4 x 0.7mm Zinc-Plated Socket Head Screw (12mm Length)\n2800-0004-0016\n4\nM4 x 0.7mm Zinc-Plated Socket Head Screw (16mm Length)\n2812-0004-0007\n4\nM4 x 0.7mm Nylock Nut\n3804-1717-0100\n2\n4\" Length Male to Male Servo Extension\nN/A\n4\n6mm Male Bullet Connector\nN/A\n1\nBlack Heat Shrink",
+   "variants": [
+    {
+     "sku": "3105-0202-0080",
+     "title": "Default Title",
+     "price": "159.99",
      "available": true
     }
    ]
@@ -20793,6 +20823,21 @@
    ]
   },
   {
+   "title": "6mm Bullet Connector Pack (Male x 2, Female x 2)",
+   "url": "https://www.gobilda.com/6mm-bullet-connector-pack-male-x-2-female-x-2/",
+   "type": "",
+   "tags": [],
+   "description": "",
+   "variants": [
+    {
+     "sku": "3803-4647-0202",
+     "title": "Default Title",
+     "price": "3.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "6mm D-Shaft (Stainless Steel, 160mm Length)",
    "url": "https://www.gobilda.com/6mm-d-shaft-stainless-steel-160mm-length/",
    "type": "",
@@ -24408,6 +24453,21 @@
    ]
   },
   {
+   "title": "GripForce\u00ae Paddle Wheel (8mm REX\u00ae Bore, 96mm Diameter, 30A Durometer)",
+   "url": "https://www.gobilda.com/gripforce-paddle-wheel-8mm-rex-bore-96mm-diameter-30a-durometer/",
+   "type": "",
+   "tags": [],
+   "description": "This &Oslash;96mm GripForce&reg; Paddle Wheel is a 30A durometer silicone rubber intake wheel, featuring GripForce&reg; tread engineered to provide increased surface area.\nThe Paddles\nThe 24mm-wide paddles provide broad contact surfaces designed for assertive engagement. The spacing between paddles leaves ample clearance for game elements to enter the intake. The symmetrical design is direction-agnostic, allowing the wheel to be installed in either orientation without affecting its interaction with game elements.\nMounting\nThe six-sided 8mm REX&reg; bore allows multiple Paddle Wheels on the same shaft to be mounted either in alignment or offset by 60&deg;. This gives teams a simple way to tune the relative engagement timing of multiple wheels to suit their intake geometry and desired interaction with game elements. The plastic core fits directly onto 8mm REX&reg; shafting, providing a secure positive drive interface for torque transmission. The wheel can be positioned along the shaft and secured axially using collars, e-clips, or adjacent components, allowing teams flexibility in how they integrate it into their intake assemblies.",
+   "variants": [
+    {
+     "sku": "3634-4008-0096",
+     "title": "Default Title",
+     "price": "8.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "GripForce\u00ae Vector Intake Mecanum Wheel (\u00d848mm, Left-Slant, 30A Durometer Rollers, 8mm REX\u00ae Bore)",
    "url": "https://www.gobilda.com/gripforce-vector-intake-mecanum-wheel-48mm-left-slant-30a-durometer-rollers-8mm-rex-bore/",
    "type": "",
@@ -24993,6 +25053,36 @@
    ]
   },
   {
+   "title": "Legend-350 Super-Duty Gear Motor (12-24V, 330RPM, 65 ft-lbs, 124mm Length 12mm REX\u00ae Shaft)",
+   "url": "https://www.gobilda.com/legend-350-super-duty-gear-motor-12-24v-330rpm-65-ft-lbs-124mm-length-12mm-rex-shaft/",
+   "type": "",
+   "tags": [],
+   "description": "The Legend-350 Super-Duty Gear Motor delivers 65 ft-lbs of torque and 330 RPM at 24V from a 350-watt brushed motor. There is an old saying in the car world: there is no replacement for displacement, and the same principle rings true here. The Legend-350's size gives it the thermal mass to stay cool under sustained loads that would quickly overheat a smaller motor. The Legend-350 provides reliable, sustainable torque without introducing the complexity of a brushless system. With this motor, it is easy to build creations that move hundreds of pounds without breaking a sweat!\nMounting\nThe offset gearbox positions the body of the motor to one side of the output shaft, giving you the flexibility to mount it in different orientations. Mount the motor up for maximum ground clearance, down for a low center of gravity, or forward or back for a balance of the two that may tuck the body of the motor within your chassis frame. On-pattern holes on the gearbox face mount directly to goBILDA&reg; channel, and a downloadable drill template is available for drilling mounting holes into wood, metal, and other custom materials.\nPower & Control\nThe Legend-350 accepts 12&ndash;24VDC input. The motor&rsquo;s wires are wrapped in a braided cable sleeve for a clean look and added abrasion resistance, and terminate in 6mm bullet connectors so no soldering is required. As a brushed motor, it can run with as little as a switch and a battery. For proportional speed and direction control, pair it with the 1x80A or 2x80A Motor Controller to run from an RC transmitter and receiver, a microcontroller, or anything that outputs a PWM signal.\nOutput\nThe 12mm REX&reg; output shaft is available in two lengths: this 124mm version and a 64mm version. The shaft is compatible with goBILDA&reg; hubs, sprockets, and other 12mm REX&reg; components for driving wheels, arms, or chain-driven power transmission. Unlike standalone 12mm REX&reg; shafting, the shaft on this motor has an M8 threaded hole in its end, and an M8 bolt and 8mm ID washer are included. For applications with high axial loads, such as a direct-drive skid-steer chassis scrubbing through turns under heavy weight, the M8 hole provides a simple way to add secondary retention to a clamping hub. The hub can be bottomed against steel spacers that prohibit the hub from moving inward, while the 8mm washer and M8 bolt provide an outboard stop to keep the hub from moving outward, giving your workhorse chassis a drivetrain that stays locked in place and ready to haul.\n\u26a0\ufe0fWARNING: Stalling this motor may cause irreparable damage!This motor is extremely high-power. Use extreme caution when using it in applications with hard limits, such as linear slides and rotating arms.\nMounting & Hardware\nPower & Control\nOutput",
+   "variants": [
+    {
+     "sku": "5400-0124-0010",
+     "title": "Default Title",
+     "price": "119.99",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Legend-350 Super-Duty Gear Motor (12-24V, 330RPM, 65 ft-lbs, 64mm Length 12mm REX\u00ae Shaft)",
+   "url": "https://www.gobilda.com/legend-350-super-duty-gear-motor-12-24v-330rpm-65-ft-lbs-64mm-length-12mm-rex-shaft/",
+   "type": "",
+   "tags": [],
+   "description": "The Legend-350 Super-Duty Gear Motor delivers 65 ft-lbs of torque and 330 RPM at 24V from a 350-watt brushed motor. There is an old saying in the car world: there is no replacement for displacement, and the same principle rings true here. The Legend-350's size gives it the thermal mass to stay cool under sustained loads that would quickly overheat a smaller motor. The Legend-350 provides reliable, sustainable torque without introducing the complexity of a brushless system. With this motor, it is easy to build creations that move hundreds of pounds without breaking a sweat!\nMounting\nThe offset gearbox positions the body of the motor to one side of the output shaft, giving you the flexibility to mount it in different orientations. Mount the motor up for maximum ground clearance, down for a low center of gravity, or forward or back for a balance of the two that may tuck the body of the motor within your chassis frame. On-pattern holes on the gearbox face mount directly to goBILDA&reg; channel, and a downloadable drill template is available for drilling mounting holes into wood, metal, and other custom materials.\nPower & Control\nThe Legend-350 accepts 12&ndash;24VDC input. The motor&rsquo;s wires are wrapped in a braided cable sleeve for a clean look and added abrasion resistance, and terminate in 6mm bullet connectors so no soldering is required. As a brushed motor, it can run with as little as a switch and a battery. For proportional speed and direction control, pair it with the 1x80A or 2x80A Motor Controller to run from an RC transmitter and receiver, a microcontroller, or anything that outputs a PWM signal.\nOutput\nThe 12mm REX&reg; output shaft is available in two lengths: this 64mm version and a 124mm version. The shaft is compatible with goBILDA&reg; hubs, sprockets, and other 12mm REX&reg; components for driving wheels, arms, or chain-driven power transmission. Unlike standalone 12mm REX&reg; shafting, the shaft on this motor has an M8 threaded hole in its end, and an M8 bolt and 8mm ID washer are included. For applications with high axial loads, such as a direct-drive skid-steer chassis scrubbing through turns under heavy weight, the M8 hole provides a simple way to add secondary retention to a clamping hub. The hub can be bottomed against steel spacers that prohibit the hub from moving inward, while the 8mm washer and M8 bolt provide an outboard stop to keep the hub from moving outward, giving your workhorse chassis a drivetrain that stays locked in place and ready to haul.\n\u26a0\ufe0fWARNING: Stalling this motor may cause irreparable damage!This motor is extremely high-power. Use extreme caution when using it in applications with hard limits, such as linear slides and rotating arms.\nMounting & Hardware\nPower & Control\nOutput",
+   "variants": [
+    {
+     "sku": "5400-0064-0010",
+     "title": "Default Title",
+     "price": "119.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "Limelight 3A Smart Camera",
    "url": "https://www.gobilda.com/limelight-3a-smart-camera/",
    "type": "",
@@ -25113,11 +25203,11 @@
    ]
   },
   {
-   "title": "M4 Button Head Screw Assortment Pack (600 Pcs)",
-   "url": "https://www.gobilda.com/m4-button-head-screw-assortment-pack-600-pcs/",
+   "title": "M4 Button Head Screw Assortment Pack - 550 Pcs",
+   "url": "https://www.gobilda.com/m4-button-head-screw-assortment-pack-550-pcs/",
    "type": "",
    "tags": [],
-   "description": "Bundle Contents:\nSKUQtyName\n2811-0004-0007\n2\nM4 x 0.7 Zinc-Plated Hex Nuts- 25 Pack\n2812-0004-0007\n6\nM4 x 0.7 Zinc-Plated Nylock Nuts- 25 Pack\n2810-0004-0008\n2\nM4 x 7.6mm OD Zinc-Plated Lock Washer- 25 Pack\n2801-0004-0008\n4\nM4 x 8mm OD Zinc-Plated Washer- 25 Pack\n2802-0004-0006\n3\n6mm Length, M4 Thread, 0.70mm Pitch Zinc-Plated Button-Head Cap Screw- 25 Pack\n2802-0004-0008\n3\n8mm Length, M4 Thread, 0.70mm Pitch Zinc-Plated Button-Head Cap Screw- 25 Pack\n2802-0004-0010\n1\n10mm Length, M4 Thread, 0.70mm Pitch Zinc-Plated Button-Head Cap Screw- 25 Pack\n2802-0004-0012\n1\n12mm Length, M4 Thread, 0.70mm Pitch Zinc-Plated Button-Head Cap Screw- 25 Pack\n2802-0004-0016\n1\n16mm Length, M4 Thread, 0.70mm Pitch Zinc-Plated Button-Head Cap Screw- 25 Pack\n2802-0004-0055\n1\n55mm Length, M4 Thread, 0.70mm Pitch Zinc-Plated Button-Head Cap Screw- 25 Pack",
+   "description": "Bundle Contents:\nSKU\nQty\nName\n2801-0004-0008\n4\n2801 Series Zinc Plated Steel Washer (4mm ID x 8mm OD) - 25 Pack\n2802-0004-0006\n1\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 6mm Length) - 25 Pack\n2802-0004-0008\n3\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 8mm Length) - 25 Pack\n2802-0004-0010\n3\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 10mm Length) - 25 Pack\n2802-0004-0012\n1\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 12mm Length) - 25 Pack\n2802-0004-0016\n1\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 16mm Length) - 25 Pack\n2802-0004-0018\n1\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 18mm Length) - 25 Pack\n2802-0004-0022\n1\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 22mm Length) - 25 Pack\n2802-0004-0060\n1\n2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 60mm Length) - 25 Pack\n2812-0004-0007\n6\nM4 x 0.7mm Nylock Nut (25 Pack)",
    "variants": [
     {
      "sku": "3201-0004-0002",
@@ -27408,6 +27498,21 @@
    ]
   },
   {
+   "title": "Slip-Fit Steel Sprocket (12mm REX\u00ae Bore, 8mm Pitch, 10T)",
+   "url": "https://www.gobilda.com/slip-fit-steel-sprocket-12mm-rex-bore-8mm-pitch-10t/",
+   "type": "",
+   "tags": [],
+   "description": "This 10-tooth Slip-Fit Steel Sprocket drives 8mm pitch (05B) chain from a 12mm REX&reg; bore. At the smallest tooth count that this bore and pitch allow, it produces a compact sprocket diameter that provides generous clearance between the chain and surrounding structure. When running inside 1120 Series U-Channel, for example, the chain stays well clear of the channel walls.\nThis sprocket has a hardened steel finish that provides incredible wear and corrosion resistance without risk of chipping or flaking.\nAs a slip-fit design, this sprocket slides onto 12mm REX&reg; shafting and relies on adjacent components such as a collar, hub, or bearing inner race for axial constraint.",
+   "variants": [
+    {
+     "sku": "3316-4012-0010",
+     "title": "Default Title",
+     "price": "9.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "Micro Limit Switch (No Lever) - 2 Pack",
    "url": "https://www.gobilda.com/spdt-miniature-limit-switch-2-pack/",
    "type": "",
@@ -28818,6 +28923,21 @@
    ]
   },
   {
+   "title": "XT90 to XT60 Y-Harness (Single FH-MC XT90 to Dual MH-FC XT60, 300mm Length)",
+   "url": "https://www.gobilda.com/xt90-to-xt60-y-harness-single-fh-mc-xt90-to-dual-mh-fc-xt60-300mm-length/",
+   "type": "",
+   "tags": [],
+   "description": "This 300mm length wire harness breaks out power from a XT90 input between two XT60 outputs.",
+   "variants": [
+    {
+     "sku": "3805-4015-0300",
+     "title": "Default Title",
+     "price": "12.99",
+     "available": true
+    }
+   ]
+  },
+  {
    "title": "XT90 Y-Harness (Single FH-MC XT90 to Dual MH-FC XT90, 300mm Length)",
    "url": "https://www.gobilda.com/xt90-y-harness-single-fh-mc-xt90-to-dual-mh-fc-xt90-300mm-length/",
    "type": "",
@@ -29255,6 +29375,7 @@
   "https://www.gobilda.com/rd-6mm-bore-bearings/",
   "https://www.gobilda.com/rd-6mm-bore-clamping-mounts/",
   "https://www.gobilda.com/rd-6mm-bore-couplers-1/",
+  "https://www.gobilda.com/rd-6mm-bullet-connector-wiring/",
   "https://www.gobilda.com/rd-6mm-d-bore-5mm-htd-timing-pulleys/",
   "https://www.gobilda.com/rd-6mm-d-bore-hubs-1/",
   "https://www.gobilda.com/rd-6mm-d-bore-set-screw-pinion-gears/",
@@ -29345,6 +29466,7 @@
   "https://www.gobilda.com/rd-jst-xh-series-connector-wiring/",
   "https://www.gobilda.com/rd-jumper-wires-1/",
   "https://www.gobilda.com/rd-large-size-servos-1/",
+  "https://www.gobilda.com/rd-legend-350-super-duty-gear-motors/",
   "https://www.gobilda.com/rd-lights/",
   "https://www.gobilda.com/rd-lightweight-set-screw-hubs-16mm-pattern-1/",
   "https://www.gobilda.com/rd-limit-switches-1/",

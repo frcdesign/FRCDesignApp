@@ -24272,13 +24272,13 @@
       "name": "Countersunk",
       "sizes": {
         "IN_1_8": {
-          "diameter": 0.005715,
-          "height": 0.000733235,
+          "diameter": 0.005588,
+          "height": 0.000696573,
           "countersunk": true
         },
         "IN_5_32": {
-          "diameter": 0.0072644,
-          "height": 0.000951372,
+          "diameter": 0.0071374,
+          "height": 0.00091471,
           "countersunk": true
         },
         "IN_3_16": {

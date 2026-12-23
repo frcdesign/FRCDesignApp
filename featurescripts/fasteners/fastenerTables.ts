@@ -1229,8 +1229,9 @@ export function retainerName(type: string, size: string): string {
 }
 
 // Rivets: FRC's blind rivets, dome headed or countersunk, aluminum or steel, by diameter and grip range. Dimensions are
-// IFI-114's nominal ones, within 0.02 in of REV's model of its 3/16 in rivets. The body is one diameter past the longest
-// grip, between REV's model (0.85) and AndyMark's listed 3/16 in, 0.126 to 0.250 in rivet (1.07)
+// IFI-114's, within 0.02 in of REV's model of its 3/16 in rivets. IFI-114 gives a countersunk head's height only as a
+// maximum, which its sharp cone stays under. The body is one diameter past the longest grip, between REV's model (0.85)
+// and AndyMark's listed 3/16 in, 0.126 to 0.250 in rivet (1.07)
 
 export class RivetDimensions {
     constructor(
@@ -1261,9 +1262,9 @@ export const RIVET_COUNTERSINK_ANGLE = 120;
 
 export const RIVET_SIZES: Record<string, RivetDimensions> = {
     // #30, #20, and #11 drills
-    IN_1_8: new RivetDimensions(F(1, 8), 0.25, 0.04, 0.1285, 0.077, 0.225),
-    IN_5_32: new RivetDimensions(F(5, 32), 0.312, 0.05, 0.161, 0.09, 0.286),
-    IN_3_16: new RivetDimensions(F(3, 16), 0.375, 0.06, 0.191, 0.11, 0.348)
+    IN_1_8: new RivetDimensions(F(1, 8), 0.25, 0.04, 0.1285, 0.076, 0.22),
+    IN_5_32: new RivetDimensions(F(5, 32), 0.312, 0.05, 0.161, 0.095, 0.281),
+    IN_3_16: new RivetDimensions(F(3, 16), 0.375, 0.06, 0.191, 0.114, 0.348)
 };
 const RIVET_DIAMETER_NAMES: Record<string, string> = { IN_1_8: "1/8 in", IN_5_32: "5/32 in", IN_3_16: "3/16 in" };
 // The screw whose clearance hole each fits, which is how FRC names a hole
