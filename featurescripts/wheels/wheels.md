@@ -167,19 +167,23 @@ thickness comes from the outline. The hub radius holds the hub's volume, less po
 taper under 0.3 mm is built flat: OpenCascade fails intersecting a cone so nearly flat. With an even count a tooth
 points along X; with an odd one, two teeth straddle X, as the vendors' models have them.
 
-`flywheel` lists the flywheels. `lib/flywheel.ts` reads a bolt circle, rings and windows off the layers, and each
-face's chamfer off the outline. A run of three or more layers from a face, each holding a ring round the hub, is a
-recess, as WCP's 4 in stainless flywheel has in each face. Each of its walls is fitted to the rings' radii as a
-straight draft with a fillet at the floor, by a grid search refined three times (`fitWall`). `cutRecess` revolves that
-profile and cuts it.
+`revolved`, `flywheel` and `molded` hold their wheels' dimensions written out, in `lib/revolved.ts`, `lib/flywheel.ts`
+and `lib/molded.ts`: each was measured once off its model, whose size and volume are beside it for the geometry test.
 
-A kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
+- `buildFlywheel` revolves a disc and cuts its bore, bolt circles, recesses, windows and nut pockets. `cutRecess`
+  revolves a recess's profile, its walls drafted and filleted at the floor, as in both faces of WCP's 4 in stainless
+  flywheel.
+- A flywheel's `triangle` bore is a hex with every other side bowed out to an arc (`triangleBore`).
+- `buildMoldedWheel` revolves a wheel's profile and cuts it. Both faces are alike, so each cut is listed once: through
+  the wheel, or down to its `floor` in each face. A window can leave a `boss` round a screw on each spoke.
+
+Every other kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
 bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`). `lib/common.ts` also
 writes the bores `boreField` doesn't:
 
 - `nubBoreField`: AndyMark's 8 mm nub, with the nub's holes, for a wheel whose builder doesn't cut them.
 - `roundNubBoreField`: the nub's round bore alone, for the Stealth wheels, which cut the holes themselves.
-- `outlineBoreField`: any loop of the model's, as a flywheel's triangle.
+- `outlineBoreField`: any loop of the model's.
 
 `wheelGeometry.fs` holds what builders share:
 
@@ -273,7 +277,14 @@ operation fails the feature.
 - REV's 4 in flap wheels on hex (REV-21-2704 to REV-21-2706) and WCP's stainless flywheel are measured from STEP files
   off their vendors' sites.
 - The flywheels' models are exported from the Wheels document, but WCP's 4 in stainless flywheel's, which is WCP's
-  STEP file. It builds 0.13% over its model's volume.
+  STEP file.
+- Revolved wheels build within 1% of their models' volumes, and flywheels and molded wheels within 1.2%. What they leave
+  out:
+  - The chamfer round SDS's brass flywheel's recess. Its windows are 0.2 mm short of the recess's walls: brepkit can't
+    cut both on one cylinder.
+  - The rounded corners of the nut pockets in The Thrifty Bot's 3 in flywheel.
+  - The crown of the Plaction wheels' tread groove, 0.4 mm on its radius, and the ring under each of its lips.
+  - The taper at the mouths of the SmoothGrip's pockets.
 - Wheels whose vendor publishes no weight, so they have no mass override:
   - AndyMark's 4 in compliant wheels (am-3480, am-3562, am-3563): AndyMark gives a range, 0.228 to 0.269 lb.
   - AndyMark's compliant stars (am-5740, am-5123, am-5709, am-5124): AndyMark gives one weight, 0.085 lb, for its 3
@@ -289,8 +300,8 @@ operation fails the feature.
 - The steel flywheels' material is assumed: AndyMark, The Thrifty Bot and Swyft don't publish it.
 - The Thrifty Bot's roller pulley's material isn't published; it's taken as polycarbonate, as AndyMark's rollers are.
 - The Tread Pattern Wheels folder's models are exported from FRCDesign's Wheels document, with their hardware stripped
-  (solids under 1% of the largest, 5% for the 4 in Plaction wheel). The Plaction wheels' solids are fused into one
-  before measuring: unfused, OpenCascade's cuts failed on their overlapping solids.
+  (solids under 1% of the largest, 5% for the 4 in Plaction wheel). The Plaction wheels were measured
+  with their solids fused into one.
 - Left to do from the Tread Pattern Wheels folder:
   - REV's ION Traction wheels: their treads are thousands of B-spline faces, which `reduce-model.ts` can't section,
     and models reduced from a mesh of them have edges OpenCascade's booleans can't cut.

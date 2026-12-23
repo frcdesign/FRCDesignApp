@@ -56,3 +56,12 @@ export function testWindowsTooNarrowForTheirFilletsAreRefused()
                 windowSection(mergeMaps(WINDOW, { "spoke" : 20 * millimeter }));
             }), "too narrow");
 }
+
+export function testHexSectionIsAcrossItsFlats()
+{
+    const section = hexSection(23 * millimeter, 10 * millimeter, 30 * degree);
+    expectEqual(size(section), 6);
+    // Turned 30 degrees, a flat faces the axis
+    expectTolerantEquals(section[2][1], 18);
+    expectTolerantEquals(section[2][3], 18);
+}

@@ -18,7 +18,7 @@ interface Pattern {
 
 type Cut = Pattern &
     (
-        | { shape: "window"; inner: number; outer: number; spoke: number; innerFillet: number; outerFillet: number }
+        | { shape: "window"; inner: number; outer: number; spoke: number; innerFillet: number; outerFillet: number; /** What it leaves round a screw on each spoke, `radius` from the axis. */ boss?: { radius: number; diameter: number } }
         | { shape: "slot"; inner: number; outer: number; slotWidth: number; innerFillet: number; outerFillet: number }
         | { shape: "round"; radius: number; diameter: number }
         /** Nut pockets, `turn` degrees from a corner pointing out. */
@@ -49,15 +49,17 @@ const WHEELS: Record<string, MoldedWheel> = {
         width: 34.925,
         bore: 24.384,
         bearing: { diameter: 28.574, depth: 6.349 },
-        hubDiameter: 50.165,
+        // Its windows cut it back to 48.7 between its bosses
+        hubDiameter: 54.6,
         faceWidth: 26.798,
         faceDiameter: 115.822,
         rim: { width: 25.4, innerDiameter: 127.278, chamfer: 1.5 },
         cuts: [
-            { shape: "window", count: 12, angle: 15, floor: 1.27, inner: 16.676, outer: 22.218, spoke: 1.504, innerFillet: 0, outerFillet: 3.838 },
+            // The largest first: the wheel builds in a quarter of the time
+            { shape: "window", count: 6, angle: 30, floor: 1.27, inner: 24.346, outer: 63.5, spoke: 3.41, innerFillet: 0, outerFillet: 0, boss: { radius: 23.812, diameter: 7.46 } },
+            { shape: "window", count: 6, angle: 30, inner: 34.37, outer: 53.737, spoke: 22.602, innerFillet: 6.35, outerFillet: 6.35 },
             screws(3.988),
-            { shape: "window", count: 6, angle: 30, floor: 1.27, inner: 24.455, outer: 63.5, spoke: 3.431, innerFillet: 3.843, outerFillet: 0 },
-            { shape: "window", count: 6, angle: 30, inner: 34.37, outer: 53.737, spoke: 22.602, innerFillet: 6.35, outerFillet: 6.35 }
+            { shape: "window", count: 12, angle: 15, floor: 1.27, inner: 16.676, outer: 22.218, spoke: 1.504, innerFillet: 0, outerFillet: 3.838 }
         ],
         volume: 216499.324
     },
@@ -110,7 +112,7 @@ const WHEELS: Record<string, MoldedWheel> = {
             // Before the windows, which brepkit can't cut these beside
             { shape: "hex", count: 6, angle: 0, floor: 8.636, radius: 92.456, across: 9.685, turn: 0 },
             { shape: "round", count: 6, angle: 0, radius: 92.456, diameter: 5.476 },
-            { shape: "window", count: 6, angle: 30, floor: 2.032, inner: 32.377, outer: 95.639, spoke: 5.49, innerFillet: 9.153, outerFillet: 5.253 },
+            { shape: "window", count: 6, angle: 30, floor: 2.032, inner: 32.377, outer: 95.639, spoke: 4.2, innerFillet: 9.153, outerFillet: 0, boss: { radius: 92.456, diameter: 14.72 } },
             { shape: "window", count: 6, angle: 30, inner: 36.853, outer: 90.909, spoke: 13.868, innerFillet: 4.678, outerFillet: 6.061 }
         ],
         volume: 240507.161
@@ -122,7 +124,7 @@ const degrees = (value: number): string => `${number(value)} * degree`;
 function shapeFields(cut: Cut): Record<string, string> {
     switch (cut.shape) {
         case "window":
-            return { inner: mm(cut.inner), outer: mm(cut.outer), spoke: mm(cut.spoke), innerFillet: mm(cut.innerFillet), outerFillet: mm(cut.outerFillet) };
+            return { inner: mm(cut.inner), outer: mm(cut.outer), spoke: mm(cut.spoke), innerFillet: mm(cut.innerFillet), outerFillet: mm(cut.outerFillet), ...(cut.boss && { boss: fsFields({ radius: mm(cut.boss.radius), diameter: mm(cut.boss.diameter) }) }) };
         case "slot":
             return { inner: mm(cut.inner), outer: mm(cut.outer), slotWidth: mm(cut.slotWidth), innerFillet: mm(cut.innerFillet), outerFillet: mm(cut.outerFillet) };
         case "round":
@@ -164,5 +166,5 @@ export const MOLDED: WheelKind = {
             cuts: "[" + wheel.cuts.map(cutFields).join(", ") + "]"
         };
     },
-    tolerance: 0.01
+    tolerance: 0.015
 };

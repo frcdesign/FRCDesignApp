@@ -180,5 +180,5 @@ export const FLYWHEEL: WheelKind = {
             })
         };
     },
-    tolerance: 0.01
+    tolerance: 0.015
 };

@@ -15,7 +15,8 @@ import(path : "wheels/wheelGeometry.fs", version : "");
  *
  * Each of its `cuts` is `count` copies of a section evenly round the axis, the first `angle` from X, cut through the
  * wheel, or into each face down to the height `floor`: a `"window"` between spokes (`windowSection`), a `"slot"` with
- * parallel sides (`slotSection`), a `"round"` hole or a `"hex"` pocket.
+ * parallel sides (`slotSection`), a `"round"` hole or a `"hex"` pocket. A window can leave a `boss` round
+ * the middle of each spoke's end, `boss.radius` from the axis.
  */
 export function buildMoldedWheel(context is Context, id is Id, model is map) returns Query
 {
@@ -113,12 +114,43 @@ function cutPattern(context is Context, id is Id, body is Query, cut is map, hal
                     "endBound" : BoundingType.BLIND,
                     "endDepth" : range[1]
                 });
+        if (cut.boss != undefined)
+        {
+            leaveBosses(context, id + ("bosses" ~ i), qCreatedBy(id + ("extrude" ~ i), EntityType.BODY), cut, halfWidth);
+        }
         opBoolean(context, id + ("cut" ~ i), {
                     "tools" : qCreatedBy(id + ("extrude" ~ i), EntityType.BODY),
                     "targets" : body,
                     "operationType" : BooleanOperationType.SUBTRACTION
                 });
     }
+    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
+}
+
+/** Takes the wheel's boss on each spoke out of `windows`, the tools that cut them. */
+function leaveBosses(context is Context, id is Id, windows is Query, cut is map, halfWidth is ValueWithUnits)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    for (var k = 0; k < cut.count; k += 1)
+    {
+        const angle = cut.angle + (k + 0.5) * 360 * degree / cut.count;
+        skCircle(sketch, "boss" ~ k, { "center" : vector(cos(angle), sin(angle)) * cut.boss.radius, "radius" : cut.boss.diameter / 2 });
+    }
+    skSolve(sketch);
+    // Longer than the windows, so that no faces only touch
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "direction" : Z_DIRECTION,
+                "startBound" : BoundingType.BLIND,
+                "startDepth" : 2 * halfWidth,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : 2 * halfWidth
+            });
+    opBoolean(context, id + "leave", {
+                "tools" : qCreatedBy(id + "extrude", EntityType.BODY),
+                "targets" : windows,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
     cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
 }
 
