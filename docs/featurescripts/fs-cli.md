@@ -223,7 +223,7 @@ Every command takes the same kinds of targets as `fs push`, and `--help` lists e
 It names the branch and the content hash of what was pushed, without the line. It's written in the same call as the
 code, so it costs nothing and can't race another push. Pull, `fs diff` and every comparison strip it, so it never
 reaches git; `fs check` reports one that did, and `fs check --fix` removes it. Push FeatureScripts in a Preview
-writes the same line (see [environments.md](../architecture/environments.md#push-featurescripts)).
+writes the same line (see [environments.md](../architecture/environments.md)).
 
 A push sends only what its branch changed: files that differ from the merge-base with `main_branch` (B), uncommitted
 changes, and new files. On `main_branch` or `publish_branch`, without a `main_branch`, or with no merge-base, it
@@ -485,6 +485,8 @@ of every kind of parameter and UI hint (and groups nested in groups), for compar
 featurescripts/uiTestBench/uiTestBench.local.fs --set items=2`). To capture how Onshape draws a dialog, open it in Onshape and
 paste `fs/src/cli/ui-capture.js` into DevTools' console: it downloads the dialog as a self-contained HTML file, with what's
 typed and checked in it, the CSS rules which apply to it, and the icons it uses. It only reads the page.
+
+`fs run` runs a feature offline and draws what it makes: see [rendering.md](rendering.md#running-a-feature).
 
 `fs format` formats like the std library (see `fs/src/lsp/formatter.ts`): it keeps line breaks,
 indents blocks (Allman style, 4 spaces), keeps continuation lines where they are relative to their statement's first

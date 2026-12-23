@@ -354,7 +354,7 @@ describe("fastener configuration rules", () => {
         sameSet(DEFINITION.FRC.screws.keys().map((key) => key[1]), DEFINITION.IMPERIAL);
         sameSet(DEFINITION.FTC.screws.keys().map((key) => key[1]), DEFINITION.METRIC);
         expect(FTC_MANIFEST.sizes.map((size: any) => size.id)).toEqual(["M3", "M4"]);
-        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet"]);
+        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet", "shoulderScrew"]);
         sameSet(Object.keys(FTC_DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
         const retainers = (catalog: typeof DEFINITION.FRC) => new Set(catalog.retainers.keys().map((key) => joined(key.slice(1))));
         expect(retainers(DEFINITION.FRC)).toEqual(
@@ -507,14 +507,14 @@ describe("fastener configuration rules", () => {
 
     // FRCDesignApp fastens to a generated studio's connectors by the ids the manifest names, so its feature makes each
     // once, and no other
-    it.each(KINDS)("each feature makes the mate connectors its studio names (%s)", (kind) => {
+    it.each([...KINDS, "shoulderScrew"])("each feature makes the mate connectors its studio names (%s)", (kind) => {
         const studio = DEFINITION.STUDIOS[kind]!;
         const code = read("fasteners.fs");
         const start = code.indexOf(`export const ${studio.feature} = defineFeature(`);
         expect(start).toBeGreaterThanOrEqual(0);
         const end = code.indexOf("\n    });\n", start);
         const body = code.slice(start, end);
-        const named = [studio.mateConnector, studio.topMateConnector].filter(Boolean) as string[];
+        const named = [studio.mateConnector, studio.topMateConnector, studio.bottomMateConnector].filter(Boolean) as string[];
         const count = (text: string) => body.split(text).length - 1;
         expect(count("opMateConnector(") + count("addSeatMateConnector(")).toBe(named.length);
         for (const id of named) expect(body).toContain(`id + "${id}"`);
@@ -632,6 +632,48 @@ describe("rivets", () => {
     it("is FRC's alone", () => {
         expect(FTC_MANIFEST.rivets ?? []).toEqual([]);
         expect(FTC_MANIFEST.studios.rivet).toBeUndefined();
+    });
+});
+
+describe("shoulder screws", () => {
+    const records = MANIFEST.studios.shoulderScrew.records;
+    const byPart = (partNumber: string) => records.find((each: any) => each.partNumber === partNumber);
+
+    it("sells each part once, under its own part number", () => {
+        const partNumbers = records.map((each: any) => each.partNumber);
+        expect(partNumbers.every(Boolean)).toBe(true);
+        expect(new Set(partNumbers).size).toBe(partNumbers.length);
+    });
+
+    it("offers every shoulder screw FRCDesign has a part number for", () => {
+        const group = JSON.parse(read("vendor/frcdesign-shoulder-screws.json"));
+        const partNumbers = JSON.stringify(group).match(/\b\d{5}A\d{3}\b|\bWCP-\d{4}\b/g)!;
+        expect(partNumbers.length).toBeGreaterThan(0);
+        expect([...new Set(partNumbers)].filter((each) => !byPart(each))).toEqual([]);
+    });
+
+    it("names each by its head, and its stainless steel", () => {
+        expect(byPart("91259A542")).toMatchObject({ name: "1/4 x 1 in Shoulder Screw (#10-24)", material: "Steel" });
+        expect(byPart("90337A196")).toMatchObject({
+            name: "1/4 x 1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+            material: "Stainless Steel"
+        });
+        expect(byPart("WCP-0574").name).toBe("6 x 4 mm Ultra Low Profile Shoulder Screw (#8-32)");
+        expect(byPart("am-1617").name).toBe("3/8 x 3/8 in Shoulder Screw (5/16-18)");
+    });
+
+    it("prefers McMaster-Carr's standard thread length to its short one", () => {
+        const threadLength = (partNumber: string) =>
+            DEFINITION.SHOULDER_SCREWS.values().find((screw) => screw.stock.partNumber === partNumber)?.threadLength;
+        expect(threadLength("91259A542")).toBe(3 / 8);
+        expect(threadLength("94361A112")).toBe(5 / 32);
+        const half = DEFINITION.SHOULDER_SCREWS.get(["MCMASTER", "IN_1_4", "STANDARD", "NO_10_32", "IN_0_5"])!;
+        expect(half.stock.partNumber).toMatch(/^91259A/);
+        expect(half.threadLength).toBe(1 / 4);
+    });
+
+    it("is FRC's alone", () => {
+        expect(FTC_MANIFEST.studios.shoulderScrew).toBeUndefined();
     });
 });
 

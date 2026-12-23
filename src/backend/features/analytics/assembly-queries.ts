@@ -5,6 +5,7 @@ import {
     desc,
     eq,
     gte,
+    inArray,
     lte,
     sql,
     sum
@@ -39,9 +40,10 @@ import {
     dailyAssemblyOptionMetrics,
     dailyAssemblyRunMetrics,
     dailyAssemblyStackMetrics,
-    dailyFeatureUsers
+    dailyFeatureUsers,
+    dailySourceMetrics
 } from "./schema";
-import { AppFeature } from "./usage";
+import { AppFeature, UseSource } from "./usage";
 
 export async function getAutoAssemblyUsage(
     db: Db,
@@ -67,6 +69,7 @@ export async function getAutoAssemblyUsage(
         problemRows,
         errors,
         users,
+        sourceRows,
         set
     ] = await Promise.all([
         db.select().from(runs).where(inRange(runs.day)).all(),
@@ -138,8 +141,26 @@ export async function getAutoAssemblyUsage(
                 )
             )
             .get(),
+        db
+            .select({
+                key: dailySourceMetrics.source,
+                count: sum(dailySourceMetrics.count).mapWith(Number)
+            })
+            .from(dailySourceMetrics)
+            .where(
+                and(
+                    inRange(dailySourceMetrics.day),
+                    inArray(dailySourceMetrics.source, [
+                        UseSource.AUTO_ASSEMBLY,
+                        UseSource.FEATURESCRIPT_PARTS
+                    ])
+                )
+            )
+            .groupBy(dailySourceMetrics.source)
+            .all(),
         getFastenerSet(db)
     ]);
+    const inserts = countsOf(sourceRows);
 
     const pickMethods = zeroed(PickMethod);
     const sizings = zeroed(AssemblySizing);
@@ -204,6 +225,8 @@ export async function getAutoAssemblyUsage(
         maxThreadDepths: settings(AssemblyOption.MAX_THREAD_DEPTH),
         maxLengths: settings(AssemblyOption.MAX_LENGTH),
         holes: { ...zeroed(HoleResult), ...countsOf(holeRows) },
+        pickedInserts: inserts[UseSource.AUTO_ASSEMBLY] ?? 0,
+        declaredInserts: inserts[UseSource.FEATURESCRIPT_PARTS] ?? 0,
         stacks: stackUsage,
         vendorNames,
         checkProblems: { ...zeroed(ProblemKind), ...countsOf(problemRows) },

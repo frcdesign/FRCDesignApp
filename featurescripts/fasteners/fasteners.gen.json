@@ -22549,6 +22549,3020 @@
           "material": "Carbon Steel"
         }
       ]
+    },
+    "shoulderScrew": {
+      "name": "Shoulder screw",
+      "feature": "fastenerShoulderScrew",
+      "mateConnector": "mateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_125"
+          },
+          "name": "1/4 x 1/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A169",
+          "url": "https://www.mcmaster.com/91259A169/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_1875"
+          },
+          "name": "1/4 x 3/16 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A422",
+          "url": "https://www.mcmaster.com/91259A422/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_25"
+          },
+          "name": "1/4 x 1/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A533",
+          "url": "https://www.mcmaster.com/91259A533/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_3125"
+          },
+          "name": "1/4 x 5/16 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A534",
+          "url": "https://www.mcmaster.com/91259A534/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A535",
+          "url": "https://www.mcmaster.com/91259A535/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_4375"
+          },
+          "name": "1/4 x 7/16 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A469",
+          "url": "https://www.mcmaster.com/91259A469/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_5"
+          },
+          "name": "1/4 x 1/2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A537",
+          "url": "https://www.mcmaster.com/91259A537/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_625"
+          },
+          "name": "1/4 x 5/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A539",
+          "url": "https://www.mcmaster.com/91259A539/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_75"
+          },
+          "name": "1/4 x 3/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A540",
+          "url": "https://www.mcmaster.com/91259A540/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_0_875"
+          },
+          "name": "1/4 x 7/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A541",
+          "url": "https://www.mcmaster.com/91259A541/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1"
+          },
+          "name": "1/4 x 1 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A542",
+          "url": "https://www.mcmaster.com/91259A542/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_125"
+          },
+          "name": "1/4 x 1-1/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A509",
+          "url": "https://www.mcmaster.com/91259A509/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_25"
+          },
+          "name": "1/4 x 1-1/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A544",
+          "url": "https://www.mcmaster.com/91259A544/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_375"
+          },
+          "name": "1/4 x 1-3/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A471",
+          "url": "https://www.mcmaster.com/91259A471/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_5"
+          },
+          "name": "1/4 x 1-1/2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A546",
+          "url": "https://www.mcmaster.com/91259A546/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_625"
+          },
+          "name": "1/4 x 1-5/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A472",
+          "url": "https://www.mcmaster.com/91259A472/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_75"
+          },
+          "name": "1/4 x 1-3/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A102",
+          "url": "https://www.mcmaster.com/91259A102/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_1_875"
+          },
+          "name": "1/4 x 1-7/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A510",
+          "url": "https://www.mcmaster.com/91259A510/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_2"
+          },
+          "name": "1/4 x 2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A103",
+          "url": "https://www.mcmaster.com/91259A103/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_2_125"
+          },
+          "name": "1/4 x 2-1/8 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A474",
+          "url": "https://www.mcmaster.com/91259A474/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_2_25"
+          },
+          "name": "1/4 x 2-1/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A104",
+          "url": "https://www.mcmaster.com/91259A104/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_2_5"
+          },
+          "name": "1/4 x 2-1/2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A105",
+          "url": "https://www.mcmaster.com/91259A105/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_2_75"
+          },
+          "name": "1/4 x 2-3/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A500",
+          "url": "https://www.mcmaster.com/91259A500/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_3"
+          },
+          "name": "1/4 x 3 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A106",
+          "url": "https://www.mcmaster.com/91259A106/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_3_25"
+          },
+          "name": "1/4 x 3-1/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A101",
+          "url": "https://www.mcmaster.com/91259A101/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_3_5"
+          },
+          "name": "1/4 x 3-1/2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A110",
+          "url": "https://www.mcmaster.com/91259A110/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_3_75"
+          },
+          "name": "1/4 x 3-3/4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A107",
+          "url": "https://www.mcmaster.com/91259A107/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_4"
+          },
+          "name": "1/4 x 4 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A115",
+          "url": "https://www.mcmaster.com/91259A115/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_4_5"
+          },
+          "name": "1/4 x 4-1/2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A424",
+          "url": "https://www.mcmaster.com/91259A424/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_5"
+          },
+          "name": "1/4 x 5 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A425",
+          "url": "https://www.mcmaster.com/91259A425/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_5_5"
+          },
+          "name": "1/4 x 5-1/2 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A461",
+          "url": "https://www.mcmaster.com/91259A461/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_24",
+            "length": "IN_6"
+          },
+          "name": "1/4 x 6 in Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A462",
+          "url": "https://www.mcmaster.com/91259A462/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_25"
+          },
+          "name": "1/4 x 1/4 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A171",
+          "url": "https://www.mcmaster.com/91259A171/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_3125"
+          },
+          "name": "1/4 x 5/16 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A311",
+          "url": "https://www.mcmaster.com/94361A311/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A112",
+          "url": "https://www.mcmaster.com/94361A112/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_4375"
+          },
+          "name": "1/4 x 7/16 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A312",
+          "url": "https://www.mcmaster.com/94361A312/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_5"
+          },
+          "name": "1/4 x 1/2 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A172",
+          "url": "https://www.mcmaster.com/91259A172/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_5625"
+          },
+          "name": "1/4 x 9/16 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A313",
+          "url": "https://www.mcmaster.com/94361A313/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_625"
+          },
+          "name": "1/4 x 5/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A114",
+          "url": "https://www.mcmaster.com/94361A114/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_6875"
+          },
+          "name": "1/4 x 11/16 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A314",
+          "url": "https://www.mcmaster.com/94361A314/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_75"
+          },
+          "name": "1/4 x 3/4 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A173",
+          "url": "https://www.mcmaster.com/91259A173/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_8125"
+          },
+          "name": "1/4 x 13/16 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A315",
+          "url": "https://www.mcmaster.com/94361A315/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_875"
+          },
+          "name": "1/4 x 7/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A316",
+          "url": "https://www.mcmaster.com/94361A316/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_0_9375"
+          },
+          "name": "1/4 x 15/16 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A317",
+          "url": "https://www.mcmaster.com/94361A317/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1"
+          },
+          "name": "1/4 x 1 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A174",
+          "url": "https://www.mcmaster.com/91259A174/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_125"
+          },
+          "name": "1/4 x 1-1/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A318",
+          "url": "https://www.mcmaster.com/94361A318/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_25"
+          },
+          "name": "1/4 x 1-1/4 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A117",
+          "url": "https://www.mcmaster.com/94361A117/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_375"
+          },
+          "name": "1/4 x 1-3/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A319",
+          "url": "https://www.mcmaster.com/94361A319/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_5"
+          },
+          "name": "1/4 x 1-1/2 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A118",
+          "url": "https://www.mcmaster.com/94361A118/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_625"
+          },
+          "name": "1/4 x 1-5/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A321",
+          "url": "https://www.mcmaster.com/94361A321/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_75"
+          },
+          "name": "1/4 x 1-3/4 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A322",
+          "url": "https://www.mcmaster.com/94361A322/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_1_875"
+          },
+          "name": "1/4 x 1-7/8 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A323",
+          "url": "https://www.mcmaster.com/94361A323/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "NO_10_32",
+            "length": "IN_2"
+          },
+          "name": "1/4 x 2 in Shoulder Screw (#10-32)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94361A119",
+          "url": "https://www.mcmaster.com/94361A119/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_25"
+          },
+          "name": "1/4 x 1/4 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A911",
+          "url": "https://www.mcmaster.com/94328A911/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A914",
+          "url": "https://www.mcmaster.com/94328A914/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_5"
+          },
+          "name": "1/4 x 1/2 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A917",
+          "url": "https://www.mcmaster.com/94328A917/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_625"
+          },
+          "name": "1/4 x 5/8 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A920",
+          "url": "https://www.mcmaster.com/94328A920/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_75"
+          },
+          "name": "1/4 x 3/4 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A923",
+          "url": "https://www.mcmaster.com/94328A923/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_1"
+          },
+          "name": "1/4 x 1 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A926",
+          "url": "https://www.mcmaster.com/94328A926/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_1_25"
+          },
+          "name": "1/4 x 1-1/4 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A929",
+          "url": "https://www.mcmaster.com/94328A929/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_24",
+            "length": "IN_1_5"
+          },
+          "name": "1/4 x 1-1/2 in Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A932",
+          "url": "https://www.mcmaster.com/94328A932/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_125"
+          },
+          "name": "1/4 x 1/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A191",
+          "url": "https://www.mcmaster.com/90337A191/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_1875"
+          },
+          "name": "1/4 x 3/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A192",
+          "url": "https://www.mcmaster.com/90337A192/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_25"
+          },
+          "name": "1/4 x 1/4 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A193",
+          "url": "https://www.mcmaster.com/90337A193/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_3125"
+          },
+          "name": "1/4 x 5/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A194",
+          "url": "https://www.mcmaster.com/90337A194/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A195",
+          "url": "https://www.mcmaster.com/90337A195/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_5"
+          },
+          "name": "1/4 x 1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A196",
+          "url": "https://www.mcmaster.com/90337A196/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_5625"
+          },
+          "name": "1/4 x 9/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A322",
+          "url": "https://www.mcmaster.com/90337A322/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_625"
+          },
+          "name": "1/4 x 5/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A197",
+          "url": "https://www.mcmaster.com/90337A197/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_6875"
+          },
+          "name": "1/4 x 11/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A323",
+          "url": "https://www.mcmaster.com/90337A323/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_1"
+          },
+          "name": "1/4 x 1 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A439",
+          "url": "https://www.mcmaster.com/90337A439/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_1_125"
+          },
+          "name": "1/4 x 1-1/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A441",
+          "url": "https://www.mcmaster.com/90337A441/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_1_25"
+          },
+          "name": "1/4 x 1-1/4 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A442",
+          "url": "https://www.mcmaster.com/90337A442/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "LOW",
+            "thread": "NO_10_32",
+            "length": "IN_1_5"
+          },
+          "name": "1/4 x 1-1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90337A443",
+          "url": "https://www.mcmaster.com/90337A443/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_25"
+          },
+          "name": "1/4 x 1/4 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A110",
+          "url": "https://www.mcmaster.com/90969A110/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A120",
+          "url": "https://www.mcmaster.com/90969A120/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_5"
+          },
+          "name": "1/4 x 1/2 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A130",
+          "url": "https://www.mcmaster.com/90969A130/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_625"
+          },
+          "name": "1/4 x 5/8 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A140",
+          "url": "https://www.mcmaster.com/90969A140/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_0_75"
+          },
+          "name": "1/4 x 3/4 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A150",
+          "url": "https://www.mcmaster.com/90969A150/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_1"
+          },
+          "name": "1/4 x 1 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A160",
+          "url": "https://www.mcmaster.com/90969A160/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_1_25"
+          },
+          "name": "1/4 x 1-1/4 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A170",
+          "url": "https://www.mcmaster.com/90969A170/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_24",
+            "length": "IN_1_5"
+          },
+          "name": "1/4 x 1-1/2 in Ultra Low Profile Shoulder Screw (#10-24)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A180",
+          "url": "https://www.mcmaster.com/90969A180/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_25"
+          },
+          "name": "1/4 x 1/4 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A401",
+          "url": "https://www.mcmaster.com/90318A401/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_3125"
+          },
+          "name": "1/4 x 5/16 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A505",
+          "url": "https://www.mcmaster.com/90318A505/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A402",
+          "url": "https://www.mcmaster.com/90318A402/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_5"
+          },
+          "name": "1/4 x 1/2 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A403",
+          "url": "https://www.mcmaster.com/90318A403/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_625"
+          },
+          "name": "1/4 x 5/8 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A506",
+          "url": "https://www.mcmaster.com/90318A506/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_0_75"
+          },
+          "name": "1/4 x 3/4 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A507",
+          "url": "https://www.mcmaster.com/90318A507/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_1_4",
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32",
+            "length": "IN_1"
+          },
+          "name": "1/4 x 1 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90318A508",
+          "url": "https://www.mcmaster.com/90318A508/",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_125"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A501",
+          "url": "https://www.mcmaster.com/91259A501/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_1875"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/16 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A427",
+          "url": "https://www.mcmaster.com/91259A427/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A574",
+          "url": "https://www.mcmaster.com/91259A574/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_3125"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 5/16 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A175",
+          "url": "https://www.mcmaster.com/91259A175/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A576",
+          "url": "https://www.mcmaster.com/91259A576/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_4375"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 7/16 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A475",
+          "url": "https://www.mcmaster.com/91259A475/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A578",
+          "url": "https://www.mcmaster.com/91259A578/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_625"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 5/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A580",
+          "url": "https://www.mcmaster.com/91259A580/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_75"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A581",
+          "url": "https://www.mcmaster.com/91259A581/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_0_875"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 7/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A582",
+          "url": "https://www.mcmaster.com/91259A582/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A583",
+          "url": "https://www.mcmaster.com/91259A583/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_125"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A476",
+          "url": "https://www.mcmaster.com/91259A476/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A585",
+          "url": "https://www.mcmaster.com/91259A585/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_375"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-3/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A477",
+          "url": "https://www.mcmaster.com/91259A477/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A587",
+          "url": "https://www.mcmaster.com/91259A587/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_625"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-5/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A478",
+          "url": "https://www.mcmaster.com/91259A478/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_75"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-3/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A589",
+          "url": "https://www.mcmaster.com/91259A589/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_1_875"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-7/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A479",
+          "url": "https://www.mcmaster.com/91259A479/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_2"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A591",
+          "url": "https://www.mcmaster.com/91259A591/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_2_125"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 2-1/8 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A480",
+          "url": "https://www.mcmaster.com/91259A480/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_2_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 2-1/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A108",
+          "url": "https://www.mcmaster.com/91259A108/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_2_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 2-1/2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A109",
+          "url": "https://www.mcmaster.com/91259A109/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_2_75"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 2-3/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A428",
+          "url": "https://www.mcmaster.com/91259A428/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_3"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A111",
+          "url": "https://www.mcmaster.com/91259A111/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_3_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3-1/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A429",
+          "url": "https://www.mcmaster.com/91259A429/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_3_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3-1/2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A225",
+          "url": "https://www.mcmaster.com/91259A225/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_3_75"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3-3/4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A430",
+          "url": "https://www.mcmaster.com/91259A430/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_4"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 4 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A121",
+          "url": "https://www.mcmaster.com/91259A121/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_4_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 4-1/2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A911",
+          "url": "https://www.mcmaster.com/91259A911/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 5 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A914",
+          "url": "https://www.mcmaster.com/91259A914/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_5_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 5-1/2 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A506",
+          "url": "https://www.mcmaster.com/91259A506/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "STANDARD",
+            "length": "IN_6"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 6 in Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A464",
+          "url": "https://www.mcmaster.com/91259A464/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/4 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A935",
+          "url": "https://www.mcmaster.com/94328A935/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/8 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A938",
+          "url": "https://www.mcmaster.com/94328A938/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/2 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A941",
+          "url": "https://www.mcmaster.com/94328A941/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_0_625"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 5/8 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A944",
+          "url": "https://www.mcmaster.com/94328A944/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_0_75"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/4 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A947",
+          "url": "https://www.mcmaster.com/94328A947/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_1"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A950",
+          "url": "https://www.mcmaster.com/94328A950/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_1_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/4 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A953",
+          "url": "https://www.mcmaster.com/94328A953/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "LOW",
+            "length": "IN_1_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/2 in Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A956",
+          "url": "https://www.mcmaster.com/94328A956/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/4 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A190",
+          "url": "https://www.mcmaster.com/90969A190/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/8 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A210",
+          "url": "https://www.mcmaster.com/90969A210/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1/2 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A220",
+          "url": "https://www.mcmaster.com/90969A220/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_625"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 5/8 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A230",
+          "url": "https://www.mcmaster.com/90969A230/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_75"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 3/4 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A240",
+          "url": "https://www.mcmaster.com/90969A240/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_1"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A250",
+          "url": "https://www.mcmaster.com/90969A250/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_1_25"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/4 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A260",
+          "url": "https://www.mcmaster.com/90969A260/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_5_16",
+            "head": "ULTRA_LOW",
+            "length": "IN_1_5"
+          },
+          "locked": {
+            "thread": "QUARTER_20"
+          },
+          "name": "5/16 x 1-1/2 in Ultra Low Profile Shoulder Screw (1/4-20)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A270",
+          "url": "https://www.mcmaster.com/90969A270/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_125"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A431",
+          "url": "https://www.mcmaster.com/91259A431/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_1875"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/16 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A432",
+          "url": "https://www.mcmaster.com/91259A432/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A615",
+          "url": "https://www.mcmaster.com/91259A615/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_3125"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 5/16 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A177",
+          "url": "https://www.mcmaster.com/91259A177/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A617",
+          "url": "https://www.mcmaster.com/91259A617/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_4375"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 7/16 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A481",
+          "url": "https://www.mcmaster.com/91259A481/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A619",
+          "url": "https://www.mcmaster.com/91259A619/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_625"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 5/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A621",
+          "url": "https://www.mcmaster.com/91259A621/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A622",
+          "url": "https://www.mcmaster.com/91259A622/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_0_875"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 7/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A623",
+          "url": "https://www.mcmaster.com/91259A623/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A624",
+          "url": "https://www.mcmaster.com/91259A624/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_125"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A482",
+          "url": "https://www.mcmaster.com/91259A482/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A626",
+          "url": "https://www.mcmaster.com/91259A626/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_375"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-3/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A483",
+          "url": "https://www.mcmaster.com/91259A483/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A628",
+          "url": "https://www.mcmaster.com/91259A628/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_625"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-5/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A484",
+          "url": "https://www.mcmaster.com/91259A484/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-3/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A630",
+          "url": "https://www.mcmaster.com/91259A630/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_1_875"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-7/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A485",
+          "url": "https://www.mcmaster.com/91259A485/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_2"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A632",
+          "url": "https://www.mcmaster.com/91259A632/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_2_125"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 2-1/8 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A486",
+          "url": "https://www.mcmaster.com/91259A486/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_2_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 2-1/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A633",
+          "url": "https://www.mcmaster.com/91259A633/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_2_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 2-1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A634",
+          "url": "https://www.mcmaster.com/91259A634/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_2_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 2-3/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A635",
+          "url": "https://www.mcmaster.com/91259A635/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_3"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A636",
+          "url": "https://www.mcmaster.com/91259A636/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_3_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3-1/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A637",
+          "url": "https://www.mcmaster.com/91259A637/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_3_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3-1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A638",
+          "url": "https://www.mcmaster.com/91259A638/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_3_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3-3/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A639",
+          "url": "https://www.mcmaster.com/91259A639/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_4"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A642",
+          "url": "https://www.mcmaster.com/91259A642/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_4_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 4-1/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A433",
+          "url": "https://www.mcmaster.com/91259A433/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_4_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 4-1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A112",
+          "url": "https://www.mcmaster.com/91259A112/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_4_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 4-3/4 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A434",
+          "url": "https://www.mcmaster.com/91259A434/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 5 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A183",
+          "url": "https://www.mcmaster.com/91259A183/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_5_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 5-1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A651",
+          "url": "https://www.mcmaster.com/91259A651/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_6"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 6 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A214",
+          "url": "https://www.mcmaster.com/91259A214/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_6_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 6-1/2 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A660",
+          "url": "https://www.mcmaster.com/91259A660/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "length": "IN_7"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 7 in Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91259A664",
+          "url": "https://www.mcmaster.com/91259A664/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/4 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A959",
+          "url": "https://www.mcmaster.com/94328A959/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A962",
+          "url": "https://www.mcmaster.com/94328A962/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/2 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A965",
+          "url": "https://www.mcmaster.com/94328A965/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_0_625"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 5/8 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A968",
+          "url": "https://www.mcmaster.com/94328A968/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_0_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/4 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A971",
+          "url": "https://www.mcmaster.com/94328A971/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_1"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A974",
+          "url": "https://www.mcmaster.com/94328A974/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_1_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/4 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A977",
+          "url": "https://www.mcmaster.com/94328A977/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "LOW",
+            "length": "IN_1_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/2 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94328A980",
+          "url": "https://www.mcmaster.com/94328A980/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/4 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A280",
+          "url": "https://www.mcmaster.com/90969A280/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/8 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A290",
+          "url": "https://www.mcmaster.com/90969A290/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1/2 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A310",
+          "url": "https://www.mcmaster.com/90969A310/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_625"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 5/8 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A320",
+          "url": "https://www.mcmaster.com/90969A320/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_0_75"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 3/4 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A330",
+          "url": "https://www.mcmaster.com/90969A330/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_1"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A340",
+          "url": "https://www.mcmaster.com/90969A340/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_1_25"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/4 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A350",
+          "url": "https://www.mcmaster.com/90969A350/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "diameter": "IN_3_8",
+            "head": "ULTRA_LOW",
+            "length": "IN_1_5"
+          },
+          "locked": {
+            "thread": "IN_5_16_18"
+          },
+          "name": "3/8 x 1-1/2 in Ultra Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "90969A360",
+          "url": "https://www.mcmaster.com/90969A360/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV"
+          },
+          "locked": {
+            "diameter": "IN_1_4",
+            "head": "STANDARD",
+            "thread": "QUARTER_20",
+            "length": "IN_0_375"
+          },
+          "name": "1/4 x 3/8 in Shoulder Screw (1/4-20)",
+          "vendor": "REV",
+          "partNumber": "REV-29-1237",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "MM_6"
+          },
+          "locked": {
+            "head": "ULTRA_LOW",
+            "thread": "NO_8_32",
+            "length": "MM_4"
+          },
+          "name": "6 x 4 mm Ultra Low Profile Shoulder Screw (#8-32)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0574",
+          "url": "https://wcproducts.com/products/wcp-0574",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_1_4",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32"
+          },
+          "name": "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-32)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0473",
+          "url": "https://wcproducts.com/products/wcp-0473",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_1_4",
+            "length": "IN_0_65625"
+          },
+          "locked": {
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32"
+          },
+          "name": "1/4 x 21/32 in Ultra Low Profile Shoulder Screw (#10-32)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0524",
+          "url": "https://wcproducts.com/products/wcp-0524",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_1_4",
+            "length": "IN_0_71875"
+          },
+          "locked": {
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32"
+          },
+          "name": "1/4 x 23/32 in Ultra Low Profile Shoulder Screw (#10-32)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2170",
+          "url": "https://wcproducts.com/products/wcp-2170",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_1_4",
+            "length": "IN_0_875"
+          },
+          "locked": {
+            "head": "ULTRA_LOW",
+            "thread": "NO_10_32"
+          },
+          "name": "1/4 x 7/8 in Ultra Low Profile Shoulder Screw (#10-32)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0474",
+          "url": "https://wcproducts.com/products/wcp-0474",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_3_8",
+            "thread": "IN_5_16_18",
+            "length": "IN_0_3125"
+          },
+          "locked": {
+            "head": "LOW"
+          },
+          "name": "3/8 x 5/16 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0106",
+          "url": "https://wcproducts.com/products/wcp-0106",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_3_8",
+            "thread": "IN_5_16_18",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "head": "LOW"
+          },
+          "name": "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-18)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0351",
+          "url": "https://wcproducts.com/products/wcp-0351",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "diameter": "IN_3_8",
+            "thread": "IN_5_16_24"
+          },
+          "locked": {
+            "head": "LOW",
+            "length": "IN_0_375"
+          },
+          "name": "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-24)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0352",
+          "url": "https://wcproducts.com/products/wcp-0352",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK"
+          },
+          "locked": {
+            "diameter": "IN_3_8",
+            "head": "STANDARD",
+            "thread": "IN_5_16_18",
+            "length": "IN_0_375"
+          },
+          "name": "3/8 x 3/8 in Shoulder Screw (5/16-18)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1617",
+          "url": "https://andymark.com/products/5-16-18-x-0-5-in-shoulder-bolt-with-nylon-patch",
+          "material": "Steel"
+        }
+      ]
     }
   },
   "vendors": [

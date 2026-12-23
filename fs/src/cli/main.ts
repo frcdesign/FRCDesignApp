@@ -357,6 +357,30 @@ export function makeParser(): ArgumentParser {
     render.addArgument("--no-page", { action: "store_true", help: "don't write the 3D page" });
     render.addArgument("--title", { help: "the page's title" });
 
+    const run = command(
+        "run",
+        "run a feature offline, on brepkit, as someone adding it would, and write a PNG and metadata of what it makes, and a page showing it in 3D (no API calls)",
+        false
+    );
+    run.addArgument("file", { help: "the .fs file defining the feature" });
+    run.addArgument("--feature", { help: "the feature to run, if the file defines several" });
+    run.addArgument("--set", {
+        action: "append",
+        default: [],
+        metavar: "NAME=VALUE",
+        help:
+            "choose a parameter's value, as fs ui does, e.g. length='10 in', or (for selections) a FeatureScript query; " +
+            "its editing logic runs after each, in order; can be repeated"
+    });
+    run.addArgument("--scene", {
+        metavar: "FILE",
+        help: "a .fs file exporting scene(context, id), which builds what the feature goes with and returns a map of its selections"
+    });
+    run.addArgument("--step", { action: "store_true", help: "also write a STEP file" });
+    run.addArgument("--view", { default: "iso", help: "the view to draw from: iso, front, back, right, left, top, bottom, or under" });
+    run.addArgument("--size", { type: "int", default: 640, help: "the PNG's width and height, in pixels" });
+    run.addArgument("-o", "--output", { help: "output folder (default: .fs-render/<feature>)" });
+
     const tabs = command(
         "tabs",
         "list tabs in Onshape and files which aren't paired, or whose names differ, to match them up by hand (an " +
@@ -2230,6 +2254,37 @@ async function render(config: Config, args: Args): Promise<number> {
     });
 }
 
+async function runFeatureCommand(config: Config, args: Args): Promise<number> {
+    const { runCommand } = await import("./run.ts");
+    return runCommand(config, projectOf(config), {
+        file: featureFile(args),
+        feature: (args.feature as string | null) ?? undefined,
+        choices: settings(args),
+        scene: (args.scene as string | null) ?? undefined,
+        step: Boolean(args.step),
+        view: args.view as string,
+        size: args.size as number,
+        output: (args.output as string | null) ?? undefined
+    });
+}
+
+function featureFile(args: Args): string {
+    const path = args.file as string;
+    if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
+    return path;
+}
+
+/** `--set`'s values, by name. */
+function settings(args: Args): Map<string, string> {
+    const found = new Map<string, string>();
+    for (const setting of args.set as string[]) {
+        const [name, separator, value] = partition(setting, "=");
+        if (!separator) throw new UsageError(`--set takes NAME=VALUE, not ${pyRepr(setting)}.`);
+        found.set(name.trim(), value.trim());
+    }
+    return found;
+}
+
 async function tableCommand(config: Config, args: Args): Promise<number> {
     const { findTables, findUses, sourceEvaluator, toHtml, toMarkdown, toText } = await import("./lookup-tables.ts");
     const { Evaluator } = await import("../eval/index.ts");
@@ -2260,14 +2315,8 @@ async function tableCommand(config: Config, args: Args): Promise<number> {
 
 async function uiCommand(config: Config, args: Args): Promise<number> {
     const { renderFeature } = await import("./ui.ts");
-    const path = args.file as string;
-    if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
-    const overrides = new Map<string, string>();
-    for (const setting of args.set as string[]) {
-        const [name, separator, value] = partition(setting, "=");
-        if (!separator) throw new UsageError(`--set takes NAME=VALUE, not ${pyRepr(setting)}.`);
-        overrides.set(name.trim(), value.trim());
-    }
+    const path = featureFile(args);
+    const overrides = settings(args);
     const [page, warnings] = renderFeature(projectOf(config), config.stdDir, path, args.feature ?? null, overrides, {
         theme: args.theme
     });
@@ -2531,6 +2580,7 @@ const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
     table: tableCommand,
     audit,
     render,
+    run: runFeatureCommand,
     deps,
     strings: stringsCommand,
     unused,

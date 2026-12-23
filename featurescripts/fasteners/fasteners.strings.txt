@@ -207,3 +207,61 @@ Dialog
 
 Messages
     error:   Selected vendor does not make this rivet, change the grip.
+
+Shoulder screw
+==============
+A shoulder screw from FRCDesign's library, seated at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: McMaster-Carr | REV | WCP | AndyMark
+    Shoulder diameter: 6 mm | 1/4 in | 5/16 in | 3/8 in
+    Head profile: Standard | Low | Ultra low
+    Thread: #8-32 | #10-24 | #10-32 | 1/4-20 | 5/16-18 | 5/16-24
+    Shoulder length:
+        | 1/8 in
+        | 4 mm
+        | 3/16 in
+        | 1/4 in
+        | 5/16 in
+        | 3/8 in
+        | 7/16 in
+        | 1/2 in
+        | 9/16 in
+        | 5/8 in
+        | 21/32 in
+        | 11/16 in
+        | 23/32 in
+        | 3/4 in
+        | 13/16 in
+        | 7/8 in
+        | 15/16 in
+        | 1 in
+        | 1-1/8 in
+        | 1-1/4 in
+        | 1-3/8 in
+        | 1-1/2 in
+        | 1-5/8 in
+        | 1-3/4 in
+        | 1-7/8 in
+        | 2 in
+        | 2-1/8 in
+        | 2-1/4 in
+        | 2-1/2 in
+        | 2-3/4 in
+        | 3 in
+        | 3-1/4 in
+        | 3-1/2 in
+        | 3-3/4 in
+        | 4 in
+        | 4-1/4 in
+        | 4-1/2 in
+        | 4-3/4 in
+        | 5 in
+        | 5-1/2 in
+        | 6 in
+        | 6-1/2 in
+        | 7 in
+
+Messages
+    error:   Selected vendor does not make this shoulder screw, change the shoulder length.
