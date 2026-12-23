@@ -33,9 +33,9 @@ export const buildRevBearingBlock = function(context is Context, id is Id, block
         buildPiece(context, id + "body", BLACK, [
                     prism(Y_DIRECTION, -0.5625, 1.1775, [[
                                         [front, -frontX],
-                                        [back, -backX],
+                                        [back, -backX, axisZ, -barRadius],
                                         [back, backX],
-                                        [front, frontX]
+                                        [front, frontX, axisZ, barRadius]
                                     ]])
                 ], cuts);
         // A 1/2 in bearing on the next tube's face, on the bar's stud, and one on its side

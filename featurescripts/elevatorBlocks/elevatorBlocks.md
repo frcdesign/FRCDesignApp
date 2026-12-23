@@ -73,7 +73,7 @@ The belt-in-tube block's pulley is a cylinder with two flanges, at its belt's si
 ## Issues found
 
 - Not yet tried in Onshape: none of it has regenerated there.
-- Left out of the models: lightening pockets, countersinks and counterbores, axle slots, zip tie holes, small fillets,
+- Left out of the models: SDS's six mounting screws, lightening pockets, countersinks and counterbores, axle slots, zip tie holes, small fillets,
   hex and nut shapes, and screws inside a block. Washers and shims are one shoulder with what they're beside.
 - Clearances inside a block aren't modeled: a bearing runs into its shoulder, so the block is one solid.
 - No weight is published for WCP-1458 (the plate block), the TTB V1 block, or an option a kit isn't sold with.

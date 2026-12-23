@@ -76,10 +76,9 @@ it("is its vendor's size", () => {
     // WCP-2113 plugs into a 2x1 tube's end: its head is the tube's outline, 1.5 in over the end, its plug 1.25 in down
     const bare = size("Elevator Belt-in-Tube Block (No Pulley, No Hardstops or Fasteners)");
     expect(bare).toEqual([2, 1, 2.75].map((length) => expect.closeTo(length, 3)));
-    // Its hardstops add 1/4 in to each side
+    // Its hardstops reach out over the belt's open face
     const hardstops = size("Elevator Belt-in-Tube Block (No Pulley, WCP Hardstops)");
-    const custom = size("Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)");
-    expect(hardstops[0]! - custom[0]!).toBeCloseTo(0.5, 3);
+    expect(hardstops[1]! - bare[1]!).toBeCloseTo(0.24, 3);
 });
 
 it("sets its bearings out by its spacers", () => {

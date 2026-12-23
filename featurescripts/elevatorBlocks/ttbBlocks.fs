@@ -56,7 +56,8 @@ export const buildTtbBearingBlock = function(context is Context, id is Id, block
             buildPiece(context, sideId + "screw", BLACK, [cylinder(Z_DIRECTION, axle, block.headDiameter, -0.245 - block.headHeight, -0.15)], []);
             if (block.nuts)
             {
-                buildPiece(context, sideId + "nut", ZINC_COATED_STEEL, [cylinder(Z_DIRECTION, axle, 0.4375, 0.42, back + 0.203)], []);
+                // As far as its bolt's end
+                buildPiece(context, sideId + "nut", ZINC_COATED_STEEL, [cylinder(Z_DIRECTION, axle, 0.4375, 0.42, back + 0.25)], []);
             }
         }
         return [];
