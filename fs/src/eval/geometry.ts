@@ -20,7 +20,7 @@ import { symbolValue, type Interpreter } from "./interpreter.ts";
 import { RecordedSketch } from "./sketch.ts";
 import { sketchRegions, toPiece } from "./regions.ts";
 import { Solids, type BooleanKind, type EntityKind, type Frame, type Shape } from "./solids.ts";
-import { add, cross, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
+import { add, cross, dot, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
 import { Sketch } from "./builtins.ts";
 import { Context, EnumValue, FSArray, FSMap, equal, keyOf, tagOf, untag, type Value } from "./values.ts";
 import { join } from "../util/path.ts";
@@ -582,7 +582,15 @@ interface Caps {
 /** Adds what an extrude or revolve made, a body per solid, with their caps marked. */
 function newSolids(model: GeometryModel, op: FeatureId, made: readonly number[], caps: Caps): void {
     const role = (face: number) => (["start", "end"] as const).find((each) => caps[each].some((cap) => model.solids.isOnPlane(face, ...cap)));
-    for (const solid of made) model.addBody("SOLID", model.solids.shapeOf(solid), op, { lineage: (kind, handle) => (kind === "FACE" ? { role: role(handle) } : undefined) });
+    for (const solid of made) {
+        const around = model.solids.edgeFaces(solid);
+        const lineage = (kind: EntityKind, handle: number) => {
+            if (kind === "FACE") return { role: role(handle) };
+            if (kind === "EDGE") return { role: (around.get(handle) ?? []).map(role).find((each) => each !== undefined) };
+            return undefined;
+        };
+        model.addBody("SOLID", model.solids.shapeOf(solid), op, { lineage });
+    }
 }
 
 /** The planes sketch regions or faces are on, moved by `move`. */
@@ -646,6 +654,15 @@ class History {
     /** Runs one step of the boolean, whose result's faces then stand for the inputs' they came from. */
     step(kind: BooleanKind, a: number, b: number): number {
         const { solid, origins } = this.model.solids.boolean(kind, a, b);
+        return this.stand(solid, origins);
+    }
+
+    /** Has what `solid` was made into stand for it. */
+    follow(solid: number, made: number): number {
+        return this.stand(made, this.model.solids.origins(made, [solid]));
+    }
+
+    private stand(solid: number, origins: ReadonlyMap<number, number>): number {
         for (const [face, from] of origins) {
             const tid = this.faceIds.get(from);
             if (tid !== undefined) this.faceIds.set(face, tid);
@@ -724,6 +741,71 @@ function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: 
         model.addBody("SOLID", shape, i === 0 && keep !== undefined ? keep.createdBy : op, { ...kept, lineage });
     });
     for (const mate of mates) model.bodies.set(mate.tid, mate);
+}
+
+/** Turns and moves bodies, with the mate connectors they own. Every face, edge and vertex keeps its identity. */
+function transform(model: GeometryModel, bodies: readonly string[], linear: [Vec3, Vec3, Vec3], offset: Vec3): void {
+    const turned = (p: Vec3): Vec3 => linear.map((row) => dot(row, p)) as Vec3;
+    const moved = new Set(bodies);
+    for (const body of [...model.bodies.values()]) {
+        if (!moved.has(body.tid) && !(body.owner !== undefined && moved.has(body.owner))) continue;
+        if (body.coordSystem !== undefined) {
+            const [origin, x, z] = body.coordSystem;
+            model.bodies.set(body.tid, { ...body, coordSystem: [add(turned(origin), offset), turned(x), turned(z)] });
+            continue;
+        }
+        if (body.bodyType !== "SOLID" || body.shape?.solid === undefined) throw new OperationError("Only solid bodies can be transformed");
+        reshape(model, body, model.solids.transformed(body.shape.solid, linear, offset));
+    }
+}
+
+/** What a body keeps when an operation changes its shape. */
+function identity({ tid, properties }: Body): BodyFields {
+    return { tid, properties };
+}
+
+/** Gives a body a solid with the same faces, edges and vertices, in the same order, each keeping its identity. */
+function reshape(model: GeometryModel, body: Body, solid: number): void {
+    const shape = model.solids.shapeOf(solid);
+    const kept = { FACE: [shape.faces, body.faces], EDGE: [shape.edges, body.edges], VERTEX: [shape.vertices, body.vertices] } as const;
+    if (Object.values(kept).some(([made, before]) => made.length !== before.length)) {
+        throw new OperationError("The body's faces and edges changed, which isn't supported");
+    }
+    const lineage = (kind: EntityKind, handle: number): Lineage => ({ tid: kept[kind][1][kept[kind][0].indexOf(handle)]! });
+    model.addBody("SOLID", shape, body.createdBy, { ...identity(body), lineage });
+}
+
+/** The handles of `tids`, all of `kind`, by the solid body they're in. */
+function handlesByBody(model: GeometryModel, tids: readonly string[], kind: EntityKind, message: string): Map<Body, number[]> {
+    const found = new Map<Body, number[]>();
+    for (const tid of tids) {
+        const entity = model.entities.get(tid);
+        const body = model.owner(tid);
+        if (entity?.kind !== kind || body?.bodyType !== "SOLID") throw new OperationError(message);
+        found.set(body, [...(found.get(body) ?? []), entity.handle]);
+    }
+    if (!found.size) throw new OperationError(message);
+    return found;
+}
+
+/** Cuts edges back by `width` along each of their faces. */
+function chamfer(model: GeometryModel, op: FeatureId, edges: readonly string[], width: number): void {
+    for (const [body, handles] of handlesByBody(model, edges, "EDGE", "Select edges to chamfer")) {
+        const history = new History(model, [body], new Set([body.tid]));
+        const solid = history.follow(body.shape!.solid!, model.solids.chamfered(body.shape!.solid!, handles, width));
+        const lineage = history.lineage(solid);
+        model.addBody("SOLID", model.solids.shapeOf(solid), body.createdBy, {
+            ...identity(body),
+            lineage: (kind, handle) => lineage(kind, handle) ?? { createdBy: op }
+        });
+    }
+}
+
+/** Leans faces in by `angle` along `pull` from where they cross the plane through `neutral`. */
+function draft(model: GeometryModel, drafted: readonly string[], pull: Vec3, neutral: Vec3, angle: number): void {
+    for (const [body, handles] of handlesByBody(model, drafted, "FACE", "Select faces to draft")) {
+        reshape(model, body, model.solids.drafted(body.shape!.solid!, handles, pull, neutral, angle));
+    }
 }
 
 function constructionPlane(model: GeometryModel, op: FeatureId, origin: Vec3, normal: Vec3, x: Vec3, size = 0.15): void {
@@ -897,6 +979,41 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
                 ids(model, d.getStr("targets")),
                 boolean(d.getStr("keepTools"))
             );
+            return undefined;
+        })
+    );
+    set(
+        "opTransform",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const rows = untag(field(d.getStr("transform"), "linear"));
+            if (!(rows instanceof FSArray)) throw new OperationError("expected a transform");
+            const linear = rows.items.map(vec3) as [Vec3, Vec3, Vec3];
+            if (Math.abs(dot(linear[0], cross(linear[1], linear[2])) - 1) > 1e-9) throw new OperationError("A transform which scales or mirrors isn't supported");
+            transform(model, ids(model, d.getStr("bodies")), linear, vec3(field(d.getStr("transform"), "translation")));
+            return undefined;
+        })
+    );
+    set(
+        "opChamfer",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const type = enumName(d.getStr("chamferType"));
+            if (type !== "EQUAL_OFFSETS") throw new OperationError(`A chamfer's ${type} type isn't supported`);
+            chamfer(model, idParts(args[1]), ids(model, d.getStr("entities")), number(d.getStr("width")));
+            return undefined;
+        })
+    );
+    set(
+        "opDraft",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const type = enumName(d.getStr("draftType"));
+            if (type !== "REFERENCE_SURFACE") throw new OperationError(`A draft's ${type} type isn't supported`);
+            const [neutral, normal] = plane(d.getStr("referenceSurface"));
+            const pull = unit(vec3(d.getStr("pullVec")));
+            if (norm(cross(normal, pull)) > 1e-9) throw new OperationError("A draft's reference plane must be across its pull direction");
+            draft(model, ids(model, d.getStr("draftFaces")), pull, neutral, number(d.getStr("angle")));
             return undefined;
         })
     );
