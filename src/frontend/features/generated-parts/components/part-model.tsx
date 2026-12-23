@@ -1,10 +1,10 @@
 import { Box, Loader } from "@mantine/core";
-import { lazy, type ReactNode, Suspense } from "react";
+import { lazy, type ReactNode, Suspense, useRef } from "react";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 import { AppIcon } from "../../../components/app-icon";
 import { Rotate3dIcon } from "../../../components/rotate-3d-icon";
 import { IconSize } from "../../../lib/style-constants";
-import type { PartViewerProps } from "./part-viewer";
+import type { PartView, PartViewerProps } from "./part-viewer";
 import { type ModelSource, useMeshQuery } from "../queries";
 
 // three.js loads with the first model shown; a chunk that fails to load leaves the thumbnail.
@@ -43,6 +43,7 @@ const CORNER = 10;
  */
 export function PartModel(props: PartModelProps): ReactNode {
     const { mesh, width, height, children, isUpdating = false, fill } = props;
+    const viewRef = useRef<PartView>(undefined);
     if (drawsNothing(mesh)) {
         return children;
     }
@@ -53,6 +54,7 @@ export function PartModel(props: PartModelProps): ReactNode {
                 width={width}
                 height={height}
                 fill={fill}
+                viewRef={viewRef}
                 fallback={children}
             />
             {isUpdating ? (

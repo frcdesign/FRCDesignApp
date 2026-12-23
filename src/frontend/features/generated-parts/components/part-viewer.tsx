@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+    type ReactNode,
+    type RefObject,
+    useEffect,
+    useRef,
+    useState
+} from "react";
 import {
     BufferAttribute,
     BufferGeometry,
@@ -27,6 +33,13 @@ import {
 } from "../../../../../fs/src/cli/cosmetic-thread.ts";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 
+/** How a model has been turned and zoomed, from how it opens. */
+export interface PartView {
+    /** From the model to the camera. */
+    from: Vector3;
+    zoom: number;
+}
+
 export interface PartViewerProps {
     mesh: PageMesh;
     /** The thumbnail's size, which the model opens at. */
@@ -34,6 +47,8 @@ export interface PartViewerProps {
     height: number;
     /** Draws across the nearest positioned frame, so a zoomed model reaches its edges. */
     fill?: boolean;
+    /** Keeps the view as the model changes. */
+    viewRef: RefObject<PartView | undefined>;
     /** Shown when this browser has no WebGL. */
     fallback: ReactNode;
 }
@@ -310,21 +325,22 @@ function createStage(): Stage | undefined {
     return { renderer, scene, camera, controls, draw };
 }
 
-/** Aims the camera as the thumbnail was drawn, returning the scale it was drawn at, in units a pixel. */
+/** Aims the camera as `view` has it, or as the thumbnail was drawn, returning the scale it was drawn at, in units a pixel. */
 function show(
     stage: Stage,
     part: Group,
     width: number,
-    height: number
+    height: number,
+    view: PartView = { from: VIEW_FROM, zoom: 1 }
 ): number {
     const { camera, controls } = stage;
     const framing = frame(part, width / Math.max(height, 1));
     camera.near = -framing.depth * 10;
     camera.far = framing.depth * 10;
-    camera.zoom = 1;
+    camera.zoom = view.zoom;
     camera.position
         .copy(framing.target)
-        .addScaledVector(VIEW_FROM, framing.depth * 2);
+        .addScaledVector(view.from, framing.depth * 2);
     controls.target.copy(framing.target);
     controls.update();
     return (framing.halfHeight * 2) / Math.max(height, 1);
@@ -354,7 +370,7 @@ function hasWebGL(): boolean {
 
 /** A generated part's model, turned by dragging and zoomed by scrolling. Drawn only when it moves. */
 export default function PartViewer(props: PartViewerProps): ReactNode {
-    const { mesh, width, height, fill = false, fallback } = props;
+    const { mesh, width, height, fill = false, viewRef, fallback } = props;
     const boxRef = useRef<HTMLDivElement>(null);
     const [isDrawable] = useState(hasWebGL);
 
@@ -371,11 +387,16 @@ export default function PartViewer(props: PartViewerProps): ReactNode {
         box.appendChild(canvas);
         const part = buildPart(mesh);
         stage.scene.add(part);
-        const scale = show(stage, part, width, height);
+        const scale = show(stage, part, width, height, viewRef.current);
         resize(stage, box, scale);
         const observer = new ResizeObserver(() => resize(stage, box, scale));
         observer.observe(box);
         return () => {
+            const { camera, controls } = stage;
+            viewRef.current = {
+                from: camera.position.clone().sub(controls.target).normalize(),
+                zoom: camera.zoom
+            };
             observer.disconnect();
             canvas.remove();
             dispose(part);
@@ -384,7 +405,7 @@ export default function PartViewer(props: PartViewerProps): ReactNode {
             // Browsers cap live contexts, and a hover card opens one each time.
             stage.renderer.forceContextLoss();
         };
-    }, [isDrawable, mesh, width, height]);
+    }, [isDrawable, mesh, width, height, viewRef]);
 
     if (!isDrawable) {
         return fallback;
