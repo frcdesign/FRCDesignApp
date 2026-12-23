@@ -297,7 +297,8 @@ operation fails the feature.
   - Screws, nuts, rivets, pins and bearings are left out. AndyMark's 6 in SR wheel's side plates sit 0.8 mm further out,
     where its rivets' heads are, to keep its width.
   - A roller is solid, one color with its axle.
-@@TABLE@@
+  - Volumes differ from the vendors' models: by up to 9% for AndyMark's and WCP's wheels, up to 18% under for REV's, and
+    24% under for The Thrifty Bot's. Weights don't, as they're the vendors' published ones.
 - WCP publishes no weight for its vectored intake wheels (WCP-0353, WCP-0354), so they have no mass override.
 
 - Left out of the Omni/Mecanum folder: WCP's 2 in omni-directional intake wheel (WCP-0355). WCP publishes no CAD and no
