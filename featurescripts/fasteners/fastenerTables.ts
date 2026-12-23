@@ -18,15 +18,17 @@
  *   those configurations in documents, so never rename or remove a released option id (as with enums stored in
  *   documents); add new ones.
  *
- * What each vendor makes, and its part numbers, come from FRCDesign's own Fasteners group
- * (vendor/frcdesign-fasteners.json, a snapshot of its configurations from FRCDesign's public API): screws,
- * McMaster-Carr's nuts, and McMaster-Carr's, WCP's, and AndyMark's washers. A screw's Fully threaded shows only where a
- * length is sold both ways, and is partly threaded otherwise. The screws of vendors whose stores list them (`STORES`:
- * WCP and AndyMark) come from their stores instead (featurescripts/stores, which `fs stores sync` refreshes), since a
- * store is current where the group may not be. `npx tsx featurescripts/fasteners/fastenerTables.ts fetch` refreshes
- * the group's. Generic offers every screw length any vendor makes, black and stainless, and every washer any vendor
- * makes besides SAE ones, without part numbers. Rivets are WCP's, AndyMark's and REV's, from their stores, McMaster-Carr's
- * 3/16 in, from FRCDesignLib's, and Generic's in every size, head, material, and grip.
+ * What each vendor makes, and its part numbers, come from:
+ *
+ * - McMaster-Carr's screws, nuts and rivets: its tables (vendor/mcmaster-inch.json). A screw's Fully threaded shows only
+ *   where a length is sold both ways, and is partly threaded otherwise.
+ * - WCP's and AndyMark's screws, and WCP's, AndyMark's and REV's rivets: their stores (`STORES`, `STORE_RIVETS`;
+ *   featurescripts/stores, which `fs stores sync` refreshes).
+ * - REV's screws, and every washer: FRCDesign's own Fasteners group (vendor/frcdesign-fasteners.json, a snapshot of its
+ *   configurations from FRCDesign's public API, which `npx tsx featurescripts/fasteners/fastenerTables.ts fetch`
+ *   refreshes).
+ * - Generic's have no part numbers: every screw length any vendor makes, black and stainless, every washer any vendor
+ *   makes besides SAE ones, and rivets in every size, head, material, and grip.
  *
  * Each part has one mate connector, where it seats: FRCDesign fastens a screw or nut to the top edge of the washer it
  * sits on, or to the hole's own edge, so any washer goes under any screw or nut of its size.
@@ -274,6 +276,14 @@ export class Stock {
     ) {}
 }
 
+export function mcmasterUrl(partNumber: string): string {
+    return `https://www.mcmaster.com/${partNumber}/`;
+}
+
+function mcmasterPart(partNumber: string, material: Material = STEEL, fullThread = false): Stock {
+    return new Stock(partNumber, mcmasterUrl(partNumber), material, fullThread);
+}
+
 const SCREW = /^(#\d+-\d+|1\/4-20)\s+x\s+([\d\-/.]+)"\s*L\s+(SHCS|BHCS|FHCS)\s*\(([^)]*)\)/;
 
 /** `1-1/4`, `3/8`, `2`, or `0.031`, in inches. */
@@ -414,49 +424,24 @@ function storeScrews(): Screws {
     return chooseStoreScrews(storeScrew);
 }
 
-/** The names of a record's options in its group's configuration, its parameters' defaults where it has none. */
-function optionNames(part: any, record: any): string[] {
-    const chosen = new Map<string, string>();
-    for (const entry of (record.configurationKey as string).split(";")) {
-        if (!entry) continue;
-        const index = entry.indexOf("=");
-        chosen.set(entry.slice(0, index), entry.slice(index + 1));
-    }
-    const names: string[] = [];
-    for (const parameter of part.parameters) {
-        for (const option of parameter.options) {
-            if (option.id === (chosen.get(parameter.id) ?? parameter.default)) names.push(option.name);
-        }
-    }
-    return names;
-}
+// McMaster-Carr's inch screws, nuts and rivets, transcribed from its tables
+export const MCMASTER_INCH = readJson(join(FOLDER, "vendor", "mcmaster-inch.json"));
 
-// McMaster-Carr's 18-8 stainless screws the library has none of, transcribed from its tables: each length's small-pack
-// part number, threaded its whole length
-const MCMASTER_STAINLESS_SCREWS: [Key, [string, string][]][] = [
-    [
-        ["NO_10_32", "BUTTON"],
-        [
-            ["1/8", "92949A432"], ["3/16", "92949A259"], ["1/4", "92949A261"], ["5/16", "92949A262"], ["3/8", "92949A263"],
-            ["7/16", "92949A264"], ["1/2", "92949A265"], ["5/8", "92949A267"], ["3/4", "92949A269"], ["7/8", "92949A270"],
-            ["1", "92949A271"], ["1-1/8", "92949A826"], ["1-1/4", "92949A272"], ["1-3/8", "92949A827"], ["1-1/2", "92949A273"],
-            ["1-5/8", "92949A828"], ["1-3/4", "92949A274"], ["2", "92949A275"], ["2-1/4", "92949A829"], ["2-1/2", "92949A277"],
-            ["3", "92949A279"], ["3-1/2", "92949A830"], ["4", "92949A831"]
-        ]
-    ]
-];
-
-function mcmasterStainlessScrews(): Screws {
+/** A length it sells both ways is partly threaded as standard, and fully threaded as a variant. */
+function mcmasterInchScrews(): Screws {
     const screws = screwsMap();
-    for (const [[size, head], lengths] of MCMASTER_STAINLESS_SCREWS) {
-        const byLength = lengthsMap();
-        for (const [length, part] of lengths) {
-            byLength.set(
-                parseInches(length),
-                variantsMap([[new Variant("STAINLESS"), new Stock(part, `https://www.mcmaster.com/${part}/`, MATERIALS["Stainless Steel"], true)]])
-            );
+    for (const [head, sizes] of Object.entries<any>(MCMASTER_INCH.screws)) {
+        for (const [size, finishes] of Object.entries<any>(sizes)) {
+            const lengths = screws.setDefault(["MCMASTER", size, head], lengthsMap);
+            for (const [finish, rows] of Object.entries<any>(finishes)) {
+                for (const { length, threading, partNumber } of rows) {
+                    const full = threading === "FULL";
+                    lengths
+                        .setDefault(parseInches(length), () => variantsMap())
+                        .set(new Variant(finish, full), mcmasterPart(partNumber, finish === "STAINLESS" ? MATERIALS["Stainless Steel"] : STEEL, full));
+                }
+            }
         }
-        screws.set(["MCMASTER", size!, head!], byLength);
     }
     return screws;
 }
@@ -483,26 +468,19 @@ function stockedScrews(): Screws {
     for (const part of SNAPSHOT.parts) {
         if (!part.name.includes(" Bolt (")) continue;
         const vendor = vendorOf(part);
-        if (Object.values(STORES).includes(vendor)) continue;
+        if (vendor === "MCMASTER" || Object.values(STORES).includes(vendor)) continue;
         for (const record of part.records) {
             const match = SCREW.exec(record.name);
             if (!match) throw new Error(record.name);
             const [, size, length, head, finishText] = match as unknown as [string, string, string, string, string];
             const [material, finish] = parseFinish(finishText);
-            // McMaster-Carr sells some long socket heads both partly threaded, its standard, and fully threaded
-            const fullThread = optionNames(part, record).some((name) => name.includes("Full Thread"));
             const key = [vendor, SIZES_BY_NAME[size]!.id, HEAD_CODES[head]!];
             const variants = stocked.setDefault(key, lengthsMap).setDefault(parseInches(length), () => variantsMap());
-            variants.set(new Variant(finish, fullThread), new Stock(record.partNumber, record.url ?? null, material));
+            variants.set(new Variant(finish), new Stock(record.partNumber, record.url ?? null, material));
         }
     }
     for (const [key, lengths] of storeScrews()) stocked.set(key, lengths);
-    for (const [key, lengths] of mcmasterStainlessScrews()) {
-        for (const [length, variants] of lengths) {
-            const into = stocked.setDefault(key, lengthsMap).setDefault(length, () => variantsMap());
-            for (const [variant, stock] of variants) into.set(variant, stock);
-        }
-    }
+    for (const [key, lengths] of mcmasterInchScrews()) stocked.set(key, lengths);
     for (const lengths of stocked.values()) {
         for (const variants of lengths.values()) {
             // Where a length is only sold fully threaded, that's its standard
@@ -542,10 +520,6 @@ export const MCMASTER_METRIC = readJson(join(FOLDER, "vendor", "mcmaster-metric.
 export const STAINLESS = MATERIALS["Stainless Steel"]!;
 // A finish's material, where a vendor's table names none
 const FINISH_MATERIALS: Record<string, Material> = { STAINLESS };
-
-export function mcmasterUrl(partNumber: string): string {
-    return `https://www.mcmaster.com/${partNumber}/`;
-}
 
 /**
  * The supply a team orders: the small pack, imported or United States origin, cheapest by the piece; a large pack only
@@ -729,7 +703,7 @@ export const ScrewLength = new Enum(
     Object.fromEntries(LENGTHS.map((length) => [lengthId(length), lengthName(length)]))
 );
 
-// Nuts: McMaster-Carr's alone, like `#10-32 Thin Nylon-Insert Locknut`
+// Nuts: McMaster-Carr's alone
 
 export const NutType = new Enum("NutType", ["NYLOCK", "THIN_NYLOCK", "HEX", "THIN_HEX", "SQUARE"], {
     NYLOCK: "Nylock",
@@ -738,14 +712,6 @@ export const NutType = new Enum("NutType", ["NYLOCK", "THIN_NYLOCK", "HEX", "THI
     THIN_HEX: "Thin hex",
     SQUARE: "Square"
 });
-export const NUT_CODES: Record<string, string> = {
-    "Nylon-Insert Locknut": "NYLOCK",
-    "Thin Nylon-Insert Locknut": "THIN_NYLOCK",
-    "Hex Nut": "HEX",
-    "Thin Hex Nut": "THIN_HEX",
-    "Square Nut": "SQUARE"
-};
-
 type Measure = number | Fraction;
 const toNumber = (value: Measure | string): number =>
     value instanceof Fraction ? value.toNumber() : typeof value === "string" ? Number(value) : value;
@@ -772,41 +738,45 @@ function nylock(acrossFlats: number, height: number): Nut {
 
 const F = (numerator: number, denominator: number): Fraction => new Fraction(numerator, denominator);
 
-// Measured from McMaster-Carr's models where there's a Fraction; the rest are nominal
+// As McMaster-Carr lists them, and nylocks with a Fraction measured from its models. A thin hex nut below 1/4-20 is its
+// narrow one, thinner and narrower than a hex nut.
 export const NUT_DIMENSIONS: Record<string, Record<string, Nut>> = {
     NO_4_40: {
         NYLOCK: nylock(0.25, 0.141),
         THIN_NYLOCK: nylock(0.25, 0.109),
         HEX: new Nut(0.25, 0.094),
-        THIN_HEX: new Nut(0.25, 0.063)
+        THIN_HEX: new Nut(F(3, 16), F(1, 16)),
+        SQUARE: new Nut(F(1, 4), F(3, 32))
     },
     NO_6_32: {
         NYLOCK: new Nut(F(5, 16), F(11, 64), F(55, 384), 0.183127),
         THIN_NYLOCK: new Nut(F(5, 16), F(1, 8), F(5, 48), 0.190939),
         HEX: new Nut(F(5, 16), F(7, 64)),
-        THIN_HEX: new Nut(F(1, 4), F(3, 32))
+        THIN_HEX: new Nut(F(1, 4), F(3, 32)),
+        SQUARE: new Nut(F(5, 16), F(7, 64))
     },
     NO_8_32: {
-        NYLOCK: nylock(0.34375, 0.203),
-        THIN_NYLOCK: nylock(0.34375, 0.141),
+        NYLOCK: nylock(0.34375, 0.234375),
+        THIN_NYLOCK: nylock(0.34375, 0.171875),
         HEX: new Nut(0.34375, 0.125),
+        THIN_HEX: new Nut(F(5, 16), F(7, 64)),
         SQUARE: new Nut(0.34375, 0.125)
     },
     NO_10_32: {
         NYLOCK: new Nut(F(3, 8), F(15, 64), F(25, 128), 0.228966),
         THIN_NYLOCK: new Nut(F(3, 8), F(11, 64), F(17, 128), 0.228966),
         HEX: new Nut(F(3, 8), F(1, 8)),
+        THIN_HEX: new Nut(F(5, 16), F(7, 64)),
         SQUARE: new Nut(F(3, 8), F(1, 8))
     },
     QUARTER_20: {
         NYLOCK: nylock(0.4375, 0.312),
         THIN_NYLOCK: nylock(0.4375, 0.203),
         HEX: new Nut(0.4375, 0.219),
-        SQUARE: new Nut(F(7, 16), F(7, 32))
+        THIN_HEX: new Nut(F(7, 16), F(5, 32)),
+        SQUARE: new Nut(F(7, 16), F(3, 16))
     }
 };
-
-const NUT = /^(#\d+-\d+|1\/4-20)\s+(.+)$/;
 
 // Nuts come in finishes, FRC's in McMaster-Carr's zinc plating alone
 export const NutFinish = new Enum("NutFinish", ["ZINC_PLATED", "STAINLESS", "BLACK"], FINISH_NAMES);
@@ -816,14 +786,8 @@ const nutsMap = (entries: Iterable<[Key, Stock]> = []): KeyMap<Key, Stock> => ne
 
 function stockedNuts(): KeyMap<Key, Stock> {
     const stocked = nutsMap();
-    for (const part of SNAPSHOT.parts) {
-        if (!part.name.endsWith(" Nut")) continue;
-        for (const record of part.records) {
-            const match = NUT.exec(record.name);
-            if (!match) throw new Error(record.name);
-            const [, size, kind] = match as unknown as [string, string, string];
-            stocked.set(["MCMASTER", SIZES_BY_NAME[size]!.id, NUT_CODES[kind]!, FRC_NUT_FINISH], new Stock(record.partNumber, record.url ?? null));
-        }
+    for (const [type, sizes] of Object.entries<any>(MCMASTER_INCH.nuts)) {
+        for (const [size, partNumber] of Object.entries<string>(sizes)) stocked.set(["MCMASTER", size, type, FRC_NUT_FINISH], mcmasterPart(partNumber));
     }
     const have = new Set(stocked.keys().map(([, size, type]) => keyOf([size, type])));
     const need = new Set(Object.entries(NUT_DIMENSIONS).flatMap(([size, types]) => Object.keys(types).map((type) => keyOf([size, type]))));
@@ -1370,64 +1334,20 @@ export function storeRivets(): VendorRivet[] {
     return [...found.values()];
 }
 
-// McMaster-Carr's 3/16 in blind rivets, by head and material, then grip in thousandths, as FRCDesignLib's 3/16" Blind
-// Rivet (MCM) and 3/16" Flush-Mount Blind Rivets (MCM) list them. Its aluminum rivets with steel mandrels aren't offered.
-const MCMASTER_RIVETS: Record<string, Record<string, [string, string, string][]>> = {
-    DOME: {
-        ALUMINUM: [
-            [".062", ".125", "97447A045"],
-            [".126", ".250", "97447A050"],
-            [".251", ".375", "97447A055"],
-            [".376", ".500", "97447A060"],
-            [".501", ".625", "97447A065"],
-            [".626", ".750", "97447A070"],
-            [".751", ".875", "97447A071"],
-            [".876", "1", "97447A072"]
-        ],
-        STEEL: [
-            [".062", ".125", "97519A045"],
-            [".126", ".250", "97519A050"],
-            [".251", ".375", "97519A055"],
-            [".376", ".500", "97519A060"],
-            [".501", ".625", "97519A065"],
-            [".626", ".750", "97519A070"],
-            [".751", ".875", "97519A072"],
-            [".876", "1", "97519A073"]
-        ]
-    },
-    // The library's aluminum ones start at .188 in: its .062 to .125 in configuration has no part number
-    COUNTERSUNK: {
-        ALUMINUM: [
-            [".188", ".250", "97447A230"],
-            [".251", ".375", "97447A240"],
-            [".376", ".500", "97447A175"],
-            [".501", ".625", "97447A176"],
-            [".626", ".750", "97447A177"],
-            [".751", ".875", "97447A178"],
-            [".876", "1", "97447A179"]
-        ],
-        STEEL: [
-            [".062", ".125", "97519A234"],
-            [".188", ".250", "97519A204"],
-            [".251", ".375", "97519A208"],
-            [".376", ".500", "97519A225"],
-            [".501", ".625", "97519A226"],
-            [".626", ".750", "97519A227"]
-        ]
-    }
-};
-
+// McMaster-Carr's, but its aluminum rivets with steel mandrels
 function mcmasterRivets(): VendorRivet[] {
-    return Object.entries(MCMASTER_RIVETS).flatMap(([head, byMaterial]) =>
-        Object.entries(byMaterial).flatMap(([material, grips]) =>
-            grips.map(([min, max, part]) => ({
-                vendor: "MCMASTER",
-                size: "IN_3_16",
-                head,
-                material,
-                grip: new RivetGripRange(Fraction.from(min), Fraction.from(max)),
-                stock: new Stock(part, mcmasterUrl(part), RIVET_MATERIALS[material])
-            }))
+    return Object.entries<any>(MCMASTER_INCH.rivets).flatMap(([head, byMaterial]) =>
+        Object.entries<any>(byMaterial).flatMap(([material, sizes]) =>
+            Object.entries<any>(sizes).flatMap(([size, rows]) =>
+                rows.map(({ min, max, partNumber }: any) => ({
+                    vendor: "MCMASTER",
+                    size,
+                    head,
+                    material,
+                    grip: new RivetGripRange(Fraction.from(min), Fraction.from(max)),
+                    stock: mcmasterPart(partNumber, RIVET_MATERIALS[material])
+                }))
+            )
         )
     );
 }

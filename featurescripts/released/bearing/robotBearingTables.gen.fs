@@ -1881,6 +1881,7 @@ export const nutTable = {
             "Nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Nylock Nut" } },
             "Thin nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "THIN_NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Thin Nylock Nut" } },
             "Hex" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "HEX", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Hex Nut" } },
+            "Thin hex" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "THIN_HEX", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Thin Hex Nut" } },
             "Square" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "SQUARE", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Square Nut" } },
         },
     };

@@ -131,6 +131,23 @@ describe("fasteners manifest", () => {
         expect(socket.get(F(1, 2))!.keys()).toEqual([STANDARD, new Variant("ZINC_PLATED")]);
     });
 
+    it.each(SETS)("every McMaster-Carr part has a part number of its own, and its link (%s)", (partSet) => {
+        const parts = Object.values<any>(MANIFESTS[partSet].studios)
+            .flatMap((studio) => studio.records)
+            .filter((record) => record.vendor === "McMaster-Carr");
+        for (const { name, partNumber, url } of parts) {
+            expect(partNumber, name).toMatch(/^\d{5}[A-Z]\d{3}$/);
+            expect(url, name).toBe(`https://www.mcmaster.com/${partNumber}/`);
+        }
+        expect(new Set(parts.map((part) => part.partNumber)).size).toBe(parts.length);
+    });
+
+    it("McMaster-Carr's 1/4-20 socket heads are partly threaded as standard", () => {
+        const socket = DEFINITION.SCREWS.get(["MCMASTER", "QUARTER_20", "SOCKET"])!;
+        expect(socket.get(F(3, 2))!.get(STANDARD)!.partNumber).toBe("91251A546");
+        expect(socket.get(F(3, 2))!.get(new Variant(undefined, true))!.partNumber).toBe("90044A123");
+    });
+
     it.each(SETS)("fully threaded shows only where a length is sold both ways (%s)", (partSet) => {
         const screw = CATALOGS[partSet].studios.screw!;
         const fullyThreaded = screw.inputs.find((input) => input.id === "fullyThreaded")!;
@@ -549,6 +566,14 @@ describe("rivets", () => {
     it("sells each vendor's rivets in the grips its store lists, Vendor first", () => {
         const vendors = MANIFEST.rivets.filter((rivet: any) => rivet.vendor !== "GENERIC");
         expect(vendors.map((rivet: any) => `${rivet.vendor} ${rivet.size} ${rivet.head} ${rivet.material}`)).toEqual([
+            "MCMASTER IN_1_8 DOME ALUMINUM",
+            "MCMASTER IN_1_8 DOME STEEL",
+            "MCMASTER IN_1_8 COUNTERSUNK ALUMINUM",
+            "MCMASTER IN_1_8 COUNTERSUNK STEEL",
+            "MCMASTER IN_5_32 DOME ALUMINUM",
+            "MCMASTER IN_5_32 DOME STEEL",
+            "MCMASTER IN_5_32 COUNTERSUNK ALUMINUM",
+            "MCMASTER IN_5_32 COUNTERSUNK STEEL",
             "MCMASTER IN_3_16 DOME ALUMINUM",
             "MCMASTER IN_3_16 DOME STEEL",
             "MCMASTER IN_3_16 COUNTERSUNK ALUMINUM",
@@ -595,8 +620,8 @@ describe("rivets", () => {
             name: "3/16 in Countersunk Rivet (0.188 to 0.250 in grip)",
             partNumber: "97447A230"
         });
-        expect(record("MCMASTER", "IN_3_16", "GRIP_062_125", "COUNTERSUNK", "STEEL")).toMatchObject({
-            name: "3/16 in Countersunk Rivet (0.062 to 0.125 in grip, Steel)",
+        expect(record("MCMASTER", "IN_3_16", "GRIP_063_125", "COUNTERSUNK", "STEEL")).toMatchObject({
+            name: "3/16 in Countersunk Rivet (0.063 to 0.125 in grip, Steel)",
             partNumber: "97519A234",
             material: "Carbon Steel"
         });

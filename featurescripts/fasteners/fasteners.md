@@ -8,7 +8,7 @@ parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalo
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API and refreshed by `npx tsx
 featurescripts/fasteners/fastenerTables.ts fetch`, with WCP's and AndyMark's screws and WCP's, AndyMark's, and REV's
 rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md), and
-McMaster-Carr's rivets from FRCDesignLib's: the
+McMaster-Carr's screws, nuts, and rivets from its tables, transcribed in `vendor/mcmaster-inch.json`: the
 enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
@@ -165,9 +165,8 @@ dialog asks Vendor, Size, Head, Material, and Grip. Each Size names the screw cl
 - WCP, AndyMark, and REV make the dome rivets their stores list (`storeRivets`, `STORE_RIVETS`), in the sizes, grips,
   and materials they name. Grips are named in thousandths as vendors write them, like 0.126 to 0.250 in, and their ids
   are the ends in thousandths (`GRIP_126_250`). No store sells a countersunk rivet.
-- McMaster-Carr makes 3/16 in rivets, as FRCDesignLib's 3/16" Blind Rivet (MCM) and 3/16" Flush-Mount Blind Rivets
-  (MCM) list them (`MCMASTER_RIVETS`): dome headed in aluminum (97447A) and steel (97519A), in eight grips each, and
-  countersunk in aluminum (seven grips) and steel (six). Its aluminum rivets with steel mandrels aren't offered.
+- McMaster-Carr makes every size, dome headed and countersunk, in aluminum (97447A) and steel (97519A), in the grips its
+  tables list (`vendor/mcmaster-inch.json`). Its aluminum rivets with steel mandrels aren't offered.
 - Aluminum is 5052, and steel carbon steel, zinc plated, as FRCDesignLib's are (`RIVET_MATERIALS`).
 - WCP's High Strength rivets are structural rivets, and AndyMark's push rivets plastic ones: neither is offered.
 
@@ -195,11 +194,11 @@ There are no `try`s.
   its 3/16 in rivets (REV-29-2971 and -2972): its body and mandrel match, and its dome is 0.394 in across and 0.063 in
   tall (0.375 and 0.06 in here). Its bodies are 0.16 in past their longest grip, and AndyMark lists its 3/16 in, 0.126
   to 0.250 in rivet at 0.45 in; this makes each one diameter past it, 0.1875 in.
-- Countersunk heads aren't checked against a model: McMaster-Carr refuses automated browsers, and no store sells one.
-  Their diameters are IFI-114's (0.220, 0.281, and 0.348 in), as are every rivet's mandrel and POP's listed 3/16 in
-  countersunk rivets. IFI-114 gives the head's height only as a maximum (0.051, 0.063, and 0.071 in); a sharp 120 degree cone stays
-  under it (0.027, 0.036, and 0.046 in). FRCDesignLib's generic countersunk rivet is drawn at that maximum.
-  McMaster-Carr's grips are as FRCDesignLib's configurations name them.
+- Countersunk heads aren't checked against a model. McMaster-Carr's tables give the same 5/32 and 3/16 in diameters, and
+  0.22 or 0.233 in for 1/8 in ones, by part. Their diameters are IFI-114's (0.220, 0.281, and 0.348 in), as are every
+  rivet's mandrel and POP's listed 3/16 in countersunk rivets. IFI-114 gives the head's height only as a maximum (0.051,
+  0.063, and 0.071 in); a sharp 120 degree cone stays under it (0.027, 0.036, and 0.046 in). FRCDesignLib's generic
+  countersunk rivet is drawn at that maximum.
 
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.
@@ -208,8 +207,11 @@ There are no `try`s.
 - Tried in Onshape (FeatureScript 3095, in a scratch Part Studio, not yet in the released studios): each kind of
   screw, washer, and nut regenerates as one part with its mate connector at the origin pointing up, named, and with
   its part number.
-- Nuts are measured from McMaster-Carr's models in #6-32 and #10-32, and the 1/4-20 square nut. The rest are
-  nominal, and the other sizes' nylock domes and inserts take the measured nylocks' proportions: a dome a sixth of the
+- Some of McMaster-Carr's shortest flat heads (1/4 in long and under) have an undercut head, about a third shorter than
+  the standard one they're built with.
+- FRC's thin hex nuts below 1/4-20 are McMaster-Carr's narrow ones, which are narrower as well as thinner.
+- FRC's nuts take the widths and heights McMaster-Carr lists. Nylocks are measured from its models in #6-32 and #10-32.
+  The other sizes' nylock domes and inserts take the measured nylocks' proportions: a dome a sixth of the
   nut's height, and an insert 0.61 of its width across flats.
 - Not yet tried in Onshape: the nuts' chamfers, domes, and inserts, and the configurations' hidden inputs.
 - Not yet tried in Onshape: FTC's metric parts, hex heads, and the nut's finish.

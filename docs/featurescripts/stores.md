@@ -29,8 +29,9 @@ The code is `fs/src/cli/stores.ts`, and `fs/tests/stores.test.ts` tests it again
 
 Not synced:
 
-- McMaster-Carr publishes no catalog, and its pages refuse automated reads. Its rows are transcribed by hand from its
-  tables, as `featurescripts/bearings/vendor/mcmaster-bearings.json` is.
+- McMaster-Carr publishes no catalog, and its pages refuse automated reads. They open in a person's own Chrome, driven
+  with Claude in Chrome. Its rows are transcribed from its tables there, as
+  `featurescripts/fasteners/vendor/mcmaster-inch.json` and `featurescripts/bearings/vendor/mcmaster-bearings.json` are.
 - Swyft's store is its own Next.js site, with no product feed.
 
 ## How each platform is read
