@@ -636,9 +636,12 @@ interface DailyMetricPoint {
     targets: UseTargets;
 }
 
+/** A source the dashboard lists: a FeatureScript parts run counts as Auto Assembly. */
+type ListedUseSource = Exclude<UseSource, UseSource.FEATURESCRIPT_PARTS>;
+
 /** Lifetime uses started from one part of the app. */
 interface UseSourceUsage {
-    source: UseSource;
+    source: ListedUseSource;
     count: number;
     /** How many of those were quick inserts, from a row's own Insert or Derive button. */
     quickInsertCount: number;
@@ -801,6 +804,10 @@ interface AutoAssemblyUsageOut {
     maxLengths: AssemblySettingUsage[];
     /** Every hole a run planned, those it left out included. */
     holes: Record<HoleResult, number>;
+    /** Parts put in holes someone picked. */
+    pickedInserts: number;
+    /** Parts FeatureScripts declared, which no run summary counts. */
+    declaredInserts: number;
     /** Most inserted first. */
     stacks: AssemblyStackUsage[];
     /** The catalog's name for each vendor id in `stacks`; an id it no longer has stands for itself. */
@@ -1316,7 +1323,7 @@ no foreign key crosses between them):
    copy it replaced, source `edit`, which the dashboard's source mix lists as
    **Edit parts**; a FeatureScript parts run calls `recordDeclaredInserts`,
    an insert per part it placed, source `featurescript_parts`, which the
-   source mix lists as **FeatureScript parts**;
+   source mix counts as **Auto Assembly** (`getSources`);
    `POST /api/step-export` calls `trackDownload` once Onshape accepts the
    export (see [download.md](./download.md)); `/init`'s
    handoff calls `POST /api/app-open`, which calls `trackAppOpen`; the
@@ -1428,9 +1435,11 @@ panel. Its routes read only rollups and return only aggregates:
       excluded), whether they put in screws or rivets, how screws were sized, what was flipped, and each max
       thread depth and max length set, the default marked. Users are those
       who inserted a part with it (`daily_feature_users`).
-    - **What went in**: holes a screw or rivet went into by how it ended
-      (through, tapped, blind, riveted, or not inserted), the stack-ups
-      inserted, a screw each, and parts by kind, a rivet for each riveted hole.
+    - **What went in**: parts put in picked holes beside FeatureScript parts,
+      from `daily_source_metrics`. The other cards count picked holes only:
+      holes a screw or rivet went into by how it ended (through, tapped,
+      blind, riveted, or not inserted), the stack-ups inserted, a screw each,
+      and parts by kind, a rivet for each riveted hole.
     - **Vendors**: screws by vendor, and how each stack's vendors match its
       screw's: all the same, mixed, or a screw alone. Links lead to each
       fastener studio's part dashboard, whose configuration breakdown has
@@ -1591,6 +1600,10 @@ value.
   launched the app from. Attributing it to the library the person happened to
   have open would say more about their last tab than about anything real, so
   `library_id` is null and the run rolls up into a table of its own.
+- **FeatureScript parts are Auto Assembly on the dashboard.** Placing them is
+  one of the things Auto Assembly does, not another way people use the app.
+  The log and `daily_source_metrics` keep the two sources apart, and the Auto
+  Assembly dashboard's **Where parts came from** shows the split.
 - **A FeatureScript add is not a use.** A feature is no library's part, so
   it counts toward no library's uses, users or parts, and rolls up into tables
   of its own; the owner reads them in each feature's card

@@ -153,6 +153,19 @@ function InsertedSection({ usage }: AssemblyUsageProps): ReactNode {
         <Section title={m.dashboardAssemblyInsertedSection()}>
             <SimpleGrid cols={CARD_COLUMNS}>
                 <ShareCard
+                    title={m.dashboardAssemblyPartSourceTitle()}
+                    shares={[
+                        {
+                            label: m.dashboardAssemblyPartSourcePicked(),
+                            count: usage.pickedInserts
+                        },
+                        {
+                            label: m.dashboardAssemblyPartSourceDeclared(),
+                            count: usage.declaredInserts
+                        }
+                    ]}
+                />
+                <ShareCard
                     title={m.dashboardAssemblyInsertionTitle()}
                     shares={INSERTED_HOLE_RESULTS.map((result) => ({
                         label: holeLabel(result),
