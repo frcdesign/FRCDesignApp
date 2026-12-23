@@ -7,22 +7,22 @@ import(path : "wheels/wheelGeometry.fs", version : "");
 
 /**
  * AndyMark's molded Plaction and SmoothGrip wheels (`lib/molded.ts`): a profile revolved, with its pockets, windows and
- * holes cut from it, and its bore through it.
+ * holes cut from it, and its bore through it. Both its faces are alike.
  *
- * Its profile has a bearing seat each side of the bore, a hub `width` wide, faces `faceWidth` apart out to
+ * Its profile has a bearing seat each side of the bore, a hub as wide as the wheel, faces `faceWidth` apart out to
  * `faceDiameter`, and a rim `rimWidth` wide from `rimInnerDiameter`, its corners chamfered by `chamfer`. A `groove`
- * runs round the rim for a tread, crowned to its middle, with a ring cut under each lip to hold the tread.
+ * runs round the rim for a tread.
  *
- * Each of its `cuts` is `count` copies of a section evenly round the axis, the first `angle` from X, cut between
- * heights `bottom` and `top`: a `"window"` between spokes (`windowSection`), a `"slot"` with parallel sides
- * (`slotSection`), a `"round"` hole or a `"hex"` pocket.
+ * Each of its `cuts` is `count` copies of a section evenly round the axis, the first `angle` from X, cut through the
+ * wheel, or into each face down to the height `floor`: a `"window"` between spokes (`windowSection`), a `"slot"` with
+ * parallel sides (`slotSection`), a `"round"` hole or a `"hex"` pocket.
  */
 export function buildMoldedWheel(context is Context, id is Id, model is map) returns Query
 {
     const body = moldedBody(context, id + "body", model);
     for (var i, cut in model.cuts)
     {
-        cutPattern(context, id + ("cut" ~ i), body, cut);
+        cutPattern(context, id + ("cut" ~ i), body, cut, model.halfWidth);
     }
     cutWheelBore(context, id + "bore", body, model.bore, function(errorId is Id)
         {
@@ -53,16 +53,9 @@ function moldedBody(context is Context, id is Id, model is map) returns Query
     }
     else
     {
-        const groove = model.groove;
-        const grooveHalf = groove.width / 2;
-        const lip = grooveHalf + groove.undercutDepth;
         points = concatenateArrays([points, [
-                        vector(outer, grooveHalf),
-                        vector(groove.undercutDiameter / 2, grooveHalf),
-                        vector(groove.undercutDiameter / 2, lip),
-                        vector(groove.edgeDiameter / 2, lip),
-                        vector(groove.edgeDiameter / 2, grooveHalf),
-                        vector(groove.floorDiameter / 2, 0 * meter)
+                        vector(outer, model.groove.width / 2),
+                        vector(model.groove.diameter / 2, model.groove.width / 2)
                     ]]);
     }
 
@@ -99,28 +92,33 @@ function moldedBody(context is Context, id is Id, model is map) returns Query
     return qCreatedBy(id + "revolve", EntityType.BODY);
 }
 
-/** Cuts `cut.count` copies of its section from `body`, the first centered at `cut.angle` from X. */
-function cutPattern(context is Context, id is Id, body is Query, cut is map)
+/** Cuts `cut.count` copies of its section from `body`, `halfWidth` its height, the first centered at `cut.angle` from X. */
+function cutPattern(context is Context, id is Id, body is Query, cut is map, halfWidth is ValueWithUnits)
 {
     const section = moldedSection(cut);
-    const sketchPlane = plane(vector(0 * meter, 0 * meter, cut.bottom), Z_DIRECTION, X_DIRECTION);
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
     for (var k = 0; k < cut.count; k += 1)
     {
         skTurnedSection(sketch, "copy" ~ k ~ "_", section, cut.angle + k * 360 * degree / cut.count);
     }
     skSolve(sketch);
-    opExtrude(context, id + "extrude", {
-                "entities" : qSketchRegion(id + "sketch"),
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : cut.top - cut.bottom
-            });
-    opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "extrude", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
+    const ranges = cut.floor == undefined ? [[-halfWidth, halfWidth]] : [[-halfWidth, -cut.floor], [cut.floor, halfWidth]];
+    for (var i, range in ranges)
+    {
+        opExtrude(context, id + ("extrude" ~ i), {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "startBound" : BoundingType.BLIND,
+                    "startDepth" : -range[0],
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : range[1]
+                });
+        opBoolean(context, id + ("cut" ~ i), {
+                    "tools" : qCreatedBy(id + ("extrude" ~ i), EntityType.BODY),
+                    "targets" : body,
+                    "operationType" : BooleanOperationType.SUBTRACTION
+                });
+    }
     cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
 }
 
@@ -135,21 +133,11 @@ function moldedSection(cut is map) returns array
     {
         return slotSection(cut);
     }
-    const at = cut.radius / millimeter;
     if (cut.shape == "round")
     {
-        return [[2, at, 0, cut.diameter / millimeter / 2]];
+        return [[2, cut.radius / millimeter, 0, cut.diameter / millimeter / 2]];
     }
-    // A hex: its corners `turn` round from the one pointing out along X
-    const corner = cut.across / millimeter / sqrt(3);
-    var entities = [];
-    for (var k = 0; k < 6; k += 1)
-    {
-        const from = cut.turn + k * 60 * degree;
-        const to = from + 60 * degree;
-        entities = append(entities, [0, at + corner * cos(from), corner * sin(from), at + corner * cos(to), corner * sin(to)]);
-    }
-    return entities;
+    return hexSection(cut.radius, cut.across, cut.turn);
 }
 
 /**

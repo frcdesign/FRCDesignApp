@@ -57,3 +57,18 @@ export function cutWheelBore(context is Context, id is Id, body is Query, bore i
 {
     cutBores(context, id, wheelBore(bore), [XY_PLANE], [undefined], [body], rebuild);
 }
+
+/** A hex `across` its flats as a section, centered on X at `radius`, a corner `turn` round from pointing out along X. */
+export function hexSection(radius is ValueWithUnits, across is ValueWithUnits, turn is ValueWithUnits) returns array
+{
+    const at = radius / millimeter;
+    const corner = across / millimeter / sqrt(3);
+    var entities = [];
+    for (var k = 0; k < 6; k += 1)
+    {
+        const from = turn + k * 60 * degree;
+        const to = from + 60 * degree;
+        entities = append(entities, [0, at + corner * cos(from), corner * sin(from), at + corner * cos(to), corner * sin(to)]);
+    }
+    return entities;
+}

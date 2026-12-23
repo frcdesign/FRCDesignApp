@@ -7,9 +7,8 @@ import(path : "wheels/wheelGeometry.fs", version : "");
 
 /**
  * A flywheel (`lib/flywheel.ts`): a disc `width` thick and `diameter` across, its bottom rim chamfered by `chamfer`
- * and its top by `topChamfer`, with its bore through it. Then it's cut by its bolt patterns (`holes`), its `rings`
- * round the hub, its `recesses` (`cutRecess`), its `windows` (`cutWindows`) and its `pockets`, each a ring of
- * copies of a section between two heights.
+ * and its top by `topChamfer`, with its bore through it. Then it's cut by its bolt patterns (`holes`), its `recesses`
+ * round the hub (`cutRecess`), its `windows` (`cutWindows`) and its hex nut `pockets` in its bottom face.
  */
 export function buildFlywheel(context is Context, id is Id, model is map) returns Query
 {
@@ -26,21 +25,20 @@ export function buildFlywheel(context is Context, id is Id, model is map) return
                         "top" : model.width / 2
                     }));
     }
-    for (var i, ring in model.rings)
-    {
-        cutRing(context, id + ("ring" ~ i), body, ring);
-    }
     for (var i, recess in model.recesses)
     {
         cutRecess(context, id + ("recess" ~ i), body, recess);
     }
-    for (var i, windows in model.windows)
+    if (model.windows != undefined)
     {
-        cutWindows(context, id + ("windows" ~ i), body, windows);
+        cutWindows(context, id + "windows", body, model.windows);
     }
-    for (var i, pockets in model.pockets)
+    if (model.pockets != undefined)
     {
-        cutTurnedSections(context, id + ("pockets" ~ i), body, pockets);
+        cutTurnedSections(context, id + "pockets", body, mergeMaps(model.pockets, {
+                        "section" : hexSection(model.pockets.radius, model.pockets.across, 30 * degree),
+                        "bottom" : -model.width / 2
+                    }));
     }
     return body;
 }
@@ -72,25 +70,10 @@ function flywheelDisc(context is Context, id is Id, model is map) returns Query
     return qCreatedBy(id + "revolve", EntityType.BODY);
 }
 
-/** Cuts the ring between radii `ring.inner` and `ring.outer`, from height `ring.bottom` to `ring.top`. */
-function cutRing(context is Context, id is Id, body is Query, ring is map)
-{
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    skRectangle(sketch, "ring", { "firstCorner" : vector(ring.inner, ring.bottom), "secondCorner" : vector(ring.outer, ring.top) });
-    skSolve(sketch);
-    opRevolve(context, id + "revolve", {
-                "entities" : qSketchRegion(id + "sketch"),
-                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
-                "angleForward" : 2 * PI * radian
-            });
-    subtractTools(context, id, body, qCreatedBy(id + "revolve", EntityType.BODY));
-    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
-}
-
 /**
  * Cuts an annulus round the hub from a face at height `recess.face` down to its floor at `recess.floor`: its outside
- * wall `recess.outer` from the axis at the face, drafted in `recess.outerDraft` mm a mm toward the floor, its corner
- * with the floor rounded to `recess.outerFillet`; its inside wall alike, drafted out.
+ * wall `recess.outer` from the axis at the face, drafted in `recess.outerDraft` mm a mm toward the floor; its inside
+ * wall `recess.inner` from it, drafted out; their corners with the floor rounded to `recess.fillet`.
  */
 function cutRecess(context is Context, id is Id, body is Query, recess is map)
 {
@@ -103,8 +86,8 @@ function cutRecess(context is Context, id is Id, body is Query, recess is map)
     const outerFace = vector(recess.outer + recess.outerDraft * past, recess.face + up * past);
     const innerFace = vector(recess.inner - recess.innerDraft * past, recess.face + up * past);
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    const outer = roundedCorner(outerFloor, outerFace, innerFloor, recess.outerFillet);
-    const inner = roundedCorner(innerFloor, outerFloor, innerFace, recess.innerFillet);
+    const outer = roundedCorner(outerFloor, outerFace, innerFloor, recess.fillet);
+    const inner = roundedCorner(innerFloor, outerFloor, innerFace, recess.fillet);
     skLineSegment(sketch, "outerWall", { "start" : outerFace, "end" : outer.from });
     skRoundedCorner(sketch, "outerRound", outer);
     skLineSegment(sketch, "floor", { "start" : outer.to, "end" : inner.from });
