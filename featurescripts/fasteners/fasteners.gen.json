@@ -28345,7 +28345,10 @@
       "feature": "fastenerShoulderScrew",
       "mateConnector": "mateConnector",
       "bottomMateConnector": "bottomMateConnector",
-      "location": null,
+      "location": {
+        "documentId": "77461d97ef7c9d816f0c7351",
+        "elementId": "5502521bc2c853e5fc9c9ee5"
+      },
       "records": [
         {
           "values": {
