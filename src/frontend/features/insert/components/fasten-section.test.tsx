@@ -442,6 +442,10 @@ describe("fasten picks", () => {
         expect(screen.queryByRole("button")).toBeNull();
 
         act(() => useOnshapeSelection.setState({ filtering: "selection-1" }));
+        // The insert menu would cover it
+        act(() => updateUiState({ openInsertableId: SCREW.id }));
+        expect(screen.queryByRole("button")).toBeNull();
+        act(() => updateUiState({ openInsertableId: undefined }));
         await userEvent.click(
             await screen.findByRole("button", { name: "Stop selecting" })
         );

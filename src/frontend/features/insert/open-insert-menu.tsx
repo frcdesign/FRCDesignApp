@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { openAppModal } from "../../components/open-app-modal";
 
 import type { InsertableOut } from "@backend/features/library/contract";
@@ -17,6 +18,8 @@ import { insertMenuSize } from "./insert-menu-size";
 import { MenuTitle } from "../../components/app-title";
 import { UseSource } from "@backend/features/analytics/usage";
 import { InsertMenuMode } from "./insert-menu-mode";
+import type { QuickInsert } from "./quick-insert";
+import { catchSecondClick } from "../../lib/second-click";
 
 interface OpenInsertMenuProps {
     insertable: InsertableOut;
@@ -31,6 +34,24 @@ interface OpenInsertMenuProps {
     mode?: InsertMenuMode;
 }
 
+interface OpenFromRowProps extends OpenInsertMenuProps {
+    /** The click on the row. */
+    event: MouseEvent;
+    quickInsert: QuickInsert | undefined;
+}
+
+/** Opens the menu for a row's click, or inserts the part when that click is a double-click's first. */
+export function openInsertMenuFromRow(props: OpenFromRowProps): void {
+    const { event, quickInsert, ...menuProps } = props;
+    const dismiss = openInsertMenu(menuProps);
+    if (quickInsert && quickInsert.disabledReason === undefined) {
+        catchSecondClick(event, () => {
+            dismiss();
+            quickInsert.insert();
+        });
+    }
+}
+
 /** Nothing is open, which is what closing the menu leaves behind. */
 const NO_OPEN_MENU = {
     openInsertableId: undefined,
@@ -38,7 +59,8 @@ const NO_OPEN_MENU = {
     openSavedPartId: undefined
 };
 
-export function openInsertMenu(props: OpenInsertMenuProps) {
+/** Returns what closes it without offering it back. */
+export function openInsertMenu(props: OpenInsertMenuProps): () => void {
     const {
         insertable,
         initialSelection,
@@ -57,7 +79,7 @@ export function openInsertMenu(props: OpenInsertMenuProps) {
         openSelection: initialSelection,
         openSavedPartId: savedPartId
     });
-    openAppModal({
+    const close = openAppModal({
         title: <MenuTitle name={insertable.name} />,
         size: insertMenuSize(insertable),
         onClose: () => {
@@ -83,6 +105,10 @@ export function openInsertMenu(props: OpenInsertMenuProps) {
             />
         )
     });
+    return () => {
+        isDone = true;
+        close();
+    };
 }
 
 /** Offers the menu back, configured the way it was closed. */

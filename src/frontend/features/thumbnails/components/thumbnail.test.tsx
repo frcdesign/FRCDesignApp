@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     PartFileKind,
@@ -13,7 +13,10 @@ import {
 } from "../../../../__test_utils__/render";
 import { loadImage } from "../../../lib/api-client";
 import { ImageLoadError } from "../../../lib/errors";
-import { accessDataQueryKey } from "../../../lib/query-keys";
+import {
+    accessDataQueryKey,
+    storedThumbnailQueryKey
+} from "../../../lib/query-keys";
 import { loadMesh, renderMissing } from "../../generated-parts/renderer";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh";
 import { CardThumbnail, PreviewImageCard } from "./thumbnail";
@@ -243,6 +246,76 @@ describe("CardThumbnail", () => {
                 expect(src()).toBe(STORED_URL);
             },
             { timeout: 5000 }
+        );
+    });
+
+    it("keeps its picture when asking for it again fails", async () => {
+        const { queryClient } = renderWithProviders(
+            <CardThumbnail smallThumbnailUrl={STORED_URL} />,
+            signedOutClient()
+        );
+        await screen.findByRole("img");
+
+        vi.mocked(loadImage).mockRejectedValue(new ImageLoadError(503));
+        await act(() => queryClient.invalidateQueries());
+        await waitFor(
+            () =>
+                expect(
+                    queryClient
+                        .getQueryCache()
+                        .find({ queryKey: storedThumbnailQueryKey(STORED_URL) })
+                        ?.state.status
+                ).toBe("error"),
+            { timeout: 5000 }
+        );
+        expect(screen.getByRole("img").getAttribute("src")).toBe(STORED_URL);
+    });
+
+    it("goes from a spinner to a generated part's model in its hover, or to its thumbnail if that fails", async () => {
+        let settle: { resolve: () => void; reject: () => void } | undefined;
+        vi.mocked(loadMesh).mockImplementation(
+            () =>
+                new Promise((resolve, reject) => {
+                    settle = {
+                        resolve: () => resolve(MESH),
+                        reject: () => reject(new Error("No mesh"))
+                    };
+                })
+        );
+        const user = userEvent.setup();
+        const hovered = (id: string) => (
+            <CardThumbnail
+                key={id}
+                largeThumbnailUrl={STORED_URL}
+                target={{
+                    ...generated,
+                    configurationKey: "",
+                    renderSource: {
+                        ...generated.renderSource,
+                        insertableId: id
+                    }
+                }}
+                trigger={<span>{id}</span>}
+            />
+        );
+        const { rerender } = renderWithProviders(
+            hovered("builds"),
+            signedOutClient()
+        );
+        await user.hover(screen.getByText("builds"));
+        await waitFor(() => expect(settle).toBeDefined());
+        expect(screen.queryByRole("img")).toBeNull();
+        expect(loadImage).not.toHaveBeenCalled();
+        act(() => settle?.resolve());
+        expect(await screen.findByTestId("part-model")).toBeDefined();
+
+        settle = undefined;
+        rerender(hovered("fails"));
+        await user.hover(screen.getByText("fails"));
+        await waitFor(() => expect(settle).toBeDefined());
+        act(() => settle?.reject());
+        expect((await screen.findByRole("img")).getAttribute("src")).toBe(
+            STORED_URL
         );
     });
 

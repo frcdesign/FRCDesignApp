@@ -1,12 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { ModalsProvider } from "@mantine/modals";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import userEvent from "@testing-library/user-event";
 import { type InsertableOut } from "@backend/features/library/contract";
 import { UseSource } from "@backend/features/analytics/usage";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
-import { updateUiState } from "../../../lib/ui-state";
+import { getUiState, updateUiState } from "../../../lib/ui-state";
 import { setEmulatedElementType } from "../../../lib/onshape-emulation";
 
 const mutate = vi.hoisted(() => vi.fn());
@@ -19,7 +21,11 @@ vi.mock("../insert-tips", () => ({
     useFastenCircularEdgesTip: () => showFastenTip
 }));
 
+vi.mock("./insert-menu", () => ({ InsertMenuContent: () => "Menu" }));
+
 const { QuickInsertButton } = await import("./quick-insert-button");
+const { openInsertMenuFromRow } = await import("../open-insert-menu");
+const { useQuickInsert } = await import("../quick-insert");
 
 const SHAFT: InsertableOut = {
     id: "ins",
@@ -62,6 +68,79 @@ function renderButton(insertable: InsertableOut = SHAFT) {
         />
     );
 }
+
+/** A row as the library's cards build one. */
+function Row(): ReactNode {
+    const quickInsert = useQuickInsert({
+        insertable: SHAFT,
+        isSaved: false,
+        source: UseSource.BROWSE
+    });
+    return (
+        <button
+            onClick={(event) =>
+                openInsertMenuFromRow({
+                    event,
+                    quickInsert,
+                    insertable: SHAFT,
+                    source: UseSource.BROWSE
+                })
+            }
+        >
+            Row
+        </button>
+    );
+}
+
+describe("a row's click", () => {
+    const renderRow = () =>
+        renderWithProviders(
+            <ModalsProvider>
+                <Row />
+            </ModalsProvider>
+        );
+
+    afterEach(() => {
+        cleanup();
+        mutate.mockReset();
+        updateUiState({ openInsertableId: undefined });
+    });
+
+    it("opens the menu, and a double-click inserts instead", async () => {
+        launchIn(ElementType.ASSEMBLY);
+        renderRow();
+        const row = screen.getByRole("button", { name: "Row" });
+
+        await userEvent.click(row);
+        expect(await screen.findByText("Menu")).toBeTruthy();
+        expect(mutate).not.toHaveBeenCalled();
+        // The second click lands on the menu the first opened
+        await userEvent.click(screen.getByText("Menu"));
+
+        expect(mutate).toHaveBeenCalledExactlyOnceWith(true);
+        expect(getUiState().openInsertableId).toBeUndefined();
+    });
+
+    it("leaves a later click, or one elsewhere, to the menu", async () => {
+        launchIn(ElementType.ASSEMBLY);
+        renderRow();
+        const row = screen.getByRole("button", { name: "Row" });
+        await userEvent.click(row);
+        const menu = await screen.findByText("Menu");
+        fireEvent.click(menu, { clientX: 200, clientY: 200 });
+        fireEvent.click(menu);
+        expect(mutate).not.toHaveBeenCalled();
+        expect(getUiState().openInsertableId).toBe(SHAFT.id);
+    });
+
+    it("only opens the menu standalone", async () => {
+        renderRow();
+        await userEvent.click(screen.getByRole("button", { name: "Row" }));
+        await userEvent.click(await screen.findByText("Menu"));
+        expect(mutate).not.toHaveBeenCalled();
+        expect(getUiState().openInsertableId).toBe(SHAFT.id);
+    });
+});
 
 describe("QuickInsertButton", () => {
     afterEach(() => {

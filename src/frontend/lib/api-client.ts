@@ -10,7 +10,7 @@ import { EMULATION_HEADER } from "@backend/lib/onshape/emulated/ids";
 import { isEmulatingOnshape } from "./onshape-params";
 
 /** What every call sends, beside its own. */
-function baseHeaders(): Record<string, string> {
+export function baseHeaders(): Record<string, string> {
     return isEmulatingOnshape() ? { [EMULATION_HEADER]: "1" } : {};
 }
 

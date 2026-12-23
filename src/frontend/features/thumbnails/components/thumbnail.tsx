@@ -213,7 +213,9 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
         // A render waits itself out; retrying would restart the wait.
         retry: loadRendered ? false : STORED_RETRIES
     });
-    const isLoaded = imageQuery.isSuccess && !imageQuery.isPlaceholderData;
+    // By its data, which a failed refetch keeps.
+    const isLoaded =
+        imageQuery.data !== undefined && !imageQuery.isPlaceholderData;
     // A count, not `isError`, which clears while a missed row refetches.
     const hasMissed = !isLoaded && imageQuery.errorUpdateCount > 0;
     const fallbackQuery = useQuery({

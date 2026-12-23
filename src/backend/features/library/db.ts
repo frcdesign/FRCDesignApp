@@ -12,6 +12,7 @@ import { InsertableOut, LibraryOut, Insertables, Groups } from "./contract";
 import { type SearchRecord } from "../configurations/contract";
 import { buildSearchDb } from "../search/build";
 import { searchRecordsOf } from "../search/records";
+import { atCurrentRenderer } from "../generated-parts/parts-cache";
 
 export async function getLibraryOut(
     db: Db,
@@ -76,8 +77,8 @@ export async function getLibraryOut(
                   }
                 : { documentId: group.documentId },
             name: group.name,
-            smallThumbnailUrl: group.smallThumbnailUrl ?? undefined,
-            largeThumbnailUrl: group.largeThumbnailUrl ?? undefined,
+            smallThumbnailUrl: atCurrentRenderer(group.smallThumbnailUrl),
+            largeThumbnailUrl: atCurrentRenderer(group.largeThumbnailUrl),
             isLoaded: group.lastLoadedAt !== null,
             insertableOrder
         };
@@ -102,8 +103,8 @@ export async function getLibraryOut(
             isVisible: ins.isVisible,
             supportsFasten: ins.fastenInfo !== null,
             elementType: ins.elementType,
-            smallThumbnailUrl: ins.smallThumbnailUrl ?? undefined,
-            largeThumbnailUrl: ins.largeThumbnailUrl ?? undefined,
+            smallThumbnailUrl: atCurrentRenderer(ins.smallThumbnailUrl),
+            largeThumbnailUrl: atCurrentRenderer(ins.largeThumbnailUrl),
             isConfigurable: configurableIds.has(ins.id),
             vendors: ins.vendors,
             isGenerated: ins.partSet !== null,

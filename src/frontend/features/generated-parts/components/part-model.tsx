@@ -1,4 +1,4 @@
-import { Box, Loader } from "@mantine/core";
+import { Box, Center, Loader } from "@mantine/core";
 import { lazy, type ReactNode, Suspense } from "react";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 import { AppIcon } from "../../../components/app-icon";
@@ -18,8 +18,10 @@ interface PartModelProps {
     mesh: PageMesh;
     width: number;
     height: number;
-    /** The thumbnail: shown while the viewer loads, and where it can't run. */
+    /** The thumbnail: shown where the viewer can't run. */
     children: ReactNode;
+    /** Shown while the viewer loads; the thumbnail when omitted. */
+    loading?: ReactNode;
     /** Another configuration is loading: a spinner takes the mark's place. */
     isUpdating?: boolean;
     /** Draws across the nearest positioned frame, not just the thumbnail's box. */
@@ -34,9 +36,17 @@ const CORNER = 10;
  * turns. The mark goes in the corner of the nearest positioned frame.
  */
 export function PartModel(props: PartModelProps): ReactNode {
-    const { mesh, width, height, children, isUpdating = false, fill } = props;
+    const {
+        mesh,
+        width,
+        height,
+        children,
+        loading = children,
+        isUpdating = false,
+        fill
+    } = props;
     return (
-        <Suspense fallback={children}>
+        <Suspense fallback={loading}>
             <PartViewer
                 mesh={mesh}
                 width={width}
@@ -77,19 +87,34 @@ interface PartModelPreviewProps {
     source?: ModelSource;
     width: number;
     height: number;
-    /** The thumbnail, shown until the model loads and where it fails. */
+    /** The thumbnail, shown where the model fails to load. */
     children: ReactNode;
 }
 
-/** Loads the part's model, and shows it once it has. */
+const SPINNER_SIZE = 48;
+
+/** The part's model, after a spinner while it loads: a thumbnail between the two would only flash. */
 export function PartModelPreview(props: PartModelPreviewProps): ReactNode {
     const { source, width, height, children } = props;
     const query = useMeshQuery(source);
-    if (query.data === undefined) {
+    if (source === undefined || query.isError) {
         return children;
     }
+    const spinner = (
+        <Center w={width} h={height}>
+            <Loader size={SPINNER_SIZE} />
+        </Center>
+    );
+    if (query.data === undefined) {
+        return spinner;
+    }
     return (
-        <PartModel mesh={query.data} width={width} height={height}>
+        <PartModel
+            mesh={query.data}
+            width={width}
+            height={height}
+            loading={spinner}
+        >
             {children}
         </PartModel>
     );
