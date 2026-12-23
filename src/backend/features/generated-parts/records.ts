@@ -25,6 +25,7 @@ export interface GeneratedConfiguration {
 function toRecord(record: GeneratedRecord): ConfigurationRecord {
     return {
         values: record.values,
+        locked: record.locked,
         name: record.name,
         partNumber: record.partNumber,
         description: record.url,

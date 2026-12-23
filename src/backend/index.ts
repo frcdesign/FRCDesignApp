@@ -17,6 +17,7 @@ import type { AppBindings } from "./lib/context";
 import { setOnshapeEmulator } from "./lib/onshape/client";
 import { EmulatedOnshape } from "./lib/onshape/emulated/emulated-onshape";
 import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
+import { withStagingReads } from "./lib/staging-reads";
 
 setOnshapeEmulator(
     emulatesOnshape(toEnvironmentKind(env.ENVIRONMENT))
@@ -28,5 +29,5 @@ const app = createApp(productionAuth);
 
 export default {
     fetch: (request, env, ctx) =>
-        app.fetch(request, withPreviewWorkflows(env), ctx)
+        app.fetch(request, withStagingReads(withPreviewWorkflows(env)), ctx)
 } satisfies ExportedHandler<AppBindings>;

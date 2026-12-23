@@ -57,8 +57,10 @@ export interface UseEvent {
     selection: Selection | undefined;
     /** Passed in, since the route already loaded them. */
     parameters: ConfigurationParameter[];
-    /** Whether the part was favorited, not where the use came from. */
-    isFavorite: boolean;
+    /** Whether the part was saved, not where the use came from. */
+    isSaved: boolean;
+    /** Picked from the insert menu\'s list rather than configured. */
+    fromList: boolean;
     source: UseSource;
 }
 
@@ -116,8 +118,12 @@ export async function recordInserts(
     );
 }
 
-/** As `trackInsert`, for a STEP export Onshape has accepted. */
-export function trackDownload(c: AppContext, event: UseEvent): Promise<void> {
+/** As `trackInsert`, for a STEP export Onshape has accepted, or a generated part's file served or rendered. */
+export function trackDownload(
+    c: AppContext,
+    event: UseEvent,
+    signedIn: boolean
+): Promise<void> {
     return runInBackground(c, "record a download", async () =>
         record(
             c.env,
@@ -125,7 +131,7 @@ export function trackDownload(c: AppContext, event: UseEvent): Promise<void> {
                 ...columnsOfUse(
                     EventType.DOWNLOAD,
                     event,
-                    await c.var.getUserId()
+                    signedIn ? await c.var.getUserId() : SIGNED_OUT_USER_ID
                 ),
                 targetElementType: null,
                 isQuickInsert: null,
@@ -154,7 +160,8 @@ function columnsOfUse(
         ...event.path,
         insertableId: event.insertableId,
         selection: appliedSelection(event.selection, event.parameters),
-        isFavorite: event.isFavorite,
+        isSaved: event.isSaved,
+        fromList: event.fromList,
         source: event.source
     };
 }
@@ -373,24 +380,24 @@ export function trackFeatureAdd(
     );
 }
 
-/** A favorite's default configuration, saved; `path` is its part in the loaded version. */
-export interface DefaultSelectionEvent {
+/** A saved part's configuration, updated; `path` is its part in the loaded version. */
+export interface SavedSelectionEvent {
     libraryId: LibraryId;
     path: ElementPath;
     insertableId: string;
 }
 
 /** As `trackInsert`, once the default is saved. Not a use: nothing was placed. */
-export function trackDefaultSelection(
+export function trackSavedSelection(
     c: AppContext,
-    event: DefaultSelectionEvent
+    event: SavedSelectionEvent
 ): Promise<void> {
     return runInBackground(c, "record a default configuration", async () =>
         record(
             c.env,
             {
                 ...eventCore(
-                    EventType.DEFAULT_SELECTION,
+                    EventType.SAVED_SELECTION,
                     event.libraryId,
                     await c.var.getUserId()
                 ),

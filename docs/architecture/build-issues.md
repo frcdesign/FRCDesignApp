@@ -7,7 +7,7 @@ A load checks each group and element it saves, and stores what it finds as
 connector a configuration can suppress. Editors see them in the **admin card**,
 the hover card on the status icon beside every group and element, which is also
 where they change what the issues are about: visibility, insert and fasten,
-indexing, a group's sort order and folders.
+indexing, the part's suggested FeatureScript, a group's sort order and folders.
 
 It is not the load ([loading.md](./loading.md)), which decides when checks run,
 nor indexing itself ([configurations.md](./configurations.md)). Users never see
@@ -169,6 +169,7 @@ POST /api/sort-group-alphabetically/library/:libraryId
 POST /api/show-group-folders/library/:libraryId                                          loads a group whose folders were never stored
 POST /api/toggle-insert-and-fasten/library/:libraryId/insertable/:insertableId           replaces FASTEN_ISSUE_TYPES
 POST /api/indexing/library/:libraryId/insertable/:insertableId                           reindexes; replaces INDEXING_ISSUE_TYPES
+POST /api/suggested-featurescript/library/:libraryId/insertable/:insertableId
 ```
 
 `src/backend/features/build-checker/contract.ts`
@@ -213,6 +214,10 @@ interface InsertableBuildStatus extends IndexingSettings {
     parameters: ConfigurationParameter[];
     /** When Onshape cut the version this insertable is pinned to (epoch ms). */
     versionCreatedAt?: number;
+    /** The FeatureScript an admin suggested for it; undefined for none. */
+    suggestedFeatureScriptId?: string;
+    /** The insertable an admin replaced it with; undefined for none. */
+    replacedById?: string;
 }
 ```
 
@@ -224,6 +229,7 @@ function useBuildStatusQuery();
 function useSetVisibilityMutation(insertableIds: string[], isVisible: boolean);
 function useToggleInsertAndFastenMutation(insertableId: string);
 function useIndexingMutation(insertableId: string);
+function useSetSuggestedFeatureScriptMutation(insertableId: string);
 function useToggleSortOrderMutation(groupId: string);
 function useToggleShowFoldersMutation(groupId: string);
 // The stored settings with the unsaved draft laid over them.
@@ -323,6 +329,8 @@ by the writes above. Kept until the next write replaces them.
 **D1**, the settings the card edits, kept across reloads:
 `insertables.is_visible`, `insertables.fasten_disabled`,
 `insertables.index_configurations`, `insertables.excluded_parameter_ids`,
+`insertables.suggested_featurescript_id` ([featurescripts.md](./featurescripts.md)),
+`insertables.replaced_by_id` ([replacements.md](./replacements.md)),
 `groups.sort_alphabetically` and `groups.show_folders`.
 
 **HTTP cache** the build status, private to the editor, keyed by the library's
@@ -371,7 +379,10 @@ Admin settings start open; Configuration starts closed.
    configuration links to it in Onshape, built from the issue's `values`
    through `toSelection`.
 4. **Settings** writes at once: each toggle patches the cached status, posts,
-   and refetches when it settles. Hiding asks first.
+   and refetches when it settles. Hiding asks first. A part that isn't
+   generated also picks its suggested FeatureScript from the released ones.
+   **Replace with...** opens the replace menu, and a replaced part names its
+   replacement there ([replacements.md](./replacements.md)).
 5. **Configuration** lists every parameter with its type and whether search
    indexes it; an enum's badge opens a bubble listing its options, the
    default starred in the library's color. Edits

@@ -1,3 +1,4 @@
+import { Program } from "../library/program";
 import { HttpStatus } from "http-status-ts";
 import { z } from "zod";
 import { handledError } from "../../lib/api-error";
@@ -9,7 +10,6 @@ import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
 import { getSessionId } from "../auth/session";
 import { type Db, getDb } from "../../db/client";
-import { Program } from "./catalog";
 import {
     AssemblyJobState,
     AssemblyRunKind,

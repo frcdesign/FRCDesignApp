@@ -51,7 +51,11 @@ import type { LibraryId } from "../library/library-id";
 import { ensureContributorGroups } from "../releases/contributor";
 import type { StoredFeatureScript } from "../releases/record";
 import { releasedFrontendTabs, storePartSet } from "../releases/store";
-import type { BundledPartSet, FeatureScriptBundle } from "./bundle";
+import {
+    type BundledPartSet,
+    type FeatureScriptBundle,
+    renderSourceOf
+} from "./bundle";
 import { FsApi } from "./fs-api";
 import { pairTabs } from "./push";
 
@@ -311,7 +315,7 @@ export async function runPushBranch(
                 frontend: partSet.frontend,
                 studios,
                 catalog: partSet.catalog,
-                renderSource: partSet.renderSource
+                renderSource: renderSourceOf(bundle, partSet)
             }) as PartSetRecord;
             for (const [key, studio] of Object.entries(record.studios)) {
                 parseRecords(studio.records, `${partSet.set}/${key}`);

@@ -112,7 +112,8 @@ function storedRow(
         buildIssues,
         sortOrder,
         folder: null,
-        partSet: null
+        partSet: null,
+        replacedById: null
     };
 }
 
@@ -175,6 +176,11 @@ describe("selectInsertablesToLoad", () => {
         const toLoad = select([tab("e1")], [storedRow("e1")], true);
         expect(toLoad).toHaveLength(1);
         expect(toLoad[0].insertableId).toBe("row-e1");
+    });
+
+    it("never reloads a replaced element, even on forceReload", () => {
+        const replaced = { ...storedRow("e1"), replacedById: "row-e2" };
+        expect(select([tab("e1", "mv-2")], [replaced], true)).toEqual([]);
     });
 
     it("seeds sortOrder from the tab position", () => {
@@ -749,6 +755,41 @@ describe("loadGroup", () => {
         expect(configurationSpy).not.toHaveBeenCalled();
         const rows = await db.select().from(insertables).all();
         expect(rows.map((row) => row.elementId)).toEqual(["e1"]);
+    });
+
+    it("leaves a replaced insertable at its last version, its tab changed, deprecated or gone", async () => {
+        mockContents([
+            tab("e1"),
+            { ...tab("e2", "mv-2"), name: "Old gearbox (deprecated)" },
+            tab("e4", "mv-2")
+        ]);
+        const configurationSpy = vi.spyOn(
+            ConfigurationEndpoints,
+            "getConfiguration"
+        );
+        for (const elementId of ["e1", "e2", "e3", "e4"]) {
+            await seedInsertable(db, {
+                id: `ins-${elementId}`,
+                elementId,
+                microversionId: "mv-1",
+                versionId: "inst-1",
+                replacedById: elementId === "e1" ? null : "ins-e1"
+            });
+        }
+
+        const result = await loadGroup(CTX, LOADED_TARGET, false);
+
+        expect(result).toMatchObject({ loadedElements: 0, deletedElements: 0 });
+        expect(configurationSpy).not.toHaveBeenCalled();
+        const rows = await db.select().from(insertables).all();
+        expect(
+            Object.fromEntries(rows.map((row) => [row.id, row.versionId]))
+        ).toEqual({
+            "ins-e1": "v-2",
+            "ins-e2": "inst-1",
+            "ins-e3": "inst-1",
+            "ins-e4": "inst-1"
+        });
     });
 
     it("makes room in the tab order for a newly added tab", async () => {

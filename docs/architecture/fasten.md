@@ -106,8 +106,8 @@ function useInsertMutation(
 function useFastenCircularEdgesTip(): (fasten: boolean) => void;
 
 interface InsertArgs {
-    /** Whether the part is favorited — see `source` for where the insert began. */
-    isFavorite: boolean;
+    /** Whether the part is saved — see `source` for where the insert began. */
+    isSaved: boolean;
     source: InsertSource;
     isQuickInsert?: boolean;
 }
@@ -383,7 +383,8 @@ enum MateLocation {
    nothing.
 4. It inserts the part at the marker, then names its mates after the
    part: its configuration's indexed record's name, the element's own part's at
-   the defaults, else the tab's (`partName`, `readStoredParts`):
+   the defaults, else the tab's (`partName`, `readStoredParts`). Its color is
+   left out, since a color can't change a name:
     - **No picks**: adds a fasten mate naming only the part's connector, and
       answers its `featureId`; the client opens the mate dialog to finish it.
     - **Picks**: `fastenToCircularEdges` mates the inserted instance to the

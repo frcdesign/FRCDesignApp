@@ -299,8 +299,8 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   production's, and for a part set's, 1 per Part Studio to read its configuration. A FeatureScript's: up to 3 more to
   find its example (the frontend's tabs and Part Studios) and 2 for its thumbnails, which `fs publish` spends again for
   staging's.
-- `fs post`: as a release record, plus 1 or 2 to list versions, 1 to list a version's tabs and 1 to read a FeatureScript's
-  code. `--all`: that for each release, and 1 to list each frontend's versions for production.
+- `fs post`: as a release record, plus 1 or 2 to list versions, 1 or 2 to list tabs (the frontend workspace's, and
+  production's version's) and 1 to read a FeatureScript's code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
@@ -555,12 +555,20 @@ FRCDesignApp reads for its library fasteners).
 
 ### Configured Part Studios
 
-A Part Studio can expose a feature through its configuration: an input per parameter (a List, or for a boolean a
-checkbox or a `switch`, a List of `false` and `true`), each configuring that parameter, with a List's options shown
-only for some combinations of the inputs before it (a lookup table, laid out as a configuration). A whole input can be
-shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps whatever value it was last
-set to. A List of one option is fixed: it's left out of the configuration, and its parameter set to that option when
-the feature's inserted.
+A Part Studio can expose a feature through its configuration: an input per parameter, each configuring that
+parameter. An input is one of:
+
+- a List, of enum values or lengths, its options shown only for some combinations of the inputs before it (a lookup
+  table, laid out as a configuration);
+- for a boolean, a checkbox, or a `switch`: a List of `false` and `true`;
+- a variable, typed in: an integer from `min` to `max` (`kind: "variable"`), or text (`kind: "text"`). Onshape names
+  it a configuration variable. The feature's parameter reads it by expression (`#teeth`), an `isAnything` parameter for
+  text, and it always shows.
+
+A whole input can be shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps
+whatever value it was last set to. A variable is left out of `combinations()` too, as it has no options: what reads
+the studio outside Onshape lists records that hold any value of it. A List of one option is fixed: it's left out of
+the configuration, and its parameter set to that option when the feature's inserted.
 
 A `LookupTable` lays a table out by these rules, from what's made, each thing a combination of its inputs' options
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
@@ -706,7 +714,7 @@ side (`fs/src/cli/frontend.ts`):
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
   sharing an example sit before it in one folder. Deprecated tabs and folders are skipped. A feature with none gets an
   empty one, named for it, at the top level, and `fs publish` holds it back until the example has features, so an empty
-  example is never in a frontend version. Its record names the example, with both its thumbnails.
+  example is never in a frontend version. Its record names the example, with both its thumbnails unless the release just made it.
 - **The icon**, which its record holds: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as
   `core/robotFeature.fs` exports `RobotIcon`, the robot icon of features without their own). A feature with none
   gets `default_icon` in `fs.toml` (here `core/robotIcon.svg`, the robot icon); only with neither has it none,
@@ -758,7 +766,9 @@ first builds the set's Part Studios in the backend's main workspace (see [parts.
 A FeatureScript's record holds what the app shows of it (above), its Feature Studio in the frontend and in the
 version, its icon's SVG, and its example: the Part Studio's tab and microversion, and its small and large thumbnails as
 Onshape renders them. Staging's example is the frontend workspace's, and production's the frontend version's, falling
-back to the workspace's thumbnail where the version's fails. `fs publish` posts each feature's record to staging again
+back to the workspace's thumbnail where the version's fails. The empty example a first
+release makes goes without thumbnails, taken from Onshape's answer to making it, as the list of tabs can lag behind.
+One Onshape has no thumbnail of goes without too, and `fs` says so. `fs publish` posts each feature's record to staging again
 too, so staging shows the example as modeled since its soft release. A deprecation's says `deprecated: true`, with no
 example.
 
@@ -766,8 +776,9 @@ The release is done in Onshape before its record is made, so a record that fails
 with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
 from NAME's latest release (production's: the latest its frontend has), writes it, and posts it. `--all` does that for
 every FeatureScript and part set the app has a release of, deprecated ones too, going on past one that fails; it's
-how the apps were given the releases made before posting. It skips a FeatureScript whose Feature Studio the frontend no
-longer has, under that release's name: one renamed or taken out since. The app can't list it.
+how the apps were given the releases made before posting. It skips a FeatureScript whose Feature Studio the frontend's
+workspace no longer has, under that release's name: one renamed or taken out since, even if the version it was released
+at holds it. The app can't list it.
 
 ```
 npm run fs -- post fasteners --to staging

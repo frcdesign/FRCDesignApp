@@ -1,6 +1,6 @@
 # Environments
 
-**Last reviewed:** 2026-11-30
+**Last reviewed:** 2026-12-21
 
 ## Purpose
 
@@ -11,13 +11,11 @@ Onshape.
 - **Staging** (`staging.frcdesign.org`) deploys from `staging`, signs every
   non-production session in, keeps their refresh tokens, and is what the panel
   opens by default.
-- **Previews** are Worker Previews of one base Worker: one per pull request
-  from this repository, and one for the seed.
+- **Previews** are Worker Previews of one base Worker, one per pull request
+  from this repository. Each starts with a copy of staging's D1.
 - **Development** is `npm run dev`.
 
 It is not a way to try a fork's pull request: forks get no Preview.
-
-The owner's one-time setup is [staging-runbook.md](../staging-runbook.md).
 
 ## Code map
 
@@ -30,7 +28,7 @@ enum EnvironmentKind {
     PRODUCTION = "production",
     /** staging.frcdesign.org: the picker, and the backend holding every non-production token. */
     STAGING = "staging",
-    /** One Worker Preview: a pull request's, or the seed's. */
+    /** One pull request's Worker Preview. */
     PREVIEW = "preview",
     /** `npm run dev`. */
     DEVELOPMENT = "development"
@@ -43,10 +41,10 @@ enum EnvironmentKind {
 function prPreviewName(prNumber: number): PreviewName;
 function previewOrigin(name: PreviewName): string;
 function previewOfOrigin(origin: string): PreviewName | undefined;
-function prNumberOf(name: PreviewName): number | undefined;
+function prNumberOf(name: PreviewName): number;
 
-/** `pr-<number>` for a pull request's Preview, or the seed's. */
-type PreviewName = `pr-${number}` | typeof SEED_PREVIEW;
+/** `pr-<number>`: a pull request's Preview. */
+type PreviewName = `pr-${number}`;
 ```
 
 `src/backend/features/environments/routes.ts`
@@ -61,7 +59,7 @@ GET /api/environment
 /** GET /api/environment: which deployment this is, for the build menu and Emulate Onshape. */
 interface EnvironmentInfo {
     kind: EnvironmentKind;
-    /** A Preview's pull request; undefined for the seed's Preview. */
+    /** A Preview's pull request; undefined elsewhere. */
     pr?: {
         number: number;
         url: string;
@@ -217,31 +215,19 @@ function previewWorkflowBinding<P>(
 function withPreviewWorkflows(env: AppBindings): AppBindings;
 ```
 
+`src/backend/lib/staging-reads.ts`
+
+```ts
+/** Reads `own`, then `fallback` for a key `own` lacks; every write, delete and list is `own`'s. */
+function readThrough(own: R2Bucket, fallback: R2Bucket): R2Bucket;
+/** In a Preview, `BLOB` and `PARTS` read through to staging's; as they are anywhere else. */
+function withStagingReads(env: AppBindings): AppBindings;
+```
+
 `src/backend/features/environments/preview-routes.ts`
 
 ```text
-POST /api/preview/restore-seed?cursor=   a Preview: copies a page of the seed's thumbnails in, its render sources first
-POST /api/preview/teardown               a Preview: empties a page of its bucket
-GET  /api/seed/status                    the seed's Preview: how far the build has got
-POST /api/seed/build                     the seed's Preview, the owner: copies production's releases, loads seed.toml's groups
-POST /api/seed/finalize                  the seed's Preview, the owner: strips people's data, adds made-up usage
-POST /api/seed/archive?cursor=           the seed's Preview, the owner: copies a page of thumbnails to the archive, render sources first
-```
-
-`src/backend/features/environments/seed.ts`
-
-```ts
-function startSeedBuild(
-    env: AppBindings,
-    manifest: Manifest,
-    ownerSessionId: string
-): Promise<void>;
-function getSeedStatus(env: AppBindings): Promise<SeedStatus>;
-function finalizeSeed(
-    env: AppBindings,
-    pins: ManifestGroup[],
-    now?: number
-): Promise<SeedFinalized>;
+POST /api/preview/teardown   a Preview: empties a page of its own buckets
 ```
 
 `scripts/environments/preview-resources.ts`
@@ -258,10 +244,30 @@ function previewMigrationsConfig(
     name: PreviewName,
     ids: PreviewIds
 ): MigrationsConfig;
+/** The Preview a D1, KV namespace or bucket is one of `previewResources`; undefined for anything else. */
+function previewOfResource(resource: string): PreviewName | undefined;
 ```
 
-`scripts/environments/cloudflare.ts` makes and deletes a Preview's D1, KV and R2.
-`scripts/environments/preview-config.ts` writes its wrangler configs.
+`scripts/environments/cloudflare.ts`
+
+```ts
+function provision(
+    cloudflare: Cloudflare,
+    name: PreviewName
+): Promise<Provisioned>;
+function teardown(cloudflare: Cloudflare, name: PreviewName): Promise<TornDown>;
+/** Every Preview with a D1, KV namespace or bucket in the account. */
+function previewsWithResources(cloudflare: Cloudflare): Promise<PreviewName[]>;
+/** The Previews whose pull requests aren't open. */
+function stalePreviews(
+    previews: PreviewName[],
+    openPullRequests: number[]
+): PreviewName[];
+```
+
+`scripts/environments/preview-config.ts` writes a Preview's wrangler configs.
+`scripts/environments/strip-staging.sql` deletes what a Preview's copy of
+staging's D1 doesn't keep.
 
 `src/backend/features/environments/picker-routes.ts`
 
@@ -324,8 +330,6 @@ interface EnvironmentList {
     previews: LivePreview[];
     /** The Preview this browser opens; undefined for staging. */
     chosen?: PreviewName;
-    /** The owner, while the seed's Preview answers. */
-    canOpenSeed: boolean;
 }
 ```
 
@@ -427,6 +431,8 @@ changed since its merge-base with staging. Each carries its `contentHash` at the
 merge-base. On staging and main it carries every FeatureScript. It also
 carries the commit, and the records of the part sets and FeatureScripts the
 branch changed, from `scripts/branch-records.ts`.
+The part sets' source files are carried once each, in `sourceFiles`. The
+backend tests get a bundle with nothing in it, and build their own.
 
 `src/frontend/features/environments/components/environment-menu.tsx` is the
 navbar's build menu, and the picker on staging.
@@ -438,30 +444,22 @@ function EnvironmentMenu(): ReactNode;
 function startPushFeatureScripts(launchQuery: string): Promise<void>;
 ```
 
-The seed's tooling:
-
-- `seed.toml` lists the test documents the seed loads, by fs.toml's names.
-- `scripts/environments/seed-manifest.ts` resolves it to document ids.
-- `src/backend/features/environments/synthetic-analytics.ts` makes up 90 days
-  of usage for the seed's dashboard.
-- `scripts/environments/match-staging-groups.ts` gives staging production's
-  groups, unloaded, as SQL.
-- `scripts/environments/restore-seed-local.sh` restores the seed into local D1.
+`scripts/environments/restore-staging-local.sh` copies staging's D1 into local
+D1, as a new Preview's is.
 
 ## Storage
 
-| Store                                                      | Where                              | Holds                                                                                    | Lifetime                      |
-| ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------- |
-| `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                                                 | 60 s, spent once              |
-| `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                                                      | 8 hours                       |
-| `session` (`kvStore`)                                      | A Preview's KV                     | An access token, the handle as `stagingHandle`, and a copy of the FeatureScript document | 30 days                       |
-| `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                                               | Until the next build          |
-| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status                           | The Preview's life            |
-| A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                                        | Until the pull request closes |
-| The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, thumbnails under `blob/`, render sources under `parts/`                        | Until the next Rebuild seed   |
-| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document                                                       | Until changed                 |
-| `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                                               | 60 s                          |
-| `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                                                   | 30 days                       |
+| Store                                                      | Where                                                       | Holds                                                                                          | Lifetime                      |
+| ---------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------- |
+| `preview-code` (`kvStore`)                                 | Staging's KV                                                | A grant and the staging session it's for                                                       | 60 s, spent once              |
+| `preview-handle` (`kvStore`)                               | Staging's KV                                                | The same, by handle                                                                            | 8 hours                       |
+| `session` (`kvStore`)                                      | A Preview's KV                                              | An access token, the handle as `stagingHandle`, and a copy of the FeatureScript document       | 30 days                       |
+| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage                             | One Workflow instance's step results, queued events and status                                 | The Preview's life            |
+| A Preview's D1, KV, R2                                     | The account, one set per Preview                            | `previewResources(name)`, made by `cloudflare.ts`; the D1 starts as a copy of staging's        | Until the pull request closes |
+| Staging's `BLOB` and `PARTS`                               | Bound in each Preview as `STAGING_BLOB` and `STAGING_PARTS` | Staging's thumbnails, search indexes and render sources, read for a key the Preview's own lack | Staging's                     |
+| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                                                | Each user's FeatureScript document                                                             | Until changed                 |
+| `live-previews` (`kvStore`)                                | Staging's KV                                                | The open pull requests with a live Preview                                                     | 60 s                          |
+| `__Host-frc-design-app-preview`                            | Staging's cookie                                            | The Preview this browser's panel opens                                                         | 30 days                       |
 
 Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 `production` or `preview`) and, in a Preview, `PREVIEW_NAME`.
@@ -512,24 +510,54 @@ Cloudflare token can be read.
 4. Its deploy job runs in the `pr` environment. It checks out the default
    branch for its scripts and `wrangler`, and runs nothing from the artifact.
 5. `cloudflare.ts provision` makes the Preview's D1, KV and R2 if they're new:
-   its `BLOB`, and its parts cache, `PARTS`.
+   its `BLOB`, and its parts cache, `PARTS`. A D1 holding no group is
+   deleted and made again.
 6. `preview-config.ts` writes the whole `wrangler.preview.jsonc` itself: the
    artifact's bundle as `main` with `no_bundle`, its assets, no Workflows, and
    a `previews` block pointing at this Preview's resources. The artifact's own
    wrangler config is never read. It also sets a random `RENDER_TICKET_SECRET`
    for this deploy, and uploads OpenCascade's WebAssembly to the parts cache,
    for the browser's renderer.
-7. A new D1 gets the seed's `d1.sql`, if Rebuild seed has made one; without
-   it the Preview starts empty. Then the artifact's migrations are
-   applied; they reach only this Preview's D1.
-8. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
+7. A new D1 gets a copy of staging's: `wrangler d1 export` of staging's, run
+   into the new one, then `strip-staging.sql`. That deletes staging's
+   webhooks and `preview_settings`. If the copy fails, the job deletes the new
+   D1, KV and R2, so the next deploy copies afresh.
+8. The artifact's migrations are applied. They reach only this Preview's D1.
+9. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
    its url on the pull request.
-9. A new Preview given the seed copies the seed's released sets' render
-   sources into its parts cache, then its thumbnails, a page per call.
 
-`preview-closed.yml` is trusted the same way: on `workflow_run` of the build's
-close event, from the default branch. It empties the bucket, deletes the
-Preview, then its D1, KV and R2.
+A later deploy keeps the Preview's D1 once it holds a group; only a new one
+is copied.
+
+### A Preview's buckets
+
+A Preview's D1 names staging's thumbnails, search indexes and render sources,
+which its own buckets don't hold.
+
+1. `preview-config.ts` binds staging's `BLOB` and `PARTS` in every Preview, as
+   `STAGING_BLOB` and `STAGING_PARTS`.
+2. The Worker's entry and `PreviewWorkflowRunner` wrap the Preview's `BLOB` and
+   `PARTS` with `withStagingReads`.
+3. A `get` or `head` reads the Preview's own bucket, then staging's for a key
+   it lacks.
+4. Every `put`, `delete` and `list` is the Preview's own bucket's.
+
+### Cleaning up Previews
+
+`preview-cleanup.yml` runs when a pull request into the default branch
+closes, and daily. It runs from the default branch, and checks out nothing of
+the pull request's. GitHub blocks `pull_request_target` in a public
+repository unless an Actions event policy allows it, so the repository's
+policy allows it for this workflow.
+
+1. `cloudflare.ts stale` lists every Preview with a D1, KV namespace or bucket
+   in the account, and the repository's open pull requests. Each Preview whose
+   pull request isn't open is stale.
+2. For each, the job empties its buckets through its teardown route, then
+   deletes the Preview with `wrangler preview delete`.
+3. `cloudflare.ts teardown` deletes its D1, KV and buckets. A bucket still
+   holding objects is set to expire them after a day, and a later run deletes
+   it.
 
 ### A Preview's Workflows
 
@@ -545,38 +573,19 @@ A Preview's Workflow binding would run the base Worker's code, so
    the run. The runner sets an alarm for when it can go on.
 4. `sendEvent` queues the event and wakes a waiting run at once.
 
-### The seed
-
-1. The owner runs **Rebuild seed** on `staging`. It makes the seed Preview's
-   resources afresh and deploys it.
-2. The owner picks **Seed** in staging's build menu, offered while the seed's
-   Preview answers. Staging signs the seed Preview in as the owner, and as no
-   one else.
-3. On the seed Preview's `/seed` page, **Build seed** copies production's
-   releases from its `GET /api/releases` (`releases/copy.ts`), then loads
-   `seed.toml`'s groups, forced, as the owner. The loads place the released
-   sets. A production that answers 404 has none to copy; any other failure
-   fails the build.
-4. **Finish and archive** finalizes the seed, and copies each released set's
-   render source and its thumbnails to the archive. That marks it `archived`.
-5. Rebuild seed sees `archived`, exports the D1 and puts it in the archive as
-   `d1.sql`.
-
 ### The picker
 
-1. The navbar names the build, **Staging**, **PR #n** or **Seed**, in a
-   menu. Production has none.
+1. The navbar names the build, **Staging** or **PR #n**, in a menu.
+   Production has none.
 2. On staging, opening it lists staging and the live Previews under **Open in
-   this panel**, and **Seed** under **Owner** for the owner. A Preview is live
-   when its pull request is open on this repository and its
-   `/api/environment` answers as a Preview. The seed is live when its
-   `/api/environment` answers.
+   this panel**. A Preview is live when its pull request is open on this
+   repository and its `/api/environment` answers as a Preview.
 3. Choosing one sets this browser's choice and reopens the panel through
    `/init`.
 4. A Preview's menu has **Back to staging**, which clears the choice. Staging's
    menu then offers the other builds.
-5. When `/init` finds the chosen pull request closed, or the seed not
-   answering, it drops the choice and opens staging.
+5. When `/init` finds the chosen pull request closed, it drops the choice and
+   opens staging.
 
 ### The FeatureScript document
 
@@ -684,7 +693,7 @@ Beside **Emulate Onshape**, the **Testing** section holds:
 ## Invariants
 
 - Production shows no build menu; staging and every Preview do.
-- A Preview's name is `pr-<number>` or `seed`, and its origin is
+- A Preview's name is `pr-<number>`, and its origin is
   `previewOrigin(name)`. Nothing else is taken as a Preview's origin.
 
 - No refresh token or OAuth client secret is ever sent to a Preview. It gets
@@ -699,8 +708,11 @@ Beside **Emulate Onshape**, the **Testing** section holds:
 - Staging mints a code only for the Preview this browser's picker chose.
 - A code is spent once, by the Preview it names.
 
-- A Preview's D1, KV and R2 are its own. No two Previews bind the same one,
-  but for the seed archive.
+- A Preview writes only its own D1, KV and R2. No two Previews bind the same
+  one. It reads staging's buckets, and never writes them.
+- A new Preview's D1 is staging's, less its webhooks and `preview_settings`.
+- A Preview whose pull request isn't open is deleted by the next cleanup, at
+  most a day later.
 - Only jobs running from the default branch can read the Cloudflare token: the
   `pr` environment's deployment branches are the default branch alone.
 - No job that holds the token runs code from a pull request. It uploads the
@@ -709,7 +721,6 @@ Beside **Emulate Onshape**, the **Testing** section holds:
 - Forks get no Preview: every Preview job checks the head repository.
 - In a Preview, every Workflow binding runs in `PreviewWorkflowRunner`.
 - A `step.do` that finished never runs again in the same instance.
-- Only the owner signs the seed's Preview in.
 
 - Push FeatureScripts writes only to the main workspace of the user's
   FeatureScript document. With none chosen, it writes nothing, and never
@@ -721,28 +732,31 @@ Beside **Emulate Onshape**, the **Testing** section holds:
 - Every studio it writes ends with a push record in the same call.
 - It never deletes a tab. It versions only the user's own document.
 - The picker's choice is per person and per browser; a closed pull request's
-  choice, or a seed that doesn't answer, is dropped at the next `/init`. No
-  choice leaves the panel on a build that isn't there.
+  choice is dropped at the next `/init`. No choice leaves the panel on a build
+  that isn't there.
 
 ## Failure and recovery
 
-| What                                    | What happens                                                                                | Put right by                                   |
-| --------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| A handle expires                        | Staging's token route answers 401; the Preview signs in again through staging               | Open the panel again                           |
-| The staging session can't refresh       | Staging's token route fails with a 401                                                      | Sign in on staging again                       |
-| Staging is down                         | A Preview can't sign in, refresh once its token expires, or save its FeatureScript document | Wait for staging                               |
-| GitHub rate-limits the picker's listing | The menu says "GitHub rate limit reached"; `/init` keeps the choice                         | Set `GITHUB_TOKEN` on staging                  |
-| A file imports a tab its document lacks | The push fails naming it                                                                    | Push it with `fs push NAME --to` that document |
-| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                                         | Fix the step; start another                    |
-| Rebuild seed waits forever              | The job times out after four hours                                                          | Build and finish the seed, then run it again   |
-| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails                                 | Empty and delete it by hand                    |
+| What                                                                        | What happens                                                                                | Put right by                                                                      |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| A handle expires                                                            | Staging's token route answers 401; the Preview signs in again through staging               | Open the panel again                                                              |
+| The staging session can't refresh                                           | Staging's token route fails with a 401                                                      | Sign in on staging again                                                          |
+| Staging is down                                                             | A Preview can't sign in, refresh once its token expires, or save its FeatureScript document | Wait for staging                                                                  |
+| GitHub rate-limits the picker's listing                                     | The menu says "GitHub rate limit reached"; `/init` keeps the choice                         | Set `GITHUB_TOKEN` on staging                                                     |
+| A file imports a tab its document lacks                                     | The push fails naming it                                                                    | Push it with `fs push NAME --to` that document                                    |
+| A Preview's step fails past its retries                                     | The instance is `errored`, as a Workflow's would be                                         | Fix the step; start another                                                       |
+| Copying staging's D1 fails                                                  | The deploy fails, and deletes the new D1, KV and R2                                         | Run the deploy again                                                              |
+| A closed pull request's cleanup didn't run                                  | Its Preview stays up until the daily cleanup                                                | Nothing; or run Preview cleanup                                                   |
+| GitHub blocks the close's run: no event policy allows `pull_request_target` | The run ends in a startup failure; the daily cleanup deletes the Preview                    | Allow `pull_request_target` for `preview-cleanup.yml` in the Actions event policy |
+| A Preview's bucket won't empty                                              | Cleanup sets its objects to expire after a day                                              | Nothing; a later cleanup deletes it                                               |
+| A thumbnail or search index named by the copied D1 is gone from staging     | The Preview shows it missing                                                                | Reload the group in the Preview                                                   |
 
 ## Decisions
 
 - **The picker is the navbar's menu, not a page.** It sits beside the app's
   own controls, in the same UI. A Preview can't list the builds, which needs
   staging's cookies, so its menu goes back to staging instead.
-- **The seed is offered only while it answers.** A choice of a Preview that
+- **Only a Preview that answers is offered.** A choice of a Preview that
   isn't up sends every launch of the panel to nothing, with no menu to leave by.
 - **No workspace per pull request.** As with git branches, two pull requests
   shouldn't change one studio at once; the push record catches it.
@@ -758,20 +772,34 @@ Beside **Emulate Onshape**, the **Testing** section holds:
   creates every tab and may need several presses. Building a part set takes
   many calls, so it runs in a Workflow after the write.
 - **One Cloudflare account, with CI split in two.** The pull request's code
-  is built where no secret is readable. Only a `workflow_run` job from the
-  default branch holds the token, and it runs nothing from the build. A second
+  is built where no secret is readable. Only jobs from the default branch
+  hold the token, and they run nothing from the pull request. A second
   account would add setup without protecting more.
-- **A Preview's parts cache is its own, and starts empty.** It binds no
-  renderer Container, so its browsers render what it shows and fill it. A
-  staging copy would need staging's bucket bound to CI.
+- **A new Preview copies staging's D1.** It then shows what staging shows,
+  with no Onshape calls and no one building it by hand. The export blocks
+  staging's D1 for its length, once per new pull request, which a test
+  environment can take. Copying at deploy keeps the copy current and needs no
+  archive.
+- **The copy keeps staging's users, favorites, recents and analytics.**
+  Staging holds contributors' test data, and a person sees their own in a
+  Preview. Only staging's webhooks and `preview_settings` go: the webhooks
+  are registered to staging with its tokens, and staging grants each Preview
+  session its FeatureScript document.
+- **A Preview reads staging's buckets; it doesn't copy them.** Copying every
+  thumbnail would slow each deploy by the bucket's size. Reads fall through
+  per key, and writes stay in the Preview's own buckets. The Preview binds no
+  renderer Container, so its browsers render what neither bucket holds.
+- **Cleanup sweeps the account.** GitHub runs no `pull_request` workflow for a
+  pull request with a merge conflict, closing included. A sweep of what the
+  account holds, against the open pull requests, also catches a failed or
+  missed run. The daily run covers pull requests into other branches, which
+  the `pr` environment refuses.
 - **The workers.dev subdomain is a staging var,** `WORKERS_SUBDOMAIN`. Staging
   and the deploy job both need it, and the dashboard is its only source.
 - **Workflows run in a Durable Object in Previews.** Cloudflare doesn't make
   Workflows per Preview yet; its docs say it's planned. The runner goes then.
 - **The Preview upkeep routes need no secret.** A Preview holds disposable
-  test data, and its routes only copy in the seed or empty its own bucket.
-- **The seed signs in through staging,** as the owner. No token is handed to
-  CI.
+  test data, and its route only empties its own buckets.
 
 - **Staging hands Previews access tokens; it doesn't proxy their calls.** The
   pull requests are this repository's own, from people with write access, and

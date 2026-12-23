@@ -1,6 +1,7 @@
 import { Menu } from "@mantine/core";
 import {
     ArrowRightIcon,
+    ArrowsDownUpIcon,
     EyeIcon,
     EyeSlashIcon,
     TrashIcon
@@ -30,6 +31,8 @@ import {
     useSetGroupOrderMutation
 } from "../queries";
 import { useIsHome, useLibraryId } from "../../../lib/library";
+import { SortableListId, startReordering } from "../../../lib/reordering";
+import { m } from "../../../paraglide/messages";
 
 interface GroupCardProps extends PropsWithChildren {
     group: GroupOut;
@@ -48,15 +51,8 @@ export function GroupCard(props: GroupCardProps): ReactNode {
                 });
             }}
             left={
-                <CardTitle
-                    title={group.name}
-                    disabled={!group.isLoaded}
-                    thumbnail={
-                        <CardThumbnail
-                            smallThumbnailUrl={group.smallThumbnailUrl}
-                            largeThumbnailUrl={group.largeThumbnailUrl}
-                        />
-                    }
+                <GroupTitle
+                    group={group}
                     badge={
                         <>
                             <GroupStatusBadge
@@ -75,6 +71,29 @@ export function GroupCard(props: GroupCardProps): ReactNode {
     );
 }
 
+interface GroupTitleProps {
+    group: GroupOut;
+    badge?: ReactNode;
+}
+
+/** A group's thumbnail and name; alone, its row while the list is being reordered. */
+export function GroupTitle(props: GroupTitleProps): ReactNode {
+    const { group, badge } = props;
+    return (
+        <CardTitle
+            title={group.name}
+            disabled={!group.isLoaded}
+            thumbnail={
+                <CardThumbnail
+                    smallThumbnailUrl={group.smallThumbnailUrl}
+                    largeThumbnailUrl={group.largeThumbnailUrl}
+                />
+            }
+            badge={badge}
+        />
+    );
+}
+
 interface GroupMenuItemsProps {
     group: GroupOut;
 }
@@ -83,7 +102,7 @@ export function GroupMenuItems(props: GroupMenuItemsProps): ReactNode {
     const { group } = props;
     return (
         <>
-            <MenuSection label="Document">
+            <MenuSection label={m.libraryMenuDocument()}>
                 <OpenDocumentItems path={group.path} />
             </MenuSection>
             {/* Owns its own section, so a group with no build status leaves no
@@ -110,6 +129,14 @@ function GroupAdminMenuItems({ group }: GroupAdminMenuItemsProps): ReactNode {
 
     return (
         <AdminMenuSection>
+            {isHome && (
+                <Menu.Item
+                    leftSection={<ArrowsDownUpIcon />}
+                    onClick={() => startReordering(SortableListId.GROUPS)}
+                >
+                    {m.libraryReorderGroups()}
+                </Menu.Item>
+            )}
             {isHome && (
                 <ChangeOrderItems
                     id={groupId}
@@ -143,14 +170,20 @@ interface AllElementsVisibilityProps {
 }
 
 function ShowAllElementsMenuItem(props: AllElementsVisibilityProps): ReactNode {
-    const mutation = useSetVisibilityMutation(props.insertableOrder);
+    const status = useBuildStatusQuery().data;
+    // Showing a replaced part undoes its replacement, which is done one at a time.
+    const mutation = useSetVisibilityMutation(
+        props.insertableOrder.filter(
+            (id) => !status?.insertables[id]?.replacedById
+        )
+    );
     return (
         <Menu.Item
             color={StatusColor.INFO}
             leftSection={<EyeIcon />}
             onClick={() => mutation.mutate(true)}
         >
-            Show all elements
+            {m.libraryShowAllElements()}
         </Menu.Item>
     );
 }
@@ -163,7 +196,7 @@ function HideAllElementsMenuItem(props: AllElementsVisibilityProps): ReactNode {
             leftSection={<EyeSlashIcon />}
             onClick={() => mutation.mutate(false)}
         >
-            Hide all elements
+            {m.libraryHideAllElements()}
         </Menu.Item>
     );
 }
@@ -179,9 +212,9 @@ function DeleteGroupMenuItem(props: DeleteGroupMenuItemProps): ReactNode {
 
     const confirmDelete = () => {
         openDeleteConfirm({
-            title: "Delete group",
-            text: `Are you sure you want to delete ${name}? All favorites which reference it will be permanently deleted.`,
-            confirmLabel: "Delete group",
+            title: m.libraryDeleteGroupTitle(),
+            text: m.libraryDeleteGroupConfirm({ name }),
+            confirmLabel: m.libraryDeleteGroupConfirmLabel(),
             onConfirm: () => mutation.mutate()
         });
     };
@@ -192,7 +225,7 @@ function DeleteGroupMenuItem(props: DeleteGroupMenuItemProps): ReactNode {
             color={StatusColor.ERROR}
             onClick={confirmDelete}
         >
-            Delete
+            {m.libraryDeleteGroup()}
         </Menu.Item>
     );
 }

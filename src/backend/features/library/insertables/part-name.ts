@@ -9,7 +9,11 @@ import {
     type PartMetadata,
     type Selection
 } from "../../configurations/contract";
-import { toKey, toSelection } from "../../configurations/selection";
+import {
+    propertySelection,
+    toKey,
+    toSelection
+} from "../../configurations/selection";
 
 export interface StoredParts {
     /** The tab's name, for a part nothing indexed. */
@@ -21,7 +25,8 @@ export interface StoredParts {
 
 /**
  * The part `selection` inserts: its configuration's indexed record's name, the
- * element's own part's at the defaults, else the tab's.
+ * element's own part's at the defaults, else the tab's. Its color is left out,
+ * since it can't change the name.
  */
 export function partName(
     stored: StoredParts,
@@ -29,7 +34,7 @@ export function partName(
 ): string {
     const { parameters } = stored;
     const key = selection
-        ? toKey(selection, parameters)
+        ? toKey(propertySelection(selection, parameters), parameters)
         : DEFAULT_CONFIGURATION_KEY;
     const record =
         key === DEFAULT_CONFIGURATION_KEY

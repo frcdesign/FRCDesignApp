@@ -114,7 +114,7 @@ describe("configurations", () => {
         const configuration = parseConfiguration(body);
         expect(configuration.state(new Map()).map((item) => item.input.id)).toEqual(["on", "pick"]);
         expect(configuration.state(settings({ on: "false" })).map((item) => item.input.id)).toEqual(["on"]);
-        const unknown = { configurationParameters: [{ btType: "BTMConfigurationParameterString-872", parameterId: "s" }] };
+        const unknown = { configurationParameters: [{ btType: "BTMConfigurationParameterUnknown-0", parameterId: "s" }] };
         expect(() => parseConfiguration(unknown)).toThrow(ConfigurationError);
         expect(() => parseConfiguration(unknown)).toThrow(/can't show/);
     });
@@ -130,6 +130,27 @@ describe("configurations", () => {
     it("the page's script draws what TypeScript does", () => {
         const configuration = parseConfiguration(studio().configurationBody());
         const cases: Record<string, string>[] = [{}, { vendor: "B" }, { vendor: "A", size: "S2" }, { size: "S1", finish: "ZINC" }, { washer: "true" }];
+        const context: Record<string, unknown> = { cases };
+        runInNewContext(
+            `${configurationScript(configuration)}\nglobalThis.results = JSON.stringify(cases.map((s) => renderList(s).html));\n`,
+            context
+        );
+        expect(JSON.parse(context.results as string)).toEqual(cases.map((each) => inputsHtml(configuration.state(settings(each)))));
+    });
+
+    it("a variable is a field typed in, drawn by the script as by TypeScript", () => {
+        const typed = new ConfiguredStudio({
+            name: "belt",
+            feature: "belt",
+            inputs: [
+                studio().inputs[0]!,
+                new Input({ id: "teeth", name: "Teeth", parameter: "teeth", kind: "variable", min: 10, max: 500, default: "60" })
+            ]
+        });
+        const configuration = parseConfiguration(typed.configurationBody());
+        expect(shown(configuration, {})).toEqual({ vendor: "A", teeth: "60" });
+        expect(configurationPage("Belt", configuration, settings({ teeth: "87" }))).toContain("value='87' data-set='teeth'");
+        const cases: Record<string, string>[] = [{}, { teeth: "87" }];
         const context: Record<string, unknown> = { cases };
         runInNewContext(
             `${configurationScript(configuration)}\nglobalThis.results = JSON.stringify(cases.map((s) => renderList(s).html));\n`,

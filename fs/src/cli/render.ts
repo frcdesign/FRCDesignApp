@@ -124,11 +124,16 @@ function combinationsFor(ref: StudioRef, choices: Readonly<Record<string, string
     return found.length ? found : [base];
 }
 
-/** Every configuration of the studio with `choices` (those it has). */
+/** Every configuration of the studio with `choices` (those it has), each with the variables typed in. */
 function everyCombination(ref: StudioRef, choices: Readonly<Record<string, string>>): Combination[] {
     const own = ownChoices(ref, choices);
     if (Object.keys(own).length) configuration(ref.studio, own);
-    return ref.studio.combinations().filter((combination) => Object.entries(own).every(([id, option]) => combination[id] === option));
+    const variables = new Set(ref.studio.configuredInputs().filter((input) => input.typed).map((input) => input.id));
+    const typed = Object.fromEntries(Object.entries(own).filter(([id]) => variables.has(id)));
+    return ref.studio
+        .combinations()
+        .filter((combination) => Object.entries(own).every(([id, option]) => variables.has(id) || combination[id] === option))
+        .map((combination) => ({ ...combination, ...typed }));
 }
 
 function ownChoices(ref: StudioRef, choices: Readonly<Record<string, string>>): Record<string, string> {
@@ -136,8 +141,19 @@ function ownChoices(ref: StudioRef, choices: Readonly<Record<string, string>>): 
     return Object.fromEntries(Object.entries(choices).filter(([id]) => inputs.has(id)));
 }
 
-/** Reports an input `--set` or `--each` names which none of the studios has (each studio uses those it has). */
+/**
+ * Reports an input `--set` or `--each` names which none of the studios has (each studio uses those it has), a variable
+ * `--each` names, and a variable's value out of its range.
+ */
 function checkInputs(refs: readonly StudioRef[], choices: Readonly<Record<string, string>>, each: readonly string[] = []): void {
+    for (const input of refs.flatMap((ref) => ref.studio.configuredInputs())) {
+        if (!input.typed) continue;
+        if (each.includes(input.id)) throw new RenderError(`${input.id} is typed in, so it has no options for --each: --set it`);
+        const value = choices[input.id];
+        if (value !== undefined && !input.takes(value)) {
+            throw new RenderError(`${input.id}=${value} isn't an integer from ${input.min} to ${input.max}`);
+        }
+    }
     const have = new Set(refs.flatMap((ref) => ref.studio.configuredInputs().map((input) => input.id)));
     const unknown = [...new Set([...Object.keys(choices), ...each])].filter((id) => !have.has(id));
     if (!unknown.length) return;

@@ -1198,6 +1198,14 @@ describe("part sets", () => {
         expect(onshape.calls.has("pull")).toBe(false);
     });
 
+    it("a part set release waits for its new frontend tab to list", async () => {
+        await partSet();
+        onshape.listingLag = 2;
+
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect([...onshape.partStudiosOf(PART_FRONTEND, "lw").keys()]).toEqual(["Screw"]);
+    });
+
     it("a part set release pushes its featurescript over onshape", async () => {
         await partSet();
         write("Parts/partMaker.fs", PART_MAKER + "// edited\n");
@@ -2381,11 +2389,10 @@ describe("release records", () => {
         const example = {
             workspaceId: "fw",
             elementId: exampleId,
-            microversionId: onshape.partStudioMvs.get(exampleId!) ?? `m${exampleId}`,
-            thumbnails: { small: base64(`${exampleId} 70x40`), large: base64(`${exampleId} 300x300`) }
+            microversionId: onshape.partStudioMvs.get(exampleId!) ?? `m${exampleId}`
         };
-        const staging = record("staging", "featurescripts", "robotFrame");
-        expect(staging).toEqual({
+        const soft = record("staging", "featurescripts", "robotFrame");
+        expect(soft).toEqual({
             ...described,
             source: { documentId: "back", versionId: backendVersion!.id },
             elementId,
@@ -2393,18 +2400,21 @@ describe("release records", () => {
             example
         });
         expect(fs.existsSync(`${repo}/.fs-releases/production`)).toBe(false);
-        expect(posts).toEqual([{ url: "https://staging.test/api/releases", token: "Bearer staging-token", record: staging }]);
+        expect(posts).toEqual([{ url: "https://staging.test/api/releases", token: "Bearer staging-token", record: soft }]);
 
         onshape.model();
         expect(await run(onshape, "publish", "-y")).toBe(0);
         const [frontendVersion] = onshape.versionsByDocument.get("front")!;
+        const thumbnails = { small: base64(`${exampleId} 70x40`), large: base64(`${exampleId} 300x300`) };
+        const staging = record("staging", "featurescripts", "robotFrame");
+        expect(staging).toEqual({ ...(soft as object), example: { ...example, thumbnails } });
         const production = record("production", "featurescripts", "robotFrame");
         expect(production).toEqual({
             ...described,
             source: { documentId: "front", versionId: frontendVersion!.id },
             elementId: frontendStudio,
             microversionId: onshape.studios("front", frontendVersion!.id).get(frontendStudio)!.mv,
-            example
+            example: { ...example, thumbnails }
         });
         // Staging's again, for an example modeled since
         expect(posts.slice(1)).toEqual([
@@ -2426,6 +2436,38 @@ describe("release records", () => {
         posts = [];
         expect(await run(onshape, "post", "--all", "--to", "production")).toBe(0);
         expect(postedTo("https://app.test/api/releases")).toEqual([production]);
+    });
+
+    it("a first release's record names the empty example it made, before Onshape lists it or has its thumbnail", async () => {
+        gitRepo();
+        await appFrame();
+        commitAll("Frame");
+        onshape.unrenderable.add("fw");
+        onshape.listingLag = 2;
+        capsys.readouterr();
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        const { err } = capsys.readouterr();
+        expect(err).not.toContain("Failed to send");
+        const [exampleId] = onshape.partStudiosOf("front", "fw").values();
+        const [first] = postedTo("https://staging.test/api/releases");
+        expect(first).toMatchObject({ version: "0.1.0", example: { workspaceId: "fw", elementId: exampleId } });
+        expect(first).not.toHaveProperty("example.thumbnails");
+
+        // Posted again once listed, still with no thumbnail
+        onshape.unlisted.clear();
+        posts = [];
+        expect(await run(onshape, "post", "robotFrame", "--to", "staging")).toBe(0);
+        expect(capsys.readouterr().out).toContain("Robot frame's release record goes without its example's thumbnail");
+        expect(postedTo("https://staging.test/api/releases")).toEqual([first]);
+
+        // Modeled since, publishing sends staging its thumbnails
+        onshape.unrenderable.clear();
+        onshape.model();
+        posts = [];
+        expect(await run(onshape, "publish", "-y")).toBe(0);
+        expect(postedTo("https://staging.test/api/releases")).toEqual([
+            expect.objectContaining({ example: expect.objectContaining({ thumbnails: expect.anything() }) })
+        ]);
     });
 
     it("a failed post leaves the release done, and says how to send it again", async () => {
@@ -2467,6 +2509,27 @@ describe("release records", () => {
         expect(out).toContain("Skipped Robot frame - v0.1.0: The ");
         expect(out).toContain(" document has no robotFrame.fs.");
         expect(out).toContain("Posted 0 releases to staging; skipped 1 the frontend no longer has.");
+        expect(posts).toEqual([]);
+    });
+
+    it("post --all skips a hard release whose Feature Studio the frontend's workspace no longer has", async () => {
+        gitRepo();
+        await appFrame();
+        commitAll("Frame");
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        expect(await run(onshape, "release", "robotFrame", "--patch", "-y", "--hard")).toBe(0);
+        const front = onshape.studios("front", "fw");
+        const [elementId] = [...front].find(([, studio]) => studio.name === "robotFrame.fs")!;
+        // Deleted from the workspace; the frontend's version still holds it
+        front.delete(elementId);
+        posts = [];
+        capsys.readouterr();
+
+        expect(await run(onshape, "post", "--all", "--to", "production")).toBe(0);
+
+        const { out } = capsys.readouterr();
+        expect(out).toContain("Skipped Robot frame - v0.1.1: The ");
+        expect(out).toContain("Posted 0 releases to production; skipped 1 the frontend no longer has.");
         expect(posts).toEqual([]);
     });
 

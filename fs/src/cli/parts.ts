@@ -54,7 +54,7 @@ import {
     type SemVersion,
     type VersionType
 } from "./versions.ts";
-import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
+import { listUntilFound, Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
 import type { InstancePath } from "../onshape-api/paths.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { basename, comparePaths, dirname, join } from "../util/path.ts";
@@ -381,7 +381,9 @@ export async function runPartRelease(
     log(`Updating ${name} in the ${plan.label}...`);
     await remote.push(plan.target, targetStudio.elementId, backend.code);
     // Its microversion as pushed, which the Part Studios insert its features at
-    const pushed = (await remote.listStudios(plan.target)).find((each) => each.elementId === targetStudio.elementId)!;
+    const listed = await listUntilFound(() => remote.listStudios(plan.target), new Set([targetStudio.elementId]));
+    const pushed = listed.find((each) => each.elementId === targetStudio.elementId);
+    if (pushed === undefined) throw new UsageError(`Onshape doesn't list ${name} in the ${plan.label} yet: release it again.`);
     const built: [string, Record<string, Built>][] = [];
     for (const [definition, studios] of plan.definitions) {
         built.push([

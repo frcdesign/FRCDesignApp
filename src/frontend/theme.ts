@@ -4,18 +4,20 @@ import {
     Button,
     Card,
     createTheme,
+    EmptyState,
     Group,
     HoverCard,
     Input,
-    type MantineColorsTuple,
     Menu,
     Modal,
     Popover,
     rem,
+    SegmentedControl,
+    Select,
     Table,
     Text,
     Tooltip,
-    Select
+    type MantineColorsTuple
 } from "@mantine/core";
 import {
     useDashboardLibraryId,
@@ -31,6 +33,7 @@ import {
     FILLED_SHADE,
     FontWeight,
     IconSize,
+    PrimaryColor,
     StatusColor
 } from "./lib/style-constants";
 
@@ -182,7 +185,26 @@ export function createAppTheme(primaryColor: string) {
                 }
             }),
             Input: Input.extend({ styles: { section: ICON_SECTION } }),
+            // Mantine dims an icon that sets no color; ours take the library's.
+            EmptyState: EmptyState.extend({
+                vars: () => ({
+                    root: {
+                        "--empty-state-indicator-color": PrimaryColor.FILLED
+                    }
+                })
+            }),
             Modal: Modal.extend({ defaultProps: { centered: true } }),
+            // Mantine's track is the navbar's own gray, and its pick white on a white modal
+            SegmentedControl: SegmentedControl.extend({
+                vars: () => ({
+                    root: { "--sc-shadow": "var(--mantine-shadow-xs)" }
+                }),
+                styles: {
+                    root: {
+                        backgroundColor: "var(--mantine-color-border-subtle)"
+                    }
+                }
+            }),
             // Its list opens against the field, with no arrow between them
             Select: Select.extend({
                 defaultProps: {

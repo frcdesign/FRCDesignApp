@@ -5,6 +5,7 @@ import {
     type BooleanParameter,
     type ConfigurationParameter,
     type EnumParameter,
+    ParameterRole,
     ParameterType,
     type QuantityParameter,
     type Selection,
@@ -16,9 +17,21 @@ import {
     getVisibleOptions,
     resolveSelectedOption
 } from "@backend/features/configurations/utils";
-import { isDerivationVariable } from "@backend/features/configurations/roles";
+import {
+    colorChannels,
+    isColorText,
+    isDerivationVariable
+} from "@backend/features/configurations/roles";
+import {
+    colorText,
+    parseRgba,
+    type Rgba
+} from "@backend/features/configurations/colors";
+import { QuantityType } from "@backend/features/configurations/enums";
 import { evaluateExpression } from "@backend/features/configurations/input-parser";
 import { useUnitInfo } from "../lib/unit-info";
+import { m } from "../paraglide/messages";
+import { ColorPickerInput } from "./color-picker-input";
 import { InfoTooltip } from "./info-tooltip";
 import classes from "./parameter-input.module.css";
 
@@ -98,6 +111,10 @@ export interface ParameterInputProps<
     parameters: ConfigurationParameter[];
     /** Its control's id, unique on the page; the parameter's own by default. */
     inputId?: string;
+    /** Whether a color takes an opacity, as a FeatureScript-generated part's does. */
+    withAlpha?: boolean;
+    /** Sets several parameters at once, which a color's channels need; without it they're shown one by one. */
+    onSelectionChange?: (selection: Selection) => void;
 }
 
 function inputIdOf(props: ParameterInputProps): string {
@@ -124,6 +141,12 @@ export function ParameterInput(props: ParameterInputProps): ReactNode {
         case ParameterType.STRING:
             return <StringInput {...props} parameter={parameter} />;
         case ParameterType.QUANTITY:
+            if (
+                parameter.role === ParameterRole.COLOR_CHANNEL &&
+                props.onSelectionChange
+            ) {
+                return <ColorChannelsInput {...props} parameter={parameter} />;
+            }
             return <QuantityInput {...props} parameter={parameter} />;
     }
 }
@@ -183,11 +206,11 @@ function BooleanInput(props: ParameterInputProps<BooleanParameter>): ReactNode {
     );
 }
 
-const DERIVATION_VARIABLE_NOTE =
-    "Filled with a unique value, so each derive is its own configuration.";
-
 function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
     const { parameter, value, onValueChange } = props;
+    if (isColorText(parameter)) {
+        return <ColorTextInput {...props} />;
+    }
     if (isDerivationVariable(parameter)) {
         return (
             <ParameterCells parameter={parameter} inputId={inputIdOf(props)}>
@@ -196,7 +219,7 @@ function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
                     value={value ?? parameter.default}
                     readOnly
                     rightSection={
-                        <InfoTooltip label={DERIVATION_VARIABLE_NOTE} />
+                        <InfoTooltip label={m.parameterDerivationNote()} />
                     }
                 />
             </ParameterCells>
@@ -210,6 +233,85 @@ function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
                 onChange={(event) => onValueChange(event.currentTarget.value)}
             />
         </ParameterCells>
+    );
+}
+
+/** A color typed in as text, sent as `colorText` spells it, as `4DD188`. */
+function ColorTextInput(
+    props: ParameterInputProps<StringParameter>
+): ReactNode {
+    const { parameter, value, onValueChange, withAlpha = false } = props;
+    return (
+        <ParameterCells parameter={parameter} inputId={inputIdOf(props)}>
+            <ColorPickerInput
+                id={inputIdOf(props)}
+                value={parseRgba(value ?? parameter.default)}
+                withAlpha={withAlpha}
+                onColorChange={(color) => onValueChange(colorText(color))}
+            />
+        </ParameterCells>
+    );
+}
+
+/** A channel's value as 0 to 255, whether the part counts it to 255 or to 1. */
+function channelScale(parameter: QuantityParameter): number {
+    return parameter.max <= 1 ? 1 : 255;
+}
+
+function channelValue(parameter: QuantityParameter, value: number): string {
+    const scaled = (value / 255) * channelScale(parameter);
+    return String(
+        parameter.quantityType === QuantityType.INTEGER
+            ? Math.round(scaled)
+            : Number(scaled.toFixed(4))
+    );
+}
+
+/** A color spelled out as red, green and blue parameters: one picker in the first's row, and nothing in the others'. */
+function ColorChannelsInput(
+    props: ParameterInputProps<QuantityParameter>
+): ReactNode {
+    const { parameter, selection, parameters, onSelectionChange } = props;
+    const channels = colorChannels(parameters);
+    if (channels?.[0]?.id !== parameter.id) {
+        return null;
+    }
+
+    const rgb = channels.map((channel) => {
+        const counted = Number(selection[channel.id] ?? channel.default);
+        return Math.round(
+            Math.min(255, Math.max(0, (counted / channelScale(channel)) * 255))
+        );
+    });
+    const color = rgb.every(Number.isFinite)
+        ? ([...rgb, 1] as Rgba)
+        : undefined;
+
+    return (
+        <LabeledRow
+            label={m.parameterColorChannels()}
+            inputId={inputIdOf(props)}
+        >
+            <ColorPickerInput
+                id={inputIdOf(props)}
+                value={color}
+                withAlpha={false}
+                onColorChange={(picked) => {
+                    const next = { ...selection };
+                    channels.forEach((channel, index) => {
+                        next[channel.id] = channelValue(channel, picked[index]);
+                    });
+                    if (
+                        channels.some(
+                            (channel) =>
+                                next[channel.id] !== selection[channel.id]
+                        )
+                    ) {
+                        onSelectionChange?.(next);
+                    }
+                }}
+            />
+        </LabeledRow>
     );
 }
 
@@ -243,7 +345,7 @@ function QuantityInput(
         }
     }, [focused]);
 
-    // A value this box didn't submit came from elsewhere, such as a favorite.
+    // A value this box didn't submit came from elsewhere, such as a saved part.
     const [emitted, setEmitted] = useState(value);
     if (value !== emitted) {
         setEmitted(value);

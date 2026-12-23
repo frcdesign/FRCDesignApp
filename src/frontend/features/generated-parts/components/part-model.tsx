@@ -22,6 +22,8 @@ interface PartModelProps {
     children: ReactNode;
     /** Another configuration is loading: a spinner takes the mark's place. */
     isUpdating?: boolean;
+    /** Draws across the nearest positioned frame, not just the thumbnail's box. */
+    fill?: boolean;
 }
 
 /** Where the mark sits in the frame around the model. */
@@ -32,13 +34,14 @@ const CORNER = 10;
  * turns. The mark goes in the corner of the nearest positioned frame.
  */
 export function PartModel(props: PartModelProps): ReactNode {
-    const { mesh, width, height, children, isUpdating = false } = props;
+    const { mesh, width, height, children, isUpdating = false, fill } = props;
     return (
         <Suspense fallback={children}>
             <PartViewer
                 mesh={mesh}
                 width={width}
                 height={height}
+                fill={fill}
                 fallback={children}
             />
             {isUpdating ? (

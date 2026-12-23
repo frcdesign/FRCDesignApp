@@ -24,9 +24,9 @@
  * length is sold both ways, and is partly threaded otherwise. The screws of vendors whose stores list them (`STORES`:
  * WCP and AndyMark) come from their stores instead (featurescripts/stores, which `fs stores sync` refreshes), since a
  * store is current where the group may not be. `npx tsx featurescripts/fasteners/fastenerTables.ts fetch` refreshes
- * the group's. Generic offers every screw length any vendor makes, and every washer any vendor makes besides SAE ones,
- * without part numbers. Rivets are WCP's, AndyMark's and REV's, from their stores, McMaster-Carr's 3/16 in, from
- * FRCDesignLib's, and Generic's in every size, head, material, and grip.
+ * the group's. Generic offers every screw length any vendor makes, black and stainless, and every washer any vendor
+ * makes besides SAE ones, without part numbers. Rivets are WCP's, AndyMark's and REV's, from their stores, McMaster-Carr's
+ * 3/16 in, from FRCDesignLib's, and Generic's in every size, head, material, and grip.
  *
  * Each part has one mate connector, where it seats: FRCDesign fastens a screw or nut to the top edge of the washer it
  * sits on, or to the hole's own edge, so any washer goes under any screw or nut of its size.
@@ -515,12 +515,21 @@ function stockedScrews(): Screws {
             }
         }
     }
-    // Generic: every length anyone makes, in the standard variant alone
+    // Generic: every length anyone makes, in each of its finishes
     for (const [[, size, head], lengths] of stocked.items()) {
         const generic = stocked.setDefault(["GENERIC", size!, head!], lengthsMap);
-        for (const length of lengths.keys()) generic.set(length, variantsMap([[STANDARD, new Stock()]]));
+        for (const length of lengths.keys()) generic.set(length, genericVariants());
     }
     return sortedScrews(stocked, variantOrder);
+}
+
+// Generic's screws' finishes, in both programs
+export const GENERIC_SCREW_FINISHES = ["BLACK", "STAINLESS"];
+
+function genericVariants(): Variants {
+    return variantsMap(
+        GENERIC_SCREW_FINISHES.map((finish) => [new Variant(finish), new Stock(null, null, finish === "STAINLESS" ? MATERIALS["Stainless Steel"]! : STEEL)])
+    );
 }
 
 export const SNAPSHOT = readJson(SNAPSHOT_PATH);
@@ -663,7 +672,7 @@ function andymarkMetricScrews(): Screws {
 export const METRIC_SCREW_FINISHES = ["STAINLESS", "ZINC_PLATED", "BLACK"];
 export const METRIC_FINISHES = ["ZINC_PLATED", "STAINLESS", "BLACK"];
 
-/** Generic offers every length any vendor makes, in the first finish alone. */
+/** Generic offers every length any vendor makes, stainless and black. */
 function metricScrews(): Screws {
     const stocked = screwsMap();
     for (const each of [mcmasterScrews(), gobildaScrews(), revScrews(), andymarkMetricScrews()]) {
@@ -671,9 +680,7 @@ function metricScrews(): Screws {
     }
     for (const [[, size, head], lengths] of stocked.items()) {
         const generic = stocked.setDefault(["GENERIC", size!, head!], lengthsMap);
-        for (const length of lengths.keys()) {
-            generic.set(length, variantsMap([[new Variant(METRIC_SCREW_FINISHES[0]), new Stock(null, null, STAINLESS)]]));
-        }
+        for (const length of lengths.keys()) generic.set(length, genericVariants());
     }
     return sortedScrews(stocked, (variant) => [indexOf(METRIC_SCREW_FINISHES, variant.finish), variant.fullThread]);
 }
@@ -1496,7 +1503,7 @@ export const METRIC_PLAIN_FINISH = "ZINC_PLATED";
 
 /**
  * e.g. `#10-32 x 1/2 in Button Head Screw`, or `... Socket Head Screw (Fully threaded)` beyond the standard. A metric
- * one is by its size alone, and says its finish but for Generic's, which comes in one: `M4 x 10 mm Socket Head Screw
+ * one is by its size alone, and says its finish but for Generic's stainless: `M4 x 10 mm Socket Head Screw
  * (Stainless steel)`.
  */
 export function screwName(size: string, head: string, length: Length, variant: Variant = STANDARD, vendor = "GENERIC"): string {
@@ -1505,7 +1512,8 @@ export function screwName(size: string, head: string, length: Length, variant: V
         return String(variant) === String(STANDARD) ? name : `${name} (${variant.name})`;
     }
     const name = `${SIZES_BY_ID[size]!.holeTableSize} x ${lengthName(length)} ${HEAD_NAMES[head]} Screw`;
-    const words = [...(vendor === "GENERIC" ? [] : [FINISH_NAMES[variant.finish]!]), ...(variant.fullThread ? ["fully threaded"] : [])].map(
+    const plain = vendor === "GENERIC" && variant.finish === METRIC_SCREW_FINISHES[0];
+    const words = [...(plain ? [] : [FINISH_NAMES[variant.finish]!]), ...(variant.fullThread ? ["fully threaded"] : [])].map(
         (word, index) => (index === 0 ? word.slice(0, 1).toUpperCase() + word.slice(1) : word)
     );
     return words.length ? `${name} (${words.join(", ")})` : name;
@@ -1543,7 +1551,9 @@ export class Record_ {
         readonly stock: Stock,
         readonly finish: string = STANDARD_FINISH,
         /** robotProperties.fs's constant, when not its finish's */
-        readonly appearance: string | null = null
+        readonly appearance: string | null = null,
+        /** The inputs its configuration hides, each the one option it's made in, for FRCDesignApp's list to show. */
+        readonly locked: Record<string, string> = {}
     ) {}
 
     /** What the FeatureScript table holds for it, which the feature sets as the part's properties. */
@@ -1563,6 +1573,7 @@ export class Record_ {
         const vendor = vendorName(this.vendor);
         return {
             values: this.values,
+            ...(Object.keys(this.locked).length ? { locked: this.locked } : {}),
             name: this.name,
             ...(vendor ? { vendor } : {}),
             ...stockJson(this.stock),
@@ -1785,7 +1796,9 @@ export class Catalog {
                             screwName(size!, head!, length, variant, vendor),
                             vendor!,
                             stock,
-                            variant.finish
+                            variant.finish,
+                            null,
+                            this.screwTable.locked([vendor!, size!, head!, variant.finish, lengthId(length)])
                         )
                     ])
                 )
@@ -1806,7 +1819,8 @@ export class Catalog {
                         vendor,
                         stock,
                         finish,
-                        finish === FRC_NUT_FINISH ? NUT_APPEARANCE : null
+                        finish === FRC_NUT_FINISH ? NUT_APPEARANCE : null,
+                        this.nutTable.locked(key)
                     )
                 ];
             })
@@ -1817,7 +1831,18 @@ export class Catalog {
         return recordsMap(
             this.washers.items().map(([key, washer]): [RecordKey, Record_] => {
                 const [vendor, size, type, finish] = key as [string, string, string, string];
-                return [key, new Record_(this.washerTable.shown(key), washerName(size, type, finish), vendor, washer.stock, finish)];
+                return [
+                    key,
+                    new Record_(
+                        this.washerTable.shown(key),
+                        washerName(size, type, finish),
+                        vendor,
+                        washer.stock,
+                        finish,
+                        null,
+                        this.washerTable.locked(key)
+                    )
+                ];
             })
         );
     }
@@ -1826,7 +1851,18 @@ export class Catalog {
         return recordsMap(
             this.retainers.items().map(([key, stock]): [RecordKey, Record_] => {
                 const [vendor, type, size] = key as [string, string, string];
-                return [key, new Record_(this.retainerTable.shown(key), retainerName(type, size), vendor, stock)];
+                return [
+                    key,
+                    new Record_(
+                        this.retainerTable.shown(key),
+                        retainerName(type, size),
+                        vendor,
+                        stock,
+                        STANDARD_FINISH,
+                        null,
+                        this.retainerTable.locked(key)
+                    )
+                ];
             })
         );
     }

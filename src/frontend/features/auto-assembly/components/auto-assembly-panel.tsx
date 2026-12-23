@@ -1,7 +1,7 @@
+import { Program } from "@backend/features/library/program";
 import { Button, Stack } from "@mantine/core";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { Program } from "@backend/features/auto-assembly/catalog";
 import {
     AssemblyJobState,
     type AutoAssemblyIn,
@@ -60,6 +60,7 @@ import {
 import { specifiedKey, useAutoAssemblyStore } from "../store";
 import { FastenerOptionsForm, FormInputRow } from "./fastener-options-form";
 import { LastRunCallout } from "./last-run-callout";
+import { useUiState } from "../../../lib/ui-state";
 import { m } from "../../../paraglide/messages";
 import {
     FullWidthRow,
@@ -192,6 +193,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const followParts = useAutoAssemblyStore((state) => state.followParts);
     const open = useAutoAssemblyStore((state) => state.open);
     const finishRun = useAutoAssemblyStore((state) => state.finishRun);
+    const program = useUiState((state) => state.program);
     const { data: job } = useAssemblyJobQuery(assembly);
     const insertMutation = useInsertMutation(assembly);
     const settled = useMemo(() => settleChoices(set, choices), [set, choices]);
@@ -217,7 +219,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     );
     const pickCount =
         picks.targets.length + picks.excluded.length + picks.replaced.length;
-    const isFtc = settled.form[FormInput.PROGRAM] === Program.FTC;
+    const isFtc = program === Program.FTC;
     // What the picks still set, so the check holds back problems the follow is about to change
     const followed = useMemo(
         () =>
@@ -237,10 +239,12 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                       assembly,
                       selectionMode: mode,
                       ...picks,
-                      options: isFtc ? undefined : fastenerOptions(settled),
+                      options: isFtc
+                          ? undefined
+                          : fastenerOptions(settled, program),
                       followed
                   },
-        [assembly, mode, isFtc, settled, picks, pickCount, followed]
+        [assembly, mode, isFtc, program, settled, picks, pickCount, followed]
     );
     const {
         problems,
@@ -339,7 +343,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
             assembly,
             selectionMode: mode,
             ...picks,
-            options: fastenerOptions(settled)
+            options: fastenerOptions(settled, program)
         };
         useOnshapeSelection.getState().finishSelecting();
         insertMutation.mutate(body, { onSuccess: finishRun });

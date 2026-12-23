@@ -5,9 +5,16 @@ import { LibraryStatusBadge } from "../../../../components/library-status-badge"
 import { BooksIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { IconSize, PrimaryColor } from "../../../../lib/style-constants";
 import { ReactNode, useState } from "react";
-import { GroupCard } from "../../../../features/library/components/group-card";
+import {
+    GroupCard,
+    GroupTitle
+} from "../../../../features/library/components/group-card";
+import { SortableList } from "../../../../components/sortable-list";
+import { SortableListId, useIsReordering } from "../../../../lib/reordering";
 import { ItemTable } from "../../../../components/item-row";
-import { FavoriteIcon } from "../../../../features/favorites/components/favorite-button";
+import { m } from "../../../../paraglide/messages";
+import { SavedIcon } from "../../../../features/saved-parts/components/save-button";
+import { AppIcon } from "../../../../components/app-icon";
 import { SearchResults } from "../../../../features/search/components/search-results";
 import { UseSource } from "@backend/features/analytics/usage";
 import {
@@ -17,11 +24,14 @@ import {
 } from "../../../../components/app-notice";
 import { RequireAccessLevel } from "../../../../features/auth/components/require-access";
 import { AddGroupButton } from "../../../../features/library/components/add-group-menu";
-import { FavoritesList } from "../../../../features/favorites/components/favorites-list";
+import { SavedPartsList } from "../../../../features/saved-parts/components/saved-parts-list";
 import { RecentsList } from "../../../../features/recents/components/recents-list";
 import { RecentIcon } from "../../../../features/recents/components/recent-icon";
 import { useNeedsSignIn } from "../../../../features/auth/access-level";
-import { useLibraryQuery } from "../../../../features/library/queries";
+import {
+    useLibraryQuery,
+    useSetGroupOrderMutation
+} from "../../../../features/library/queries";
 import { getLibraryName, useLibraryId } from "../../../../lib/library";
 import {
     SectionId,
@@ -55,7 +65,7 @@ interface Section {
 
 /** The sections the home list shows, in the order they are stacked. */
 function useHomeSections(): Section[] {
-    const isFavoritesOpen = useSectionOpened(SectionId.FAVORITES);
+    const isSavedOpen = useSectionOpened(SectionId.SAVED);
     const isRecentsOpen = useSectionOpened(SectionId.RECENTS);
     const isLibraryOpen = useSectionOpened(SectionId.LIBRARY);
     const searchQuery = useUiState((state) => state.searchQuery);
@@ -65,18 +75,18 @@ function useHomeSections(): Section[] {
     const vendorFilters = useVendorFilters();
     const needsSignIn = useNeedsSignIn();
 
-    const favorites: Section = {
-        value: "favorites",
-        name: "Favorites",
-        icon: <FavoriteIcon size={IconSize.MEDIUM} />,
-        panel: <FavoritesList />,
-        opened: isFavoritesOpen,
-        setOpened: (opened) => setSectionOpened(SectionId.FAVORITES, opened)
+    const saved: Section = {
+        value: "saved",
+        name: m.savedPartsSection(),
+        icon: <SavedIcon size={IconSize.MEDIUM} />,
+        panel: <SavedPartsList />,
+        opened: isSavedOpen,
+        setOpened: (opened) => setSectionOpened(SectionId.SAVED, opened)
     };
 
     const recents: Section = {
         value: "recents",
-        name: "Recently Used",
+        name: m.librarySectionRecents(),
         icon: <RecentIcon size={IconSize.MEDIUM} />,
         panel: <RecentsList />,
         opened: isRecentsOpen,
@@ -85,7 +95,7 @@ function useHomeSections(): Section[] {
 
     const search: Section = {
         value: "search",
-        name: "Search Results",
+        name: m.librarySectionSearch(),
         icon: (
             <MagnifyingGlassIcon
                 size={IconSize.MEDIUM}
@@ -115,10 +125,10 @@ function useHomeSections(): Section[] {
 
     // The differing `value` remounts the slot when search starts or ends.
     if (searchQuery) {
-        return needsSignIn ? [search] : [favorites, recents, search];
+        return needsSignIn ? [search] : [saved, recents, search];
     }
     // Both are saved to an Onshape account, so signed out they have nothing to show.
-    return needsSignIn ? [library] : [favorites, recents, library];
+    return needsSignIn ? [library] : [saved, recents, library];
 }
 
 interface SectionAccordionProps {
@@ -183,13 +193,15 @@ function LibraryTitle(props: LibraryTitleProps): ReactNode {
 
 function LibraryList() {
     const libraryQuery = useLibraryQuery();
+    const isReordering = useIsReordering(SortableListId.GROUPS);
+    const setGroupOrderMutation = useSetGroupOrderMutation();
 
     if (libraryQuery.isPending) {
-        return <SectionLoading title="Loading groups..." />;
+        return <SectionLoading title={m.libraryGroupsLoading()} />;
     } else if (libraryQuery.isError) {
         return (
             <SectionError
-                title="Failed to load groups."
+                title={m.libraryGroupsLoadFailed()}
                 error={libraryQuery.error}
             />
         );
@@ -201,11 +213,30 @@ function LibraryList() {
     if (groupOrder.length <= 0) {
         return (
             <SectionNotice
-                title="No groups found"
+                icon={<AppIcon icon={BooksIcon} size={IconSize.SECTION} />}
+                title={m.libraryNoGroups()}
                 action={
                     <RequireAccessLevel>
                         <AddGroupButton />
                     </RequireAccessLevel>
+                }
+            />
+        );
+    }
+
+    if (isReordering) {
+        return (
+            <SortableList
+                ids={groupOrder.filter((groupId) => groups[groupId])}
+                renderRow={(groupId) => {
+                    const group = groups[groupId];
+                    return group && <GroupTitle group={group} />;
+                }}
+                onSave={(order) =>
+                    setGroupOrderMutation.mutate([
+                        ...order,
+                        ...groupOrder.filter((groupId) => !groups[groupId])
+                    ])
                 }
             />
         );

@@ -348,6 +348,54 @@ describe("configured studios", () => {
         expect(length.values[0].value).toEqual({ btType: "BTMParameterQuantity-147", parameterId: "", expression: "1 in" });
     });
 
+    it("a variable is an integer typed in, which the feature's parameter reads", () => {
+        const teeth = I("teeth", "Teeth", "teeth", [], { kind: "variable", min: 10, max: 500, default: "60" });
+        const belt = new ConfiguredStudio({ name: "belt", feature: "belt", inputs: [studio().inputs[0]!, teeth] });
+        expect(belt.configurationBody().configurationParameters[1]).toEqual({
+            btType: "BTMConfigurationParameterQuantity-1826",
+            parameterId: "teeth",
+            parameterName: "Teeth",
+            quantityType: "INTEGER",
+            rangeAndDefault: { btType: "BTQuantityRange-181", units: "", minValue: 10, maxValue: 500, defaultValue: 60 }
+        });
+        expect((belt.configuredParameters() as Json[])[1]).toEqual({
+            btType: "BTMParameterQuantity-147",
+            parameterId: "teeth",
+            expression: "#teeth"
+        });
+        expect(belt.combinations()).toEqual([{ size: "A" }, { size: "B" }]);
+        expect(belt.defaults()).toEqual({ size: "A", teeth: "60" });
+        expect([teeth.takes("10"), teeth.takes("500"), teeth.takes("501"), teeth.takes("1.5")]).toEqual([true, true, false, false]);
+        expect(() => I("teeth", "Teeth", "teeth", [], { kind: "variable", min: 10, max: 500, default: "5" })).toThrow(/default/);
+        expect(() => I("teeth", "Teeth", "teeth", [O("A", "A", "A")], { kind: "variable", min: 1, max: 2, default: "1" })).toThrow(
+            /no options/
+        );
+    });
+
+    it("text is typed in, which an isAnything parameter reads", () => {
+        const color = I("color", "Color", "color", [], { kind: "text", default: "4DD188" });
+        const belt = new ConfiguredStudio({ name: "belt", feature: "belt", inputs: [studio().inputs[0]!, color] });
+        expect(belt.configurationBody().configurationParameters[1]).toEqual({
+            btType: "BTMConfigurationParameterString-872",
+            parameterId: "color",
+            parameterName: "Color",
+            defaultValue: "4DD188"
+        });
+        expect((belt.configuredParameters() as Json[])[1]).toEqual({
+            btType: "BTMParameterQuantity-147",
+            parameterId: "color",
+            expression: "#color"
+        });
+        expect(belt.combinations()).toEqual([{ size: "A" }, { size: "B" }]);
+        expect((belt.defaultParameters() as Json[])[1]).toEqual({
+            btType: "BTMParameterQuantity-147",
+            parameterId: "color",
+            expression: '"4DD188"'
+        });
+        expect(color.takes("anything")).toBe(true);
+        expect(() => I("color", "Color", "color", [], { kind: "text" })).toThrow(/default/);
+    });
+
     it("combinations are what the configuration shows", () => {
         // L1 shows with any size, L2 only with B, L3 with either
         expect(studio().combinations()).toEqual([
@@ -435,6 +483,9 @@ describe("configured studios", () => {
         expect(TABLE.shown(["B", "S1", "BLACK"])).toEqual({ vendor: "B" });
         expect(TABLE.shown(["A", "S2", "BLACK"])).toEqual({ vendor: "A", size: "S2" });
         expect(TABLE.shown(["A", "S1", "ZINC"])).toEqual({ vendor: "A", size: "S1", finish: "ZINC" });
+        // What it hides is locked to what's made
+        expect(TABLE.locked(["B", "S1", "BLACK"])).toEqual({ size: "S1", finish: "BLACK" });
+        expect(TABLE.locked(["A", "S1", "ZINC"])).toEqual({});
         const table = S([vendor, size, finish]);
         const keys = [
             ["A", "S1", "BLACK"],

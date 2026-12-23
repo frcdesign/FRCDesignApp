@@ -318,6 +318,8 @@ async function saveGroup(
                 .where(
                     and(
                         eq(insertables.groupId, target.groupId),
+                        // Never read again, so a later version may not hold its tab.
+                        isNull(insertables.replacedById),
                         or(
                             isNull(insertables.partSet),
                             notInArray(insertables.partSet, input.placedSets)
@@ -335,7 +337,7 @@ async function saveGroup(
                 .where(eq(insertables.id, insertableId))
         );
     }
-    // Configurations, favorites and recents cascade.
+    // Configurations, saved parts and recents cascade.
     for (const ids of chunkForInArray(removedInsertableIds)) {
         writes.push(db.delete(insertables).where(inArray(insertables.id, ids)));
     }
@@ -414,6 +416,8 @@ export interface StoredInsertable {
     sortOrder: number;
     folder: string | null;
     partSet: string | null;
+    /** The part an admin replaced it with, which freezes the row as it is. */
+    replacedById: string | null;
 }
 
 /** A row placement owns: a studio of a released set, or any row on a tab a release names, which it deletes. */
@@ -436,7 +440,8 @@ async function fetchStoredInsertables(
             buildIssues: insertables.buildIssues,
             sortOrder: insertables.sortOrder,
             folder: insertables.folder,
-            partSet: insertables.partSet
+            partSet: insertables.partSet,
+            replacedById: insertables.replacedById
         })
         .from(insertables)
         .where(eq(insertables.groupId, groupId));
@@ -445,7 +450,7 @@ async function fetchStoredInsertables(
 /**
  * New tabs, changed ones, and ones the last load failed on: a failure writes no
  * microversion, so the tab would otherwise look unchanged. `skipped`: the tabs
- * a release names, which placement writes.
+ * a release names, which placement writes. A replaced part's is never read.
  */
 export function selectInsertablesToLoad(
     target: GroupTarget,
@@ -461,7 +466,7 @@ export function selectInsertablesToLoad(
     const insertableTargets: InsertableTarget[] = [];
     insertableTabs.forEach((tab, sortOrder) => {
         const storedRow = storedByElementId.get(tab.id);
-        if (skipped.has(tab.id)) {
+        if (skipped.has(tab.id) || storedRow?.replacedById) {
             return;
         }
         if (
@@ -494,13 +499,16 @@ export function selectInsertablesToLoad(
     return insertableTargets;
 }
 
+/** Stored rows to delete, their tab gone; a replaced part's is kept for its usage and saved parts. */
 export function findRemovedInsertables(
     insertableTabs: InsertableTab[],
     storedInsertables: StoredInsertable[]
 ): string[] {
     const tabIds = new Set(insertableTabs.map((tab) => tab.id));
     return storedInsertables
-        .filter((row) => !tabIds.has(row.elementId))
+        .filter(
+            (row) => !tabIds.has(row.elementId) && row.replacedById === null
+        )
         .map((row) => row.id);
 }
 

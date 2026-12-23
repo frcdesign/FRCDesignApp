@@ -1,0 +1,66 @@
+[
+    {
+        "color": "GENERAL_WHITE",
+        "text": "FFFFFF"
+    },
+    {
+        "color": "LIGHT_GREY",
+        "text": "E6E6E6"
+    },
+    {
+        "color": "STEEL_GREY",
+        "text": "B3B3B3"
+    },
+    {
+        "color": "GENERAL_BLACK",
+        "text": "373737"
+    },
+    {
+        "color": "RED",
+        "text": "C90202"
+    },
+    {
+        "color": "REV_ORANGE",
+        "text": "FE8B00"
+    },
+    {
+        "color": "CAN_HIGH",
+        "text": "FFD80E"
+    },
+    {
+        "color": "MACHINED_BRASS_YELLOW",
+        "text": "FDE086"
+    },
+    {
+        "color": "PCB_GREEN",
+        "text": "008000"
+    },
+    {
+        "color": "PRINTED_GREEN",
+        "text": "4DD188"
+    },
+    {
+        "color": "BLUE_NITRILE",
+        "text": "2D5DC5"
+    },
+    {
+        "color": "LIGHT_BLUE",
+        "text": "56A0F5"
+    },
+    {
+        "color": "PURPLE",
+        "text": "8344C4"
+    },
+    {
+        "color": "PINK",
+        "text": "F07AB4"
+    },
+    {
+        "color": "CLEAR_POLYCARBONATE",
+        "text": "E6E6E6CC"
+    },
+    {
+        "color": "SMOKED_POLYCARBONATE",
+        "text": "404040CC"
+    }
+]

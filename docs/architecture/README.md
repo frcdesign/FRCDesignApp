@@ -24,11 +24,12 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [thumbnails.md](./thumbnails.md)           | Element, group and configuration thumbnails: rendering, R2 storage, cleanup        |
 | [configurations.md](./configurations.md)   | Parameters, selections, configuration keys, indexing and enumeration               |
 | [loading.md](./loading.md)                 | Loading a document into the library: jobs, the load workflow, webhooks             |
-| [favorites.md](./favorites.md)             | Per-user favorites and the configuration each opens with                           |
+| [saved-parts.md](./saved-parts.md)         | Per-user saved parts: names, configurations, order                                 |
+| [replacements.md](./replacements.md)       | Replacing library parts with another: moving saved parts, keeping their usage      |
 | [recents.md](./recents.md)                 | Per-user recently inserted parts, and the configuration each was inserted with     |
 | [fasten.md](./fasten.md)                   | Insert and fasten: fasten mates to picked circular edges or faces                  |
 | [auth.md](./auth.md)                       | Onshape OAuth, sessions, access levels, and the environment variables              |
-| [environments.md](./environments.md)       | Staging, the Previews, how staging signs them in, the seed, and the picker         |
+| [environments.md](./environments.md)       | Staging, the Previews, how staging signs them in and copies them, and the picker   |
 | [search.md](./search.md)                   | Building, serving and querying each library's search index                         |
 | [analytics.md](./analytics.md)             | Usage tracking, rollups, and the public dashboard                                  |
 | [build-issues.md](./build-issues.md)       | Build issues, the checks that raise them, and the admin card editors fix them from |
@@ -37,7 +38,7 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [auto-assembly.md](./auto-assembly.md)     | Auto Assembly: sizing fasteners to holes, scanning and caching, inserting, picking |
 | [edit-parts.md](./edit-parts.md)           | Editing copies of a library part already in an assembly                            |
 | [generated-parts.md](./generated-parts.md) | Library parts FeatureScript generates: syncing their records, loading, the badge   |
-| [releases.md](./releases.md)               | How `fs` sends part set and FeatureScript releases to the app (proposed)           |
+| [releases.md](./releases.md)               | How `fs` sends part set and FeatureScript releases to the app                      |
 | [download.md](./download.md)               | STEP downloads from the standalone app, and why they need sign-in                  |
 | [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks    |
 | [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: release records, categories, examples, adding a feature    |

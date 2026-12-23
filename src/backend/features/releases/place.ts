@@ -206,6 +206,7 @@ export async function planPlacement(
             studioKey: insertables.studioKey,
             sortOrder: insertables.sortOrder,
             folder: insertables.folder,
+            replacedById: insertables.replacedById,
             buildIssues: insertables.buildIssues,
             largeThumbnailUrl: insertables.largeThumbnailUrl
         })
@@ -227,6 +228,10 @@ export async function planPlacement(
     const plan: PlacementPlan = { targets: [], moved: [], removed: [] };
     for (const { set, track, studioKey, studio, release } of studios) {
         const row = byStudio.get(`${set}/${studioKey}`);
+        // A replaced part stays as it is, as in a load
+        if (row?.replacedById) {
+            continue;
+        }
         const insertableId = row?.id ?? crypto.randomUUID();
         kept.add(insertableId);
         const tab = tabPlaces?.[studio.frontendElementId];
@@ -259,6 +264,7 @@ export async function planPlacement(
         .filter(
             (row) =>
                 !kept.has(row.id) &&
+                row.replacedById === null &&
                 ((row.partSet !== null && releasedSets.has(row.partSet)) ||
                     frontendTabs.has(row.elementId))
         )
@@ -412,7 +418,7 @@ async function savePlacedGroup(db: Db, plan: PlacementPlan): Promise<void> {
                 .set({ sortOrder, folder })
                 .where(eq(insertables.id, insertableId))
     );
-    // Configurations, favorites and recents cascade.
+    // Configurations, saved parts and recents cascade.
     for (const ids of chunkForInArray(plan.removed)) {
         writes.push(db.delete(insertables).where(inArray(insertables.id, ids)));
     }

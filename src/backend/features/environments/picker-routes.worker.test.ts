@@ -16,13 +16,8 @@ const STAGING = {
 const CHOICE = "__Host-frc-design-app-preview";
 const DOCUMENT = "a".repeat(24);
 
-/** GitHub's open pull requests, and which of their Previews answer; the seed's when `seedLive`. */
-function fakeGitHub(
-    open: number[],
-    live: number[],
-    forks: number[] = [],
-    seedLive = false
-) {
+/** GitHub's open pull requests, and which of their Previews answer. */
+function fakeGitHub(open: number[], live: number[], forks: number[] = []) {
     return vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
         const url = String(input instanceof Request ? input.url : input);
         if (url.startsWith("https://api.github.com/")) {
@@ -44,9 +39,8 @@ function fakeGitHub(
             );
         }
         const number = Number(/pr-(\d+)-/.exec(url)?.[1]);
-        const isSeed = url.startsWith(previewOrigin("seed", SUBDOMAIN));
         return Promise.resolve(
-            (isSeed && seedLive) || live.includes(number)
+            live.includes(number)
                 ? Response.json({ kind: "preview" })
                 : new Response("", { status: 404 })
         );
@@ -93,7 +87,6 @@ describe("staging's picker", () => {
             "pr-5"
         ]);
         expect(list.previews[0].url).toBe(previewOrigin("pr-7", SUBDOMAIN));
-        expect(list.canOpenSeed).toBe(false);
     });
 
     const choose = (preview: string | null, userId = "user") =>
@@ -103,28 +96,11 @@ describe("staging's picker", () => {
             userId
         );
 
-    it("chooses only a live Preview, and the seed's for the owner alone", async () => {
-        fakeGitHub([5], [5], [], true);
+    it("chooses only a live Preview", async () => {
+        fakeGitHub([5], [5]);
         const chosen = await choose("pr-5");
         expect(chosen.headers.get("Set-Cookie")).toContain(`${CHOICE}=pr-5`);
         expect((await choose("pr-6")).status).toBe(404);
-        expect((await choose("seed")).status).toBe(404);
-        expect((await choose("seed", env.OWNER_USER_ID)).status).toBe(200);
-    });
-
-    // Choosing a seed that isn't deployed would leave the panel nowhere to open.
-    it("offers the seed only while its Preview answers", async () => {
-        fakeGitHub([], []);
-        const res = await request("/api/environments", {}, env.OWNER_USER_ID);
-        const list = await res.json<EnvironmentList>();
-        expect(list.canOpenSeed).toBe(false);
-        expect((await choose("seed", env.OWNER_USER_ID)).status).toBe(404);
-
-        const open = await request("/init?documentId=d", {
-            headers: { Cookie: `${CHOICE}=seed` }
-        });
-        expect(open.headers.get("Location")).not.toContain("seed");
-        expect(open.headers.get("Set-Cookie")).toContain(`${CHOICE}=;`);
     });
 
     it("keeps the FeatureScript document a user picks, by url or id", async () => {

@@ -3,6 +3,7 @@
  * (as the configuration dialog settles a selection), and the options a run is
  * sent.
  */
+import type { Program } from "@backend/features/library/program";
 import {
     type PartialSelection,
     type Selection
@@ -13,7 +14,6 @@ import {
     normalizeSelection,
     toSelection
 } from "@backend/features/configurations/selection";
-import { type Program } from "@backend/features/auto-assembly/catalog";
 import {
     FastenerMode,
     type FastenerOptions,
@@ -162,11 +162,14 @@ function metres(form: Selection, id: FormInput): number {
 }
 
 /** What a run is sent: the parts added, and the limits in metres. */
-export function fastenerOptions(settled: SettledChoices): FastenerOptions {
+export function fastenerOptions(
+    settled: SettledChoices,
+    program: Program
+): FastenerOptions {
     const { form, parts, added } = settled;
     if (settled.fastener === FastenerType.RIVET) {
         return {
-            program: form[FormInput.PROGRAM] as Program,
+            program,
             fastener: FastenerType.RIVET,
             mode: settled.mode,
             screw: settled.screw,
@@ -182,7 +185,7 @@ export function fastenerOptions(settled: SettledChoices): FastenerOptions {
             ? (form[FormInput.STOP] as StopCondition)
             : StopCondition.ALL_HOLES;
     return {
-        program: form[FormInput.PROGRAM] as Program,
+        program,
         mode: settled.mode,
         screw: settled.screw,
         screwWasher: part(Part.SCREW_WASHER),

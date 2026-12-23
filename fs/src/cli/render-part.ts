@@ -61,8 +61,8 @@ export interface RenderedPart {
 // Configurations
 
 /**
- * A configuration of the studio: `choices` (input id to option id), checked against what it offers, the rest at their
- * defaults (or, where a default isn't shown with the choices, the first option that is).
+ * A configuration of the studio: `choices` (input id to option id, or what's typed in a variable), checked against what it
+ * offers, the rest at their defaults (or, where a default isn't shown with the choices, the first option that is).
  */
 export function configuration(studio: ConfiguredStudio, choices: Readonly<Record<string, string>> = {}): Combination {
     const inputs = studio.configuredInputs();
@@ -74,6 +74,16 @@ export function configuration(studio: ConfiguredStudio, choices: Readonly<Record
     const combination: Record<string, string> = {};
     for (const input of inputs) {
         if (!inputShows(input, combination)) continue;
+        if (input.kind === "text") {
+            combination[input.id] = choices[input.id] ?? input.defaultOption;
+            continue;
+        }
+        if (input.kind === "variable") {
+            const typed = choices[input.id] ?? input.defaultOption;
+            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't an integer from ${input.min} to ${input.max}`);
+            combination[input.id] = String(Number(typed));
+            continue;
+        }
         const options = input.kind === "boolean" ? ["false", "true"] : input.options.filter((option) => shows(option, combination)).map((option) => option.id);
         if (!options.length) continue;
         const chosen = choices[input.id];
@@ -100,6 +110,8 @@ function quantity(value: string): string {
 
 function expression(input: Input, chosen: string): string {
     if (input.kind === "boolean" || input.kind === "switch") return chosen === "true" ? "true" : "false";
+    if (input.kind === "variable") return String(Number(chosen));
+    if (input.kind === "text") return JSON.stringify(chosen);
     const option = input.options.find((item) => item.id === chosen);
     if (option === undefined) throw new RenderError(`${input.id}=${chosen} isn't an offered option`);
     return input.kind === "enum" ? `${input.enumName}.${option.value}` : quantity(option.value);
@@ -116,6 +128,8 @@ export function configurationName(studio: ConfiguredStudio, combination: Combina
         studio
             .configuredInputs()
             .flatMap((input) => combination[input.id] ?? [])
+            // What's typed in can hold any character
+            .map((value) => value.replace(/[^\w.]+/g, "_"))
             .join("-") || "default"
     );
 }

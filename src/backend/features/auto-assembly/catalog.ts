@@ -6,12 +6,6 @@
  */
 import { z } from "zod";
 
-/** FTC's fasteners aren't in the catalog yet. */
-export enum Program {
-    FRC = "frc",
-    FTC = "ftc"
-}
-
 /** What every catalog part carries, where its vendor has them. */
 interface Stocked {
     partNumber?: string;

@@ -1,6 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
+import(path : "color/colorTables.gen.fs", version : "");
+
 /**
  * How close a part has to be to a length it's sold in to be that length: lengths are shown to 3 decimal places of an
  * inch, so one that looks like it is.
@@ -17,33 +19,39 @@ export const PLASTIC = material("Onyx", 1.18 * gram / centimeter ^ 3);
 export const BRONZE = material("Bronze - SAE 841", 6.4 * gram / centimeter ^ 3);
 export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
 export const ACETAL = material("Acetal", 1.41 * gram / centimeter ^ 3);
+/** TPU 95A filament, as printed: printed belts. */
+export const TPU = material("TPU 95A", 1.22 * gram / centimeter ^ 3);
 
-// Appearances of parts, by what they're made of: FRCDesignLib's color standards, but for uncoated steel and printed green
+// Appearances of parts, by what they're made of: standard colors (color/colorTables.ts), named by what they're for
 
-/** General white (#FFFFFF): electronics housings, buttons. */
-export const WHITE = color(255 / 255, 255 / 255, 255 / 255);
-/** Light grey (#E6E6E6): uncoated aluminum, like REX standoffs and raw tube, and Colson wheels. */
-export const LIGHT_GRAY = color(230 / 255, 230 / 255, 230 / 255);
-/** Medium grey (#C6C6C6): motor shafts, grey wires, metal contacts and terminals, zinc-coated steel. */
-export const MEDIUM_GRAY = color(198 / 255, 198 / 255, 198 / 255);
-/** Steel and neodymium grey (#B3B3B3): bearings, magnets, uncoated steel bolts and shafts, omni wheel rollers. */
-export const STEEL_GRAY = color(179 / 255, 179 / 255, 179 / 255);
-/** Uncoated steel (#B8C0D4): threaded plates. */
-export const UNCOATED_STEEL_GRAY = color(184 / 255, 192 / 255, 212 / 255);
+/** General white: electronics housings, buttons, nylon. */
+export const WHITE = STANDARD_COLORS[StandardColor.GENERAL_WHITE];
+/** Light grey: uncoated aluminum, like REX standoffs and raw tube, and Colson wheels. */
+export const LIGHT_GRAY = STANDARD_COLORS[StandardColor.LIGHT_GREY];
+/** Medium grey: motor shafts, grey wires, metal contacts and terminals, zinc-coated steel. */
+export const MEDIUM_GRAY = STANDARD_COLORS[StandardColor.MEDIUM_GREY];
+/** Steel and neodymium grey: bearings, magnets, uncoated steel bolts and shafts, omni wheel rollers. */
+export const STEEL_GRAY = STANDARD_COLORS[StandardColor.STEEL_GREY];
+/** Uncoated steel: threaded plates. */
+export const UNCOATED_STEEL_GRAY = STANDARD_COLORS[StandardColor.UNCOATED_STEEL];
 /**
- * General black (#373737): anything black, like sprockets, steel gears, black anodized aluminum (like WCP's), black
- * oxide bolts, belts and tread, and motors.
+ * General black: anything black, like sprockets, steel gears, black anodized aluminum (like WCP's), black oxide bolts,
+ * belts and tread, and motors.
  */
-export const BLACK = color(55 / 255, 55 / 255, 55 / 255);
-/** Machined brass yellow (#FDE086): brass gears and pins, and bronze bushings. */
-export const BRASS_YELLOW = color(253 / 255, 224 / 255, 134 / 255);
-/** Zinc-coated steel (#E1E7EC): nuts. */
-export const ZINC_COATED_STEEL = color(225 / 255, 231 / 255, 236 / 255);
-/** REV orange (#FE8B00): Wago levers. */
-export const REV_ORANGE = color(254 / 255, 139 / 255, 0 / 255);
-/** 3D printed green (#4DD188): printed parts. */
-export const PRINTED_GREEN = color(77 / 255, 209 / 255, 136 / 255);
-/** Auto Assembly blue (#6B9EDB), half transparent: Auto Assembly bodies, so none is mistaken for a part to make. */
-export const AUTO_ASSEMBLY_BLUE = color(107 / 255, 158 / 255, 219 / 255, 0.5);
-/** Copper (#FCBC84): copper, like flywheels. */
-export const COPPER = color(252 / 255, 188 / 255, 132 / 255);
+export const BLACK = STANDARD_COLORS[StandardColor.GENERAL_BLACK];
+/** Machined brass yellow: brass gears and pins, and bronze bushings. */
+export const BRASS_YELLOW = STANDARD_COLORS[StandardColor.MACHINED_BRASS_YELLOW];
+/** Zinc-coated steel: nuts. */
+export const ZINC_COATED_STEEL = STANDARD_COLORS[StandardColor.ZINC_COATED_STEEL];
+/** REV orange: Wago levers. */
+export const REV_ORANGE = STANDARD_COLORS[StandardColor.REV_ORANGE];
+/** 3D printed green: printed parts. */
+export const PRINTED_GREEN = STANDARD_COLORS[StandardColor.PRINTED_GREEN];
+/** Construction blue, half transparent: bodies that aren't parts to make, like Auto Assembly's and Assembly mirror's. */
+export const CONSTRUCTION_BLUE = STANDARD_COLORS[StandardColor.CONSTRUCTION_BLUE];
+/** Copper: copper, like flywheels. */
+export const COPPER = STANDARD_COLORS[StandardColor.COPPER];
+/** Bearing recess: ball bearings' shields. */
+export const BEARING_RECESS = STANDARD_COLORS[StandardColor.BEARING_RECESS];
+/** Light blue: what a feature highlights on a part, like Linear stock's tied holes. */
+export const HIGHLIGHT_BLUE = STANDARD_COLORS[StandardColor.LIGHT_BLUE];

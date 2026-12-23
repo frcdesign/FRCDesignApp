@@ -56,13 +56,25 @@ url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
 role = "frontend"
 url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
 
-[documents.frcdesignlib-shafts]   # FRCDesignLib's shafts
+[documents.frcdesignlib-bearings]   # FRCDesignLib's bearings and bushings
+role = "frontend"
+url = "https://cad.onshape.com/documents/836cd26e60025118646fa104"
+
+[documents.frcdesignlib-shafts]   # FRCDesignLib's shaft and bearing accessories
 role = "frontend"
 url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
 
-[documents.configlib-shafts]   # ConfigLib's (FTC's) shafts
+[documents.configlib-shafts]   # ConfigLib's (FTC's) shafts, collars and bearings
 role = "frontend"
 url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
+
+[documents.frcdesignlib-pulleys]   # FRCDesignLib's Pulleys & Belt Accessories
+role = "frontend"
+url = "https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe"
+
+[documents.configlib-pulleys]   # ConfigLib's (FTC's) Pulleys & Sprockets
+role = "frontend"
+url = "https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c"
 
 # Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
 # docs/featurescripts/fs-cli.md#holding-a-release).
@@ -99,28 +111,47 @@ folder = "fasteners"
 definition = "ftcRetainerTables.ts"
 frontend = "configlib-shafts"
 
-# FRCDesign's flanged and radial bearings. Not released yet: give it its FRCDesignLib document as its frontend.
+# FRCDesign's flanged and radial bearings
 [parts.bearings]
 title = "Bearings"
 folder = "bearings"
 definition = "bearingTables.ts"
+frontend = "frcdesignlib-bearings"
 
-# FTC's goBILDA bearings: the same Feature Studio and tables, configured by their own definition. Not released yet: give
-# it its ConfigLib document as its frontend.
+# FTC's bearings: the same Feature Studio and tables, configured by their own definition, released beside FTC's shafts
 [parts.ftcBearings]
 title = "FTC Bearings"
 folder = "bearings"
 definition = "ftcBearingTables.ts"
+frontend = "configlib-shafts"
 
-# FRCDesign's flanged bushings. Not released yet: give it its FRCDesignLib document as its frontend.
+# FRCDesign's flanged bushings, released beside the bearings
 [parts.bushings]
 title = "Bushings"
 folder = "bushings"
 definition = "bushingTables.ts"
+frontend = "frcdesignlib-bearings"
 
-# WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
-# document as its frontend.
+# WCP's, TTB's, AndyMark's and REV's bearing retention and mount plates, whose retention plates Robot bearing
+# retention's COTS hats declare, released beside the shafts
 [parts.bearingHats]
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+frontend = "frcdesignlib-shafts"
+
+# 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
+# the pulleys they go on
+[parts.printedBelts]
+title = "Printed Belts"
+folder = "printedBelts"
+definition = "printedBeltTables.ts"
+frontend = "frcdesignlib-pulleys"
+
+# FTC's printed belts: the same Feature Studio and tables, configured with goBILDA's and REV's belt types, released into
+# ConfigLib
+[parts.ftcPrintedBelts]
+title = "FTC Printed Belts"
+folder = "printedBelts"
+definition = "ftcPrintedBeltTables.ts"
+frontend = "configlib-pulleys"

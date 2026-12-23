@@ -349,9 +349,14 @@ function retainWithHat(context is Context, id is Id, definition is map, bearing 
     {
         mountingLocations = getCustomMountingLocations(context, definition, plane);
     }
+    else if (definition.hatType == HatType.COTS)
+    {
+        const hat = getLookupTable(hatTable, definition.cotsHat);
+        mountingLocations = [vector(hat.holeNear, 0 * meter), vector(hat.holeFar, 0 * meter)];
+    }
     else
     {
-        const width = definition.hatType == HatType.COTS ? getLookupTable(hatTable, definition.cotsHat).centers : hatCenters(definition.hatCenters);
+        const width = hatCenters(definition.hatCenters);
         mountingLocations = [vector(-width / 2, 0 * meter), vector(width / 2, 0 * meter)];
     }
 
@@ -359,7 +364,7 @@ function retainWithHat(context is Context, id is Id, definition is map, bearing 
     {
         const hat = getLookupTable(hatTable, definition.cotsHat);
         const fitting = cotsHatBore(bearing.diameter);
-        if (definition.cotsHat.bore != fitting)
+        if (cotsHatBore(hat.outerDiameter) != fitting)
         {
             throw regenError("This hat is for a different bearing. Choose a " ~ fitting ~ " hat.", ["cotsHat", "bearingEdge"], definition.bearingEdge);
         }
@@ -409,25 +414,36 @@ function retainWithHat(context is Context, id is Id, definition is map, bearing 
 }
 
 /**
- * The hats table's bore (`"1.125 in"`) whose bearing's outer diameter is nearest a bore's diameter.
+ * The outer diameter (`"1.125 in"`) of the hats table's bearing nearest a bore's diameter.
  */
 export function cotsHatBore(boreDiameter is ValueWithUnits) returns string
 {
     var nearest;
     var nearestGap;
-    for (var bore, byCenters in hatTable.entries)
+    for (var hat in hatLeaves(hatTable))
     {
-        for (var _, hat in byCenters.entries)
+        const gap = abs(boreDiameter - hat.outerDiameter);
+        if (nearestGap == undefined || gap < nearestGap)
         {
-            const gap = abs(boreDiameter - hat.outerDiameter);
-            if (nearestGap == undefined || gap < nearestGap)
-            {
-                nearest = bore;
-                nearestGap = gap;
-            }
+            nearest = hat.outerDiameter;
+            nearestGap = gap;
         }
     }
-    return nearest;
+    return toString(roundToPrecision(nearest / inch, 4)) ~ " in";
+}
+
+function hatLeaves(level is map) returns array
+{
+    if (level.entries == undefined)
+    {
+        return [level];
+    }
+    var found = [];
+    for (var _, entry in level.entries)
+    {
+        found = concatenateArrays([found, hatLeaves(entry)]);
+    }
+    return found;
 }
 
 function hatCenters(centers is HatCenters) returns ValueWithUnits

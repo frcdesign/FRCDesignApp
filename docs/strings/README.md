@@ -10,6 +10,7 @@ user.
 | ------------------------------------------ | -------------------------------------------------------- |
 | [build-issues.md](./build-issues.md)       | Build issues, the admin card, and the Admin settings     |
 | [library.md](./library.md)                 | The splash screen, and the library pages                 |
+| [saved-parts.md](./saved-parts.md)         | Saving parts, and the Saved list                         |
 | [feedback.md](./feedback.md)               | Reports, the access page, and the dashboard's counts     |
 | [download.md](./download.md)               | STEP downloads from the standalone app                   |
 | [version-manager.md](./version-manager.md) | The Version Manager's page, welcome and suggested links  |

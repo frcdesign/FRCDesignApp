@@ -56,8 +56,9 @@ export async function recordRunInserts(
                 targetElementType: ElementType.ASSEMBLY,
                 selection: toSelection(part.configuration, studio.parameters),
                 parameters: studio.parameters,
-                // Not looked up: a run picks parts by size, not from favorites
-                isFavorite: false,
+                // Not looked up: a run picks parts by size, not from saved parts
+                isSaved: false,
+                fromList: false,
                 isQuickInsert: false,
                 source: UseSource.AUTO_ASSEMBLY,
                 fasten: mated.has(index),
@@ -92,7 +93,8 @@ export async function recordDeclaredInserts(
                               product.parameters
                           ),
                           parameters: product.parameters,
-                          isFavorite: false,
+                          isSaved: false,
+                          fromList: false,
                           isQuickInsert: false,
                           source: UseSource.FEATURESCRIPT_PARTS,
                           fasten: mated.has(index),

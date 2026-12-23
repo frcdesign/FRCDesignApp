@@ -41,7 +41,7 @@ import {
     ReleasedVersion,
     type VersionType
 } from "./versions.ts";
-import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
+import { listUntilFound, Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
 import { ApiError } from "../onshape-api/api.ts";
 import { ElementPath, InstancePath, InstanceType, pathToUrl } from "../onshape-api/paths.ts";
 import { nodeFiles } from "../util/node-files.ts";
@@ -167,7 +167,7 @@ export async function runRelease(
     const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, studioName, plan.label, log);
     log(`Updating ${studioName} in the ${plan.label}...`);
     await remote.push(plan.target, targetStudio.elementId, backend.code);
-    await writeForApp(workspace, plan, log);
+    const created = await writeForApp(workspace, plan, log);
 
     if (hard) {
         log(`Creating version ${plan.versionName} in the ${plan.label}...`);
@@ -175,7 +175,7 @@ export async function runRelease(
     }
     // Its tab has to stay put from now on (see `loadReleased`)
     workspace.state.released.add(plan.studio.remote!.elementId);
-    await writeFeatureScriptRecords(workspace, backend.version, studioName, plan.studio.localCode ?? "", hard, log);
+    await writeFeatureScriptRecords(workspace, backend.version, studioName, plan.studio.localCode ?? "", hard, log, { studio: targetStudio, example: created });
 }
 
 /**
@@ -194,15 +194,24 @@ function filesById(entries: Map<string, { file: string }> | Record<string, { fil
     return Object.fromEntries(pairs.map(([elementId, entry]) => [elementId, entry.file]));
 }
 
-/** The document's side of FRCDesignApp's FeatureScripts tab: the example, and no tab the app no longer reads. */
-export async function writeForApp(workspace: Workspace, plan: ReleasePlan, log: Log = print): Promise<void> {
+/**
+ * The document's side of FRCDesignApp's FeatureScripts tab: the example, and no tab the app no longer reads. The empty
+ * example, if it made one.
+ */
+export async function writeForApp(
+    workspace: Workspace,
+    plan: ReleasePlan,
+    log: Log = print
+): Promise<RemoteStudio | undefined> {
     const remote = workspace.remoteFor(plan.document);
     const name = plan.displayName;
+    let created: RemoteStudio | undefined;
     if (plan.example === undefined) {
         log(`Created ${name}; model an example in it before its release is hard (\`fs publish\`).`);
-        await remote.createPartStudio(plan.target, name);
+        created = await remote.createPartStudio(plan.target, name);
     }
     await deleteFiles(remote, plan.target, [frontend.MANIFEST_TAB, frontend.iconTabName(name)], plan.label, log);
+    return created;
 }
 
 /** Deletes the files named `names` that the document holds. */
@@ -516,6 +525,12 @@ export async function frontendVersionOf(
 
 // Release records
 
+/** A release's tabs in the frontend: its Feature Studio, and the empty example, if it made one. */
+interface FrontendTabs {
+    studio: RemoteStudio;
+    example: RemoteStudio | undefined;
+}
+
 /** The frontend has no Feature Studio of a release, as of a feature renamed or taken out since: the app can't list it. */
 export class NoFrontendStudioError extends UsageError {
     constructor(document: Document, studioName: string) {
@@ -526,14 +541,16 @@ export class NoFrontendStudioError extends UsageError {
 /**
  * A FeatureScript's record of a backend version releasing or deprecating it, for `app`: staging's points at that
  * version, production's at the frontend's of the same name. `code` is the studio's in that version, read from it unless
- * given. Undefined for a studio exporting no `defineFeature`, which the app can't add.
+ * given. `made` is what a release just made in the frontend, which Onshape may not list yet. Undefined for a studio
+ * exporting no `defineFeature`, which the app can't add.
  */
 export async function featureScriptRecordAt(
     workspace: Workspace,
     app: App,
     backendVersion: Version,
     studioName: string,
-    code?: string
+    code?: string,
+    made?: FrontendTabs
 ): Promise<ReleaseRecord | undefined> {
     const backendInstance = atVersion(workspace.instance, backendVersion);
     const backendStudio = (await workspace.remote.listStudios(backendInstance)).find((studio) => studio.name === studioName);
@@ -543,6 +560,11 @@ export async function featureScriptRecordAt(
     const document = frontendDocument(workspace);
     const remote = workspace.remoteFor(document);
     const named = (studio: RemoteStudio): boolean => studio.name === studioName || studio.name === deprecatedName(studioName);
+    // A studio taken out of the frontend's workspace is still in the versions before
+    const target = await workspace.instanceOf(document);
+    const listed = await listUntilFound(() => remote.listStudios(target), new Set(made && [made.studio.elementId]));
+    const current = listed.find(named);
+    if (current === undefined) throw new NoFrontendStudioError(document, studioName);
     let source: InstancePath;
     let sourceVersion = backendVersion;
     let sourceStudio: RemoteStudio | undefined;
@@ -550,7 +572,7 @@ export async function featureScriptRecordAt(
     if (app === App.STAGING) {
         source = backendInstance;
         sourceStudio = backendStudio;
-        frontendStudio = (await remote.listStudios(await workspace.instanceOf(document))).find(named);
+        frontendStudio = current;
     } else {
         sourceVersion = await frontendVersionOf(workspace, document, backendVersion);
         source = atVersion(await workspace.instanceOf(document), sourceVersion);
@@ -577,9 +599,13 @@ export async function featureScriptRecordAt(
     const frontendWorkspace = await workspace.instanceOf(document);
     // Staging's source is the backend, so its example is the frontend workspace's
     const exampleAt = app === App.STAGING ? frontendWorkspace : source;
-    const example = deprecated
-        ? undefined
-        : await exampleOf(remote, frontendWorkspace, exampleAt, frontendStudio.elementId, entry.name);
+    let example: ExampleRecord | undefined;
+    if (made?.example !== undefined) {
+        const { elementId, microversionId } = made.example;
+        example = { workspaceId: frontendWorkspace.instanceId, elementId, microversionId };
+    } else if (!deprecated) {
+        example = await exampleOf(remote, frontendWorkspace, exampleAt, frontendStudio.elementId, entry.name);
+    }
     return parseReleaseRecord({
         schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
         commit: releaseCommit(workspace, backendVersion),
@@ -604,8 +630,8 @@ export async function featureScriptRecordAt(
 }
 
 /**
- * A feature's example in the frontend as `instance` holds it, with its thumbnails; undefined without one. A thumbnail
- * Onshape won't render at a version is taken from the workspace.
+ * A feature's example in the frontend as `instance` holds it; undefined without one. A thumbnail Onshape won't render at
+ * a version is taken from the workspace, and the example goes without thumbnails where it has none there either.
  */
 async function exampleOf(
     remote: Remote,
@@ -628,11 +654,18 @@ async function exampleOf(
         }
         return Buffer.from(bytes).toString("base64");
     };
+    let thumbnails: ExampleRecord["thumbnails"];
+    try {
+        thumbnails = { small: await thumbnail(THUMBNAIL_SIZES.small), large: await thumbnail(THUMBNAIL_SIZES.large) };
+    } catch (error) {
+        if (!(error instanceof ApiError)) throw error;
+        console.log(`${name}'s release record goes without its example's thumbnail, as Onshape gave none: ${error.message}`);
+    }
     return {
         workspaceId: workspace.instanceId,
         elementId: tab.elementId,
         microversionId: partStudio.microversionId,
-        thumbnails: { small: await thumbnail(THUMBNAIL_SIZES.small), large: await thumbnail(THUMBNAIL_SIZES.large) }
+        thumbnails
     };
 }
 
@@ -650,13 +683,14 @@ async function writeFeatureScriptRecords(
     studioName: string,
     code: string,
     hard: boolean,
-    log: Log
+    log: Log,
+    made?: FrontendTabs
 ): Promise<void> {
     await writeRecords(
         workspace.config,
         removeSuffix(studioName, ".fs"),
         hard ? APPS : [App.STAGING],
-        (app) => featureScriptRecordAt(workspace, app, backendVersion, studioName, code),
+        (app) => featureScriptRecordAt(workspace, app, backendVersion, studioName, code, made),
         log
     );
 }

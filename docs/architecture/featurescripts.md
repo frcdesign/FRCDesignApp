@@ -8,10 +8,12 @@ still the design below.
 A tab of the app, beside the libraries, that lists the released FeatureScripts
 in the public frontend document (`frontend` in `fs.toml`),
 grouped by category, such as Lightening or Parts. It shows each one by its icon and name, lets a
-signed-in person favorite it, opens it onto
+signed-in person save it, opens it onto
 its example Part Studio's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
-GitHub, and takes feedback on it, as a part's **Report an issue** does. What it
+GitHub, and takes feedback on it, as a part's **Report an issue** does. A
+library part an admin links to a released feature points at that feature
+from its insert menu. What it
 knows of each feature comes from its release record, which `fs` posts to the
 app ([releases.md](./releases.md)). A released feature is added from its
 record's `source`, and shows the example its record names. Its category and
@@ -80,11 +82,6 @@ function releasedValues(
 ): FeatureScriptValues;
 // The SHA-256 hex of an icon's SVG, which names it in R2.
 function iconHash(svg: string): Promise<string>;
-// A stored example's thumbnails as its record carries them, for `GET /api/releases`.
-function exampleThumbnails(
-    blob: R2Bucket,
-    example: StoredExample
-): Promise<ExampleRecord["thumbnails"] | undefined>;
 ```
 
 `src/backend/features/featurescripts/categories.ts`
@@ -138,7 +135,7 @@ interface FeatureScriptOut {
     /** Absent without an icon. */
     iconUrl?: string;
     exampleElementId?: string;
-    /** Absent without an example. */
+    /** Absent without an example, or until a record brings its thumbnails. */
     thumbnailUrls?: ThumbnailUrls;
     /** e.g. "1.3.0"; shown to the owner alone. */
     releaseVersion?: string;
@@ -185,6 +182,10 @@ interface AddFeatureScriptOut {
 
 ```ts
 function useFeatureScriptsQuery(): UseQueryResult<FeatureScriptsOut>;
+// The released feature an admin suggested for a part, if the caller sees it; fetched only for such a part.
+function useSuggestedFeatureScript(
+    featureScriptId: string | undefined
+): FeatureScriptOut | undefined;
 // Posts the add, then sends Onshape `openFeatureDialog` for the new feature.
 function useAddFeatureScriptMutation(
     feature: FeatureScriptOut
@@ -228,22 +229,23 @@ interface FeatureScriptSection {
 
 Under `src/frontend/features/featurescripts/components/`:
 
-- `featurescript-list.tsx` — Favorites and the category sections, filtered
+- `featurescript-list.tsx` — **Saved** and the category sections, filtered
   by `featurescript-search-bar.tsx`, the navbar's search, through the
   `useFeatureScriptsSearch` store (`src/frontend/features/featurescripts/search.ts`).
-- `featurescript-favorite-button.tsx` — the heart. Favoriting has no menu
-  item: the heart is on every row and in the popup.
+- `featurescript-save-button.tsx` — `FeatureScriptSaveButton`, the bookmark,
+  filled once saved. Saving has no menu item: the bookmark is on every row and
+  in the popup.
 - `featurescript-menu-items.tsx` — `FeatureScriptMenuItems`, the one menu a
   row's ⋯ and right-click and the popup's ⋯ share: only what no button beside
   it does, **Get FeatureScript**, **Open example** and **View code**, the
-  popup's leaving out **Open example**, its own button. Adding and favoriting
+  popup's leaving out **Open example**, its own button. Adding and saving
   are the buttons'.
 - `featurescript-card.tsx` — a row: the icon inline before the name and the
   owner's card, then, in `ItemRow`'s `actions`, an outlined **Add** and the
-  heart, and last the ⋯ menu.
+  bookmark, and last the ⋯ menu.
 - `featurescript-menu.tsx` — the popup a row opens: the example's thumbnail
   as a hero image across the top, the whole description, and a footer with
-  the heart, the owner's card and a ⋯, as the insert menu's has, then **Open
+  the bookmark, the owner's card and a ⋯, as the insert menu's has, then **Open
   example** and **Add to Part Studio**.
 - `featurescript-add-button.tsx` — the row's outlined **Add**
   (`RowActionButton`, in `src/frontend/components/row-action-button.tsx`) or
@@ -254,10 +256,13 @@ Under `src/frontend/features/featurescripts/components/`:
   warning when it has a problem) opening a hover card with the same sections: **Build
   checks**, each problem as a tinted callout with how to fix it, shown only
   when there is one; **Settings**, with **Visible to users** and the
-  **Version**; and **Usage**, with adds, users and favorites from
+  **Version**; and **Usage**, with adds, users and saves from
   `GET /api/featurescripts/stats`, fetched only while it is open. The sections
   open and close with the admin card's, as one setting. Nothing for anyone
   else.
+- `suggested-featurescript-callout.tsx` — `SuggestedFeatureScriptCallout`,
+  the callout at the top of a part's insert menu naming the feature an admin
+  suggested for it, with an **Open** button.
 - `featurescript-icon.tsx` — the icon as an `<img>`, or the generic puzzle
   piece.
 
@@ -290,7 +295,7 @@ them, and they hold no foreign key into the rest; added to
 | `release_version`         | From the record, e.g. `1.3.0`; shown to the owner alone                                  |
 | `source_url`              | From the record: the file on GitHub's main branch                                        |
 | `example_element_id`      | Its example Part Studio in the frontend, from the record; null without one               |
-| `example_microversion_id` | Its microversion, which names its thumbnail; null with it                                |
+| `example_microversion_id` | The microversion its thumbnails are stored under; null without any                       |
 | `icon_hash`               | The SHA-256 hex of its icon's SVG, which names its R2 object; null without an icon       |
 | `is_visible`              | The owner's choice, true for a new feature; a record never writes it                     |
 
@@ -316,6 +321,10 @@ thumbnails left out ([releases.md](./releases.md#storage)).
 **Source**: `categories.ts`, the categories and each one's features in order,
 bundled with the Worker. Each environment shows its own branch's arrangement.
 
+**D1** `insertables.suggested_featurescript_id`: the feature an admin suggested
+for a library part, referencing `featurescripts.id`. `ON DELETE SET NULL`, so
+deleting a feature's row clears every link to it.
+
 **Configuration**: `FEATURESCRIPTS_DOCUMENT_ID`, the frontend document, in
 `wrangler.jsonc`'s vars.
 
@@ -337,6 +346,8 @@ and keeps only its example in the frontend document:
 3. The record names the example: its tab, its microversion, and both
    thumbnails as Onshape renders them. Staging's record takes them from the
    frontend workspace; production's from the frontend version it adds from.
+   An example the release just made is empty, so the record names it without
+   thumbnails. So does one Onshape has no thumbnail of.
 4. A release on staging is soft. Once it reaches main, `fs publish` versions the
    frontend, holding back a feature whose example has no features, so an
    empty example is never in a frontend version. It posts each feature's
@@ -359,16 +370,21 @@ browsing it in Onshape, and the app reads none of them.
 `storeFeatureScript` stores it:
 
 1. The icon, under its SVG's hash, unless that object is there already.
-2. The example's thumbnails, under its element and microversion.
+2. The example's thumbnails, if the record has them, under its element and
+   microversion.
 3. One batch:
     - the `releases` row, less the icon and the thumbnails, with its `iconHash`;
     - the feature's `featurescripts` row, upserted by `element_id`;
     - the document row, with the example's workspace and the cache version bumped.
 4. `featurescripts-changed` to every client.
-5. Thumbnails and icons no row names, past an hour's grace. Never fatal.
+5. For a deprecated record, the cache version of each library with a part
+   linked to it is bumped. Deleting the row cleared those links, so no
+   cached library still names it.
+6. Thumbnails and icons no row names, past an hour's grace. Never fatal.
 
 The row takes the record's fields, and keeps its `id` and `is_visible`. A
-`branch` record, which names no example, keeps the example the row shows. A
+`branch` record, which names no example, keeps the example the row shows. An
+example with no thumbnails keeps those the row has of the same Part Studio. A
 record with `deprecated: true` deletes the row instead. Posting calls Onshape
 for nothing.
 
@@ -401,9 +417,9 @@ place, so only step 1 can find its example.
    library is. Hovering the page picker fetches the versions ahead, so picking
    the tab has nothing to wait for.
    The client leaves out the features the owner hid (`isHidden`) unless the
-   owner is looking. A favorite of a hidden feature is kept, and left out of
+   owner is looking. A save of a hidden feature is kept, and left out of
    the list with it.
-3. `FeatureScriptList` shows **Favorites** first, when the signed-in caller
+3. `FeatureScriptList` shows **Saved** first, when the signed-in caller
    has any, then one section per category (`groupByCategory`), in
    `categories.ts`'s order, and **Other** last for the features it doesn't
    list. Each section opens and closes on its own; a new one starts open.
@@ -411,12 +427,12 @@ place, so only step 1 can find its example.
    the list on the client, every word against the name and the description,
    which the rows don't show but the popup does: it is a few dozen features,
    not an index's worth.
-   While searching, Favorites is left out, so each match shows once, in its
+   While searching, Saved is left out, so each match shows once, in its
    category.
-5. The heart on a row, its ⋯ menu, and the popup's favorites or unfavorites
-   the feature, shown at once and put right by the refetch of
-   `GET /api/featurescripts/favorites`. Signed out, there is no heart and no
-   Favorites.
+5. The bookmark on a row and in the popup saves or unsaves the feature, shown
+   at once and put right by the refetch of
+   `GET /api/featurescripts/favorites`. Signed out, there is no bookmark and no
+   Saved.
 6. Each card shows the feature's icon inline before its name, at the size
    of a line of text. `/api/featurescripts/icons/:hash` serves it from R2
    as `image/svg+xml`, immutable under its hash, with
@@ -432,9 +448,9 @@ place, so only step 1 can find its example.
    and the release's **Version**) and **Usage**.
 9. A click on the row opens the popup (`openFeatureScriptMenu`), sized and
    titled as the insert menu is: the example's large thumbnail as a hero
-   image across the top (or, without an example, a `SectionNotice` with the
-   theme's puzzle piece), then the whole description, and the
-   footer. **Add to Part Studio** there closes the popup once sent, so the
+   image across the top, then the whole description, and the footer. Without
+   an example, a `SectionNotice` with the theme's puzzle piece stands in for
+   the image. An example with no thumbnail yet shows neither. **Add to Part Studio** there closes the popup once sent, so the
    feature's dialog in Onshape is what shows.
 
 ### Adding a feature — `POST /api/featurescripts/:featureId/add`
@@ -456,6 +472,39 @@ Standalone, where there is nothing to add to, no add is offered, as no insert
 is. In an assembly the row's **Add**, the popup's **Add to Part Studio** and the
 menu item are disabled, the buttons saying on hover that FeatureScripts can only
 be added to Part Studios.
+
+### Suggesting a feature for a part
+
+An admin can link a library part to a released feature that makes it, such as
+a custom spacer to Robot spacer or a box tube to Robot frame. The part's insert
+menu then points at that feature.
+
+1. In the part's admin card, **Suggested FeatureScript** lists every released
+   feature. Choosing one, or clearing it, posts
+   `POST /api/suggested-featurescript/library/:libraryId/insertable/:insertableId`
+   with `featureScriptId`, null to clear. The route needs an editor, refuses a
+   feature with no row, and bumps the library's cache version.
+2. A link is kept across reloads, as the card's other settings are. Deleting a
+   feature's row, as deprecating it does, clears its links.
+3. The library response carries the link as the part's
+   `suggestedFeatureScriptId`. The insert menu's
+   `SuggestedFeatureScriptCallout` reads the FeatureScripts list, under its
+   cache version, only for a part with one.
+4. It shows "This part can also be made using the {name} FeatureScript." with
+   an **Open** button. **Open** closes the insert menu and opens the
+   feature's popup (`openFeatureScriptMenu`), where it can be added.
+5. Nothing shows for a feature hidden from the caller. It shows in an assembly
+   too, where the popup's **Add to Part Studio** is disabled.
+
+The migration that added the column linked FRCDesign Lib's and Config Lib's
+parts that a feature makes as the library does: box tube, channel, angle and
+extrusion to Robot frame; hex and spline shafts to Robot shaft; the custom
+spacers and pulleys to Robot spacer and Robot pulley; nut strips; and
+bearing hats. Robot gear builds only custom gears, which the libraries have
+none of.
+
+Every entry point to a part (browsing, search, favorites, recents) opens the
+same insert menu, so each shows the callout.
 
 ### Opening the example
 
@@ -538,9 +587,10 @@ What this area reuses, and what each needed to stop assuming a library.
 | `record` in analytics                                             | `FEATURE_ADD`, with its own columns and rollups                                          |
 | The feedback form, `POST /api/feedback`                           | A `FEATURESCRIPT` source, topic and forum, and `featureScript` beside `part` in the body |
 
-Favorites are the area's own, since a library's reference insertables and
-carry a configuration a feature doesn't have; they reuse the library's heart
-(`FavoriteIcon`, `UnfavoriteIcon`). Recents stay the library's: a list this
+Saves are the area's own, since a library's reference insertables and
+carry a configuration a feature doesn't have; they reuse the library's bookmark
+(`SavedIcon`). The UI says "Saved", never "saved parts"; storage and routes
+keep the name favorites. Recents stay the library's: a list this
 short has little use for them.
 
 ## Invariants
@@ -565,6 +615,9 @@ short has little use for them.
   it.
 - A feature's category and place are its `categories.ts` entry's; nothing
   else sets them.
+- A part suggests at most one feature, and only one with a `featurescripts`
+  row: the foreign key clears a link when its row is deleted.
+- Only an editor sets a part's suggestion, and no load writes it.
 - Favorites are a person's own: every favorite route answers for the caller
   alone, and the list is never cached.
 - Only the owner shows or hides a feature, and no record writes
@@ -578,8 +631,10 @@ short has little use for them.
 | An example is renamed, moved or deleted         | `NO_EXAMPLE`, or the next Part Studio in its folder | Name it for the feature, or move it after it; release again |
 | An example is left empty                        | `fs publish` holds the feature back                 | Model it                                                    |
 | An example is modeled after its release         | The old thumbnail                                   | Release again, or `fs post`                                 |
+| An example is empty, or has no thumbnail        | The popup shows no picture, or the last one it had  | `fs publish`, or `fs post`                                  |
 | A record has no icon                            | `NO_ICON`; the generic icon                         | Its next release writes it                                  |
 | A feature is new to the list                    | Last, under **Other**, with `NO_CATEGORY`           | Add it to `categories.ts`                                   |
+| A library tab with a suggestion is remade       | Its new part has no suggestion                      | Set it in the part's admin card                             |
 | A record is posted before examples were in them | The row keeps no example: `NO_EXAMPLE`              | `fs post --all`                                             |
 | Onshape refuses the feature at its defaults     | The add fails, toasted                              | Unverified; see the open questions                          |
 
@@ -601,6 +656,9 @@ short has little use for them.
 - **The example in the record.** `fs` already reads the frontend to find the
   example, so it renders the thumbnails and posts them. The app calls Onshape
   for nothing, and has no load to run, claim or report.
+- **A thumbnail is never required.** A first release makes its example empty,
+  to be modeled before it is hard, so its picture is worth nothing yet. The
+  feature is listed without one, and `fs publish` brings the modeled one.
 - **Its own area, on shared plumbing.** A library's tables, metrics and pages
   assume parts: configurations, admin teams, uses. FeatureScripts are measured
   and shown differently, so they get their own tables, event and pages, and the
@@ -625,7 +683,7 @@ Type Description"` is already written for every released feature, and is
 - **A thumbnail as the hero, an icon in the list.** A list of features reads
   by name, and the icon is what Onshape's own toolbar shows beside one; the
   example is what a feature does, worth the space only once one is chosen.
-- **A menu holds what no button does.** Adding and favoriting each have a
+- **A menu holds what no button does.** Adding and saving each have a
   button on the row and in the popup, so their menus leave them out rather
   than offer the same action twice.
 - **Feedback through the one form.** A FeatureScript report differs from a
@@ -636,6 +694,18 @@ Type Description"` is already written for every released feature, and is
   the client then opens its dialog with `openFeatureDialog`, which leaves the
   person where clicking the feature in Onshape's toolbar would.
 - **Filtered on the client.** A few dozen features need no search index.
+- **A suggestion is an admin's setting, linked to the feature.** Which parts
+  a feature replaces is a judgment about the library, like its other admin
+  settings. A foreign key, not the feature's type, so deprecating a feature
+  takes its links with it rather than leaving names nothing resolves.
+- **Suggested, not converted.** The library parts a feature makes stay as
+  they are, modeled by hand. The callout points at the feature instead of
+  backing those parts with it.
+- **A callout in an assembly too.** It tells someone the feature exists
+  wherever they meet the part, though it can only be added to a Part Studio.
+- **A suggestion's add is a plain add.** Opening the popup from a part isn't
+  counted, as no open is; an add from it records `FEATURE_ADD` like any
+  other.
 - **Categories from the document's folders.** The frontend document is what
   people browse in Onshape too, and its folders already sort it; reading them
   keeps one arrangement for both, with no list of categories to keep in step in
@@ -645,13 +715,15 @@ Type Description"` is already written for every released feature, and is
   gathers what an editor can see and change about it behind one icon; the
   same shape keeps the switch, the version and the problems together, and
   out of a user's way.
-- **Hiding keeps favorites.** A hidden feature's favorites are left out of the
+- **Hiding keeps saves.** A hidden feature's saves are left out of the
   list while it is hidden, so showing it again loses nothing. A library's hide
   does the same. A new feature starts shown: a
   release is already reviewed in its pull request.
-- **Favorites without a configuration or an order.** A feature has nothing to
-  configure, and a list this short is ordered well enough by when each was
-  favorited.
+- **One save per feature, without a configuration or an order.** A feature
+  has nothing to configure, and a list this short is ordered well enough by
+  when each was saved. Should features take default options, a save can take
+  a saved part's shape: a name, a selection and an order
+  ([saved-parts.md](./saved-parts.md)).
 - **Opens aren't counted.** Only an add is recorded; counting how often a
   feature's popup is opened would need a call from the client for each,
   and can be added beside `FEATURE_ADD` if adds alone don't say enough.

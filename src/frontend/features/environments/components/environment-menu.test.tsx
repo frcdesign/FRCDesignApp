@@ -33,8 +33,7 @@ const LIST: EnvironmentList = {
             url: "https://pr-12.example",
             pullRequestUrl: "https://github.com/frcdesign/FRCDesignApp/pull/12"
         }
-    ],
-    canOpenSeed: false
+    ]
 };
 
 function renderMenu(info: EnvironmentInfo, list?: EnvironmentList) {
@@ -61,19 +60,6 @@ describe("the build menu", () => {
         expect(
             screen.getAllByText("Staging")[1].closest("button")?.disabled
         ).toBe(true);
-        expect(screen.queryByText("Seed")).toBeNull();
-    });
-
-    it("offers the seed to whoever staging says may open it", async () => {
-        const user = userEvent.setup();
-        renderMenu(
-            { kind: EnvironmentKind.STAGING, emulatesOnshape: true },
-            { ...LIST, canOpenSeed: true }
-        );
-
-        await user.click(screen.getByText("Staging"));
-
-        expect(await screen.findByText("Seed")).toBeTruthy();
     });
 
     it("asks for sign-in before listing builds", async () => {

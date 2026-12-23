@@ -1,3 +1,4 @@
+import { Program } from "../library/program";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as FastenerSets from "./fastener-set";
@@ -18,7 +19,6 @@ import {
     mockAssemblyReads,
     workspaceElements
 } from "../../../__test_utils__/auto-assembly-fixtures";
-import { Program } from "./catalog";
 import {
     assemblyKey,
     AssemblyJobState,

@@ -27,7 +27,7 @@ import {
     resetDb,
     seedAssembly,
     seedConfiguration,
-    seedFavorite,
+    seedSavedPart,
     seedLibrary,
     seedPartStudio,
     seedTestData
@@ -116,6 +116,8 @@ interface SeedInsertOptions {
     configuration?: Record<string, string>;
     /** Where the uses went; left out of the split when absent. */
     target?: UseTarget;
+    /** Of the uses, how many were picked from the insert menu's list. */
+    listCount?: number;
 }
 
 /** The rollups these uses would leave, which is all any endpoint reads. */
@@ -128,7 +130,8 @@ async function seedInserts(
         element = elementId,
         userId = "user-a",
         configuration = {},
-        target
+        target,
+        listCount = 0
     } = options;
     await db
         .insert(dailyInsertableMetrics)
@@ -137,7 +140,8 @@ async function seedInserts(
             libraryId: TEST_LIBRARY_ID,
             elementId: element,
             targetElementType: target ?? UseTarget.PART_STUDIO,
-            count
+            count,
+            listCount
         })
         .onConflictDoUpdate({
             target: [
@@ -146,7 +150,10 @@ async function seedInserts(
                 dailyInsertableMetrics.day,
                 dailyInsertableMetrics.targetElementType
             ],
-            set: { count: sql`${dailyInsertableMetrics.count} + ${count}` }
+            set: {
+                count: sql`${dailyInsertableMetrics.count} + ${count}`,
+                listCount: sql`${dailyInsertableMetrics.listCount} + ${listCount}`
+            }
         });
 
     await db
@@ -321,7 +328,7 @@ describe("analytics routes", () => {
                 libraryId: TEST_LIBRARY_ID,
                 type: EventType.INSERT,
                 count: 10,
-                favoriteCount: 4,
+                savedCount: 4,
                 fastenCount: 3,
                 quickInsertCount: 6,
                 fastenableCount: 5,
@@ -350,7 +357,7 @@ describe("analytics routes", () => {
 
             expect(body.totals).toMatchObject({
                 uses: 10,
-                favoriteUses: 4,
+                savedUses: 4,
                 quickInserts: 6,
                 fastenableInserts: 5,
                 preselectedInserts: 2,
@@ -366,7 +373,7 @@ describe("analytics routes", () => {
                 uses: 10,
                 appOpens: 0,
                 activeUsers: 0,
-                favoriteUses: 4,
+                savedUses: 4,
                 targets: {
                     [UseTarget.ASSEMBLY]: 5,
                     [UseTarget.PART_STUDIO]: 5,
@@ -382,14 +389,14 @@ describe("analytics routes", () => {
                     libraryId: TEST_LIBRARY_ID,
                     type: EventType.INSERT,
                     count: 6,
-                    favoriteCount: 1
+                    savedCount: 1
                 },
                 {
                     day: "2026-03-01",
                     libraryId: TEST_LIBRARY_ID,
                     type: EventType.DOWNLOAD,
                     count: 4,
-                    favoriteCount: 2
+                    savedCount: 2
                 }
             ]);
             await db.insert(dailyTargetMetrics).values([
@@ -414,7 +421,7 @@ describe("analytics routes", () => {
 
             expect(body.totals).toMatchObject({
                 uses: 10,
-                favoriteUses: 3,
+                savedUses: 3,
                 targets: { [UseTarget.DOWNLOAD]: 4 }
             });
             expect(body.metricSeries[0].uses).toBe(10);
@@ -542,7 +549,7 @@ describe("analytics routes", () => {
                 {
                     day: "2026-03-01",
                     libraryId: TEST_LIBRARY_ID,
-                    source: UseSource.FAVORITES,
+                    source: UseSource.SAVED,
                     count: 5,
                     quickInsertCount: 5
                 }
@@ -560,7 +567,7 @@ describe("analytics routes", () => {
                 count: 10,
                 quickInsertCount: 3
             });
-            expect(bySource[UseSource.FAVORITES]).toMatchObject({
+            expect(bySource[UseSource.SAVED]).toMatchObject({
                 count: 5,
                 quickInsertCount: 5
             });
@@ -683,7 +690,7 @@ describe("analytics routes", () => {
             await db.insert(dailyFeatureUsers).values([
                 {
                     day: "2026-05-01",
-                    feature: AppFeature.FAVORITES,
+                    feature: AppFeature.SAVED,
                     userId: "a"
                 },
                 { day: "2026-06-02", feature: AppFeature.SEARCH, userId: "a" },
@@ -698,7 +705,7 @@ describe("analytics routes", () => {
             ]);
         };
         const FIRST_USED = {
-            [AppFeature.FAVORITES]: "2026-05-01",
+            [AppFeature.SAVED]: "2026-05-01",
             [AppFeature.SEARCH]: "2026-06-02",
             [AppFeature.VERSION_MANAGER]: "2026-06-05"
         };
@@ -1098,16 +1105,17 @@ describe("analytics routes", () => {
             return `/api/analytics/parts/library/${TEST_LIBRARY_ID}${query}`;
         }
 
-        it("counts who has each part favorited now", async () => {
+        it("counts who has each part saved now, once per user", async () => {
             await seedPartStudio(db);
-            await seedFavorite(db, TEST_PART_STUDIO_ID, "user-a");
-            await seedFavorite(db, TEST_PART_STUDIO_ID, "user-b");
+            await seedSavedPart(db, TEST_PART_STUDIO_ID, "user-a");
+            await seedSavedPart(db, TEST_PART_STUDIO_ID, "user-b");
+            await seedSavedPart(db, TEST_PART_STUDIO_ID, "user-b", 1);
 
             const body: PartUsageOut[] = await (
                 await anonymousGet(partsUrl())
             ).json();
 
-            expect(body[0].favorites).toBe(2);
+            expect(body[0].savers).toBe(2);
         });
 
         it("lists a visible part that has never been inserted", async () => {
@@ -1346,8 +1354,8 @@ describe("analytics routes", () => {
         });
     });
 
-    describe("favorite totals", () => {
-        it("counts favorites as standing state, not over the range", async () => {
+    describe("saved part totals", () => {
+        it("counts saved parts as standing state, not over the range", async () => {
             await seedTestData(db);
             // Deliberately outside any range the dashboard can select.
             await seedMetric("2020-01-01", 1);
@@ -1357,11 +1365,11 @@ describe("analytics routes", () => {
             );
             const body: OverviewUsageOut = await res.json();
 
-            // seedTestData favorites the part studio and the assembly.
-            expect(body.totals.favorites).toBe(2);
+            // seedTestData saves the part studio and the assembly.
+            expect(body.totals.savedParts).toBe(2);
         });
 
-        it("leaves out a hidden part's favorites", async () => {
+        it("leaves out a hidden part's saves", async () => {
             await seedTestData(db);
             await db
                 .update(insertables)
@@ -1373,7 +1381,7 @@ describe("analytics routes", () => {
             );
             const body: OverviewUsageOut = await res.json();
 
-            expect(body.totals.favorites).toBe(1);
+            expect(body.totals.savedParts).toBe(1);
         });
 
         it("scopes the count to one library", async () => {
@@ -1384,7 +1392,7 @@ describe("analytics routes", () => {
             );
             const body: LibrarySummaryOut = await res.json();
 
-            expect(body.totals.favorites).toBe(0);
+            expect(body.totals.savedParts).toBe(0);
         });
     });
 
@@ -1649,17 +1657,17 @@ describe("analytics routes", () => {
             expect(body.parameters[0].total).toBe(0);
         });
 
-        it("counts how many users have the part favorited", async () => {
+        it("counts how many users have the part saved", async () => {
             await seedPartStudio(db);
-            await seedFavorite(db, TEST_PART_STUDIO_ID, "user-a");
-            await seedFavorite(db, TEST_PART_STUDIO_ID, "user-b");
+            await seedSavedPart(db, TEST_PART_STUDIO_ID, "user-a");
+            await seedSavedPart(db, TEST_PART_STUDIO_ID, "user-b");
 
             const res = await anonymousGet(
                 `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
             );
             const body: InsertableReportOut = await res.json();
 
-            expect(body.favorites).toBe(2);
+            expect(body.savers).toBe(2);
         });
 
         it("splits uses by where they went", async () => {
@@ -1677,6 +1685,21 @@ describe("analytics routes", () => {
                 [UseTarget.ASSEMBLY]: 1,
                 [UseTarget.DOWNLOAD]: 0
             });
+        });
+
+        it("counts the uses picked from the insert menu's list, whatever their target", async () => {
+            await seedPartStudio(db);
+            await seedInserts(3, { target: UseTarget.ASSEMBLY, listCount: 2 });
+            await seedInserts(1, { target: UseTarget.DOWNLOAD, listCount: 1 });
+
+            const res = await anonymousGet(
+                `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
+            );
+            const body: InsertableReportOut = await res.json();
+
+            expect(body.listUses).toBe(3);
+            // A part modeled by hand offers no list.
+            expect(body.isGenerated).toBe(false);
         });
 
         it("rates uses over the span the part has been in use", async () => {

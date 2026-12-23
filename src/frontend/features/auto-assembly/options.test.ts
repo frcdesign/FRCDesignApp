@@ -1,3 +1,4 @@
+import { Program } from "@backend/features/library/program";
 import { describe, expect, it } from "vitest";
 import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
 import {
@@ -25,7 +26,10 @@ function choices(extra: Partial<Choices> = {}): Choices {
 
 describe("settleChoices", () => {
     it("makes the defaults whole: a Generic #10-32 button head with McMaster-Carr's nylock", () => {
-        const options = fastenerOptions(settleChoices(FASTENER_SET, choices()));
+        const options = fastenerOptions(
+            settleChoices(FASTENER_SET, choices()),
+            Program.FRC
+        );
         expect(options.screw).toMatchObject({
             vendor: GENERIC,
             size: "NO_10_32",
@@ -97,7 +101,7 @@ describe("settleChoices", () => {
                 }
             })
         );
-        const options = fastenerOptions(settled);
+        const options = fastenerOptions(settled, Program.FRC);
         expect(options.screwWasher).toBeUndefined();
         expect(options.nut).toBeUndefined();
         expect(options.nutWasher).toBeUndefined();
@@ -115,7 +119,8 @@ describe("settleChoices", () => {
                             [FormInput.MAX_LENGTH]: "(1 + 1) / 4 in"
                         }
                     })
-                )
+                ),
+                Program.FRC
             );
         expect(sent(StopCondition.MAX_LENGTH).maxLength).toBeCloseTo(
             0.5 * 0.0254

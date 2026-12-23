@@ -129,8 +129,8 @@ function ReportBody({
                     value={formatCount(report.uniqueUsers)}
                 />
                 <SummaryCard
-                    label={m.dashboardPartFavorites()}
-                    value={formatCount(report.favorites)}
+                    label={m.dashboardPartSavers()}
+                    value={formatCount(report.savers)}
                 />
                 <SummaryCard
                     label={METRICS.assemblyFraction.label}
@@ -139,6 +139,12 @@ function ReportBody({
                         report.useCount
                     )}
                 />
+                {report.isGenerated && (
+                    <SummaryCard
+                        label={m.dashboardPartFromList()}
+                        value={formatFraction(report.listUses, report.useCount)}
+                    />
+                )}
             </SimpleGrid>
 
             <div>

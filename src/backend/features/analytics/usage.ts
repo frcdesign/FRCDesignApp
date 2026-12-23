@@ -4,9 +4,9 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 5;
+export const EVENT_SCHEMA_VERSION = 6;
 
-/** Rows imported from the legacy app's log; see `scripts/migrate-analytics`. */
+/** Rows imported from the legacy app's log; see analytics.md, "Imported history". */
 export const LEGACY_SCHEMA_VERSION = 0;
 
 export enum EventType {
@@ -20,8 +20,8 @@ export enum EventType {
     REPORT = "report",
     /** One FeatureScript added to a Part Studio; see `features/featurescripts`. Not a use. */
     FEATURE_ADD = "feature_add",
-    /** A favorite's default configuration saved; see `features/favorites`. Not a use. */
-    DEFAULT_SELECTION = "default_selection",
+    /** A saved part's configuration updated; see `features/saved-parts`. Not a use. */
+    SAVED_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
     /** An Add to … button on the FRCShaper page, clicked; see `features/frcshaper`. Not a use. */
@@ -45,7 +45,7 @@ export enum UseTarget {
     DOWNLOAD = "DOWNLOAD"
 }
 
-/** Where the use started, not whether the part is favorited. */
+/** Where the use started, not whether the part is saved. */
 export enum UseSource {
     /** Searching the whole library, from its home list. */
     SEARCH = "search",
@@ -53,7 +53,8 @@ export enum UseSource {
     GROUP_SEARCH = "group_search",
     /** The group's own list of parts. */
     BROWSE = "browse",
-    FAVORITES = "favorites",
+    /** The Saved list. */
+    SAVED = "favorites",
     RECENTS = "recents",
     /** An Auto Assembly run, which inserts a part per fastener it places. */
     AUTO_ASSEMBLY = "auto_assembly",
@@ -70,7 +71,7 @@ export const CLIENT_USE_SOURCES = [
     UseSource.SEARCH,
     UseSource.GROUP_SEARCH,
     UseSource.BROWSE,
-    UseSource.FAVORITES,
+    UseSource.SAVED,
     UseSource.RECENTS
 ] as const;
 
@@ -81,7 +82,7 @@ export const CLIENT_USE_SOURCES = [
 export enum AppFeature {
     /** A use started from a search, the library's or a group's. */
     SEARCH = "search",
-    FAVORITES = "favorites",
+    SAVED = "favorites",
     RECENTS = "recents",
     QUICK_INSERT = "quick_insert",
     FASTEN = "fasten",
@@ -90,7 +91,8 @@ export enum AppFeature {
     INSERT_LOCATION = "insert_location",
     AUTO_ASSEMBLY = "auto_assembly",
     DOWNLOAD = "download",
-    DEFAULT_CONFIGURATION = "default_configuration",
+    /** A saved part's configuration updated. */
+    SAVED_CONFIGURATION = "default_configuration",
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",

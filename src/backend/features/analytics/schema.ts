@@ -35,7 +35,7 @@ export const dailyMetrics = sqliteTable(
         libraryId: text("library_id").$type<LibraryId>().notNull(),
         type: text("type").notNull().$type<EventType>(),
         count: integer("count").notNull().default(0),
-        favoriteCount: integer("favorite_count").notNull().default(0),
+        savedCount: integer("favorite_count").notNull().default(0),
         fastenCount: integer("fasten_count").notNull().default(0),
         quickInsertCount: integer("quick_insert_count").notNull().default(0),
         /** Inserts into an assembly of a part offering insert and fasten. */
@@ -106,7 +106,9 @@ export const dailyInsertableMetrics = sqliteTable(
         targetElementType: text("target_element_type")
             .notNull()
             .$type<UseTarget>(),
-        count: integer("count").notNull().default(0)
+        count: integer("count").notNull().default(0),
+        /** Of `count`, those picked from the insert menu's list. */
+        listCount: integer("list_count").notNull().default(0)
     },
     (t) => [
         primaryKey({

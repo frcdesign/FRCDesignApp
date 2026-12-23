@@ -39,14 +39,13 @@ import { addDays, countDays, toWeekStart, type DayRange } from "./day";
 
 /** The features one event is a use of; a replay of the log gives the same. */
 export function featuresOf(event: LoggedEvent): AppFeature[] {
+    // Nobody to count among a week's users.
+    if (event.userId === SIGNED_OUT_USER_ID) return [];
     if (asVersionRun(event)) return [AppFeature.VERSION_MANAGER];
     if (asFeatureAdd(event)) return [AppFeature.FEATURESCRIPTS];
-    if (asReport(event)) {
-        // Nobody to count among a week's users.
-        return event.userId === SIGNED_OUT_USER_ID ? [] : [AppFeature.REPORT];
-    }
-    if (event.type === EventType.DEFAULT_SELECTION) {
-        return [AppFeature.DEFAULT_CONFIGURATION];
+    if (asReport(event)) return [AppFeature.REPORT];
+    if (event.type === EventType.SAVED_SELECTION) {
+        return [AppFeature.SAVED_CONFIGURATION];
     }
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
@@ -80,8 +79,8 @@ function sourceFeature(source: UseSource): AppFeature | undefined {
         case UseSource.SEARCH:
         case UseSource.GROUP_SEARCH:
             return AppFeature.SEARCH;
-        case UseSource.FAVORITES:
-            return AppFeature.FAVORITES;
+        case UseSource.SAVED:
+            return AppFeature.SAVED;
         case UseSource.RECENTS:
             return AppFeature.RECENTS;
         case UseSource.BROWSE:

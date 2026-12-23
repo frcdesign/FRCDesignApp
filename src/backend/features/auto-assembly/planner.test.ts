@@ -1,5 +1,5 @@
+import { Program } from "../library/program";
 import { describe, expect, it } from "vitest";
-import { Program } from "./catalog";
 import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
 import {
     DeclaredPartStatus,

@@ -1,3 +1,4 @@
+import { Program } from "@backend/features/library/program";
 import { LineChart, type ChartReferenceLineProps } from "@mantine/charts";
 import { type ReactNode } from "react";
 import type { DailyUsePoint } from "@backend/features/analytics/contract";
@@ -6,7 +7,7 @@ import { getLibraryName } from "../../lib/library";
 import { getLibraryShade } from "../../theme";
 import { MUTED_MARK, PrimaryColor } from "../../lib/style-constants";
 import { toChartData, type BucketPoint, type Granularity } from "./series";
-import { Program, seasonsBetween } from "@backend/features/analytics/seasons";
+import { seasonsBetween } from "@backend/features/analytics/seasons";
 import {
     isPercentage,
     type MetricDefinition,

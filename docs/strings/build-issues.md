@@ -42,26 +42,50 @@ sits in an info tooltip at the callout's end.
 
 ## Settings section
 
-| String                                                                                   | Kind               | Where             | When                                                               | Review |
-| ---------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------------------------------------------------ | ------ |
-| "Visible to users"                                                                       | Switch label       | Element settings  | Always                                                             |        |
-| "Hide elements"                                                                          | Confirm title      | Modal             | Switching an element off, or hiding a whole document from its menu |        |
-| "Hide these elements from users? Their favorites are kept for when they're shown again." | Confirm body       | Modal             | Same                                                               |        |
-| "Showing part(s)..." / "Hiding part(s)..."                                               | Loading toast      |                   | While the write runs; singular for one part                        |        |
-| "Part(s) shown." / "Part(s) hidden."                                                     | Success toast      |                   | The write landed                                                   |        |
-| "Unexpectedly failed to modify visibility."                                              | Error toast        |                   | The write failed                                                   |        |
-| "Insert and fasten"                                                                      | Switch label       | Element settings  | Always                                                             |        |
-| "No mate connector found"                                                                | Switch description | Under the label   | The load found no connector, so the switch is disabled             |        |
-| "Enabling insert and fasten..." / "Disabling insert and fasten..."                       | Loading toast      |                   | While the write runs                                               |        |
-| "Enabled insert and fasten." / "Disabled insert and fasten."                             | Success toast      |                   | The write landed                                                   |        |
-| "Unexpectedly failed to update insert and fasten."                                       | Error toast        |                   | The write failed                                                   |        |
-| "Vendors"                                                                                | Row label          | Element settings  | Always                                                             |        |
-| "None found"                                                                             | Row value          | Beside Vendors    | No vendors parsed                                                  |        |
-| "Sort alphabetically"                                                                    | Switch label       | Document settings | Always                                                             |        |
-| "Unexpectedly failed to update sort order."                                              | Error toast        |                   | The write failed                                                   |        |
-| "Show folders"                                                                           | Switch label       | Document settings | Always                                                             |        |
-| "Divides the group by the document's top-level folders."                                 | Switch description | Under the label   | Always                                                             |        |
-| "Unexpectedly failed to update folders."                                                 | Error toast        |                   | The write failed                                                   |        |
+| String                                                                                     | Kind               | Where             | When                                                               | Review                |
+| ------------------------------------------------------------------------------------------ | ------------------ | ----------------- | ------------------------------------------------------------------ | --------------------- |
+| "Visible to users"                                                                         | Switch label       | Element settings  | Always                                                             |                       |
+| "Hide elements"                                                                            | Confirm title      | Modal             | Switching an element off, or hiding a whole document from its menu |                       |
+| "Hide these elements from users? Their saved parts are kept for when they're shown again." | Confirm body       | Modal             | Same                                                               | **⚑** Was "favorites" |
+| "Showing part(s)..." / "Hiding part(s)..."                                                 | Loading toast      |                   | While the write runs; singular for one part                        |                       |
+| "Part(s) shown." / "Part(s) hidden."                                                       | Success toast      |                   | The write landed                                                   |                       |
+| "Unexpectedly failed to modify visibility."                                                | Error toast        |                   | The write failed                                                   |                       |
+| "Insert and fasten"                                                                        | Switch label       | Element settings  | Always                                                             |                       |
+| "No mate connector found"                                                                  | Switch description | Under the label   | The load found no connector, so the switch is disabled             |                       |
+| "Enabling insert and fasten..." / "Disabling insert and fasten..."                         | Loading toast      |                   | While the write runs                                               |                       |
+| "Enabled insert and fasten." / "Disabled insert and fasten."                               | Success toast      |                   | The write landed                                                   |                       |
+| "Unexpectedly failed to update insert and fasten."                                         | Error toast        |                   | The write failed                                                   |                       |
+| "Vendors"                                                                                  | Row label          | Element settings  | Always                                                             |                       |
+| "None found"                                                                               | Row value          | Beside Vendors    | No vendors parsed                                                  |                       |
+| "Suggested FeatureScript"                                                                  | Row label          | Element settings  | A part that isn't generated                                        | **⚑** New             |
+| "None"                                                                                     | Select placeholder | Beside it         | No suggestion set                                                  | **⚑** New             |
+| "Failed to set the suggested FeatureScript."                                               | Error toast        |                   | The write failed                                                   | **⚑** New             |
+| "Replacement" / "Replace with..."                                                          | Row label, button  | Element settings  | A part not replaced                                                | **⚑** New             |
+| "Replaced by"                                                                              | Row label          | Element settings  | A replaced part, beside its replacement's name                     | **⚑** New             |
+| "Sort alphabetically"                                                                      | Switch label       | Document settings | Always                                                             |                       |
+| "Unexpectedly failed to update sort order."                                                | Error toast        |                   | The write failed                                                   |                       |
+| "Show folders"                                                                             | Switch label       | Document settings | Always                                                             |                       |
+| "Divides the group by the document's top-level folders."                                   | Switch description | Under the label   | Always                                                             |                       |
+| "Unexpectedly failed to update folders."                                                   | Error toast        |                   | The write failed                                                   |                       |
+
+## Replace menu
+
+Opened by **Replace with...**
+(`src/frontend/features/replacements/components/replace-menu.tsx`).
+
+| String                                                                                     | Kind                   | Where            | When                                         | Review    |
+| ------------------------------------------------------------------------------------------ | ---------------------- | ---------------- | -------------------------------------------- | --------- |
+| "Replace parts"                                                                            | Modal title            |                  | Always                                       | **⚑** New |
+| "Parts to replace" / "Replacement"                                                         | Input labels           |                  | Always                                       | **⚑** New |
+| "No matching part."                                                                        | Dropdown notice        | Either input     | The search matches no part                   | **⚑** New |
+| "{1,627} of {1,632} saved part(s) will move to {name}."                                    | Text                   | Under the inputs | Both are picked; singular for one saved part | **⚑** New |
+| "The rest are marked as replaced, for people to configure again."                          | Text                   | After it         | Some won't move                              | **⚑** New |
+| "Nobody has saved these parts."                                                            | Text                   | Under the inputs | There is nothing to move                     | **⚑** New |
+| "Failed to count saved parts."                                                             | Error text             | Under the inputs | The preview failed                           | **⚑** New |
+| "Replace"                                                                                  | Button                 | Footer           | Always; off until both are picked            | **⚑** New |
+| "Replacing part(s)..." / "Part(s) replaced."                                               | Loading, success toast |                  | The write runs / landed; singular for one    | **⚑** New |
+| "Failed to replace parts."                                                                 | Error toast            |                  | The write failed without a worded reason     | **⚑** New |
+| "A part can't replace itself." / "The replacement must be a visible part of this library." | Error toast            |                  | The library changed since the menu opened    | **⚑** New |
 
 ## Configuration section
 
@@ -84,10 +108,10 @@ sits in an info tooltip at the callout's end.
 
 ## Usage section
 
-| String                             | Kind        | Where                          | When                                                  | Review                             |
-| ---------------------------------- | ----------- | ------------------------------ | ----------------------------------------------------- | ---------------------------------- |
-| "Open in dashboard"                | Tooltip     | The chart button in the header | Always; a part's report, or the library's for a group | **⚑** Was a link under the numbers |
-| "Uses" / "Per month" / "Favorites" | Stat labels | Under each number              | Always; uses count inserts and downloads              | **⚑** "Uses" was "Inserts"         |
+| String                            | Kind        | Where                          | When                                                  | Review                                                    |
+| --------------------------------- | ----------- | ------------------------------ | ----------------------------------------------------- | --------------------------------------------------------- |
+| "Open in dashboard"               | Tooltip     | The chart button in the header | Always; a part's report, or the library's for a group | **⚑** Was a link under the numbers                        |
+| "Uses" / "Per month" / "Saved by" | Stat labels | Under each number              | Always; uses count inserts and downloads              | **⚑** "Uses" was "Inserts"; "Favorites" is now "Saved by" |
 
 ## Settings menu
 

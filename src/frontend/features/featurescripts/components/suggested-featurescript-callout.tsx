@@ -1,0 +1,45 @@
+import { ArrowSquareOutIcon } from "@phosphor-icons/react";
+import { type ReactNode } from "react";
+import { type InsertableOut } from "@backend/features/library/contract";
+import { Callout, CalloutButton } from "../../../components/callout";
+import { IconSize } from "../../../lib/style-constants";
+import { m } from "../../../paraglide/messages";
+import { openFeatureScriptMenu } from "../open-featurescript-menu";
+import { useSuggestedFeatureScript } from "../queries";
+
+interface SuggestedFeatureScriptCalloutProps {
+    insertable: InsertableOut;
+    /** Before the FeatureScript's popup opens, as a menu closes itself. */
+    onOpen: () => void;
+}
+
+/** Points a part at the FeatureScript an admin suggested for it. */
+export function SuggestedFeatureScriptCallout(
+    props: SuggestedFeatureScriptCalloutProps
+): ReactNode {
+    const { insertable, onOpen } = props;
+    const feature = useSuggestedFeatureScript(
+        insertable.suggestedFeatureScriptId
+    );
+
+    if (!feature) {
+        return null;
+    }
+
+    return (
+        <Callout
+            text={m.featureScriptsSuggested({ name: feature.name })}
+            action={
+                <CalloutButton
+                    icon={<ArrowSquareOutIcon size={IconSize.SMALL} />}
+                    onClick={() => {
+                        onOpen();
+                        openFeatureScriptMenu(feature);
+                    }}
+                >
+                    {m.featureScriptsSuggestedOpen()}
+                </CalloutButton>
+            }
+        />
+    );
+}

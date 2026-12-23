@@ -29,6 +29,13 @@ import { eq } from "drizzle-orm";
 import { insertables } from "../../db/schema";
 import { EventType, UseSource } from "../analytics/usage";
 import { OnshapeApiError } from "../../lib/onshape/client";
+import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
+import {
+    dailyInsertableUsers,
+    dailyMetrics,
+    dailyUserActivity,
+    userStats
+} from "../analytics/schema";
 
 const db = getDb(env.DB);
 
@@ -96,8 +103,8 @@ describe("step export routes", () => {
             `/api/step-export/insertable/${TEST_PART_STUDIO_ID}`,
             jsonRequest("POST", {
                 selection: { boolean: "false" },
-                isFavorite: true,
-                source: UseSource.FAVORITES
+                isSaved: true,
+                source: UseSource.SAVED
             }),
             env
         );
@@ -107,8 +114,8 @@ describe("step export routes", () => {
                 type: EventType.DOWNLOAD,
                 insertableId: TEST_PART_STUDIO_ID,
                 selection: { boolean: "false" },
-                isFavorite: true,
-                source: UseSource.FAVORITES
+                isSaved: true,
+                source: UseSource.SAVED
             }
         ]);
     });
@@ -177,7 +184,7 @@ describe("step export routes", () => {
         });
 
         it("is rendered by the browser when no file is stored for it, never exported by Onshape", async () => {
-            await generated();
+            const microversionId = await generated();
             const start = vi.spyOn(TranslationEndpoints, "startStepExport");
 
             const res = await createTestApp().request(
@@ -186,19 +193,51 @@ describe("step export routes", () => {
                 env
             );
 
-            expect(await res.json()).toEqual({ kind: StepExportKind.RENDER });
+            expect(await res.json()).toEqual({
+                kind: StepExportKind.RENDER,
+                url: storedStepFilePath(TEST_PART_STUDIO_ID, microversionId, "")
+            });
             expect(start).not.toHaveBeenCalled();
+            expect(loggedEvents()).toMatchObject([
+                { type: EventType.DOWNLOAD, insertableId: TEST_PART_STUDIO_ID }
+            ]);
         });
 
-        it("serves only a file that's stored, to a signed-in caller", async () => {
-            const url = storedStepFilePath(TEST_PART_STUDIO_ID, "mv-x", "");
-            expect((await createTestApp().request(url, {}, env)).status).toBe(
-                404
+        it("downloads signed out, counted as a use but as nobody among the users", async () => {
+            const microversionId = await generated();
+            await env.BLOB.put(
+                exportKey(TEST_PART_STUDIO_PATH.elementId, microversionId),
+                "ISO-10303-21;"
             );
+            const app = createTestApp({ signedIn: false });
+
+            const res = await app.request(
+                `/api/step-export/insertable/${TEST_PART_STUDIO_ID}`,
+                jsonRequest("POST", {}),
+                env
+            );
+            const answer = await res.json<{ kind: string; url: string }>();
+            const file = await app.request(answer.url, {}, env);
+
+            expect(answer.kind).toBe(StepExportKind.STORED);
+            expect(await file.text()).toBe("ISO-10303-21;");
+            expect(loggedEvents()).toMatchObject([
+                { type: EventType.DOWNLOAD, userId: SIGNED_OUT_USER_ID }
+            ]);
+            expect(await db.select().from(dailyMetrics)).toMatchObject([
+                { type: EventType.DOWNLOAD, count: 1 }
+            ]);
+            expect(await db.select().from(dailyUserActivity)).toEqual([]);
+            expect(await db.select().from(userStats)).toEqual([]);
+            expect(await db.select().from(dailyInsertableUsers)).toEqual([]);
+        });
+
+        it("serves only a file that's stored", async () => {
+            const url = storedStepFilePath(TEST_PART_STUDIO_ID, "mv-x", "");
             expect(
                 (await createTestApp({ signedIn: false }).request(url, {}, env))
                     .status
-            ).toBe(401);
+            ).toBe(404);
         });
     });
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
     type ConfigurationParameter,
     OptionVisibilityType,
+    ParameterRole,
     ParameterType,
     VisibilityType
 } from "../../configurations/contract";
@@ -43,6 +44,29 @@ describe("partName", () => {
     it("names a configuration as its indexed record does", () => {
         expect(partName(STORED, selected("IN_2"))).toBe(
             "#10-32 x 2 in Button Head Screw"
+        );
+    });
+
+    it("names a configuration whatever its color", () => {
+        const color: ConfigurationParameter = {
+            type: ParameterType.STRING,
+            id: "color",
+            name: "Color",
+            default: "4DD188",
+            role: ParameterRole.COLOR
+        };
+        const stored = { ...STORED, parameters: [LENGTH, color] };
+        const red = toSelection(
+            { length: "IN_2", color: "C90202" },
+            stored.parameters
+        );
+        expect(partName(stored, red)).toBe("#10-32 x 2 in Button Head Screw");
+        const defaultLength = toSelection(
+            { color: "C90202" },
+            stored.parameters
+        );
+        expect(partName(stored, defaultLength)).toBe(
+            "#10-32 x 1 in Button Head Screw"
         );
     });
 

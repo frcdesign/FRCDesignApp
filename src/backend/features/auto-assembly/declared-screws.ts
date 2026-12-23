@@ -4,12 +4,13 @@
  * one its holes need, and its declared nut where it comes out the far side.
  * Pure.
  */
+import { Program } from "../library/program";
 import { type Selection } from "../configurations/contract";
 import {
     partStudioInsertOverrides,
     toSelection
 } from "../configurations/selection";
-import { type Catalog, getNut, Program } from "./catalog";
+import { type Catalog, getNut } from "./catalog";
 import {
     DEFAULT_MAX_THREAD_DEPTH,
     DeclaredPartStatus,

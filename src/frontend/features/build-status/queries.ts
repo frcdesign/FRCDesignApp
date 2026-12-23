@@ -110,7 +110,9 @@ export function useSetVisibilityMutation(insertableIds: string[]) {
             return patchQuery<LibraryBuildStatus>(key, (status) => {
                 for (const id of insertableIds) {
                     const insertable = status.insertables[id];
-                    if (insertable) insertable.isVisible = isVisible;
+                    if (!insertable) continue;
+                    insertable.isVisible = isVisible;
+                    if (isVisible) insertable.replacedById = undefined;
                 }
             });
         },
@@ -188,6 +190,30 @@ export function useToggleInsertAndFastenMutation(insertableId: string) {
                 toastId
             ),
         onError: getAppErrorHandler(m.adminCardFastenFailed(), toastId),
+        onSettled: settle
+    });
+}
+
+/** Sets or clears the FeatureScript a part's insert menu suggests. */
+export function useSetSuggestedFeatureScriptMutation(insertableId: string) {
+    const libraryId = useLibraryId();
+    const key = useBuildStatusKey();
+    const settle = useSettleBuildStatus();
+    return useMutation({
+        mutationKey: ["suggested-featurescript", insertableId],
+        mutationFn: (featureScriptId: string | undefined) =>
+            apiPost(
+                "/suggested-featurescript" +
+                    toLibraryPath(libraryId) +
+                    toInsertablePath(insertableId),
+                // Null, since an absent field wouldn't say to clear it.
+                { body: { featureScriptId: featureScriptId ?? null } }
+            ),
+        onMutate: (featureScriptId) =>
+            patchInsertable(key, insertableId, (insertable) => {
+                insertable.suggestedFeatureScriptId = featureScriptId;
+            }),
+        onError: getAppErrorHandler(m.adminCardSuggestedFeatureScriptFailed()),
         onSettled: settle
     });
 }

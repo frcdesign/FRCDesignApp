@@ -73,17 +73,17 @@ function mateConnectors(model: GeometryModel): MateConnector[] {
 
 const METALS = ["steel", "aluminum", "aluminium", "brass", "bronze", "iron", "titanium", "zinc", "copper", "metal"];
 
-/** Meshes a built part's parts, within a deflection relative to its size (`quality` > 1 finer). */
+/** Meshes a built part's parts, within a deflection relative to its size (`quality` > 1 finer). Fine enough to zoom into a preview's model. */
 export function meshPart(model: GeometryModel, quality = 1): PartMesh {
     const oc = occ();
     const parts = partsOf(model);
     const bounds = shapeBounds(parts.map((body) => body.shape!));
-    const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.0015 / quality;
+    const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075 / quality;
     const groups = new Map<string, Primitive>();
     const edges: Vec3[][] = [];
     for (const body of parts) {
         const shape = body.shape!;
-        meshShape(shape, deflection, 0.3 / quality);
+        meshShape(shape, deflection, 0.15 / quality);
         oc.BRepLib.EncodeRegularity_1(shape, 1e-3);
         const bodyColor = colorOf(body.properties.get("APPEARANCE")) ?? DEFAULT_COLOR;
         for (const tid of body.faces) {
@@ -117,7 +117,7 @@ export function meshPart(model: GeometryModel, quality = 1): PartMesh {
                 if (other.IsSame(edge) && !adjacent.some((each) => each.IsSame(face))) adjacent.push(face);
             }
             if (adjacent.length === 2 && oc.BRep_Tool.Continuity_1(edge, adjacent[0]!, adjacent[1]!) !== oc.GeomAbs_Shape.GeomAbs_C0) continue;
-            const polyline = edgePolyline(edge, deflection);
+            const polyline = edgePolyline(edge, deflection, 0.1 / quality);
             if (polyline.length >= 2) edges.push(polyline);
         }
     }

@@ -110,7 +110,7 @@ only serves what is stored:
 ### Rendering a configuration
 
 A render is started explicitly, by a client that got a configuration miss and
-can wait for it: the insert menu's preview, and favorite and recent rows. Search rows never
+can wait for it: the insert menu's preview, and saved and recent rows. Search rows never
 start one, so a cold search cannot start a render per row.
 
 1. The client calls `POST /api/render-thumbnail/insertable/:insertableId` with
@@ -202,7 +202,7 @@ without it. The part shows a question mark in the library, and editors see
 "Thumbnail failed to render" in its build status until a **Reload thumbnail**
 or the next version's load.
 
-**Someone browses the library, a group, search results or favorites.** Each row
+**Someone browses the library, a group, search results or saved parts.** Each row
 shows a picture we already have. If it won't load, the row asks once more after
 a second, then shows a question mark. A search result that matched a
 configuration shows that configuration's picture if someone has rendered it,
@@ -224,7 +224,7 @@ previous picture up with a small spinner while the new one renders.
 - Signed out, a part Onshape renders keeps its default's picture, and a tip
   offers sign-in. A generated part's is rendered in the browser all the same.
 
-**A favorite was saved, or a part inserted, with a configuration.** Its favorite
+**A part was saved, or inserted, with a configuration.** Its saved
 or recent row starts the same render,
 showing the part's default until it lands. The row's small picture is rendered
 after the large one, so it can arrive after the row has stopped waiting; the
@@ -292,7 +292,7 @@ it is disconnected is still picked up by the insert menu when its minute is up.
 - **Generated parts' thumbnails are copied at load.** The parts cache holds
   each configuration once rendered, so a picked configuration shows at once,
   without a render workflow. Copying into `BLOB` keeps serving, search,
-  favorites, recents and cleanup unchanged. They don't match Onshape's
+  saved parts, recents and cleanup unchanged. They don't match Onshape's
   renders pixel for pixel.
 - **The renderer in the key, not only in the parts cache.** Thumbnails are
   served immutably for a year. A new renderer under the same url would leave

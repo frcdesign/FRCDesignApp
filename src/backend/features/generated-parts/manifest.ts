@@ -9,6 +9,7 @@ export const MAX_STEP_RESULT_BYTES = 1024 * 1024;
 
 const recordSchema = z.object({
     values: z.record(z.string(), z.string()),
+    locked: z.record(z.string(), z.string()).optional(),
     name: z.string(),
     vendor: z.string().optional(),
     partNumber: z.string().optional(),

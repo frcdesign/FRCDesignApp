@@ -38,7 +38,7 @@ export interface SelectionReport {
     selection: Selection;
     /** What the url keeps. */
     overrides: PartialSelection;
-    /** What a favorite keeps: the whole selection, less its derivation variables. */
+    /** What a saved part keeps: the whole selection, less its derivation variables. */
     stored: PartialSelection;
     /** Names the selection's thumbnail. */
     configurationKey: ConfigurationKey;
@@ -49,6 +49,8 @@ export interface SelectionReport {
 interface ConfigurationWrapperProps {
     insertableId: string;
     microversionId: string;
+    /** Built by a part set's FeatureScript, whose colors take an opacity. */
+    isGenerated: boolean;
     /** Partial until the parameters load: a search hit names only its own. */
     selection?: PartialSelection;
     setSelection: Dispatch<Selection>;
@@ -85,6 +87,7 @@ export function ConfigurationWrapper(
     const {
         insertableId,
         microversionId,
+        isGenerated,
         selection,
         setSelection,
         onReport,
@@ -148,6 +151,7 @@ export function ConfigurationWrapper(
     return (
         <ConfigurationParameters
             configurationResult={query.data}
+            isGenerated={isGenerated}
             selection={whole}
             setSelection={editSelection}
         />
@@ -156,6 +160,7 @@ export function ConfigurationWrapper(
 
 interface ConfigurationParametersProps {
     configurationResult: ConfigurationResult;
+    isGenerated: boolean;
     selection: Selection;
     setSelection: Dispatch<Selection>;
 }
@@ -163,7 +168,7 @@ interface ConfigurationParametersProps {
 function ConfigurationParameters(
     props: ConfigurationParametersProps
 ): ReactNode {
-    const { configurationResult, selection, setSelection } = props;
+    const { configurationResult, isGenerated, selection, setSelection } = props;
 
     return (
         <ParameterGrid>
@@ -171,6 +176,7 @@ function ConfigurationParameters(
                 <ParameterRow
                     key={parameter.id}
                     parameter={parameter}
+                    isGenerated={isGenerated}
                     selection={selection}
                     setSelection={setSelection}
                     parameters={configurationResult.parameters}
@@ -182,6 +188,7 @@ function ConfigurationParameters(
 
 interface ParameterRowProps {
     parameter: ConfigurationParameter;
+    isGenerated: boolean;
     selection: Selection;
     setSelection: Dispatch<Selection>;
     parameters: ConfigurationParameter[];
@@ -189,7 +196,8 @@ interface ParameterRowProps {
 
 /** Its own component so its handler keeps a stable identity. */
 function ParameterRow(props: ParameterRowProps): ReactNode {
-    const { parameter, selection, setSelection, parameters } = props;
+    const { parameter, isGenerated, selection, setSelection, parameters } =
+        props;
 
     const handleValueChange = useCallback(
         (newValue: string | undefined) => {
@@ -205,6 +213,8 @@ function ParameterRow(props: ParameterRowProps): ReactNode {
             selection={selection}
             parameters={parameters}
             onValueChange={handleValueChange}
+            withAlpha={isGenerated}
+            onSelectionChange={setSelection}
         />
     );
 }

@@ -17,12 +17,13 @@ interface DownloadStepButtonProps extends DownloadArgs {
 
 /** Standalone only: inside Onshape the part is inserted, and Onshape exports it. */
 export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
-    const { insertable, selection, isFavorite, source } = props;
+    const { insertable, selection, isSaved, source, fromList } = props;
     const isConnected = useIsConnectedToOnshape();
     const { signedIn, isPending } = useAccessData();
     const exportMutation = useStepExportMutation(insertable, selection, {
-        isFavorite,
-        source
+        isSaved,
+        source,
+        fromList
     });
     const isLoadingConfiguration = useIsFetchingConfiguration(
         insertable.id,
@@ -33,8 +34,8 @@ export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
         return null;
     }
 
-    // The export runs as the caller, since Onshape refuses an unsigned one.
-    if (!signedIn) {
+    // Onshape's export runs as the caller; a generated part's file needs nothing of Onshape.
+    if (!signedIn && !insertable.isGenerated) {
         return (
             <Button
                 variant="filled"

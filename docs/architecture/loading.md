@@ -44,7 +44,8 @@ stopped. One reload holds a library at a time.
   null when there is none or fastening is off. Written by every load and by
   the insert-and-fasten switch.
 - `insertables.fasten_disabled`, `is_visible`, `index_configurations`,
-  `excluded_parameter_ids`, and `groups.show_folders` — an admin's choices,
+  `excluded_parameter_ids`, `suggested_featurescript_id`, `replaced_by_id`, and
+  `groups.show_folders` — an admin's choices,
   which a load reads but never writes.
 - `insertables.folder` — the outermost folder holding the tab; null at the
   document's top level. Written by every load, as `sort_order` is.
@@ -133,13 +134,14 @@ the reload's limiters:
 1. Reads the document's contents and the group's stored insertables. A tab
    whose name contains "deprecated", in any case, or any tab inside a folder
    so named, is dropped from the contents (`withoutDeprecated`), so everything
-   after treats it as deleted.
+   after treats it as deleted. A replaced part's row is kept without its tab
+   ([replacements.md](./replacements.md)).
 2. Reads the tabs the stored releases for the document name, and the rows
    placement owns (`releasedTabsOf`, `isPlaced`). It leaves both alone.
 3. Selects tabs to load: new ones, changed ones (microversion differs), ones
-   whose last load failed, or all when forced. Removed tabs, and tabs moved in
-   order or between folders, are computed from the same lists
-   (`findMovedInsertables`).
+   whose last load failed, or all when forced. A replaced part's tab is never
+   loaded. Removed tabs, and tabs moved in order or between folders, are
+   computed from the same lists (`findMovedInsertables`).
 4. Loads each selected tab (`loadInsertable`) in parallel under the reload's
    limiter (`LOAD_CONCURRENCY`, 30, shared by every group). A tab that fails is
    recorded with its error's message (`failureReason`), and the rest carry on.
@@ -290,6 +292,7 @@ approval. A failed load leaves the hold in place.
   only when there is none.
 - A load never writes an admin's choices; it reads them to decide what it
   writes.
+- A load never reads a replaced part's tab, moves its version or deletes its row.
 
 ## Failure and recovery
 
@@ -326,7 +329,7 @@ approval. A failed load leaves the hold in place.
 - **"Deprecated" in a name deletes the tab.** Authors retire a part by
   renaming it or moving it into a deprecated folder, keeping it in the
   document for anything that still references it; the library drops it as it
-  would a deleted tab. Configuration options are not filtered.
+  would a deleted tab, unless an editor replaced the part first. Configuration options are not filtered.
 - **Fastening is on wherever there is a mate connector.** An author adds one
   to say where the part attaches, so finding it is the signal, for part
   studios and assemblies alike; an admin only ever turns it off. That costs

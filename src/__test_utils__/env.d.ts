@@ -6,8 +6,9 @@ declare global {
     namespace Cloudflare {
         interface Env {
             TEST_MIGRATIONS: D1Migration[];
-            /** The seed archive, bound for tests as in Previews. */
-            SEED: R2Bucket;
+            /** Staging's buckets, bound for tests as in Previews. */
+            STAGING_BLOB: R2Bucket;
+            STAGING_PARTS: R2Bucket;
         }
     }
 }

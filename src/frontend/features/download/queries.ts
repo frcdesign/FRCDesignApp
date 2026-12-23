@@ -14,6 +14,7 @@ import { appError, getAppErrorHandler } from "../../lib/errors";
 import { showLoadingToast, showSuccessToast } from "../../lib/notifications";
 import { toInsertablePath } from "../../lib/api-paths";
 import { m } from "../../paraglide/messages";
+import { PartFileKind } from "@backend/features/generated-parts/render-contract";
 import { renderMissing, UnbuildableError } from "../generated-parts/renderer";
 
 /** Onshape asks for polling with a backoff; most exports finish in seconds. */
@@ -50,14 +51,16 @@ async function waitForExport(
     throw appError(m.downloadStepTimedOut({ name }));
 }
 
-/** Renders the part here and uploads it, after which the route answers with the stored file. */
+/** Renders the part here, uploading it when signed in; the STEP file, unless the server's cache had it. */
 async function renderStep(
     insertableId: string,
     selection: PartialSelection | undefined,
     name: string
-): Promise<void> {
+): Promise<Uint8Array | undefined> {
     try {
-        await renderMissing(insertableId, selection);
+        return (await renderMissing(insertableId, selection))[
+            PartFileKind.STEP
+        ];
     } catch (error) {
         if (error instanceof UnbuildableError) {
             throw appError(m.downloadStepUnbuildable({ name }));
@@ -73,10 +76,25 @@ function saveFile(path: string): void {
     link.click();
 }
 
+/** Saves a file rendered in this browser. */
+function saveRendered(bytes: Uint8Array, name: string): void {
+    const url = URL.createObjectURL(
+        new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "model/step" })
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${name}.step`;
+    link.click();
+    // The click starts the download before the url is let go.
+    setTimeout(() => URL.revokeObjectURL(url));
+}
+
 /** What a download records beside the part, as an insert does. */
 export interface DownloadArgs {
-    isFavorite: boolean;
+    isSaved: boolean;
     source: UseSource;
+    /** Picked from the insert menu's list. */
+    fromList?: boolean;
 }
 
 export function useStepExportMutation(
@@ -96,19 +114,24 @@ export function useStepExportMutation(
                     : m.downloadStepExporting({ name }),
                 toastId
             );
-            const askForExport = () =>
-                apiPost<StepExportOut>(
-                    "/step-export" + toInsertablePath(insertable.id),
-                    { body: { selection, ...downloadArgs } }
-                );
-            let answer = await askForExport();
-            if (answer.kind === StepExportKind.RENDER) {
-                await renderStep(insertable.id, selection, name);
-                answer = await askForExport();
-            }
+            const answer = await apiPost<StepExportOut>(
+                "/step-export" + toInsertablePath(insertable.id),
+                { body: { selection, ...downloadArgs } }
+            );
             switch (answer.kind) {
-                case StepExportKind.RENDER:
-                    throw appError(m.downloadStepRenderFailed({ name }));
+                case StepExportKind.RENDER: {
+                    const step = await renderStep(
+                        insertable.id,
+                        selection,
+                        name
+                    );
+                    if (step) {
+                        saveRendered(step, name);
+                    } else {
+                        saveFile(answer.url);
+                    }
+                    break;
+                }
                 case StepExportKind.STORED:
                     saveFile(answer.url);
                     break;

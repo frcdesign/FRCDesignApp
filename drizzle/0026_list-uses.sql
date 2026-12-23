@@ -1,0 +1,1 @@
+ALTER TABLE `daily_insertable_metrics` ADD `list_count` integer DEFAULT 0 NOT NULL;

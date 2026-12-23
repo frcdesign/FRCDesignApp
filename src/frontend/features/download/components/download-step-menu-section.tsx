@@ -19,11 +19,11 @@ interface DownloadStepMenuSectionProps extends DownloadArgs {
 export function DownloadStepMenuSection(
     props: DownloadStepMenuSectionProps
 ): ReactNode {
-    const { insertable, selection, isFavorite, source } = props;
+    const { insertable, selection, isSaved, source } = props;
     const isConnected = useIsConnectedToOnshape();
     const { signedIn, isPending } = useAccessData();
     const exportMutation = useStepExportMutation(insertable, selection, {
-        isFavorite,
+        isSaved,
         source
     });
 
@@ -33,7 +33,7 @@ export function DownloadStepMenuSection(
 
     return (
         <MenuSection label={m.downloadStepMenuSection()}>
-            {signedIn ? (
+            {signedIn || insertable.isGenerated ? (
                 <Menu.Item
                     leftSection={<DownloadSimpleIcon />}
                     onClick={() => exportMutation.mutate()}

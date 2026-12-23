@@ -1,4 +1,5 @@
 import {
+    type AnySQLiteColumn,
     sqliteTable,
     text,
     integer,
@@ -25,6 +26,7 @@ import type {
     StoredRelease
 } from "../features/releases/record";
 import type { StudioRecord } from "../../../fs/src/cli/release-record.ts";
+import { featureScripts } from "../features/featurescripts/schema";
 
 /** A JSON column whose stored rows may predate its current shape. */
 function upgradedJson<T>(upgrade: (stored: T) => T) {
@@ -182,13 +184,27 @@ export const insertables = sqliteTable(
         partMetadata: text("part_metadata", {
             mode: "json"
         }).$type<PartMetadata | null>(),
+        // Set by an admin; kept across reloads, and cleared with the FeatureScript it names.
+        suggestedFeatureScriptId: text("suggested_featurescript_id").references(
+            () => featureScripts.id,
+            { onDelete: "set null" }
+        ),
+        // The part an admin replaced it with, which hides it; its row then outlives its tab.
+        replacedById: text("replaced_by_id").references(
+            (): AnySQLiteColumn => insertables.id,
+            { onDelete: "set null" }
+        ),
         // The part set and studio a Part Studio `fs` generates is; null for one modeled by hand
         partSet: text("part_set"),
         studioKey: text("studio_key"),
         buildIssues: buildIssues(),
         lastLoadedAt: lastLoadedAt()
     },
-    (t) => [unique().on(t.groupId, t.partSet, t.studioKey)]
+    (t) => [
+        unique().on(t.groupId, t.partSet, t.studioKey),
+        // Deleting a part would otherwise scan every other for ones it replaced.
+        index("insertables_replaced_by_idx").on(t.replacedById)
+    ]
 );
 
 // Its own table because `parameters` and `records` are large and would slow
@@ -244,17 +260,18 @@ export const releaseStudios = sqliteTable(
 export const users = sqliteTable("users", {
     id: text("id").primaryKey(),
     // Unused, but SQLite can't drop a column in a foreign key, and D1 won't
-    // rebuild the table while favorites reference it.
+    // rebuild the table while saved parts reference it.
     libraryId: libraryId()
         .default(DEFAULT_LIBRARY)
         .references(() => libraries.id),
-    // When they were first seen: their first tracked event, or first favorite.
+    // When they were first seen: their first tracked event, or first saved part.
     // Null for a row older than the column that no analytics rollup names.
     createdAt: integer("created_at", { mode: "timestamp_ms" })
 });
 
-export const favorites = sqliteTable(
-    "favorites",
+/** A part a user saved, under a name of their choosing; a part can be saved any number of times. */
+export const savedParts = sqliteTable(
+    "saved_parts",
     {
         id: text("id")
             .primaryKey()
@@ -266,8 +283,9 @@ export const favorites = sqliteTable(
         insertableId: text("insertable_id")
             .notNull()
             .references(() => insertables.id, { onDelete: "cascade" }),
+        name: text("name").notNull(),
         // Null for an insertable with nothing to configure.
-        defaultSelection: text("default_selection", {
+        selection: text("selection", {
             mode: "json"
         }).$type<PartialSelection | null>(),
         sortOrder: integer("sort_order").notNull().default(0),
@@ -275,9 +293,9 @@ export const favorites = sqliteTable(
         createdAt: integer("created_at", { mode: "timestamp_ms" })
     },
     (t) => [
-        unique().on(t.userId, t.libraryId, t.insertableId),
-        // Counting a part's favorites would otherwise scan every favorite.
-        index("favorites_insertable_idx").on(t.insertableId)
+        index("saved_parts_user_library_idx").on(t.userId, t.libraryId),
+        // Counting a part's saves would otherwise scan every saved part.
+        index("saved_parts_insertable_idx").on(t.insertableId)
     ]
 );
 

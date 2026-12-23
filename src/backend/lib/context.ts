@@ -20,8 +20,9 @@ export interface AppBindings {
     BLOB: R2Bucket;
     /** This environment's parts cache: generated parts' renders, which loads copy into `BLOB`. See `generated-parts/parts-cache.ts`. */
     PARTS: R2Bucket;
-    /** The seed archive, bound in Previews; see `environments/seed.ts`. */
-    SEED?: R2Bucket;
+    /** Staging's `BLOB` and `PARTS`, bound in Previews, which read them for what they lack; see `staging-reads.ts`. */
+    STAGING_BLOB?: R2Bucket;
+    STAGING_PARTS?: R2Bucket;
     /** Where a Preview runs its Workflows' instances; see `lib/preview-workflows/`. */
     PREVIEW_WORKFLOW_RUNNER?: DurableObjectNamespace<PreviewWorkflowRunner>;
     /** One instance per group being loaded at a time; see `load/jobs.ts`. */
@@ -46,7 +47,7 @@ export interface AppBindings {
     APP_URL: string;
     /** Which deployment this is; see `features/environments/environment.ts`. Unset in dev. */
     ENVIRONMENT?: string;
-    /** A Preview's name, `pr-<number>` or `seed`, which CI sets; see `features/environments/names.ts`. */
+    /** A Preview's name, `pr-<number>`, which CI sets; see `features/environments/names.ts`. */
     PREVIEW_NAME?: string;
     /** On staging, the account's workers.dev subdomain the Previews are served under; unset lists none. */
     WORKERS_SUBDOMAIN?: string;

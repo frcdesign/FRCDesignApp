@@ -65,7 +65,7 @@ for FTC (`136 mm`).
 | Material | always Aluminum - 6061 (`ALUMINUM`) |
 | Appearance | the part's `appearance` |
 
-With Show tied holes, tied holes and the end face are colored `TIED_HOLE_COLOR` (Color tied holes) or shown as blue
+With Show tied holes, tied holes and the end face are colored `HIGHLIGHT_BLUE` (Color tied holes) or shown as blue
 debug entities; tying by Length also shows a blue rectangle across the stock where tied holes start (`showTieMark`).
 Frames are also tagged for std's frame features (`core/frameTags.fs`): their swept faces, the faces their ends are cut
 and trimmed to, and (once it's trimmed, on the body it ended up as) their profile.

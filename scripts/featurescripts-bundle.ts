@@ -99,9 +99,10 @@ function changedSets(fsToml: FsToml, changed: ReadonlySet<string>): string[] {
 function branchRecords(request: BranchRecordsRequest): {
     partSets: BundledPartSet[];
     features: BundledFeature[];
+    sourceFiles: Record<string, string>;
 } {
     if (!request.sets.length && !request.features.length) {
-        return { partSets: [], features: [] };
+        return { partSets: [], features: [], sourceFiles: {} };
     }
     const dir = mkdtempSync(join(tmpdir(), "branch-records-"));
     try {
@@ -125,6 +126,7 @@ function branchRecords(request: BranchRecordsRequest): {
         return JSON.parse(readFileSync(outPath, "utf-8")) as {
             partSets: BundledPartSet[];
             features: BundledFeature[];
+            sourceFiles: Record<string, string>;
         };
     } finally {
         rmSync(dir, { recursive: true, force: true });
@@ -257,35 +259,35 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
         commit,
         files,
         partSets: records.partSets,
+        sourceFiles: records.sourceFiles,
         features: records.features,
         paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort()
     };
 }
 
-/** A bundle with nothing in it. */
 const EMPTY_BUNDLE: FeatureScriptBundle = {
-    branch: "test",
-    commit: "HEAD",
+    branch: "",
+    commit: "",
     files: [],
+    paths: [],
     partSets: [],
-    features: [],
-    paths: []
+    sourceFiles: {},
+    features: []
 };
 
 /**
- * The Vite plugin serving the bundle; the build and the backend tests use it.
- * The tests get an empty one: a changed part set's records run to megabytes,
- * past what the Workers test pool sends, and no test reads them.
+ * The Vite plugin serving the bundle: the branch's to the build, and with
+ * `empty` one with nothing in it, for the backend tests, which build their own.
  */
 export function featureScriptsBundle(
-    options: { isEmpty?: boolean } = {}
+    options: { empty?: boolean } = {}
 ): Plugin {
     return {
         name: "featurescripts-bundle",
         resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : undefined),
         async load(id) {
             if (id !== RESOLVED_ID) return undefined;
-            const bundle = options.isEmpty
+            const bundle = options.empty
                 ? EMPTY_BUNDLE
                 : await buildBundle(process.cwd());
             return `export default ${JSON.stringify(bundle)};`;

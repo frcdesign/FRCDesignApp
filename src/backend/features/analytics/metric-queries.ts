@@ -12,7 +12,7 @@ import {
 } from "drizzle-orm";
 import { type SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { type Db } from "../../db/client";
-import { favorites, insertables } from "../../db/schema";
+import { savedParts, insertables } from "../../db/schema";
 import {
     dailyAppOpens,
     dailyMetrics,
@@ -43,12 +43,12 @@ export async function getTotals(
     libraryId?: LibraryId,
     range?: DayRange
 ): Promise<AnalyticsTotals> {
-    const [metrics, targets, uniqueUsers, favoriteCount, opens] =
+    const [metrics, targets, uniqueUsers, savedCount, opens] =
         await Promise.all([
             countMetrics(db, libraryId, range),
             countTargets(db, libraryId, range),
             countUsers(db, libraryId, range),
-            countFavorites(db, libraryId),
+            countSavedParts(db, libraryId),
             countAppOpens(db, libraryId, range)
         ]);
 
@@ -58,13 +58,13 @@ export async function getTotals(
         uses: Number(uses?.total ?? 0),
         appOpens: Number(opens?.value ?? 0),
         uniqueUsers: uniqueUsers?.value ?? 0,
-        favoriteUses: Number(uses?.favorites ?? 0),
+        savedUses: Number(uses?.saved ?? 0),
         quickInserts: Number(uses?.quickInserts ?? 0),
         fastenableInserts: Number(uses?.fastenables ?? 0),
         preselectedInserts: Number(uses?.preselected ?? 0),
         autoAssemblyInserts: Number(uses?.autoAssemblys ?? 0),
         targets: toTargets(targets),
-        favorites: favoriteCount?.value ?? 0
+        savedParts: savedCount?.value ?? 0
     };
 }
 
@@ -97,7 +97,7 @@ function countMetrics(db: Db, libraryId?: LibraryId, range?: DayRange) {
     return db
         .select({
             total: sum(dailyMetrics.count),
-            favorites: sum(dailyMetrics.favoriteCount),
+            saved: sum(dailyMetrics.savedCount),
             quickInserts: sum(dailyMetrics.quickInsertCount),
             fastenables: sum(dailyMetrics.fastenableCount),
             preselected: sum(dailyMetrics.preselectedCount),
@@ -223,16 +223,16 @@ export async function countActiveUsers(
     return row?.value ?? 0;
 }
 
-/** Favorites standing now, which have no day to be windowed by; a hidden part's are kept but not counted. */
-function countFavorites(db: Db, libraryId?: LibraryId) {
+/** Saved parts standing now, which have no day to be windowed by; a hidden part's are kept but not counted. */
+function countSavedParts(db: Db, libraryId?: LibraryId) {
     return db
         .select({ value: count() })
-        .from(favorites)
-        .innerJoin(insertables, eq(insertables.id, favorites.insertableId))
+        .from(savedParts)
+        .innerJoin(insertables, eq(insertables.id, savedParts.insertableId))
         .where(
             and(
                 eq(insertables.isVisible, true),
-                libraryId ? eq(favorites.libraryId, libraryId) : undefined
+                libraryId ? eq(savedParts.libraryId, libraryId) : undefined
             )
         )
         .get();
@@ -254,7 +254,7 @@ function countMetricsByDay(db: Db, range: DayRange, libraryId?: LibraryId) {
         .select({
             day: dailyMetrics.day,
             total: sum(dailyMetrics.count),
-            favoriteUses: sum(dailyMetrics.favoriteCount)
+            savedUses: sum(dailyMetrics.savedCount)
         })
         .from(dailyMetrics)
         .where(and(...filters))
@@ -321,7 +321,7 @@ export async function getMetricSeries(
             uses: 0,
             appOpens: 0,
             activeUsers: 0,
-            favoriteUses: 0,
+            savedUses: 0,
             targets: emptyTargets()
         };
         byDay.set(day, created);
@@ -331,7 +331,7 @@ export async function getMetricSeries(
     for (const row of rows) {
         const point = pointFor(row.day);
         point.uses = Number(row.total ?? 0);
-        point.favoriteUses = Number(row.favoriteUses ?? 0);
+        point.savedUses = Number(row.savedUses ?? 0);
     }
     for (const row of openRows) {
         pointFor(row.day).appOpens = Number(row.total ?? 0);

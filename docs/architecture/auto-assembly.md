@@ -135,8 +135,11 @@ const SIZING_PARAMETER: EnumParameter;
 const useAutoAssemblyStore: UseBoundStore<StoreApi<AutoAssemblyState>>;
 // Every studio's selection normalized, and each part into the screw's size.
 function settleChoices(set: FastenerSet, choices: Choices): SettledChoices;
-// The run's options, its quantities in metres; a rivet's alone, with no washers or nut.
-function fastenerOptions(settled: SettledChoices): FastenerOptions;
+// The run's options, its quantities in metres, for the navbar's program; a rivet's alone, with no washers or nut.
+function fastenerOptions(
+    settled: SettledChoices,
+    program: Program
+): FastenerOptions;
 // Select by. Its Existing screws option reads Existing rivets for a rivet.
 function selectionMode(settled: SettledChoices): SelectionMode;
 
@@ -199,7 +202,6 @@ interface SettledChoices {
 
 enum FormInput {
     SELECT_BY = "selectBy",
-    PROGRAM = "program",
     FASTENER = "fastener",
     STOP = "stop",
     MAX_LENGTH = "maxLength",
@@ -869,11 +871,6 @@ interface RivetChoice {
     grip: string;
 }
 
-enum Program {
-    FRC = "frc",
-    FTC = "ftc"
-}
-
 interface AssemblyCircularEdge {
     key: string;
     occurrencePath: string[];
@@ -1247,6 +1244,8 @@ vectors, Onshape's 4×4 transforms and `LINEAR_TOLERANCE`.
 - **localStorage** `autoAssembly` (version 1) — the choices as entered: the
   form's own values, the mode, each part's values and which are added. An
   earlier version's are dropped.
+- **localStorage** `uiState.program` — FRC or FTC, from the navbar's program
+  select (`ProgramSelect` in `src/frontend/components/app-navbar.tsx`).
 - **Memory** — what's picked, only while the page is open.
 
 ## Flows
@@ -1385,16 +1384,19 @@ The groups:
 1. **Selections**, first, so the picks can decide the screw: _Select by_
    (Circular edges, the default, Faces, or Existing screws), and its query
    lists, the first focused.
-2. **Fastener**: Program, then _Fastener type_ (**Screw**, the default, or
-   **Rivet**), shown only once the library loaded rivets (`settleRivet`).
+2. **Fastener**: With the navbar's program on FTC, the group only says FTC
+   fasteners aren't available yet, and the rest of the form is gone.
+   Otherwise, _Fastener type_ (**Screw**, the default, or **Rivet**) comes
+   first, shown only once the library loaded rivets (`settleRivet`).
     - A screw: the screw studio's Vendor, Size, Head and Finish. Then comes
       _Sizing_ in place of its Length: **Automatic** (the default) picks a
       length for each hole, and **Manual** shows the studio's Length, and,
       beside a length sold both ways, its Fully threaded.
-    - A rivet: the rivet studio's Vendor, Size, Head and Material, then _Sizing_ in place of its Grip:
-      **Automatic** picks a grip for each hole, and **Manual** shows the
-      studio's Grip. The groups below are gone, and _Select by_ offers
-      Existing rivets in place of Existing screws (`shownParameter`).
+    - A rivet: the rivet studio's Vendor, Size, Head and Material, then
+      _Sizing_ in place of its Grip: **Automatic** picks a grip for each
+      hole, and **Manual** shows the studio's Grip. The groups below are
+      gone, and _Select by_ offers Existing rivets in place of Existing
+      screws (`shownParameter`).
 3. **Length**, only for a screw sized automatically: _Stop condition_ (**All holes**,
    the default; **Max length** with _Max length_; or **Face** with _Face to
    stop at_), then _Max thread depth_. _Face to stop at_ is a query list of one
@@ -2029,6 +2031,9 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   screws. Existing rivets are updated as existing screws are, planned again
   in their holes, so a rivet whose stack changed gets a grip that fits.
 
+- **The program is the app's, not the form's.** The navbar's FRC/FTC select
+  already decides which libraries someone sees. Auto Assembly follows it, so
+  a team picks its program once.
 - **FeatureScript parts go on their host connectors, with nothing picked.**
   A feature puts a connector carrying its part's declaration on the part it
   cut, so the part goes there with no mates to make. Auto Assembly bodies, the

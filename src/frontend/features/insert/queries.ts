@@ -33,10 +33,12 @@ import { HoldScope, unlessHeld } from "../../lib/rate-limit-holds";
 const SLOW_INSERT_MS = 15_000;
 
 interface InsertArgs {
-    /** Whether the part is favorited — see `source` for where the insert began. */
-    isFavorite: boolean;
+    /** Whether the part is saved — see `source` for where the insert began. */
+    isSaved: boolean;
     source: UseSource;
     isQuickInsert?: boolean;
+    /** Picked from the insert menu's list. */
+    fromList?: boolean;
 }
 
 /** Pinned to the microversion, so it never refetches mid-configuration. */
@@ -90,8 +92,9 @@ export function useInsertMutation(
         const common = {
             targetPath,
             selection,
-            isFavorite: insertArgs.isFavorite,
+            isSaved: insertArgs.isSaved,
             isQuickInsert: insertArgs.isQuickInsert ?? false,
+            fromList: insertArgs.fromList ?? false,
             source: insertArgs.source
         };
         // Read at the click, since picks land as Onshape reports them.

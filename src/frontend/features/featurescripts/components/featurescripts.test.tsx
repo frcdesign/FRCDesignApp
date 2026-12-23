@@ -11,6 +11,7 @@ import {
 } from "@backend/features/featurescripts/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
+import { type InsertableOut } from "@backend/features/library/contract";
 import {
     createTestQueryClient,
     renderWithProviders
@@ -42,10 +43,15 @@ vi.mock("../../../lib/api-client", () => ({
 vi.mock("../../../lib/library", () => ({
     useLibraryId: () => DEFAULT_LIBRARY
 }));
+// Opened through Mantine's modals, which these renders have no provider for.
+const openFeatureScriptMenu = vi.hoisted(() => vi.fn());
+vi.mock("../open-featurescript-menu", () => ({ openFeatureScriptMenu }));
 const { FeatureScriptMenu } = await import("./featurescript-menu");
 const { FeatureScriptList } = await import("./featurescript-list");
 const { FeatureScriptSearchBar } = await import("./featurescript-search-bar");
 const { loadFeatureScripts } = await import("../queries");
+const { SuggestedFeatureScriptCallout } =
+    await import("./suggested-featurescript-callout");
 const { queryClient: appQueryClient } =
     await import("../../../lib/query-client");
 
@@ -98,6 +104,15 @@ describe("FeatureScriptMenu", () => {
         expect(
             screen.queryByRole("button", { name: "Add to Part Studio" })
         ).toBeNull();
+    });
+
+    it("opens an example with no thumbnail yet", () => {
+        renderMenu({ ...FRAME, exampleElementId: "e-example" });
+
+        expect(screen.queryByText("No example yet")).toBeNull();
+        expect(
+            screen.getByRole("button", { name: "Open example" })
+        ).toBeTruthy();
     });
 
     it("disables adding in an assembly, saying why", async () => {
@@ -198,7 +213,7 @@ const LISTED: FeatureScriptOut[] = [
     feature("extrude", "Multi extrude", FeatureScriptCategory.UTILITIES)
 ];
 
-const SECTIONS = /^(Favorites|Lightening|Parts|Utilities|Other)$/;
+const SECTIONS = /^(Saved|Lightening|Parts|Utilities|Other)$/;
 
 /** Seeded before rendering, so the list never shows loading. */
 function renderList(
@@ -252,36 +267,36 @@ describe("FeatureScriptList", () => {
         vi.restoreAllMocks();
     });
 
-    it("shows favorites, then each category in order, the uncategorized last", async () => {
+    it("shows saved features, then each category in order, the uncategorized last", async () => {
         renderList(["frame"]);
 
-        await screen.findByText("Favorites");
+        await screen.findByText("Saved");
         expect(sectionNames()).toEqual([
-            "Favorites",
+            "Saved",
             "Lightening",
             "Parts",
             "Utilities",
             "Other"
         ]);
-        // In Favorites and in Parts.
+        // In Saved and in Parts.
         expect(screen.getAllByText("Robot frame")).toHaveLength(2);
     });
 
-    it("favorites a feature from its row, which shows it in Favorites at once", async () => {
+    it("saves a feature from its row, which shows it in Saved at once", async () => {
         const user = userEvent.setup();
         renderList([]);
         await screen.findByText("Quick rib");
-        expect(screen.queryByText("Favorites")).toBeNull();
+        expect(screen.queryByText("Saved")).toBeNull();
 
-        // The server's answer to the refetch once the favorite lands.
+        // The server's answer to the refetch once the save lands.
         apiGet.mockResolvedValue({ featureScriptIds: ["rib"] });
         const rib = screen.getByText("Quick rib").closest("tr");
         await user.click(
-            within(rib as HTMLElement).getByRole("button", { name: "Favorite" })
+            within(rib as HTMLElement).getByRole("button", { name: "Save" })
         );
 
         expect(apiPost).toHaveBeenCalledWith("/featurescripts/rib/favorite");
-        expect(await screen.findByText("Favorites")).toBeTruthy();
+        expect(await screen.findByText("Saved")).toBeTruthy();
         expect(screen.getAllByText("Quick rib")).toHaveLength(2);
     });
 
@@ -376,7 +391,7 @@ describe("FeatureScriptList", () => {
             await screen.findByRole("menuitem", { name: "Get FeatureScript" })
         ).toBeTruthy();
         // Favoriting and adding are the row's own buttons, not menu items.
-        expect(screen.queryByRole("menuitem", { name: "Favorite" })).toBeNull();
+        expect(screen.queryByRole("menuitem", { name: "Save" })).toBeNull();
         expect(
             screen.queryByRole("menuitem", { name: "Add to Part Studio" })
         ).toBeNull();
@@ -407,10 +422,10 @@ describe("FeatureScriptList", () => {
         expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
     });
 
-    it("searches every category, without repeating favorites", async () => {
+    it("searches every category, without repeating saved features", async () => {
         const user = userEvent.setup();
         renderList(["rib"]);
-        await screen.findByText("Favorites");
+        await screen.findByText("Saved");
 
         await user.type(
             screen.getByPlaceholderText("Search FeatureScripts..."),
@@ -445,5 +460,85 @@ describe("loadFeatureScripts", () => {
         expect(apiGet).toHaveBeenCalledWith("/featurescripts", {
             cacheId: 3
         });
+    });
+});
+
+describe("SuggestedFeatureScriptCallout", () => {
+    const SPACER = feature("spacer", "Robot spacer", FeatureScriptCategory.PARTS);
+    const SPACER_PART: InsertableOut = {
+        id: "ins",
+        elementId: "el",
+        groupId: "group",
+        documentId: "doc",
+        versionId: "ver",
+        path: {
+            documentId: "doc",
+            instanceType: "v",
+            instanceId: "ver",
+            elementId: "el"
+        },
+        name: "Custom Spacer",
+        microversionId: "mv",
+        isVisible: true,
+        supportsFasten: false,
+        elementType: ElementType.PART_STUDIO,
+        isConfigurable: true,
+        isGenerated: false,
+        vendors: [],
+        suggestedFeatureScriptId: "spacer"
+    };
+
+    function renderCallout(
+        insertable: InsertableOut,
+        features: FeatureScriptOut[] = [SPACER]
+    ) {
+        const onOpen = vi.fn();
+        const queryClient = createTestQueryClient();
+        seedVersions(queryClient);
+        queryClient.setQueryData<FeatureScriptsOut>(
+            featureScriptsQueryKey(0),
+            { documentId: "frontend", workspaceId: "w-1", features }
+        );
+        renderWithProviders(
+            <SuggestedFeatureScriptCallout
+                insertable={insertable}
+                onOpen={onOpen}
+            />,
+            queryClient
+        );
+        return onOpen;
+    }
+
+    afterEach(() => {
+        openFeatureScriptMenu.mockReset();
+    });
+
+    it("opens the FeatureScript suggested for the part, closing the menu first", async () => {
+        const user = userEvent.setup();
+        useOnshapeLaunch.setState(PART_STUDIO);
+        const onOpen = renderCallout(SPACER_PART);
+
+        expect(
+            screen.getByText(
+                "This part can also be made using the Robot spacer FeatureScript."
+            )
+        ).toBeTruthy();
+        await user.click(screen.getByRole("button", { name: "Open" }));
+        expect(onOpen).toHaveBeenCalled();
+        expect(openFeatureScriptMenu).toHaveBeenCalledWith(SPACER);
+    });
+
+    it("shows standalone and in an assembly", () => {
+        renderCallout(SPACER_PART);
+        useOnshapeLaunch.setState(ASSEMBLY);
+        renderCallout(SPACER_PART);
+        expect(screen.getAllByRole("button", { name: "Open" })).toHaveLength(2);
+    });
+
+    it("shows nothing for a part with no suggestion, or a feature a user can't see", () => {
+        renderCallout({ ...SPACER_PART, suggestedFeatureScriptId: undefined });
+        renderCallout(SPACER_PART, [{ ...SPACER, isVisible: false }]);
+        renderCallout(SPACER_PART, []);
+        expect(screen.queryByRole("button", { name: "Open" })).toBeNull();
     });
 });

@@ -3,7 +3,8 @@ import { accessRoutes, authRoutes } from "./features/auth/routes";
 import { buildStatusRoutes } from "./features/build-checker/routes";
 import { configurationRoutes } from "./features/configurations/routes";
 import { appOpenRoutes, entryRoutes } from "./features/entry/routes";
-import { favoriteRoutes } from "./features/favorites/routes";
+import { replacementRoutes } from "./features/replacements/routes";
+import { savedPartRoutes } from "./features/saved-parts/routes";
 import { featureScriptRoutes } from "./features/featurescripts/routes";
 import { environmentRoutes } from "./features/environments/routes";
 import { previewRoutes } from "./features/environments/preview-routes";
@@ -50,7 +51,8 @@ const apiRoutes = [
     insertLocationRoutes,
     configurationRoutes,
     thumbnailRoutes,
-    favoriteRoutes,
+    replacementRoutes,
+    savedPartRoutes,
     recentRoutes,
     buildStatusRoutes,
     analyticsRoutes,
