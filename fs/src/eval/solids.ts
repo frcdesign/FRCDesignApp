@@ -43,6 +43,12 @@ export interface Frame {
     normal: Vec3;
 }
 
+/** A rigid motion: its rotation's rows, and its translation. */
+export interface Transform {
+    rows: readonly [Vec3, Vec3, Vec3];
+    shift: Vec3;
+}
+
 /** A body's shape: a solid, or loose faces and edges, with all the faces, edges and vertices in it. */
 export interface Shape {
     solid?: number;
@@ -179,6 +185,18 @@ export class Solids {
         if (loop.length !== region.outer.length || loop.some((piece) => piece.start[0] < -SAME)) return undefined;
         const step = revolvedStep(turns > 0 ? loop : loop.map(reversed).reverse(), { origin: millimeters(origin), axis, out });
         return step === undefined ? undefined : this.kernel.importStep(new TextEncoder().encode(step))[0];
+    }
+
+    /** Faces without holes joined in order by straight lines, as a solid. */
+    loft(faces: readonly number[]): number {
+        const wires = faces.map((face) => this.kernel.getFaceWires(face).length);
+        if (wires.some((count) => count !== 1)) throw new Error("A loft's profile with holes isn't supported");
+        return this.exactly("loft", () => this.kernel.loft([...faces]));
+    }
+
+    /** A copy of a solid, moved: its faces, edges and vertices are in the original's order. */
+    transformed(solid: number, { rows, shift }: Transform): number {
+        return this.kernel.copyAndTransformSolid(solid, [...rows.flatMap((row, i) => [...row, shift[i]! * MM]), 0, 0, 0, 1]);
     }
 
     private moved(face: number, matrix: number[]): number {

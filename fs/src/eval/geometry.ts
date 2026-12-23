@@ -19,8 +19,8 @@ import { FSError } from "./errors.ts";
 import { symbolValue, type Interpreter } from "./interpreter.ts";
 import { RecordedSketch } from "./sketch.ts";
 import { sketchRegions, toPiece } from "./regions.ts";
-import { Solids, type BooleanKind, type EntityKind, type Frame, type Shape } from "./solids.ts";
-import { add, cross, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
+import { Solids, type BooleanKind, type EntityKind, type Frame, type Shape, type Transform } from "./solids.ts";
+import { add, cross, dot, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
 import { Sketch } from "./builtins.ts";
 import { Context, EnumValue, FSArray, FSMap, equal, keyOf, tagOf, untag, type Value } from "./values.ts";
 import { join } from "../util/path.ts";
@@ -726,6 +726,76 @@ function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: 
     for (const mate of mates) model.bodies.set(mate.tid, mate);
 }
 
+/** Lofts a solid through faces, one per profile, in order. */
+function loft(model: GeometryModel, op: FeatureId, profiles: readonly string[][]): void {
+    if (profiles.length < 2) throw new OperationError("A loft needs two profiles");
+    const sections = profiles.map((tids) => {
+        const [face, ...rest] = faces(model, tids);
+        if (rest.length) throw new OperationError("A loft's profile is one face");
+        return face!;
+    });
+    const cap = (face: number) => planesOf(model, [face], (p) => p);
+    newSolids(model, op, [model.solids.loft(sections)], { start: cap(sections[0]!), end: cap(sections.at(-1)!) });
+}
+
+/** A `Transform`, which only moves and turns. */
+function transformOf(value: Value | undefined): Transform {
+    const linear = untag(field(value, "linear"));
+    if (!(linear instanceof FSArray) || linear.items.length !== 3) throw new OperationError("expected a 3 by 3 matrix");
+    const rows = linear.items.map(vec3) as [Vec3, Vec3, Vec3];
+    const [x, y, z] = rows;
+    if (Math.abs(dot(cross(x, y), z) - 1) > POINT_TOLERANCE || rows.some((row) => Math.abs(norm(row) - 1) > POINT_TOLERANCE)) {
+        throw new OperationError("A transform which scales or mirrors isn't supported");
+    }
+    return { rows, shift: vec3(field(value, "translation")) };
+}
+
+/** Copies solids once per transform, each a new body with its source's properties, and its faces theirs, if `properties`. */
+function pattern(model: GeometryModel, op: FeatureId, tids: readonly string[], transforms: readonly Transform[], properties: boolean): void {
+    const sources = [...new Set(tids.map((tid) => model.owner(tid)).filter((body) => body?.shape?.solid !== undefined) as Body[])];
+    if (!sources.length) throw new OperationError("Select solids to pattern");
+    for (const transform of transforms) {
+        for (const source of sources) {
+            const shape = model.solids.shapeOf(model.solids.transformed(source.shape!.solid!, transform));
+            const copy = model.addBody("SOLID", shape, op, properties ? { properties: new Map(source.properties) } : {});
+            if (!properties) continue;
+            source.faces.forEach((face, i) => {
+                const own = model.faceProperties.get(face);
+                if (own !== undefined) model.faceProperties.set(copy.faces[i]!, new Map(own));
+            });
+        }
+    }
+}
+
+/** Moves solids and mate connectors, and the mate connectors a solid owns, keeping what they are. */
+function transformBodies(model: GeometryModel, tids: readonly string[], transform: Transform): void {
+    const turn = (v: Vec3) => transform.rows.map((row) => dot(row, v)) as Vec3;
+    const moveMate = (body: Body): void => {
+        const [origin, x, z] = body.coordSystem!;
+        model.bodies.set(body.tid, { ...body, coordSystem: [add(turn(origin), transform.shift), turn(x), turn(z)] });
+    };
+    const moved = new Set(tids);
+    for (const tid of moved) {
+        const body = model.bodies.get(tid);
+        if (body?.coordSystem !== undefined) moveMate(body);
+        if (body === undefined || body.coordSystem !== undefined) continue;
+        if (body.shape?.solid === undefined) throw new OperationError("Only solids and mate connectors can be transformed");
+        const mates = [...model.bodies.values()].filter((mate) => mate.owner === tid && !moved.has(mate.tid));
+        const shape = model.solids.shapeOf(model.solids.transformed(body.shape.solid, transform));
+        const kept = new Map<string, string>([
+            ...body.faces.map((id, i): [string, string] => [`FACE${shape.faces[i]}`, id]),
+            ...body.edges.map((id, i): [string, string] => [`EDGE${shape.edges[i]}`, id]),
+            ...body.vertices.map((id, i): [string, string] => [`VERTEX${shape.vertices[i]}`, id])
+        ]);
+        model.addBody("SOLID", shape, body.createdBy, {
+            tid,
+            properties: body.properties,
+            lineage: (kind, handle) => ({ tid: kept.get(`${kind}${handle}`)! })
+        });
+        mates.forEach(moveMate);
+    }
+}
+
 function constructionPlane(model: GeometryModel, op: FeatureId, origin: Vec3, normal: Vec3, x: Vec3, size = 0.15): void {
     const half = size / 2;
     const corners: [number, number][] = [[-half, -half], [half, -half], [half, half], [-half, half]];
@@ -897,6 +967,32 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
                 ids(model, d.getStr("targets")),
                 boolean(d.getStr("keepTools"))
             );
+            return undefined;
+        })
+    );
+    set(
+        "opLoft",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            if (enumName(d.getStr("bodyType")) === "SHEET") throw new OperationError("A sheet loft isn't supported");
+            loft(model, idParts(args[1]), items(d.getStr("profileSubqueries")).map((query) => ids(model, query)));
+            return undefined;
+        })
+    );
+    set(
+        "opPattern",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const properties = d.getStr("copyPropertiesAndAttributes") !== false;
+            pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), items(d.getStr("transforms")).map(transformOf), properties);
+            return undefined;
+        })
+    );
+    set(
+        "opTransform",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            transformBodies(model, ids(model, d.getStr("bodies")), transformOf(d.getStr("transform")));
             return undefined;
         })
     );
