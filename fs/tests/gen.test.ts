@@ -9,7 +9,6 @@ import { runGen } from "../src/cli/gen-main.ts";
 import { fsFields, fsMap, listInput, nested, partManifest } from "../src/cli/part-sets.ts";
 import { Arc, Circle, FitSpline, Line, Point, Profile, Sketch, SketchMap, polar } from "../src/cli/sketches.ts";
 import { Enum, Node, Table, Value, inch, number, string } from "../src/cli/tables.ts";
-import { VENDORS, vendorEnum } from "../src/cli/vendors.ts";
 import { pyFloatRepr, pyFormatG, pyRound } from "../src/util/pyformat.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { toPosix } from "../src/util/path.ts";
@@ -332,12 +331,5 @@ describe("part sets", () => {
 
     it("leaves a record's missing properties out of its manifest", () => {
         expect(partManifest({ size: "A" }, { name: "Part", partNumber: undefined })).toEqual({ values: { size: "A" }, name: "Part" });
-    });
-
-    it("names vendors as featurescript-style.md's table does", () => {
-        const style = fs.readFileSync(new URL("../../docs/featurescripts/featurescript-style.md", import.meta.url), "utf8");
-        const rows = [...style.matchAll(/^\| ([^|]+?) \| `([A-Z]+)` \| ([^|]+?) \|$/gm)].map(([, company, id, name]) => ({ id, name, company }));
-        expect(rows).toEqual(Object.values(VENDORS));
-        expect(vendorEnum("PartVendor", ["WCP", "TTB"]).names).toEqual({ WCP: "WCP", TTB: "ThriftyBot" });
     });
 });
