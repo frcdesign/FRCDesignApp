@@ -16,39 +16,39 @@ else below is the same for both. `<name>` in strings is what's placed:
 
 ## Strings
 
-### Descriptions and hidden parameters
+### Hidden parameters
 
-None of its parameters have descriptions. `index` (the nine point manipulator's point, `core/pointManipulator.fs`) is
+`index` (the nine point manipulator's point, `core/pointManipulator.fs`) is
 hidden; the manipulator sets it. On a face or holes, the three point manipulator sets Face at (`faceAt`) or Holes at
 (`holesAt`), which are shown.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights | Closest std error |
-| --- | --- | --- | --- | --- |
-| Select an edge to use. | error | Edge, nothing selected | `edge` | std's form ("Select ... to use.") |
-| Select a face to use. | error | Face, nothing selected | `face` | std's form |
-| Select a face with straight edges. | error | Face: it has no straight edges | `face`, the face | none |
-| Select a start hole. / Select an end hole. | error | Holes, nothing selected | `startHole` / `endHole` | std's form |
-| Select a hole's edge, a sketch point, or a mate connector to use. | error | Holes: a selection has no plane (the filter shouldn't allow it) | the hole's parameter, the selection | std's form |
-| End hole must be parallel to start hole. | error | Holes: their axes aren't parallel | `startHole`, `endHole`, both | `UP_TO_FACE_NOT_PARALLEL` |
-| Select an end hole apart from the start hole. | error | Holes: they're on one axis | `endHole`, the end hole | none |
-| The `<name>` has no holes facing the selected holes, reorient secondary axis. | error | Holes: the walls facing the holes' axis have no holes (or only MAXSpline cutouts) | `secondaryAxisType` | none |
-| Failed to trim to the selected part. | error | Trim: a part's boolean fails, or leaves no new face on the piece with the other end (it misses the stock, or cuts that end away) | `trimBodies`, the part | `FRAME_TRIM_FAILED` |
-| Selected holes are not a multiple of `<pitch>` apart. | warning | Holes: their distance isn't a whole number of the aligned row's pitch, so the far hole misses | `startHole`, `endHole` | none |
-| Select a sketch point, circle, or mate connector to use. | error | Point, nothing selected | `location` | std's form |
-| Specified offsets are too long. | error | Edge: the offsets add up to the edge's length or more | `edgeStartOffset`, `edgeEndOffset` and their Opposite directions, the edge | none (std's wording) |
-| The `<name>` has no length. | error | Holes: the offsets add up to its length or more | `startHole`, `endHole`, `edgeStartOffset`, `edgeEndOffset` and their Opposite directions | none |
-| The selected face does not intersect the `<name>`. | error | Trim: a face's plane misses the stock, or would cut all of it away | `trimFaces`, the face | `MOVE_CURVE_BOUNDARY_TRIM_NO_INTERSECTION` |
-| The `<name>` has no length. | error | Point: the ends are at the same place, or the end is behind the start | `depth`, `endBound`, `secondDirectionBound` | none |
-| The holes' pattern doesn't repeat. | error | Holes: its rows' pitches have no common multiple within 100 of the longest (`holePatternPeriod`; no table's do) | | none |
-| std's `EXTRUDE_SELECT_START_OFFSET_ENTITY` | error | Face, Holes, Point: Starting offset up to an entity, nothing selected | `startOffsetEntity` | itself |
-| The `<name>`'s ends must be flat. | error | Point, Up to next: the next face is curved | the bound's parameters, the face | none |
-| std's `EXTRUDE_FAILED` (Failed to extrude selections, check input.) | error | Point: up to next finds nothing in front of the point, or an up to face runs along the extrude | the bound's parameters (and face) | itself |
-| std's `EXTRUDE_SELECT_TERMINATING_SURFACE`, `EXTRUDE_SELECT_TERMINATING_VERTEX` | error | Point, Up to face / vertex with nothing selected | the bound's parameters | themselves |
-| std's `EXTRUDE_SELECT_DIRECTION`, `EXTRUDE_DIRECTION_INVALID_ENTITY` | error | Point, Direction on: no direction, or not a direction | `extrudeDirection` | themselves |
-| The `<name>` exceeds the max length sold by the vendor (`<longest>`). | warning | the stock is longer than its longest `stock` length | `edge`, `face`, `startHole` and `endHole`, or `depth` (`selectionParameters`) | none |
-| The `<name>`'s length should be a multiple of `<unit>`. / ... should be `<extra>` more than a multiple of `<unit>`. | info | stock with holes isn't a regular length (see Tying holes) | | none |
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Select an edge to use. | Edge, nothing selected | `edge` | std's form ("Select ... to use.") |
+| Select a face to use. | Face, nothing selected | `face` | std's form |
+| Select a face with straight edges. | Face: it has no straight edges | `face`, the face | none |
+| Select a start hole. / Select an end hole. | Holes, nothing selected | `startHole` / `endHole` | std's form |
+| Select a hole's edge, a sketch point, or a mate connector to use. | Holes: a selection has no plane (the filter shouldn't allow it) | the hole's parameter, the selection | std's form |
+| End hole must be parallel to start hole. | Holes: their axes aren't parallel | `startHole`, `endHole`, both | `UP_TO_FACE_NOT_PARALLEL` |
+| Select an end hole apart from the start hole. | Holes: they're on one axis | `endHole`, the end hole | none |
+| The `<name>` has no holes facing the selected holes, reorient secondary axis. | Holes: the walls facing the holes' axis have no holes (or only MAXSpline cutouts) | `secondaryAxisType` | none |
+| Failed to trim to the selected part. | Trim: a part's boolean fails, or leaves no new face on the piece with the other end (it misses the stock, or cuts that end away) | `trimBodies`, the part | `FRAME_TRIM_FAILED` |
+| Selected holes are not a multiple of `<pitch>` apart. | Holes: their distance isn't a whole number of the aligned row's pitch, so the far hole misses | `startHole`, `endHole` | none |
+| Select a sketch point, circle, or mate connector to use. | Point, nothing selected | `location` | std's form |
+| Specified offsets are too long. | Edge: the offsets add up to the edge's length or more | `edgeStartOffset`, `edgeEndOffset` and their Opposite directions, the edge | none (std's wording) |
+| The `<name>` has no length. | Holes: the offsets add up to its length or more | `startHole`, `endHole`, `edgeStartOffset`, `edgeEndOffset` and their Opposite directions | none |
+| The selected face does not intersect the `<name>`. | Trim: a face's plane misses the stock, or would cut all of it away | `trimFaces`, the face | `MOVE_CURVE_BOUNDARY_TRIM_NO_INTERSECTION` |
+| The `<name>` has no length. | Point: the ends are at the same place, or the end is behind the start | `depth`, `endBound`, `secondDirectionBound` | none |
+| The holes' pattern doesn't repeat. | Holes: its rows' pitches have no common multiple within 100 of the longest (`holePatternPeriod`; no table's do) | | none |
+| std's `EXTRUDE_SELECT_START_OFFSET_ENTITY` | Face, Holes, Point: Starting offset up to an entity, nothing selected | `startOffsetEntity` | itself |
+| The `<name>`'s ends must be flat. | Point, Up to next: the next face is curved | the bound's parameters, the face | none |
+| std's `EXTRUDE_FAILED` (Failed to extrude selections, check input.) | Point: up to next finds nothing in front of the point, or an up to face runs along the extrude | the bound's parameters (and face) | itself |
+| std's `EXTRUDE_SELECT_TERMINATING_SURFACE`, `EXTRUDE_SELECT_TERMINATING_VERTEX` | Point, Up to face / vertex with nothing selected | the bound's parameters | themselves |
+| std's `EXTRUDE_SELECT_DIRECTION`, `EXTRUDE_DIRECTION_INVALID_ENTITY` | Point, Direction on: no direction, or not a direction | `extrudeDirection` | themselves |
+| The `<name>` exceeds the max length sold by the vendor (`<longest>`). | the stock is longer than its longest `stock` length | `edge`, `face`, `startHole` and `endHole`, or `depth` (`selectionParameters`) | none |
+| The `<name>`'s length should be a multiple of `<unit>`. / The `<name>`'s length should be `<extra>` more than a multiple of `<unit>`. | stock with holes isn't a regular length (see Tying holes) | | none |
 
 Lengths in messages and part names are `lengthString`: inches to 3 places for FRC (`6 in.`), millimeters to 1 place
 for FTC (`136 mm`).

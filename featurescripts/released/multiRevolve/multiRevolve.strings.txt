@@ -1,0 +1,54 @@
+Generated from multiRevolve.fs by `fs gen` -- DO NOT EDIT
+
+Multi revolve
+=============
+Revolve distinct faces as new parts even when they're adjacent to each other.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Creation type
+    Faces and sketch regions to revolve
+    Edges and sketch curves to revolve
+    Faces and sketch regions to revolve
+    Mid plane
+    Thickness 1
+    Flip wall
+    Thickness 2
+    Thickness
+    Revolve axis
+    Full revolve
+    End type
+    Opposite direction
+    Revolve angle
+    Symmetric
+    Up to face
+    Up to surface or part
+    Up to vertex or mate connector
+    Offset
+        Column: Has offset
+    Offset
+        Column: Offset angle
+    Flip offset
+        Column: Offset opposite direction
+    Second end position
+    [Second direction]
+        Start type
+        Start angle
+        Opposite direction
+            Column: Start opposite direction
+        Up to face
+            Column: Start up to face
+        Up to surface or part
+            Column: Start up to surface or part
+        Up to vertex or mate connector
+            Column: Start up to vertex or mate connector
+        Start offset
+            Column: Start direction has offset
+        Start offset
+            Column: Start direction offset angle
+        Flip offset
+            Column: Start offset opposite direction
+
+Messages
+    error:   Select sketch curves to revolve.  (Onshape's)
+    error:   Select face or sketch region to revolve.  (Onshape's)

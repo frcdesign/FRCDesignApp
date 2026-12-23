@@ -1,0 +1,18 @@
+Generated from printedBelt.fs by `fs gen` -- DO NOT EDIT
+
+Printed belt
+============
+A 3D printed timing belt, its teeth inward, centered on the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Belt type: 2mm GT2 | 3mm GT2 | 3mm HTD | 5mm HTD | RT25
+    Width
+    Teeth
+    Back thickness: Thin | Standard | Thick
+    Color
+    Catalog: FRC | FTC
+
+Messages
+    error:   Unknown color, enter a hex code like 4DD188.
+    error:   Too few teeth for this belt type, add teeth.

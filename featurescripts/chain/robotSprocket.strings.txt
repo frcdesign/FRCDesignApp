@@ -1,0 +1,70 @@
+Generated from robotSprocket.fs by `fs gen` -- DO NOT EDIT
+
+Robot sprocket
+==============
+Create #25, #35, and 8mm sprockets.
+See also the Robot chain FeatureScript, which works with this feature directly.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Unit system: Inch | Metric
+    Creation method: Manual | Chain
+    Sketch point to place sprocket
+    [Sprocket]
+        Chain type: #25 | #35 | 8mm (05B)
+        Teeth
+    Starting offset
+    [Starting offset]
+        Depth
+        Opposite direction
+        Start offset reference
+        Reference entity
+            "A reference point, planar edge, or plane to measure the offset from."
+    Curved chain faces or mate connectors
+        "A Robot chain's faces around its sprockets, or its mate connectors: a sprocket is made for each."
+    Add bore
+    [Add bore]
+        Bore: Hex | Round | Spline
+        Hex size: 1/2 in. | 3/8 in. | Custom
+        Width
+            "Across the hex's flats."
+        Diameter
+        Spline type: MAXSpline | SplineXL | SplineXS
+        Fit: Free | Close | None | Custom
+        Clearance
+        Entrance chamfer
+        [Entrance chamfer]
+            Chamfer distance
+    [Other options]
+        Offset profile
+        Profile offset
+        Opposite direction
+        Add mate connectors
+
+Messages
+    error:   Select a Robot chain's curved faces or mate connectors.
+    error:   Select a curved face or mate connector of a chain made by Robot chain.
+    error:   The selection is around one of the chain's idlers, not a sprocket.
+
+Messages from chain/chainCommon.fs
+    error:   The profile offset is too large for this chain.
+    error:   A <teeth> tooth sprocket's teeth don't fit this chain.
+
+Messages from core/bore.fs
+    error:   Failed to cut bore.
+    error:   The bore is bigger than the part.
+    error:   Failed to chamfer bore.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/startOffset.fs
+    error:   Selected start offset bound entity is not planar.  (Onshape's)
+    error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
+    error:   Select a valid start offset entity.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

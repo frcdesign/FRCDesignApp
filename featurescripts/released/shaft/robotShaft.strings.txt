@@ -1,0 +1,122 @@
+Generated from robotShaft.fs by `fs gen` -- DO NOT EDIT
+
+Robot shaft
+===========
+Create shafts used for both FRC and FTC.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Program: FRC | FTC
+    Source: COTS | Custom
+    Shaft: Vendor | Type | Size | Length | Material
+    Shaft: Vendor | Type | Length | Material
+    [Shaft]
+        Shaft type: Hex | Spline
+        Hex type: Stock | Rounded hex | UltraHex | Churro | Hex Lite
+        Shaft size: 1/2 in. | 3/8 in. | 7 mm (8mm REX) | 11 mm (12mm REX)
+        Spline type: MAXSpline | SplineXL | SplineXS
+    [Extrude]
+        Sketch point to place shaft
+        End type: Blind | Up to next | Up to face | Up to vertex
+        Opposite direction
+        Length
+        Up to face
+        Up to vertex or mate connector
+        Offset distance
+            Column: Has offset
+        Offset distance
+        Opposite direction
+            Column: Offset opposite direction
+        Starting offset
+        [Starting offset]
+            Starting offset bound
+            Depth
+                Column: Starting offset depth
+            Opposite direction
+                Column: Starting offset opposite direction
+            Entity
+                Column: Starting offset entity
+        Flip ends
+        Symmetric
+        Second end position
+        [Second end position]
+            End type: Blind | Up to next | Up to face | Up to vertex
+                Column: Second end type
+            Opposite direction
+                Column: Second opposite direction
+            Length
+                Column: Second length
+            Up to face
+                Column: Second up to face
+            Up to vertex or mate connector
+                Column: Second up to vertex or mate connector
+            Offset distance
+                Column: Second direction has offset
+            Offset distance
+                Column: Second offset distance
+            Opposite direction
+                Column: Second offset opposite direction
+        Mirror shaft
+            "Mirror the shaft across one of its ends. Useful when the shaft is modeled up to a plane of symmetry."
+        Flip mirror end
+    [Shaft ends]
+        Modify first end
+        [First end hardware]
+            End operation: Tapped hole | Clearance hole | E-clip | Captive shaft
+            End operation: Tapped hole | Clearance hole | Retaining ring | Captive shaft
+            Hole table: Size | Threads/inch | Pitch
+            Hole table: Size | Fastener fit
+            Hole diameter
+            Hole depth
+            Side mount ring
+                "Whether to use a side-mountable retaining ring."
+            Override groove diameter
+            Groove diameter
+                "The diameter of the groove the retaining ring or e-clip sits in."
+            Diameter
+            Length
+            Extend shaft
+                "Whether to extend the shaft to accommodate hardware."
+        Symmetric ends
+        Modify second end
+        [Second end hardware]
+            End operation: Tapped hole | E-clip | Captive shaft
+            End operation: Tapped hole | Retaining ring | Captive shaft
+            Hole table: Size | Threads/inch | Pitch
+            Hole diameter
+            Hole depth
+            Side mount ring
+                "Whether to use a side-mountable retaining ring."
+            Override groove diameter
+            Groove diameter
+                "The diameter of the groove the retaining ring or e-clip sits in."
+            Diameter
+            Length
+            Extend shaft
+                "Whether to extend the shaft to accommodate hardware."
+
+Messages
+    error:   Choose a different shaft.
+    error:   The shaft end to mirror across must be planar.
+    message: Failed to cut the shaft's e-clip groove.
+    warning: This shaft is only sold up to <length> long.
+    error:   Modified shaft ends must be perpendicular to the direction of the shaft.
+    message: Failed to cut the captive end.
+    message: Failed to cut the e-clip's groove.
+    message: Failed to cut the retaining ring's groove.
+    error:   Failed to extend the shaft's end.
+    error:   The captive shaft diameter is greater than the diameter of the shaft.
+    error:   The groove diameter is larger than the shaft.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+    error:   Parts or Surfaces must be present in the Part Studio.  (Onshape's)
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/stdExtrude.fs
+    error:   The <name>'s ends must be flat.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

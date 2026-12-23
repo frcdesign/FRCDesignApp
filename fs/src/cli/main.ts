@@ -193,13 +193,18 @@ export function makeParser(): ArgumentParser {
     pullStd.addArgument("-y", "--yes", { action: "store_true", help: "don't ask to confirm API usage" });
     dryRun(pullStd);
 
-    command(
+    const check = command(
         "check",
-        "check FeatureScripts for syntax errors, undefined names, and unused or unknown imports (no API calls)"
-    ).addArgument("--fix", {
+        "check FeatureScripts for syntax errors, undefined names, unused or unknown imports, and wording (no API calls)"
+    );
+    check.addArgument("--wording", {
+        action: "store_true",
+        help: "list the strings whose wording is worth reviewing, which don't fail the check"
+    });
+    check.addArgument("--fix", {
         action: "store_true",
         help:
-            "fix what has one right answer: misspelled annotation keys, unused imports, imports of what one file exports, " +
+            "fix what has one right answer: strings files, misspelled annotation keys, unused imports, imports of what one file exports, " +
             'and editing logic not setting a "Set By" parameter'
     });
     const format = command(
@@ -1125,18 +1130,27 @@ export async function releasePaths(workspace: Workspace, script: string): Promis
 }
 
 async function stringsCommand(config: Config, args: Args): Promise<number> {
-    const { userStrings } = await import("./strings.ts");
+    const { EVERYTHING, FeatureReader, Reader, pieceText, userStrings } = await import("../lsp/user-strings.ts");
     const project = projectOf(config);
     const selected = selectModules(project, [args.script]);
     if (selected.length !== 1) throw new UsageError(`"${args.script}" should match one FeatureScript, not ${selected.length}.`);
-    for (const module of importedModules(project, selected[0]!)) {
-        const found = userStrings(readText(module.path));
-        if (!found.length) continue;
-        print(module.relative);
-        for (const userString of found) {
-            print(`  ${String(userString.line).padStart(5)}  ${userString.kind.padEnd(20)}  ${userString.text}`);
+    project.snapshot(() => {
+        const reader = new Reader(project);
+        for (const module of importedModules(project, selected[0]!)) {
+            const labels = userStrings(project, module)
+                .filter(({ kind }) => !["error", "warning", "info"].includes(kind))
+                .map(({ token, kind, tokens }) => ({ token, kind, text: pieceText(reader.pieces(module, tokens)) }));
+            const messages = new FeatureReader(project)
+                .messagesIn([[module, EVERYTHING]])
+                .flatMap(({ token, kind, texts }) => texts.map((text) => ({ token, kind, text })));
+            const found = [...labels, ...messages].sort((a, b) => a.token.offset - b.token.offset);
+            if (!found.length) continue;
+            print(module.relative);
+            for (const { token, kind, text } of found) {
+                print(`  ${String(token.line + 1).padStart(5)}  ${kind.padEnd(20)}  ${text}`);
+            }
         }
-    }
+    });
     return 0;
 }
 
@@ -1834,7 +1848,9 @@ async function check(config: Config, args: Args): Promise<number> {
     const counts = new Map<string, number>();
     let files = 0;
     let fixed = 0;
-    for (let module of selectModules(project, args.targets, true)) {
+    let wording = 0;
+    const modules = selectModules(project, args.targets, true);
+    for (let module of modules) {
         const { code: unrecorded, record } = splitRecord(readText(module.path));
         if (record !== null) {
             if (args.fix) {
@@ -1861,13 +1877,16 @@ async function check(config: Config, args: Args): Promise<number> {
                 problems = project.snapshot(() => project.check(module));
             }
         }
-        files += problems.length ? 1 : 0;
+        const failing = problems.filter((problem) => problem.severity !== "info");
+        files += failing.length ? 1 : 0;
+        wording += problems.length - failing.length;
+        if (!args.wording) problems = failing;
         for (const problem of problems) {
             const [line, character] = module.position(problem.start);
             print(
                 `${displayPath(module.path)}:${line + 1}:${character + 1}: ${problem.severity}: ${problem.message} [${problem.code}]`
             );
-            counts.set(problem.severity, (counts.get(problem.severity) ?? 0) + 1);
+            if (problem.severity !== "info") counts.set(problem.severity, (counts.get(problem.severity) ?? 0) + 1);
         }
     }
     const featureScripts = isDir(config.codeDir)
@@ -1878,6 +1897,33 @@ async function check(config: Config, args: Args): Promise<number> {
         counts.set("error", (counts.get("error") ?? 0) + 1);
         files += group.length;
     }
+    const { orphanedStrings, stringsFiles, unknownWriteupMessages } = await import("./strings.ts");
+    const allStrings = stringsFiles(project, modules);
+    for (const strings of allStrings) {
+        if (!strings.changed) continue;
+        if (args.fix) {
+            writeText(strings.path, strings.text);
+            fixed++;
+            print(`Updated ${displayPath(strings.path)}`);
+            continue;
+        }
+        print(`${displayPath(strings.path)}: error: isn't the strings ${basename(strings.module.path)} shows; \`fs gen\` updates it. [strings]`);
+        counts.set("error", (counts.get("error") ?? 0) + 1);
+        files++;
+    }
+    const unknown = unknownWriteupMessages(project, modules);
+    for (const { path, line, message } of unknown) {
+        print(`${displayPath(path)}:${line}: error: "${message}" isn't a message ${basename(path).replace(/\.md$/, ".fs")} shows. [writeup]`);
+        counts.set("error", (counts.get("error") ?? 0) + 1);
+    }
+    files += new Set(unknown.map(({ path }) => path)).size;
+    if (!args.targets.length) {
+        const orphaned = orphanedStrings(project, allStrings);
+        for (const path of orphaned) print(`${displayPath(path)}: error: has no feature beside it; delete it. [strings]`);
+        if (orphaned.length) counts.set("error", (counts.get("error") ?? 0) + orphaned.length);
+        files += orphaned.length;
+    }
+    if (wording) print(`${plural(wording, "note")} on wording to review${args.wording ? "" : "; `fs check --wording` lists them"}.`);
     if (!counts.size) {
         print(fixed ? "No problems left." : "No problems found.");
         return 0;

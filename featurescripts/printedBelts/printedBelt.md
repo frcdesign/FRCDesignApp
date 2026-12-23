@@ -19,16 +19,12 @@ with. Robot belt's files are imported, not changed.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `printedBelt` | Printed belt | A 3D printed timing belt, its teeth inward, centered on the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [printedBelt.strings.txt](printedBelt.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Too few teeth for this belt type, add teeth. (error) | Neighboring teeth's fillets meet, leaving no land between them | Teeth | none |
-| Unknown color, enter a hex code like 4DD188. (error) | Color isn't a hex code or R, G, B (`parseColor`) | Color | none |
+| Too few teeth for this belt type, add teeth. | Neighboring teeth's fillets meet, leaving no land between them | Teeth | none |
+| Unknown color, enter a hex code like 4DD188. | Color isn't a hex code or R, G, B (`parseColor`) | Color | none |
 
 The configuration takes 10 teeth and up, so 3mm GT2 shows this at 10 and 11 teeth; every other type builds from 10.
 

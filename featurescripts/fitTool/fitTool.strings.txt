@@ -1,0 +1,32 @@
+Generated from fitTool.fs by `fs gen` -- DO NOT EDIT
+
+Fit tool
+========
+
+Dialog
+    Unit system: Inch | Metric
+    Fit tool type: Internal | External
+    Sketch profile face
+    Minimum fit
+    Maximum fit
+    Tool length
+    Wall thickness
+    Add handle
+    Add hatch marks
+    [Hatch marks]
+        Measurement: Fit | Count | Distance
+        Fit per mark
+        Count
+        Distance
+    Preview part
+    [Preview part]
+        Fit
+        Offset
+
+Messages
+    error:   Select a profile to use.
+    error:   The selected profiles must be coplanar.
+    error:   The maximum fit must be greater than the minimum fit.
+
+Messages from core/coreUtils.fs
+    error:   Parts or Surfaces must be present in the Part Studio.  (Onshape's)

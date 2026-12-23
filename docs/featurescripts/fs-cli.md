@@ -407,9 +407,10 @@ These read the repo only (no API calls). Imports between studios are resolved th
 npm run fs -- check              # syntax errors, undefined names, unused or unknown imports, and more
 npm run fs -- check --fix        # ...fixing those with one right answer (misspelled annotation keys, unused imports, ...)
 npm run fs -- check featurescripts/released/belt   # ...or just some files or folders
+npm run fs -- check --wording    # ...listing the strings whose wording is worth reviewing
 npm run fs -- format             # indentation and spacing like std's (--check: list what it would change)
 npm run fs -- deps robotShaft    # what a studio imports, and what imports it
-npm run fs -- strings robotShaft # strings it shows users (names, descriptions, errors), with those of what it imports
+npm run fs -- strings robotShaft # strings in it and what it imports, by line (see Strings files)
 npm run fs -- refs cleanup       # where a function, constant, enum, etc. is defined and used (std's too)
 npm run fs -- rename cleanup tidy  # rename it, and every use (-n to see where first; never a released feature's constant)
 npm run fs -- doc opExtrude       # a name's signature and documentation, as the editor's hover shows it (std's too)
@@ -494,7 +495,25 @@ their lines, mostly where std's indentation is inconsistent. `--check` exits wit
 `fs check` also refuses two FeatureScripts with the same file name, in any folders: a new tab is paired with its
 file by name.
 
-`fs check` exits with 1 if it finds anything. A comment on a problem's line, or alone on the line before it, ignores it:
+### Strings files
+
+`fs gen` writes each feature's strings file beside it (`robotShaft.strings.txt`): its labels, options, descriptions and
+messages, to review wording as a diff. It lists only what the feature shows: the parameters its precondition declares,
+and the messages in the code it reaches, under the file they're in. A message shows its values by name (`The <name> has
+no length.`), a choice as `<long|short>`, and text only there sometimes in brackets. `message:` is one whose kind isn't
+plain from the code. `fs check` reports a strings file which is out of date.
+
+Some wording is worth a second look: `wording-...` notes, whose rules are in the style guide's "What `fs check`
+enforces". They're for the user to review, and never fail `fs check`, which only counts them. `fs check --wording` lists
+them, and `fs audit` lists a file's under **Wording to review**. Many are fine as they are:
+
+- For a string you add or change, reword it if the note's right, or leave it and show the user the note.
+- Don't reword other strings unasked.
+- `// fs check: ignore wording (why)` stops flagging a string the user has said is fine. It's optional.
+
+### Ignoring a problem
+
+`fs check` exits with 1 if it finds anything but notes on wording. A comment on a problem's line, or alone on the line before it, ignores it:
 `// fs check: ignore keyword-key (std's hole attributes name it "type")`, with the problem's code (in brackets after
 its message) and why. Undefined names are checked against the file, everything it imports
 (following `export import`), and the std library. Imports of other documents' Part Studios or Feature Studios (by

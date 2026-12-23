@@ -1,0 +1,34 @@
+Generated from robotBushing.fs by `fs gen` -- DO NOT EDIT
+
+Robot bushing
+=============
+Cut bores for bushings.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Sketch points to place bushings
+    Merge scope
+    Bushing: Vendor | Bore | Size | Material | Dimensions
+    Start plane: Start from sketch plane | Start from selected plane
+    Hole start plane or mate connector
+    Opposite direction
+    [Other options]
+        Auto assembly body
+            "Model a simple body where the part goes, which FRCDesign's Auto Assembly swaps for the part."
+
+Messages
+    error:   Choose a different bushing.
+
+Messages from core/bearing.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+    error:   No target parts selected for hole.  (Onshape's)
+    error:   The parts to cut aren't behind the sketch point. Check Opposite direction.
+    error:   Failed to cut the bore.
+    info:    FRCDesign's library doesn't have this part yet, so it isn't declared for Auto Assembly.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/stdHole.fs
+    error:   Select a start entity.  (Onshape's)
+    error:   Some Hole directions are not perpendicular to selected inputs.  (Onshape's)

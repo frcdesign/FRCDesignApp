@@ -1,0 +1,177 @@
+Generated from robotGear.fs by `fs gen` -- DO NOT EDIT
+
+Robot gear
+==========
+Create spur and bevel gears and cut gear racks into parts.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Gear type: Gear | Rack | Bevel | Internal
+    Size by: Teeth | Pitch circle
+    [Gear]
+        Teeth
+        Mating gear teeth
+        Shaft angle
+        Mating gear teeth
+        Pitch: 10 DP | 20 DP | 32 DP | Module 0.8 | Custom
+        Pitch type: Module | Diametral pitch | Circular pitch
+        Module
+        Diametral pitch
+        Circular pitch
+        Pressure angle
+        Thickness
+        Ring size: Ring thickness | Outside diameter
+        Ring thickness
+        Measured from: Root diameter | Pitch diameter | Tip diameter
+        Outside diameter
+        Flat top
+        Root fillet
+        [Root fillet]
+            Fillet type: Full | 1/3 | 1/4 | Router bit
+            Fillet type: Full | Router bit
+            Bit diameter
+    Sketch point to place gear
+    Pitch circle
+    Starting offset
+    [Starting offset]
+        Depth
+        Opposite direction
+        Start offset reference
+        Reference entity
+            "A reference point, planar edge, or plane to measure the offset from."
+    Face to cut
+    Measured from: Root diameter | Pitch diameter | Tip diameter
+    Align teeth
+    [Align teeth]
+        Angle reference
+        Angle
+        Opposite direction
+    Opposite end
+    Partial rack
+    [Partial rack]
+        Stop by: Teeth | Stop reference
+        Rack teeth
+        Stop reference
+        Stop distance
+    Helical gear
+    [Helical gear]
+        Herringbone gear
+        Helix angle
+        Hand: Right hand | Left hand
+    Add bore
+    [Add bore]
+        Bore: Hex | Round | Spline
+        Hex size: 1/2 in. | 3/8 in. | Custom
+        Width
+            "Across the hex's flats."
+        Diameter
+        Spline type: MAXSpline | SplineXL | SplineXS
+        Fit: Free | Close | None | Custom
+        Clearance
+        Entrance chamfer
+        [Entrance chamfer]
+            Chamfer distance
+    Gear pair
+    [Gear pair]
+        Mate selection: Teeth | Pitch circle
+        Mating gear teeth
+        Mate pitch circle
+        Angle reference
+        Angle
+        Opposite direction
+        Use gear's bore
+        Add bore
+        [Add bore]
+            Bore: Hex | Round | Spline
+            Hex size: 1/2 in. | 3/8 in. | Custom
+            Width
+                "Across the hex's flats."
+            Diameter
+            Spline type: MAXSpline | SplineXL | SplineXS
+            Fit: Free | Close | None | Custom
+            Clearance
+            Entrance chamfer
+            [Entrance chamfer]
+                Chamfer distance
+    [Other options]
+        Offset profile
+        Profile offset
+        Opposite direction
+        Add mate connector
+        Center to center adjustment
+
+Messages
+    message: Pitch diameter is <value>.
+    message: <info> Outside diameter is <outside radius>.
+    message: <info> Gear centers are <value> apart.
+    message: Bore cuts into <gear|mating gear> teeth, decrease bore size< or thickness, or increase teeth.| or increase teeth.>
+    error:   Ring thickness is too small, increase the value.
+    error:   Outside diameter is too small, increase the value.
+    error:   Failed to create gear teeth.
+    error:   Bit diameter is too large for the tooth profile.
+    error:   Select a mate pitch circle.
+    error:   Mate pitch circle must be parallel to gear.
+    error:   Mate pitch circle is too small for this pitch, select a larger circle.
+    error:   Mate pitch circle is centered on gear, select a circle beside it.
+    message: Mate pitch circle is not a whole number of teeth, using nearest (<mate teeth> teeth).
+    message: Mate pitch circle is not the center to center distance away, gears will not mesh.
+    error:   Shaft angle is too large for a bevel gear, decrease the value or increase mating gear teeth.
+    error:   Shaft angle is too large for a bevel mating gear, decrease the value or decrease mating gear teeth.
+    error:   Thickness is too small, increase the value.
+    error:   Selected thickness is too large, decrease the value.
+    error:   Failed to create bevel gear teeth.
+    error:   Failed to cut router bit slots.
+    error:   Failed to cut bevel gear teeth.
+    error:   Select a pitch circle.
+    error:   Pitch circle is too small for this pitch, select a larger circle.
+    message: Pitch circle is not a whole number of teeth, using nearest (<teeth> teeth).
+    error:   Select a face to cut teeth into.
+    error:   Failed to offset face.
+    error:   Select an angle reference.
+    error:   Angle reference must cross the face.
+    error:   Angle reference could not be projected onto the face.
+    error:   Failed to find edge to cut along.
+    error:   Face to cut is too short for a tooth.
+    error:   Failed to cut rack teeth.
+    error:   Stop reference must be a point.
+    error:   Stop distance is too small for a tooth, increase the value.
+    error:   Failed to create rack teeth.
+    error:   Cannot cut teeth on a concave face.
+    error:   Face to cut is too small for this pitch.
+    message: Face to cut is not a whole number of teeth, cutting nearest (<teeth> teeth).
+    error:   Stop reference could not be projected onto the face.
+
+Messages from core/bore.fs
+    error:   Failed to cut bore.
+    error:   The bore is bigger than the part.
+    error:   Failed to chamfer bore.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/mounting.fs
+    error:   The angle reference is on the axis, so it doesn't give an angle.
+    error:   The angle reference must be parallel to the location's plane.
+    error:   The angle reference must be a point, circle, or line.
+
+Messages from core/startOffset.fs
+    error:   Selected start offset bound entity is not planar.  (Onshape's)
+    error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
+    error:   Select a valid start offset entity.
+
+Messages from released/gear/gearCommon.fs
+    error:   Profile offset is too small, increase the value.
+    error:   Too few teeth for a gear, increase teeth.
+    error:   Profile offset is too large, decrease the value.
+    error:   Could not create full root fillet.
+    error:   Profile offset is larger than the bit's radius, decrease profile offset or increase bit diameter.
+    error:   Bit diameter is too large, decrease the value.
+    error:   Mating gear teeth is too large for an internal gear, decrease the value or increase teeth.
+    error:   Too few teeth for an internal gear, increase teeth.
+    error:   Bit diameter is too large for the tooth profile.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.
