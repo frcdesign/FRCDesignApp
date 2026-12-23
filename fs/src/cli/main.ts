@@ -2217,20 +2217,25 @@ async function evaluate(config: Config, args: Args): Promise<number> {
 
 async function audit(config: Config, args: Args): Promise<number> {
     const { auditFeature } = await import("./audit.ts");
+    const { loadFeature } = await import("./ui.ts");
     const { loadPartSetViews } = await import("./configurations-node.ts");
-    const { featureParts, parseChoices } = await import("./render.ts");
+    const { featureParts, featureStudios, parseChoices } = await import("./render.ts");
     const path = args.file as string;
     if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
     const feature: string | null = args.feature ?? null;
     const choices = parseChoices((args.set as string[]) ?? []);
+    // Fails for a file whose feature isn't named before building its parts, which takes a while
+    loadFeature(projectOf(config), config.stdDir, path, feature);
     const built = await featureParts(config, path, feature, choices);
+    const app = built && (await import("./app-preview.ts").then(async ({ appPreview }) => appPreview(config, await featureStudios(config, path, feature), built.open)));
     const { page, summary, parts, warnings } = auditFeature(config, projectOf(config), path, {
         feature,
         theme: args.theme,
         artifact: args.artifact,
         views: await loadPartSetViews(config, nodeFiles, path),
         parts: built?.parts,
-        open: built?.open ?? { "": choices }
+        open: built?.open ?? { "": choices },
+        app
     });
     const output = args.output ? (args.output as string) : join(config.root, ".fs-audit", `${args.feature || stem(path)}.html`);
     mkdirs(dirname(resolve(output)));

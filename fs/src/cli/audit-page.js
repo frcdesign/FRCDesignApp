@@ -18,6 +18,7 @@
   tabs.forEach((tab, index) => tab.addEventListener("click", () => {
     tabs.forEach((each, i) => each.setAttribute("aria-pressed", String(i === index)));
     studios.forEach((studio, i) => { studio.hidden = i !== index; });
+    toApp({ type: "show", target: studios[index].dataset.target });
   }));
 
   // The part built with a panel's choices: every input it was built with agrees
@@ -37,8 +38,24 @@
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === name)));
     image.hidden = !part.pictures[name];
     if (part.pictures[name]) image.src = part.pictures[name];
-    studio.querySelector(".facts").innerHTML = part.facts;
-    studio.querySelector(".facts").classList.remove("stale");
+    showFacts(studio.querySelector(".facts"), part);
+  }
+
+  function element(tag, text) {
+    const made = document.createElement(tag);
+    made.textContent = text;
+    return made;
+  }
+
+  function showFacts(box, part) {
+    const list = document.createElement("dl");
+    for (const [label, value, link] of part.facts) {
+      const detail = element("dd", link ? "" : value);
+      if (link) detail.append(Object.assign(element("a", value), { href: link, target: "_blank", rel: "noopener" }));
+      list.append(element("dt", label), detail);
+    }
+    box.replaceChildren(element("h2", part.name), list);
+    box.classList.remove("stale");
   }
 
   // What to say in chat, for a page that can't save what's chosen
@@ -101,12 +118,16 @@
   window.claude?.use?.("db").then((found) => { db = found; studios.forEach(note); save(); }, () => {});
 
   let timer;
-  function chosen(studio, set) {
-    const target = studio.dataset.target;
-    values.set(studio, set);
+  function saveSoon(target, set) {
     clearTimeout(timer);
     unsaved.set(target, set);
     timer = setTimeout(save, 500);
+  }
+
+  function chosen(studio, set) {
+    const target = studio.dataset.target;
+    values.set(studio, set);
+    saveSoon(target, set);
     if (!shown.has(studio)) return;
     const part = builtWith(target, set);
     studio.querySelector(".request").hidden = !!part;
@@ -125,4 +146,50 @@
     if (event.data.fsChosen) chosen(studio, event.data.fsChosen);
   });
   for (const studio of studios) studio.querySelector(".dialog-frame").contentWindow.postMessage({ fsMeasure: true }, "*");
+
+  // The app's insert menu, in a frame of its own: it builds whatever is chosen in it (see app-preview.ts)
+  const bench = document.querySelector(".bench"), appData = document.getElementById("app-data");
+  let appFrame = null;
+  const target = () => studios.find((studio) => !studio.hidden).dataset.target;
+
+  function toApp(message) {
+    appFrame?.contentWindow.postMessage({ fsPreview: message }, "*");
+  }
+
+  async function unpack(packed) {
+    const bytes = Uint8Array.from(atob(packed), (letter) => letter.charCodeAt(0));
+    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  }
+
+  async function startApp() {
+    const { page, data, kernel } = JSON.parse(appData.textContent);
+    const [html, json, bytes] = await Promise.all([page, data, kernel].map(unpack));
+    const text = (each) => new TextDecoder().decode(each);
+    const isDark = getComputedStyle(document.documentElement).colorScheme === "dark";
+    const facts = document.querySelector(".app .facts");
+    window.addEventListener("message", (event) => {
+      const message = event.source === appFrame?.contentWindow && event.data?.fsPreview;
+      if (!message) return;
+      if (message.type === "ready") toApp({ type: "start", data: JSON.parse(text(json)), kernel: bytes, target: target(), isDark });
+      if (message.type === "chosen") saveSoon(message.target, message.values);
+      if (message.type === "part" && message.target === target()) {
+        if (message.part) showFacts(facts, message.part);
+        else facts.classList.add("stale");
+      }
+    });
+    appFrame = Object.assign(document.createElement("iframe"), { className: "app-frame", title: "In the app", srcdoc: text(html) });
+    document.querySelector(".app-stage").replaceChildren(appFrame);
+  }
+
+  function setMode(mode) {
+    bench.classList.toggle("in-app", mode === "app");
+    document.querySelectorAll(".modes button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+  }
+
+  if (appData) {
+    document.querySelectorAll(".modes button").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+    startApp().catch((error) => {
+      document.querySelector(".app-note").textContent = `This browser can’t show the app’s insert menu: ${error.message}`;
+    });
+  }
 })();

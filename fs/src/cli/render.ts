@@ -20,6 +20,7 @@ import { type Config, type PartSet } from "./config.ts";
 import { configuredStudios, type Combination, type ConfiguredStudio } from "./configured-studios.ts";
 import { loadDefinition } from "./definitions.ts";
 import { highlightsOf, meshPart, metadata, type PartMesh } from "./part-mesh.ts";
+import { partFacts, partName } from "./part-facts.ts";
 import { pageMesh } from "./page-mesh.ts";
 import { type PageEntry, partPage } from "./part-page.ts";
 import { stepFile } from "./part-step.ts";
@@ -35,7 +36,7 @@ export interface StudioRef {
     featureModule: string;
 }
 
-function label(ref: StudioRef): string {
+export function label(ref: StudioRef): string {
     return `${ref.partSet.name}/${ref.studio.name}`;
 }
 
@@ -437,33 +438,6 @@ export async function featureStudios(config: Config, path: string, feature?: str
 /** The size of the audit page's pictures, in pixels: twice what a phone shows them at, so their mate connectors are too. */
 const PICTURE_SIZE = 720;
 
-const millimeters = (meters: number): string => String(Number((meters * 1000).toPrecision(4)));
-
-/** What a built part is, as the audit page lists it. */
-function partFacts(info: Record<string, unknown>): AuditPart["facts"] {
-    const part = ((info.parts as Record<string, unknown>[])[0] ?? {}) as {
-        vendor?: string;
-        partNumber?: string;
-        description?: string;
-        material?: string;
-        mass?: number;
-        threads?: { size: string; external: boolean }[];
-    };
-    const link = /^https?:/.test(part.description ?? "") ? part.description : undefined;
-    const size = (info.bounds as { size: number[] }).size;
-    const mates = info.mateConnectors as { id: string }[];
-    const facts: AuditPart["facts"] = [];
-    if (part.vendor) facts.push(["Vendor", part.vendor]);
-    if (part.partNumber) facts.push(link ? ["Part number", part.partNumber, link] : ["Part number", part.partNumber]);
-    else if (link) facts.push(["Link", link.replace(/^https?:\/\/(www\.)?/, ""), link]);
-    if (part.material) facts.push(["Material", part.material]);
-    if (part.mass) facts.push(["Mass", `${(part.mass * 1000).toFixed(2)} g`]);
-    facts.push(["Size", `${size.map(millimeters).join(" × ")} mm`]);
-    if (part.threads?.length) facts.push(["Threads", part.threads.map((thread) => `${thread.size} ${thread.external ? "external" : "internal"}`).join(", ")]);
-    if (mates.length) facts.push(["Mate connectors", mates.map((mate) => mate.id).join(", ")]);
-    return facts;
-}
-
 function auditPart(evaluator: Evaluator, ref: StudioRef, combination: Combination): AuditPart {
     const part: AuditPart = { target: label(ref), configuration: combination, name: configurationName(ref.studio, combination), facts: [], pictures: {} };
     let model: GeometryModel;
@@ -479,7 +453,7 @@ function auditPart(evaluator: Evaluator, ref: StudioRef, combination: Combinatio
     return {
         ...part,
         ...(status ? { status } : {}),
-        name: (info.parts as { name?: string }[])[0]?.name ?? part.name,
+        name: partName(info) ?? part.name,
         facts: partFacts(info),
         pictures: pictures(highlightedMesh(model, ref, status))
     };

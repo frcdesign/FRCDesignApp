@@ -12,11 +12,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterAll, describe, expect, it } from "vitest";
 
+import { previewData } from "../src/cli/app-preview.ts";
 import { type Audit, auditFeature, auditPage, auditSections } from "../src/cli/audit.ts";
 import { openInVsCode } from "../src/cli/audit-node.ts";
 import { loadConfig } from "../src/cli/config.ts";
 import { loadPartSetViews } from "../src/cli/configurations-node.ts";
 import { findChromium } from "../src/cli/ui-node.ts";
+import { featureStudios } from "../src/cli/render.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 
 const ROOT = nodeFiles.resolve(fileURLToPath(new URL("../..", import.meta.url)));
@@ -117,6 +119,26 @@ describe("fs audit", () => {
         expect(audited.page.startsWith("<title>Bearing hat part audit</title>")).toBe(true);
         expect(audited.page).toContain("<h1>Bearing hat part</h1>");
         expect(page).toContain("<title>UI test bench audit</title>");
+        // It opens on the app's insert menu, where it has one
+        expect(audited.page).toContain('<section class="bench">');
+        const app = { page: "PAGE", data: "DATA", kernel: "KERNEL" };
+        const withApp = auditFeature(config, config.project(nodeFiles), path, { views, app }).page;
+        expect(withApp).toContain('<section class="bench in-app">');
+        expect(withApp).toContain(`<script type="application/json" id="app-data">${JSON.stringify(app)}</script>`);
+    });
+
+    it("the app's preview has each studio as a release records it, and what it renders from", async () => {
+        const refs = await featureStudios(config, `${ROOT}/featurescripts/customPulleys/customPulley.fs`);
+        const target = "ftcCustomPulleys/customPulley";
+        const { studios, sources, files } = await previewData(config, refs, { [target]: { teeth: "30" } });
+        expect(studios.map((studio) => [studio.target, studio.isFtc, studio.selection])).toEqual([
+            ["customPulleys/customPulley", false, undefined],
+            [target, true, { teeth: "30" }]
+        ]);
+        expect(studios[0]!.record.groups?.map((group) => group.name)).toEqual(["Flanges", "Bore", "Front boss", "Back boss"]);
+        expect(studios[0]!.record.records.length).toBeGreaterThan(0);
+        expect(Object.keys(sources)).toEqual(["customPulleys", "ftcCustomPulleys"]);
+        expect(files).toHaveProperty("featurescripts/customPulleys/customPulley.fs");
     });
 
     it("open asks VS Code for the preview", () => {

@@ -21,6 +21,16 @@ interface Pending {
     reject: (error: Error) => void;
 }
 
+let startWorker = () =>
+    new Worker(new URL("./render-worker.ts", import.meta.url), {
+        type: "module"
+    });
+
+/** For the part preview, which has no server to load the app's worker from. */
+export function setRenderWorker(start: () => Worker): void {
+    startWorker = start;
+}
+
 let worker: Worker | undefined;
 let nextId = 0;
 const pending = new Map<number, Pending>();
@@ -44,9 +54,7 @@ function restartWorker(): void {
 
 function getWorker(): Worker {
     if (worker === undefined) {
-        worker = new Worker(new URL("./render-worker.ts", import.meta.url), {
-            type: "module"
-        });
+        worker = startWorker();
         worker.onmessage = (event: MessageEvent<RenderReply>) => {
             const reply = event.data;
             const waiting = pending.get(reply.id);

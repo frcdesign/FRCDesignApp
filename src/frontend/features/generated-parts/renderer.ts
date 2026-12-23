@@ -37,10 +37,7 @@ function cacheUrl(ticket: RenderTicketOut, kind: PartFileKind): string {
                 `${encodeURIComponent(id)}=${encodeURIComponent(option)}`
         )
         .join("&");
-    return new URL(
-        `/__generated-parts/${ticket.release}/r${ticket.rendererVersion}/${ticket.studio}/${kind}?${choices}`,
-        window.location.origin
-    ).href;
+    return `/__generated-parts/${ticket.release}/r${ticket.rendererVersion}/${ticket.studio}/${kind}?${choices}`;
 }
 
 /** Cache Storage is missing outside a secure context and may refuse in a private window: a miss, then. */

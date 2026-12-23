@@ -26,6 +26,7 @@ import { configurationPage, configurationScript, type StudioView } from "./confi
 import { dialogData, pageScript, type DialogData } from "./live-dialog.ts";
 import { findTables, findUses, lookupParameters, sourceEvaluator, TABLE_STYLE, type Table, tableSection } from "./lookup-tables.ts";
 import type { SetByLoader } from "./set-by.ts";
+import type { PartFacts } from "./part-facts.ts";
 import { renderFeature } from "./ui.ts";
 
 /** Where a dialog's parameters are, in a page `fs ui` renders */
@@ -170,8 +171,7 @@ export interface AuditPart {
     /** Input id to option id */
     configuration: Readonly<Record<string, string>>;
     name: string;
-    /** What it is: labels and values, with a link for a value which has one */
-    facts: [label: string, value: string, link?: string][];
+    facts: PartFacts;
     /** Each of `PICTURE_VIEWS`, as a PNG's data URI */
     pictures: Record<string, string>;
     /** An error's part wasn't built: its pictures, if it has any, are of what's wrong */
@@ -180,6 +180,16 @@ export interface AuditPart {
 
 /** The settings each dialog opens at: by its studio's target, or `""` for a feature's own dialog. */
 export type OpenSettings = Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+/**
+ * FRCDesignApp's insert menu for the page's studios (app-preview.ts), each part deflated and in base64: its page, its
+ * data (`PreviewData`, as JSON), and the solid modeler's WebAssembly.
+ */
+export interface AppPreview {
+    page: string;
+    data: string;
+    kernel: string;
+}
 
 export interface AuditPage {
     title: string;
@@ -203,6 +213,8 @@ export interface AuditPage {
     /** The parts built for the page: a studio's first is what its panel opens at */
     parts?: readonly AuditPart[];
     open?: OpenSettings;
+    /** Shown first, with the configuration panels a click away */
+    app?: AppPreview;
 }
 
 /**
@@ -211,9 +223,11 @@ export interface AuditPage {
  *
  * A choice whose part wasn't built says so. Where the page has a database (a published Artifact which declares `db`),
  * every choice is saved in its `choices` collection, for Claude to build; elsewhere, a button copies it.
+ *
+ * With `app`, a part set's page opens on the app's insert menu, which builds whatever is chosen in it.
  */
 export function auditPage(page: AuditPage): string {
-    const { source, tables = [], artifact = false, configurations = [], parts = [], open = {} } = page;
+    const { source, tables = [], artifact = false, configurations = [], parts = [], open = {}, app } = page;
     const panels: ConfigurationPanel[] = configurations.length ? [...configurations] : [["Dialog", page.shell, page.script, ""]];
     const tabs =
         panels.length > 1
@@ -240,16 +254,17 @@ export function auditPage(page: AuditPage): string {
     const count = others.length
         ? `<span class="count bad">${others.length}</span>`
         : `<span class="count">${wording.length ? `${wording.length} on wording` : "None"}</span>`;
-    const data = parts.map((part) => ({ ...part, facts: factsHtml(part) }));
     const body = `<main data-file="${htmlEscape(source, true)}">
 <h1>${heading}</h1>
 <p class="source">${htmlEscape(source)}</p>
-<section class="bench">
-${tabs}${bench}</section>
+<section class="bench${app ? " in-app" : ""}">
+${app ? APP_MODES : ""}${tabs}${app ? APP_BENCH : ""}${bench}</section>
 ${section("problems", "Problems", sections.problems, count, others.length > 0)}${
         tables.length ? section("tables", "Lookup tables", sections.tables, `<span class="count">${tables.length}</span>`) : ""
     }${page.writeup !== null ? section("writeup", "Writeup", sections.writeup) : ""}</main>
-<script type="application/json" id="parts-data">${safe(JSON.stringify(data))}</script>
+<script type="application/json" id="parts-data">${jsonScript(parts)}</script>${
+        app ? `\n<script type="application/json" id="app-data">${jsonScript(app)}</script>` : ""
+    }
 <script>${safe(AUDIT_PAGE_SCRIPT)}</script>
 `;
     // The page's side gutter clears a phone's side system bar (see the style's body)
@@ -274,13 +289,13 @@ const PICTURE =
         ([view, label], index) => `<button type="button" data-view="${view}" aria-pressed="${index === 0}">${label}</button>`
     ).join("")}</div></figure>\n`;
 
-function factsHtml(part: AuditPart): string {
-    const rows = part.facts.map(([label, value, link]) => {
-        const text = htmlEscape(value);
-        return `<dt>${htmlEscape(label)}</dt><dd>${link ? `<a href="${htmlEscape(link, true)}" target="_blank" rel="noopener">${text}</a>` : text}</dd>`;
-    });
-    return `<h2>${htmlEscape(part.name)}</h2><dl>${rows.join("")}</dl>`;
-}
+/** Which of a part set's two dialogs the page shows: the app's insert menu, or Onshape's configuration panels */
+const APP_MODES =
+    '<div class="modes"><button type="button" data-mode="app" aria-pressed="true">In the app</button>' +
+    '<button type="button" data-mode="onshape" aria-pressed="false">In Onshape</button></div>\n';
+
+const APP_BENCH =
+    '<div class="app"><div class="app-stage"><p class="app-note">Loading the app’s insert menu…</p></div><div class="facts"></div></div>\n';
 
 /** `text.replace(find, replacement, 1)`, taking `replacement` as it is (no `$` patterns). */
 function replaceFirst(text: string, find: string, replacement: string): string {
@@ -301,6 +316,11 @@ function frame(label: string, shell: string, script: string, settings: Readonly<
 /** A script, safe in a page's script element. */
 function safe(script: string): string {
     return script.replaceAll("</", "<\\/");
+}
+
+/** A value as JSON, in a page's `application/json` script element: nothing in it reads as markup. */
+function jsonScript(value: unknown): string {
+    return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
 /** The sections' styles, using the page's colors: --fg, --bg, --muted, --line, --head, --code, --accent, and --empty */
@@ -360,6 +380,8 @@ export interface AuditOptions {
     parts?: readonly AuditPart[] | undefined;
     /** What its dialogs open at, checked by the caller */
     open?: OpenSettings;
+    /** The app's insert menu for its Part Studios (app-preview.ts) */
+    app?: AppPreview | undefined;
     setBy?: SetByLoader;
 }
 
@@ -416,7 +438,8 @@ export function auditFeature(config: Config, project: Project, path: string, opt
         configurations,
         ...(options.artifact ? { artifact: true } : {}),
         ...(options.parts ? { parts: options.parts } : {}),
-        ...(options.open ? { open: options.open } : {})
+        ...(options.open ? { open: options.open } : {}),
+        ...(options.app ? { app: options.app } : {})
     });
     const shown = configurations.length
         ? `${configurations.length} Part Studio configurations`
