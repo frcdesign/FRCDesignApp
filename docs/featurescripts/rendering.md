@@ -2,7 +2,7 @@
 
 `fs render` builds FeatureScript-backed parts without Onshape and draws them. These are the part sets' configurations:
 fasteners, bearings, and whatever else `fs.toml`'s `[parts]` declares (see [parts.md](parts.md)). It runs their
-FeatureScript in the evaluator, with the operations modeling real geometry on OpenCascade. So a part can be shown, and
+FeatureScript in the evaluator, with the operations modeling real geometry on brepkit. So a part can be shown, and
 a change to one checked, without opening Onshape or spending API calls.
 
 ```
@@ -13,8 +13,9 @@ npm run fs -- render fasteners --check-all                      # build every co
 npm run fs -- render bearings --all -o <dir>                    # every configuration, as a catalog for FRCDesignApp
 ```
 
-OpenCascade is opencascade.js, a WebAssembly build, a devDependency. `loadGeometryKernel()`
-(`fs/src/eval/geometry-node.ts`) loads it in a few seconds, once per process.
+[brepkit](https://github.com/andymai/brepkit) (`brepkit-wasm`) is a solid modeler built for WebAssembly, licensed
+AGPL-3.0. `loadGeometryKernel()` (`fs/src/eval/geometry-node.ts`) loads it, once per process. Its version is pinned:
+check a new one by rendering some of each part set's configurations with both.
 
 ## What it writes
 
@@ -25,9 +26,9 @@ To `.fs-render/<targets>/` (or `-o`), for each configuration (`<set>-<studio>-<c
   in software (`fs/src/cli/raster.ts`), so it needs no browser or GPU and draws the same anywhere.
 - `.json`: what it is: name, vendor, part number, material, density, appearance, volume, mass, center of mass, size,
   threads and mate connectors. Threads come from the hole attributes threading it, as std's External thread and Hole
-  set them.
-- `.step`, with `--step`: its solids as STEP, written with OpenCascade's XDE (`fs/src/cli/part-step.ts`), in
-  millimeters. Each solid is named as the part is and colored as its appearance; a face with its own, like a nylock's
+  set them. Volume is exact, and the center of mass is measured on a mesh, to within about 0.01 mm.
+- `.step`, with `--step`: its solids as STEP, in millimeters. brepkit writes the geometry, and
+  `fs/src/cli/part-step.ts` adds the names and colors. Each solid is named as the part is and colored as its appearance; a face with its own, like a nylock's
   insert, keeps it. Mate connectors and cosmetic threads aren't STEP geometry, so they're only in the `.json`.
 
 And `index.html`, a page showing them all in 3D (below), unless `--no-page`.
@@ -102,19 +103,20 @@ Std's own FeatureScript runs on top of them unchanged. Without `geometry`, they'
 (`fs/src/eval/build-part.ts`) runs a feature in a context with Onshape's default geometry, and reports its error if it
 fails.
 
-- **The model** (`GeometryModel`): the context's bodies (solid, sheet, wire, point, mate connector), each an
-  OpenCascade shape. Every face, edge and vertex in them is named by a transient id, as `qTransient` names them, and
+- **The model** (`GeometryModel`): the context's bodies (solid, sheet, wire, point, mate connector), each with
+  its shape in the model's `Solids` (`fs/src/eval/solids.ts`), which wraps brepkit. Every face, edge and vertex in them is named by a transient id, as `qTransient` names them, and
   knows the operation that created it, which `qCreatedBy` finds them by. Bodies are replaced, never changed, so a
   feature's rollback (`@abortFeature`) restores them as they were at its `@startFeature`.
 - **Sketches**: a solved sketch's entities become edges on its plane (a wire body): lines, arcs, circles and fit
-  splines. The regions they bound become faces (a sheet body), found by splitting a face larger than the sketch by its
-  edges, so a circle inside another makes a ring and a disk. `qSketchRegion`'s `filterInnerLoops` leaves out the
+  splines. The regions they bound become faces (a sheet body), which `fs/src/eval/regions.ts` finds by cutting the
+  curves where they meet and tracing what they enclose. So a circle inside another makes a ring and a disk. A spline
+  that crosses another curve is an error. `qSketchRegion`'s `filterInnerLoops` leaves out the
   regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
   which every part set's are.
 - **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
   deleting bodies, and construction planes and points. A boolean's result keeps the identity of what it changed (a
   union's first tool, a subtraction's targets); an intersection's is new. Faces it splits or trims keep their creator,
-  from OpenCascade's history.
+  found by the surface they're on.
 - **Queries**: transient, nothing, everything, union, intersection, subtraction, created by, sketch region, cap
   entity, body type, entity filter, owned by body, owner body, sketch and construction filters, nth element, geometry
   type, and contains point.
@@ -125,8 +127,13 @@ What it doesn't model is an error naming the built-in or query (`@opFillet isn't
 `Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in
 `geometry.ts`, with a test in `fs/tests/geometry.test.ts`. Threads are cosmetic, as in Onshape.
 
-opencascade.js's typings give each enum member as `{}`, so `geometry.ts` passes them cast. Its build has no
-`TColgp_HArray1OfPnt`, so a fit spline is approximated through its points (within 1e-9 m) rather than interpolated.
+Two things about brepkit shape how it's used:
+
+- **It can't intersect surfaces that only just touch**, like a cone tangent to a flat. It answers with a triangle mesh,
+  which `Solids` makes an error. Move one surface slightly past the other in the FeatureScript, as nuts' chamfers are
+  (`chamferStart` in `featurescripts/fasteners/fasteners.fs`).
+- **Its revolve splits a profile with an arc in it into quarters.** `fs/src/eval/revolved.ts` writes such a profile's
+  full revolve as STEP, its faces whole, which brepkit reads.
 
 ## Checking it
 
@@ -146,9 +153,9 @@ Worker and the renderer Container run it, as `fs render` does (see
   built.
 - **`renderPart`** builds one configuration from a source and returns its files by kind: `300x300` and `70x40` PNGs
   from the `iso` view, its STEP file, and its metadata as JSON.
-- **The same bytes everywhere.** PNGs are deflated with fflate, and the STEP header's time is fixed, so a render's
-  files depend on its inputs alone.
+- **The same files everywhere.** PNGs are deflated with fflate, and the STEP header's time is fixed. A coordinate's last
+  digit can differ between a browser and Node, whose trigonometry differs.
 - **`RENDERER_VERSION`** keys every cached file. Bump it whenever a render's output may change: the evaluator, the
-  mesher, the rasterizer, the STEP writer, std, or opencascade.js. FRCDesignApp's copy in
+  mesher, the rasterizer, the STEP writer, std, or brepkit-wasm. FRCDesignApp's copy in
   `src/backend/features/generated-parts/render-contract.ts` must match it; `scripts/featurescripts-bundle.test.ts`
   checks they do.

@@ -5,7 +5,7 @@
  */
 
 import { zlibSync } from "fflate";
-import { add, cross, dot, norm, scale, sub, unit, type Vec3 } from "../eval/geometry.ts";
+import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import { EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
@@ -29,6 +29,14 @@ export interface Image {
     pixels: Float32Array;
     /** Coverage, 0 (background) to 1, row by row */
     alpha: Float32Array;
+}
+
+/** A primitive to shade: its color in linear light, and its vertices' normals and places on the screen. */
+interface Surface {
+    color: Vec3;
+    normals: ArrayLike<number>;
+    x: Float64Array;
+    y: Float64Array;
 }
 
 /** The view's axes: right, up, and toward the viewer. */
@@ -85,52 +93,86 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
     const half = unit(add(lightA, toward));
     const metallic = mesh.metallic;
 
-    for (const primitive of mesh.primitives) {
-        // Lit in linear light
-        const color = primitive.color.slice(0, 3).map((c) => c ** 2.2) as Vec3;
-        const count = primitive.positions.length / 3;
-        const screen: Vec3[] = [];
-        const normals: Vec3[] = [];
+    // Depth first, so only each sample's nearest triangle is shaded
+    const nearest = new Int32Array(nx * ny).fill(-1);
+    const triangles: { a: number; b: number; c: number; surface: Surface }[] = [];
+    for (const { color, positions, normals, indices } of mesh.primitives) {
+        const count = positions.length / 3;
+        const surface: Surface = {
+            // Lit in linear light
+            color: color.slice(0, 3).map((c) => c ** 2.2) as Vec3,
+            normals,
+            x: new Float64Array(count),
+            y: new Float64Array(count)
+        };
+        const { x: sx, y: sy } = surface;
+        const sz = new Float64Array(count);
         for (let i = 0; i < count; i++) {
-            screen.push(toScreen([primitive.positions[i * 3]!, primitive.positions[i * 3 + 1]!, primitive.positions[i * 3 + 2]!]));
-            const n: Vec3 = [primitive.normals[i * 3]!, primitive.normals[i * 3 + 1]!, primitive.normals[i * 3 + 2]!];
-            normals.push(norm(n) > 0 ? unit(n) : n);
+            [sx[i], sy[i], sz[i]] = toScreen([positions[i * 3]!, positions[i * 3 + 1]!, positions[i * 3 + 2]!]);
         }
-        for (let t = 0; t < primitive.indices.length; t += 3) {
-            const [a, b, c] = [primitive.indices[t]!, primitive.indices[t + 1]!, primitive.indices[t + 2]!];
-            const [pa, pb, pc] = [screen[a]!, screen[b]!, screen[c]!];
-            const area = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]);
+        for (let t = 0; t < indices.length; t += 3) {
+            const [a, b, c] = [indices[t]!, indices[t + 1]!, indices[t + 2]!];
+            const [ax, ay, az] = [sx[a]!, sy[a]!, sz[a]!];
+            const [bx, by, bz] = [sx[b]!, sy[b]!, sz[b]!];
+            const [cx, cy, cz] = [sx[c]!, sy[c]!, sz[c]!];
+            const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
             if (Math.abs(area) < 1e-12) continue;
-            const xmin = Math.max(Math.floor(Math.min(pa[0], pb[0], pc[0])), 0);
-            const xmax = Math.min(Math.ceil(Math.max(pa[0], pb[0], pc[0])), nx - 1);
-            const ymin = Math.max(Math.floor(Math.min(pa[1], pb[1], pc[1])), 0);
-            const ymax = Math.min(Math.ceil(Math.max(pa[1], pb[1], pc[1])), ny - 1);
+            const id = triangles.push({ a, b, c, surface }) - 1;
+            const xmin = Math.max(Math.floor(Math.min(ax, bx, cx)), 0);
+            const xmax = Math.min(Math.ceil(Math.max(ax, bx, cx)), nx - 1);
+            const ymin = Math.max(Math.floor(Math.min(ay, by, cy)), 0);
+            const ymax = Math.min(Math.ceil(Math.max(ay, by, cy)), ny - 1);
             for (let y = ymin; y <= ymax; y++) {
                 const gy = y + 0.5;
                 for (let x = xmin; x <= xmax; x++) {
                     const gx = x + 0.5;
-                    const w0 = ((pb[0] - gx) * (pc[1] - gy) - (pb[1] - gy) * (pc[0] - gx)) / area;
-                    const w1 = ((pc[0] - gx) * (pa[1] - gy) - (pc[1] - gy) * (pa[0] - gx)) / area;
+                    const w0 = ((bx - gx) * (cy - gy) - (by - gy) * (cx - gx)) / area;
+                    if (w0 < -1e-6) continue;
+                    const w1 = ((cx - gx) * (ay - gy) - (cy - gy) * (ax - gx)) / area;
                     const w2 = 1 - w0 - w1;
-                    if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) continue;
-                    const depth = w0 * pa[2] + w1 * pb[2] + w2 * pc[2];
+                    if (w1 < -1e-6 || w2 < -1e-6) continue;
+                    const depth = w0 * az + w1 * bz + w2 * cz;
                     const index = y * nx + x;
                     if (!(depth > depths[index]!)) continue;
                     depths[index] = depth;
-                    covered[index] = 1;
-                    let n = add(add(scale(normals[a]!, w0), scale(normals[b]!, w1)), scale(normals[c]!, w2));
-                    n = norm(n) > 1e-12 ? unit(n) : n;
-                    if (dot(n, toward) < 0) n = scale(n, -1);
-                    const diffuse = 0.62 * clamp(dot(n, lightA)) + 0.22 * clamp(dot(n, lightB));
-                    const ambient = 0.2 + 0.08 * Math.max(-1, Math.min(1, n[2]));
-                    const specular = clamp(dot(n, half)) ** (metallic ? 24 : 40) * (metallic ? 0.45 : 0.22);
-                    for (let k = 0; k < 3; k++) {
-                        const base = color[k]! * (ambient + diffuse * (1 - 0.35 * metallic));
-                        const tint = color[k]! * metallic + (1 - metallic);
-                        image[index * 3 + k] = clamp(base + specular * tint) ** (1 / 2.2);
-                    }
+                    nearest[index] = id;
                 }
             }
+        }
+    }
+
+    // Written out by component: this runs for every sample of every thumbnail
+    for (let index = 0; index < nearest.length; index++) {
+        if (nearest[index]! < 0) continue;
+        covered[index] = 1;
+        const { a, b, c, surface } = triangles[nearest[index]!]!;
+        const { x: sx, y: sy, normals, color } = surface;
+        const gx = (index % nx) + 0.5;
+        const gy = Math.floor(index / nx) + 0.5;
+        const area = (sx[b]! - sx[a]!) * (sy[c]! - sy[a]!) - (sy[b]! - sy[a]!) * (sx[c]! - sx[a]!);
+        const w0 = ((sx[b]! - gx) * (sy[c]! - gy) - (sy[b]! - gy) * (sx[c]! - gx)) / area;
+        const w1 = ((sx[c]! - gx) * (sy[a]! - gy) - (sy[c]! - gy) * (sx[a]! - gx)) / area;
+        const w2 = 1 - w0 - w1;
+        let n0 = normals[a * 3]! * w0 + normals[b * 3]! * w1 + normals[c * 3]! * w2;
+        let n1 = normals[a * 3 + 1]! * w0 + normals[b * 3 + 1]! * w1 + normals[c * 3 + 1]! * w2;
+        let n2 = normals[a * 3 + 2]! * w0 + normals[b * 3 + 2]! * w1 + normals[c * 3 + 2]! * w2;
+        // Toward the viewer, and of length 1
+        const length = Math.sqrt(n0 * n0 + n1 * n1 + n2 * n2) || 1;
+        const facing = (n0 * toward[0] + n1 * toward[1] + n2 * toward[2] < 0 ? -1 : 1) / length;
+        n0 *= facing;
+        n1 *= facing;
+        n2 *= facing;
+        const diffuse =
+            0.62 * clamp(n0 * lightA[0] + n1 * lightA[1] + n2 * lightA[2]) + 0.22 * clamp(n0 * lightB[0] + n1 * lightB[1] + n2 * lightB[2]);
+        const ambient = 0.2 + 0.08 * Math.max(-1, Math.min(1, n2));
+        const highlight = clamp(n0 * half[0] + n1 * half[1] + n2 * half[2]) ** 2;
+        const highlight4 = highlight * highlight * highlight * highlight;
+        // To the 24th power on metal, and the 40th on the rest
+        const specular = metallic ? highlight4 ** 3 * 0.45 : highlight4 ** 5 * 0.22;
+        for (let k = 0; k < 3; k++) {
+            const base = color[k]! * (ambient + diffuse * (1 - 0.35 * metallic));
+            const tint = color[k]! * metallic + (1 - metallic);
+            image[index * 3 + k] = encoded(clamp(base + specular * tint));
         }
     }
 
@@ -155,7 +197,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
                         const cy = Math.floor(y + dy);
                         if (cx < 0 || cx >= nx || cy < 0 || cy >= ny) continue;
                         if (z + bias < depths[cy * nx + cx]!) continue;
-                        image.set(EDGE_COLOR.slice(0, 3), (cy * nx + cx) * 3);
+                        for (let k = 0; k < 3; k++) image[(cy * nx + cx) * 3 + k] = EDGE_COLOR[k]!;
                         covered[cy * nx + cx] = 1;
                     }
                 }
@@ -187,7 +229,17 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
 }
 
 function clamp(value: number): number {
-    return Math.max(0, Math.min(1, value));
+    return value < 0 ? 0 : value > 1 ? 1 : value;
+}
+
+const GAMMA_STEPS = 16384;
+const GAMMA = Float32Array.from({ length: GAMMA_STEPS + 2 }, (_, i) => (i / GAMMA_STEPS) ** (1 / 2.2));
+
+/** Linear light (0 to 1) as it's shown, from a table: a power for every sample is most of a render's time. */
+function encoded(value: number): number {
+    const at = value * GAMMA_STEPS;
+    const i = Math.floor(at);
+    return GAMMA[i]! + (GAMMA[i + 1]! - GAMMA[i]!) * (at - i);
 }
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
@@ -228,7 +280,7 @@ export function png(image: Image): Uint8Array {
     view.setUint32(0, width);
     view.setUint32(4, height);
     header.set([8, 6, 0, 0, 0], 8);
-    const parts = [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", zlibSync(raw, { level: 9 })), chunk("IEND", new Uint8Array())];
+    const parts = [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", zlibSync(raw, { level: 6 })), chunk("IEND", new Uint8Array())];
     const out = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
     let offset = 0;
     for (const part of parts) {

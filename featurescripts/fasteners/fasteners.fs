@@ -496,6 +496,15 @@ function isNylockType(nutType is NutType) returns boolean
 }
 
 /**
+ * Where a nut's chamfers and a nylock's dome start: just inside its flats. A cone starting right at them would touch
+ * each flat at a single point, which the kernel its thumbnails and STEP files are modeled on (brepkit) can't intersect.
+ */
+function chamferStart(nut is map) returns ValueWithUnits
+{
+    return 0.999 * nut.acrossFlats / 2;
+}
+
+/**
  * A nut's profile, which it's the revolve of within its hex or square: up its bore from its bearing face, and back down
  * its chamfers, both of a hex's ends, a square's top only. A nylock's runs from its dome's top (see `nylockDome`) down
  * into its insert's recess and back to the dome's start, which the dome closes; any other's closes on itself.
@@ -504,7 +513,7 @@ export function nutProfile(size is map, nut is map, nutType is NutType) returns 
 {
     const zero = 0 * meter;
     const bore = size.tapDrillDiameter / 2;
-    const flat = nut.acrossFlats / 2;
+    const flat = chamferStart(nut);
     const isSquare = nutType == NutType.SQUARE;
     const isNylock = isNylockType(nutType);
     // Past the corners, where a chamfer's line leaves the nut
@@ -533,7 +542,7 @@ export function nutProfile(size is map, nut is map, nutType is NutType) returns 
  */
 export function nylockDome(nut is map) returns map
 {
-    const flat = nut.acrossFlats / 2;
+    const flat = chamferStart(nut);
     const radius = nut.height - nut.hexHeight;
     const center = vector(flat - radius, nut.hexHeight);
     return {

@@ -133,7 +133,7 @@ and where it's sold both ways needs several.
 
 1. Extrudes a hexagon or square up from the origin, as tall as the nut.
 2. Revolves its profile (`nutProfile`) and keeps what's inside both. The profile is its bore, the size's tap drill,
-   and its chamfers from the circle across its flats: 30 degrees on both ends of a hex nut, on the top only of a
+   and its chamfers from just inside its flats (`chamferStart`): 30 degrees on both ends of a hex nut, on the top only of a
    square nut, 25 degrees on both ends of a nylock's hex. A nylock rises from its hex in a quarter circle
    (`nylockDome`) to a flat top, where its nylon insert sits 0.009 in down in a bore of its own.
 3. Taps the bore through as std's Hole does: a hole attribute on it (which FRCDesignApp's hole scan reads as threaded), and

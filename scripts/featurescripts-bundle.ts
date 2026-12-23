@@ -95,7 +95,7 @@ function changedSets(fsToml: FsToml, changed: ReadonlySet<string>): string[] {
         .map(([name]) => name);
 }
 
-/** Builds the record parts in their own process: they load definitions and OpenCascade. */
+/** Builds the record parts in their own process: they load definitions and brepkit. */
 function branchRecords(request: BranchRecordsRequest): {
     partSets: BundledPartSet[];
     features: BundledFeature[];

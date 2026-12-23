@@ -4,7 +4,7 @@
  *
  * std's own FeatureScript runs as is: units, vectors, transforms, and so on are std's code, on top of the built-ins
  * (`@size`, `@sqrt`, ...) in `builtins.ts`. Built-ins which model geometry (operations, evaluations) are available
- * only with the evaluator's geometry, on OpenCascade (`geometry.ts`).
+ * only with the evaluator's geometry, on brepkit (`geometry.ts`).
  */
 
 import type { Files } from "../util/files.ts";

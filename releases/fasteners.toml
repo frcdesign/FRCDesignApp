@@ -1,0 +1,3 @@
+name = "fasteners"
+bump = "patch"
+description = "Starts nuts' chamfers just inside their flats, so the app's renderer can model them"

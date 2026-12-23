@@ -4,7 +4,6 @@ import type { PartFileKind } from "@backend/features/generated-parts/render-cont
 export interface RenderRequest {
     id: number;
     sourceUrl: string;
-    wasmUrl: string;
     studio: string;
     choices: Record<string, string>;
 }

@@ -23,8 +23,6 @@ import {
 import {
     CONTENT_SHA256_HEADER,
     MAX_PART_FILE_BYTES,
-    OPENCASCADE_VERSION,
-    opencascadeKey,
     PART_FILE_KINDS,
     partFileCacheKey,
     PartFileKind,
@@ -120,8 +118,7 @@ renderRoutes.post(
             rendererVersion: RENDERER_VERSION,
             missing,
             meshUrl: meshUrl(cached),
-            sourceUrl: `/api/generated-parts/source?release=${encodeURIComponent(part.release)}`,
-            wasmUrl: `/api/generated-parts/opencascade/${OPENCASCADE_VERSION}.wasm`
+            sourceUrl: `/api/generated-parts/source?release=${encodeURIComponent(part.release)}`
         } satisfies RenderTicketOut);
     }
 );
@@ -352,16 +349,3 @@ renderRoutes.get(
         );
     }
 );
-
-/** GET /api/generated-parts/opencascade/:version.wasm: the renderer's OpenCascade, from the parts cache. */
-renderRoutes.get("/generated-parts/opencascade/:file", async (c) => {
-    const version = c.req.param("file").replace(/\.wasm$/, "");
-    const object = await c.env.PARTS.get(opencascadeKey(version));
-    if (!object) throw handledError("No OpenCascade", HttpStatus.NOT_FOUND);
-    return setCache(
-        new Response(object.body, {
-            headers: { "Content-Type": "application/wasm" }
-        }),
-        CachePolicy.PUBLIC_CACHE
-    );
-});

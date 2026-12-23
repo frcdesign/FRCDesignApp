@@ -10,7 +10,7 @@ import type { ConfigurationKey } from "../configurations/contract";
  * built from. Part of each cached file's key, so a new renderer never serves an
  * old one's files (`scripts/featurescripts-bundle.test.ts` checks they match).
  */
-export const RENDERER_VERSION = 4;
+export const RENDERER_VERSION = 5;
 
 /** A rendered configuration's files, as `fs render` names them. */
 export enum PartFileKind {
@@ -32,14 +32,6 @@ export const PART_FILE_KINDS = [
 
 /** The largest file an upload may hold. A STEP file is the largest kind. */
 export const MAX_PART_FILE_BYTES = 8 * 1024 * 1024;
-
-/** opencascade.js's version in package.json, whose WebAssembly the deploy uploads to the parts cache. */
-export const OPENCASCADE_VERSION = "2.0.0-beta.b5ff984";
-
-/** OpenCascade's WebAssembly in the parts cache: 50 MB, over a static asset's limit. */
-export function opencascadeKey(version: string): string {
-    return `renderer/opencascade.full.${version}.wasm`;
-}
 
 /** A release's render source in the parts cache, copied there by a load. */
 export function renderSourceKey(release: string): string {
@@ -82,9 +74,8 @@ export interface RenderTicketOut {
     missing: PartFileKind[];
     /** Where the configuration's mesh is served once cached. */
     meshUrl: string;
-    /** The release's render source, and OpenCascade's WebAssembly. */
+    /** The release's render source. */
     sourceUrl: string;
-    wasmUrl: string;
 }
 
 /** Where a browser's render of a configuration failed. */

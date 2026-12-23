@@ -26,8 +26,7 @@ const TICKET: RenderTicketOut = {
     rendererVersion: 1,
     missing: [PartFileKind.LARGE, PartFileKind.STEP],
     meshUrl: "/api/generated-parts/mesh?release=screws%2F3&studio=button&key=k",
-    sourceUrl: "/api/generated-parts/source/screws/3",
-    wasmUrl: "https://assets.example/opencascade.full.wasm"
+    sourceUrl: "/api/generated-parts/source/screws/3"
 };
 
 const bytes = (text: string) => new TextEncoder().encode(text);
@@ -74,6 +73,12 @@ interface Upload {
 
 let uploads: Upload[];
 
+/** Uploads run on after a render answers; once done, the configuration can be asked for again. */
+async function untilUploaded(count: number): Promise<void> {
+    await vi.waitFor(() => expect(uploads).toHaveLength(count));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 beforeEach(() => {
     uploads = [];
     vi.mocked(apiPost).mockResolvedValue(TICKET);
@@ -112,10 +117,10 @@ describe("renderMissing", () => {
         });
         expect(renderInWorker).toHaveBeenCalledWith({
             sourceUrl: TICKET.sourceUrl,
-            wasmUrl: TICKET.wasmUrl,
             studio: "button",
             choices: TICKET.choices
         });
+        await untilUploaded(2);
         expect(uploads).toEqual(
             expect.arrayContaining([
                 {
@@ -132,7 +137,6 @@ describe("renderMissing", () => {
                 }
             ])
         );
-        expect(uploads).toHaveLength(2);
     });
 
     it("renders without uploading when signed out, and hands back what it rendered", async () => {
@@ -162,6 +166,7 @@ describe("renderMissing", () => {
 
         expect(apiPost).toHaveBeenCalledTimes(1);
         expect(renderInWorker).toHaveBeenCalledTimes(1);
+        await untilUploaded(2);
     });
 
     it("asks again for another configuration, or once the first is done", async () => {
@@ -169,7 +174,9 @@ describe("renderMissing", () => {
             renderMissing("ins", { size: "10_32" }),
             renderMissing("ins", { size: "1_4_20" })
         ]);
+        await untilUploaded(4);
         await renderMissing("ins", { size: "10_32" });
+        await untilUploaded(6);
 
         expect(apiPost).toHaveBeenCalledTimes(3);
     });
@@ -178,11 +185,12 @@ describe("renderMissing", () => {
         const kept = fakeCaches();
 
         await renderMissing("ins", { size: "10_32" });
+        await untilUploaded(2);
         await renderMissing("ins", { size: "10_32" });
+        await untilUploaded(4);
 
         expect(kept.size).toBe(Object.keys(RENDERED).length);
         expect(renderInWorker).toHaveBeenCalledTimes(1);
-        expect(uploads).toHaveLength(4);
     });
 
     it("still renders and uploads when Cache Storage refuses", async () => {
@@ -193,21 +201,42 @@ describe("renderMissing", () => {
         await renderMissing("ins", { size: "10_32" });
 
         expect(renderInWorker).toHaveBeenCalledTimes(1);
-        expect(uploads).toHaveLength(2);
+        await untilUploaded(2);
     });
 
-    it("fails when the server refuses an upload, and reports it", async () => {
+    it("hands back what it rendered without waiting for its uploads", async () => {
+        const answers: ((response: Response) => void)[] = [];
+        vi.mocked(fetch).mockImplementation(
+            () => new Promise((resolve) => answers.push(resolve))
+        );
+
+        const files = await renderMissing("ins", { size: "10_32" });
+
+        expect(files[PartFileKind.LARGE]).toEqual(bytes("large"));
+        await vi.waitFor(() => expect(answers).toHaveLength(2));
+        for (const answer of answers) {
+            answer(new Response(null, { status: 201 }));
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    it("reports an upload the server refuses", async () => {
         vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 403 }));
 
-        await expect(renderMissing("ins", { size: "10_32" })).rejects.toThrow();
-        expect(reports()).toEqual([
-            expect.objectContaining({
-                insertableId: "ins",
-                selection: { size: "10_32" },
-                stage: RenderFailureStage.UPLOAD,
-                retried: false
-            })
-        ]);
+        const files = await renderMissing("ins", { size: "10_32" });
+
+        expect(files[PartFileKind.LARGE]).toEqual(bytes("large"));
+        await vi.waitFor(() =>
+            expect(reports()).toEqual([
+                expect.objectContaining({
+                    insertableId: "ins",
+                    selection: { size: "10_32" },
+                    stage: RenderFailureStage.UPLOAD,
+                    retried: false
+                })
+            ])
+        );
+        await new Promise((resolve) => setTimeout(resolve, 0));
     });
 });
 
@@ -261,7 +290,7 @@ describe("renderMissing failures", () => {
         await renderMissing("ins", { size: "8_32" });
 
         expect(renderInWorker).toHaveBeenCalledTimes(2);
-        expect(uploads).toHaveLength(2);
+        await untilUploaded(2);
         expect(reports()).toEqual([
             expect.objectContaining({
                 insertableId: "ins",

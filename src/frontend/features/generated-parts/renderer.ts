@@ -175,6 +175,31 @@ async function renderWithRetry(
 interface Rendered {
     ticket: RenderTicketOut;
     files: MissingFiles;
+    /** Settles once the server holds the files, or refused them, which is reported. */
+    uploaded: Promise<void>;
+}
+
+async function uploadMissing(
+    insertableId: string,
+    selection: Selection | undefined,
+    { ticket: uploadTicket, missing }: RenderTicketOut,
+    files: MissingFiles
+): Promise<void> {
+    if (uploadTicket === undefined) {
+        return;
+    }
+    try {
+        await Promise.all(
+            missing.map((kind) => upload(uploadTicket, kind, files[kind]!))
+        );
+    } catch (error) {
+        reportFailure(
+            insertableId,
+            selection,
+            RenderFailureStage.UPLOAD,
+            error
+        );
+    }
 }
 
 async function render(
@@ -192,7 +217,7 @@ async function render(
         }
     );
     if (ticket.missing.length === 0) {
-        return { ticket, files: {} };
+        return { ticket, files: {}, uploaded: Promise.resolve() };
     }
     const cache = await openCache();
     const kept = await readKept(cache, ticket);
@@ -200,32 +225,18 @@ async function render(
     if (ticket.missing.some((kind) => kept[kind] === undefined)) {
         const rendered = await renderWithRetry(insertableId, selection, {
             sourceUrl: ticket.sourceUrl,
-            wasmUrl: ticket.wasmUrl,
             studio: ticket.studio,
             choices: ticket.choices
         });
-        await keep(cache, ticket, rendered);
+        // Kept once it can be: nothing waits on it
+        void keep(cache, ticket, rendered);
         files = rendered;
     }
-    const uploadTicket = ticket.ticket;
-    if (uploadTicket !== undefined) {
-        try {
-            await Promise.all(
-                ticket.missing.map((kind) =>
-                    upload(uploadTicket, kind, files[kind]!)
-                )
-            );
-        } catch (error) {
-            reportFailure(
-                insertableId,
-                selection,
-                RenderFailureStage.UPLOAD,
-                error
-            );
-            throw error;
-        }
-    }
-    return { ticket, files };
+    return {
+        ticket,
+        files,
+        uploaded: uploadMissing(insertableId, selection, ticket, files)
+    };
 }
 
 function definedValues(selection: PartialSelection): Selection {
@@ -249,17 +260,20 @@ function renderShared(
     ]);
     let running = inFlight.get(key);
     if (running === undefined) {
-        running = render(insertableId, whole).finally(() =>
-            inFlight.delete(key)
-        );
+        running = render(insertableId, whole);
         inFlight.set(key, running);
+        // Shared until it's uploaded: the server asks for its files again until then
+        running
+            .then(({ uploaded }) => uploaded)
+            .catch(() => undefined)
+            .finally(() => inFlight.delete(key));
     }
     return running;
 }
 
 /**
- * Renders here whatever of the configuration the server's cache lacks. Signed in, it resolves once the server holds
- * every file; signed out, the server holds only what it had. Throws `UnbuildableError` when the configuration doesn't
+ * Renders here whatever of the configuration the server's cache lacks, resolving once it's rendered. Signed in, the
+ * files are then uploaded in the background. Throws `UnbuildableError` when the configuration doesn't
  * build.
  */
 export async function renderMissing(

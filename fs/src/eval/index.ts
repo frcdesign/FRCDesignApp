@@ -1,7 +1,7 @@
 /**
  * A FeatureScript evaluator: runs FeatureScript locally, for unit tests of code which doesn't model geometry (math,
  * lookup tables, editing logic, manipulator change functions) and of recorded sketches; with `geometry`, of parts built
- * on OpenCascade. See `interpreter.ts`, `geometry.ts`, and `docs/featurescripts/testing.md`.
+ * on brepkit. See `interpreter.ts`, `geometry.ts`, and `docs/featurescripts/testing.md`.
  *
  * ```
  * const evaluator = new Evaluator(files, root);
@@ -33,7 +33,7 @@ export class Evaluator {
         this.config = loadConfig(files, start);
         this.interpreter = new Interpreter(files, this.config.stdDir, this.config.codeDir, this.config.studiosPath);
         if (options.geometry) {
-            if (!hasGeometryKernel()) throw new Error("Modeling geometry needs OpenCascade: await loadGeometryKernel() first");
+            if (!hasGeometryKernel()) throw new Error("Modeling geometry needs brepkit: await loadGeometryKernel() first");
             this.interpreter.builtins = geometryBuiltins(this.interpreter.builtins);
         }
     }
