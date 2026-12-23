@@ -574,7 +574,7 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
 
 - An input shows where more than one of its options is made with the choices shown before it, offering those, and is
-  hidden where only one is. An input never shown is fixed, as the nut's Vendor is (McMaster-Carr makes every nut).
+  hidden where only one is. An input never shown is fixed, as the FTC retainers' Type is (all are e-clips).
 - A condition names an input only where it shows: where it's hidden, Onshape and FRCDesign read its value
   differently, so the options after it show by the choices before it alone. The studio checks this.
 - The feature resolves a hidden input to the one option made there, whatever value its parameter holds, and builds
@@ -583,6 +583,12 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
   record per configuration, holding those choices alone.
 - Its default is shown wherever its input shows at the other inputs' defaults, and every option is controlled by a
   rule (below).
+
+A Generic vendor offers everything any other vendor makes, so a part can be chosen before who it's bought from. A studio
+with one is given everything it makes (`made`, usually its `LookupTable`), and `fs gen` fails, naming the vendor and the
+part, when Generic lacks any (`genericProblems`). It reads that table, not the configuration, which leaves out an input
+with one choice. An input whose options are ranges (`range`: the rivets' Grip) needs only Generic's ranges to cover each
+vendor's.
 
 `ConfiguredStudio.problems()` checks the configuration as it's written against these rules and the shape Onshape takes
 conditions in (below); `fs build` and `fs release` refuse a set with any before they send Onshape anything, and
