@@ -18,7 +18,7 @@ import { pyFloat, pyJson, pyRepr } from "../util/py-values.ts";
 import { compareStrings, htmlEscape } from "../util/text.ts";
 import { CONFIGURATIONS_RUNTIME } from "./assets.ts";
 import type { Config, PartSet } from "./config.ts";
-import { configuredStudios, defines } from "./configured-studios.ts";
+import { configuredStudios, defines, LENGTH_UNITS } from "./configured-studios.ts";
 import type { Definition } from "./definitions.ts";
 import { Renderer, setting } from "./ui.ts";
 
@@ -219,7 +219,9 @@ export function parseConfiguration(data: Json): Configuration {
             inputs.push(new ConfigurationInput(id, name, "variable", str(get(parameter, "defaultValue", "")), [], [], visibility));
         } else if (kind === "BTMConfigurationParameterQuantity") {
             const range = (get(parameter, "rangeAndDefault") || {}) as Json;
-            const units = str(get(range, "units", ""));
+            const unitName = str(get(range, "units", ""));
+            // As a selection spells it: `0.75 in`
+            const units = Object.entries(LENGTH_UNITS).find(([, name]) => name === unitName)?.[0] ?? unitName;
             const value = text(get(range, "defaultValue", 0)) + (units ? ` ${units}` : "");
             inputs.push(new ConfigurationInput(id, name, "variable", value, [], [], visibility));
         } else {
