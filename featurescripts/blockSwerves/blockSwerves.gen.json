@@ -1,6 +1,30 @@
 {
   "source": "featurescripts/blockSwerves/blockSwerveTables.ts",
   "studios": {
+    "sdsMk4i": {
+      "name": "Block MK4i",
+      "feature": "sdsMk4iBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk4n": {
+      "name": "Block MK4n",
+      "feature": "sdsMk4nBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk4c": {
+      "name": "Block MK4c",
+      "feature": "sdsMk4cBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk4": {
+      "name": "Block MK4",
+      "feature": "sdsMk4Block",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
     "revMaxSwerve": {
       "name": "REV MAXSwerve",
       "feature": "revMaxSwerveBlock",

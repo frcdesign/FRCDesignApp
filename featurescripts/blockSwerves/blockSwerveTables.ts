@@ -7,14 +7,41 @@ import { readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { RevMaxSwerveDirection, RevMaxSwerveDriveMotor, revMaxSwerve } from "./lib/revMaxSwerve.ts";
+import { SDS_CONTENTS } from "./lib/sdsAccessories.ts";
+import { sdsMk4 } from "./lib/sdsMk4.ts";
+import { sdsMk4c } from "./lib/sdsMk4c.ts";
+import { sdsMk4i } from "./lib/sdsMk4i.ts";
+import { SdsMk4nType, sdsMk4n } from "./lib/sdsMk4n.ts";
 import { ThriftySwerveMotor, thriftySwerve } from "./lib/thriftySwerve.ts";
 import { ThriftySwerveNarrowSide, thriftySwerveNarrow } from "./lib/thriftySwerveNarrow.ts";
 import { WcpX2Configuration, WcpX2EncoderOrientation, WcpX2Mount, wcpX2 } from "./lib/wcpX2.ts";
 import { WcpX2sMounting, WcpX2sStyle, wcpX2s } from "./lib/wcpX2s.ts";
 
-export const STUDIOS = { revMaxSwerve, thriftySwerve, thriftySwerveNarrow, wcpX2, wcpX2s };
+export const STUDIOS = {
+    sdsMk4i,
+    sdsMk4n,
+    sdsMk4c,
+    sdsMk4,
+    revMaxSwerve,
+    thriftySwerve,
+    thriftySwerveNarrow,
+    wcpX2,
+    wcpX2s
+};
 
-export const CONTENTS = [RevMaxSwerveDriveMotor, RevMaxSwerveDirection, ThriftySwerveMotor, ThriftySwerveNarrowSide, WcpX2Configuration, WcpX2Mount, WcpX2EncoderOrientation, WcpX2sStyle, WcpX2sMounting];
+export const CONTENTS = [
+    ...SDS_CONTENTS,
+    SdsMk4nType,
+    RevMaxSwerveDriveMotor,
+    RevMaxSwerveDirection,
+    ThriftySwerveMotor,
+    ThriftySwerveNarrowSide,
+    WcpX2Configuration,
+    WcpX2Mount,
+    WcpX2EncoderOrientation,
+    WcpX2sStyle,
+    WcpX2sMounting
+];
 
 // Where each studio was last released: `fs release blockSwerves` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
