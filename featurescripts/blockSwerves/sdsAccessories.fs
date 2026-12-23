@@ -369,6 +369,6 @@ export function finishSdsModule(context is Context, id is Id, origin is Vector, 
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "SDS" });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "Swerve Drive Specialties" });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : LIGHT_GRAY });
 }
