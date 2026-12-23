@@ -163,7 +163,7 @@ title = "Tube Plugs"
 folder = "tubePlugs"
 definition = "tubePlugTables.ts"
 
-# FRCDesignLib's elevator blocks, each one part that looks like its whole kit. Not released yet: give it its FRCDesignLib
+# FRCDesignLib's elevator blocks, each one simplified part. Not released yet: give it its FRCDesignLib
 # document as its frontend.
 [parts.elevatorBlocks]
 title = "Elevator Blocks"

@@ -1,183 +1,320 @@
 /**
- * FRCDesign's library elevator blocks, generated for FRCDesignApp: each vendor's bearing blocks, built whole: the
- * vendor's own parts, modeled from its STEP files, with the bearings and screws in its kit.
+ * FRCDesign's library elevator blocks, generated for FRCDesignApp: the bearing blocks WCP, REV, Swerve Drive Specialties
+ * and The Thrifty Bot sell, each built by its own function in FeatureScript (`wcpBlocks.fs` and the rest).
  *
- * Each block is in `lib/kits/<blockKey>.ts`, in `lib/blockGeometry.ts`'s terms. The studio asks Vendor, Type, then every
- * input the blocks declare (`Block.choices`), each shown only where more than one of its options is made with the
- * choices before it (`LookupTable`). A block without an input has its `NONE` option, which is never shown.
+ * The studio asks Vendor, Type, then every input a block declares (`choices`), each shown only where more than one of its
+ * options is made with the choices before it (`LookupTable`). A block without an input has its `NONE` option, which is
+ * never shown.
  */
 
-import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
-import { Code, Import } from "../../fs/src/cli/gen.ts";
-import { Enum, string } from "../../fs/src/cli/tables.ts";
+import { Code } from "../../fs/src/cli/gen.ts";
+import { fsFields, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest, type Key } from "../../fs/src/cli/part-sets.ts";
+import { Enum, number, string } from "../../fs/src/cli/tables.ts";
+import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import type { Block } from "./lib/block.ts";
-import type { Material } from "./lib/blockGeometry.ts";
-import { KitWriter } from "./lib/kitCode.ts";
-import { BLOCKS } from "./lib/kits/index.ts";
 
-export const ElevatorBlockVendor = new Enum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "TTB"], {
-    WCP: "WCP",
-    REV: "REV",
-    SDS: "SDS",
-    TTB: "ThriftyBot"
-});
+export const ElevatorBlockVendor = vendorEnum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "TTB"]);
 
-const POUND = 0.45359237;
-/**
- * Each kit's weight as its vendor publishes it, in kilograms, for the configuration it's sold as: WCP's Elevator
- * Components page (wcproducts.ca), REV's product pages, The Thrifty Bot's Sliding Elevator Bearing Block Kit page (one
- * block of the kit, with its hardware), and SDS's Billet Elevator Bearing Block page. Each is its configuration's mass
- * override (`SOLD_AS`); a configuration without one weighs what its own parts do (`buildKit`).
- */
-export const PUBLISHED_WEIGHTS: Record<string, number> = {
-    "WCP-2113": 0.248 * POUND,
-    "WCP-2115": 0.002 * POUND,
-    "WCP-0199": 0.31 * POUND,
-    // Its store listing's 88 g. The Elevator Components table's 0.157 lb (71 g) can't hold its parts: its dowel pin and
-    // WCP's published weights for its bearings and shoulder bolts are 53 g, leaving 18 g for a block of 34 g
-    "WCP-0897": 0.088,
-    "WCP-0323": 0.092 * POUND,
-    "WCP-1810": 0.273 * POUND,
-    "WCP-2072": 0.237 * POUND,
-    "TTB-ELEV-SLIDE": (3 / 16) * POUND,
-    "REV-20-2051": 0.026,
-    "REV-21-2636": 0.033,
-    "REV-21-2634": 0.086,
-    "REV-21-2618": 0.1,
-    // Short spacer, then long
-    SDS: 0.25 * POUND,
-    "SDS-LONG": 0.26 * POUND
+const TYPES: Record<string, string> = {
+    BELT_IN_TUBE: "Belt in tube",
+    ALIGNMENT_PIN: "Alignment pin",
+    PLATE: "Plate",
+    INLINE: "Inline",
+    INLINE_CLAMPING: "Inline clamping",
+    CLAMPING: "Clamping",
+    CORNER: "Corner",
+    BEARING: "Bearing block",
+    MAXLIFT_FACE: "MAXLift face mount",
+    MAXLIFT_END: "MAXLift end mount"
 };
-
-// Each material's name, as robotProperties.fs's
-/** The configuration each published weight is for, by its name: the kit as it's sold. */
-export const SOLD_AS: Record<string, string> = {
-    "Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)": "WCP-2113",
-    '#10-32 x .156" L Alignment Pin (Steel, Black Oxide)': "WCP-2115",
-    "Elevator Bearing Block - Inline (3/4 in Bearings)": "WCP-0199",
-    "Elevator Bearing Block - Inline Clamping (WCP)": "WCP-0897",
-    "Elevator Bearing Block - Clamping (WCP)": "WCP-0323",
-    // Each kit has both spacers' lengths
-    "Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)": "WCP-1810",
-    "Elevator Corner Bearing Block (Built-in Tube Plug, Short Spacers)": "WCP-1810",
-    "Elevator Corner Bearing Block (Long Spacers)": "WCP-2072",
-    "Elevator Corner Bearing Block (Short Spacers)": "WCP-2072",
-    "Elevator Bearing Block (Short Spacers)": "SDS",
-    "Elevator Bearing Block (Long Spacers)": "SDS-LONG",
-    "Sliding Elevator Bearing Block V2": "TTB-ELEV-SLIDE",
-    "Elevator Bearing Block (REV)": "REV-20-2051",
-    "Elevator Bearing Block - Clamping (REV)": "REV-21-2636",
-    "Elevator Bearing Block - MAXLift Face-Mount (REV)": "REV-21-2634",
-    "Elevator Bearing Block - MAXLift End-Mount (REV)": "REV-21-2618"
-};
-
-const MATERIAL_NAMES: Record<Material, string> = {
-    ALUMINUM: "Aluminum - 6061",
-    STEEL: "Steel",
-    PLASTIC: "Onyx",
-    NYLON: "Nylon 6/6",
-    ACETAL: "Acetal"
-};
+export const ElevatorBlockType = new Enum("ElevatorBlockType", Object.keys(TYPES), TYPES);
 
 const NONE = "NONE";
-const pascal = (id: string) => id[0]!.toUpperCase() + id.slice(1);
 
-/** Each input after Vendor: its id, label and options in the order first declared. */
-function inputsOf(blocks: readonly Block[]): { id: string; name: string; options: Map<string, string> }[] {
-    const inputs = new Map<string, { id: string; name: string; options: Map<string, string> }>();
-    inputs.set("blockType", { id: "blockType", name: "Type", options: new Map() });
-    for (const block of blocks) {
-        inputs.get("blockType")!.options.set(block.blockType.id, block.blockType.name);
-        for (const choice of block.choices) {
-            if (choice.input === "vendor" || choice.input === "blockType") throw new Error(`${block.name} declares ${choice.input} as a choice`);
-            if (!inputs.has(choice.input)) inputs.set(choice.input, { id: choice.input, name: choice.inputName, options: new Map() });
-            const input = inputs.get(choice.input)!;
-            if (input.name !== choice.inputName) throw new Error(`${choice.input} is "${input.name}" and "${choice.inputName}"`);
-            const name = input.options.get(choice.id);
-            if (name !== undefined && name !== choice.name) throw new Error(`${choice.input}=${choice.id} is "${name}" and "${choice.name}"`);
-            input.options.set(choice.id, choice.name);
-        }
-    }
-    return [...inputs.values()];
-}
-
-const INPUTS = inputsOf(BLOCKS);
-export const COLUMNS = ["vendor", ...INPUTS.map((input) => input.id)];
-const ENUMS: Record<string, [string, Enum]> = {
-    vendor: ["Vendor", ElevatorBlockVendor],
-    ...Object.fromEntries(
-        INPUTS.map((input) => {
-            const values = [...input.options.keys()];
-            const names = Object.fromEntries(input.options);
-            if (input.id !== "blockType" && BLOCKS.some((block) => !block.choices.some((choice) => choice.input === input.id))) {
-                values.push(NONE);
-                names[NONE] = "None";
-            }
-            return [input.id, [input.name, new Enum(input.id === "blockType" ? "ElevatorBlockType" : `ElevatorBlock${pascal(input.id)}`, values, names)]];
-        })
-    )
+/** Each input after Type: its label, enum and options. */
+const CHOICES: Record<string, { name: string; enumName: string; options: Record<string, string> }> = {
+    pulleyType: { name: "Pulley type", enumName: "ElevatorBlockPulleyType", options: { SMOOTH: "Smooth", TOOTHED: "Toothed", NONE_PULLEY: "None" } },
+    hardstop: { name: "Hardstop", enumName: "ElevatorBlockHardstop", options: { WCP: "WCP", CUSTOM: "Custom", NO_HARDSTOP: "None" } },
+    bearingSize: { name: "Bearing size", enumName: "ElevatorBlockBearingSize", options: { IN_1_2: "1/2 in", IN_5_8: "5/8 in", IN_3_4: "3/4 in" } },
+    spacerLength: { name: "Spacer length", enumName: "ElevatorBlockSpacerLength", options: { LONG: "Long", SHORT: "Short" } },
+    tubePlug: { name: "Tube plug", enumName: "ElevatorBlockTubePlug", options: { YES: "Yes", NO: "No" } },
+    version: { name: "Version", enumName: "ElevatorBlockVersion", options: { V2: "V2", V1: "V1" } },
+    mountingHardware: { name: "Mounting hardware", enumName: "ElevatorBlockMountingHardware", options: { NO: "No", YES: "Yes" } }
 };
 
-export type Key = readonly string[];
-const keyOf = (key: Key): string => key.join("\u0000");
-const blockKey = (block: Block): Key => [
-    block.vendor,
-    block.blockType.id,
-    ...INPUTS.slice(1).map((input) => block.choices.find((choice) => choice.input === input.id)?.id ?? NONE)
+const POUND = 0.45359237;
+
+/** A block as one configuration makes it. */
+export interface Block {
+    vendor: VendorId;
+    type: string;
+    /** Its option of each input it has. */
+    choices?: Record<string, string>;
+    name: string;
+    partNumber?: string;
+    /** The function that builds it, and what it takes: inches, and whether it has what's optional. */
+    builder: string;
+    fields?: Record<string, number | boolean>;
+    material?: "ALUMINUM" | "STEEL";
+    /** Its main part's color, as robotProperties.fs names it. */
+    color: "LIGHT_GRAY" | "BLACK";
+    /** In kilograms: its vendor's published weight (`published`), or what the parts in its vendor's STEP file weigh. */
+    mass: number;
+    published: boolean;
+}
+
+const published = (mass: number) => ({ mass, published: true });
+const modeled = (mass: number) => ({ mass, published: false });
+
+// WCP: weights from its Elevator Components page (wcproducts.ca)
+
+// WCP-1472, a plain idler, and the 15 tooth HTD 5 mm pulley, drawn at its belt's size. That one's 28 mm flange is drawn
+// smaller, as it would just touch the block.
+const PULLEYS: Record<string, { label: string; fields: Record<string, number> }> = {
+    SMOOTH: { label: "Smooth", fields: { pulleyDiameter: 0.732, flangeDiameter: 1.0625 } },
+    TOOTHED: { label: "Toothed", fields: { pulleyDiameter: 0.895, flangeDiameter: 1.09 } },
+    NONE_PULLEY: { label: "No", fields: {} }
+};
+const HARDSTOPS: Record<string, { label: string; fields: Record<string, boolean> }> = {
+    WCP: { label: "WCP Hardstops", fields: { hardstops: true, fasteners: true } },
+    CUSTOM: { label: "Custom Hardstops", fields: { hardstops: false, fasteners: true } },
+    NO_HARDSTOP: { label: "No Hardstops or Fasteners", fields: { hardstops: false, fasteners: false } }
+};
+const BELT_IN_TUBE_MASSES: Record<string, Record<string, { mass: number; published: boolean }>> = {
+    SMOOTH: { WCP: modeled(0.1322), CUSTOM: modeled(0.1145), NO_HARDSTOP: modeled(0.1014) },
+    TOOTHED: { WCP: modeled(0.134), CUSTOM: modeled(0.1163), NO_HARDSTOP: modeled(0.1032) },
+    NONE_PULLEY: { WCP: modeled(0.104), CUSTOM: published(0.248 * POUND), NO_HARDSTOP: modeled(0.0732) }
+};
+const WCP_BELT_IN_TUBE = Object.entries(PULLEYS).flatMap(([pulleyType, pulley]) =>
+    Object.entries(HARDSTOPS).map(
+        ([hardstop, stop]): Block => ({
+            vendor: "WCP",
+            type: "BELT_IN_TUBE",
+            choices: { pulleyType, hardstop },
+            name: `Elevator Belt-in-Tube Block (${pulley.label} Pulley, ${stop.label})`,
+            partNumber: "WCP-2113",
+            builder: "buildWcpBeltInTube",
+            fields: { ...pulley.fields, ...stop.fields },
+            color: "LIGHT_GRAY",
+            ...BELT_IN_TUBE_MASSES[pulleyType]![hardstop]!
+        })
+    )
+);
+
+// A bigger dowel bearing sets the next tube further off, so WCP's assembly table spaces the side bearings out too. It
+// sells one kit, WCP-0199, with 3/4 in bearings: the others take its block with smaller ones.
+const WCP_INLINE = [
+    { id: "IN_1_2", bearingDiameter: 0.5, bearingWidth: 0.188, spacerLength: 0.125, weight: modeled(0.1342) },
+    { id: "IN_5_8", bearingDiameter: 0.625, bearingWidth: 0.196, spacerLength: 0.1875, weight: modeled(0.1386) },
+    { id: "IN_3_4", bearingDiameter: 0.75, bearingWidth: 0.281, spacerLength: 0.25, weight: published(0.31 * POUND) }
+].map(
+    ({ id, bearingDiameter, bearingWidth, spacerLength, weight }): Block => ({
+        vendor: "WCP",
+        type: "INLINE",
+        choices: { bearingSize: id },
+        name: `Elevator Bearing Block - Inline (${CHOICES.bearingSize!.options[id]!} Bearings)`,
+        partNumber: "WCP-0199",
+        builder: "buildWcpInline",
+        fields: { bearingDiameter, bearingWidth, spacerLength },
+        color: "LIGHT_GRAY",
+        ...weight
+    })
+);
+
+// Each corner kit comes with both spacers, 7/32 and 1/16 in, under its cam followers
+const SPACERS: Record<string, number> = { LONG: 0.21875, SHORT: 0.0625 };
+const WCP_CORNER = Object.entries(SPACERS).flatMap(([length, spacerLength]) =>
+    [true, false].map(
+        (tubePlug): Block => ({
+            vendor: "WCP",
+            type: "CORNER",
+            choices: { spacerLength: length, tubePlug: tubePlug ? "YES" : "NO" },
+            name: `Elevator Corner Bearing Block (${tubePlug ? "Built-in Tube Plug, " : ""}${CHOICES.spacerLength!.options[length]!} Spacers)`,
+            partNumber: tubePlug ? "WCP-1810" : "WCP-2072",
+            builder: "buildWcpCorner",
+            fields: { spacerLength, tubePlug },
+            color: "LIGHT_GRAY",
+            ...published((tubePlug ? 0.273 : 0.237) * POUND)
+        })
+    )
+);
+
+// Weights from SDS's Billet Elevator Bearing Block page
+const SDS = Object.entries(SPACERS).map(
+    ([length, spacerLength]): Block => ({
+        vendor: "SDS",
+        type: "BEARING",
+        choices: { spacerLength: length },
+        name: `Elevator Bearing Block (${CHOICES.spacerLength!.options[length]!} Spacers)`,
+        builder: "buildSdsBearingBlock",
+        fields: { spacerLength },
+        color: "LIGHT_GRAY",
+        ...published((length === "LONG" ? 0.26 : 0.25) * POUND)
+    })
+);
+
+// V2 has 1/4-20 screws and nuts, V1 shoulder bolts tapped into its plate. The weight is one block of the kit on The
+// Thrifty Bot's Sliding Elevator Bearing Block Kit page, with its hardware.
+const TTB = [
+    { version: "V2", fields: { nuts: true, headDiameter: 0.4375, headHeight: 0.132 }, weight: published((3 / 16) * POUND) },
+    { version: "V1", fields: { nuts: false, headDiameter: 0.375, headHeight: 0.098 }, weight: modeled(0.0743) }
+].map(
+    ({ version, fields, weight }): Block => ({
+        vendor: "TTB",
+        type: "BEARING",
+        choices: { version },
+        name: `Sliding Elevator Bearing Block ${version}`,
+        partNumber: "TTB-ELEV-SLIDE",
+        builder: "buildTtbBearingBlock",
+        fields,
+        color: "BLACK",
+        ...weight
+    })
+);
+
+// Weights from REV's product pages. The MAXLift face mount's mounting screws are bought apart from its kit.
+const REV_MAXLIFT_FACE = [false, true].map(
+    (mountingHardware): Block => ({
+        vendor: "REV",
+        type: "MAXLIFT_FACE",
+        choices: { mountingHardware: mountingHardware ? "YES" : "NO" },
+        name: `Elevator Bearing Block - MAXLift Face-Mount ${mountingHardware ? "with Mounting Hardware " : ""}(REV)`,
+        partNumber: "REV-21-2634",
+        builder: "buildRevMaxLiftFace",
+        fields: { mountingHardware },
+        color: "BLACK",
+        ...(mountingHardware ? modeled(0.0988) : published(0.086))
+    })
+);
+
+/** Every block, in the order FRCDesignLib's Elevator Blocks folder lists them; the first is the studio's default. */
+export const BLOCKS: Block[] = [
+    ...WCP_BELT_IN_TUBE,
+    {
+        vendor: "WCP",
+        type: "ALIGNMENT_PIN",
+        name: '#10-32 x .156" L Alignment Pin (Steel, Black Oxide)',
+        partNumber: "WCP-2115",
+        builder: "buildWcpAlignmentPin",
+        material: "STEEL",
+        color: "BLACK",
+        ...published(0.002 * POUND)
+    },
+    { vendor: "WCP", type: "PLATE", name: "Plate Bearing Block", partNumber: "WCP-1458", builder: "buildWcpPlate", color: "LIGHT_GRAY", ...modeled(0.0617) },
+    ...WCP_INLINE,
+    {
+        vendor: "WCP",
+        type: "INLINE_CLAMPING",
+        name: "Elevator Bearing Block - Inline Clamping (WCP)",
+        partNumber: "WCP-0897",
+        builder: "buildWcpInlineClamping",
+        color: "LIGHT_GRAY",
+        // Its store listing's 88 g: the Elevator Components page's 71 g is less than its parts weigh
+        ...published(0.088)
+    },
+    {
+        vendor: "WCP",
+        type: "CLAMPING",
+        name: "Elevator Bearing Block - Clamping (WCP)",
+        partNumber: "WCP-0323",
+        builder: "buildWcpClamping",
+        color: "LIGHT_GRAY",
+        ...published(0.092 * POUND)
+    },
+    ...WCP_CORNER,
+    ...SDS,
+    ...TTB,
+    {
+        vendor: "REV",
+        type: "BEARING",
+        name: "Elevator Bearing Block (REV)",
+        partNumber: "REV-20-2051",
+        builder: "buildRevBearingBlock",
+        color: "BLACK",
+        ...published(0.026)
+    },
+    {
+        vendor: "REV",
+        type: "CLAMPING",
+        name: "Elevator Bearing Block - Clamping (REV)",
+        partNumber: "REV-21-2636",
+        builder: "buildRevClamping",
+        color: "BLACK",
+        ...published(0.033)
+    },
+    ...REV_MAXLIFT_FACE,
+    {
+        vendor: "REV",
+        type: "MAXLIFT_END",
+        name: "Elevator Bearing Block - MAXLift End-Mount (REV)",
+        partNumber: "REV-21-2618",
+        builder: "buildRevMaxLiftEnd",
+        color: "BLACK",
+        ...published(0.1)
+    }
 ];
 
-const CATALOG = new KeyMap<Key, Block>(keyOf);
-for (const block of BLOCKS) {
-    if (CATALOG.has(blockKey(block))) throw new Error(`Two blocks are ${blockKey(block).join(", ")}`);
-    CATALOG.set(blockKey(block), block);
-}
-for (const [name, key] of Object.entries(SOLD_AS)) {
-    if (!BLOCKS.some((block) => block.name === name)) throw new Error(`No block is ${name}`);
-    if (PUBLISHED_WEIGHTS[key] === undefined) throw new Error(`${name}'s published weight, ${key}, isn't listed`);
-}
+export const COLUMNS = ["vendor", "blockType", ...Object.keys(CHOICES)];
+const ENUMS: Record<string, [string, Enum]> = {
+    vendor: ["Vendor", ElevatorBlockVendor],
+    blockType: ["Type", ElevatorBlockType],
+    ...Object.fromEntries(
+        Object.entries(CHOICES).map(([id, { name, enumName, options }]) => [
+            id,
+            [name, new Enum(enumName, [...Object.keys(options), NONE], { ...options, [NONE]: "None" })]
+        ])
+    )
+};
+const enums = COLUMNS.map((id) => ENUMS[id]![1]);
+
+const CATALOG = new KeyMap<Key, Block>(
+    keyOf,
+    BLOCKS.map((block): [Key, Block] => [[block.vendor, block.type, ...Object.keys(CHOICES).map((id) => block.choices?.[id] ?? NONE)], block])
+);
+
 export const TABLE = new LookupTable(COLUMNS, CATALOG.keys());
 
-// The first block listed is the default. An input it lacks defaults to its first option: `resolve` takes `NONE` for a
-// block without it, its only option there
-export const DEFAULTS = BLOCKS.length
-    ? blockKey(BLOCKS[0]!).map((value, index) => (value === NONE ? ENUMS[COLUMNS[index]!]![1].values[0]! : value))
-    : [];
-
-function listInput(id: string, defaultValue: string): Input {
-    const [name, enumeration] = ENUMS[id]!;
-    const options = enumeration.values.map((value) => new Option({ id: value, name: enumeration.names![value]!, value }));
-    return TABLE.input(new Input({ id, name, parameter: id, options, enumName: enumeration.name, default: defaultValue }));
-}
+// An input the default block lacks defaults to its first option: `resolveChoices` takes `NONE` where it's the only one
+export const DEFAULTS = CATALOG.keys()[0]!.map((value, index) => (value === NONE ? enums[index]!.values[0]! : value));
 
 export const STUDIOS = {
     elevatorBlock: new ConfiguredStudio({
         name: "elevatorBlock",
         feature: "libraryElevatorBlock",
-        inputs: COLUMNS.map((id, index) => listInput(id, DEFAULTS[index]!)),
+        inputs: COLUMNS.map((id, index) => {
+            const [name, enumeration] = ENUMS[id]!;
+            return TABLE.input(listInput({ id, name, enumeration, default: DEFAULTS[index]! }));
+        }),
         tab: "Elevator Block",
         mateConnector: "mateConnector"
     })
 };
 
-class Record_ {
+/** One configuration of the studio: its inputs' options, and the part it makes. */
+export class Record_ {
     constructor(
         readonly values: Record<string, string>,
         readonly block: Block
     ) {}
 
-    manifest(): { values: Record<string, string>; name: string; vendor: string; partNumber?: string; material: string } {
-        return {
-            values: this.values,
-            name: this.block.name,
-            vendor: ElevatorBlockVendor.names![this.block.vendor]!,
-            ...(this.block.partNumber ? { partNumber: this.block.partNumber } : {}),
-            material: MATERIAL_NAMES[this.block.kit.bodies[0]!.material]
-        };
+    get name(): string {
+        return this.block.name;
+    }
+
+    manifest(): Record<string, unknown> {
+        return partManifest(this.values, {
+            name: this.name,
+            vendor: ElevatorBlockVendor.names![this.block.vendor],
+            partNumber: this.block.partNumber,
+            material: this.block.material === "STEEL" ? "Steel" : "Aluminum - 6061",
+            mass: this.block.mass
+        });
     }
 }
+export { Record_ as Record };
 
 export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
     elevatorBlock: new KeyMap(
@@ -186,26 +323,22 @@ export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
     )
 };
 
-/** What FRCDesign's manifest says of each configuration. */
-export const MANIFEST_RECORDS = RECORDS.elevatorBlock!.values().map((record) => record.manifest());
-
+// Where the studio was last released: `fs release elevatorBlocks` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
 
 // FeatureScript
 
-function nested(entries: [Key, string][], enums: Enum[], indent = 0): string {
-    const groups = new Map<string, [Key, string][]>();
-    for (const [key, value] of entries) {
-        if (!groups.has(key[0]!)) groups.set(key[0]!, []);
-        groups.get(key[0]!)!.push([key.slice(1), value]);
-    }
-    const pad = " ".repeat(indent);
-    const lines = [...groups].map(
-        ([first, rest]) =>
-            `${pad}    ${enums[0]!.get(first)} : ` +
-            (enums.length === 1 ? rest.find(([key]) => key.length === 0)![1].replaceAll("\n", `\n${pad}    `) : nested(rest, enums.slice(1), indent + 4))
-    );
-    return "{\n" + lines.join(",\n") + `\n${pad}}`;
+function blockFields(block: Block): string {
+    return fsFields({
+        builder: string(block.builder),
+        ...Object.fromEntries(Object.entries(block.fields ?? {}).map(([id, value]) => [id, typeof value === "number" ? number(value) : String(value)])),
+        name: string(block.name),
+        vendor: string(ElevatorBlockVendor.names![block.vendor]!),
+        ...(block.partNumber ? { partNumber: string(block.partNumber) } : {}),
+        material: string(block.material ?? "ALUMINUM"),
+        color: string(block.color),
+        mass: `${number(Number(block.mass.toPrecision(6)))} * kilogram`
+    });
 }
 
 const predicate =
@@ -216,54 +349,29 @@ const predicate =
     }).join("\n") +
     "}";
 
-const WRITER = new KitWriter();
-const KITS = CATALOG.size
-    ? nested(
-          CATALOG.items().map(([key, block]): [Key, string] => [
-              key,
-              WRITER.kit(block.kit, {
-                  name: block.name,
-                  vendor: ElevatorBlockVendor.names![block.vendor]!,
-                  ...(block.partNumber ? { partNumber: block.partNumber } : {}),
-                  ...(SOLD_AS[block.name] ? { mass: PUBLISHED_WEIGHTS[SOLD_AS[block.name]!] } : {})
-              })
-          ]),
-          COLUMNS.map((id) => ENUMS[id]![1])
-      )
-    : "{}";
-
 export const CONTENTS = [
-    new Import("bearings/bearingTables.gen.fs"),
-    new Import("fasteners/fastenerTables.gen.fs"),
-    new Import("pulleys/pulleyTables.gen.fs"),
-    ...COLUMNS.map((id) => ENUMS[id]![1]),
+    ...enums,
     new Code(predicate),
     new Code(
-        "/** The feature's parameters, in the order `ELEVATOR_BLOCKS` is nested by. */\nexport const ELEVATOR_BLOCK_INPUTS = [" +
-            COLUMNS.map(string).join(", ") +
-            "];"
+        `/** The feature's parameters, in the order \`ELEVATOR_BLOCKS\` is nested by. */\nexport const ELEVATOR_BLOCK_INPUTS = [${COLUMNS.map(string).join(", ")}];`
     ),
-    new Code("/** Every kit's steps, each once, in inches: `BODIES` refers to them by index (see lib/kitCode.ts). */\nexport const ELEVATOR_BLOCK_STEPS = " + WRITER.stepsCode() + ";"),
-    new Code("/** Every kit's pieces, each once: `ELEVATOR_BLOCKS` refers to them by index. */\nconst BODIES = " + WRITER.bodiesCode() + ";"),
-    new Code("/** What each vendor makes, by vendor, type and each input after: each kit's parts (see blockTables.ts). */\nexport const ELEVATOR_BLOCKS = " + KITS + ";")
+    new Code(
+        "/** What each vendor makes, by vendor, type and each input after: what builds each block, its sizes in inches, and its properties. */\n" +
+            `export const ELEVATOR_BLOCKS = ${nested(
+                CATALOG.items().map(([key, block]): [Key, string] => [key, blockFields(block)]),
+                enums
+            )};`
+    )
 ];
 
 // FRCDesign's manifest
 
+/** The part set's manifest, for FRCDesign: its studio and records, and its catalog. */
 export function manifest(): Record<string, unknown> {
     return {
         source: "featurescripts/elevatorBlocks/blockTables.ts",
-        studios: Object.fromEntries(
-            Object.entries(STUDIOS).map(([name, studio]) => [
-                name,
-                {
-                    ...studio.manifest(),
-                    location: LOCATIONS[name] ?? null,
-                    records: RECORDS[name]!.values().map((record) => record.manifest())
-                }
-            ])
-        ),
-        vendors: ElevatorBlockVendor.values.map((id) => ({ id, name: ElevatorBlockVendor.names![id] })),
+        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        vendors: vendorsManifest(ElevatorBlockVendor),
         elevatorBlocks: CATALOG.items().map(([key, block]) => ({
             ...Object.fromEntries(COLUMNS.map((id, index) => [id, key[index]])),
             ...(block.partNumber ? { partNumber: block.partNumber } : {})
