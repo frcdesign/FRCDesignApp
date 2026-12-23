@@ -156,6 +156,54 @@ export const painted = defineFeature(function(context is Context, id is Id, defi
         setProperty(context, { "entities" : qCreatedBy(id + 1 + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Plain" });
     });
 
+annotation { "Feature Type Name" : "Shaped" }
+export const shaped = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        definition.draft is boolean;
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        if (definition.draft)
+            skRectangle(sketch, "r", { "firstCorner" : vector(0, 0) * millimeter, "secondCorner" : vector(20, 10) * millimeter });
+        else
+            skCircle(sketch, "c", { "center" : vector(0, 0) * millimeter, "radius" : 5 * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 10 * millimeter
+                });
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+        const body = qCreatedBy(id + "extrude", EntityType.BODY);
+        opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(vector(1, 0, 0) * millimeter, X_DIRECTION, Z_DIRECTION), "owner" : body });
+        if (definition.draft)
+        {
+            const caps = qCapEntity(id + "extrude", CapType.EITHER, EntityType.FACE);
+            opDraft(context, id + "draft", {
+                        "draftType" : DraftType.REFERENCE_SURFACE,
+                        "draftFaces" : qSubtraction(qCreatedBy(id + "extrude", EntityType.FACE), caps),
+                        "referenceSurface" : XY_PLANE,
+                        "pullVec" : Z_DIRECTION,
+                        "angle" : 45 * degree / 9
+                    });
+        }
+        else
+        {
+            opChamfer(context, id + "chamfer", {
+                        "entities" : qCapEntity(id + "extrude", CapType.END, EntityType.EDGE),
+                        "chamferType" : ChamferType.EQUAL_OFFSETS,
+                        "width" : 1 * millimeter
+                    });
+        }
+        opTransform(context, id + "transform", {
+                    "bodies" : body,
+                    "transform" : toWorld(coordSystem(vector(100, 0, 0) * millimeter, Y_DIRECTION, Z_DIRECTION))
+                });
+        setAttribute(context, { "entities" : qCapEntity(id + "extrude", CapType.END, EntityType.FACE), "name" : "top", "attribute" : true });
+    });
+
 annotation { "Feature Type Name" : "Copied" }
 export const copied = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -266,6 +314,31 @@ it("builds arcs as arcs, and intersects bodies", () => {
     const common = onlyPart(commonModel);
     expect(volume(commonModel, common)).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
     expect(common.createdBy).toEqual(["slot", "common"]);
+});
+
+it("chamfers edges, and turns and moves a body with its mate connector", () => {
+    const model = buildFeature(evaluator, "parts.fs", "shaped", { draft: "false" });
+    const part = onlyPart(model);
+    // A cylinder, and the cone's frustum on it
+    expect(volume(model, part)).toBeCloseTo(Math.PI * (25 * 9 + (25 + 20 + 16) / 3) * 1e-9, 15);
+    expect(part.faces.map((face) => geometryType(model, face)).sort()).toEqual(["CONE", "CYLINDER", "PLANE", "PLANE"]);
+    const [origin, x] = model.mateConnectors()[0]!.coordSystem!;
+    expect(origin.map((c) => Math.round(c * 1e6))).toEqual([100000, 1000, 0]);
+    expect(x.map(Math.round)).toEqual([0, 1, 0]);
+    expect(model.attributes.filter((each) => each.name === "top")).toHaveLength(1);
+});
+
+it("drafts faces from a plane, each face keeping its identity", () => {
+    const model = buildFeature(evaluator, "parts.fs", "shaped", { draft: "true" });
+    const part = onlyPart(model);
+    const lean = 2 * Math.tan((5 * Math.PI) / 180);
+    expect(volume(model, part)).toBeCloseTo((2000 - (30 * lean * 100) / 2 + (lean ** 2 * 1000) / 3) * 1e-9, 14);
+    // Turned a quarter turn, so its 20 mm runs along Y
+    const [lo, hi] = model.solids.bounds([part.shape!.solid!]);
+    expect([lo, hi].map((p) => p.map((c) => Math.round(c * 1e6)))).toEqual([[90000, 0, 0], [100000, 20000, 10000]]);
+    const top = model.attributes.find((each) => each.name === "top")!;
+    expect(model.solids.surface(model.entities.get(top.entity)!.handle)).toMatchObject({ type: "plane" });
+    expect(model.solids.vertex(model.entities.get(part.vertices[0]!)!.handle)[2]).toBeGreaterThanOrEqual(0);
 });
 
 it("writes a part as STEP, in millimeters, that another kernel reads", async () => {
