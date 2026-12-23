@@ -282,6 +282,8 @@ operation fails the feature.
   out:
   - The chamfer round SDS's brass flywheel's recess. Its windows are 0.2 mm short of the recess's walls: brepkit can't
     cut both on one cylinder.
+  - AndyMark's Sushi rollers' hubs are flush with their treads, built 0.02 mm below them (`HUB_STEP`): flush faces merge
+    into one, of one color.
   - The rounded corners of the nut pockets in The Thrifty Bot's 3 in flywheel.
   - The crown of the Plaction wheels' tread groove, 0.4 mm on its radius, and the ring under each of its lips.
   - The taper at the mouths of the SmoothGrip's pockets.
