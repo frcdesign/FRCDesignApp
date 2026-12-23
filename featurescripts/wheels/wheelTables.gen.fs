@@ -764,11 +764,11 @@ export const WHEELS = {
             },
             WheelBore.HEX_5MM : {
                 WheelSize.D1_W1 : {
-                    WheelDurometer.A35 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 35A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_green", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(45 / 255, 179 / 255, 74 / 255) },
-                    WheelDurometer.A40 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 40A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_orange", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(242 / 255, 140 / 255, 40 / 255) },
-                    WheelDurometer.A50 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 50A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_blue", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(43 / 255, 108 / 255, 176 / 255) },
-                    WheelDurometer.A60 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 60A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_black", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(55 / 255, 55 / 255, 55 / 255) },
-                    WheelDurometer.A80 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 80A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_gray", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(154 / 255, 154 / 255, 154 / 255) }
+                    WheelDurometer.A35 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 35A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_green", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(45 / 255, 179 / 255, 74 / 255), "mass" : 0.03 * pound },
+                    WheelDurometer.A40 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 40A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_orange", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(242 / 255, 140 / 255, 40 / 255), "mass" : 0.03 * pound },
+                    WheelDurometer.A50 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 50A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_blue", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(43 / 255, 108 / 255, 176 / 255), "mass" : 0.03 * pound },
+                    WheelDurometer.A60 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 60A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_black", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.03 * pound },
+                    WheelDurometer.A80 : { "model" : "am/am-4592", "name" : "1 in. Sushi Roller, 5 mm Hex Bore, 80A Durometer", "vendor" : "AndyMark", "partNumber" : "am-4592_gray", "material" : WHEEL_MATERIALS["TPU"], "appearance" : color(154 / 255, 154 / 255, 154 / 255), "mass" : 0.03 * pound }
                 }
             }
         },

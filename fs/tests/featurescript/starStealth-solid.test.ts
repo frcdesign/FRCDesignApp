@@ -1,6 +1,7 @@
-/** The star and stealth wheels built offline: each model one solid, its vendor's size and volume. */
+/** The star, stealth and Colson wheels built offline: each model one solid, its vendor's size and volume. */
 
 import { beforeAll, expect, it } from "vitest";
+import { COLSON } from "../../../featurescripts/wheels/lib/colson.ts";
 import { STAR } from "../../../featurescripts/wheels/lib/star.ts";
 import { STEALTH } from "../../../featurescripts/wheels/lib/stealth.ts";
 import { TREADS } from "../../../featurescripts/wheels/lib/treads.ts";
@@ -22,7 +23,7 @@ beforeAll(async () => {
     studio = (await partSetStudios(config, "wheels"))[0]!;
 }, 60_000);
 
-const models = [STAR, STEALTH].flatMap((kind) => kind.models.map((model) => [model, kind] as const));
+const models = [STAR, STEALTH, COLSON].flatMap((kind) => kind.models.map((model) => [model, kind] as const));
 
 it.each(models)(
     "%s builds as its vendor's model measures",
