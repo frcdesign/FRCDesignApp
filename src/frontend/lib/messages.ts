@@ -153,20 +153,17 @@ export function showFocused(elementPath: ElementPath): void {
 }
 
 /**
- * What the Onshape window lets be picked while a request is pending, as
- * `requestSelection` takes it: an array of one specifier at each level. Onshape
- * documents other field names, which it ignores.
+ * What the Onshape window lets be picked while a request is pending: any value
+ * of each list given, and every list at once. See ONSHAPE.md.
  */
 export interface SelectionFilter {
     entityTypeSpecifier: string[];
-    selectionTypeSpecifier?: string[];
     geometryTypeSpecifier?: string[];
     bodyTypeSpecifier?: string[];
 }
 
 export const CIRCULAR_EDGES: SelectionFilter = {
     entityTypeSpecifier: ["EDGE"],
-    selectionTypeSpecifier: ["GEOMETRY"],
     geometryTypeSpecifier: ["CIRCLE"]
 };
 
@@ -177,7 +174,6 @@ export const SOLID_BODIES: SelectionFilter = {
 };
 export const PLANAR_FACES: SelectionFilter = {
     entityTypeSpecifier: ["FACE"],
-    selectionTypeSpecifier: ["GEOMETRY"],
     geometryTypeSpecifier: ["PLANE"]
 };
 
@@ -223,8 +219,7 @@ export function sendStopRequestMessage(
  * `requestSelectionHighlight` answered SUCCESS and painted nothing. Undocumented
  * findings from that:
  *
- * - A `requestSelection` filter takes one specifier per level. A mate connector
- *   is `selectionTypeSpecifier: ["BODY"]` with `bodyTypeSpecifier: ["MATE_CONNECTOR"]`.
+ * - A mate connector is `bodyTypeSpecifier: ["MATE_CONNECTOR"]`.
  * - A highlight cancels any outstanding selection request.
  * - Don't send back the `OCCURRENCE` selection Onshape reports for an assembly
  *   instance; the instance list breaks.
