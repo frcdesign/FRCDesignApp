@@ -372,6 +372,22 @@ describe("configured studios", () => {
         );
     });
 
+    it("a variable with units is a length typed in", () => {
+        const offset = I("offset", "Offset", "offset", [], { kind: "variable", units: "in", min: 0, max: 1, default: "0.75 in" });
+        const motor = new ConfiguredStudio({ name: "motor", feature: "motor", inputs: [studio().inputs[0]!, offset] });
+        expect(motor.configurationBody().configurationParameters[1]).toEqual({
+            btType: "BTMConfigurationParameterQuantity-1826",
+            parameterId: "offset",
+            parameterName: "Offset",
+            quantityType: "LENGTH",
+            rangeAndDefault: { btType: "BTQuantityRange-181", units: "inch", minValue: 0, maxValue: 1, defaultValue: 0.75 }
+        });
+        expect((motor.configuredParameters() as Json[])[1]).toMatchObject({ expression: "#offset" });
+        expect((motor.defaultParameters() as Json[])[1]).toMatchObject({ expression: "0.75 in" });
+        expect(["0 in", "0.5 in", "1.1 in", "0.5", "5 mm"].map((value) => offset.takes(value))).toEqual([true, true, false, false, false]);
+        expect(() => offset.replace({ default: "2 in" })).toThrow(/a length from 0 in to 1 in/);
+    });
+
     it("text is typed in, which an isAnything parameter reads", () => {
         const color = I("color", "Color", "color", [], { kind: "text", default: "4DD188" });
         const belt = new ConfiguredStudio({ name: "belt", feature: "belt", inputs: [studio().inputs[0]!, color] });
