@@ -59,6 +59,10 @@ aggregates.
   launched the app from. Attributing it to the library the person happened to
   have open would say more about their last tab than about anything real, so
   `library_id` is null and the run rolls up into a table of its own.
+- **FeatureScript parts are Auto Assembly on the dashboard.** Placing them is
+  one of the things Auto Assembly does, not another way people use the app.
+  The log and `daily_source_metrics` keep the two sources apart, and the Auto
+  Assembly dashboard's **Where parts came from** shows the split.
 - **A FeatureScript add is not a use.** A feature is no library's part, so
   it counts toward no library's uses, users or parts, and rolls up into tables
   of its own; the owner reads them in each feature's card
