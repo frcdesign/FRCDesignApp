@@ -1,0 +1,67 @@
+Generated from primitive.fs by `fs gen` -- DO NOT EDIT
+
+Primitive
+=========
+Quickly extrude cylinders, rectangles, and squares from a point, and add them to or remove them from parts.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Shape: Cylinder | Rectangle | Square
+    Diameter
+    Width
+    Height
+    Size
+    Sketch point to place primitive
+    End type
+    Opposite direction
+    Depth
+    Up to face
+    Up to surface or part
+    Up to vertex or mate connector
+    Offset distance
+        Column: Has offset
+    Offset distance
+    Opposite direction
+        Column: Offset opposite direction
+    Starting offset
+    [Starting offset]
+        Starting offset bound
+        Depth
+            Column: Starting offset depth
+        Opposite direction
+            Column: Starting offset opposite direction
+        Entity
+            Column: Starting offset entity
+    [Angle]
+        Angle
+        Angle reference
+    Symmetric
+    Second end position
+    [Second end position]
+        End type
+            Column: Second end type
+        Opposite direction
+            Column: Second opposite direction
+        Depth
+            Column: Second depth
+        Up to face
+            Column: Second up to face
+        Up to surface or part
+            Column: Second up to surface or part
+        Up to vertex or mate connector
+            Column: Second up to vertex or mate connector
+        Offset distance
+            Column: Second direction has offset
+        Offset distance
+            Column: Second offset distance
+        Opposite direction
+            Column: Second offset opposite direction
+
+Messages
+    error:   The angle reference must have a direction which isn't along the primitive's.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.

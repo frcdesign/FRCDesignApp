@@ -340,7 +340,10 @@ export function nutNode(): Node {
         ["type", "Nut", FASTENER_SET.NutType],
         ["finish", "Nut finish", FASTENER_SET.NutFinish]
     ]);
-    if (node.name === "type") node.default = FASTENER_SET.NutType.names!.NYLOCK!;
+    node.default = FASTENER_SET.FastenerVendor.names!.MCMASTER!;
+    for (const value of node.entries) {
+        if (value.next?.name === "type") value.next.default = FASTENER_SET.NutType.names!.NYLOCK!;
+    }
     return node;
 }
 

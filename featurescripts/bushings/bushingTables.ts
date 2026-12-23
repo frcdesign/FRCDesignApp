@@ -266,7 +266,8 @@ export const STUDIOS = {
         tab: "Bushing",
         mateConnector: SEAT_MATE_CONNECTOR,
         topMateConnector: "topMateConnector",
-        bottomMateConnector: "bottomMateConnector"
+        bottomMateConnector: "bottomMateConnector",
+        made: TABLE
     })
 };
 export const RECORDS: Record<string, KeyMap<Key, Record_>> = {

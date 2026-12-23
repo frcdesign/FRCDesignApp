@@ -26,6 +26,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_3"
+          },
+          "name": "M3 x 3 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_3"
           },
@@ -42,6 +53,17 @@
           },
           "name": "M3 x 4 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_4"
+          },
+          "name": "M3 x 4 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -70,6 +92,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_5"
+          },
+          "name": "M3 x 5 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_5"
           },
@@ -86,6 +119,17 @@
           },
           "name": "M3 x 6 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M3 x 6 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -114,6 +158,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M3 x 8 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_8"
           },
@@ -130,6 +185,17 @@
           },
           "name": "M3 x 10 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M3 x 10 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -158,6 +224,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M3 x 12 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_12"
           },
@@ -174,6 +251,17 @@
           },
           "name": "M3 x 14 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_14"
+          },
+          "name": "M3 x 14 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -202,6 +290,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_15"
+          },
+          "name": "M3 x 15 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_15"
           },
@@ -218,6 +317,17 @@
           },
           "name": "M3 x 16 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M3 x 16 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -246,6 +356,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_18"
+          },
+          "name": "M3 x 18 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_18"
           },
@@ -262,6 +383,17 @@
           },
           "name": "M3 x 20 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M3 x 20 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -290,6 +422,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_22"
+          },
+          "name": "M3 x 22 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_22"
           },
@@ -306,6 +449,17 @@
           },
           "name": "M3 x 25 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M3 x 25 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -334,10 +488,34 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
-            "finish": "BLACK",
+            "finish": "ZINC_PLATED",
             "length": "MM_30"
           },
+          "name": "M3 x 30 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_30",
+            "fullyThreaded": "false"
+          },
           "name": "M3 x 30 mm Socket Head Screw (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_30",
+            "fullyThreaded": "true"
+          },
+          "name": "M3 x 30 mm Socket Head Screw (Black, fully threaded)",
           "material": "Steel"
         },
         {
@@ -350,6 +528,17 @@
           },
           "name": "M3 x 35 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_35"
+          },
+          "name": "M3 x 35 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -378,6 +567,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_40"
+          },
+          "name": "M3 x 40 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_40"
           },
@@ -394,6 +594,17 @@
           },
           "name": "M3 x 45 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_45"
+          },
+          "name": "M3 x 45 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -422,6 +633,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_50"
+          },
+          "name": "M3 x 50 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_50"
           },
@@ -438,6 +660,17 @@
           },
           "name": "M3 x 55 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_55"
+          },
+          "name": "M3 x 55 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -466,6 +699,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_60"
+          },
+          "name": "M3 x 60 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_60"
           },
@@ -482,6 +726,17 @@
           },
           "name": "M3 x 65 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_65"
+          },
+          "name": "M3 x 65 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -510,6 +765,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_70"
+          },
+          "name": "M3 x 70 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_70"
           },
@@ -526,6 +792,17 @@
           },
           "name": "M3 x 3 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_3"
+          },
+          "name": "M3 x 3 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -554,6 +831,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_4"
+          },
+          "name": "M3 x 4 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_4"
           },
@@ -570,6 +858,17 @@
           },
           "name": "M3 x 5 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_5"
+          },
+          "name": "M3 x 5 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -598,6 +897,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M3 x 6 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_6"
           },
@@ -614,6 +924,17 @@
           },
           "name": "M3 x 8 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M3 x 8 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -642,6 +963,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M3 x 10 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_10"
           },
@@ -658,6 +990,17 @@
           },
           "name": "M3 x 12 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M3 x 12 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -686,6 +1029,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_14"
+          },
+          "name": "M3 x 14 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_14"
           },
@@ -702,6 +1056,17 @@
           },
           "name": "M3 x 15 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_15"
+          },
+          "name": "M3 x 15 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -730,6 +1095,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M3 x 16 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_16"
           },
@@ -746,6 +1122,17 @@
           },
           "name": "M3 x 18 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_18"
+          },
+          "name": "M3 x 18 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -774,6 +1161,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M3 x 20 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_20"
           },
@@ -790,6 +1188,17 @@
           },
           "name": "M3 x 22 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_22"
+          },
+          "name": "M3 x 22 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -818,6 +1227,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M3 x 25 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_25"
           },
@@ -834,6 +1254,17 @@
           },
           "name": "M3 x 30 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_30"
+          },
+          "name": "M3 x 30 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -862,6 +1293,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_35"
+          },
+          "name": "M3 x 35 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_35"
           },
@@ -878,6 +1320,17 @@
           },
           "name": "M3 x 40 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_40"
+          },
+          "name": "M3 x 40 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -906,6 +1359,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_45"
+          },
+          "name": "M3 x 45 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_45"
           },
@@ -922,6 +1386,17 @@
           },
           "name": "M3 x 50 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_50"
+          },
+          "name": "M3 x 50 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -950,6 +1425,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_55"
+          },
+          "name": "M3 x 55 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_55"
           },
@@ -966,6 +1452,17 @@
           },
           "name": "M3 x 4 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_4"
+          },
+          "name": "M3 x 4 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -994,6 +1491,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_5"
+          },
+          "name": "M3 x 5 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_5"
           },
@@ -1010,6 +1518,17 @@
           },
           "name": "M3 x 6 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M3 x 6 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1038,6 +1557,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M3 x 8 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_8"
           },
@@ -1054,6 +1584,17 @@
           },
           "name": "M3 x 10 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M3 x 10 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1082,6 +1623,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M3 x 12 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_12"
           },
@@ -1098,6 +1650,17 @@
           },
           "name": "M3 x 14 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_14"
+          },
+          "name": "M3 x 14 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1126,6 +1689,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_15"
+          },
+          "name": "M3 x 15 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_15"
           },
@@ -1142,6 +1716,17 @@
           },
           "name": "M3 x 16 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M3 x 16 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1170,6 +1755,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_18"
+          },
+          "name": "M3 x 18 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_18"
           },
@@ -1186,6 +1782,17 @@
           },
           "name": "M3 x 20 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M3 x 20 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1214,6 +1821,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_22"
+          },
+          "name": "M3 x 22 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_22"
           },
@@ -1230,6 +1848,17 @@
           },
           "name": "M3 x 25 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M3 x 25 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1258,6 +1887,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_30"
+          },
+          "name": "M3 x 30 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_30"
           },
@@ -1274,6 +1914,17 @@
           },
           "name": "M3 x 35 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_35"
+          },
+          "name": "M3 x 35 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1302,6 +1953,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_40"
+          },
+          "name": "M3 x 40 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_40"
           },
@@ -1318,6 +1980,17 @@
           },
           "name": "M3 x 45 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_45"
+          },
+          "name": "M3 x 45 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1346,6 +2019,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_50"
+          },
+          "name": "M3 x 50 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_50"
           },
@@ -1362,6 +2046,17 @@
           },
           "name": "M3 x 6 mm Hex Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M3 x 6 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1390,6 +2085,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M3 x 8 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
             "finish": "BLACK",
             "length": "MM_8"
           },
@@ -1406,6 +2112,17 @@
           },
           "name": "M3 x 10 mm Hex Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M3 x 10 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1434,6 +2151,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M3 x 16 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
             "finish": "BLACK",
             "length": "MM_16"
           },
@@ -1450,6 +2178,17 @@
           },
           "name": "M3 x 20 mm Hex Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M3 x 20 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1478,6 +2217,17 @@
             "vendor": "GENERIC",
             "size": "M3",
             "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M3 x 25 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
             "finish": "BLACK",
             "length": "MM_25"
           },
@@ -1494,6 +2244,17 @@
           },
           "name": "M3 x 35 mm Hex Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_35"
+          },
+          "name": "M3 x 35 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1522,6 +2283,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_4"
+          },
+          "name": "M4 x 4 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_4"
           },
@@ -1538,6 +2310,17 @@
           },
           "name": "M4 x 5 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_5"
+          },
+          "name": "M4 x 5 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1566,6 +2349,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M4 x 6 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_6"
           },
@@ -1582,6 +2376,17 @@
           },
           "name": "M4 x 7 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_7"
+          },
+          "name": "M4 x 7 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1610,6 +2415,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M4 x 8 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_8"
           },
@@ -1626,6 +2442,17 @@
           },
           "name": "M4 x 9 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_9"
+          },
+          "name": "M4 x 9 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1654,6 +2481,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M4 x 10 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_10"
           },
@@ -1670,6 +2508,17 @@
           },
           "name": "M4 x 11 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_11"
+          },
+          "name": "M4 x 11 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1698,6 +2547,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M4 x 12 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_12"
           },
@@ -1714,6 +2574,17 @@
           },
           "name": "M4 x 14 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_14"
+          },
+          "name": "M4 x 14 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1742,6 +2613,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_15"
+          },
+          "name": "M4 x 15 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_15"
           },
@@ -1758,6 +2640,17 @@
           },
           "name": "M4 x 16 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M4 x 16 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1786,6 +2679,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_18"
+          },
+          "name": "M4 x 18 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_18"
           },
@@ -1802,6 +2706,17 @@
           },
           "name": "M4 x 20 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M4 x 20 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1830,6 +2745,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_22"
+          },
+          "name": "M4 x 22 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_22"
           },
@@ -1846,6 +2772,17 @@
           },
           "name": "M4 x 25 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M4 x 25 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1874,10 +2811,34 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
-            "finish": "BLACK",
+            "finish": "ZINC_PLATED",
             "length": "MM_30"
           },
+          "name": "M4 x 30 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_30",
+            "fullyThreaded": "false"
+          },
           "name": "M4 x 30 mm Socket Head Screw (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_30",
+            "fullyThreaded": "true"
+          },
+          "name": "M4 x 30 mm Socket Head Screw (Black, fully threaded)",
           "material": "Steel"
         },
         {
@@ -1896,10 +2857,34 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
-            "finish": "BLACK",
+            "finish": "ZINC_PLATED",
             "length": "MM_35"
           },
+          "name": "M4 x 35 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_35",
+            "fullyThreaded": "false"
+          },
           "name": "M4 x 35 mm Socket Head Screw (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_35",
+            "fullyThreaded": "true"
+          },
+          "name": "M4 x 35 mm Socket Head Screw (Black, fully threaded)",
           "material": "Steel"
         },
         {
@@ -1918,10 +2903,34 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
-            "finish": "BLACK",
+            "finish": "ZINC_PLATED",
             "length": "MM_40"
           },
+          "name": "M4 x 40 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_40",
+            "fullyThreaded": "false"
+          },
           "name": "M4 x 40 mm Socket Head Screw (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_40",
+            "fullyThreaded": "true"
+          },
+          "name": "M4 x 40 mm Socket Head Screw (Black, fully threaded)",
           "material": "Steel"
         },
         {
@@ -1940,10 +2949,34 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
-            "finish": "BLACK",
+            "finish": "ZINC_PLATED",
             "length": "MM_45"
           },
+          "name": "M4 x 45 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_45",
+            "fullyThreaded": "false"
+          },
           "name": "M4 x 45 mm Socket Head Screw (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_45",
+            "fullyThreaded": "true"
+          },
+          "name": "M4 x 45 mm Socket Head Screw (Black, fully threaded)",
           "material": "Steel"
         },
         {
@@ -1962,10 +2995,34 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
-            "finish": "BLACK",
+            "finish": "ZINC_PLATED",
             "length": "MM_50"
           },
+          "name": "M4 x 50 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_50",
+            "fullyThreaded": "false"
+          },
           "name": "M4 x 50 mm Socket Head Screw (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "MM_50",
+            "fullyThreaded": "true"
+          },
+          "name": "M4 x 50 mm Socket Head Screw (Black, fully threaded)",
           "material": "Steel"
         },
         {
@@ -1978,6 +3035,17 @@
           },
           "name": "M4 x 55 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_55"
+          },
+          "name": "M4 x 55 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2006,6 +3074,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_60"
+          },
+          "name": "M4 x 60 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_60"
           },
@@ -2022,6 +3101,17 @@
           },
           "name": "M4 x 65 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_65"
+          },
+          "name": "M4 x 65 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2050,6 +3140,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_70"
+          },
+          "name": "M4 x 70 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_70"
           },
@@ -2066,6 +3167,17 @@
           },
           "name": "M4 x 75 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_75"
+          },
+          "name": "M4 x 75 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2094,6 +3206,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_80"
+          },
+          "name": "M4 x 80 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_80"
           },
@@ -2110,6 +3233,17 @@
           },
           "name": "M4 x 85 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_85"
+          },
+          "name": "M4 x 85 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2138,6 +3272,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_90"
+          },
+          "name": "M4 x 90 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_90"
           },
@@ -2154,6 +3299,17 @@
           },
           "name": "M4 x 100 mm Socket Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_100"
+          },
+          "name": "M4 x 100 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2182,6 +3338,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "SOCKET",
+            "finish": "ZINC_PLATED",
+            "length": "MM_110"
+          },
+          "name": "M4 x 110 mm Socket Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "SOCKET",
             "finish": "BLACK",
             "length": "MM_110"
           },
@@ -2198,6 +3365,17 @@
           },
           "name": "M4 x 4 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_4"
+          },
+          "name": "M4 x 4 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2226,6 +3404,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_5"
+          },
+          "name": "M4 x 5 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_5"
           },
@@ -2242,6 +3431,17 @@
           },
           "name": "M4 x 6 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M4 x 6 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2270,6 +3470,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M4 x 8 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_8"
           },
@@ -2286,6 +3497,17 @@
           },
           "name": "M4 x 10 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M4 x 10 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2314,6 +3536,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M4 x 12 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_12"
           },
@@ -2330,6 +3563,17 @@
           },
           "name": "M4 x 14 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_14"
+          },
+          "name": "M4 x 14 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2358,6 +3602,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_15"
+          },
+          "name": "M4 x 15 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_15"
           },
@@ -2374,6 +3629,17 @@
           },
           "name": "M4 x 16 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M4 x 16 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2402,6 +3668,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_18"
+          },
+          "name": "M4 x 18 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_18"
           },
@@ -2418,6 +3695,17 @@
           },
           "name": "M4 x 20 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M4 x 20 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2446,6 +3734,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_22"
+          },
+          "name": "M4 x 22 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_22"
           },
@@ -2462,6 +3761,17 @@
           },
           "name": "M4 x 25 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M4 x 25 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2490,6 +3800,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_30"
+          },
+          "name": "M4 x 30 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_30"
           },
@@ -2506,6 +3827,17 @@
           },
           "name": "M4 x 35 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_35"
+          },
+          "name": "M4 x 35 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2534,6 +3866,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_40"
+          },
+          "name": "M4 x 40 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_40"
           },
@@ -2550,6 +3893,17 @@
           },
           "name": "M4 x 45 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_45"
+          },
+          "name": "M4 x 45 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2578,6 +3932,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_50"
+          },
+          "name": "M4 x 50 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_50"
           },
@@ -2594,6 +3959,17 @@
           },
           "name": "M4 x 55 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_55"
+          },
+          "name": "M4 x 55 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2622,6 +3998,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_60"
+          },
+          "name": "M4 x 60 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_60"
           },
@@ -2638,6 +4025,17 @@
           },
           "name": "M4 x 65 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_65"
+          },
+          "name": "M4 x 65 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2666,6 +4064,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_70"
+          },
+          "name": "M4 x 70 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
             "finish": "BLACK",
             "length": "MM_70"
           },
@@ -2682,6 +4091,17 @@
           },
           "name": "M4 x 80 mm Button Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "BUTTON",
+            "finish": "ZINC_PLATED",
+            "length": "MM_80"
+          },
+          "name": "M4 x 80 mm Button Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2710,6 +4130,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_5"
+          },
+          "name": "M4 x 5 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_5"
           },
@@ -2726,6 +4157,17 @@
           },
           "name": "M4 x 6 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_6"
+          },
+          "name": "M4 x 6 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2754,6 +4196,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M4 x 8 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_8"
           },
@@ -2770,6 +4223,17 @@
           },
           "name": "M4 x 10 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M4 x 10 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2798,6 +4262,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M4 x 12 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_12"
           },
@@ -2814,6 +4289,17 @@
           },
           "name": "M4 x 14 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_14"
+          },
+          "name": "M4 x 14 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2842,6 +4328,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_15"
+          },
+          "name": "M4 x 15 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_15"
           },
@@ -2858,6 +4355,17 @@
           },
           "name": "M4 x 16 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M4 x 16 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2886,6 +4394,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_18"
+          },
+          "name": "M4 x 18 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_18"
           },
@@ -2902,6 +4421,17 @@
           },
           "name": "M4 x 20 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_20"
+          },
+          "name": "M4 x 20 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2930,6 +4460,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_22"
+          },
+          "name": "M4 x 22 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_22"
           },
@@ -2946,6 +4487,17 @@
           },
           "name": "M4 x 25 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_25"
+          },
+          "name": "M4 x 25 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -2974,6 +4526,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_30"
+          },
+          "name": "M4 x 30 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_30"
           },
@@ -2990,6 +4553,17 @@
           },
           "name": "M4 x 35 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_35"
+          },
+          "name": "M4 x 35 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -3018,6 +4592,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_40"
+          },
+          "name": "M4 x 40 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_40"
           },
@@ -3034,6 +4619,17 @@
           },
           "name": "M4 x 45 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_45"
+          },
+          "name": "M4 x 45 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -3062,6 +4658,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_50"
+          },
+          "name": "M4 x 50 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_50"
           },
@@ -3078,6 +4685,17 @@
           },
           "name": "M4 x 55 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_55"
+          },
+          "name": "M4 x 55 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -3106,6 +4724,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_60"
+          },
+          "name": "M4 x 60 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_60"
           },
@@ -3122,6 +4751,17 @@
           },
           "name": "M4 x 65 mm Flat Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_65"
+          },
+          "name": "M4 x 65 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -3150,6 +4790,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "FLAT",
+            "finish": "ZINC_PLATED",
+            "length": "MM_70"
+          },
+          "name": "M4 x 70 mm Flat Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "FLAT",
             "finish": "BLACK",
             "length": "MM_70"
           },
@@ -3166,6 +4817,17 @@
           },
           "name": "M4 x 8 mm Hex Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_8"
+          },
+          "name": "M4 x 8 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -3194,6 +4856,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_10"
+          },
+          "name": "M4 x 10 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "HEX",
             "finish": "BLACK",
             "length": "MM_10"
           },
@@ -3216,6 +4889,17 @@
             "vendor": "GENERIC",
             "size": "M4",
             "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_12"
+          },
+          "name": "M4 x 12 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "HEX",
             "finish": "BLACK",
             "length": "MM_12"
           },
@@ -3232,6 +4916,17 @@
           },
           "name": "M4 x 16 mm Hex Head Screw",
           "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "head": "HEX",
+            "finish": "ZINC_PLATED",
+            "length": "MM_16"
+          },
+          "name": "M4 x 16 mm Hex Head Screw (Zinc plated)",
+          "material": "Steel"
         },
         {
           "values": {
@@ -8627,9 +10322,7 @@
           "values": {
             "vendor": "GENERIC",
             "size": "M3",
-            "type": "NYLOCK"
-          },
-          "locked": {
+            "type": "NYLOCK",
             "finish": "ZINC_PLATED"
           },
           "name": "M3 Nylock Nut",
@@ -8639,9 +10332,27 @@
           "values": {
             "vendor": "GENERIC",
             "size": "M3",
-            "type": "HEX"
+            "type": "NYLOCK",
+            "finish": "STAINLESS"
           },
-          "locked": {
+          "name": "M3 Nylock Nut (Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "type": "NYLOCK",
+            "finish": "BLACK"
+          },
+          "name": "M3 Nylock Nut (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "type": "HEX",
             "finish": "ZINC_PLATED"
           },
           "name": "M3 Hex Nut",
@@ -8650,10 +10361,40 @@
         {
           "values": {
             "vendor": "GENERIC",
-            "size": "M4",
-            "type": "NYLOCK"
+            "size": "M3",
+            "type": "HEX",
+            "finish": "STAINLESS"
+          },
+          "name": "M3 Hex Nut (Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "type": "HEX",
+            "finish": "BLACK"
+          },
+          "name": "M3 Hex Nut (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "type": "THIN_HEX"
           },
           "locked": {
+            "finish": "ZINC_PLATED"
+          },
+          "name": "M3 Thin Hex Nut",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "NYLOCK",
             "finish": "ZINC_PLATED"
           },
           "name": "M4 Nylock Nut",
@@ -8663,12 +10404,62 @@
           "values": {
             "vendor": "GENERIC",
             "size": "M4",
-            "type": "HEX"
+            "type": "NYLOCK",
+            "finish": "STAINLESS"
+          },
+          "name": "M4 Nylock Nut (Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "NYLOCK",
+            "finish": "BLACK"
+          },
+          "name": "M4 Nylock Nut (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "HEX",
+            "finish": "ZINC_PLATED"
+          },
+          "name": "M4 Hex Nut",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "HEX",
+            "finish": "STAINLESS"
+          },
+          "name": "M4 Hex Nut (Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "HEX",
+            "finish": "BLACK"
+          },
+          "name": "M4 Hex Nut (Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "SQUARE"
           },
           "locked": {
             "finish": "ZINC_PLATED"
           },
-          "name": "M4 Hex Nut",
+          "name": "M4 Square Nut",
           "material": "Steel"
         },
         {
@@ -8977,11 +10768,11 @@
         {
           "values": {
             "vendor": "GENERIC",
-            "size": "M3"
+            "size": "M3",
+            "finish": "ZINC_PLATED"
           },
           "locked": {
-            "type": "MM_7_X_0_5",
-            "finish": "ZINC_PLATED"
+            "type": "MM_7_X_0_5"
           },
           "name": "M3 Washer (7 mm OD x 0.5 mm)",
           "material": "Steel"
@@ -8989,13 +10780,91 @@
         {
           "values": {
             "vendor": "GENERIC",
-            "size": "M4"
+            "size": "M3",
+            "finish": "STAINLESS"
           },
           "locked": {
-            "type": "MM_9_X_0_8",
+            "type": "MM_7_X_0_5"
+          },
+          "name": "M3 Washer (7 mm OD x 0.5 mm, Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M3",
+            "finish": "BLACK"
+          },
+          "locked": {
+            "type": "MM_7_X_0_5"
+          },
+          "name": "M3 Washer (7 mm OD x 0.5 mm, Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "MM_8_X_1"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
+          "name": "M4 Washer (8 mm OD x 1 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "MM_9_X_0_8"
+          },
+          "locked": {
             "finish": "ZINC_PLATED"
           },
           "name": "M4 Washer (9 mm OD x 0.8 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "MM_9_X_0_9",
+            "finish": "ZINC_PLATED"
+          },
+          "name": "M4 Washer (9 mm OD x 0.9 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "MM_9_X_0_9",
+            "finish": "STAINLESS"
+          },
+          "name": "M4 Washer (9 mm OD x 0.9 mm, Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "MM_9_X_0_9",
+            "finish": "BLACK"
+          },
+          "name": "M4 Washer (9 mm OD x 0.9 mm, Black)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "M4",
+            "type": "MM_10_9_X_1_5"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
+          "name": "M4 Washer (10.9 mm OD x 1.5 mm)",
           "material": "Steel"
         },
         {
@@ -9395,7 +11264,7 @@
       "vendor": "GENERIC",
       "size": "M3",
       "head": "SOCKET",
-      "finish": "BLACK",
+      "finish": "ZINC_PLATED",
       "lengths": [
         {
           "id": "MM_3",
@@ -9486,6 +11355,152 @@
           "name": "30 mm",
           "length": 0.03,
           "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_40",
+          "name": "40 mm",
+          "length": 0.04,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_45",
+          "name": "45 mm",
+          "length": 0.045,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_50",
+          "name": "50 mm",
+          "length": 0.05,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_55",
+          "name": "55 mm",
+          "length": 0.055,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_60",
+          "name": "60 mm",
+          "length": 0.06,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_65",
+          "name": "65 mm",
+          "length": 0.065,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_70",
+          "name": "70 mm",
+          "length": 0.07,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M3",
+      "head": "SOCKET",
+      "finish": "BLACK",
+      "lengths": [
+        {
+          "id": "MM_3",
+          "name": "3 mm",
+          "length": 0.003,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_4",
+          "name": "4 mm",
+          "length": 0.004,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_5",
+          "name": "5 mm",
+          "length": 0.005,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_14",
+          "name": "14 mm",
+          "length": 0.014,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_15",
+          "name": "15 mm",
+          "length": 0.015,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_18",
+          "name": "18 mm",
+          "length": 0.018,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_22",
+          "name": "22 mm",
+          "length": 0.022,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_30",
+          "name": "30 mm",
+          "length": 0.03,
+          "fullThreadChoice": true
         },
         {
           "id": "MM_35",
@@ -9669,6 +11684,134 @@
       "vendor": "GENERIC",
       "size": "M3",
       "head": "BUTTON",
+      "finish": "ZINC_PLATED",
+      "lengths": [
+        {
+          "id": "MM_3",
+          "name": "3 mm",
+          "length": 0.003,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_4",
+          "name": "4 mm",
+          "length": 0.004,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_5",
+          "name": "5 mm",
+          "length": 0.005,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_14",
+          "name": "14 mm",
+          "length": 0.014,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_15",
+          "name": "15 mm",
+          "length": 0.015,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_18",
+          "name": "18 mm",
+          "length": 0.018,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_22",
+          "name": "22 mm",
+          "length": 0.022,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_30",
+          "name": "30 mm",
+          "length": 0.03,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_40",
+          "name": "40 mm",
+          "length": 0.04,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_45",
+          "name": "45 mm",
+          "length": 0.045,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_50",
+          "name": "50 mm",
+          "length": 0.05,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_55",
+          "name": "55 mm",
+          "length": 0.055,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M3",
+      "head": "BUTTON",
       "finish": "BLACK",
       "lengths": [
         {
@@ -9913,6 +12056,122 @@
       "vendor": "GENERIC",
       "size": "M3",
       "head": "FLAT",
+      "finish": "ZINC_PLATED",
+      "lengths": [
+        {
+          "id": "MM_4",
+          "name": "4 mm",
+          "length": 0.004,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_5",
+          "name": "5 mm",
+          "length": 0.005,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_14",
+          "name": "14 mm",
+          "length": 0.014,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_15",
+          "name": "15 mm",
+          "length": 0.015,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_18",
+          "name": "18 mm",
+          "length": 0.018,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_22",
+          "name": "22 mm",
+          "length": 0.022,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_30",
+          "name": "30 mm",
+          "length": 0.03,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_40",
+          "name": "40 mm",
+          "length": 0.04,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_45",
+          "name": "45 mm",
+          "length": 0.045,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_50",
+          "name": "50 mm",
+          "length": 0.05,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M3",
+      "head": "FLAT",
       "finish": "BLACK",
       "lengths": [
         {
@@ -10079,6 +12338,56 @@
       "vendor": "GENERIC",
       "size": "M3",
       "head": "HEX",
+      "finish": "ZINC_PLATED",
+      "lengths": [
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M3",
+      "head": "HEX",
       "finish": "BLACK",
       "lengths": [
         {
@@ -10130,6 +12439,200 @@
       "size": "M4",
       "head": "SOCKET",
       "finish": "STAINLESS",
+      "lengths": [
+        {
+          "id": "MM_4",
+          "name": "4 mm",
+          "length": 0.004,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_5",
+          "name": "5 mm",
+          "length": 0.005,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_7",
+          "name": "7 mm",
+          "length": 0.007,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_9",
+          "name": "9 mm",
+          "length": 0.009,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_11",
+          "name": "11 mm",
+          "length": 0.011,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_14",
+          "name": "14 mm",
+          "length": 0.014,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_15",
+          "name": "15 mm",
+          "length": 0.015,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_18",
+          "name": "18 mm",
+          "length": 0.018,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_22",
+          "name": "22 mm",
+          "length": 0.022,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_30",
+          "name": "30 mm",
+          "length": 0.03,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_40",
+          "name": "40 mm",
+          "length": 0.04,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_45",
+          "name": "45 mm",
+          "length": 0.045,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_50",
+          "name": "50 mm",
+          "length": 0.05,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_55",
+          "name": "55 mm",
+          "length": 0.055,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_60",
+          "name": "60 mm",
+          "length": 0.06,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_65",
+          "name": "65 mm",
+          "length": 0.065,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_70",
+          "name": "70 mm",
+          "length": 0.07,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_75",
+          "name": "75 mm",
+          "length": 0.075,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_80",
+          "name": "80 mm",
+          "length": 0.08,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_85",
+          "name": "85 mm",
+          "length": 0.085,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_90",
+          "name": "90 mm",
+          "length": 0.09,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_100",
+          "name": "100 mm",
+          "length": 0.1,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_110",
+          "name": "110 mm",
+          "length": 0.11,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "head": "SOCKET",
+      "finish": "ZINC_PLATED",
       "lengths": [
         {
           "id": "MM_4",
@@ -10425,31 +12928,31 @@
           "id": "MM_30",
           "name": "30 mm",
           "length": 0.03,
-          "fullThreadChoice": false
+          "fullThreadChoice": true
         },
         {
           "id": "MM_35",
           "name": "35 mm",
           "length": 0.035,
-          "fullThreadChoice": false
+          "fullThreadChoice": true
         },
         {
           "id": "MM_40",
           "name": "40 mm",
           "length": 0.04,
-          "fullThreadChoice": false
+          "fullThreadChoice": true
         },
         {
           "id": "MM_45",
           "name": "45 mm",
           "length": 0.045,
-          "fullThreadChoice": false
+          "fullThreadChoice": true
         },
         {
           "id": "MM_50",
           "name": "50 mm",
           "length": 0.05,
-          "fullThreadChoice": false
+          "fullThreadChoice": true
         },
         {
           "id": "MM_55",
@@ -10518,6 +13021,152 @@
       "size": "M4",
       "head": "BUTTON",
       "finish": "STAINLESS",
+      "lengths": [
+        {
+          "id": "MM_4",
+          "name": "4 mm",
+          "length": 0.004,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_5",
+          "name": "5 mm",
+          "length": 0.005,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_14",
+          "name": "14 mm",
+          "length": 0.014,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_15",
+          "name": "15 mm",
+          "length": 0.015,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_18",
+          "name": "18 mm",
+          "length": 0.018,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_22",
+          "name": "22 mm",
+          "length": 0.022,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_30",
+          "name": "30 mm",
+          "length": 0.03,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_40",
+          "name": "40 mm",
+          "length": 0.04,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_45",
+          "name": "45 mm",
+          "length": 0.045,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_50",
+          "name": "50 mm",
+          "length": 0.05,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_55",
+          "name": "55 mm",
+          "length": 0.055,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_60",
+          "name": "60 mm",
+          "length": 0.06,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_65",
+          "name": "65 mm",
+          "length": 0.065,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_70",
+          "name": "70 mm",
+          "length": 0.07,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_80",
+          "name": "80 mm",
+          "length": 0.08,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "head": "BUTTON",
+      "finish": "ZINC_PLATED",
       "lengths": [
         {
           "id": "MM_4",
@@ -10810,6 +13459,140 @@
       "size": "M4",
       "head": "FLAT",
       "finish": "STAINLESS",
+      "lengths": [
+        {
+          "id": "MM_5",
+          "name": "5 mm",
+          "length": 0.005,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_6",
+          "name": "6 mm",
+          "length": 0.006,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_14",
+          "name": "14 mm",
+          "length": 0.014,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_15",
+          "name": "15 mm",
+          "length": 0.015,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_18",
+          "name": "18 mm",
+          "length": 0.018,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_20",
+          "name": "20 mm",
+          "length": 0.02,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_22",
+          "name": "22 mm",
+          "length": 0.022,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_25",
+          "name": "25 mm",
+          "length": 0.025,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_30",
+          "name": "30 mm",
+          "length": 0.03,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_35",
+          "name": "35 mm",
+          "length": 0.035,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_40",
+          "name": "40 mm",
+          "length": 0.04,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_45",
+          "name": "45 mm",
+          "length": 0.045,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_50",
+          "name": "50 mm",
+          "length": 0.05,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_55",
+          "name": "55 mm",
+          "length": 0.055,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_60",
+          "name": "60 mm",
+          "length": 0.06,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_65",
+          "name": "65 mm",
+          "length": 0.065,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_70",
+          "name": "70 mm",
+          "length": 0.07,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "head": "FLAT",
+      "finish": "ZINC_PLATED",
       "lengths": [
         {
           "id": "MM_5",
@@ -11078,6 +13861,38 @@
       "size": "M4",
       "head": "HEX",
       "finish": "STAINLESS",
+      "lengths": [
+        {
+          "id": "MM_8",
+          "name": "8 mm",
+          "length": 0.008,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_10",
+          "name": "10 mm",
+          "length": 0.01,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_12",
+          "name": "12 mm",
+          "length": 0.012,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "MM_16",
+          "name": "16 mm",
+          "length": 0.016,
+          "fullThreadChoice": false
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "head": "HEX",
+      "finish": "ZINC_PLATED",
       "lengths": [
         {
           "id": "MM_8",
@@ -13608,7 +16423,9 @@
       "acrossFlats": 0.0055,
       "height": 0.004,
       "finishes": [
-        "ZINC_PLATED"
+        "ZINC_PLATED",
+        "STAINLESS",
+        "BLACK"
       ]
     },
     {
@@ -13617,6 +16434,18 @@
       "type": "HEX",
       "acrossFlats": 0.0055,
       "height": 0.0024,
+      "finishes": [
+        "ZINC_PLATED",
+        "STAINLESS",
+        "BLACK"
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M3",
+      "type": "THIN_HEX",
+      "acrossFlats": 0.0055,
+      "height": 0.0018,
       "finishes": [
         "ZINC_PLATED"
       ]
@@ -13628,7 +16457,9 @@
       "acrossFlats": 0.007,
       "height": 0.005,
       "finishes": [
-        "ZINC_PLATED"
+        "ZINC_PLATED",
+        "STAINLESS",
+        "BLACK"
       ]
     },
     {
@@ -13637,6 +16468,18 @@
       "type": "HEX",
       "acrossFlats": 0.007,
       "height": 0.0032,
+      "finishes": [
+        "ZINC_PLATED",
+        "STAINLESS",
+        "BLACK"
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "type": "SQUARE",
+      "acrossFlats": 0.007,
+      "height": 0.003,
       "finishes": [
         "ZINC_PLATED"
       ]
@@ -13816,6 +16659,20 @@
       "outerDiameter": 0.007,
       "thickness": 0.0005,
       "finishes": [
+        "ZINC_PLATED",
+        "STAINLESS",
+        "BLACK"
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "type": "MM_8_X_1",
+      "name": "8 mm OD x 1 mm",
+      "innerDiameter": 0.0043,
+      "outerDiameter": 0.008,
+      "thickness": 0.001,
+      "finishes": [
         "ZINC_PLATED"
       ]
     },
@@ -13827,6 +16684,32 @@
       "innerDiameter": 0.0043,
       "outerDiameter": 0.009,
       "thickness": 0.0008,
+      "finishes": [
+        "ZINC_PLATED"
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "type": "MM_9_X_0_9",
+      "name": "9 mm OD x 0.9 mm",
+      "innerDiameter": 0.0043,
+      "outerDiameter": 0.009,
+      "thickness": 0.0009,
+      "finishes": [
+        "ZINC_PLATED",
+        "STAINLESS",
+        "BLACK"
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "M4",
+      "type": "MM_10_9_X_1_5",
+      "name": "10.9 mm OD x 1.5 mm",
+      "innerDiameter": 0.0043,
+      "outerDiameter": 0.0109,
+      "thickness": 0.0015,
       "finishes": [
         "ZINC_PLATED"
       ]

@@ -21,14 +21,9 @@ First release.
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot bearing | feature name |
-| Cut bores for bearings. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotBearing.strings.txt](robotBearing.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-None of its parameters has a description.
+### Hidden parameters
 
 Flanged is hidden: editing logic sets it (its "Set By" function, `isFlangedBearing`), whether the bearing has a flange,
 which shows Style. Editing logic also sets Counterbore diameter and Counterbore depth (`cBoreDiameter`, `cBoreDepth`) from the flange
@@ -37,17 +32,17 @@ which shows Style. Editing logic also sets Counterbore diameter and Counterbore 
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights | Closest std error |
-| --- | --- | --- | --- | --- |
-| Choose a different bearing. | error | the saved Bearing path isn't a whole table entry | `bearing` | none |
-| Select a sketch point, circle, or mate connector to use. | error | no locations, or one with no plane | `locations`, that location | Select a sketch plane. |
-| std's `HOLE_NO_START_BOUND` | error | Start from selected plane, with none selected | `startBoundEntity` | (std's) |
-| std's `HOLE_START_BOUND_INVALID` | error | the selected start plane isn't parallel to a location's | `startBoundEntity`, it | (std's) |
-| The counterbore must be wider than the bore. | error | Counterbore, with Counterbore diameter no wider than the bore | `cBoreDiameter` | none |
-| std's "select a merge scope" (`HOLE_EMPTY_SCOPE`) | error | an empty Merge scope | `scope` | (std's) |
-| The parts to cut aren't behind the sketch point. Check Opposite direction. | error | none of the merge scope is behind a location's plane | `oppositeDirection`, `scope`, the merge scope | none |
-| Failed to cut the bore. | error | subtracting the bores fails | `scope`, the tools | Failed to extrude selections, check input. |
-| FRCDesign's library doesn't have this part yet, so it isn't declared for Auto Assembly. | info | the bearings part set isn't released, so its studio has no document | | none |
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Choose a different bearing. | the saved Bearing path isn't a whole table entry | `bearing` | none |
+| Select a sketch point, circle, or mate connector to use. | no locations, or one with no plane | `locations`, that location | Select a sketch plane. |
+| std's `HOLE_NO_START_BOUND` | Start from selected plane, with none selected | `startBoundEntity` | (std's) |
+| std's `HOLE_START_BOUND_INVALID` | the selected start plane isn't parallel to a location's | `startBoundEntity`, it | (std's) |
+| The counterbore must be wider than the bore. | Counterbore, with Counterbore diameter no wider than the bore | `cBoreDiameter` | none |
+| std's "select a merge scope" (`HOLE_EMPTY_SCOPE`) | an empty Merge scope | `scope` | (std's) |
+| The parts to cut aren't behind the sketch point. Check Opposite direction. | none of the merge scope is behind a location's plane | `oppositeDirection`, `scope`, the merge scope | none |
+| Failed to cut the bore. | subtracting the bores fails | `scope`, the tools | Failed to extrude selections, check input. |
+| FRCDesign's library doesn't have this part yet, so it isn't declared for Auto Assembly. | the bearings part set isn't released, so its studio has no document | | none |
 
 ## How it works
 

@@ -1,23 +1,18 @@
 # Architecture
 
-One document per feature area, describing how it works **now**: what it owns,
-where it stores things, how its flows run, and the rules that must keep holding.
+One short document per feature area, holding what the code can't tell you:
 
-**These documents are what a reviewer reviews.** The architecture is decided
-here, by people: an area's purpose, contracts and types, storage, flows,
-user-facing strings, invariants and decisions. The implementation is left to
-Claude, held to these documents by their invariants, the tests and CI. So:
+- **Purpose**: what the area is for, and what it deliberately is not.
+- **Invariants**: rules that must keep holding. A test is worth more than a line
+  here, so give a rule a test where it can have one.
+- **Decisions**: choices that look wrong or have a tempting alternative, each
+  with its reason.
 
-- A change to the design shows in a document's diff, in the same pull request
-  as the code. Review that diff as the change.
-- Read the code against the document's invariants and code map, not line by
-  line: whether it does what the document says, not how it's written.
-- A pull request that changes behavior with no document diff, or a document
-  that no longer says what the code does, is the thing to send back.
+Leave out what the code shows: signatures, tables and keys, the steps of a flow,
+and the strings a person sees. Change a document only when a change breaks or
+adds an invariant, or reverses a decision. Most changes touch none.
 
-`scripts/doc-review/build.mjs` gathers every Markdown file into one page to
-read and comment on, the ones a branch changed first with their diffs; the
-`review-docs` skill publishes it.
+`npm run check:docs` fails when a document names a path that doesn't exist.
 
 | Document                                   | Covers                                                                             |
 | ------------------------------------------ | ---------------------------------------------------------------------------------- |
@@ -43,55 +38,10 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks    |
 | [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: release records, categories, examples, adding a feature    |
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                 |
-| [frcshaper.md](./frcshaper.md)             | FRCShaper: the extension's homepage hero in a tab of its own, and its store clicks |
+| [frcshaper.md](./frcshaper.md)             | FRCShaper: the extension's homepage in a tab of its own, and its store clicks      |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
 
-[REFERENCE.md](../REFERENCE.md) is the tour of the whole system and links here
-for depth; [GUIDE.md](../GUIDE.md) holds recipes, and [UTILITIES.md](../UTILITIES.md) the one for adding a utility tab; [ONSHAPE.md](../ONSHAPE.md)
-holds what we know of Onshape itself, which these documents link to rather than
-repeat.
-
-## Shape of a document
-
-Every document uses the same sections, in this order, leaving out any that
-would be empty:
-
-1. **Purpose** — what the area is for, and what it deliberately is not.
-2. **Code map** — the functions to start reading, as signatures in `ts`
-   blocks grouped under the file paths they live in, in the order the area's
-   main flow runs them. A one-line comment above a signature only where its
-   name and types don't say what it is for. Routes are listed as method and
-   path in a `text` block under their file. Below the signatures, in the block
-   of the files that define them, the interfaces, types and enums they take
-   and return, and those those refer to, as the code declares them, field
-   comments included, so the map reads without opening the code. A type
-   defined outside the listed files (a library's, Onshape's, another area's)
-   is named, not copied.
-3. **Storage** — every table, KV store, R2 prefix and browser store it touches,
-   with lifetimes.
-4. **Flows** — the paths through the code, as numbered steps. A diagram only
-   where the ordering is the hard part.
-5. **User-facing strings** — a link to the area's file in
-   [`docs/strings/`](../strings/README.md), which lists them.
-6. **Invariants** — rules that must hold, stated so a reviewer can check a diff
-   against them. This is the section drift is measured by.
-7. **Failure and recovery** — what goes wrong, and what puts it right.
-8. **Decisions** — choices that look wrong or have a tempting alternative, each
-   with its reason. New decisions are added here rather than in a separate log.
-
-Write the way `AGENTS.md` asks of comments: what is true now, plainly, without
-history or hedging. Name code by path and symbol, in backticks, so it can be
-searched for.
-
-## Keeping them current
-
-A change that alters a flow, an invariant, a storage location, a limit, or an
-environment variable updates the document in the same commit. `AGENTS.md` has
-the full rules.
-
-`npm run check:docs` fails when a document names a path under `src/`, `docs/`,
-`drizzle/` or `scripts/` that no longer exists, which catches the most common
-drift, a move or rename. It runs in CI.
-
-Each document ends with a **Last reviewed** date. Bump it when you read the
-whole document against the code and fix what disagrees, not for a one-line edit.
+[REFERENCE.md](../REFERENCE.md) is the tour of the whole system,
+[GUIDE.md](../GUIDE.md) holds recipes, [UTILITIES.md](../UTILITIES.md) is the one
+for adding a utility tab, and [ONSHAPE.md](../ONSHAPE.md) holds what we know of
+Onshape itself.

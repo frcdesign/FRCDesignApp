@@ -1,0 +1,45 @@
+Generated from robotComponent.fs by `fs gen` -- DO NOT EDIT
+
+Robot component
+===============
+Cuts mounting holes for robotics components.
+FeatureScript by Alex Kempen.
+
+Dialog
+    [Selections]
+        Sketch point to place component
+        Flip primary axis
+        Reorient secondary axis
+        Angle reference
+        Angle
+        Opposite direction
+        Merge scope
+    [Component]
+        Component type: Power | Control | Motor controller | Deprecated
+        Power component:
+            | Power distribution hub (PDH)
+            | Power distribution panel (PDP)
+            | 120 amp main breaker
+            | Robot signal light (RSL)
+        Control component:
+            | roboRIO 2.0
+            | Power distribution hub (PDH)
+            | Power distribution panel (PDP)
+            | Main breaker
+            | VH-109 radio
+            | Robot signal light (RSL)
+        Hole diameter
+
+Messages
+    error:   None of the holes intersected a part.  (Onshape's)
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/mounting.fs
+    error:   The angle reference is on the axis, so it doesn't give an angle.
+    error:   The angle reference must be parallel to the location's plane.
+    error:   The angle reference must be a point, circle, or line.

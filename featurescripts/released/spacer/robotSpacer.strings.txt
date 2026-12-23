@@ -1,0 +1,86 @@
+Generated from robotSpacer.fs by `fs gen` -- DO NOT EDIT
+
+Robot spacer
+============
+Generate spacers.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Unit system: Inch | Metric
+    Sketch point to place spacer
+    [Spacer]
+        Spacer type: Hex | Round | Spline
+        Hex size: 1/2 in. | 3/8 in. | Custom
+        Width
+        Hole table: Size | Fastener fit
+        Hole diameter
+        Spline type: MAXSpline | SplineXL | SplineXS
+        Snap on
+            "Use a snap on design."
+        Fit: Free | Close | None | Custom
+        Clearance
+        Custom wall
+        [Custom wall]
+            Wall type: Wall thickness | Outer diameter
+            Wall thickness
+            Outer diameter
+    [Extrude]
+        End type: Blind | Up to next | Up to face | Up to vertex
+        Opposite direction
+        Length
+        Up to face
+        Up to vertex or mate connector
+        Offset distance
+            Column: Has offset
+        Offset distance
+        Opposite direction
+            Column: Offset opposite direction
+        Starting offset
+        [Starting offset]
+            Starting offset bound
+            Depth
+                Column: Starting offset depth
+            Opposite direction
+                Column: Starting offset opposite direction
+            Entity
+                Column: Starting offset entity
+        Symmetric
+        Second end position
+        [Second end position]
+            End type: Blind | Up to next | Up to face | Up to vertex
+                Column: Second end type
+            Opposite direction
+                Column: Second opposite direction
+            Length
+                Column: Second length
+            Up to face
+                Column: Second up to face
+            Up to vertex or mate connector
+                Column: Second up to vertex or mate connector
+            Offset distance
+                Column: Second direction has offset
+            Offset distance
+                Column: Second offset distance
+            Opposite direction
+                Column: Second offset opposite direction
+
+Messages
+    error:   The inner diameter must be less than the outer diameter.
+    error:   Failed to create spacer.
+    error:   Failed to fit the spacer's bore.
+    error:   Failed to fillet snap on edges.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/stdExtrude.fs
+    error:   The <name>'s ends must be flat.
+
+Messages from core/wallType.fs
+    error:   The outer diameter must be greater than the inner diameter.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

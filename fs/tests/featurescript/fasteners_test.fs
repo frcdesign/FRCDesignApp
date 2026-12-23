@@ -383,3 +383,38 @@ export function testCountersunkRivetProfileIsFlushAndClosed()
         }
     }
 }
+
+export function testShoulderScrewProfileStepsInAtItsNeck()
+{
+    for (var vendor, diameters in SHOULDER_SCREWS)
+    {
+        for (var diameterId, profiles in diameters)
+        {
+            for (var profile, threads in profiles)
+            {
+                for (var threadId, lengths in threads)
+                {
+                    for (var lengthId, screw in lengths)
+                    {
+                        expectShoulderScrew(SHOULDER_DIAMETERS[diameterId], SHOULDER_HEADS[diameterId][profile],
+                            SHOULDER_THREADS[threadId], SHOULDER_LENGTHS[lengthId], screw.threadLength);
+                    }
+                }
+            }
+        }
+    }
+}
+
+function expectShoulderScrew(diameter is ValueWithUnits, head is map, thread is map, length is ValueWithUnits,
+    threadLength is ValueWithUnits)
+{
+    const points = shoulderScrewProfile(diameter, head, thread, length, threadLength);
+    expectEqual(points[0], points[size(points) - 1]);
+    const end = indexOf(points, vector(diameter / 2, -length));
+    expectTrue(end > 0, "Its shoulder ends at its length.");
+    // The neck keeps a shoulder and thread of one diameter apart
+    expectTrue(points[end + 1][0] < min(diameter, thread.majorDiameter) / 2, "Its neck is narrower than both.");
+    expectTolerantEquals(points[end + 2][1], -length - neckLength(thread));
+    expectTrue(isIn(vector(0 * meter, -length - threadLength), points), "It reaches its tip on the axis.");
+    expectTrue(head.socketDepth < head.headHeight + length, "Its socket ends inside it.");
+}

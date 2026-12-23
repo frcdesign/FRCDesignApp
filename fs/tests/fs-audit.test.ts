@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterAll, describe, expect, it } from "vitest";
 
-import { type Audit, auditFeature } from "../src/cli/audit.ts";
+import { type Audit, auditFeature, auditSections } from "../src/cli/audit.ts";
 import { openInVsCode } from "../src/cli/audit-node.ts";
 import { loadConfig } from "../src/cli/config.ts";
 import { loadPartSetViews } from "../src/cli/configurations-node.ts";
@@ -68,6 +68,16 @@ describe("fs audit", () => {
         const frame = dialogPage(page);
         expect(frame).toContain("const CONDITIONS = [");
         expect(frame).toContain("function renderList(");
+    });
+
+    it("lists wording apart from other problems", () => {
+        const unused: [number, number, string] = [1, 0, "2:1: warning: x isn't used. [unused-variable]"];
+        const wording: [number, number, string] = [2, 0, '3:1: info: "Pick" doesn\'t end with a period. [wording-period]'];
+        const [problems, review] = auditSections(null, [wording, unused], []).problems.split("Wording to review");
+        expect(problems).toContain("[unused-variable]");
+        expect(problems).not.toContain("[wording-period]");
+        expect(review).toContain("[wording-period]");
+        expect(auditSections(null, [unused], []).problems).not.toContain("Wording to review");
     });
 
     it("command shows lookup tables", () => {

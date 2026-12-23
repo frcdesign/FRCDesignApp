@@ -9,11 +9,12 @@ After changing a feature (its `.fs`, what it imports, or its writeup), run these
 audit page. All are offline: none of them call the Onshape API (never `fs push`, `pull`, `sync`, or `release` without
 the user's say-so).
 
-1. `npm run fs -- format <files>` and `npm run fs -- check <files>`: no new problems.
+1. `npm run fs -- gen`, `npm run fs -- format <files>` and `npm run fs -- check <files>`: no new problems. Show the user
+   what changed in the feature's `.strings.txt`.
 2. `npx vitest run --project fs fs/tests/featurescript`: FeatureScript which computes values (math, tables, editing logic,
    manipulator change functions, sketches) is tested with the evaluator (see `docs/featurescripts/testing.md`). If you changed the
    tooling too, run every test (`npm run test:fs`).
-3. The writeup (the `.md` beside the `.fs`) matches the change: strings, execution order, and `try`s (see
+3. The writeup (the `.md` beside the `.fs`) matches the change: when messages show, execution order, and `try`s (see
    `docs/featurescripts/feature-writeups.md`).
 4. `npm run fs -- audit <feature>.fs --artifact -o <scratchpad>/<feature>Audit.html --open`. Run from VS Code, that shows
    it in VS Code's feature preview (the same sections, with the language server drawing the dialog), and says so: then
@@ -35,6 +36,9 @@ the user's say-so).
 The page also lists every option of each lookup table the feature's parameters use (a row per path through its
 levels, without values), to glance through rather than clicking through the dialog. For a writeup, `npm run fs -- table <file or folder> --name <table> --md`
 prints one as Markdown.
+
+Its **Wording to review** lists strings which may be worth rewording. Point the user to them, and change only those they
+ask for (see `docs/featurescripts/fs-cli.md`, "Strings files").
 
 Say in the reply what wasn't checked: nothing here runs the feature in Onshape, so its geometry, and whether its
 operations fail, are untested until the user tries it.

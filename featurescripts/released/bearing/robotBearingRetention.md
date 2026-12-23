@@ -32,19 +32,13 @@ last release:
 
 ## Strings
 
+Its labels, descriptions and messages are in [robotBearingRetention.strings.txt](robotBearingRetention.strings.txt), which `fs gen` writes.
+
 | String | Where |
 | --- | --- |
-| Robot bearing retention | feature name |
-| Retain a bearing with a hat or screws. `<CREDIT>` | feature description |
 | Bearing Hat `<n>` | a standard or custom hat's part name |
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Auto assembly | Declare a screw in each hole, for FRCDesign's Auto Assembly to insert. |
-| Screw | Automatic lets Auto Assembly choose each screw's length from what its hole goes through. |
-| Nut | The nut on each screw, where it comes out the far side. |
+### Hidden parameters
 
 Has clearance is hidden: editing logic sets it (its "Set By" function, `hasTappedHoles`), whether the holes are tapped,
 which shows Tap drill diameter. So is Holes tapped (`isTappedHoles`): whether the mounting holes are tapped, any hole
@@ -53,19 +47,19 @@ path changes.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights | Closest std error |
-| --- | --- | --- | --- | --- |
-| Select a bearing edge to use. | error | no bearing edge | `bearingEdge` | Select a sketch plane. |
-| The bearing edge must belong to a solid part. | error | the edge isn't a solid's | `bearingEdge`, the edge | none |
-| The bearing edge must be adjacent to a single hole. | error | the edge doesn't border one cylindrical face | `bearingEdge`, the edge | none |
-| `core/mounting.fs`'s angle reference errors | error | the angle reference | (theirs) | (theirs) |
-| This hat is for a different bearing. Choose a `<bore>` hat. | error | COTS hat, when another of the set's hats is for a bearing nearer the edge's diameter (`cotsHatBore`) | `cotsHat`, `bearingEdge`, the edge | none |
-| FRCDesign's library doesn't have this hat yet, so it isn't declared for Auto Assembly. | info | COTS hat, before the bearing hats part set is released | | none |
-| Select a location for the first mounting hole. / Select a location for the second mounting hole. | error | Custom hat, without its locations | the location | Select a sketch plane. |
-| Select locations for the screws. | error | Custom screws, without Screw locations | `screwLocations` | Select a sketch plane. |
-| FRCDesign's fasteners have no #10-24 screws, so the screws aren't declared. | info | Auto assembly, with 24 tpi tapped holes | | none |
-| std's `HOLE_PARAMS_OVERRIDDEN_INFO` | info | Hole diameter isn't the hole table's | | (std's) |
-| std's hole errors | error | cutting the mounting holes (std's `hole`) | (std's; its scope's on `bearingEdge`) | (std's) |
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Select a bearing edge to use. | no bearing edge | `bearingEdge` | Select a sketch plane. |
+| The bearing edge must belong to a solid part. | the edge isn't a solid's | `bearingEdge`, the edge | none |
+| The bearing edge must be adjacent to a single hole. | the edge doesn't border one cylindrical face | `bearingEdge`, the edge | none |
+| `core/mounting.fs`'s angle reference errors | the angle reference | (theirs) | (theirs) |
+| This hat is for a different bearing. Choose a `<bore>` hat. | COTS hat, when another of the set's hats is for a bearing nearer the edge's diameter (`cotsHatBore`) | `cotsHat`, `bearingEdge`, the edge | none |
+| FRCDesign's library doesn't have this hat yet, so it isn't declared for Auto Assembly. | COTS hat, before the bearing hats part set is released | | none |
+| Select a location for the first mounting hole. / Select a location for the second mounting hole. | Custom hat, without its locations | the location | Select a sketch plane. |
+| Select locations for the screws. | Custom screws, without Screw locations | `screwLocations` | Select a sketch plane. |
+| FRCDesign's fasteners have no #10-24 screws, so the screws aren't declared. | Auto assembly, with 24 tpi tapped holes | | none |
+| std's `HOLE_PARAMS_OVERRIDDEN_INFO` | Hole diameter isn't the hole table's | | (std's) |
+| std's hole errors | cutting the mounting holes (std's `hole`) | (std's; its scope's on `bearingEdge`) | (std's) |
 
 ## How it works
 
@@ -110,6 +104,6 @@ path changes.
 ## Issues found
 
 - None of the new geometry has run in Onshape: the screws' places, and the hat around the edge's diameter.
-- Every #10-32 nut the fasteners set has is McMaster-Carr's, so Nut asks only the type. FRCDesignApp's Auto Assembly
-  still uses the screw's vendor's nut where that vendor makes it.
+- The fasteners set's #10-32 nuts are McMaster-Carr's, Nut's default, and Generic's, REV's, WCP's and AndyMark's. REV and
+  WCP make thin nylocks alone, so theirs don't ask for a Nut.
 - Only #10 holes: the hole tables are #10's, as the hat's were.

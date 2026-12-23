@@ -10,6 +10,10 @@ export class FSError extends Error {
     override name = "FSError";
     value: Value;
     trace: string[];
+    /** The calls it's come through so far, innermost first */
+    calls: string[] = [];
+    /** Whether the language or a built-in threw it, not FeatureScript */
+    internal = false;
 
     constructor(value: Value, trace: string[] = []) {
         super(fsErrorMessage(value));
@@ -38,7 +42,9 @@ function fsErrorMessage(value: Value): string {
 }
 
 export function error(message: string, at?: At): FSError {
-    return new FSError(message, at ? [`${at[0]}:${at[1]}`] : []);
+    const made = new FSError(message, at ? [`${at[0]}:${at[1]}`] : []);
+    made.internal = true;
+    return made;
 }
 
 /** A value as `~` makes it a string. */

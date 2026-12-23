@@ -804,6 +804,55 @@ describe("configured studios", () => {
         expect(one.problems()).toEqual(["s: finish shows one option, X, with {'size': 'A'}"]);
     });
 
+    describe("Generic", () => {
+        const ids = ["vendor", "size", "finish"];
+        const inputsOf = (table: LookupTable) =>
+            [
+                ["vendor", "GENERIC ACME BOLTCO"],
+                ["size", "S1 S2"],
+                ["finish", "BLACK ZINC"]
+            ].map(([id, values]) => table.input(enumInput(id!, values!)));
+        const made = (rows: string[]) => new LookupTable(ids, rows.map((row) => row.split(" ")));
+        const problems = (rows: string[]) => S(inputsOf(made(rows))).replace({ made: made(rows) }).genericProblems();
+
+        it("makes everything a vendor does", () => {
+            const generic = ["GENERIC S1 BLACK", "GENERIC S2 BLACK"];
+            expect(problems([...generic, "ACME S1 BLACK", "BOLTCO S2 BLACK"])).toEqual([]);
+            // Generic's one finish is hidden, so its configuration alone wouldn't show it's missing ACME's
+            const missing = [...generic, "ACME S1 ZINC", "BOLTCO S1 BLACK"];
+            expect(problems(missing)).toEqual(["s: ACME makes {'size': 'S1', 'finish': 'ZINC'}, and Generic doesn't"]);
+            expect(S(inputsOf(made(missing))).replace({ made: made(missing) }).problems()).toEqual(problems(missing));
+            // Without a Generic vendor there's nothing to check
+            expect(problems(["ACME S1 ZINC", "BOLTCO S1 BLACK"])).toEqual([]);
+        });
+
+        it("can't be left unchecked", () => {
+            const table = made(["GENERIC S1 BLACK", "GENERIC S2 ZINC", "ACME S1 BLACK"]);
+            expect(S(inputsOf(table)).genericProblems()).toEqual([
+                "s: it has a Generic vendor, so it needs `made`, everything it makes"
+            ]);
+            const partial = new LookupTable(["vendor", "size"], [["GENERIC", "S1"]]);
+            expect(S(inputsOf(made(["GENERIC S1 BLACK", "GENERIC S1 ZINC", "ACME S1 BLACK"]))).replace({ made: partial }).genericProblems()).toEqual([
+                "s: `made` leaves out finish"
+            ]);
+        });
+
+        it("covers a vendor's range with its own", () => {
+            const ends = (option: string) => option.slice(1).split("_").map(Number) as [number, number];
+            const gaps = (vendor: string) => {
+                const rows = ["GENERIC G0_40", "GENERIC G40_80", "GENERIC G120_160", `ACME ${vendor}`].map((row) => row.split(" "));
+                const table = new LookupTable(["vendor", "grip"], rows);
+                const grips = [...new Set(rows.map((row) => row[1]))].join(" ");
+                const inputs = [table.input(enumInput("vendor", "GENERIC ACME")), table.input(enumInput("grip", grips))];
+                const studio = S(inputs).replace({ made: { ids: table.ids, rows, range: { id: "grip", ends, tolerance: 5 } } });
+                return studio.genericProblems().length;
+            };
+            expect(["G20_60", "G0_80", "G50_84", "G120_160"].map(gaps)).toEqual([0, 0, 0, 0]);
+            // Across the gap in Generic's, and past its longest
+            expect(["G60_140", "G90_110", "G130_180"].map(gaps)).toEqual([1, 1, 1]);
+        });
+    });
+
     it("problems name a condition Onshape refuses", () => {
         const options = { size: ["A", "B"] };
         expect(conditionProblems(logical("AND", logical("OR", equal("size", "A"))), new Set(["size"]), options)).toEqual([]);

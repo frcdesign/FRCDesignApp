@@ -785,7 +785,8 @@ export class Catalog {
                 tab: spec.tab,
                 mateConnector: SEAT_MATE_CONNECTOR,
                 topMateConnector: "topMateConnector",
-                bottomMateConnector: "bottomMateConnector"
+                bottomMateConnector: "bottomMateConnector",
+                made: table
             });
             this.catalogs[spec.name] = spec.catalog;
             this.records[spec.name] = new KeyMap(

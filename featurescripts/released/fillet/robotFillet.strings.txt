@@ -1,0 +1,19 @@
+Generated from robotFillet.fs by `fs gen` -- DO NOT EDIT
+
+Robot dogbone fillet
+====================
+Quickly cut dog ear corners into plates.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Entities to fillet
+    Measurement
+    Radius
+    Width
+    Secondary fillet
+    [Secondary fillet]
+        Custom radius
+        Secondary radius
+
+Messages
+    error:   Selected edges must be concave.
