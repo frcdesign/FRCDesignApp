@@ -80,6 +80,7 @@ url = "https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c"
 # docs/featurescripts/fs-cli.md#holding-a-release).
 [held]
 robotBearingRetention = "Robot bearing hat's rework into Robot bearing retention (hats and screws around a bore's edge) hasn't been tried in Onshape."
+bearingHats = "The bearing hats are still being worked on."
 
 # Part sets: Part Studios built from a definition in `folder`, whose FeatureScript is in the backend document but only
 # they use. `fs build SET` builds them there as `<Part> (TEST)`; `fs release SET` releases them into their `frontend`,
