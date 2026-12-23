@@ -26,8 +26,7 @@ const BELT_TYPE_NAMES: Record<string, string> = {
 // Robot belt's types, named for the dialog: Robot belt's own enum has no names, as it's only ever a lookup table's value
 export const PulleyBeltType = new Enum("PulleyBeltType", BeltType.values, BELT_TYPE_NAMES);
 
-export const PulleyBore = new Enum("PulleyBore", ["NONE", "ROUND", "HEX", "SPLINE_XS", "SPLINE_XL", "MAX_SPLINE"], {
-    NONE: "None",
+export const PulleyBore = new Enum("PulleyBore", ["ROUND", "HEX", "SPLINE_XS", "SPLINE_XL", "MAX_SPLINE"], {
     ROUND: "Round",
     HEX: "Hex",
     SPLINE_XS: "SplineXS",
@@ -35,7 +34,7 @@ export const PulleyBore = new Enum("PulleyBore", ["NONE", "ROUND", "HEX", "SPLIN
     MAX_SPLINE: "MAXSpline"
 });
 
-// Each bore as a pulley's name says it (`pulleyName`), but for none, which it leaves out
+// Each bore as a pulley's name says it (`pulleyName`)
 const BORE_NAMES: Record<string, string> = {
     ROUND: "round bore",
     HEX: "hex bore",
@@ -57,7 +56,7 @@ export const MATERIAL = "Onyx";
 export type Range = readonly [value: number, min: number, max: number, unit: string];
 
 export interface CatalogSpec {
-    /** Belt types and bores offered, the default first */
+    /** Belt types and bore types offered, the default first */
     types: string[];
     bores: string[];
     color: string;
@@ -77,15 +76,15 @@ export interface CatalogSpec {
     >;
 }
 
-/** A pulley's record: any size of its belt type and bore. */
+/** A pulley's record: any size of its belt type and bore type, or with no bore. */
 export interface PulleyRecord {
     values: Combination;
     name: string;
 }
 
-/** A pulley's name, as the feature names it (`pulleyName`), less its teeth and width. */
-export function recordName(beltType: string, bore: string): string {
-    return `${BELT_TYPE_NAMES[beltType]} Pulley${bore === "NONE" ? "" : `, ${BORE_NAMES[bore]}`} (${VENDOR})`;
+/** A pulley's name, as the feature names it (`pulleyName`), less its teeth and width. `boreType` is undefined with no bore. */
+export function recordName(beltType: string, boreType?: string): string {
+    return `${BELT_TYPE_NAMES[beltType]} Pulley${boreType === undefined ? "" : `, ${BORE_NAMES[boreType]}`} (${VENDOR})`;
 }
 
 /** One part set's studio, and its records: what FRCDesign indexes. */
@@ -107,21 +106,23 @@ export class Catalog {
                 unit: range[3],
                 shownWhen
             });
-        const list = (id: string, name: string, values: Enum, offered: string[]): Input =>
+        const list = (id: string, name: string, values: Enum, offered: string[], shownWhen?: Combination[]): Input =>
             new Input({
                 id,
                 name,
                 parameter: id,
                 options: offered.map((value) => new Option({ id: value, name: values.names![value]!, value })),
                 enumName: values.name,
-                default: offered[0]
+                default: offered[0],
+                shownWhen
             });
         const checkbox = (id: string, name: string, checked: boolean, shownWhen?: Combination[]): Input =>
             new Input({ id, name, parameter: id, kind: "boolean", default: String(checked), shownWhen });
 
-        const bored = bores.filter((bore) => bore !== "NONE").map((bore): Combination => ({ bore }));
-        const boredAnd = (id: string): Combination[] => bored.map((each) => ({ ...each, [id]: "true" }));
-        const chamfered = bores.filter((bore) => bore === "ROUND" || bore === "HEX").map((bore): Combination => ({ bore }));
+        const bored = [{ bore: "true" }];
+        const boredBy = (boreType: string): Combination => ({ bore: "true", boreType });
+        const boredAnd = (id: string): Combination[] => [{ bore: "true", [id]: "true" }];
+        const chamfered = ["ROUND", "HEX"].map(boredBy);
         const flanged = [{ flanges: "true" }];
         this.studios = {
             customPulley: new ConfiguredStudio({
@@ -145,9 +146,10 @@ export class Catalog {
                     typed("flangeHeight", "Flange height", ranges.flangeHeight, flanged),
                     typed("flangeWidth", "Flange width", ranges.flangeWidth, flanged),
                     typed("flangeAngle", "Flange angle", ranges.flangeAngle, flanged),
-                    list("bore", "Bore", PulleyBore, bores),
-                    typed("boreDiameter", "Bore diameter", ranges.boreDiameter, [{ bore: "ROUND" }]),
-                    typed("hexWidth", "Hex width", ranges.hexWidth, [{ bore: "HEX" }]),
+                    checkbox("bore", "Bore", true),
+                    list("boreType", "Bore type", PulleyBore, bores, bored),
+                    typed("boreDiameter", "Bore diameter", ranges.boreDiameter, [boredBy("ROUND")]),
+                    typed("hexWidth", "Hex width", ranges.hexWidth, [boredBy("HEX")]),
                     typed("boreOffset", "Bore offset", ranges.boreOffset, bored),
                     checkbox("boreChamfer", "Bore chamfer", true, chamfered),
                     typed("chamferDistance", "Chamfer distance", ranges.chamferDistance, chamfered.map((each) => ({ ...each, boreChamfer: "true" }))),
@@ -160,7 +162,7 @@ export class Catalog {
                 ],
                 groups: [
                     { name: "Flanges", driver: "flanges", inputs: ["flanges", "flangeHeight", "flangeWidth", "flangeAngle"] },
-                    { name: "Bore", inputs: ["bore", "boreDiameter", "hexWidth", "boreOffset", "boreChamfer", "chamferDistance"] },
+                    { name: "Bore", driver: "bore", inputs: ["bore", "boreType", "boreDiameter", "hexWidth", "boreOffset", "boreChamfer", "chamferDistance"] },
                     { name: "Front boss", driver: "frontBoss", inputs: ["frontBoss", "frontBossWall", "frontBossHeight"] },
                     { name: "Back boss", driver: "backBoss", inputs: ["backBoss", "backBossWall", "backBossHeight"] }
                 ],
@@ -169,9 +171,10 @@ export class Catalog {
             })
         };
         this.records = {
-            customPulley: types.flatMap((beltType) =>
-                bores.map((bore) => ({ values: { beltType, bore }, name: recordName(beltType, bore) }))
-            )
+            customPulley: types.flatMap((beltType) => [
+                ...bores.map((boreType) => ({ values: { beltType, ...boredBy(boreType) }, name: recordName(beltType, boreType) })),
+                { values: { beltType, bore: "false" }, name: recordName(beltType) }
+            ])
         };
     }
 
@@ -196,7 +199,7 @@ export class Catalog {
 // The defaults and ranges are FRCDesignLib's and ConfigLib's custom pulleys', where they have the input
 export const FRC = new Catalog({
     types: ["_5_MM_HTD", "_3_MM_GT2", "RT25"],
-    bores: ["HEX", "ROUND", "SPLINE_XS", "SPLINE_XL", "MAX_SPLINE", "NONE"],
+    bores: ["HEX", "ROUND", "SPLINE_XS", "SPLINE_XL", "MAX_SPLINE"],
     color: colorText(standardColor("PRINTED_GREEN")),
     ranges: {
         width: [0.375, 0.125, 4, "in"],
@@ -214,7 +217,7 @@ export const FRC = new Catalog({
 });
 export const FTC = new Catalog({
     types: ["_5_MM_HTD", "_3_MM_HTD", "_2_MM_GT2", "_3_MM_GT2"],
-    bores: ["ROUND", "HEX", "NONE"],
+    bores: ["ROUND", "HEX"],
     color: colorText(standardColor("PRINTED_GREEN")),
     ranges: {
         width: [10, 3, 100, "mm"],

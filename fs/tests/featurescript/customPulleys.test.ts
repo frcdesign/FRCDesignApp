@@ -58,24 +58,28 @@ describe("custom pulleys' configurations", () => {
     it("shows only the inputs the bore, flanges and bosses use", () => {
         const { customPulley } = FRC.studios;
         const shown = (choices: Combination) => Object.keys(configuration(customPulley!, choices));
-        expect(shown({ flanges: "false", bore: "NONE" })).toEqual(["beltType", "teeth", "width", "profileOffset", "color", "flanges", "bore"]);
-        expect(shown({ bore: "HEX" })).toContain("hexWidth");
-        expect(shown({ bore: "ROUND" })).not.toContain("hexWidth");
-        expect(shown({ bore: "SPLINE_XS" })).not.toContain("boreChamfer");
+        expect(shown({ flanges: "false", bore: "false" })).toEqual(["beltType", "teeth", "width", "profileOffset", "color", "flanges", "bore"]);
+        expect(shown({ boreType: "HEX" })).toContain("hexWidth");
+        expect(shown({ boreType: "ROUND" })).not.toContain("hexWidth");
+        expect(shown({ boreType: "SPLINE_XS" })).not.toContain("boreChamfer");
         expect(shown({})).not.toContain("frontBossWall");
         expect(shown({ frontBoss: "true" })).toEqual(expect.arrayContaining(["frontBossWall", "frontBossHeight"]));
     });
 
-    it("names a record per belt type and bore, as the feature names its part", () => {
+    it("names a record per belt type and bore type, and one with no bore, as the feature names its part", () => {
         expect(FRC.records.customPulley).toHaveLength(18);
         expect(FTC.records.customPulley).toHaveLength(12);
         const { customPulley } = FRC.studios;
-        const { beltType, bore } = customPulley!.defaults();
-        expect(FRC.records.customPulley!.find(({ values }) => values.beltType === beltType && values.bore === bore)!.name).toBe(
+        const { beltType, boreType } = customPulley!.defaults();
+        expect(FRC.records.customPulley!.find(({ values }) => values.beltType === beltType && values.boreType === boreType)!.name).toBe(
             "5mm HTD Pulley, hex bore (Custom)"
         );
         expect(evaluator.eval("pulleyName(BeltType._5_MM_HTD, 24, 0.375 * inch, PulleyBore.HEX)", "customPulleys/customPulley.fs")).toBe(
             "24T 5mm HTD Pulley, 9.53 mm wide, hex bore (Custom)"
+        );
+        expect(FRC.records.customPulley!.find(({ values }) => values.bore === "false")!.name).toBe("5mm HTD Pulley (Custom)");
+        expect(evaluator.eval("pulleyName(BeltType._5_MM_HTD, 24, 0.375 * inch, undefined)", "customPulleys/customPulley.fs")).toBe(
+            "24T 5mm HTD Pulley, 9.53 mm wide (Custom)"
         );
     });
 });
@@ -85,12 +89,12 @@ describe("custom pulleys that can't be made", () => {
         ["a bore bigger than the pulley", { hexWidth: "2 in" }, "Bore is bigger than the pulley, shrink it or add teeth.", ["teeth", "hexWidth"]],
         [
             "a bore as far out as the teeth",
-            { bore: "ROUND", boreDiameter: "1.35 in", boreOffset: "0.01 in" },
+            { boreType: "ROUND", boreDiameter: "1.35 in", boreOffset: "0.01 in" },
             "Bore cuts into the teeth, shrink it or add teeth.",
             ["teeth", "boreDiameter", "boreOffset"]
         ],
-        ["a spline too big for its teeth", { bore: "MAX_SPLINE" }, "Bore cuts into the teeth, shrink it or add teeth.", ["teeth", "bore"]],
-        ["a spline offset too far", { bore: "SPLINE_XS", boreOffset: "0.05 in" }, "Bore offset is too large for this spline.", ["boreOffset"]],
+        ["a spline too big for its teeth", { boreType: "MAX_SPLINE" }, "Bore cuts into the teeth, shrink it or add teeth.", ["teeth", "boreType"]],
+        ["a spline offset too far", { boreType: "SPLINE_XS", boreOffset: "0.05 in" }, "Bore offset is too large for this spline.", ["boreOffset"]],
         [
             "a flange leaning past its width",
             { flangeAngle: "60 deg" },
@@ -119,7 +123,7 @@ describe("custom pulleys that can't be made", () => {
     }, 60_000);
 
     it("a thin wall under the teeth is made, with a warning", () => {
-        const result = outcome(studios.FRC!, { bore: "ROUND", boreDiameter: "1.25 in" });
+        const result = outcome(studios.FRC!, { boreType: "ROUND", boreDiameter: "1.25 in" });
         expect(result).toEqual({ built: true, message: "Bore leaves a thin wall under the teeth.", parameters: ["teeth", "boreDiameter"] });
     }, 60_000);
 });
@@ -129,7 +133,7 @@ const DESIGNS: Record<string, Combination> = {
     default: {},
     bossed: { frontBoss: "true", backBoss: "true" },
     small: { teeth: "12" },
-    bare: { flanges: "false", bore: "NONE" }
+    bare: { flanges: "false", bore: "false" }
 };
 
 describe.each(["FRC", "FTC"])("%s's inputs' extremes", (catalog) => {

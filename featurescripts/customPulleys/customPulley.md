@@ -48,20 +48,20 @@ A pulley with no bore leaves it out. Every pulley is the Custom vendor's and Ony
 
 ## How it works
 
-| Catalog | Belt types | Bores | Default |
+| Catalog | Belt types | Bore types | Default |
 | --- | --- | --- | --- |
-| FRC | 5mm HTD, 3mm GT2, RT25 | Hex, Round, SplineXS, SplineXL, MAXSpline, None | 24T 5mm HTD, 0.375 in hex |
-| FTC | 5mm HTD, 3mm HTD, 2mm GT2, 3mm GT2 | Round, Hex, None | 24T 5mm HTD, 14 mm round |
+| FRC | 5mm HTD, 3mm GT2, RT25 | Hex, Round, SplineXS, SplineXL, MAXSpline | 24T 5mm HTD, 0.375 in hex |
+| FTC | 5mm HTD, 3mm HTD, 2mm GT2, 3mm GT2 | Round, Hex | 24T 5mm HTD, 14 mm round |
 
 Defaults and ranges are FRCDesignLib's and ConfigLib's custom pulleys', where they have the input. Lengths and angles
 are typed in (`kind: "quantity"`), in inches for FRC and millimeters for FTC. The flanges' inputs show with Flanges on,
-Bore diameter and Hex width with their bore, the chamfer's with a round or hex bore, and each boss's with it on. The
-feature ignores what's hidden: Flanges off, no bore, and a spline bore's chamfer.
+the bore's and bosses' with Bore on, Bore diameter and Hex width with their type, the chamfer's with a round or hex
+bore, and each boss's with it on. The feature ignores what's hidden: Flanges off, Bore off, and a spline bore's chamfer.
 
-FRCDesignApp shows the inputs from Flanges on in groups: Flanges, Bore, Front boss and Back boss. Flanges and each boss
-are headed by their own checkbox.
+FRCDesignApp shows the inputs from Flanges on in groups: Flanges, Bore, Front boss and Back boss, each headed by its
+own checkbox.
 
-A record is one belt type and bore, so it names every pulley of those: 18 for FRC and 12 for FTC.
+A record is one belt type and bore type, or no bore, so it names every pulley of those: 18 for FRC and 12 for FTC.
 
 Flange height is measured from the belt's pitch line, moved by Profile offset, as Robot pulley's is. The inner face's
 slope starts there too.

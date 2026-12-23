@@ -70,8 +70,11 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         annotation { "Name" : "Flange angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "How far the flanges' inner faces lean away from the belt." }
         isAngle(definition.flangeAngle, FLANGE_ANGLE_BOUNDS);
 
-        annotation { "Name" : "Bore", "Default" : PulleyBore.HEX, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.bore is PulleyBore;
+        annotation { "Name" : "Bore", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.bore is boolean;
+
+        annotation { "Name" : "Bore type", "Default" : PulleyBore.HEX, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.boreType is PulleyBore;
 
         annotation { "Name" : "Bore diameter", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.boreDiameter, BORE_BOUNDS);
@@ -123,7 +126,7 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         {
             addFlanges(context, id + "flanges", definition, profile, pulley);
         }
-        if (definition.bore != PulleyBore.NONE)
+        if (definition.bore)
         {
             addBore(context, id, definition, profile, pulley);
         }
@@ -141,7 +144,7 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         setProperty(context, {
                     "entities" : pulley,
                     "propertyType" : PropertyType.NAME,
-                    "value" : pulleyName(beltType, definition.teeth, definition.width, definition.bore)
+                    "value" : pulleyName(beltType, definition.teeth, definition.width, definition.bore ? definition.boreType : undefined)
                 });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.VENDOR, "value" : CUSTOM_PULLEY_VENDOR });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.MATERIAL, "value" : PLASTIC });
@@ -150,11 +153,12 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
 
 /**
  * A pulley's name: `24T 5mm HTD Pulley, 10 mm wide, hex bore (Custom)`. Its record's is the same, less its teeth and width.
+ * `boreType` is undefined with no bore.
  */
-export function pulleyName(beltType is BeltType, teeth is number, width is ValueWithUnits, bore is PulleyBore) returns string
+export function pulleyName(beltType is BeltType, teeth is number, width is ValueWithUnits, boreType) returns string
 {
     const widthMm = roundToPrecision(width / millimeter, 2);
-    const boreName = bore == PulleyBore.NONE ? "" : ", " ~ BORE_NAMES[bore];
+    const boreName = boreType == undefined ? "" : ", " ~ BORE_NAMES[boreType];
     return teeth ~ "T " ~ getBeltTypeName(beltType) ~ " Pulley, " ~ widthMm ~ " mm wide" ~ boreName ~ " (" ~ CUSTOM_PULLEY_VENDOR ~ ")";
 }
 
@@ -259,14 +263,14 @@ function revolveBothEnds(context is Context, id is Id, definition is map, points
  */
 function pulleyBore(definition is map) returns Bore
 {
-    const shape = switch (definition.bore) {
+    const shape = switch (definition.boreType) {
                 PulleyBore.ROUND : BoreShape.ROUND,
                 PulleyBore.HEX : BoreShape.HEX,
                 PulleyBore.SPLINE_XS : BoreShape.SPLINE,
                 PulleyBore.SPLINE_XL : BoreShape.SPLINE,
                 PulleyBore.MAX_SPLINE : BoreShape.SPLINE
             };
-    const splineType = switch (definition.bore) {
+    const splineType = switch (definition.boreType) {
                 PulleyBore.SPLINE_XS : SplineType.SPLINE_XS,
                 PulleyBore.SPLINE_XL : SplineType.SPLINE_XL,
                 PulleyBore.MAX_SPLINE : SplineType.MAX_SPLINE,
@@ -281,7 +285,7 @@ function pulleyBore(definition is map) returns Bore
     const sizeParameter = switch (shape) {
                 BoreShape.ROUND : ["boreDiameter"],
                 BoreShape.HEX : ["hexWidth"],
-                BoreShape.SPLINE : ["bore"]
+                BoreShape.SPLINE : ["boreType"]
             };
     return {
                 "shape" : shape,

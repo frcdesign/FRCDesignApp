@@ -18,8 +18,10 @@
         },
         {
           "name": "Bore",
+          "driver": "bore",
           "inputs": [
             "bore",
+            "boreType",
             "boreDiameter",
             "hexWidth",
             "boreOffset",
@@ -51,7 +53,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "5mm HTD Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -60,7 +63,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "5mm HTD Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -69,7 +73,7 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "5mm HTD Pulley (Custom)",
           "vendor": "Custom",
@@ -78,7 +82,8 @@
         {
           "values": {
             "beltType": "_3_MM_HTD",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "3mm HTD Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -87,7 +92,8 @@
         {
           "values": {
             "beltType": "_3_MM_HTD",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "3mm HTD Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -96,7 +102,7 @@
         {
           "values": {
             "beltType": "_3_MM_HTD",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "3mm HTD Pulley (Custom)",
           "vendor": "Custom",
@@ -105,7 +111,8 @@
         {
           "values": {
             "beltType": "_2_MM_GT2",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "2mm GT2 Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -114,7 +121,8 @@
         {
           "values": {
             "beltType": "_2_MM_GT2",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "2mm GT2 Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -123,7 +131,7 @@
         {
           "values": {
             "beltType": "_2_MM_GT2",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "2mm GT2 Pulley (Custom)",
           "vendor": "Custom",
@@ -132,7 +140,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "3mm GT2 Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -141,7 +150,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "3mm GT2 Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -150,7 +160,7 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "3mm GT2 Pulley (Custom)",
           "vendor": "Custom",

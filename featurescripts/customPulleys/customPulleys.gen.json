@@ -18,8 +18,10 @@
         },
         {
           "name": "Bore",
+          "driver": "bore",
           "inputs": [
             "bore",
+            "boreType",
             "boreDiameter",
             "hexWidth",
             "boreOffset",
@@ -51,7 +53,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "5mm HTD Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -60,7 +63,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "5mm HTD Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -69,7 +73,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "SPLINE_XS"
+            "bore": "true",
+            "boreType": "SPLINE_XS"
           },
           "name": "5mm HTD Pulley, SplineXS bore (Custom)",
           "vendor": "Custom",
@@ -78,7 +83,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "SPLINE_XL"
+            "bore": "true",
+            "boreType": "SPLINE_XL"
           },
           "name": "5mm HTD Pulley, SplineXL bore (Custom)",
           "vendor": "Custom",
@@ -87,7 +93,8 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "MAX_SPLINE"
+            "bore": "true",
+            "boreType": "MAX_SPLINE"
           },
           "name": "5mm HTD Pulley, MAXSpline bore (Custom)",
           "vendor": "Custom",
@@ -96,7 +103,7 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "5mm HTD Pulley (Custom)",
           "vendor": "Custom",
@@ -105,7 +112,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "3mm GT2 Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -114,7 +122,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "3mm GT2 Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -123,7 +132,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "SPLINE_XS"
+            "bore": "true",
+            "boreType": "SPLINE_XS"
           },
           "name": "3mm GT2 Pulley, SplineXS bore (Custom)",
           "vendor": "Custom",
@@ -132,7 +142,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "SPLINE_XL"
+            "bore": "true",
+            "boreType": "SPLINE_XL"
           },
           "name": "3mm GT2 Pulley, SplineXL bore (Custom)",
           "vendor": "Custom",
@@ -141,7 +152,8 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "MAX_SPLINE"
+            "bore": "true",
+            "boreType": "MAX_SPLINE"
           },
           "name": "3mm GT2 Pulley, MAXSpline bore (Custom)",
           "vendor": "Custom",
@@ -150,7 +162,7 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "3mm GT2 Pulley (Custom)",
           "vendor": "Custom",
@@ -159,7 +171,8 @@
         {
           "values": {
             "beltType": "RT25",
-            "bore": "HEX"
+            "bore": "true",
+            "boreType": "HEX"
           },
           "name": "RT25 Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -168,7 +181,8 @@
         {
           "values": {
             "beltType": "RT25",
-            "bore": "ROUND"
+            "bore": "true",
+            "boreType": "ROUND"
           },
           "name": "RT25 Pulley, round bore (Custom)",
           "vendor": "Custom",
@@ -177,7 +191,8 @@
         {
           "values": {
             "beltType": "RT25",
-            "bore": "SPLINE_XS"
+            "bore": "true",
+            "boreType": "SPLINE_XS"
           },
           "name": "RT25 Pulley, SplineXS bore (Custom)",
           "vendor": "Custom",
@@ -186,7 +201,8 @@
         {
           "values": {
             "beltType": "RT25",
-            "bore": "SPLINE_XL"
+            "bore": "true",
+            "boreType": "SPLINE_XL"
           },
           "name": "RT25 Pulley, SplineXL bore (Custom)",
           "vendor": "Custom",
@@ -195,7 +211,8 @@
         {
           "values": {
             "beltType": "RT25",
-            "bore": "MAX_SPLINE"
+            "bore": "true",
+            "boreType": "MAX_SPLINE"
           },
           "name": "RT25 Pulley, MAXSpline bore (Custom)",
           "vendor": "Custom",
@@ -204,7 +221,7 @@
         {
           "values": {
             "beltType": "RT25",
-            "bore": "NONE"
+            "bore": "false"
           },
           "name": "RT25 Pulley (Custom)",
           "vendor": "Custom",

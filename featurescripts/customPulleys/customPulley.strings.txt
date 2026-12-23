@@ -18,7 +18,8 @@ Dialog
     Flange width
     Flange angle
         "How far the flanges' inner faces lean away from the belt."
-    Bore: None | Round | Hex | SplineXS | SplineXL | MAXSpline
+    Bore
+    Bore type: Round | Hex | SplineXS | SplineXL | MAXSpline
     Bore diameter
     Hex width
         "Across the hex's flats."

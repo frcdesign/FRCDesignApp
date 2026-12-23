@@ -20,8 +20,6 @@ export enum PulleyBeltType
 
 export enum PulleyBore
 {
-    annotation { "Name" : "None" }
-    NONE,
     annotation { "Name" : "Round" }
     ROUND,
     annotation { "Name" : "Hex" }
