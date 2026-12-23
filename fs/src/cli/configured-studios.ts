@@ -1065,16 +1065,7 @@ export async function build(
     }
     const partStudio = ElementPath.fromInstance(workspace, tabId);
 
-    let featureList = await getFeatures(api, partStudio);
-    const matching = (featureList.features as Json[]).filter((feature) => feature.featureType === studio.feature);
-    if (matching.length > 1) {
-        throw new ConfigureError(`${studio.tabName} has ${matching.length} ${studio.feature} features; keep one.`);
-    }
-    if (matching.length) {
-        await step(`delete the ${studio.feature} a build inserted before`, () =>
-            deleteFeature(api, partStudio, matching[0]!.featureId)
-        );
-    }
+    await step(`delete the ${studio.feature} a build inserted before`, () => deleteInserted(api, partStudio, studio));
     // Configured parameters name the configuration's inputs, so it comes before the feature
     const written = await step("write the configuration", () =>
         updateConfiguration(api, partStudio, studio.configurationBody())
@@ -1092,8 +1083,7 @@ export async function build(
         })
     );
     // Its configuration, or its insert, changed its microversion
-    const [list, feature] = await readInserted(api, partStudio, inserted.feature.featureId);
-    featureList = list;
+    const [featureList, feature] = await readInserted(api, partStudio, inserted.feature.featureId);
     if (feature === undefined) {
         throw new ConfigureError(
             `Onshape's feature list for ${studio.tabName} still doesn't show the ${studio.feature} just inserted; ` +
@@ -1128,6 +1118,25 @@ export async function build(
 // the feature deleted before it), a second apart
 export const FEATURE_LIST_READS = 5;
 export const featureListWait = { ms: 1000 };
+
+/** Deletes the feature a build inserted before, if there is one, reading the list again while it names one that's gone. */
+async function deleteInserted(api: Api, partStudio: ElementPath, studio: ConfiguredStudio): Promise<void> {
+    for (let attempt = 1; ; attempt++) {
+        const featureList = await getFeatures(api, partStudio);
+        const matching = (featureList.features as Json[]).filter((feature) => feature.featureType === studio.feature);
+        if (matching.length > 1) {
+            throw new ConfigureError(`${studio.tabName} has ${matching.length} ${studio.feature} features; keep one.`);
+        }
+        if (!matching.length) return;
+        try {
+            return await deleteFeature(api, partStudio, matching[0]!.featureId);
+        } catch (error) {
+            const gone = error instanceof ApiError && error.statusCode === 404;
+            if (!gone || attempt === FEATURE_LIST_READS) throw error;
+        }
+        await new Promise((resolve) => setTimeout(resolve, featureListWait.ms));
+    }
+}
 
 /** A Part Studio's feature list, and in it the feature just inserted, by its id; undefined when it never shows. */
 async function readInserted(api: Api, partStudio: ElementPath, featureId: string): Promise<[Json, Json | undefined]> {

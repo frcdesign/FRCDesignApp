@@ -126,6 +126,10 @@ The testbench's **Copy tab** tries both
   `isTappedHole` with its `majorDiameter`. Its edges carry none, but in sheet
   metal. Std's source (`hole.fs`, `holeAttribute.fs`) says so; std's types are
   internal, so this can change — _documented_.
+- **A Part Studio's feature list can name a feature that's gone.** Deleting the
+  one it named answered 404, "Feature not found", an hour after the tab was last
+  built, with no other write to it by `fs` between — _observed_ (2026-12-23). That
+  the list was behind is _unverified_.
 
 ## Configurations
 
