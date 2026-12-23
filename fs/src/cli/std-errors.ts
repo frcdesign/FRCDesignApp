@@ -9,26 +9,13 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const ENUM_FILE = fileURLToPath(new URL("../../std/errorstringenum.gen.fs", import.meta.url));
+import { parseStdErrors } from "./parse-std-errors.ts";
 
-const ENTRY = /\/\*\s*(?<message>[\s\S]*?)\s*\*\/\s*(?<name>[A-Z][A-Z0-9_]*)\s*,?/g;
+export const ENUM_FILE = fileURLToPath(new URL("../../std/errorstringenum.gen.fs", import.meta.url));
 
 /** Each std error's name, and its message. */
 export function stdErrors(source: string | null = null): Map<string, string> {
-    source ??= readFileSync(ENUM_FILE, "utf-8");
-    let body = source.slice(indexOf(source, "export enum ErrorStringEnum"));
-    body = body.slice(indexOf(body, "{") + 1, body.lastIndexOf("}"));
-    const errors = new Map<string, string>();
-    for (const match of body.matchAll(ENTRY)) {
-        errors.set(match.groups!.name!, match.groups!.message!.split(/\s+/).filter(Boolean).join(" "));
-    }
-    return errors;
-}
-
-function indexOf(text: string, search: string): number {
-    const index = text.indexOf(search);
-    if (index < 0) throw new Error("substring not found");
-    return index;
+    return parseStdErrors(source ?? readFileSync(ENUM_FILE, "utf-8"));
 }
 
 /** The errors whose message or name has every one of `words`, ignoring case. */

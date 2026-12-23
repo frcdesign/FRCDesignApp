@@ -1,15 +1,17 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { queryClient } from "../../../../lib/query-client";
 import { prefetchSavedParts } from "../../../../features/saved-parts/queries";
 import { prefetchRecents } from "../../../../features/recents/queries";
 import {
     ensureLibraryVersion,
-    getLibraryQuery
+    getLibraryQuery,
+    useLibraryQuery
 } from "../../../../features/library/queries";
 import { getSearchDbQuery } from "../../../../features/search/queries";
 import { parseLibraryId } from "../../../../lib/library";
 import { useAppParamMirror } from "../../../../lib/app-params";
+import { finishLaunch } from "../../../../lib/timing";
 import { getUiState, updateUiState } from "../../../../lib/ui-state";
 import { useRestoreInsertMenu } from "../../../../features/insert/restore-insert-menu";
 
@@ -46,5 +48,11 @@ export const Route = createFileRoute("/app/library/$libraryId")({
 function Library(): ReactNode {
     useAppParamMirror();
     useRestoreInsertMenu();
+    const isLoaded = useLibraryQuery().isSuccess;
+
+    useEffect(() => {
+        if (isLoaded) finishLaunch();
+    }, [isLoaded]);
+
     return <Outlet />;
 }

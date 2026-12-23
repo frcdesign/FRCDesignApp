@@ -882,6 +882,8 @@ export class Parameter {
      * setting does nothing
      */
     defaultSetting = "";
+    /** A number's bounds, by unit, which hold its default */
+    bounds: unknown = undefined;
 
     constructor(
         public name: string,
@@ -1206,6 +1208,7 @@ export class DialogBuilder {
             parameter.value = override !== undefined ? override : annotation.get("Default", "");
         } else if (["length", "angle", "integer", "real"].includes(typeName)) {
             parameter.kind = typeName as ParameterKind;
+            parameter.bounds = bounds;
             parameter.default = formatBounds(typeName, bounds);
             parameter.value = override || parameter.default;
         }

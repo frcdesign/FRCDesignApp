@@ -58,6 +58,8 @@ describe("toVendor", () => {
         ["West Coast Products", Vendor.WCP],
         ["  mcmaster-carr ", Vendor.MCM],
         ["goBILDA", Vendor.GB],
+        ["The Thrifty Bot", Vendor.TTB],
+        ["ThriftyBot", Vendor.TTB],
         ["Acme", undefined],
         ["", undefined],
         [undefined, undefined]

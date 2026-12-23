@@ -51,18 +51,14 @@ From the Tread Pattern Wheels folder, AndyMark's:
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryWheel` | Wheel | A wheel from FRCDesign's library, centered on the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [wheels.strings.txt](wheels.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this type of wheel, change the type. (error) | The vendor makes no wheel of this type | Type | none |
-| Selected vendor does not make this wheel with this bore, change the bore. (error) | None of this type with this bore | Bore | none |
-| Selected vendor does not make this wheel in this size, change the size. (error) | None this size | Size | none |
-| Selected vendor does not make this wheel in this durometer, change the durometer. (error) | None this durometer | Durometer | none |
+| Selected vendor does not make this type of wheel, change the type. | The vendor makes no wheel of this type | Type | none |
+| Selected vendor does not make this wheel with this bore, change the bore. | None of this type with this bore | Bore | none |
+| Selected vendor does not make this wheel in this size, change the size. | None this size | Size | none |
+| Selected vendor does not make this wheel in this durometer, change the durometer. | None this durometer | Durometer | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

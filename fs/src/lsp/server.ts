@@ -45,7 +45,7 @@ import { DocComment, parseDoc, renderMarkdown } from "./fsdoc.ts";
 import { declarationMarkdown, hoverMarkdown } from "./hover.ts";
 import { documentSymbols, foldingRanges, tokenRange } from "./navigation.ts";
 import { type ParsedProgram, parse } from "./parser.ts";
-import { type Module, type Problem, Project, RenameError } from "./project.ts";
+import { type Module, type Problem, type Severity, Project, RenameError } from "./project.ts";
 import { annotationCompletions, definitionHover, projectCompletions, resolveItem } from "./project-completion.ts";
 import { quickFixes } from "./quick-fixes.ts";
 import { LineMap, type Token } from "./scanner.ts";
@@ -99,11 +99,17 @@ interface Document {
     text: TextDocument;
 }
 
+const SEVERITIES: Record<Severity, DiagnosticSeverity> = {
+    error: DiagnosticSeverity.Error,
+    warning: DiagnosticSeverity.Warning,
+    info: DiagnosticSeverity.Information
+};
+
 function toDiagnostic(module: Module, problem: Problem): Diagnostic {
     const diagnostic: Diagnostic = {
         range: moduleRange(module, problem.start, problem.end),
         message: problem.message,
-        severity: problem.severity === "error" ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning,
+        severity: SEVERITIES[problem.severity],
         code: problem.code,
         source: "featurescript"
     };

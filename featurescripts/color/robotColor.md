@@ -12,21 +12,13 @@ Unreleased.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `robotColor` | Robot color | Give parts one of FRCDesign's standard appearances, or any color by hex code or RGB. |
-
-The description ends with the credit.
-
-| Parameter | Description |
-| --- | --- |
-| Color | A hex code, like #373737, #FFF or #37373780 with opacity, or RGB from 0 to 255, like 55, 55, 55. |
+Its labels, descriptions and messages are in [robotColor.strings.txt](robotColor.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Select parts to color. (error) | Parts is Selected, and none are | Parts to color | none |
-| Enter a hex code, like #373737, or RGB from 0 to 255, like 55, 55, 55. (error) | Custom color, and Color names no color | Color | none |
-| There are no parts to color. (info) | Parts is All, and the Part Studio has no parts yet | none | none |
+| Select parts to color. | Parts is Selected, and none are | Parts to color | none |
+| Enter a hex code, like #373737, or RGB from 0 to 255, like 55, 55, 55. | Custom color, and Color names no color | Color | none |
+| There are no parts to color. | Parts is All, and the Part Studio has no parts yet | none | none |
 
 It sets each part's appearance, and nothing else.
 

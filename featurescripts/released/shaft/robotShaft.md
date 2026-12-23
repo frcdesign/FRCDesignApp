@@ -25,19 +25,9 @@ Since v3.0.0 (`fs changes robotShaft`).
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot shaft | feature name |
-| Create shafts used for both FRC and FTC. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotShaft.strings.txt](robotShaft.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Mirror shaft (`mirrorShaft`) | Mirror the shaft across one of its ends. Useful when the shaft is modeled up to a plane of symmetry. |
-| Side mount ring (`firstEndSideMount`, `secondEndSideMount`) | Whether to use a side-mountable retaining ring. |
-| Groove diameter (`firstEndGrooveDiameter`, `secondEndGrooveDiameter`) | The diameter of the groove the retaining ring or e-clip sits in. |
-| Extend shaft (`extendFirstEnd`, `extendSecondEnd`) | Whether to extend the shaft to accommodate hardware. |
+### Hidden parameters
 
 Three parameters are hidden, set by editing logic from a COTS shaft's table entry (their "Set By" functions,
 `isPresetShaft` and `isFactoryGrooved`), as a precondition can't read a lookup table's levels: Preset shaft
@@ -54,23 +44,23 @@ decides whether Shaft ends is.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Choose a different shaft. | error | a COTS shaft's saved path isn't a whole table entry (one saved before a level, like Length, was added) | `frcShaft` or `ftcShaft` |
-| Select a sketch point, circle, or mate connector to use. | error | no location | `location` |
-| The shaft's ends must be flat. | error | an extruded end isn't planar (up to next onto a curved face) | `endBound`, the end |
-| The shaft end to mirror across must be planar. | error | Mirror on, and the mirrored end isn't planar | `flipMirrorEnd`, the end |
-| Modified shaft ends must be perpendicular to the direction of the shaft. | error | a modified end is slanted (up to a slanted face) | the end |
-| Failed to extend the shaft's end. | error | extending an end for a retaining ring, e-clip, or captive shaft fails | a captive end's Length and Extend shaft, or a retaining ring's or e-clip's end operation; the end |
-| The captive shaft diameter is greater than the diameter of the shaft. | error | captive shaft Diameter is wider than the hex | the end's Diameter, a body showing the captive end |
-| Failed to cut the captive end. | error | cutting a captive end fails | the end's Diameter and Length, the tool |
-| Failed to cut the shaft's e-clip groove. | error | cutting a REX shaft's factory groove fails | `ftcShaft`; the shaft in blue, and the groove |
-| Failed to cut the retaining ring's groove. | error | cutting a groove fails | the end's Side mount ring (and Groove diameter, if overridden), the tool |
-| Failed to cut the e-clip's groove. | error | cutting a metric hex shaft's groove fails | the end's End operation (and Groove diameter, if overridden), the tool |
-| The groove diameter is larger than the shaft. | error | an overridden Groove diameter is as wide as the shaft across its corners, or wider | the end's Groove diameter; the shaft in blue, and the groove as entered in red |
-| This shaft is only sold up to `<longest>` long. | warning | COTS, longer than its longest stock | |
-| std's hole errors | error | a tapped or clearance hole fails (std's `hole`, as a subfeature) | (std's) |
-| std's extrude errors | error | the extrude fails (std's `extrude`, as a subfeature) | (std's) |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Choose a different shaft. | a COTS shaft's saved path isn't a whole table entry (one saved before a level, like Length, was added) | `frcShaft` or `ftcShaft` |
+| Select a sketch point, circle, or mate connector to use. | no location | `location` |
+| The `<shaft>`'s ends must be flat. | an extruded end isn't planar (up to next onto a curved face) | `endBound`, the end |
+| The shaft end to mirror across must be planar. | Mirror on, and the mirrored end isn't planar | `flipMirrorEnd`, the end |
+| Modified shaft ends must be perpendicular to the direction of the shaft. | a modified end is slanted (up to a slanted face) | the end |
+| Failed to extend the shaft's end. | extending an end for a retaining ring, e-clip, or captive shaft fails | a captive end's Length and Extend shaft, or a retaining ring's or e-clip's end operation; the end |
+| The captive shaft diameter is greater than the diameter of the shaft. | captive shaft Diameter is wider than the hex | the end's Diameter, a body showing the captive end |
+| Failed to cut the captive end. | cutting a captive end fails | the end's Diameter and Length, the tool |
+| Failed to cut the shaft's e-clip groove. | cutting a REX shaft's factory groove fails | `ftcShaft`; the shaft in blue, and the groove |
+| Failed to cut the retaining ring's groove. | cutting a groove fails | the end's Side mount ring (and Groove diameter, if overridden), the tool |
+| Failed to cut the e-clip's groove. | cutting a metric hex shaft's groove fails | the end's End operation (and Groove diameter, if overridden), the tool |
+| The groove diameter is larger than the shaft. | an overridden Groove diameter is as wide as the shaft across its corners, or wider | the end's Groove diameter; the shaft in blue, and the groove as entered in red |
+| This shaft is only sold up to `<longest>` long. | COTS, longer than its longest stock | |
+| std's hole errors | a tapped or clearance hole fails (std's `hole`, as a subfeature) | (std's) |
+| std's extrude errors | the extrude fails (std's `extrude`, as a subfeature) | (std's) |
 
 When an end modification fails, the shaft is shown in blue (`addDebugEntities`) before the error is thrown.
 

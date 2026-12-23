@@ -690,6 +690,45 @@ describe("configured studios", () => {
         );
     });
 
+    it("build reads the feature list again when it names a feature that's gone", async () => {
+        featureListWait.ms = 0;
+        const gone = { featureId: "F0", featureType: "fastenerScrew", namespace: "efs::mold", parameters: [] };
+
+        class Stale extends FakeApi {
+            constructor(
+                features: Json[],
+                public staleReads: number
+            ) {
+                super({ Screw: features });
+            }
+
+            override async get<T = any>(path: string): Promise<T> {
+                if (path.endsWith("/features") && this.staleReads > 0) {
+                    this.staleReads -= 1;
+                    return { features: [gone], sourceMicroversion: "stale" } as T;
+                }
+                return super.get(path);
+            }
+
+            override async delete<T = any>(path: string): Promise<T> {
+                if (path.endsWith("/F0")) throw new ApiError("Feature not found", 404);
+                return super.delete(path);
+            }
+        }
+
+        // The one it holds now is deleted instead, or none when it holds none
+        for (const held of [[{ ...gone, featureId: "F1" }], []]) {
+            const api = new Stale(held, 2);
+            await build(api, WORKSPACE, studio(), "fs", "fsmv");
+            expect(api.tabs.get("e0")![1].map((feature) => feature.featureId)).toEqual(["F"]);
+        }
+
+        // One it keeps naming stops the build before it writes anything
+        const always = new Stale([], Infinity);
+        await expect(build(always, WORKSPACE, studio(), "fs", "fsmv")).rejects.toThrow(/refused to delete the fastenerScrew/);
+        expect(always.requests.filter(([method]) => method === "POST")).toEqual([]);
+    });
+
     it("build configures a feature in the namespaces Onshape stored", async () => {
         // As from a Feature Studio re-exporting another document's: Onshape stores where it's defined
         const stored = "dback::vver::eback::mbackmv";
@@ -802,6 +841,55 @@ describe("configured studios", () => {
             I("finish", "Finish", "finish", [O("X", "X", "X"), O("Y", "Y", "Y", [{ size: "B" }])], { enumName: "Finish" })
         ]);
         expect(one.problems()).toEqual(["s: finish shows one option, X, with {'size': 'A'}"]);
+    });
+
+    describe("Generic", () => {
+        const ids = ["vendor", "size", "finish"];
+        const inputsOf = (table: LookupTable) =>
+            [
+                ["vendor", "GENERIC ACME BOLTCO"],
+                ["size", "S1 S2"],
+                ["finish", "BLACK ZINC"]
+            ].map(([id, values]) => table.input(enumInput(id!, values!)));
+        const made = (rows: string[]) => new LookupTable(ids, rows.map((row) => row.split(" ")));
+        const problems = (rows: string[]) => S(inputsOf(made(rows))).replace({ made: made(rows) }).genericProblems();
+
+        it("makes everything a vendor does", () => {
+            const generic = ["GENERIC S1 BLACK", "GENERIC S2 BLACK"];
+            expect(problems([...generic, "ACME S1 BLACK", "BOLTCO S2 BLACK"])).toEqual([]);
+            // Generic's one finish is hidden, so its configuration alone wouldn't show it's missing ACME's
+            const missing = [...generic, "ACME S1 ZINC", "BOLTCO S1 BLACK"];
+            expect(problems(missing)).toEqual(["s: ACME makes {'size': 'S1', 'finish': 'ZINC'}, and Generic doesn't"]);
+            expect(S(inputsOf(made(missing))).replace({ made: made(missing) }).problems()).toEqual(problems(missing));
+            // Without a Generic vendor there's nothing to check
+            expect(problems(["ACME S1 ZINC", "BOLTCO S1 BLACK"])).toEqual([]);
+        });
+
+        it("can't be left unchecked", () => {
+            const table = made(["GENERIC S1 BLACK", "GENERIC S2 ZINC", "ACME S1 BLACK"]);
+            expect(S(inputsOf(table)).genericProblems()).toEqual([
+                "s: it has a Generic vendor, so it needs `made`, everything it makes"
+            ]);
+            const partial = new LookupTable(["vendor", "size"], [["GENERIC", "S1"]]);
+            expect(S(inputsOf(made(["GENERIC S1 BLACK", "GENERIC S1 ZINC", "ACME S1 BLACK"]))).replace({ made: partial }).genericProblems()).toEqual([
+                "s: `made` leaves out finish"
+            ]);
+        });
+
+        it("covers a vendor's range with its own", () => {
+            const ends = (option: string) => option.slice(1).split("_").map(Number) as [number, number];
+            const gaps = (vendor: string) => {
+                const rows = ["GENERIC G0_40", "GENERIC G40_80", "GENERIC G120_160", `ACME ${vendor}`].map((row) => row.split(" "));
+                const table = new LookupTable(["vendor", "grip"], rows);
+                const grips = [...new Set(rows.map((row) => row[1]))].join(" ");
+                const inputs = [table.input(enumInput("vendor", "GENERIC ACME")), table.input(enumInput("grip", grips))];
+                const studio = S(inputs).replace({ made: { ids: table.ids, rows, range: { id: "grip", ends, tolerance: 5 } } });
+                return studio.genericProblems().length;
+            };
+            expect(["G20_60", "G0_80", "G50_84", "G120_160"].map(gaps)).toEqual([0, 0, 0, 0]);
+            // Across the gap in Generic's, and past its longest
+            expect(["G60_140", "G90_110", "G130_180"].map(gaps)).toEqual([1, 1, 1]);
+        });
     });
 
     it("problems name a condition Onshape refuses", () => {

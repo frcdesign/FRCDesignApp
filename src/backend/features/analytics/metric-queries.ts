@@ -31,6 +31,7 @@ import {
     type AnalyticsTotals,
     type DailyUsePoint,
     type DailyMetricPoint,
+    type ListedUseSource,
     type UseSourceUsage,
     type VersionManagerTotals
 } from "./contract";
@@ -371,6 +372,12 @@ function countBySource(db: Db, range: DayRange, libraryId?: LibraryId) {
         .all();
 }
 
+function listedSource(source: UseSource): ListedUseSource {
+    return source === UseSource.FEATURESCRIPT_PARTS
+        ? UseSource.AUTO_ASSEMBLY
+        : source;
+}
+
 export async function getSources(
     db: Db,
     range: DayRange,
@@ -378,17 +385,30 @@ export async function getSources(
 ): Promise<UseSourceUsage[]> {
     const rows = await countBySource(db, range, libraryId);
 
-    const bySource = new Map(rows.map((row) => [row.source, row]));
+    const bySource = new Map<ListedUseSource, UseSourceUsage>();
+    for (const row of rows) {
+        const source = listedSource(row.source);
+        const listed = bySource.get(source);
+        bySource.set(source, {
+            source,
+            count: (listed?.count ?? 0) + Number(row.count ?? 0),
+            quickInsertCount:
+                (listed?.quickInsertCount ?? 0) +
+                Number(row.quickInsertCount ?? 0)
+        });
+    }
+
     // Every source is listed, so one nobody uses reads as a zero, not a gap;
     // `UNKNOWN` only when the range reaches the imported history.
-    return Object.values(UseSource)
-        .map((source) => ({
-            source,
-            count: Number(bySource.get(source)?.count ?? 0),
-            quickInsertCount: Number(
-                bySource.get(source)?.quickInsertCount ?? 0
-            )
-        }))
+    return [...new Set(Object.values(UseSource).map(listedSource))]
+        .map(
+            (source) =>
+                bySource.get(source) ?? {
+                    source,
+                    count: 0,
+                    quickInsertCount: 0
+                }
+        )
         .filter((row) => row.source !== UseSource.UNKNOWN || row.count > 0);
 }
 

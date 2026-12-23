@@ -25,6 +25,7 @@ import {
     type FastenerSet
 } from "@backend/features/auto-assembly/studios";
 import { type Selection } from "@backend/features/configurations/contract";
+import { ClientTiming } from "@backend/features/performance/contract";
 import { type ElementPath } from "@backend/lib/onshape/path";
 import { apiGet, apiPost } from "../../lib/api-client";
 import { getAppErrorHandler } from "../../lib/errors";
@@ -46,6 +47,7 @@ import {
     unlessHeld,
     useRateLimitHold
 } from "../../lib/rate-limit-holds";
+import { timedRun } from "../../lib/timing";
 import { m } from "../../paraglide/messages";
 
 const FASTENER_VERSION_STALE_MS = 60 * 1000;
@@ -124,7 +126,11 @@ export function useInsertMutation(assembly: ElementPath) {
         mutationKey: ["auto-assembly-insert", assembly],
         mutationFn: (body: AutoAssemblyIn) =>
             unlessHeld(HoldScope.AUTO_ASSEMBLY, () =>
-                apiPost<AssemblyJobStatus>("/auto-assembly/insert", { body })
+                timedRun(ClientTiming.AUTO_ASSEMBLY, () =>
+                    apiPost<AssemblyJobStatus>("/auto-assembly/insert", {
+                        body
+                    })
+                )
             ),
         onSuccess: (status) =>
             queryClient.setQueryData(assemblyJobQueryKey(assembly), status),
@@ -157,9 +163,14 @@ export function useAssembleDeclaredMutation(assembly: ElementPath) {
         mutationKey: ["auto-assembly-declared", assembly],
         mutationFn: (choices: Omit<DeclaredPartsIn, "assembly">) =>
             unlessHeld(HoldScope.AUTO_ASSEMBLY, () =>
-                apiPost<AssemblyJobStatus>("/auto-assembly/declared", {
-                    body: { assembly, ...choices } satisfies DeclaredPartsIn
-                })
+                timedRun(ClientTiming.AUTO_ASSEMBLY, () =>
+                    apiPost<AssemblyJobStatus>("/auto-assembly/declared", {
+                        body: {
+                            assembly,
+                            ...choices
+                        } satisfies DeclaredPartsIn
+                    })
+                )
             ),
         onSuccess: (status) =>
             queryClient.setQueryData(assemblyJobQueryKey(assembly), status),

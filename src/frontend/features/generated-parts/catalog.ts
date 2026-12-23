@@ -37,6 +37,8 @@ export interface CatalogRow {
     cells: Partial<Record<string, string>>;
     /** Each cell's position among its column's options, which it sorts by. */
     ranks: Partial<Record<string, number>>;
+    /** Whether it's one most teams use. */
+    isCommon: boolean;
 }
 
 export interface Catalog {
@@ -125,7 +127,8 @@ export function toCatalog(
             partNumber: record.partNumber,
             url: record.url,
             cells,
-            ranks
+            ranks,
+            isCommon: record.isCommon ?? false
         };
     });
 
@@ -148,15 +151,15 @@ function compareRows(
 
 /** The rows whose name, part number or cells hold every word of `query`. */
 export function searchCatalogRows(
-    catalog: Catalog,
+    allRows: CatalogRow[],
     query: string
 ): CatalogRow[] {
     const words = query
         .toLowerCase()
         .split(/\s+/)
         .filter((word) => word.length > 0);
-    if (words.length === 0) return catalog.rows;
-    return catalog.rows.filter((row) => {
+    if (words.length === 0) return allRows;
+    return allRows.filter((row) => {
         const text = [row.name, row.partNumber, ...Object.values(row.cells)]
             .join(" ")
             .toLowerCase();
@@ -241,16 +244,31 @@ export function optionCounts(
 /** What a part is chosen by first, in the order a card names it: a screw's head or a nut's type, then its size. */
 const CATEGORY_COLUMN_NAMES = ["head", "type", "size", "shaft size"];
 
-function categoryOrder(column: CatalogColumn): number {
-    return CATEGORY_COLUMN_NAMES.indexOf(column.name.toLowerCase());
+/** A bearing or bushing, which has dimensions besides its size, is chosen by its shaft: 1/2 in hex, before whether it's flanged. */
+const SHAFT_CATEGORY_COLUMN_NAMES = ["size", "bore"];
+
+function columnName(column: CatalogColumn): string {
+    return column.name.toLowerCase();
+}
+
+/** The columns parts are split by, in the order a card names them. */
+function categoryColumns(columns: CatalogColumn[]): CatalogColumn[] {
+    const names = columns.some((column) => columnName(column) === "dimensions")
+        ? SHAFT_CATEGORY_COLUMN_NAMES
+        : CATEGORY_COLUMN_NAMES;
+    return names.flatMap((name) =>
+        columns.filter((column) => columnName(column) === name)
+    );
 }
 
 /** The most rows listed at once; more are split into categories first, as McMaster-Carr splits screws by head. */
 export const MAX_LIST_ROWS = 50;
 
-export function isCategoryColumn(column: CatalogColumn): boolean {
-    return categoryOrder(column) >= 0;
-}
+/** The most parts a category has to be folded in with the other small ones. */
+const MAX_SMALL_CATEGORY_ROWS = 2;
+
+/** The fewest parts categories average before they're split by one column instead, as nuts are by type and washers by size. */
+const MIN_AVERAGE_CATEGORY_ROWS = 3;
 
 export interface CategoryCell {
     column: CatalogColumn;
@@ -259,10 +277,37 @@ export interface CategoryCell {
 
 export interface CatalogCategory {
     id: string;
-    /** Its option of each category column the rows differ in, head or type first. */
+    /** Its option of each category column the rows differ in, head or type first; none for the small ones together. */
     cells: CategoryCell[];
     /** In catalog order. */
     rows: CatalogRow[];
+    /** Whether it holds a part most teams use. */
+    isCommon: boolean;
+    /** Whether it's every small category, folded into one. */
+    isOther: boolean;
+    /** Whether choosing its cells' options keeps its rows alone. */
+    isChosenByCells: boolean;
+}
+
+/** The small categories as one, last, but for those of common parts, and while there are others to set them apart from. */
+function foldSmall(categories: CatalogCategory[]): CatalogCategory[] {
+    const isSmall = (category: CatalogCategory) =>
+        !category.isCommon && category.rows.length <= MAX_SMALL_CATEGORY_ROWS;
+    const small = categories.filter(isSmall);
+    if (small.length < 2 || small.length === categories.length) {
+        return categories;
+    }
+    return [
+        ...categories.filter((category) => !isSmall(category)),
+        {
+            id: "other",
+            cells: [],
+            rows: small.flatMap((category) => category.rows),
+            isCommon: false,
+            isOther: true,
+            isChosenByCells: false
+        }
+    ];
 }
 
 /** `rows` split by the category columns they differ in; undefined while they're few enough to list, or all of one category. */
@@ -271,11 +316,24 @@ export function catalogCategories(
     rows: CatalogRow[]
 ): CatalogCategory[] | undefined {
     if (rows.length <= MAX_LIST_ROWS) return undefined;
-    const splitBy = varyingColumns(columns.filter(isCategoryColumn), rows).sort(
-        (a, b) => categoryOrder(a) - categoryOrder(b)
-    );
+    const splitBy = varyingColumns(categoryColumns(columns), rows);
     if (splitBy.length === 0) return undefined;
 
+    const categories = splitRows(splitBy, rows);
+    if (rows.length >= categories.length * MIN_AVERAGE_CATEGORY_ROWS) {
+        return foldSmall(categories);
+    }
+    const [fewest] = splitBy
+        .map((column) => splitRows([column], rows))
+        .sort((a, b) => a.length - b.length);
+    return foldSmall(fewest);
+}
+
+/** By each of `splitBy`'s options in turn, in their order. */
+function splitRows(
+    splitBy: CatalogColumn[],
+    rows: CatalogRow[]
+): CatalogCategory[] {
     const categories = new Map<string, CatalogCategory>();
     for (const row of rows) {
         const cells = splitBy.flatMap((column): CategoryCell[] => {
@@ -288,11 +346,18 @@ export function catalogCategories(
         const category = categories.get(id);
         if (category) {
             category.rows.push(row);
+            category.isCommon ||= row.isCommon;
         } else {
-            categories.set(id, { id, cells, rows: [row] });
+            categories.set(id, {
+                id,
+                cells,
+                rows: [row],
+                isCommon: row.isCommon,
+                isOther: false,
+                isChosenByCells: cells.length === splitBy.length
+            });
         }
     }
-    // By head, then size, each in its option order.
     return [...categories.values()].sort((a, b) =>
         compareRows(splitBy, a.rows[0], b.rows[0])
     );

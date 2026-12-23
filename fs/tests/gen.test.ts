@@ -153,6 +153,27 @@ it("a definition configuring studios alone writes its exports alone", async () =
     await expect(generate(nodeFiles, tmp, "2960")).rejects.toBeInstanceOf(GenerateError);
 });
 
+it("generate refuses a Generic vendor missing what another makes", async () => {
+    const studios = new URL("../src/cli/configured-studios.ts", import.meta.url).href;
+    const definition = (generic: string) => `import { ConfiguredStudio, Input, LookupTable, Option } from "${studios}";
+const TABLE = new LookupTable(["vendor", "finish"], [["GENERIC", "BLACK"], ${generic} ["ACME", "ZINC"]]);
+const input = (id, values) => TABLE.input(
+    new Input({ id, name: id, parameter: id, enumName: id, options: values.map((value) => new Option({ id: value, name: value, value })) })
+);
+export const STUDIOS = {
+    bolt: new ConfiguredStudio({
+        name: "bolt", feature: "bolt", inputs: [input("vendor", ["GENERIC", "ACME"]), input("finish", ["BLACK", "ZINC"])], made: TABLE
+    })
+};
+`;
+    write(`${tmp}/boltTables.ts`, definition(""));
+    const refused = generate(nodeFiles, tmp, "2960");
+    await expect(refused).rejects.toBeInstanceOf(GenerateError);
+    await expect(refused).rejects.toThrow(/^boltTables\.ts: Generic must .*\n  bolt: ACME makes \{'finish': 'ZINC'\}, and Generic doesn't$/);
+    write(`${tmp}/boltTables.ts`, definition('["GENERIC", "ZINC"],'));
+    expect(await generate(nodeFiles, tmp, "2960")).toEqual([]);
+});
+
 it("gen tables command", async () => {
     write(
         `${tmp}/fs.toml`,

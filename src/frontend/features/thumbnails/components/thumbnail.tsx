@@ -183,7 +183,7 @@ const STORED_RETRIES = 1;
 
 interface ThumbnailProps {
     url?: string;
-    /** Shown until `url` renders, which can take minutes. */
+    /** Shown once `url` misses. */
     fallbackUrl?: string;
     spinnerSize: number;
     heightAndWidth: HeightAndWidth;
@@ -208,19 +208,24 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
                       ? loadRendered(url, signal)
                       : loadImage(url, signal)
             : skipToken,
+        // A row whose configuration changes keeps its picture until the next loads.
+        placeholderData: url ? (previousData) => previousData : undefined,
         // A render waits itself out; retrying would restart the wait.
         retry: loadRendered ? false : STORED_RETRIES
     });
+    const isLoaded = imageQuery.isSuccess && !imageQuery.isPlaceholderData;
+    // A count, not `isError`, which clears while a missed row refetches.
+    const hasMissed = !isLoaded && imageQuery.errorUpdateCount > 0;
     const fallbackQuery = useQuery({
         queryKey: storedThumbnailQueryKey(fallbackUrl),
         queryFn: fallbackUrl
             ? ({ signal }) => loadImage(fallbackUrl, signal)
             : skipToken,
         retry: STORED_RETRIES,
-        enabled: !imageQuery.isSuccess
+        enabled: hasMissed
     });
 
-    const shownUrl = imageQuery.data ?? fallbackQuery.data;
+    const shownUrl = hasMissed ? fallbackQuery.data : imageQuery.data;
     const isBroken = shownUrl !== undefined && shownUrl === brokenUrl;
 
     let content;
@@ -235,7 +240,11 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
                 onError={() => setBrokenUrl(shownUrl)}
             />
         );
-    } else if (url === undefined || imageQuery.isError || isBroken) {
+    } else if (
+        url === undefined ||
+        isBroken ||
+        (imageQuery.isError && !fallbackQuery.isLoading)
+    ) {
         content = <QuestionIcon size={spinnerSize} />;
     } else {
         content = <Loader size={spinnerSize} />;
@@ -248,11 +257,21 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
     );
 }
 
-export function PreviewImageCard(props: PreviewImageProps): ReactNode {
+interface PreviewImageCardProps extends PreviewImageProps {
+    /** The configuration isn't known yet, so there is nothing to show. */
+    isSettling?: boolean;
+}
+
+export function PreviewImageCard(props: PreviewImageCardProps): ReactNode {
+    const { isSettling = false, ...previewProps } = props;
     return (
         <Card pos="relative" p="xs" radius="sm" bg={RENDER_BACKGROUND}>
             <Center>
-                <PreviewImage {...props} />
+                {isSettling ? (
+                    <PreviewSpinner />
+                ) : (
+                    <PreviewImage {...previewProps} />
+                )}
             </Center>
         </Card>
     );
@@ -278,6 +297,8 @@ interface PreviewImageProps {
 const PREVIEW_SIZE = ThumbnailSize.LARGE;
 
 const PREVIEW_SPINNER_SIZE = 36;
+
+const PREVIEW_HEIGHT_AND_WIDTH = getHeightAndWidth(PREVIEW_SIZE, 0.7);
 
 /**
  * The first ask starts the render; later asks start nothing more. A generated
@@ -329,6 +350,14 @@ function PreviewBox(props: PreviewBoxProps): ReactNode {
     );
 }
 
+function PreviewSpinner(): ReactNode {
+    return (
+        <PreviewBox heightAndWidth={PREVIEW_HEIGHT_AND_WIDTH}>
+            <Loader size={PREVIEW_SPINNER_SIZE} />
+        </PreviewBox>
+    );
+}
+
 function PreviewImage(props: PreviewImageProps): ReactNode {
     const { insertableId, microversionId, largeThumbnailUrl, isGenerated } =
         props;
@@ -355,12 +384,8 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         { keepPrevious: true, enabled: isEnabled }
     );
 
-    const heightAndWidth = getHeightAndWidth(PREVIEW_SIZE, 0.7);
-    const spinner = (
-        <PreviewBox heightAndWidth={heightAndWidth}>
-            <Loader size={PREVIEW_SPINNER_SIZE} />
-        </PreviewBox>
-    );
+    const heightAndWidth = PREVIEW_HEIGHT_AND_WIDTH;
+    const spinner = <PreviewSpinner />;
 
     // Otherwise the stored thumbnail flashes before the live preview.
     if (isPending) {

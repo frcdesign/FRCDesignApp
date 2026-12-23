@@ -11,80 +11,6 @@ It is not usage tracking: [analytics.md](./analytics.md) logs every insert for
 the dashboard, and never reads back per user. Recents keep one row per
 configuration and are read only by their owner.
 
-## Code map
-
-| Path                                                        | Role                                                         |
-| ----------------------------------------------------------- | ------------------------------------------------------------ |
-| `src/backend/features/recents/contract.ts`                  | `RecentInsert`, `RecentsData`, `MAX_RECENTS`                 |
-| `src/backend/features/recents/store.ts`                     | `recordRecentInsert`, `writeRecentInsert`: record one insert |
-| `src/backend/features/recents/routes.ts`                    | List the caller's recents                                    |
-| `src/backend/features/configurations/stored-selections.ts`  | Reading a stored selection back, with its key and record     |
-| `src/backend/features/library/insertables/routes.ts`        | The insert routes, which record each insert                  |
-| `src/frontend/features/recents/queries.ts`                  | The query, its prefetch, and removing one                    |
-| `src/frontend/features/recents/components/recents-list.tsx` | The **Recently Used** section, under Saved, and its search   |
-| `src/frontend/features/recents/components/recent-card.tsx`  | One row and its menu                                         |
-| `src/frontend/routes/app/library/$libraryId/index.tsx`      | Where the section is stacked                                 |
-| `src/frontend/features/search/list-search.ts`               | `searchList`: the rows searched by their own part numbers    |
-
-## Storage
-
-**D1** `recent_inserts`: `id`, `user_id`, `library_id`, `insertable_id`
-(cascade on delete), `selection` (a stored selection, empty for a part with
-nothing to configure), `inserted_at`. The same shape as a saved part: only the
-selection, collapsed by `toSelection`, with nothing derived from it. Unique on
-user, insertable and selection: a collapsed selection has one spelling, so that
-is one row per configuration. Indexed on user, library and time for the list. At most `MAX_RECENTS` (100) rows per user
-and library.
-
-**Browser** `uiState.sections.recents`: whether the section is open; it starts open.
-
-## Flows
-
-### Recording
-
-1. `POST /api/add-to-part-studio` and `POST /api/add-to-assembly` call
-   `recordRecentInsert` once Onshape has added the part. In an assembly that is
-   before any fasten, since a failed fasten leaves the part inserted.
-2. `writeRecentInsert` upserts the row for the selection
-   (`toStoredSelection`), moving an existing one to now, then deletes the
-   user's rows in that library past the newest `MAX_RECENTS`. Both are one D1
-   batch.
-3. The write is awaited, so it lands before the response, but its failure is
-   logged rather than thrown: the part is already in the user's document.
-4. The insert mutation invalidates the recents query when it settles, so the
-   list refetches with the new row at the top.
-
-### Reading
-
-`GET /api/recents/library/:libraryId` returns the caller's recents, newest
-first. Like a saved part, each stored selection is made whole against the
-insertable's current parameters, and its configuration key and record are
-derived per response (`resolveStoredSelection`).
-
-The frontend shows the section only while signed in, like Saved. Rows are
-resolved against the library's insertables, so a part the user may not see
-drops out, and narrowed by the vendor filters like the Saved list.
-
-### Searching
-
-While a search is typed, the section stays, between Saved and the search
-results, narrowed to the rows the query matches and ranked as every search
-result is. It is searched by `searchList` (see [search.md](./search.md)): each
-row by its part's name and group and by its own configuration's part number,
-so two sizes of a part are found apart by number. Matched words in the title
-and part number are underlined, and the vendor filters then apply per row.
-
-### Opening and removing
-
-A row opens the insert menu on the stored selection, with
-`UseSource.RECENTS` as its source; its thumbnail asks for that
-configuration's render (see [thumbnails.md](./thumbnails.md)), and the icon
-beside its title lists that configuration on hover (see
-[configurations.md](./configurations.md)). The row's **Insert** (or
-**Derive**) button inserts with that selection, and its bookmark and menu
-save it (see [saved-parts.md](./saved-parts.md)); a recent can't be
-removed by hand, since later inserts push it out.
-
 ## Invariants
 
 - A recent is only ever read or written by its owner: every query filters by the
@@ -96,13 +22,6 @@ removed by hand, since later inserts push it out.
 - A stored selection never holds a derivation variable.
 - Deleting an insertable deletes its recents; hiding one deletes them too.
 - Recording a recent never fails an insert.
-
-## Failure and recovery
-
-| Failure                              | Result                                                                                                             | Recovery                              |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
-| The recent write fails               | The insert succeeds; the list misses it                                                                            | The next insert of that configuration |
-| A reload changes a part's parameters | A row may name an option that is gone, or two rows may now open on one configuration; accepted, since this is rare | Pushed out by later inserts           |
 
 ## Decisions
 
@@ -125,5 +44,3 @@ removed by hand, since later inserts push it out.
 - **Not derived from the analytics log.** Analytics never returns anything about
   one user, and its log is append-only and unbounded; a small table of its own
   keeps the read one indexed query.
-
-_Last reviewed: 2026-11-01_

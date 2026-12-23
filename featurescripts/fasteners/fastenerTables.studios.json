@@ -4,7 +4,8 @@
     "screw": "33a58862fedc0f265077f7dd",
     "nut": "7ea1af35e52d2ba86db5870a",
     "washer": "3abd9195c39440e3e5cda7d7",
-    "rivet": "812eb2b6c1ab2d562e7e892b"
+    "rivet": "812eb2b6c1ab2d562e7e892b",
+    "shoulderScrew": "5502521bc2c853e5fc9c9ee5"
   },
   "backend": {
     "documentId": "00dd11dabe44da2db458f898",
@@ -12,7 +13,8 @@
       "screw": "37859611ec2d0962df97531b",
       "nut": "bd16c803630225e47af15370",
       "washer": "48468e574f763a2dc1fbf3f8",
-      "rivet": "34331398ee1a3a4b2654ff27"
+      "rivet": "34331398ee1a3a4b2654ff27",
+      "shoulderScrew": "1c64d1f56c907d62481625ea"
     }
   }
 }

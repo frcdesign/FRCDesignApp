@@ -16,18 +16,14 @@ bushing chooses from it and declares its bushings for Auto Assembly (`featurescr
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryBushing` | Bushing | A bushing from FRCDesign's library, seated at the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [bushings.strings.txt](bushings.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this bushing with this bore, change the bore. (error) | The vendor makes none with this bore | Bore | none |
-| Selected vendor does not make this bushing in this size, change the size. (error) | The vendor makes none of this bore in this size | Size | none |
-| Selected vendor does not make this bushing in this material, change the material. (error) | The vendor makes none of this bore and size in this material | Material | none |
-| Selected vendor does not make this bushing, change the dimensions. (error) | The vendor makes none of these dimensions in this bore, size, and material | Dimensions | none |
+| Selected vendor does not make this bushing with this bore, change the bore. | The vendor makes none with this bore | Bore | none |
+| Selected vendor does not make this bushing in this size, change the size. | The vendor makes none of this bore in this size | Size | none |
+| Selected vendor does not make this bushing in this material, change the material. | The vendor makes none of this bore and size in this material | Material | none |
+| Selected vendor does not make this bushing, change the dimensions. | The vendor makes none of these dimensions in this bore, size, and material | Dimensions | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

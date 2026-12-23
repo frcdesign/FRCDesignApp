@@ -45,22 +45,15 @@ Since v1.3.0 (`fs changes robotGear`).
 
 ## Strings
 
+Its labels, descriptions and messages are in [robotGear.strings.txt](robotGear.strings.txt), which `fs gen` writes.
+
 | String | Where |
 | --- | --- |
-| Robot gear | feature name |
-| Create spur and bevel gears and cut gear racks into parts. `<CREDIT>` | feature description |
 | `<teeth>`T `<pitch>` `<kind>`: the pitch is like 20DP, Module 0.8, or 0.25 in. CP (or mm, see `pitchUnits`), and the kind Gear, Bevel Gear, or Internal Gear, after Helical or Herringbone if it's helical | part name |
 
 A gear's material is Onyx, and its appearance black. A cut rack leaves its part's properties as they are.
 
-### Descriptions and hidden parameters
-
-Its own parameters have none. From `core/`:
-
-| Parameter | Description |
-| --- | --- |
-| Width (`hexWidth`, a custom hex bore's, and `mateHexWidth`, the mate's own bore's) | Across the hex's flats. |
-| Start offset reference (`startOffsetReference`, the starting offset's) | A reference point, planar edge, or plane to measure the offset from. |
+### Hidden parameters
 
 | Hidden parameter | Set by |
 | --- | --- |
@@ -68,56 +61,56 @@ Its own parameters have none. From `core/`:
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights | Closest std error |
-| --- | --- | --- | --- | --- |
-| Select a sketch point, circle, or mate connector to use. | error | no location (`core/location.fs`) | `location` | Select a sketch plane. |
-| Select a pitch circle. | error | Size by Pitch circle, with none | `pitchCircle` | Select a circle or arc. |
-| Pitch circle is too small for this pitch, select a larger circle. | error | it's under 4 teeth's | `pitchCircle`, the circle | Selected offset is too large, decrease the value. |
-| Pitch circle is not a whole number of teeth, using nearest (`<teeth>` teeth). | warning | its diameter isn't a whole number of modules (within std's length tolerance) | `pitchCircle` | none |
-| Shaft angle is too large for a bevel gear, decrease the value or increase mating gear teeth. | error | a bevel gear's pitch cone is 90° or more: a crown or internal gear; or its face cone (its tips') is | `shaftAngle`, `bevelMateTeeth` | Selected offset is too large, decrease the value. |
-| Shaft angle is too large for a bevel mating gear, decrease the value or decrease mating gear teeth. | error | its mate's pitch cone (or face cone) is 90° or more (with or without Gear pair: the pair is what it's made for) | `shaftAngle`, `bevelMateTeeth` | Selected offset is too large, decrease the value. |
-| The angle reference is on the axis, so it doesn't give an angle. / The angle reference must be parallel to the location's plane. / The angle reference must be a point, circle, or line. | error | Gear pair's Angle reference (`core/mounting.fs`, shared with Robot motor, so not reworded here) | the location or `pitchCircle`, the angle reference | Limit face must be parallel to face being moved. |
-| Thickness is too small, increase the value. | error | a bevel gear's top is below its teeth's tips at its back, or its mate's teeth, as long as its, don't reach the mate's top | `thickness` | Bend angle is too small. |
-| Selected thickness is too large, decrease the value. | error | a bevel gear's top is at its apex or past it; or without Flat top, its tips (coming down toward its apex, as Gleason's do) reach its pitch cone before its front cone (`bevelShape`) | `thickness` | Selected offset is too large, decrease the value. |
-| Profile offset is too small, increase the value. / Profile offset is too large, decrease the value. | error | a gear's (or a bevel gear's projected) teeth come to points below the tip circle, or meet at their roots | `profileOffsetDistance`, `teeth` / `profileOffsetDistance` | Selected offset is too large, decrease the value. |
-| Failed to create bevel gear teeth. / Failed to cut bevel gear teeth. | error | the blank's revolve, the gap's loft, taking what's in front of the front cone (without Flat top) from the gap, or patterning the gaps and cutting them from the blank, fails | `teeth`, `bevelMateTeeth`, `thickness`, and the blank's section, the gap's sketches, the gap, or the gaps | Failed to extrude selections, check input. |
-| Too few teeth for a gear, increase teeth. | error | the root circle's at or below the center | `teeth` | Cannot create hem, increase total length. |
-| Too few teeth for an internal gear, increase teeth. / Profile offset is too large, decrease the value. | error | an internal gear's gaps come to points below its root circle (the second with a positive profile offset) | `teeth` / `profileOffsetDistance` | Cannot create hem, increase total length. |
-| Mating gear teeth is too large for an internal gear, decrease the value or increase teeth. | error | an internal gear's pinion has as many teeth or more, or the two's tip corners, turning, go into the other's teeth (`internalMeshInterferes`): with few teeth between them | `internalMateTeeth`, `teeth` | Selected offset is too large, decrease the value. |
-| Profile offset is too small, increase the value. | error | an internal gear's teeth come to points outside its tip circle | `profileOffsetDistance`, `teeth` | Selected offset is too large, decrease the value. |
-| Could not create full root fillet. | error | an internal gear's full round (or a fraction of it) doesn't touch its flanks between its tip and root circles, or is bigger than their curvature where it does (`internalFullRound`, `internalFillet`) | `rootFillet` | Radius of fillet on face too large. |
-| Bit diameter is too large, decrease the value. | error | an internal gear's router bit fillets don't fit its flanks, or its slot's round end, a little wider than the full round, doesn't meet them (`internalSlot`) | `bitDiameter` | Selected offset is too large, decrease the value. |
-| Bit diameter is too large for the tooth profile. | error | an internal gear's slots meet its flanks inside its pitch circle (as a gear's do, `checkBitSlots`), or the bit's wider than its gaps there; or leave nothing of its tips | `bitDiameter`; its teeth with sharp roots in blue, and the bit's slots in red, built for the error | Selected offset is too large, decrease the value. |
-| Ring thickness is too small, increase the value. / Outside diameter is too small, increase the value. | error | an internal gear's ring's outside is at or inside its root circle | `ringThickness`, `ringFrom` / `outsideDiameter` | Selected offset is too large, decrease the value. |
-| Profile offset is larger than the bit's radius, decrease profile offset or increase bit diameter. | error | the profile offset leaves no root fillet | `profileOffsetDistance`, `bitDiameter` | Cannot create hem, decrease gap. |
-| Bit diameter is too large, decrease the value. | error | a router bit's full round, where it reaches the root but its fillets don't fit, meets the radial lines above where they meet the involutes (a bevel gear's, at its gap's small end); or a rack's corner fillet runs past its flank | `bitDiameter` | Selected offset is too large, decrease the value. |
-| Bit diameter is too large for the tooth profile. | error | a router bit's slots (`gearSlot`, `rackBitTooLarge`) meet the flanks above the pitch circle (or a rack's pitch line): the bit's wider than the gap there. Checked before anything's built (`checkBitSlots`; a rack's in `cutRack`) | `bitDiameter`; a gear's teeth with sharp roots (or the rack's part) in blue, and the bit's slots in red, built for the error | Selected offset is too large, decrease the value. |
-| Failed to create rack teeth. / Failed to cut rack teeth. | error | a rack's (or round face's teeth's) tools' extrude, the ring around round teeth, or cutting them from the part, fails: nothing known to | `rackFace`, `rackFaceAt`, `rootFillet`, `bitDiameter`, `profileOffsetDistance`, `helixAngle`; the profile, the teeth and ring, or what's cut (and the part in blue) | Failed to extrude selections, check input. |
-| Failed to create gear teeth. | error | a spur, helical, or internal gear's teeth's extrude or sweep fails, or joining a helical internal gear's teeth to its ring (`buildGearBody`, `buildInternalGearBody`): nothing known to (the bit's slots are checked first) | `teeth`, `rootFillet`, `bitDiameter`, `profileOffsetDistance`, `helixAngle`; the profile, or the teeth and ring | Failed to extrude selections, check input. |
-| Could not create full root fillet. | error | a spur gear's full round would meet the radial lines above where they meet the involutes (a bevel gear's is a smaller fillet instead) | `rootFillet` | Radius of fillet on face too large. |
-| Bit diameter is too large for the tooth profile. | error | a bevel gear's router bit slot meets its flanks above the pitch cone at its gap's small end (at its pitch cone), where it's narrowest (`bevelBitRoot`), found before its teeth are cut | `bitDiameter`; the blank in blue, and the bit's slots in red, built for the error | Selected offset is too large, decrease the value. |
-| Failed to cut router bit slots. | error | a bevel gear's slot's extrude, or joining it to its gap, fails | `bitDiameter`, the gap and slot | Failed to extrude selections, check input. |
-| Select a face to cut teeth into. | error | Rack, no face | `rackFace` | Select a face to terminate the extrude. |
-| Failed to offset face. | error | Measured from Pitch diameter or Root diameter (or a round face not at its tips), and moving the faces fails | `rackFace`, `rackFaceAt`, the faces | Could not offset selected faces as requested. |
-| Cannot cut teeth on a concave face. | error | a round face whose part is inside it (a hole's) | `rackFace`, the face | Cannot fillet parallel edges. |
-| Face to cut is too small for this pitch. | error | a round face under 4 teeth's | `rackFace`, the face | Bend angle is too small. |
-| Face to cut is not a whole number of teeth, cutting nearest (`<teeth>` teeth). | warning | a round face's pitch circle (its own; a module inside it at Tip diameter; `1.25 m` outside it at Root diameter) isn't a whole number of teeth's | `rackFace` | none |
-| Angle reference could not be projected onto the face. | error | a round face's Angle reference, a point on its axis, or a line along it (neither has an angle around it) | `rackReference`, the reference | Reference must be to a face. |
-| Failed to find edge to cut along. | error | none of the faces' edges is a line | `rackFace`, the face | Reference must be to a face. |
-| Stop reference must be a point. / Stop reference could not be projected onto the face. | error | the Stop reference isn't a point; or a round face's is on its axis (which has no angle around it). It's projected onto the face: a flat face's along it, a round face's around it | `rackStop`, the reference | Reference must be to a face. |
-| Stop distance is too small for a tooth, increase the value. | error | Stop by Stop reference: the gap after the first tooth would run past the stop | `rackStopDistance`, `rackStop`, the reference | Bend angle is too small. |
-| Select an angle reference. | error | a rack's Align teeth, with no Angle reference | `rackReference` | Select a pattern axis. |
-| Angle reference must cross the face. | error | a flat face's Angle reference, a line along the face's length | `rackReference`, the reference | Reference must be to a face. |
-| Face to cut is too short for a tooth. | error | no whole tooth fits along it | `rackFace`, the faces | Bend angle is too small. |
-| Profile offset is too small, increase the value. / Profile offset is too large, decrease the value. | error | a rack's teeth come to points below the face, or meet at their roots | `profileOffsetDistance` | Selected offset is too large, decrease the value. |
-| Pitch diameter is `<diameter>`. | info | a spur or internal gear (not a bevel gear), without a warning | | none |
-| ... Outside diameter is `<diameter>`. | info | added to an internal gear's, sized by Ring thickness | | none |
-| ... Gear centers are `<distance>` apart. | info | added to a spur or internal pair's | | none |
-| Bore cuts into gear teeth, decrease bore size or increase teeth. / Bore cuts into mating gear teeth, ... (a bevel gear's: decrease bore size or thickness, or increase teeth.) | warning | the bore's corners (and entrance chamfer) reach its root, or a bevel gear's root cone at its top, without an earlier warning | `boreHexSize`, `hexWidth`, `boreDiameter`, `splineType`, `teeth` (the mate's: `mateTeeth`, `bevelMateTeeth`, or `internalMateTeeth`), and a bevel gear's `thickness` | Selected offset is too large, decrease the value. |
-| Select a mate pitch circle. | error | Mate selection Pitch circle, with none | `matePitchCircle` | Select a circle or arc. |
-| Mate pitch circle must be parallel to gear. / Mate pitch circle is too small for this pitch, select a larger circle. / Mate pitch circle is centered on gear, select a circle beside it. | error | likewise | `matePitchCircle`, the circle | Limit face must be parallel to face being moved. |
-| Mate pitch circle is not a whole number of teeth, using nearest (`<teeth>` teeth). / Mate pitch circle is not the center to center distance away, gears will not mesh. | warning | likewise (the gear's own pitch circle's warning comes first); the distance is their pitch radii and the center to center adjustment | `matePitchCircle` | none |
-| Failed to cut bore. / The bore is bigger than the part. / Failed to chamfer bore. | error | (`core/bore.fs`) the gear's bore, or its mate's (its own, with its own parameters) | the bore's parameters (or the mate's own), and what failed in red; the gear in blue (built again for the error, `rebuild`, if the bore used it up) | Failed to extrude selections, check input. |
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Select a sketch point, circle, or mate connector to use. | no location (`core/location.fs`) | `location` | Select a sketch plane. |
+| Select a pitch circle. | Size by Pitch circle, with none | `pitchCircle` | Select a circle or arc. |
+| Pitch circle is too small for this pitch, select a larger circle. | it's under 4 teeth's | `pitchCircle`, the circle | Selected offset is too large, decrease the value. |
+| Pitch circle is not a whole number of teeth, using nearest (`<teeth>` teeth). | its diameter isn't a whole number of modules (within std's length tolerance) | `pitchCircle` | none |
+| Shaft angle is too large for a bevel gear, decrease the value or increase mating gear teeth. | a bevel gear's pitch cone is 90° or more: a crown or internal gear; or its face cone (its tips') is | `shaftAngle`, `bevelMateTeeth` | Selected offset is too large, decrease the value. |
+| Shaft angle is too large for a bevel mating gear, decrease the value or decrease mating gear teeth. | its mate's pitch cone (or face cone) is 90° or more (with or without Gear pair: the pair is what it's made for) | `shaftAngle`, `bevelMateTeeth` | Selected offset is too large, decrease the value. |
+| The angle reference is on the axis, so it doesn't give an angle. / The angle reference must be parallel to the location's plane. / The angle reference must be a point, circle, or line. | Gear pair's Angle reference (`core/mounting.fs`, shared with Robot motor, so not reworded here) | the location or `pitchCircle`, the angle reference | Limit face must be parallel to face being moved. |
+| Thickness is too small, increase the value. | a bevel gear's top is below its teeth's tips at its back, or its mate's teeth, as long as its, don't reach the mate's top | `thickness` | Bend angle is too small. |
+| Selected thickness is too large, decrease the value. | a bevel gear's top is at its apex or past it; or without Flat top, its tips (coming down toward its apex, as Gleason's do) reach its pitch cone before its front cone (`bevelShape`) | `thickness` | Selected offset is too large, decrease the value. |
+| Profile offset is too small, increase the value. / Profile offset is too large, decrease the value. | a gear's (or a bevel gear's projected) teeth come to points below the tip circle, or meet at their roots | `profileOffsetDistance`, `teeth` / `profileOffsetDistance` | Selected offset is too large, decrease the value. |
+| Failed to create bevel gear teeth. / Failed to cut bevel gear teeth. | the blank's revolve, the gap's loft, taking what's in front of the front cone (without Flat top) from the gap, or patterning the gaps and cutting them from the blank, fails | `teeth`, `bevelMateTeeth`, `thickness`, and the blank's section, the gap's sketches, the gap, or the gaps | Failed to extrude selections, check input. |
+| Too few teeth for a gear, increase teeth. | the root circle's at or below the center | `teeth` | Cannot create hem, increase total length. |
+| Too few teeth for an internal gear, increase teeth. / Profile offset is too large, decrease the value. | an internal gear's gaps come to points below its root circle (the second with a positive profile offset) | `teeth` / `profileOffsetDistance` | Cannot create hem, increase total length. |
+| Mating gear teeth is too large for an internal gear, decrease the value or increase teeth. | an internal gear's pinion has as many teeth or more, or the two's tip corners, turning, go into the other's teeth (`internalMeshInterferes`): with few teeth between them | `internalMateTeeth`, `teeth` | Selected offset is too large, decrease the value. |
+| Profile offset is too small, increase the value. | an internal gear's teeth come to points outside its tip circle | `profileOffsetDistance`, `teeth` | Selected offset is too large, decrease the value. |
+| Could not create full root fillet. | an internal gear's full round (or a fraction of it) doesn't touch its flanks between its tip and root circles, or is bigger than their curvature where it does (`internalFullRound`, `internalFillet`) | `rootFillet` | Radius of fillet on face too large. |
+| Bit diameter is too large, decrease the value. | an internal gear's router bit fillets don't fit its flanks, or its slot's round end, a little wider than the full round, doesn't meet them (`internalSlot`) | `bitDiameter` | Selected offset is too large, decrease the value. |
+| Bit diameter is too large for the tooth profile. | an internal gear's slots meet its flanks inside its pitch circle (as a gear's do, `checkBitSlots`), or the bit's wider than its gaps there; or leave nothing of its tips | `bitDiameter`; its teeth with sharp roots in blue, and the bit's slots in red, built for the error | Selected offset is too large, decrease the value. |
+| Ring thickness is too small, increase the value. / Outside diameter is too small, increase the value. | an internal gear's ring's outside is at or inside its root circle | `ringThickness`, `ringFrom` / `outsideDiameter` | Selected offset is too large, decrease the value. |
+| Profile offset is larger than the bit's radius, decrease profile offset or increase bit diameter. | the profile offset leaves no root fillet | `profileOffsetDistance`, `bitDiameter` | Cannot create hem, decrease gap. |
+| Bit diameter is too large, decrease the value. | a router bit's full round, where it reaches the root but its fillets don't fit, meets the radial lines above where they meet the involutes (a bevel gear's, at its gap's small end); or a rack's corner fillet runs past its flank | `bitDiameter` | Selected offset is too large, decrease the value. |
+| Bit diameter is too large for the tooth profile. | a router bit's slots (`gearSlot`, `rackBitTooLarge`) meet the flanks above the pitch circle (or a rack's pitch line): the bit's wider than the gap there. Checked before anything's built (`checkBitSlots`; a rack's in `cutRack`) | `bitDiameter`; a gear's teeth with sharp roots (or the rack's part) in blue, and the bit's slots in red, built for the error | Selected offset is too large, decrease the value. |
+| Failed to create rack teeth. / Failed to cut rack teeth. | a rack's (or round face's teeth's) tools' extrude, the ring around round teeth, or cutting them from the part, fails: nothing known to | `rackFace`, `rackFaceAt`, `rootFillet`, `bitDiameter`, `profileOffsetDistance`, `helixAngle`; the profile, the teeth and ring, or what's cut (and the part in blue) | Failed to extrude selections, check input. |
+| Failed to create gear teeth. | a spur, helical, or internal gear's teeth's extrude or sweep fails, or joining a helical internal gear's teeth to its ring (`buildGearBody`, `buildInternalGearBody`): nothing known to (the bit's slots are checked first) | `teeth`, `rootFillet`, `bitDiameter`, `profileOffsetDistance`, `helixAngle`; the profile, or the teeth and ring | Failed to extrude selections, check input. |
+| Could not create full root fillet. | a spur gear's full round would meet the radial lines above where they meet the involutes (a bevel gear's is a smaller fillet instead) | `rootFillet` | Radius of fillet on face too large. |
+| Bit diameter is too large for the tooth profile. | a bevel gear's router bit slot meets its flanks above the pitch cone at its gap's small end (at its pitch cone), where it's narrowest (`bevelBitRoot`), found before its teeth are cut | `bitDiameter`; the blank in blue, and the bit's slots in red, built for the error | Selected offset is too large, decrease the value. |
+| Failed to cut router bit slots. | a bevel gear's slot's extrude, or joining it to its gap, fails | `bitDiameter`, the gap and slot | Failed to extrude selections, check input. |
+| Select a face to cut teeth into. | Rack, no face | `rackFace` | Select a face to terminate the extrude. |
+| Failed to offset face. | Measured from Pitch diameter or Root diameter (or a round face not at its tips), and moving the faces fails | `rackFace`, `rackFaceAt`, the faces | Could not offset selected faces as requested. |
+| Cannot cut teeth on a concave face. | a round face whose part is inside it (a hole's) | `rackFace`, the face | Cannot fillet parallel edges. |
+| Face to cut is too small for this pitch. | a round face under 4 teeth's | `rackFace`, the face | Bend angle is too small. |
+| Face to cut is not a whole number of teeth, cutting nearest (`<teeth>` teeth). | a round face's pitch circle (its own; a module inside it at Tip diameter; `1.25 m` outside it at Root diameter) isn't a whole number of teeth's | `rackFace` | none |
+| Angle reference could not be projected onto the face. | a round face's Angle reference, a point on its axis, or a line along it (neither has an angle around it) | `rackReference`, the reference | Reference must be to a face. |
+| Failed to find edge to cut along. | none of the faces' edges is a line | `rackFace`, the face | Reference must be to a face. |
+| Stop reference must be a point. / Stop reference could not be projected onto the face. | the Stop reference isn't a point; or a round face's is on its axis (which has no angle around it). It's projected onto the face: a flat face's along it, a round face's around it | `rackStop`, the reference | Reference must be to a face. |
+| Stop distance is too small for a tooth, increase the value. | Stop by Stop reference: the gap after the first tooth would run past the stop | `rackStopDistance`, `rackStop`, the reference | Bend angle is too small. |
+| Select an angle reference. | a rack's Align teeth, with no Angle reference | `rackReference` | Select a pattern axis. |
+| Angle reference must cross the face. | a flat face's Angle reference, a line along the face's length | `rackReference`, the reference | Reference must be to a face. |
+| Face to cut is too short for a tooth. | no whole tooth fits along it | `rackFace`, the faces | Bend angle is too small. |
+| Profile offset is too small, increase the value. / Profile offset is too large, decrease the value. | a rack's teeth come to points below the face, or meet at their roots | `profileOffsetDistance` | Selected offset is too large, decrease the value. |
+| Pitch diameter is `<diameter>`. | a spur or internal gear (not a bevel gear), without a warning | | none |
+| `<info>` Outside diameter is `<diameter>`. | added to an internal gear's, sized by Ring thickness | | none |
+| `<info>` Gear centers are `<distance>` apart. | added to a spur or internal pair's | | none |
+| Bore cuts into gear teeth, decrease bore size or increase teeth. / Bore cuts into mating gear teeth, decrease bore size or thickness, or increase teeth. | the bore's corners (and entrance chamfer) reach its root, or a bevel gear's root cone at its top, without an earlier warning | `boreHexSize`, `hexWidth`, `boreDiameter`, `splineType`, `teeth` (the mate's: `mateTeeth`, `bevelMateTeeth`, or `internalMateTeeth`), and a bevel gear's `thickness` | Selected offset is too large, decrease the value. |
+| Select a mate pitch circle. | Mate selection Pitch circle, with none | `matePitchCircle` | Select a circle or arc. |
+| Mate pitch circle must be parallel to gear. / Mate pitch circle is too small for this pitch, select a larger circle. / Mate pitch circle is centered on gear, select a circle beside it. | likewise | `matePitchCircle`, the circle | Limit face must be parallel to face being moved. |
+| Mate pitch circle is not a whole number of teeth, using nearest (`<teeth>` teeth). / Mate pitch circle is not the center to center distance away, gears will not mesh. | likewise (the gear's own pitch circle's warning comes first); the distance is their pitch radii and the center to center adjustment | `matePitchCircle` | none |
+| Failed to cut bore. / The bore is bigger than the part. / Failed to chamfer bore. | (`core/bore.fs`) the gear's bore, or its mate's (its own, with its own parameters) | the bore's parameters (or the mate's own), and what failed in red; the gear in blue (built again for the error, `rebuild`, if the bore used it up) | Failed to extrude selections, check input. |
 
 ## How it works
 

@@ -223,7 +223,7 @@ Every command takes the same kinds of targets as `fs push`, and `--help` lists e
 It names the branch and the content hash of what was pushed, without the line. It's written in the same call as the
 code, so it costs nothing and can't race another push. Pull, `fs diff` and every comparison strip it, so it never
 reaches git; `fs check` reports one that did, and `fs check --fix` removes it. Push FeatureScripts in a Preview
-writes the same line (see [environments.md](../architecture/environments.md#push-featurescripts)).
+writes the same line (see [environments.md](../architecture/environments.md)).
 
 A push sends only what its branch changed: files that differ from the merge-base with `main_branch` (B), uncommitted
 changes, and new files. On `main_branch` or `publish_branch`, without a `main_branch`, or with no merge-base, it
@@ -407,9 +407,10 @@ These read the repo only (no API calls). Imports between studios are resolved th
 npm run fs -- check              # syntax errors, undefined names, unused or unknown imports, and more
 npm run fs -- check --fix        # ...fixing those with one right answer (misspelled annotation keys, unused imports, ...)
 npm run fs -- check featurescripts/released/belt   # ...or just some files or folders
+npm run fs -- check --wording    # ...listing the strings whose wording is worth reviewing
 npm run fs -- format             # indentation and spacing like std's (--check: list what it would change)
 npm run fs -- deps robotShaft    # what a studio imports, and what imports it
-npm run fs -- strings robotShaft # strings it shows users (names, descriptions, errors), with those of what it imports
+npm run fs -- strings robotShaft # strings in it and what it imports, by line (see Strings files)
 npm run fs -- refs cleanup       # where a function, constant, enum, etc. is defined and used (std's too)
 npm run fs -- rename cleanup tidy  # rename it, and every use (-n to see where first; never a released feature's constant)
 npm run fs -- doc opExtrude       # a name's signature and documentation, as the editor's hover shows it (std's too)
@@ -429,9 +430,10 @@ options, with each level's default marked, the leaf's values in readable units (
 them, else millimeters), and the parameters which use the table (their `"Lookup Table"` annotations). `--html` writes
 one page of every table, with a filter, to audit them in a browser.
 
-`fs audit` writes one page (`.fs-audit/<feature>.html`, or `-o`) to audit a feature by: its dialog, which works,
-the lookup tables its parameters use (every option at once, without their values), its writeup, and its file's
-`fs check` problems. The page draws the dialog itself (`fs/src/cli/live-dialog.ts`): the precondition is compiled to a
+`fs audit` writes one page (`.fs-audit/<feature>.html`, or `-o`) to audit a feature by: its dialog, which works, and,
+closed until they're wanted, its file's `fs check` problems, the lookup tables its parameters use (every option at
+once, without their values), and its writeup. `--set NAME=VALUE` opens the dialog with a parameter set, as `fs ui` takes
+it. The page draws the dialog itself (`fs/src/cli/live-dialog.ts`): the precondition is compiled to a
 tree of its groups, parameters, and `if`s, whose conditions become JavaScript (what doesn't depend on the definition
 is evaluated first, as `fs ui` evaluates it), and each parameter is rendered once for each of its values. The page
 walks the tree with the current settings and lays the dialog out as `fs ui` does, so any combination of choices, and
@@ -447,8 +449,7 @@ which the extension watches for.
 
 A part set's feature (see [docs/featurescripts/parts.md](parts.md)) is used through its Part Studios' configurations, not its own
 dialog, so for a Feature Studio in a part set's folder the page and the preview show those in the dialog's place: a
-panel for each Part Studio using one of its features (on the page each in turn; in VS Code's preview each chosen as a
-file's features are), with Onshape's styles and its inputs as dropdowns (a checkbox's as a checkbox). Choosing options
+panel for each Part Studio using one of its features, one shown at a time, with Onshape's styles and its inputs as dropdowns (a checkbox's as a checkbox). Choosing options
 shows what the configuration shows with them: an option shows while a rule controlling it holds, and an input shows
 while its condition holds and it has an option shown; a hidden input keeps its value, which later conditions read.
 Where a choice is hidden, the panel shows the first option shown (what Onshape shows there isn't documented).
@@ -458,9 +459,17 @@ what it shows (`Configuration.state`), and the page's script (its `RUNTIME`) doe
 alike, and another that every configuration a part set's manifest lists shows its own choices. The panels are read
 from the definitions as they are on disk, as `fs build` would build them.
 
+Beside each panel, the page has pictures of its part from several sides, and what the part is (`featureParts` in
+`fs/src/cli/render.ts`, built offline; see [rendering.md](rendering.md)). It has each studio's default configuration,
+and with `--set INPUT=OPTION`, the one chosen, which its panel then opens at. Choosing one the page doesn't have dims
+the picture and says it isn't built.
+
 `fs audit --artifact` writes the page as a claude.ai Artifact's, to publish (Claude Code's Artifact tool) so people can
 comment on it: without the document around it (publishing adds one), its colors following the viewer's theme (`--theme`
-then sets only the dialog's), and its side gutter clearing a phone's system bars.
+then sets only the dialog's), and its side gutter clearing a phone's system bars. An Artifact which declares the `db`
+capability saves what's set in each dialog, to run `fs audit --set` with: `choices/<target>` (the studio's target, or the
+Feature Studio's path, with `-` for `/`) holds `{file, target, values, at}`. Without it, an unbuilt part's **Copy for
+Claude** button copies the choice.
 
 `fs ui` renders a feature's dialog as Onshape shows it, from its precondition: parameters take their defaults (or the
 values given with `--set`), predicates are inlined, and `if`s are decided the way Onshape decides them. Editing logic
@@ -485,6 +494,8 @@ featurescripts/uiTestBench/uiTestBench.local.fs --set items=2`). To capture how 
 paste `fs/src/cli/ui-capture.js` into DevTools' console: it downloads the dialog as a self-contained HTML file, with what's
 typed and checked in it, the CSS rules which apply to it, and the icons it uses. It only reads the page.
 
+`fs run` runs a feature offline and draws what it makes: see [rendering.md](rendering.md#running-a-feature).
+
 `fs format` formats like the std library (see `fs/src/lsp/formatter.ts`): it keeps line breaks,
 indents blocks (Allman style, 4 spaces), keeps continuation lines where they are relative to their statement's first
 line (std indents those several ways), and fixes spacing (`f(a, b)`, `if (x)`, `a == b`, `{ "key" : value }`). Only
@@ -494,7 +505,25 @@ their lines, mostly where std's indentation is inconsistent. `--check` exits wit
 `fs check` also refuses two FeatureScripts with the same file name, in any folders: a new tab is paired with its
 file by name.
 
-`fs check` exits with 1 if it finds anything. A comment on a problem's line, or alone on the line before it, ignores it:
+### Strings files
+
+`fs gen` writes each feature's strings file beside it (`robotShaft.strings.txt`): its labels, options, descriptions and
+messages, to review wording as a diff. It lists only what the feature shows: the parameters its precondition declares,
+and the messages in the code it reaches, under the file they're in. A message shows its values by name (`The <name> has
+no length.`), a choice as `<long|short>`, and text only there sometimes in brackets. `message:` is one whose kind isn't
+plain from the code. `fs check` reports a strings file which is out of date.
+
+Some wording is worth a second look: `wording-...` notes, whose rules are in the style guide's "What `fs check`
+enforces". They're for the user to review, and never fail `fs check`, which only counts them. `fs check --wording` lists
+them, and `fs audit` lists a file's under **Wording to review**. Many are fine as they are:
+
+- For a string you add or change, reword it if the note's right, or leave it and show the user the note.
+- Don't reword other strings unasked.
+- `// fs check: ignore wording (why)` stops flagging a string the user has said is fine. It's optional.
+
+### Ignoring a problem
+
+`fs check` exits with 1 if it finds anything but notes on wording. A comment on a problem's line, or alone on the line before it, ignores it:
 `// fs check: ignore keyword-key (std's hole attributes name it "type")`, with the problem's code (in brackets after
 its message) and why. Undefined names are checked against the file, everything it imports
 (following `export import`), and the std library. Imports of other documents' Part Studios or Feature Studios (by
@@ -574,7 +603,7 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
 
 - An input shows where more than one of its options is made with the choices shown before it, offering those, and is
-  hidden where only one is. An input never shown is fixed, as the nut's Vendor is (McMaster-Carr makes every nut).
+  hidden where only one is. An input never shown is fixed, as the FTC retainers' Type is (all are e-clips).
 - A condition names an input only where it shows: where it's hidden, Onshape and FRCDesign read its value
   differently, so the options after it show by the choices before it alone. The studio checks this.
 - The feature resolves a hidden input to the one option made there, whatever value its parameter holds, and builds
@@ -583,6 +612,12 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
   record per configuration, holding those choices alone.
 - Its default is shown wherever its input shows at the other inputs' defaults, and every option is controlled by a
   rule (below).
+
+A Generic vendor offers everything any other vendor makes, so a part can be chosen before who it's bought from. A studio
+with one is given everything it makes (`made`, usually its `LookupTable`), and `fs gen` fails, naming the vendor and the
+part, when Generic lacks any (`genericProblems`). It reads that table, not the configuration, which leaves out an input
+with one choice. An input whose options are ranges (`range`: the rivets' Grip) needs only Generic's ranges to cover each
+vendor's.
 
 `ConfiguredStudio.problems()` checks the configuration as it's written against these rules and the shape Onshape takes
 conditions in (below); `fs build` and `fs release` refuse a set with any before they send Onshape anything, and
@@ -597,7 +632,8 @@ has ("The change would result in the feature list becoming invalid"). It then re
 definition's, which must keep the inputs' ids, inserts the feature from the Feature Studio in the same document as it
 is now, with each input's default, and configures it, by the id the insert answered: a feature list read just after
 the insert has been seen to fail as though it named the feature deleted before it, so the build reads it again, a second
-apart, until it lists the new one, and stops after five reads. The configured feature keeps the namespaces
+apart, until it lists the new one, and stops after five reads. It does the same when Onshape answers that the feature
+to delete isn't there. The configured feature keeps the namespaces
 Onshape stored on insert, for it and each of its enums: a feature from a Feature Studio re-exporting another
 document's (as a release's is) is stored under another namespace than it's inserted with, and Onshape refuses an
 update naming any other, "Feature does not match". A refusal names the
