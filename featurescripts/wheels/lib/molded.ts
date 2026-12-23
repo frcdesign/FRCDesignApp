@@ -130,11 +130,11 @@ const WHEELS: Record<string, MoldedWheel> = {
         bearing: { diameter: 28.574, depth: 6.985 },
         hubDiameter: 56.54,
         faceWidth: 25.4,
+        tread: { width: 25.4, rimDiameter: 90, grooves: { count: 22, angle: 13.636, width: 6.11, floorDiameter: 92.6 } },
         cuts: [
             { shape: "window", count: 6, angle: 30, floor: 1.588, inner: 25.2, outer: 38.1, spoke: 3.46, innerFillet: 0, outerFillet: 0, boss: { radius: 23.812, diameter: 9.44 } },
             screws(3.988),
-            { shape: "window", count: 6, angle: 30, floor: 1.588, inner: 17.3, outer: 22.4, spoke: 3, innerFillet: 0, outerFillet: 0, boss: { radius: 23.812, diameter: 9.24 } },
-            { shape: "slot", count: 22, angle: 13.636, inner: 46.3, outer: 51.8, slotWidth: 6.11, innerFillet: 0, outerFillet: 0 }
+            { shape: "window", count: 6, angle: 30, floor: 1.588, inner: 17.3, outer: 22.4, spoke: 3, innerFillet: 0, outerFillet: 0, boss: { radius: 23.812, diameter: 9.24 } }
         ],
         volume: 124254.083
     },
