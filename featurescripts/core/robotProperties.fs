@@ -18,6 +18,9 @@ export const PLASTIC = material("Onyx", 1.18 * gram / centimeter ^ 3);
 /** Oil-impregnated sintered bronze, SAE 841: flanged bronze bushings. */
 export const BRONZE = material("Bronze - SAE 841", 6.4 * gram / centimeter ^ 3);
 export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
+/** Laser sintered (SLS) parts' nylon. */
+export const NYLON_12 = material("Nylon 12", 1.01 * gram / centimeter ^ 3);
+export const POLYCARBONATE = material("Polycarbonate", 1.2 * gram / centimeter ^ 3);
 export const ACETAL = material("Acetal", 1.41 * gram / centimeter ^ 3);
 /** TPU 95A filament, as printed: printed belts. */
 export const TPU = material("TPU 95A", 1.22 * gram / centimeter ^ 3);
@@ -41,6 +44,10 @@ export const UNCOATED_STEEL_GRAY = STANDARD_COLORS[StandardColor.UNCOATED_STEEL]
 export const BLACK = STANDARD_COLORS[StandardColor.GENERAL_BLACK];
 /** Machined brass yellow: brass gears and pins, and bronze bushings. */
 export const BRASS_YELLOW = STANDARD_COLORS[StandardColor.MACHINED_BRASS_YELLOW];
+/** WCP aluminum gears: WCP's aluminum gears. */
+export const WCP_ALUMINUM_GEAR = STANDARD_COLORS[StandardColor.WCP_ALUMINUM_GEARS];
+/** AndyMark aluminum gears: AndyMark's aluminum gears. */
+export const ANDYMARK_ALUMINUM_GEAR = STANDARD_COLORS[StandardColor.ANDYMARK_ALUMINUM_GEARS];
 /** Zinc-coated steel: nuts. */
 export const ZINC_COATED_STEEL = STANDARD_COLORS[StandardColor.ZINC_COATED_STEEL];
 /** REV orange: Wago levers. */
