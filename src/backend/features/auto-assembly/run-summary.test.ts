@@ -7,6 +7,7 @@ import {
     type AssemblyJobStatus,
     type AutoAssemblyIn,
     FastenerMode,
+    FastenerType,
     HoleEnd,
     HoleStatus,
     type PlannedHole,
@@ -185,6 +186,42 @@ describe("summarizeRun", () => {
                 [FastenerStack.NUT, 1],
                 [FastenerStack.SCREW, 2]
             ])
+        );
+    });
+
+    it("counts a riveted hole on its own, under the rivet type, with no screw stack", () => {
+        const rivet = {
+            vendor: "GENERIC",
+            size: "IN_3_16",
+            head: "DOME",
+            material: "ALUMINUM",
+            grip: "GRIP_1_4"
+        };
+        const summary = summarizeRun(
+            {
+                ...BODY,
+                options: {
+                    ...BODY.options,
+                    fastener: FastenerType.RIVET,
+                    rivet,
+                    nut: undefined
+                }
+            },
+            status({
+                holes: [
+                    hole("riveted", {
+                        screw: undefined,
+                        nut: undefined,
+                        rivet
+                    })
+                ],
+                screws: [screw("riveted", [RunPartRole.RIVET])]
+            })
+        );
+        expect(summary.fastener).toBe(FastenerType.RIVET);
+        expect(summary.holes).toEqual({ [HoleResult.RIVETED]: 1 });
+        expect(summarizeRun(BODY, status({})).fastener).toBe(
+            FastenerType.SCREW
         );
     });
 

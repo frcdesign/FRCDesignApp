@@ -282,6 +282,7 @@ function countAssemblyRun(
     const settings: [AssemblyOption, string | number | undefined][] = isUnready
         ? []
         : [
+              [AssemblyOption.FASTENER, run.fastener],
               [AssemblyOption.FLIP, run.flip],
               [AssemblyOption.MAX_THREAD_DEPTH, run.maxThreadDepth],
               [AssemblyOption.MAX_LENGTH, run.maxLength]

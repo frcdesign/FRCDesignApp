@@ -790,8 +790,9 @@ interface AutoAssemblyUsageOut {
     fastenedParts: number;
     replacedScrews: number;
     warnedHoles: number;
-    /** Of `runs`, as are `sizings` and `flips`. */
+    /** Of `runs`, as are `fasteners`, `sizings` and `flips`. */
     pickMethods: Record<PickMethod, number>;
+    fasteners: Record<FastenerType, number>;
     sizings: Record<AssemblySizing, number>;
     flips: Record<FlipKind, number>;
     /** Automatic runs by their max thread depth, shallowest first. */
@@ -988,7 +989,11 @@ function AssemblyUsage(props: { usage: AutoAssemblyUsageOut }): ReactNode;
 function stackCounts(
     stacks: AssemblyStackUsage[]
 ): Record<FastenerStack, number>;
-function roleCounts(stacks: AssemblyStackUsage[]): Record<RunPartRole, number>;
+// Rivets make no stack: they're counted from riveted holes.
+function roleCounts(
+    stacks: AssemblyStackUsage[],
+    rivetedHoles: number
+): Record<RunPartRole, number>;
 function vendorMatches(
     stacks: AssemblyStackUsage[]
 ): Record<VendorMatch, number>;
@@ -1033,6 +1038,8 @@ enum FlipKind {
 
 /** A run's setting that has a value of its own, counted per value. */
 enum AssemblyOption {
+    /** Screw or rivet (`FastenerType`). */
+    FASTENER = "fastener",
     FLIP = "flip",
     MAX_THREAD_DEPTH = "max-thread-depth",
     MAX_LENGTH = "max-length"
@@ -1048,11 +1055,13 @@ enum RunEnd {
     NOTHING_TO_FASTEN = "nothing-to-fasten"
 }
 
-/** What became of a hole a run planned. The first four are holes a screw went into (`INSERTED_HOLE_RESULTS`). */
+/** What became of a hole a run planned. The first four are holes a screw or rivet went into (`INSERTED_HOLE_RESULTS`). */
 enum HoleResult {
     THROUGH = "through",
     TAPPED = "tapped",
     BLIND = "blind",
+    /** A rivet went in. */
+    RIVETED = "riveted",
     /** It had a plan, but the run stopped before its screw went in. */
     NOT_INSERTED = "not-inserted",
     NO_FIT = "no-fit",
@@ -1078,6 +1087,8 @@ type StackVendors = Partial<Record<RunPartRole, string>> & {
 /** A finished run, as the event log keeps it. */
 interface AssemblyRunSummary {
     pickMethod: PickMethod;
+    /** Absent from runs logged before it was; those were all screws. */
+    fastener?: FastenerType;
     sizing: AssemblySizing;
     flip: FlipKind;
     end: RunEnd;
@@ -1414,12 +1425,12 @@ panel. Its routes read only rollups and return only aggregates:
     - **Runs**, those with something to fasten: tiles for runs, users,
       parts inserted, screws updated and holes with a warning. Cards for how
       runs ended, how holes were picked (faces split by whether edges were
-      excluded), how screws were sized, what was flipped, and each max
+      excluded), whether they put in screws or rivets, how screws were sized, what was flipped, and each max
       thread depth and max length set, the default marked. Users are those
       who inserted a part with it (`daily_feature_users`).
-    - **What went in**: holes a screw went into by how it ended (through,
-      tapped, blind, or not inserted), the stack-ups inserted, a screw each,
-      and parts by kind.
+    - **What went in**: holes a screw or rivet went into by how it ended
+      (through, tapped, blind, riveted, or not inserted), the stack-ups
+      inserted, a screw each, and parts by kind, a rivet for each riveted hole.
     - **Vendors**: screws by vendor, and how each stack's vendors match its
       screw's: all the same, mixed, or a screw alone. Links lead to each
       fastener studio's part dashboard, whose configuration breakdown has

@@ -183,13 +183,15 @@ export function placedScrew(occurrence: PartOccurrence): PlacedScrew {
     };
 }
 
-/** The screws already placed: each one's origin and axis in the assembly. */
+/** The screws and rivets already placed, from these studios: each one's origin and axis in the assembly. */
 export function placedScrews(
     occurrences: PartOccurrence[],
-    screwStudio: StudioLocation | undefined
+    ...studios: (StudioLocation | undefined)[]
 ): PlacedScrew[] {
     return occurrences
-        .filter((occurrence) => isFromStudio(occurrence, screwStudio))
+        .filter((occurrence) =>
+            studios.some((studio) => isFromStudio(occurrence, studio))
+        )
         .map(placedScrew);
 }
 

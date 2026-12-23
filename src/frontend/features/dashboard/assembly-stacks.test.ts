@@ -41,7 +41,8 @@ describe("assembly stacks", () => {
             [FastenerStack.SCREW_WASHER]: 2,
             [FastenerStack.NUT_WASHER]: 0
         });
-        expect(roleCounts(STACKS)).toEqual({
+        expect(roleCounts(STACKS, 2)).toEqual({
+            [RunPartRole.RIVET]: 2,
             [SCREW]: 10,
             [SCREW_WASHER]: 3,
             [NUT]: 5,

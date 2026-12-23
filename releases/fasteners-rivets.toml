@@ -1,0 +1,3 @@
+name = "fasteners"
+bump = "minor"
+description = "Adds rivets: dome and countersunk, aluminum and steel, from Generic, McMaster-Carr, REV, WCP, and AndyMark. Corrects and fills in McMaster-Carr's screws and nuts"

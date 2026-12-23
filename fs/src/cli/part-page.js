@@ -1,7 +1,7 @@
 // The parts viewer's script (part-page.ts), run after three.js and its OrbitControls load
 (function () {
   const $ = (id) => document.getElementById(id);
-  const state = { index: -1, edges: true, mates: true, selected: -1, data: null, view: "iso" };
+  const state = { index: -1, edges: true, mates: true, selected: -1, hovered: -1, data: null, view: "iso" };
   const stage = $("stage"), status = $("status");
   const fail = (message) => { status.hidden = false; status.textContent = message; };
   if (!window.THREE || !THREE.OrbitControls) { fail("three.js didn't load."); return; }
@@ -12,6 +12,8 @@
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
+  // The view cube draws over the part, so each frame clears once
+  renderer.autoClear = false;
   stage.insertBefore(renderer.domElement, stage.firstChild);
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 100);
@@ -19,14 +21,16 @@
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.14;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x7d8794, 0.8));
-  const key = new THREE.DirectionalLight(0xffffff, 0.8);
-  key.position.set(0.5, 1, 1.2);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.3);
-  fill.position.set(-1, -0.3, 0.6);
-  camera.add(key, fill);
+  // Lit as Onshape lights a part: mostly from the viewer, a little above, so the faces toward you are brightest
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8c96a3, 0.6));
+  const key = new THREE.DirectionalLight(0xffffff, 0.72);
+  key.position.set(0.3, 0.6, 0);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.18);
+  fill.position.set(-0.8, -0.5, 0);
+  for (const light of [key, fill]) { light.target.position.set(0, 0, -1); camera.add(light, light.target); }
   scene.add(camera);
-  let part = null, edges = null, mates = null, glyphs = [], size = 1;
+  let part = null, edges = null, mates = null, glyphs = [], size = 1, center = new THREE.Vector3();
+  const ray = new THREE.Raycaster();
 
   const bytes = (b64) => { const s = atob(b64); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; };
   const floats = (b64) => new Float32Array(bytes(b64));
@@ -44,6 +48,8 @@
   // A mate connector as Onshape draws one: a circle in its XY plane, filled, and a dot at its origin; selected, its
   // triad (X red, Y green, Z blue). Drawn over the part, the same size on screen at any zoom.
   const MATE_PX = 13;
+  const INK = 0x343a40, HOVER = 0xf76707, SELECTED = 0x228be6;
+  const AXES = [[[1, 0, 0], 0xe03131], [[0, 1, 0], 0x2f9e44], [[0, 0, 1], 0x1c7ed6]];
   function glyph(mc) {
     const g = new THREE.Group();
     const x = new THREE.Vector3(...mc.xAxis).normalize(), z = new THREE.Vector3(...mc.zAxis).normalize();
@@ -57,10 +63,10 @@
       return m;
     };
     g.userData.disc = flat(new THREE.CircleGeometry(1, 40), 0xffffff, 0.82, 10);
-    g.userData.ring = flat(new THREE.RingGeometry(0.8, 1, 40), 0x39414c, 1, 11);
-    g.userData.dot = flat(new THREE.CircleGeometry(0.26, 20), 0x39414c, 1, 11);
+    g.userData.ring = flat(new THREE.RingGeometry(0.8, 1, 40), INK, 1, 11);
+    g.userData.dot = flat(new THREE.CircleGeometry(0.26, 20), INK, 1, 11);
     const triad = new THREE.Group();
-    for (const [dir, color] of [[[1, 0, 0], 0xd6453d], [[0, 1, 0], 0x2f9e5b], [[0, 0, 1], 0x2563d9]]) {
+    for (const [dir, color] of AXES) {
       const arrow = new THREE.ArrowHelper(new THREE.Vector3(...dir), new THREE.Vector3(), 3.4, color, 0.9, 0.5);
       arrow.traverse((m) => { if (m.material) { m.material.depthTest = false; m.material.transparent = true; } m.renderOrder = 12; });
       triad.add(arrow);
@@ -80,15 +86,20 @@
     }
   }
 
-  function select(i) {
-    state.selected = state.selected === i ? -1 : i;
+  // Selected, a connector is blue and shows its triad; under the pointer, orange, as Onshape highlights what it would pick
+  function paintGlyphs() {
     glyphs.forEach((g, j) => {
       const on = j === state.selected;
       g.userData.triad.visible = on;
-      const color = on ? 0x2563d9 : 0x39414c;
+      const color = on ? SELECTED : j === state.hovered ? HOVER : INK;
       g.userData.ring.material.color.setHex(color);
       g.userData.dot.material.color.setHex(color);
     });
+  }
+
+  function select(i) {
+    state.selected = state.selected === i ? -1 : i;
+    paintGlyphs();
     document.querySelectorAll(".mate").forEach((b, j) => b.setAttribute("aria-pressed", String(j === state.selected)));
   }
 
@@ -97,6 +108,7 @@
     index = (index + entries.length) % entries.length;
     state.index = index;
     state.selected = -1;
+    state.hovered = -1;
     notice(null);
     const entry = entries[index];
     document.querySelectorAll(".item").forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.index) === index)));
@@ -117,14 +129,15 @@
       geometry.setAttribute("normal", new THREE.BufferAttribute(floats(p.normals), 3));
       geometry.setIndex(new THREE.BufferAttribute(ints(p.indices), 1));
       const color = new THREE.Color().setRGB(p.color[0], p.color[1], p.color[2]).convertSRGBToLinear();
-      part.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, metalness: mesh.metallic * 0.8, roughness: 0.42,
+      const shine = mesh.metallic ? { specular: 0x5c5c5c, shininess: 48 } : { specular: 0x262626, shininess: 30 };
+      part.add(new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ color, ...shine,
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide })));
     }
     edges = new THREE.Group();
     if (mesh.edges) {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(floats(mesh.edges), 3));
-      edges.add(new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0x14181d })));
+      edges.add(new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0x101010 })));
     }
     part.add(edges);
     mates = new THREE.Group();
@@ -136,22 +149,112 @@
     scene.add(part);
     const lo = new THREE.Vector3(...mesh.bounds[0]), hi = new THREE.Vector3(...mesh.bounds[1]);
     size = hi.clone().sub(lo).length() || 0.01;
-    controls.target.copy(lo.clone().add(hi).multiplyScalar(0.5));
-    view(state.view);
+    center = lo.clone().add(hi).multiplyScalar(0.5);
+    controls.target.copy(center);
+    view(state.view, { fit: true });
     sheet(entry);
     store.set("fs-render-config", entry.key);
   }
 
-  const VIEWS = { iso: [1, -1, 0.85], top: [0, -0.0001, 1], front: [0, -1, 0], right: [1, 0, 0] };
-  function view(name) {
+  // Where the camera looks from, Z up, as Onshape names its views: Front looks along +Y
+  const VIEWS = {
+    iso: [1, -1, 0.85], top: [0, -0.0001, 1], bottom: [0, 0.0001, -1],
+    front: [0, -1, 0], back: [0, 1, 0], right: [1, 0, 0], left: [-1, 0, 0]
+  };
+  let turn = null;
+  // Turns to a view: at once and fitted, for a new part or Home; otherwise swung round over a quarter second
+  function view(name, options = {}) {
     state.view = name;
-    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
-    const d = new THREE.Vector3(...VIEWS[name]).normalize().multiplyScalar(size * 3);
-    camera.position.copy(controls.target).add(d);
-    camera.zoom = 1;
+    const to = new THREE.Vector3(...VIEWS[name]).normalize();
+    if (options.fit) {
+      turn = null;
+      camera.position.copy(controls.target).addScaledVector(to, size * 3);
+      camera.zoom = 1;
+      camera.lookAt(controls.target);
+      controls.update();
+      resize();
+      return;
+    }
+    const from = camera.position.clone().sub(controls.target).normalize();
+    turn = { from, rotation: new THREE.Quaternion().setFromUnitVectors(from, to), start: performance.now() };
+  }
+
+  function swing(now) {
+    if (!turn) return;
+    const t = Math.min(1, (now - turn.start) / 250), ease = 1 - (1 - t) ** 3;
+    const d = turn.from.clone().applyQuaternion(new THREE.Quaternion().slerp(turn.rotation, ease));
+    camera.position.copy(controls.target).addScaledVector(d, size * 3);
     camera.lookAt(controls.target);
-    controls.update();
-    resize();
+    if (t === 1) turn = null;
+  }
+
+  // The view cube, top right, as Onshape's: a face turns the view to it, and its triad sits at the near bottom corner
+  const CUBE_PX = 88, CUBE_MARGIN = 12;
+  const cubeScene = new THREE.Scene();
+  const cubeCamera = new THREE.OrthographicCamera(-1.2, 1.2, 1.2, -1.2, 0.1, 10);
+  cubeCamera.up.set(0, 0, 1);
+  // BoxGeometry's faces, in its order, built Y up and turned to stand Z up: +X, -X, +Z, -Z, -Y, +Y
+  const CUBE_FACES = [["right", "Right"], ["left", "Left"], ["top", "Top"], ["bottom", "Bottom"], ["front", "Front"], ["back", "Back"]];
+  function faceTexture(label) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#f1f3f5";
+    g.fillRect(0, 0, 128, 128);
+    g.fillStyle = "#343a40";
+    g.font = `600 30px ${getComputedStyle(document.body).fontFamily}`;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(label, 64, 66);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.encoding = THREE.sRGBEncoding;
+    texture.anisotropy = 4;
+    return texture;
+  }
+  const cube = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.45, 1.45),
+    CUBE_FACES.map(([, label]) => new THREE.MeshBasicMaterial({ map: faceTexture(label) })));
+  cube.rotation.x = Math.PI / 2;
+  cube.add(new THREE.LineSegments(new THREE.EdgesGeometry(cube.geometry), new THREE.LineBasicMaterial({ color: 0x868e96 })));
+  cubeScene.add(cube);
+  for (const [dir, color] of AXES) {
+    cubeScene.add(new THREE.ArrowHelper(new THREE.Vector3(...dir), new THREE.Vector3(-0.725, -0.725, -0.725), 1.85, color, 0.28, 0.16));
+  }
+  let cubeHover = -1;
+  function paintCube() {
+    cube.material.forEach((m, i) => m.color.setHex(i === cubeHover ? 0xa5d8ff : 0xffffff));
+  }
+
+  // The cube's face under a point on the canvas, or -1
+  function cubeFaceAt(cx, cy) {
+    const w = stage.clientWidth, left = w - CUBE_MARGIN - CUBE_PX;
+    if (cx < left || cx > left + CUBE_PX || cy < CUBE_MARGIN || cy > CUBE_MARGIN + CUBE_PX) return -1;
+    ray.setFromCamera({ x: ((cx - left) / CUBE_PX) * 2 - 1, y: -((cy - CUBE_MARGIN) / CUBE_PX) * 2 + 1 }, cubeCamera);
+    const hit = ray.intersectObject(cube, false)[0];
+    return hit ? hit.face.materialIndex : -1;
+  }
+
+  // The mate connector under a point on the canvas, or -1
+  function glyphAt(cx, cy) {
+    if (!state.mates || !glyphs.length) return -1;
+    ray.setFromCamera({ x: (cx / stage.clientWidth) * 2 - 1, y: -(cy / stage.clientHeight) * 2 + 1 }, camera);
+    const hit = ray.intersectObjects(glyphs.map((g) => g.userData.disc))[0];
+    return hit ? glyphs.findIndex((g) => g.userData.disc === hit.object) : -1;
+  }
+
+  function draw() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.clear();
+    renderer.setViewport(0, 0, w, h);
+    renderer.render(scene, camera);
+    renderer.clearDepth();
+    const d = camera.position.clone().sub(controls.target).normalize();
+    cubeCamera.position.copy(d).multiplyScalar(4);
+    cubeCamera.quaternion.copy(camera.quaternion);
+    renderer.setScissorTest(true);
+    renderer.setScissor(w - CUBE_MARGIN - CUBE_PX, h - CUBE_MARGIN - CUBE_PX, CUBE_PX, CUBE_PX);
+    renderer.setViewport(w - CUBE_MARGIN - CUBE_PX, h - CUBE_MARGIN - CUBE_PX, CUBE_PX, CUBE_PX);
+    renderer.render(cubeScene, cubeCamera);
+    renderer.setScissorTest(false);
   }
 
   const mm = (m) => { const v = m * 1000; return (Math.abs(v) < 10 ? v.toFixed(2) : v.toFixed(1)).replace(/\.?0+$/, "") + " mm"; };
@@ -258,11 +361,11 @@
     $("items").addEventListener("click", (e) => { const b = e.target.closest(".item"); if (b) show(Number(b.dataset.index)); });
     for (const name of ["edges", "mates"]) if (store.get("fs-render-" + name) === "0") setToggle(name, false);
     load(data);
-    (function loop() { controls.update(); placeGlyphs(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+    (function loop(now) { swing(now || performance.now()); controls.update(); placeGlyphs(); draw(); requestAnimationFrame(loop); })();
   }
 
   for (const name of ["edges", "mates"]) $(name).addEventListener("click", () => setToggle(name, !state[name]));
-  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => view(b.dataset.view)));
+  $("home").addEventListener("click", () => { controls.target.copy(center); view("iso", { fit: true }); });
   $("prev").addEventListener("click", () => { if (state.data && state.data.parts.length) show(state.index - 1); });
   $("next").addEventListener("click", () => { if (state.data && state.data.parts.length) show(state.index + 1); });
   document.addEventListener("keydown", (e) => {
@@ -270,16 +373,27 @@
     if (e.key === "ArrowDown" || e.key === "j") { show(state.index + 1); e.preventDefault(); }
     if (e.key === "ArrowUp" || e.key === "k") { show(state.index - 1); e.preventDefault(); }
   });
-  // A tap on a mate connector selects it; a tap elsewhere clears it
-  const ray = new THREE.Raycaster(), down = { x: 0, y: 0 };
+  // A tap on the view cube turns to its face; on a mate connector, selects it; elsewhere, clears the selection
+  const down = { x: 0, y: 0 };
+  const at = (e) => { const r = renderer.domElement.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   renderer.domElement.addEventListener("pointerdown", (e) => { down.x = e.clientX; down.y = e.clientY; });
   renderer.domElement.addEventListener("pointerup", (e) => {
-    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || !state.mates || !glyphs.length) return;
-    const r = renderer.domElement.getBoundingClientRect();
-    ray.setFromCamera({ x: ((e.clientX - r.left) / r.width) * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 }, camera);
-    const hit = ray.intersectObjects(glyphs.map((g) => g.userData.disc))[0];
-    const i = hit ? glyphs.findIndex((g) => g.userData.disc === hit.object) : -1;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+    const face = cubeFaceAt(...at(e));
+    if (face >= 0) { view(CUBE_FACES[face][0]); return; }
+    const i = glyphAt(...at(e));
     if (i >= 0) select(i); else if (state.selected >= 0) select(state.selected);
+  });
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (e.buttons) return;
+    const face = cubeFaceAt(...at(e));
+    const i = face >= 0 ? -1 : glyphAt(...at(e));
+    if (face !== cubeHover) { cubeHover = face; paintCube(); }
+    if (i !== state.hovered) { state.hovered = i; paintGlyphs(); }
+    renderer.domElement.style.cursor = face >= 0 || i >= 0 ? "pointer" : "";
+  });
+  renderer.domElement.addEventListener("pointerleave", () => {
+    cubeHover = -1; state.hovered = -1; paintCube(); paintGlyphs();
   });
   new ResizeObserver(resize).observe(stage);
 

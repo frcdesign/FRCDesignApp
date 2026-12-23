@@ -24,6 +24,7 @@ import {
     FASTENER_LIBRARY,
     type FastenerSet
 } from "@backend/features/auto-assembly/studios";
+import { type Selection } from "@backend/features/configurations/contract";
 import { type ElementPath } from "@backend/lib/onshape/path";
 import { apiGet, apiPost } from "../../lib/api-client";
 import { getAppErrorHandler } from "../../lib/errors";
@@ -178,6 +179,8 @@ export interface PickProblems {
     isHoleCountersunk?: boolean;
     /** The first screw to update, and the washers and nut on it. */
     existingScrew?: ExistingScrew;
+    /** The first rivet to update. */
+    existingRivet?: Selection;
     /** Whether a check is waiting for the picks to settle, or going. */
     isChecking: boolean;
     /** Why no check is sent: Onshape is limiting Auto Assembly, for how long. */
@@ -231,6 +234,7 @@ export function usePickProblems(body: PickCheckIn | undefined): PickProblems {
             ? undefined
             : data?.isHoleCountersunk,
         existingScrew: isPlaceholderData ? undefined : data?.existingScrew,
+        existingRivet: isPlaceholderData ? undefined : data?.existingRivet,
         isChecking:
             isSignedIn &&
             !hold &&

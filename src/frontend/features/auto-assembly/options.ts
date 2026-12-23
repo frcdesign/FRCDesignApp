@@ -17,7 +17,8 @@ import {
 import {
     FastenerMode,
     type FastenerOptions,
-    type SelectionMode,
+    FastenerType,
+    SelectionMode,
     StopCondition
 } from "@backend/features/auto-assembly/contract";
 import {
@@ -25,9 +26,12 @@ import {
     type FastenerSet,
     isCountersunk,
     type PartChoice,
+    type RivetChoice,
     type ScrewChoice,
     settlePart,
-    settleScrew
+    settleRivet,
+    settleScrew,
+    type StackKind
 } from "@backend/features/auto-assembly/studios";
 import { FORM_PARAMETERS, FormInput, formParameter } from "./parameters";
 
@@ -38,7 +42,7 @@ export enum Part {
     NUT_WASHER = "nutWasher"
 }
 
-export const PART_KIND: Record<Part, FastenerKind> = {
+export const PART_KIND: Record<Part, StackKind> = {
     [Part.SCREW_WASHER]: FastenerKind.WASHER,
     [Part.NUT]: FastenerKind.NUT,
     [Part.NUT_WASHER]: FastenerKind.WASHER
@@ -50,6 +54,7 @@ export interface Choices {
     form: PartialSelection;
     mode: FastenerMode;
     screw: PartialSelection;
+    rivet: PartialSelection;
     parts: Record<Part, PartialSelection>;
     added: Record<Part, boolean>;
 }
@@ -59,6 +64,7 @@ export function defaultChoices(): Choices {
         form: {},
         mode: FastenerMode.AUTOMATIC,
         screw: {},
+        rivet: {},
         parts: {
             [Part.SCREW_WASHER]: {},
             [Part.NUT]: {},
@@ -77,8 +83,12 @@ export interface SettledChoices {
     /** What they were settled onto. */
     set: FastenerSet;
     form: Selection;
+    /** A rivet only where the library loaded rivets. */
+    fastener: FastenerType;
     mode: FastenerMode;
     screw: ScrewChoice;
+    /** Undefined where the library loaded no rivets. */
+    rivet: RivetChoice | undefined;
     /** Undefined where nobody makes the part in the screw's size. */
     parts: Record<Part, PartChoice | undefined>;
     /** Which parts go in: added, made in the size, and allowed by the rest. */
@@ -115,11 +125,18 @@ export function settleChoices(
         )
     };
     const nut = choices.added[Part.NUT] && parts[Part.NUT] !== undefined;
+    const rivet = settleRivet(set, choices.rivet);
     return {
         set,
         form,
+        fastener:
+            rivet !== undefined &&
+            form[FormInput.FASTENER] === FastenerType.RIVET
+                ? FastenerType.RIVET
+                : FastenerType.SCREW,
         mode: choices.mode,
         screw,
+        rivet,
         parts,
         added: {
             // A washer can't go under a flat head, which sits in its countersink
@@ -150,6 +167,17 @@ export function fastenerOptions(
     program: Program
 ): FastenerOptions {
     const { form, parts, added } = settled;
+    if (settled.fastener === FastenerType.RIVET) {
+        return {
+            program,
+            fastener: FastenerType.RIVET,
+            mode: settled.mode,
+            screw: settled.screw,
+            rivet: settled.rivet,
+            stop: StopCondition.ALL_HOLES,
+            maxThreadDepth: metres(form, FormInput.MAX_THREAD_DEPTH)
+        };
+    }
     const part = (each: Part) => (added[each] ? parts[each] : undefined);
     // The form asks for a stop condition only for an automatic screw
     const stop =
@@ -172,6 +200,7 @@ export function fastenerOptions(
     };
 }
 
+/** How picks are made. */
 export function selectionMode(settled: SettledChoices): SelectionMode {
     return settled.form[FormInput.SELECT_BY] as SelectionMode;
 }

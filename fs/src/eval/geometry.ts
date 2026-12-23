@@ -1,8 +1,8 @@
 /**
  * Geometry for the evaluator: FeatureScript's operations, queries, evaluations, properties and attributes, modeled on
- * OpenCascade (opencascade.js, a WebAssembly build), so FeatureScript-backed parts build, measure and draw without
- * Onshape. `new Evaluator(files, root, { geometry: true })` adds these built-ins to its own; the kernel is loaded first,
- * asynchronously, by `loadGeometryKernel` (`geometry-node.ts`), so this module imports none of it and runs anywhere.
+ * brepkit (`solids.ts`), so FeatureScript-backed parts build, measure and draw without Onshape.
+ * `new Evaluator(files, root, { geometry: true })` adds these built-ins to its own; brepkit is loaded first, by
+ * `loadGeometryKernel` in Node (`geometry-node.ts`) or `setGeometryKernel` elsewhere, so this module runs anywhere.
  *
  * Only what part sets use is modeled: sketches and their regions (with inner loops), extrude, revolve, union,
  * subtraction and intersection, mate connectors, construction planes and points, deletion, and the queries they find
@@ -10,29 +10,25 @@
  *
  * A body's faces, edges and vertices are named by transient ids, as `qTransient` names them, and know the operation
  * that made them: new geometry is created by the operation's id, a boolean's result keeps the identity of the body it
- * changed (a union's first tool, a subtraction's targets), and faces split or trimmed by it keep their creator's.
+ * changed (a union's first tool, a subtraction's targets), and so do the faces, edges and vertices it leaves or trims.
+ * Of a face it splits, the first piece keeps the face's id, and the rest its creator.
  */
 
-import type {
-    Message_ProgressRange,
-    OpenCascadeInstance,
-    TopAbs_ShapeEnum,
-    TopoDS_Face,
-    TopoDS_Shape,
-    TopTools_ListOfShape
-} from "opencascade.js";
 import type { At } from "./ast.ts";
 import { FSError } from "./errors.ts";
 import { symbolValue, type Interpreter } from "./interpreter.ts";
-import { RecordedSketch, type Curve, type Point } from "./sketch.ts";
+import { RecordedSketch } from "./sketch.ts";
+import { sketchRegions, toPiece } from "./regions.ts";
+import { Solids, type BooleanKind, type EntityKind, type Frame, type Shape } from "./solids.ts";
+import { add, cross, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
 import { Sketch } from "./builtins.ts";
 import { Context, EnumValue, FSArray, FSMap, equal, keyOf, tagOf, untag, type Value } from "./values.ts";
 import { join } from "../util/path.ts";
 
-export type Vec3 = [number, number, number];
+export { hasGeometryKernel, setGeometryKernel } from "./solids.ts";
+
 export type FeatureId = readonly string[];
 export type BodyType = "SOLID" | "SHEET" | "WIRE" | "POINT" | "MATE_CONNECTOR";
-export type EntityKind = "FACE" | "EDGE" | "VERTEX";
 type Builtin = (interp: Interpreter, args: Value[], at: At) => Value;
 
 const ENTITY_TYPES: readonly ("BODY" | EntityKind)[] = ["BODY", "FACE", "EDGE", "VERTEX"];
@@ -41,140 +37,6 @@ const SUB_KINDS: readonly EntityKind[] = ["FACE", "EDGE", "VERTEX"];
 export const THROUGH_ALL = 10;
 /** How near a point must be to an entity to be on it (Onshape's zero length tolerance) */
 const POINT_TOLERANCE = 1e-8;
-const SKETCH_BOUNDS_MARGIN = 10;
-const HASH_BOUND = 2147483647;
-/** Poly_MeshPurpose_NONE: Poly_MeshPurpose is an integer type, which the build doesn't name */
-const MESH_PURPOSE_NONE = 0 as never;
-
-// The kernel
-
-let kernel: OpenCascadeInstance | undefined;
-
-export function setGeometryKernel(oc: OpenCascadeInstance): void {
-    kernel = oc;
-}
-
-export function hasGeometryKernel(): boolean {
-    return kernel !== undefined;
-}
-
-export function occ(): OpenCascadeInstance {
-    if (kernel === undefined) throw new Error("Modeling geometry needs OpenCascade: await loadGeometryKernel() first");
-    return kernel;
-}
-
-function progress(): Message_ProgressRange {
-    return new (occ().Message_ProgressRange_1)();
-}
-
-function shapeType(kind: EntityKind | "SOLID"): TopAbs_ShapeEnum {
-    const types = occ().TopAbs_ShapeEnum;
-    // The typings give enums' members as {}: each is its enum's value
-    return { FACE: types.TopAbs_FACE, EDGE: types.TopAbs_EDGE, VERTEX: types.TopAbs_VERTEX, SOLID: types.TopAbs_SOLID }[kind] as never;
-}
-
-/** A shape's faces, edges, vertices or solids, each once (an explorer finds a shared one once per use), in order. */
-export function subshapes(shape: TopoDS_Shape, kind: EntityKind | "SOLID"): TopoDS_Shape[] {
-    const oc = occ();
-    const found: TopoDS_Shape[] = [];
-    const seen = new Map<number, TopoDS_Shape[]>();
-    const explorer = new oc.TopExp_Explorer_2(shape, shapeType(kind), oc.TopAbs_ShapeEnum.TopAbs_SHAPE as never);
-    for (; explorer.More(); explorer.Next()) {
-        const sub = explorer.Current();
-        const hash = sub.HashCode(HASH_BOUND);
-        const same = seen.get(hash) ?? [];
-        if (same.some((other) => other.IsSame(sub))) continue;
-        same.push(sub);
-        seen.set(hash, same);
-        found.push(sub);
-    }
-    explorer.delete();
-    return found;
-}
-
-export function solids(shape: TopoDS_Shape): TopoDS_Shape[] {
-    return subshapes(shape, "SOLID");
-}
-
-function listOf(shapes: readonly TopoDS_Shape[]): TopTools_ListOfShape {
-    const list = new (occ().TopTools_ListOfShape_1)();
-    for (const shape of shapes) list.Append_1(shape);
-    return list;
-}
-
-function itemsOf(list: TopTools_ListOfShape): TopoDS_Shape[] {
-    const oc = occ();
-    const copy = new oc.TopTools_ListOfShape_3(list);
-    const items: TopoDS_Shape[] = [];
-    while (copy.Size() > 0) {
-        // A copy (by value), as the list's own is gone once removed
-        const first = copy.First_1();
-        items.push(first.Oriented(first.Orientation_1()));
-        copy.RemoveFirst();
-    }
-    copy.delete();
-    return items;
-}
-
-export function compound(shapes: readonly TopoDS_Shape[]): TopoDS_Shape {
-    const oc = occ();
-    const builder = new oc.BRep_Builder();
-    const result = new oc.TopoDS_Compound();
-    builder.MakeCompound(result);
-    for (const shape of shapes) builder.Add(result, shape);
-    builder.delete();
-    return result;
-}
-
-function pnt(p: Vec3) {
-    return new (occ().gp_Pnt_3)(p[0], p[1], p[2]);
-}
-
-function dir(d: Vec3) {
-    return new (occ().gp_Dir_4)(d[0], d[1], d[2]);
-}
-
-function xyz(p: { X(): number; Y(): number; Z(): number }): Vec3 {
-    return [p.X(), p.Y(), p.Z()];
-}
-
-// Vector math
-
-export function add(a: Vec3, b: Vec3): Vec3 {
-    return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-}
-
-export function sub(a: Vec3, b: Vec3): Vec3 {
-    return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-}
-
-export function scale(a: Vec3, factor: number): Vec3 {
-    return [a[0] * factor, a[1] * factor, a[2] * factor];
-}
-
-export function dot(a: Vec3, b: Vec3): number {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-export function cross(a: Vec3, b: Vec3): Vec3 {
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-}
-
-export function norm(a: Vec3): number {
-    return Math.sqrt(dot(a, a));
-}
-
-export function unit(a: Vec3): Vec3 {
-    const length = norm(a);
-    if (length === 0) throw new Error("a zero-length direction");
-    return scale(a, 1 / length);
-}
-
-/** Some unit vector perpendicular to `a`, as std's `perpendicularVector` picks it. */
-function perpendicular(a: Vec3): Vec3 {
-    a = unit(a);
-    return unit(cross(a, Math.abs(a[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]));
-}
 
 // FeatureScript values as plain values: lengths in meters, angles in radians
 
@@ -336,11 +198,11 @@ function makerOf(interpreter: Interpreter): Maker {
 
 // The model
 
-/** A face, edge, or vertex: its shape, the body it's in, who made it, and its role in that ("start", "end", "region"). */
+/** A face, edge, or vertex: its handle in the model's `solids`, the body it's in, who made it, and its role in that ("start", "end", "region"). */
 export interface Entity {
     tid: string;
     kind: EntityKind;
-    shape: TopoDS_Shape;
+    handle: number;
     body: string;
     createdBy: FeatureId;
     role?: string;
@@ -349,7 +211,7 @@ export interface Entity {
 export interface Body {
     tid: string;
     bodyType: BodyType;
-    shape?: TopoDS_Shape;
+    shape?: Shape;
     createdBy: FeatureId;
     /** The sketch it's part of */
     sketch?: FeatureId;
@@ -367,10 +229,16 @@ function entitiesOf(body: Body, kind: EntityKind): readonly string[] {
     return kind === "FACE" ? body.faces : kind === "EDGE" ? body.edges : body.vertices;
 }
 
+/** Where a face, edge or vertex of a new body comes from: the id it keeps, if any, who made it, and its role. */
+interface Lineage {
+    tid?: string;
+    createdBy?: FeatureId;
+    role?: string;
+}
+
 type BodyFields = Partial<Pick<Body, "sketch" | "construction" | "properties" | "coordSystem" | "owner">> & {
     tid?: string;
-    creators?: (shape: TopoDS_Shape) => FeatureId | undefined;
-    roles?: (shape: TopoDS_Shape) => string | undefined;
+    lineage?: (kind: EntityKind, handle: number) => Lineage | undefined;
 };
 
 export interface SketchRegions {
@@ -385,64 +253,47 @@ export interface SketchRegions {
  */
 export class GeometryModel {
     bodies = new Map<string, Body>();
-    readonly entities = new Map<string, Entity>();
+    readonly solids = new Solids();
+    entities = new Map<string, Entity>();
     readonly statuses = new Map<string, FSMap>();
     attributes: { entity: string; name: string | undefined; value: Value }[] = [];
     faceProperties = new Map<string, Map<string, Value>>();
     readonly sketches = new Map<string, SketchRegions>();
     readonly errors: string[] = [];
-    private byHash = new Map<number, [TopoDS_Shape, string][]>();
     private nextId = 1;
-    private snapshots = new Map<string, { bodies: Map<string, Body>; faceProperties: Map<string, Map<string, Value>>; attributes: number }>();
+    private snapshots = new Map<
+        string,
+        { bodies: Map<string, Body>; entities: Map<string, Entity>; faceProperties: Map<string, Map<string, Value>>; attributes: number }
+    >();
 
     newId(prefix: string): string {
         return `${prefix}${this.nextId++}`;
     }
 
-    idOf(shape: TopoDS_Shape): string | undefined {
-        for (const [other, tid] of this.byHash.get(shape.HashCode(HASH_BOUND)) ?? []) if (other.IsSame(shape)) return tid;
-        return undefined;
-    }
-
-    private remember(shape: TopoDS_Shape, tid: string): void {
-        const hash = shape.HashCode(HASH_BOUND);
-        const same = this.byHash.get(hash) ?? [];
-        same.push([shape, tid]);
-        this.byHash.set(hash, same);
-    }
-
     /**
-     * Adds a body (or replaces the one with `tid`), naming its faces, edges, and vertices: those already named keep
-     * their ids and creators; the rest are new, created by `creators`' answer for them or else by `createdBy`.
+     * Adds a body (or replaces the one with `tid`), naming its faces, edges, and vertices: by `lineage`'s answer for
+     * each, or else as new, created by `createdBy`.
      */
-    addBody(bodyType: BodyType, shape: TopoDS_Shape | undefined, createdBy: FeatureId, fields: BodyFields = {}): Body {
-        const { tid: given, creators, roles, ...rest } = fields;
+    addBody(bodyType: BodyType, shape: Shape | undefined, createdBy: FeatureId, fields: BodyFields = {}): Body {
+        const { tid: given, lineage, ...rest } = fields;
         const tid = given ?? this.newId("B");
-        const lists: Record<EntityKind, string[]> = { FACE: [], EDGE: [], VERTEX: [] };
-        if (shape !== undefined) {
-            for (const kind of SUB_KINDS) {
-                for (const piece of subshapes(shape, kind)) {
-                    let id = this.idOf(piece);
-                    const existing = id === undefined ? undefined : this.entities.get(id);
-                    if (existing === undefined) {
-                        id ??= this.newId(kind[0]!);
-                        const role = roles?.(piece);
-                        this.entities.set(id, {
-                            tid: id,
-                            kind,
-                            shape: piece,
-                            body: tid,
-                            createdBy: creators?.(piece) ?? [...createdBy],
-                            ...(role === undefined ? {} : { role })
-                        });
-                        this.remember(piece, id);
-                    } else if (existing.body !== tid) {
-                        this.entities.set(id!, { ...existing, body: tid, shape: piece });
-                    }
-                    lists[kind].push(id!);
-                }
-            }
-        }
+        const named = (kind: EntityKind, handles: readonly number[] = []): string[] =>
+            handles.map((handle) => {
+                const from = lineage?.(kind, handle);
+                const kept = from?.tid === undefined ? undefined : this.entities.get(from.tid);
+                const id = from?.tid ?? this.newId(kind[0]!);
+                const role = from?.role ?? kept?.role;
+                this.entities.set(id, {
+                    tid: id,
+                    kind,
+                    handle,
+                    body: tid,
+                    createdBy: from?.createdBy ?? kept?.createdBy ?? [...createdBy],
+                    ...(role === undefined ? {} : { role })
+                });
+                return id;
+            });
+        const [faces, edges, vertices] = [named("FACE", shape?.faces), named("EDGE", shape?.edges), named("VERTEX", shape?.vertices)];
         const body: Body = {
             tid,
             bodyType,
@@ -451,9 +302,9 @@ export class GeometryModel {
             construction: false,
             properties: new Map(),
             ...rest,
-            faces: lists.FACE,
-            edges: lists.EDGE,
-            vertices: lists.VERTEX
+            faces,
+            edges,
+            vertices
         };
         this.bodies.set(tid, body);
         return body;
@@ -482,11 +333,6 @@ export class GeometryModel {
         return this.bodies.get(tid)?.createdBy ?? this.entities.get(tid)?.createdBy ?? [];
     }
 
-    shape(tid: string): TopoDS_Shape | undefined {
-        const body = this.bodies.get(tid);
-        return body !== undefined ? body.shape : this.entities.get(tid)?.shape;
-    }
-
     alive(tid: string): boolean {
         return this.owner(tid) !== undefined;
     }
@@ -512,6 +358,7 @@ export class GeometryModel {
     snapshot(feature: FeatureId): void {
         this.snapshots.set(keyOfId(feature), {
             bodies: new Map(this.bodies),
+            entities: new Map(this.entities),
             faceProperties: new Map(this.faceProperties),
             attributes: this.attributes.length
         });
@@ -526,6 +373,7 @@ export class GeometryModel {
         if (saved === undefined) return;
         this.snapshots.delete(keyOfId(feature));
         this.bodies = new Map(saved.bodies);
+        this.entities = new Map(saved.entities);
         this.faceProperties = new Map(saved.faceProperties);
         this.attributes = this.attributes.slice(0, saved.attributes);
     }
@@ -668,495 +516,222 @@ const QUERIES: Record<string, (model: GeometryModel, query: FSMap) => string[]> 
         return subquery(model, query).filter((tid) => wanted.includes(geometryType(model, tid) ?? ""));
     },
     CONTAINS_POINT: (model, query) => {
-        const oc = occ();
         const point = vec3(query.getStr("point"));
-        const vertex = new oc.BRepBuilderAPI_MakeVertex(pnt(point)).Vertex();
         return subquery(model, query).filter((tid) => {
-            const shape = model.shape(tid);
-            if (shape === undefined) {
-                const origin = model.bodies.get(tid)?.coordSystem?.[0];
-                return origin !== undefined && norm(sub(origin, point)) < POINT_TOLERANCE;
-            }
-            const distance = new oc.BRepExtrema_DistShapeShape_2(
-                shape,
-                vertex,
-                oc.Extrema_ExtFlag.Extrema_ExtFlag_MIN as never,
-                oc.Extrema_ExtAlgo.Extrema_ExtAlgo_Grad as never,
-                progress()
-            );
-            const near = distance.IsDone() && distance.Value() < POINT_TOLERANCE;
-            distance.delete();
-            return near;
+            const entity = model.entities.get(tid);
+            if (entity !== undefined) return model.solids.distance(entity.kind, entity.handle, point) < POINT_TOLERANCE;
+            const { shape, coordSystem: system } = model.bodies.get(tid)!;
+            if (shape === undefined) return system !== undefined && norm(sub(system[0], point)) < POINT_TOLERANCE;
+            if (shape.solid !== undefined) return model.solids.holds(shape.solid, point, POINT_TOLERANCE);
+            const near = (kind: EntityKind, handles: readonly number[]) =>
+                handles.some((handle) => model.solids.distance(kind, handle, point) < POINT_TOLERANCE);
+            return near("FACE", shape.faces) || near("EDGE", shape.edges) || near("VERTEX", shape.vertices);
         });
     }
 };
 
+const SURFACE_TYPES = { plane: "PLANE", cylinder: "CYLINDER", cone: "CONE", sphere: "SPHERE", torus: "TORUS", other: "OTHER_SURFACE" } as const;
+
 /** A face's or edge's `GeometryType`. */
 export function geometryType(model: GeometryModel, tid: string): string | undefined {
     const entity = model.entities.get(tid);
-    if (entity === undefined) return undefined;
-    const oc = occ();
-    if (entity.kind === "FACE") {
-        const adaptor = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(entity.shape), true);
-        const kind = adaptor.GetType();
-        adaptor.delete();
-        const types = oc.GeomAbs_SurfaceType;
-        const names: [unknown, string][] = [
-            [types.GeomAbs_Plane, "PLANE"],
-            [types.GeomAbs_Cylinder, "CYLINDER"],
-            [types.GeomAbs_Cone, "CONE"],
-            [types.GeomAbs_Sphere, "SPHERE"],
-            [types.GeomAbs_Torus, "TORUS"],
-            [types.GeomAbs_SurfaceOfRevolution, "REVOLVED"],
-            [types.GeomAbs_SurfaceOfExtrusion, "EXTRUDED"]
-        ];
-        return names.find(([type]) => type === kind)?.[1] ?? "OTHER_SURFACE";
-    }
-    if (entity.kind === "EDGE") {
-        const curve = new oc.BRepAdaptor_Curve_2(oc.TopoDS.Edge_1(entity.shape));
-        const kind = curve.GetType();
-        const closed = curve.IsClosed();
-        curve.delete();
-        if (kind === oc.GeomAbs_CurveType.GeomAbs_Line) return "LINE";
-        if (kind === oc.GeomAbs_CurveType.GeomAbs_Circle) return closed ? "CIRCLE" : "ARC";
-        return "OTHER_CURVE";
-    }
-    return undefined;
+    if (entity?.kind === "FACE") return SURFACE_TYPES[model.solids.surface(entity.handle).type];
+    return entity?.kind === "EDGE" ? model.solids.edgeType(entity.handle) : undefined;
 }
 
 // Sketches
 
 /**
- * A solved sketch as geometry: its entities as edges on its plane, and the regions they bound as faces, as Onshape
- * makes them (a wire body of its edges, and a sheet body of its regions). Sketches aren't solved: each entity is built
- * as it's given (see `sketch.ts`), so only sketches whose entities are fully given come out right.
+ * A solved sketch as geometry, as Onshape makes it: a wire body of its curves on its plane, and a sheet body of the
+ * regions they bound. Sketches aren't solved: each entity is built as it's given (see `sketch.ts`), so only sketches
+ * whose entities are fully given come out right.
  */
-class SketchGeometry {
-    readonly origin: Vec3;
-    readonly normal: Vec3;
-    readonly x: Vec3;
-    readonly y: Vec3;
-    readonly edges: TopoDS_Shape[] = [];
-    readonly construction: TopoDS_Shape[] = [];
-    readonly points: TopoDS_Shape[] = [];
-
-    constructor(sketch: Sketch) {
-        [this.origin, this.normal, this.x] = plane(sketch.plane);
-        this.y = cross(this.normal, this.x);
-        const recorded = new RecordedSketch(sketch);
-        for (const curve of recorded.curves) (curve.construction ? this.construction : this.edges).push(this.edge(curve));
-        const oc = occ();
-        this.points = recorded.points.map((p) => new oc.BRepBuilderAPI_MakeVertex(this.point(p)).Vertex());
-    }
-
-    toWorld(p: Point): Vec3 {
-        return add(this.origin, add(scale(this.x, p[0]), scale(this.y, p[1])));
-    }
-
-    private point(p: Point) {
-        return pnt(this.toWorld(p));
-    }
-
-    private edge(curve: Curve): TopoDS_Shape {
-        const oc = occ();
-        if (curve.kind === "line") return new oc.BRepBuilderAPI_MakeEdge_3(this.point(curve.start), this.point(curve.end)).Edge();
-        if (curve.kind === "circle") {
-            const axis = new oc.gp_Ax2_2(this.point(curve.center!), dir(this.normal), dir(this.x));
-            return new oc.BRepBuilderAPI_MakeEdge_8(new oc.gp_Circ_2(axis, curve.radius!)).Edge();
-        }
-        if (curve.kind === "arc") {
-            const arc = new oc.GC_MakeArcOfCircle_4(this.point(curve.start), this.point(arcMiddle(curve)), this.point(curve.end)).Value();
-            return new oc.BRepBuilderAPI_MakeEdge_24(new oc.Handle_Geom_Curve_2(arc.get())).Edge();
-        }
-        if (curve.kind === "spline") {
-            // The build has no TColgp_HArray1OfPnt for GeomAPI_Interpolate: approximate, through the points within 1e-9
-            const points = curve.points!;
-            const array = new oc.TColgp_Array1OfPnt_2(1, points.length);
-            points.forEach((p, i) => array.SetValue(i + 1, this.point(p)));
-            const fit = new oc.GeomAPI_PointsToBSpline_2(array, 3, 8, oc.GeomAbs_Shape.GeomAbs_C2 as never, 1e-9);
-            return new oc.BRepBuilderAPI_MakeEdge_24(new oc.Handle_Geom_Curve_2(fit.Curve().get())).Edge();
-        }
-        throw new OperationError(`a sketch's ${curve.kind} isn't supported`);
-    }
-
-    wireBody(): TopoDS_Shape | undefined {
-        const shapes = [...this.edges, ...this.construction, ...this.points];
-        return shapes.length ? compound(shapes) : undefined;
-    }
-
-    /** The faces the sketch's (non-construction) edges bound: a face big enough to hold them all, split by them, but for the pieces touching its border. */
-    regions(): TopoDS_Shape[] {
-        if (!this.edges.length) return [];
-        const oc = occ();
-        const reach = Math.max(...this.edges.map((edge) => this.reach(edge))) * 2 + SKETCH_BOUNDS_MARGIN;
-        const big = new oc.BRepBuilderAPI_MakeFace_9(this.gpPlane(), -reach, reach, -reach, reach).Face();
-        const splitter = new oc.BRepAlgoAPI_Splitter_1();
-        splitter.SetArguments(listOf([big]));
-        splitter.SetTools(listOf(this.edges));
-        splitter.Build(progress());
-        if (!splitter.IsDone()) throw new OperationError("the sketch's regions couldn't be found");
-        const found = subshapes(splitter.Shape(), "FACE").filter((face) => !this.touchesBorder(face, reach));
-        splitter.delete();
-        return found;
-    }
-
-    gpPlane() {
-        const oc = occ();
-        return new oc.gp_Pln_2(new oc.gp_Ax3_3(pnt(this.origin), dir(this.normal), dir(this.x)));
-    }
-
-    private reach(edge: TopoDS_Shape): number {
-        const oc = occ();
-        const box = new oc.Bnd_Box_1();
-        oc.BRepBndLib.Add(edge, box, false);
-        const lo = xyz(box.CornerMin());
-        const hi = xyz(box.CornerMax());
-        box.delete();
-        return Math.max(...[...lo, ...hi].map((v, i) => Math.abs(v - this.origin[i % 3]!)));
-    }
-
-    private touchesBorder(face: TopoDS_Shape, reach: number): boolean {
-        const tolerance = 1e-9 * Math.max(1, reach);
-        return vertexPoints(face).some((p) => {
-            const d = sub(p, this.origin);
-            return Math.abs(Math.abs(dot(d, this.x)) - reach) < tolerance || Math.abs(Math.abs(dot(d, this.y)) - reach) < tolerance;
-        });
-    }
-}
-
-/** Its start, a point midway along it, and its end: what OpenCascade makes an arc through. */
-function arcMiddle(curve: Curve): Point {
-    const [cx, cy] = curve.center!;
-    const a0 = Math.atan2(curve.start[1] - cy, curve.start[0] - cx);
-    const a1 = Math.atan2(curve.end[1] - cy, curve.end[0] - cx);
-    const turn = 2 * Math.PI;
-    const sweep = curve.counterClockwise ? (((a1 - a0) % turn) + turn) % turn : -((((a0 - a1) % turn) + turn) % turn);
-    const mid = a0 + sweep / 2;
-    return [cx + curve.radius! * Math.cos(mid), cy + curve.radius! * Math.sin(mid)];
-}
-
-function vertexPoints(shape: TopoDS_Shape): Vec3[] {
-    const oc = occ();
-    return subshapes(shape, "VERTEX").map((vertex) => xyz(oc.BRep_Tool.Pnt(oc.TopoDS.Vertex_1(vertex))));
-}
-
-/** Leaves out regions inside another's hole: within its outer boundary, without touching it. */
-function filterInnerLoops(faces: TopoDS_Shape[], sketchPlane: () => ReturnType<SketchGeometry["gpPlane"]>): TopoDS_Shape[] {
-    const oc = occ();
-    const outerWires = faces.map((face) => oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face)));
-    const outers = outerWires.map((wire) => new oc.BRepBuilderAPI_MakeFace_16(sketchPlane(), wire, true).Face());
-    return faces.filter((face, i) => {
-        const inside = innerPoint(face);
-        if (inside === undefined) return true;
-        return !faces.some((_, j) => {
-            if (i === j) return false;
-            const classifier = new oc.BRepClass_FaceClassifier_4(outers[j]!, pnt(inside), 1e-9, false, 0.1);
-            const within = classifier.State() === oc.TopAbs_State.TopAbs_IN;
-            classifier.delete();
-            return within && !sharesVertex(face, outerWires[j]!);
-        });
-    });
-}
-
-/** A point inside a face: the middle of its largest triangle, meshed. */
-function innerPoint(face: TopoDS_Shape): Vec3 | undefined {
-    let best: Vec3 | undefined;
-    let bestArea = -1;
-    for (const [a, b, c] of faceTriangles(face, 1e-5)) {
-        const area = norm(cross(sub(b, a), sub(c, a)));
-        if (area > bestArea) {
-            bestArea = area;
-            best = scale(add(add(a, b), c), 1 / 3);
-        }
-    }
-    return best;
-}
-
-function sharesVertex(face: TopoDS_Shape, wire: TopoDS_Shape): boolean {
-    const mine = vertexPoints(face);
-    return vertexPoints(wire).some((p) => mine.some((q) => norm(sub(p, q)) < 1e-9));
-}
-
 function solveSketch(model: GeometryModel, sketchId: FeatureId, sketch: Sketch): void {
-    const geometry = new SketchGeometry(sketch);
-    const regions = geometry.regions();
-    const wire = geometry.wireBody();
-    if (wire !== undefined) model.addBody("WIRE", wire, sketchId, { sketch: sketchId });
-    let regionIds: string[] = [];
-    let inner: string[] = [];
+    const [origin, normal, x] = plane(sketch.plane);
+    const frame: Frame = { origin, x, y: cross(normal, x), normal };
+    const recorded = new RecordedSketch(sketch);
+    const edges = recorded.curves.map((curve) => model.solids.edge(toPiece(curve), frame));
+    const points = recorded.points.map((p) => add(origin, add(scale(x, p[0]), scale(frame.y, p[1]))));
+    if (edges.length || points.length) model.addBody("WIRE", model.solids.loose([], edges, points), sketchId, { sketch: sketchId });
+    const regions = sketchRegions(recorded.curves.filter((curve) => !curve.construction));
+    let ids: readonly string[] = [];
     if (regions.length) {
-        model.addBody("SHEET", compound(regions), sketchId, { sketch: sketchId, roles: () => "region" });
-        regionIds = regions.map((face) => model.idOf(face)!);
-        inner = filterInnerLoops(regions, () => geometry.gpPlane()).map((face) => model.idOf(face)!);
+        const faces = regions.map((region) => model.solids.regionFace(region, frame));
+        ids = model.addBody("SHEET", model.solids.loose(faces, []), sketchId, { sketch: sketchId, lineage: () => ({ role: "region" }) }).faces;
     }
-    model.sketches.set(keyOfId(sketchId), { regions: regionIds, inner, plane: [geometry.origin, geometry.normal, geometry.x] });
-}
-
-// Meshing
-
-/** Meshes a shape's faces (stored on them), within `deflection` of the surface. */
-export function meshShape(shape: TopoDS_Shape, deflection: number, angle = 0.35): void {
-    new (occ().BRepMesh_IncrementalMesh_2)(shape, deflection, false, angle, false).delete();
-}
-
-/**
- * A meshed face's vertices, triangles (indices, wound so their normals point out of it), and vertex normals (each
- * the area-weighted mean of its triangles' in the face). Meshes it first if it isn't, or `deflection` is given.
- */
-export function faceMesh(face: TopoDS_Shape, deflection?: number): { points: Vec3[]; triangles: [number, number, number][]; normals: Vec3[] } {
-    const oc = occ();
-    const topoFace: TopoDS_Face = oc.TopoDS.Face_1(face);
-    const location = new oc.TopLoc_Location_1();
-    let handle = oc.BRep_Tool.Triangulation(topoFace, location, MESH_PURPOSE_NONE);
-    if (handle.IsNull() || deflection !== undefined) {
-        meshShape(topoFace, deflection ?? 1e-5);
-        handle = oc.BRep_Tool.Triangulation(topoFace, location, MESH_PURPOSE_NONE);
-    }
-    if (handle.IsNull()) return { points: [], triangles: [], normals: [] };
-    const triangulation = handle.get();
-    const transform = location.Transformation();
-    const points: Vec3[] = [];
-    for (let i = 1; i <= triangulation.NbNodes(); i++) points.push(xyz(triangulation.Node(i).Transformed(transform)));
-    const flip = topoFace.Orientation_1() === oc.TopAbs_Orientation.TopAbs_REVERSED;
-    const triangles: [number, number, number][] = [];
-    for (let i = 1; i <= triangulation.NbTriangles(); i++) {
-        const triangle = triangulation.Triangle(i);
-        const [a, b, c] = [triangle.Value(1) - 1, triangle.Value(2) - 1, triangle.Value(3) - 1];
-        triangles.push(flip ? [a, c, b] : [a, b, c]);
-    }
-    location.delete();
-    const normals: Vec3[] = points.map(() => [0, 0, 0]);
-    for (const [a, b, c] of triangles) {
-        const n = cross(sub(points[b]!, points[a]!), sub(points[c]!, points[a]!));
-        for (const index of [a, b, c]) normals[index] = add(normals[index]!, n);
-    }
-    return { points, triangles, normals: normals.map((n) => (norm(n) > 0 ? unit(n) : n)) };
-}
-
-/** A face's triangles, wound outward. */
-function faceTriangles(face: TopoDS_Shape, deflection?: number): [Vec3, Vec3, Vec3][] {
-    const { points, triangles } = faceMesh(face, deflection);
-    return triangles.map(([a, b, c]) => [points[a]!, points[b]!, points[c]!]);
-}
-
-/** Points along an edge, within `deflection` of it. */
-export function edgePolyline(edge: TopoDS_Shape, deflection: number, angle = 0.2): Vec3[] {
-    const oc = occ();
-    const topoEdge = oc.TopoDS.Edge_1(edge);
-    if (oc.BRep_Tool.Degenerated(topoEdge)) return [];
-    const curve = new oc.BRepAdaptor_Curve_2(topoEdge);
-    const sampler = new oc.GCPnts_TangentialDeflection_2(curve, angle, deflection, 2, 1e-9, 1e-7);
-    const points: Vec3[] = [];
-    for (let i = 1; i <= sampler.NbPoints(); i++) points.push(xyz(sampler.Value(i)));
-    sampler.delete();
-    curve.delete();
-    return points;
-}
-
-/** The axis-aligned bounds of shapes, tight to their surfaces. */
-export function shapeBounds(shapes: readonly TopoDS_Shape[]): [Vec3, Vec3] {
-    const oc = occ();
-    const box = new oc.Bnd_Box_1();
-    for (const shape of shapes) oc.BRepBndLib.AddOptimal(shape, box, false, false);
-    const bounds: [Vec3, Vec3] = [xyz(box.CornerMin()), xyz(box.CornerMax())];
-    box.delete();
-    return bounds;
-}
-
-/** A solid's volume and center of mass. */
-export function volumeProperties(shape: TopoDS_Shape): { volume: number; center: Vec3 } {
-    const oc = occ();
-    const props = new oc.GProp_GProps_1();
-    oc.BRepGProp.VolumeProperties_1(shape, props, false, false, false);
-    const found = { volume: props.Mass(), center: xyz(props.CentreOfMass()) };
-    props.delete();
-    return found;
+    model.sketches.set(keyOfId(sketchId), { regions: [...ids], inner: ids.filter((_, i) => !regions[i]!.nested), plane: [origin, normal, x] });
 }
 
 // Operations
 
-function faces(model: GeometryModel, tids: readonly string[]): TopoDS_Shape[] {
+function faces(model: GeometryModel, tids: readonly string[]): number[] {
     const found = tids.flatMap((tid) => {
         const entity = model.entities.get(tid);
-        return entity?.kind === "FACE" ? [entity.shape] : [];
+        return entity?.kind === "FACE" ? [entity.handle] : [];
     });
     if (!found.length) throw new OperationError("Select faces to extrude or revolve");
     return found;
 }
 
-function transformed(shape: TopoDS_Shape, set: (trsf: InstanceType<OpenCascadeInstance["gp_Trsf_1"]>) => void): TopoDS_Shape {
-    const oc = occ();
-    const trsf = new oc.gp_Trsf_1();
-    set(trsf);
-    const transform = new oc.BRepBuilderAPI_Transform_2(shape, trsf, true);
-    const result = transform.Shape();
-    transform.delete();
-    return result;
+/** The planes of the faces an extrude or revolve starts at, and of those it ends at. */
+interface Caps {
+    start: [Vec3, Vec3][];
+    end: [Vec3, Vec3][];
 }
 
-function fuse(shapes: readonly TopoDS_Shape[]): TopoDS_Shape {
-    const oc = occ();
-    const algorithm = new oc.BRepAlgoAPI_Fuse_1();
-    algorithm.SetArguments(listOf(shapes.slice(0, 1)));
-    algorithm.SetTools(listOf(shapes.slice(1)));
-    algorithm.Build(progress());
-    if (!algorithm.IsDone()) throw new OperationError("The union failed");
-    return algorithm.Shape();
+/** Adds what an extrude or revolve made, a body per solid, with their caps marked. */
+function newSolids(model: GeometryModel, op: FeatureId, made: readonly number[], caps: Caps): void {
+    const role = (face: number) => (["start", "end"] as const).find((each) => caps[each].some((cap) => model.solids.isOnPlane(face, ...cap)));
+    for (const solid of made) model.addBody("SOLID", model.solids.shapeOf(solid), op, { lineage: (kind, handle) => (kind === "FACE" ? { role: role(handle) } : undefined) });
 }
 
-/** Adds what an extrude or revolve made, one body per solid (each face's, fused where they touch), with their caps marked. */
-function newSolids(model: GeometryModel, op: FeatureId, made: { shape: TopoDS_Shape; start: TopoDS_Shape[]; end: TopoDS_Shape[] }[]): Body[] {
-    const caps: [string, TopoDS_Shape[]][] = [
-        ["start", made.flatMap((each) => each.start)],
-        ["end", made.flatMap((each) => each.end)]
-    ];
-    let shapes = made.map((each) => each.shape);
-    if (shapes.length > 1) shapes = solids(fuse(shapes));
-    const roles = (piece: TopoDS_Shape) => caps.find(([, found]) => found.some((face) => face.IsSame(piece)))?.[0];
-    return shapes.map((shape) => model.addBody("SOLID", shape, op, { roles }));
+/** The planes sketch regions or faces are on, moved by `move`. */
+function planesOf(model: GeometryModel, handles: readonly number[], move: (p: Vec3) => Vec3): [Vec3, Vec3][] {
+    return handles.map((handle) => {
+        const surface = model.solids.surface(handle);
+        if (surface.type !== "plane") throw new OperationError("Only planar faces can be extruded or revolved");
+        const origin = move(surface.origin);
+        return [origin, sub(move(add(surface.origin, surface.normal)), origin)];
+    });
 }
 
 /** Extrudes faces `endDepth` along `direction`, and `startDepth` back from them. */
 function extrude(model: GeometryModel, op: FeatureId, faceIds: string[], direction: Vec3, endDepth: number, startDepth: number): void {
-    const oc = occ();
     direction = unit(direction);
-    const total = endDepth + startDepth;
-    if (Math.abs(total) < 1e-12) throw new OperationError("An extrude's depth is zero");
-    const made = faces(model, faceIds).map((face) => {
-        if (startDepth) {
-            const offset = scale(direction, -startDepth);
-            face = transformed(face, (trsf) => trsf.SetTranslation_1(new oc.gp_Vec_4(...offset)));
-        }
-        const prism = new oc.BRepPrimAPI_MakePrism_1(face, new oc.gp_Vec_4(...scale(direction, total)), false, true);
-        prism.Build(progress());
-        if (!prism.IsDone()) throw new OperationError("The extrude failed");
-        const each = { shape: prism.Shape(), start: [prism.FirstShape_1()], end: [prism.LastShape_1()] };
-        prism.delete();
-        return each;
-    });
-    newSolids(model, op, made);
+    if (Math.abs(endDepth + startDepth) < 1e-12) throw new OperationError("An extrude's depth is zero");
+    const from = faces(model, faceIds);
+    const along = (depth: number) => planesOf(model, from, (p) => add(p, scale(direction, depth)));
+    newSolids(model, op, model.solids.extrude(from, direction, startDepth, endDepth), { start: along(-startDepth), end: along(endDepth) });
 }
 
 function revolve(model: GeometryModel, op: FeatureId, faceIds: string[], axis: [Vec3, Vec3], forward: number, back: number): void {
-    const oc = occ();
-    const ax = new oc.gp_Ax1_2(pnt(axis[0]), dir(axis[1]));
-    const total = forward + back;
-    if (total <= 0) throw new OperationError("A revolve's angle is zero");
-    const full = total >= 2 * Math.PI - 1e-12;
-    const made = faces(model, faceIds).map((face) => {
-        if (back) face = transformed(face, (trsf) => trsf.SetRotation_1(ax, -back));
-        const revol = new oc.BRepPrimAPI_MakeRevol_1(face, ax, full ? 2 * Math.PI : total, true);
-        revol.Build(progress());
-        if (!revol.IsDone()) throw new OperationError("The revolve failed");
-        const each = { shape: revol.Shape(), start: full ? [] : [revol.FirstShape_1()], end: full ? [] : [revol.LastShape_1()] };
-        revol.delete();
-        return each;
-    });
-    newSolids(model, op, made);
-}
-
-interface History {
-    Modified(shape: TopoDS_Shape): TopTools_ListOfShape;
+    if (forward + back <= 0) throw new OperationError("A revolve's angle is zero");
+    const from = faces(model, faceIds);
+    const full = forward + back >= 2 * Math.PI - 1e-12;
+    const turned = (angle: number) => (full ? [] : planesOf(model, from, (p) => rotated(p, axis, angle)));
+    newSolids(model, op, model.solids.revolve(from, axis, back, forward), { start: turned(-back), end: turned(forward) });
 }
 
 /**
- * For the faces, edges, and vertices of a boolean's result: who made the one each came from (the creator of the input
- * face it is a piece of), or else the boolean, for what it made itself.
+ * For the faces, edges, and vertices of a boolean's result: which input's each is (a piece of). A face's is one of
+ * the inputs' on its surface; an edge's, from the two faces it's between; a vertex's, from where it is.
  */
-function historyCreators(model: GeometryModel, algorithm: History, inputs: readonly TopoDS_Shape[], op: FeatureId): (shape: TopoDS_Shape) => FeatureId {
-    const origins = new Map<number, [TopoDS_Shape, FeatureId][]>();
-    for (const shape of inputs) {
-        for (const kind of SUB_KINDS) {
-            for (const piece of subshapes(shape, kind)) {
-                const tid = model.idOf(piece);
-                const entity = tid === undefined ? undefined : model.entities.get(tid);
-                if (entity === undefined) continue;
-                for (const modified of itemsOf(algorithm.Modified(piece))) {
-                    const hash = modified.HashCode(HASH_BOUND);
-                    origins.set(hash, [...(origins.get(hash) ?? []), [modified, entity.createdBy]]);
-                }
+class History {
+    private readonly faceIds: Map<number, string>;
+    private readonly edges = new Map<string, Entity[]>();
+    private readonly vertices = new Map<string, string>();
+    private readonly claimed = new Set<string>();
+
+    constructor(
+        private readonly model: GeometryModel,
+        inputs: readonly Body[],
+        /** The inputs the result replaces, whose entities it keeps */
+        private readonly replaced: ReadonlySet<string>
+    ) {
+        const entities = (tids: readonly string[]) => tids.map((tid) => model.entities.get(tid)!);
+        this.faceIds = new Map(inputs.flatMap((body) => entities(body.faces).map((face): [number, string] => [face.handle, face.tid])));
+        for (const body of inputs) {
+            const around = model.solids.edgeFaces(body.shape!.solid!);
+            for (const edge of entities(body.edges)) {
+                const key = this.between(around.get(edge.handle) ?? []);
+                if (key !== undefined) this.edges.set(key, [...(this.edges.get(key) ?? []), edge]);
+            }
+            for (const vertex of entities(body.vertices)) {
+                const key = placeKey(model.solids.vertex(vertex.handle));
+                if (!this.vertices.has(key)) this.vertices.set(key, vertex.tid);
             }
         }
     }
-    return (piece) => origins.get(piece.HashCode(HASH_BOUND))?.find(([shape]) => shape.IsSame(piece))?.[1] ?? op;
+
+    /** Runs one step of the boolean, whose result's faces then stand for the inputs' they came from. */
+    step(kind: BooleanKind, a: number, b: number): number {
+        const { solid, origins } = this.model.solids.boolean(kind, a, b);
+        for (const [face, from] of origins) {
+            const tid = this.faceIds.get(from);
+            if (tid !== undefined) this.faceIds.set(face, tid);
+        }
+        return solid;
+    }
+
+    private between(faces: readonly number[]): string | undefined {
+        const tids = faces.map((face) => this.faceIds.get(face));
+        return tids.length === 0 || tids.includes(undefined) ? undefined : tids.sort().join();
+    }
+
+    lineage(solid: number): (kind: EntityKind, handle: number) => Lineage | undefined {
+        const around = this.model.solids.edgeFaces(solid);
+        return (kind, handle) => {
+            const tid = this.origin(kind, handle, around);
+            const from = tid === undefined ? undefined : this.model.entities.get(tid);
+            if (from === undefined) return undefined;
+            const keeps = this.replaced.has(from.body) && !this.claimed.has(from.tid);
+            this.claimed.add(from.tid);
+            return { createdBy: from.createdBy, ...(keeps ? { tid: from.tid } : {}) };
+        };
+    }
+
+    private origin(kind: EntityKind, handle: number, around: ReadonlyMap<number, number[]>): string | undefined {
+        if (kind === "FACE") return this.faceIds.get(handle);
+        if (kind === "VERTEX") return this.vertices.get(placeKey(this.model.solids.vertex(handle)));
+        const key = this.between(around.get(handle) ?? []);
+        const middle = this.model.solids.middle(handle);
+        return this.edges.get(key ?? "")?.find((edge) => this.model.solids.distance("EDGE", edge.handle, middle) < POINT_TOLERANCE)?.tid;
+    }
 }
 
-/** Replaces `consumed` with the pieces of a boolean's result: the first keeps `keep`'s identity and mate connectors. */
-function replace(model: GeometryModel, op: FeatureId, result: TopoDS_Shape, creators: (shape: TopoDS_Shape) => FeatureId, consumed: Body[], keep: Body): void {
-    const pieces = solids(result);
-    for (const body of consumed) model.removeBody(body.tid);
-    const mates = [...model.bodies.values()].filter((body) => body.owner === keep.tid);
-    pieces.forEach((piece, i) => {
-        model.addBody("SOLID", piece, i === 0 ? keep.createdBy : op, {
-            ...(i === 0 ? { tid: keep.tid, properties: new Map(keep.properties) } : {}),
-            creators
-        });
-    });
-    for (const mate of mates) model.bodies.set(mate.tid, mate);
+function placeKey(p: Vec3): string {
+    return p.map((c) => Math.round(c / POINT_TOLERANCE)).join();
 }
 
 function booleanOperation(model: GeometryModel, op: FeatureId, operation: string | undefined, tools: string[], targets: string[], keepTools: boolean): void {
-    const oc = occ();
     const solidsOf = (tids: string[]) =>
         tids.flatMap((tid) => {
             const body = model.bodies.get(tid);
-            return body?.bodyType === "SOLID" && body.shape !== undefined ? [body] : [];
+            return body?.bodyType === "SOLID" && body.shape?.solid !== undefined ? [body] : [];
         });
     const toolBodies = solidsOf(tools);
     const targetBodies = solidsOf(targets);
     if (!toolBodies.length) throw new OperationError("Select solid bodies for the boolean's tools");
     if (operation === "UNION") {
         const group = [...toolBodies, ...targetBodies.filter((body) => !toolBodies.includes(body))];
-        if (group.length < 2) return;
-        const shapes = group.map((body) => body.shape!);
-        const algorithm = new oc.BRepAlgoAPI_Fuse_1();
-        algorithm.SetArguments(listOf(shapes.slice(0, 1)));
-        algorithm.SetTools(listOf(shapes.slice(1)));
-        algorithm.Build(progress());
-        if (!algorithm.IsDone()) throw new OperationError("The union failed");
-        replace(model, op, algorithm.Shape(), historyCreators(model, algorithm, shapes, op), group, group[0]!);
-        algorithm.delete();
+        if (group.length >= 2) combine(model, op, operation, group, new Set(group.map((body) => body.tid)), group[0]);
     } else if (operation === "SUBTRACTION") {
         if (!targetBodies.length) throw new OperationError("Select solid bodies for the subtraction's targets");
-        const toolShapes = toolBodies.map((body) => body.shape!);
-        for (const target of targetBodies) {
-            const algorithm = new oc.BRepAlgoAPI_Cut_1();
-            algorithm.SetArguments(listOf([target.shape!]));
-            algorithm.SetTools(listOf(toolShapes));
-            algorithm.Build(progress());
-            if (!algorithm.IsDone()) throw new OperationError("The subtraction failed");
-            replace(model, op, algorithm.Shape(), historyCreators(model, algorithm, [target.shape!, ...toolShapes], op), [target], target);
-            algorithm.delete();
-        }
-        if (!keepTools) for (const tool of toolBodies) if (!targetBodies.includes(tool)) model.removeBody(tool.tid);
+        const consumed = keepTools ? [] : toolBodies.filter((tool) => !targetBodies.includes(tool)).map((tool) => tool.tid);
+        for (const target of targetBodies) combine(model, op, operation, [target, ...toolBodies], new Set([target.tid, ...consumed]), target);
+        for (const tid of consumed) model.removeBody(tid);
     } else if (operation === "INTERSECTION") {
         if (toolBodies.length < 2) throw new OperationError("Select at least two bodies to intersect");
-        let shape = toolBodies[0]!.shape!;
-        let creators: ((piece: TopoDS_Shape) => FeatureId) | undefined;
-        for (const other of toolBodies.slice(1)) {
-            const algorithm = new oc.BRepAlgoAPI_Common_3(shape, other.shape!, progress());
-            if (!algorithm.IsDone()) throw new OperationError("The intersection failed");
-            // Each step's creators, from the faces they came from, run through the steps in turn
-            const step = historyCreators(model, algorithm, creators === undefined ? [shape, other.shape!] : [other.shape!], op);
-            const previous = creators;
-            creators = (piece) => {
-                const made = step(piece);
-                return made !== op || previous === undefined ? made : previous(piece);
-            };
-            shape = algorithm.Shape();
-        }
-        for (const body of toolBodies) model.removeBody(body.tid);
-        for (const piece of solids(shape)) model.addBody("SOLID", piece, op, { creators: creators! });
+        combine(model, op, operation, toolBodies, new Set(toolBodies.map((body) => body.tid)), undefined);
     } else {
         throw new OperationError(`Boolean ${operation} isn't supported`);
     }
 }
 
+/**
+ * Combines bodies, each with what the ones before it made, replacing `replaced` with the result's pieces. The first
+ * piece keeps `keep`'s identity and mate connectors.
+ */
+function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: readonly Body[], replaced: ReadonlySet<string>, keep: Body | undefined): void {
+    const history = new History(model, group, replaced);
+    const solid = group.slice(1).reduce((made, body) => history.step(kind, made, body.shape!.solid!), group[0]!.shape!.solid!);
+    const pieces = model.solids.pieces(solid).map((piece) => ({ shape: model.solids.shapeOf(piece), lineage: history.lineage(piece) }));
+    const mates = [...model.bodies.values()].filter((body) => keep !== undefined && body.owner === keep.tid);
+    // A subtraction's tools are the caller's to remove, once every target is cut
+    for (const body of group) if (kind !== "SUBTRACTION" || body === keep) model.removeBody(body.tid);
+    pieces.forEach(({ shape, lineage }, i) => {
+        const kept = i === 0 && keep !== undefined ? { tid: keep.tid, properties: new Map(keep.properties) } : {};
+        model.addBody("SOLID", shape, i === 0 && keep !== undefined ? keep.createdBy : op, { ...kept, lineage });
+    });
+    for (const mate of mates) model.bodies.set(mate.tid, mate);
+}
+
 function constructionPlane(model: GeometryModel, op: FeatureId, origin: Vec3, normal: Vec3, x: Vec3, size = 0.15): void {
-    const oc = occ();
-    const gpPlane = new oc.gp_Pln_2(new oc.gp_Ax3_3(pnt(origin), dir(normal), dir(x)));
-    const face = new oc.BRepBuilderAPI_MakeFace_9(gpPlane, -size / 2, size / 2, -size / 2, size / 2).Face();
-    model.addBody("SHEET", face, op, { construction: true });
+    const half = size / 2;
+    const corners: [number, number][] = [[-half, -half], [half, -half], [half, half], [-half, half]];
+    const outer = corners.map((start, i) => ({ kind: "line" as const, start, end: corners[(i + 1) % 4]! }));
+    const face = model.solids.regionFace({ outer, holes: [], nested: false }, { origin, x, y: cross(normal, x), normal });
+    model.addBody("SHEET", model.solids.loose([face], []), op, { construction: true });
 }
 
 // Built-ins
@@ -1178,7 +753,7 @@ function operation(fn: (interp: Interpreter, model: GeometryModel, args: Value[]
             return fn(interp, model, args);
         } catch (caught) {
             if (caught instanceof FSError) throw caught;
-            const message = caught instanceof Error ? caught.message || caught.name : `OpenCascade failed (${String(caught)})`;
+            const message = caught instanceof Error ? caught.message || caught.name : `brepkit failed (${String(caught)})`;
             model.errors.push(message);
             throw new FSError(FSMap.of([["message", "REGEN_ERROR"], ["customMessage", message]]), at ? [`${at[0]}:${at[1]}`] : []);
         }
@@ -1210,52 +785,27 @@ function matches(value: Value, pattern: Value | undefined): boolean {
 }
 
 function surfaceDefinition(interp: Interpreter, model: GeometryModel, args: Value[]): Value {
-    const oc = occ();
     const maker = makerOf(interp);
     const tid = single(model, definitionOf(args, 1).getStr("face"), "face");
     const entity = model.entities.get(tid);
     if (entity?.kind !== "FACE") throw new OperationError("Select a face");
-    const face = oc.TopoDS.Face_1(entity.shape);
-    const surface = new oc.BRepAdaptor_Surface_2(face, true);
-    const kind = geometryType(model, tid);
-    const frame = (position: { Location(): unknown; XDirection(): unknown; Direction(): unknown }): [Vec3, Vec3, Vec3] => [
-        xyz(position.Location() as never),
-        xyz(position.XDirection() as never),
-        xyz(position.Direction() as never)
-    ];
-    try {
-        if (kind === "PLANE") {
-            let [origin, x, normal] = frame(surface.Plane().Position());
-            if (face.Orientation_1() === oc.TopAbs_Orientation.TopAbs_REVERSED) normal = scale(normal, -1);
-            return maker.plane(origin, normal, x);
-        }
-        if (kind === "CYLINDER") {
-            const cylinder = surface.Cylinder();
-            return maker.call("surfaceGeometry.fs", "cylinder", maker.coordSystem(...frame(cylinder.Position())), maker.length(cylinder.Radius()));
-        }
-        if (kind === "CONE") {
-            const cone = surface.Cone();
-            const [, x, z] = frame(cone.Position());
+    const surface = model.solids.surface(entity.handle);
+    const frame = (origin: Vec3, axis: Vec3): Value => maker.coordSystem(origin, perpendicular(axis), axis);
+    const make = (name: string, ...parts: Value[]): Value => maker.call("surfaceGeometry.fs", name, ...parts);
+    switch (surface.type) {
+        case "plane":
+            return maker.plane(surface.origin, surface.normal, perpendicular(surface.normal));
+        case "cylinder":
+            return make("cylinder", frame(surface.origin, surface.axis), maker.length(surface.radius));
+        case "cone":
             // std's cone has its apex at the origin
-            return maker.call("surfaceGeometry.fs", "cone", maker.coordSystem(xyz(cone.Apex()), x, z), maker.angle(Math.abs(cone.SemiAngle())));
-        }
-        if (kind === "SPHERE") {
-            const sphere = surface.Sphere();
-            return maker.call("surfaceGeometry.fs", "sphere", maker.coordSystem(...frame(sphere.Position())), maker.length(sphere.Radius()));
-        }
-        if (kind === "TORUS") {
-            const torus = surface.Torus();
-            return maker.call(
-                "surfaceGeometry.fs",
-                "torus",
-                maker.coordSystem(...frame(torus.Position())),
-                maker.length(torus.MinorRadius()),
-                maker.length(torus.MajorRadius())
-            );
-        }
-        throw new OperationError(`Evaluating a ${kind} surface isn't supported`);
-    } finally {
-        surface.delete();
+            return make("cone", frame(surface.apex, surface.axis), maker.angle(surface.halfAngle));
+        case "sphere":
+            return make("sphere", frame(surface.center, [0, 0, 1]), maker.length(surface.radius));
+        case "torus":
+            return make("torus", frame(surface.center, surface.axis), maker.length(surface.minorRadius), maker.length(surface.majorRadius));
+        case "other":
+            throw new OperationError("Evaluating this surface isn't supported");
     }
 }
 
@@ -1357,12 +907,10 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
             const owners = ids(model, d.getStr("owner"));
             const owner = owners.length ? model.owner(owners[0]!)?.tid : undefined;
             const system = coordSystem(d.getStr("coordSystem"));
-            const vertex = new (occ().BRepBuilderAPI_MakeVertex)(pnt(system[0])).Vertex();
-            const body = model.addBody("MATE_CONNECTOR", undefined, idParts(args[1]), {
+            model.addBody("MATE_CONNECTOR", undefined, idParts(args[1]), {
                 coordSystem: system,
                 ...(owner === undefined ? {} : { owner })
             });
-            model.bodies.set(body.tid, { ...body, shape: vertex });
             return undefined;
         })
     );
@@ -1377,7 +925,7 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         "opPoint",
         operation((_, model, args) => {
             const point = vec3(definitionOf(args).getStr("point"));
-            model.addBody("POINT", new (occ().BRepBuilderAPI_MakeVertex)(pnt(point)).Vertex(), idParts(args[1]), { construction: true });
+            model.addBody("POINT", model.solids.loose([], [], [point]), idParts(args[1]), { construction: true });
             return undefined;
         })
     );

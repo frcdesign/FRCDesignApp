@@ -32,6 +32,7 @@ import {
     type DeclaredPart,
     type DeclaredPartsIn,
     DeclaredPartStatus,
+    FastenerType,
     PickList,
     type AssemblyPickProblem,
     type PlannedHole,
@@ -49,7 +50,7 @@ import {
 } from "./failures";
 import { getFastenerSet } from "./fastener-set";
 import { FastenerKind, type FastenerSet } from "./studios";
-import { indexHoles } from "./index-holes";
+import { indexHoles, replacedOf } from "./index-holes";
 import {
     insertGroups,
     type PartPlacement,
@@ -211,7 +212,7 @@ async function runSteps(ctx: RunContext, request: AutoAssemblyIn) {
                 request.targets,
                 request.excluded,
                 set,
-                request.replaced,
+                replacedOf(request),
                 request.stopFace,
                 {
                     flipped: request.flipped ?? [],
@@ -272,7 +273,7 @@ async function runSteps(ctx: RunContext, request: AutoAssemblyIn) {
         skipTask(ctx, AssemblyTaskAction.REMOVE);
     } else if (
         !(await runTask(ctx, AssemblyTaskAction.REMOVE, (run) =>
-            removeStacks(ctx, run, removing)
+            removeStacks(ctx, run, removing, request.options.fastener)
         ))
     ) {
         skipRest(ctx);
@@ -486,7 +487,7 @@ async function fastenParts(
     const washerTop = set.studios[FastenerKind.WASHER].topMateConnectorId;
     const isOnWasher = parts.some((part) => "washer" in part.seat);
     if (
-        parts.some((part) => !set.studios[part.kind].mateConnectorId) ||
+        parts.some((part) => !set.studios[part.kind]?.mateConnectorId) ||
         (isOnWasher && !washerTop)
     ) {
         throw runFailure(
@@ -496,7 +497,7 @@ async function fastenParts(
     const insertedPaths = paths.map((path) => path ?? undefined);
     for (const [index, part] of parts.entries()) {
         const path = insertedPaths[index];
-        const connector = set.studios[part.kind].mateConnectorId;
+        const connector = set.studios[part.kind]?.mateConnectorId;
         const mate =
             path && connector
                 ? partMate(
@@ -520,13 +521,14 @@ async function fastenParts(
 }
 
 /**
- * Deletes each replaced screw with its washers and nuts in one change, then
- * any mate still referencing them. True once done.
+ * Deletes each replaced screw with its washers and nuts, or each rivet, in one
+ * change, then any mate still referencing them. True once done.
  */
 async function removeStacks(
     ctx: RunContext,
     run: StepRunner,
-    replacements: Replacement[]
+    replacements: Replacement[],
+    fastener: FastenerType | undefined
 ): Promise<boolean> {
     const instanceIds = [
         ...new Set(replacements.flatMap((each) => each.instanceIds))
@@ -536,7 +538,9 @@ async function removeStacks(
             client,
             ctx.assembly,
             instanceIds,
-            "Auto Assembly: update screws"
+            fastener === FastenerType.RIVET
+                ? "Auto Assembly: update rivets"
+                : "Auto Assembly: update screws"
         );
         return true;
     });

@@ -60,9 +60,7 @@ jobs:
                   cache: npm
 
             - name: Install dependencies
-              run: |
-                  npm ci
-                  echo "OPENCASCADE_VERSION=$(node -p 'require("opencascade.js/package.json").version')" >> "$GITHUB_ENV"
+              run: npm ci
 
             # The @cloudflare/vite-plugin picks the Worker at build time from
             # CLOUDFLARE_ENV, and writes the config `wrangler deploy` reads.
@@ -98,18 +96,6 @@ jobs:
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
                   preCommands: wrangler d1 migrations apply DB --remote --env ${{ env.TARGET }}
                   command: deploy
-
-            # 50 MB, over a static asset's limit; the browser's renderer loads it from the parts cache
-            - name: Upload OpenCascade to the parts cache
-              uses: cloudflare/wrangler-action@v3
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: >-
-                      r2 object put
-                      ${{ env.TARGET == 'production' && 'frc-design-app-parts' || 'frc-design-app-parts-staging' }}/renderer/opencascade.full.${{ env.OPENCASCADE_VERSION }}.wasm
-                      --remote --content-type application/wasm
-                      --file node_modules/opencascade.js/dist/opencascade.full.wasm
 
             - name: Remember this release's assets for the next deploy
               run: rm -rf .release-assets && mv .own-assets .release-assets

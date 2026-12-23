@@ -113,7 +113,7 @@ export function stackParts(
 ): PartOccurrence[] {
     const { origin, axis } = placedScrew(screw);
     const unit = normalize(axis);
-    const kinds = [FastenerKind.WASHER, FastenerKind.NUT];
+    const kinds = [FastenerKind.WASHER, FastenerKind.NUT] as const;
     return occurrences.filter((occurrence) => {
         if (
             !kinds.some((kind) =>

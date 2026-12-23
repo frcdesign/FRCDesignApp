@@ -11,7 +11,9 @@ import {
     FASTENERS,
     FastenerKind,
     type FastenerSet,
-    type FastenerStudio
+    type FastenerStudio,
+    STACK_KINDS,
+    type StackKind
 } from "./studios";
 
 /** The set's catalog and each studio's feature, from its release. */
@@ -36,8 +38,9 @@ async function storedFastenerSet(
 
 /**
  * Its catalog and each kind's placed studio; undefined until a release is
- * stored and the library has every kind's studio, or when the stored catalog
- * isn't one Auto Assembly reads.
+ * stored and the library has the screw's, washer's and nut's studios, or when
+ * the stored catalog isn't one Auto Assembly reads. A rivet's is there once a
+ * release with rivets is placed.
  */
 export async function getFastenerSet(
     db: Db,
@@ -91,12 +94,13 @@ export async function getFastenerSet(
             )
         };
     }
-    if (!Object.values(FastenerKind).every((kind) => studios[kind])) {
+    if (!STACK_KINDS.every((kind) => studios[kind])) {
         return undefined;
     }
     return {
         catalog: catalog.data,
-        studios: studios as Record<FastenerKind, FastenerStudio>
+        studios: studios as Record<StackKind, FastenerStudio> &
+            Partial<Record<FastenerKind.RIVET, FastenerStudio>>
     };
 }
 

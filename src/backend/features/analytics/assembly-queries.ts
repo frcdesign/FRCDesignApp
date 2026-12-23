@@ -12,6 +12,7 @@ import {
 import { type SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { type Db } from "../../db/client";
 import {
+    FastenerType,
     ProblemKind,
     ProblemSeverity,
     RunPartRole
@@ -167,6 +168,7 @@ export async function getAutoAssemblyUsage(
         totals.warnedHoles += row.warnedHoles;
     }
     const flips = zeroed(FlipKind);
+    const fasteners = zeroed(FastenerType);
     const settings = (option: AssemblyOption): AssemblySettingUsage[] =>
         optionRows
             .filter((row) => row.option === option)
@@ -175,6 +177,9 @@ export async function getAutoAssemblyUsage(
     for (const row of optionRows) {
         if (row.option === AssemblyOption.FLIP) {
             flips[row.value as FlipKind] += row.runs;
+        }
+        if (row.option === AssemblyOption.FASTENER) {
+            fasteners[row.value as FastenerType] += row.runs;
         }
     }
 
@@ -195,6 +200,7 @@ export async function getAutoAssemblyUsage(
         pickMethods,
         sizings,
         flips,
+        fasteners,
         maxThreadDepths: settings(AssemblyOption.MAX_THREAD_DEPTH),
         maxLengths: settings(AssemblyOption.MAX_LENGTH),
         holes: { ...zeroed(HoleResult), ...countsOf(holeRows) },
@@ -204,11 +210,18 @@ export async function getAutoAssemblyUsage(
         errorPicks: errors?.picks ?? 0,
         errorUsers: errors?.users ?? 0,
         studios: set
-            ? Object.values(FastenerKind).map((kind) => ({
-                  kind,
-                  libraryId: FASTENER_LIBRARY,
-                  elementId: set.studios[kind].location.elementId
-              }))
+            ? Object.values(FastenerKind).flatMap((kind) => {
+                  const studio = set.studios[kind];
+                  return studio
+                      ? [
+                            {
+                                kind,
+                                libraryId: FASTENER_LIBRARY,
+                                elementId: studio.location.elementId
+                            }
+                        ]
+                      : [];
+              })
             : []
     };
 }

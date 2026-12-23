@@ -76,13 +76,15 @@ is visible), or check recorded sketches: see `fs/tests/featurescript/fs-eval-fea
 evaluates an expression from the command line, in std's scope or a file's (`-m`).
 
 Tests of geometry pass `{ geometry: true }` as the evaluator's third argument, after `await loadGeometryKernel()`
-(`fs/src/eval/geometry-node.ts`), which loads OpenCascade (opencascade.js's WebAssembly) in a few seconds. Then
+(`fs/src/eval/geometry-node.ts`), which loads brepkit. Then
 operations, queries and evaluations model real geometry, as `fs render` builds parts with them (see
 [rendering.md](rendering.md)): sketches with their regions and inner loops, extrude, revolve, union, subtraction and
 intersection, mate connectors, properties and attributes. `buildFeature` (`fs/src/eval/build-part.ts`) builds a
-feature in a new Part Studio and returns its model, whose parts' shapes a test can measure (`volumeProperties`,
-`shapeBounds`). `fs/tests/geometry.test.ts` tests the geometry on FeatureScript of its own, along with the STEP files and
-thumbnails `fs render` writes. `fs/tests/featurescript/part-sets-geometry.test.ts` builds the part sets' bearings and
+feature in a new Part Studio and returns its model, whose parts' shapes a test can measure (`volume` and
+`bounds` of `model.solids`). `fs/tests/geometry.test.ts` tests the geometry on FeatureScript of its own, along with the STEP files and
+thumbnails `fs render` writes. `fs/tests/step-reader.ts` reads STEP files back with
+OpenCascade, and `fs/tests/regions.test.ts` tests the regions sketches bound.
+`fs/tests/featurescript/part-sets-geometry.test.ts` builds the part sets' bearings and
 checks them against vendors' STEP files, checks a catalog's `index.json` and files, and renders from a release's
 render source alone what the repo renders.
 

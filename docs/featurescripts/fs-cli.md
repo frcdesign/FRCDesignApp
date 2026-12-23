@@ -420,6 +420,7 @@ npm run fs -- eval "getSprocketRadius(0.25 * inch, 16) / inch" -m chain/robotCha
 npm run fs -- table featurescripts/released/shaft --name frcShaft   # lookup tables as rows (--md, or --html page.html)
 npm run fs -- audit featurescripts/released/lighten/robotLighten.fs   # one page: its working dialog, writeup, and problems (--open: in VS Code)
 npm run fs -- cots 'hex shaft' --details   # how often teams use COTS parts, from FRCDesign (see docs/featurescripts/cots-research.md)
+npm run fs -- stores search 3/16 rivet   # vendors' products, from their synced stores (see docs/featurescripts/stores.md)
 npm run fs -- step REV-21-2162.STEP featurescripts/frame/vendor/REV-21-2162.STEP   # keep only a vendor STEP file's cross section
 ```
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import type { AutoAssemblyUsageOut } from "@backend/features/analytics/contract";
 import {
+    FastenerType,
     ProblemKind,
     RunPartRole
 } from "@backend/features/auto-assembly/contract";
@@ -37,6 +38,7 @@ const USAGE: AutoAssemblyUsageOut = {
     pickMethods: { ...zeroed(PickMethod), [PickMethod.FACES_EXCLUDING]: 4 },
     sizings: { ...zeroed(AssemblySizing), [AssemblySizing.MANUAL]: 4 },
     flips: { ...zeroed(FlipKind), [FlipKind.HOLES]: 1, [FlipKind.NONE]: 3 },
+    fasteners: { [FastenerType.SCREW]: 3, [FastenerType.RIVET]: 1 },
     maxThreadDepths: [
         { value: 0.25, runs: 1 },
         { value: 0.5, runs: 3 }

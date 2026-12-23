@@ -7,7 +7,8 @@ picks a copy of a part in the Onshape window and changes its parameters in the
 configuration menu. The edit can widen to every copy configured like the pick.
 
 A library screw is edited in Auto Assembly instead, with the washers and nut on
-it ([auto-assembly.md](./auto-assembly.md)).
+it, and so is a library rivet, sized to its hole
+([auto-assembly.md](./auto-assembly.md)).
 
 It edits copies of one part at a time. It doesn't swap a part for another, and
 it doesn't reach copies inside a subassembly, which belong to that
@@ -161,18 +162,19 @@ from the assembly on every check and run.
    and element. The same document and element name a library fastener when
    they're one of Auto Assembly's studios (`findFastener`).
 3. **Select all with the same configuration** is unticked to start. It's
-   hidden for a screw.
+   hidden for a screw or rivet.
 4. **Edit** is enabled once the check names a part the open library holds, or
-   a screw. A part of another library says to open that library.
+   a screw or rivet. A part of another library says to open that library.
 5. **Cancel** clears the picks, stops selecting and closes the section.
    **Stop selecting** closes it and keeps the picks.
 
-### Editing a screw
+### Editing a screw or rivet
 
-1. **Edit** on a library screw clears the pick and switches to Auto Assembly
-   (`updateScrew`). Select by is Existing screws, with the screw to update.
-2. Its check reads the screw's configuration and the washers and nut on it.
-   The form follows them.
+1. **Edit** on a library screw or rivet clears the pick and switches to Auto
+   Assembly (`updateFastener`). Select by is Existing screws, with the screw
+   to update, or Existing rivets, with the rivet.
+2. Its check reads the screw's configuration and the washers and nut on it,
+   or the rivet's. The form follows them.
 
 ### Editing
 
@@ -207,8 +209,8 @@ In [strings/edit-parts.md](../strings/edit-parts.md).
 ## Invariants
 
 - An edit changes copies of one part: the pick's.
-- A library screw is never replaced here: Auto Assembly updates it, with what's
-  on it.
+- A library screw or rivet is never replaced here: Auto Assembly updates it,
+  with what's on it.
 - Only the parameters changed in the menu are applied. A copy keeps its other
   values.
 - A copy whose configuration can't take the changes is never touched.
@@ -249,6 +251,7 @@ In [strings/edit-parts.md](../strings/edit-parts.md).
 - **A screw goes to Auto Assembly.** A screw's washers and nut belong with it.
   Auto Assembly already finds them, and replaces the whole stack in its hole.
   A screw is told by its studio's element, as Auto Assembly tells its own
-  parts.
+  parts. A rivet goes too: its grip depends on its hole, which Auto Assembly
+  measures.
 
 _Last reviewed: 2026-11-13_

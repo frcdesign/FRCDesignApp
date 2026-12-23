@@ -1,7 +1,7 @@
 /**
  * Rendering one configuration of a released part set from its render source alone: the half of `fs render` that runs
  * anywhere, so FRCDesignApp's browser Web Worker and its renderer Container draw exactly what the command draws. Load
- * OpenCascade first (`setGeometryKernel`). See docs/featurescripts/rendering.md.
+ * brepkit first (`setGeometryKernel`). See docs/featurescripts/rendering.md.
  */
 
 import { BuildError, buildFeature } from "../eval/build-part.ts";
@@ -170,7 +170,7 @@ export { reviveStudio };
 // fs.toml has to name a backend document; rendering reads none
 const PLACEHOLDER_DOCUMENT = `https://cad.onshape.com/documents/${"0".repeat(24)}/w/${"0".repeat(24)}`;
 
-/** An evaluator reading only the source's files, with OpenCascade's geometry. */
+/** An evaluator reading only the source's files, with brepkit's geometry. */
 export function sourceEvaluator(source: RenderSource): Evaluator {
     const toml =
         `path = ${JSON.stringify(source.codeDir)}\nstd = ${JSON.stringify(source.stdDir)}\nbackend = "source"\n` +
@@ -189,6 +189,11 @@ export function renderPart(
     if (entry === undefined) throw new RenderError(`${source.release} has no studio ${JSON.stringify(key)}`);
     const studio = reviveStudio(entry.studio);
     const model = buildStudio(evaluator, `/${entry.featureModule}`, studio, configuration(studio, choices));
-    if (model.parts().length !== 1) throw new RenderError(`${studio.name} made ${model.parts().length} parts, not 1`);
-    return partFiles(model);
+    try {
+        if (model.parts().length !== 1) throw new RenderError(`${studio.name} made ${model.parts().length} parts, not 1`);
+        return partFiles(model);
+    } finally {
+        // Its WebAssembly memory, which isn't collected promptly
+        model.solids.dispose();
+    }
 }

@@ -100,13 +100,11 @@ describe("fasteners manifest", () => {
         expect(zinc!.variant).toEqual(new Variant("ZINC_PLATED"));
     });
 
-    it("the stores' snapshot holds only catalog screws", () => {
-        const snapshot = JSON.parse(fs.readFileSync(DEFINITION.STORES_SNAPSHOT, "utf8"));
-        expect(
-            snapshot.products.every(
-                (product: any) => DEFINITION.storeScrew(product) !== null || DEFINITION.metricStoreScrew(product) !== null
-            )
-        ).toBe(true);
+    it("reads screws from the stores' synced products, a length in thousandths as its sixty-fourth", () => {
+        const screws = DEFINITION.storeProducts().filter((product) => DEFINITION.storeScrew(product) !== null);
+        expect(new Set(screws.map((product) => product.store))).toEqual(new Set(["wcproducts.com", "andymark.com"]));
+        expect(DEFINITION.nominalInches(F(313, 1000))).toEqual(F(5, 16));
+        expect(DEFINITION.nominalInches(F(3, 10))).toEqual(F(3, 10));
     });
 
     it("screws come from the snapshot", () => {
@@ -131,6 +129,23 @@ describe("fasteners manifest", () => {
         expect(socket.get(F(2))!.get(STANDARD)!.partNumber).toBe("91251A205");
         expect(socket.get(F(2))!.get(new Variant(undefined, true))!.partNumber).toBe("90044A113");
         expect(socket.get(F(1, 2))!.keys()).toEqual([STANDARD, new Variant("ZINC_PLATED")]);
+    });
+
+    it.each(SETS)("every McMaster-Carr part has a part number of its own, and its link (%s)", (partSet) => {
+        const parts = Object.values<any>(MANIFESTS[partSet].studios)
+            .flatMap((studio) => studio.records)
+            .filter((record) => record.vendor === "McMaster-Carr");
+        for (const { name, partNumber, url } of parts) {
+            expect(partNumber, name).toMatch(/^\d{5}[A-Z]\d{3}$/);
+            expect(url, name).toBe(`https://www.mcmaster.com/${partNumber}/`);
+        }
+        expect(new Set(parts.map((part) => part.partNumber)).size).toBe(parts.length);
+    });
+
+    it("McMaster-Carr's 1/4-20 socket heads are partly threaded as standard", () => {
+        const socket = DEFINITION.SCREWS.get(["MCMASTER", "QUARTER_20", "SOCKET"])!;
+        expect(socket.get(F(3, 2))!.get(STANDARD)!.partNumber).toBe("91251A546");
+        expect(socket.get(F(3, 2))!.get(new Variant(undefined, true))!.partNumber).toBe("90044A123");
     });
 
     it.each(SETS)("fully threaded shows only where a length is sold both ways (%s)", (partSet) => {
@@ -339,7 +354,7 @@ describe("fastener configuration rules", () => {
         sameSet(DEFINITION.FRC.screws.keys().map((key) => key[1]), DEFINITION.IMPERIAL);
         sameSet(DEFINITION.FTC.screws.keys().map((key) => key[1]), DEFINITION.METRIC);
         expect(FTC_MANIFEST.sizes.map((size: any) => size.id)).toEqual(["M3", "M4"]);
-        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
+        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet"]);
         sameSet(Object.keys(FTC_DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
         const retainers = (catalog: typeof DEFINITION.FRC) => new Set(catalog.retainers.keys().map((key) => joined(key.slice(1))));
         expect(retainers(DEFINITION.FRC)).toEqual(
@@ -504,6 +519,119 @@ describe("fastener configuration rules", () => {
         expect(count("opMateConnector(") + count("addSeatMateConnector(")).toBe(named.length);
         for (const id of named) expect(body).toContain(`id + "${id}"`);
         expect(body.includes("for (") || body.includes("while (")).toBe(false);
+    });
+});
+
+describe("rivets", () => {
+    const INCH = 0.0254;
+
+    it("lists every grip of every size, longer than its grip by the tail", () => {
+        expect(MANIFEST.rivetSizes.map((size: any) => size.id)).toEqual(["IN_1_8", "IN_5_32", "IN_3_16"]);
+        const sizes = new Map<string, any>(MANIFEST.rivetSizes.map((size: any) => [size.id, size]));
+        for (const rivet of MANIFEST.rivets) {
+            const size = sizes.get(rivet.size);
+            for (const grip of rivet.grips) {
+                expect(grip.minGrip).toBeLessThan(grip.maxGrip);
+                expect(grip.length).toBeCloseTo(grip.maxGrip + size.diameter, 9);
+            }
+            expect(size.holeDiameter).toBeGreaterThan(size.diameter);
+        }
+        const generic = MANIFEST.rivets.filter((rivet: any) => rivet.vendor === "GENERIC");
+        expect(generic.map((rivet: any) => `${rivet.size} ${rivet.head} ${rivet.material}`)).toEqual(
+            ["IN_1_8", "IN_5_32", "IN_3_16"].flatMap((size) =>
+                ["DOME", "COUNTERSUNK"].flatMap((head) => ["ALUMINUM", "STEEL"].map((material) => `${size} ${head} ${material}`))
+            )
+        );
+        for (const rivet of generic) {
+            expect(rivet.grips.map((grip: any) => grip.id)).toEqual(["GRIP_1_8", "GRIP_3_16", "GRIP_1_4", "GRIP_3_8", "GRIP_1_2"]);
+            for (const [shorter, longer] of rivet.grips.slice(1).map((grip: any, i: number) => [rivet.grips[i], grip])) {
+                expect(longer.minGrip).toBeCloseTo(shorter.maxGrip, 9);
+            }
+        }
+        expect(sizes.get("IN_3_16").holeDiameter).toBeCloseTo(0.191 * INCH, 9);
+    });
+
+    it("has a dome head and a 120 degree countersunk head in every size", () => {
+        const heads = new Map<string, any>(MANIFEST.rivetHeads.map((head: any) => [head.id, head]));
+        expect([...heads.keys()]).toEqual(["DOME", "COUNTERSUNK"]);
+        for (const size of MANIFEST.rivetSizes) {
+            expect(heads.get("DOME").sizes[size.id].countersunk).toBe(false);
+            const countersunk = heads.get("COUNTERSUNK").sizes[size.id];
+            expect(countersunk.countersunk).toBe(true);
+            expect(countersunk.height).toBeCloseTo((countersunk.diameter - size.diameter) / 2 / Math.tan(Math.PI / 3), 9);
+        }
+        expect(heads.get("COUNTERSUNK").sizes.IN_3_16.diameter).toBeCloseTo(0.348 * INCH, 9);
+    });
+
+    it("sells each vendor's rivets in the grips its store lists, Vendor first", () => {
+        const vendors = MANIFEST.rivets.filter((rivet: any) => rivet.vendor !== "GENERIC");
+        expect(vendors.map((rivet: any) => `${rivet.vendor} ${rivet.size} ${rivet.head} ${rivet.material}`)).toEqual([
+            "MCMASTER IN_1_8 DOME ALUMINUM",
+            "MCMASTER IN_1_8 DOME STEEL",
+            "MCMASTER IN_1_8 COUNTERSUNK ALUMINUM",
+            "MCMASTER IN_1_8 COUNTERSUNK STEEL",
+            "MCMASTER IN_5_32 DOME ALUMINUM",
+            "MCMASTER IN_5_32 DOME STEEL",
+            "MCMASTER IN_5_32 COUNTERSUNK ALUMINUM",
+            "MCMASTER IN_5_32 COUNTERSUNK STEEL",
+            "MCMASTER IN_3_16 DOME ALUMINUM",
+            "MCMASTER IN_3_16 DOME STEEL",
+            "MCMASTER IN_3_16 COUNTERSUNK ALUMINUM",
+            "MCMASTER IN_3_16 COUNTERSUNK STEEL",
+            "REV IN_3_16 DOME ALUMINUM",
+            "WCP IN_5_32 DOME ALUMINUM",
+            "WCP IN_3_16 DOME ALUMINUM",
+            "ANDYMARK IN_1_8 DOME ALUMINUM",
+            "ANDYMARK IN_1_8 DOME STEEL",
+            "ANDYMARK IN_3_16 DOME ALUMINUM",
+            "ANDYMARK IN_3_16 DOME STEEL"
+        ]);
+        const records = MANIFEST.studios.rivet.records;
+        // A value a vendor makes alone is left out of its record's
+        const record = (vendor: string, size: string, grip: string, head = "DOME", material = "ALUMINUM") =>
+            records.find(
+                (each: any) =>
+                    (each.values.vendor ?? "GENERIC") === vendor &&
+                    (each.values.size ?? "IN_3_16") === size &&
+                    (each.values.head ?? "DOME") === head &&
+                    (each.values.material ?? "ALUMINUM") === material &&
+                    each.values.grip === grip
+            );
+        const byPart = (partNumber: string) => records.find((each: any) => each.partNumber === partNumber);
+        expect(record("GENERIC", "IN_3_16", "GRIP_1_4")).toMatchObject({
+            name: "3/16 in Rivet (3/16 to 1/4 in grip)",
+            material: "Aluminum - 5052"
+        });
+        expect(record("MCMASTER", "IN_3_16", "GRIP_876_1000")).toMatchObject({
+            name: "3/16 in Rivet (0.876 to 1.000 in grip)",
+            partNumber: "97447A072",
+            url: "https://www.mcmaster.com/97447A072/"
+        });
+        expect(record("WCP", "IN_3_16", "GRIP_125_250")).toMatchObject({
+            name: "3/16 in Rivet (0.125 to 0.250 in grip)",
+            partNumber: "WCP-0449"
+        });
+        expect(record("REV", "IN_3_16", "GRIP_251_375").partNumber).toBe("REV-29-2972-PK100");
+        // AndyMark sells this grip in aluminum and steel, and two 3/16 in grips in steel alone
+        expect(record("ANDYMARK", "IN_1_8", "GRIP_251_312")).toMatchObject({ partNumber: "am-1363", material: "Aluminum - 5052" });
+        expect(byPart("am-1471")).toMatchObject({ name: "1/8 in Rivet (0.251 to 0.312 in grip, Steel)", material: "Carbon Steel" });
+        expect(record("ANDYMARK", "IN_3_16", "GRIP_126_250", "DOME", "STEEL")).toMatchObject({ partNumber: "am-1226", material: "Carbon Steel" });
+        expect(record("MCMASTER", "IN_3_16", "GRIP_188_250", "COUNTERSUNK", "ALUMINUM")).toMatchObject({
+            name: "3/16 in Countersunk Rivet (0.188 to 0.250 in grip)",
+            partNumber: "97447A230"
+        });
+        expect(record("MCMASTER", "IN_3_16", "GRIP_063_125", "COUNTERSUNK", "STEEL")).toMatchObject({
+            name: "3/16 in Countersunk Rivet (0.063 to 0.125 in grip, Steel)",
+            partNumber: "97519A234",
+            material: "Carbon Steel"
+        });
+        // WCP's structural rivets are another kind
+        expect(records.some((each: any) => each.partNumber === "WCP-0452")).toBe(false);
+    });
+
+    it("is FRC's alone", () => {
+        expect(FTC_MANIFEST.rivets ?? []).toEqual([]);
+        expect(FTC_MANIFEST.studios.rivet).toBeUndefined();
     });
 });
 

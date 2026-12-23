@@ -323,7 +323,7 @@ export function makeParser(): ArgumentParser {
 
     const render = command(
         "render",
-        "build part sets' configurations offline, on OpenCascade, and write a PNG, metadata and STEP of each, and a page showing them in 3D (no API calls)",
+        "build part sets' configurations offline, on brepkit, and write a PNG, metadata and STEP of each, and a page showing them in 3D (no API calls)",
         false
     );
     render.addArgument("targets", {
@@ -413,6 +413,25 @@ export function makeParser(): ArgumentParser {
     cots.addArgument("--details", {
         action: "store_true",
         help: "also show each part's configuration usage and part numbers"
+    });
+
+    const stores = command(
+        "stores",
+        "sync vendors' storefronts (Shopify's products.json, BigCommerce's product pages) to featurescripts/stores, or search them offline (no Onshape API calls)",
+        false
+    );
+    stores.addArgument("action", { choices: ["sync", "search"], help: "sync, or search" });
+    stores.addArgument("words", {
+        nargs: "*",
+        metavar: "word",
+        help: "sync: the vendors to sync (default: every store); search: words every match's title or SKU has"
+    });
+    stores.addArgument("--vendor", { action: "append", help: "search: only this vendor's store (repeatable)" });
+    stores.addArgument("--descriptions", { action: "store_true", help: "search: match descriptions too" });
+    stores.addArgument("--limit", { type: "int", default: 40, help: "search: how many products to list (default: 40)" });
+    stores.addArgument("--full", {
+        action: "store_true",
+        help: "sync: fetch every BigCommerce product page again, not just new ones"
     });
 
     command(
@@ -2041,6 +2060,51 @@ async function cotsCommand(_config: Config, args: Args): Promise<number> {
     return 0;
 }
 
+async function storesCommand(config: Config, args: Args): Promise<number> {
+    const { STORES, StoreError, dumpSnapshot, loadStore, searchStores, snapshotPath, storeOf, syncStore } =
+        await import("./stores.ts");
+    try {
+        if (args.action === "sync") {
+            const stores = args.words.length ? args.words.map(storeOf) : STORES;
+            for (const store of stores) {
+                const snapshot = await syncStore(store, loadStore(nodeFiles, config.codeDir, store.vendor), {
+                    full: args.full,
+                    log: print
+                });
+                const path = snapshotPath(config.codeDir, store.vendor);
+                mkdirs(dirname(path));
+                writeText(path, dumpSnapshot(snapshot));
+                print(`${store.name}: ${snapshot.products.length} products in ${relativeTo(path, config.root)}.`);
+            }
+            return 0;
+        }
+        const vendors: string[] = args.vendor?.length
+            ? args.vendor.map((vendor: string) => storeOf(vendor).vendor)
+            : STORES.map((store) => store.vendor);
+        const snapshots = vendors.flatMap((vendor) => loadStore(nodeFiles, config.codeDir, vendor) ?? []);
+        if (!snapshots.length) throw new UsageError("No stores are synced; run `fs stores sync` first.");
+        const found = searchStores(snapshots, args.words.join(" "), args.descriptions);
+        if (!found.length) {
+            print("No products match.");
+            return 1;
+        }
+        for (const { vendor, product, variants } of found.slice(0, Math.max(0, args.limit))) {
+            print(`${vendor}  ${product.title}  ${product.url}`);
+            for (const variant of variants) {
+                const title = variant.title === "Default Title" ? "" : `  ${variant.title}`;
+                const stock = variant.available ? "" : "  (unavailable)";
+                const price = variant.price ? `  $${variant.price}` : "";
+                print(`    ${variant.sku || "(no SKU)"}${price}${title}${stock}`);
+            }
+        }
+        if (found.length > args.limit) print(`…and ${found.length - args.limit} more; --limit lists more.`);
+    } catch (error) {
+        if (error instanceof StoreError) throw new UsageError(error.message);
+        throw error;
+    }
+    return 0;
+}
+
 async function stepCommand(_config: Config, args: Args): Promise<number> {
     const { StepError, StepFile } = await import("./step.ts");
     let trimmed: string;
@@ -2430,6 +2494,7 @@ const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
     gen,
     icons: iconsCommand,
     cots: cotsCommand,
+    stores: storesCommand,
     fsdoc: fsdocCommand,
     step: stepCommand,
     unlink: unlinkCommand,

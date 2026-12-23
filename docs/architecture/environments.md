@@ -516,8 +516,7 @@ Cloudflare token can be read.
    artifact's bundle as `main` with `no_bundle`, its assets, no Workflows, and
    a `previews` block pointing at this Preview's resources. The artifact's own
    wrangler config is never read. It also sets a random `RENDER_TICKET_SECRET`
-   for this deploy, and uploads OpenCascade's WebAssembly to the parts cache,
-   for the browser's renderer.
+   for this deploy.
 7. A new D1 gets a copy of staging's: `wrangler d1 export` of staging's, run
    into the new one, then `strip-staging.sql`. That deletes staging's
    webhooks and `preview_settings`. If the copy fails, the job deletes the new
