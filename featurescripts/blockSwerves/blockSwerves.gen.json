@@ -1,0 +1,17 @@
+{
+  "source": "featurescripts/blockSwerves/blockSwerveTables.ts",
+  "studios": {
+    "wcpX2": {
+      "name": "Block Swerve X2",
+      "feature": "wcpX2Block",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "wcpX2s": {
+      "name": "Block Swerve X2S",
+      "feature": "wcpX2sBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    }
+  }
+}
