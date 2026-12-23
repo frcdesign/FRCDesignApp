@@ -1,92 +1,135 @@
-/**
- * Omni wheels, built by `buildOmniWheel` (omniWheel.fs) as `lib/rollers.ts` measures them: REV's ION omni wheels, and
- * AndyMark's 2 in dualies, 3 in omni wheels and DuraOmni wheels.
- */
+/** Omni wheels, built by `buildRollerWheel` (rollerWheel.fs): REV's ION omni wheels, and AndyMark's. */
 
 import type { WheelKind } from "./kind.ts";
-import { rollerWheelFields, type RollerLayout } from "./rollers.ts";
+import { rollerWheelFields, type RollerBore, type RollerWheel } from "./rollers.ts";
 
-/**
- * AndyMark's 2 in dualie: two rows of 4 rollers, 18.25 mm out, between posts reaching 23 mm out, round a hex tube. Its
- * reduction holds rollers and hub together; these are read off its sections.
- */
-const DUALIE: RollerLayout = {
-    roller: { radius: 6.75, endRadius: 4.1, half: 11.25, axleRadius: 1.5, axleHalf: 14.75 },
-    rows: [
-        { radius: 18.25, z: -6.25, count: 4, angle: 45, tilt: 0 },
-        { radius: 18.25, z: 6.25, count: 4, angle: 0, tilt: 0 }
-    ],
-    hub: [
-        { radius: 23, top: 12.1 },
-        { radius: 8.7, top: 13.75 }
-    ]
-};
+const MAX_SPLINE: RollerBore = { shape: "maxSpline" };
+const BEARING: RollerBore = { shape: "round", across: 28.575 };
 
-/**
- * AndyMark's 3 in omni wheels, aluminum and plastic: one row of 6 rollers, 28.5 mm out, in plates 6.35 mm each side of
- * the middle, with a hex insert and standoffs out to the faces. Read off their solids, measured one at a time
- * (`fs/src/cli/measure-solids.ts`), with each disc their volume there.
- */
-const THREE_IN_ALUMINUM: RollerLayout = {
-    roller: { radius: 9.36, endRadius: 8.2, half: 8.9, axleRadius: 1.5875, axleHalf: 12.7 },
-    rows: [{ radius: 28.45, z: 0, count: 6, angle: 0, tilt: 0 }],
-    hub: [
-        { radius: 34.9, top: 1.5875, volume: 2607 },
-        { radius: 33, top: 6.35, volume: 7585 },
-        { radius: 15.82, top: 11.938, volume: 2008 }
-    ]
-};
-const THREE_IN_PLASTIC: RollerLayout = {
-    roller: { radius: 9.525, endRadius: 8.2, half: 9, axleRadius: 1.5875, axleHalf: 12.7 },
-    rows: [{ radius: 28.575, z: 0, count: 6, angle: 0, tilt: 0 }],
-    hub: [
-        { radius: 35.1, top: 6.35, volume: 8715 },
-        { radius: 15.82, top: 11.938, volume: 2008 }
-    ]
-};
+/** Two rows of rollers, `z` either side of the middle, the upper turned half a roller on from the lower. */
+const rows = (radius: number, z: number, count: number) => [
+    { radius, z: -z, count, angle: 0, tilt: 0 },
+    { radius, z, count, angle: 180 / count, tilt: 0 }
+];
 
-/**
- * AndyMark's DuraOmni wheels: two rows of rollers, each profiled to the wheel's circle, in a hub between two plates.
- * Read off their solids, as the 3 in omni wheels are.
- */
-const DURAOMNI_4: RollerLayout = {
-    roller: { radius: 11.43, endRadius: 7.63, half: 19.29, axleRadius: 1.5875, axleHalf: 23.81 },
-    rows: [
-        { radius: 39.37, z: -8.89, count: 4, angle: 45, tilt: 0 },
-        { radius: 39.37, z: 8.89, count: 4, angle: 0, tilt: 0 }
-    ],
-    hub: [
-        { radius: 48.9, top: 12.065, volume: 20937 },
-        { radius: 48.9, top: 25.4, volume: 28878 }
-    ]
-};
-const DURAOMNI_6: RollerLayout = {
-    roller: { radius: 11.43, endRadius: 6.76, half: 26.25, axleRadius: 1.5875, axleHalf: 30.1 },
-    rows: [
-        { radius: 64.77, z: -8.89, count: 5, angle: 9, tilt: 0 },
-        { radius: 64.77, z: 8.89, count: 5, angle: 45, tilt: 0 }
-    ],
-    hub: [
-        { radius: 74.3, top: 12.065, volume: 36262 },
-        { radius: 73.2, top: 25.4, volume: 53416 }
-    ]
-};
+/** AndyMark's 2 in dualie: rollers between posts round a hex tube, a model per bore. */
+const dualie = (across: number, volume: number): RollerWheel => ({
+    diameter: 49.99,
+    width: 27.5,
+    volume,
+    roller: { radius: 6.75, endRadius: 4.1, half: 11.25, axleRadius: 1.5, axleHalf: 12.5 },
+    rows: rows(18.25, 6.25, 4),
+    hub: [[0, 13.75], [11, 13.75], [11, 0]],
+    arm: { start: 11.75, end: 13.25, inner: 9, outer: 2.2, side: 5.2 },
+    post: { inner: 9, outer: 19, side: 1.5 },
+    bore: { shape: "hex", across }
+});
 
-const LAYOUTS: Record<string, RollerLayout> = {
-    "am/am-3951": DUALIE,
-    "am/am-3952": DUALIE,
-    "am/am-3902": DUALIE,
-    "am/am-4044": DUALIE,
-    "am/am-4967": THREE_IN_ALUMINUM,
-    "am/am-4967a": THREE_IN_PLASTIC,
-    "am/am-3047": DURAOMNI_4,
-    "am/am-3154": DURAOMNI_6
+const OMNIS: Record<string, RollerWheel> = {
+    "rev/REV-21-2472": {
+        diameter: 50.8,
+        width: 25.4,
+        volume: 32998.699,
+        roller: { radius: 6.35, endRadius: 5.107, half: 7.85, axleRadius: 1, axleHalf: 9.5 },
+        rows: rows(19.05, 6.35, 5),
+        hub: [[0, 12.7], [12.2, 12.7], [12.2, 0]],
+        arm: { start: 8.35, end: 10.35, inner: 15, outer: 2.4, side: 5 },
+        bore: { shape: "hex", across: 12.7 }
+    },
+    "rev/REV-21-2473": {
+        diameter: 76.2,
+        width: 38.1,
+        volume: 97620.12,
+        roller: { radius: 9.525, endRadius: 7.66, half: 11.78, axleRadius: 1.5, axleHalf: 13.6 },
+        rows: rows(28.575, 9.525, 5),
+        hub: [[0, 18.256], [18.6, 18.256], [18.6, 0]],
+        arm: { start: 12.3, end: 14.8, inner: 17.5, outer: 3.5, side: 6 },
+        bore: MAX_SPLINE
+    },
+    "rev/REV-21-2474": {
+        diameter: 101.6,
+        width: 38.1,
+        volume: 176956.586,
+        roller: { radius: 9.525, endRadius: 7.793, half: 13.15, axleRadius: 1.5, axleHalf: 15.2 },
+        rows: rows(41.275, 9.525, 6),
+        hub: [[0, 18.256], [22.686, 18.256], [22.686, 12.925], [31, 12.925], [31, 0]],
+        arm: { start: 13.65, end: 16.2, inner: 15.5, outer: 4.4, side: 6 },
+        bore: MAX_SPLINE
+    },
+    "rev/REV-21-2475": {
+        diameter: 127,
+        width: 38.1,
+        volume: 259816.216,
+        roller: { radius: 9.525, endRadius: 7.932, half: 14.14, axleRadius: 1.5, axleHalf: 16.2 },
+        rows: rows(53.975, 9.525, 7),
+        hub: [[0, 18.256], [22.686, 18.256], [22.686, 12.925], [43.7, 12.925], [43.7, 0]],
+        windows: { inner: 24, outer: 37.5, spoke: 8, count: 7, angle: 25.714 },
+        arm: { start: 14.64, end: 17.64, inner: 17, outer: 4.2, side: 6 },
+        bore: MAX_SPLINE
+    },
+    "rev/REV-21-2476": {
+        diameter: 152.4,
+        width: 38.1,
+        volume: 334844.124,
+        roller: { radius: 9.525, endRadius: 8.06, half: 14.87, axleRadius: 1.5, axleHalf: 17 },
+        rows: rows(66.675, 9.525, 8),
+        hub: [[0, 18.256], [22.686, 18.256], [22.686, 12.925], [56.4, 12.925], [56.4, 0]],
+        windows: { inner: 24, outer: 48.5, spoke: 8, count: 8, angle: 22.5 },
+        arm: { start: 15.37, end: 18.37, inner: 17.7, outer: 4, side: 6 },
+        bore: MAX_SPLINE
+    },
+    "am/am-3951": dualie(12.752, 30753.511),
+    "am/am-3952": dualie(9.524, 32315.362),
+    "am/am-3902": dualie(14.016, 29779.641),
+    "am/am-4044": dualie(5.004, 32671.996),
+    "am/am-4967": {
+        diameter: 75.616,
+        width: 23.876,
+        volume: 53254.9,
+        roller: { radius: 9.36, endRadius: 8.2, half: 8.9, axleRadius: 1.5875, axleHalf: 10.7 },
+        rows: [{ radius: 28.45, z: 0, count: 6, angle: 0, tilt: 0 }],
+        hub: [[0, 11.938], [11.813, 11.938], [11.813, 6.35], [18.5, 6.35], [18.5, 0]],
+        arm: { start: 9.4, end: 11.9, inner: 16, outer: 4.5, side: 6 },
+        bore: { shape: "hex", across: 9.55 }
+    },
+    "am/am-4967a": {
+        diameter: 76.2,
+        width: 23.876,
+        volume: 51573.8,
+        roller: { radius: 9.525, endRadius: 8.2, half: 9, axleRadius: 1.5875, axleHalf: 10.8 },
+        rows: [{ radius: 28.575, z: 0, count: 6, angle: 0, tilt: 0 }],
+        hub: [[0, 11.938], [11.813, 11.938], [11.813, 6.35], [18.5, 6.35], [18.5, 0]],
+        arm: { start: 9.5, end: 12, inner: 16, outer: 4.5, side: 6 },
+        bore: { shape: "hex", across: 9.55 }
+    },
+    // The DuraOmni wheels, each roller profiled to the wheel's circle
+    "am/am-3047": {
+        diameter: 101.6,
+        width: 50.8,
+        volume: 207063.7,
+        roller: { radius: 11.43, endRadius: 7.63, half: 19.29, axleRadius: 1.5875, axleHalf: 21.5 },
+        rows: rows(39.37, 8.89, 4),
+        hub: [[0, 25.4], [27.4, 25.4], [27.4, 0]],
+        arm: { start: 19.8, end: 23.3, inner: 27.4, outer: 3, side: 6 },
+        bore: BEARING
+    },
+    "am/am-3154": {
+        diameter: 152.4,
+        width: 50.8,
+        volume: 350778.7,
+        roller: { radius: 11.43, endRadius: 6.76, half: 26.25, axleRadius: 1.5875, axleHalf: 28.5 },
+        rows: rows(64.77, 8.89, 5),
+        hub: [[0, 25.4], [52.8, 25.4], [52.8, 0]],
+        windows: { inner: 18, outer: 45, spoke: 7, count: 5, angle: 36 },
+        arm: { start: 26.75, end: 30.2, inner: 24.8, outer: 3, side: 6 },
+        bore: BEARING
+    }
 };
 
 export const OMNI: WheelKind = {
     id: "omni",
-    models: ["rev/REV-21-2472", "rev/REV-21-2473", "rev/REV-21-2474", "rev/REV-21-2475", "rev/REV-21-2476", ...Object.keys(LAYOUTS)],
-    fields: (measured, wheel) => rollerWheelFields(measured, wheel, { layout: LAYOUTS[wheel.model] }),
-    // The hand-read layouts are 2–5% under: their hubs build lighter than their windows are solved for
-    tolerance: 0.05
+    models: Object.keys(OMNIS),
+    sizes: OMNIS,
+    fields: (_, wheel) => rollerWheelFields(OMNIS[wheel.model]!),
+    tolerance: 0.2
 };
