@@ -80,8 +80,8 @@ export function configuration(studio: ConfiguredStudio, choices: Readonly<Record
         }
         if (input.kind === "variable") {
             const typed = choices[input.id] ?? input.defaultOption;
-            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't an integer from ${input.min} to ${input.max}`);
-            combination[input.id] = String(Number(typed));
+            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't ${input.range}`);
+            combination[input.id] = input.units === undefined ? String(Number(typed)) : typed.trim();
             continue;
         }
         const options = input.kind === "boolean" ? ["false", "true"] : input.options.filter((option) => shows(option, combination)).map((option) => option.id);
@@ -110,7 +110,7 @@ function quantity(value: string): string {
 
 function expression(input: Input, chosen: string): string {
     if (input.kind === "boolean" || input.kind === "switch") return chosen === "true" ? "true" : "false";
-    if (input.kind === "variable") return String(Number(chosen));
+    if (input.kind === "variable") return input.units === undefined ? String(Number(chosen)) : quantity(chosen);
     if (input.kind === "text") return JSON.stringify(chosen);
     const option = input.options.find((item) => item.id === chosen);
     if (option === undefined) throw new RenderError(`${input.id}=${chosen} isn't an offered option`);

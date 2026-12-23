@@ -73,6 +73,10 @@ export class Option implements OptionFields {
 
 export type InputKind = "enum" | "length" | "switch" | "boolean" | "variable" | "text";
 
+/** A length variable's units, as its expressions write them (`0.75 in`), and as Onshape's configurations name them. */
+export const LENGTH_UNITS = { in: "inch", mm: "millimeter" } as const;
+export type LengthUnits = keyof typeof LENGTH_UNITS;
+
 export interface InputFields {
     /** The input's id, which configurations are encoded with (`size=NO_10_32;washer=true`). */
     id: string;
@@ -83,13 +87,16 @@ export interface InputFields {
     /**
      * A List of `options` configuring an enum (`enumName` its type), a length, or a boolean (`switch`: options `false`
      * and `true`, which unlike a checkbox's can show by any number of conditions), a checkbox configuring a boolean, or
-     * a variable typed in, which the feature's parameter reads (`#<id>`): an integer from `min` to `max`, or any text
+     * a variable typed in, which the feature's parameter reads (`#<id>`): an integer from `min` to `max`, a length
+     * from `min` to `max` of its `units`, or any text
      * (`text`), which an `isAnything` parameter reads.
      */
     kind?: InputKind | undefined;
     /** A variable's range. */
     min?: number | undefined;
     max?: number | undefined;
+    /** What a variable's length is in; without, it's an integer. */
+    units?: LengthUnits | undefined;
     enumName?: string | undefined;
     default?: string | undefined;
     /**
@@ -111,6 +118,7 @@ export class Input {
     readonly shownWhen?: Combinations | undefined;
     readonly min?: number | undefined;
     readonly max?: number | undefined;
+    readonly units?: LengthUnits | undefined;
 
     constructor(fields: InputFields) {
         this.id = fields.id;
@@ -123,6 +131,7 @@ export class Input {
         this.shownWhen = fields.shownWhen ?? undefined;
         this.min = fields.min ?? undefined;
         this.max = fields.max ?? undefined;
+        this.units = fields.units ?? undefined;
         this.check();
     }
 
@@ -146,11 +155,12 @@ export class Input {
             if (this.options.length || this.shownWhen !== undefined) {
                 throw new Error(`Input ${this.id} is a variable: it has no options, and always shows`);
             }
-            if (min === undefined || max === undefined || !Number.isInteger(min) || !Number.isInteger(max) || min > max) {
-                throw new Error(`Input ${this.id} is a variable, so it needs an integer min and max`);
+            const bound = this.units === undefined ? Number.isInteger : Number.isFinite;
+            if (min === undefined || max === undefined || !bound(min) || !bound(max) || min > max) {
+                throw new Error(`Input ${this.id} is a variable, so it needs ${this.units === undefined ? "an integer" : "a"} min and max`);
             }
-            if (!isIntegerIn(this.default, min, max)) {
-                throw new Error(`Input ${this.id} has default ${repr(this.default)}, which isn't an integer from ${min} to ${max}`);
+            if (this.default === undefined || !this.takes(this.default)) {
+                throw new Error(`Input ${this.id} has default ${repr(this.default)}, which isn't ${this.range}`);
             }
             return;
         }
@@ -194,10 +204,20 @@ export class Input {
         return this.kind !== "boolean" && !this.typed && this.options.length === 1;
     }
 
-    /** Whether `value` is one the input takes: a variable's integer in range, any text, or one of a List's options. */
+    /** What a variable takes, as an error says it. */
+    get range(): string {
+        const units = this.units === undefined ? "" : ` ${this.units}`;
+        return `${this.units === undefined ? "an integer" : "a length"} from ${this.min}${units} to ${this.max}${units}`;
+    }
+
+    /** Whether `value` is one the input takes: a variable's integer or length in range, any text, or one of a List's options. */
     takes(value: string): boolean {
         if (this.kind === "text") return true;
-        if (this.kind === "variable") return isIntegerIn(value, this.min!, this.max!);
+        if (this.kind === "variable") {
+            if (this.units === undefined) return isIntegerIn(value, this.min!, this.max!);
+            const length = lengthIn(value, this.units);
+            return length !== undefined && length >= this.min! && length <= this.max!;
+        }
         if (this.kind === "boolean") return value === "true" || value === "false";
         return this.optionIds().has(value);
     }
@@ -536,6 +556,12 @@ function isIntegerIn(value: string | undefined, min: number, max: number): boole
     return number >= min && number <= max;
 }
 
+/** The number of `units` in a length written in them (`0.75 in`). */
+function lengthIn(value: string, units: LengthUnits): number | undefined {
+    const match = /^\s*(\d+(?:\.\d+)?|\.\d+)\s*([a-z]+)\s*$/.exec(value);
+    return match !== null && match[2] === units ? Number(match[1]) : undefined;
+}
+
 function optionOf(input: Input, id: string): Option {
     const found = input.options.find((option) => option.id === id);
     if (found === undefined) throw new Error(`Input ${input.id} has no option ${id}`);
@@ -571,13 +597,13 @@ function configurationParameter(input: Input, order: readonly string[]): Json {
             btType: "BTMConfigurationParameterQuantity-1826",
             parameterId: input.id,
             parameterName: input.name,
-            quantityType: "INTEGER",
+            quantityType: input.units === undefined ? "INTEGER" : "LENGTH",
             rangeAndDefault: {
                 btType: "BTQuantityRange-181",
-                units: "",
+                units: input.units === undefined ? "" : LENGTH_UNITS[input.units],
                 minValue: input.min,
                 maxValue: input.max,
-                defaultValue: Number(input.defaultOption)
+                defaultValue: input.units === undefined ? Number(input.defaultOption) : lengthIn(input.defaultOption, input.units)
             }
         };
     }
