@@ -56,7 +56,7 @@ Not synced:
 - `withoutProducts`, for a BigCommerce store.
 
 A part table reads one with `loadStore` (`definitionFiles()`, the code folder, the vendor), so `fs gen` stays offline.
-`fastenerTables.ts` reads its stores' screws and rivets this way (`storeSnapshot`, `storeProducts`, `storeRivets`).
+`fastenerTables.ts` reads its stores' screws, nuts and rivets this way (`storeSnapshot`, `storeProducts`, `storeStock`, `storeRivets`).
 
 A sync changes what tables read, so run `fs gen` after one and review what moved: a new length or part number is the
 store's, but a title the table's pattern misreads shows up as an odd option, like `313/1000 in` from WCP's `.313"`.

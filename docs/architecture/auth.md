@@ -30,7 +30,7 @@ team, plus one owner set by configuration.
 reads.
 
 Bindings (`DB`, `KV`, `BLOB`, `PARTS`, `ASSETS`, the workflows,
-`CLIENT_RELAY`, `EVENT_LOG`) are
+`CLIENT_RELAY`, `EVENT_LOG`, `PERFORMANCE`) are
 declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
 `npx wrangler types` after changing them.
 

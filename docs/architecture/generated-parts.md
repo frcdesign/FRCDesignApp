@@ -44,6 +44,8 @@ Parts modeled by hand aren't generated, whatever their configuration.
 - A list row is one record, and picking it sets the menu's selection to that
   record's. The list's columns are its studio's list parameters, Vendor first
   and the rest in Onshape's order.
+- A list too long to show is split into groups first. Common groups are those
+  holding a part its record calls common, never one the app picks.
 - The hidden parameters settle every pick, so List and Configure insert the
   same selection for the same row.
 

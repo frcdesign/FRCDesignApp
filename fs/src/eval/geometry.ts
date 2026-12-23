@@ -20,7 +20,7 @@ import type { Interpreter } from "./interpreter.ts";
 import { evaluations, type Operation } from "./evaluations.ts";
 import { boolean, coordSystem, enumName, field, idParts, items, line, makerOf, motion, number, OperationError, optionalNumber, plane, vec3, type FeatureId } from "./geometry-values.ts";
 import { keyOfId, modelOf, POINT_TOLERANCE, type GeometryModel } from "./model.ts";
-import { booleanOperation, chamfer, constructionPlane, extrude, fillet, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
+import { booleanOperation, chamfer, constructionPlane, extrude, fillet, offsetFace, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
 import { evaluateQuery, matches } from "./queries.ts";
 import { RecordedSketch } from "./sketch.ts";
 import { sketchRegions, toPiece } from "./regions.ts";
@@ -287,6 +287,12 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         if (!boolean(d.getStr("keepTools"))) for (const tid of tools) if (model.bodies.has(tid)) model.removeBody(tid);
         return undefined;
     });
+    setOperation("opOffsetFace", (_, model, args) => {
+        const d = definitionOf(args);
+        if (boolean(d.getStr("reFillet"))) throw new OperationError("Offsetting faces with their fillets redone isn't supported");
+        offsetFace(model, ids(model, d.getStr("moveFaces")), number(d.getStr("offsetDistance")));
+        return undefined;
+    });
     setOperation("opOffsetWire", (_, model, args) => {
         const d = definitionOf(args);
         const offsets = [optionalNumber(d.getStr("offset1"), 0), optionalNumber(d.getStr("offset2"), 0)];
@@ -386,6 +392,18 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
                 model.attributes = model.attributes.filter((each) => !(each.entity === tid && name !== undefined && each.name === name));
                 if (attribute !== undefined) model.attributes.push({ entity: tid, name, value: attribute });
             }
+            return undefined;
+        })
+    );
+    set(
+        "removeAttributes",
+        operation((_, model, args) => {
+            const d = definitionOf(args, 1);
+            const entities = d.getStr("entities");
+            const tids = entities === undefined ? undefined : new Set(ids(model, entities));
+            const pattern = d.getStr("attributePattern");
+            // Named ones are only removed by setting them to undefined
+            model.attributes = model.attributes.filter((each) => each.name !== undefined || !(tids?.has(each.entity) ?? true) || !matches(each.value, pattern));
             return undefined;
         })
     );

@@ -60,7 +60,7 @@ interface AutoAssemblyState extends Choices {
     setStopFace: (stopFace: OnshapeSelection[]) => void;
 }
 
-/** Each washer's and the nut's vendor follows the screw's, but where it's specified; each settles back to one making it. */
+/** Each washer's vendor follows the screw's, but where it's specified; each settles back to one making it. */
 function withVendor(
     parts: Choices["parts"],
     vendor: string,
@@ -71,8 +71,8 @@ function withVendor(
             ? parts[part]
             : { ...parts[part], [StudioInput.VENDOR]: vendor };
     return {
+        ...parts,
         [Part.SCREW_WASHER]: follow(Part.SCREW_WASHER),
-        [Part.NUT]: follow(Part.NUT),
         [Part.NUT_WASHER]: follow(Part.NUT_WASHER)
     };
 }
@@ -120,6 +120,17 @@ function followedParts(
         }
     }
     return isChanged ? { parts, added } : undefined;
+}
+
+/** Version 1 saved the screw's vendor as the nut's; an earlier version's choices don't fit these. */
+export function migrateChoices(persisted: unknown, version: number): Choices {
+    if (version !== 1) {
+        return defaultChoices();
+    }
+    const choices = persisted as Choices;
+    const nut = { ...choices.parts[Part.NUT] };
+    delete nut[StudioInput.VENDOR];
+    return { ...choices, parts: { ...choices.parts, [Part.NUT]: nut } };
 }
 
 export const useAutoAssemblyStore = create<AutoAssemblyState>()(
@@ -235,7 +246,7 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
         }),
         {
             name: "autoAssembly",
-            version: 1,
+            version: 2,
             storage: createJSONStorage(() => localStorage),
             // Picks belong to the assembly open now, not the next one
             partialize: (state): Choices => ({
@@ -246,8 +257,7 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                 parts: state.parts,
                 added: state.added
             }),
-            // An earlier version's choices don't fit these; they're settled on read anyway
-            migrate: () => defaultChoices()
+            migrate: migrateChoices
         }
     )
 );

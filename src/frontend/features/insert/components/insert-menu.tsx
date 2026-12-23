@@ -139,6 +139,12 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         report?.configurationKey ??
         props.initialConfigurationKey ??
         DEFAULT_CONFIGURATION_KEY;
+    // A relaunch and a restore know the selection, but not yet its key.
+    const isSettling =
+        insertable.isConfigurable &&
+        report === undefined &&
+        props.initialSelection !== undefined &&
+        props.initialConfigurationKey === undefined;
     useThumbnailWaitTip(configurationKey);
     const canFasten = useCanFasten(insertable);
     // What the preview stops following for a signed-out caller.
@@ -307,6 +313,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                             configurationKey={configurationKey}
                             selection={report?.selection ?? selection ?? {}}
                             isGenerated={insertable.isGenerated}
+                            isSettling={isSettling}
                         />
                     )}
                 </Stack>

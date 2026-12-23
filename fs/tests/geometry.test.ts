@@ -426,6 +426,122 @@ export function offsetWire(context is Context, id is Id)
             });
     return evArea(context, { "entities" : qCreatedBy(id + "offset", EntityType.FACE) }) / millimeter ^ 2;
 }
+
+function offsetBy(context is Context, id is Id, faces is Query, distance is number)
+{
+    opOffsetFace(context, id, { "moveFaces" : faces, "offsetDistance" : distance * millimeter });
+}
+
+/** A hexagonal hole's walls moved in, then what they're still found by: what made them, and an attribute. */
+export function offsetHole(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const walls = qCreatedBy(id + "cut", EntityType.FACE);
+    const wall = evaluateQuery(context, walls)[0];
+    setAttribute(context, { "entities" : wall, "name" : "wall", "attribute" : 7 });
+    offsetBy(context, id + "offset", walls, 0.5);
+    return [mm3(context, plate), size(evaluateQuery(context, walls)), getAttribute(context, { "entity" : wall, "name" : "wall" })];
+}
+
+/** A box with a rounded edge: its sides moved out, then its top down. */
+export function offsetRounded(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opFillet(context, id + "fillet", { "entities" : edgeAt(body, vector(0, 0, 5)), "radius" : 2 * millimeter });
+    const faces = qOwnedByBody(body, EntityType.FACE);
+    const ends = faces->qParallelPlanes(Z_DIRECTION, true);
+    offsetBy(context, id + "sides", qSubtraction(faces, ends), 1);
+    const sides = mm3(context, body);
+    offsetBy(context, id + "top", faces->qParallelPlanes(Z_DIRECTION, false), -4);
+    return [sides, mm3(context, body)];
+}
+
+/** A 1 mm chamfer moved in until it's 2 mm. */
+export function offsetChamfer(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    opChamfer(context, id + "chamfer", { "entities" : edgeAt(body, vector(0, 0, 5)), "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
+    offsetBy(context, id + "offset", qCreatedBy(id + "chamfer", EntityType.FACE), -sqrt(0.5));
+    return mm3(context, body);
+}
+
+/** The side of a cone from 5 to 2 mm radius, 4 mm high, moved out 0.8 mm: a 3-4-5 triangle's slope, so both grow 1 mm. */
+export function offsetCone(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
+    skPolyline(sketch, "half", { "points" : [vector(0, 0) * millimeter, vector(5, 0) * millimeter, vector(2, 4) * millimeter, vector(0, 4) * millimeter, vector(0, 0) * millimeter] });
+    skSolve(sketch);
+    opRevolve(context, id + "cone", { "entities" : qSketchRegion(id + "sketch"), "axis" : line(WORLD_ORIGIN, Z_DIRECTION), "angleForward" : 2 * PI * radian });
+    const body = bodies(id + "cone");
+    offsetBy(context, id + "offset", qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.CONE), 0.8);
+    return mm3(context, body);
+}
+
+/** Every face of a 5 mm radius, 4 mm high disk whose top edge is rounded by 1 mm, moved out 1 mm. */
+export function offsetRoundedDisk(context is Context, id is Id)
+{
+    fCylinder(context, id + "disk", { "bottomCenter" : vector(0, 0, 0) * millimeter, "topCenter" : vector(0, 0, 4) * millimeter, "radius" : 5 * millimeter });
+    const body = bodies(id + "disk");
+    opFillet(context, id + "fillet", { "entities" : edgeAt(body, vector(5, 0, 4)), "radius" : 1 * millimeter });
+    const before = mm3(context, body);
+    offsetBy(context, id + "offset", qOwnedByBody(body, EntityType.FACE), 1);
+    return [before, mm3(context, body)];
+}
+
+/** A parabola's wall moved in, then the flat top moved up, with the spline going along. */
+export function offsetSplineWall(context is Context, id is Id)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    skFitSpline(sketch, "spline", { "points" : [vector(-3, 0) * millimeter, vector(0, 2) * millimeter, vector(3, 0) * millimeter] });
+    skLineSegment(sketch, "line", { "start" : vector(3, 0) * millimeter, "end" : vector(-3, 0) * millimeter });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(id + "sketch"), "direction" : Z_DIRECTION, "endBound" : BoundingType.BLIND, "endDepth" : 3 * millimeter });
+    const body = bodies(id + "extrude");
+    const area = mm3(context, body) / 3;
+    offsetBy(context, id + "top", qCapEntity(id + "extrude", CapType.END, EntityType.FACE), 2);
+    const taller = mm3(context, body) / area;
+    const wall = qSubtraction(qNonCapEntity(id + "extrude", EntityType.FACE), qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.PLANE));
+    offsetBy(context, id + "wall", wall, -0.5);
+    const bounds = evBox3d(context, { "topology" : body, "tight" : true });
+    return [taller, bounds.maxCorner[1] / millimeter, bounds.minCorner[1] / millimeter];
+}
+
+/** Which offsets fail, leaving the body as it was. */
+export function offsetsTooFar(context is Context, id is Id)
+{
+    const plate = hexPlate(context, id);
+    const walls = qCreatedBy(id + "cut", EntityType.FACE);
+    const top = qOwnedByBody(plate, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, false);
+    const side = qOwnedByBody(plate, EntityType.FACE)->qParallelPlanes(X_DIRECTION, false);
+    const block = box(context, id + "block", vector(20, 0, 0), vector(30, 10, 10));
+    opFillet(context, id + "fillet", { "entities" : edgeAt(block, vector(20, 0, 5)), "radius" : 2 * millimeter });
+    // A blind hole, whose bottom is moved out the far side of the block
+    fCylinder(context, id + "drill", { "bottomCenter" : vector(26, 6, 5) * millimeter, "topCenter" : vector(26, 6, 10) * millimeter, "radius" : 1 * millimeter });
+    opBoolean(context, id + "blind", { "tools" : bodies(id + "drill"), "targets" : block, "operationType" : BooleanOperationType.SUBTRACTION });
+    const bottom = qCreatedBy(id + "blind", EntityType.FACE)->qGeometry(GeometryType.PLANE);
+    const before = [mm3(context, plate), mm3(context, block)];
+    const attempts = [
+            // The hole closes up, grows past the plate, and is passed by the plate's top and side
+            [walls, 4], [walls, -7], [top, -6], [side, -7],
+            // The rounded edge without the sides it goes into
+            [qCreatedBy(id + "fillet", EntityType.FACE), 1],
+            [bottom, -6]
+        ];
+    var failed = [];
+    for (var i, attempt in attempts)
+    {
+        try silent
+        {
+            offsetBy(context, id + ("offset" ~ i), attempt[0], attempt[1]);
+            failed = append(failed, 0);
+        }
+        catch
+        {
+            failed = append(failed, 1);
+        }
+    }
+    return append(failed, before == [mm3(context, plate), mm3(context, block)] ? 1 : 0);
+}
 `;
 
 beforeAll(async () => {
@@ -492,6 +608,11 @@ it("builds arcs as arcs, and intersects bodies", () => {
 const hexagon = (radius: number) => (3 * Math.sqrt(3) * radius ** 2) / 2;
 /** A frustum of 1 mm between areas. */
 const frustum = (a: number, b: number) => (a + b + Math.sqrt(a * b)) / 3;
+/** The volume of a disk whose top edge is rounded, by Pappus's theorem. */
+const roundedDisk = (radius: number, height: number, round: number) => {
+    const corner = (1 - Math.PI / 4) * round ** 2;
+    return Math.PI * radius ** 2 * height - 2 * Math.PI * corner * (radius - round + round / (6 * (1 - Math.PI / 4)));
+};
 
 it.each<[string, number | number[]]>([
     ["wallsFacingIn", [6, 6]],
@@ -510,7 +631,14 @@ it.each<[string, number | number[]]>([
     ["faceQueries", [2, 1, 10, 4, 2, 5, 10, 1]],
     ["tracked", [2, 1, 1, 3]],
     ["sketchPointAxis", [1, 2, 7, 0, 0, 1, 1]],
-    ["offsetWire", 2 * ((Math.PI / 2) * 3 + 4)]
+    ["offsetWire", 2 * ((Math.PI / 2) * 3 + 4)],
+    ["offsetHole", [2000 - 5 * hexagon(4 - 1 / Math.sqrt(3)), 6, 7]],
+    ["offsetRounded", [1440 - (1 - Math.PI / 4) * 90, (144 - (1 - Math.PI / 4) * 9) * 6]],
+    ["offsetChamfer", 980],
+    ["offsetCone", 84 * Math.PI],
+    ["offsetRoundedDisk", [roundedDisk(5, 4, 1), roundedDisk(6, 6, 2)]],
+    ["offsetSplineWall", [5, 1.5, 0]],
+    ["offsetsTooFar", [1, 1, 1, 1, 1, 1, 1]]
 ])("%s measures %j", (name, expected) => {
     const context = evaluator.eval("newContextWithDefaults()");
     const found = toPlain(evaluator.eval(`${name}(context, makeId("test"))`, "measures.fs", { context }));

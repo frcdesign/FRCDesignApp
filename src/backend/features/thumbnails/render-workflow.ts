@@ -19,7 +19,7 @@ import { type ConfigurationKey } from "../configurations/contract";
 import { ThumbnailSize } from "./contract";
 import { putThumbnail } from "./store";
 import { pushThumbnailRendered } from "../push/notify";
-import { failFastOnLongLimits } from "../../lib/workflow-steps";
+import { countWorkflow, failFastOnLongLimits } from "../../lib/workflow-steps";
 
 /** One stored size: where it goes, and what to ask Onshape for. */
 export interface RenderTarget {
@@ -56,7 +56,20 @@ export class RenderThumbnailWorkflow extends WorkflowEntrypoint<
     AppBindings,
     RenderThumbnailParams
 > {
-    async run(
+    run(
+        event: WorkflowEvent<RenderThumbnailParams>,
+        step: WorkflowStep
+    ): Promise<void> {
+        return countWorkflow(
+            this.env,
+            "thumbnails",
+            "render-thumbnail",
+            step,
+            (counted) => this.render(event, counted)
+        );
+    }
+
+    private async render(
         event: WorkflowEvent<RenderThumbnailParams>,
         step: WorkflowStep
     ): Promise<void> {

@@ -10,3 +10,13 @@ export function useHasRoom(minWidth: number): boolean {
         getInitialValueInEffect: false
     });
 }
+
+/**
+ * Whether a short list should search as it's typed in. On a touchscreen a
+ * search field opens the keyboard, which moves the field out from under its list.
+ */
+export function useSearchesSelects(): boolean {
+    return !useMediaQuery("(pointer: coarse)", false, {
+        getInitialValueInEffect: false
+    });
+}

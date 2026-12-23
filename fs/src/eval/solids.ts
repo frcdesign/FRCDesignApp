@@ -8,7 +8,8 @@
  */
 
 import type * as Brepkit from "brepkit-wasm";
-import { pointAt, reversed, type Piece, type Region, type RegionLoop } from "./regions.ts";
+import { OffsetError, offsetFaces, type Brep } from "./offset-faces.ts";
+import { boundFace, pointAt, reversed, type Piece, type Region, type RegionLoop } from "./regions.ts";
 import type { Point } from "./sketch.ts";
 import { revolvedStep } from "./revolved.ts";
 import { add, cross, dot, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
@@ -103,6 +104,7 @@ export class Solids {
     private readonly regions = new Map<number, { region: Region; frame: Frame }>();
 
     private readonly surfaces = new Map<number, Surface>();
+    private readonly outward = new Map<number, boolean>();
 
     constructor() {
         if (brepkit === undefined) throw new Error("Modeling geometry needs brepkit: await loadGeometryKernel() first");
@@ -390,6 +392,64 @@ export class Solids {
         return front?.length && back?.length ? { front, back } : undefined;
     }
 
+    /** A solid with some of its faces moved `distance` out of it, and what each of its faces, edges and vertices was. */
+    offsetFaces(solid: number, faces: readonly number[], distance: number): { shape: Shape; origins: Record<EntityKind, Map<number, number>> } {
+        const brep = JSON.parse(this.kernel.toBrepJson(solid)) as Brep;
+        const outward = (face: number, p: Vec3) => this.normal(face, scale(p, 1 / MM));
+        const made = this.kernel.fromBREP(JSON.stringify(offsetFaces(brep, new Set(faces), distance * MM, outward)));
+        const all = (of: number): Record<EntityKind, Uint32Array> => ({
+            FACE: this.kernel.getSolidFaces(of),
+            EDGE: this.kernel.getSolidEdges(of),
+            VERTEX: this.kernel.getSolidVertices(of)
+        });
+        const [before, after] = [all(solid), all(made)];
+        const origins = {
+            FACE: new Map(pairs(after.FACE, before.FACE)),
+            EDGE: new Map(pairs(after.EDGE, before.EDGE)),
+            VERTEX: new Map(pairs(after.VERTEX, before.VERTEX))
+        };
+        const moving = new Set(faces);
+        // Those around the faces that moved, and those that go on from them
+        const corners = new Set([...after.FACE].filter((face) => moving.has(origins.FACE.get(face)!)).flatMap((face) => [...this.kernel.getFaceVertices(face)]));
+        const changed = [...after.EDGE].filter((edge) => [...this.kernel.getEdgeVertexHandles(edge)].some((vertex) => corners.has(vertex)));
+        if (this.kernel.validateSolid(made) > 0 || !this.isClear(made, changed)) {
+            throw new OffsetError("The offset is too large: its faces would run into others");
+        }
+        return { shape: this.shapeOf(made), origins };
+    }
+
+    /** Whether some of a solid's edges bound its flat faces without crossing, and don't go through any other face. */
+    private isClear(solid: number, edges: readonly number[]): boolean {
+        const faces = [...this.kernel.getSolidFaces(solid)].map((face) => ({ face, ends: new Set(this.kernel.getFaceVertices(face)), edges: new Set(this.faceEdges(face)) }));
+        for (const { face, edges: own } of faces) {
+            const surface = this.surface(face);
+            if (surface.type !== "plane" || !edges.some((edge) => own.has(edge))) continue;
+            const x = perpendicular(surface.normal);
+            const frame: Frame = { origin: surface.origin, x, y: cross(surface.normal, x), normal: surface.normal };
+            if (!boundFace(this.faceLoops(face).map((loop) => loop.map((edge) => this.outline(edge, frame))))) return false;
+        }
+        const boxes = lazily((face: number) => boxAround(this.faceTriangles(face).points));
+        for (const edge of edges) {
+            const curve = this.edgeCurve(edge);
+            if (curve.type !== "line") continue;
+            const around = boxAround([curve.start, curve.end]);
+            const length = norm(sub(curve.end, curve.start));
+            const [start, end] = this.kernel.getEdgeVertexHandles(edge) as unknown as [number, number];
+            for (const { face, ends } of faces) {
+                if (ends.has(start) || ends.has(end) || !overlap(around, boxes(face))) continue;
+                if (this.crossings(face, [curve.start, curve.direction]).some((t) => t > 0 && t < length)) return false;
+            }
+        }
+        return true;
+    }
+
+    /** An edge in a plane as a piece: one that's neither a line nor an arc by points along it. */
+    private outline(edge: number, frame: Frame): Piece {
+        if (this.edgeCurve(edge).type !== "other") return this.piece(edge, frame);
+        const points = this.samples(edge, 64).map((p): Point => [dot(sub(p, frame.origin), frame.x), dot(sub(p, frame.origin), frame.y)]);
+        return { kind: "spline", start: points[0]!, end: points.at(-1)!, points };
+    }
+
     /** The separate solids a solid is made of. */
     pieces(solid: number): number[] {
         return this.kernel.getSolidFaces(solid).length ? [...this.kernel.getSolidPieces(solid)] : [];
@@ -576,7 +636,12 @@ export class Solids {
 
     /** Whether a round face's solid is inside it (a shaft's, not a hole's), as its triangles are wound. */
     private facesOut(face: number, surface: Surface): boolean {
-        return this.winding(face, (p) => this.normalAt(face, surface, p)) >= 0;
+        let found = this.outward.get(face);
+        if (found === undefined) {
+            found = this.winding(face, (p) => this.normalAt(face, surface, p)) >= 0;
+            this.outward.set(face, found);
+        }
+        return found;
     }
 
     /** How far a face's triangles, wound around the way out of its solid, face along a normal: negative if against it. */
@@ -680,9 +745,18 @@ export class Solids {
 
     /** The axis-aligned bounds of solids. */
     bounds(solids: readonly number[]): [Vec3, Vec3] {
-        const boxes = solids.map((solid) => this.kernel.boundingBox(solid));
-        const corner = (pick: (...values: number[]) => number, at: number) => [0, 1, 2].map((i) => pick(...boxes.map((box) => box[at + i]! / MM))) as Vec3;
-        return [corner(Math.min, 0), corner(Math.max, 3)];
+        return boxAround(solids.flatMap((solid) => this.box(solid)));
+    }
+
+    private box(solid: number): Box {
+        const found = this.kernel.boundingBox(solid);
+        const box: Box = [meters(found), meters(found, 3)];
+        const faces = [...this.kernel.getSolidFaces(solid)];
+        if (!faces.some((face) => this.surface(face).type === "other")) return box;
+        // brepkit's goes around all of a freeform surface, however much of it the face is trimmed to
+        const drawn = boxAround(faces.flatMap((face) => this.faceTriangles(face).points));
+        const side = (at: 0 | 1) => box[at].map((value, i) => (Math.abs(value - drawn[at][i]!) * MM > 2 * MASS_DEFLECTION ? drawn[at][i]! : value)) as Vec3;
+        return [side(0), side(1)];
     }
 
     // Drawing
@@ -768,6 +842,26 @@ export class Solids {
     step(solid: number): string {
         return new TextDecoder().decode(this.kernel.exportStep(solid));
     }
+}
+
+type Box = [Vec3, Vec3];
+
+function boxAround(points: readonly Vec3[]): Box {
+    const corner = (pick: (a: number, b: number) => number) => points.reduce((a, b) => [pick(a[0], b[0]), pick(a[1], b[1]), pick(a[2], b[2])]);
+    return [corner(Math.min), corner(Math.max)];
+}
+
+function overlap(a: Box, b: Box): boolean {
+    return [0, 1, 2].every((i) => (a[0][i]! - b[1][i]!) * MM < TOUCHING && (b[0][i]! - a[1][i]!) * MM < TOUCHING);
+}
+
+/** `find`, called once for each key. */
+function lazily<T>(find: (key: number) => T): (key: number) => T {
+    const found = new Map<number, T>();
+    return (key) => {
+        if (!found.has(key)) found.set(key, find(key));
+        return found.get(key)!;
+    };
 }
 
 function pairs(from: ArrayLike<number>, to: ArrayLike<number>): [number, number][] {

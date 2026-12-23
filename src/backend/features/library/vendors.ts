@@ -82,17 +82,30 @@ export function getLibraryVendors(libraryId: LibraryId): Vendor[] {
     return libraryId === LibraryId.CONFIG_LIB ? FTC_VENDORS : FRC_VENDORS;
 }
 
+/** Drops what spellings of a name differ in: "ThriftyBot" is "The Thrifty Bot". */
+function normalizeVendor(text: string): string {
+    return text
+        .toUpperCase()
+        .replace(/^THE\s+/, "")
+        .replace(/\s+/g, "");
+}
+
 /** Accepts a code or a full name. */
 export function parseVendor(vendor: string | undefined): Vendor | undefined {
-    const text = clean(vendor)?.toUpperCase();
+    const text = normalizeVendor(clean(vendor) ?? "");
     if (!text) {
         return undefined;
     }
     return Object.values(Vendor).find(
         (known) =>
-            known.toUpperCase() === text ||
-            getVendorName(known).toUpperCase() === text
+            normalizeVendor(known) === text ||
+            normalizeVendor(getVendorName(known)) === text
     );
+}
+
+/** What a tag shows: a known vendor's code, or the text itself, as "Generic" is. */
+export function vendorLabel(vendor: string): string {
+    return parseVendor(vendor) ?? vendor;
 }
 
 /** More precise than tagging, which is generic when a part spans vendors. */
