@@ -140,6 +140,7 @@ export class Catalog {
                     }),
                     typed("width", "Width", ranges.width),
                     typed("profileOffset", "Profile offset", ranges.profileOffset),
+                    new Input({ id: "color", name: "Color", parameter: "color", kind: "text", default: spec.color }),
                     checkbox("flanges", "Flanges", true),
                     typed("flangeHeight", "Flange height", ranges.flangeHeight, flanged),
                     typed("flangeWidth", "Flange width", ranges.flangeWidth, flanged),
@@ -155,8 +156,13 @@ export class Catalog {
                     typed("frontBossHeight", "Front boss height", ranges.bossHeight, boredAnd("frontBoss")),
                     checkbox("backBoss", "Back boss", false, bored),
                     typed("backBossWall", "Back boss wall", ranges.bossWall, boredAnd("backBoss")),
-                    typed("backBossHeight", "Back boss height", ranges.bossHeight, boredAnd("backBoss")),
-                    new Input({ id: "color", name: "Color", parameter: "color", kind: "text", default: spec.color })
+                    typed("backBossHeight", "Back boss height", ranges.bossHeight, boredAnd("backBoss"))
+                ],
+                groups: [
+                    { name: "Flanges", driver: "flanges", inputs: ["flanges", "flangeHeight", "flangeWidth", "flangeAngle"] },
+                    { name: "Bore", inputs: ["bore", "boreDiameter", "hexWidth", "boreOffset", "boreChamfer", "chamferDistance"] },
+                    { name: "Front boss", driver: "frontBoss", inputs: ["frontBoss", "frontBossWall", "frontBossHeight"] },
+                    { name: "Back boss", driver: "backBoss", inputs: ["backBoss", "backBossWall", "backBossHeight"] }
                 ],
                 tab: `Custom Pulley (${VENDOR})`,
                 mateConnector: "mateConnector"

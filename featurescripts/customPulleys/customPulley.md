@@ -58,6 +58,9 @@ are typed in (`kind: "quantity"`), in inches for FRC and millimeters for FTC. Th
 Bore diameter and Hex width with their bore, the chamfer's with a round or hex bore, and each boss's with it on. The
 feature ignores what's hidden: Flanges off, no bore, and a spline bore's chamfer.
 
+FRCDesignApp shows the inputs from Flanges on in groups: Flanges, Bore, Front boss and Back boss. Flanges and each boss
+are headed by their own checkbox.
+
 A record is one belt type and bore, so it names every pulley of those: 18 for FRC and 12 for FTC.
 
 Flange height is measured from the belt's pitch line, moved by Profile offset, as Robot pulley's is. The inner face's

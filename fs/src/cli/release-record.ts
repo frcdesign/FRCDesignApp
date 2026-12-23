@@ -35,6 +35,8 @@ const studioSchema = z.object({
     mateConnector: text.optional(),
     topMateConnector: text.optional(),
     bottomMateConnector: text.optional(),
+    /** The headings the app shows its inputs under; `driver` is a checkbox shown as one. */
+    groups: z.array(z.object({ name: text, driver: text.optional(), inputs: z.array(text) })).optional(),
     /** Its tab in the frontend document. */
     frontendElementId: text,
     /** Its tab in `source`. */

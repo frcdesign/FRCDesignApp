@@ -283,12 +283,22 @@ export interface OptionRange {
     readonly tolerance: number;
 }
 
+/** Inputs FRCDesignApp shows under one heading, as an Onshape feature dialog's group is. Onshape's configuration panel has none. */
+export interface InputGroup {
+    name: string;
+    /** A checkbox shown as the heading, which the others show with. */
+    driver?: string | undefined;
+    /** Next to each other in the studio's order, the driver first. */
+    inputs: readonly string[];
+}
+
 export interface ConfiguredStudioFields {
     /** Its key in the definition, like `screw`. */
     name: string;
     /** The constant `defineFeature` is exported as. */
     feature: string;
     inputs: readonly Input[];
+    groups?: readonly InputGroup[] | undefined;
     /** Its tab's name, which `build` finds it by; `name` capitalized when undefined. */
     tab?: string | undefined;
     /** Inputs to factor visibility conditions by before the rest, which are in order. */
@@ -308,6 +318,7 @@ export class ConfiguredStudio {
     readonly name: string;
     readonly feature: string;
     readonly inputs: readonly Input[];
+    readonly groups: readonly InputGroup[];
     readonly tab?: string | undefined;
     readonly factorFirst: readonly string[];
     readonly mateConnector?: string | undefined;
@@ -320,6 +331,7 @@ export class ConfiguredStudio {
         this.name = fields.name;
         this.feature = fields.feature;
         this.inputs = fields.inputs;
+        this.groups = fields.groups ?? [];
         this.tab = fields.tab ?? undefined;
         this.factorFirst = fields.factorFirst ?? [];
         this.mateConnector = fields.mateConnector ?? undefined;
@@ -388,6 +400,32 @@ export class ConfiguredStudio {
             defaults[input.id] = input.defaultOption;
             earlier.set(input.id, input);
         }
+        this.checkGroups();
+    }
+
+    private checkGroups(): void {
+        const order = this.configuredInputs().map((input) => input.id);
+        const grouped = new Set<string>();
+        for (const { name, driver, inputs } of this.groups) {
+            const start = order.indexOf(inputs[0] ?? "");
+            if (start < 0 || !deepEqual(order.slice(start, start + inputs.length), [...inputs])) {
+                throw new Error(`${this.name}: group ${name} isn't inputs next to each other, in order: ${repr([...inputs])}`);
+            }
+            for (const id of inputs) {
+                if (grouped.has(id)) throw new Error(`${this.name}: ${id} is in two groups`);
+                grouped.add(id);
+            }
+            if (driver === undefined) continue;
+            const [first, ...rest] = inputs.map((id) => this.inputs.find((input) => input.id === id)!);
+            if (first!.id !== driver || first!.kind !== "boolean") {
+                throw new Error(`${this.name}: group ${name}'s driver ${driver} isn't a checkbox, first in it`);
+            }
+            const always = rest.find((input) => !input.shownWhen?.every((combination) => combination[driver] === "true"));
+            if (always) throw new Error(`${this.name}: ${always.id} shows without ${driver}, its group's driver`);
+        }
+        if (!grouped.size) return;
+        const late = order.slice(order.findIndex((id) => grouped.has(id))).find((id) => !grouped.has(id));
+        if (late) throw new Error(`${this.name}: ${late} is in no group, so it goes before the groups`);
     }
 
     /** What a vendor makes that Generic doesn't, where Generic is one of its vendors. `fs gen` refuses any. */
@@ -515,7 +553,8 @@ export class ConfiguredStudio {
             feature: this.feature,
             ...(this.mateConnector ? { mateConnector: this.mateConnector } : {}),
             ...(this.topMateConnector ? { topMateConnector: this.topMateConnector } : {}),
-            ...(this.bottomMateConnector ? { bottomMateConnector: this.bottomMateConnector } : {})
+            ...(this.bottomMateConnector ? { bottomMateConnector: this.bottomMateConnector } : {}),
+            ...(this.groups.length ? { groups: this.groups } : {})
         };
     }
 

@@ -875,6 +875,37 @@ describe("configured studios", () => {
         expect(diagnosis.elementId).toBe("new");
     });
 
+    describe("groups", () => {
+        const on = [{ boss: "true" }];
+        const grouped = (...groups: { name: string; driver?: string; inputs: string[] }[]) =>
+            new ConfiguredStudio({
+                name: "s",
+                feature: "f",
+                groups,
+                inputs: [
+                    I("size", "Size", "size", [O("A", "A", "A"), O("B", "B", "B")], { enumName: "Size" }),
+                    I("boss", "Boss", "boss", [], { kind: "boolean" }),
+                    I("wall", "Wall", "wall", [], { kind: "boolean", shownWhen: on }),
+                    I("height", "Height", "height", [], { kind: "boolean" })
+                ]
+            });
+
+        it("are in the manifest, for the app", () => {
+            const groups = [{ name: "Boss", driver: "boss", inputs: ["boss", "wall"] }, { name: "Rest", inputs: ["height"] }];
+            expect(grouped(...groups).manifest().groups).toEqual(groups);
+            expect("groups" in studio().manifest()).toBe(false);
+        });
+
+        it("are refused where the app couldn't show them", () => {
+            const refused = (...groups: Parameters<typeof grouped>) => expect(() => grouped(...groups));
+            refused({ name: "G", inputs: ["boss", "height"] }).toThrow("group G isn't inputs next to each other, in order");
+            refused({ name: "G", inputs: ["wall", "height"] }, { name: "H", inputs: ["height"] }).toThrow("height is in two groups");
+            refused({ name: "G", driver: "size", inputs: ["size", "boss"] }).toThrow("group G's driver size isn't a checkbox, first in it");
+            refused({ name: "G", driver: "boss", inputs: ["boss", "wall", "height"] }).toThrow("height shows without boss, its group's driver");
+            refused({ name: "G", driver: "boss", inputs: ["boss", "wall"] }).toThrow("height is in no group, so it goes before the groups");
+        });
+    });
+
     it("problems are none for a studio kept to the rules", () => {
         expect(studio().problems()).toEqual([]);
         expect(finished().problems()).toEqual([]);

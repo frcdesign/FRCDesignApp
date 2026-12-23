@@ -69,7 +69,7 @@ import { useCanFasten, useTargetElementType } from "../insert-hooks";
 import { UseSource } from "@backend/features/analytics/usage";
 import { FastenSection } from "./fasten-section";
 import { ParameterGrid } from "../../../components/parameter-input";
-import { ParameterGroup } from "../../../components/parameter-group";
+import { FullWidthRow } from "../../../components/parameter-group";
 import { m } from "../../../paraglide/messages";
 import { HoldScope, useRateLimitHold } from "../../../lib/rate-limit-holds";
 import { DownloadStepButton } from "../../download/components/download-step-button";
@@ -227,6 +227,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         modal.close();
     };
 
+    const showsFasten = canFasten && !isSaving && !isList;
     let parameters: ReactNode = null;
     if (insertable.isConfigurable) {
         parameters = (
@@ -239,6 +240,8 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 onReport={setReport}
                 onEdit={onEdit}
                 faulty={faultyParameters(status)}
+                // Beside Fasten, the configuration is a group of its own
+                title={showsFasten ? m.insertMenuConfiguration() : undefined}
             />
         );
     }
@@ -264,15 +267,10 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 <Box display="none">{parameters}</Box>
             </>
         );
-    } else if (canFasten && !isSaving) {
-        // Beside Fasten, the configuration is a group of its own
+    } else if (showsFasten) {
         body = (
             <ParameterGrid>
-                {parameters && (
-                    <ParameterGroup title={m.insertMenuConfiguration()}>
-                        {parameters}
-                    </ParameterGroup>
-                )}
+                {parameters && <FullWidthRow>{parameters}</FullWidthRow>}
                 <FastenSection insertable={insertable} />
             </ParameterGrid>
         );

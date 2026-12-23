@@ -58,7 +58,7 @@ describe("custom pulleys' configurations", () => {
     it("shows only the inputs the bore, flanges and bosses use", () => {
         const { customPulley } = FRC.studios;
         const shown = (choices: Combination) => Object.keys(configuration(customPulley!, choices));
-        expect(shown({ flanges: "false", bore: "NONE" })).toEqual(["beltType", "teeth", "width", "profileOffset", "flanges", "bore", "color"]);
+        expect(shown({ flanges: "false", bore: "NONE" })).toEqual(["beltType", "teeth", "width", "profileOffset", "color", "flanges", "bore"]);
         expect(shown({ bore: "HEX" })).toContain("hexWidth");
         expect(shown({ bore: "ROUND" })).not.toContain("hexWidth");
         expect(shown({ bore: "SPLINE_XS" })).not.toContain("boreChamfer");

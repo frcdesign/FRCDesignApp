@@ -99,6 +99,44 @@ describe("ConfigurationWrapper", () => {
         ]);
     });
 
+    it("shows a group under its heading, its driver as the heading's checkbox", async () => {
+        const user = userEvent.setup();
+        const bore = { name: "Bore" };
+        const boss = { name: "Boss", driver: "hasBoss" };
+        const shownWith = (id: string, value: string) => ({
+            type: VisibilityType.EQUAL as const,
+            id,
+            value
+        });
+        const { lastReport } = renderPanel({
+            parameters: [
+                size,
+                {
+                    ...quantityParam("depth"),
+                    group: bore,
+                    condition: shownWith("size", "large")
+                },
+                { ...boolParam("hasBoss"), group: boss },
+                {
+                    ...quantityParam("height"),
+                    group: boss,
+                    condition: shownWith("hasBoss", "true")
+                }
+            ],
+            records: []
+        });
+
+        // Nothing in it shows
+        await screen.findByText("Boss");
+        expect(screen.queryByText("Bore")).toBeNull();
+        expect(screen.queryByLabelText("hasBoss")).toBeNull();
+        expect(screen.queryByLabelText("height")).toBeNull();
+
+        await user.click(screen.getByRole("checkbox", { name: "Boss" }));
+        expect(lastReport().selection.hasBoss).toBe("true");
+        expect(screen.getByLabelText("height")).toBeTruthy();
+    });
+
     // Collapsed to its value, so every surface holds one spelling of it.
     it("collapses a typed expression to its value", async () => {
         const user = userEvent.setup();

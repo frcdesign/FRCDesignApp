@@ -5,6 +5,47 @@
       "name": "Custom Pulley (Custom)",
       "feature": "customPulley",
       "mateConnector": "mateConnector",
+      "groups": [
+        {
+          "name": "Flanges",
+          "driver": "flanges",
+          "inputs": [
+            "flanges",
+            "flangeHeight",
+            "flangeWidth",
+            "flangeAngle"
+          ]
+        },
+        {
+          "name": "Bore",
+          "inputs": [
+            "bore",
+            "boreDiameter",
+            "hexWidth",
+            "boreOffset",
+            "boreChamfer",
+            "chamferDistance"
+          ]
+        },
+        {
+          "name": "Front boss",
+          "driver": "frontBoss",
+          "inputs": [
+            "frontBoss",
+            "frontBossWall",
+            "frontBossHeight"
+          ]
+        },
+        {
+          "name": "Back boss",
+          "driver": "backBoss",
+          "inputs": [
+            "backBoss",
+            "backBossWall",
+            "backBossHeight"
+          ]
+        }
+      ],
       "location": null,
       "records": [
         {

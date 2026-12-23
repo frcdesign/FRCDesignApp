@@ -12,6 +12,7 @@ import {
     type ConfigurationKey,
     ConfigurationResult,
     ConfigurationParameter,
+    type ParameterGroup,
     SearchRecord
 } from "@backend/features/configurations/contract";
 import {
@@ -24,6 +25,8 @@ import {
     toStoredSelection,
     fillDerivationValues
 } from "@backend/features/configurations/selection";
+import { isParameterShown } from "@backend/features/configurations/utils";
+import { ParameterGroup as ParameterGroupSection } from "../../../components/parameter-group";
 import { useConfigurationQuery } from "../queries";
 import { SectionError } from "../../../components/app-notice";
 import {
@@ -59,6 +62,8 @@ interface ConfigurationWrapperProps {
     onEdit?: () => void;
     /** The ids of the parameters at fault for an error, which are marked. */
     faulty?: string[];
+    /** Heads the parameters in no group of their own; none are headed without it. */
+    title?: string;
 }
 
 function useReportSelection(
@@ -94,7 +99,8 @@ export function ConfigurationWrapper(
         setSelection,
         onReport,
         onEdit,
-        faulty
+        faulty,
+        title
     } = props;
 
     const query = useConfigurationQuery(insertableId, microversionId);
@@ -137,17 +143,21 @@ export function ConfigurationWrapper(
     // A failed fetch also leaves `whole` undefined, so check this first.
     if (query.isError) {
         return (
-            <SectionError
-                title="Failed to load selection."
-                error={query.error}
-            />
+            <Headed title={title}>
+                <SectionError
+                    title="Failed to load selection."
+                    error={query.error}
+                />
+            </Headed>
         );
     }
     if (query.isPending || !whole) {
         return (
-            <Center my="md">
-                <Loader />
-            </Center>
+            <Headed title={title}>
+                <Center my="md">
+                    <Loader />
+                </Center>
+            </Headed>
         );
     }
 
@@ -158,7 +168,22 @@ export function ConfigurationWrapper(
             selection={whole}
             setSelection={editSelection}
             faulty={faulty}
+            title={title}
         />
+    );
+}
+
+interface HeadedProps {
+    title: string | undefined;
+    children: ReactNode;
+}
+
+function Headed(props: HeadedProps): ReactNode {
+    const { title, children } = props;
+    return title ? (
+        <ParameterGroupSection title={title}>{children}</ParameterGroupSection>
+    ) : (
+        children
     );
 }
 
@@ -168,6 +193,26 @@ interface ConfigurationParametersProps {
     selection: Selection;
     setSelection: Dispatch<Selection>;
     faulty?: string[];
+    title?: string;
+}
+
+interface ParameterRun {
+    group: ParameterGroup | undefined;
+    parameters: ConfigurationParameter[];
+}
+
+/** The parameters in order, neighbors of one group together. */
+function groupRuns(parameters: ConfigurationParameter[]): ParameterRun[] {
+    const runs: ParameterRun[] = [];
+    for (const parameter of parameters) {
+        const last = runs.at(-1);
+        if (last && last.group?.name === parameter.group?.name) {
+            last.parameters.push(parameter);
+        } else {
+            runs.push({ group: parameter.group, parameters: [parameter] });
+        }
+    }
+    return runs;
 }
 
 function ConfigurationParameters(
@@ -178,24 +223,59 @@ function ConfigurationParameters(
         isGenerated,
         selection,
         setSelection,
-        faulty
+        faulty,
+        title
     } = props;
+    const { parameters } = configurationResult;
 
-    return (
-        <ParameterGrid>
-            {configurationResult.parameters.map((parameter) => (
-                <ParameterRow
-                    key={parameter.id}
-                    parameter={parameter}
-                    isGenerated={isGenerated}
-                    selection={selection}
-                    setSelection={setSelection}
-                    parameters={configurationResult.parameters}
-                    isFaulty={faulty?.includes(parameter.id)}
-                />
-            ))}
-        </ParameterGrid>
+    const toRow = (parameter: ConfigurationParameter) => (
+        <ParameterRow
+            key={parameter.id}
+            parameter={parameter}
+            isGenerated={isGenerated}
+            selection={selection}
+            setSelection={setSelection}
+            parameters={parameters}
+            isFaulty={faulty?.includes(parameter.id)}
+        />
     );
+
+    const toRun = ({ group, parameters: members }: ParameterRun) => {
+        if (!group) {
+            return (
+                <Headed key={members[0].id} title={title}>
+                    {members.map(toRow)}
+                </Headed>
+            );
+        }
+        const isShown = members.some((parameter) =>
+            isParameterShown(parameter, selection, parameters)
+        );
+        if (!isShown) return null;
+        const driver = members.find(({ id }) => id === group.driver);
+        return (
+            <ParameterGroupSection
+                key={group.name}
+                title={group.name}
+                checked={driver && selection[driver.id] === "true"}
+                onCheckedChange={
+                    driver &&
+                    ((checked) =>
+                        setSelection(
+                            withParameterValue(
+                                selection,
+                                driver,
+                                String(checked)
+                            )
+                        ))
+                }
+            >
+                {members.filter((parameter) => parameter !== driver).map(toRow)}
+            </ParameterGroupSection>
+        );
+    };
+
+    return <ParameterGrid>{groupRuns(parameters).map(toRun)}</ParameterGrid>;
 }
 
 interface ParameterRowProps {
