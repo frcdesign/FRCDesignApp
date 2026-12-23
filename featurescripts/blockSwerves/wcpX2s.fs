@@ -53,10 +53,12 @@ const POCKET = [
 
 // The X2St's motors hang from its deck, under a belt cover
 const X2ST_DRIVE_MOTOR = vector(-0.177, 3.834) * inch;
-const X2ST_DRIVE_RADIUS = 1.1811 * inch;
+const X2ST_DRIVE_RADIUS = 30 * millimeter;
 const X2ST_STEER_RADIUS = 0.8661 * inch;
 const X2ST_DECK_BOTTOM = 4.4313 * inch;
 const X2ST_STEER_HEIGHT = 4.3063 * inch;
+// Its shaft ends inside the housing, below its encoder
+const X2ST_STEER_SHAFT_TOP = 5.375 * inch;
 const X2ST_STEER_SPACER_DIAMETER = 1.7 * inch;
 const X2ST_COVER_RADIUS = 0.786 * inch;
 const X2ST_COVER_HEIGHT = 0.375 * inch;
@@ -167,7 +169,8 @@ export function buildWcpX2s(context is Context, id is Id, definition is map)
                 "center" : isX2st ? NOTCH_CENTER : X2S_STEER_MOTOR,
                 "height" : isX2st ? X2ST_STEER_HEIGHT : FRAME_TOP,
                 "shaftUp" : isX2st,
-                "bump" : isX2st ? vector(-0.15, 0.989) : vector(0, -1)
+                "bump" : isX2st ? vector(-0.15, 0.989) : vector(0, -1),
+                "shaftTop" : isX2st ? X2ST_STEER_SHAFT_TOP : undefined
             });
     uniteAll(context, id, "unite");
 

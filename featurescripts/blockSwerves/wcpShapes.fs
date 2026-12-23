@@ -13,6 +13,8 @@ import(path : "blockMotors/blockMotor.fs", version : "");
  */
 
 export const WCP_TAP_DIAMETER = 0.159 * inch;
+// Past any motor's shaft
+const SHAFT_CUT_SIZE = 1 * inch;
 export const WCP_CLEARANCE_DIAMETER = 0.196 * inch;
 
 /**
@@ -156,6 +158,7 @@ export function extrudeSketch(context is Context, id is Id, sketchPlane is Plane
  *      @field height {ValueWithUnits} : Its mounting face's.
  *      @field shaftUp {boolean}
  *      @field bump {Vector} : The direction a Kraken's bump faces.
+ *      @field shaftTop {ValueWithUnits} : @optional Where to cut its shaft off.
  *      @field pinion {map} : @optional `buildBlockMotor`'s, on a shaft with its spacer.
  * }}
  */
@@ -169,6 +172,10 @@ export function addMotor(context is Context, id is Id, frame is map, motor is ma
             });
     const seat = coordSystem(at(placed(frame, motor.center), motor.height), placedDirection(frame, motor.bump), motor.shaftUp ? Z_DIRECTION : -Z_DIRECTION);
     opTransform(context, id + "place", { "bodies" : body, "transform" : toWorld(seat) });
+    if (motor.shaftTop != undefined)
+    {
+        cutHoles(context, id + "shorten", frame, body, [motor.center], SHAFT_CUT_SIZE, motor.shaftTop, motor.shaftTop + SHAFT_CUT_SIZE);
+    }
 }
 
 /** Joins every solid made under `id` into one. */
