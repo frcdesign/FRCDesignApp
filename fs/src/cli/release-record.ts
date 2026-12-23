@@ -70,7 +70,7 @@ const exampleSchema = z.object({
     workspaceId: text,
     elementId: text,
     microversionId: text,
-    /** Each of `THUMBNAIL_SIZES`, base64, as Onshape renders it; absent until it has, as for a tab just made. */
+    /** Each of `THUMBNAIL_SIZES`, base64, as Onshape renders it; absent for an empty example, or where Onshape has none. */
     thumbnails: z.object({ small: text, large: text }).optional()
 });
 

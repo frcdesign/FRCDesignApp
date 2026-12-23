@@ -93,7 +93,7 @@ parameter is the same whichever path made it.
   `elementId` and `microversionId`, and both `thumbnails`, base64, as Onshape
   renders them. Staging's comes from the frontend workspace, and production's
   from the version it adds from. A `branch` record has none. `thumbnails` is
-  absent until Onshape has rendered them.
+  absent for the empty example a first release makes, or where Onshape has none.
 
 `fs deprecate` posts the same record with `deprecated: true`, which takes the
 feature out of the list.
