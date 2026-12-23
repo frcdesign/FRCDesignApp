@@ -1,6 +1,6 @@
 /**
  * `fs render`: builds FeatureScript-backed parts (part sets' configurations, see docs/featurescripts/parts.md) offline,
- * with the evaluator's geometry (`fs/src/eval/geometry.ts`, OpenCascade), and writes what they look like and what they
+ * with the evaluator's geometry (`fs/src/eval/geometry.ts`, brepkit), and writes what they look like and what they
  * are: a PNG of each, its metadata (`.json`: name, vendor, part number, material, mass, size, mate connectors, threads)
  * and, with `--step` or `--all`, a STEP file, and a page showing them in 3D (part-page.ts). `--all` writes every
  * configuration as a catalog, with FRCDesignApp's two thumbnail sizes and an `index.json` of them.

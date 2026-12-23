@@ -1,5 +1,5 @@
 /**
- * The evaluator's geometry (`fs/src/eval/geometry.ts`, on OpenCascade): operations, queries, evaluations and feature
+ * The evaluator's geometry (`fs/src/eval/geometry.ts`, on brepkit): operations, queries, evaluations and feature
  * rollback, on FeatureScript written here, so they don't depend on what's in the features.
  */
 
@@ -9,11 +9,12 @@ import { buildFeature, BuildError } from "../src/eval/build-part.ts";
 import { meshPart } from "../src/cli/part-mesh.ts";
 import { stepFile } from "../src/cli/part-step.ts";
 import { png, render } from "../src/cli/raster.ts";
-import { geometryType, occ, shapeBounds, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
+import { geometryType, type Body, type GeometryModel } from "../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { tempRepo, writeFile } from "./cli-helpers.ts";
+import { readStep, readStepParts } from "./step-reader.ts";
 
 const STD = fileURLToPath(new URL("../std", import.meta.url)).replace(/\\/g, "/");
 const start = process.cwd();
@@ -129,6 +130,32 @@ export const slot = defineFeature(function(context is Context, id is Id, definit
         opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
     });
 
+annotation { "Feature Type Name" : "Painted" }
+export const painted = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        for (var i in [0, 1])
+        {
+            const sketch = newSketchOnPlane(context, id + i + "sketch", { "sketchPlane" : XY_PLANE });
+            skCircle(sketch, "c", { "center" : vector(10 * i, 0) * millimeter, "radius" : 2 * millimeter });
+            skSolve(sketch);
+            opExtrude(context, id + i + "extrude", {
+                        "entities" : qSketchRegion(id + i + "sketch"),
+                        "direction" : Z_DIRECTION,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : 1 * millimeter
+                    });
+        }
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+        const first = qCreatedBy(id + 0 + "extrude", EntityType.BODY);
+        setProperty(context, { "entities" : first, "propertyType" : PropertyType.NAME, "value" : "Bob's 1/4\\" \\\\ Ø5 材" });
+        setProperty(context, { "entities" : first, "propertyType" : PropertyType.APPEARANCE, "value" : color(32 / 255, 64 / 255, 96 / 255) });
+        setProperty(context, { "entities" : qCapEntity(id + 0 + "extrude", CapType.END, EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 1, 1) });
+        setProperty(context, { "entities" : qCreatedBy(id + 1 + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Plain" });
+    });
+
 annotation { "Feature Type Name" : "Broken" }
 export const broken = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -166,13 +193,17 @@ function onlyPart(model: GeometryModel) {
     return parts[0]!;
 }
 
+function volume(model: GeometryModel, body: Body): number {
+    return model.solids.volume(body.shape!.solid!).volume;
+}
+
 it.each([
     [true, 10 ** 2 - 4 ** 2],
     [false, 10 ** 2]
 ])("extrudes a sketch's regions, leaving out those inside its holes when it filters inner loops (%s)", (filter, expected) => {
     const model = buildFeature(evaluator, "parts.fs", "ring", { outer: "10 * millimeter", inner: "4 * millimeter", filter: String(filter) });
     const part = onlyPart(model);
-    expect(volumeProperties(part.shape!).volume).toBeCloseTo(Math.PI * expected * 1e-9, 15);
+    expect(volume(model, part)).toBeCloseTo(Math.PI * expected * 1e-9, 15);
     expect([...model.bodies.values()].filter((body) => body.sketch !== undefined)).toEqual([]);
     expect(part.properties.get("NAME")).toBe("Ring");
 });
@@ -180,7 +211,7 @@ it.each([
 it("cuts with a revolved tool, keeping the target's identity, and finds and measures the hole", () => {
     const model = buildFeature(evaluator, "parts.fs", "drilledBlock", {});
     const part = onlyPart(model);
-    expect(volumeProperties(part.shape!).volume).toBeCloseTo((20 * 20 * 5 - Math.PI * 9 * 5) * 1e-9, 15);
+    expect(volume(model, part)).toBeCloseTo((20 * 20 * 5 - Math.PI * 9 * 5) * 1e-9, 15);
     expect(part.createdBy).toEqual(["drilledBlock", "block"]);
     const [mate] = model.mateConnectors();
     expect(mate?.owner).toBe(part.tid);
@@ -190,31 +221,33 @@ it("cuts with a revolved tool, keeping the target's identity, and finds and meas
 });
 
 it("builds arcs as arcs, and intersects bodies", () => {
-    const slot = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "false" }));
+    const slotModel = buildFeature(evaluator, "parts.fs", "slot", { intersect: "false" });
+    const slot = onlyPart(slotModel);
     // A 10 x 4 mm rectangle and a 2 mm radius circle's halves, 1 mm deep
-    expect(volumeProperties(slot.shape!).volume).toBeCloseTo((10 * 4 + Math.PI * 4) * 1e-9, 15);
-    const [lo, hi] = shapeBounds([slot.shape!]);
+    expect(volume(slotModel, slot)).toBeCloseTo((10 * 4 + Math.PI * 4) * 1e-9, 15);
+    const [lo, hi] = slotModel.solids.bounds([slot.shape!.solid!]);
     expect(hi[0] - lo[0]).toBeCloseTo(14e-3, 9);
 
-    const common = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "true" }));
-    expect(volumeProperties(common.shape!).volume).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
+    const commonModel = buildFeature(evaluator, "parts.fs", "slot", { intersect: "true" });
+    const common = onlyPart(commonModel);
+    expect(volume(commonModel, common)).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
     expect(common.createdBy).toEqual(["slot", "common"]);
 });
 
-it("writes a part as STEP, in millimeters, named as it is", () => {
+it("writes a part as STEP, in millimeters, that another kernel reads", async () => {
     const model = buildFeature(evaluator, "parts.fs", "ring", { outer: "10 * millimeter", inner: "4 * millimeter", filter: "true" });
-    const bytes = stepFile(model);
-    expect(new TextDecoder().decode(bytes)).toContain("PRODUCT('Ring'");
-    const oc = occ();
-    oc.FS.writeFile("/ring.step", bytes);
-    const reader = new oc.STEPControl_Reader_1();
-    reader.ReadFile("/ring.step");
-    reader.TransferRoots(new oc.Message_ProgressRange_1());
-    const shape = reader.OneShape();
-    oc.FS.unlink("/ring.step");
-    // Read back in millimeters, as written
-    expect(volumeProperties(shape).volume).toBeCloseTo(Math.PI * (10 ** 2 - 4 ** 2), 6);
-});
+    const { volume, isValid } = await readStep(stepFile(model));
+    expect(volume).toBeCloseTo(Math.PI * (10 ** 2 - 4 ** 2), 6);
+    expect(isValid).toBe(true);
+}, 60_000);
+
+it("names and colors a STEP file's parts, and the faces with a color of their own", async () => {
+    const model = buildFeature(evaluator, "parts.fs", "painted", {});
+    expect(await readStepParts(stepFile(model))).toEqual([
+        { name: "Bob's 1/4\" \\ Ø5 \u6750", color: "#204060", faceColors: ["#ffffff"] },
+        { name: "Plain", color: undefined, faceColors: [] }
+    ]);
+}, 60_000);
 
 it("draws a part's thumbnails at the size asked, the part fitted in them", () => {
     const model = buildFeature(evaluator, "parts.fs", "drilledBlock", {});

@@ -28,7 +28,7 @@ function replyError(reply: Extract<RenderReply, { error: string }>): Error {
     return error;
 }
 
-/** A crash can leave OpenCascade aborted, failing every render after it, so the rest go to a new worker. */
+/** A crash can leave brepkit's memory unusable, failing every render after it, so the rest go to a new worker. */
 function restartWorker(): void {
     worker?.terminate();
     worker = undefined;

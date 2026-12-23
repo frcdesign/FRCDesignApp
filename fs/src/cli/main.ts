@@ -323,7 +323,7 @@ export function makeParser(): ArgumentParser {
 
     const render = command(
         "render",
-        "build part sets' configurations offline, on OpenCascade, and write a PNG, metadata and STEP of each, and a page showing them in 3D (no API calls)",
+        "build part sets' configurations offline, on brepkit, and write a PNG, metadata and STEP of each, and a page showing them in 3D (no API calls)",
         false
     );
     render.addArgument("targets", {

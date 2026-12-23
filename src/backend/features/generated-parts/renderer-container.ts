@@ -1,8 +1,7 @@
 /**
  * The renderer Container: renders the configurations a release's parts cache
  * lacks, after a release or a load, so nobody waits on their browser for them.
- * OpenCascade's heap outgrows a Worker, so containers/renderer runs it under
- * Node. One `PartRenderer` per release queues its jobs in storage and works
+ * containers/renderer renders them under Node. One `PartRenderer` per release queues its jobs in storage and works
  * through them one at a time from its alarm.
  */
 import { DurableObject } from "cloudflare:workers";
@@ -284,7 +283,7 @@ export class PartRenderer extends DurableObject<AppBindings> {
         }
         await container.setInactivityTimeout(IDLE_TIMEOUT_MS);
         const port = container.getTcpPort(PORT);
-        // It listens once OpenCascade has loaded, a few seconds after starting.
+        // It listens once brepkit has loaded, soon after starting.
         const deadline = Date.now() + STARTUP_TIMEOUT_MS;
         for (;;) {
             try {

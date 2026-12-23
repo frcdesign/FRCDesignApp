@@ -280,14 +280,10 @@ const PREVIEW_SIZE = ThumbnailSize.LARGE;
 const PREVIEW_SPINNER_SIZE = 36;
 
 /**
- * The first ask starts the render; later asks start nothing more. Signed out, a
- * generated part is rendered here and shown without uploading.
+ * The first ask starts the render; later asks start nothing more. A generated
+ * part is rendered here, and shown as soon as it is.
  */
-function usePreviewThumbnail(
-    props: PreviewImageProps,
-    signedIn: boolean,
-    enabled: boolean
-) {
+function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
     const {
         path,
         insertableId,
@@ -308,9 +304,9 @@ function usePreviewThumbnail(
         queryKey: renderQueryKey(url),
         queryFn: ({ signal }) => {
             const source = { insertableId, selection, isGenerated };
-            return signedIn
-                ? loadRenderedImage(url, () => startRender(source), signal)
-                : loadRenderedHere(url, source, PartFileKind.LARGE, signal);
+            return isGenerated
+                ? loadRenderedHere(url, source, PartFileKind.LARGE, signal)
+                : loadRenderedImage(url, () => startRender(source), signal);
         },
         // Keeps the previous render up while this one is waited on.
         placeholderData: (previousData) => previousData,
@@ -346,7 +342,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
     // A generated part renders in this browser, so it needs no Onshape session.
     const isLive = signedIn || isGenerated;
     const isEnabled = !isFetchingConfiguration && !isPending && isLive;
-    const query = usePreviewThumbnail(props, signedIn, isEnabled);
+    const query = usePreviewThumbnail(props, isEnabled);
     const meshQuery = useMeshQuery(
         isGenerated
             ? {

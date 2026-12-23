@@ -19,8 +19,8 @@ export const alias = {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
     resolve: { alias },
-    // The generated-parts renderer worker loads OpenCascade with a dynamic
-    // import, which needs a format that splits chunks.
+    // The generated-parts renderer worker is a module, as `worker-client.ts`
+    // starts it.
     worker: { format: "es" },
     define: {
         // Actions sets it on every deploy; see `getUrl` in `api-client.ts`.

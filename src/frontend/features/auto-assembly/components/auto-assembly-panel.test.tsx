@@ -1,7 +1,7 @@
 import { Program } from "@backend/features/library/program";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { act, screen } from "@testing-library/react";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
 import {
     AssemblyJobState,
     AssemblyRunKind,
@@ -95,9 +95,13 @@ function select(...selections: OnshapeSelection[]) {
     act(() => useOnshapeSelection.getState().receive(selections));
 }
 
-async function choose(label: string, option: string) {
-    await userEvent.click(screen.getByLabelText(label));
-    await userEvent.click(await screen.findByRole("option", { name: option }));
+async function choose(
+    label: string,
+    option: string,
+    user: Pick<UserEvent, "click"> = userEvent
+) {
+    await user.click(screen.getByLabelText(label));
+    await user.click(await screen.findByRole("option", { name: option }));
 }
 
 /** FRCDesignLib at a cache version, and the fasteners it had loaded by then. */
@@ -144,10 +148,20 @@ beforeEach(() => {
     });
 });
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+});
 
-/** Long enough for the picks to settle and the check to answer. */
-const SETTLED = { timeout: PICK_CHECK_DELAY_MS + 1000 };
+/** Fakes the clock, for `settlePicks` to move; the user returned acts on it. */
+function setupFakeClock() {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    return userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+}
+
+/** Passes the wait for the picks to settle, so the panel reads the check's answer. */
+const settlePicks = () =>
+    act(() => vi.advanceTimersByTimeAsync(PICK_CHECK_DELAY_MS));
 
 /** The screw's inputs the picks still set, as the panel sends them with a check. */
 function followedInputs(): StudioInput[] {
@@ -361,11 +375,10 @@ describe("AutoAssemblyPanel", () => {
     });
 
     it("won't insert while every hole picked has an error", async () => {
+        const user = setupFakeClock();
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
-        await userEvent.click(
-            screen.getByText("Circular edges", { selector: "p" })
-        );
+        await user.click(screen.getByText("Circular edges", { selector: "p" }));
         const edge = { ...face("E"), entityType: "EDGE" };
         select(edge);
         expect(insertButton().disabled).toBe(false);
@@ -395,10 +408,8 @@ describe("AutoAssemblyPanel", () => {
             }
         );
 
-        await waitFor(
-            () => expect(insertButton().disabled).toBe(true),
-            SETTLED
-        );
+        await settlePicks();
+        expect(insertButton().disabled).toBe(true);
     });
 
     it("says to activate the first list when something it takes is picked with no list taking picks", async () => {
@@ -440,12 +451,11 @@ describe("AutoAssemblyPanel", () => {
     });
 
     it("sizes the screw by the first hole picked, until Size is chosen by hand", async () => {
+        const user = setupFakeClock();
         const toast = vi.spyOn(Notifications, "showInfoToast");
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
-        await userEvent.click(
-            screen.getByText("Circular edges", { selector: "p" })
-        );
+        await user.click(screen.getByText("Circular edges", { selector: "p" }));
         select({ ...face("E"), entityType: "EDGE" });
         // What the panel sends the check, answered as a 1/4-20 hole
         const settled = settleChoices(
@@ -466,18 +476,13 @@ describe("AutoAssemblyPanel", () => {
             }),
             { problems: [], holeSize: "QUARTER_20" }
         );
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().screw.size).toBe(
-                    "QUARTER_20"
-                ),
-            SETTLED
-        );
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().screw.size).toBe("QUARTER_20");
         expect(toast).toHaveBeenCalledWith("Screw size updated", {
             id: expect.any(String)
         });
 
-        await choose("Size", "#8-32");
+        await choose("Size", "#8-32", user);
         useAutoAssemblyStore.getState().followScrew({ size: "QUARTER_20" });
         expect(useAutoAssemblyStore.getState().screw.size).toBe("NO_8_32");
 
@@ -488,12 +493,11 @@ describe("AutoAssemblyPanel", () => {
     });
 
     it("takes a flat head for a countersunk first hole, and the default head back for a plain one", async () => {
+        const user = setupFakeClock();
         const toast = vi.spyOn(Notifications, "showInfoToast");
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
-        await userEvent.click(
-            screen.getByText("Circular edges", { selector: "p" })
-        );
+        await user.click(screen.getByText("Circular edges", { selector: "p" }));
         select({ ...face("E"), entityType: "EDGE" });
         const studioDefault = FASTENER_SET.studios[
             FastenerKind.SCREW
@@ -519,26 +523,18 @@ describe("AutoAssemblyPanel", () => {
         };
 
         answer(true);
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().screw.head).toBe("FLAT"),
-            SETTLED
-        );
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().screw.head).toBe("FLAT");
         // The size is the screw's already, so only its type changed
         expect(toast).toHaveBeenLastCalledWith("Screw type updated", {
             id: expect.any(String)
         });
         answer(false);
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().screw.head).toBe(
-                    studioDefault
-                ),
-            SETTLED
-        );
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().screw.head).toBe(studioDefault);
 
         // Chosen by hand, the head stays whatever the hole
-        await choose("Head", "Socket head");
+        await choose("Head", "Socket head", user);
         useAutoAssemblyStore.getState().followScrew({ head: "FLAT" });
         expect(useAutoAssemblyStore.getState().screw.head).toBe("SOCKET");
     });
@@ -587,11 +583,12 @@ describe("AutoAssemblyPanel", () => {
     });
 
     it("takes the first existing screw picked as the screw, but what's chosen by hand", async () => {
+        const user = setupFakeClock();
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
-        await choose("Select by", "Existing screws");
+        await choose("Select by", "Existing screws", user);
         select({ ...face("S"), entityType: "BODY" });
-        await choose("Head", "Socket head");
+        await choose("Head", "Socket head", user);
         const settled = settleChoices(
             FASTENER_SET,
             useAutoAssemblyStore.getState()
@@ -613,17 +610,13 @@ describe("AutoAssemblyPanel", () => {
                 existingScrew: { screw: { size: "NO_8_32", head: "BUTTON" } }
             }
         );
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().screw.size).toBe(
-                    "NO_8_32"
-                ),
-            SETTLED
-        );
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().screw.size).toBe("NO_8_32");
         expect(useAutoAssemblyStore.getState().screw.head).toBe("SOCKET");
     });
 
     it("adds the washers and nut the existing screw has, as it has them, but what's chosen by hand", async () => {
+        const user = setupFakeClock();
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
         useAutoAssemblyStore
@@ -632,7 +625,7 @@ describe("AutoAssemblyPanel", () => {
                 { ...face("S"), entityType: "BODY" },
                 FastenerType.SCREW
             );
-        await userEvent.click(
+        await user.click(
             await screen.findByRole("checkbox", { name: "Add nut washer" })
         );
         const state = useAutoAssemblyStore.getState();
@@ -659,15 +652,12 @@ describe("AutoAssemblyPanel", () => {
             }
         );
 
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().added).toEqual({
-                    screwWasher: true,
-                    nut: false,
-                    nutWasher: true
-                }),
-            SETTLED
-        );
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().added).toEqual({
+            screwWasher: true,
+            nut: false,
+            nutWasher: true
+        });
         expect(useAutoAssemblyStore.getState().parts.screwWasher.type).toBe(
             "OD_3_4_X_0_062"
         );
@@ -841,12 +831,11 @@ describe("AutoAssemblyPanel", () => {
     });
 
     it("sizes the rivet by the first hole picked, and countersinks it, until Size is chosen by hand", async () => {
+        const user = setupFakeClock();
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
-        await choose("Fastener type", "Rivet");
-        await userEvent.click(
-            screen.getByText("Circular edges", { selector: "p" })
-        );
+        await choose("Fastener type", "Rivet", user);
+        await user.click(screen.getByText("Circular edges", { selector: "p" }));
         select({ ...face("E"), entityType: "EDGE" });
         const settled = settleChoices(
             FASTENER_SET,
@@ -866,25 +855,23 @@ describe("AutoAssemblyPanel", () => {
             }),
             { problems: [], holeSize: "IN_1_8", isHoleCountersunk: true }
         );
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().rivet).toMatchObject({
-                    size: "IN_1_8",
-                    head: "COUNTERSUNK"
-                }),
-            SETTLED
-        );
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().rivet).toMatchObject({
+            size: "IN_1_8",
+            head: "COUNTERSUNK"
+        });
 
-        await choose("Size", "5/32 in (#8)");
+        await choose("Size", "5/32 in (#8)", user);
         useAutoAssemblyStore.getState().followRivet({ size: "IN_1_8" });
         expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_5_32");
     });
 
     it("updates the rivets picked, sized as the first until Size is chosen by hand", async () => {
+        const user = setupFakeClock();
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
-        await choose("Fastener type", "Rivet");
-        await choose("Select by", "Existing rivets");
+        await choose("Fastener type", "Rivet", user);
+        await choose("Select by", "Existing rivets", user);
         expect(
             screen.getByText("Rivets to update", { selector: "p" })
         ).toBeTruthy();
@@ -907,14 +894,9 @@ describe("AutoAssemblyPanel", () => {
             }),
             { problems: [], existingRivet: { size: "IN_1_8" } }
         );
-        await waitFor(
-            () =>
-                expect(useAutoAssemblyStore.getState().rivet.size).toBe(
-                    "IN_1_8"
-                ),
-            SETTLED
-        );
-        await userEvent.click(screen.getByRole("button", { name: "Replace" }));
+        await settlePicks();
+        expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_1_8");
+        await user.click(screen.getByRole("button", { name: "Replace" }));
 
         const body = vi.mocked(apiPost).mock.calls.at(-1)?.[1]?.body as
             | AutoAssemblyIn

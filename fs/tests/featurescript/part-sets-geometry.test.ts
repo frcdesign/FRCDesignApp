@@ -1,5 +1,5 @@
 /**
- * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors' STEP
+ * The part sets' parts, built offline as `fs render` builds them (on brepkit): bearings measure what vendors' STEP
  * files do, and a catalog's files are what FRCDesignApp's loads read.
  */
 
@@ -11,11 +11,12 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
+import type { Vec3 } from "../../src/eval/vectors.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { join } from "../../src/util/path.ts";
+import { readStep } from "../step-reader.ts";
 
 let config: Config;
 let evaluator: Evaluator;
@@ -28,19 +29,6 @@ beforeAll(async () => {
     studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
 }, 60_000);
 
-/** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
-function stepBounds(bytes: Uint8Array): [Vec3, Vec3] {
-    const oc = occ();
-    oc.FS.writeFile("/read.step", bytes);
-    const reader = new oc.STEPControl_Reader_1();
-    reader.ReadFile("/read.step");
-    reader.TransferRoots(new oc.Message_ProgressRange_1());
-    const bounds = shapeBounds([reader.OneShape()]);
-    reader.delete();
-    oc.FS.unlink("/read.step");
-    return bounds;
-}
-
 /** Its diameter (the largest size, twice) and its width, smallest. */
 function diameterAndWidth([lo, hi]: [Vec3, Vec3]): [number, number] {
     const sizes = [0, 1, 2].map((i) => hi[i]! - lo[i]!).sort((a, b) => a - b);
@@ -51,12 +39,12 @@ it.each([
     ["bearings/bearing", { vendor: "REV", type: "FLANGED", bore: "ROUNDED_HEX", size: "IN_1_2" }, "REV-21-1916.STEP"],
     ["bearings/bearing", { vendor: "WCP", type: "FLANGED", bore: "ROUND", size: "MM_35" }, "WCP-1471.STEP"],
     ["bearings/specialtyBearing", { type: "FLANGED", size: "MM_30" }, "WCP-0299.STEP"]
-])("%s %j measures its vendor's model", (label, choices, step) => {
+])("%s %j measures its vendor's model", async (label, choices, step) => {
     const ref = studios.get(label)!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));
-    const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+    const [lo, hi] = model.solids.bounds(model.parts().map((body) => body.shape!.solid!));
     // Vendors' STEP files here are in millimeters
-    const [diameter, width] = diameterAndWidth(stepBounds(fs.readFileSync(join(config.codeDir, "bearings", "vendor", step))));
+    const [diameter, width] = diameterAndWidth((await readStep(fs.readFileSync(join(config.codeDir, "bearings", "vendor", step)))).bounds);
     expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
@@ -88,7 +76,7 @@ it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STE
             expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual(size);
         }
         const metadata = JSON.parse(fs.readFileSync(`${output}/${entry.files.json}`, "utf8")) as { bounds: { size: Vec3 } };
-        const [diameter, width] = diameterAndWidth(stepBounds(fs.readFileSync(`${output}/${entry.files.step}`)));
+        const [diameter, width] = diameterAndWidth((await readStep(fs.readFileSync(`${output}/${entry.files.step}`))).bounds);
         const sizes = [...metadata.bounds.size].sort((a, b) => a - b);
         // Written in millimeters, from a model in meters
         expect(Math.abs(diameter / 1000 - sizes[2]!)).toBeLessThan(1e-6);

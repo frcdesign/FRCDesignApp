@@ -6,19 +6,15 @@ const kernel = vi.hoisted(() => ({
     release: (): void => undefined
 }));
 
-// OpenCascade's 50 MB arrives well after the render source: here, only once released.
-vi.mock("opencascade.js/dist/opencascade.full.js", () => ({
-    default: () =>
-        new Promise((resolve) => {
-            kernel.release = () => resolve({});
+// brepkit's 14 MB can arrive well after the render source: here, only once released.
+vi.mock("./load-kernel", () => ({
+    loadKernel: () =>
+        new Promise<void>((resolve) => {
+            kernel.release = () => {
+                kernel.loaded = true;
+                resolve();
+            };
         })
-}));
-
-vi.mock("../../../../fs/src/eval/geometry.ts", () => ({
-    hasGeometryKernel: () => kernel.loaded,
-    setGeometryKernel: () => {
-        kernel.loaded = true;
-    }
 }));
 
 // As the real evaluator does, a geometry evaluator refuses to start without the kernel.
@@ -26,7 +22,7 @@ vi.mock("../../../../fs/src/cli/render-part.ts", () => ({
     RenderError: class extends Error {},
     sourceEvaluator: () => {
         if (!kernel.loaded) {
-            throw new Error("Modeling geometry needs OpenCascade");
+            throw new Error("Modeling geometry needs brepkit");
         }
         return {};
     },
@@ -36,7 +32,6 @@ vi.mock("../../../../fs/src/cli/render-part.ts", () => ({
 const REQUEST: RenderRequest = {
     id: 1,
     sourceUrl: "/api/generated-parts/source?release=fasteners%2Fv1",
-    wasmUrl: "/api/generated-parts/opencascade/1.wasm",
     studio: "screw",
     choices: { size: "NO_8_32", head: "BUTTON" }
 };
@@ -67,7 +62,7 @@ afterEach(() => {
 });
 
 describe("render worker", () => {
-    it("renders a first request once OpenCascade loads, though the source arrives first", async () => {
+    it("renders a first request once brepkit loads, though the source arrives first", async () => {
         worker.onmessage?.({ data: REQUEST });
         await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
         await new Promise((resolve) => setTimeout(resolve, 0));

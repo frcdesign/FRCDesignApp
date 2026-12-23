@@ -142,9 +142,9 @@ start one, so a cold search cannot start a render per row.
 On the client, `loadRenderedImage` fetches; on the first miss it starts the
 render and fetches again at once, then waits for the push (or its 60-second
 deadline) before fetching once more. The row shows the insertable's default
-meanwhile. For a generated part, starting the render is the browser's own
-render and upload (`renderMissing`), never this workflow. A row shows the file
-this browser rendered, which it can't upload signed out (`loadRenderedHere`).
+meanwhile. A generated part never uses this workflow: the browser renders it
+(`renderMissing`), and rows and previews show that file at once
+(`loadRenderedHere`), while it uploads for a signed-in user.
 A library row renders a generated part's missing default too, but no search
 hit's configuration.
 

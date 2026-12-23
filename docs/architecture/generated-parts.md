@@ -26,7 +26,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/backend/features/generated-parts/render-contract.ts`                 | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe                            |
 | `src/backend/features/generated-parts/parts-cache.ts`                     | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`                             |
 | `src/backend/features/generated-parts/generated-part.ts`                  | `generatedPartOf`: an insertable's release and studio                                                                  |
-| `src/backend/features/generated-parts/render-routes.ts`                   | Render tickets, uploads, and the render source, meshes and OpenCascade served from the cache                           |
+| `src/backend/features/generated-parts/render-routes.ts`                   | Render tickets, uploads, and the render source and meshes served from the cache                                        |
 | `src/backend/features/generated-parts/render-ticket.ts`                   | `signTicket`, `verifyTicket`, `spendTicket`                                                                            |
 | `src/backend/features/generated-parts/renderer-container.ts`              | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`                                      |
 | `containers/renderer/`                                                    | The renderer Container's image and server                                                                              |
@@ -38,7 +38,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/frontend/features/generated-parts/catalog.ts`                        | `toCatalog`, `searchCatalogRows`, `chosenRows`, `optionCounts`, `catalogCategories`: a studio's configurations as rows |
 | `src/frontend/features/generated-parts/components/configuration-list.tsx` | `ConfigurationList`: the insert menu's List, on `@mantine/data-grid`                                                   |
 | `src/frontend/features/insert/insert-menu-size.ts`                        | `offersList`, `insertMenuSize`: which parts offer List, and the menu's width for each view                             |
-| `src/frontend/features/generated-parts/render-worker.ts`                  | The Web Worker running the renderer                                                                                    |
+| `src/frontend/features/generated-parts/render-worker.ts`                  | The Web Worker running the renderer; `load-kernel.ts` loads brepkit for it                                             |
 | `fs/src/cli/render-part.ts`                                               | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`                                  |
 | `fs/src/cli/render-source.ts`                                             | `renderSource`: the render source a release record carries                                                             |
 | `fs/src/cli/page-mesh.ts`                                                 | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                                                       |
@@ -91,8 +91,7 @@ the FeatureScripts of the release the record names:
 - **The browser renders what the cache lacks.** A thumbnail miss or a
   download of a generated part asks for a render ticket, renders in a Web
   Worker, keeps the files in Cache Storage and uploads them.
-- **The renderer Container fills gaps.** A Worker can't hold OpenCascade, so a
-  Container runs the renderer under Node, behind the `PartRenderer` Durable
+- **The renderer Container fills gaps.** A Container runs the renderer under Node, behind the `PartRenderer` Durable
   Object, which writes the cache.
 
 The `mesh` file is the part's mesh as `pageMesh` encodes it. `meshPart`
@@ -122,9 +121,9 @@ the large thumbnail:
 The thumbnail stays where the mesh fails to load, where three.js fails to
 load, and where the browser has no WebGL 2. Rows keep their small thumbnails.
 
-OpenCascade's WebAssembly is 50 MB, over a static asset's 25 MiB limit. The
-deploy uploads it to the parts cache (`opencascadeKey`), and the Worker serves
-it with an immutable cache header.
+The renderer models parts with brepkit, 14 MB of WebAssembly. It's a static
+asset of the app, named by its hash, which the Web Worker loads on its first
+render (`loadKernel`).
 
 Placement copies each configuration's files into `BLOB` under the keys the app
 serves them from (`serveCachedFile`):
@@ -155,7 +154,6 @@ and fasten finds a studio's mate connector by its feature
 - `<release>/r<renderer>/<studio>/<key>.<kind>`: a configuration's files. Each
   is written once and never overwritten; custom metadata `uploader` names who
   wrote it (a user id, or `container`).
-- `renderer/opencascade.full.<version>.wasm`: uploaded by each deploy.
 
 Nothing expires: a release's files never change.
 
@@ -200,21 +198,23 @@ Onshape for nothing:
    caller whose renderer is the Worker's `RENDERER_VERSION` gets a ticket: a
    tab loaded before a deploy still renders, but uploads nothing.
 3. With nothing missing, that's all. Otherwise the Web Worker loads
-   OpenCascade (once, from `wasmUrl`) and the render source (once a release),
+   brepkit (once) and the render source (once a release),
    and renders the configuration.
-4. The files are kept in Cache Storage. With a ticket, each missing kind is
-   uploaded: `PUT /api/generated-parts/files/<kind>`, with the ticket and the
-   body's SHA-256. Without one, the insert menu's preview shows the large
-   file from this browser (`loadRenderedHere`), a download saves its STEP
-   file, and the server's cache stays as it was.
-5. The server accepts an upload only when all of these hold:
+4. `renderMissing` answers as soon as the files are rendered, so nothing
+   waits on an upload. A thumbnail shows this browser's file
+   (`loadRenderedHere`), and a download saves its STEP file. The files are
+   also kept in Cache Storage.
+5. With a ticket, each missing kind is uploaded in the background:
+   `PUT /api/generated-parts/files/<kind>`, with the ticket and the body's
+   SHA-256. Without one, the server's cache stays as it was.
+6. The server accepts an upload only when all of these hold:
     - the session is valid;
     - the ticket was signed by the Worker, hasn't expired, and hasn't been
       spent on this kind;
     - the hash matches the body;
     - the file is its kind: a PNG of the kind's size, a STEP file's header, or
       a JSON object, within 8 MiB.
-6. It writes the cache, unless the key is there already, and copies the
+7. It writes the cache, unless the key is there already, and copies the
    cached file to where the app serves it.
 
 Every configuration the app offers renders, so a browser reports each failure
@@ -224,9 +224,9 @@ studio and choices (`RenderFailureStage` names the step):
 - **Unbuildable.** The renderer refused the choices, or the FeatureScript
   failed to build them. Nothing tries again.
 - **Crashed.** Anything else the renderer threw. The worker is replaced, since
-  an aborted OpenCascade fails every render after it, and the render runs once
+  a crash can leave brepkit unusable, and the render runs once
   more there. A second crash is reported too, and fails the render.
-- **Upload.** The server refused an upload.
+- **Upload.** The server refused an upload. What was rendered is still shown.
 
 ### Filling gaps with the renderer Container
 
@@ -412,8 +412,8 @@ insert and fasten switch. The library list's rows don't mark it.
 - **Rendered by the app's own renderer, never Onshape.** The files are what
   `fs render` draws from the release's FeatureScripts. A part looks and
   measures the same everywhere, and costs no API calls.
-- **A Worker never renders.** OpenCascade's heap exceeds an isolate's 128 MB.
-  The browser renders on demand, and a Container fills gaps.
+- **A Worker doesn't render.** The browser renders on demand, and a Container
+  fills gaps. Whether brepkit fits a Worker is untested.
 - **Signed out renders, but doesn't upload.** The render needs nothing of
   Onshape, so a signed-out preview shows the configuration picked, and a
   signed-out download saves the file drawn ([download.md](./download.md)). An
@@ -426,10 +426,15 @@ insert and fasten switch. The library list's rows don't mark it.
 - **The render source rides in the record.** Each environment gets the exact
   release without another's credentials. Std is in it, so a std update can't
   change an old release's renders.
-- **OpenCascade from R2, not a custom build.** The full build is 50 MB, over a
-  static asset's limit. A build of only the classes the renderer uses needs
-  Emscripten, which the repo doesn't build with yet. Served immutably, it's
-  downloaded once a browser either way.
+- **brepkit, not OpenCascade.** It builds parts several times faster. At 14 MB,
+  5 MB compressed, it's a static asset like any other, where opencascade.js is
+  50 MB. brepkit is young, so its version is pinned, and the tests read its
+  STEP files back with OpenCascade.
+- **A part that can't be modeled exactly fails.** brepkit falls back to a
+  triangle mesh where two surfaces only just touch. `Solids` makes that an
+  error, so a STEP file always holds real surfaces.
+- **brepkit is AGPL-3.0.** An app serving it has to offer its users the app's
+  source, so the repository stays public.
 - **A model only where it's looked at.** The hover card and insert preview
   turn the model, since a 300 px thumbnail blurs at those sizes on a phone.
   Rows keep their small thumbnails. three.js loads with the first model shown,

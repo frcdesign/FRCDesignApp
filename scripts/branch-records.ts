@@ -3,7 +3,7 @@
  * from the checkout as `fs release` builds them: each changed part set's
  * studios, catalog and render source, and each changed feature's fields and
  * icon. `featurescripts-bundle.ts` runs it in its own process, since it loads
- * definitions and OpenCascade. Sets in one folder read the same files, so
+ * definitions and brepkit. Sets in one folder read the same files, so
  * each file is written once, in `sourceFiles`.
  *
  * Usage: `node --import tsx scripts/branch-records.ts <request.json> <out.json>`

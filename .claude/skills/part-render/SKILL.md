@@ -5,7 +5,7 @@ description: Build FeatureScript-backed parts (part sets such as fasteners, bear
 
 # Rendering parts
 
-`fs render` runs a part set's FeatureScript in the evaluator with real geometry (OpenCascade) and draws the result. It
+`fs render` runs a part set's FeatureScript in the evaluator with real geometry (brepkit) and draws the result. It
 calls no Onshape API, so it needs no asking. `docs/featurescripts/rendering.md` covers how it works.
 
 1. Render what the user asked for, and only that: the page lists every configuration rendered. Pick configurations by
