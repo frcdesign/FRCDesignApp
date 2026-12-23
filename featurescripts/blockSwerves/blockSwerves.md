@@ -1,18 +1,74 @@
 # Block swerves
 
-FRCDesign's simplified swerve modules, generated for FRCDesignApp. Each is one Part Studio, whose configuration sets
-every parameter, and one solid part with its motors and wheel.
+## Summary
 
-Each module's feature is in `blockSwerves.fs`, its builder in the `.fs` file of its name, and its options in the `.ts`
-file of its name in `lib/`. `blockSwerveTables.ts` lists them, and generates `blockSwerveTables.gen.fs` and the manifest
-`blockSwerves.gen.json`.
+FRCDesign's library block swerve modules, generated for FRCDesignApp: low-detail models for block CAD. Each module is
+one part, in a Part Studio whose configuration sets every parameter. Each is modeled after the tab of the same module
+in FRCDesignLib's Block document.
 
-Sizes are measured from FRCDesignLib's block document
-(https://cad.onshape.com/documents/5e3874e07384706ec3840340/v/02eddefbbbe47c0aa22dae87). Inputs and options have the
-names it shows, without its `Differentiation` variable. Motors come from `blockMotors/blockMotor.fs`.
+Files:
 
-It's a part set (`[parts.blockSwerves]`, see docs/featurescripts/parts.md). It has no frontend, so it can't be released
-yet.
+- `blockSwerves.fs`: one feature per module, each only its dialog and a call to its builder.
+- `blockSwerveTables.ts`: lists the modules' Part Studios, from `lib/`, and writes `blockSwerves.gen.json`.
+- `<module>.fs` and `lib/<module>.ts`: a module's builder, and its Part Studio's configuration.
+- `plateOutline.fs`: what REV's and The Thrifty Bot's modules share.
+- `wcpShapes.fs`: what WCP's modules share.
+
+It's a part set (`[parts.blockSwerves]`, see docs/featurescripts/parts.md), with no frontend document yet. Motors are
+built by `blockMotors/blockMotor.fs`.
+
+Unreleased.
+
+## Strings
+
+| Feature | Name | Description |
+| --- | --- | --- |
+| `revMaxSwerveBlock` | Block MAXSwerve | A low-detail MAXSwerve module. |
+| `thriftySwerveBlock` | Block Thrifty Swerve | A low-detail Thrifty Swerve module. |
+| `thriftySwerveNarrowBlock` | Block Thrifty Swerve Narrow | A low-detail Thrifty Swerve Narrow module. |
+| `wcpX2Block` | Block Swerve X2 | A low-detail Swerve X2, X2i, X2t or X2c module. |
+| `wcpX2sBlock` | Block Swerve X2S | A low-detail Swerve X2S or X2St module. |
+
+Each description ends with the credit.
+
+## REV and Thrifty Bot modules
+
+Each is drawn as one hand, its arms along negative X and positive Y from its frame corner. The other hand mirrors it
+across the diagonal through that corner. Each has a mate connector at the origin (`mateConnector`), and one on the
+frame's top at the frame corner, pointing down into the frame (`frameMateConnector`).
+
+### MAXSwerve
+
+The origin is the frame corner, on the bottom of the lower plate. Right is Left's mirror image.
+
+- **Drive motor**: a NEO Vortex, NEO, Kraken X60 or Falcon 500 V1/V2. Only the Kraken stands on a 2 mm riser. The steer
+  motor is always a NEO 550.
+- **Motor controller bracket**: the sheet metal bracket on one arm, on the X arm for Left.
+
+### Thrifty Swerve
+
+The origin is below the frame plate's corner, on the bottom of the bottom plate. The bottom plate and corner block
+stand 0.02 in. outside it.
+
+- **Drive motor** and **Steer motor**: 60 mm motors, and a Kraken X44 or Thrifty Pulsar 775 to steer. NEO 1.0 and
+  NEO 1.1 are the same shape.
+- **Corner block**: the billet block under the frame plate. Without it, a bottom plate stands on three spacers.
+- **Bottom plate**: the plate under the frame.
+
+It differs from the reference where parts overlap there:
+
+- The drive motor is centered on its opening. The reference's is 0.045 in. off.
+- The frame plate and housing are notched round a steer Kraken X60's bump.
+- The bottom plate's wheel cutout has a 2.1875 in. radius, not 2.125 in., to clear the wheel.
+
+### Thrifty Swerve Narrow
+
+The origin is the reference's, away from the module: the frame corner is at (-1.4017, -5.9895) in. Side B is side A's
+mirror image.
+
+- **Steer motor**: a Kraken X44 or Thrifty Pulsar 775.
+- **Bottom plate**: the plate under the frame, with its corner spacer.
+- **Encoder cover**: the cover over the encoder, on the top plate.
 
 ## WCP Swerve X2 (`wcpX2`)
 
@@ -23,8 +79,7 @@ the module. The others' hang beside it.
 
 ### Strings
 
-The feature is **Block Swerve X2**: "A low-detail Swerve X2, X2i, X2t or X2c module.", then the credit. It reports no
-message.
+It reports no message.
 
 | Input | Options (the default in bold) | Shown |
 | --- | --- | --- |
@@ -36,7 +91,7 @@ message.
 | Steer Motor | **Kraken X60**, Kraken X44, NEO V2.0, NEO Vortex, Falcon 500 V1/2, Falcon 500 V3, NEO V1.1, NEO V1.0, Thrifty Pulsar, CTRE Minion | Always; an X2c has only the X44, Pulsar and Minion |
 | Encoder Orientation | Straight, **Diagonal** | X2i, X2t, X2c |
 
-The part is named for its configuration, like Swerve X2t Left (Block), by West Coast Products. It's black aluminum.
+The part is named for its configuration, like Swerve X2t Left Module, by West Coast Products. It's black aluminum.
 
 ### How it works
 
@@ -50,8 +105,8 @@ the tube's center line. A left is its right's mirror image across y = -x.
 
 | Mate connector | Where | Z |
 | --- | --- | --- |
-| `mateConnector` | Under the plate, on a hole over the frame | Into the frame |
-| `originMateConnector` | The block document's origin | Up |
+| `mateConnector` | The origin | Up |
+| `frameMateConnector` | Under the plate, on a hole over the frame | Into the frame |
 
 ### Issues found
 
@@ -61,6 +116,7 @@ the tube's center line. A left is its right's mirror image across y = -x.
 - The post between the X2t's deck and its gusset is inferred.
 - The deck's screw holes stop 0.05 in above the motors, and the round spacer is 0.36 in, where the block document's is
   0.375 in. The offline evaluator can't join them otherwise.
+- At a Plate Offset of 0, the support plate is 0.005 in below the plate.
 - The motor pads are square to the module. The block document's are turned about a degree.
 - Aluminum is the solid block's weight, not the module's.
 - None has run in Onshape.
@@ -74,7 +130,7 @@ module's two plates. The X2S's motors stand on it, and the X2St's hang from it.
 
 ### Strings
 
-The feature is **Block Swerve X2S**: "A low-detail Swerve X2S or X2St module.", then the credit. It reports no message.
+It reports no message.
 
 | Input | Options (the default in bold) |
 | --- | --- |
@@ -83,7 +139,7 @@ The feature is **Block Swerve X2S**: "A low-detail Swerve X2S or X2St module.", 
 | Steer Motor | **Kraken X44** |
 | Mounting | **Standard**, Lower Support |
 
-The part is named for its style, like Swerve X2St Left (Block), by West Coast Products. It's black aluminum.
+The part is named for its style, like Swerve X2St Left Module, by West Coast Products. It's black aluminum.
 
 ### How it works
 
@@ -96,8 +152,8 @@ The origin is on the swerve's axis, on the floor. A right is its left's mirror i
 
 | Mate connector | Where | Z |
 | --- | --- | --- |
-| `mateConnector` | The lower plate's top, on a hole under the frame | Into the frame |
-| `originMateConnector` | The block document's origin | Up |
+| `mateConnector` | The origin | Up |
+| `frameMateConnector` | The lower plate's top, on a hole under the frame | Into the frame |
 
 ### Issues found
 

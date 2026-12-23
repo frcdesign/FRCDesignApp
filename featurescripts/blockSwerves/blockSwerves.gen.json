@@ -1,6 +1,24 @@
 {
   "source": "featurescripts/blockSwerves/blockSwerveTables.ts",
   "studios": {
+    "revMaxSwerve": {
+      "name": "REV MAXSwerve",
+      "feature": "revMaxSwerveBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "thriftySwerve": {
+      "name": "Thrifty Swerve",
+      "feature": "thriftySwerveBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "thriftySwerveNarrow": {
+      "name": "Thrifty Swerve Narrow",
+      "feature": "thriftySwerveNarrowBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
     "wcpX2": {
       "name": "Block Swerve X2",
       "feature": "wcpX2Block",

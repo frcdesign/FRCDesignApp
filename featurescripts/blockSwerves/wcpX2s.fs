@@ -175,10 +175,10 @@ export function buildWcpX2s(context is Context, id is Id, definition is map)
     uniteAll(context, id, "unite");
 
     finishModule(context, id, frame, {
-                "name" : { WcpX2sStyle.X2S_LEFT : "Swerve X2S Left (Block)",
-                            WcpX2sStyle.X2S_RIGHT : "Swerve X2S Right (Block)",
-                            WcpX2sStyle.X2ST_LEFT : "Swerve X2St Left (Block)",
-                            WcpX2sStyle.X2ST_RIGHT : "Swerve X2St Right (Block)" }[definition.style],
+                "name" : { WcpX2sStyle.X2S_LEFT : "Swerve X2S Left Module",
+                            WcpX2sStyle.X2S_RIGHT : "Swerve X2S Right Module",
+                            WcpX2sStyle.X2ST_LEFT : "Swerve X2St Left Module",
+                            WcpX2sStyle.X2ST_RIGHT : "Swerve X2St Right Module" }[definition.style],
                 "mount" : { "point" : LEG_HOLES[1], "height" : FRAME_BOTTOM, "normal" : Z_DIRECTION }
             });
 }

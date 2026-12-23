@@ -210,11 +210,11 @@ export function finishModule(context is Context, id is Id, frame is map, definit
 {
     const body = solidsOf(id);
     const mount = definition.mount;
-    opMateConnector(context, id + "mateConnector", {
+    opMateConnector(context, id + "frameMateConnector", {
                 "coordSystem" : coordSystem(at(placed(frame, mount.point), mount.height), placedDirection(frame, vector(0, 1)), mount.normal),
                 "owner" : body
             });
-    opMateConnector(context, id + "originMateConnector", {
+    opMateConnector(context, id + "mateConnector", {
                 "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                 "owner" : body
             });

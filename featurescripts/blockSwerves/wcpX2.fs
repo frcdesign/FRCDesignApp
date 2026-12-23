@@ -87,6 +87,8 @@ const RELIEF_START = pointOnCircle(FIRST_MOTOR, RELIEF_RADIUS, vector(-1.9339, 4
 /** How far the support plate can be below the plate. */
 export const WCP_X2_PLATE_OFFSET_BOUNDS = { (inch) : [0, 2, 12], (millimeter) : 50 } as LengthBoundSpec;
 // The support plate below the frame, on a hex spacer and a round one
+// Keeps it off the plate at an offset of 0, as the offline evaluator can't join them
+const SUPPORT_CLEARANCE = 0.005 * inch;
 const SUPPORT_THICKNESS = 0.3125 * inch;
 const SUPPORT_SIDE = [
         vector(0, 0.25) * inch,
@@ -263,7 +265,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
     if (configuration == WcpX2Configuration.X2)
     {
         return mergeMaps(standing, {
-                    "name" : "Swerve X2 (Block)",
+                    "name" : "Swerve X2 Module",
                     "mirrored" : false,
                     "drive" : { "center" : DRIVE_MOTOR, "bump" : vector(-1, 1) },
                     "steer" : { "center" : STEER_MOTOR, "bump" : vector(1, -1) }
@@ -272,7 +274,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
     if (configuration == WcpX2Configuration.X2_RIGHT || configuration == WcpX2Configuration.X2_LEFT)
     {
         return mergeMaps(standing, {
-                    "name" : configuration == WcpX2Configuration.X2_RIGHT ? "Swerve X2 Right (Block)" : "Swerve X2 Left (Block)",
+                    "name" : configuration == WcpX2Configuration.X2_RIGHT ? "Swerve X2 Right Module" : "Swerve X2 Left Module",
                     "mirrored" : configuration == WcpX2Configuration.X2_LEFT,
                     // Its drive motor is the X2's across the module's center line
                     "drive" : { "center" : vector(2 * CENTER[0] - DRIVE_MOTOR[0], DRIVE_MOTOR[1]), "bump" : vector(-1, 1) },
@@ -290,7 +292,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
             ]]);
         const firstHoles = { "outer" : [45, 75, 105], "inner" : [-15, 45, 105, 165] };
         return mergeMaps(hanging, {
-                    "name" : "Swerve X2i (Block)",
+                    "name" : "Swerve X2i Module",
                     "mirrored" : false,
                     "hangingBeside" : true,
                     "steer" : { "center" : FIRST_MOTOR, "bump" : vector(-1, 0) },
@@ -310,7 +312,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
     if (configuration == WcpX2Configuration.X2T_RIGHT || configuration == WcpX2Configuration.X2T_LEFT)
     {
         return mergeMaps(hanging, {
-                    "name" : configuration == WcpX2Configuration.X2T_RIGHT ? "Swerve X2t Right (Block)" : "Swerve X2t Left (Block)",
+                    "name" : configuration == WcpX2Configuration.X2T_RIGHT ? "Swerve X2t Right Module" : "Swerve X2t Left Module",
                     "mirrored" : configuration == WcpX2Configuration.X2T_LEFT,
                     "gusset" : true,
                     "steer" : { "center" : X2T_SECOND_MOTOR, "bump" : vector(1, 0) },
@@ -355,7 +357,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
             arcTo(vector(-5, 6.03) * inch, vector(-5.1875, 6.03) * inch)
         ];
     return mergeMaps(hanging, {
-                "name" : configuration == WcpX2Configuration.X2C_RIGHT ? "Swerve X2c Right (Block)" : "Swerve X2c Left (Block)",
+                "name" : configuration == WcpX2Configuration.X2C_RIGHT ? "Swerve X2c Right Module" : "Swerve X2c Left Module",
                 "mirrored" : configuration == WcpX2Configuration.X2C_LEFT,
                 "steer" : { "center" : X2C_SECOND_MOTOR, "bump" : vector(0, 1) },
                 "deck" : {
@@ -499,7 +501,7 @@ function buildEncoder(context is Context, id is Id, frame is map, layout is map,
 
 function buildSupport(context is Context, id is Id, frame is map, offset is ValueWithUnits)
 {
-    const top = -offset;
+    const top = -max(offset, SUPPORT_CLEARANCE);
     const bottom = top - SUPPORT_THICKNESS;
     const plate = extrudeOutline(context, id + "plate", frame, joinSides(SUPPORT_SIDE, SUPPORT_SIDE, { "far" : CORNER, "near" : PLATE_LEG_CORNER }), bottom, top);
     cutHoles(context, id + "wheelHole", frame, plate, [CENTER], SUPPORT_WHEEL_HOLE_DIAMETER, bottom, top);
@@ -507,12 +509,9 @@ function buildSupport(context is Context, id is Id, frame is map, offset is Valu
     cutHoles(context, id + "holes", frame, plate, concatenateArrays([screws, [FRAME_CORNER_SCREW, CORNER]]), WCP_CLEARANCE_DIAMETER, bottom, top);
     cutHoles(context, id + "heads", frame, plate, screws, SUPPORT_HEAD_DIAMETER, bottom, bottom + SUPPORT_HEAD_DEPTH);
     cutHoles(context, id + "nuts", frame, plate, withMirrorImages([PLATE_HOLES[1], PLATE_HOLES[3]]), SUPPORT_HEAD_DIAMETER, bottom, top);
-    if (offset > TOLERANCE.zeroLength * meter)
-    {
-        const hexagon = onCircle(FRAME_CORNER_SCREW, HEX_SPACER_WIDTH / sqrt(3), [0, 60, 120, 180, 240, 300]);
-        extrudeOutline(context, id + "hexSpacer", frame, hexagon, top, 0 * inch);
-        extrudeCylinders(context, id + "roundSpacer", frame, [CORNER], ROUND_SPACER_DIAMETER, top, 0 * inch);
-    }
+    const hexagon = onCircle(FRAME_CORNER_SCREW, HEX_SPACER_WIDTH / sqrt(3), [0, 60, 120, 180, 240, 300]);
+    extrudeOutline(context, id + "hexSpacer", frame, hexagon, top, 0 * inch);
+    extrudeCylinders(context, id + "roundSpacer", frame, [CORNER], ROUND_SPACER_DIAMETER, top, 0 * inch);
 }
 
 function buildSwerve(context is Context, id is Id, frame is map)

@@ -1,14 +1,11 @@
 /** The X2 family, built offline, measures what FRCDesignLib's block document's does: bounds here are Onshape's. */
 
-import { beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { wcpX2 } from "../../../featurescripts/blockSwerves/lib/wcpX2.ts";
-import { blockSwerveMeasurer, type Measured } from "./block-swerve-measurer.ts";
+import type { Vec3 } from "../../src/eval/vectors.ts";
+import { blockModuleBuilder, expectPoint } from "./block-modules.ts";
 
-let measure: (choices: Record<string, string>) => Measured;
-
-beforeAll(async () => {
-    measure = await blockSwerveMeasurer("wcpX2");
-}, 60_000);
+const build = blockModuleBuilder("blockSwerves", "wcpX2");
 
 const TOP = 5.828;
 const HANGING_TOP = 2.821;
@@ -21,17 +18,21 @@ describe("block Swerve X2", () => {
         [{ configuration: "X2I" }, [-7.1875, 0, -3.75], [0, 7.1875, HANGING_TOP]],
         [{ configuration: "X2T_RIGHT", encoderOrientation: "STRAIGHT" }, [-6.75, 0, -3.75], [0, 9, HANGING_TOP]],
         [{ configuration: "X2C_LEFT" }, [-7.3125, 0, -3.75], [0, 6.75, HANGING_TOP]]
-    ])("%j is one part of the block document's size", (choices, low, high) => {
-        const { parts, bounds, mateConnectors } = measure(choices);
-        expect(parts).toBe(1);
-        expect(mateConnectors).toBe(2);
-        low.forEach((value, axis) => expect(bounds[0]![axis]).toBeCloseTo(value, 2));
-        high.forEach((value, axis) => expect(bounds[1]![axis]).toBeCloseTo(value, 2));
+    ] as [Record<string, string>, Vec3, Vec3][])("%j is the block document's size", (choices, low, high) => {
+        const { lo, hi, vendor, mateConnectors } = build(choices);
+        expectPoint(lo, low);
+        expectPoint(hi, high);
+        expect(vendor).toBe("West Coast Products");
+        expect(mateConnectors).toHaveLength(2);
     }, 60_000);
 
     it("puts the support plate below the frame by its offset", () => {
-        const { bounds } = measure({ plateOffset: "4 in" });
-        expect(bounds[0]![2]).toBeCloseTo(-4.3125, 3);
+        expect(build({ plateOffset: "4 in" }).lo[2]).toBeCloseTo(-4.3125, 3);
+    }, 60_000);
+
+    it("names each hand", () => {
+        expect(build({ configuration: "X2T_RIGHT" }).name).toBe("Swerve X2t Right Module");
+        expect(build({ configuration: "X2T_LEFT" }).name).toBe("Swerve X2t Left Module");
     }, 60_000);
 
     it("offers an X2c only the narrow steer motors", () => {
