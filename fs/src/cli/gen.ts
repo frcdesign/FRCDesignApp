@@ -17,6 +17,7 @@
 import type { Files } from "../util/files.ts";
 import { basename, comparePaths, dirname, join, stem } from "../util/path.ts";
 import { rstrip } from "../util/text.ts";
+import { configuredStudios } from "./configured-studios.ts";
 import { type Definition, loadDefinition, setDefinitionFiles } from "./definitions.ts";
 import { GeometryUnavailable } from "./icons.ts";
 
@@ -134,6 +135,7 @@ export async function generate(files: Files, codeDir: string, defaultVersion: st
         if (contents === undefined && !("STUDIOS" in definition)) {
             throw new GenerateError(`${source} doesn't define CONTENTS, STUDIOS, or ICON.`);
         }
+        checkGeneric(source, definition);
         if (contents !== undefined) results.push(featureStudio(files, source, contents, defaultVersion));
         for (const [name, text] of exportsOf(definition)) {
             const exported = join(dirname(source), name);
@@ -144,6 +146,22 @@ export async function generate(files: Files, codeDir: string, defaultVersion: st
         }
     }
     return results;
+}
+
+const MOST_GAPS_SHOWN = 20;
+
+/** Refuses a definition whose Generic vendor doesn't make everything its others do. */
+function checkGeneric(source: string, definition: Definition): void {
+    const problems = configuredStudios(definition).flatMap((studio) => studio.genericProblems());
+    if (!problems.length) return;
+    const more = problems.length - MOST_GAPS_SHOWN;
+    throw new GenerateError(
+        [
+            `${basename(source)}: Generic must offer everything any vendor makes.`,
+            ...problems.slice(0, MOST_GAPS_SHOWN),
+            ...(more > 0 ? [`and ${more} more`] : [])
+        ].join("\n  ")
+    );
 }
 
 function exportsOf(definition: Definition): [string, string][] {

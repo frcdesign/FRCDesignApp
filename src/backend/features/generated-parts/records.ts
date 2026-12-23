@@ -26,6 +26,7 @@ function toRecord(record: GeneratedRecord): ConfigurationRecord {
     return {
         values: record.values,
         locked: record.locked,
+        isCommon: record.common,
         name: record.name,
         partNumber: record.partNumber,
         description: record.url,
@@ -56,6 +57,8 @@ export function generatedConfiguration(
               description: defaultRecord.description,
               material: defaultRecord.material,
               vendor: defaultRecord.vendor,
+              locked: defaultRecord.locked,
+              isCommon: defaultRecord.isCommon,
               hasMultipleParts: false,
               isOpenComposite: false
           }

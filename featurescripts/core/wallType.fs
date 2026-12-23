@@ -60,7 +60,7 @@ export function verifyWallDiameter(definition is map, diameter is ValueWithUnits
 {
     if (definition.wallType == WallType.OUTER_DIAMETER && tolerantLessThanOrEqual(definition.outerDiameter, diameter))
     {
-        throw regenError("The outer diameter must greater than than the inner diameter.", ["outerDiameter"]);
+        throw regenError("The outer diameter must be greater than the inner diameter.", ["outerDiameter"]);
     }
 }
 

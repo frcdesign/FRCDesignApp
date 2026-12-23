@@ -193,13 +193,18 @@ export function makeParser(): ArgumentParser {
     pullStd.addArgument("-y", "--yes", { action: "store_true", help: "don't ask to confirm API usage" });
     dryRun(pullStd);
 
-    command(
+    const check = command(
         "check",
-        "check FeatureScripts for syntax errors, undefined names, and unused or unknown imports (no API calls)"
-    ).addArgument("--fix", {
+        "check FeatureScripts for syntax errors, undefined names, unused or unknown imports, and wording (no API calls)"
+    );
+    check.addArgument("--wording", {
+        action: "store_true",
+        help: "list the strings whose wording is worth reviewing, which don't fail the check"
+    });
+    check.addArgument("--fix", {
         action: "store_true",
         help:
-            "fix what has one right answer: misspelled annotation keys, unused imports, imports of what one file exports, " +
+            "fix what has one right answer: strings files, misspelled annotation keys, unused imports, imports of what one file exports, " +
             'and editing logic not setting a "Set By" parameter'
     });
     const format = command(
@@ -312,6 +317,11 @@ export function makeParser(): ArgumentParser {
         default: "dark",
         help: "the dialog's Onshape theme (default: dark)"
     });
+    audit.addArgument("--set", {
+        action: "append",
+        metavar: "NAME=VALUE",
+        help: "open its dialog with a parameter set, as fs ui takes it; or, for a part set, build the configuration with an input's option, by their ids"
+    });
     audit.addArgument("--open", {
         action: "store_true",
         help: "also show it in VS Code's feature preview, when run inside VS Code"
@@ -351,6 +361,30 @@ export function makeParser(): ArgumentParser {
     render.addArgument("--artifact", { action: "store_true", help: "write the page as a claude.ai Artifact's, its data in parts.json beside it" });
     render.addArgument("--no-page", { action: "store_true", help: "don't write the 3D page" });
     render.addArgument("--title", { help: "the page's title" });
+
+    const run = command(
+        "run",
+        "run a feature offline, on brepkit, as someone adding it would, and write a PNG and metadata of what it makes, and a page showing it in 3D (no API calls)",
+        false
+    );
+    run.addArgument("file", { help: "the .fs file defining the feature" });
+    run.addArgument("--feature", { help: "the feature to run, if the file defines several" });
+    run.addArgument("--set", {
+        action: "append",
+        default: [],
+        metavar: "NAME=VALUE",
+        help:
+            "choose a parameter's value, as fs ui does, e.g. length='10 in', or (for selections) a FeatureScript query; " +
+            "its editing logic runs after each, in order; can be repeated"
+    });
+    run.addArgument("--scene", {
+        metavar: "FILE",
+        help: "a .fs file exporting scene(context, id), which builds what the feature goes with and returns a map of its selections"
+    });
+    run.addArgument("--step", { action: "store_true", help: "also write a STEP file" });
+    run.addArgument("--view", { default: "iso", help: "the view to draw from: iso, front, back, right, left, top, bottom, or under" });
+    run.addArgument("--size", { type: "int", default: 640, help: "the PNG's width and height, in pixels" });
+    run.addArgument("-o", "--output", { help: "output folder (default: .fs-render/<feature>)" });
 
     const tabs = command(
         "tabs",
@@ -607,7 +641,7 @@ export function parseArgs(argv: string[]): Args {
 }
 
 // Errors `main` reports as a usage error, by class name (some are defined by modules loaded only when needed)
-const USAGE_ERRORS = new Set(["ConfigError", "UsageError", "GenerateError", "UiError", "BranchError"]);
+const USAGE_ERRORS = new Set(["ConfigError", "UsageError", "GenerateError", "UiError", "BranchError", "RenderError"]);
 
 function isUsageError(error: unknown): error is Error {
     if (error instanceof ConfigError || error instanceof UsageError || error instanceof BranchError) return true;
@@ -1125,18 +1159,27 @@ export async function releasePaths(workspace: Workspace, script: string): Promis
 }
 
 async function stringsCommand(config: Config, args: Args): Promise<number> {
-    const { userStrings } = await import("./strings.ts");
+    const { EVERYTHING, FeatureReader, Reader, pieceText, userStrings } = await import("../lsp/user-strings.ts");
     const project = projectOf(config);
     const selected = selectModules(project, [args.script]);
     if (selected.length !== 1) throw new UsageError(`"${args.script}" should match one FeatureScript, not ${selected.length}.`);
-    for (const module of importedModules(project, selected[0]!)) {
-        const found = userStrings(readText(module.path));
-        if (!found.length) continue;
-        print(module.relative);
-        for (const userString of found) {
-            print(`  ${String(userString.line).padStart(5)}  ${userString.kind.padEnd(20)}  ${userString.text}`);
+    project.snapshot(() => {
+        const reader = new Reader(project);
+        for (const module of importedModules(project, selected[0]!)) {
+            const labels = userStrings(project, module)
+                .filter(({ kind }) => !["error", "warning", "info"].includes(kind))
+                .map(({ token, kind, tokens }) => ({ token, kind, text: pieceText(reader.pieces(module, tokens)) }));
+            const messages = new FeatureReader(project)
+                .messagesIn([[module, EVERYTHING]])
+                .flatMap(({ token, kind, texts }) => texts.map((text) => ({ token, kind, text })));
+            const found = [...labels, ...messages].sort((a, b) => a.token.offset - b.token.offset);
+            if (!found.length) continue;
+            print(module.relative);
+            for (const { token, kind, text } of found) {
+                print(`  ${String(token.line + 1).padStart(5)}  ${kind.padEnd(20)}  ${text}`);
+            }
         }
-    }
+    });
     return 0;
 }
 
@@ -1834,7 +1877,9 @@ async function check(config: Config, args: Args): Promise<number> {
     const counts = new Map<string, number>();
     let files = 0;
     let fixed = 0;
-    for (let module of selectModules(project, args.targets, true)) {
+    let wording = 0;
+    const modules = selectModules(project, args.targets, true);
+    for (let module of modules) {
         const { code: unrecorded, record } = splitRecord(readText(module.path));
         if (record !== null) {
             if (args.fix) {
@@ -1861,13 +1906,16 @@ async function check(config: Config, args: Args): Promise<number> {
                 problems = project.snapshot(() => project.check(module));
             }
         }
-        files += problems.length ? 1 : 0;
+        const failing = problems.filter((problem) => problem.severity !== "info");
+        files += failing.length ? 1 : 0;
+        wording += problems.length - failing.length;
+        if (!args.wording) problems = failing;
         for (const problem of problems) {
             const [line, character] = module.position(problem.start);
             print(
                 `${displayPath(module.path)}:${line + 1}:${character + 1}: ${problem.severity}: ${problem.message} [${problem.code}]`
             );
-            counts.set(problem.severity, (counts.get(problem.severity) ?? 0) + 1);
+            if (problem.severity !== "info") counts.set(problem.severity, (counts.get(problem.severity) ?? 0) + 1);
         }
     }
     const featureScripts = isDir(config.codeDir)
@@ -1878,6 +1926,33 @@ async function check(config: Config, args: Args): Promise<number> {
         counts.set("error", (counts.get("error") ?? 0) + 1);
         files += group.length;
     }
+    const { orphanedStrings, stringsFiles, unknownWriteupMessages } = await import("./strings.ts");
+    const allStrings = stringsFiles(project, modules);
+    for (const strings of allStrings) {
+        if (!strings.changed) continue;
+        if (args.fix) {
+            writeText(strings.path, strings.text);
+            fixed++;
+            print(`Updated ${displayPath(strings.path)}`);
+            continue;
+        }
+        print(`${displayPath(strings.path)}: error: isn't the strings ${basename(strings.module.path)} shows; \`fs gen\` updates it. [strings]`);
+        counts.set("error", (counts.get("error") ?? 0) + 1);
+        files++;
+    }
+    const unknown = unknownWriteupMessages(project, modules);
+    for (const { path, line, message } of unknown) {
+        print(`${displayPath(path)}:${line}: error: "${message}" isn't a message ${basename(path).replace(/\.md$/, ".fs")} shows. [writeup]`);
+        counts.set("error", (counts.get("error") ?? 0) + 1);
+    }
+    files += new Set(unknown.map(({ path }) => path)).size;
+    if (!args.targets.length) {
+        const orphaned = orphanedStrings(project, allStrings);
+        for (const path of orphaned) print(`${displayPath(path)}: error: has no feature beside it; delete it. [strings]`);
+        if (orphaned.length) counts.set("error", (counts.get("error") ?? 0) + orphaned.length);
+        files += orphaned.length;
+    }
+    if (wording) print(`${plural(wording, "note")} on wording to review${args.wording ? "" : "; `fs check --wording` lists them"}.`);
     if (!counts.size) {
         print(fixed ? "No problems left." : "No problems found.");
         return 0;
@@ -2143,21 +2218,26 @@ async function evaluate(config: Config, args: Args): Promise<number> {
 async function audit(config: Config, args: Args): Promise<number> {
     const { auditFeature } = await import("./audit.ts");
     const { loadPartSetViews } = await import("./configurations-node.ts");
-    const { featurePartsPage } = await import("./render.ts");
+    const { featureParts, parseChoices } = await import("./render.ts");
     const path = args.file as string;
     if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
     const feature: string | null = args.feature ?? null;
-    const { page, summary } = auditFeature(config, projectOf(config), path, {
+    const choices = parseChoices((args.set as string[]) ?? []);
+    const built = await featureParts(config, path, feature, choices);
+    const { page, summary, parts, warnings } = auditFeature(config, projectOf(config), path, {
         feature,
         theme: args.theme,
         artifact: args.artifact,
         views: await loadPartSetViews(config, nodeFiles, path),
-        parts: await featurePartsPage(config, path, feature)
+        parts: built?.parts,
+        open: built?.open ?? { "": choices }
     });
     const output = args.output ? (args.output as string) : join(config.root, ".fs-audit", `${args.feature || stem(path)}.html`);
     mkdirs(dirname(resolve(output)));
     writeText(output, page);
     print(`Wrote ${displayPath(output)}: ${summary}`);
+    for (const warning of warnings) print(`Warning: ${warning}`);
+    for (const part of parts) if (part.error) print(`FAILED ${part.error}`);
     if (args.open) {
         const { openInVsCode } = await import("./audit-node.ts");
         print(openInVsCode(config.root, resolve(path), feature));
@@ -2182,6 +2262,37 @@ async function render(config: Config, args: Args): Promise<number> {
         noPage: Boolean(args.no_page),
         title: args.title as string | undefined
     });
+}
+
+async function runFeatureCommand(config: Config, args: Args): Promise<number> {
+    const { runCommand } = await import("./run.ts");
+    return runCommand(config, projectOf(config), {
+        file: featureFile(args),
+        feature: (args.feature as string | null) ?? undefined,
+        choices: settings(args),
+        scene: (args.scene as string | null) ?? undefined,
+        step: Boolean(args.step),
+        view: args.view as string,
+        size: args.size as number,
+        output: (args.output as string | null) ?? undefined
+    });
+}
+
+function featureFile(args: Args): string {
+    const path = args.file as string;
+    if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
+    return path;
+}
+
+/** `--set`'s values, by name. */
+function settings(args: Args): Map<string, string> {
+    const found = new Map<string, string>();
+    for (const setting of args.set as string[]) {
+        const [name, separator, value] = partition(setting, "=");
+        if (!separator) throw new UsageError(`--set takes NAME=VALUE, not ${pyRepr(setting)}.`);
+        found.set(name.trim(), value.trim());
+    }
+    return found;
 }
 
 async function tableCommand(config: Config, args: Args): Promise<number> {
@@ -2214,14 +2325,8 @@ async function tableCommand(config: Config, args: Args): Promise<number> {
 
 async function uiCommand(config: Config, args: Args): Promise<number> {
     const { renderFeature } = await import("./ui.ts");
-    const path = args.file as string;
-    if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
-    const overrides = new Map<string, string>();
-    for (const setting of args.set as string[]) {
-        const [name, separator, value] = partition(setting, "=");
-        if (!separator) throw new UsageError(`--set takes NAME=VALUE, not ${pyRepr(setting)}.`);
-        overrides.set(name.trim(), value.trim());
-    }
+    const path = featureFile(args);
+    const overrides = settings(args);
     const [page, warnings] = renderFeature(projectOf(config), config.stdDir, path, args.feature ?? null, overrides, {
         theme: args.theme
     });
@@ -2485,6 +2590,7 @@ const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
     table: tableCommand,
     audit,
     render,
+    run: runFeatureCommand,
     deps,
     strings: stringsCommand,
     unused,

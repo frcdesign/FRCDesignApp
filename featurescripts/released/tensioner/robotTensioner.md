@@ -25,40 +25,32 @@ Since its last release, as Robot belt tuner:
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot tensioner | feature name |
-| Find how far to move a pulley, sprocket, or idler, or how big to make an idler, for a belt or chain to fit exactly. `<br>`Works with belts and chains made by the Robot belt and Robot chain FeatureScripts. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotTensioner.strings.txt](robotTensioner.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Pulley, sprocket, or idler (`adjust`) | The one to adjust: the belt's or chain's curved face around it, its mate connector, or a Robot pulley or sprocket. |
-| Direction (`direction`) | The direction to move it in, like along a slot. |
+### Hidden parameters
 
 No parameters are hidden.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Select a belt or chain to tension. | error | no belt or chain | `loop` |
-| Select a belt or chain made by Robot belt or Robot chain (one made by an older Robot belt needs updating first). | error | it has no `LOOP_ATTRIBUTE` | `loop`, it |
-| A mirrored belt or chain can't be tensioned: tension the one it mirrors. | error | its attribute's coordinate system was mirrored away | `loop`, it |
-| Select the pulley, sprocket, or idler to adjust: the belt's or chain's curved face around it, or its mate connector. | error | nothing to adjust | `adjust` |
-| Select a Robot pulley or sprocket, or the belt's or chain's face around one, or its mate connector. | error | a part that isn't a Robot pulley or sprocket | `adjust`, it |
-| Select a face of the selected belt or chain. | error | the face is another part's | `adjust`, it |
-| The selection isn't around one of the belt's or chain's pulleys, sprockets, or idlers. | error | its center isn't one of theirs (like a belt tooth's face) | `adjust`, it |
-| Only an idler can be resized: select one, or move this instead. | error | Resize, on a pulley or sprocket | `adjust`, `adjustmentType`, it |
-| Select a direction to move it in. | error | Move, with no direction | `direction` |
-| Select an edge, axis, or face to move it along (or a face to move it out of). | error | no direction can be found from it | `direction`, it |
-| The direction can't be across the belt or chain: it has to move in its plane. | error | the direction is the belt's plane's normal | `direction`, it |
-| The `<name>` fits already, so this feature can be deleted. | info | its path is its length already | its path, in green |
-| Moving it that way doesn't make the `<name>` fit: try another direction. | error | no fit along the direction | `direction`, it |
-| No size of idler makes the `<name>` fit: try moving it instead. | error | no fit by resizing | `adjustmentType` |
-| Move it `<distance>` as shown (`<along or against>` the direction) to fit the `<name>`. | info | Move found a fit | its path then, in blue, and an arrow |
-| Make the idler `<diameter>` across to fit the `<name>`. | info | Resize found a fit | its path then, in blue |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Select a belt or chain to tension. | no belt or chain | `loop` |
+| Select a belt or chain made by Robot belt or Robot chain (one made by an older Robot belt needs updating first). | it has no `LOOP_ATTRIBUTE` | `loop`, it |
+| A mirrored belt or chain can't be tensioned: tension the one it mirrors. | its attribute's coordinate system was mirrored away | `loop`, it |
+| Select the pulley, sprocket, or idler to adjust: the belt's or chain's curved face around it, or its mate connector. | nothing to adjust | `adjust` |
+| Select a Robot pulley or sprocket, or the belt's or chain's face around one, or its mate connector. | a part that isn't a Robot pulley or sprocket | `adjust`, it |
+| Select a face of the selected belt or chain. | the face is another part's | `adjust`, it |
+| The selection isn't around one of the belt's or chain's pulleys, sprockets, or idlers. | its center isn't one of theirs (like a belt tooth's face) | `adjust`, it |
+| Only an idler can be resized: select one, or move this instead. | Resize, on a pulley or sprocket | `adjust`, `adjustmentType`, it |
+| Select a direction to move it in. | Move, with no direction | `direction` |
+| Select an edge, axis, or face to move it along (or a face to move it out of). | no direction can be found from it | `direction`, it |
+| The direction can't be across the belt or chain: it has to move in its plane. | the direction is the belt's plane's normal | `direction`, it |
+| The `<name>` fits already, so this feature can be deleted. | its path is its length already | its path, in green |
+| Moving it that way doesn't make the `<name>` fit: try another direction. | no fit along the direction | `direction`, it |
+| No size of idler makes the `<name>` fit: try moving it instead. | no fit by resizing | `adjustmentType` |
+| Move it `<distance>` as shown (`<along or against>` the direction) to fit the `<name>`. | Move found a fit | its path then, in blue, and an arrow |
+| Make the idler `<diameter>` across to fit the `<name>`. | Resize found a fit | its path then, in blue |
 
 `<name>` is the belt's or chain's, like "100T 5mm HTD belt" or "100 link #25 chain".
 

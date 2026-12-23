@@ -438,18 +438,170 @@ export enum RivetGrip
     GRIP_375_500,
     annotation { "Name" : "0.376 to 0.500 in" }
     GRIP_376_500,
+    annotation { "Name" : "1/2 to 5/8 in" }
+    GRIP_5_8,
     annotation { "Name" : "0.501 to 0.625 in" }
     GRIP_501_625,
+    annotation { "Name" : "5/8 to 3/4 in" }
+    GRIP_3_4,
     annotation { "Name" : "0.626 to 0.750 in" }
     GRIP_626_750,
+    annotation { "Name" : "3/4 to 7/8 in" }
+    GRIP_7_8,
     annotation { "Name" : "0.751 to 0.875 in" }
     GRIP_751_875,
+    annotation { "Name" : "7/8 to 1 in" }
+    GRIP_1_1,
     annotation { "Name" : "0.876 to 1.000 in" }
     GRIP_876_1000,
+    annotation { "Name" : "1 to 1-1/8 in" }
+    GRIP_9_8,
     annotation { "Name" : "1.001 to 1.125 in" }
     GRIP_1001_1125,
+    annotation { "Name" : "1-1/8 to 1-1/4 in" }
+    GRIP_5_4,
     annotation { "Name" : "1.126 to 1.250 in" }
     GRIP_1126_1250
+}
+
+export enum ShoulderScrewVendor
+{
+    annotation { "Name" : "McMaster-Carr" }
+    MCMASTER,
+    annotation { "Name" : "REV" }
+    REV,
+    annotation { "Name" : "WCP" }
+    WCP,
+    annotation { "Name" : "AndyMark" }
+    ANDYMARK
+}
+
+export enum ShoulderDiameter
+{
+    annotation { "Name" : "6 mm" }
+    MM_6,
+    annotation { "Name" : "1/4 in" }
+    IN_1_4,
+    annotation { "Name" : "5/16 in" }
+    IN_5_16,
+    annotation { "Name" : "3/8 in" }
+    IN_3_8
+}
+
+export enum HeadProfile
+{
+    annotation { "Name" : "Standard" }
+    STANDARD,
+    annotation { "Name" : "Low" }
+    LOW,
+    annotation { "Name" : "Ultra low" }
+    ULTRA_LOW
+}
+
+export enum ShoulderThread
+{
+    annotation { "Name" : "#8-32" }
+    NO_8_32,
+    annotation { "Name" : "#10-24" }
+    NO_10_24,
+    annotation { "Name" : "#10-32" }
+    NO_10_32,
+    annotation { "Name" : "1/4-20" }
+    QUARTER_20,
+    annotation { "Name" : "5/16-18" }
+    IN_5_16_18,
+    annotation { "Name" : "5/16-24" }
+    IN_5_16_24
+}
+
+export enum ShoulderLength
+{
+    annotation { "Name" : "1/8 in" }
+    IN_0_125,
+    annotation { "Name" : "4 mm" }
+    MM_4,
+    annotation { "Name" : "3/16 in" }
+    IN_0_1875,
+    annotation { "Name" : "1/4 in" }
+    IN_0_25,
+    annotation { "Name" : "5/16 in" }
+    IN_0_3125,
+    annotation { "Name" : "3/8 in" }
+    IN_0_375,
+    annotation { "Name" : "7/16 in" }
+    IN_0_4375,
+    annotation { "Name" : "1/2 in" }
+    IN_0_5,
+    annotation { "Name" : "9/16 in" }
+    IN_0_5625,
+    annotation { "Name" : "5/8 in" }
+    IN_0_625,
+    annotation { "Name" : "21/32 in" }
+    IN_0_65625,
+    annotation { "Name" : "11/16 in" }
+    IN_0_6875,
+    annotation { "Name" : "23/32 in" }
+    IN_0_71875,
+    annotation { "Name" : "3/4 in" }
+    IN_0_75,
+    annotation { "Name" : "13/16 in" }
+    IN_0_8125,
+    annotation { "Name" : "7/8 in" }
+    IN_0_875,
+    annotation { "Name" : "15/16 in" }
+    IN_0_9375,
+    annotation { "Name" : "1 in" }
+    IN_1,
+    annotation { "Name" : "1-1/8 in" }
+    IN_1_125,
+    annotation { "Name" : "1-1/4 in" }
+    IN_1_25,
+    annotation { "Name" : "1-3/8 in" }
+    IN_1_375,
+    annotation { "Name" : "1-1/2 in" }
+    IN_1_5,
+    annotation { "Name" : "1-5/8 in" }
+    IN_1_625,
+    annotation { "Name" : "1-3/4 in" }
+    IN_1_75,
+    annotation { "Name" : "1-7/8 in" }
+    IN_1_875,
+    annotation { "Name" : "2 in" }
+    IN_2,
+    annotation { "Name" : "2-1/8 in" }
+    IN_2_125,
+    annotation { "Name" : "2-1/4 in" }
+    IN_2_25,
+    annotation { "Name" : "2-1/2 in" }
+    IN_2_5,
+    annotation { "Name" : "2-3/4 in" }
+    IN_2_75,
+    annotation { "Name" : "3 in" }
+    IN_3,
+    annotation { "Name" : "3-1/4 in" }
+    IN_3_25,
+    annotation { "Name" : "3-1/2 in" }
+    IN_3_5,
+    annotation { "Name" : "3-3/4 in" }
+    IN_3_75,
+    annotation { "Name" : "4 in" }
+    IN_4,
+    annotation { "Name" : "4-1/4 in" }
+    IN_4_25,
+    annotation { "Name" : "4-1/2 in" }
+    IN_4_5,
+    annotation { "Name" : "4-3/4 in" }
+    IN_4_75,
+    annotation { "Name" : "5 in" }
+    IN_5,
+    annotation { "Name" : "5-1/2 in" }
+    IN_5_5,
+    annotation { "Name" : "6 in" }
+    IN_6,
+    annotation { "Name" : "6-1/2 in" }
+    IN_6_5,
+    annotation { "Name" : "7 in" }
+    IN_7
 }
 
 export const FASTENER_SIZES = {
@@ -606,7 +758,7 @@ export const SCREWS = {
                         ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#4-40 x 1 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#4-40 x 1-3/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
@@ -620,6 +772,35 @@ export const SCREWS = {
                         ScrewLength.IN_3 : { "standard" : { "name" : "#4-40 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#4-40 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#4-40 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#4-40 x 3/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#4-40 x 5/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#4-40 x 1-3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#4-40 x 1-5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#4-40 x 1-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#4-40 x 2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#4-40 x 2-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#4-40 x 2-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#4-40 x 2-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#4-40 x 3 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#4-40 x 3-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#4-40 x 4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_09375 : { "standard" : { "name" : "#4-40 x 3/32 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -669,6 +850,23 @@ export const SCREWS = {
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "#4-40 x 2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#4-40 x 2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -705,6 +903,24 @@ export const SCREWS = {
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#4-40 x 5/32 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#4-40 x 3/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#4-40 x 1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#4-40 x 5/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#4-40 x 3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#4-40 x 7/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#4-40 x 1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#4-40 x 9/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#4-40 x 5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#4-40 x 3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#4-40 x 7/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#4-40 x 1 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#4-40 x 1-1/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#4-40 x 1-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#4-40 x 1-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#4-40 x 1/8 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -744,7 +960,7 @@ export const SCREWS = {
                         ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#6-32 x 1-3/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "#6-32 x 1-5/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
@@ -758,6 +974,37 @@ export const SCREWS = {
                         ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#6-32 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#6-32 x 3/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#6-32 x 5/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#6-32 x 1-3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#6-32 x 1-5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "#6-32 x 1-7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_125 : { "standard" : { "name" : "#6-32 x 2-1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#6-32 x 2-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#6-32 x 2-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#6-32 x 3-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#6-32 x 4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_09375 : { "standard" : { "name" : "#6-32 x 3/32 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -812,6 +1059,26 @@ export const SCREWS = {
                         ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#6-32 x 1-1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -854,6 +1121,27 @@ export const SCREWS = {
                         ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#6-32 x 5/32 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#6-32 x 3/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#6-32 x 1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#6-32 x 5/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#6-32 x 3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#6-32 x 7/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#6-32 x 1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#6-32 x 9/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#6-32 x 5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#6-32 x 3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#6-32 x 7/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#6-32 x 1 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#6-32 x 1-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#6-32 x 1-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#6-32 x 1-3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#6-32 x 2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#6-32 x 2-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#6-32 x 3 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#6-32 x 1/8 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -899,21 +1187,56 @@ export const SCREWS = {
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "#8-32 x 1-5/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_875 : { "standard" : { "name" : "#8-32 x 1-7/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#8-32 x 3 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3_25 : { "standard" : { "name" : "#8-32 x 3-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#8-32 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_75 : { "standard" : { "name" : "#8-32 x 3-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#8-32 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "#8-32 x 4-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_5 : { "standard" : { "name" : "#8-32 x 5 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_09375 : { "standard" : { "name" : "#8-32 x 3/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "#8-32 x 11/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#8-32 x 1-5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "#8-32 x 1-7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#8-32 x 2-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "#8-32 x 3-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#8-32 x 3-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_75 : { "standard" : { "name" : "#8-32 x 3-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#8-32 x 4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4_5 : { "standard" : { "name" : "#8-32 x 4-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5 : { "standard" : { "name" : "#8-32 x 5 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_09375 : { "standard" : { "name" : "#8-32 x 3/32 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -976,6 +1299,30 @@ export const SCREWS = {
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#8-32 x 1/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1026,6 +1373,30 @@ export const SCREWS = {
                         ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#8-32 x 1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#8-32 x 5/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#8-32 x 3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#8-32 x 7/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#8-32 x 1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#8-32 x 9/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#8-32 x 5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#8-32 x 3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#8-32 x 7/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#8-32 x 1 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#8-32 x 1-1/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#8-32 x 1-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#8-32 x 1-3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#8-32 x 1-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#8-32 x 1-5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#8-32 x 1-3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#8-32 x 2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#8-32 x 2-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#8-32 x 2-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#8-32 x 3 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_15625 : { "standard" : { "name" : "#8-32 x 5/32 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_0_1875 : { "standard" : { "name" : "#8-32 x 3/16 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1071,17 +1442,17 @@ export const SCREWS = {
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_875 : { "standard" : { "name" : "#10-32 x 1-7/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 3 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3_25 : { "standard" : { "name" : "#10-32 x 3-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_3_75 : { "standard" : { "name" : "#10-32 x 3-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "#10-32 x 4-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
@@ -1090,6 +1461,43 @@ export const SCREWS = {
                         ScrewLength.IN_6 : { "standard" : { "name" : "#10-32 x 6 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_6_5 : { "standard" : { "name" : "#10-32 x 6-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_7 : { "standard" : { "name" : "#10-32 x 7 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_15625 : { "standard" : { "name" : "#10-32 x 5/32 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "#10-32 x 11/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "#10-32 x 1-7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "#10-32 x 3-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_75 : { "standard" : { "name" : "#10-32 x 3-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4_5 : { "standard" : { "name" : "#10-32 x 4-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5 : { "standard" : { "name" : "#10-32 x 5 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5_5 : { "standard" : { "name" : "#10-32 x 5-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_6 : { "standard" : { "name" : "#10-32 x 6 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_6_5 : { "standard" : { "name" : "#10-32 x 6-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_7 : { "standard" : { "name" : "#10-32 x 7 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_15625 : { "standard" : { "name" : "#10-32 x 5/32 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1159,6 +1567,35 @@ export const SCREWS = {
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_75 : { "standard" : { "name" : "#10-32 x 4-3/4 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#10-32 x 1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "#10-32 x 1-7/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4_75 : { "standard" : { "name" : "#10-32 x 4-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_125 : { "standard" : { "name" : "#10-32 x 1/8 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1187,6 +1624,35 @@ export const SCREWS = {
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_4_75 : { "standard" : { "name" : "#10-32 x 4-3/4 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                    },
+                    ScrewFinish.ALUMINUM : {
+                        ScrewLength.IN_0_125 : { "standard" : { "name" : "#10-32 x 1/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "#10-32 x 1-7/8 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "#10-32 x 2-3/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4_75 : { "standard" : { "name" : "#10-32 x 4-3/4 in Button Head Screw (Aluminum)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } }
                     }
                 },
                 ScrewHead.FLAT : {
@@ -1214,6 +1680,31 @@ export const SCREWS = {
                         ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "#10-32 x 7/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "#10-32 x 9/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "#10-32 x 7/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "#10-32 x 1-1/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "#10-32 x 1-3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "#10-32 x 1-5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "#10-32 x 1-3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "#10-32 x 2-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "#10-32 x 2-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_1875 : { "standard" : { "name" : "#10-32 x 3/16 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1259,21 +1750,21 @@ export const SCREWS = {
                         ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_1_875 : { "standard" : { "name" : "1/4-20 x 1-7/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2_375 : { "standard" : { "name" : "1/4-20 x 2-3/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_2_625 : { "standard" : { "name" : "1/4-20 x 2-5/8 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_3_75 : { "standard" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_3_75 : { "standard" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "1/4-20 x 4 in Socket Head Screw (Fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.IN_4_25 : { "standard" : { "name" : "1/4-20 x 4-1/4 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "1/4-20 x 4-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
@@ -1289,6 +1780,52 @@ export const SCREWS = {
                         ScrewLength.IN_8_5 : { "standard" : { "name" : "1/4-20 x 8-1/2 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_9 : { "standard" : { "name" : "1/4-20 x 9 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_10 : { "standard" : { "name" : "1/4-20 x 10 in Socket Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_6875 : { "standard" : { "name" : "1/4-20 x 11/16 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_875 : { "standard" : { "name" : "1/4-20 x 1-7/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_375 : { "standard" : { "name" : "1/4-20 x 2-3/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_625 : { "standard" : { "name" : "1/4-20 x 2-5/8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_75 : { "standard" : { "name" : "1/4-20 x 3-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4_25 : { "standard" : { "name" : "1/4-20 x 4-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4_5 : { "standard" : { "name" : "1/4-20 x 4-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5_25 : { "standard" : { "name" : "1/4-20 x 5-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5_5 : { "standard" : { "name" : "1/4-20 x 5-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5_75 : { "standard" : { "name" : "1/4-20 x 5-3/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_6 : { "standard" : { "name" : "1/4-20 x 6 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_6_25 : { "standard" : { "name" : "1/4-20 x 6-1/4 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_6_5 : { "standard" : { "name" : "1/4-20 x 6-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_7 : { "standard" : { "name" : "1/4-20 x 7 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_7_5 : { "standard" : { "name" : "1/4-20 x 7-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_8 : { "standard" : { "name" : "1/4-20 x 8 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_8_5 : { "standard" : { "name" : "1/4-20 x 8-1/2 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_9 : { "standard" : { "name" : "1/4-20 x 9 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_10 : { "standard" : { "name" : "1/4-20 x 10 in Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Socket Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1365,6 +1902,33 @@ export const SCREWS = {
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Button Head Screw", "material" : STEEL, "appearance" : BLACK } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_1875 : { "standard" : { "name" : "1/4-20 x 3/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "1/4-20 x 5/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_1875 : { "standard" : { "name" : "1/4-20 x 3/16 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Button Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1420,6 +1984,33 @@ export const SCREWS = {
                         ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_6 : { "standard" : { "name" : "1/4-20 x 6 in Flat Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "1/4-20 x 3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_4375 : { "standard" : { "name" : "1/4-20 x 7/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5 : { "standard" : { "name" : "1/4-20 x 1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_5625 : { "standard" : { "name" : "1/4-20 x 9/16 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_625 : { "standard" : { "name" : "1/4-20 x 5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_75 : { "standard" : { "name" : "1/4-20 x 3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_0_875 : { "standard" : { "name" : "1/4-20 x 7/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1 : { "standard" : { "name" : "1/4-20 x 1 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_125 : { "standard" : { "name" : "1/4-20 x 1-1/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "1/4-20 x 1-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_375 : { "standard" : { "name" : "1/4-20 x 1-3/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_5 : { "standard" : { "name" : "1/4-20 x 1-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_625 : { "standard" : { "name" : "1/4-20 x 1-5/8 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_1_75 : { "standard" : { "name" : "1/4-20 x 1-3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2 : { "standard" : { "name" : "1/4-20 x 2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_25 : { "standard" : { "name" : "1/4-20 x 2-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_5 : { "standard" : { "name" : "1/4-20 x 2-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_2_75 : { "standard" : { "name" : "1/4-20 x 2-3/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3 : { "standard" : { "name" : "1/4-20 x 3 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_25 : { "standard" : { "name" : "1/4-20 x 3-1/4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_3_5 : { "standard" : { "name" : "1/4-20 x 3-1/2 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_4 : { "standard" : { "name" : "1/4-20 x 4 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_5 : { "standard" : { "name" : "1/4-20 x 5 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.IN_6 : { "standard" : { "name" : "1/4-20 x 6 in Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.STAINLESS : {
                         ScrewLength.IN_0_25 : { "standard" : { "name" : "1/4-20 x 1/4 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
@@ -1477,6 +2068,31 @@ export const SCREWS = {
                         ScrewLength.MM_65 : { "standard" : { "name" : "M3 x 65 mm Socket Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_70 : { "standard" : { "name" : "M3 x 70 mm Socket Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_3 : { "standard" : { "name" : "M3 x 3 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_4 : { "standard" : { "name" : "M3 x 4 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_5 : { "standard" : { "name" : "M3 x 5 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M3 x 6 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M3 x 8 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M3 x 10 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M3 x 12 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_14 : { "standard" : { "name" : "M3 x 14 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_15 : { "standard" : { "name" : "M3 x 15 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M3 x 16 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_18 : { "standard" : { "name" : "M3 x 18 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M3 x 20 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_22 : { "standard" : { "name" : "M3 x 22 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M3 x 25 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M3 x 30 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M3 x 35 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M3 x 40 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M3 x 45 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M3 x 50 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_55 : { "standard" : { "name" : "M3 x 55 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_60 : { "standard" : { "name" : "M3 x 60 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_65 : { "standard" : { "name" : "M3 x 65 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_70 : { "standard" : { "name" : "M3 x 70 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_3 : { "standard" : { "name" : "M3 x 3 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_4 : { "standard" : { "name" : "M3 x 4 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1492,7 +2108,7 @@ export const SCREWS = {
                         ScrewLength.MM_20 : { "standard" : { "name" : "M3 x 20 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_22 : { "standard" : { "name" : "M3 x 22 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_25 : { "standard" : { "name" : "M3 x 25 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.MM_30 : { "standard" : { "name" : "M3 x 30 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M3 x 30 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "M3 x 30 mm Socket Head Screw (Black, fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.MM_35 : { "standard" : { "name" : "M3 x 35 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_40 : { "standard" : { "name" : "M3 x 40 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_45 : { "standard" : { "name" : "M3 x 45 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1525,6 +2141,28 @@ export const SCREWS = {
                         ScrewLength.MM_45 : { "standard" : { "name" : "M3 x 45 mm Button Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_50 : { "standard" : { "name" : "M3 x 50 mm Button Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_55 : { "standard" : { "name" : "M3 x 55 mm Button Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_3 : { "standard" : { "name" : "M3 x 3 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_4 : { "standard" : { "name" : "M3 x 4 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_5 : { "standard" : { "name" : "M3 x 5 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M3 x 6 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M3 x 8 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M3 x 10 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M3 x 12 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_14 : { "standard" : { "name" : "M3 x 14 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_15 : { "standard" : { "name" : "M3 x 15 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M3 x 16 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_18 : { "standard" : { "name" : "M3 x 18 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M3 x 20 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_22 : { "standard" : { "name" : "M3 x 22 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M3 x 25 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M3 x 30 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M3 x 35 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M3 x 40 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M3 x 45 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M3 x 50 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_55 : { "standard" : { "name" : "M3 x 55 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_3 : { "standard" : { "name" : "M3 x 3 mm Button Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1570,6 +2208,26 @@ export const SCREWS = {
                         ScrewLength.MM_45 : { "standard" : { "name" : "M3 x 45 mm Flat Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_50 : { "standard" : { "name" : "M3 x 50 mm Flat Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_4 : { "standard" : { "name" : "M3 x 4 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_5 : { "standard" : { "name" : "M3 x 5 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M3 x 6 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M3 x 8 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M3 x 10 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M3 x 12 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_14 : { "standard" : { "name" : "M3 x 14 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_15 : { "standard" : { "name" : "M3 x 15 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M3 x 16 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_18 : { "standard" : { "name" : "M3 x 18 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M3 x 20 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_22 : { "standard" : { "name" : "M3 x 22 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M3 x 25 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M3 x 30 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M3 x 35 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M3 x 40 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M3 x 45 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M3 x 50 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_4 : { "standard" : { "name" : "M3 x 4 mm Flat Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_5 : { "standard" : { "name" : "M3 x 5 mm Flat Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1600,6 +2258,15 @@ export const SCREWS = {
                         ScrewLength.MM_20 : { "standard" : { "name" : "M3 x 20 mm Hex Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_25 : { "standard" : { "name" : "M3 x 25 mm Hex Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_35 : { "standard" : { "name" : "M3 x 35 mm Hex Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M3 x 6 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M3 x 8 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M3 x 10 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M3 x 16 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M3 x 20 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M3 x 25 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M3 x 35 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_6 : { "standard" : { "name" : "M3 x 6 mm Hex Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1647,6 +2314,39 @@ export const SCREWS = {
                         ScrewLength.MM_100 : { "standard" : { "name" : "M4 x 100 mm Socket Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_110 : { "standard" : { "name" : "M4 x 110 mm Socket Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_4 : { "standard" : { "name" : "M4 x 4 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_5 : { "standard" : { "name" : "M4 x 5 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M4 x 6 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_7 : { "standard" : { "name" : "M4 x 7 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M4 x 8 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_9 : { "standard" : { "name" : "M4 x 9 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M4 x 10 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_11 : { "standard" : { "name" : "M4 x 11 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M4 x 12 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_14 : { "standard" : { "name" : "M4 x 14 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_15 : { "standard" : { "name" : "M4 x 15 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M4 x 16 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_18 : { "standard" : { "name" : "M4 x 18 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M4 x 20 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_22 : { "standard" : { "name" : "M4 x 22 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M4 x 25 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M4 x 30 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M4 x 35 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M4 x 40 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M4 x 45 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M4 x 50 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_55 : { "standard" : { "name" : "M4 x 55 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_60 : { "standard" : { "name" : "M4 x 60 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_65 : { "standard" : { "name" : "M4 x 65 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_70 : { "standard" : { "name" : "M4 x 70 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_75 : { "standard" : { "name" : "M4 x 75 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_80 : { "standard" : { "name" : "M4 x 80 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_85 : { "standard" : { "name" : "M4 x 85 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_90 : { "standard" : { "name" : "M4 x 90 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_100 : { "standard" : { "name" : "M4 x 100 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_110 : { "standard" : { "name" : "M4 x 110 mm Socket Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_4 : { "standard" : { "name" : "M4 x 4 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_5 : { "standard" : { "name" : "M4 x 5 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1664,11 +2364,11 @@ export const SCREWS = {
                         ScrewLength.MM_20 : { "standard" : { "name" : "M4 x 20 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_22 : { "standard" : { "name" : "M4 x 22 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_25 : { "standard" : { "name" : "M4 x 25 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.MM_30 : { "standard" : { "name" : "M4 x 30 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.MM_35 : { "standard" : { "name" : "M4 x 35 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.MM_40 : { "standard" : { "name" : "M4 x 40 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.MM_45 : { "standard" : { "name" : "M4 x 45 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.MM_50 : { "standard" : { "name" : "M4 x 50 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M4 x 30 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "M4 x 30 mm Socket Head Screw (Black, fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M4 x 35 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "M4 x 35 mm Socket Head Screw (Black, fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M4 x 40 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "M4 x 40 mm Socket Head Screw (Black, fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M4 x 45 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "M4 x 45 mm Socket Head Screw (Black, fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M4 x 50 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK }, "fullThread" : { "name" : "M4 x 50 mm Socket Head Screw (Black, fully threaded)", "material" : STEEL, "appearance" : BLACK, "fullyThreaded" : true } },
                         ScrewLength.MM_55 : { "standard" : { "name" : "M4 x 55 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_60 : { "standard" : { "name" : "M4 x 60 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_65 : { "standard" : { "name" : "M4 x 65 mm Socket Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1706,6 +2406,31 @@ export const SCREWS = {
                         ScrewLength.MM_65 : { "standard" : { "name" : "M4 x 65 mm Button Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_70 : { "standard" : { "name" : "M4 x 70 mm Button Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_80 : { "standard" : { "name" : "M4 x 80 mm Button Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_4 : { "standard" : { "name" : "M4 x 4 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_5 : { "standard" : { "name" : "M4 x 5 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M4 x 6 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M4 x 8 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M4 x 10 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M4 x 12 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_14 : { "standard" : { "name" : "M4 x 14 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_15 : { "standard" : { "name" : "M4 x 15 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M4 x 16 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_18 : { "standard" : { "name" : "M4 x 18 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M4 x 20 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_22 : { "standard" : { "name" : "M4 x 22 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M4 x 25 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M4 x 30 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M4 x 35 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M4 x 40 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M4 x 45 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M4 x 50 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_55 : { "standard" : { "name" : "M4 x 55 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_60 : { "standard" : { "name" : "M4 x 60 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_65 : { "standard" : { "name" : "M4 x 65 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_70 : { "standard" : { "name" : "M4 x 70 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_80 : { "standard" : { "name" : "M4 x 80 mm Button Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_4 : { "standard" : { "name" : "M4 x 4 mm Button Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1757,6 +2482,29 @@ export const SCREWS = {
                         ScrewLength.MM_65 : { "standard" : { "name" : "M4 x 65 mm Flat Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_70 : { "standard" : { "name" : "M4 x 70 mm Flat Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_5 : { "standard" : { "name" : "M4 x 5 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_6 : { "standard" : { "name" : "M4 x 6 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M4 x 8 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M4 x 10 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M4 x 12 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_14 : { "standard" : { "name" : "M4 x 14 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_15 : { "standard" : { "name" : "M4 x 15 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M4 x 16 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_18 : { "standard" : { "name" : "M4 x 18 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_20 : { "standard" : { "name" : "M4 x 20 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_22 : { "standard" : { "name" : "M4 x 22 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_25 : { "standard" : { "name" : "M4 x 25 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_30 : { "standard" : { "name" : "M4 x 30 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_35 : { "standard" : { "name" : "M4 x 35 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_40 : { "standard" : { "name" : "M4 x 40 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_45 : { "standard" : { "name" : "M4 x 45 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_50 : { "standard" : { "name" : "M4 x 50 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_55 : { "standard" : { "name" : "M4 x 55 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_60 : { "standard" : { "name" : "M4 x 60 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_65 : { "standard" : { "name" : "M4 x 65 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_70 : { "standard" : { "name" : "M4 x 70 mm Flat Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
+                    },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_5 : { "standard" : { "name" : "M4 x 5 mm Flat Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.MM_6 : { "standard" : { "name" : "M4 x 6 mm Flat Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -1787,6 +2535,12 @@ export const SCREWS = {
                         ScrewLength.MM_10 : { "standard" : { "name" : "M4 x 10 mm Hex Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_12 : { "standard" : { "name" : "M4 x 12 mm Hex Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.MM_16 : { "standard" : { "name" : "M4 x 16 mm Hex Head Screw", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                    },
+                    ScrewFinish.ZINC_PLATED : {
+                        ScrewLength.MM_8 : { "standard" : { "name" : "M4 x 8 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_10 : { "standard" : { "name" : "M4 x 10 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_12 : { "standard" : { "name" : "M4 x 12 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } },
+                        ScrewLength.MM_16 : { "standard" : { "name" : "M4 x 16 mm Hex Head Screw (Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY } }
                     },
                     ScrewFinish.BLACK : {
                         ScrewLength.MM_8 : { "standard" : { "name" : "M4 x 8 mm Hex Head Screw (Black)", "material" : STEEL, "appearance" : BLACK } },
@@ -3228,6 +3982,123 @@ export const SCREWS = {
     };
 
 export const NUTS = {
+            FastenerVendor.GENERIC : {
+                FastenerSize.NO_4_40 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.141 * inch, "hexHeight" : 0.1175 * inch, "insertDiameter" : 0.1525 * inch, "name" : "#4-40 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.109 * inch, "hexHeight" : 0.090833 * inch, "insertDiameter" : 0.1525 * inch, "name" : "#4-40 Thin Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.094 * inch, "name" : "#4-40 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.1875 * inch, "height" : 0.0625 * inch, "name" : "#4-40 Thin Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.09375 * inch, "name" : "#4-40 Square Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.NO_6_32 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.143229 * inch, "insertDiameter" : 0.183127 * inch, "name" : "#6-32 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.125 * inch, "hexHeight" : 0.104167 * inch, "insertDiameter" : 0.190939 * inch, "name" : "#6-32 Thin Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#6-32 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.09375 * inch, "name" : "#6-32 Thin Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#6-32 Square Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.NO_8_32 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.234375 * inch, "hexHeight" : 0.195312 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.143229 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Thin Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.125 * inch, "name" : "#8-32 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#8-32 Thin Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.125 * inch, "name" : "#8-32 Square Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.NO_10_32 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.234375 * inch, "hexHeight" : 0.195312 * inch, "insertDiameter" : 0.228966 * inch, "name" : "#10-32 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.132812 * inch, "insertDiameter" : 0.228966 * inch, "name" : "#10-32 Thin Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.125 * inch, "name" : "#10-32 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.109375 * inch, "name" : "#10-32 Thin Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.125 * inch, "name" : "#10-32 Square Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.QUARTER_20 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.312 * inch, "hexHeight" : 0.26 * inch, "insertDiameter" : 0.266875 * inch, "name" : "1/4-20 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.203 * inch, "hexHeight" : 0.169167 * inch, "insertDiameter" : 0.266875 * inch, "name" : "1/4-20 Thin Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.219 * inch, "name" : "1/4-20 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.15625 * inch, "name" : "1/4-20 Thin Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.1875 * inch, "name" : "1/4-20 Square Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.M3 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 4 * millimeter, "hexHeight" : 3.33 * millimeter, "insertDiameter" : 3.35 * millimeter, "name" : "M3 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                        NutFinish.STAINLESS : { "acrossFlats" : 5.5 * millimeter, "height" : 4 * millimeter, "hexHeight" : 3.33 * millimeter, "insertDiameter" : 3.35 * millimeter, "name" : "M3 Nylock Nut (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                        NutFinish.BLACK : { "acrossFlats" : 5.5 * millimeter, "height" : 4 * millimeter, "hexHeight" : 3.33 * millimeter, "insertDiameter" : 3.35 * millimeter, "name" : "M3 Nylock Nut (Black)", "material" : STEEL, "appearance" : BLACK }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 2.4 * millimeter, "name" : "M3 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                        NutFinish.STAINLESS : { "acrossFlats" : 5.5 * millimeter, "height" : 2.4 * millimeter, "name" : "M3 Hex Nut (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                        NutFinish.BLACK : { "acrossFlats" : 5.5 * millimeter, "height" : 2.4 * millimeter, "name" : "M3 Hex Nut (Black)", "material" : STEEL, "appearance" : BLACK }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 1.8 * millimeter, "name" : "M3 Thin Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.M4 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 5 * millimeter, "hexHeight" : 4.17 * millimeter, "insertDiameter" : 5.05 * millimeter, "name" : "M4 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                        NutFinish.STAINLESS : { "acrossFlats" : 7 * millimeter, "height" : 5 * millimeter, "hexHeight" : 4.17 * millimeter, "insertDiameter" : 5.05 * millimeter, "name" : "M4 Nylock Nut (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                        NutFinish.BLACK : { "acrossFlats" : 7 * millimeter, "height" : 5 * millimeter, "hexHeight" : 4.17 * millimeter, "insertDiameter" : 5.05 * millimeter, "name" : "M4 Nylock Nut (Black)", "material" : STEEL, "appearance" : BLACK }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 3.2 * millimeter, "name" : "M4 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                        NutFinish.STAINLESS : { "acrossFlats" : 7 * millimeter, "height" : 3.2 * millimeter, "name" : "M4 Hex Nut (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                        NutFinish.BLACK : { "acrossFlats" : 7 * millimeter, "height" : 3.2 * millimeter, "name" : "M4 Hex Nut (Black)", "material" : STEEL, "appearance" : BLACK }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 3 * millimeter, "name" : "M4 Square Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                }
+            },
             FastenerVendor.MCMASTER : {
                 FastenerSize.NO_4_40 : {
                     NutType.NYLOCK : {
@@ -3339,38 +4210,12 @@ export const NUTS = {
                     }
                 }
             },
-            FastenerVendor.GENERIC : {
-                FastenerSize.M3 : {
-                    NutType.NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 4 * millimeter, "hexHeight" : 3.33 * millimeter, "insertDiameter" : 3.35 * millimeter, "name" : "M3 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
-                    },
-                    NutType.HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 2.4 * millimeter, "name" : "M3 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+            FastenerVendor.REV : {
+                FastenerSize.NO_10_32 : {
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.132812 * inch, "insertDiameter" : 0.228966 * inch, "name" : "#10-32 Thin Nylock Nut", "vendor" : "REV", "partNumber" : "REV-29-1016-PK100", "url" : "https://www.revrobotics.com/rev-29-1016/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     }
                 },
-                FastenerSize.M4 : {
-                    NutType.NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 5 * millimeter, "hexHeight" : 4.17 * millimeter, "insertDiameter" : 5.05 * millimeter, "name" : "M4 Nylock Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
-                    },
-                    NutType.HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 3.2 * millimeter, "name" : "M4 Hex Nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
-                    }
-                }
-            },
-            FastenerVendor.GOBILDA : {
-                FastenerSize.M4 : {
-                    NutType.NYLOCK : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 4.85 * millimeter, "hexHeight" : 4.04 * millimeter, "insertDiameter" : 4.37 * millimeter, "name" : "M4 Nylock Nut", "vendor" : "goBILDA", "partNumber" : "2812-0004-0007", "url" : "https://www.gobilda.com/nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
-                    },
-                    NutType.HEX : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 2.75 * millimeter, "name" : "M4 Hex Nut", "vendor" : "goBILDA", "partNumber" : "2811-0004-0007", "url" : "https://www.gobilda.com/nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
-                    },
-                    NutType.SQUARE : {
-                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 3 * millimeter, "name" : "M4 Square Nut", "vendor" : "goBILDA", "partNumber" : "2803-0007-0007", "url" : "https://www.gobilda.com/nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
-                    }
-                }
-            },
-            FastenerVendor.REV : {
                 FastenerSize.M3 : {
                     NutType.NYLOCK : {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 4 * millimeter, "hexHeight" : 3.33 * millimeter, "insertDiameter" : 3.35 * millimeter, "name" : "M3 Nylock Nut", "vendor" : "REV", "partNumber" : "REV-41-1361", "url" : "https://www.revrobotics.com/M3-Nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
@@ -3380,7 +4225,51 @@ export const NUTS = {
                     }
                 }
             },
+            FastenerVendor.WCP : {
+                FastenerSize.NO_8_32 : {
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.34375 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.143229 * inch, "insertDiameter" : 0.209687 * inch, "name" : "#8-32 Thin Nylock Nut", "vendor" : "WCP", "partNumber" : "WCP-0325", "url" : "https://wcproducts.com/products/wcp-0325", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.NO_10_32 : {
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.171875 * inch, "hexHeight" : 0.132812 * inch, "insertDiameter" : 0.228966 * inch, "name" : "#10-32 Thin Nylock Nut", "vendor" : "WCP", "partNumber" : "WCP-0326", "url" : "https://wcproducts.com/products/wcp-0326", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                }
+            },
             FastenerVendor.ANDYMARK : {
+                FastenerSize.NO_4_40 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.25 * inch, "height" : 0.153 * inch, "hexHeight" : 0.1275 * inch, "insertDiameter" : 0.1525 * inch, "name" : "#4-40 Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1139", "url" : "https://andymark.com/products/4-40-nylock-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.NO_6_32 : {
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.3125 * inch, "height" : 0.14 * inch, "hexHeight" : 0.116667 * inch, "insertDiameter" : 0.190625 * inch, "name" : "#6-32 Thin Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1419", "url" : "https://andymark.com/products/6-32-nylock-jam-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.NO_10_32 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.249 * inch, "hexHeight" : 0.2075 * inch, "insertDiameter" : 0.22875 * inch, "name" : "#10-32 Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1042", "url" : "https://andymark.com/products/10-32-nylock-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.187 * inch, "hexHeight" : 0.155833 * inch, "insertDiameter" : 0.22875 * inch, "name" : "#10-32 Thin Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1063", "url" : "https://andymark.com/products/10-32-nylock-jam-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.375 * inch, "height" : 0.125 * inch, "name" : "#10-32 Thin Hex Nut", "vendor" : "AndyMark", "partNumber" : "am-1612", "url" : "https://andymark.com/products/10-32-jam-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
+                FastenerSize.QUARTER_20 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.312 * inch, "hexHeight" : 0.26 * inch, "insertDiameter" : 0.266875 * inch, "name" : "1/4-20 Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1015", "url" : "https://andymark.com/products/1-4-20-nylock-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.THIN_NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.218 * inch, "hexHeight" : 0.181667 * inch, "insertDiameter" : 0.266875 * inch, "name" : "1/4-20 Thin Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1102", "url" : "https://andymark.com/products/1-4-20-nylock-jam-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 0.4375 * inch, "height" : 0.219 * inch, "name" : "1/4-20 Hex Nut", "vendor" : "AndyMark", "partNumber" : "am-1487", "url" : "https://andymark.com/products/1-4-20-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                },
                 FastenerSize.M3 : {
                     NutType.NYLOCK : {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 5.5 * millimeter, "height" : 4 * millimeter, "hexHeight" : 3.33 * millimeter, "insertDiameter" : 3.35 * millimeter, "name" : "M3 Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1023", "url" : "https://andymark.com/products/m3-0-5-nylock-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
@@ -3397,6 +4286,19 @@ export const NUTS = {
                         NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 5 * millimeter, "hexHeight" : 4.17 * millimeter, "insertDiameter" : 5.05 * millimeter, "name" : "M4 Nylock Nut", "vendor" : "AndyMark", "partNumber" : "am-1435", "url" : "https://andymark.com/products/m4-0-7-nylock-nut", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
                     }
                 }
+            },
+            FastenerVendor.GOBILDA : {
+                FastenerSize.M4 : {
+                    NutType.NYLOCK : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 4.85 * millimeter, "hexHeight" : 4.04 * millimeter, "insertDiameter" : 4.37 * millimeter, "name" : "M4 Nylock Nut", "vendor" : "goBILDA", "partNumber" : "2812-0004-0007", "url" : "https://www.gobilda.com/nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.HEX : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 2.75 * millimeter, "name" : "M4 Hex Nut", "vendor" : "goBILDA", "partNumber" : "2811-0004-0007", "url" : "https://www.gobilda.com/nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    },
+                    NutType.SQUARE : {
+                        NutFinish.ZINC_PLATED : { "acrossFlats" : 7 * millimeter, "height" : 3 * millimeter, "name" : "M4 Square Nut", "vendor" : "goBILDA", "partNumber" : "2803-0007-0007", "url" : "https://www.gobilda.com/nuts/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                    }
+                }
             }
         };
 
@@ -3404,7 +4306,8 @@ export const WASHERS = {
             FastenerVendor.GENERIC : {
                 FastenerSize.NO_4_40 : {
                     WasherType.OD_5_16_X_0_03 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.125 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.03 * inch, "name" : "#4 Washer (5/16 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.125 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.03 * inch, "name" : "#4 Washer (5/16 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 0.125 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.03 * inch, "name" : "#4 Washer (5/16 in OD x 0.03 in, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
                     },
                     WasherType.OD_5_16_X_0_032 : {
                         WasherFinish.BLACK : { "innerDiameter" : 0.125 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.032 * inch, "name" : "#4 Washer (5/16 in OD x 0.032 in)", "material" : STEEL, "appearance" : BLACK }
@@ -3412,7 +4315,8 @@ export const WASHERS = {
                 },
                 FastenerSize.NO_6_32 : {
                     WasherType.OD_5_16_X_0_03 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.03 * inch, "name" : "#6 Washer (5/16 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.03 * inch, "name" : "#6 Washer (5/16 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.3125 * inch, "thickness" : 0.03 * inch, "name" : "#6 Washer (5/16 in OD x 0.03 in, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
                     },
                     WasherType.OD_3_8_X_0_03 : {
                         WasherFinish.BLACK : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.03 * inch, "name" : "#6 Washer (3/8 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK }
@@ -3421,12 +4325,14 @@ export const WASHERS = {
                         WasherFinish.BLACK : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.049 * inch, "name" : "#6 Washer (3/8 in OD x 0.049 in)", "material" : STEEL, "appearance" : BLACK }
                     },
                     WasherType.OD_5_8_X_0_031 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.031 * inch, "name" : "#6 Washer (5/8 in OD x 0.031 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.031 * inch, "name" : "#6 Washer (5/8 in OD x 0.031 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 0.156 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.031 * inch, "name" : "#6 Washer (5/8 in OD x 0.031 in, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
                     }
                 },
                 FastenerSize.NO_8_32 : {
                     WasherType.OD_3_8_X_0_03 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.188 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.03 * inch, "name" : "#8 Washer (3/8 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.188 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.03 * inch, "name" : "#8 Washer (3/8 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 0.188 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.03 * inch, "name" : "#8 Washer (3/8 in OD x 0.03 in, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
                     },
                     WasherType.OD_7_16_X_0_049 : {
                         WasherFinish.BLACK : { "innerDiameter" : 0.188 * inch, "outerDiameter" : 0.4375 * inch, "thickness" : 0.049 * inch, "name" : "#8 Washer (7/16 in OD x 0.049 in)", "material" : STEEL, "appearance" : BLACK }
@@ -3440,7 +4346,8 @@ export const WASHERS = {
                         WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.031 * inch, "name" : "#10 Washer (3/8 in OD x 0.031 in)", "material" : STEEL, "appearance" : BLACK }
                     },
                     WasherType.OD_7_16_X_0_03 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.4375 * inch, "thickness" : 0.03 * inch, "name" : "#10 Washer (7/16 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.4375 * inch, "thickness" : 0.03 * inch, "name" : "#10 Washer (7/16 in OD x 0.03 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.4375 * inch, "thickness" : 0.03 * inch, "name" : "#10 Washer (7/16 in OD x 0.03 in, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
                     },
                     WasherType.OD_1_2_X_0_04 : {
                         WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.5 * inch, "thickness" : 0.04 * inch, "name" : "#10 Washer (1/2 in OD x 0.04 in)", "material" : STEEL, "appearance" : BLACK }
@@ -3452,10 +4359,12 @@ export const WASHERS = {
                         WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.031 * inch, "name" : "#10 Washer (5/8 in OD x 0.031 in)", "material" : STEEL, "appearance" : BLACK }
                     },
                     WasherType.OD_3_4_X_0_062 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.75 * inch, "thickness" : 0.062 * inch, "name" : "#10 Washer (3/4 in OD x 0.062 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.75 * inch, "thickness" : 0.062 * inch, "name" : "#10 Washer (3/4 in OD x 0.062 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 0.75 * inch, "thickness" : 0.062 * inch, "name" : "#10 Washer (3/4 in OD x 0.062 in, Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
                     },
                     WasherType.OD_1_X_0_062 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 1 * inch, "thickness" : 0.062 * inch, "name" : "#10 Washer (1 in OD x 0.062 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 1 * inch, "thickness" : 0.062 * inch, "name" : "#10 Washer (1 in OD x 0.062 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 0.219 * inch, "outerDiameter" : 1 * inch, "thickness" : 0.062 * inch, "name" : "#10 Washer (1 in OD x 0.062 in, Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
                     }
                 },
                 FastenerSize.QUARTER_20 : {
@@ -3466,29 +4375,46 @@ export const WASHERS = {
                         WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.375 * inch, "thickness" : 0.031 * inch, "name" : "1/4 in Washer (3/8 in OD x 0.031 in)", "material" : STEEL, "appearance" : BLACK }
                     },
                     WasherType.OD_5_8_X_0_05 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.05 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.05 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.05 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.05 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.05 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.05 in, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
                     },
                     WasherType.OD_5_8_X_0_063 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.063 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.063 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.063 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.063 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.063 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.063 in, Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
                     },
                     WasherType.OD_5_8_X_0_065 : {
                         WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 0.625 * inch, "thickness" : 0.065 * inch, "name" : "1/4 in Washer (5/8 in OD x 0.065 in)", "material" : STEEL, "appearance" : BLACK }
                     },
                     WasherType.OD_1_X_0_062 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 1 * inch, "thickness" : 0.062 * inch, "name" : "1/4 in Washer (1 in OD x 0.062 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 1 * inch, "thickness" : 0.062 * inch, "name" : "1/4 in Washer (1 in OD x 0.062 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 1 * inch, "thickness" : 0.062 * inch, "name" : "1/4 in Washer (1 in OD x 0.062 in, Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
                     },
                     WasherType.OD_3_X_0_06 : {
-                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 3 * inch, "thickness" : 0.06 * inch, "name" : "1/4 in Washer (3 in OD x 0.06 in)", "material" : STEEL, "appearance" : BLACK }
+                        WasherFinish.BLACK : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 3 * inch, "thickness" : 0.06 * inch, "name" : "1/4 in Washer (3 in OD x 0.06 in)", "material" : STEEL, "appearance" : BLACK },
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 0.281 * inch, "outerDiameter" : 3 * inch, "thickness" : 0.06 * inch, "name" : "1/4 in Washer (3 in OD x 0.06 in, Zinc plated)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
                     }
                 },
                 FastenerSize.M3 : {
                     WasherType.MM_7_X_0_5 : {
-                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 3.2 * millimeter, "outerDiameter" : 7 * millimeter, "thickness" : 0.5 * millimeter, "name" : "M3 Washer (7 mm OD x 0.5 mm)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 3.2 * millimeter, "outerDiameter" : 7 * millimeter, "thickness" : 0.5 * millimeter, "name" : "M3 Washer (7 mm OD x 0.5 mm)", "material" : STEEL, "appearance" : MEDIUM_GRAY },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 3.2 * millimeter, "outerDiameter" : 7 * millimeter, "thickness" : 0.5 * millimeter, "name" : "M3 Washer (7 mm OD x 0.5 mm, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                        WasherFinish.BLACK : { "innerDiameter" : 3.2 * millimeter, "outerDiameter" : 7 * millimeter, "thickness" : 0.5 * millimeter, "name" : "M3 Washer (7 mm OD x 0.5 mm, Black)", "material" : STEEL, "appearance" : BLACK }
                     }
                 },
                 FastenerSize.M4 : {
+                    WasherType.MM_8_X_1 : {
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 4.3 * millimeter, "outerDiameter" : 8 * millimeter, "thickness" : 1 * millimeter, "name" : "M4 Washer (8 mm OD x 1 mm)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
+                    },
                     WasherType.MM_9_X_0_8 : {
                         WasherFinish.ZINC_PLATED : { "innerDiameter" : 4.3 * millimeter, "outerDiameter" : 9 * millimeter, "thickness" : 0.8 * millimeter, "name" : "M4 Washer (9 mm OD x 0.8 mm)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
+                    },
+                    WasherType.MM_9_X_0_9 : {
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 4.3 * millimeter, "outerDiameter" : 9 * millimeter, "thickness" : 0.9 * millimeter, "name" : "M4 Washer (9 mm OD x 0.9 mm)", "material" : STEEL, "appearance" : MEDIUM_GRAY },
+                        WasherFinish.STAINLESS : { "innerDiameter" : 4.3 * millimeter, "outerDiameter" : 9 * millimeter, "thickness" : 0.9 * millimeter, "name" : "M4 Washer (9 mm OD x 0.9 mm, Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                        WasherFinish.BLACK : { "innerDiameter" : 4.3 * millimeter, "outerDiameter" : 9 * millimeter, "thickness" : 0.9 * millimeter, "name" : "M4 Washer (9 mm OD x 0.9 mm, Black)", "material" : STEEL, "appearance" : BLACK }
+                    },
+                    WasherType.MM_10_9_X_1_5 : {
+                        WasherFinish.ZINC_PLATED : { "innerDiameter" : 4.3 * millimeter, "outerDiameter" : 10.9 * millimeter, "thickness" : 1.5 * millimeter, "name" : "M4 Washer (10.9 mm OD x 1.5 mm)", "material" : STEEL, "appearance" : MEDIUM_GRAY }
                     }
                 }
             },
@@ -3709,11 +4635,17 @@ export const RIVET_GRIPS = {
             RivetGrip.GRIP_1_2 : { "name" : "3/8 to 1/2 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch },
             RivetGrip.GRIP_375_500 : { "name" : "0.375 to 0.500 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch },
             RivetGrip.GRIP_376_500 : { "name" : "0.376 to 0.500 in", "minGrip" : 0.376 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_5_8 : { "name" : "1/2 to 5/8 in", "minGrip" : 0.5 * inch, "maxGrip" : 0.625 * inch },
             RivetGrip.GRIP_501_625 : { "name" : "0.501 to 0.625 in", "minGrip" : 0.501 * inch, "maxGrip" : 0.625 * inch },
+            RivetGrip.GRIP_3_4 : { "name" : "5/8 to 3/4 in", "minGrip" : 0.625 * inch, "maxGrip" : 0.75 * inch },
             RivetGrip.GRIP_626_750 : { "name" : "0.626 to 0.750 in", "minGrip" : 0.626 * inch, "maxGrip" : 0.75 * inch },
+            RivetGrip.GRIP_7_8 : { "name" : "3/4 to 7/8 in", "minGrip" : 0.75 * inch, "maxGrip" : 0.875 * inch },
             RivetGrip.GRIP_751_875 : { "name" : "0.751 to 0.875 in", "minGrip" : 0.751 * inch, "maxGrip" : 0.875 * inch },
+            RivetGrip.GRIP_1_1 : { "name" : "7/8 to 1 in", "minGrip" : 0.875 * inch, "maxGrip" : 1 * inch },
             RivetGrip.GRIP_876_1000 : { "name" : "0.876 to 1.000 in", "minGrip" : 0.876 * inch, "maxGrip" : 1 * inch },
+            RivetGrip.GRIP_9_8 : { "name" : "1 to 1-1/8 in", "minGrip" : 1 * inch, "maxGrip" : 1.125 * inch },
             RivetGrip.GRIP_1001_1125 : { "name" : "1.001 to 1.125 in", "minGrip" : 1.001 * inch, "maxGrip" : 1.125 * inch },
+            RivetGrip.GRIP_5_4 : { "name" : "1-1/8 to 1-1/4 in", "minGrip" : 1.125 * inch, "maxGrip" : 1.25 * inch },
             RivetGrip.GRIP_1126_1250 : { "name" : "1.126 to 1.250 in", "minGrip" : 1.126 * inch, "maxGrip" : 1.25 * inch }
         };
 
@@ -3727,14 +4659,20 @@ export const RIVETS = {
                             RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.75 * inch, "name" : "1/8 in Rivet (1/2 to 5/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.875 * inch, "name" : "1/8 in Rivet (5/8 to 3/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1 * inch, "name" : "1/8 in Rivet (3/4 to 7/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
                         },
                         RivetMaterial.STEEL : {
                             RivetGrip.GRIP_1_8 : { "length" : 0.25 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.75 * inch, "name" : "1/8 in Rivet (1/2 to 5/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.875 * inch, "name" : "1/8 in Rivet (5/8 to 3/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1 * inch, "name" : "1/8 in Rivet (3/4 to 7/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
                         }
                     },
                     RivetHead.COUNTERSUNK : {
@@ -3743,14 +4681,20 @@ export const RIVETS = {
                             RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.75 * inch, "name" : "1/8 in Countersunk Rivet (1/2 to 5/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.875 * inch, "name" : "1/8 in Countersunk Rivet (5/8 to 3/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1 * inch, "name" : "1/8 in Countersunk Rivet (3/4 to 7/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
                         },
                         RivetMaterial.STEEL : {
                             RivetGrip.GRIP_1_8 : { "length" : 0.25 * inch, "name" : "1/8 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_16 : { "length" : 0.3125 * inch, "name" : "1/8 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.375 * inch, "name" : "1/8 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5 * inch, "name" : "1/8 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.625 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.75 * inch, "name" : "1/8 in Countersunk Rivet (1/2 to 5/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.875 * inch, "name" : "1/8 in Countersunk Rivet (5/8 to 3/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1 * inch, "name" : "1/8 in Countersunk Rivet (3/4 to 7/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
                         }
                     }
                 },
@@ -3795,14 +4739,26 @@ export const RIVETS = {
                             RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.8125 * inch, "name" : "3/16 in Rivet (1/2 to 5/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.9375 * inch, "name" : "3/16 in Rivet (5/8 to 3/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1.0625 * inch, "name" : "3/16 in Rivet (3/4 to 7/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_1 : { "length" : 1.1875 * inch, "name" : "3/16 in Rivet (7/8 to 1 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_9_8 : { "length" : 1.3125 * inch, "name" : "3/16 in Rivet (1 to 1-1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_4 : { "length" : 1.4375 * inch, "name" : "3/16 in Rivet (1-1/8 to 1-1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
                         },
                         RivetMaterial.STEEL : {
                             RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.8125 * inch, "name" : "3/16 in Rivet (1/2 to 5/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.9375 * inch, "name" : "3/16 in Rivet (5/8 to 3/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1.0625 * inch, "name" : "3/16 in Rivet (3/4 to 7/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_1 : { "length" : 1.1875 * inch, "name" : "3/16 in Rivet (7/8 to 1 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_9_8 : { "length" : 1.3125 * inch, "name" : "3/16 in Rivet (1 to 1-1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_4 : { "length" : 1.4375 * inch, "name" : "3/16 in Rivet (1-1/8 to 1-1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
                         }
                     },
                     RivetHead.COUNTERSUNK : {
@@ -3811,14 +4767,26 @@ export const RIVETS = {
                             RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.8125 * inch, "name" : "3/16 in Countersunk Rivet (1/2 to 5/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.9375 * inch, "name" : "3/16 in Countersunk Rivet (5/8 to 3/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1.0625 * inch, "name" : "3/16 in Countersunk Rivet (3/4 to 7/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_1 : { "length" : 1.1875 * inch, "name" : "3/16 in Countersunk Rivet (7/8 to 1 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_9_8 : { "length" : 1.3125 * inch, "name" : "3/16 in Countersunk Rivet (1 to 1-1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_4 : { "length" : 1.4375 * inch, "name" : "3/16 in Countersunk Rivet (1-1/8 to 1-1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
                         },
                         RivetMaterial.STEEL : {
                             RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "3/16 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "3/16 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "3/16 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "3/16 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
-                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_8 : { "length" : 0.8125 * inch, "name" : "3/16 in Countersunk Rivet (1/2 to 5/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_4 : { "length" : 0.9375 * inch, "name" : "3/16 in Countersunk Rivet (5/8 to 3/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_7_8 : { "length" : 1.0625 * inch, "name" : "3/16 in Countersunk Rivet (3/4 to 7/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_1 : { "length" : 1.1875 * inch, "name" : "3/16 in Countersunk Rivet (7/8 to 1 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_9_8 : { "length" : 1.3125 * inch, "name" : "3/16 in Countersunk Rivet (1 to 1-1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_5_4 : { "length" : 1.4375 * inch, "name" : "3/16 in Countersunk Rivet (1-1/8 to 1-1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
                         }
                     }
                 }
@@ -4002,6 +4970,381 @@ export const RIVETS = {
                         RivetMaterial.STEEL : {
                             RivetGrip.GRIP_126_250 : { "length" : 0.4375 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1226", "url" : "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
                             RivetGrip.GRIP_251_375 : { "length" : 0.5625 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1528", "url" : "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            }
+        };
+
+export const SHOULDER_DIAMETERS = {
+            ShoulderDiameter.MM_6 : 6 * millimeter,
+            ShoulderDiameter.IN_1_4 : 0.25 * inch,
+            ShoulderDiameter.IN_5_16 : 0.3125 * inch,
+            ShoulderDiameter.IN_3_8 : 0.375 * inch
+        };
+
+/** Each shoulder diameter's heads, and how deep each one's socket goes from its top. */
+export const SHOULDER_HEADS = {
+            ShoulderDiameter.MM_6 : {
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.375 * inch, "headHeight" : 0.0625 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.095 * inch }
+            },
+            ShoulderDiameter.IN_1_4 : {
+                HeadProfile.STANDARD : { "headDiameter" : 0.375 * inch, "headHeight" : 0.1875 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.09375 * inch },
+                HeadProfile.LOW : { "headDiameter" : 0.375 * inch, "headHeight" : 0.125 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.0625 * inch },
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.375 * inch, "headHeight" : 0.0625 * inch, "socketSize" : 0.125 * inch, "socketDepth" : 0.095 * inch }
+            },
+            ShoulderDiameter.IN_5_16 : {
+                HeadProfile.STANDARD : { "headDiameter" : 0.4375 * inch, "headHeight" : 0.21875 * inch, "socketSize" : 0.15625 * inch, "socketDepth" : 0.109375 * inch },
+                HeadProfile.LOW : { "headDiameter" : 0.4375 * inch, "headHeight" : 0.140625 * inch, "socketSize" : 0.15625 * inch, "socketDepth" : 0.070312 * inch },
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.4375 * inch, "headHeight" : 0.078125 * inch, "socketSize" : 0.15625 * inch, "socketDepth" : 0.125 * inch }
+            },
+            ShoulderDiameter.IN_3_8 : {
+                HeadProfile.STANDARD : { "headDiameter" : 0.5625 * inch, "headHeight" : 0.25 * inch, "socketSize" : 0.1875 * inch, "socketDepth" : 0.125 * inch },
+                HeadProfile.LOW : { "headDiameter" : 0.5625 * inch, "headHeight" : 0.171875 * inch, "socketSize" : 0.1875 * inch, "socketDepth" : 0.085938 * inch },
+                HeadProfile.ULTRA_LOW : { "headDiameter" : 0.5625 * inch, "headHeight" : 0.078125 * inch, "socketSize" : 0.1875 * inch, "socketDepth" : 0.157 * inch }
+            }
+        };
+
+export const SHOULDER_THREADS = {
+            ShoulderThread.NO_8_32 : { "name" : "#8-32", "size" : "#8", "pitch" : "32 tpi", "threadPitch" : inch / 32, "majorDiameter" : 0.164 * inch, "minorDiameter" : 0.1259 * inch },
+            ShoulderThread.NO_10_24 : { "name" : "#10-24", "size" : "#10", "pitch" : "24 tpi", "threadPitch" : inch / 24, "majorDiameter" : 0.19 * inch, "minorDiameter" : 0.1394 * inch },
+            ShoulderThread.NO_10_32 : { "name" : "#10-32", "size" : "#10", "pitch" : "32 tpi", "threadPitch" : inch / 32, "majorDiameter" : 0.19 * inch, "minorDiameter" : 0.1528 * inch },
+            ShoulderThread.QUARTER_20 : { "name" : "1/4-20", "size" : "1/4", "pitch" : "20 tpi", "threadPitch" : inch / 20, "majorDiameter" : 0.25 * inch, "minorDiameter" : 0.1894 * inch },
+            ShoulderThread.IN_5_16_18 : { "name" : "5/16-18", "size" : "5/16", "pitch" : "18 tpi", "threadPitch" : inch / 18, "majorDiameter" : 0.3125 * inch, "minorDiameter" : 0.2451 * inch },
+            ShoulderThread.IN_5_16_24 : { "name" : "5/16-24", "size" : "5/16", "pitch" : "24 tpi", "threadPitch" : inch / 24, "majorDiameter" : 0.3125 * inch, "minorDiameter" : 0.2629 * inch }
+        };
+
+export const SHOULDER_LENGTHS = {
+            ShoulderLength.IN_0_125 : 0.125 * inch,
+            ShoulderLength.MM_4 : 4 * millimeter,
+            ShoulderLength.IN_0_1875 : 0.1875 * inch,
+            ShoulderLength.IN_0_25 : 0.25 * inch,
+            ShoulderLength.IN_0_3125 : 0.3125 * inch,
+            ShoulderLength.IN_0_375 : 0.375 * inch,
+            ShoulderLength.IN_0_4375 : 0.4375 * inch,
+            ShoulderLength.IN_0_5 : 0.5 * inch,
+            ShoulderLength.IN_0_5625 : 0.5625 * inch,
+            ShoulderLength.IN_0_625 : 0.625 * inch,
+            ShoulderLength.IN_0_65625 : 0.65625 * inch,
+            ShoulderLength.IN_0_6875 : 0.6875 * inch,
+            ShoulderLength.IN_0_71875 : 0.71875 * inch,
+            ShoulderLength.IN_0_75 : 0.75 * inch,
+            ShoulderLength.IN_0_8125 : 0.8125 * inch,
+            ShoulderLength.IN_0_875 : 0.875 * inch,
+            ShoulderLength.IN_0_9375 : 0.9375 * inch,
+            ShoulderLength.IN_1 : 1 * inch,
+            ShoulderLength.IN_1_125 : 1.125 * inch,
+            ShoulderLength.IN_1_25 : 1.25 * inch,
+            ShoulderLength.IN_1_375 : 1.375 * inch,
+            ShoulderLength.IN_1_5 : 1.5 * inch,
+            ShoulderLength.IN_1_625 : 1.625 * inch,
+            ShoulderLength.IN_1_75 : 1.75 * inch,
+            ShoulderLength.IN_1_875 : 1.875 * inch,
+            ShoulderLength.IN_2 : 2 * inch,
+            ShoulderLength.IN_2_125 : 2.125 * inch,
+            ShoulderLength.IN_2_25 : 2.25 * inch,
+            ShoulderLength.IN_2_5 : 2.5 * inch,
+            ShoulderLength.IN_2_75 : 2.75 * inch,
+            ShoulderLength.IN_3 : 3 * inch,
+            ShoulderLength.IN_3_25 : 3.25 * inch,
+            ShoulderLength.IN_3_5 : 3.5 * inch,
+            ShoulderLength.IN_3_75 : 3.75 * inch,
+            ShoulderLength.IN_4 : 4 * inch,
+            ShoulderLength.IN_4_25 : 4.25 * inch,
+            ShoulderLength.IN_4_5 : 4.5 * inch,
+            ShoulderLength.IN_4_75 : 4.75 * inch,
+            ShoulderLength.IN_5 : 5 * inch,
+            ShoulderLength.IN_5_5 : 5.5 * inch,
+            ShoulderLength.IN_6 : 6 * inch,
+            ShoulderLength.IN_6_5 : 6.5 * inch,
+            ShoulderLength.IN_7 : 7 * inch
+        };
+
+/** What each vendor makes, by vendor, shoulder diameter, head, thread, and shoulder length: each shoulder screw's thread length, and its properties. */
+export const SHOULDER_SCREWS = {
+            ShoulderScrewVendor.MCMASTER : {
+                ShoulderDiameter.IN_1_4 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.NO_10_24 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A169", "url" : "https://www.mcmaster.com/91259A169/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/16 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A422", "url" : "https://www.mcmaster.com/91259A422/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A533", "url" : "https://www.mcmaster.com/91259A533/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/16 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A534", "url" : "https://www.mcmaster.com/91259A534/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A535", "url" : "https://www.mcmaster.com/91259A535/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 7/16 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A469", "url" : "https://www.mcmaster.com/91259A469/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A537", "url" : "https://www.mcmaster.com/91259A537/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A539", "url" : "https://www.mcmaster.com/91259A539/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A540", "url" : "https://www.mcmaster.com/91259A540/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 7/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A541", "url" : "https://www.mcmaster.com/91259A541/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A542", "url" : "https://www.mcmaster.com/91259A542/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A509", "url" : "https://www.mcmaster.com/91259A509/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A544", "url" : "https://www.mcmaster.com/91259A544/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-3/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A471", "url" : "https://www.mcmaster.com/91259A471/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A546", "url" : "https://www.mcmaster.com/91259A546/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-5/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A472", "url" : "https://www.mcmaster.com/91259A472/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A102", "url" : "https://www.mcmaster.com/91259A102/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-7/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A510", "url" : "https://www.mcmaster.com/91259A510/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A103", "url" : "https://www.mcmaster.com/91259A103/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_125 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-1/8 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A474", "url" : "https://www.mcmaster.com/91259A474/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A104", "url" : "https://www.mcmaster.com/91259A104/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A105", "url" : "https://www.mcmaster.com/91259A105/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 2-3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A500", "url" : "https://www.mcmaster.com/91259A500/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A106", "url" : "https://www.mcmaster.com/91259A106/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3-1/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A101", "url" : "https://www.mcmaster.com/91259A101/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A110", "url" : "https://www.mcmaster.com/91259A110/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3-3/4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A107", "url" : "https://www.mcmaster.com/91259A107/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 4 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A115", "url" : "https://www.mcmaster.com/91259A115/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 4-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A424", "url" : "https://www.mcmaster.com/91259A424/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A425", "url" : "https://www.mcmaster.com/91259A425/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5-1/2 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A461", "url" : "https://www.mcmaster.com/91259A461/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 6 in Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "91259A462", "url" : "https://www.mcmaster.com/91259A462/", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A171", "url" : "https://www.mcmaster.com/91259A171/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 5/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A311", "url" : "https://www.mcmaster.com/94361A311/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 3/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A112", "url" : "https://www.mcmaster.com/94361A112/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 7/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A312", "url" : "https://www.mcmaster.com/94361A312/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/2 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A172", "url" : "https://www.mcmaster.com/91259A172/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5625 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 9/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A313", "url" : "https://www.mcmaster.com/94361A313/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 5/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A114", "url" : "https://www.mcmaster.com/94361A114/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_6875 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 11/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A314", "url" : "https://www.mcmaster.com/94361A314/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A173", "url" : "https://www.mcmaster.com/91259A173/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_8125 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 13/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A315", "url" : "https://www.mcmaster.com/94361A315/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 7/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A316", "url" : "https://www.mcmaster.com/94361A316/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_9375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 15/16 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A317", "url" : "https://www.mcmaster.com/94361A317/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "91259A174", "url" : "https://www.mcmaster.com/91259A174/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-1/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A318", "url" : "https://www.mcmaster.com/94361A318/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-1/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A117", "url" : "https://www.mcmaster.com/94361A117/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-3/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A319", "url" : "https://www.mcmaster.com/94361A319/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-1/2 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A118", "url" : "https://www.mcmaster.com/94361A118/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-5/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A321", "url" : "https://www.mcmaster.com/94361A321/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-3/4 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A322", "url" : "https://www.mcmaster.com/94361A322/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 1-7/8 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A323", "url" : "https://www.mcmaster.com/94361A323/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.15625 * inch, "name" : "1/4 x 2 in Shoulder Screw (#10-32)", "vendor" : "McMaster-Carr", "partNumber" : "94361A119", "url" : "https://www.mcmaster.com/94361A119/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.LOW : {
+                        ShoulderThread.NO_10_24 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/4 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A911", "url" : "https://www.mcmaster.com/94328A911/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A914", "url" : "https://www.mcmaster.com/94328A914/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/2 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A917", "url" : "https://www.mcmaster.com/94328A917/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/8 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A920", "url" : "https://www.mcmaster.com/94328A920/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/4 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A923", "url" : "https://www.mcmaster.com/94328A923/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A926", "url" : "https://www.mcmaster.com/94328A926/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/4 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A929", "url" : "https://www.mcmaster.com/94328A929/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/2 in Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "94328A932", "url" : "https://www.mcmaster.com/94328A932/", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A191", "url" : "https://www.mcmaster.com/90337A191/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A192", "url" : "https://www.mcmaster.com/90337A192/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/4 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A193", "url" : "https://www.mcmaster.com/90337A193/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A194", "url" : "https://www.mcmaster.com/90337A194/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A195", "url" : "https://www.mcmaster.com/90337A195/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A196", "url" : "https://www.mcmaster.com/90337A196/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_5625 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 9/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A322", "url" : "https://www.mcmaster.com/90337A322/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A197", "url" : "https://www.mcmaster.com/90337A197/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_6875 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 11/16 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A323", "url" : "https://www.mcmaster.com/90337A323/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A439", "url" : "https://www.mcmaster.com/90337A439/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1-1/8 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A441", "url" : "https://www.mcmaster.com/90337A441/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1-1/4 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A442", "url" : "https://www.mcmaster.com/90337A442/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1-1/2 in Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90337A443", "url" : "https://www.mcmaster.com/90337A443/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
+                        }
+                    },
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.NO_10_24 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/4 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A110", "url" : "https://www.mcmaster.com/90969A110/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A120", "url" : "https://www.mcmaster.com/90969A120/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1/2 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A130", "url" : "https://www.mcmaster.com/90969A130/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 5/8 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A140", "url" : "https://www.mcmaster.com/90969A140/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/4 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A150", "url" : "https://www.mcmaster.com/90969A150/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A160", "url" : "https://www.mcmaster.com/90969A160/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/4 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A170", "url" : "https://www.mcmaster.com/90969A170/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 1-1/2 in Ultra Low Profile Shoulder Screw (#10-24)", "vendor" : "McMaster-Carr", "partNumber" : "90969A180", "url" : "https://www.mcmaster.com/90969A180/", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/4 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A401", "url" : "https://www.mcmaster.com/90318A401/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/16 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A505", "url" : "https://www.mcmaster.com/90318A505/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A402", "url" : "https://www.mcmaster.com/90318A402/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1/2 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A403", "url" : "https://www.mcmaster.com/90318A403/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 5/8 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A506", "url" : "https://www.mcmaster.com/90318A506/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 3/4 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A507", "url" : "https://www.mcmaster.com/90318A507/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.25 * inch, "name" : "1/4 x 1 in Ultra Low Profile Shoulder Screw (#10-32, Stainless steel)", "vendor" : "McMaster-Carr", "partNumber" : "90318A508", "url" : "https://www.mcmaster.com/90318A508/", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_5_16 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A501", "url" : "https://www.mcmaster.com/91259A501/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/16 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A427", "url" : "https://www.mcmaster.com/91259A427/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A574", "url" : "https://www.mcmaster.com/91259A574/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/16 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A175", "url" : "https://www.mcmaster.com/91259A175/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A576", "url" : "https://www.mcmaster.com/91259A576/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 7/16 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A475", "url" : "https://www.mcmaster.com/91259A475/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A578", "url" : "https://www.mcmaster.com/91259A578/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A580", "url" : "https://www.mcmaster.com/91259A580/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A581", "url" : "https://www.mcmaster.com/91259A581/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 7/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A582", "url" : "https://www.mcmaster.com/91259A582/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A583", "url" : "https://www.mcmaster.com/91259A583/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A476", "url" : "https://www.mcmaster.com/91259A476/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A585", "url" : "https://www.mcmaster.com/91259A585/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-3/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A477", "url" : "https://www.mcmaster.com/91259A477/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A587", "url" : "https://www.mcmaster.com/91259A587/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-5/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A478", "url" : "https://www.mcmaster.com/91259A478/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A589", "url" : "https://www.mcmaster.com/91259A589/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-7/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A479", "url" : "https://www.mcmaster.com/91259A479/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A591", "url" : "https://www.mcmaster.com/91259A591/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_125 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-1/8 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A480", "url" : "https://www.mcmaster.com/91259A480/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A108", "url" : "https://www.mcmaster.com/91259A108/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A109", "url" : "https://www.mcmaster.com/91259A109/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 2-3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A428", "url" : "https://www.mcmaster.com/91259A428/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A111", "url" : "https://www.mcmaster.com/91259A111/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3-1/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A429", "url" : "https://www.mcmaster.com/91259A429/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A225", "url" : "https://www.mcmaster.com/91259A225/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3-3/4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A430", "url" : "https://www.mcmaster.com/91259A430/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 4 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A121", "url" : "https://www.mcmaster.com/91259A121/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 4-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A911", "url" : "https://www.mcmaster.com/91259A911/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A914", "url" : "https://www.mcmaster.com/91259A914/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5-1/2 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A506", "url" : "https://www.mcmaster.com/91259A506/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 6 in Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "91259A464", "url" : "https://www.mcmaster.com/91259A464/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.LOW : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/4 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A935", "url" : "https://www.mcmaster.com/94328A935/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/8 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A938", "url" : "https://www.mcmaster.com/94328A938/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/2 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A941", "url" : "https://www.mcmaster.com/94328A941/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/8 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A944", "url" : "https://www.mcmaster.com/94328A944/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/4 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A947", "url" : "https://www.mcmaster.com/94328A947/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A950", "url" : "https://www.mcmaster.com/94328A950/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/4 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A953", "url" : "https://www.mcmaster.com/94328A953/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/2 in Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "94328A956", "url" : "https://www.mcmaster.com/94328A956/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/4 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A190", "url" : "https://www.mcmaster.com/90969A190/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/8 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A210", "url" : "https://www.mcmaster.com/90969A210/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1/2 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A220", "url" : "https://www.mcmaster.com/90969A220/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 5/8 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A230", "url" : "https://www.mcmaster.com/90969A230/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 3/4 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A240", "url" : "https://www.mcmaster.com/90969A240/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A250", "url" : "https://www.mcmaster.com/90969A250/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/4 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A260", "url" : "https://www.mcmaster.com/90969A260/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.4375 * inch, "name" : "5/16 x 1-1/2 in Ultra Low Profile Shoulder Screw (1/4-20)", "vendor" : "McMaster-Carr", "partNumber" : "90969A270", "url" : "https://www.mcmaster.com/90969A270/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_3_8 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A431", "url" : "https://www.mcmaster.com/91259A431/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_1875 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/16 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A432", "url" : "https://www.mcmaster.com/91259A432/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A615", "url" : "https://www.mcmaster.com/91259A615/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/16 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A177", "url" : "https://www.mcmaster.com/91259A177/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A617", "url" : "https://www.mcmaster.com/91259A617/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_4375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 7/16 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A481", "url" : "https://www.mcmaster.com/91259A481/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A619", "url" : "https://www.mcmaster.com/91259A619/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A621", "url" : "https://www.mcmaster.com/91259A621/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A622", "url" : "https://www.mcmaster.com/91259A622/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 7/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A623", "url" : "https://www.mcmaster.com/91259A623/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A624", "url" : "https://www.mcmaster.com/91259A624/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A482", "url" : "https://www.mcmaster.com/91259A482/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A626", "url" : "https://www.mcmaster.com/91259A626/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-3/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A483", "url" : "https://www.mcmaster.com/91259A483/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A628", "url" : "https://www.mcmaster.com/91259A628/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-5/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A484", "url" : "https://www.mcmaster.com/91259A484/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A630", "url" : "https://www.mcmaster.com/91259A630/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_875 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-7/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A485", "url" : "https://www.mcmaster.com/91259A485/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A632", "url" : "https://www.mcmaster.com/91259A632/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-1/8 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A486", "url" : "https://www.mcmaster.com/91259A486/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A633", "url" : "https://www.mcmaster.com/91259A633/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A634", "url" : "https://www.mcmaster.com/91259A634/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_2_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 2-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A635", "url" : "https://www.mcmaster.com/91259A635/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A636", "url" : "https://www.mcmaster.com/91259A636/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A637", "url" : "https://www.mcmaster.com/91259A637/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A638", "url" : "https://www.mcmaster.com/91259A638/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_3_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A639", "url" : "https://www.mcmaster.com/91259A639/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A642", "url" : "https://www.mcmaster.com/91259A642/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4-1/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A433", "url" : "https://www.mcmaster.com/91259A433/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A112", "url" : "https://www.mcmaster.com/91259A112/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_4_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 4-3/4 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A434", "url" : "https://www.mcmaster.com/91259A434/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A183", "url" : "https://www.mcmaster.com/91259A183/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_5_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A651", "url" : "https://www.mcmaster.com/91259A651/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 6 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A214", "url" : "https://www.mcmaster.com/91259A214/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_6_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 6-1/2 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A660", "url" : "https://www.mcmaster.com/91259A660/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_7 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 7 in Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "91259A664", "url" : "https://www.mcmaster.com/91259A664/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.LOW : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/4 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A959", "url" : "https://www.mcmaster.com/94328A959/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A962", "url" : "https://www.mcmaster.com/94328A962/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/2 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A965", "url" : "https://www.mcmaster.com/94328A965/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/8 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A968", "url" : "https://www.mcmaster.com/94328A968/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/4 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A971", "url" : "https://www.mcmaster.com/94328A971/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A974", "url" : "https://www.mcmaster.com/94328A974/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/4 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A977", "url" : "https://www.mcmaster.com/94328A977/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/2 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "94328A980", "url" : "https://www.mcmaster.com/94328A980/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    },
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/4 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A280", "url" : "https://www.mcmaster.com/90969A280/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A290", "url" : "https://www.mcmaster.com/90969A290/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1/2 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A310", "url" : "https://www.mcmaster.com/90969A310/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_625 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/8 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A320", "url" : "https://www.mcmaster.com/90969A320/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_75 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/4 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A330", "url" : "https://www.mcmaster.com/90969A330/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A340", "url" : "https://www.mcmaster.com/90969A340/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_25 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/4 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A350", "url" : "https://www.mcmaster.com/90969A350/", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_1_5 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 1-1/2 in Ultra Low Profile Shoulder Screw (5/16-18)", "vendor" : "McMaster-Carr", "partNumber" : "90969A360", "url" : "https://www.mcmaster.com/90969A360/", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                }
+            },
+            ShoulderScrewVendor.REV : {
+                ShoulderDiameter.IN_1_4 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.QUARTER_20 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Shoulder Screw (1/4-20)", "vendor" : "REV", "partNumber" : "REV-29-1237", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                }
+            },
+            ShoulderScrewVendor.WCP : {
+                ShoulderDiameter.MM_6 : {
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.NO_8_32 : {
+                            ShoulderLength.MM_4 : { "threadLength" : 0.25 * inch, "name" : "6 x 4 mm Ultra Low Profile Shoulder Screw (#8-32)", "vendor" : "WCP", "partNumber" : "WCP-0574", "url" : "https://wcproducts.com/products/wcp-0574", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_1_4 : {
+                    HeadProfile.ULTRA_LOW : {
+                        ShoulderThread.NO_10_32 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 3/8 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-0473", "url" : "https://wcproducts.com/products/wcp-0473", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_65625 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 21/32 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-0524", "url" : "https://wcproducts.com/products/wcp-0524", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_71875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 23/32 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-2170", "url" : "https://wcproducts.com/products/wcp-2170", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_875 : { "threadLength" : 0.375 * inch, "name" : "1/4 x 7/8 in Ultra Low Profile Shoulder Screw (#10-32)", "vendor" : "WCP", "partNumber" : "WCP-0474", "url" : "https://wcproducts.com/products/wcp-0474", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                },
+                ShoulderDiameter.IN_3_8 : {
+                    HeadProfile.LOW : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_3125 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 5/16 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "WCP", "partNumber" : "WCP-0106", "url" : "https://wcproducts.com/products/wcp-0106", "material" : STEEL, "appearance" : BLACK },
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-18)", "vendor" : "WCP", "partNumber" : "WCP-0351", "url" : "https://wcproducts.com/products/wcp-0351", "material" : STEEL, "appearance" : BLACK }
+                        },
+                        ShoulderThread.IN_5_16_24 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Low Profile Shoulder Screw (5/16-24)", "vendor" : "WCP", "partNumber" : "WCP-0352", "url" : "https://wcproducts.com/products/wcp-0352", "material" : STEEL, "appearance" : BLACK }
+                        }
+                    }
+                }
+            },
+            ShoulderScrewVendor.ANDYMARK : {
+                ShoulderDiameter.IN_3_8 : {
+                    HeadProfile.STANDARD : {
+                        ShoulderThread.IN_5_16_18 : {
+                            ShoulderLength.IN_0_375 : { "threadLength" : 0.5 * inch, "name" : "3/8 x 3/8 in Shoulder Screw (5/16-18)", "vendor" : "AndyMark", "partNumber" : "am-1617", "url" : "https://andymark.com/products/5-16-18-x-0-5-in-shoulder-bolt-with-nylon-patch", "material" : STEEL, "appearance" : BLACK }
                         }
                     }
                 }

@@ -3,12 +3,12 @@
 ## Summary
 
 FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them from the library and into assemblies: `fastenerScrew`,
-`fastenerWasher`, `fastenerNut`, and `fastenerRivet`, each built in a Part Studio of its own whose configuration sets every
+`fastenerWasher`, `fastenerNut`, `fastenerRivet`, and `fastenerShoulderScrew`, each built in a Part Studio of its own whose configuration sets every
 parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API and refreshed by `npx tsx
 featurescripts/fasteners/fastenerTables.ts fetch`, with WCP's and AndyMark's screws and WCP's, AndyMark's, and REV's
-rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md), and
-McMaster-Carr's screws, nuts, and rivets from its tables, transcribed in `vendor/mcmaster-inch.json`: the
+nuts and rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md), and
+McMaster-Carr's screws, nuts, and rivets from its tables, transcribed in `vendor/mcmaster-inch.json`, and its shoulder screws in `vendor/mcmaster-shoulder-screws.json`: the
 enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
@@ -17,7 +17,8 @@ FTC's metric fasteners (M3 and M4, from McMaster-Carr, goBILDA, REV, and AndyMar
 same features and tables, offered by Part Studios of their own: a second part set (`[parts.ftcFasteners]`),
 which `ftcFastenerTables.ts` configures from `fastenerTables.ts`'s `FTC` catalog, writing its manifest,
 `ftcFasteners.gen.json`, and released into ConfigLib's document. Each set's studios offer its own sizes alone, so FRC's
-offer what they did before FTC's. FTC's make no rivets, so its set has no Rivet studio (`Catalog.kinds`).
+offer what they did before FTC's. FTC's make no rivets or shoulder screws, so its set has no studio
+for either (`Catalog.kinds`).
 
 `fastenerRetainer` (e-clips and retaining rings) is released beside the shafts it goes on, not the fasteners: its Part
 Studio, Retention ring, is two more part sets. `[parts.retainers]` is FRC's, configured by `retainerTables.ts`,
@@ -26,33 +27,26 @@ configured by `ftcRetainerTables.ts`, writing `ftcRetainers.gen.json`, and relea
 `fastenerTables.ts`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
 
 Unreleased. It's a part set (`[parts.fasteners]`, see docs/featurescripts/parts.md), not released to the frontend document:
-its Part Studios (Screw, Washer, Nut, and Rivet) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
+its Part Studios (Screw, Washer, Nut, Rivet, and Shoulder screw) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
 fasteners` builds them in the backend document as `Screw (TEST)` and so on, to try a change, and `fs release fasteners`
 releases them into its frontend, FRCDesignLib's Fasteners document, recording where they are in
 `fastenerTables.studios.json`, which the manifest's locations come from.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `fastenerScrew` | Screw | A standard screw from FRCDesign's library, seated at the origin. |
-| `fastenerWasher` | Washer | A washer from FRCDesign's library, from the origin up. |
-| `fastenerNut` | Nut | A nut from FRCDesign's library, seated at the origin. |
-| `fastenerRetainer` | Retention ring | An e-clip or retaining ring from FRCDesign's library, from the origin up. |
-| `fastenerRivet` | Rivet | A blind rivet from FRCDesign's library, seated at the origin. |
-
-Each description ends with the credit.
+Its labels, descriptions and messages are in [fasteners.strings.txt](fasteners.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this screw in this finish, change the finish. (error) | The vendor makes no screw of this size and head in this finish | Finish | none |
-| Selected vendor does not make this screw, change the length. (error) | The vendor makes no screw of this size, head, finish, and length | Length | none |
-| Selected vendor does not make this washer, change the type. (error) | The vendor makes no washer of this size and type | Type | none |
-| Selected vendor does not make this washer in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
-| Selected vendor does not make this nut, change the type. (error) | The vendor makes no nut of this size and type | Type | none |
-| Selected vendor does not make this nut in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
-| Selected vendor does not make this retention ring for this shaft, change the shaft size. (error) | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
-| Selected vendor does not make this rivet, change the grip. (error) | The vendor makes no rivet of this size and grip | Grip | none |
+| Selected vendor does not make this screw in this finish, change the finish. | The vendor makes no screw of this size and head in this finish | Finish | none |
+| Selected vendor does not make this screw, change the length. | The vendor makes no screw of this size, head, finish, and length | Length | none |
+| Selected vendor does not make this washer, change the type. | The vendor makes no washer of this size and type | Type | none |
+| Selected vendor does not make this washer in this finish, change the finish. | The type is made in other finishes, but not this one | Finish | none |
+| Selected vendor does not make this nut, change the type. | The vendor makes no nut of this size and type | Type | none |
+| Selected vendor does not make this nut in this finish, change the finish. | The type is made in other finishes, but not this one | Finish | none |
+| Selected vendor does not make this retention ring for this shaft, change the shaft size. | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
+| Selected vendor does not make this rivet, change the grip. | The vendor makes no rivet of this size and grip | Grip | none |
+| Selected vendor does not make this shoulder screw, change the shoulder length. | The vendor makes no shoulder screw of this diameter, head, thread, and length | Shoulder length | none |
 
 The configurations only offer what's made, so these show only in the features' own dialogs.
 
@@ -62,6 +56,7 @@ The configurations only offer what's made, so these show only in the features' o
 | Washer | `<size> Washer (<type>)`, e.g. `#10 Washer (1/2 in OD x 0.049 in)`, with any finish but black after the type: `(7/16 in OD x 0.03 in, Stainless steel)`, `(3/4 in OD x 0.062 in, Zinc plated)` |
 | Nut | `<size> <type> Nut`, e.g. `#10-32 Thin Nylock Nut` |
 | Rivet | `<size> [Countersunk ]Rivet (<grip> grip[, Steel])`, e.g. `3/16 in Rivet (3/16 to 1/4 in grip)` or `3/16 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)` |
+| Shoulder screw | `<diameter> x <length> [Low Profile \|Ultra Low Profile ]Shoulder Screw (<thread>[, Stainless steel])`, e.g. `1/4 x 1/2 in Shoulder Screw (#10-32)` or `6 x 4 mm Ultra Low Profile Shoulder Screw (#8-32)` |
 | FTC screw | `<size> x <length> <head> Screw (<finish>)`, by its size alone, with its finish but for Generic's stainless: `M4 x 10 mm Socket Head Screw (Stainless steel)`, `M4 x 30 mm Socket Head Screw (Black, fully threaded)`, `M3 x 8 mm Hex Head Screw (Zinc plated)` |
 | FTC washer | As FRC's, with any finish but zinc plated after the type: `M3 Washer (7 mm OD x 0.5 mm, Stainless steel)` |
 | FTC nut | `<size> <type> Nut`, with any finish but zinc plated after it: `M4 Nylock Nut (Stainless steel)` |
@@ -80,8 +75,9 @@ can't disagree.
 
 Every part is built along the Z axis, with a mate connector at the origin pointing out of the hole, where it seats
 (`id + "mateConnector"`). A washer has a second one on its top face, pointing out of it as a connector on a circular
-edge of that face does (`id + "topMateConnector"`), so a part fastened there sits as it would on a hole's edge.
-Each studio names its connectors in the manifest (`mateConnector`, `topMateConnector`), since a fasten mate names a
+edge of that face does (`id + "topMateConnector"`), so a part fastened there sits as it would on a hole's edge. A shoulder screw has one on its
+shoulder's end, pointing down out of it (`id + "bottomMateConnector"`), where it seats on the part it's threaded into.
+Each studio names its connectors in the manifest (`mateConnector`, `topMateConnector`, `bottomMateConnector`), since a fasten mate names a
 feature's connector under the feature's id.
 
 FRCDesign fastens a washer to the hole's edge, and a screw or nut to the top connector of the washer under it, or to
@@ -96,12 +92,17 @@ So each Part Studio wires every parameter to a configuration input of the same o
 visibility conditions, not the dialog, show only what's made, laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's
 "Configured Part Studios"): an input shows only where more than one of its options is made with the choices before it,
 so Length shows the lengths the chosen vendor makes in the chosen size, head, and finish, and Finish shows only where
-there's a choice of finish. An input with one option anywhere is fixed and left out: McMaster-Carr makes every nut, so
-the nut's configuration has no Vendor. A hidden input keeps whatever it was last set to, so the features resolve
+there's a choice of finish. An input with one option anywhere is fixed and left out: FRC's nuts come in one finish, so
+their configuration has no Finish. A hidden input keeps whatever it was last set to, so the features resolve
 each choice with `resolveChoices` to the one option made where only one is, and build from those: a screw's size and
 head as well as its part. The tables hold both sets' parts, and REV makes a #10-32 screw for FRC and an M3 one for FTC,
 so a hidden size resolves within its own set (imperial or metric), the only sizes its studio offers. Anything else not
 made is an error.
+
+Generic offers everything any vendor makes, which `fs gen` checks (docs/featurescripts/fs-cli.md's "Configured Part
+Studios"), with no part numbers: a screw in every length and every finish any vendor sells in its size and head, besides
+black and stainless, and fully threaded where one is sold both ways; every nut; and every washer, in the finishes it's
+sold in, besides black for FRC and SAE's or ISO 7089's own.
 
 FRC's default screw is McMaster-Carr's black #10-32 x 1/2 in button head. Its black screws make nearly every size, head
 and length, each with a part number, so the default holds when one changes. Half an inch takes a 1/8 in plate on a 1/8 in
@@ -109,6 +110,9 @@ tube wall with a nylock. The library's analytics favor whatever was already the 
 nut is a #10-32 nylock, and the washer McMaster-Carr's #10 x 7/16 in OD stainless. FTC's
 are M4 x 10 mm socket heads, M4 nylocks, and M4 washers, all Generic, ConfigLib's most
 inserted; its studios list their finishes cheapest first (stainless for screws, zinc plating for nuts and washers).
+
+FRCDesignApp's list puts the sizes inserted 1,000 times or more in a year from FRCDesign's library, and ConfigLib's M4
+socket and button heads, under Common: each `Catalog`'s `common`, which their records say.
 
 Fully threaded shows only where a length is sold both ways (McMaster-Carr's long socket heads, whose standard is partly
 threaded); a screw's table entry has its `standard` part and, there, its `fullThread` one, which the screw takes only
@@ -160,8 +164,9 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
 dialog asks Vendor, Size, Head, Material, and Grip. Each Size names the screw clearance hole it fits, as FRC names holes:
 `1/8 in (#4)`, `5/32 in (#8)`, `3/16 in (#10)`.
 
-- Generic makes every size, head, and material in five grip ranges, with no part numbers, named for their longest grip
-  as IFI-114's dash numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).
+- Generic makes every size, head, and material, with no part numbers, in grip ranges of its own, named for their longest
+  grip as IFI-114's dash numbers are: from 1/32 to 1/8 in, up to the longest any vendor sells in the size (7/8 in for
+  1/8 in rivets, 1/2 in for 5/32 in, and 1-1/4 in for 3/16 in). They needn't match vendors' ranges, only cover them.
 - WCP, AndyMark, and REV make the dome rivets their stores list (`storeRivets`, `STORE_RIVETS`), in the sizes, grips,
   and materials they name. Grips are named in thousandths as vendors write them, like 0.126 to 0.250 in, and their ids
   are the ends in thousandths (`GRIP_126_250`). No store sells a countersunk rivet.
@@ -184,12 +189,35 @@ countersunk part.
 2. Adds the mate connector at the origin, deletes the sketch, and names the part: aluminum in the aluminum finish's
    medium grey, steel in the zinc plated finish's.
 
+`fastenerShoulderScrew` makes FRC's shoulder screws: 6 mm, 1/4, 5/16, and 3/8 in shoulders with standard, low, or ultra
+low heads. Its dialog asks Vendor, Shoulder diameter, Head profile, Thread, and Shoulder length. Where its dimensions
+come from, and what's left out, is in docs/featurescripts/shoulder-screws.md.
+
+- McMaster-Carr's are its tables'. WCP's, REV's, and AndyMark's are listed in `VENDOR_SHOULDER_SCREWS`, since their
+  stores' titles leave out dimensions. Generic has none.
+- Its threads (`SHOULDER_THREADS`) are apart from the screws' sizes, whose every size is one FRCDesignApp fastens with.
+- Each part has its own thread length: McMaster-Carr sells 1/4 in, #10-32 ones in two series, whose threads are 1/4 in
+  and 5/32 in long.
+
+The default is McMaster-Carr's 1/4 x 1/2 in, #10-32, with a standard head.
+
+1. Revolves its profile (`shoulderScrewProfile`, in `PROFILE_PLANE`): its head above the origin, chamfered as a socket
+   head's is, then its shoulder at its nominal diameter, a neck, and its thread, its tip chamfered. The neck is the
+   thread's minor diameter across and 1.3 threads long (`neckLength`). It keeps the shoulder and thread apart where
+   both are 1/4 in across, as REV's are.
+2. Cuts its hex socket (`addSocket`): half a standard or low head's height deep, and on into an ultra low one's shoulder.
+3. Threads it as a screw is (`addScrewThread`), from its tip up to its neck.
+4. Adds its two mate connectors, deletes the sketches, and names the part.
+
 Threads are cosmetic: the parts are for fit and clearance.
 
 There are no `try`s.
 
 ## Issues found
 
+- Not yet tried in Onshape: shoulder screws. McMaster-Carr's and REV's match their STEP models' head diameter and overall
+  length. WCP's heads are scaled from its drawing, WCP-0574's hex is assumed, and am-1617's shoulder diameter is inferred
+  from its photo, hex, and weight.
 - Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, checked against REV's STEP models of
   its 3/16 in rivets (REV-29-2971 and -2972): its body and mandrel match, and its dome is 0.394 in across and 0.063 in
   tall (0.375 and 0.06 in here). Its bodies are 0.16 in past their longest grip, and AndyMark lists its 3/16 in, 0.126
@@ -209,8 +237,10 @@ There are no `try`s.
   its part number.
 - Some of McMaster-Carr's shortest flat heads (1/4 in long and under) have an undercut head, about a third shorter than
   the standard one they're built with.
-- FRC's thin hex nuts below 1/4-20 are McMaster-Carr's narrow ones, which are narrower as well as thinner.
-- FRC's nuts take the widths and heights McMaster-Carr lists. Nylocks are measured from its models in #6-32 and #10-32.
+- McMaster-Carr's and Generic's thin hex nuts below 1/4-20 are its narrow ones, which are narrower as well as thinner.
+- FRC's nuts take the widths and heights McMaster-Carr lists, but AndyMark's, which take its store's where it gives them.
+  It gives no height for its #10-32 jam nut (am-1612), which is modeled as tall as McMaster-Carr's hex nut of its width.
+  WCP gives no dimensions for its nuts. Nylocks are measured from McMaster-Carr's models in #6-32 and #10-32.
   The other sizes' nylock domes and inserts take the measured nylocks' proportions: a dome a sixth of the
   nut's height, and an insert 0.61 of its width across flats.
 - Not yet tried in Onshape: the nuts' chamfers, domes, and inserts, and the configurations' hidden inputs.

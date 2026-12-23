@@ -18,6 +18,9 @@
             "size": "OD_0_875",
             "centers": "IN_1_25"
           },
+          "locked": {
+            "style": "CENTER"
+          },
           "name": "0.875\" OD Bearing Retention Plate (1.25\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0487",
@@ -29,6 +32,9 @@
             "plateType": "RETENTION",
             "size": "OD_0_875",
             "centers": "IN_2"
+          },
+          "locked": {
+            "style": "CENTER"
           },
           "name": "0.875\" OD Bearing Retention Plate (2\" C-C)",
           "vendor": "West Coast Products",
@@ -42,6 +48,9 @@
             "size": "OD_1_125",
             "centers": "IN_1_5"
           },
+          "locked": {
+            "style": "CENTER"
+          },
           "name": "1.125\" OD Bearing Retention Plate (1.5\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0488",
@@ -53,6 +62,9 @@
             "plateType": "RETENTION",
             "size": "OD_1_125",
             "centers": "IN_2"
+          },
+          "locked": {
+            "style": "CENTER"
           },
           "name": "1.125\" OD Bearing Retention Plate (2\" C-C)",
           "vendor": "West Coast Products",
@@ -66,6 +78,9 @@
             "style": "CENTER",
             "size": "OD_0_875"
           },
+          "locked": {
+            "centers": "IN_2"
+          },
           "name": "0.875\" OD Bearing Roller Center Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0105",
@@ -77,6 +92,9 @@
             "plateType": "MOUNT",
             "style": "END",
             "size": "OD_0_875"
+          },
+          "locked": {
+            "centers": "IN_0_5"
           },
           "name": "0.875\" OD Bearing Roller End Plate",
           "vendor": "West Coast Products",
@@ -90,6 +108,9 @@
             "style": "CENTER",
             "size": "OD_1_125"
           },
+          "locked": {
+            "centers": "IN_2"
+          },
           "name": "1.125\" OD Bearing Roller Center Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0476",
@@ -102,6 +123,9 @@
             "style": "END",
             "size": "OD_1_125"
           },
+          "locked": {
+            "centers": "IN_1"
+          },
           "name": "1.125\" OD Bearing Roller End Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0475",
@@ -112,6 +136,11 @@
             "vendor": "THRIFTYBOT",
             "style": "CENTER"
           },
+          "locked": {
+            "plateType": "RETENTION",
+            "size": "OD_1_125",
+            "centers": "IN_2"
+          },
           "name": "1.125\" OD Bearing Retention Hat (2\" C-C)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0059",
@@ -121,6 +150,11 @@
           "values": {
             "vendor": "THRIFTYBOT",
             "style": "END"
+          },
+          "locked": {
+            "plateType": "RETENTION",
+            "size": "OD_1_125",
+            "centers": "IN_0_5"
           },
           "name": "1.125\" OD Inline Bearing Hat",
           "vendor": "The Thrifty Bot",
@@ -134,6 +168,9 @@
             "style": "CENTER",
             "size": "OD_0_875"
           },
+          "locked": {
+            "centers": "IN_2"
+          },
           "name": "0.875\" OD Bearing Symmetric Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5669",
@@ -146,6 +183,9 @@
             "style": "CENTER",
             "size": "OD_1_125"
           },
+          "locked": {
+            "centers": "IN_2"
+          },
           "name": "1.125\" OD Bearing Symmetric Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5273a",
@@ -157,6 +197,10 @@
             "plateType": "MOUNT",
             "size": "OD_0_875"
           },
+          "locked": {
+            "style": "CENTER",
+            "centers": "IN_2"
+          },
           "name": "0.875\" OD Bearing Symmetric Mount Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5671",
@@ -167,6 +211,10 @@
             "vendor": "ANDYMARK",
             "plateType": "MOUNT",
             "size": "OD_1_125"
+          },
+          "locked": {
+            "style": "CENTER",
+            "centers": "IN_2"
           },
           "name": "1.125\" OD Bearing Symmetric Mount Plate",
           "vendor": "AndyMark",
@@ -180,6 +228,9 @@
             "style": "END",
             "size": "OD_0_875"
           },
+          "locked": {
+            "centers": "IN_0_5"
+          },
           "name": "0.875\" OD Bearing Inline Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5668",
@@ -192,6 +243,9 @@
             "style": "END",
             "size": "OD_1_125"
           },
+          "locked": {
+            "centers": "IN_0_5"
+          },
           "name": "1.125\" OD Bearing Inline Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5667",
@@ -200,6 +254,12 @@
         {
           "values": {
             "vendor": "REV"
+          },
+          "locked": {
+            "plateType": "RETENTION",
+            "style": "CENTER",
+            "size": "OD_1_125",
+            "centers": "IN_2"
           },
           "name": "Bearing Retaining Plate",
           "vendor": "REV Robotics",

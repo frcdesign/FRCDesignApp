@@ -12,6 +12,7 @@ import {
     type WorkspaceLinksData,
     type WorkspacePath
 } from "@backend/features/version-manager/contract";
+import { ClientTiming } from "@backend/features/performance/contract";
 import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
 import { toWorkspaceLinkPath } from "../../lib/api-paths";
 import { getAppErrorHandler } from "../../lib/errors";
@@ -24,6 +25,7 @@ import {
     workspaceChangesQueryKey,
     workspaceLinksQueryKey
 } from "../../lib/query-keys";
+import { timedRun } from "../../lib/timing";
 import { useIsSignedIn } from "../auth/access-level";
 import { documentLabel } from "./document-label";
 import { m } from "../../paraglide/messages";
@@ -215,14 +217,21 @@ interface RunArgs<Scope> {
 function useRunMutation<Scope>(
     workspace: WorkspacePath,
     path: "/push-version" | "/pull-references",
+    timing: ClientTiming,
     failure: string
 ) {
     return useMutation({
         mutationKey: [path, workspace],
         mutationFn: ({ name, ...args }: RunArgs<Scope>) =>
-            apiPost<VersionJobStatus>(path, {
-                body: { workspace, name: name?.trim() || undefined, ...args }
-            }),
+            timedRun(timing, () =>
+                apiPost<VersionJobStatus>(path, {
+                    body: {
+                        workspace,
+                        name: name?.trim() || undefined,
+                        ...args
+                    }
+                })
+            ),
         onSuccess: (status) => adoptJob(workspace, status),
         onError: getAppErrorHandler(failure)
     });
@@ -232,6 +241,7 @@ export function usePushVersionMutation(workspace: WorkspacePath) {
     return useRunMutation<PushScope>(
         workspace,
         "/push-version",
+        ClientTiming.VERSION_PUSH,
         "Unexpectedly failed to push the version."
     );
 }
@@ -240,6 +250,7 @@ export function usePullReferencesMutation(workspace: WorkspacePath) {
     return useRunMutation<PullScope>(
         workspace,
         "/pull-references",
+        ClientTiming.VERSION_PULL,
         "Unexpectedly failed to pull."
     );
 }

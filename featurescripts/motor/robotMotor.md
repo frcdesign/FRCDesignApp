@@ -27,10 +27,10 @@ Unreleased.
 
 ## Strings
 
+Its labels, descriptions and messages are in [robotMotor.strings.txt](robotMotor.strings.txt), which `fs gen` writes.
+
 | String | Where |
 | --- | --- |
-| Robot motor | feature name |
-| Cut the mounting holes of a motor or gearbox, and model a block motor. `<CREDIT>` | feature description |
 | `<library part's name>`: the FRCDesignLib part it declares (Kraken X60 Brushless Motor, NEO Brushless Motor, ...) | a declared block motor's part name (an Auto Assembly body's) |
 | `<motor's name>`: Yellow Jackets' as goBILDA names them (5203 Series Yellow Jacket (13.7:1, 435 RPM)) | an undeclared (FTC) block motor's part name |
 
@@ -38,13 +38,7 @@ A declared block motor is an Auto Assembly body: construction blue, half transpa
 materials. An undeclared one keeps FRCDesign's Block Motor's appearance, or ours, General black (`BLACK` in
 `core/robotProperties.fs`). None sets a material: they're envelopes, so their masses would be wrong.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Auto assembly body | Model a simple body where the part goes, which FRCDesign's Auto Assembly swaps for the part. (`core/autoAssembly.fs`'s): here, the block motor |
-| Allow simplification | Build less while the Part Studio's Simplified configuration is on. (`core/simplify.fs`'s) |
-| Fit, Bore fit, and their clearances | `core/fit.fs`'s |
+### Hidden parameters
 
 Has block model is hidden: editing logic sets it (its "Set By" function, `motorHasBlockModel`), whether the chosen
 motor has a block model, and Auto Assembly body only shows when it does (conditions can't read lookup tables). Editing logic
@@ -52,19 +46,19 @@ also sets the shown Merge scope and Flip primary axis (see How it works).
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Select a sketch point, circle, or mate connector to use. | error | no sketch point | `location` |
-| The angle reference is on the axis, so it doesn't give an angle. | error | an angle reference point (or circle's center) on the sketch point's axis | `location`, `angleReference` |
-| The angle reference must be parallel to the location's plane. | error | an angle reference line which isn't | `location`, `angleReference` |
-| The angle reference must be a point, circle, or line. | error | a guard: the filter only allows those | `angleReference` |
-| `core/startOffset.fs`'s errors | error | Starting offset's reference entity is missing, or isn't parallel to the sketch point's plane | `startOffsetEntity` |
-| The `<part name>` has `<n>` holes, so holes to skip past `<n>` are ignored. | info | Skip holes has an index past the face's last hole | |
-| There's no block model of the `<part name>`. | error | Auto Assembly body is checked, but the motor has no block model: Has block model is stale, as the motor was changed some way other than in the dialog (like a configuration) | `autoAssemblyBody` |
-| std's "select a merge scope" (`HOLE_EMPTY_SCOPE`) | error | an empty Merge scope, without Auto Assembly body (a block motor alone cuts nothing) | `scope` |
-| The parts to cut aren't behind the sketch point. Flip the primary axis. | error | no part of the merge scope is behind the sketch point (against the motor's axis) | `oppositeDirection`, `scope`, the merge scope |
-| Failed to cut the mounting holes. | error | subtracting the holes from the merge scope fails | `scope`, the holes |
-| Failed to bring in FRCDesign's Block Motor. | error | instantiating it fails (like a document that can't be read) | `autoAssemblyBody` |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Select a sketch point, circle, or mate connector to use. | no sketch point | `location` |
+| The angle reference is on the axis, so it doesn't give an angle. | an angle reference point (or circle's center) on the sketch point's axis | `location`, `angleReference` |
+| The angle reference must be parallel to the location's plane. | an angle reference line which isn't | `location`, `angleReference` |
+| The angle reference must be a point, circle, or line. | a guard: the filter only allows those | `angleReference` |
+| `core/startOffset.fs`'s errors | Starting offset's reference entity is missing, or isn't parallel to the sketch point's plane | `startOffsetEntity` |
+| The `<part name>` has `<n>` holes, so holes to skip past `<n>` are ignored. | Skip holes has an index past the face's last hole | |
+| There's no block model of the `<part name>`. | Auto Assembly body is checked, but the motor has no block model: Has block model is stale, as the motor was changed some way other than in the dialog (like a configuration) | `autoAssemblyBody` |
+| std's "select a merge scope" (`HOLE_EMPTY_SCOPE`) | an empty Merge scope, without Auto Assembly body (a block motor alone cuts nothing) | `scope` |
+| The parts to cut aren't behind the sketch point. Flip the primary axis. | no part of the merge scope is behind the sketch point (against the motor's axis) | `oppositeDirection`, `scope`, the merge scope |
+| Failed to cut the mounting holes. | subtracting the holes from the merge scope fails | `scope`, the holes |
+| Failed to bring in FRCDesign's Block Motor. | instantiating it fails (like a document that can't be read) | `autoAssemblyBody` |
 
 ## How it works
 

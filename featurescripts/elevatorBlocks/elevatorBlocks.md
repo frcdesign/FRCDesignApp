@@ -25,16 +25,12 @@ It holds the blocks in the Elevator Blocks folder of FRCDesignLib's Linear Mecha
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryElevatorBlock` | Elevator block | An elevator block from FRCDesign's library, on the face of its tube at the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [elevatorBlocks.strings.txt](elevatorBlocks.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this type of block, change the type. (error) | The vendor makes no block of this type | Type | none |
-| Selected vendor does not make this block with these options, change them. (error) | No block of this type has the option chosen | The first input not made | none |
+| Selected vendor does not make this type of block, change the type. | The vendor makes no block of this type | Type | none |
+| Selected vendor does not make this block with these options, change them. | No block of this type has the option chosen | The first input not made | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

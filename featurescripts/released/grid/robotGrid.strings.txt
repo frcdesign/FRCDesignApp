@@ -1,0 +1,28 @@
+Generated from robotGrid.fs by `fs gen` -- DO NOT EDIT
+
+Robot grid
+==========
+Create a pattern of holes which can be toggled on and off as needed.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Face to cut
+    Distance between holes
+    Hole diameter
+    [Minimum space]
+        Wall type: Wall thickness | Outer diameter
+        Wall thickness
+        Outer diameter
+        Recalculate holes
+    Pause regeneration
+        "Pause feature regeneration in order to improve performance and/or edit more easily."
+
+Messages
+    error:   Select a face to cut.
+    error:   Face must be flat.
+    error:   Failed to find selected face's owning part.
+    warning: Regeneration is paused.
+    error:   Failed to cut face. Check input.
+
+Messages from core/wallType.fs
+    error:   The outer diameter must be greater than the inner diameter.

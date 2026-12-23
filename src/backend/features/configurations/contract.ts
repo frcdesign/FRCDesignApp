@@ -82,8 +82,10 @@ export interface SearchRecord {
     url?: string;
     /** The enumerated values producing it; empty for the element's defaults. */
     values: PartialSelection;
-    /** `ConfigurationRecord.locked`. */
+    /** `PartMetadata.locked`. */
     locked?: PartialSelection;
+    /** `PartMetadata.isCommon`. */
+    isCommon?: boolean;
     /** Those values' key, which is only for naming its thumbnail. */
     configurationKey: ConfigurationKey;
 }
@@ -165,14 +167,16 @@ export interface PartMetadata {
     hasMultipleParts: boolean;
     /** Whether this probe resolved to an open composite. */
     isOpenComposite: boolean;
+    /** A generated part's parameters its configuration hides, each the one option it's made in: shown, never applied. */
+    locked?: PartialSelection;
+    /** Whether a generated part is one most teams use, which its list puts first. */
+    isCommon?: boolean;
 }
 
 /** What one probe came back with, and the enumerated values it probed. */
 export interface ConfigurationRecord extends PartMetadata {
     /** The enum and boolean values enumeration chose; empty for the defaults. */
     values: PartialSelection;
-    /** A generated part's parameters its configuration hides, each the one option it's made in: shown, never applied. */
-    locked?: PartialSelection;
 }
 
 /** Mirrors the `configurations` row. */

@@ -151,6 +151,21 @@ describe("bearings manifest", () => {
         expect(flanged.length > 0 && flanged.every((record) => !("topMateConnector" in record))).toBe(true);
     });
 
+    it("records say what their configuration hides, and which are common", () => {
+        const records = MANIFEST.studios.bearing.records as any[];
+        for (const { values, locked } of records) {
+            expect(Object.keys({ ...values, ...locked }).sort()).toEqual([...DEFINITION.COLUMNS].sort());
+        }
+        // Swyft makes one type and size, so its configuration asks neither
+        expect(records.find((record) => record.values.vendor === "SWYFT").locked).toMatchObject({ type: "FLANGED", size: "IN_1_2" });
+        const common = (manifest: any) => new Set(manifest.studios.bearing.records.filter((record: any) => record.common).map((record: any) => record.name));
+        expect(common(MANIFEST).has("1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)")).toBe(true);
+        expect(common(MANIFEST).has("8 mm Round Flanged Bearing (14 mm OD x 5 mm)")).toBe(false);
+        expect(common(FTC_MANIFEST)).toEqual(
+            new Set(["8 mm Round Flanged Bearing (14 mm OD x 5 mm)", "8 mm REX Flanged Bearing (14 mm OD x 5 mm)"])
+        );
+    });
+
     it("the default record is the most inserted bearing", () => {
         const records = MANIFEST.studios.bearing.records as any[];
         const selection = {

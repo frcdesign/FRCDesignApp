@@ -52,7 +52,6 @@ user picks a page to start in.
 - Add the tab to `UTILITIES`, in the page picker's order.
 - Add a case to `describeUtility`: one short line saying what it does, as a
   message `splashScreen<Feature>Description`.
-- Add the card's row to `docs/strings/library.md`.
 - Add its name to the "offers every utility" case in
   `src/frontend/components/splash-screen.test.tsx`.
 
@@ -128,17 +127,12 @@ steps are:
   `src/frontend/features/dashboard/feature-reach-section.tsx`).
 - Add a `RELEASES` entry in `src/frontend/features/dashboard/nudges.ts` once it
   reaches production, so the graph marks the day it shipped.
-- Cover the new event in the analytics tests, and list it under Recording in
-  [analytics.md](./architecture/analytics.md).
+- Cover the new event in the analytics tests.
 
 ## 8. Write it down
 
-- Give the feature its own document in `docs/architecture/`, in the shape
-  [the index](./architecture/README.md) sets out, and a row in that index. Its
-  **Finding the page** flow says where the picker and splash screen list it,
-  and what each zero state shows.
-- Give it a strings file in `docs/strings/`, and a row in
-  [its index](./strings/README.md). List the zero states' notices with the
-  state that shows each.
+- If the feature has invariants or decisions the code can't show, give it a
+  document in `docs/architecture/` and a row in
+  [the index](./architecture/README.md).
 - Run `npm run check:docs`, which fails on a path a document names that does
   not exist.

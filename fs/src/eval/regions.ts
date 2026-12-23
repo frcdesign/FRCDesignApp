@@ -63,7 +63,7 @@ function lengthOf(piece: Piece): number {
 }
 
 /** The point `t` (0 to 1) of the way along a line or arc; a spline's, along its points. */
-function pointAt(piece: Piece, t: number): Point {
+export function pointAt(piece: Piece, t: number): Point {
     if (piece.kind === "arc") {
         const angle = angleAt(piece.center, piece.start) + piece.sweep * t;
         return [piece.center[0] + piece.radius * Math.cos(angle), piece.center[1] + piece.radius * Math.sin(angle)];
@@ -161,6 +161,40 @@ function meetings(a: Piece, b: Piece): Point[] {
     }
     if (a.kind === "line") return b.kind === "line" ? lineOnLine(a, b) : lineOnCircle(a, b);
     return b.kind === "line" ? lineOnCircle(b, a) : circleOnCircle(a, b);
+}
+
+/** Whether loops bound a face, the first around the rest: none crosses or touches itself or another. */
+export function boundFace(loops: readonly (readonly Piece[])[]): boolean {
+    const pieces = loops.flat();
+    const boxes = pieces.map(boxOf);
+    const isEnd = (piece: Piece, p: Point) => dist(piece.start, p) < 2 * TOLERANCE || dist(piece.end, p) < 2 * TOLERANCE;
+    const crossing = pieces.some((a, i) =>
+        pieces.slice(i + 1).some((b, j) => {
+            const [mine, other] = [boxes[i]!, boxes[i + 1 + j]!];
+            if (![0, 1].every((k) => mine[0][k]! <= other[1][k]! && other[0][k]! <= mine[1][k]!)) return false;
+            if (a.kind === "spline" || b.kind === "spline") return splineCrosses(a, b);
+            return meetings(a, b).some((p) => parameterOf(a, p) !== undefined && parameterOf(b, p) !== undefined && !(isEnd(a, p) && isEnd(b, p)));
+        })
+    );
+    if (crossing) return false;
+    const [outer, ...holes] = loops;
+    return holes.every((hole, i) => {
+        const inside = (loop: readonly Piece[]) => isInside(loop, hole[0]!.start);
+        return outer !== undefined && inside(outer) && !holes.some((other, j) => i !== j && inside(other));
+    });
+}
+
+/** Whether a point is inside a loop, whichever way each of its pieces goes. */
+function isInside(loop: readonly Piece[], [x, y]: Point): boolean {
+    let inside = false;
+    for (const piece of loop) {
+        const points = samples(piece);
+        for (let i = 1; i < points.length; i++) {
+            const [a, b] = [points[i - 1]!, points[i]!];
+            if (a[1] > y !== b[1] > y && x < a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) inside = !inside;
+        }
+    }
+    return inside;
 }
 
 function samples(piece: Piece): readonly Point[] {

@@ -12,16 +12,12 @@ from its definition's `STUDIOS`, never by hand.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryTubePlug` | Tube plug | A tube plug from FRCDesign's library, flush with the tube's end at the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [tubePlugs.strings.txt](tubePlugs.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this tube plug in these dimensions, change the dimensions. (error) | The vendor makes no plug for this tube | Dimensions | none |
-| Selected vendor does not make this tube plug for this wall, change the wall. (error) | The vendor makes no plug for this tube's wall | Wall | none |
+| Selected vendor does not make this tube plug in these dimensions, change the dimensions. | The vendor makes no plug for this tube | Dimensions | none |
+| Selected vendor does not make this tube plug for this wall, change the wall. | The vendor makes no plug for this tube's wall | Wall | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

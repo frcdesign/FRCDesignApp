@@ -11,15 +11,11 @@ Unreleased. It's a part set (`[parts.tensioners]`, see docs/featurescripts/parts
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryTensioner` | Chain tensioner | A chain tensioner from FRCDesign's library, centered on the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [tensioners.strings.txt](tensioners.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not sell this tensioner, change the tensioner. (error) | The vendor sells none of this type | Tensioner | none |
+| Selected vendor does not sell this tensioner, change the tensioner. | The vendor sells none of this type | Tensioner | none |
 
 The configuration only offers what's sold, so this shows only in the feature's own dialog.
 

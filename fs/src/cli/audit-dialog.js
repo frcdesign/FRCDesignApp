@@ -2,8 +2,8 @@
 const dialog = document.getElementById("feature-dialog");
 const list = dialog.querySelector("os-parameter-list-view");
 const note = document.getElementById("fs-note");
-// What's been set (as fs ui --set takes it)
-const settings = {};
+// What's been set (as fs ui --set takes it), starting with what the page opens at (audit.ts's `frame`)
+const settings = { ...OPEN_SETTINGS };
 
 // The frame fits the dialog, and any open menu (which is fixed in place, so not in the page's height)
 function reportHeight() {
@@ -43,12 +43,14 @@ function draw() {
   page.drawn();
 }
 
-// A configuration panel tells the page every input's value, for the Parts section to show
+// Tells the page what's chosen: every input's value in a configuration panel, else what's been set
 function chosen() {
-  if (typeof inputValues === "function") {
-    parent.postMessage({ fsConfiguration: inputValues({ ...settings }) }, "*");
-  }
+  parent.postMessage({ fsChosen: typeof inputValues === "function" ? inputValues({ ...settings }) : { ...settings } }, "*");
 }
 
 draw();
 window.addEventListener("load", reportHeight);
+// Shown again, a frame that was hidden has a height to report
+window.addEventListener("resize", reportHeight);
+// The page asks once it's listening, which can be after this has loaded
+window.addEventListener("message", (event) => { if (event.source === parent && event.data?.fsMeasure) reportHeight(); });

@@ -1,5 +1,4 @@
 import {
-    Badge,
     Button,
     Group,
     Select,
@@ -14,7 +13,9 @@ import {
     GroupBuildStatus,
     InsertableBuildStatus
 } from "@backend/features/build-checker/contract";
-import { getVendorName, Vendor } from "@backend/features/library/vendors";
+import type { Vendor } from "@backend/features/library/vendors";
+import { VendorBadge } from "../../../components/vendor-badge";
+import { useSearchesSelects } from "../../../lib/layout";
 import { StatusColor } from "../../../lib/style-constants";
 import {
     getFeatureScriptsQuery,
@@ -116,6 +117,7 @@ function SuggestedFeatureScriptSelect(
 ): ReactNode {
     const { insertableId, value } = props;
     const mutation = useSetSuggestedFeatureScriptMutation(insertableId);
+    const searchable = useSearchesSelects();
     const version = useQuery(getFeatureScriptsVersionQuery());
     const features = useQuery({
         ...getFeatureScriptsQuery(version.data ?? 0),
@@ -132,7 +134,7 @@ function SuggestedFeatureScriptSelect(
                 }))}
                 value={value ?? null}
                 clearable
-                searchable
+                searchable={searchable}
                 checkIconPosition="right"
                 comboboxProps={{ withinPortal: false }}
                 disabled={mutation.isPending}
@@ -188,13 +190,7 @@ function VendorBadges(props: VendorBadgesProps): ReactNode {
     return (
         <Group gap={4} wrap="wrap" justify="flex-end">
             {vendors.map((vendor) => (
-                <Badge
-                    key={vendor}
-                    color={StatusColor.INFO}
-                    title={getVendorName(vendor)}
-                >
-                    {vendor}
-                </Badge>
+                <VendorBadge key={vendor} vendor={vendor} />
             ))}
         </Group>
     );

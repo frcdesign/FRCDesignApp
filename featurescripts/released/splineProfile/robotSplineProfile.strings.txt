@@ -1,0 +1,66 @@
+Generated from robotSplineProfile.fs by `fs gen` -- DO NOT EDIT
+
+Robot spline profile
+====================
+Create MAXSpline, SplineXL, and SplineXS profiles.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Spline type: MAXSpline | SplineXL | SplineXS
+    Profile side: Outside | Inside
+    Sketch point to place spline
+    Fit: Free | Close | None | Custom
+    Clearance
+    End type
+    Opposite direction
+    Depth
+    Up to face
+    Up to surface or part
+    Up to vertex or mate connector
+    Offset distance
+        Column: Has offset
+    Offset distance
+    Opposite direction
+        Column: Offset opposite direction
+    Starting offset
+    [Starting offset]
+        Starting offset bound
+        Depth
+            Column: Starting offset depth
+        Opposite direction
+            Column: Starting offset opposite direction
+        Entity
+            Column: Starting offset entity
+    Symmetric
+    Second end position
+    [Second end position]
+        End type
+            Column: Second end type
+        Opposite direction
+            Column: Second opposite direction
+        Depth
+            Column: Second depth
+        Up to face
+            Column: Second up to face
+        Up to surface or part
+            Column: Second up to surface or part
+        Up to vertex or mate connector
+            Column: Second up to vertex or mate connector
+        Offset distance
+            Column: Second direction has offset
+        Offset distance
+            Column: Second offset distance
+        Opposite direction
+            Column: Second offset opposite direction
+
+Messages
+    error:   Failed to fit the spline profile.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

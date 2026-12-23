@@ -1,11 +1,14 @@
 /**
  * Drawing a part's mesh (`PartMesh`) to a PNG, in software: an orthographic view, shaded with two lights and a
- * highlight, its edges drawn over it, on a transparent background, antialiased by drawing it larger and scaling down.
+ * highlight, its edges drawn over it, and its mate connectors over those if asked for, on a transparent background,
+ * antialiased by drawing it larger and scaling down.
  * No browser or GPU, so it draws the same anywhere, a cloud session's container included.
  */
 
 import { zlibSync } from "fflate";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
+import { type CosmeticThread, threadAt, threadStrength } from "./cosmetic-thread.ts";
+import { MATE_GLYPH, MATE_GLYPH_REACH } from "./mate-glyph.ts";
 import { EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
@@ -37,6 +40,10 @@ interface Surface {
     normals: ArrayLike<number>;
     x: Float64Array;
     y: Float64Array;
+    positions: ArrayLike<number>;
+    thread?: CosmeticThread;
+    /** How strongly the thread shows at this scale */
+    strength: number;
 }
 
 /** The view's axes: right, up, and toward the viewer. */
@@ -47,8 +54,11 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
     return [right, cross(toward, right), toward];
 }
 
-/** The part drawn from `view`, `width` by `height`, fitted and centered. */
-export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3): Image {
+/**
+ * The part drawn from `view`, `width` by `height`, fitted and centered. With `mateScale`, its mate connectors are drawn
+ * over it, that many times the size Onshape draws them.
+ */
+export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0): Image {
     const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
     const nx = width * supersample;
     const ny = height * supersample;
@@ -70,9 +80,11 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
     const { minAcross, maxAcross, minUp, maxUp } = Number.isFinite(outline.minAcross)
         ? outline
         : { minAcross: -1, maxAcross: 1, minUp: -1, maxUp: 1 };
+    // Room for a mate connector at the part's very edge
+    const glyphRoom = mesh.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
     const fit = Math.min(
-        (nx * (1 - 2 * MARGIN)) / Math.max(maxAcross - minAcross, 1e-9),
-        (ny * (1 - 2 * MARGIN)) / Math.max(maxUp - minUp, 1e-9)
+        (nx * (1 - 2 * Math.max(MARGIN, glyphRoom / nx))) / Math.max(maxAcross - minAcross, 1e-9),
+        (ny * (1 - 2 * Math.max(MARGIN, glyphRoom / ny))) / Math.max(maxUp - minUp, 1e-9)
     );
     const [lo, hi] = mesh.bounds;
     const center = scale(add(lo, hi), 0.5);
@@ -96,14 +108,18 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
     // Depth first, so only each sample's nearest triangle is shaded
     const nearest = new Int32Array(nx * ny).fill(-1);
     const triangles: { a: number; b: number; c: number; surface: Surface }[] = [];
-    for (const { color, positions, normals, indices } of mesh.primitives) {
+    for (const { color, positions, normals, indices, thread } of mesh.primitives) {
         const count = positions.length / 3;
         const surface: Surface = {
             // Lit in linear light
             color: color.slice(0, 3).map((c) => c ** 2.2) as Vec3,
             normals,
             x: new Float64Array(count),
-            y: new Float64Array(count)
+            y: new Float64Array(count),
+            positions,
+            thread,
+            // A turn's height on the image, in pixels
+            strength: thread ? threadStrength((thread.pitch * fit * Math.hypot(dot(thread.axis, right), dot(thread.axis, up))) / supersample) : 0
         };
         const { x: sx, y: sy } = surface;
         const sz = new Float64Array(count);
@@ -146,7 +162,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         if (nearest[index]! < 0) continue;
         covered[index] = 1;
         const { a, b, c, surface } = triangles[nearest[index]!]!;
-        const { x: sx, y: sy, normals, color } = surface;
+        const { x: sx, y: sy, normals, color, positions, thread, strength } = surface;
         const gx = (index % nx) + 0.5;
         const gy = Math.floor(index / nx) + 0.5;
         const area = (sx[b]! - sx[a]!) * (sy[c]! - sy[a]!) - (sy[b]! - sy[a]!) * (sx[c]! - sx[a]!);
@@ -162,6 +178,24 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         n0 *= facing;
         n1 *= facing;
         n2 *= facing;
+        let shade = 1;
+        if (thread && strength > 0) {
+            const at = threadAt(
+                thread,
+                positions[a * 3]! * w0 + positions[b * 3]! * w1 + positions[c * 3]! * w2,
+                positions[a * 3 + 1]! * w0 + positions[b * 3 + 1]! * w1 + positions[c * 3 + 1]! * w2,
+                positions[a * 3 + 2]! * w0 + positions[b * 3 + 2]! * w1 + positions[c * 3 + 2]! * w2
+            );
+            if (at) {
+                // The axis is square to the face's normal
+                const tilt = at.tilt * strength;
+                const flank = Math.sqrt(1 + tilt * tilt);
+                n0 = (n0 + thread.axis[0] * tilt) / flank;
+                n1 = (n1 + thread.axis[1] * tilt) / flank;
+                n2 = (n2 + thread.axis[2] * tilt) / flank;
+                shade = 1 + (at.shade - 1) * strength;
+            }
+        }
         const diffuse =
             0.62 * clamp(n0 * lightA[0] + n1 * lightA[1] + n2 * lightA[2]) + 0.22 * clamp(n0 * lightB[0] + n1 * lightB[1] + n2 * lightB[2]);
         const ambient = 0.2 + 0.08 * Math.max(-1, Math.min(1, n2));
@@ -170,7 +204,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         // To the 24th power on metal, and the 40th on the rest
         const specular = metallic ? highlight4 ** 3 * 0.45 : highlight4 ** 5 * 0.22;
         for (let k = 0; k < 3; k++) {
-            const base = color[k]! * (ambient + diffuse * (1 - 0.35 * metallic));
+            const base = color[k]! * shade * (ambient + diffuse * (1 - 0.35 * metallic));
             const tint = color[k]! * metallic + (1 - metallic);
             image[index * 3 + k] = encoded(clamp(base + specular * tint));
         }
@@ -205,6 +239,21 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         }
     }
 
+    if (mateScale > 0) {
+        const scaled = mateScale * supersample;
+        for (const connector of mesh.mateConnectors) {
+            const [ox, oy] = toScreen(connector.origin);
+            const x = unit(connector.xAxis);
+            const z = unit(connector.zAxis);
+            const y = cross(z, x);
+            const place = (p: Vec3): [number, number] => {
+                const offset = add(add(scale(x, p[0]), scale(y, p[1])), scale(z, p[2]));
+                return [ox + dot(offset, right) * scaled, oy - dot(offset, up) * scaled];
+            };
+            drawGlyph(image, covered, nx, ny, place, scaled);
+        }
+    }
+
     // Down to size: a pixel's color is its covered samples', its alpha their share
     const pixels = new Float32Array(width * height * 3);
     const alpha = new Float32Array(width * height);
@@ -226,6 +275,46 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         }
     }
     return { width, height, pixels, alpha };
+}
+
+/** Draws a mate connector over what's drawn: its fill (solid where nothing's behind it), then its strokes. */
+function drawGlyph(image: Float32Array, covered: Uint8Array, nx: number, ny: number, place: (p: Vec3) => [number, number], scaled: number): void {
+    const paint = (index: number, color: Vec3, alpha: number) => {
+        const over = covered[index] ? alpha : 1;
+        for (let k = 0; k < 3; k++) image[index * 3 + k] = image[index * 3 + k]! * (1 - over) + color[k]! * over;
+        covered[index] = 1;
+    };
+    // Each sample once: triangles share edges
+    const filled = new Set<number>();
+    for (const triangle of MATE_GLYPH.fill.triangles) {
+        const [[ax, ay], [bx, by], [cx, cy]] = triangle.map(place) as [[number, number], [number, number], [number, number]];
+        const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+        if (Math.abs(area) < 1e-9) continue;
+        for (let py = Math.max(Math.floor(Math.min(ay, by, cy)), 0); py <= Math.min(Math.ceil(Math.max(ay, by, cy)), ny - 1); py++) {
+            for (let px = Math.max(Math.floor(Math.min(ax, bx, cx)), 0); px <= Math.min(Math.ceil(Math.max(ax, bx, cx)), nx - 1); px++) {
+                const [gx, gy] = [px + 0.5, py + 0.5];
+                const w0 = ((bx - gx) * (cy - gy) - (by - gy) * (cx - gx)) / area;
+                const w1 = ((cx - gx) * (ay - gy) - (cy - gy) * (ax - gx)) / area;
+                if (w0 >= -1e-6 && w1 >= -1e-6 && w0 + w1 <= 1 + 1e-6) filled.add(py * nx + px);
+            }
+        }
+    }
+    for (const index of filled) paint(index, MATE_GLYPH.fill.color, MATE_GLYPH.fill.alpha);
+    for (const { points, color, width } of MATE_GLYPH.strokes) {
+        const radius = (width * scaled) / 2;
+        const placed = points.map(place);
+        for (let i = 0; i + 1 < placed.length; i++) {
+            const [[ax, ay], [bx, by]] = [placed[i]!, placed[i + 1]!];
+            const length2 = (bx - ax) ** 2 + (by - ay) ** 2;
+            for (let py = Math.max(Math.floor(Math.min(ay, by) - radius), 0); py <= Math.min(Math.ceil(Math.max(ay, by) + radius), ny - 1); py++) {
+                for (let px = Math.max(Math.floor(Math.min(ax, bx) - radius), 0); px <= Math.min(Math.ceil(Math.max(ax, bx) + radius), nx - 1); px++) {
+                    const [gx, gy] = [px + 0.5, py + 0.5];
+                    const along = length2 ? clamp(((gx - ax) * (bx - ax) + (gy - ay) * (by - ay)) / length2) : 0;
+                    if (Math.hypot(gx - ax - along * (bx - ax), gy - ay - along * (by - ay)) <= radius) paint(py * nx + px, color, 1);
+                }
+            }
+        }
+    }
 }
 
 function clamp(value: number): number {
