@@ -84,7 +84,7 @@ const ANDYMARK_2_INCH = andymark(50.8, {
 
 const ANDYMARK_3_INCH = andymark(76.2, {
     recess: { depth: 12.7, inner: 11.703, outer: 29.624 },
-    pockets: { inner: 12.067, outer: 29.207, spoke: 2.734, innerFillet: 0.254, outerFillet: 0.473, boss: 9.313, floor: -8.846 },
+    pockets: { inner: 12.067, outer: 29.207, spoke: 2.734, innerFillet: 0.254, outerFillet: 0, boss: 9.313, floor: -8.846 },
     holes: ANDYMARK_HOLES
 });
 

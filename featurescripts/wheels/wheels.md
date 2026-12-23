@@ -269,7 +269,9 @@ operation fails the feature.
   - Stealth wheels' recesses have walls drafted about 2°, built straight at their middle radius. A fillet at their
     pockets' floors is folded into the pockets' depth.
   - The Thrifty Bot's 3 in wheel's recesses are drafted too, across its pockets' edges. They're built straight, with the
-    pockets 0.2 mm inside them, and the pockets' outer corners, filleted to 1 mm, are square.
+    pockets 0.2 mm inside them.
+  - The pockets' outer corners are square on The Thrifty Bot's 3 in wheel (filleted to 1 mm) and AndyMark's 3 in Stealth
+    wheels (filleted to 0.5 mm).
 - Left out of the Compliant Wheels folder:
   - WCP's 6 spoke 4 in wheels on 1/2 in hex (WCP-1076 to WCP-1078) and its 3 and 4 in round stretch 6 spoke wheels
     (WCP-1412 to WCP-1417): their STEP files are flat plates 3 mm thick, the Wheels document lacks them, and WCP
