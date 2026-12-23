@@ -210,6 +210,7 @@ function setHatProperties(context is Context, body is Query, hat is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : hat.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : hat.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : hat.partNumber });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : hat.url });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : hat.material == "NYLON" ? NYLON : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : hat.appearance == "BLACK" ? BLACK : LIGHT_GRAY });
 }

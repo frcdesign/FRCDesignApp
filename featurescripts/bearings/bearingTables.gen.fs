@@ -823,32 +823,32 @@ export const BEARINGS = {
             BearingBore.HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-2986", "url" : "https://andymark.com/am-2986", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-2986", "url" : "https://andymark.com/products/1-2-in-hex-id-1-125-in-od-shielded-flanged-bearing-fr8zz-hexhd", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SEALED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.975 * inch, "flangeThickness" : 0.062 * inch, "name" : "3/8 in Hex Flanged Bearing (0.875 in OD x 0.281 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4489", "url" : "https://andymark.com/am-4489", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC, BearingCatalog.FTC] }
+                        BearingSeal.SEALED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.975 * inch, "flangeThickness" : 0.062 * inch, "name" : "3/8 in Hex Flanged Bearing (0.875 in OD x 0.281 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4489", "url" : "https://andymark.com/products/3-8-0-375-in-hex-id-7-8-0-875-in-od-sealed-flanged-bearing-fr62rs-hex", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC, BearingCatalog.FTC] }
                     },
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0692", "url" : "https://andymark.com/am-0692", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0692", "url" : "https://andymark.com/products/3-8-0-375-in-hex-id-shielded-flanged-bearing-fr6zzl-hex", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUND : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0030", "url" : "https://andymark.com/am-0030", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
-                        BearingSeal.SEALED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4465", "url" : "https://andymark.com/am-4465", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0030", "url" : "https://andymark.com/products/1-2-in-round-id-flanged-shielded-bearing-fr8zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4465", "url" : "https://andymark.com/products/1-2-in-id-1-1-8-in-od-sealed-flanged-bearing-fr82rs", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.975 * inch, "flangeThickness" : 0.062 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "AndyMark", "partNumber" : "am-0028", "url" : "https://andymark.com/am-0028", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
-                        BearingSeal.SEALED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.975 * inch, "flangeThickness" : 0.062 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4463", "url" : "https://andymark.com/am-4463", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.975 * inch, "flangeThickness" : 0.062 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "AndyMark", "partNumber" : "am-0028", "url" : "https://andymark.com/products/3-8-0-375-in-round-id-flanged-shielded-bearing-fr6zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.975 * inch, "flangeThickness" : 0.062 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4463", "url" : "https://andymark.com/products/3-8-in-id-7-8-in-od-sealed-flanged-bearing-fr62rs", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     },
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Round Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0573", "url" : "https://andymark.com/am-0573", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Round Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0573", "url" : "https://andymark.com/products/3-8-0-375-in-round-id-shielded-flanged-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_5 : {
@@ -856,7 +856,7 @@ export const BEARINGS = {
                         BearingSeal.SHIELDED : { "outerDiameter" : 11 * millimeter, "width" : 4 * millimeter, "flangeDiameter" : 12.5 * millimeter, "flangeThickness" : 0.8 * millimeter, "name" : "5 mm Round Flanged Bearing (11 mm OD x 4 mm)", "vendor" : "AndyMark", "partNumber" : "am-5606", "url" : "https://andymark.com/products/5-mm-id-11-mm-od-shielded-flanged-bearing-mf115zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC, BearingCatalog.FTC] }
                     },
                     BearingDimensions.MM_13_X_4 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 13 * millimeter, "width" : 4 * millimeter, "flangeDiameter" : 15 * millimeter, "flangeThickness" : 1 * millimeter, "name" : "5 mm Round Flanged Bearing (13 mm OD x 4 mm)", "vendor" : "AndyMark", "partNumber" : "am-5469", "url" : "https://andymark.com/am-5469", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 13 * millimeter, "width" : 4 * millimeter, "flangeDiameter" : 15 * millimeter, "flangeThickness" : 1 * millimeter, "name" : "5 mm Round Flanged Bearing (13 mm OD x 4 mm)", "vendor" : "AndyMark", "partNumber" : "am-5469", "url" : "https://andymark.com/products/5-mm-id-13-mm-od-shielded-flanged-bearing-f695zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_6 : {
@@ -866,10 +866,10 @@ export const BEARINGS = {
                 },
                 BearingSize.MM_8 : {
                     BearingDimensions.MM_19_X_6 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 19 * millimeter, "width" : 6 * millimeter, "flangeDiameter" : 22.1 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm)", "vendor" : "AndyMark", "partNumber" : "am-0931", "url" : "https://andymark.com/am-0931", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 19 * millimeter, "width" : 6 * millimeter, "flangeDiameter" : 22.1 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm)", "vendor" : "AndyMark", "partNumber" : "am-0931", "url" : "https://andymark.com/products/8-mm-id-19-mm-od-shielded-flanged-bearing-f698zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
                     },
                     BearingDimensions.MM_22_X_7 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 22 * millimeter, "width" : 7 * millimeter, "flangeDiameter" : 25 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm)", "vendor" : "AndyMark", "partNumber" : "am-4457", "url" : "https://andymark.com/am-4457", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 22 * millimeter, "width" : 7 * millimeter, "flangeDiameter" : 25 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm)", "vendor" : "AndyMark", "partNumber" : "am-4457", "url" : "https://andymark.com/products/8-mm-id-22-mm-od-shielded-flanged-bearing-f608zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
                     }
                 },
                 BearingSize.MM_15 : {
@@ -883,42 +883,42 @@ export const BEARINGS = {
             BearingBore.HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SEALED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "name" : "1/2 in Hex Radial Bearing (1.125 in OD x 0.313 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4703", "url" : "https://andymark.com/am-4703", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SEALED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "name" : "1/2 in Hex Radial Bearing (1.125 in OD x 0.313 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4703", "url" : "https://andymark.com/products/1-2-in-hex-id-sealed-bearing-r82rs-hex", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SEALED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "name" : "3/8 in Hex Radial Bearing (0.875 in OD x 0.281 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4702", "url" : "https://andymark.com/am-4702", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SEALED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "name" : "3/8 in Hex Radial Bearing (0.875 in OD x 0.281 in, Sealed)", "vendor" : "AndyMark", "partNumber" : "am-4702", "url" : "https://andymark.com/products/3-8-0-375-in-hex-id-sealed-bearing-r62rs-hex", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUND : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0181", "url" : "https://andymark.com/am-0181", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)", "vendor" : "AndyMark", "partNumber" : "am-0181", "url" : "https://andymark.com/products/1-2-in-round-id-shielded-bearing-r8zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)", "vendor" : "AndyMark", "partNumber" : "am-0516", "url" : "https://andymark.com/am-0516", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)", "vendor" : "AndyMark", "partNumber" : "am-0516", "url" : "https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-r6zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     },
                     BearingDimensions.OD_1_125_X_0_375 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.375 * inch, "name" : "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)", "vendor" : "AndyMark", "partNumber" : "am-0209", "url" : "https://andymark.com/am-0209", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.375 * inch, "name" : "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)", "vendor" : "AndyMark", "partNumber" : "am-0209", "url" : "https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-1614zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_16 : {
                     BearingDimensions.OD_0_5_X_0_196 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.5 * inch, "width" : 0.196 * inch, "name" : "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)", "vendor" : "AndyMark", "partNumber" : "am-4458", "url" : "https://andymark.com/am-4458", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.5 * inch, "width" : 0.196 * inch, "name" : "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)", "vendor" : "AndyMark", "partNumber" : "am-4458", "url" : "https://andymark.com/products/3-16-in-id-1-2-in-od-shielded-bearing-r3zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.NO_10 : {
                     BearingDimensions.OD_0_375_X_0_156_EXTENDED : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.375 * inch, "width" : 0.156 * inch, "outerWidth" : 0.125 * inch, "name" : "0.19 in Round Radial Bearing (0.375 in OD x 0.156 in (extended inner race))", "vendor" : "AndyMark", "partNumber" : "am-3681", "url" : "https://andymark.com/am-3681", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.375 * inch, "width" : 0.156 * inch, "outerWidth" : 0.125 * inch, "name" : "0.19 in Round Radial Bearing (0.375 in OD x 0.156 in (extended inner race))", "vendor" : "AndyMark", "partNumber" : "am-3681", "url" : "https://andymark.com/products/0-190-in-id-3-8-in-od-extended-race-bearing-r166zzee", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_1_4 : {
                     BearingDimensions.OD_0_625_X_0_196 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.625 * inch, "width" : 0.196 * inch, "name" : "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)", "vendor" : "AndyMark", "partNumber" : "am-4460", "url" : "https://andymark.com/am-4460", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.625 * inch, "width" : 0.196 * inch, "name" : "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)", "vendor" : "AndyMark", "partNumber" : "am-4460", "url" : "https://andymark.com/products/1-4-in-id-5-8-in-od-shielded-bearing-r4zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_5 : {
@@ -928,12 +928,12 @@ export const BEARINGS = {
                 },
                 BearingSize.MM_6 : {
                     BearingDimensions.MM_17_X_6 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 17 * millimeter, "width" : 6 * millimeter, "name" : "6 mm Round Radial Bearing (17 mm OD x 6 mm)", "vendor" : "AndyMark", "partNumber" : "am-4454", "url" : "https://andymark.com/am-4454", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 17 * millimeter, "width" : 6 * millimeter, "name" : "6 mm Round Radial Bearing (17 mm OD x 6 mm)", "vendor" : "AndyMark", "partNumber" : "am-4454", "url" : "https://andymark.com/products/6-mm-id-17-mm-od-shielded-bearing-606zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
                     }
                 },
                 BearingSize.MM_8 : {
                     BearingDimensions.MM_22_X_7 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 22 * millimeter, "width" : 7 * millimeter, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm)", "vendor" : "AndyMark", "partNumber" : "am-4456", "url" : "https://andymark.com/am-4456", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 22 * millimeter, "width" : 7 * millimeter, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm)", "vendor" : "AndyMark", "partNumber" : "am-4456", "url" : "https://andymark.com/products/8-mm-id-22-mm-od-shielded-bearing-608zz", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }
@@ -944,29 +944,29 @@ export const BEARINGS = {
             BearingBore.HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "REV", "partNumber" : "REV-21-1915", "url" : "https://www.revrobotics.com/search.php?search_query=REV-21-1915&section=product", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "REV", "partNumber" : "REV-21-1915", "url" : "https://www.revrobotics.com/ION-Bearings/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUNDED_HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1 * inch, "width" : 0.281 * inch, "flangeDiameter" : 1.0625 * inch, "flangeThickness" : 0.062 * inch, "name" : "1/2 in Rounded Hex Flanged Bearing (1 in OD x 0.281 in)", "vendor" : "REV", "partNumber" : "REV-21-3197", "url" : "https://www.revrobotics.com/search.php?search_query=REV-21-3197&section=product", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1 * inch, "width" : 0.281 * inch, "flangeDiameter" : 1.0625 * inch, "flangeThickness" : 0.062 * inch, "name" : "1/2 in Rounded Hex Flanged Bearing (1 in OD x 0.281 in)", "vendor" : "REV", "partNumber" : "REV-21-3197", "url" : "https://www.revrobotics.com/ION-Bearings/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     },
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "REV", "partNumber" : "REV-21-1916", "url" : "https://www.revrobotics.com/search.php?search_query=REV-21-1916&section=product", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "REV", "partNumber" : "REV-21-1916", "url" : "https://www.revrobotics.com/ION-Bearings/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUND : {
                 BearingSize.NO_10 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.969 * inch, "flangeThickness" : 0.0625 * inch, "name" : "0.19 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "REV", "partNumber" : "REV-21-3199", "url" : "https://www.revrobotics.com/search.php?search_query=REV-21-3199&section=product", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.969 * inch, "flangeThickness" : 0.0625 * inch, "name" : "0.19 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "REV", "partNumber" : "REV-21-3199", "url" : "https://www.revrobotics.com/ION-Bearings/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_35 : {
                     BearingDimensions.MM_47_X_7 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "flangeDiameter" : 50 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm)", "vendor" : "REV", "partNumber" : "REV-29-3295", "url" : "https://www.revrobotics.com/search.php?search_query=REV-29-3295&section=product", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "flangeDiameter" : 50 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm)", "vendor" : "REV", "partNumber" : "REV-29-3295", "url" : "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_8 : {
@@ -980,7 +980,7 @@ export const BEARINGS = {
             BearingBore.ROUND : {
                 BearingSize.MM_35 : {
                     BearingDimensions.MM_47_X_7 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "name" : "35 mm Round Radial Bearing (47 mm OD x 7 mm)", "vendor" : "REV", "partNumber" : "REV-29-3296", "url" : "https://www.revrobotics.com/search.php?search_query=REV-29-3296&section=product", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "name" : "35 mm Round Radial Bearing (47 mm OD x 7 mm)", "vendor" : "REV", "partNumber" : "REV-29-3296", "url" : "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }
@@ -991,41 +991,41 @@ export const BEARINGS = {
             BearingBore.HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0001", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0001", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0001", "url" : "https://www.thethriftybot.com/products/qty-10-flanged-1-2-inch-hex-ball-bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUNDED_HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0014", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0014", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0014", "url" : "https://www.thethriftybot.com/products/qty-10-flanged-13-75mm-round-ball-bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.97 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Rounded Hex Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0028", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0028", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.97 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Rounded Hex Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0028", "url" : "https://www.thethriftybot.com/products/qty-10-flanged-10-25mm-round-ball-bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUND : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0025", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0025", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0025", "url" : "https://www.thethriftybot.com/products/qty-10-1-125-od-x-50-id-x-313-wide-flanged-round-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.97 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0008", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0008", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.97 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0008", "url" : "https://www.thethriftybot.com/products/qty-10-875-od-x-375-id-x-280-wide-flanged-round-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_8 : {
                     BearingDimensions.MM_16_X_6_3 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 16 * millimeter, "width" : 6.3 * millimeter, "flangeDiameter" : 18 * millimeter, "flangeThickness" : 1.3 * millimeter, "name" : "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0006", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0006", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 16 * millimeter, "width" : 6.3 * millimeter, "flangeDiameter" : 18 * millimeter, "flangeThickness" : 1.3 * millimeter, "name" : "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0006", "url" : "https://www.thethriftybot.com/products/qty-5-8mm-x-16mm-x-5mm-flanged-round-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC_SPECIALTY] }
                     }
                 },
                 BearingSize.MM_35 : {
                     BearingDimensions.MM_47_X_7 : {
-                        BearingSeal.SEALED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "flangeDiameter" : 50 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm, Sealed)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0065", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0065", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SEALED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "flangeDiameter" : 50 * millimeter, "flangeThickness" : 1.5 * millimeter, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm, Sealed)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0065", "url" : "https://www.thethriftybot.com/products/qty-2-flanged-35mm-x-47mm-ball-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }
@@ -1034,31 +1034,31 @@ export const BEARINGS = {
             BearingBore.ROUND : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0024", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0024", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0024", "url" : "https://www.thethriftybot.com/products/qty-10-1-125-od-x-50-id-x-313-wide-radial-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0008", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0008", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0008", "url" : "https://www.thethriftybot.com/products/qty-10-875-od-x-375-id-x-280-wide-flanged-round-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     },
                     BearingDimensions.OD_1_125_X_0_375 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.375 * inch, "name" : "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0022", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0022", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.375 * inch, "name" : "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0022", "url" : "https://www.thethriftybot.com/products/qty-10-1-125-od-x-375-id-x-375-wide-radial-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.IN_1_4 : {
                     BearingDimensions.OD_0_375_X_0_125 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.375 * inch, "width" : 0.125 * inch, "name" : "1/4 in Round Radial Bearing (0.375 in OD x 0.125 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0021", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0021", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.375 * inch, "width" : 0.125 * inch, "name" : "1/4 in Round Radial Bearing (0.375 in OD x 0.125 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0021", "url" : "https://www.thethriftybot.com/products/qty-10-375-od-x-25-id-x-125-wide-radial-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     },
                     BearingDimensions.OD_0_5_X_0_188 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.5 * inch, "width" : 0.188 * inch, "name" : "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0027", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0027", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.5 * inch, "width" : 0.188 * inch, "name" : "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0027", "url" : "https://www.thethriftybot.com/products/qty-10-50-od-x-25-id-x-188-wide-round-radial-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     },
                     BearingDimensions.OD_0_75_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.75 * inch, "width" : 0.281 * inch, "name" : "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0038", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0038", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.75 * inch, "width" : 0.281 * inch, "name" : "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0038", "url" : "https://www.thethriftybot.com/products/qty-10-75-od-x-25-id-x-280-wide-radial-ball-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_35 : {
                     BearingDimensions.MM_47_X_7 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "name" : "35 mm Round Radial Bearing (47 mm OD x 7 mm)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0064", "url" : "https://www.thethriftybot.com/search?type=product&q=TTB-0064", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "name" : "35 mm Round Radial Bearing (47 mm OD x 7 mm)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0064", "url" : "https://www.thethriftybot.com/products/qty-2-radial-35mm-x-47mm-ball-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }
@@ -1069,19 +1069,19 @@ export const BEARINGS = {
             BearingBore.HEX : {
                 BearingSize.IN_1_2 : {
                     BearingDimensions.OD_1_125_X_0_313 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "Swyft", "partNumber" : "BRG-1001", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.063 * inch, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)", "vendor" : "Swyft", "partNumber" : "BRG-1001", "url" : "https://swyftrobotics.com/motion/bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             },
             BearingBore.ROUND : {
                 BearingSize.IN_3_8 : {
                     BearingDimensions.OD_0_875_X_0_281 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.97 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "Swyft", "partNumber" : "BRG-1002", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 0.875 * inch, "width" : 0.281 * inch, "flangeDiameter" : 0.97 * inch, "flangeThickness" : 0.06 * inch, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)", "vendor" : "Swyft", "partNumber" : "BRG-1002", "url" : "https://swyftrobotics.com/motion/bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 },
                 BearingSize.MM_8 : {
                     BearingDimensions.MM_14_X_5 : {
-                        BearingSeal.SHIELDED : { "outerDiameter" : 14 * millimeter, "width" : 5 * millimeter, "flangeDiameter" : 15 * millimeter, "flangeThickness" : 1 * millimeter, "name" : "8 mm Round Flanged Bearing (14 mm OD x 5 mm)", "vendor" : "Swyft", "partNumber" : "BRG-8mm-14mm-01", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                        BearingSeal.SHIELDED : { "outerDiameter" : 14 * millimeter, "width" : 5 * millimeter, "flangeDiameter" : 15 * millimeter, "flangeThickness" : 1 * millimeter, "name" : "8 mm Round Flanged Bearing (14 mm OD x 5 mm)", "vendor" : "Swyft", "partNumber" : "BRG-8mm-14mm-01", "url" : "https://swyftrobotics.com/motion/bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }

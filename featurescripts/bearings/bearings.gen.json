@@ -1029,7 +1029,7 @@
           "name": "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "AndyMark",
           "partNumber": "am-2986",
-          "url": "https://andymark.com/am-2986",
+          "url": "https://andymark.com/products/1-2-in-hex-id-1-125-in-od-shielded-flanged-bearing-fr8zz-hexhd",
           "material": "Steel"
         },
         {
@@ -1047,7 +1047,7 @@
           "name": "3/8 in Hex Flanged Bearing (0.875 in OD x 0.281 in, Sealed)",
           "vendor": "AndyMark",
           "partNumber": "am-4489",
-          "url": "https://andymark.com/am-4489",
+          "url": "https://andymark.com/products/3-8-0-375-in-hex-id-7-8-0-875-in-od-sealed-flanged-bearing-fr62rs-hex",
           "material": "Steel"
         },
         {
@@ -1065,7 +1065,7 @@
           "name": "3/8 in Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0692",
-          "url": "https://andymark.com/am-0692",
+          "url": "https://andymark.com/products/3-8-0-375-in-hex-id-shielded-flanged-bearing-fr6zzl-hex",
           "material": "Steel"
         },
         {
@@ -1082,7 +1082,7 @@
           "name": "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0030",
-          "url": "https://andymark.com/am-0030",
+          "url": "https://andymark.com/products/1-2-in-round-id-flanged-shielded-bearing-fr8zz",
           "material": "Steel"
         },
         {
@@ -1099,7 +1099,7 @@
           "name": "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in, Sealed)",
           "vendor": "AndyMark",
           "partNumber": "am-4465",
-          "url": "https://andymark.com/am-4465",
+          "url": "https://andymark.com/products/1-2-in-id-1-1-8-in-od-sealed-flanged-bearing-fr82rs",
           "material": "Steel"
         },
         {
@@ -1114,7 +1114,7 @@
           "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0028",
-          "url": "https://andymark.com/am-0028",
+          "url": "https://andymark.com/products/3-8-0-375-in-round-id-flanged-shielded-bearing-fr6zz",
           "material": "Steel"
         },
         {
@@ -1129,7 +1129,7 @@
           "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in, Sealed)",
           "vendor": "AndyMark",
           "partNumber": "am-4463",
-          "url": "https://andymark.com/am-4463",
+          "url": "https://andymark.com/products/3-8-in-id-7-8-in-od-sealed-flanged-bearing-fr62rs",
           "material": "Steel"
         },
         {
@@ -1146,7 +1146,7 @@
           "name": "3/8 in Round Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0573",
-          "url": "https://andymark.com/am-0573",
+          "url": "https://andymark.com/products/3-8-0-375-in-round-id-shielded-flanged-bearing",
           "material": "Steel"
         },
         {
@@ -1163,7 +1163,7 @@
           "name": "5 mm Round Flanged Bearing (11 mm OD x 4 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-5606",
-          "url": "https://andymark.com/am-5606",
+          "url": "https://andymark.com/products/5-mm-id-11-mm-od-shielded-flanged-bearing-mf115zz",
           "material": "Steel"
         },
         {
@@ -1180,7 +1180,7 @@
           "name": "5 mm Round Flanged Bearing (13 mm OD x 4 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-5469",
-          "url": "https://andymark.com/am-5469",
+          "url": "https://andymark.com/products/5-mm-id-13-mm-od-shielded-flanged-bearing-f695zz",
           "material": "Steel"
         },
         {
@@ -1197,7 +1197,7 @@
           "name": "1/2 in Hex Radial Bearing (1.125 in OD x 0.313 in, Sealed)",
           "vendor": "AndyMark",
           "partNumber": "am-4703",
-          "url": "https://andymark.com/am-4703",
+          "url": "https://andymark.com/products/1-2-in-hex-id-sealed-bearing-r82rs-hex",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1215,7 +1215,7 @@
           "name": "3/8 in Hex Radial Bearing (0.875 in OD x 0.281 in, Sealed)",
           "vendor": "AndyMark",
           "partNumber": "am-4702",
-          "url": "https://andymark.com/am-4702",
+          "url": "https://andymark.com/products/3-8-0-375-in-hex-id-sealed-bearing-r62rs-hex",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1233,7 +1233,7 @@
           "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0181",
-          "url": "https://andymark.com/am-0181",
+          "url": "https://andymark.com/products/1-2-in-round-id-shielded-bearing-r8zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1252,7 +1252,7 @@
           "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0516",
-          "url": "https://andymark.com/am-0516",
+          "url": "https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-r6zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1270,7 +1270,7 @@
           "name": "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)",
           "vendor": "AndyMark",
           "partNumber": "am-0209",
-          "url": "https://andymark.com/am-0209",
+          "url": "https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-1614zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1288,7 +1288,7 @@
           "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)",
           "vendor": "AndyMark",
           "partNumber": "am-4458",
-          "url": "https://andymark.com/am-4458",
+          "url": "https://andymark.com/products/3-16-in-id-1-2-in-od-shielded-bearing-r3zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1306,7 +1306,7 @@
           "name": "0.19 in Round Radial Bearing (0.375 in OD x 0.156 in (extended inner race))",
           "vendor": "AndyMark",
           "partNumber": "am-3681",
-          "url": "https://andymark.com/am-3681",
+          "url": "https://andymark.com/products/0-190-in-id-3-8-in-od-extended-race-bearing-r166zzee",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1324,7 +1324,7 @@
           "name": "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)",
           "vendor": "AndyMark",
           "partNumber": "am-4460",
-          "url": "https://andymark.com/am-4460",
+          "url": "https://andymark.com/products/1-4-in-id-5-8-in-od-shielded-bearing-r4zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1342,7 +1342,7 @@
           "name": "5 mm Round Radial Bearing (13 mm OD x 4 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-4724",
-          "url": "https://andymark.com/am-4724",
+          "url": "https://andymark.com/products/5-mm-id-13-mm-od-shielded-bearing-695zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1360,7 +1360,7 @@
           "name": "8 mm Round Radial Bearing (22 mm OD x 7 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-4456",
-          "url": "https://andymark.com/am-4456",
+          "url": "https://andymark.com/products/8-mm-id-22-mm-od-shielded-bearing-608zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1379,7 +1379,7 @@
           "name": "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "REV",
           "partNumber": "REV-21-1915",
-          "url": "https://www.revrobotics.com/search.php?search_query=REV-21-1915&section=product",
+          "url": "https://www.revrobotics.com/ION-Bearings/",
           "material": "Steel"
         },
         {
@@ -1397,7 +1397,7 @@
           "name": "1/2 in Rounded Hex Flanged Bearing (1 in OD x 0.281 in)",
           "vendor": "REV",
           "partNumber": "REV-21-3197",
-          "url": "https://www.revrobotics.com/search.php?search_query=REV-21-3197&section=product",
+          "url": "https://www.revrobotics.com/ION-Bearings/",
           "material": "Steel"
         },
         {
@@ -1415,7 +1415,7 @@
           "name": "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "REV",
           "partNumber": "REV-21-1916",
-          "url": "https://www.revrobotics.com/search.php?search_query=REV-21-1916&section=product",
+          "url": "https://www.revrobotics.com/ION-Bearings/",
           "material": "Steel"
         },
         {
@@ -1432,7 +1432,7 @@
           "name": "0.19 in Round Flanged Bearing (0.875 in OD x 0.281 in)",
           "vendor": "REV",
           "partNumber": "REV-21-3199",
-          "url": "https://www.revrobotics.com/search.php?search_query=REV-21-3199&section=product",
+          "url": "https://www.revrobotics.com/ION-Bearings/",
           "material": "Steel"
         },
         {
@@ -1449,7 +1449,7 @@
           "name": "35 mm Round Flanged Bearing (47 mm OD x 7 mm)",
           "vendor": "REV",
           "partNumber": "REV-29-3295",
-          "url": "https://www.revrobotics.com/search.php?search_query=REV-29-3295&section=product",
+          "url": "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/",
           "material": "Steel"
         },
         {
@@ -1466,7 +1466,7 @@
           "name": "35 mm Round Radial Bearing (47 mm OD x 7 mm)",
           "vendor": "REV",
           "partNumber": "REV-29-3296",
-          "url": "https://www.revrobotics.com/search.php?search_query=REV-29-3296&section=product",
+          "url": "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1485,7 +1485,7 @@
           "name": "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0001",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0001",
+          "url": "https://www.thethriftybot.com/products/qty-10-flanged-1-2-inch-hex-ball-bearings",
           "material": "Steel"
         },
         {
@@ -1503,7 +1503,7 @@
           "name": "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0014",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0014",
+          "url": "https://www.thethriftybot.com/products/qty-10-flanged-13-75mm-round-ball-bearings",
           "material": "Steel"
         },
         {
@@ -1521,7 +1521,7 @@
           "name": "3/8 in Rounded Hex Flanged Bearing (0.875 in OD x 0.281 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0028",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0028",
+          "url": "https://www.thethriftybot.com/products/qty-10-flanged-10-25mm-round-ball-bearings",
           "material": "Steel"
         },
         {
@@ -1538,7 +1538,7 @@
           "name": "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0025",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0025",
+          "url": "https://www.thethriftybot.com/products/qty-10-1-125-od-x-50-id-x-313-wide-flanged-round-bearing",
           "material": "Steel"
         },
         {
@@ -1555,7 +1555,7 @@
           "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0008",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0008",
+          "url": "https://www.thethriftybot.com/products/qty-10-875-od-x-375-id-x-280-wide-flanged-round-bearing",
           "material": "Steel"
         },
         {
@@ -1572,7 +1572,7 @@
           "name": "35 mm Round Flanged Bearing (47 mm OD x 7 mm, Sealed)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0065",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0065",
+          "url": "https://www.thethriftybot.com/products/qty-2-flanged-35mm-x-47mm-ball-bearing",
           "material": "Steel"
         },
         {
@@ -1589,7 +1589,7 @@
           "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0024",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0024",
+          "url": "https://www.thethriftybot.com/products/qty-10-1-125-od-x-50-id-x-313-wide-radial-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1608,7 +1608,7 @@
           "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0008",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0008",
+          "url": "https://www.thethriftybot.com/products/qty-10-875-od-x-375-id-x-280-wide-flanged-round-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1626,7 +1626,7 @@
           "name": "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0022",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0022",
+          "url": "https://www.thethriftybot.com/products/qty-10-1-125-od-x-375-id-x-375-wide-radial-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1644,7 +1644,7 @@
           "name": "1/4 in Round Radial Bearing (0.375 in OD x 0.125 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0021",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0021",
+          "url": "https://www.thethriftybot.com/products/qty-10-375-od-x-25-id-x-125-wide-radial-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1663,7 +1663,7 @@
           "name": "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0027",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0027",
+          "url": "https://www.thethriftybot.com/products/qty-10-50-od-x-25-id-x-188-wide-round-radial-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1681,7 +1681,7 @@
           "name": "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0038",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0038",
+          "url": "https://www.thethriftybot.com/products/qty-10-75-od-x-25-id-x-280-wide-radial-ball-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1699,7 +1699,7 @@
           "name": "35 mm Round Radial Bearing (47 mm OD x 7 mm)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0064",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0064",
+          "url": "https://www.thethriftybot.com/products/qty-2-radial-35mm-x-47mm-ball-bearing",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1718,6 +1718,7 @@
           "name": "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)",
           "vendor": "Swyft",
           "partNumber": "BRG-1001",
+          "url": "https://swyftrobotics.com/motion/bearings",
           "material": "Steel"
         },
         {
@@ -1734,6 +1735,7 @@
           "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)",
           "vendor": "Swyft",
           "partNumber": "BRG-1002",
+          "url": "https://swyftrobotics.com/motion/bearings",
           "material": "Steel"
         },
         {
@@ -1750,6 +1752,7 @@
           "name": "8 mm Round Flanged Bearing (14 mm OD x 5 mm)",
           "vendor": "Swyft",
           "partNumber": "BRG-8mm-14mm-01",
+          "url": "https://swyftrobotics.com/motion/bearings",
           "material": "Steel"
         },
         {
@@ -3383,7 +3386,7 @@
           "name": "6 mm Round Flanged Bearing (12 mm OD x 4 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-3377",
-          "url": "https://andymark.com/am-3377",
+          "url": "https://andymark.com/products/6-mm-id-12-mm-od-shielded-flanged-bearing-f126zz",
           "material": "Steel"
         },
         {
@@ -3400,7 +3403,7 @@
           "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-0931",
-          "url": "https://andymark.com/am-0931",
+          "url": "https://andymark.com/products/8-mm-id-19-mm-od-shielded-flanged-bearing-f698zz",
           "material": "Steel"
         },
         {
@@ -3417,7 +3420,7 @@
           "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-4457",
-          "url": "https://andymark.com/am-4457",
+          "url": "https://andymark.com/products/8-mm-id-22-mm-od-shielded-flanged-bearing-f608zz",
           "material": "Steel"
         },
         {
@@ -3434,7 +3437,7 @@
           "name": "15 mm Round Flanged Bearing (21 mm OD x 4 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-5536",
-          "url": "https://andymark.com/am-5536",
+          "url": "https://andymark.com/products/15-mm-id-21-mm-od-shielded-flanged-bearing-f6702zz",
           "material": "Steel"
         },
         {
@@ -3451,7 +3454,7 @@
           "name": "6 mm Round Radial Bearing (17 mm OD x 6 mm)",
           "vendor": "AndyMark",
           "partNumber": "am-4454",
-          "url": "https://andymark.com/am-4454",
+          "url": "https://andymark.com/products/6-mm-id-17-mm-od-shielded-bearing-606zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -3469,7 +3472,7 @@
           "name": "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0006",
-          "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0006",
+          "url": "https://www.thethriftybot.com/products/qty-5-8mm-x-16mm-x-5mm-flanged-round-bearing",
           "material": "Steel"
         },
         {
@@ -6376,7 +6379,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "am-2986",
-      "url": "https://andymark.com/am-2986"
+      "url": "https://andymark.com/products/1-2-in-hex-id-1-125-in-od-shielded-flanged-bearing-fr8zz-hexhd"
     },
     {
       "vendor": "ANDYMARK",
@@ -6390,7 +6393,7 @@
       "flangeDiameter": 0.024765,
       "seal": "SEALED",
       "partNumber": "am-4489",
-      "url": "https://andymark.com/am-4489"
+      "url": "https://andymark.com/products/3-8-0-375-in-hex-id-7-8-0-875-in-od-sealed-flanged-bearing-fr62rs-hex"
     },
     {
       "vendor": "ANDYMARK",
@@ -6404,7 +6407,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "am-0692",
-      "url": "https://andymark.com/am-0692"
+      "url": "https://andymark.com/products/3-8-0-375-in-hex-id-shielded-flanged-bearing-fr6zzl-hex"
     },
     {
       "vendor": "ANDYMARK",
@@ -6418,7 +6421,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "am-0030",
-      "url": "https://andymark.com/am-0030"
+      "url": "https://andymark.com/products/1-2-in-round-id-flanged-shielded-bearing-fr8zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6432,7 +6435,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SEALED",
       "partNumber": "am-4465",
-      "url": "https://andymark.com/am-4465"
+      "url": "https://andymark.com/products/1-2-in-id-1-1-8-in-od-sealed-flanged-bearing-fr82rs"
     },
     {
       "vendor": "ANDYMARK",
@@ -6446,7 +6449,7 @@
       "flangeDiameter": 0.024765,
       "seal": "SHIELDED",
       "partNumber": "am-0028",
-      "url": "https://andymark.com/am-0028"
+      "url": "https://andymark.com/products/3-8-0-375-in-round-id-flanged-shielded-bearing-fr6zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6460,7 +6463,7 @@
       "flangeDiameter": 0.024765,
       "seal": "SEALED",
       "partNumber": "am-4463",
-      "url": "https://andymark.com/am-4463"
+      "url": "https://andymark.com/products/3-8-in-id-7-8-in-od-sealed-flanged-bearing-fr62rs"
     },
     {
       "vendor": "ANDYMARK",
@@ -6474,7 +6477,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "am-0573",
-      "url": "https://andymark.com/am-0573"
+      "url": "https://andymark.com/products/3-8-0-375-in-round-id-shielded-flanged-bearing"
     },
     {
       "vendor": "ANDYMARK",
@@ -6488,7 +6491,7 @@
       "flangeDiameter": 0.0125,
       "seal": "SHIELDED",
       "partNumber": "am-5606",
-      "url": "https://andymark.com/am-5606"
+      "url": "https://andymark.com/products/5-mm-id-11-mm-od-shielded-flanged-bearing-mf115zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6502,7 +6505,7 @@
       "flangeDiameter": 0.015,
       "seal": "SHIELDED",
       "partNumber": "am-5469",
-      "url": "https://andymark.com/am-5469"
+      "url": "https://andymark.com/products/5-mm-id-13-mm-od-shielded-flanged-bearing-f695zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6516,7 +6519,7 @@
       "flangeDiameter": 0.0136,
       "seal": "SHIELDED",
       "partNumber": "am-3377",
-      "url": "https://andymark.com/am-3377"
+      "url": "https://andymark.com/products/6-mm-id-12-mm-od-shielded-flanged-bearing-f126zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6530,7 +6533,7 @@
       "flangeDiameter": 0.0221,
       "seal": "SHIELDED",
       "partNumber": "am-0931",
-      "url": "https://andymark.com/am-0931"
+      "url": "https://andymark.com/products/8-mm-id-19-mm-od-shielded-flanged-bearing-f698zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6544,7 +6547,7 @@
       "flangeDiameter": 0.025,
       "seal": "SHIELDED",
       "partNumber": "am-4457",
-      "url": "https://andymark.com/am-4457"
+      "url": "https://andymark.com/products/8-mm-id-22-mm-od-shielded-flanged-bearing-f608zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6558,7 +6561,7 @@
       "flangeDiameter": 0.0225,
       "seal": "SHIELDED",
       "partNumber": "am-5536",
-      "url": "https://andymark.com/am-5536"
+      "url": "https://andymark.com/products/15-mm-id-21-mm-od-shielded-flanged-bearing-f6702zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6571,7 +6574,7 @@
       "width": 0.0079502,
       "seal": "SEALED",
       "partNumber": "am-4703",
-      "url": "https://andymark.com/am-4703"
+      "url": "https://andymark.com/products/1-2-in-hex-id-sealed-bearing-r82rs-hex"
     },
     {
       "vendor": "ANDYMARK",
@@ -6584,7 +6587,7 @@
       "width": 0.0071374,
       "seal": "SEALED",
       "partNumber": "am-4702",
-      "url": "https://andymark.com/am-4702"
+      "url": "https://andymark.com/products/3-8-0-375-in-hex-id-sealed-bearing-r62rs-hex"
     },
     {
       "vendor": "ANDYMARK",
@@ -6597,7 +6600,7 @@
       "width": 0.0079502,
       "seal": "SHIELDED",
       "partNumber": "am-0181",
-      "url": "https://andymark.com/am-0181"
+      "url": "https://andymark.com/products/1-2-in-round-id-shielded-bearing-r8zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6610,7 +6613,7 @@
       "width": 0.0071374,
       "seal": "SHIELDED",
       "partNumber": "am-0516",
-      "url": "https://andymark.com/am-0516"
+      "url": "https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-r6zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6623,7 +6626,7 @@
       "width": 0.009525,
       "seal": "SHIELDED",
       "partNumber": "am-0209",
-      "url": "https://andymark.com/am-0209"
+      "url": "https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-1614zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6636,7 +6639,7 @@
       "width": 0.0049784,
       "seal": "SHIELDED",
       "partNumber": "am-4458",
-      "url": "https://andymark.com/am-4458"
+      "url": "https://andymark.com/products/3-16-in-id-1-2-in-od-shielded-bearing-r3zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6649,7 +6652,7 @@
       "width": 0.0039624,
       "seal": "SHIELDED",
       "partNumber": "am-3681",
-      "url": "https://andymark.com/am-3681"
+      "url": "https://andymark.com/products/0-190-in-id-3-8-in-od-extended-race-bearing-r166zzee"
     },
     {
       "vendor": "ANDYMARK",
@@ -6662,7 +6665,7 @@
       "width": 0.0049784,
       "seal": "SHIELDED",
       "partNumber": "am-4460",
-      "url": "https://andymark.com/am-4460"
+      "url": "https://andymark.com/products/1-4-in-id-5-8-in-od-shielded-bearing-r4zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6675,7 +6678,7 @@
       "width": 0.004,
       "seal": "SHIELDED",
       "partNumber": "am-4724",
-      "url": "https://andymark.com/am-4724"
+      "url": "https://andymark.com/products/5-mm-id-13-mm-od-shielded-bearing-695zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6688,7 +6691,7 @@
       "width": 0.006,
       "seal": "SHIELDED",
       "partNumber": "am-4454",
-      "url": "https://andymark.com/am-4454"
+      "url": "https://andymark.com/products/6-mm-id-17-mm-od-shielded-bearing-606zz"
     },
     {
       "vendor": "ANDYMARK",
@@ -6701,7 +6704,7 @@
       "width": 0.007,
       "seal": "SHIELDED",
       "partNumber": "am-4456",
-      "url": "https://andymark.com/am-4456"
+      "url": "https://andymark.com/products/8-mm-id-22-mm-od-shielded-bearing-608zz"
     },
     {
       "vendor": "REV",
@@ -6715,7 +6718,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "REV-21-1915",
-      "url": "https://www.revrobotics.com/search.php?search_query=REV-21-1915&section=product"
+      "url": "https://www.revrobotics.com/ION-Bearings/"
     },
     {
       "vendor": "REV",
@@ -6729,7 +6732,7 @@
       "flangeDiameter": 0.0269875,
       "seal": "SHIELDED",
       "partNumber": "REV-21-3197",
-      "url": "https://www.revrobotics.com/search.php?search_query=REV-21-3197&section=product"
+      "url": "https://www.revrobotics.com/ION-Bearings/"
     },
     {
       "vendor": "REV",
@@ -6743,7 +6746,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "REV-21-1916",
-      "url": "https://www.revrobotics.com/search.php?search_query=REV-21-1916&section=product"
+      "url": "https://www.revrobotics.com/ION-Bearings/"
     },
     {
       "vendor": "REV",
@@ -6757,7 +6760,7 @@
       "flangeDiameter": 0.0246126,
       "seal": "SHIELDED",
       "partNumber": "REV-21-3199",
-      "url": "https://www.revrobotics.com/search.php?search_query=REV-21-3199&section=product"
+      "url": "https://www.revrobotics.com/ION-Bearings/"
     },
     {
       "vendor": "REV",
@@ -6771,7 +6774,7 @@
       "flangeDiameter": 0.05,
       "seal": "SHIELDED",
       "partNumber": "REV-29-3295",
-      "url": "https://www.revrobotics.com/search.php?search_query=REV-29-3295&section=product"
+      "url": "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/"
     },
     {
       "vendor": "REV",
@@ -6784,7 +6787,7 @@
       "width": 0.007,
       "seal": "SHIELDED",
       "partNumber": "REV-29-3296",
-      "url": "https://www.revrobotics.com/search.php?search_query=REV-29-3296&section=product"
+      "url": "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6798,7 +6801,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "TTB-0001",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0001"
+      "url": "https://www.thethriftybot.com/products/qty-10-flanged-1-2-inch-hex-ball-bearings"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6812,7 +6815,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "TTB-0014",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0014"
+      "url": "https://www.thethriftybot.com/products/qty-10-flanged-13-75mm-round-ball-bearings"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6826,7 +6829,7 @@
       "flangeDiameter": 0.024638,
       "seal": "SHIELDED",
       "partNumber": "TTB-0028",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0028"
+      "url": "https://www.thethriftybot.com/products/qty-10-flanged-10-25mm-round-ball-bearings"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6840,7 +6843,7 @@
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
       "partNumber": "TTB-0025",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0025"
+      "url": "https://www.thethriftybot.com/products/qty-10-1-125-od-x-50-id-x-313-wide-flanged-round-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6854,7 +6857,7 @@
       "flangeDiameter": 0.024638,
       "seal": "SHIELDED",
       "partNumber": "TTB-0008",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0008"
+      "url": "https://www.thethriftybot.com/products/qty-10-875-od-x-375-id-x-280-wide-flanged-round-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6868,7 +6871,7 @@
       "flangeDiameter": 0.018,
       "seal": "SHIELDED",
       "partNumber": "TTB-0006",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0006"
+      "url": "https://www.thethriftybot.com/products/qty-5-8mm-x-16mm-x-5mm-flanged-round-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6882,7 +6885,7 @@
       "flangeDiameter": 0.05,
       "seal": "SEALED",
       "partNumber": "TTB-0065",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0065"
+      "url": "https://www.thethriftybot.com/products/qty-2-flanged-35mm-x-47mm-ball-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6895,7 +6898,7 @@
       "width": 0.0079502,
       "seal": "SHIELDED",
       "partNumber": "TTB-0024",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0024"
+      "url": "https://www.thethriftybot.com/products/qty-10-1-125-od-x-50-id-x-313-wide-radial-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6908,7 +6911,7 @@
       "width": 0.0071374,
       "seal": "SHIELDED",
       "partNumber": "TTB-0008",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0008"
+      "url": "https://www.thethriftybot.com/products/qty-10-875-od-x-375-id-x-280-wide-flanged-round-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6921,7 +6924,7 @@
       "width": 0.009525,
       "seal": "SHIELDED",
       "partNumber": "TTB-0022",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0022"
+      "url": "https://www.thethriftybot.com/products/qty-10-1-125-od-x-375-id-x-375-wide-radial-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6934,7 +6937,7 @@
       "width": 0.003175,
       "seal": "SHIELDED",
       "partNumber": "TTB-0021",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0021"
+      "url": "https://www.thethriftybot.com/products/qty-10-375-od-x-25-id-x-125-wide-radial-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6947,7 +6950,7 @@
       "width": 0.0047752,
       "seal": "SHIELDED",
       "partNumber": "TTB-0027",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0027"
+      "url": "https://www.thethriftybot.com/products/qty-10-50-od-x-25-id-x-188-wide-round-radial-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6960,7 +6963,7 @@
       "width": 0.0071374,
       "seal": "SHIELDED",
       "partNumber": "TTB-0038",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0038"
+      "url": "https://www.thethriftybot.com/products/qty-10-75-od-x-25-id-x-280-wide-radial-ball-bearing"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -6973,7 +6976,7 @@
       "width": 0.007,
       "seal": "SHIELDED",
       "partNumber": "TTB-0064",
-      "url": "https://www.thethriftybot.com/search?type=product&q=TTB-0064"
+      "url": "https://www.thethriftybot.com/products/qty-2-radial-35mm-x-47mm-ball-bearing"
     },
     {
       "vendor": "SWYFT",
@@ -6986,7 +6989,8 @@
       "width": 0.0079502,
       "flangeDiameter": 0.031115,
       "seal": "SHIELDED",
-      "partNumber": "BRG-1001"
+      "partNumber": "BRG-1001",
+      "url": "https://swyftrobotics.com/motion/bearings"
     },
     {
       "vendor": "SWYFT",
@@ -6999,7 +7003,8 @@
       "width": 0.0071374,
       "flangeDiameter": 0.024638,
       "seal": "SHIELDED",
-      "partNumber": "BRG-1002"
+      "partNumber": "BRG-1002",
+      "url": "https://swyftrobotics.com/motion/bearings"
     },
     {
       "vendor": "SWYFT",
@@ -7012,7 +7017,8 @@
       "width": 0.005,
       "flangeDiameter": 0.015,
       "seal": "SHIELDED",
-      "partNumber": "BRG-8mm-14mm-01"
+      "partNumber": "BRG-8mm-14mm-01",
+      "url": "https://swyftrobotics.com/motion/bearings"
     },
     {
       "vendor": "SDS",

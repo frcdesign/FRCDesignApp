@@ -9,11 +9,15 @@
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, string } from "../../fs/src/cli/tables.ts";
+import { dirname } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
 export const INCH = 0.0254;
+
+const productPage = productPages(definitionFiles(), dirname(dirname(modulePath(import.meta.url))));
 
 export const BearingHatVendor = new Enum("BearingHatVendor", ["WCP", "THRIFTYBOT", "ANDYMARK", "REV"], {
     WCP: "WCP",
@@ -89,6 +93,12 @@ export class Hat {
 
     get vendor(): string {
         return this.key[0]!;
+    }
+
+    get url(): string {
+        const url = productPage(this.vendor, this.partNumber);
+        if (!url) throw new Error(`${this.vendor}'s store doesn't list ${this.partNumber}.`);
+        return url;
     }
 
     get type(): string {
@@ -306,6 +316,7 @@ export class Record_ {
             name: this.hat.name,
             vendor: VENDOR_NAMES[this.hat.vendor],
             partNumber: this.hat.partNumber,
+            url: this.hat.url,
             material: MATERIAL_NAMES[this.hat.material]
         };
     }
@@ -402,6 +413,7 @@ function hatFields(hat: Hat): string {
         name: string(hat.name),
         vendor: string(VENDOR_NAMES[hat.vendor]!),
         partNumber: string(hat.partNumber),
+        url: string(hat.url),
         material: string(hat.material),
         appearance: string(hat.appearance)
     });

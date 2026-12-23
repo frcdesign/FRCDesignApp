@@ -30,6 +30,7 @@
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -97,6 +98,8 @@ if (script !== null) {
 export const SNAPSHOT = JSON.parse(definitionFiles().readText(SNAPSHOT_PATH));
 
 export const INCH = 0.0254;
+
+const productPage = productPages(definitionFiles(), dirname(FOLDER));
 
 type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
@@ -443,7 +446,7 @@ function frcVendorBearings(): [Bearings, KeyMap<Key, [Bearing, string]>] {
                 continue;
             }
             const bearing = parseDimensions(type, options.Dimensions!);
-            stocked.set([vendor, ...bearing.key], [bearing, new Stock(partNumber, record.url ?? null)]);
+            stocked.set([vendor, ...bearing.key], [bearing, new Stock(partNumber, productPage(vendor, partNumber) ?? record.url ?? null)]);
         }
     }
     return [stocked, standard];

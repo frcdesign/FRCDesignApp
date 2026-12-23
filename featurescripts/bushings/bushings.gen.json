@@ -190,6 +190,7 @@
           "name": "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0999",
+          "url": "https://wcproducts.com/products/wcp-0999",
           "material": "Bronze - SAE 841"
         },
         {
@@ -205,6 +206,7 @@
           "name": "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0997",
+          "url": "https://wcproducts.com/products/wcp-0997",
           "material": "Bronze - SAE 841"
         },
         {
@@ -220,6 +222,7 @@
           "name": "1/4 in Round Flanged Bronze Bushing (0.5 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0995",
+          "url": "https://wcproducts.com/products/wcp-0995",
           "material": "Bronze - SAE 841"
         },
         {
@@ -235,6 +238,7 @@
           "name": "3/8 in Round Flanged Bronze Bushing (0.625 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0996",
+          "url": "https://wcproducts.com/products/wcp-0996",
           "material": "Bronze - SAE 841"
         },
         {
@@ -250,6 +254,7 @@
           "name": "1/2 in Round Flanged Bronze Bushing (0.75 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0998",
+          "url": "https://wcproducts.com/products/wcp-0998",
           "material": "Bronze - SAE 841"
         },
         {
@@ -265,6 +270,7 @@
           "name": "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-1000",
+          "url": "https://wcproducts.com/products/wcp-1000",
           "material": "Bronze - SAE 841"
         },
         {
@@ -280,6 +286,7 @@
           "name": "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.313 in)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-1004",
+          "url": "https://wcproducts.com/products/wcp-1004",
           "material": "Bronze - SAE 841"
         },
         {
@@ -295,6 +302,7 @@
           "name": "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.333 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0267",
+          "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings",
           "material": "Bronze - SAE 841"
         },
         {
@@ -310,6 +318,7 @@
           "name": "1/2 in Rounded Hex Flanged Nylon Bushing (0.75 in OD x 0.375 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0004",
+          "url": "https://www.thethriftybot.com/products/qty-10-the-thrifty-bushing",
           "material": "Nylon 6/6"
         },
         {
@@ -325,6 +334,7 @@
           "name": "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.375 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0266",
+          "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings",
           "material": "Bronze - SAE 841"
         },
         {
@@ -340,6 +350,7 @@
           "name": "3/4 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0268",
+          "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings",
           "material": "Bronze - SAE 841"
         },
         {
@@ -355,6 +366,7 @@
           "name": "7/8 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0269",
+          "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings",
           "material": "Bronze - SAE 841"
         },
         {
@@ -370,6 +382,7 @@
           "name": "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0270",
+          "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings",
           "material": "Bronze - SAE 841"
         }
       ]
