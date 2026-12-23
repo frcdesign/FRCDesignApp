@@ -165,6 +165,8 @@ the app makes of them.
   as ConfigLib's custom pulleys' Teeth does — _observed_. A feature parameter
   reads it by the expression `#<parameterId>`. Writing one as `fs build` does
   (`rangeAndDefault` as `BTQuantityRange-181`, `units` empty) — _unverified_.
+  Nor is writing a length or angle one, with its `units` as Onshape spells
+  them (`inch`), or a condition that names a checkbox — _unverified_.
 - **A text parameter** (`BTMConfigurationParameterString-872`) holds its
   default in `defaultValue`, as ConfigLib's custom pulleys' Color does
   (`4DD188`) — _observed_. An `isAnything` feature parameter reads it by the

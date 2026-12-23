@@ -40,6 +40,10 @@ Choices are checked against what the configuration offers, so a mistyped or unof
 studios, each takes the `--set` and `--each` inputs it has, and an input none of them has is an error. At most
 `--limit` (60) configurations render at once. `--check-all` builds them all and draws nothing.
 
+A configuration its feature refuses prints `FAILED` with the feature's message, and the command fails. It still draws
+what the feature shows of what's wrong, in the `.png` and on the page: its error entities in red, and its debug entities
+in their colors. A feature's warning or info is printed, and shown with its part the same way.
+
 ## Running a feature
 
 `fs run` runs one of the repo's features and draws what it makes, with the same files and page:
@@ -145,7 +149,11 @@ fails.
 - **Evaluations**: planes, lines, axes, surfaces, curves and tangents, distances and boxes, lengths, areas and volumes,
   convexity, collisions, and raycasts at faces. `evaluations.ts` lists them.
 - **Properties and attributes**: `setProperty` and `getProperty` (on bodies and faces), and attributes.
-- **What only Onshape shows** does nothing: manipulators, debug entities, and a pattern's instance data.
+- **What a feature reports**: its error, warning or info, the parameters it highlights, and its error and debug
+  entities, which are kept when it fails, as the rest of what it made is rolled back (`featureStatus` in
+  `fs/src/eval/build-part.ts`, `highlightsOf` in `fs/src/cli/part-mesh.ts`). Highlighted points and mate connectors
+  aren't drawn.
+- **What only Onshape shows** does nothing: manipulators, and a pattern's instance data.
 
 What it doesn't model is an error naming the built-in or query (`@opShell isn't available in the evaluator`), so a
 FeatureScript using something new fails loudly. The largest gaps:
@@ -163,7 +171,7 @@ Threads are cosmetic, as in Onshape: a face with std's cosmetic thread attribute
 helix, from the attribute's origin, pitch and depth. `fs/src/cli/cosmetic-thread.ts` holds that shading twice, for the
 rasterizer and as GLSL for both 3D viewers (`part-page.js` and FRCDesignApp's `part-viewer.tsx`): change both together.
 
-Three things about brepkit shape how it's used:
+Six things about brepkit shape how it's used:
 
 - **It can't intersect surfaces that only just touch**, like a cone tangent to a flat. It answers with a triangle mesh,
   which `Solids` makes an error. Move one surface slightly past the other in the FeatureScript, as nuts' chamfers are
@@ -171,6 +179,10 @@ Three things about brepkit shape how it's used:
 - **Its revolve splits a profile with an arc in it into quarters.** `fs/src/eval/revolved.ts` writes such a profile's
   full revolve as STEP, its faces whole, which brepkit reads.
 - **It can't chamfer around a polygonal hole's corners.** `Solids.chamfer` cuts those with a tapered tool instead.
+- **It can't chamfer a spline bore's entrance**, whose lines and arcs meet at corners both ways.
+- **It's slow to union a face of many edges, and fails at some counts.** `Solids` joins one sitting flat on another's
+  face itself (`joined-through.ts`), as a pulley's teeth sit on its flanges.
+- **It misjudges the distance to some arcs**, so `Solids` measures a circular edge's itself.
 
 ## Checking it
 

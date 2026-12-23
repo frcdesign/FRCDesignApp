@@ -582,9 +582,9 @@ parameter. An input is one of:
 - a List, of enum values or lengths, its options shown only for some combinations of the inputs before it (a lookup
   table, laid out as a configuration);
 - for a boolean, a checkbox, or a `switch`: a List of `false` and `true`;
-- a variable, typed in: an integer from `min` to `max` (`kind: "variable"`), or text (`kind: "text"`). Onshape names
-  it a configuration variable. The feature's parameter reads it by expression (`#teeth`), an `isAnything` parameter for
-  text, and it always shows.
+- a variable, typed in: an integer from `min` to `max` (`kind: "variable"`), a length or angle from `min` to `max` in
+  its `unit` (`kind: "quantity"`), or text (`kind: "text"`). Onshape names it a configuration variable. The feature's
+  parameter reads it by expression (`#teeth`), an `isAnything` parameter for text.
 
 A whole input can be shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps
 whatever value it was last set to. A variable is left out of `combinations()` too, as it has no options: what reads
@@ -636,8 +636,9 @@ an option are factored by input, earliest first (or by `factorFirst`), into such
 the options it shows: an option shows while a rule controlling it holds. As Onshape's UI does, a last rule shows the
 rest always, since Onshape hides an option no rule controls. Onshape also refuses a List whose default is hidden while
 the inputs before it are at theirs, as the studio checks. A List with none of its options shown is
-hidden, so a List's own visibility is folded into its options'. A checkbox has no options, and shows by a single
-condition, which the studio checks; one needing more is a `switch`. `fs build SET --diagnose` finds a part of a
+hidden, so a List's own visibility is folded into its options'. A checkbox or a variable has no options, and shows by a
+single condition, which the studio checks; a checkbox needing more is a `switch`. A condition can name a checkbox too,
+by the one state it shows for. `fs build SET --diagnose` finds a part of a
 configuration Onshape refuses (see [docs/featurescripts/parts.md](parts.md)). `ConfiguredStudio.manifest()` gives what FRCDesign reads of
 a studio outside Onshape: its feature and the id the feature gives its mate connector. FRCDesign reads the configuration
 from the tab.

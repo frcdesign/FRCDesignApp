@@ -33,6 +33,12 @@ Parts modeled by hand aren't generated, whatever their configuration.
   files and metadata come from the parts cache, or a render.
 - A generated part's files are rendered from its release's render source, by
   `fs/src/cli/render-part.ts` at `RENDERER_VERSION`, and keyed by both.
+- A configuration its feature refuses has no files: nothing is cached or
+  uploaded for it. Its error, and the model of what's wrong, live only in the
+  browser that rendered it. They're the person's to fix, so they're never
+  reported as a render failure.
+- What a feature says of a configuration is shown in its own words, from its
+  FeatureScript, not from the app's messages.
 - A cached file is written once: the first write of a key wins, and nothing
   overwrites it.
 - Every renderer draws on a transparent background, the part fitted to its
