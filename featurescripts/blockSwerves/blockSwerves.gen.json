@@ -1,0 +1,19 @@
+{
+  "source": "featurescripts/blockSwerves/blockSwerveTables.ts",
+  "studios": {
+    "sdsMk5i": {
+      "name": "Block MK5i",
+      "feature": "sdsMk5iBlock",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": []
+    },
+    "sdsMk5n": {
+      "name": "Block MK5n",
+      "feature": "sdsMk5nBlock",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": []
+    }
+  }
+}
