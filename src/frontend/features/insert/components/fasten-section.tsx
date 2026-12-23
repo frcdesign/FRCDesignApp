@@ -113,7 +113,10 @@ export function FastenSection(props: FastenSectionProps): ReactNode {
                 <Text size="sm" fw={600}>
                     {m.placementFasten()}
                 </Text>
-                <InfoTooltip label={m.fastenModeInfo()} />
+                <InfoTooltip
+                    label={m.fastenModeInfo()}
+                    className={styles.titleIcon}
+                />
                 <SegmentedControl
                     size="xs"
                     // Onto its own line where it would be clipped
