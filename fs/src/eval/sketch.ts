@@ -166,6 +166,7 @@ export class Loop {
 export class RecordedSketch {
     curves: Curve[] = [];
     points: Point[] = [];
+    pointIds: string[] = [];
 
     constructor(public sketch: Sketch) {
         for (const entity of sketch.entities) {
@@ -184,7 +185,8 @@ export class RecordedSketch {
                 const cross = (mid[0] - start[0]) * (end[1] - mid[1]) - (mid[1] - start[1]) * (end[0] - mid[0]);
                 this.curves.push(new Curve("arc", entity.id, start, end, center, radius, cross > 0, construction));
             } else if (kind === "circle") {
-                const center = point(value.getStr("center"));
+                const given = value.getStr("center");
+                const center: Point = given === undefined ? [0, 0] : point(given);
                 const radius = length(value.getStr("radius"));
                 const p: Point = [center[0] + radius, center[1]];
                 this.curves.push(new Curve("circle", entity.id, p, p, center, radius, true, construction));
@@ -195,6 +197,7 @@ export class RecordedSketch {
                 );
             } else if (kind === "point") {
                 this.points.push(point(value.getStr("position")));
+                this.pointIds.push(entity.id);
             }
         }
     }

@@ -279,6 +279,7 @@ function bMatrixMultiply(_: Interpreter, args: Value[], at: At): Value {
     const left = untag(args[0]);
     const right = untag(args[1]);
     if (typeof right === "number") return fromMatrix(matrix(left, at).map((row) => row.map((x) => x * right)));
+    if (typeof left === "number") return fromMatrix(matrix(right, at).map((row) => row.map((x) => x * left)));
     const a = matrix(left, at);
     const rightItems = array(right, at).items;
     if (rightItems.length && typeof untag(rightItems[0]) === "number") {
@@ -385,6 +386,19 @@ function bMatrixInverse(_: Interpreter, args: Value[], at: At): Value {
         });
     }
     return fromMatrix(augmented.map((row) => row.slice(n)));
+}
+
+/** The indices of points, in groups within a tolerance of their first. */
+function bClusterPoints(_: Interpreter, args: Value[], at: At): Value {
+    const points = matrix(args[0], at);
+    const tolerance = untag(args[1]) as number;
+    const clusters: number[][] = [];
+    points.forEach((point, i) => {
+        const near = clusters.find(([first]) => Math.hypot(...point.map((x, k) => x - points[first!]![k]!)) <= tolerance);
+        if (near === undefined) clusters.push([i]);
+        else near.push(i);
+    });
+    return new FSArray(clusters.map((cluster) => new FSArray(cluster)));
 }
 
 // Strings
@@ -668,6 +682,7 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
     ["matrixSquaredNorm", bMatrixSquaredNorm],
     ["matrixDeterminant", bMatrixDeterminant],
     ["matrixInverse", bMatrixInverse],
+    ["clusterPoints", bClusterPoints],
     // Strings
     ["stringToNumber", bStringToNumber],
     ["length", bLength],

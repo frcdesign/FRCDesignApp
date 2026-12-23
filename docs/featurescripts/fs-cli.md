@@ -484,6 +484,8 @@ featurescripts/uiTestBench/uiTestBench.local.fs --set items=2`). To capture how 
 paste `fs/src/cli/ui-capture.js` into DevTools' console: it downloads the dialog as a self-contained HTML file, with what's
 typed and checked in it, the CSS rules which apply to it, and the icons it uses. It only reads the page.
 
+`fs run` runs a feature offline and draws what it makes: see [rendering.md](rendering.md#running-a-feature).
+
 `fs format` formats like the std library (see `fs/src/lsp/formatter.ts`): it keeps line breaks,
 indents blocks (Allman style, 4 spaces), keeps continuation lines where they are relative to their statement's first
 line (std indents those several ways), and fixes spacing (`f(a, b)`, `if (x)`, `a == b`, `{ "key" : value }`). Only
