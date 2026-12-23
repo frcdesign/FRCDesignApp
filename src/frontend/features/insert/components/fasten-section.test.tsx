@@ -118,8 +118,9 @@ function renderBar() {
     return renderWithProviders(<ContextBar isLibrary />, queryClient);
 }
 
-/** Long enough for the picks to settle and the check to be sent. */
-const SETTLED = { timeout: PICK_CHECK_DELAY_MS + 1000 };
+/** Passes the wait for the picks to settle, so a check that can be sent is. */
+const settlePicks = () =>
+    act(() => vi.advanceTimersByTimeAsync(PICK_CHECK_DELAY_MS));
 
 const preselection = () => screen.getByRole("button", { name: /Preselection/ });
 
@@ -137,6 +138,7 @@ describe("fasten picks", () => {
     });
 
     afterEach(() => {
+        vi.useRealTimers();
         // Unmounted first: a mounted query refetches once the cache clears, after its calls are cleared
         cleanup();
         queryClient.clear();
@@ -285,6 +287,7 @@ describe("fasten picks", () => {
     });
 
     it("checks the picks one set at a time, the next once the last answers", async () => {
+        vi.useFakeTimers();
         let answer: (value: unknown) => void = () => undefined;
         vi.mocked(apiPost).mockImplementation((path) =>
             path === "/auto-assembly/check"
@@ -300,15 +303,17 @@ describe("fasten picks", () => {
         renderBar();
 
         selectInOnshape(edge("JH1"));
-        await waitFor(() => expect(checks()).toHaveLength(1), SETTLED);
+        await settlePicks();
+        expect(checks()).toHaveLength(1);
         selectInOnshape(edge("JH2"));
-        await new Promise((resolve) =>
-            setTimeout(resolve, PICK_CHECK_DELAY_MS + 200)
-        );
+        await settlePicks();
         expect(checks()).toHaveLength(1);
 
-        act(() => answer({ problems: [] }));
-        await waitFor(() => expect(checks()).toHaveLength(2), SETTLED);
+        await act(async () => {
+            answer({ problems: [] });
+            await vi.advanceTimersByTimeAsync(0);
+        });
+        expect(checks()).toHaveLength(2);
     });
 
     it("starts selecting from Preselection, keeps the picks on Done and drops them on Cancel", async () => {
