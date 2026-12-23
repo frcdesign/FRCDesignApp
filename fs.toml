@@ -155,3 +155,10 @@ title = "FTC Printed Belts"
 folder = "printedBelts"
 definition = "ftcPrintedBeltTables.ts"
 frontend = "configlib-pulleys"
+
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot, SDS and Swyft. Not released yet: give it its FRCDesignLib document as
+# its frontend.
+[parts.wheels]
+title = "Wheels"
+folder = "wheels"
+definition = "wheelTables.ts"

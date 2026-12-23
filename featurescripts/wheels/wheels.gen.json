@@ -1,0 +1,5715 @@
+{
+  "source": "featurescripts/wheels/wheelTables.ts",
+  "studios": {
+    "wheel": {
+      "name": "Wheel",
+      "feature": "libraryWheel",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D1_625_W0_5",
+            "durometer": "A30"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1287",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D1_625_W0_5",
+            "durometer": "A45"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1288",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D1_625_W0_5",
+            "durometer": "A60"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1289",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D1_625_W1",
+            "durometer": "A30"
+          },
+          "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1293",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D1_625_W1",
+            "durometer": "A45"
+          },
+          "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1294",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D1_625_W1",
+            "durometer": "A60"
+          },
+          "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1295",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A30"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1290",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A45"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1291",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A60"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1292",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A30"
+          },
+          "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1296",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A45"
+          },
+          "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1297",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1298",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A30"
+          },
+          "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1299",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A45"
+          },
+          "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1300",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1301",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1_SPOKES_6",
+            "durometer": "A30"
+          },
+          "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1073",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1_SPOKES_6",
+            "durometer": "A45"
+          },
+          "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1074",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1_SPOKES_6",
+            "durometer": "A60"
+          },
+          "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1075",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A30"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1302",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A45"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1303",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1304",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": "D1_625_W0_5",
+            "durometer": "A30"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1281",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": "D1_625_W0_5",
+            "durometer": "A45"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1282",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": "D1_625_W0_5",
+            "durometer": "A60"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1283",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": "D2_W0_5",
+            "durometer": "A30"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1284",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": "D2_W0_5",
+            "durometer": "A45"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1285",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": "D2_W0_5",
+            "durometer": "A60"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1286",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": "D3_W1",
+            "durometer": "A30"
+          },
+          "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1358",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": "D3_W1",
+            "durometer": "A45"
+          },
+          "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1359",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1360",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": "D4_W1",
+            "durometer": "A30"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1361",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": "D4_W1",
+            "durometer": "A45"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1362",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1363",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5_TEETH_6",
+            "durometer": "A30"
+          },
+          "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2204",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5_TEETH_6",
+            "durometer": "A45"
+          },
+          "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2205",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5_TEETH_6",
+            "durometer": "A60"
+          },
+          "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2206",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_2",
+            "durometer": "A30"
+          },
+          "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1811",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_2",
+            "durometer": "A45"
+          },
+          "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1812",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_2",
+            "durometer": "A60"
+          },
+          "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1813",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A30"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2088",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2089",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A60"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2090",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "durometer": "A30"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1356",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "durometer": "A45"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0406",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "durometer": "A60"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1357",
+          "material": "Silicone rubber"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLYWHEEL"
+          },
+          "name": "4\" Stainless Flywheel (1/2\" Hex)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2818",
+          "material": "Stainless steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W1_LEFT"
+          },
+          "name": "2\" Vector Intake Wheel (Left Hand, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0353",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W1_RIGHT"
+          },
+          "name": "2\" Vector Intake Wheel (Right Hand, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0354",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A35"
+          },
+          "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3462_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A40"
+          },
+          "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3462_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A50"
+          },
+          "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3462_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A60"
+          },
+          "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3462_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_25_W1",
+            "durometer": "A35"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3949_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_25_W1",
+            "durometer": "A40"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3949_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_25_W1",
+            "durometer": "A50"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3949_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_25_W1",
+            "durometer": "A60"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3949_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3945_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3945_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3945_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3945_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A35"
+          },
+          "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3480_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3480_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3480_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3480_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_W0_5",
+            "durometer": "A35"
+          },
+          "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3571_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_W0_5",
+            "durometer": "A40"
+          },
+          "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3571_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_W0_5",
+            "durometer": "A50"
+          },
+          "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3571_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_W0_5",
+            "durometer": "A60"
+          },
+          "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3571_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_25_W1",
+            "durometer": "A35"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3950_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_25_W1",
+            "durometer": "A40"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3950_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_25_W1",
+            "durometer": "A50"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3950_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D2_25_W1",
+            "durometer": "A60"
+          },
+          "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3950_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3946_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3946_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3946_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3946_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A35"
+          },
+          "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3562_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3562_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3562_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3562_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_5MM",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4537_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "HEX_5MM",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Wheel, 5 mm Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4537_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D2_W0_5",
+            "durometer": "A35"
+          },
+          "name": "2 in. Compliant Wheel, Nub Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3572_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D2_W0_5",
+            "durometer": "A50"
+          },
+          "name": "2 in. Compliant Wheel, Nub Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3572_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D2_W0_5",
+            "durometer": "A60"
+          },
+          "name": "2 in. Compliant Wheel, Nub Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3572_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A35"
+          },
+          "name": "4 in. Compliant Wheel, Nub Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3563_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Compliant Wheel, Nub Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3563_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Compliant Wheel, Nub Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3563_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLEX",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4 in. Compliant Wheel, Nub Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3563_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A35"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A50"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A80"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A35"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A40"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A50"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A60"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A80"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A35"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A50"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A80"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A35"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A40"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A50"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A60"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A80"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "ENTRAPPTION_STAR"
+          },
+          "name": "5\" Entrapption Star (40A, 1/2\" Hex Bore)",
+          "vendor": "AndyMark",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLYWHEEL",
+            "bore": "TRIANGLE_1_2"
+          },
+          "name": "SDS 4 in. Brass Flywheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-5564",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLYWHEEL",
+            "bore": "ROUND_1",
+            "size": "D2_3_W0_375"
+          },
+          "name": "Flywheel for 3 in. Stealth Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-5437",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "FLYWHEEL",
+            "bore": "ROUND_1",
+            "size": "D3_3_W0_375"
+          },
+          "name": "Flywheel for 4 in. Stealth Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-4685",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A35"
+          },
+          "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3155_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A40"
+          },
+          "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3155_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A50"
+          },
+          "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3155_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3155_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A80"
+          },
+          "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3155_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4716_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4716_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4716_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4716_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A80"
+          },
+          "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4716_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A35"
+          },
+          "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2647_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2647_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2647_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2647_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A80"
+          },
+          "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2647_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D2_W1",
+            "durometer": "A35"
+          },
+          "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3436_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D2_W1",
+            "durometer": "A40"
+          },
+          "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3436_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D2_W1",
+            "durometer": "A50"
+          },
+          "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3436_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3436_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D2_W1",
+            "durometer": "A80"
+          },
+          "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3436_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A80"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A35"
+          },
+          "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3435_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3435_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3435_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A60"
+          },
+          "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3435_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D4_W1",
+            "durometer": "A80"
+          },
+          "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3435_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A35"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A40"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A50"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A80"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A80"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3665_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3665_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D4_W1",
+            "durometer": "A80"
+          },
+          "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3665_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D2_W1",
+            "durometer": "A35"
+          },
+          "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3156_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D2_W1",
+            "durometer": "A40"
+          },
+          "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3156_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3156_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D2_W1",
+            "durometer": "A80"
+          },
+          "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3156_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4717_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4717_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4717_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4717_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D3_W1",
+            "durometer": "A80"
+          },
+          "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4717_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A35"
+          },
+          "name": "4 in. Stealth Wheel, 8 mm Nub Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2648_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Stealth Wheel, 8 mm Nub Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2648_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": "D4_W1",
+            "durometer": "A80"
+          },
+          "name": "4 in. Stealth Wheel, 8 mm Nub Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2648_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_1_2",
+            "durometer": "A35"
+          },
+          "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4541_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_1_2",
+            "durometer": "A40"
+          },
+          "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4541_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_1_2",
+            "durometer": "A50"
+          },
+          "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4541_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_1_2",
+            "durometer": "A60"
+          },
+          "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4541_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_1_2",
+            "durometer": "A80"
+          },
+          "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4541_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_3_8",
+            "durometer": "A35"
+          },
+          "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4590_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_3_8",
+            "durometer": "A40"
+          },
+          "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4590_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_3_8",
+            "durometer": "A50"
+          },
+          "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4590_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_3_8",
+            "durometer": "A60"
+          },
+          "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4590_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SUSHI",
+            "bore": "HEX_3_8",
+            "durometer": "A80"
+          },
+          "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4590_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3951",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3951",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3951",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D2_W1_08",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3952",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D2_W1_08",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3952",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D2_W1_08",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3952",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_94_ALUMINUM"
+          },
+          "name": "3 in. Aluminum Omni Wheel With 3/8 Hex Bore",
+          "vendor": "AndyMark",
+          "partNumber": "am-4967",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_94_PLASTIC"
+          },
+          "name": "3 in. Plastic Omni Wheel With 3/8 Hex Bore",
+          "vendor": "AndyMark",
+          "partNumber": "am-4967a",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_5MM",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 5 mm Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-4044",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_5MM",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 5 mm Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-4044",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_5MM",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 5 mm Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-4044",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_14MM",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3902",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_14MM",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3902",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_14MM",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3902",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": "D4_W2"
+          },
+          "name": "4 in. DuraOmni Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-3047",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": "D6_W2"
+          },
+          "name": "6 in. DuraOmni Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-3154",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_1_2",
+            "size": "D4_W1_9375_LEFT"
+          },
+          "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-3918L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_1_2",
+            "size": "D4_W1_9375_RIGHT"
+          },
+          "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-3918R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": "D4_W1_9375_LEFT"
+          },
+          "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-4763L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": "D4_W1_9375_RIGHT"
+          },
+          "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-4763R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D6_W2_0625_LEFT"
+          },
+          "name": "6 in. SR Mecanum Wheel, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-3479L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D6_W2_0625_RIGHT"
+          },
+          "name": "6 in. SR Mecanum Wheel, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-3479R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D8_W3_5_LEFT"
+          },
+          "name": "8 in. MK Mecanum Wheel, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-3340L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D8_W3_5_RIGHT"
+          },
+          "name": "8 in. MK Mecanum Wheel, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-3340R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_25_W1_75_LEFT"
+          },
+          "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-4418L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_25_W1_75_RIGHT"
+          },
+          "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-4418R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "POLYBELT_PULLEY",
+            "bore": "HEX_1_2"
+          },
+          "name": "Polybelt Roller, 1/2 in. Hex",
+          "vendor": "AndyMark",
+          "partNumber": "am-5176",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "POLYBELT_PULLEY",
+            "bore": "HEX_3_8"
+          },
+          "name": "Polybelt Roller, 3/8 in. Hex",
+          "vendor": "AndyMark",
+          "partNumber": "am-5199",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SMOOTHGRIP"
+          },
+          "name": "6 in. SmoothGrip Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-0144a",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D4_W1_625"
+          },
+          "name": "4 in. Plaction Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-0198",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D6_W1_5"
+          },
+          "name": "6 in. Plaction Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-0199",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D8_W1_625"
+          },
+          "name": "8 in. Plaction Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-0512",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "durometer": "A30"
+          },
+          "name": "ION Compliant Wheel - 2in - 1/2in Hex - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2029-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "durometer": "A40"
+          },
+          "name": "ION Compliant Wheel - 2in - 1/2in Hex - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2030-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "durometer": "A60"
+          },
+          "name": "ION Compliant Wheel - 2in - 1/2in Hex - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2031-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": "D2_W1"
+          },
+          "name": "ION Compliant Wheel - 2in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6555",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1",
+            "durometer": "A30"
+          },
+          "name": "ION Compliant Wheel - 3in - MAXSpline - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2452",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "ION Compliant Wheel - 3in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2456",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": "D4_W1",
+            "durometer": "A30"
+          },
+          "name": "ION Compliant Wheel - 4in - MAXSpline - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2453",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "ION Compliant Wheel - 4in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2457",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "HEX_1_2",
+            "durometer": "A30"
+          },
+          "name": "ION Flap Wheel - 4in - 1/2in Hex - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2704-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "HEX_1_2",
+            "durometer": "A40"
+          },
+          "name": "ION Flap Wheel - 4in - 1/2in Hex - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2705-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "HEX_1_2",
+            "durometer": "A60"
+          },
+          "name": "ION Flap Wheel - 4in - 1/2in Hex - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2706-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "MAX_SPLINE",
+            "durometer": "A30"
+          },
+          "name": "ION Flap Wheel - 6in - MAXSpline - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6567",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "MAX_SPLINE",
+            "durometer": "A40"
+          },
+          "name": "ION Flap Wheel - 6in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6568",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "MAX_SPLINE",
+            "durometer": "A60"
+          },
+          "name": "ION Flap Wheel - 6in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6559",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "durometer": "A30"
+          },
+          "name": "ION Grip Wheel - 2in - 1/2in Hex - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2044-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "durometer": "A45"
+          },
+          "name": "ION Grip Wheel - 2in - 1/2in Hex - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2043-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "GRIP",
+            "durometer": "A60"
+          },
+          "name": "ION Grip Wheel - 2in - 1/2in Hex - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2026-PK4",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2"
+          },
+          "name": "ION Omni Wheel - 2in - 1/2in Hex",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2472",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1_5"
+          },
+          "name": "ION Omni Wheel - 3in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2473",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": "D4_W1_5"
+          },
+          "name": "ION Omni Wheel - 4in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2474",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": "D5_W1_5"
+          },
+          "name": "ION Omni Wheel - 5in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2475",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": "D6_W1_5"
+          },
+          "name": "ION Omni Wheel - 6in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2476",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLEX",
+            "size": "D1_5_W0_5"
+          },
+          "name": "1.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-INTAKEWHEEL-1.5in-0.5inHEX-02",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLEX",
+            "size": "D2_5_W0_5"
+          },
+          "name": "2.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-INTAKEWHEEL-2.5in-0.5inHEX-02",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLEX",
+            "size": "D3_5_W0_5"
+          },
+          "name": "3.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-INTAKEWHEEL-3.5in-0.5inHEX-02",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLEX",
+            "size": "D4_5_W0_5"
+          },
+          "name": "4.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-INTAKEWHEEL-4.5in-0.5inHEX-02",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLYWHEEL",
+            "bore": "ROUND_1_2"
+          },
+          "name": "4\" Steel Flywheel",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-FLYWHEEL-4in",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLYWHEEL",
+            "bore": "ROUND_14MM",
+            "size": "D2_83_W0_244"
+          },
+          "name": "72mm Flywheel (14mm Bore)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-FLYWHEEL-72mm",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "wheelType": "FLYWHEEL",
+            "bore": "ROUND_14MM",
+            "size": "D3_78_W0_244"
+          },
+          "name": "96mm Flywheel (14mm Bore)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SR-FLYWHEEL-96mm",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A30"
+          },
+          "name": "3 Inch Thrifty Squish Wheel",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0066",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "QTY 4 - 60A Harder Durometer - 3 Inch Thrifty Squish Wheels",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0376",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1"
+          },
+          "name": "4 Inch Thrifty Squish Wheel",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0057",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "durometer": "A30"
+          },
+          "name": "2 Inch Thrifty Squish Wheel",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0032",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "durometer": "A60"
+          },
+          "name": "QTY 10 - Hard Durometer 60A - 2 Inch Thrifty Squish Wheels",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0372",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLYWHEEL"
+          },
+          "name": "3\" Solid Rubber Wheel Flywheel",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0336",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D2_W1",
+            "durometer": "A45"
+          },
+          "name": "2 Inch Solid Urethane Wheel - 45A durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0332",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2 Inch Solid Urethane Wheel - 60A durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0369",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D3_W1",
+            "durometer": "A45"
+          },
+          "name": "3 Inch Solid Urethane Wheel - 45A durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0334",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "SOLID_RUBBER",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 Inch Solid Urethane Wheel - 60A durometer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0367",
+          "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W0_875_LEFT"
+          },
+          "name": "2 Inch Vectored Intake Wheel, Left Hand",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0010",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W0_875_RIGHT"
+          },
+          "name": "2 Inch Vectored Intake Wheel, Right Hand",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0010",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "POLYBELT_PULLEY"
+          },
+          "name": "Crowned Roller Pulley",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0096",
+          "material": "Polycarbonate"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "AM",
+      "name": "AndyMark"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
+    },
+    {
+      "id": "TTB",
+      "name": "TTB"
+    }
+  ],
+  "wheels": [
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A30",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1287"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A45",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1288"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A60",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1289"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_625_W1",
+      "durometer": "A30",
+      "diameter": 0.041275,
+      "width": 0.0254,
+      "partNumber": "WCP-1293"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_625_W1",
+      "durometer": "A45",
+      "diameter": 0.041275,
+      "width": 0.0254,
+      "partNumber": "WCP-1294"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_625_W1",
+      "durometer": "A60",
+      "diameter": 0.041275,
+      "width": 0.0254,
+      "partNumber": "WCP-1295"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1290"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1291"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1292"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-1296"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-1297"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-1298"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1299"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A45",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1300"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1301"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1_SPOKES_6",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1073"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1_SPOKES_6",
+      "durometer": "A45",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1074"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1_SPOKES_6",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1075"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A30",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1302"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A45",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1303"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1304"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A30",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1281"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A45",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1282"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A60",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1283"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1284"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1285"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1286"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1358"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A45",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1359"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "WCP-1360"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A30",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1361"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A45",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1362"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1363"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5_TEETH_6",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "WCP-2204"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5_TEETH_6",
+      "durometer": "A45",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "WCP-2205"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5_TEETH_6",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "WCP-2206"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_2",
+      "durometer": "A30",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1811"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_2",
+      "durometer": "A45",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1812"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_2",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1813"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A30",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-2088"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A45",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-2089"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-2090"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A30",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1356"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A45",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-0406"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1357"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "TRIANGLE_1_2",
+      "wheelType": "FLYWHEEL",
+      "size": "D3_99_W0_5",
+      "durometer": "NONE",
+      "diameter": 0.101346,
+      "width": 0.0127,
+      "partNumber": "WCP-2818"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W1_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-0353"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W1_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-0354"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3462_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3462_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3462_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3462_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A35",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3949_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A40",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3949_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A50",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3949_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A60",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3949_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3945_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3945_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3945_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3945_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A35",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3480_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3480_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3480_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3480_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3571_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3571_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3571_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3571_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A35",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3950_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A40",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3950_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A50",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3950_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D2_25_W1",
+      "durometer": "A60",
+      "diameter": 0.05715,
+      "width": 0.0254,
+      "partNumber": "am-3950_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3946_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3946_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3946_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-3946_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A35",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3562_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3562_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3562_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3562_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4537_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4537_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3572_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3572_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "am-3572_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A35",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3563_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3563_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3563_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3563_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A35",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A40",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A50",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A80",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A35",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A40",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A50",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A80",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "ENTRAPPTION_STAR",
+      "size": "D5_W0_5",
+      "durometer": "A40",
+      "diameter": 0.127,
+      "width": 0.0127
+    },
+    {
+      "vendor": "AM",
+      "bore": "TRIANGLE_1_2",
+      "wheelType": "FLYWHEEL",
+      "size": "D3_95_W0_75",
+      "durometer": "NONE",
+      "diameter": 0.10033,
+      "width": 0.01905,
+      "partNumber": "am-5564"
+    },
+    {
+      "vendor": "AM",
+      "bore": "ROUND_1",
+      "wheelType": "FLYWHEEL",
+      "size": "D2_3_W0_375",
+      "durometer": "NONE",
+      "diameter": 0.05842,
+      "width": 0.009525,
+      "partNumber": "am-5437"
+    },
+    {
+      "vendor": "AM",
+      "bore": "ROUND_1",
+      "wheelType": "FLYWHEEL",
+      "size": "D3_3_W0_375",
+      "durometer": "NONE",
+      "diameter": 0.08382,
+      "width": 0.009525,
+      "partNumber": "am-4685"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3155_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3155_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3155_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3155_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3155_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4716_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4716_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4716_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4716_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4716_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A35",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2647_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2647_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2647_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2647_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A80",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2647_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3436_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3436_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3436_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3436_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3436_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A35",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3435_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3435_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3435_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3435_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A80",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3435_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3665_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3665_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A80",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3665_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3156_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3156_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3156_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3156_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4717_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4717_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4717_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4717_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4717_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A35",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2648_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2648_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "NUB_8MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A80",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-2648_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A35",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4541_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A40",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4541_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A50",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4541_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A60",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4541_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A80",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4541_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A35",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4590_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A40",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4590_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A50",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4590_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A60",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4590_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "SUSHI",
+      "size": "D1_W1",
+      "durometer": "A80",
+      "diameter": 0.0254,
+      "width": 0.0254,
+      "partNumber": "am-4590_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3951"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3951"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3951"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3952"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3952"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3952"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D3_W0_94_ALUMINUM",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.023876,
+      "partNumber": "am-4967"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D3_W0_94_PLASTIC",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.023876,
+      "partNumber": "am-4967a"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-4044"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-4044"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-4044"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_14MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_14MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_14MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "OMNI",
+      "size": "D4_W2",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0508,
+      "partNumber": "am-3047"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "OMNI",
+      "size": "D6_W2",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0508,
+      "partNumber": "am-3154"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-3918L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-3918R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-4763L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-4763R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D6_W2_0625_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0523875,
+      "partNumber": "am-3479L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D6_W2_0625_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0523875,
+      "partNumber": "am-3479R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D8_W3_5_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.0889,
+      "partNumber": "am-3340L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D8_W3_5_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.0889,
+      "partNumber": "am-3340R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_25_W1_75_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.05715,
+      "width": 0.04445,
+      "partNumber": "am-4418L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_25_W1_75_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.05715,
+      "width": 0.04445,
+      "partNumber": "am-4418R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "POLYBELT_PULLEY",
+      "size": "D0_97_W2",
+      "durometer": "NONE",
+      "diameter": 0.024638,
+      "width": 0.0508,
+      "partNumber": "am-5176"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "POLYBELT_PULLEY",
+      "size": "D0_97_W2",
+      "durometer": "NONE",
+      "diameter": 0.024638,
+      "width": 0.0508,
+      "partNumber": "am-5199"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "SMOOTHGRIP",
+      "size": "D6_W1_375",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.034925,
+      "partNumber": "am-0144a"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D4_W1_625",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.041275,
+      "partNumber": "am-0198"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D6_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "am-0199"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D8_W1_625",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.041275,
+      "partNumber": "am-0512"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2029-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2030-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2031-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-6555"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "REV-21-2452"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "REV-21-2456"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A30",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "REV-21-2453"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "REV-21-2457"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "FLAP",
+      "size": "D4_W0_5",
+      "durometer": "A30",
+      "diameter": 0.1016,
+      "width": 0.0127,
+      "partNumber": "REV-21-2704-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "FLAP",
+      "size": "D4_W0_5",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0127,
+      "partNumber": "REV-21-2705-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "FLAP",
+      "size": "D4_W0_5",
+      "durometer": "A60",
+      "diameter": 0.1016,
+      "width": 0.0127,
+      "partNumber": "REV-21-2706-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLAP",
+      "size": "D6_W0_5",
+      "durometer": "A30",
+      "diameter": 0.1524,
+      "width": 0.0127,
+      "partNumber": "REV-21-6567"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLAP",
+      "size": "D6_W0_5",
+      "durometer": "A40",
+      "diameter": 0.1524,
+      "width": 0.0127,
+      "partNumber": "REV-21-6568"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLAP",
+      "size": "D6_W0_5",
+      "durometer": "A60",
+      "diameter": 0.1524,
+      "width": 0.0127,
+      "partNumber": "REV-21-6559"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "GRIP",
+      "size": "D2_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "REV-21-2044-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "GRIP",
+      "size": "D2_W0_5",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "REV-21-2043-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "GRIP",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "REV-21-2026-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2472"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D3_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.0381,
+      "partNumber": "REV-21-2473"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D4_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0381,
+      "partNumber": "REV-21-2474"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D5_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.127,
+      "width": 0.0381,
+      "partNumber": "REV-21-2475"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D6_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "REV-21-2476"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D1_5_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0381,
+      "width": 0.0127,
+      "partNumber": "SR-INTAKEWHEEL-1.5in-0.5inHEX-02"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_5_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0635,
+      "width": 0.0127,
+      "partNumber": "SR-INTAKEWHEEL-2.5in-0.5inHEX-02"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_5_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0889,
+      "width": 0.0127,
+      "partNumber": "SR-INTAKEWHEEL-3.5in-0.5inHEX-02"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_5_W0_5",
+      "durometer": "A30",
+      "diameter": 0.1143,
+      "width": 0.0127,
+      "partNumber": "SR-INTAKEWHEEL-4.5in-0.5inHEX-02"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "ROUND_1_2",
+      "wheelType": "FLYWHEEL",
+      "size": "D4_W0_25",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.00635,
+      "partNumber": "SR-FLYWHEEL-4in"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "ROUND_14MM",
+      "wheelType": "FLYWHEEL",
+      "size": "D2_83_W0_244",
+      "durometer": "NONE",
+      "diameter": 0.071882,
+      "width": 0.0061976,
+      "partNumber": "SR-FLYWHEEL-72mm"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "ROUND_14MM",
+      "wheelType": "FLYWHEEL",
+      "size": "D3_78_W0_244",
+      "durometer": "NONE",
+      "diameter": 0.096012,
+      "width": 0.0061976,
+      "partNumber": "SR-FLYWHEEL-96mm"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A30",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "TTB-0066"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "TTB-0376"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A30",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "TTB-0057"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "TTB-0032"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2_STRETCH",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "TTB-0372"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "ROUND_1_3",
+      "wheelType": "FLYWHEEL",
+      "size": "D2_37_W0_25",
+      "durometer": "NONE",
+      "diameter": 0.060198,
+      "width": 0.00635,
+      "partNumber": "TTB-0336"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D2_W1",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "TTB-0332"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "TTB-0369"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D3_W1",
+      "durometer": "A45",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "TTB-0334"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "SOLID_RUBBER",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "TTB-0367"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W0_875_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.022225,
+      "partNumber": "TTB-0010"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W0_875_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.022225,
+      "partNumber": "TTB-0010"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "TUBE_1_25",
+      "wheelType": "POLYBELT_PULLEY",
+      "size": "D1_625_W2_875",
+      "durometer": "NONE",
+      "diameter": 0.041275,
+      "width": 0.073025,
+      "partNumber": "TTB-0096"
+    }
+  ]
+}
