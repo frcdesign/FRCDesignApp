@@ -8,7 +8,6 @@ import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "tensioners/tensionerTables.gen.fs", version : "");
-import(path : "fasteners/fasteners.fs", version : "");
 
 /**
  * Chain tensioners, generated for FRCDesignApp: WCP's Spartan tensioners and WCP's, REV's and The Thrifty Bot's
@@ -37,10 +36,18 @@ export const libraryTensioner = defineFeature(function(context is Context, id is
             throw regenError("Selected vendor does not sell this tensioner, change the tensioner.", ["tensioner"]);
         }
         const tensioner = choices.made;
-        const mass = tensioner.kind == "spartan" ? buildSpartan(context, id + "spartan", tensioner) : buildTurnbuckle(context, id + "turnbuckle", tensioner);
-
-        const pieces = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
-        opBoolean(context, id + "union", { "tools" : pieces, "operationType" : BooleanOperationType.UNION });
+        if (tensioner.kind == "spartan")
+        {
+            buildSpartan(context, id + "spartan", tensioner);
+        }
+        else
+        {
+            buildTurnbuckle(context, id + "turnbuckle", tensioner);
+        }
+        opBoolean(context, id + "union", {
+                    "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
+                    "operationType" : BooleanOperationType.UNION
+                });
         const body = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
 
         opMateConnector(context, id + "mateConnector", {
@@ -49,296 +56,169 @@ export const libraryTensioner = defineFeature(function(context is Context, id is
                 });
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 
-        // Its main part's material; its weight as its vendor publishes it, or else what its pieces weigh
-        const weighed = tensioner.mass == undefined ? mergeMaps(tensioner, { "mass" : mass }) : tensioner;
-        setPartProperties(context, body, weighed, MATERIALS[tensioner.material], toColor(tensioner.color));
+        setPartProperties(context, body, tensioner, tensioner.material == "STEEL" ? STEEL : ALUMINUM, BLACK);
     });
 
-const MATERIALS = { "ALUMINUM" : ALUMINUM, "STEEL" : STEEL };
-
 /**
- * A Spartan tensioner's two blocks, mirrored across the XZ plane, each with its screw holes; then the fasteners part
- * set's screws, heads on the +Y block, and nuts on the -Y one. Returns their mass.
+ * A Spartan tensioner's pieces: two blocks, mirrored across the XZ plane, and two screws through them, heads on the +Y
+ * block and nuts on the -Y one.
  */
-function buildSpartan(context is Context, id is Id, spartan is map) returns ValueWithUnits
+function buildSpartan(context is Context, id is Id, spartan is map)
 {
-    var mass = 0 * kilogram;
+    const face = spartan.gap / 2 + spartan.base;
     for (var side in [1, -1])
     {
-        const blockId = id + ("block" ~ (side > 0 ? "Top" : "Bottom"));
-        const block = buildBlock(context, blockId, spartan, side);
-        colorFaces(context, block, spartan.color);
-        mass += evVolume(context, { "entities" : block }) * MATERIALS[spartan.material].density;
+        buildBlock(context, id + (side > 0 ? "top" : "bottom"), spartan, side);
     }
-    const face = spartan.gap / 2 + spartan.base;
-    for (var i, x in [-spartan.holeSpacing / 2, spartan.holeSpacing / 2])
+    for (var side in [1, -1])
     {
-        mass += placeFastener(context, id + ("screw" ~ i), coordSystem(vector(x, face, 0 * meter), X_DIRECTION, Y_DIRECTION), BLACK,
-            function(partId is Id)
-            {
-                fastenerScrew(context, partId, mergeMaps({ "fullyThreaded" : false }, spartan.screw));
-            });
-        mass += placeFastener(context, id + ("nut" ~ i), coordSystem(vector(x, -face, 0 * meter), Z_DIRECTION, -Y_DIRECTION), ZINC_COATED_STEEL,
-            function(partId is Id)
-            {
-                fastenerNut(context, partId, spartan.nut);
-            });
+        const screwId = id + (side > 0 ? "plusScrew" : "minusScrew");
+        const x = side * spartan.holeSpacing / 2;
+        // Its shank ends inside its head and nut
+        cylinder(context, screwId + "shank", vector(x, -face - spartan.nutThickness / 2, 0 * meter), vector(x, face + spartan.headHeight / 2, 0 * meter), spartan.screwDiameter);
+        cylinder(context, screwId + "head", vector(x, face, 0 * meter), vector(x, face + spartan.headHeight, 0 * meter), spartan.headDiameter);
+        // Flats toward the tooth and the end tab, which it only just clears
+        const nut = hexPrism(context, screwId + "nut", plane(vector(x, -face, 0 * meter), -Y_DIRECTION, X_DIRECTION), spartan.nutThickness, spartan.nutFlats);
+        colorFaces(context, nut, ZINC_COATED_STEEL);
     }
-    return mass;
 }
 
 /**
- * One of a Spartan's blocks, out from the XZ plane along `side` * Y: its base, the low tabs at its ends, and its tooth,
- * united, with its screw holes cut through.
+ * One of a Spartan's blocks, out from the XZ plane along `side` * Y: its base, with a low tab at each end, and its tooth.
  */
-function buildBlock(context is Context, id is Id, spartan is map, side is number) returns Query
+function buildBlock(context is Context, id is Id, spartan is map, side is number)
 {
-    const normal = side * Y_DIRECTION;
     const start = spartan.gap / 2;
     const top = start + spartan.base;
-    const halfLength = spartan.length / 2;
-    const halfWidth = spartan.width / 2;
+    // Between two opposite corners, their y out from the XZ plane
+    const cuboid = function(name is string, x1 is ValueWithUnits, y1 is ValueWithUnits, x2 is ValueWithUnits, y2 is ValueWithUnits, depth is ValueWithUnits) returns Query
+        {
+            return prism(context, id + name, plane(-depth / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), depth, function(sketch is Sketch)
+                {
+                    skRectangle(sketch, "rectangle", { "firstCorner" : vector(x1, side * y1), "secondCorner" : vector(x2, side * y2) });
+                });
+        };
 
-    extrudeLoops(context, id + "base", plane(start * normal, normal, X_DIRECTION), spartan.base, [
-                roundedRectangle(halfLength, halfWidth, spartan.cornerRadius)
-            ]);
-    var tabs = [];
-    for (var end in [1, -1])
-    {
-        tabs = append(tabs, endTab(spartan, end));
-    }
-    extrudeLoops(context, id + "tabs", plane(top * normal, normal, X_DIRECTION), spartan.tabHeight, tabs);
-    extrudeLoops(context, id + "tooth", plane(top * normal, normal, X_DIRECTION), spartan.toothHeight, [
-                rectangle(-spartan.toothWidth / 2, spartan.toothWidth / 2, spartan.toothDepth / 2)
-            ]);
-    var tips = [rectangle(-spartan.tipWidth / 2, spartan.tipWidth / 2, spartan.toothDepth / 2)];
-    if (spartan.slot > 0 * meter)
-    {
-        tips = [rectangle(-spartan.tipWidth / 2, -spartan.slot / 2, spartan.toothDepth / 2), rectangle(spartan.slot / 2, spartan.tipWidth / 2, spartan.toothDepth / 2)];
-    }
-    extrudeLoops(context, id + "tip", plane((top + spartan.toothHeight) * normal, normal, X_DIRECTION), spartan.tipHeight, tips);
+    const base = plane(side * start * Y_DIRECTION, side * Y_DIRECTION, X_DIRECTION);
+    const block = prism(context, id + "block", base, spartan.base + spartan.tabHeight, function(sketch is Sketch)
+        {
+            skRoundedRectangle(sketch, spartan.length, spartan.width, spartan.cornerRadius);
+        });
 
-    const block = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
-    opBoolean(context, id + "union", { "tools" : block, "operationType" : BooleanOperationType.UNION });
-    var holes = [];
-    for (var x in [-spartan.holeSpacing / 2, spartan.holeSpacing / 2])
-    {
-        holes = append(holes, circle(x, 0 * meter, spartan.holeDiameter / 2));
-    }
-    extrudeLoops(context, id + "holes", plane(start * normal, normal, X_DIRECTION), spartan.base, holes);
-    const tools = qCreatedBy(id + "holes", EntityType.BODY)->qBodyType(BodyType.SOLID);
-    opBoolean(context, id + "cut", {
-                "tools" : tools,
-                "targets" : qSubtraction(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), tools),
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-    return qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
-}
+    const betweenTabs = cuboid("betweenTabs", -spartan.tabStart, top, spartan.tabStart, top + 2 * spartan.tabHeight, 2 * spartan.width);
+    subtract(context, id + "cutBetweenTabs", block, betweenTabs);
 
-/** A Spartan block's tab at `end` (1 or -1) of its length: its outline from `tabStart` out, round its corners. */
-function endTab(spartan is map, end is number) returns array
-{
-    const halfLength = spartan.length / 2;
-    const halfWidth = spartan.width / 2;
-    const r = spartan.cornerRadius;
-    const bend = r * (1 - sqrt(0.5));
-    return [
-            [end * spartan.tabStart, -halfWidth],
-            [end * (halfLength - r), -halfWidth],
-            [end * halfLength, -halfWidth + r, end * (halfLength - bend), -halfWidth + bend],
-            [end * halfLength, halfWidth - r],
-            [end * (halfLength - r), halfWidth, end * (halfLength - bend), halfWidth - bend],
-            [end * spartan.tabStart, halfWidth]
-        ];
+    const tooth = cuboid("tooth", -spartan.toothWidth / 2, start + spartan.base / 2, spartan.toothWidth / 2, top + spartan.toothHeight, spartan.toothDepth);
+    if (spartan.slotDepth > 0 * meter)
+    {
+        const tip = top + spartan.toothHeight;
+        const slot = cuboid("slot", -spartan.slotWidth / 2, tip - spartan.slotDepth, spartan.slotWidth / 2, tip + spartan.slotDepth, 2 * spartan.toothDepth);
+        subtract(context, id + "cutSlot", tooth, slot);
+    }
+    colorFaces(context, qUnion(block, tooth), BLACK);
 }
 
 /**
- * A turnbuckle's pieces along X: its body, its jam nuts, and each side's rod, neck and tab, with the tabs' pin holes
- * cut through. Returns their mass: the body in its material, the rest steel.
+ * A turnbuckle's pieces along X: its hex body, a threaded rod right through it, its jam nuts, and a tab with a pin hole
+ * on each end of the rod.
  */
-function buildTurnbuckle(context is Context, id is Id, turnbuckle is map) returns ValueWithUnits
+function buildTurnbuckle(context is Context, id is Id, turnbuckle is map)
 {
     const half = turnbuckle.bodyLength / 2;
-    const body = hexPrism(context, id + "body", -half, turnbuckle.bodyLength, turnbuckle.bodyFlats, turnbuckle.turnedDiameter);
-    colorFaces(context, body, turnbuckle.color);
-    var mass = evVolume(context, { "entities" : body }) * MATERIALS[turnbuckle.material].density;
+    const bodyHex = hexPrism(context, id + "body", plane(-half * X_DIRECTION, X_DIRECTION, Z_DIRECTION), turnbuckle.bodyLength, turnbuckle.bodyFlats);
+    colorFaces(context, bodyHex, BLACK);
 
-    var nuts = [];
-    var pins = [];
-    for (var side in [1, -1])
+    // Turned 30 degrees from the body, whose flats would otherwise merge with its nuts' and take one color
+    const nutPlane = plane(half * X_DIRECTION, X_DIRECTION, Y_DIRECTION);
+    const nutColor = turnbuckle.nutColor == "BLACK" ? BLACK : ZINC_COATED_STEEL;
+    colorFaces(context, hexPrism(context, id + "plusNut", nutPlane, turnbuckle.nutThickness, turnbuckle.nutFlats), nutColor);
+    if (turnbuckle.nuts == 2)
     {
-        const sideId = id + (side > 0 ? "plus" : "minus");
-        var face = half;
-        if (side > 0 || turnbuckle.nuts == 2)
-        {
-            nuts = append(nuts, hexPrism(context, sideId + "nut", side > 0 ? half : -half - turnbuckle.nutThickness, turnbuckle.nutThickness, turnbuckle.nutFlats, undefined));
-            face += turnbuckle.nutThickness;
-        }
-        const tabStart = face + turnbuckle.standoff;
-        const neckStart = tabStart - turnbuckle.neckLength;
-        cylinder(context, sideId + "rod", side > 0 ? 0 * meter : -neckStart, neckStart, turnbuckle.rodDiameter);
-        const neck = cylinder(context, sideId + "neck", side > 0 ? neckStart : -tabStart, turnbuckle.neckLength, turnbuckle.neckDiameter);
-        if (turnbuckle.neckThickness < turnbuckle.neckDiameter)
-        {
-            const slab = extrudeLoops(context, sideId + "neckSlab", plane(vector(0, 0, -1) * turnbuckle.neckThickness / 2, Z_DIRECTION, X_DIRECTION),
-                turnbuckle.neckThickness, [rectangle(side * neckStart, side * tabStart, turnbuckle.neckDiameter / 2)]);
-            opBoolean(context, sideId + "neckFlats", { "tools" : qUnion([neck, slab]), "operationType" : BooleanOperationType.INTERSECTION });
-        }
-        extrudeLoops(context, sideId + "tab", plane(vector(0, 0, -1) * turnbuckle.tabThickness / 2, Z_DIRECTION, X_DIRECTION), turnbuckle.tabThickness,
-            [tabOutline(turnbuckle, tabStart, side)]);
-        pins = append(pins, circle(side * (tabStart + turnbuckle.tabLength - turnbuckle.tabWidth / 2), 0 * meter, turnbuckle.pinDiameter / 2));
+        const nut = hexPrism(context, id + "minusNut", plane(-nutPlane.origin, -X_DIRECTION, Y_DIRECTION), turnbuckle.nutThickness, turnbuckle.nutFlats);
+        colorFaces(context, nut, nutColor);
     }
-    const rest = qSubtraction(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), body);
-    colorFaces(context, qSubtraction(rest, qUnion(nuts)), turnbuckle.color);
-    colorFaces(context, qUnion(nuts), turnbuckle.nutColor);
-    mass += evVolume(context, { "entities" : rest }) * STEEL.density;
 
-    // Its pin holes, through both tabs once the rods and tabs are one
-    opBoolean(context, id + "union", { "tools" : rest, "operationType" : BooleanOperationType.UNION });
-    extrudeLoops(context, id + "pins", plane(vector(0, 0, -1) * turnbuckle.tabThickness, Z_DIRECTION, X_DIRECTION), 2 * turnbuckle.tabThickness, pins);
-    const tools = qCreatedBy(id + "pins", EntityType.BODY)->qBodyType(BodyType.SOLID);
-    opBoolean(context, id + "cut", {
-                "tools" : tools,
-                "targets" : qSubtraction(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), qUnion([tools, body])),
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-    return mass;
+    const plusStart = half + turnbuckle.nutThickness + turnbuckle.standoff;
+    const minusStart = turnbuckle.nuts == 2 ? plusStart : half + turnbuckle.standoff;
+    const rod = cylinder(context, id + "rod", -minusStart * X_DIRECTION, plusStart * X_DIRECTION, turnbuckle.rodDiameter);
+    const plusTab = buildTab(context, id + "plusTab", turnbuckle, plusStart, 1);
+    const minusTab = buildTab(context, id + "minusTab", turnbuckle, minusStart, -1);
+    colorFaces(context, qUnion([rod, plusTab, minusTab]), BLACK);
 }
 
-/** A turnbuckle's tab on `side` of its body, in the XY plane: from `start` out, its end round. */
-function tabOutline(turnbuckle is map, start is ValueWithUnits, side is number) returns array
+/** A turnbuckle's tab on `side` of its body, in the XY plane: from `start` out, its end round about its pin hole. */
+function buildTab(context is Context, id is Id, turnbuckle is map, start is ValueWithUnits, side is number) returns Query
 {
-    const w = turnbuckle.tabWidth / 2;
+    const radius = turnbuckle.tabWidth / 2;
     const tip = start + turnbuckle.tabLength;
-    return [
-            [side * start, -w],
-            [side * (tip - w), -w],
-            [side * (tip - w), w, side * tip, 0 * meter],
-            [side * start, w]
-        ];
-}
-
-/**
- * A hexagonal prism along X, from `start` for `length`, `flats` across its flats, which face ±Z; its corners turned to
- * `turnedDiameter` where that's set.
- */
-function hexPrism(context is Context, id is Id, start is ValueWithUnits, length is ValueWithUnits, flats is ValueWithUnits, turnedDiameter) returns Query
-{
-    const sketchPlane = plane(vector(start, 0 * meter, 0 * meter), X_DIRECTION, Y_DIRECTION);
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
-    skRegularPolygon(sketch, "hex", { "center" : vector(0, 0) * meter, "firstVertex" : vector(flats / sqrt(3), 0 * meter), "sides" : 6 });
-    skSolve(sketch);
-    extrude(context, id + "prism", qSketchRegion(id + "sketch"), X_DIRECTION, length);
-    const prism = qCreatedBy(id + "prism", EntityType.BODY);
-    if (turnedDiameter == undefined)
-    {
-        return prism;
-    }
-    const round = cylinder(context, id + "turned", start, length, turnedDiameter);
-    opBoolean(context, id + "turn", { "tools" : qUnion([prism, round]), "operationType" : BooleanOperationType.INTERSECTION });
-    return qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
-}
-
-/** A cylinder along X, from `start` for `length`. */
-function cylinder(context is Context, id is Id, start is ValueWithUnits, length is ValueWithUnits, diameter is ValueWithUnits) returns Query
-{
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(vector(start, 0 * meter, 0 * meter), X_DIRECTION, Y_DIRECTION) });
-    skCircle(sketch, "circle", { "center" : vector(0, 0) * meter, "radius" : diameter / 2 });
-    skSolve(sketch);
-    extrude(context, id + "extrude", qSketchRegion(id + "sketch"), X_DIRECTION, length);
-    return qCreatedBy(id + "extrude", EntityType.BODY);
-}
-
-/**
- * Sketches closed `loops` on `sketchPlane` and extrudes each region along its normal by `depth`. A loop is a circle,
- * `[x, y, radius]`, or a path: its start `[x, y]`, then each point's `[x, y]` for a line to it, `[x, y, mx, my]` for an
- * arc to it through (mx, my); the last closes to the first, as the first says.
- */
-function extrudeLoops(context is Context, id is Id, sketchPlane is Plane, depth is ValueWithUnits, loops is array) returns Query
-{
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
-    for (var i, loop in loops)
-    {
-        if (loop[0] is ValueWithUnits)
+    const pin = side * (tip - radius);
+    return prism(context, id, plane(-turnbuckle.tabThickness / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), turnbuckle.tabThickness, function(sketch is Sketch)
         {
-            skCircle(sketch, "circle" ~ i, { "center" : vector(loop[0], loop[1]), "radius" : loop[2] });
-            continue;
-        }
-        for (var j, point in loop)
+            skPolyline(sketch, "sides", {
+                        "points" : [vector(pin, radius), vector(side * start, radius), vector(side * start, -radius), vector(pin, -radius)]
+                    });
+            skArc(sketch, "end", { "start" : vector(pin, -radius), "mid" : vector(side * tip, 0 * meter), "end" : vector(pin, radius) });
+            skCircle(sketch, "pin", { "center" : vector(pin, 0 * meter), "radius" : turnbuckle.pinDiameter / 2 });
+        });
+}
+
+/** A hexagonal prism from `base` along its normal, `flats` across its flats, two of which face along `base`'s x axis. */
+function hexPrism(context is Context, id is Id, base is Plane, length is ValueWithUnits, flats is ValueWithUnits) returns Query
+{
+    return prism(context, id, base, length, function(sketch is Sketch)
         {
-            const from = vector(point[0], point[1]);
-            const next = loop[(j + 1) % size(loop)];
-            const to = vector(next[0], next[1]);
-            if (size(next) == 4)
-            {
-                skArc(sketch, "arc" ~ i ~ "." ~ j, { "start" : from, "mid" : vector(next[2], next[3]), "end" : to });
-            }
-            else
-            {
-                skLineSegment(sketch, "line" ~ i ~ "." ~ j, { "start" : from, "end" : to });
-            }
-        }
-    }
+            skRegularPolygon(sketch, "hex", {
+                        "center" : vector(0, 0) * meter,
+                        "firstVertex" : vector(0 * meter, flats / sqrt(3)),
+                        "sides" : 6
+                    });
+        });
+}
+
+function cylinder(context is Context, id is Id, from is Vector, to is Vector, diameter is ValueWithUnits) returns Query
+{
+    return prism(context, id, plane(from, normalize(to - from)), norm(to - from), function(sketch is Sketch)
+        {
+            skCircle(sketch, "circle", { "center" : vector(0, 0) * meter, "radius" : diameter / 2 });
+        });
+}
+
+/** Extrudes the outline `draw` sketches on `base`, less any loops inside it, along its normal by `length`. */
+function prism(context is Context, id is Id, base is Plane, length is ValueWithUnits, draw is function) returns Query
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : base });
+    draw(sketch);
     skSolve(sketch);
-    extrude(context, id + "extrude", qSketchRegion(id + "sketch"), sketchPlane.normal, depth);
-    return qCreatedBy(id + "extrude", EntityType.BODY);
-}
-
-function extrude(context is Context, id is Id, regions is Query, direction is Vector, depth is ValueWithUnits)
-{
-    opExtrude(context, id, { "entities" : regions, "direction" : direction, "endBound" : BoundingType.BLIND, "endDepth" : depth });
-}
-
-/** A rectangle from x `left` to `right`, `halfHeight` either side of the sketch's x axis. */
-function rectangle(left is ValueWithUnits, right is ValueWithUnits, halfHeight is ValueWithUnits) returns array
-{
-    return [[left, -halfHeight], [right, -halfHeight], [right, halfHeight], [left, halfHeight]];
-}
-
-/** A rectangle centered on the sketch's origin, its corners rounded to `r`. */
-function roundedRectangle(halfLength is ValueWithUnits, halfWidth is ValueWithUnits, r is ValueWithUnits) returns array
-{
-    const bend = r * (1 - sqrt(0.5));
-    return [
-            [-halfLength + r, -halfWidth, -halfLength + bend, -halfWidth + bend],
-            [halfLength - r, -halfWidth],
-            [halfLength, -halfWidth + r, halfLength - bend, -halfWidth + bend],
-            [halfLength, halfWidth - r],
-            [halfLength - r, halfWidth, halfLength - bend, halfWidth - bend],
-            [-halfLength + r, halfWidth],
-            [-halfLength, halfWidth - r, -halfLength + bend, halfWidth - bend],
-            [-halfLength, -halfWidth + r]
-        ];
-}
-
-function circle(x is ValueWithUnits, y is ValueWithUnits, radius is ValueWithUnits) returns array
-{
-    return [x, y, radius];
-}
-
-/**
- * Builds a fastener with `build` at the origin, deletes its mate connectors, and moves it onto `placement`, coloured
- * `appearance`. Returns its mass, in steel.
- */
-function placeFastener(context is Context, id is Id, placement is CoordSystem, appearance is Color, build is function) returns ValueWithUnits
-{
-    const partId = id + "part";
-    build(partId);
-    opDeleteBodies(context, id + "deleteConnectors", {
-                "entities" : qCreatedBy(partId, EntityType.BODY)->qBodyType(BodyType.MATE_CONNECTOR)
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : base.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : length
             });
-    const part = qCreatedBy(partId, EntityType.BODY)->qBodyType(BodyType.SOLID);
-    opTransform(context, id + "place", { "bodies" : part, "transform" : toWorld(placement) });
-    setProperty(context, { "entities" : qOwnedByBody(part, EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : appearance });
-    return evVolume(context, { "entities" : part }) * STEEL.density;
+    return qCreatedBy(id + "extrude", EntityType.BODY);
 }
 
-function colorFaces(context is Context, bodies is Query, rgb is array)
+/** A `length` by `width` rectangle centered on the sketch's origin, its corners rounded to `radius`. */
+function skRoundedRectangle(sketch is Sketch, length is ValueWithUnits, width is ValueWithUnits, radius is ValueWithUnits)
 {
-    setProperty(context, { "entities" : qOwnedByBody(bodies, EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : toColor(rgb) });
+    // Each corner's center, counterclockwise from the top right
+    const x = length / 2 - radius;
+    const y = width / 2 - radius;
+    const centers = [vector(x, y), vector(-x, y), vector(-x, -y), vector(x, -y)];
+    const onCorner = function(i is number, angle is ValueWithUnits) returns Vector
+        {
+            return centers[i % 4] + radius * vector(cos(angle), sin(angle));
+        };
+    for (var i = 0; i < 4; i += 1)
+    {
+        const start = i * 90 * degree;
+        const end = start + 90 * degree;
+        skArc(sketch, "arc" ~ i, { "start" : onCorner(i, start), "mid" : onCorner(i, start + 45 * degree), "end" : onCorner(i, end) });
+        skLineSegment(sketch, "line" ~ i, { "start" : onCorner(i, end), "end" : onCorner(i + 1, end) });
+    }
 }
 
-function toColor(rgb is array) returns Color
+function colorFaces(context is Context, bodies is Query, appearance is Color)
 {
-    return color(rgb[0], rgb[1], rgb[2]);
+    setProperty(context, { "entities" : qOwnedByBody(bodies, EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : appearance });
 }

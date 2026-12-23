@@ -48,7 +48,8 @@
           "name": "#25 Chain Mini Turnbuckle",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2027",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.012
         },
         {
           "values": {
@@ -85,8 +86,7 @@
         },
         {
           "values": {
-            "vendor": "TTB",
-            "tensioner": "TURNBUCKLE_25"
+            "vendor": "TTB"
           },
           "name": "#25 Chain Tensioner",
           "vendor": "The Thrifty Bot",
