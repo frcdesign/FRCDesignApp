@@ -1,3 +1,0 @@
-name = "fasteners"
-bump = "patch"
-description = "Records say which screws, nuts, washers and rivets are used most, and what each rivet's configuration hides"
