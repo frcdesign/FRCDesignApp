@@ -1,8 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "sprockets/sprockets.fs", version : "");
+import(path : "sprockets/sprocketCutouts.fs", version : "");
 import(path : "chain/chainCommon.fs", version : "");
-import(path : "core/sketchData.fs", version : "");
 import(path : "testing.fs", version : "");
 
 // Every sprocket the set makes, through every level
@@ -56,33 +56,46 @@ export function testToothFormIsTangentThroughEachSide()
     }
 }
 
-export function testEverySprocketHasItsPropertiesAndAWayToEngrave()
+export function testEverySprocketHasItsProperties()
 {
     const sprockets = made(SPROCKETS);
     expectEqual(size(sprockets), 160);
-    const vendors = ["WCP", "AndyMark", "REV", "ThriftyBot"];
+    const vendors = ["West Coast Products", "AndyMark", "REV Robotics", "The Thrifty Bot"];
     for (var sprocket in sprockets)
     {
         expectTrue(isIn(sprocket.vendor, vendors), "Each sprocket's vendor is one of FRCDesignLib's");
         expectTrue(sprocket.name is string && sprocket.partNumber is string, "Each sprocket has a name and part number");
-        if (sprocket.text != undefined)
+    }
+}
+
+export function testHubsAreInsideTheTeethsRoots()
+{
+    for (var sprocket in made(SPROCKETS))
+    {
+        const form = ansiToothForm(sprocket.chainType, sprocket.teeth);
+        for (var hub in sprocket.hubs == undefined ? [] : sprocket.hubs)
         {
-            for (var letter in sprocket.text.letters)
-            {
-                expectTrue(SPROCKET_GLYPHS[letter[0]] is SketchDataArray, "Each letter has an outline");
-            }
+            expectTrue(hub.diameter / 2 < norm(form.seat), sprocket.partNumber ~ "'s hub is inside its teeth's roots");
         }
     }
 }
 
-export function testLettersAreUprightAtTheirAngle()
+export function testWindowIsBetweenItsCirclesAndSpokes()
 {
-    // A letter centered at the top stays as drawn, but scaled and raised; one on +X is turned a quarter turn clockwise
-    const top = letterSketchData("T", 90 * degree, 1 * inch, 0.1 * inch);
-    const right = letterSketchData("T", 0 * degree, 1 * inch, 0.1 * inch);
-    for (var i, entity in SPROCKET_GLYPHS["T"])
+    const section = windowSection({
+                "inner" : 1.25 * inch,
+                "outer" : 2.0602 * inch,
+                "spoke" : 0.8 * inch,
+                "innerFillet" : 0.1875 * inch,
+                "outerFillet" : 0.1875 * inch
+            });
+    const spoke = vector(-sin(30 * degree), cos(30 * degree));
+    for (var segment in section)
     {
-        expectTolerantEquals(top[i].start, vector(entity.start[0] * 0.1, 1 * inch + entity.start[1] * 0.1));
-        expectTolerantEquals(right[i].start, vector(top[i].start[1], -top[i].start[0]));
+        for (var point in [segment.start, segment.end])
+        {
+            expectTrue(norm(point) > 1.2499 * inch && norm(point) < 2.0603 * inch, "The window is between its circles");
+            expectTrue(dot(vector(point[0], abs(point[1])), spoke) < -0.3999 * inch, "The window is clear of its spokes");
+        }
     }
 }
