@@ -93,7 +93,9 @@ function ValueRows(props: ValueRowsProps): ReactNode {
             {displayedValues(selection, parameters).map(
                 ({ parameter, value, isDefault }) => (
                     <DataList.Item key={parameter.id}>
-                        <DataList.ItemLabel>
+                        {/* Mantine sets only a flex basis, which Firefox leaves out
+                            when it fits the card, squeezing the value. */}
+                        <DataList.ItemLabel w="var(--data-list-label-width)">
                             {parameter.name}
                         </DataList.ItemLabel>
                         {/* What was changed stands out from what was left alone. */}
