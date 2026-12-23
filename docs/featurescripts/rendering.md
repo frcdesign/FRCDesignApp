@@ -148,7 +148,7 @@ and without inner loops, a revolved cut, arcs, an intersection, and measured vol
 FRCDesignApp never asks Onshape for a generated part's thumbnails or STEP files: it renders them with this renderer.
 `fs/src/cli/render-part.ts` is the part of it that runs anywhere, on the same code as the command. The browser's Web
 Worker and the renderer Container run it, as `fs render` does (see
-[generated-parts.md](../architecture/generated-parts.md#rendering-and-the-parts-cache)).
+[generated-parts.md](../architecture/generated-parts.md)).
 
 - **The render source.** A part set's release record holds it (`renderSource` in
   `fs/src/cli/render-source.ts`). It holds every file building each studio's default reads, std's included, and each

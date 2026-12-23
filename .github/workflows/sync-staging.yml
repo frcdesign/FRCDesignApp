@@ -1,5 +1,5 @@
 # Keeps everything main has on staging, so staging reaches main by fast-forward. A fix pushed to main alone is merged into
-# staging here, with the deploy key in DEPLOY_KEY (see AGENTS.md's "Pushing to main"); one that conflicts fails the run.
+# staging here, with the deploy key in DEPLOY_KEY (see AGENTS.md's "Shipping"); one that conflicts fails the run.
 name: Sync staging
 
 on:
