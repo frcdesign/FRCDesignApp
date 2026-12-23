@@ -106,12 +106,20 @@ function faceGeometry(primitive: PageMesh["primitives"][number]) {
     return geometry;
 }
 
+/** Keeps the edges drawn over the faces they bound. */
+const BEHIND_EDGES = {
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1
+};
+
 /** Drawn after the part, whose materials aren't transparent. */
 const HIGHLIGHT_ORDER = 1;
 
 /**
- * Drawn over the part, errors last. Each color's faces are measured on their own first, so only its nearest surface is
- * blended, as `raster.ts` does, and what's under it still shows.
+ * Drawn over the part, in their own order. Each color's faces are measured on
+ * their own first, so only its nearest surface is blended and hides its own
+ * edges, as `raster.ts` does, and what's under it still shows.
  */
 function addHighlights(
     part: Group,
@@ -119,15 +127,15 @@ function addHighlights(
 ): void {
     const colorOf = ([r, g, b]: number[]) =>
         new Color().setRGB(r, g, b, SRGBColorSpace);
-    const byOpacity = [...primitives].sort((a, b) => a.color[3] - b.color[3]);
-    byOpacity.forEach((primitive, index) => {
+    primitives.forEach((primitive, index) => {
         const geometry = faceGeometry(primitive);
         const depth = new Mesh(
             geometry,
             new MeshBasicMaterial({
                 colorWrite: false,
                 transparent: true,
-                side: DoubleSide
+                side: DoubleSide,
+                ...BEHIND_EDGES
             })
         );
         depth.renderOrder = HIGHLIGHT_ORDER + index;
@@ -144,22 +152,29 @@ function addHighlights(
                 transparent: true,
                 depthWrite: false,
                 roughness: 0.42,
-                side: DoubleSide
+                side: DoubleSide,
+                ...BEHIND_EDGES
             })
         );
         faces.renderOrder = HIGHLIGHT_ORDER + index + 0.5;
         part.add(depth, faces);
     });
     for (const { color, edges } of lines) {
+        const bounding = primitives.findIndex(
+            (primitive) => primitive.color.join() === color.join()
+        );
         const drawn = new LineSegments(
             lineGeometry(edges),
             new LineBasicMaterial({
                 color: colorOf(color),
                 transparent: true,
-                depthTest: false
+                depthTest: bounding >= 0,
+                depthWrite: false
             })
         );
-        drawn.renderOrder = HIGHLIGHT_ORDER + primitives.length + color[3];
+        drawn.renderOrder =
+            HIGHLIGHT_ORDER +
+            (bounding >= 0 ? bounding + 0.75 : primitives.length);
         part.add(drawn);
     }
 }
@@ -172,10 +187,7 @@ function buildPart(mesh: PageMesh): Group {
             color: new Color().setRGB(r, g, b, SRGBColorSpace),
             metalness: mesh.metallic * 0.8,
             roughness: 0.42,
-            // Keeps the edges drawn over the faces they bound.
-            polygonOffset: true,
-            polygonOffsetFactor: 1,
-            polygonOffsetUnits: 1
+            ...BEHIND_EDGES
         });
         if (primitive.thread) {
             addThread(material, primitive.thread);

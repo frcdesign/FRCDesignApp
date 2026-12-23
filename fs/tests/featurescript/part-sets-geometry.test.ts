@@ -168,7 +168,7 @@ it("writes a 3D page of the configurations rendered, each option of an --each in
 it("shows what's wrong with a configuration its feature refuses, on the page and in a picture", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
     const args = { targets: ["customPulleys/customPulley"], all: false, checkAll: false, step: false, view: "iso", size: 64, limit: 60, output };
-    expect(await renderCommand(config, { ...args, set: ["hexWidth=2 in"] })).toBe(1);
+    expect(await renderCommand(config, { ...args, set: ["boreType=HEX_CUSTOM", "hexWidth=2 in"] })).toBe(1);
     expect(fs.readdirSync(output).filter((file) => file.endsWith(".png"))).toHaveLength(1);
     const page = fs.readFileSync(`${output}/index.html`, "utf8");
     const { parts } = JSON.parse(/<script type="application\/json" id="parts-data">([\s\S]*?)<\/script>/.exec(page)![1]!) as {
@@ -183,7 +183,7 @@ it("shows what's wrong with a configuration its feature refuses, on the page and
     expect(parts[0]!.mesh.highlights!.primitives.length).toBeGreaterThan(1);
     fs.rmSync(output, { recursive: true, force: true });
     // As VS Code's preview builds it
-    const built = await new PartBuilder(config).build("customPulleys/customPulley", { hexWidth: "2 in" });
+    const built = await new PartBuilder(config).build("customPulleys/customPulley", { boreType: "HEX_CUSTOM", hexWidth: "2 in" });
     expect(built.mesh.status?.type).toBe("ERROR");
 }, 120_000);
 

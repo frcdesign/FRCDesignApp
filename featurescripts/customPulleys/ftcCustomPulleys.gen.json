@@ -11,6 +11,7 @@
           "driver": "flanges",
           "inputs": [
             "flanges",
+            "flangeSize",
             "flangeHeight",
             "flangeWidth",
             "flangeAngle"
@@ -23,9 +24,14 @@
             "bore",
             "boreType",
             "boreDiameter",
-            "hexWidth",
-            "boreOffset",
-            "boreChamfer",
+            "hexWidth"
+          ]
+        },
+        {
+          "name": "Entrance chamfer",
+          "driver": "entranceChamfer",
+          "inputs": [
+            "entranceChamfer",
             "chamferDistance"
           ]
         },
@@ -64,7 +70,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_CUSTOM"
           },
           "name": "5mm HTD Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -93,7 +99,7 @@
           "values": {
             "beltType": "_3_MM_HTD",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_CUSTOM"
           },
           "name": "3mm HTD Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -122,7 +128,7 @@
           "values": {
             "beltType": "_2_MM_GT2",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_CUSTOM"
           },
           "name": "2mm GT2 Pulley, hex bore (Custom)",
           "vendor": "Custom",
@@ -151,7 +157,7 @@
           "values": {
             "beltType": "_3_MM_GT2",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_CUSTOM"
           },
           "name": "3mm GT2 Pulley, hex bore (Custom)",
           "vendor": "Custom",

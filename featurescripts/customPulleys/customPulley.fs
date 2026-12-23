@@ -4,15 +4,17 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
-// cutBores, and boreTool, which errors show
-import(path : "core/bore.fs", version : "");
+// cutBores, and boreTool, which errors show. Exports Fit, a parameter type
+export import(path : "core/bore.fs", version : "");
+export import(path : "core/unitSystem.fs", version : "");
 // parseColor, which reads the Color text
 import(path : "color/colors.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "customPulleys/customPulleyTables.gen.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
-// Robot pulley's teeth
+// Robot pulley's teeth, widths and flange sizes
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
+import(path : "released/belt/pulleyFlange.fs", version : "");
 
 /**
  * Custom timing pulleys, generated for FRCDesignApp: Robot pulley's teeth, with flanges, a bore and bosses, in a Part
@@ -32,11 +34,29 @@ const PROFILE_OFFSET_BOUNDS = { (meter) : [-0.001, 0, 0.001], (inch) : 0, (milli
 const FLANGE_HEIGHT_BOUNDS = { (meter) : [1e-4, 0.001, 1], (inch) : 0.04, (millimeter) : 1 } as LengthBoundSpec;
 const FLANGE_WIDTH_BOUNDS = { (meter) : [1e-4, 0.0015, 1], (inch) : 0.0625, (millimeter) : 1.5 } as LengthBoundSpec;
 const FLANGE_ANGLE_BOUNDS = { (degree) : [0, 25, 80] } as AngleBoundSpec;
-// Bigger than twice the least bore offset, so a bore always has a size
 const BORE_BOUNDS = { (meter) : [0.003, 0.0095, 1], (inch) : 0.375, (millimeter) : 10 } as LengthBoundSpec;
-const BORE_OFFSET_BOUNDS = { (meter) : [-0.0013, 0, 0.0013], (inch) : 0, (millimeter) : 0 } as LengthBoundSpec;
 const BOSS_WALL_BOUNDS = { (meter) : [1e-4, 0.003, 1], (inch) : 0.125, (millimeter) : 3 } as LengthBoundSpec;
 const BOSS_HEIGHT_BOUNDS = { (meter) : [1e-4, 0.0015, 1], (inch) : 0.0625, (millimeter) : 1.5 } as LengthBoundSpec;
+
+const FLANGE_SIZES = {
+        PulleyFlangeSize.SMALL : FlangeSize.SMALL,
+        PulleyFlangeSize.MEDIUM : FlangeSize.MEDIUM,
+        PulleyFlangeSize.LARGE : FlangeSize.LARGE
+    };
+
+/** Each bore, as `borePredicate`'s parameters. */
+const BORES = {
+        PulleyBore.HEX_1_2_IN : { "boreShape" : BoreShape.HEX, "boreHexSize" : BoreHexSize._1_2_IN },
+        PulleyBore.HEX_3_8_IN : { "boreShape" : BoreShape.HEX, "boreHexSize" : BoreHexSize._3_8_IN },
+        PulleyBore.SPLINE_XS : { "boreShape" : BoreShape.SPLINE, "splineType" : SplineType.SPLINE_XS },
+        PulleyBore.SPLINE_XL : { "boreShape" : BoreShape.SPLINE, "splineType" : SplineType.SPLINE_XL },
+        PulleyBore.MAX_SPLINE : { "boreShape" : BoreShape.SPLINE, "splineType" : SplineType.MAX_SPLINE },
+        PulleyBore.ROUND : { "boreShape" : BoreShape.ROUND },
+        PulleyBore.HEX_CUSTOM : { "boreShape" : BoreShape.HEX, "boreHexSize" : BoreHexSize.CUSTOM }
+    };
+
+/** The parameters of the bores whose size is typed in. */
+const BORE_SIZES = { PulleyBore.ROUND : "boreDiameter", PulleyBore.HEX_CUSTOM : "hexWidth" };
 
 /** The least wall between a bore and the bottoms of the teeth's grooves that isn't warned of. */
 const THIN_WALL = 1 * millimeter;
@@ -46,11 +66,16 @@ annotation { "Feature Type Name" : "Custom pulley",
 export const customPulley = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        unitSystemPredicate(definition);
+
         annotation { "Name" : "Belt type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.beltType is PulleyBeltType;
 
         annotation { "Name" : "Teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isInteger(definition.teeth, TEETH_BOUNDS);
+
+        annotation { "Name" : "Belt width", "Default" : PulleyBeltWidth._9_MM, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.beltWidth is PulleyBeltWidth;
 
         annotation { "Name" : "Width", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "Between the flanges." }
         isLength(definition.width, WIDTH_BOUNDS);
@@ -60,6 +85,9 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
 
         annotation { "Name" : "Flanges", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.flanges is boolean;
+
+        annotation { "Name" : "Flange size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.flangeSize is PulleyFlangeSize;
 
         annotation { "Name" : "Flange height", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "Past the belt's pitch line." }
         isLength(definition.flangeHeight, FLANGE_HEIGHT_BOUNDS);
@@ -73,7 +101,7 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         annotation { "Name" : "Bore", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.bore is boolean;
 
-        annotation { "Name" : "Bore type", "Default" : PulleyBore.HEX, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        annotation { "Name" : "Bore type", "Default" : PulleyBore.HEX_3_8_IN, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.boreType is PulleyBore;
 
         annotation { "Name" : "Bore diameter", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
@@ -82,11 +110,14 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         annotation { "Name" : "Hex width", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "Across the hex's flats." }
         isLength(definition.hexWidth, BORE_BOUNDS);
 
-        annotation { "Name" : "Bore offset", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "How far the bore's sides are offset outward." }
-        isLength(definition.boreOffset, BORE_OFFSET_BOUNDS);
+        annotation { "Name" : "Fit", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.fit is Fit;
 
-        annotation { "Name" : "Bore chamfer", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.boreChamfer is boolean;
+        annotation { "Name" : "Clearance", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isLength(definition.fitClearance, FIT_CLEARANCE_BOUNDS);
+
+        annotation { "Name" : "Entrance chamfer", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.entranceChamfer is boolean;
 
         annotation { "Name" : "Chamfer distance", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.chamferDistance, ENTRANCE_CHAMFER_BOUNDS);
@@ -115,6 +146,7 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
     }
     {
         const beltType = BELT_TYPES[definition.beltType];
+        definition = applyStandardSizes(definition, beltType);
         var profile = checkProfile(context, id + "error", definition, beltType);
 
         // Where the belt's pitch line sits, offset with the teeth: the flanges' slope starts at it, as Robot pulley's does
@@ -124,7 +156,8 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         const pulley = qCreatedBy(id + "teeth", EntityType.BODY);
         if (definition.flanges)
         {
-            addFlanges(context, id + "flanges", definition, profile, pulley);
+            addPulleyFlanges(context, id + "flanges", PULLEY_PLANE, definition.width, profile.pitchRadius, { "height" : definition.flangeHeight, "width" : definition.flangeWidth, "angle" : definition.flangeAngle } as PulleyFlange, pulley,
+                ["flangeHeight", "flangeWidth", "flangeAngle"]);
         }
         if (definition.bore)
         {
@@ -150,6 +183,26 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.MATERIAL, "value" : PLASTIC });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.APPEARANCE, "value" : appearance });
     });
+
+/**
+ * The definition, with the width and flange dimensions of its standard belt width and flange size, which are Robot
+ * pulley's.
+ */
+function applyStandardSizes(definition is map, beltType is BeltType) returns map
+{
+    if (definition.beltWidth != PulleyBeltWidth.CUSTOM)
+    {
+        definition.width = getBasePulleyTeethWidth(beltType, BELT_WIDTHS[definition.beltWidth], definition.unitSystem);
+    }
+    if (definition.flangeSize != PulleyFlangeSize.CUSTOM)
+    {
+        const flange = standardPulleyFlange(beltType, FLANGE_SIZES[definition.flangeSize], definition.unitSystem);
+        definition.flangeHeight = flange.height;
+        definition.flangeWidth = flange.width;
+        definition.flangeAngle = flange.angle;
+    }
+    return definition;
+}
 
 /**
  * A pulley's name: `24T 5mm HTD Pulley, 10 mm wide, hex bore (Custom)`. Its record's is the same, less its teeth and width.
@@ -182,16 +235,6 @@ function checkProfile(context is Context, id is Id, definition is map, beltType 
     throw regenError("Profile offset is too large for this belt type's teeth.", ["profileOffset"], qNonCapEntity(id + "extrude", EntityType.FACE));
 }
 
-/**
- * Whether a profile's grooves, and the fillets beside them, have a size and fit between its lands.
- */
-export predicate hasTeeth(profile is map)
-{
-    profile.grooveRadius > 0 * meter;
-    profile.filletRadius > 0 * meter;
-    profile.filletAngle != undefined;
-}
-
 function extrudeTeeth(context is Context, id is Id, definition is map, beltType is BeltType, profileOffset is ValueWithUnits)
 {
     const region = sketchPulleyProfile(context, id + "profile", PULLEY_PLANE, beltType, definition.teeth, profileOffset);
@@ -207,124 +250,51 @@ function extrudeTeeth(context is Context, id is Id, definition is map, beltType 
 }
 
 /**
- * Adds a flange to each end of the teeth, its inner face leaning away from them. Throws where it leans further than the
- * flange is wide, showing how far.
- */
-function addFlanges(context is Context, id is Id, definition is map, profile is map, pulley is Query)
-{
-    const radius = profile.pitchRadius;
-    const top = radius + definition.flangeHeight;
-    const lean = definition.flangeHeight * tan(definition.flangeAngle);
-    if (lean > definition.flangeWidth - TOLERANCE.zeroLength * meter)
-    {
-        revolveBothEnds(context, id, definition, [vector(0 * meter, radius), vector(lean, top), vector(lean, radius)]);
-        addDebugEntities(context, pulley, DebugColor.BLUE);
-        throw regenError("Flanges are too narrow for their angle, widen them or reduce it.", ["flangeHeight", "flangeWidth", "flangeAngle"],
-            qCreatedBy(id, EntityType.BODY));
-    }
-    // Square to the teeth, its inner face is one line from the axis
-    const inner = tolerantEqualsZero(lean) ? [] : [vector(0 * meter, radius)];
-    revolveBothEnds(context, id, definition, concatenateArrays([
-                    [vector(0, 0) * meter],
-                    inner,
-                    [vector(lean, top), vector(definition.flangeWidth, top), vector(definition.flangeWidth, 0 * meter)]
-                ]));
-    opBoolean(context, id + "union", {
-                "tools" : qUnion(pulley, qCreatedBy(id, EntityType.BODY)),
-                "operationType" : BooleanOperationType.UNION
-            });
-}
-
-/**
- * Revolves a closed profile about the pulley's axis, past each end of its teeth. Each of `points` is how far past the end
- * it is, then how far out from the axis.
- */
-function revolveBothEnds(context is Context, id is Id, definition is map, points is array)
-{
-    const endPlane = plane(PULLEY_PLANE.origin + PULLEY_PLANE.normal * definition.width / 2, PULLEY_PLANE.x, PULLEY_PLANE.normal);
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : endPlane });
-    skPolyline(sketch, "profile", { "points" : append(points, points[0]) });
-    skSolve(sketch);
-    opRevolve(context, id + "revolve", {
-                "entities" : qCreatedBy(id + "sketch", EntityType.FACE),
-                "axis" : line(PULLEY_PLANE.origin, PULLEY_PLANE.normal),
-                "angleForward" : 0 * radian
-            });
-    opPattern(context, id + "mirror", {
-                "entities" : qCreatedBy(id + "revolve", EntityType.BODY),
-                "transforms" : [mirrorAcross(PULLEY_PLANE)],
-                "instanceNames" : ["back"]
-            });
-    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
-}
-
-/**
- * The bore, as `cutBores` takes it: its size, and its offset, half its clearance.
+ * The bore, as `cutBores` takes it.
  */
 function pulleyBore(definition is map) returns Bore
 {
-    const shape = switch (definition.boreType) {
-                PulleyBore.ROUND : BoreShape.ROUND,
-                PulleyBore.HEX : BoreShape.HEX,
-                PulleyBore.SPLINE_XS : BoreShape.SPLINE,
-                PulleyBore.SPLINE_XL : BoreShape.SPLINE,
-                PulleyBore.MAX_SPLINE : BoreShape.SPLINE
-            };
-    const splineType = switch (definition.boreType) {
-                PulleyBore.SPLINE_XS : SplineType.SPLINE_XS,
-                PulleyBore.SPLINE_XL : SplineType.SPLINE_XL,
-                PulleyBore.MAX_SPLINE : SplineType.MAX_SPLINE,
-                PulleyBore.ROUND : undefined,
-                PulleyBore.HEX : undefined
-            };
-    const across = switch (shape) {
-                BoreShape.ROUND : definition.boreDiameter,
-                BoreShape.HEX : definition.hexWidth,
-                BoreShape.SPLINE : splineType == undefined ? undefined : splineDiameter(splineType)
-            };
-    const sizeParameter = switch (shape) {
-                BoreShape.ROUND : ["boreDiameter"],
-                BoreShape.HEX : ["hexWidth"],
-                BoreShape.SPLINE : ["boreType"]
-            };
-    return {
-                "shape" : shape,
-                "across" : across,
-                "splineType" : splineType,
-                "clearance" : definition.boreOffset * 2,
-                "fit" : tolerantEqualsZero(definition.boreOffset) ? Fit.NONE : Fit.CUSTOM,
-                // Only round and hex bores': a spline's teeth guide its shaft in, and the app's renderer can't chamfer them
-                "chamfer" : definition.boreChamfer && shape != BoreShape.SPLINE ? definition.chamferDistance : undefined,
-                "parameters" : definition.boreOffset > 0 * meter ? append(sizeParameter, "boreOffset") : sizeParameter,
-                "chamferParameters" : ["chamferDistance"]
-            } as Bore;
+    definition = mergeMaps(mergeMaps(definition, { "addBore" : true, "splineType" : SplineType.SPLINE_XS }), BORES[definition.boreType]);
+    var bore = definitionBore(definition);
+    if (bore.shape == BoreShape.SPLINE)
+    {
+        bore.chamfer = undefined;
+    }
+    bore.parameters = [BORE_SIZES[definition.boreType] ?? "boreType"];
+    if (boreHasFit(definition) && definition.fit == Fit.CUSTOM && definition.fitClearance > 0 * meter)
+    {
+        bore.parameters = append(bore.parameters, "fitClearance");
+    }
+    return bore;
 }
 
 /**
  * Adds the bosses, and cuts the bore through them and the pulley. Throws where the bore reaches the teeth, or its chamfer
- * the outside of the pulley, or its offset is more than a spline takes, and warns where it leaves little under the teeth.
+ * the outside of the pulley, or its clearance is more than a spline takes, and warns where it leaves little under the teeth.
  */
 function addBore(context is Context, id is Id, definition is map, profile is map, pulley is Query)
 {
     var bore = pulleyBore(definition);
     const halfWidth = definition.width / 2 + (definition.flanges ? definition.flangeWidth : 0 * meter);
+    // Shown as far as this past each end, where what's cut goes through everything
+    const shownDepth = { "depth" : halfWidth * 1.5 };
     const toolId = id + "boreTool";
     var tool;
     try
     {
-        tool = boreTool(context, toolId, bore, PULLEY_PLANE, halfWidth * 1.5);
+        tool = boreTool(context, toolId, mergeMaps(bore, shownDepth), PULLEY_PLANE);
     }
     catch
     {
-        // Offset past what its smallest arcs take: the bore's shown without it
+        // Past what its smallest arcs take: the bore's shown without its clearance
         bore.clearance = 0 * meter;
         bore.fit = Fit.NONE;
         addDebugEntities(context, pulley, DebugColor.BLUE);
-        throw regenError("Bore offset is too large for this spline.", ["boreOffset"], boreTool(context, id + "errorTool", bore, PULLEY_PLANE, halfWidth * 1.5));
+        throw regenError("Clearance is too large for this spline.", ["fitClearance"], boreTool(context, id + "errorTool", mergeMaps(bore, shownDepth), PULLEY_PLANE));
     }
     cleanup(context, toolId + "deleteSketch", qCreatedBy(toolId, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     const boreRadius = profileAcross(context, tool, PULLEY_PLANE) / 2;
-    const grooveBottom = profile.grooveCenterRadius - profile.grooveRadius;
+    const grooveBottom = profile.bottomRadius;
     if (boreRadius > grooveBottom - TOLERANCE.zeroLength * meter)
     {
         addDebugEntities(context, pulley, DebugColor.BLUE);

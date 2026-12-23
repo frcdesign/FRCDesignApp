@@ -6,26 +6,29 @@ A 3D printed timing pulley, centered on the origin.
 FeatureScript by Alex Kempen.
 
 Dialog
+    Unit system: Inch | Metric
     Belt type: 2mm GT2 | 3mm GT2 | 3mm HTD | 5mm HTD | RT25
     Teeth
+    Belt width: 6 mm | 9 mm | 15 mm | 18 mm | 1/2 in. | Custom
     Width
         "Between the flanges."
     Profile offset
         "How far the teeth are offset outward."
     Flanges
+    Flange size: Small | Medium | Large | Custom
     Flange height
         "Past the belt's pitch line."
     Flange width
     Flange angle
         "How far the flanges' inner faces lean away from the belt."
     Bore
-    Bore type: Round | Hex | SplineXS | SplineXL | MAXSpline
+    Bore type: 1/2 in. hex | 3/8 in. hex | SplineXS | SplineXL | MAXSpline | Round | Custom hex
     Bore diameter
     Hex width
         "Across the hex's flats."
-    Bore offset
-        "How far the bore's sides are offset outward."
-    Bore chamfer
+    Fit: Free | Close | None | Custom
+    Clearance
+    Entrance chamfer
     Chamfer distance
     Front boss
     Front boss wall
@@ -41,8 +44,7 @@ Messages
     error:   Unknown color, enter a hex code like 4DD188.
     error:   Too few teeth for this belt type, add teeth.
     error:   Profile offset is too large for this belt type's teeth.
-    error:   Flanges are too narrow for their angle, widen them or reduce it.
-    error:   Bore offset is too large for this spline.
+    error:   Clearance is too large for this spline.
     error:   Bore cuts into the teeth, shrink it or add teeth.
     error:   Bore is bigger than the pulley, shrink it or add teeth.
     error:   Bore chamfer is too big for the pulley.
@@ -52,6 +54,9 @@ Messages from core/bore.fs
     error:   Failed to cut bore.
     error:   The bore is bigger than the part.
     error:   Failed to chamfer bore.
+
+Messages from released/belt/pulleyFlange.fs
+    error:   Flanges are too narrow for their angle, widen them or reduce it.
 
 Messages from released/belt/robotPulleyCommon.fs
     error:   The profile offset is too large for this belt's teeth.

@@ -56,7 +56,7 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 
 /**
  * The part drawn from `view`, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
- * translucent layer, so what's inside the part shows; errors are last, over the rest. With `mateScale`, its mate
+ * translucent layer over the last, so what's inside the part shows. With `mateScale`, its mate
  * connectors are drawn over it, that many times the size Onshape draws them.
  */
 export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0): Image {
@@ -79,7 +79,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         layers.set(key, { color, drawn });
     }
     const image = draw(mesh, all, view, width, height, supersample, mateScale);
-    for (const { color, drawn } of [...layers.values()].sort((a, b) => a.color[3] - b.color[3])) {
+    for (const { color, drawn } of layers.values()) {
         const edgeColor = color.map((c) => c * 0.6) as Color;
         blend(image, draw(drawn, all, view, width, height, supersample, mateScale, edgeColor), color[3]);
     }

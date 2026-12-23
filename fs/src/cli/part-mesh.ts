@@ -125,7 +125,7 @@ const HIGHLIGHT_COLORS: Record<string, Color> = {
     ERROR: [0.88, 0.12, 0.12, 0.6],
     RED: [0.88, 0.12, 0.12, 0.6],
     GREEN: [0.13, 0.66, 0.27, 0.35],
-    BLUE: [0.16, 0.42, 0.89, 0.35],
+    BLUE: [0.16, 0.42, 0.89, 0.85],
     CYAN: [0.1, 0.68, 0.76, 0.35],
     MAGENTA: [0.8, 0.2, 0.7, 0.35],
     YELLOW: [0.92, 0.77, 0.1, 0.35],
@@ -146,8 +146,36 @@ export function highlightsOf(model: GeometryModel, feature: string): Highlights 
     const primitives = new Primitives();
     const lines: Highlights["lines"] = [];
     for (const each of shown.values()) addHighlight(model, each, primitives, lines);
-    const drawn = primitives.all();
+    const drawn = drawingOrder(primitives.all());
     return drawn.length || lines.length ? { primitives: drawn, lines } : undefined;
+}
+
+/**
+ * The order to draw highlights' faces in, each over the last: errors last, to show through the part they're in, unless
+ * they enclose everything else (a bore bigger than its pulley), which would be hidden under them.
+ */
+function drawingOrder(primitives: Primitive[]): Primitive[] {
+    const isError = ({ color }: Primitive) => color.join() === HIGHLIGHT_COLORS.ERROR!.join();
+    const errors = primitives.filter(isError);
+    const others = primitives.filter((each) => !isError(each)).sort((a, b) => a.color[3] - b.color[3]);
+    if (!errors.length || !others.length) return [...others, ...errors];
+    const [outer, inner] = [boundsOfPrimitives(errors), boundsOfPrimitives(others)];
+    const encloses = outer.every(([min, max], axis) => min <= inner[axis]![0] && max >= inner[axis]![1]);
+    return encloses ? [...errors, ...others] : [...others, ...errors];
+}
+
+/** The least and most of each axis. */
+function boundsOfPrimitives(primitives: readonly Primitive[]): [number, number][] {
+    return [0, 1, 2].map((axis) => {
+        let [min, max] = [Infinity, -Infinity];
+        for (const { positions } of primitives) {
+            for (let i = axis; i < positions.length; i += 3) {
+                min = Math.min(min, positions[i]!);
+                max = Math.max(max, positions[i]!);
+            }
+        }
+        return [min, max];
+    });
 }
 
 function addHighlight(model: GeometryModel, { color: name, entity }: Shown, primitives: Primitives, lines: Highlights["lines"]): void {

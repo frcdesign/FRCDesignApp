@@ -135,7 +135,7 @@ describe("fs audit", () => {
             ["customPulleys/customPulley", false, undefined],
             [target, true, { teeth: "30" }]
         ]);
-        expect(studios[0]!.record.groups?.map((group) => group.name)).toEqual(["Flanges", "Bore", "Front boss", "Back boss"]);
+        expect(studios[0]!.record.groups?.map((group) => group.name)).toEqual(["Flanges", "Bore", "Entrance chamfer", "Front boss", "Back boss"]);
         expect(studios[0]!.record.records.length).toBeGreaterThan(0);
         expect(Object.keys(sources)).toEqual(["customPulleys", "ftcCustomPulleys"]);
         expect(files).toHaveProperty("featurescripts/customPulleys/customPulley.fs");

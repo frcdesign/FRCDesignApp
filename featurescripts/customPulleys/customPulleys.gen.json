@@ -11,6 +11,7 @@
           "driver": "flanges",
           "inputs": [
             "flanges",
+            "flangeSize",
             "flangeHeight",
             "flangeWidth",
             "flangeAngle"
@@ -24,8 +25,15 @@
             "boreType",
             "boreDiameter",
             "hexWidth",
-            "boreOffset",
-            "boreChamfer",
+            "fit",
+            "fitClearance"
+          ]
+        },
+        {
+          "name": "Entrance chamfer",
+          "driver": "entranceChamfer",
+          "inputs": [
+            "entranceChamfer",
             "chamferDistance"
           ]
         },
@@ -54,9 +62,9 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_1_2_IN"
           },
-          "name": "5mm HTD Pulley, hex bore (Custom)",
+          "name": "5mm HTD Pulley, 1/2 in. hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },
@@ -64,9 +72,9 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "bore": "true",
-            "boreType": "ROUND"
+            "boreType": "HEX_3_8_IN"
           },
-          "name": "5mm HTD Pulley, round bore (Custom)",
+          "name": "5mm HTD Pulley, 3/8 in. hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },
@@ -103,6 +111,26 @@
         {
           "values": {
             "beltType": "_5_MM_HTD",
+            "bore": "true",
+            "boreType": "ROUND"
+          },
+          "name": "5mm HTD Pulley, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "true",
+            "boreType": "HEX_CUSTOM"
+          },
+          "name": "5mm HTD Pulley, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
             "bore": "false"
           },
           "name": "5mm HTD Pulley (Custom)",
@@ -113,9 +141,9 @@
           "values": {
             "beltType": "_3_MM_GT2",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_1_2_IN"
           },
-          "name": "3mm GT2 Pulley, hex bore (Custom)",
+          "name": "3mm GT2 Pulley, 1/2 in. hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },
@@ -123,9 +151,9 @@
           "values": {
             "beltType": "_3_MM_GT2",
             "bore": "true",
-            "boreType": "ROUND"
+            "boreType": "HEX_3_8_IN"
           },
-          "name": "3mm GT2 Pulley, round bore (Custom)",
+          "name": "3mm GT2 Pulley, 3/8 in. hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },
@@ -162,6 +190,26 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
+            "bore": "true",
+            "boreType": "ROUND"
+          },
+          "name": "3mm GT2 Pulley, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "true",
+            "boreType": "HEX_CUSTOM"
+          },
+          "name": "3mm GT2 Pulley, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
             "bore": "false"
           },
           "name": "3mm GT2 Pulley (Custom)",
@@ -172,9 +220,9 @@
           "values": {
             "beltType": "RT25",
             "bore": "true",
-            "boreType": "HEX"
+            "boreType": "HEX_1_2_IN"
           },
-          "name": "RT25 Pulley, hex bore (Custom)",
+          "name": "RT25 Pulley, 1/2 in. hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },
@@ -182,9 +230,9 @@
           "values": {
             "beltType": "RT25",
             "bore": "true",
-            "boreType": "ROUND"
+            "boreType": "HEX_3_8_IN"
           },
-          "name": "RT25 Pulley, round bore (Custom)",
+          "name": "RT25 Pulley, 3/8 in. hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },
@@ -215,6 +263,26 @@
             "boreType": "MAX_SPLINE"
           },
           "name": "RT25 Pulley, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "true",
+            "boreType": "ROUND"
+          },
+          "name": "RT25 Pulley, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "true",
+            "boreType": "HEX_CUSTOM"
+          },
+          "name": "RT25 Pulley, hex bore (Custom)",
           "vendor": "Custom",
           "material": "Onyx"
         },

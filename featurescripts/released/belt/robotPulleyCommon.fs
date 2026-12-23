@@ -142,6 +142,7 @@ export function getTwoBeltPulleyExtraWidth(beltType is BeltType, beltWidth is Va
  *          bigger or smaller, for a tighter or looser belt.
  * @returns {{
  *      @field landRadius {ValueWithUnits} : The lands' radius: how far out the teeth reach.
+ *      @field bottomRadius {ValueWithUnits} : How far out the grooves' bottoms are.
  *      @field grooveCenterRadius {ValueWithUnits} : How far out each groove's center is.
  *      @field grooveRadius {ValueWithUnits} : A groove's own radius. Not positive when the offset closes it.
  *      @field filletRadius {ValueWithUnits} : A fillet's radius. Not positive when the offset closes it.
@@ -166,11 +167,22 @@ export function getPulleyProfile(beltType is BeltType, teeth is number, profileO
     const fits = abs(cosine) <= 1 && acos(cosine) < 180 * degree / teeth;
     return {
             "landRadius" : landRadius,
+            "bottomRadius" : grooveCenterRadius - grooveRadius,
             "grooveCenterRadius" : grooveCenterRadius,
             "grooveRadius" : grooveRadius,
             "filletRadius" : filletRadius,
             "filletAngle" : fits ? acos(cosine) : undefined
         };
+}
+
+/**
+ * Whether a profile's grooves, and the fillets beside them, have a size and fit between its lands.
+ */
+export predicate hasTeeth(profile is map)
+{
+    profile.grooveRadius > 0 * meter;
+    profile.filletRadius > 0 * meter;
+    profile.filletAngle != undefined;
 }
 
 /**
