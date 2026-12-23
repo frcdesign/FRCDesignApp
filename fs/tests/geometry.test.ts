@@ -272,6 +272,19 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
     }
 });
 
+it("draws mate connectors over a part when asked, the size Onshape draws them", () => {
+    const mesh = meshPart(buildFeature(evaluator, "parts.fs", "drilledBlock", {}));
+    // The rows holding the blue of its Z axis, which runs from 3 to 23 pixels up from its origin
+    const blueRows = (mateScale?: number, view = "front") => {
+        const { width, height, pixels } = render(mesh, view, 300, 300, 3, mateScale);
+        const isBlue = (at: number) => pixels[at]! < 0.01 && pixels[at + 1]! < 0.01 && Math.abs(pixels[at + 2]! - 208 / 255) < 0.01;
+        return Array.from({ length: height }, (_, y) => y).filter((y) => Array.from({ length: width }, (_, x) => (y * width + x) * 3).some(isBlue)).length;
+    };
+    expect(blueRows()).toBe(0);
+    expect(Math.abs(blueRows(1) - 21)).toBeLessThanOrEqual(3);
+    expect(Math.abs(blueRows(2) - 43)).toBeLessThanOrEqual(4);
+});
+
 it("reports a failing feature's error", () => {
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(BuildError);
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(/On purpose/);

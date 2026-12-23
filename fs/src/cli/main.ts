@@ -312,6 +312,11 @@ export function makeParser(): ArgumentParser {
         default: "dark",
         help: "the dialog's Onshape theme (default: dark)"
     });
+    audit.addArgument("--set", {
+        action: "append",
+        metavar: "NAME=VALUE",
+        help: "open its dialog with a parameter set, as fs ui takes it; or, for a part set, build the configuration with an input's option, by their ids"
+    });
     audit.addArgument("--open", {
         action: "store_true",
         help: "also show it in VS Code's feature preview, when run inside VS Code"
@@ -607,7 +612,7 @@ export function parseArgs(argv: string[]): Args {
 }
 
 // Errors `main` reports as a usage error, by class name (some are defined by modules loaded only when needed)
-const USAGE_ERRORS = new Set(["ConfigError", "UsageError", "GenerateError", "UiError", "BranchError"]);
+const USAGE_ERRORS = new Set(["ConfigError", "UsageError", "GenerateError", "UiError", "BranchError", "RenderError"]);
 
 function isUsageError(error: unknown): error is Error {
     if (error instanceof ConfigError || error instanceof UsageError || error instanceof BranchError) return true;
@@ -2143,21 +2148,26 @@ async function evaluate(config: Config, args: Args): Promise<number> {
 async function audit(config: Config, args: Args): Promise<number> {
     const { auditFeature } = await import("./audit.ts");
     const { loadPartSetViews } = await import("./configurations-node.ts");
-    const { featurePartsPage } = await import("./render.ts");
+    const { featureParts, parseChoices } = await import("./render.ts");
     const path = args.file as string;
     if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
     const feature: string | null = args.feature ?? null;
-    const { page, summary } = auditFeature(config, projectOf(config), path, {
+    const choices = parseChoices((args.set as string[]) ?? []);
+    const built = await featureParts(config, path, feature, choices);
+    const { page, summary, parts, warnings } = auditFeature(config, projectOf(config), path, {
         feature,
         theme: args.theme,
         artifact: args.artifact,
         views: await loadPartSetViews(config, nodeFiles, path),
-        parts: await featurePartsPage(config, path, feature)
+        parts: built?.parts,
+        open: built?.open ?? { "": choices }
     });
     const output = args.output ? (args.output as string) : join(config.root, ".fs-audit", `${args.feature || stem(path)}.html`);
     mkdirs(dirname(resolve(output)));
     writeText(output, page);
     print(`Wrote ${displayPath(output)}: ${summary}`);
+    for (const warning of warnings) print(`Warning: ${warning}`);
+    for (const part of parts) if (part.error) print(`FAILED ${part.error}`);
     if (args.open) {
         const { openInVsCode } = await import("./audit-node.ts");
         print(openInVsCode(config.root, resolve(path), feature));

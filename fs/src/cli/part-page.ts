@@ -10,6 +10,7 @@
 
 import { htmlEscape } from "../util/text.ts";
 import { PART_PAGE_SCRIPT, PART_PAGE_STYLE } from "./assets.ts";
+import { MATE_GLYPH } from "./mate-glyph.ts";
 import type { PageMesh } from "./page-mesh.ts";
 
 const THREE = "https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js";
@@ -46,9 +47,8 @@ export interface PartPage {
 /**
  * The viewer page of `entries`. With none, it shows `status` until a host posts it parts.
  *
- * A host (`fs audit`'s page, VS Code's preview) can post it `{fsParts: {parts, show}}` to show other parts (`show` the
- * key of the one to show), `{fsShow: {target, values}}` for the part a configuration panel chose, and `{fsStatus: text}`
- * for a note (empty clears it).
+ * A host (VS Code's preview) can post it `{fsParts: {parts, show}}` to show other parts (`show` the key of the one to
+ * show), and `{fsStatus: text}` for a note (empty clears it).
  */
 export function partPage(title: string, entries: readonly PageEntry[], options: { artifact?: boolean; status?: string } = {}): PartPage {
     const data = JSON.stringify({ parts: entries, ...(options.status ? { status: options.status } : {}) });
@@ -79,7 +79,7 @@ export function partPage(title: string, entries: readonly PageEntry[], options: 
   <section class="panel sheet" id="sheet"></section>
 </div>`;
     const inline = options.artifact ? "" : `<script type="application/json" id="parts-data">${safe(data)}</script>`;
-    const scripts = `<script src="${THREE}"></script>\n<script src="${ORBIT}"></script>\n${inline}\n<script>${safe(PART_PAGE_SCRIPT)}</script>`;
+    const scripts = `<script src="${THREE}"></script>\n<script src="${ORBIT}"></script>\n${inline}\n<script>const MATE_GLYPH = ${JSON.stringify(MATE_GLYPH)};\n${safe(PART_PAGE_SCRIPT)}</script>`;
     const head =
         `<title>${htmlEscape(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n` +
         `<style>${PART_PAGE_STYLE}</style>`;

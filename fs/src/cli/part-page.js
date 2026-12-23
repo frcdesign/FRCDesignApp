@@ -45,55 +45,55 @@
     camera.updateProjectionMatrix();
   }
 
-  // A mate connector as Onshape draws one: a circle in its XY plane, filled, and a dot at its origin; selected, its
-  // triad (X red, Y green, Z blue). Drawn over the part, the same size on screen at any zoom.
-  const MATE_PX = 13;
-  const INK = 0x343a40, HOVER = 0xf76707, SELECTED = 0x228be6;
+  // A mate connector as Onshape draws one (MATE_GLYPH, from mate-glyph.ts), over the part, the same size at any zoom
+  const HOVER = 0xf76707, SELECTED = 0x228be6;
   const AXES = [[[1, 0, 0], 0xe03131], [[0, 1, 0], 0x2f9e44], [[0, 0, 1], 0x1c7ed6]];
+  const srgb = (color) => new THREE.Color().setRGB(...color).convertSRGBToLinear();
   function glyph(mc) {
     const g = new THREE.Group();
     const x = new THREE.Vector3(...mc.xAxis).normalize(), z = new THREE.Vector3(...mc.zAxis).normalize();
     const y = z.clone().cross(x);
     g.matrixAutoUpdate = false;
-    g.userData = { origin: new THREE.Vector3(...mc.origin), basis: new THREE.Matrix4().makeBasis(x, y, z) };
-    const flat = (geometry, color, opacity, order) => {
-      const m = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, side: THREE.DoubleSide }));
-      m.renderOrder = order;
-      g.add(m);
-      return m;
-    };
-    g.userData.disc = flat(new THREE.CircleGeometry(1, 40), 0xffffff, 0.82, 10);
-    g.userData.ring = flat(new THREE.RingGeometry(0.8, 1, 40), INK, 1, 11);
-    g.userData.dot = flat(new THREE.CircleGeometry(0.26, 20), INK, 1, 11);
-    const triad = new THREE.Group();
-    for (const [dir, color] of AXES) {
-      const arrow = new THREE.ArrowHelper(new THREE.Vector3(...dir), new THREE.Vector3(), 3.4, color, 0.9, 0.5);
-      arrow.traverse((m) => { if (m.material) { m.material.depthTest = false; m.material.transparent = true; } m.renderOrder = 12; });
-      triad.add(arrow);
+    g.userData = { origin: new THREE.Vector3(...mc.origin), basis: new THREE.Matrix4().makeBasis(x, y, z), outline: [] };
+    const over = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, side: THREE.DoubleSide });
+    const add = (mesh, order) => { mesh.renderOrder = order; g.add(mesh); return mesh; };
+    // Unseen: what a tap or the pointer hits
+    g.userData.disc = add(new THREE.Mesh(new THREE.CircleGeometry(MATE_GLYPH.radius * 1.2, 40), over(0xffffff, 0)), 10);
+    const fill = new THREE.BufferGeometry();
+    fill.setAttribute("position", new THREE.Float32BufferAttribute(MATE_GLYPH.fill.triangles.flat(2), 3));
+    add(new THREE.Mesh(fill, over(srgb(MATE_GLYPH.fill.color), MATE_GLYPH.fill.alpha)), 11);
+    for (const stroke of MATE_GLYPH.strokes) {
+      // A cylinder a segment, so a stroke is as wide from any side
+      const mesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(stroke.width / 2, stroke.width / 2, 1, 8), over(srgb(stroke.color), 1), stroke.points.length - 1);
+      for (let i = 0; i + 1 < stroke.points.length; i++) {
+        const from = new THREE.Vector3(...stroke.points[i]), along = new THREE.Vector3(...stroke.points[i + 1]).sub(from), length = along.length();
+        const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), along.clone().normalize());
+        mesh.setMatrixAt(i, new THREE.Matrix4().compose(from.addScaledVector(along, 0.5), turn, new THREE.Vector3(1, length, 1)));
+      }
+      mesh.frustumCulled = false;
+      add(mesh, 12);
+      if (stroke.outline) g.userData.outline.push([mesh.material, mesh.material.color.clone()]);
     }
-    triad.visible = false;
-    g.userData.triad = triad;
-    g.add(triad);
     return g;
   }
 
   function placeGlyphs() {
-    const world = (camera.top - camera.bottom) / camera.zoom / Math.max(stage.clientHeight, 1);
-    const s = MATE_PX * world;
+    // A pixel, in the part's meters
+    const s = (camera.top - camera.bottom) / camera.zoom / Math.max(stage.clientHeight, 1);
     for (const g of glyphs) {
       g.matrix.copy(g.userData.basis).scale(new THREE.Vector3(s, s, s)).setPosition(g.userData.origin);
       g.matrixWorldNeedsUpdate = true;
     }
   }
 
-  // Selected, a connector is blue and shows its triad; under the pointer, orange, as Onshape highlights what it would pick
+  // Selected, a connector's outline is blue; under the pointer, orange, as Onshape highlights what it would pick
   function paintGlyphs() {
     glyphs.forEach((g, j) => {
-      const on = j === state.selected;
-      g.userData.triad.visible = on;
-      const color = on ? SELECTED : j === state.hovered ? HOVER : INK;
-      g.userData.ring.material.color.setHex(color);
-      g.userData.dot.material.color.setHex(color);
+      for (const [material, ink] of g.userData.outline) {
+        if (j === state.selected) material.color.setHex(SELECTED);
+        else if (j === state.hovered) material.color.setHex(HOVER);
+        else material.color.copy(ink);
+      }
     });
   }
 
@@ -334,24 +334,8 @@
     stage.classList.toggle("stale", !!html);
   }
 
-  // The configuration a configuration panel chose (every input's value): the part built for it, or a note saying
-  // how to build it. The best match is the one agreeing on the most inputs, all its own.
-  function showConfiguration(target, values) {
-    if (!state.data) return;
-    let best = -1, most = -1;
-    state.data.parts.forEach((entry, i) => {
-      if (entry.target !== target || !entry.configuration) return;
-      const keys = Object.keys(entry.configuration);
-      if (keys.every((k) => values[k] === entry.configuration[k]) && keys.length > most) { best = i; most = keys.length; }
-    });
-    if (best >= 0) { show(best); return; }
-    const sets = Object.entries(values).map(([k, v]) => `--set ${k}=${v}`).join(" ");
-    notice(`This configuration wasn't built for this page. To see it: <code>npm run fs -- render ${esc(target)} ${esc(sets)}</code>`);
-  }
-
   window.addEventListener("message", (event) => {
     const message = event.data || {};
-    if (message.fsShow) showConfiguration(message.fsShow.target, message.fsShow.values);
     if (message.fsParts) load(message.fsParts, message.fsParts.show);
     if (message.fsStatus !== undefined) notice(message.fsStatus ? esc(message.fsStatus) : null);
   });

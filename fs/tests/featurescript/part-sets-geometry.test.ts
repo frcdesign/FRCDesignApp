@@ -7,8 +7,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { beforeAll, expect, it } from "vitest";
+import { PICTURE_VIEWS } from "../../src/cli/audit.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
-import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { build, configuration, featureParts, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -113,9 +114,20 @@ it("builds the part a configuration panel chooses, and an audit's parts", async 
     expect(part.configuration).toMatchObject({ vendor: "GENERIC", bore: "HEX" });
     expect(part.configuration.seal).not.toBe("NOT_AN_OPTION");
     expect(part.key).toBe(`bearings/bearing:${part.label}`);
-    const page = await featurePartsPage(config, join(config.codeDir, "bearings", "bearings.fs"));
-    for (const target of ["bearings/bearing", "bearings/specialtyBearing", "ftcBearings/bearing"]) expect(page).toContain(`"target":"${target}"`);
-    expect(await featurePartsPage(config, join(config.codeDir, "uiTestBench", "uiTestBench.local.fs"))).toBeUndefined();
+    const path = join(config.codeDir, "bearings", "bearings.fs");
+    // What's chosen, then the default; a studio which doesn't offer the choices has its default alone
+    const { parts, open } = (await featureParts(config, path, "libraryBearing", { vendor: "WCP", bore: "ROUND", size: "MM_35" }))!;
+    expect(parts.map((each) => [each.target, each.configuration.vendor])).toEqual([
+        ["bearings/bearing", "WCP"],
+        ["bearings/bearing", "GENERIC"],
+        ["bearings/specialtyBearing", "GENERIC"],
+        ["ftcBearings/bearing", "GOBILDA"]
+    ]);
+    expect(Object.keys(open)).toEqual(["bearings/bearing"]);
+    expect(parts[0]!.facts).toContainEqual(["Part number", "WCP-1471", expect.stringMatching(/^https:/)]);
+    for (const [view] of PICTURE_VIEWS) expect(parts[0]!.pictures[view]).toMatch(/^data:image\/png;base64,/);
+    await expect(featureParts(config, path, "libraryBearing", { size: "NOT_AN_OPTION" })).rejects.toThrow("isn't offered");
+    expect(await featureParts(config, join(config.codeDir, "uiTestBench", "uiTestBench.local.fs"))).toBeUndefined();
 }, 120_000);
 
 it("a release's render source renders alone what the repo renders", async () => {
