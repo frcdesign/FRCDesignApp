@@ -40,8 +40,13 @@ it.each(models)(
         const [part] = metadata(built).parts as { volume: number; name: string }[];
         expect(part!.name).toBe(wheel.name);
         expect(Math.abs((part!.volume * 1e9) / size.volume - 1)).toBeLessThan(kind.tolerance);
-        // The crown and the ring of tread on each face
-        if (TREADS[model]) expect(built.faceProperties.size).toBeGreaterThanOrEqual(3);
+        const tread = TREADS[model];
+        if (!tread) return;
+        // Its tread's faces stop where the hub starts
+        const painted = [...built.faceProperties.keys()].map((tid) => built.entities.get(tid)!.handle);
+        const nearest = (radius: number) => Math.min(...painted.map((face) => built.solids.distance("FACE", face, [radius / 1000, 0, size.width / 2000])));
+        expect(nearest(tread.diameter / 2 + 1)).toBeLessThan(1e-6);
+        expect(nearest(tread.diameter / 2 - 1)).toBeGreaterThan(0.5e-3);
     },
     120_000
 );

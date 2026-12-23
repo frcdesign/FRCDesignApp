@@ -270,6 +270,8 @@ operation fails the feature.
     pockets' floors is folded into the pockets' depth.
   - The Thrifty Bot's 3 in wheel's recesses are drafted too, across its pockets' edges. They're built straight, with the
     pockets 0.2 mm inside them.
+  - AndyMark's Stealth wheels' hubs are flush with their treads, built 0.02 mm below them (`HUB_STEP`): flush faces merge
+    into one, of one color.
   - The pockets' outer corners are square on The Thrifty Bot's 3 in wheel (filleted to 1 mm) and AndyMark's 3 in Stealth
     wheels (filleted to 0.5 mm).
 - Left out of the Compliant Wheels folder:
