@@ -153,19 +153,21 @@ A window's side drawn as two arcs round the axis is one circle. A short arc runn
 part of that side. Circles meeting at a corner with no fillet, which measure a hair apart, are sized to touch. Each
 wheel builds within 1.7% of its model's volume.
 
-`star` lists WCP's, AndyMark's and the Entrapption star wheels, and REV's flap wheels. A star's teeth are measured
-off its model's thickest layer of cuts, by sampling the section there:
+`star` lists WCP's, AndyMark's and the Entrapption star wheels, and REV's flap wheels. `lib/star.ts` holds each one's
+dimensions, measured once off its vendor's STEP file:
 
-- The teeth's count and angle, from the material round a circle.
-- The flanks' straight middle, fitted as a line, and the root, along the gap's axis.
-- Its fillets: the longest arcs at each end of the teeth.
+- The teeth's count, and their flanks: straight, from one width at the root to another at the tip.
+- The fillets at the teeth's roots and tips.
+- The teeth's thickness along the axis, at the hub and at the tip.
+- The hub's radius, out to which the wheel is its full width, and a recess round the bore where it has one.
 
-The teeth's thickness along the axis is measured through the layers. It's sampled at five places across a tooth, so
-a rib or groove on its faces counts by its share of the tooth's width, as REV's 4 in flap wheels' ribs do. Samples
-under 80% of the thickest, where a rounded tip falls away, are left out, and a line is fitted to the rest. The hub's
-thickness comes from the outline. The hub radius holds the hub's volume, less pockets and lettering cut from it. A
-taper under 0.3 mm is built flat: OpenCascade fails intersecting a cone so nearly flat. With an even count a tooth
-points along X; with an odd one, two teeth straddle X, as the vendors' models have them.
+With an even count a tooth points along X; with an odd one, two teeth straddle X, as the vendors' models have them.
+
+`stealth` lists AndyMark's Stealth wheels, The Thrifty Bot's 3 in solid wheel and REV's 2 in ION grip wheels.
+`lib/stealth.ts` holds each size's rim, recess, pockets and holes, and each model's bore. `buildStealthWheel` revolves
+the rim and hub, recess and all. Then it cuts the pockets, leaving a boss round each hole they reach, then the holes and
+the bore. The recess's walls are straight, and stay clear of the pockets' edges: brepkit can't cut a filleted pocket
+beside a drafted wall.
 
 `flywheel` lists the flywheels. `lib/flywheel.ts` reads a bolt circle, rings and windows off the layers, and each
 face's chamfer off the outline. A run of three or more layers from a face, each holding a ring round the hub, is a
@@ -257,13 +259,17 @@ operation fails the feature.
 - REV's catalog says its 2 in compliant wheels on hex are 1 in wide; their models measure 12.7 mm.
 - REV-21-6555's spline bore measures r 12.6 to 16.0 mm, smaller than the MAXSpline bore it's built with, which REV's 3
   and 4 in wheels match. It builds 1.0% under its model's volume.
-- Star wheels build within 2.6% of their models' volumes; REV's 6 in flap wheels are 2.5% over, its 4 in ones 1.7%
-  over, the rest under 2%. What they leave out:
+- Star wheels build within 2.6% of their models' volumes, and Stealth, solid and grip wheels within 1%. What they leave
+  out:
   - WCP's 9 and 2 tooth stars thin toward their tips in 0.3 mm terraces, built as a taper.
   - AndyMark's stars' flanks step 0.06 mm near r25, and its 5 in stars have 0.46 mm ribs across their flanks.
   - REV's flap wheels' tips are crowned, and their hubs stand 0.1 mm proud.
   - REV's 4 in flap wheels' hubs hold a seam 0.02 mm wide round the bore, and six slots as thin. Their rows of ribs
     0.25 mm proud of each flap are built as the flap's thickness.
+  - Stealth wheels' recesses have walls drafted about 2°, built straight at their middle radius. A fillet at their
+    pockets' floors is folded into the pockets' depth.
+  - The Thrifty Bot's 3 in wheel's recesses are drafted too, across its pockets' edges. They're built straight, with the
+    pockets 0.2 mm inside them, and the pockets' outer corners, filleted to 1 mm, are square.
 - Left out of the Compliant Wheels folder:
   - WCP's 6 spoke 4 in wheels on 1/2 in hex (WCP-1076 to WCP-1078) and its 3 and 4 in round stretch 6 spoke wheels
     (WCP-1412 to WCP-1417): their STEP files are flat plates 3 mm thick, the Wheels document lacks them, and WCP

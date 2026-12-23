@@ -11,8 +11,9 @@ import(path : "wheels/wheelGeometry.fs", version : "");
  *
  * Its rim is `rimWidth` wide, its faces rounding at `faceDiameter` into a crown from `edgeDiameter`, `edgeWidth` apart,
  * to `diameter`. A rim narrower than `width` sits on a hub `hubDiameter` across, chamfered out to `hubBaseDiameter`.
- * Each of `recesses` is an annulus sunk `depth` into the face on its `side`, its walls drafted. `pockets` are windows
- * (`windowSection`) cut between each of their `depths`, round a boss at each hole they reach, and `holes` go through.
+ * Each of `recesses` is an annulus between radii `inner` and `outer`, sunk `depth` into the face on its `side`. `pockets`
+ * are windows (`windowSection`) cut between each of their `depths`, round a boss at each hole they reach, and `holes` go
+ * through.
  */
 export function buildStealthWheel(context is Context, id is Id, model is map) returns Query
 {
@@ -113,8 +114,8 @@ function faceProfile(model is map, side is number) returns array
             const floor = side * (half - recess.depth / millimeter);
             points = concatenateArrays([points, [
                             vector(recess.inner / millimeter, side * half),
-                            vector(recess.innerFloor / millimeter, floor),
-                            vector(recess.outerFloor / millimeter, floor),
+                            vector(recess.inner / millimeter, floor),
+                            vector(recess.outer / millimeter, floor),
                             vector(recess.outer / millimeter, side * half)
                         ]]);
         }
