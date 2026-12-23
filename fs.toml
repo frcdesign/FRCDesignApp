@@ -155,3 +155,24 @@ title = "FTC Printed Belts"
 folder = "printedBelts"
 definition = "ftcPrintedBeltTables.ts"
 frontend = "configlib-pulleys"
+
+# Tube plugs from WCP, REV, The Thrifty Bot, Swyft, SDS and Last Anvil. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.tubePlugs]
+title = "Tube Plugs"
+folder = "tubePlugs"
+definition = "tubePlugTables.ts"
+
+# FRCDesignLib's elevator blocks, each one part that looks like its whole kit. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.elevatorBlocks]
+title = "Elevator Blocks"
+folder = "elevatorBlocks"
+definition = "blockTables.ts"
+
+# WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles. Not released yet: give it its
+# FRCDesignLib document as its frontend.
+[parts.tensioners]
+title = "Tensioners"
+folder = "tensioners"
+definition = "tensionerTables.ts"
