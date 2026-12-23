@@ -636,9 +636,12 @@ interface DailyMetricPoint {
     targets: UseTargets;
 }
 
+/** A source the dashboard lists: a FeatureScript parts run counts as Auto Assembly. */
+type ListedUseSource = Exclude<UseSource, UseSource.FEATURESCRIPT_PARTS>;
+
 /** Lifetime uses started from one part of the app. */
 interface UseSourceUsage {
-    source: UseSource;
+    source: ListedUseSource;
     count: number;
     /** How many of those were quick inserts, from a row's own Insert or Derive button. */
     quickInsertCount: number;
@@ -1316,7 +1319,7 @@ no foreign key crosses between them):
    copy it replaced, source `edit`, which the dashboard's source mix lists as
    **Edit parts**; a FeatureScript parts run calls `recordDeclaredInserts`,
    an insert per part it placed, source `featurescript_parts`, which the
-   source mix lists as **FeatureScript parts**;
+   source mix counts as **Auto Assembly** (`getSources`);
    `POST /api/step-export` calls `trackDownload` once Onshape accepts the
    export (see [download.md](./download.md)); `/init`'s
    handoff calls `POST /api/app-open`, which calls `trackAppOpen`; the
@@ -1591,6 +1594,9 @@ value.
   launched the app from. Attributing it to the library the person happened to
   have open would say more about their last tab than about anything real, so
   `library_id` is null and the run rolls up into a table of its own.
+- **FeatureScript parts are Auto Assembly on the dashboard.** Placing them is
+  one of the things Auto Assembly does, not another way people use the app.
+  The log and `daily_source_metrics` keep the two sources apart.
 - **A FeatureScript add is not a use.** A feature is no library's part, so
   it counts toward no library's uses, users or parts, and rolls up into tables
   of its own; the owner reads them in each feature's card

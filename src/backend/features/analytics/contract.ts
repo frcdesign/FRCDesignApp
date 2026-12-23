@@ -70,9 +70,12 @@ export interface DailyMetricPoint {
     targets: UseTargets;
 }
 
+/** A source the dashboard lists: a FeatureScript parts run counts as Auto Assembly. */
+export type ListedUseSource = Exclude<UseSource, UseSource.FEATURESCRIPT_PARTS>;
+
 /** Lifetime uses started from one part of the app. */
 export interface UseSourceUsage {
-    source: UseSource;
+    source: ListedUseSource;
     count: number;
     /** How many of those were quick inserts, from a row's own Insert or Derive button. */
     quickInsertCount: number;
