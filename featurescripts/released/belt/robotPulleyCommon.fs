@@ -107,8 +107,8 @@ export function getBasePulleyTeethWidth(beltType is BeltType, beltWidth is Value
     if (beltType == BeltType.RT25)
     {
         // Okay to hard code this conversion since RT25 belts are always the same width
-        // Comes out to 16 mm, or 0.63 inches
-        return unitSystemValue(unitSystem, 0.0625 * inch, ceil(beltWidth, 1 * millimeter) + 3 * millimeter);
+        // Comes out to 16 mm, or 0.625 inches
+        return unitSystemValue(unitSystem, 0.625 * inch, ceil(beltWidth, 1 * millimeter) + 3 * millimeter);
     }
     // This applies to belts of various widths, but assume a 15 mm HTD belt as an example
     return unitSystemValue(unitSystem, ceil(beltWidth, 0.0625 * inch) + 0.0625 * inch, beltWidth + 2 * millimeter);
