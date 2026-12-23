@@ -130,6 +130,27 @@ describe("settlePart", () => {
         ).toEqual({ vendor: "MCMASTER", size: "NO_10_32", type: "NYLOCK" });
     });
 
+    it("takes Generic's nut under any vendor's screw, but a vendor chosen", () => {
+        const [nut] = FASTENER_SET.catalog.nuts.filter(
+            (each) => each.size === "NO_10_32" && each.type === "NYLOCK"
+        );
+        const set = {
+            ...FASTENER_SET,
+            catalog: {
+                ...FASTENER_SET.catalog,
+                nuts: ["MCMASTER", GENERIC, "WCP"].map((vendor) => ({
+                    ...nut,
+                    vendor
+                }))
+            }
+        };
+        const wcp = { vendor: "WCP", size: "NO_10_32" };
+        const vendorOf = (choice: { vendor?: string }) =>
+            settlePart(set, FastenerKind.NUT, choice, wcp)?.vendor;
+        expect(vendorOf({})).toBe(GENERIC);
+        expect(vendorOf({ vendor: "WCP" })).toBe("WCP");
+    });
+
     it("resolves a hidden input to the one option made", () => {
         // WCP's #10 washers are black alone, so its Finish is hidden at the default, stainless
         const washer = settlePart(
