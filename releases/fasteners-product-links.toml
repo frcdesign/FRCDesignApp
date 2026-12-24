@@ -1,0 +1,3 @@
+name = "fasteners"
+bump = "patch"
+description = "Links REV's screws to their product page rather than a search"
