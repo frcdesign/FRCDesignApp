@@ -14,13 +14,12 @@ import type { CosmeticThread } from "./cosmetic-thread.ts";
 export type Color = [number, number, number, number];
 
 export const DEFAULT_COLOR: Color = [0.62, 0.64, 0.68, 1];
-/** The colors of a run's parts that have none of their own, in turn: none is blue, as previews are. */
+/** The colors of a run's parts that have none of their own, in turn: Mantine's, lighter than a preview's blue. */
 export const RUN_COLORS: readonly Color[] = [
-    [0.95, 0.62, 0.25, 1],
-    [0.25, 0.7, 0.6, 1],
-    [0.62, 0.48, 0.83, 1],
-    [0.93, 0.8, 0.35, 1],
-    [0.9, 0.47, 0.47, 1]
+    [0.65, 0.8, 1, 1],
+    [0.71, 0.64, 1, 1],
+    [0.4, 0.73, 0.87, 1],
+    [1, 0.53, 0.77, 1]
 ];
 export const EDGE_COLOR: Color = [0.08, 0.09, 0.11, 1];
 
