@@ -17,6 +17,14 @@ describe("getIssueTitle", () => {
             })
         ).toBe(expected);
     });
+
+    it("says whether an element or the document failed to load", () => {
+        const type = BuildIssueType.LOAD_FAILED;
+        expect(getIssueTitle({ type, reason: "boom" })).toBe(
+            "Element failed to load"
+        );
+        expect(getIssueTitle({ type })).toBe("Document failed to load");
+    });
 });
 
 describe("getIssueDescription", () => {

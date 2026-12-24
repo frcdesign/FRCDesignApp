@@ -4458,7 +4458,10 @@
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",
       "bottomMateConnector": "bottomMateConnector",
-      "location": null,
+      "location": {
+        "documentId": "836cd26e60025118646fa104",
+        "elementId": "863f527f5777b6080de7d25e"
+      },
       "records": [
         {
           "values": {

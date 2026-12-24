@@ -42,7 +42,10 @@ export function getIssueTitle(issue: BuildIssue): string {
         case BuildIssueType.NOT_PUBLIC:
             return m.buildIssueNotPublic();
         case BuildIssueType.LOAD_FAILED:
-            return m.buildIssueLoadFailed();
+            // Only an element's carries why.
+            return issue.reason === undefined
+                ? m.buildIssueLoadFailed()
+                : m.buildIssueElementLoadFailed();
         case BuildIssueType.NOT_LOADED:
             return m.buildIssueNotLoaded();
     }
