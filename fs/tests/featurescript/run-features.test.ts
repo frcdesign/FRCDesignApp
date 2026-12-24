@@ -7,6 +7,7 @@ import { beforeAll, expect, it } from "vitest";
 import * as tables from "../../../featurescripts/released/bearing/robotBearingTables.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { drawExample, EXAMPLE_SUFFIX, runExample } from "../../src/cli/examples.ts";
+import { meshRun } from "../../src/cli/part-mesh.ts";
 import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
 import type { Node } from "../../src/cli/tables.ts";
 import { featureStatus } from "../../src/eval/build-part.ts";
@@ -206,4 +207,14 @@ it.each(EXAMPLES)("draws the example of %s, with nothing wrong", (feature) => {
     const size = (png: string): number[] => [16, 20].map((at) => Buffer.from(png, "base64").readUInt32BE(at));
     expect(size(small)).toEqual([70, 40]);
     expect(size(large)).toEqual([300, 300]);
+}, 60_000);
+
+it("draws each part of a run in its own color, but for a feature's own", () => {
+    const colors = (feature: string) => {
+        const drawn = meshRun(runExample(config, evaluator, `${feature}.fs`, resolve(`featurescripts/${feature}${EXAMPLE_SUFFIX}`)));
+        return new Set(drawn.primitives.map(({ color }) => color.join()));
+    };
+    expect(colors("released/multiExtrude/multiExtrude").size).toBe(3);
+    const [spacer] = colors("released/spacer/robotSpacer");
+    expect(spacer).toBe([0x4d, 0xd1, 0x88, 0xff].map((channel) => channel / 255).join());
 }, 60_000);

@@ -14,6 +14,14 @@ import type { CosmeticThread } from "./cosmetic-thread.ts";
 export type Color = [number, number, number, number];
 
 export const DEFAULT_COLOR: Color = [0.62, 0.64, 0.68, 1];
+/** The colors of a run's parts that have none of their own, in turn: none is blue, as previews are. */
+export const RUN_COLORS: readonly Color[] = [
+    [0.95, 0.62, 0.25, 1],
+    [0.25, 0.7, 0.6, 1],
+    [0.62, 0.48, 0.83, 1],
+    [0.93, 0.8, 0.35, 1],
+    [0.9, 0.47, 0.47, 1]
+];
 export const EDGE_COLOR: Color = [0.08, 0.09, 0.11, 1];
 
 export interface Primitive {
@@ -216,18 +224,22 @@ export function highlightMesh(highlights: Highlights): PartMesh {
     return { primitives: [], edges: [], highlights, mateConnectors: [], bounds: [side(Math.min), side(Math.max)], metallic: 0 };
 }
 
-/** Meshes a built part's parts, within a deflection relative to its size (`quality` > 1 finer). Fine enough to zoom into a preview's model. */
-export function meshPart(model: GeometryModel, quality = 1): PartMesh {
+/**
+ * Meshes a built part's parts, within a deflection relative to its size (`quality` > 1 finer). Fine enough to zoom into a
+ * preview's model. Parts without an appearance take `defaults` in turn.
+ */
+export function meshPart(model: GeometryModel, quality = 1, defaults: readonly Color[] = [DEFAULT_COLOR]): PartMesh {
     const parts = partsOf(model);
     const bounds = boundsOf(model, parts);
     const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075 / quality;
     const groups = new Primitives();
     const threads = cosmeticThreads(model);
     const edges: Vec3[][] = [];
+    let uncolored = 0;
     for (const body of parts) {
         const solid = body.shape!.solid!;
         const meshes = model.solids.mesh(solid, deflection, 0.15 / quality);
-        const bodyColor = colorOf(body.properties.get("APPEARANCE")) ?? DEFAULT_COLOR;
+        const bodyColor = colorOf(body.properties.get("APPEARANCE")) ?? defaults[uncolored++ % defaults.length]!;
         for (const tid of body.faces) {
             const color = colorOf(model.faceProperties.get(tid)?.get("APPEARANCE")) ?? bodyColor;
             groups.add(color, meshes.get(model.entities.get(tid)!.handle)!, threads.get(tid));
@@ -248,7 +260,7 @@ export function meshPart(model: GeometryModel, quality = 1): PartMesh {
 /** A feature that ran: its parts, and what it draws while its dialog is open, like Show preview's parts, in place among them. */
 export function meshRun({ model, feature }: { model: GeometryModel; feature: string }): PartMesh {
     const highlights = highlightsOf(model, feature);
-    return { ...meshPart(model), highlights: highlights && { ...highlights, occluded: true } };
+    return { ...meshPart(model, 1, RUN_COLORS), highlights: highlights && { ...highlights, occluded: true } };
 }
 
 function hex(color: Record<string, unknown>): string {

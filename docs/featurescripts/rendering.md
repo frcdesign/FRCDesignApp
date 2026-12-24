@@ -58,6 +58,7 @@ It goes as someone adding the feature would (`runFeature` in `fs/src/cli/run-fea
 and editing logic runs. Then each selection and `--set` choice is made in turn, with editing logic after each. Editing
 logic that throws leaves the definition alone and is reported. The PNG shows what the feature draws while its dialog is
 open, like Show preview's parts, in place: the part hides what's inside it, where an error's highlights show through.
+Parts the feature gives no appearance are each drawn in a color of their own.
 
 A scene is a `.fs` file for what the feature is added to. It exports `scene(context, id)`, which builds sketches or
 parts and returns a map of selections, and any other values, by parameter. Without one, every selection is empty.
