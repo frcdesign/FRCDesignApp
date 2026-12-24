@@ -41,11 +41,13 @@ export interface Item {
 export class Import {
     constructor(
         readonly path: string,
-        readonly exported = false
+        readonly exported = false,
+        /** Imported into this namespace, as an image tab is for its `BLOB_DATA`. */
+        readonly namespace?: string
     ) {}
 
     renderWith(resolve: Resolver): string {
-        const prefix = this.exported ? "export " : "";
+        const prefix = (this.exported ? "export " : "") + (this.namespace === undefined ? "" : `${this.namespace}::`);
         return `${prefix}import(path : "${resolve(this.path)}", version : "");\n`;
     }
 }
@@ -99,9 +101,9 @@ export interface Generated {
     skipped?: string;
 }
 
-/** Whether a `.ts` file in the code folder is a definition (not a test or a declaration file). */
+/** Whether a `.ts` file in the code folder is a definition (not a test, a declaration file, or a module in a `lib/` folder). */
 export function isDefinition(path: string): boolean {
-    return path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.endsWith(".d.ts");
+    return path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.endsWith(".d.ts") && !/(^|\/)lib\//.test(path);
 }
 
 /**
