@@ -30,6 +30,7 @@
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -98,6 +99,8 @@ export const SNAPSHOT = JSON.parse(definitionFiles().readText(SNAPSHOT_PATH));
 
 export const INCH = 0.0254;
 
+const productPage = productPages(definitionFiles(), dirname(FOLDER));
+
 type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 const indexOf = (values: readonly string[], value: string): number => values.indexOf(value);
@@ -144,9 +147,8 @@ export const BearingBore = new Enum("BearingBore", ["HEX", "ROUNDED_HEX", "ROUND
 export const BearingSeal = new Enum("BearingSeal", ["SHIELDED", "SEALED", "OPEN"], { SHIELDED: "Shielded", SEALED: "Sealed", OPEN: "Open" });
 // Which studio's bearings the feature builds from: each Part Studio fixes it, so an input it hides resolves to the one
 // bearing that studio makes there, though another studio makes more
-export const BearingCatalog = new Enum("BearingCatalog", ["FRC", "FRC_SPECIALTY", "FTC"], {
+export const BearingCatalog = new Enum("BearingCatalog", ["FRC", "FTC"], {
     FRC: "FRC",
-    FRC_SPECIALTY: "FRC specialty",
     FTC: "FTC"
 });
 // Each bearing's material, as robotProperties.fs's constant and as Onshape names it: steel, but some of McMaster-Carr's
@@ -443,7 +445,7 @@ function frcVendorBearings(): [Bearings, KeyMap<Key, [Bearing, string]>] {
                 continue;
             }
             const bearing = parseDimensions(type, options.Dimensions!);
-            stocked.set([vendor, ...bearing.key], [bearing, new Stock(partNumber, record.url ?? null)]);
+            stocked.set([vendor, ...bearing.key], [bearing, new Stock(partNumber, productPage(vendor, partNumber) ?? record.url ?? null)]);
         }
     }
     return [stocked, standard];
@@ -517,8 +519,7 @@ export function mcmasterUrl(partNumber: string): string {
     return `https://www.mcmaster.com/${partNumber}/`;
 }
 
-// A bearing costing more, which no other vendor sells, is a specialty bearing teams don't buy: McMaster-Carr's tables are
-// full of them
+// A bearing costing more, which no other vendor sells, is one teams don't buy: McMaster-Carr's tables are full of them
 export const MCMASTER_MAX_PRICE = 20;
 
 /**
@@ -684,61 +685,8 @@ export const ENUMS: Record<string, [string, Enum, string]> = {
 
 export const SEAT_MATE_CONNECTOR = "mateConnector";
 
-// Bearings teams use, by type, bore, size, and dimensions: every size inserted from FRCDesign's library 150 times or more
-// in a year (`fs cots`, to 2026-11-16, its vendors' uses summed), which is 98% of its flanged bearings' uses and 90% of
-// its radial bearings'; and the flanged bearings which clear a #10 screw, 5 mm and REV's #10 clearance. Each with its
-// uses; the rest are specialty bearings, in a studio of their own, so they don't crowd these lists.
-export const STANDARD = new Set(
-    [
-        ["FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313"], // 43,043
-        ["FLANGED", "HEX", "IN_1_2", "OD_1_125_X_0_313"], // 29,558
-        ["FLANGED", "ROUNDED_HEX", "IN_3_8", "OD_0_875_X_0_281"], // 3,706
-        ["FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_X_0_281"], // 1,543
-        ["FLANGED", "HEX", "IN_3_8", "OD_1_125_X_0_313"], // 1,243
-        ["FLANGED", "HEX", "IN_3_8", "OD_0_875_X_0_281"], // 1,229
-        ["FLANGED", "ROUND", "IN_3_8", "OD_0_875_X_0_281"], // 945
-        ["FLANGED", "ROUND", "IN_1_4", "OD_0_5_X_0_188"], // 716
-        ["FLANGED", "ROUND", "IN_1_2", "OD_1_125_X_0_313"], // 695
-        ["FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_0_875_X_0_281"], // 522
-        ["FLANGED", "ROUND", "MM_35", "MM_47_X_7"], // 585
-        ["FLANGED", "ROUND", "MM_8", "MM_16_X_5"], // 368
-        ["FLANGED", "ROUND", "IN_1_4", "OD_0_625_X_0_196"], // 260
-        ["FLANGED", "ROUND", "IN_3_16", "OD_0_5_X_0_196"], // 221
-        ["FLANGED", "ROUND", "IN_3_8", "OD_1_125_X_0_313"], // 197
-        ["FLANGED", "ROUND", "MM_8", "MM_14_X_5"], // 173
-        ["FLANGED", "ROUND", "NO_10", "OD_0_875_X_0_281"], // 116, #10 clearance
-        ["FLANGED", "ROUND", "MM_5", "MM_11_X_4"], // 108, #10 clearance
-        ["FLANGED", "ROUND", "MM_5", "MM_13_X_4"], // 80, #10 clearance
-        ["RADIAL", "ROUND", "IN_3_8", "OD_0_875_X_0_281"], // 2,736
-        ["RADIAL", "ROUND", "IN_1_4", "OD_0_5_X_0_188"], // 1,557
-        ["RADIAL", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313"], // 1,132
-        ["RADIAL", "ROUND", "IN_1_4", "OD_0_75_X_0_281"], // 922
-        ["RADIAL", "HEX", "IN_1_2", "OD_1_125_X_0_313"], // 832
-        ["RADIAL", "ROUND", "IN_1_2", "OD_1_125_X_0_313"], // 753
-        ["RADIAL", "ROUND", "IN_1_4", "OD_0_625_X_0_196"], // 643
-        ["RADIAL", "ROUND", "IN_3_16", "OD_0_5_X_0_196"], // 607
-        ["RADIAL", "ROUND", "IN_1_4", "OD_0_375_X_0_125"], // 505
-        ["RADIAL", "ROUND", "IN_1_2", "OD_0_875_X_0_281"], // 419
-        ["RADIAL", "ROUND", "NO_10", "OD_0_375_X_0_156_EXTENDED"], // 286
-        ["RADIAL", "HEX", "IN_3_8", "OD_0_875_X_0_281"], // 262
-        ["RADIAL", "ROUND", "MM_35", "MM_47_X_7"], // 205
-        ["RADIAL", "ROUND", "MM_8", "MM_22_X_7"], // 200
-        ["RADIAL", "ROUND", "MM_5", "MM_13_X_4"], // 194
-        ["RADIAL", "ROUND", "MM_8", "MM_16_X_5"], // 187
-        ["RADIAL", "ROUND", "IN_3_8", "OD_1_125_X_0_375"] // 150
-    ].map(keyOf)
-);
-
-/**
- * Whether a bearing, by its key (vendor, type, bore, size, dimensions, seal), is a standard one: of any vendor, and any
- * seal.
- */
-export function isStandard(key: Key): boolean {
-    return STANDARD.has(keyOf(key.slice(1, 5)));
-}
-
 // The bearings FRCDesignApp's list puts first, by type, bore, size, and dimensions: those inserted 1,000 times or more in
-// a year from each library (see `STANDARD`; ConfigLib's to 2026-12-23)
+// a year from each library (`fs cots`, its vendors' uses summed: FRCDesign's to 2026-11-16, ConfigLib's to 2026-12-23)
 export const FRC_COMMON = new Set(
     [
         ["FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313"],
@@ -850,25 +798,13 @@ export class Catalog {
 }
 
 // The defaults are what's inserted most from each library: FRCDesign's Generic 1/2 in rounded hex flanged bearing,
-// 1.125 in OD, and of its specialty bearings, the 8 x 22 x 7 mm flanged one; and ConfigLib's goBILDA 8 mm round flanged
-// bearing, 14 mm OD. ConfigLib has goBILDA's alone, so FTC's vendors are goBILDA's first. FTC's are few enough for one
-// studio.
-export const FRC = new Catalog(FRC_BEARINGS, [
-    {
-        name: "bearing",
-        tab: "Bearing",
-        catalog: "FRC",
-        offers: isStandard,
-        defaults: ["GENERIC", "FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313", "SHIELDED"]
-    },
-    {
-        name: "specialtyBearing",
-        tab: "Specialty Bearing",
-        catalog: "FRC_SPECIALTY",
-        offers: (key) => !isStandard(key),
-        defaults: ["GENERIC", "FLANGED", "ROUND", "MM_8", "MM_22_X_7", "SHIELDED"]
-    }
-], FRC_COMMON);
+// 1.125 in OD, and ConfigLib's goBILDA 8 mm round flanged bearing, 14 mm OD. ConfigLib has goBILDA's alone, so FTC's
+// vendors are goBILDA's first.
+export const FRC = new Catalog(
+    FRC_BEARINGS,
+    [{ name: "bearing", tab: "Bearing", catalog: "FRC", offers: () => true, defaults: ["GENERIC", "FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313", "SHIELDED"] }],
+    FRC_COMMON
+);
 export const FTC = new Catalog(
     FTC_BEARINGS,
     [{ name: "bearing", tab: "Bearing", catalog: "FTC", offers: () => true, defaults: ["GOBILDA", "FLANGED", "ROUND", "MM_8", "MM_14_X_5", "SHIELDED"] }],

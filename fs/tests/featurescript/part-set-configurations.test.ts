@@ -39,5 +39,23 @@ it.each(studios)("each configuration shows its own choices: %s", (_, studio) => 
 
 it("a part set's feature studio previews its studios", async () => {
     const views = await loadPartSetViews(CONFIG, nodeFiles, join(CONFIG.codeDir, "bearings", "bearings.fs"));
-    expect(views.map((view) => view.label)).toEqual(["Bearings: Bearing", "Bearings: Specialty Bearing", "FTC Bearings: Bearing"]);
+    expect(views.map((view) => view.label)).toEqual(["Bearings: Bearing", "FTC Bearings: Bearing"]);
+});
+
+// The REV parts its store has no page for, whose links fall back to its search
+const WITHOUT_PAGES = ["REV-29-1221-PK100", "REV-29-1237"];
+
+it("every part a synced store or McMaster-Carr sells links to its page, not a search", () => {
+    const searched: string[] = [];
+    for (const partSet of CONFIG.parts) {
+        const manifest = JSON.parse(nodeFiles.readText(join(CONFIG.codeDir, partSet.folder, `${partSet.name}.gen.json`)));
+        for (const studio of Object.values<any>(manifest.studios)) {
+            for (const { vendor, partNumber, url } of studio.records) {
+                // SDS's store refuses automated reads
+                if (!vendor || !partNumber || vendor === "SDS") continue;
+                if (!url || url.includes("search")) searched.push(partNumber);
+            }
+        }
+    }
+    expect(searched.sort()).toEqual(WITHOUT_PAGES);
 });

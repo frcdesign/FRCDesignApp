@@ -44,7 +44,7 @@
  * (`ANSI_V2ClearanceHoleTable`), and tap drills std's 75% engagement ones.
  */
 
-import { loadStore, type StoreSnapshot } from "../../fs/src/cli/stores.ts";
+import { loadStore, productPages, type StoreSnapshot } from "../../fs/src/cli/stores.ts";
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, type OptionRange, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Constant, Import } from "../../fs/src/cli/gen.ts";
@@ -324,6 +324,8 @@ export function storeSnapshot(vendor: string): StoreSnapshot {
     return snapshot;
 }
 
+const productPage = productPages(definitionFiles(), dirname(FOLDER));
+
 /** The stores' products, each as its first variant: what `storeScrew` and `metricStoreScrew` read. */
 export function storeProducts(): { store: string; title: string; sku: string; url: string }[] {
     return Object.entries(STORES).flatMap(([store, vendor]) =>
@@ -486,7 +488,7 @@ function stockedScrews(): Screws {
             const [material, finish] = parseFinish(finishText);
             const key = [vendor, SIZES_BY_NAME[size]!.id, HEAD_CODES[head]!];
             const variants = stocked.setDefault(key, lengthsMap).setDefault(parseInches(length), () => variantsMap());
-            variants.set(new Variant(finish), new Stock(record.partNumber, record.url ?? null, material));
+            variants.set(new Variant(finish), new Stock(record.partNumber, productPage(vendor, record.partNumber) ?? record.url ?? null, material));
         }
     }
     for (const [key, lengths] of storeScrews()) stocked.set(key, lengths);
@@ -588,14 +590,13 @@ function mcmasterScrews(): Screws {
     return result;
 }
 
-export const GOBILDA_STORE = "https://www.gobilda.com";
 // goBILDA's are zinc-plated steel, sold by the SKU of their series, size and length, like 2800-0004-0010; threaded their
 // whole length but for its 75 mm socket head
-const GOBILDA_SCREWS: [Key, [string, number[], string]][] = [
-    [["M4", "SOCKET"], ["2800-0004", [5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 75], "/m4-socket-head-screws"]],
-    [["M4", "BUTTON"], ["2802-0004", [5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60], "/m4-button-head-screws"]],
-    [["M4", "HEX"], ["2813-0004", [8, 10, 12, 16], "/m4-hex-head-screws"]],
-    [["M3", "SOCKET"], ["2800-0003", [6, 8, 10, 12], "/m3-socket-head-screws"]]
+const GOBILDA_SCREWS: [Key, [string, number[]]][] = [
+    [["M4", "SOCKET"], ["2800-0004", [5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 75]]],
+    [["M4", "BUTTON"], ["2802-0004", [5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60]]],
+    [["M4", "HEX"], ["2813-0004", [8, 10, 12, 16]]],
+    [["M3", "SOCKET"], ["2800-0003", [6, 8, 10, 12]]]
 ];
 // REV's are zinc-plated steel, threaded their whole length
 export const REV_STORE = "https://www.revrobotics.com";
@@ -609,12 +610,12 @@ const REV_SCREW_PAGES: Record<string, string> = { HEX: "/M3-Hex-Cap-Screws/" };
 
 function gobildaScrews(): Screws {
     const result = screwsMap();
-    for (const [[size, head], [series, lengths, page]] of GOBILDA_SCREWS) {
+    for (const [[size, head], [series, lengths]] of GOBILDA_SCREWS) {
         const byLength = lengthsMap();
         for (const length of lengths) {
             byLength.set(
                 new Millimeters(length),
-                variantsMap([[new Variant("ZINC_PLATED"), new Stock(`${series}-${String(length).padStart(4, "0")}`, GOBILDA_STORE + page, STEEL, length <= 60)]])
+                variantsMap([[new Variant("ZINC_PLATED"), storeStock("GOBILDA", `${series}-${String(length).padStart(4, "0")}`, STEEL, length <= 60)]])
             );
         }
         result.set(["GOBILDA", size!, head!], byLength);
@@ -816,10 +817,10 @@ const INCH_VENDOR_NUT_DIMENSIONS = new KeyMap<Key, Nut>(
 );
 
 /** A store's product by its SKU. */
-function storeStock(vendor: string, sku: string): Stock {
-    const product = storeSnapshot(vendor).products.find((each) => each.variants.some((variant) => variant.sku === sku));
-    if (!product) throw new Error(`${vendor}'s store doesn't list ${sku}.`);
-    return new Stock(sku, product.url);
+function storeStock(vendor: string, sku: string, material: Material = STEEL, fullThread = false): Stock {
+    const url = productPage(vendor, sku);
+    if (!url) throw new Error(`${vendor}'s store doesn't list ${sku}.`);
+    return new Stock(sku, url, material, fullThread);
 }
 
 // Nuts come in finishes, FRC's in zinc plating alone
@@ -909,7 +910,7 @@ function metricNuts(): KeyMap<Key, Stock> {
             for (const finish of METRIC_FINISHES) stocked.set(["MCMASTER", size, type, finish], mcmasterStock(finishes[finish], finish));
         }
     }
-    for (const [[size, type], part] of GOBILDA_NUTS) stocked.set(["GOBILDA", size!, type!, "ZINC_PLATED"], new Stock(part, GOBILDA_STORE + "/nuts/"));
+    for (const [[size, type], part] of GOBILDA_NUTS) stocked.set(["GOBILDA", size!, type!, "ZINC_PLATED"], storeStock("GOBILDA", part));
     for (const [[size, type], part] of REV_NUTS) stocked.set(["REV", size!, type!, "ZINC_PLATED"], new Stock(part, REV_STORE + "/M3-Nuts/"));
     for (const [[size, type], [part, handle]] of ANDYMARK_NUTS) {
         stocked.set(["ANDYMARK", size!, type!, "ZINC_PLATED"], new Stock(part, `https://andymark.com/products/${handle}`));
@@ -1077,7 +1078,7 @@ function metricWashers(): KeyMap<Key, Washer> {
         const shape: [number, number, string] = [dimensions.innerDiameter, dimensions.outerDiameter, pyFormatG(dimensions.thickness)];
         for (const finish of METRIC_FINISHES) add("MCMASTER", size, finish, metricWasher(shape, mcmasterStock(washer[finish], finish)));
     }
-    for (const [part, shape] of GOBILDA_WASHERS) add("GOBILDA", "M4", "ZINC_PLATED", metricWasher(shape, new Stock(part, GOBILDA_STORE + "/washers")));
+    for (const [part, shape] of GOBILDA_WASHERS) add("GOBILDA", "M4", "ZINC_PLATED", metricWasher(shape, storeStock("GOBILDA", part)));
     add("REV", "M3", "STAINLESS", metricWasher([3.2, 7, "0.5"], new Stock("REV-41-2886", REV_STORE + "/rev-41-2886/", STAINLESS)));
     const bores = Object.fromEntries(GENERIC_METRIC_WASHERS.map(([size, [bore]]) => [size, bore]));
     for (const [[, size, type, finish], washer] of result.items()) {
@@ -1220,8 +1221,8 @@ function mcmasterRetainer(part: string): Stock {
     return new Stock(part, mcmasterUrl(part), CARBON_STEEL);
 }
 
-function retainer(part: string | null = null): Stock {
-    return new Stock(part, null, CARBON_STEEL);
+function retainer(): Stock {
+    return new Stock(null, null, CARBON_STEEL);
 }
 
 // By vendor, type, and size. FRCDesign's "FRC Vendor (AM/WCP)" e-clips are WCP's for 2 mm, and AndyMark's for the rest.
@@ -1237,15 +1238,15 @@ export const RETAINER_STOCK = new KeyMap<Key, Stock>(keyOf, [
     [["MCMASTER", "E_CLIP", "MM_8"], mcmasterRetainer("98543A114")],
     [["GOBILDA", "E_CLIP", "MM_8"], retainer()],
     [["GOBILDA", "E_CLIP", "MM_12"], retainer()],
-    [["WCP", "E_CLIP", "MM_2"], retainer("WCP-0227")],
-    [["ANDYMARK", "E_CLIP", "IN_3_16"], retainer("am-1155")],
-    [["ANDYMARK", "E_CLIP", "IN_3_8"], retainer("am-1124")],
-    [["ANDYMARK", "E_CLIP", "IN_1_2"], retainer("am-0206")],
+    [["WCP", "E_CLIP", "MM_2"], storeStock("WCP", "WCP-0227", CARBON_STEEL)],
+    [["ANDYMARK", "E_CLIP", "IN_3_16"], storeStock("ANDYMARK", "am-1155", CARBON_STEEL)],
+    [["ANDYMARK", "E_CLIP", "IN_3_8"], storeStock("ANDYMARK", "am-1124", CARBON_STEEL)],
+    [["ANDYMARK", "E_CLIP", "IN_1_2"], storeStock("ANDYMARK", "am-0206", CARBON_STEEL)],
     ...Object.keys(RETAINING_RINGS).map((size): [Key, Stock] => [["GENERIC", "RETAINING_RING", size], retainer()]),
     [["MCMASTER", "RETAINING_RING", "IN_3_8"], mcmasterRetainer("97633A170")],
     [["MCMASTER", "RETAINING_RING", "IN_1_2"], mcmasterRetainer("97633A200")],
-    [["WCP", "RETAINING_RING", "IN_3_8"], retainer("WCP-0228")],
-    [["WCP", "RETAINING_RING", "IN_1_2"], retainer("WCP-0229")]
+    [["WCP", "RETAINING_RING", "IN_3_8"], storeStock("WCP", "WCP-0228", CARBON_STEEL)],
+    [["WCP", "RETAINING_RING", "IN_1_2"], storeStock("WCP", "WCP-0229", CARBON_STEEL)]
 ]);
 
 // Their own, as finishes are, so the feature's dialog offers no vendor without any

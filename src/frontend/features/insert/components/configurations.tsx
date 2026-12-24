@@ -62,8 +62,6 @@ interface ConfigurationWrapperProps {
     onEdit?: () => void;
     /** The ids of the parameters at fault for an error, which are marked. */
     faulty?: string[];
-    /** Heads the parameters in no group of their own; none are headed without it. */
-    title?: string;
 }
 
 function useReportSelection(
@@ -99,8 +97,7 @@ export function ConfigurationWrapper(
         setSelection,
         onReport,
         onEdit,
-        faulty,
-        title
+        faulty
     } = props;
 
     const query = useConfigurationQuery(insertableId, microversionId);
@@ -143,21 +140,17 @@ export function ConfigurationWrapper(
     // A failed fetch also leaves `whole` undefined, so check this first.
     if (query.isError) {
         return (
-            <Headed title={title}>
-                <SectionError
-                    title="Failed to load selection."
-                    error={query.error}
-                />
-            </Headed>
+            <SectionError
+                title="Failed to load selection."
+                error={query.error}
+            />
         );
     }
     if (query.isPending || !whole) {
         return (
-            <Headed title={title}>
-                <Center my="md">
-                    <Loader />
-                </Center>
-            </Headed>
+            <Center my="md">
+                <Loader />
+            </Center>
         );
     }
 
@@ -168,22 +161,7 @@ export function ConfigurationWrapper(
             selection={whole}
             setSelection={editSelection}
             faulty={faulty}
-            title={title}
         />
-    );
-}
-
-interface HeadedProps {
-    title: string | undefined;
-    children: ReactNode;
-}
-
-function Headed(props: HeadedProps): ReactNode {
-    const { title, children } = props;
-    return title ? (
-        <ParameterGroupSection title={title}>{children}</ParameterGroupSection>
-    ) : (
-        children
     );
 }
 
@@ -193,7 +171,6 @@ interface ConfigurationParametersProps {
     selection: Selection;
     setSelection: Dispatch<Selection>;
     faulty?: string[];
-    title?: string;
 }
 
 interface ParameterRun {
@@ -223,8 +200,7 @@ function ConfigurationParameters(
         isGenerated,
         selection,
         setSelection,
-        faulty,
-        title
+        faulty
     } = props;
     const { parameters } = configurationResult;
 
@@ -242,11 +218,7 @@ function ConfigurationParameters(
 
     const toRun = ({ group, parameters: members }: ParameterRun) => {
         if (!group) {
-            return (
-                <Headed key={members[0].id} title={title}>
-                    {members.map(toRow)}
-                </Headed>
-            );
+            return members.map(toRow);
         }
         const isShown = members.some((parameter) =>
             isParameterShown(parameter, selection, parameters)

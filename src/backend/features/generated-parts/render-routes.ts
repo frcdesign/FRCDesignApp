@@ -100,7 +100,9 @@ renderRoutes.post(
         );
         // A tab loaded before a deploy renders as the old renderer did, so it may not write the new one's keys
         const canUpload =
-            body.rendererVersion === RENDERER_VERSION && (await isSignedIn(c));
+            !!c.env.RENDER_TICKET_SECRET &&
+            body.rendererVersion === RENDERER_VERSION &&
+            (await isSignedIn(c));
         const ticket = canUpload
             ? await signTicket(ticketSecret(c), {
                   id: crypto.randomUUID(),

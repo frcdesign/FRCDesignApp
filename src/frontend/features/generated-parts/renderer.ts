@@ -17,7 +17,7 @@ import type {
     Selection
 } from "@backend/features/configurations/contract";
 import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
-import { apiPost } from "../../lib/api-client";
+import { apiPost, baseHeaders } from "../../lib/api-client";
 import { renderInWorker, UnbuildableError } from "./worker-client";
 
 export { UnbuildableError };
@@ -108,6 +108,7 @@ async function upload(
     const response = await fetch(`/api/generated-parts/files/${kind}`, {
         method: "PUT",
         headers: {
+            ...baseHeaders(),
             [RENDER_TICKET_HEADER]: ticket,
             [CONTENT_SHA256_HEADER]: await sha256Hex(body)
         },

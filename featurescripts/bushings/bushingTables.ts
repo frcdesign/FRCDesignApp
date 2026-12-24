@@ -13,6 +13,7 @@ import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
 import * as library from "../../fs/src/cli/library.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -28,6 +29,8 @@ if (scriptArguments(import.meta.url)?.join(" ") === "fetch") {
 }
 
 export const INCH = 0.0254;
+
+const productPage = productPages(definitionFiles(), dirname(FOLDER));
 
 export const BushingVendor = new Enum("BushingVendor", ["GENERIC", "WCP", "THRIFTYBOT"], {
     GENERIC: "Generic",
@@ -149,7 +152,10 @@ export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
 export class Stock {
-    constructor(readonly partNumber: string | null) {}
+    constructor(
+        readonly partNumber: string | null,
+        readonly url: string | null = null
+    ) {}
 }
 
 /**
@@ -174,7 +180,10 @@ function catalog(): KeyMap<Key, [Bushing, Stock]> {
         const flange = FLANGES.get(key);
         if (flange === undefined) throw new Error(`No source gives the flange of ${jsonDumps(key)}`);
         const bushing = new Bushing(...key, flange);
-        found.set([vendor, bushing.bore, bushing.size, bushing.material, bushing.dimensions], [bushing, new Stock(partNumber)]);
+        found.set([vendor, bushing.bore, bushing.size, bushing.material, bushing.dimensions], [
+            bushing,
+            new Stock(partNumber, productPage(vendor, partNumber) ?? null)
+        ]);
     };
 
     for (const [key, partNumber] of generic) {
@@ -234,6 +243,7 @@ export class Record_ {
             name: this.name,
             ...(vendor ? { vendor } : {}),
             ...(this.stock.partNumber ? { partNumber: this.stock.partNumber } : {}),
+            ...(this.stock.url ? { url: this.stock.url } : {}),
             material: this.bushing.material === "NYLON" ? "Nylon 6/6" : "Bronze - SAE 841"
         };
     }
@@ -319,6 +329,7 @@ function bushingFields(key: Key, bushing: Bushing, stock: Stock): string {
         name: string(bushingName(bushing)),
         ...(vendor ? { vendor: string(vendor) } : {}),
         ...(stock.partNumber ? { partNumber: string(stock.partNumber) } : {}),
+        ...(stock.url ? { url: string(stock.url) } : {}),
         material,
         appearance
     });

@@ -12,7 +12,10 @@ import { apiPost } from "../../lib/api-client";
 import { loadMesh, renderMissing } from "./renderer";
 import { renderInWorker, UnbuildableError } from "./worker-client";
 
-vi.mock("../../lib/api-client", () => ({ apiPost: vi.fn() }));
+vi.mock("../../lib/api-client", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    apiPost: vi.fn()
+}));
 
 vi.mock("./worker-client", async (importOriginal) => ({
     ...(await importOriginal<object>()),

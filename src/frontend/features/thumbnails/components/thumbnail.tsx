@@ -216,7 +216,9 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
         // A render waits itself out; retrying would restart the wait.
         retry: loadRendered ? false : STORED_RETRIES
     });
-    const isLoaded = imageQuery.isSuccess && !imageQuery.isPlaceholderData;
+    // By its data, which a failed refetch keeps.
+    const isLoaded =
+        imageQuery.data !== undefined && !imageQuery.isPlaceholderData;
     // A count, not `isError`, which clears while a missed row refetches.
     const hasMissed = !isLoaded && imageQuery.errorUpdateCount > 0;
     const fallbackQuery = useQuery({
@@ -308,6 +310,25 @@ const PREVIEW_SPINNER_SIZE = 36;
 
 const PREVIEW_HEIGHT_AND_WIDTH = getHeightAndWidth(PREVIEW_SIZE, 0.7);
 
+/** The most of the panel's height it takes: it's pinned, above what scrolls. */
+const PREVIEW_PANEL_SHARE = 0.26;
+
+/** Smaller in a short panel, as of when the menu opened. */
+function usePreviewSize(): HeightAndWidth {
+    const [size] = useState(() => {
+        const { height, width } = PREVIEW_HEIGHT_AND_WIDTH;
+        const scale = Math.min(
+            1,
+            (window.innerHeight * PREVIEW_PANEL_SHARE) / height
+        );
+        return {
+            height: Math.round(height * scale),
+            width: Math.round(width * scale)
+        };
+    });
+    return size;
+}
+
 /**
  * The first ask starts the render; later asks start nothing more. A generated
  * part is rendered here, and shown as soon as it is.
@@ -359,8 +380,9 @@ function PreviewBox(props: PreviewBoxProps): ReactNode {
 }
 
 function PreviewSpinner(): ReactNode {
+    const heightAndWidth = usePreviewSize();
     return (
-        <PreviewBox heightAndWidth={PREVIEW_HEIGHT_AND_WIDTH}>
+        <PreviewBox heightAndWidth={heightAndWidth}>
             <Loader size={PREVIEW_SPINNER_SIZE} />
         </PreviewBox>
     );
@@ -376,6 +398,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         microversionId
     );
     const targetElementType = useTargetElementType();
+    const heightAndWidth = usePreviewSize();
     // A generated part renders in this browser, so it needs no Onshape session.
     const isLive = signedIn || isGenerated;
     const isEnabled = !isFetchingConfiguration && !isPending && isLive;
@@ -392,7 +415,6 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         { keepPrevious: true, enabled: isEnabled }
     );
 
-    const heightAndWidth = PREVIEW_HEIGHT_AND_WIDTH;
     const spinner = <PreviewSpinner />;
 
     // Otherwise the stored thumbnail flashes before the live preview.

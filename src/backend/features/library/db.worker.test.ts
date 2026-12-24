@@ -2,7 +2,13 @@ import { env } from "cloudflare:workers";
 import { asc, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { getDb } from "../../db/client";
-import { groups, libraries, PLACEHOLDER_VERSION_ID } from "../../db/schema";
+import {
+    groups,
+    insertables,
+    libraries,
+    PLACEHOLDER_VERSION_ID
+} from "../../db/schema";
+import { RENDERER_VERSION } from "../generated-parts/render-contract";
 import {
     resetDb,
     seedGroup,
@@ -172,6 +178,23 @@ describe("getLibraryOut", () => {
 
         expect(library.insertables["in-folder"].folder).toBe("Gears");
         expect(library.insertables.flat.folder).toBeUndefined();
+    });
+
+    it("names a generated part's thumbnails at the current renderer, whichever placed it", async () => {
+        await seedGroup(db);
+        const url = "/api/thumbnail/70x40/el?v=mv";
+        const generated = await seedInsertable(db, {
+            partSet: "bearings",
+            studioKey: "bearing",
+            smallThumbnailUrl: `${url}&r=1`
+        });
+        const read = async () =>
+            (await getLibraryOut(db, TEST_LIBRARY_ID)).insertables[generated]
+                .smallThumbnailUrl;
+        expect(await read()).toBe(`${url}&r=${RENDERER_VERSION}`);
+
+        await db.update(insertables).set({ smallThumbnailUrl: url });
+        expect(await read()).toBe(url);
     });
 
     it("pins a loaded group's path to its version", async () => {

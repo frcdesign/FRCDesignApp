@@ -28,7 +28,8 @@ account's API allocation. There are three kinds:
 - A generated part's thumbnails come from the parts cache, at the release its
   record names. None comes from Onshape.
 - A generated part's thumbnail keys and urls name the renderer that drew them.
-  Its row, and a group showing it, point at the current renderer's.
+  The library serves its row's, and those of a group showing it, at the current
+  renderer, whichever one placed them.
 - A group whose thumbnail tab is a released studio's shows that studio's
   render.
 - Configuration renders are resolved and fetched on the version. Element and

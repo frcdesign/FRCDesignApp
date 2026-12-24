@@ -90,7 +90,7 @@ Dialog
         | 100 mm OD x 10 mm
         | 136 mm OD x 8 mm
     Seal: Shielded | Sealed | Open
-    Catalog: FRC | FRC specialty | FTC
+    Catalog: FRC | FTC
 
 Messages
     error:   Selected vendor does not make this type of bearing, change the type.

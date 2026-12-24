@@ -60,3 +60,10 @@ A part table reads one with `loadStore` (`definitionFiles()`, the code folder, t
 
 A sync changes what tables read, so run `fs gen` after one and review what moved: a new length or part number is the
 store's, but a title the table's pattern misreads shows up as an odd option, like `313/1000 in` from WCP's `.313"`.
+
+## Links
+
+A part's link is the page selling it, never a search: tables look it up by part number with `productPages`, which finds
+any pack size of it, or a page listing several parts. `UNLISTED_PAGES` names the pages a snapshot can't. A part no page
+sells keeps the link its table has, or none, and FRCDesignApp makes one from its part number
+(`getVendorPartUrl`).

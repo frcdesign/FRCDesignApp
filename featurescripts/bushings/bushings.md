@@ -32,8 +32,8 @@ The configuration only offers what's made, so these show only in the feature's o
 | Bushing | `<size> <bore> Flanged <material> Bushing (<OD> OD x <width>)`: `1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)`, `3/4 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)` |
 
 Bronze bushings are SAE 841 oil-impregnated bronze (`BRONZE` in `core/robotProperties.fs`), machined brass yellow;
-nylon ones Nylon 6/6 (`NYLON`), general black, as ThriftyBot sells its in black only. Each has its vendor as its Vendor
-and its part number where the vendor has one; Generic has neither.
+nylon ones Nylon 6/6 (`NYLON`), general black, as ThriftyBot sells its in black only. Each has its vendor as its Vendor,
+its part number, and its link as its description, where the vendor has them; Generic has none.
 
 ## How it works
 

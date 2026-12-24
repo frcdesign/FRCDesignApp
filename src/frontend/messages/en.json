@@ -1058,6 +1058,12 @@
     "autoAssemblyTryAgain": "Try again. If the problem persists, send a report.",
     "fastenCircularEdges": "Circular edges",
     "fastenFaces": "Faces",
+    "fastenModeOff": "Off",
+    "fastenModeAfterInsert": "After insert",
+    "fastenModeEdges": "Edges",
+    "fastenModeInfo": "Whether to automatically create a fastened mate.",
+    "fastenSelectEdge": "Select a circular edge.",
+    "fastenSelectFace": "Select a face.",
     "fastenEdgesToExclude": "Edges to exclude",
     "fastenInsertedAndFastened": [
         {
@@ -1162,7 +1168,6 @@
     ],
     "placementSelectBy": "Select by",
     "insertMenuInsert": "Insert",
-    "insertMenuConfiguration": "Configuration",
     "insertMenuDerive": "Derive",
     "insertPreviewNoPart": "Part failed to regenerate.",
     "insertPreviewNoPartDescription": "Your configuration may be invalid.",

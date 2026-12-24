@@ -101,6 +101,81 @@ export function loadStore(files: Files, codeFolder: string, vendor: string): Sto
     return files.stat(path)?.isFile ? (JSON.parse(files.readText(path)) as StoreSnapshot) : undefined;
 }
 
+// Pages selling parts no snapshot names. goBILDA's sold in several pack sizes have no schema.org Product, and Swyft's
+// store isn't synced
+const M4_SOCKET_HEAD_LENGTHS = [6, 7, 8, 9, 10, 11, 12, 14, 16];
+const UNLISTED_PAGES: Record<string, Record<string, string>> = {
+    GOBILDA: {
+        ...Object.fromEntries(
+            M4_SOCKET_HEAD_LENGTHS.map((length) => [
+                `2800-0004-${String(length).padStart(4, "0")}`,
+                `https://www.gobilda.com/m4-x-0-7mm-zinc-plated-socket-head-screw-${length}mm-length/`
+            ])
+        ),
+        "2801-0004-0008": "https://www.gobilda.com/2801-series-zinc-plated-steel-washer-4mm-id-x-8mm-od/",
+        "2812-0004-0007": "https://www.gobilda.com/m4-x-0-7mm-nylock-nut/"
+    },
+    SWYFT: Object.fromEntries(
+        ["BRG-1001", "BRG-1002", "BRG-8mm-14mm-01"].map((sku) => [sku, "https://swyftrobotics.com/motion/bearings"])
+    )
+};
+
+/** A part number however it's cased and packed: REV-21-2286-PK10 is a pack of REV-21-2286. */
+const barePart = (partNumber: string): string => partNumber.toUpperCase().replace(/-PK\d+$/, "");
+
+// How a REV page selling several parts names each where it has no options table: a line ending `(REV-21-1915-PK4)`, or
+// its `REV-29-1222 STEP File`
+const LISTED_PART = /\(([A-Z\d]+(?:-[A-Z\d]+)+)\)$|^([A-Z\d]+(?:-[A-Z\d]+)+) STEP File$/gm;
+
+/** How many of a part's title's words its page's title has. */
+function sharedWords(pageTitle: string, partTitle: string): number {
+    const words = (title: string) => new Set(title.toLowerCase().match(/[a-z\d#]+/g));
+    const page = words(pageTitle);
+    return [...words(partTitle)].filter((word) => page.has(word)).length;
+}
+
+/**
+ * A store's product pages, by bare part number: the page selling it alone, else the one titled most like it, since a
+ * kit's page lists its screws too, else the one describing it.
+ */
+function pagesByPart(vendor: string, products: StoreProduct[]): Map<string, string> {
+    const best = new Map<string, { url: string; rank: number }>();
+    const add = (partNumber: string, url: string, rank: number) => {
+        const part = barePart(partNumber);
+        if (part && rank > (best.get(part)?.rank ?? -Infinity)) best.set(part, { url, rank });
+    };
+    for (const [sku, url] of Object.entries(UNLISTED_PAGES[vendor] ?? {})) add(sku, url, -2);
+    for (const { url, title, variants, description } of products) {
+        for (const variant of variants) {
+            add(variant.sku, url, variants.length === 1 ? Infinity : sharedWords(title, variant.title));
+        }
+        // BigCommerce's product id, not a SKU: the page sells several parts
+        if (!/^\d+$/.test(variants[0]?.sku ?? "")) continue;
+        for (const match of description.matchAll(LISTED_PART)) add((match[1] ?? match[2])!, url, -1);
+    }
+    return new Map([...best].map(([part, { url }]) => [part, url]));
+}
+
+/**
+ * Finds the page selling a vendor's part number, in any pack size, from the stores' snapshots; undefined where none
+ * does. Part tables link to it.
+ */
+export function productPages(
+    files: Files,
+    codeFolder: string
+): (vendor: string, partNumber: string | null | undefined) => string | undefined {
+    const stores = new Map<string, Map<string, string>>();
+    return (vendor, partNumber) => {
+        if (!partNumber) return undefined;
+        let pages = stores.get(vendor);
+        if (!pages) {
+            pages = pagesByPart(vendor, loadStore(files, codeFolder, vendor)?.products ?? []);
+            stores.set(vendor, pages);
+        }
+        return pages.get(barePart(partNumber));
+    };
+}
+
 export function dumpSnapshot(snapshot: StoreSnapshot): string {
     return dumpJson(snapshot, 1) + "\n";
 }
