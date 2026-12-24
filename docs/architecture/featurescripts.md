@@ -87,8 +87,9 @@ It is not:
   load: a category is a message, so its name is translated as the rest are.
 - **Tips are in source.** They are the app's own messages, by the feature's type
   (`tips.ts` in the frontend), so they are reviewed and translated as the rest
-  are, and rewording one needs no release. Each is a title over pictures, which
-  `npm run tips` draws from the features themselves. They describe the latest release, so
+  are, and rewording one needs no release. Each is a line over pictures, which
+  `npm run tips` draws from the features themselves, as it does the dialog a
+  parameter named in one shows on hover. They describe the latest release, so
   one about a new option waits for it.
 - **The example in the record.** `fs` already reads the frontend to find the
   example, so it renders the thumbnails and posts them. The app calls Onshape

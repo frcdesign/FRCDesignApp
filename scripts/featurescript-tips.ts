@@ -2,13 +2,17 @@
  * Draws the pictures of FeatureScripts' tips (`src/frontend/features/featurescripts/tips.ts`), offline, from the
  * features themselves: `npm run tips`. Run it after changing what one shows.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import sharp from "sharp";
 import { loadConfig } from "../fs/src/cli/config.ts";
 import { meshPart, meshRun, type PartMesh } from "../fs/src/cli/part-mesh.ts";
 import { png, projection, render } from "../fs/src/cli/raster.ts";
 import { geometryEvaluator } from "../fs/src/cli/render.ts";
 import { runFeature } from "../fs/src/cli/run-feature.ts";
+import { screenshot } from "../fs/src/cli/ui-node.ts";
+import { renderFeature } from "../fs/src/cli/ui.ts";
 import { geometryModel } from "../fs/src/eval/geometry.ts";
 import type { Vec3 } from "../fs/src/eval/vectors.ts";
 import { nodeFiles } from "../fs/src/util/node-files.ts";
@@ -91,23 +95,28 @@ function together(meshes: readonly PartMesh[]): PartMesh {
 
 type Place = (p: Vec3) => [number, number];
 
-/** The mesh as a PNG, with `overlay`'s SVG over it. */
+/** The mesh as a PNG, with `overlay`'s SVG over it, and `underlay`'s under. */
 async function picture(
     mesh: PartMesh,
     { width, height }: Size,
     overlay?: (place: Place) => string,
-    fitted?: PartMesh
+    fitted?: PartMesh,
+    underlay?: (place: Place) => string
 ): Promise<Buffer> {
     const image = png(render(mesh, VIEW, width, height, 3, 0, fitted));
-    if (!overlay) return Buffer.from(image);
+    if (!overlay && !underlay) return Buffer.from(image);
     const { toScreen } = projection(fitted ?? mesh, VIEW, width, height);
-    const drawn = overlay((p) => {
-        const [x, y] = toScreen(p);
-        return [x, y];
-    });
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${drawn}</svg>`;
-    return sharp(image)
-        .composite([{ input: Buffer.from(svg) }])
+    const drawn = (layer?: (place: Place) => string) =>
+        Buffer.from(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${
+                layer?.((p) => {
+                    const [x, y] = toScreen(p);
+                    return [x, y];
+                }) ?? ""
+            }</svg>`
+        );
+    return sharp(drawn(underlay))
+        .composite([{ input: Buffer.from(image) }, { input: drawn(overlay) }])
         .png()
         .toBuffer();
 }
@@ -239,6 +248,35 @@ async function ninePoints(): Promise<void> {
     await saveAnimation("frame-nine-points", frames);
 }
 
+/** A frame on one rail of a sketched layout, by the corners of each: the back's is `faceScene`'s. */
+async function sketchFace(): Promise<Buffer> {
+    const rail = (x0: number, y0: number, x1: number, y1: number): Vec3[] =>
+        [
+            [x0, y0],
+            [x1, y0],
+            [x1, y1],
+            [x0, y1]
+        ].map(([x, y]) => [x * INCH, y * INCH, 0]);
+    const back = rail(0, 3, 5, 4);
+    const others = [rail(0, 0, 5, 1), rail(0, 1, 1, 3), rail(4, 1, 5, 3)];
+    const mesh = frame("faceScene", { placement: "FACE", tieHoles: "false" });
+    return picture(
+        mesh,
+        HALF,
+        (place) =>
+            line(place(back[0]), place(back[1])) +
+            line(place(back[1]), place(back[2])),
+        { ...mesh, edges: [...mesh.edges, ...others] },
+        (place) =>
+            others
+                .map(
+                    (corners) =>
+                        `<polygon points="${corners.map(place).join(" ")}" fill="${MANIPULATOR}" fill-opacity="0.25" stroke="${MANIPULATOR}" stroke-width="2"/>`
+                )
+                .join("")
+    );
+}
+
 /** The frame placed by each Selection type, with what's selected marked. */
 async function selectionTypes(): Promise<void> {
     const untied = { tieHoles: "false" };
@@ -249,13 +287,7 @@ async function selectionTypes(): Promise<void> {
             line(place([0, 0, 0]), place([EDGE_LENGTH, 0, 0]))
         )
     );
-    await save(
-        "frame-face",
-        await picture(
-            frame("faceScene", { placement: "FACE", ...untied }),
-            HALF
-        )
-    );
+    await save("frame-face", await sketchFace());
     const holes = frame("holesScene", { placement: "HOLES", ...untied });
     await save(
         "frame-holes",
@@ -350,8 +382,48 @@ async function tiedColors(): Promise<void> {
     }
 }
 
+/** Robot frame's dialog, down to the group with `parameter`, which is outlined. */
+async function dialog(name: string, parameter: string): Promise<void> {
+    const item = `[data-parameter-id='${parameter}']`;
+    // Cut off around the dialog below
+    const around = "#ff00ff";
+    const style = `
+        body { background: ${around} !important; }
+        #feature-dialog { box-shadow: none !important; background: light-dark(#fff, #333) !important; }
+        .ns-parameter-list { padding-block: 4px 8px !important; }
+        .ns-preview-control,
+        os-parameter-list-view > os-parameter-group:not(:has(${item})) { display: none !important; }
+        .os-parameter-list-item${item} { outline: 2px solid ${SELECTED}; outline-offset: 1px; border-radius: 4px; }`;
+    for (const theme of ["light", "dark"] as const) {
+        const [page] = renderFeature(
+            project,
+            config.stdDir,
+            FRAME,
+            null,
+            new Map(),
+            { theme }
+        );
+        const file = join(tmpdir(), `${name}-${theme}.png`);
+        screenshot(
+            page.replace(
+                "</head>",
+                `<style>:root { color-scheme: ${theme}; }${style}</style></head>`
+            ),
+            file
+        );
+        await save(
+            `${name}-${theme}`,
+            await sharp(file).trim({ background: around }).png().toBuffer()
+        );
+        rmSync(file);
+    }
+}
+
 mkdirSync(OUT, { recursive: true });
 await ninePoints();
 await selectionTypes();
 await tiedColors();
 await tiedHoles();
+await dialog("frame-dialog-selection-type", "placement");
+await dialog("frame-dialog-tie-holes", "tieHoles");
+await dialog("frame-dialog-color-tied-holes", "colorTiedHoles");

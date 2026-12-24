@@ -190,9 +190,13 @@ describe("FeatureScriptMenu", () => {
         );
     });
 
-    it("gives tips for a feature that has them, and none for others", () => {
+    it("gives tips for a feature that has them, showing a parameter they name in its dialog, and none for others", async () => {
+        const user = userEvent.setup();
         renderMenu(FRAME);
-        expect(screen.getByText("Tied holes move with the end")).toBeTruthy();
+        await user.hover(screen.getByText("Tie holes to end"));
+        expect(
+            await screen.findByRole("img", { name: "Tie holes to end" })
+        ).toBeTruthy();
 
         cleanup();
         renderMenu({ ...FRAME, featureType: "robotSpacer" });

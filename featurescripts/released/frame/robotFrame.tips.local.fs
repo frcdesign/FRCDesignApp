@@ -15,13 +15,13 @@ export function edgeScene(context is Context, id is Id) returns map
     return { "edge" : sketchEntityQuery(id + "sketch", EntityType.EDGE, "edge") };
 }
 
-/** A block's top face, which a frame lies on. */
+/** A face of a sketch: the rail at the back of the layout the script draws. */
 export function faceScene(context is Context, id is Id) returns map
 {
-    fCuboid(context, id + "block", { "corner1" : vector(0, -1.5, -0.75) * inch, "corner2" : vector(4, 1.5, 0) * inch });
-    const face = qCreatedBy(id + "block", EntityType.FACE)->qContainsPoint(vector(2, 0, 0) * inch);
-    setProperty(context, { "entities" : face, "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 0.7, 0.4) });
-    return { "face" : face };
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    skRectangle(sketch, "rail", { "firstCorner" : vector(0, 3) * inch, "secondCorner" : vector(5, 4) * inch });
+    skSolve(sketch);
+    return { "face" : qSketchRegion(id + "sketch") };
 }
 
 /** Two plates, each with a hole a frame runs between. */

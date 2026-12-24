@@ -2,7 +2,7 @@ Generated from robotFrame.fs by `fs gen` -- DO NOT EDIT
 
 Robot frame
 ===========
-Add tube, channel, angle, or extrusion along an edge, on a face, or between holes, or extrude it from a point.
+Add tube, channel, angle, or extrusion.
 FeatureScript by Alex Kempen.
 
 Dialog

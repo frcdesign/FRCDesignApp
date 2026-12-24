@@ -46,7 +46,7 @@ const ROWS_BOUNDS = { (unitless) : [1, 1, 100] } as IntegerBoundSpec;
  * tagged as a frame so the std frame features work with it.
  */
 annotation { "Feature Type Name" : "Robot frame",
-        "Feature Type Description" : "Add tube, channel, angle, or extrusion along an edge, on a face, or between holes, or extrude it from a point." ~ CREDIT,
+        "Feature Type Description" : "Add tube, channel, angle, or extrusion." ~ CREDIT,
         "Manipulator Change Function" : "stockManipulatorChange",
         "Editing Logic Function" : "robotFrameEditLogic",
         "Icon" : RobotFrameIcon::BLOB_DATA
