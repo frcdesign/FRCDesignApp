@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { InsertableOut } from "@backend/features/library/contract";
 import type {
@@ -15,6 +15,8 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
+import { apiPost } from "../../../lib/api-client";
+import { setEmulatedElementType } from "../../../lib/onshape-emulation";
 import { configurationQueryKey } from "../../../lib/query-keys";
 import {
     ConfigurationView,
@@ -489,5 +491,50 @@ describe("ConfigurationList", () => {
                 rows().find((row) => row.dataset.selected)?.dataset.rowId
             ).toBe(MCMASTER_1_IN)
         );
+    });
+
+    it("inserts a double-clicked row's part, but not one that came up under a card's double-click", async () => {
+        const user = userEvent.setup();
+        const onUse = vi.fn();
+        updateUiState({ configurationView: ConfigurationView.LIST });
+        setEmulatedElementType(ElementType.PART_STUDIO);
+        onTestFinished(() => setEmulatedElementType(undefined));
+        const onDone = vi.fn();
+        renderWithProviders(
+            <InsertMenuContent
+                insertable={SCREW}
+                onDone={onDone}
+                source={UseSource.BROWSE}
+            />,
+            seededClient()
+        );
+        await user.dblClick(await findRow(MCMASTER_1_IN));
+        expect(onDone).toHaveBeenCalledOnce();
+        await vi.waitFor(() =>
+            expect(apiPost).toHaveBeenCalledWith(
+                expect.stringContaining("/add-to-part-studio"),
+                expect.objectContaining({
+                    body: expect.objectContaining({
+                        fromList: true,
+                        selection: { vendor: "MCMASTER", length: "IN_1" }
+                    }) as unknown
+                })
+            )
+        );
+        cleanup();
+
+        renderWithProviders(
+            <ConfigurationList
+                insertable={SCREW}
+                selectedKey={undefined}
+                onSelect={vi.fn()}
+                onUse={onUse}
+            />,
+            seededClient()
+        );
+        const row = await findRow(MCMASTER_1_IN);
+        fireEvent.click(row, { detail: 2 });
+        fireEvent.doubleClick(row, { detail: 2 });
+        expect(onUse).not.toHaveBeenCalled();
     });
 });

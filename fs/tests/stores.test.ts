@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
     type Fetcher,
     plainText,
+    productPages,
     searchStores,
     type StoreSnapshot,
+    type StoreVariant,
     storeOf,
     syncStore,
     tableVariants
 } from "../src/cli/stores.ts";
+import { MemoryFiles } from "../src/util/files.ts";
 
 /** Answers each url from `pages`, and records it; any other url is a 404. */
 function fakeFetcher(pages: Record<string, string>): Fetcher & { urls: string[] } {
@@ -144,5 +147,40 @@ describe("fs stores", () => {
         expect(searchStores([snapshot], "aluminum")).toEqual([]);
         expect(searchStores([snapshot], "aluminum", true)).toHaveLength(1);
         expect(() => storeOf("mcmaster")).toThrow(/No store for mcmaster/);
+    });
+
+    it("links a part to the page selling it, not one listing it with other things", () => {
+        const variant = (sku: string, title = "Default Title") => ({ sku, title, price: "", available: true });
+        const product = (url: string, title: string, variants: StoreVariant[], description = "") => ({
+            url,
+            title,
+            type: "",
+            tags: [],
+            description,
+            variants
+        });
+        const nut = variant("REV-29-1016-PK100", "#10-32 Nylock Nut - 100 Pack");
+        const screw = variant("REV-29-2914-PK50", "Socket Head Screw #10-32 x 1/2in");
+        const snapshot: StoreSnapshot = {
+            vendor: "REV",
+            source: "",
+            products: [
+                product("kit", "ION Motor Mounting Blocks", [nut, screw]),
+                product("screws", "#10-32 Socket Head Screws", [screw, variant("REV-29-2916-PK50")]),
+                product("nut", "#10-32 Nylock Nuts", [variant("REV-29-1016-PK100")]),
+                product("shaft", "MAXSpline Shaft", [variant("932")], "Fits bearings (REV-21-1915-PK4) and bushings."),
+                product("bearings", "ION Bearings", [variant("871")], "Hex Bearing - 4 Pack (REV-21-1915-PK4)")
+            ]
+        };
+        const page = productPages(new MemoryFiles({ "/code/stores/rev.json": JSON.stringify(snapshot) }), "/code");
+
+        expect(page("REV", "REV-29-1016-PK100")).toBe("nut");
+        expect(page("REV", "REV-29-2914-PK50")).toBe("screws");
+        // In any pack size, on a page whose description alone lists its parts
+        expect(page("REV", "REV-21-1915")).toBe("bearings");
+        expect(page("REV", "REV-00-0000")).toBeUndefined();
+        expect(page("SDS", "R8ZZ")).toBeUndefined();
+        // A page the snapshot can't name the part of
+        expect(page("GOBILDA", "2800-0004-0010")).toContain("10mm-length");
     });
 });

@@ -22,6 +22,9 @@ not fastened.
 - While an assembly's library page is open, exactly one query list of the
   fasten picks is mounted: the insert menu's when one is open, else the
   context bar's.
+- The insert menu shows which way it will fasten, and in Edges or Faces inserts
+  nothing until something is picked. A pick there turns on Edges; only a person
+  turns on Faces, which fastens to every hole of a face.
 - Mates and inserts are added one at a time: Onshape rejects a feature-list edit
   that races another.
 

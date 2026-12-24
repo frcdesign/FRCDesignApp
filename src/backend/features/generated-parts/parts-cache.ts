@@ -169,6 +169,11 @@ export function renderedThumbnailUrls(
     );
 }
 
+/** A stored thumbnail url as this renderer draws it: a row placed before a new renderer still names the old one's. */
+export function atCurrentRenderer(url: string | null): string | undefined {
+    return url?.replace(/([?&]r=)\d+/, `$1${RENDERER_VERSION}`);
+}
+
 /**
  * Copies a cached file to where the app serves it for an insertable's tab:
  * thumbnails to `thumbnailKey`, a STEP file to `exportKey`. Metadata is read

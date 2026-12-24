@@ -118,9 +118,8 @@ export function bearingNode(): Node {
     const defaultValues = ["GENERIC", "FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313", "SHIELDED"];
     const defaults = Object.fromEntries(columns.map((column, index) => [column, defaultValues[index]!]));
     // Thrust bearings lie on a face, not in a bore
-    const { bearing, specialtyBearing } = BEARING_SET.FRC.records;
     return partSetNode(
-        { bearing: bearing!, specialtyBearing: specialtyBearing! },
+        { bearing: BEARING_SET.FRC.records.bearing! },
         BEARING_SET.LOCATIONS,
         columns,
         BEARING_SET.ENUMS,

@@ -820,7 +820,7 @@ export const BUSHINGS = {
             BushingBore.ROUNDED_HEX : {
                 BushingSize.IN_1_2 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_75_X_0_313 : { "outerDiameter" : 0.75 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0999", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_75_X_0_313 : { "outerDiameter" : 0.75 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0999", "url" : "https://wcproducts.com/products/wcp-0999", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.PLASTIC : {
                         BushingDimensions.HEX_1_X_0_5 : { "outerDiameter" : 1 * inch, "width" : 0.5 * inch, "hexOutside" : true, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.125 * inch, "name" : "1/2 in Rounded Hex Flanged Plastic Bushing (1 in hex OD x 0.5 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-2461", "url" : "https://wcproducts.com/products/wcp-2461", "material" : SLS_PLASTIC, "appearance" : BLACK }
@@ -828,7 +828,7 @@ export const BUSHINGS = {
                 },
                 BushingSize.IN_3_8 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_625_X_0_313 : { "outerDiameter" : 0.625 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.75 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0997", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_625_X_0_313 : { "outerDiameter" : 0.625 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.75 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0997", "url" : "https://wcproducts.com/products/wcp-0997", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.PLASTIC : {
                         BushingDimensions.HEX_1_X_0_5 : { "outerDiameter" : 1 * inch, "width" : 0.5 * inch, "hexOutside" : true, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.125 * inch, "name" : "3/8 in Rounded Hex Flanged Plastic Bushing (1 in hex OD x 0.5 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-2459", "url" : "https://wcproducts.com/products/wcp-2459", "material" : SLS_PLASTIC, "appearance" : BLACK }
@@ -838,7 +838,7 @@ export const BUSHINGS = {
             BushingBore.ROUND : {
                 BushingSize.IN_1_2 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_75_X_0_313 : { "outerDiameter" : 0.75 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1/2 in Round Flanged Bronze Bushing (0.75 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0998", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_75_X_0_313 : { "outerDiameter" : 0.75 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1/2 in Round Flanged Bronze Bushing (0.75 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0998", "url" : "https://wcproducts.com/products/wcp-0998", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.PLASTIC : {
                         BushingDimensions.HEX_1_X_0_5 : { "outerDiameter" : 1 * inch, "width" : 0.5 * inch, "hexOutside" : true, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.125 * inch, "name" : "1/2 in Round Flanged Plastic Bushing (1 in hex OD x 0.5 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-2460", "url" : "https://wcproducts.com/products/wcp-2460", "material" : SLS_PLASTIC, "appearance" : BLACK }
@@ -846,8 +846,8 @@ export const BUSHINGS = {
                 },
                 BushingSize.IN_3_8 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_625_X_0_313 : { "outerDiameter" : 0.625 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.75 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/8 in Round Flanged Bronze Bushing (0.625 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0996", "material" : BRONZE, "appearance" : BRASS_YELLOW },
-                        BushingDimensions.HEX_0_5_X_0_313 : { "outerDiameter" : 0.5 * inch, "width" : 0.313 * inch, "hexOutside" : true, "flangeDiameter" : 0.625 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/8 in Round Flanged Bronze Bushing (0.5 in hex OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0567", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_625_X_0_313 : { "outerDiameter" : 0.625 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.75 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/8 in Round Flanged Bronze Bushing (0.625 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0996", "url" : "https://wcproducts.com/products/wcp-0996", "material" : BRONZE, "appearance" : BRASS_YELLOW },
+                        BushingDimensions.HEX_0_5_X_0_313 : { "outerDiameter" : 0.5 * inch, "width" : 0.313 * inch, "hexOutside" : true, "flangeDiameter" : 0.625 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/8 in Round Flanged Bronze Bushing (0.5 in hex OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0567", "url" : "https://wcproducts.com/products/wcp-0567", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.PLASTIC : {
                         BushingDimensions.HEX_1_X_0_5 : { "outerDiameter" : 1 * inch, "width" : 0.5 * inch, "hexOutside" : true, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.125 * inch, "name" : "3/8 in Round Flanged Plastic Bushing (1 in hex OD x 0.5 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-2458", "url" : "https://wcproducts.com/products/wcp-2458", "material" : SLS_PLASTIC, "appearance" : BLACK }
@@ -855,12 +855,12 @@ export const BUSHINGS = {
                 },
                 BushingSize.IN_1_4 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_5_X_0_313 : { "outerDiameter" : 0.5 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.625 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1/4 in Round Flanged Bronze Bushing (0.5 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0995", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_5_X_0_313 : { "outerDiameter" : 0.5 * inch, "width" : 0.313 * inch, "flangeDiameter" : 0.625 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1/4 in Round Flanged Bronze Bushing (0.5 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0995", "url" : "https://wcproducts.com/products/wcp-0995", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     }
                 },
                 BushingSize.IN_3_4 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_875_X_0_313 : { "outerDiameter" : 0.875 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-1000", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_875_X_0_313 : { "outerDiameter" : 0.875 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-1000", "url" : "https://wcproducts.com/products/wcp-1000", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.PLASTIC : {
                         BushingDimensions.OD_1_125_X_0_375 : { "outerDiameter" : 1.125 * inch, "width" : 0.375 * inch, "flangeDiameter" : 1.375 * inch, "flangeThickness" : 0.125 * inch, "name" : "3/4 in Round Flanged Plastic Bushing (1.125 in OD x 0.375 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-1002", "url" : "https://wcproducts.com/products/wcp-1002", "material" : SLS_PLASTIC, "appearance" : BLACK },
@@ -877,7 +877,7 @@ export const BUSHINGS = {
                 },
                 BushingSize.IN_1 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_1_125_X_0_313 : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-1004", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_1_125_X_0_313 : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.0625 * inch, "name" : "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.313 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-1004", "url" : "https://wcproducts.com/products/wcp-1004", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.PLASTIC : {
                         BushingDimensions.HEX_1_125_X_0_375 : { "outerDiameter" : 1.125 * inch, "width" : 0.375 * inch, "hexOutside" : true, "flangeDiameter" : 1.25 * inch, "flangeThickness" : 0.125 * inch, "name" : "1 in Round Flanged Plastic Bushing (1.125 in hex OD x 0.375 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-2048", "url" : "https://wcproducts.com/products/wcp-2048", "material" : SLS_PLASTIC, "appearance" : BLACK }
@@ -922,32 +922,32 @@ export const BUSHINGS = {
             BushingBore.ROUNDED_HEX : {
                 BushingSize.IN_1_2 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_75_X_0_333 : { "outerDiameter" : 0.75 * inch, "width" : 0.333 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.083 * inch, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0267", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_75_X_0_333 : { "outerDiameter" : 0.75 * inch, "width" : 0.333 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.083 * inch, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0267", "url" : "https://www.thethriftybot.com/products/flanged-bronze-bushings", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     },
                     BushingMaterial.NYLON : {
-                        BushingDimensions.OD_0_75_X_0_375 : { "outerDiameter" : 0.75 * inch, "width" : 0.375 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.125 * inch, "name" : "1/2 in Rounded Hex Flanged Nylon Bushing (0.75 in OD x 0.375 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0004", "material" : NYLON, "appearance" : BLACK }
+                        BushingDimensions.OD_0_75_X_0_375 : { "outerDiameter" : 0.75 * inch, "width" : 0.375 * inch, "flangeDiameter" : 0.875 * inch, "flangeThickness" : 0.125 * inch, "name" : "1/2 in Rounded Hex Flanged Nylon Bushing (0.75 in OD x 0.375 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0004", "url" : "https://www.thethriftybot.com/products/qty-10-the-thrifty-bushing", "material" : NYLON, "appearance" : BLACK }
                     }
                 },
                 BushingSize.IN_3_8 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_0_625_X_0_375 : { "outerDiameter" : 0.625 * inch, "width" : 0.375 * inch, "flangeDiameter" : 0.75 * inch, "flangeThickness" : 0.0825 * inch, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.375 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0266", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_0_625_X_0_375 : { "outerDiameter" : 0.625 * inch, "width" : 0.375 * inch, "flangeDiameter" : 0.75 * inch, "flangeThickness" : 0.0825 * inch, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.375 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0266", "url" : "https://www.thethriftybot.com/products/flanged-bronze-bushings", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     }
                 }
             },
             BushingBore.ROUND : {
                 BushingSize.IN_3_4 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_1_125_X_0_333 : { "outerDiameter" : 1.125 * inch, "width" : 0.333 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.083 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0268", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_1_125_X_0_333 : { "outerDiameter" : 1.125 * inch, "width" : 0.333 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.083 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0268", "url" : "https://www.thethriftybot.com/products/flanged-bronze-bushings", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     }
                 },
                 BushingSize.IN_7_8 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_1_125_X_0_333 : { "outerDiameter" : 1.125 * inch, "width" : 0.333 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.083 * inch, "name" : "7/8 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0269", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_1_125_X_0_333 : { "outerDiameter" : 1.125 * inch, "width" : 0.333 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.083 * inch, "name" : "7/8 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0269", "url" : "https://www.thethriftybot.com/products/flanged-bronze-bushings", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     }
                 },
                 BushingSize.IN_1 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_1_125_X_0_333 : { "outerDiameter" : 1.125 * inch, "width" : 0.333 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.083 * inch, "name" : "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0270", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_1_125_X_0_333 : { "outerDiameter" : 1.125 * inch, "width" : 0.333 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.083 * inch, "name" : "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0270", "url" : "https://www.thethriftybot.com/products/flanged-bronze-bushings", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     }
                 }
             }
@@ -983,7 +983,7 @@ export const BUSHINGS = {
             BushingBore.ROUND : {
                 BushingSize.IN_3_4 : {
                     BushingMaterial.BRONZE : {
-                        BushingDimensions.OD_1_X_0_563_STEPPED : { "outerDiameter" : 1 * inch, "width" : 0.563 * inch, "stepDiameter" : 1.125 * inch, "stepThickness" : 0.125 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (1 in OD x 0.563 in (1.125 in OD step))", "vendor" : "REV Robotics", "partNumber" : "REV-21-2396", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                        BushingDimensions.OD_1_X_0_563_STEPPED : { "outerDiameter" : 1 * inch, "width" : 0.563 * inch, "stepDiameter" : 1.125 * inch, "stepThickness" : 0.125 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (1 in OD x 0.563 in (1.125 in OD step))", "vendor" : "REV Robotics", "partNumber" : "REV-21-2396", "url" : "https://www.revrobotics.com/rev-21-2396/", "material" : BRONZE, "appearance" : BRASS_YELLOW }
                     }
                 }
             }

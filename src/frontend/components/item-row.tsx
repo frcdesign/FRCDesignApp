@@ -1,5 +1,5 @@
 import { Group, Stack, Table, Text } from "@mantine/core";
-import { PropsWithChildren, ReactNode } from "react";
+import { type MouseEvent, PropsWithChildren, ReactNode } from "react";
 import { meaningfulPartNumber } from "@backend/features/configurations/part-number";
 import { StatusColor } from "../lib/style-constants";
 import { AppContextMenu, MenuButton } from "./app-menu";
@@ -133,7 +133,7 @@ interface ItemRowProps {
     left: ReactNode;
     /** Menu items shown on right-click and (when shown) via the "more" button. */
     menuItems: ReactNode;
-    onClick?: () => void;
+    onClick?: (event: MouseEvent) => void;
     /** The row's own controls, before its menu button: a quick action, a heart. */
     actions?: ReactNode;
     /** After the menu button, at the row's edge, e.g. an arrow. */

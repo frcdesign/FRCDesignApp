@@ -42,8 +42,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | Iron-copper: SAE 863, its density from AndyMark's listed weight | AndyMark's am-1725 | Uncoated steel |
 | Steel | AndyMark's am-0603 | Steel grey |
 
-Each has its vendor as its Vendor and its part number; Generic has neither. McMaster-Carr's, AndyMark's, and WCP's
-plastic ones have their link as their description.
+Each has its vendor as its Vendor and its part number, and its link as its description; Generic has none.
 
 ## How it works
 

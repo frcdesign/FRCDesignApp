@@ -67,8 +67,7 @@ import { useHasSeenHint, useMarkHintSeen } from "../../hints/queries";
 import { useCanFasten, useTargetElementType } from "../insert-hooks";
 import { UseSource } from "@backend/features/analytics/usage";
 import { FastenSection } from "./fasten-section";
-import { ParameterGrid } from "../../../components/parameter-input";
-import { ParameterGroup } from "../../../components/parameter-group";
+import { FastenMode, useFastenMode, useFastenPicks } from "../fasten-picks";
 import { m } from "../../../paraglide/messages";
 import { HoldScope, useRateLimitHold } from "../../../lib/rate-limit-holds";
 import { DownloadStepButton } from "../../download/components/download-step-button";
@@ -146,7 +145,17 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         props.initialSelection !== undefined &&
         props.initialConfigurationKey === undefined;
     useThumbnailWaitTip(configurationKey);
-    const canFasten = useCanFasten(insertable);
+    const menuInsert = useMenuInsert({
+        insertable,
+        selection,
+        isSaved,
+        source,
+        fromList: isList,
+        onInsert: () => {
+            onDone();
+            modal.close();
+        }
+    });
     // What the preview stops following for a signed-out caller.
     const [isEdited, setIsEdited] = useState(false);
     // No ConfigurationWrapper reports a part with no parameters, but the title needs its record.
@@ -241,27 +250,11 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                         onEdit();
                         setSelection(picked);
                     }}
+                    onUse={menuInsert?.insert}
                 />
-                {canFasten && (
-                    <ParameterGrid>
-                        <FastenSection insertable={insertable} />
-                    </ParameterGrid>
-                )}
                 {/* Still settles the selection and reports it, for the title and the buttons. */}
                 <Box display="none">{parameters}</Box>
             </>
-        );
-    } else if (canFasten && !isSaving) {
-        // Beside Fasten, the configuration is a group of its own
-        body = (
-            <ParameterGrid>
-                {parameters && (
-                    <ParameterGroup title={m.insertMenuConfiguration()}>
-                        {parameters}
-                    </ParameterGroup>
-                )}
-                <FastenSection insertable={insertable} />
-            </ParameterGrid>
         );
     } else {
         body = parameters;
@@ -319,6 +312,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 </Stack>
             </AppModalTop>
             <AppModalBody>{body}</AppModalBody>
+            {!isSaving && <FastenSection insertable={insertable} />}
             {isSaving ? (
                 <AppModalFooter>
                     {insertable.isConfigurable && (
@@ -349,10 +343,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     configurationKey={configurationKey}
                     source={source}
                     fromList={isList}
-                    onInsert={() => {
-                        onDone();
-                        modal.close();
-                    }}
+                    menuInsert={menuInsert}
                 />
             )}
         </>
@@ -375,7 +366,7 @@ interface InsertMenuFooterProps {
     source: UseSource;
     /** The configuration came from the list, which the buttons record. */
     fromList: boolean;
-    onInsert: () => void;
+    menuInsert: MenuInsert | undefined;
 }
 
 /** Saving and the row's own menu, then the buttons that do the inserting. */
@@ -391,7 +382,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
         configurationKey,
         source,
         fromList,
-        onInsert
+        menuInsert
     } = props;
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
     const markReportOpened = useMarkHintSeen(Hint.OPENED_REPORT_ISSUE);
@@ -435,14 +426,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                     />
                 </MenuButton>
             </Group>
-            <InsertButtons
-                insertable={insertable}
-                selection={selection}
-                isSaved={isSaved}
-                source={source}
-                fromList={fromList}
-                onInsert={onInsert}
-            />
+            {menuInsert && <InsertButton {...menuInsert} />}
             <DownloadStepButton
                 insertable={insertable}
                 selection={selection}
@@ -454,18 +438,41 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
     );
 }
 
-interface InsertButtonsProps {
+interface MenuInsertOptions {
     insertable: InsertableOut;
     selection?: PartialSelection;
     isSaved: boolean;
-    onInsert: () => void;
     source: UseSource;
     fromList: boolean;
+    onInsert: () => void;
 }
 
-function InsertButtons(props: InsertButtonsProps): ReactNode {
+interface MenuInsert {
+    label: string;
+    /** Undefined while held: by Onshape's limit, or for something to fasten to. */
+    insert?: () => void;
+    isLoading: boolean;
+    /** Why it waits. */
+    hold?: string;
+}
+
+/** What a mode with nothing picked waits for. */
+function missingPick(mode: FastenMode): string | undefined {
+    switch (mode) {
+        case FastenMode.EDGES:
+            return m.fastenSelectEdge();
+        case FastenMode.FACES:
+            return m.fastenSelectFace();
+        case FastenMode.OFF:
+        case FastenMode.AFTER_INSERT:
+            return undefined;
+    }
+}
+
+/** Inserting what the menu is set to; undefined standalone, where there is nothing to insert into. */
+function useMenuInsert(options: MenuInsertOptions): MenuInsert | undefined {
     const { insertable, selection, isSaved, source, fromList, onInsert } =
-        props;
+        options;
 
     const targetElementType = useTargetElementType();
     const insertMutation = useInsertMutation(insertable, selection, {
@@ -473,50 +480,54 @@ function InsertButtons(props: InsertButtonsProps): ReactNode {
         source,
         fromList
     });
-    const fasten = useUiState((state) => state.fasten);
+    const fastenMode = useFastenMode();
+    const hasTargets = useFastenPicks((state) => state.targets.length > 0);
     const showFastenCircularEdgesTip = useFastenCircularEdgesTip();
-
     const isLoadingConfiguration = useIsFetchingConfiguration(
         insertable.id,
         insertable.microversionId
     );
-
     const canFasten = useCanFasten(insertable);
-    const hold = useRateLimitHold(HoldScope.INSERT);
-
-    const handleClick = useCallback(() => {
-        insertMutation.mutate(canFasten && fasten);
-        showFastenCircularEdgesTip(canFasten && fasten);
-        onInsert();
-    }, [
-        insertMutation,
-        onInsert,
-        canFasten,
-        fasten,
-        showFastenCircularEdgesTip
-    ]);
+    const rateLimitHold = useRateLimitHold(HoldScope.INSERT);
 
     if (!targetElementType) {
-        return null;
+        return undefined;
     }
+    const pickHold =
+        canFasten && !hasTargets ? missingPick(fastenMode) : undefined;
+    const hold = rateLimitHold ?? pickHold;
+    const fasten = canFasten && fastenMode !== FastenMode.OFF;
+    const insert = () => {
+        insertMutation.mutate(fasten);
+        showFastenCircularEdgesTip(fasten);
+        onInsert();
+    };
+    return {
+        label:
+            targetElementType === ElementType.ASSEMBLY
+                ? m.insertMenuInsert()
+                : m.insertMenuDerive(),
+        insert: hold ? undefined : insert,
+        isLoading: isLoadingConfiguration || insertMutation.isPending,
+        hold
+    };
+}
 
+function InsertButton(props: MenuInsert): ReactNode {
+    const { label, insert, isLoading, hold } = props;
     return (
-        <Group gap="sm" align="center">
-            <Tooltip label={hold} disabled={!hold}>
-                {/* data-disabled, so the wait still shows on hover. */}
-                <Button
-                    // Light would put green on pale green.
-                    variant="filled"
-                    leftSection={<PlusIcon />}
-                    loading={isLoadingConfiguration || insertMutation.isPending}
-                    data-disabled={hold !== undefined || undefined}
-                    onClick={hold ? undefined : handleClick}
-                >
-                    {targetElementType === ElementType.ASSEMBLY
-                        ? m.insertMenuInsert()
-                        : m.insertMenuDerive()}
-                </Button>
-            </Tooltip>
-        </Group>
+        <Tooltip label={hold} disabled={!hold}>
+            {/* data-disabled, so the wait still shows on hover. */}
+            <Button
+                // Light would put green on pale green.
+                variant="filled"
+                leftSection={<PlusIcon />}
+                loading={isLoading}
+                data-disabled={hold !== undefined || undefined}
+                onClick={insert}
+            >
+                {label}
+            </Button>
+        </Tooltip>
     );
 }

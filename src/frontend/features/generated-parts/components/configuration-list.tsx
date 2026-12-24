@@ -29,7 +29,7 @@ import {
     ImageIcon,
     MagnifyingGlassIcon
 } from "@phosphor-icons/react";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import type { InsertableOut } from "@backend/features/library/contract";
 import {
     type ConfigurationKey,
@@ -125,11 +125,13 @@ interface ConfigurationListProps {
     /** The configuration on screen, whose row is marked. */
     selectedKey: ConfigurationKey | undefined;
     onSelect: (selection: Selection) => void;
+    /** Uses the selected row, on a double-click. */
+    onUse?: () => void;
 }
 
 /** Every configuration of a generated studio as a row, with filters to narrow them, as McMaster-Carr lists a product's sizes. */
 export function ConfigurationList(props: ConfigurationListProps): ReactNode {
-    const { insertable, selectedKey, onSelect } = props;
+    const { insertable, selectedKey, onSelect, onUse } = props;
     const query = useConfigurationQuery(
         insertable.id,
         insertable.microversionId
@@ -158,6 +160,7 @@ export function ConfigurationList(props: ConfigurationListProps): ReactNode {
             catalog={catalog}
             selectedKey={selectedKey}
             onSelect={onSelect}
+            onUse={onUse}
         />
     );
 }
@@ -167,10 +170,11 @@ interface CatalogListProps {
     catalog: Catalog;
     selectedKey: ConfigurationKey | undefined;
     onSelect: (selection: Selection) => void;
+    onUse?: () => void;
 }
 
 function CatalogList(props: CatalogListProps): ReactNode {
-    const { insertable, catalog, selectedKey, onSelect } = props;
+    const { insertable, catalog, selectedKey, onSelect, onUse } = props;
     const theme = useMantineTheme();
     const isWide = useMediaQuery(`(min-width: ${theme.breakpoints.xs})`);
     const showFilters = useUiState((state) => state.catalogFilters);
@@ -280,6 +284,7 @@ function CatalogList(props: CatalogListProps): ReactNode {
             selectedKey={selectedKey}
             height={resultsHeight}
             onSelect={onSelect}
+            onUse={onUse}
         />
     );
 
@@ -586,10 +591,14 @@ interface CatalogGridProps {
     selectedKey: ConfigurationKey | undefined;
     height: number | string;
     onSelect: (selection: Selection) => void;
+    onUse?: () => void;
 }
 
 function CatalogGrid(props: CatalogGridProps): ReactNode {
-    const { insertable, catalog, rows, selectedKey, height, onSelect } = props;
+    const { insertable, catalog, rows, selectedKey, height, onSelect, onUse } =
+        props;
+    // The first click of a double-click may have been on the card that showed these rows.
+    const firstClicked = useRef<string>(undefined);
 
     const columns = useMemo(
         (): DataGridColumnDef<CatalogRow>[] => [
@@ -690,7 +699,15 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
             stickyHeader
             highlightOnHover
             withTableBorder
-            onRowClick={(row) => onSelect(row.original.selection)}
+            onRowClick={(row, event) => {
+                if (event.detail === 1) {
+                    firstClicked.current = row.id;
+                }
+                onSelect(row.original.selection);
+            }}
+            onRowDoubleClick={(row) => {
+                if (firstClicked.current === row.id) onUse?.();
+            }}
             emptyState={m.catalogNoParts()}
         />
     );

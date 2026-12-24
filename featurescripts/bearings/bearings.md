@@ -20,9 +20,9 @@ vendors' bearings alone.
 
 Unreleased. They're part sets (`[parts.bearings]` and `[parts.ftcBearings]`, see docs/featurescripts/parts.md), not
 released to the frontend document: each Part Studio is built from its definition's `STUDIOS`, never by hand. FRC's set
-has three, Bearing, Specialty Bearing, and Thrust Bearing (below), FTC's one, Bearing.
+has two, Bearing and Thrust Bearing (below), FTC's one, Bearing.
 
-Each Part Studio fixes the feature's Catalog (FRC, FRC specialty, FRC thrust, or FTC) to its own. The feature looks its bearing
+Each Part Studio fixes the feature's Catalog (FRC, FRC thrust, or FTC) to its own. The feature looks its bearing
 up in that catalog's alone (`catalogBearings`, by each bearing's `catalogs` in `BEARINGS`). A configuration hides an
 input where its studio makes one option, and the feature resolves it to that one, which it couldn't from every
 studio's bearings, where another studio can make more there.
@@ -55,18 +55,12 @@ link, and its part number is the bearing's designation (`FR8ZZ-HexHD`) where FRC
 
 ## How it works
 
-FRC's bearings are split between two Part Studios, so the long tail of sizes doesn't crowd the lists teams use: Bearing
-offers the standard sizes (`STANDARD`), those inserted from FRCDesign's library 150 times or more in a year (98% of its
-flanged bearings' uses, and 90% of its radial bearings'), and the flanged bearings clearing a #10 screw (5 x 11 x 4 and
-5 x 13 x 4 mm, and REV's #10 clearance bearing); Specialty Bearing offers the rest, every one a round bore. A size is
-standard whatever its vendor and seal, and each bearing is in exactly one of them. Both build `libraryBearing`, and the
-manifest lists both, each with its records. FTC's are few enough for one, Bearing.
-
+Each set's flanged and radial bearings are all in one Part Studio, so a size is found in one place however rarely it's used.
 FRCDesignApp's list groups each studio's bearings by size and bore. A group holding one of the bearings used most
 (`FRC_COMMON`: 1,000 uses a year or more; `FTC_COMMON`: ConfigLib's two 8 x 14 x 5 mm flanged ones) goes under Common,
 which each of their records says (`common`), as each says what its configuration hides (`locked`).
 
-Thrust bearings, which take a load along a shaft, are a third studio, Thrust Bearing, and in FTC's Bearing. A thrust
+Thrust bearings, which take a load along a shaft, are a studio of their own, Thrust Bearing, and in FTC's Bearing. A thrust
 ball bearing is sold with its two washers, and built with them, as one part: WCP-0040, goBILDA's 1613 series, and
 McMaster-Carr's 6655K and 7806K. A thrust needle roller bearing is its cage alone, as its washers are sold separately:
 AndyMark's am-2345 and McMaster-Carr's 5909K. Neither is in Robot bearing's list, as neither sits in a bore. WCP's and
@@ -98,7 +92,7 @@ catalog's other vendors sell (R3, R4, R4A, R6, R8, 608, 6000, 6001, 6702, 6703, 
 6902). Where it sells a bearing more than one way (steel or 440C stainless, or another ABEC rating), the cheapest is
 offered, and is steel or stainless as that one is. One costing more than $20 (`MCMASTER_MAX_PRICE`) is offered only
 where another vendor sells the same bearing (its 6703, 6806 flanged, and 6807, as WCP, REV, and ThriftyBot do): a size
-no one else sells at that price is a specialty bearing teams don't buy, so its flanged 6805 and its sealed 607 aren't
+no one else sells at that price is one teams don't buy, so its flanged 6805 and its sealed 607 aren't
 offered. Nor are its bearings with no ABEC rating, rated to 5,000 rpm at most, or its 316 stainless ones, to 2,300 rpm. Each joins both sets' catalogs, FTC's its metric ones alone. A flange only McMaster-Carr's table gives is
 Generic's too, as Generic offers every bearing a vendor does.
 
@@ -108,7 +102,7 @@ its 3/8 in hex sealed flanged bearing. Both vendors' pulley bearings (REV-41-136
 Bearings are acetal bushings, so none is offered: bushings are a part of their own.
 
 The defaults are what's inserted most: from FRCDesign's library, Generic's 1/2 in rounded hex flanged bearing, 1.125 in
-OD x 0.313 in, shielded, and of its specialty bearings, Generic's 8 x 22 x 7 mm flanged one; from ConfigLib, goBILDA's 8 mm round flanged bearing, 14 mm OD x 5 mm. FTC's vendors are
+OD x 0.313 in, shielded; from ConfigLib, goBILDA's 8 mm round flanged bearing, 14 mm OD x 5 mm. FTC's vendors are
 goBILDA, REV, AndyMark, then McMaster-Carr. goBILDA names only its 12 mm radial bearing sealed, and the rest are taken as shielded.
 
 Flanges are each vendor's where its model or drawing has them (`VENDOR_FLANGES`), and otherwise by size and dimensions

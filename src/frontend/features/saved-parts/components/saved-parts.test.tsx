@@ -65,8 +65,8 @@ const OLD_SHAFT: InsertableOut = {
     replacedById: "ins"
 };
 
-const openInsertMenu = vi.hoisted(() => vi.fn());
-vi.mock("../../insert/open-insert-menu", () => ({ openInsertMenu }));
+const openInsertMenuFromRow = vi.hoisted(() => vi.fn());
+vi.mock("../../insert/open-insert-menu", () => ({ openInsertMenuFromRow }));
 
 vi.mock("../../library/queries", () => ({
     useLibraryQuery: () => ({
@@ -171,7 +171,9 @@ describe("the Saved list", () => {
         ).toBeTruthy();
         await user.click(screen.getByText("Long shaft"));
 
-        expect(openInsertMenu).toHaveBeenLastCalledWith({
+        expect(openInsertMenuFromRow).toHaveBeenLastCalledWith({
+            event: expect.anything() as unknown,
+            quickInsert: undefined,
             insertable: SHAFT,
             savedPartId: "b",
             source: UseSource.SAVED

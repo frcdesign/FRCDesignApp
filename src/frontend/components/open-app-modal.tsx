@@ -13,8 +13,11 @@ interface OpenAppModalProps {
 
 const ModalIdContext = createContext<string | undefined>(undefined);
 
-/** The body is unpadded: put content in `AppModalBody` and actions in `AppModalFooter`. */
-export function openAppModal(props: OpenAppModalProps): void {
+/**
+ * The body is unpadded: put content in `AppModalBody` and actions in `AppModalFooter`.
+ * Returns what closes it.
+ */
+export function openAppModal(props: OpenAppModalProps): () => void {
     const { title, children, size, onClose } = props;
     const modalId = randomId();
     modals.open({
@@ -30,6 +33,7 @@ export function openAppModal(props: OpenAppModalProps): void {
         centered: true,
         classNames: APP_MODAL_CLASSES
     });
+    return () => modals.close(modalId);
 }
 
 interface AppModalControls {

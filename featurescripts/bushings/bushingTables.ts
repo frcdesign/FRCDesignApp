@@ -14,6 +14,7 @@ import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
 import * as library from "../../fs/src/cli/library.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -29,6 +30,8 @@ if (scriptArguments(import.meta.url)?.join(" ") === "fetch") {
 }
 
 export const INCH = 0.0254;
+
+const productPage = productPages(definitionFiles(), dirname(FOLDER));
 
 export const BushingVendor = new Enum("BushingVendor", ["GENERIC", "WCP", "THRIFTYBOT", "ANDYMARK", "REV", "MCMASTER"], {
     GENERIC: "Generic",
@@ -251,7 +254,7 @@ function libraryBushings(): Bushings {
             if (vendor === "GENERIC") continue;
             throw new Error(`No source gives the flange of ${record.options.Dimensions}`);
         }
-        bushings.set([vendor, ...bushing.key], [bushing, new Stock(record.partNumber ?? undefined)]);
+        bushings.set([vendor, ...bushing.key], [bushing, new Stock(record.partNumber, productPage(vendor, record.partNumber))]);
     }
     return bushings;
 }
