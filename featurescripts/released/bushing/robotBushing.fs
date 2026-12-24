@@ -31,6 +31,8 @@ export const robotBushing = defineFeature(function(context is Context, id is Id,
         {
             autoAssemblyBodyPredicate(definition);
         }
+
+        showPreviewPredicate(definition);
     }
     {
         const part = chosenBushing(definition);

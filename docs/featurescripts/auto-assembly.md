@@ -390,7 +390,7 @@ or **Screws type** (Standard screws or Custom screws).
 
 **Screws** retains the bearing with screw heads over its outer race or flange:
 
-- **Standard screws**: 2 or 3 (**Screw count**), evenly around the bore (180 or 120 degrees apart), from the plane's X
+- **Standard screws**: any number, from 1 (**Screw count**), evenly around the bore, from the plane's X
   axis. Their hole circle is the bore's diameter, plus the hole, plus a 0.03 in. wall each side, so each hole clears
   the bore and a head over it overlaps the bearing (`screwPositions`); **Override hole circle** sets it by hand.
 - **Custom screws**: one at each of **Screw locations**, any number of vertices, circles or mate connectors, as a
@@ -402,10 +402,10 @@ or **Screws type** (Standard screws or Custom screws).
 hole. Its screw and nut are lookup tables of the fasteners part set's #10-32s, as the set's records configure them
 (`screwTable`, `nutTable`):
 
-- **Screw**: Vendor, Head and Finish, skipping a level with one option, then Length. Length lists only the lengths
+- **Screw**, in a Screw sub-group: Vendor, Head and Finish, skipping a level with one option, then Length. Length lists only the lengths
   made in those, after **Automatic**: no length in the declaration, for Auto Assembly to size from what the hole goes
   through.
-- **Nut**, where the holes aren't tapped: the nut declared on each screw.
+- **Nut**, in a Nut sub-group, where the holes aren't tapped: the nut declared on each screw.
 - 24 tpi tapped holes declare no screws, with an info saying why: the set has no #10-24s.
 - Each screw is on a connector named as the fasteners' own (`mateConnector`), Z out of the hole.
 - A standard or custom hat's screws seat on its top. A COTS hat's seat as high as it is thick, with `seatHeight` and
@@ -464,6 +464,11 @@ A key that's absent is false. `fs check` keeps them honest:
   feature that declares parts needs the key; likewise `"Simplification" : true` and `simplificationPredicate`
   (`core/simplify.fs`). Either way round, it's an error naming what's missing, so a feature never shows an icon for
   something it doesn't do, or hides one it does.
+- A feature that declares parts needs **Show preview** (`showPreviewPredicate`, `core/autoAssembly.fs`): a checkbox, off
+  by default and remembered, which draws light stand-ins for the parts it declares while its dialog is open
+  (`drawPreview`: debug entities of bodies it then deletes). It's shown whenever the feature will declare something.
+  The stand-ins are built each time the feature regenerates with it checked. They go by the sizes in the feature's own
+  tables, never by deriving the library's parts, but for Block Motor's motors.
 
 Library parts whose admin marked a simplification parameter show the Simplified icon on their cards too.
 

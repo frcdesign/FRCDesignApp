@@ -90,6 +90,28 @@ export function declarePart(context is Context, id is Id, definition is map)
 }
 
 /**
+ * Show preview: draws the parts a feature declares while its dialog is open (see `drawPreview`). Every feature which
+ * declares parts has it, which `fs check` requires.
+ */
+export predicate showPreviewPredicate(definition is map)
+{
+    annotation { "Name" : "Show preview", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
+                "Description" : "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open." }
+    definition.showPreview is boolean;
+}
+
+/**
+ * Draws light stand-ins for declared parts, then deletes them: debug entities, which show only while the feature's
+ * dialog is open.
+ * @param id : What the stand-ins were made under, and nothing else.
+ */
+export function drawPreview(context is Context, id is Id, standIns is Query)
+{
+    addDebugEntities(context, standIns, DebugColor.BLUE);
+    opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id, EntityType.BODY) });
+}
+
+/**
  * Auto Assembly body: a simple body where a big part goes, which Auto Assembly swaps for it.
  */
 export predicate autoAssemblyBodyPredicate(definition is map)

@@ -15,6 +15,8 @@ Dialog
     [Other options]
         Auto assembly body
             "Model a simple body where the part goes, which FRCDesign's Auto Assembly swaps for the part."
+    Show preview
+        "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
 
 Messages
     error:   Choose a different bushing.

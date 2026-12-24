@@ -4,8 +4,10 @@
  */
 
 import { beforeAll, expect, it } from "vitest";
+import * as tables from "../../../featurescripts/released/bearing/robotBearingTables.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
+import type { Node } from "../../src/cli/tables.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { geometryModel } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -97,3 +99,91 @@ it("runs a feature's editing logic for its choices, and says when a scene select
     expect(frame.logicErrors).toEqual([]);
     expect(() => run("released/frame/robotFrame.fs", "pulleys")).toThrow(/pulleyOneSelection, which isn't a parameter/);
 }, 60_000);
+
+/** What a run draws while its dialog is open, each part's size and lowest and highest point, in inches, along z. */
+function drawnParts(model: FeatureRun["model"]): { across: number; bottom: number; top: number }[] {
+    return model.debugEntities.map(({ entity }) => {
+        if (!("shape" in entity)) throw new Error("It draws a face, edge or vertex.");
+        const [lo, hi] = model.solids.bounds([entity.shape!.solid!]).map((point) => point.map((each) => each / INCH));
+        return { across: hi![1]! - lo![1]!, bottom: lo![2]!, top: hi![2]! };
+    });
+}
+
+it.each([
+    ["Robot bearing", "released/bearing/robotBearing.fs"],
+    ["Robot bushing", "released/bushing/robotBushing.fs"]
+])("previews %s, and leaves nothing of it behind", (_, path) => {
+    const plain = run(path, "plate");
+    expect(plain.model.debugEntities).toEqual([]);
+    const { model } = run(path, "plate", { showPreview: "true" });
+    expect(model.parts()).toHaveLength(plain.model.parts().length);
+    expect(sizes({ model } as FeatureRun)).toEqual(sizes(plain));
+    expect(drawnParts(model).length).toBeGreaterThan(0);
+}, 60_000);
+
+it("previews a gearbox, which has no block model, as its mounting face", () => {
+    const { model } = run("motor/robotMotor.fs", "mount", { componentType: "GEARBOX", showPreview: "true" });
+    expect(model.parts()).toHaveLength(1);
+    expect(model.debugEntities).toHaveLength(1);
+}, 60_000);
+
+/** Robot bearing retention's own functions, on `bore.fs`'s 1/4 in. plate: std's hole feature, which it cuts with, doesn't run offline. */
+function retention(expression: string): FeatureRun["model"] {
+    const context = evaluator.eval("newContextWithDefaults()");
+    evaluator.eval('scene(context, makeId("scene"))', resolve("fs/tests/featurescript/scenes/bore.fs"), { context });
+    evaluator.eval(expression, resolve("featurescripts/released/bearing/robotBearingRetention.fs"), { context });
+    return geometryModel(context)!;
+}
+
+/** Every option a lookup table offers, as its path. */
+function paths(node: Node, above: Record<string, string> = {}): Record<string, string>[] {
+    return node.entries.flatMap(({ name, next }) => {
+        const path = { ...above, [node.name]: name };
+        return next ? paths(next, path) : [path];
+    });
+}
+
+const lookup = (table: string, path: Record<string, string>): string =>
+    `getLookupTable(${table}, lookupTablePath({ ${Object.entries(path).map(([key, value]) => `"${key}" : "${value}"`).join(", ")} }))`;
+
+const TOP = "plane(vector(0, 0, 0.25) * inch, Z_DIRECTION)";
+
+/** Previews a screw with its head on the plate's top, 1 in. from the bore's center unless it's elsewhere. */
+function screwPreview(length: string, head = "Button head", nut = "undefined", at = "vector(1, 1) * inch"): FeatureRun["model"] {
+    const path = paths(tables.screwNode()).find((each) => each.vendor === "McMaster-Carr" && each.head === head && each.length === length)!;
+    return retention(
+        `previewScrews(context, makeId("preview"), ${TOP}, [${at}], qAllModifiableSolidBodies(), ${lookup("screwTable", path)}, ${nut})`
+    );
+}
+
+it("previews a screw at its length, and an Automatic one through the part and its nut", () => {
+    const [screw, ...others] = drawnParts(screwPreview("1/2 in"));
+    expect(others).toEqual([]);
+    expect(screw).toEqual({ across: expect.closeTo(0.375, 3), bottom: expect.closeTo(-0.25, 5), top: expect.closeTo(0.352, 5) });
+    // A flat head's is in its countersink
+    expect(drawnParts(screwPreview("1/2 in", "Flat head"))[0]).toMatchObject({ bottom: expect.closeTo(-0.25, 5), top: expect.closeTo(0.25, 5) });
+
+    const nut = lookup("nutTable", { vendor: "McMaster-Carr", type: "Nylock" });
+    const automatic = screwPreview("Automatic", "Button head", nut);
+    const [through, under] = drawnParts(automatic);
+    expect(through).toMatchObject({ bottom: expect.closeTo(-0.234375, 5), top: expect.closeTo(0.352, 5) });
+    expect(under).toMatchObject({ bottom: expect.closeTo(-0.234375, 5), top: expect.closeTo(0, 5) });
+    expect(automatic.parts()).toHaveLength(1);
+
+    // Picked off the part
+    expect(screwPreview("Automatic", "Button head", nut, "vector(5, 5) * inch").debugEntities).toEqual([]);
+}, 60_000);
+
+it("previews every hat its table offers, as thick as it is", () => {
+    const offered = paths(tables.hatNode());
+    expect(offered.length).toBeGreaterThan(5);
+    for (const path of offered) {
+        const hat = lookup("hatTable", path);
+        const model = retention(`previewHat(context, makeId("preview"), ${TOP}, madeHat(${hat}.product))`);
+        const [plate, ...others] = drawnParts(model);
+        expect(others).toEqual([]);
+        const thickness = Number(evaluator.eval(`${hat}.thickness / inch`, resolve("featurescripts/released/bearing/robotBearingRetention.fs")));
+        expect(plate!.top - plate!.bottom, JSON.stringify(path)).toBeCloseTo(thickness, 3);
+        expect(model.parts()).toHaveLength(1);
+    }
+}, 120_000);

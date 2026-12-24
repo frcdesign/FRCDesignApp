@@ -439,10 +439,11 @@ is evaluated first, as `fs ui` evaluates it), and each parameter is rendered onc
 walks the tree with the current settings and lays the dialog out as `fs ui` does, so any combination of choices, and
 typed values, works (a test checks it draws what `fs ui --set` renders, state by state, for several features). Setting
 a parameter back to its default (like unchecking a checkbox) unsets it. Hovering a parameter (or by touch, a long press)
-shows its description, default, and UI hints. Array items can't be added there (`fs ui --set` renders any state).
+shows its description, default, and UI hints. Arrays start with two items there, to see what's in them, though a new
+feature's are empty; items can be added and removed.
 
 VS Code's feature preview is the same page, with the language server drawing the dialog instead (so it follows unsaved
-edits, and array items can be added): it has tabs for the lookup tables, writeup, and problems (`auditSections` in
+edits, and arrays start empty): it has tabs for the lookup tables, writeup, and problems (`auditSections` in
 `fs/src/cli/audit.ts`), and `fs/src/cli/dialog-page.js` makes both dialogs' controls and tooltips work. Run from VS Code (its
 terminal, or Claude Code in it), `fs audit --open` shows the feature's preview there: it writes `.fs-audit/open.json`,
 which the extension watches for.

@@ -1416,12 +1416,23 @@ export class Project {
                 }
             }
             if (nameToken === null) continue;
+            const parameters = new Set(this.featureParameters(module, feature).map((parameter) => parameter.name));
             const does: Record<string, boolean> = {
                 "Auto Assembly": this.declaresParts(module),
-                Simplification: this.featureParameters(module, feature).some(
-                    (parameter) => parameter.name === "allowSimplification"
-                )
+                Simplification: parameters.has("allowSimplification")
             };
+            if (does["Auto Assembly"] && !parameters.has("showPreview")) {
+                problems.push(
+                    new Problem(
+                        nameToken.offset,
+                        nameToken.end,
+                        "error",
+                        "The feature declares parts, so its precondition needs Show preview (showPreviewPredicate, from " +
+                            "core/autoAssembly.fs).",
+                        "support-annotation"
+                    )
+                );
+            }
             for (const [annotationKey, [lacks, has]] of Object.entries(SUPPORT_ANNOTATION_KEYS)) {
                 const value = values.get(annotationKey);
                 const said = value !== undefined && value.value === "true";

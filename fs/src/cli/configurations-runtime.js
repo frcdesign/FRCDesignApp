@@ -1,4 +1,8 @@
 
+function parameterOf(key) {
+  return DIALOG.parameters[key];
+}
+
 function holds(condition, values) {
   const [kind, ...rest] = condition;
   if (kind === "always") {

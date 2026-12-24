@@ -730,7 +730,7 @@ export const NutType = new Enum("NutType", ["NYLOCK", "THIN_NYLOCK", "HEX", "THI
     SQUARE: "Square"
 });
 type Measure = number | Fraction;
-const toNumber = (value: Measure | string): number =>
+export const measure = (value: Measure | string): number =>
     value instanceof Fraction ? value.toNumber() : typeof value === "string" ? Number(value) : value;
 
 export class Nut {
@@ -2226,7 +2226,7 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 // FeatureScript
 
 function inches(value: Measure): string {
-    return inch(pyRound(toNumber(value), 6));
+    return inch(pyRound(measure(value), 6));
 }
 
 function map(entries: [string, string][], indent: number): string {
@@ -2260,7 +2260,7 @@ function nested<T>(table: [readonly unknown[], T][], enums: Enum[], render: (val
 }
 
 function length(value: Measure | string, unit: string): string {
-    return unit === "in" ? inches(toNumber(value)) : mm(pyRound(toNumber(value), 6));
+    return unit === "in" ? inches(measure(value)) : mm(pyRound(measure(value), 6));
 }
 
 function sizeFields(size: Size | MetricSize): string {
@@ -2553,7 +2553,7 @@ export const CONTENTS = [
 // FRCDesign's manifest
 
 function meters(value: Measure | string, unit = "in"): number {
-    return pyRound(toNumber(value) * (unit === "in" ? INCH : 0.001), 9);
+    return pyRound(measure(value) * (unit === "in" ? INCH : 0.001), 9);
 }
 
 function stockJson(stock: Stock): Record<string, string> {

@@ -17,6 +17,8 @@ Dialog
     Bore clearance
     Counterbore diameter
     Counterbore depth
+    Show preview
+        "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
 
 Messages
     error:   The counterbore must be wider than the bore.

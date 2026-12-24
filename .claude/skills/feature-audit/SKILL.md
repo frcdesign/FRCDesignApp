@@ -26,8 +26,8 @@ the user's say-so).
    with SendUserFile (`display: "render"`) instead.
    It has the dialog, which works: its dropdowns, checkboxes, tabs, lookup table levels, and typed values show what
    each choice shows (a long press shows a parameter's tooltip by touch), in any combination: the page compiles the
-   precondition's conditions to JavaScript and draws the dialog itself. Setting a parameter back to its default unsets it. Array items can't be added there;
-   `npm run fs -- ui <file> --set name=value` renders any state as a PNG. For a part set's Feature Studio (fasteners,
+   precondition's conditions to JavaScript and draws the dialog itself. Setting a parameter back to its default unsets it. Arrays start with two items,
+   and items can be added and removed; `npm run fs -- ui <file> --set name=value` renders any state as a PNG. For a part set's Feature Studio (fasteners,
    bearings), it shows FRCDesignApp's insert menu for each of its Part Studios instead (**In the app**), which builds
    whatever is chosen in it, and their configuration panels as Onshape will (**In Onshape**; see docs/featurescripts/parts.md),
    each beside pictures of its default part, built offline. `--set INPUT=OPTION` also builds a configuration, and opens

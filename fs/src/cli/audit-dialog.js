@@ -1,9 +1,24 @@
 
 const dialog = document.getElementById("feature-dialog");
 const list = dialog.querySelector("os-parameter-list-view");
-const note = document.getElementById("fs-note");
 // What's been set (as fs ui --set takes it), starting with what the page opens at (audit.ts's `frame`)
-const settings = { ...OPEN_SETTINGS };
+const settings = { ...exampleItems(), ...OPEN_SETTINGS };
+
+// Arrays start with two items, to see what's in them, though a new feature's are empty
+function exampleItems() {
+  const arrays = Object.entries(DIALOG.parameters).filter(([, parameter]) => parameter.kind === "array");
+  return Object.fromEntries(arrays.map(([key]) => [key, "2"]));
+}
+
+// The position of the array item a setting is in, or undefined
+function itemIndex(key, array) {
+  return key.startsWith(array + ".") ? Number(key.slice(array.length + 1).split(".")[0]) : undefined;
+}
+
+function changed() {
+  draw();
+  chosen();
+}
 
 // The frame fits the dialog, and any open menu (which is fixed in place, so not in the page's height)
 function reportHeight() {
@@ -15,24 +30,38 @@ function reportHeight() {
 }
 
 const page = dialogPage(dialog, {
-  // Setting a parameter to its default unsets it
+  // Setting a parameter to its default unsets it, but an array's length, whose example items would come back
   set(key, value) {
-    const parameter = DIALOG.parameters[key];
+    const parameter = parameterOf(key);
     if (!parameter) {
       return;
     }
-    if (value === parameter.default) {
+    if (parameter.kind === "array") {
+      // Shrinking an array forgets its removed items' settings
+      for (const each of Object.keys(settings).filter((each) => itemIndex(each, key) >= Number(value))) {
+        delete settings[each];
+      }
+    }
+    if (value === parameter.default && parameter.kind !== "array") {
       delete settings[key];
     } else {
       settings[key] = value;
     }
-    note.hidden = true;
-    draw();
-    chosen();
+    changed();
   },
-  note(text) {
-    note.textContent = text;
-    note.hidden = false;
+  // Removes an array's item, moving the settings of the items after it up
+  remove(array, index) {
+    const moved = Object.entries({ ...settings, [array]: String(Number(settings[array]) - 1) })
+      .filter(([key]) => itemIndex(key, array) !== index)
+      .map(([key, value]) => {
+        const item = itemIndex(key, array);
+        return [item > index ? `${array}.${item - 1}${key.slice(`${array}.${item}`.length)}` : key, value];
+      });
+    for (const key of Object.keys(settings)) {
+      delete settings[key];
+    }
+    Object.assign(settings, Object.fromEntries(moved));
+    changed();
   },
   toggled: {},
   resized: reportHeight,

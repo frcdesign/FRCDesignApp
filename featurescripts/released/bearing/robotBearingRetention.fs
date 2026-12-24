@@ -6,6 +6,9 @@ import(path : "core/boundary.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/stdHole.fs", version : "");
+// FRCDesign's bearing hats part set: a COTS hat's outline
+import(path : "bearingHats/bearingHats.fs", version : "");
+import(path : "bearings/bearings.fs", version : "");
 // Exports MateConnectorAxisType, a parameter type
 export import(path : "core/mounting.fs", version : "");
 export import(path : "core/autoAssembly.fs", version : "");
@@ -49,14 +52,6 @@ export enum ScrewsType
     CUSTOM
 }
 
-export enum ScrewCount
-{
-    annotation { "Name" : "2" }
-    TWO,
-    annotation { "Name" : "3" }
-    THREE
-}
-
 predicate isCustomHat(definition is map)
 {
     definition.retentionType == RetentionType.HAT;
@@ -68,6 +63,13 @@ predicate isCustom(definition is map)
 {
     (definition.retentionType == RetentionType.HAT && definition.hatType == HatType.CUSTOM) ||
         (definition.retentionType == RetentionType.SCREWS && definition.screwsType == ScrewsType.CUSTOM);
+}
+
+/** A COTS hat, which is declared itself, whether its screws are or not. */
+predicate declaresHat(definition is map)
+{
+    definition.retentionType == RetentionType.HAT;
+    definition.hatType == HatType.COTS;
 }
 
 predicate useSingleHoleTable(definition is map)
@@ -105,19 +107,32 @@ predicate autoAssemblyPredicate(definition is map)
     {
         if (definition.autoAssembly)
         {
-            annotation { "Name" : "Screw", "Lookup Table" : screwTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
-                        "Description" : "Automatic lets Auto Assembly choose each screw's length from what its hole goes through." }
-            definition.screw is LookupTablePath;
+            annotation { "Group Name" : "Screw", "Collapsed By Default" : false }
+            {
+                annotation { "Name" : "Screw", "Lookup Table" : screwTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
+                            "Description" : "Automatic lets Auto Assembly choose each screw's length from what its hole goes through." }
+                definition.screw is LookupTablePath;
+            }
 
             if (!definition.holesTapped)
             {
-                annotation { "Name" : "Nut", "Lookup Table" : nutTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
-                            "Description" : "The nut on each screw, where it comes out the far side." }
-                definition.nut is LookupTablePath;
+                annotation { "Group Name" : "Nut", "Collapsed By Default" : false }
+                {
+                    annotation { "Name" : "Nut", "Lookup Table" : nutTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
+                                "Description" : "The nut on each screw, where it comes out the far side." }
+                    definition.nut is LookupTablePath;
+                }
             }
         }
     }
+
+    if (definition.autoAssembly || declaresHat(definition))
+    {
+        showPreviewPredicate(definition);
+    }
 }
+
+const SCREW_COUNT_BOUNDS = { (unitless) : [1, 2, 100] } as IntegerBoundSpec;
 
 const HOLE_CIRCLE_BOUNDS = { (meter) : [1e-5, 0.0254 * 1.5, 500], (inch) : 1.5, (millimeter) : 38 } as LengthBoundSpec;
 
@@ -225,8 +240,8 @@ export const robotBearingHat = defineFeature(function(context is Context, id is 
                 }
                 else
                 {
-                    annotation { "Name" : "Screw count", "UIHint" : ["REMEMBER_PREVIOUS_VALUE", "SHOW_LABEL"] }
-                    definition.retentionScrewCount is ScrewCount;
+                    annotation { "Name" : "Screw count", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                    isInteger(definition.screwCount, SCREW_COUNT_BOUNDS);
 
                     annotation { "Name" : "Override hole circle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
                     definition.overrideHoleCircle is boolean;
@@ -360,6 +375,10 @@ function retainWithHat(context is Context, id is Id, definition is map, bearing 
         mountingLocations = [vector(-width / 2, 0 * meter), vector(width / 2, 0 * meter)];
     }
 
+    // The screws seat on the hat's top
+    var top = plane;
+    var owner;
+    var seat = {};
     if (definition.hatType == HatType.COTS)
     {
         const hat = getLookupTable(hatTable, definition.cotsHat);
@@ -384,27 +403,23 @@ function retainWithHat(context is Context, id is Id, definition is map, bearing 
                                 })
                     });
         }
-        if (definition.autoAssembly)
+        if (definition.showPreview)
         {
-            // Seated on the hat's top, which isn't in the Part Studio: Auto Assembly goes through as thick a hole as it
-            var top = plane;
-            top.origin += plane.normal * hat.thickness;
-            declareScrews(context, id + "screws", definition, top, mountingLocations, bearing.host, {
-                        "seatHeight" : hat.thickness,
-                        "seatHoleDiameter" : hat.holeDiameter
-                    });
+            previewHat(context, id + "hatPreview", plane, madeHat(hat.product));
         }
+        // The hat isn't in the Part Studio: Auto Assembly goes through as thick a hole as it
+        top.origin += plane.normal * hat.thickness;
+        owner = bearing.host;
+        seat = { "seatHeight" : hat.thickness, "seatHoleDiameter" : hat.holeDiameter };
     }
     else
     {
-        const hat = createBearingHat(context, id + "bearingHat", definition, plane, getBoreValues(bearing.diameter), mountingLocations);
-        if (definition.autoAssembly)
-        {
-            // Seated on the hat's top
-            var top = plane;
-            top.origin += plane.normal * BEARING_HAT_DEPTH;
-            declareScrews(context, id + "screws", definition, top, mountingLocations, hat, {});
-        }
+        owner = createBearingHat(context, id + "bearingHat", definition, plane, getBoreValues(bearing.diameter), mountingLocations);
+        top.origin += plane.normal * BEARING_HAT_DEPTH;
+    }
+    if (definition.autoAssembly)
+    {
+        declareScrews(context, id + "screws", definition, top, mountingLocations, owner, bearing.host, seat);
     }
 
     if (definition.hatType == HatType.COTS || definition.cutMountingHoles)
@@ -464,7 +479,7 @@ const SCREW_WALL = 0.03 * inch;
  */
 export function screwPositions(definition is map, boreDiameter is ValueWithUnits) returns array
 {
-    const count = definition.retentionScrewCount == ScrewCount.TWO ? 2 : 3;
+    const count = definition.screwCount;
     const diameter = definition.overrideHoleCircle ? definition.holeCircleDiameter :
         boreDiameter + 2 * SCREW_WALL + definition.holeDiameter;
     return mapArray(range(0, count - 1), i => vector(cos(i * 360 * degree / count), sin(i * 360 * degree / count)) * diameter / 2);
@@ -478,24 +493,25 @@ function retainWithScrews(context is Context, id is Id, definition is map, beari
     const positions = definition.screwsType == ScrewsType.CUSTOM ?
         selectedPositions(context, definition, "screwLocations", "Select locations for the screws.", bearing.plane) :
         screwPositions(definition, bearing.diameter);
-    cutMountingHoles(context, id, definition, bearing.plane, positions, bearing.host);
     if (definition.autoAssembly)
     {
-        declareScrews(context, id + "screws", definition, bearing.plane, positions, bearing.host, {});
+        declareScrews(context, id + "screws", definition, bearing.plane, positions, bearing.host, bearing.host, {});
     }
+    cutMountingHoles(context, id, definition, bearing.plane, positions, bearing.host);
 }
 
 /**
  * Declares a screw at each position, seated on `plane` (its z axis out of the hole), on `owner`: the Screw chosen, and
  * the Nut where the holes aren't tapped. With an Automatic length, Auto Assembly picks each from what its hole goes
- * through.
+ * through. Run it before the holes are cut: the preview measures what each goes through.
+ * @param host {Query} : The bearing's part, which the screws go into.
  * @param seat {{
  *      @field seatHeight {ValueWithUnits} : @optional How far below the seat the Part Studio's holes start, through a
  *              part that isn't in it (a COTS hat).
  *      @field seatHoleDiameter {ValueWithUnits} : @requiredif {`seatHeight` is given.} That part's hole.
  * }}
  */
-function declareScrews(context is Context, id is Id, definition is map, plane is Plane, positions is array, owner is Query, seat is map)
+function declareScrews(context is Context, id is Id, definition is map, plane is Plane, positions is array, owner is Query, host is Query, seat is map)
 {
     const path = getHoleTableAndPath(definition).path;
     if (path.holeType == "Tapped" && path.pitch != "32 tpi (UNF)")
@@ -503,17 +519,18 @@ function declareScrews(context is Context, id is Id, definition is map, plane is
         reportFeatureInfo(context, id, "FRCDesign's fasteners have no #10-24 screws, so the screws aren't declared.");
         return;
     }
-    const product = getLookupTable(screwTable, definition.screw).product as Product;
+    const screw = getLookupTable(screwTable, definition.screw);
     var spec = { "holeType" : path.holeType };
     if (seat.seatHeight != undefined)
     {
         spec.seatHeight = seat.seatHeight;
         spec.seatHoleDiameter = seat.seatHoleDiameter;
     }
-    var declaration = autoAssemblyDeclaration(AutoAssemblyKind.SCREW, product, spec);
-    if (!definition.holesTapped)
+    var declaration = autoAssemblyDeclaration(AutoAssemblyKind.SCREW, screw.product as Product, spec);
+    const nut = definition.holesTapped ? undefined : getLookupTable(nutTable, definition.nut);
+    if (nut != undefined)
     {
-        declaration.nut = getLookupTable(nutTable, definition.nut).product;
+        declaration.nut = nut.product;
     }
     for (var i, position in positions)
     {
@@ -524,6 +541,115 @@ function declareScrews(context is Context, id is Id, definition is map, plane is
                     "declaration" : declaration
                 });
     }
+    if (definition.showPreview)
+    {
+        previewScrews(context, id + "preview", plane, positions, host, screw, nut);
+    }
+}
+
+/** A #10 screw's thread's. */
+const SCREW_DIAMETER = 0.19 * inch;
+
+/**
+ * Draws a screw at each position on `seatPlane`, and its nut on the far side of `host`. An Automatic
+ * length is drawn just long enough: through the host, and the nut.
+ * @param screw {map} : From `screwTable`.
+ * @param nut : From `nutTable`, or undefined for tapped holes.
+ */
+function previewScrews(context is Context, id is Id, seatPlane is Plane, positions is array, host is Query, screw is map, nut)
+{
+    for (var i, position in positions)
+    {
+        const seat = planeToWorld(seatPlane, position);
+        const crossings = evRaycast(context, { "entities" : host, "ray" : line(seat, -seatPlane.normal), "closest" : false });
+        if (crossings == [])
+        {
+            // A custom screw picked off the part
+            continue;
+        }
+        const depth = crossings[size(crossings) - 1].distance;
+        const screwId = id + ("screw" ~ (i + 1));
+        const length = screw.length ?? (depth + (nut == undefined ? 0 * meter : nut.height));
+        const headRadius = screw.headDiameter / 2;
+        const none = 0 * meter;
+        // Half its section, from its axis: a flat head's top is at its seat, and any other's is above
+        const headPoints = screw.countersunk != undefined ?
+            [vector(none, none), vector(headRadius, none), vector(SCREW_DIAMETER / 2, -screw.headHeight)] :
+            [vector(none, screw.headHeight), vector(headRadius, screw.headHeight), vector(headRadius, none), vector(SCREW_DIAMETER / 2, none)];
+        const points = concatenateArrays([headPoints, [vector(SCREW_DIAMETER / 2, -length), vector(none, -length)]]);
+        const section = newSketchOnPlane(context, screwId + "section", {
+                    "sketchPlane" : plane(seat, cross(seatPlane.x, seatPlane.normal), seatPlane.x)
+                });
+        skPolyline(section, "section", { "points" : append(points, points[0]) });
+        skSolve(section);
+        opRevolve(context, screwId + "screw", {
+                    "entities" : qSketchRegion(screwId + "section"),
+                    "axis" : line(seat, seatPlane.normal),
+                    "angleForward" : 360 * degree
+                });
+        if (nut != undefined)
+        {
+            var nutPlane = seatPlane;
+            nutPlane.origin = seat - seatPlane.normal * depth;
+            const nutSketch = newSketchOnPlane(context, screwId + "nutSketch", { "sketchPlane" : nutPlane });
+            skRegularPolygon(nutSketch, "nut", {
+                        "center" : vector(0, 0) * meter,
+                        "firstVertex" : vector(nut.acrossFlats / 2 / cos(180 * degree / nut.sides), 0 * meter),
+                        "sides" : nut.sides
+                    });
+            skSolve(nutSketch);
+            opExtrude(context, screwId + "nut", {
+                        "entities" : qSketchRegion(screwId + "nutSketch"),
+                        "direction" : -seatPlane.normal,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : nut.height
+                    });
+        }
+    }
+    const drawn = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
+    if (!isQueryEmpty(context, drawn))
+    {
+        drawPreview(context, id, drawn);
+    }
+}
+
+/**
+ * A COTS hat as FRCDesign's bearing hats part set makes it, by its product's configuration, which leaves out the inputs
+ * its studio hides.
+ */
+export function madeHat(product is map) returns map
+{
+    const chosen = product.configuration;
+    return resolveChoices(BEARING_HATS, {
+                    "vendor" : chosen.vendor == undefined ? undefined : BearingHatVendor[chosen.vendor],
+                    "plateType" : chosen.plateType == undefined ? undefined : BearingHatType[chosen.plateType],
+                    "style" : chosen.style == undefined ? undefined : BearingHatStyle[chosen.style],
+                    "size" : chosen.size == undefined ? undefined : BearingHatSize[chosen.size],
+                    "centers" : chosen.centers == undefined ? undefined : BearingHatCenters[chosen.centers]
+                }, ["vendor", "plateType", "style", "size", "centers"]).made;
+}
+
+/**
+ * Draws a COTS hat on `plane`: its outline, bore and holes, as thick as it is.
+ * @param hat {map} : From `madeHat`.
+ */
+function previewHat(context is Context, id is Id, plane is Plane, hat is map)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
+    sketchHatOutline(sketch, hat);
+    skCircle(sketch, "bore", { "center" : vector(0, 0) * meter, "radius" : hat.boreDiameter / 2 });
+    for (var i, hole in hatHoles(hat))
+    {
+        skCircle(sketch, "hole" ~ i, { "center" : hole, "radius" : hat.holeDiameter / 2 });
+    }
+    skSolve(sketch);
+    opExtrude(context, id + "plate", {
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : plane.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : hat.thickness
+            });
+    drawPreview(context, id, qCreatedBy(id + "plate", EntityType.BODY));
 }
 
 const BEARING_HAT_ATTRIBUTE = "robotBearingHatAttribute";
@@ -775,7 +901,7 @@ precondition
             "ansiHoleTableEx" : path,
             "holeDiameterV2" : holeDiameter,
             // tapDrillDiameter used when tapping via a single hole
-            "majorDiameter" : 0.190 * inch, // Appears on the attribute, feature crashes without it
+            "majorDiameter" : SCREW_DIAMETER, // Appears on the attribute, feature crashes without it
             "holeDiameterV2Precision" : PrecisionType.DEFAULT,
             "holeDiameterV2ToleranceType" : ToleranceTypeExtended.NONE,
             "scope" : scope
