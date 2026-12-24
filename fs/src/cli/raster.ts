@@ -57,11 +57,12 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 /**
  * The part drawn from `view`, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
  * translucent layer over the last, so what's inside the part shows, unless they're `occluded`. With `mateScale`, its mate
- * connectors are drawn over it, that many times the size Onshape draws them.
+ * connectors are drawn over it, that many times the size Onshape draws them. It's fitted to `fitted` instead when that's
+ * given, which holds an animation's frames still.
  */
-export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0): Image {
+export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0, fitted?: PartMesh): Image {
     const { highlights } = mesh;
-    if (highlights === undefined) return draw(mesh, mesh, view, width, height, supersample, mateScale);
+    if (highlights === undefined) return draw(mesh, fitted ?? mesh, view, width, height, supersample, mateScale);
     const all: PartMesh = {
         ...mesh,
         primitives: [...mesh.primitives, ...highlights.primitives],
@@ -78,10 +79,11 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         };
         layers.set(key, { color, drawn });
     }
-    const image = draw(mesh, all, view, width, height, supersample, mateScale);
+    const fit = fitted ?? all;
+    const image = draw(mesh, fit, view, width, height, supersample, mateScale);
     for (const { color, drawn } of layers.values()) {
         const edgeColor = color.map((c) => c * 0.6) as Color;
-        blend(image, draw(drawn, all, view, width, height, supersample, mateScale, edgeColor, highlights.occluded ? mesh.primitives : []), color[3]);
+        blend(image, draw(drawn, fit, view, width, height, supersample, mateScale, edgeColor, highlights.occluded ? mesh.primitives : []), color[3]);
     }
     return image;
 }
@@ -98,21 +100,9 @@ function blend(image: Image, over: Image, opacity: number): void {
     }
 }
 
-/** `mesh`'s primitives, edges and mate connectors, at the fit of `fitted`'s, but for what `occluders`, not drawn, hide. */
-function draw(
-    mesh: PartMesh,
-    fitted: PartMesh,
-    view: string,
-    width: number,
-    height: number,
-    supersample: number,
-    mateScale: number,
-    edgeColor = EDGE_COLOR,
-    occluders: readonly Primitive[] = []
-): Image {
+/** How `fitted` is placed on an image: the view's axes, its scale, and where a point of the part goes, nearer larger. */
+export function projection(fitted: PartMesh, view: string, nx: number, ny: number, glyphRoom = 0) {
     const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
-    const nx = width * supersample;
-    const ny = height * supersample;
     // Fitted to the outline, not the bounding box, whose corners reach past a round part's
     const outline = { minAcross: Infinity, maxAcross: -Infinity, minUp: Infinity, maxUp: -Infinity };
     const extend = (point: Vec3) => {
@@ -131,13 +121,11 @@ function draw(
     const { minAcross, maxAcross, minUp, maxUp } = Number.isFinite(outline.minAcross)
         ? outline
         : { minAcross: -1, maxAcross: 1, minUp: -1, maxUp: 1 };
-    // Room for a mate connector at the part's very edge
-    const glyphRoom = fitted.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
     const fit = Math.min(
         (nx * (1 - 2 * Math.max(MARGIN, glyphRoom / nx))) / Math.max(maxAcross - minAcross, 1e-9),
         (ny * (1 - 2 * Math.max(MARGIN, glyphRoom / ny))) / Math.max(maxUp - minUp, 1e-9)
     );
-    const [lo, hi] = mesh.bounds;
+    const [lo, hi] = fitted.bounds;
     const center = scale(add(lo, hi), 0.5);
     const middleAcross = (minAcross + maxAcross) / 2;
     const middleUp = (minUp + maxUp) / 2;
@@ -147,6 +135,26 @@ function draw(
         // Nearer is larger
         dot(sub(p, center), toward)
     ];
+    return { right, up, toward, fit, toScreen };
+}
+
+/** `mesh`'s primitives, edges and mate connectors, at the fit of `fitted`'s, but for what `occluders`, not drawn, hide. */
+function draw(
+    mesh: PartMesh,
+    fitted: PartMesh,
+    view: string,
+    width: number,
+    height: number,
+    supersample: number,
+    mateScale: number,
+    edgeColor = EDGE_COLOR,
+    occluders: readonly Primitive[] = []
+): Image {
+    const nx = width * supersample;
+    const ny = height * supersample;
+    // Room for a mate connector at the part's very edge
+    const glyphRoom = fitted.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
+    const { right, up, toward, fit, toScreen } = projection(fitted, view, nx, ny, glyphRoom);
 
     const image = new Float32Array(nx * ny * 3);
     const covered = new Uint8Array(nx * ny);

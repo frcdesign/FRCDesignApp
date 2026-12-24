@@ -14,7 +14,7 @@ import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { useExampleUrl } from "../queries";
-import { DeclaredPartsCallout } from "./declared-parts-callout";
+import { AutoAssemblyNotice } from "./auto-assembly-notice";
 import { FeatureScriptAddButton } from "./featurescript-add-button";
 import { FeatureScriptStatus } from "./featurescript-status";
 import { FeatureScriptMenuItems } from "./featurescript-menu-items";
@@ -75,7 +75,7 @@ export function FeatureScriptMenu(props: FeatureScriptMenuProps): ReactNode {
                     {feature.description}
                 </Text>
                 {feature.autoAssembly && (
-                    <DeclaredPartsCallout onOpen={modal.close} />
+                    <AutoAssemblyNotice onOpen={modal.close} />
                 )}
                 <FeatureScriptTips featureType={feature.featureType} />
             </AppModalBody>

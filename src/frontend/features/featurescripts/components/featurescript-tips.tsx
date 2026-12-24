@@ -1,9 +1,12 @@
-import { Stack, Text } from "@mantine/core";
+import { Card, Image, SimpleGrid, Stack, Text } from "@mantine/core";
 import { type ReactNode } from "react";
 import { PANEL_TITLE_ORDER, Section } from "../../../components/section";
-import { FontWeight } from "../../../lib/style-constants";
+import { RENDER_BACKGROUND } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { featureTips } from "../tips";
+
+/** The tallest a picture on its own gets. */
+const PICTURE_HEIGHT = 220;
 
 interface FeatureScriptTipsProps {
     featureType: string;
@@ -16,10 +19,27 @@ export function FeatureScriptTips(props: FeatureScriptTipsProps): ReactNode {
     }
     return (
         <Section title={m.featureScriptsTips()} order={PANEL_TITLE_ORDER}>
-            {tips.map(({ title, text }) => (
-                <Stack key={title} gap={0}>
-                    <Text fw={FontWeight.SEMI_BOLD}>{title}</Text>
-                    <Text c="dimmed">{text}</Text>
+            {tips.map(({ title, pictures }) => (
+                <Stack key={title} gap="xs">
+                    <Text>{title}</Text>
+                    <SimpleGrid cols={Math.min(pictures.length, 2)} spacing="xs">
+                        {pictures.map(({ src, label }) => (
+                            <Card
+                                key={src}
+                                p="xs"
+                                radius="sm"
+                                bg={RENDER_BACKGROUND}
+                            >
+                                <Image
+                                    src={src}
+                                    fit="contain"
+                                    mah={PICTURE_HEIGHT}
+                                    alt=""
+                                />
+                                {label && <Text ta="center">{label}</Text>}
+                            </Card>
+                        ))}
+                    </SimpleGrid>
                 </Stack>
             ))}
         </Section>

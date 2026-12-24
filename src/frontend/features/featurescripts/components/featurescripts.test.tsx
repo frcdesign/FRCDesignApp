@@ -192,7 +192,7 @@ describe("FeatureScriptMenu", () => {
 
     it("gives tips for a feature that has them, and none for others", () => {
         renderMenu(FRAME);
-        expect(screen.getByText("Tie holes to end")).toBeTruthy();
+        expect(screen.getByText("Tied holes move with the end")).toBeTruthy();
 
         cleanup();
         renderMenu({ ...FRAME, featureType: "robotSpacer" });
@@ -201,14 +201,14 @@ describe("FeatureScriptMenu", () => {
 
     it("explains Auto Assembly where it places a feature's parts, and opens it from an assembly", async () => {
         const user = userEvent.setup();
-        const callout = /Auto Assembly can place this feature's parts/;
+        const notice = "Auto assembly enabled";
         useOnshapeLaunch.setState(PART_STUDIO);
         renderMenu(FRAME);
-        expect(screen.queryByText(callout)).toBeNull();
+        expect(screen.queryByText(notice)).toBeNull();
 
         cleanup();
         renderMenu({ ...FRAME, autoAssembly: true });
-        expect(screen.getByText(callout)).toBeTruthy();
+        expect(screen.getByText(notice)).toBeTruthy();
         expect(
             screen.queryByRole("button", { name: "Auto Assembly" })
         ).toBeNull();

@@ -52,6 +52,8 @@ export interface RunOptions {
      * of the parameters it's selected for
      */
     scene?: Module;
+    /** The scene's function, for a module with several */
+    sceneName?: string;
 }
 
 /** Runs the feature a Feature Studio exports, throwing `BuildError` with why if it fails. */
@@ -67,7 +69,7 @@ export function runFeature(project: Project, evaluator: Evaluator, path: string,
     try {
         const edits: [string, Value][] = [];
         if (options.scene !== undefined) {
-            const selected = untag(evaluator.eval('scene(context, makeId("scene"))', options.scene, { context }));
+            const selected = untag(evaluator.eval(`${options.sceneName ?? "scene"}(context, makeId("scene"))`, options.scene, { context }));
             if (!(selected instanceof FSMap)) throw new UiError("The scene must return a map of the parameters it's selected for.");
             for (const [key, value] of selected.sortedItems()) {
                 if (!builder.parameters.has(String(key))) throw new UiError(`The scene selects ${toDisplay(key)}, which isn't a parameter.`);
