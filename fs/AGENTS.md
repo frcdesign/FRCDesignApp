@@ -79,7 +79,8 @@ FeatureScript document under **Testing** in the app's settings, which a Preview'
 workflow on staging and main writes the backend. Releases are asked for in `releases/` files, which the Onshape
 workflow runs on staging once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
 GitHub, then versions the backend. When they reach main, the workflow's `fs publish` makes them hard, holding back a
-feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). So pushing to main publishes
+feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). Write a new feature's example in
+code, in `<feature>.example.local.fs` beside it (see `docs/featurescripts/fs-cli.md#examples`). So pushing to main publishes
 every soft release on staging. A feature whose changes aren't ready to release is held in `[held]` in `fs.toml`, which every
 release and `fs publish` refuse (see `docs/featurescripts/fs-cli.md#holding-a-release`).
 

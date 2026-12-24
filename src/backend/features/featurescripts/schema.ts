@@ -51,9 +51,9 @@ export const featureScripts = sqliteTable("featurescripts", {
     isVisible: integer("is_visible", { mode: "boolean" })
         .notNull()
         .default(true),
-    /** Its example Part Studio in the frontend, as its record names it. */
+    /** Its example Part Studio in the frontend, as its record names it; null for an example in code. */
     exampleElementId: text("example_element_id"),
-    /** Its thumbnails are stored under this; null without any. */
+    /** Its thumbnails are stored under this (`exampleSubject`): a hash of them for an example in code; null without any. */
     exampleMicroversionId: text("example_microversion_id"),
     /** Names its R2 object (`iconKey`); null without an icon. */
     iconHash: text("icon_hash")

@@ -4,7 +4,10 @@ import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
 import { insertables, releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
-import type { FeatureScriptRecord } from "../../../../fs/src/cli/release-record.ts";
+import type {
+    ExampleThumbnails,
+    FeatureScriptRecord
+} from "../../../../fs/src/cli/release-record.ts";
 import { bumpLibraryVersion } from "../library/db";
 import { pushFeatureScriptsChanged } from "../push/notify";
 import type { StoredExample, StoredFeatureScript } from "../releases/record";
@@ -17,14 +20,20 @@ import {
     featureScripts,
     featureScriptsDocument
 } from "./schema";
-import { getCacheVersion, ICON_PREFIX, iconKey } from "./store";
+import {
+    exampleSubject,
+    getCacheVersion,
+    ICON_PREFIX,
+    iconKey
+} from "./store";
 
 /** An icon is stored before the row naming it, as a thumbnail is. */
 const STALE_ICON_GRACE_MS = 60 * 60 * 1000;
 
-/** The example a row shows: its Part Studio, and the microversion its thumbnails are stored under, if they are. */
-type ShownExample = Pick<StoredExample, "elementId"> &
-    Partial<Pick<StoredExample, "microversionId">>;
+/** The example a row shows: its Part Studio, if it has one, and what its thumbnails are stored under, if they are. */
+type ShownExample = Partial<
+    Pick<StoredExample, "elementId" | "microversionId">
+>;
 
 /** A released feature's row, from its record and the example it shows. */
 export function releasedValues(
@@ -51,10 +60,14 @@ export function releasedValues(
 }
 
 /** The SHA-256 hex of an icon's SVG, which names it in R2. */
-export async function iconHash(svg: string): Promise<string> {
+export function iconHash(svg: string): Promise<string> {
+    return sha256(svg);
+}
+
+async function sha256(text: string): Promise<string> {
     const digest = await crypto.subtle.digest(
         "SHA-256",
-        new TextEncoder().encode(svg)
+        new TextEncoder().encode(text)
     );
     return Array.from(new Uint8Array(digest), (byte) =>
         byte.toString(16).padStart(2, "0")
@@ -71,6 +84,25 @@ function fromBase64(text: string): ArrayBuffer {
     return Uint8Array.from(atob(text), (char) => char.charCodeAt(0)).buffer;
 }
 
+/** An example's thumbnails, a PNG when `fs` drew them and a GIF from Onshape. */
+async function putExample(
+    env: AppBindings,
+    elementId: string,
+    microversionId: string,
+    thumbnails: ExampleThumbnails,
+    contentType?: string
+): Promise<void> {
+    for (const [key, size] of Object.entries(EXAMPLE_THUMBNAIL_SIZES)) {
+        await putThumbnail(
+            env.BLOB,
+            thumbnailKey(elementId, microversionId, size),
+            fromBase64(thumbnails[key as keyof ExampleThumbnails]),
+            { microversionId, configurationKey: "" },
+            contentType
+        );
+    }
+}
+
 /**
  * Stores the icon and the example's thumbnails, then the record and the
  * feature's row in one batch with a bumped cache version, and tells every
@@ -84,7 +116,7 @@ export async function storeFeatureScript(
     record: FeatureScriptRecord
 ): Promise<void> {
     const db = getDb(env.DB);
-    const { icon, example, ...rest } = record;
+    const { icon, example, drawnExample, ...rest } = record;
     let hash: string | undefined;
     if (icon !== undefined) {
         hash = await iconHash(icon);
@@ -98,23 +130,21 @@ export async function storeFeatureScript(
     if (example !== undefined) {
         const { thumbnails, ...located } = example;
         if (thumbnails) {
-            for (const [key, size] of Object.entries(EXAMPLE_THUMBNAIL_SIZES)) {
-                await putThumbnail(
-                    env.BLOB,
-                    thumbnailKey(
-                        located.elementId,
-                        located.microversionId,
-                        size
-                    ),
-                    fromBase64(thumbnails[key as keyof typeof thumbnails]),
-                    {
-                        microversionId: located.microversionId,
-                        configurationKey: ""
-                    }
-                );
-            }
+            const { elementId, microversionId } = located;
+            await putExample(env, elementId, microversionId, thumbnails);
         }
         storedExample = located;
+    }
+    let drawnHash: string | undefined;
+    if (drawnExample !== undefined) {
+        drawnHash = await sha256(drawnExample.small + drawnExample.large);
+        await putExample(
+            env,
+            record.frontendElementId,
+            drawnHash,
+            drawnExample,
+            "image/png"
+        );
     }
     const stored: StoredFeatureScript = {
         ...rest,
@@ -127,14 +157,14 @@ export async function storeFeatureScript(
         .from(featureScripts)
         .where(eq(featureScripts.elementId, record.frontendElementId))
         .get();
-    const previousExample: ShownExample | undefined = previous?.exampleElementId
-        ? {
-              elementId: previous.exampleElementId,
-              microversionId: previous.exampleMicroversionId ?? undefined
-          }
-        : undefined;
+    const previousExample: ShownExample | undefined = previous && {
+        elementId: previous.exampleElementId ?? undefined,
+        microversionId: previous.exampleMicroversionId ?? undefined
+    };
     let shown: ShownExample | undefined;
-    if (storedExample === undefined) {
+    if (drawnHash !== undefined) {
+        shown = { microversionId: drawnHash };
+    } else if (storedExample === undefined) {
         shown = record.track === "branch" ? previousExample : undefined;
     } else if (example?.thumbnails) {
         shown = storedExample;
@@ -206,7 +236,8 @@ export async function storeFeatureScript(
     try {
         await deleteStale(env, documentId, [
             previous?.exampleElementId,
-            storedExample?.elementId
+            storedExample?.elementId,
+            record.frontendElementId
         ]);
     } catch (error) {
         console.error("Failed to delete stale FeatureScripts files", error);
@@ -221,6 +252,7 @@ async function deleteStale(
 ): Promise<void> {
     const rows = await getDb(env.DB)
         .select({
+            elementId: featureScripts.elementId,
             exampleElementId: featureScripts.exampleElementId,
             exampleMicroversionId: featureScripts.exampleMicroversionId,
             iconHash: featureScripts.iconHash
@@ -229,16 +261,7 @@ async function deleteStale(
     await deleteStaleThumbnails(env.BLOB, getDb(env.DB), {
         documentId,
         elementIds: examples.filter((id): id is string => !!id),
-        alsoLive: rows.flatMap((row) =>
-            row.exampleElementId && row.exampleMicroversionId
-                ? [
-                      {
-                          elementId: row.exampleElementId,
-                          microversionId: row.exampleMicroversionId
-                      }
-                  ]
-                : []
-        )
+        alsoLive: rows.flatMap((row) => exampleSubject(row) ?? [])
     });
 
     const liveIcons = new Set(

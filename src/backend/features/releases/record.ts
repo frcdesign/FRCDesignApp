@@ -16,7 +16,10 @@ export type StoredPartSet = Omit<PartSetRecord, "studios" | "renderSource">;
 export type StoredExample = Omit<ExampleRecord, "thumbnails">;
 
 /** A FeatureScript's record with its icon stored apart, in R2 under its hash, and its example's thumbnails. */
-export type StoredFeatureScript = Omit<FeatureScriptRecord, "icon" | "example"> & {
+export type StoredFeatureScript = Omit<
+    FeatureScriptRecord,
+    "icon" | "example" | "drawnExample"
+> & {
     iconHash?: string;
     example?: StoredExample;
 };
