@@ -1,7 +1,4 @@
 import { m } from "../../paraglide/messages";
-import frameColored from "./tip-pictures/frame-colored.webp";
-import colorTiedHolesDark from "./tip-pictures/frame-dialog-color-tied-holes-dark.webp";
-import colorTiedHolesLight from "./tip-pictures/frame-dialog-color-tied-holes-light.webp";
 import selectionTypeDark from "./tip-pictures/frame-dialog-selection-type-dark.webp";
 import selectionTypeLight from "./tip-pictures/frame-dialog-selection-type-light.webp";
 import tieHolesDark from "./tip-pictures/frame-dialog-tie-holes-dark.webp";
@@ -12,7 +9,6 @@ import frameHoles from "./tip-pictures/frame-holes.webp";
 import frameNinePoints from "./tip-pictures/frame-nine-points.webp";
 import framePoint from "./tip-pictures/frame-point.webp";
 import frameTiedHoles from "./tip-pictures/frame-tied-holes.webp";
-import frameUncolored from "./tip-pictures/frame-uncolored.webp";
 
 // The pictures are drawn by `scripts/featurescript-tips.ts`.
 
@@ -74,20 +70,6 @@ export function featureTips(featureType: string): FeatureTip[] {
                         dark: tieHolesDark
                     },
                     pictures: [{ src: frameTiedHoles }]
-                },
-                {
-                    title: m.featureScriptsFrameTiedColorsTitle(),
-                    text: (parameter) =>
-                        m.featureScriptsFrameTiedColors({ parameter }),
-                    parameter: {
-                        name: "Color tied holes",
-                        light: colorTiedHolesLight,
-                        dark: colorTiedHolesDark
-                    },
-                    pictures: [
-                        { src: frameColored, label: m.featureScriptsTipOn() },
-                        { src: frameUncolored, label: m.featureScriptsTipOff() }
-                    ]
                 }
             ];
         default:

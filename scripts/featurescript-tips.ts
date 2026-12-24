@@ -142,12 +142,29 @@ function dot([x, y]: [number, number], radius: number, fill: string): string {
     return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${fill}" stroke="#fff" stroke-width="2.5"/>`;
 }
 
-/** The arrow that drags a length, from the point along X. */
-function arrow(place: Place, from: Vec3): string {
+/** How long an arrow is drawn, in pixels. */
+const ARROW = 60;
+
+/** Where an arrow from the point along X ends. */
+function arrowTip(place: Place, from: Vec3): [number, number] {
     const [x, y] = place(from);
     const [ax, ay] = place([from[0] + INCH, from[1], from[2]]);
-    const angle = (Math.atan2(ay - y, ax - x) * 180) / Math.PI;
-    return `<path transform="translate(${x} ${y}) rotate(${angle})" d="M0 -4H34V-14L60 0L34 14V4H0Z" fill="${MANIPULATOR}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
+    const share = ARROW / Math.hypot(ax - x, ay - y);
+    return [x + (ax - x) * share, y + (ay - y) * share];
+}
+
+/** As Onshape draws a direction, or the end of a length to drag. */
+function arrow([x, y]: [number, number], tip: [number, number]): string {
+    const angle = (Math.atan2(tip[1] - y, tip[0] - x) * 180) / Math.PI;
+    return `<path transform="translate(${x} ${y}) rotate(${angle})" d="M0 -4H34V-14L${ARROW} 0L34 14V4H0Z" fill="${MANIPULATOR}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
+}
+
+/** A length beside its arrow, from its left edge's middle. */
+function label([x, y]: [number, number], text: string): string {
+    return (
+        `<rect x="${x}" y="${y - 17}" width="80" height="34" rx="5" fill="#fff" stroke="${MANIPULATOR}" stroke-width="2"/>` +
+        `<text x="${x + 40}" y="${y + 7}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" fill="#333">${text}</text>`
+    );
 }
 
 /** A mouse pointer, its tip at the point. */
@@ -298,14 +315,20 @@ async function selectionTypes(): Promise<void> {
     const point = frame("pointScene", {
         placement: "POINT",
         depth: "4 in",
-        // So the end at the point faces the view
-        oppositeDirection: "true",
+        // The point is at a corner of its near side
+        index: "2",
         ...untied
     });
     await save(
         "frame-point",
-        await picture(point, HALF, (place) =>
-            dot(place([0, 0, 0]), 8, SELECTED)
+        await picture(
+            point,
+            HALF,
+            (place) =>
+                arrow(place([0, 0, 0]), arrowTip(place, [0, 0, 0])) +
+                dot(place([0, 0, 0]), 10, SELECTED),
+            // Room for the point
+            together([point, moved(point, [-0.2 * INCH, 0, 0])])
         )
     );
 }
@@ -347,39 +370,31 @@ async function tiedHoles(): Promise<void> {
         return together([tube, bracket, ...screws]);
     };
 
+    const lengths = [3.5, 4, 4.5, 5, 5.5, 6];
     // Holes are spaced from the start, so only whole spacings keep the screws in them
-    const meshes = [3.5, 4, 4.5, 5, 5.5].map(at);
+    const meshes = lengths.map(at);
     const longest = meshes.at(-1)!;
-    // Room for the arrow
-    const framing = together([longest, moved(longest, [0.5 * INCH, 0, 0])]);
+    // Room for the arrow and its length
+    const framing = together([longest, moved(longest, [0.9 * INCH, 0, 0])]);
     const images: Buffer[] = [];
-    for (const mesh of meshes) {
-        const end: Vec3 = [mesh.bounds[1][0], 0, 0];
-        images.push(
-            await picture(mesh, WIDE, (place) => arrow(place, end), framing)
-        );
+    for (const [i, mesh] of meshes.entries()) {
+        const overlay = (place: Place) => {
+            const end = place([lengths[i] * INCH, 0, 0]);
+            const tip = arrowTip(place, [lengths[i] * INCH, 0, 0]);
+            return (
+                arrow(end, tip) +
+                label([tip[0] + 14, tip[1] - 26], `${lengths[i]} in`) +
+                pointer(tip)
+            );
+        };
+        images.push(await picture(mesh, WIDE, overlay, framing));
     }
     const there = images.map((image, i) => ({
         image,
-        delay: i === 0 || i === images.length - 1 ? 1000 : 350
+        delay: i === 0 || i === images.length - 1 ? 900 : 220
     }));
     const back = there.slice(1, -1).reverse();
     await saveAnimation("frame-tied-holes", [...there, ...back]);
-}
-
-/** The frame once its dialog closes, with Color tied holes on and off. */
-async function tiedColors(): Promise<void> {
-    for (const [name, colorTiedHoles] of [
-        ["frame-colored", "true"],
-        ["frame-uncolored", "false"]
-    ] as const) {
-        const mesh = frame("pointScene", {
-            placement: "POINT",
-            depth: "4 in",
-            colorTiedHoles
-        });
-        await save(name, await picture(closed(mesh), HALF));
-    }
 }
 
 /** Robot frame's dialog, down to the group with `parameter`, which is outlined. */
@@ -422,8 +437,6 @@ async function dialog(name: string, parameter: string): Promise<void> {
 mkdirSync(OUT, { recursive: true });
 await ninePoints();
 await selectionTypes();
-await tiedColors();
 await tiedHoles();
 await dialog("frame-dialog-selection-type", "placement");
 await dialog("frame-dialog-tie-holes", "tieHoles");
-await dialog("frame-dialog-color-tied-holes", "colorTiedHoles");

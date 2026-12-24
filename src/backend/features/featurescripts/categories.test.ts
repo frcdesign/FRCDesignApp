@@ -3,17 +3,18 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { THUMBNAIL_SIZES } from "../../../../fs/src/cli/release-record.ts";
 import { ThumbnailSize } from "../thumbnails/contract";
-import { CATEGORIES, placementOf } from "./categories";
+import { BOTH_PROGRAMS, CATEGORIES, placementOf } from "./categories";
 import { FeatureScriptCategory } from "./contract";
 
-function releasedFeatureTypes(dir: string): string[] {
+/** The features defined in `dir`, or those whose files have `text`. */
+function releasedFeatureTypes(dir: string, text = ""): string[] {
     return readdirSync(dir, { recursive: true, encoding: "utf8" })
         .filter((file) => file.endsWith(".fs"))
-        .flatMap((file) =>
+        .map((file) => readFileSync(join(dir, file), "utf8"))
+        .filter((code) => code.includes(text))
+        .flatMap((code) =>
             [
-                ...readFileSync(join(dir, file), "utf8").matchAll(
-                    /export const (\w+) = defineFeature/g
-                )
+                ...code.matchAll(/export const (\w+) = defineFeature/g)
             ].map((match) => match[1])
         );
 }
@@ -43,6 +44,14 @@ describe("the FeatureScripts' categories", () => {
             Object.values(FeatureScriptCategory).sort()
         );
     });
+});
+
+it("lists the features for both programs, as those with a Program parameter", () => {
+    const both = releasedFeatureTypes(
+        "featurescripts/released",
+        "programPredicate(definition)"
+    );
+    expect([...BOTH_PROGRAMS].sort()).toEqual(both.sort());
 });
 
 it("stores an example's thumbnails at the sizes fs renders them", () => {

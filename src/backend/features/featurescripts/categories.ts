@@ -50,6 +50,13 @@ export const CATEGORIES: readonly CategoryFeatures[] = [
     }
 ];
 
+/** The features with a Program parameter, for both FRC and FTC parts. */
+export const BOTH_PROGRAMS: readonly string[] = [
+    "robotFrame",
+    "robotShaft",
+    "robotNutStrip"
+];
+
 /** Where a feature goes in the list. */
 export interface Placement {
     /** Undefined for a feature no category lists, which goes last. */

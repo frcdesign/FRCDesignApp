@@ -380,6 +380,16 @@ describe("FeatureScriptList", () => {
         ).toBeTruthy();
     });
 
+    it("marks a feature for both programs, and no other", async () => {
+        renderList([], { features: [FRAME, { ...FRAME, id: "rib", featureType: "quickRib", name: "Quick rib" }] });
+
+        const rowOf = (name: string) =>
+            within(screen.getByText(name).closest("tr")!);
+        await screen.findByText("Robot frame");
+        expect(rowOf("Robot frame").getByText("FTC")).toBeTruthy();
+        expect(rowOf("Quick rib").queryByText("FTC")).toBeNull();
+    });
+
     it("leaves a hidden feature out for users, and shows it marked to the owner", async () => {
         const features = LISTED.map((each) =>
             each.id === "rib" ? { ...each, isVisible: false } : each
