@@ -2154,6 +2154,28 @@ describe("release files", () => {
         expect(onshape.versionsByDocument.has("front")).toBe(false);
     });
 
+    it("releases a renamed feature by its file's name, to the frontend studio documents have", async () => {
+        onshape.add("robotFrame.fs", "frame", { folders: ["Robot"], features: ["robotFrame"] });
+        branched("main", true);
+        await run(onshape, "pull");
+        commitAll("Frame");
+        withOrigin();
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        const frontend = [...onshape.studios("front", "fw").keys()];
+
+        fs.renameSync(local("Robot/robotFrame.fs"), local("Robot/robotChassis.fs"));
+        fs.mkdirSync(`${repo}/releases`);
+        writeText(`${repo}/releases/chassis.toml`, 'name = "robotChassis"\nbump = "major"\n');
+        expect(await run(onshape, "push", "--force", "--yes")).toBe(0);
+        commitAll("Rename it");
+        git(repo, "push", "-q", "--force", "origin", "main");
+
+        expect(await run(onshape, "releases", "--run")).toBe(0);
+        expect(versionNames("back").at(-1)).toBe("Robot frame - v1.0.0");
+        expect([...onshape.studios("front", "fw").keys()]).toEqual(frontend);
+        expect(onshape.code("robotFrame.fs", "front", "fw")).toContain("Robot frame - v1.0.0");
+    });
+
     it("run releases makes each release once", async () => {
         const elementId = onshape.add("robotFrame.fs", "frame", { folders: ["Robot"], features: ["robotFrame"] });
         branched("main", true);
