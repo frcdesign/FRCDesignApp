@@ -75,6 +75,9 @@ Messages from core/startOffset.fs
     error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
     error:   Select a valid start offset entity.
 
+Messages from released/belt/pulleyFlange.fs
+    error:   Flanges are too narrow for their angle, widen them or reduce it.
+
 Messages from released/belt/robotPulleyCommon.fs
     error:   The profile offset is too large for this belt's teeth.
     error:   A <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley needs more teeth than <teeth>.

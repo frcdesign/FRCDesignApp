@@ -10,7 +10,7 @@ import { beforeAll, expect, it } from "vitest";
 import { PICTURE_VIEWS } from "../../src/cli/audit.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { type CosmeticThread, threadAt } from "../../src/cli/cosmetic-thread.ts";
-import { pageMesh } from "../../src/cli/page-mesh.ts";
+import { type PageMesh, pageMesh } from "../../src/cli/page-mesh.ts";
 import { meshPart } from "../../src/cli/part-mesh.ts";
 import { render as draw } from "../../src/cli/raster.ts";
 import { build, configuration, featureParts, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
@@ -165,6 +165,28 @@ it("writes a 3D page of the configurations rendered, each option of an --each in
     fs.rmSync(output, { recursive: true, force: true });
 }, 120_000);
 
+it("shows what's wrong with a configuration its feature refuses, on the page and in a picture", async () => {
+    const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
+    const args = { targets: ["customPulleys/customPulley"], all: false, checkAll: false, step: false, view: "iso", size: 64, limit: 60, output };
+    expect(await renderCommand(config, { ...args, set: ["boreType=HEX_CUSTOM", "hexWidth=2 in"] })).toBe(1);
+    expect(fs.readdirSync(output).filter((file) => file.endsWith(".png"))).toHaveLength(1);
+    const page = fs.readFileSync(`${output}/index.html`, "utf8");
+    const { parts } = JSON.parse(/<script type="application\/json" id="parts-data">([\s\S]*?)<\/script>/.exec(page)![1]!) as {
+        parts: { mesh: PageMesh }[];
+    };
+    expect(parts).toHaveLength(1);
+    expect(parts[0]!.mesh.status).toEqual({
+        type: "ERROR",
+        message: "Bore is bigger than the pulley, shrink it or add teeth.",
+        parameters: ["teeth", "hexWidth"]
+    });
+    expect(parts[0]!.mesh.highlights!.primitives.length).toBeGreaterThan(1);
+    fs.rmSync(output, { recursive: true, force: true });
+    // As VS Code's preview builds it
+    const built = await new PartBuilder(config).build("customPulleys/customPulley", { boreType: "HEX_CUSTOM", hexWidth: "2 in" });
+    expect(built.mesh.status?.type).toBe("ERROR");
+}, 120_000);
+
 it("builds the part a configuration panel chooses, and an audit's parts", async () => {
     const builder = new PartBuilder(config);
     // A choice the panel shows but the configuration doesn't offer takes what the panel shows
@@ -178,6 +200,7 @@ it("builds the part a configuration panel chooses, and an audit's parts", async 
     expect(parts.map((each) => [each.target, each.configuration.vendor])).toEqual([
         ["bearings/bearing", "WCP"],
         ["bearings/bearing", "GENERIC"],
+        ["bearings/thrustBearing", "GENERIC"],
         ["ftcBearings/bearing", "GOBILDA"]
     ]);
     expect(Object.keys(open)).toEqual(["bearings/bearing"]);

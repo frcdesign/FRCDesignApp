@@ -19,6 +19,9 @@ import {
 } from "../../../lib/query-keys";
 import { loadMesh, renderMissing } from "../../generated-parts/renderer";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh";
+import type { PartViewerProps } from "../../generated-parts/components/part-viewer";
+import { usePartStatus } from "../../generated-parts/queries";
+import { UnbuildableError } from "../../generated-parts/worker-client";
 import { CardThumbnail, PreviewImageCard } from "./thumbnail";
 
 vi.mock("../../../lib/api-client", async (importOriginal) => ({
@@ -35,11 +38,13 @@ vi.mock("../../generated-parts/renderer", async (importOriginal) => ({
 
 // jsdom has no WebGL; the viewer stands in as the model it would draw.
 vi.mock("../../generated-parts/components/part-viewer", () => ({
-    default: () => <div data-testid="part-model" />
+    default: (props: PartViewerProps) => (
+        <div data-testid="part-model">{props.mesh.status?.message}</div>
+    )
 }));
 
 const MESH: PageMesh = {
-    primitives: [],
+    primitives: [{ color: [1, 1, 1], positions: "", normals: "", indices: "" }],
     edges: "",
     mateConnectors: [],
     bounds: [
@@ -67,10 +72,21 @@ function signedOutClient() {
     return queryClient;
 }
 
-function renderSignedOut(isGenerated: boolean) {
-    const queryClient = signedOutClient();
-    renderWithProviders(
+/** The card with what its feature says, as the insert menu gives it. */
+function Preview({ isGenerated }: { isGenerated: boolean }) {
+    const { status } = usePartStatus(
+        isGenerated
+            ? {
+                  insertableId: "ins",
+                  microversionId: "mv",
+                  configurationKey: "size=10_32",
+                  selection: { size: "10_32" }
+              }
+            : undefined
+    );
+    return (
         <PreviewImageCard
+            status={status}
             path={{
                 documentId: "lib",
                 instanceType: "v",
@@ -83,8 +99,24 @@ function renderSignedOut(isGenerated: boolean) {
             insertableId="ins"
             isGenerated={isGenerated}
             largeThumbnailUrl={STORED_URL}
-        />,
-        queryClient
+        />
+    );
+}
+
+function renderSignedOut(isGenerated: boolean) {
+    renderWithProviders(
+        <Preview isGenerated={isGenerated} />,
+        signedOutClient()
+    );
+}
+
+const ERROR = "Bore cuts into the teeth, shrink it or add teeth.";
+
+/** As the renderer answers for a configuration its feature refuses. */
+function refuse(mesh: PageMesh) {
+    vi.mocked(loadMesh).mockResolvedValue(mesh);
+    vi.mocked(renderMissing).mockRejectedValue(
+        new UnbuildableError("pulley: refused", mesh)
     );
 }
 
@@ -143,6 +175,57 @@ describe("PreviewImageCard signed out", () => {
             )
         );
         expect(screen.queryByTestId("part-model")).toBeNull();
+    });
+
+    it("shows a refused configuration's error over a model of what's wrong", async () => {
+        const highlights = { primitives: MESH.primitives, lines: [] };
+        refuse({
+            ...MESH,
+            primitives: [],
+            highlights,
+            status: { type: "ERROR", message: ERROR, parameters: [] }
+        });
+        renderSignedOut(true);
+
+        const model = await screen.findByTestId("part-model");
+        expect(model.textContent).toBe(ERROR);
+        expect(screen.getAllByText(ERROR)).toHaveLength(2);
+        expect(screen.queryByText("Part failed to regenerate.")).toBeNull();
+    });
+
+    it("shows a refused configuration's error with no model, when there's nothing to draw", async () => {
+        refuse({
+            ...MESH,
+            primitives: [],
+            status: { type: "ERROR", message: ERROR, parameters: [] }
+        });
+        renderSignedOut(true);
+
+        expect(await screen.findByText(ERROR)).toBeDefined();
+        expect(screen.queryByTestId("part-model")).toBeNull();
+        expect(screen.queryByRole("img")).toBeNull();
+    });
+
+    it("shows a built part's warning", async () => {
+        vi.mocked(loadMesh).mockResolvedValue({
+            ...MESH,
+            status: { type: "WARNING", message: "Thin wall.", parameters: [] }
+        });
+        renderSignedOut(true);
+
+        expect(await screen.findByTestId("part-model")).toBeDefined();
+        expect(screen.getAllByText("Thin wall.")).toHaveLength(2);
+    });
+
+    it("says a configuration that breaks failed to regenerate", async () => {
+        vi.mocked(renderMissing).mockRejectedValue(
+            new UnbuildableError("pulley: broke")
+        );
+        renderSignedOut(true);
+
+        expect(
+            await screen.findByText("Part failed to regenerate.")
+        ).toBeDefined();
     });
 
     it("shows the stored thumbnail for a part Onshape renders", async () => {

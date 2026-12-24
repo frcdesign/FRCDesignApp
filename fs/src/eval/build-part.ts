@@ -6,9 +6,28 @@
 
 import { geometryModel, type GeometryModel } from "./geometry.ts";
 import { FSError, toDisplay, type Evaluator } from "./index.ts";
-import { EnumValue, untag, type Value } from "./values.ts";
+import { EnumValue, FSArray, untag, type Value } from "./values.ts";
+import { parseStdErrors } from "../cli/parse-std-errors.ts";
+import { join } from "../util/path.ts";
 
-export class BuildError extends Error {}
+export type StatusType = "ERROR" | "WARNING" | "INFO";
+
+/** What a feature says of itself: its error, warning or info, and the parameters it highlights. */
+export interface FeatureStatus {
+    type: StatusType;
+    message: string;
+    parameters: string[];
+}
+
+export class BuildError extends Error {
+    constructor(
+        message: string,
+        /** The error the feature reported, and the model it shows what's wrong in; none where it broke instead. */
+        readonly reported?: { status: FeatureStatus; model: GeometryModel }
+    ) {
+        super(message);
+    }
+}
 
 /**
  * Runs `feature` (exported by `module`, a path in the code folder) with `definition`'s parameters, each a FeatureScript
@@ -28,8 +47,36 @@ export function buildFeature(evaluator: Evaluator, module: string, feature: stri
     const model = geometryModel(context);
     if (model === undefined) throw new BuildError("It made no geometry");
     const failed = failure(evaluator, model, feature);
-    if (failed !== undefined) throw new BuildError(failed);
+    if (failed !== undefined) {
+        const status = featureStatus(evaluator, model, feature);
+        if (status === undefined) model.solids.dispose();
+        throw new BuildError(failed, status && { status, model });
+    }
     return model;
+}
+
+/** A top level feature's status, as Onshape would show it; undefined where it's OK, or broke without reporting why. */
+export function featureStatus(evaluator: Evaluator, model: GeometryModel, feature: string): FeatureStatus | undefined {
+    const status = model.statuses.get(JSON.stringify([feature]));
+    const type = status === undefined ? "OK" : text(status.getStr("statusType"));
+    if (status === undefined || !isStatusType(type)) return undefined;
+    const error = text(status.getStr("statusEnum"));
+    if (error === "REGEN_ERROR") return undefined;
+    const custom = untag(status.getStr("statusMsg"));
+    const parameters = untag(status.getStr("faultyParameters"));
+    return {
+        type,
+        message: custom === undefined ? (stdMessages(evaluator).get(error) ?? error) : toDisplay(custom),
+        parameters: parameters instanceof FSArray ? parameters.items.map((item) => String(untag(item))) : []
+    };
+}
+
+function isStatusType(type: string): type is StatusType {
+    return type === "ERROR" || type === "WARNING" || type === "INFO";
+}
+
+function stdMessages(evaluator: Evaluator): Map<string, string> {
+    return parseStdErrors(evaluator.files.readText(join(evaluator.config.stdDir, "errorstringenum.gen.fs")));
 }
 
 /** Why a top level feature, by the name its id is made of, failed; or undefined if it didn't. */

@@ -18,9 +18,13 @@ import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { apiGet, apiPost } from "../../../lib/api-client";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
+import * as Notifications from "../../../lib/notifications";
 import { queryClient } from "../../../lib/query-client";
 import { accessDataQueryKey } from "../../../lib/query-keys";
-import { renderMissing } from "../../generated-parts/renderer";
+import {
+    renderMissing,
+    UnbuildableError
+} from "../../generated-parts/renderer";
 import { DownloadStepButton } from "./download-step-button";
 import { DownloadStepMenuSection } from "./download-step-menu-section";
 import { Menu } from "@mantine/core";
@@ -243,6 +247,66 @@ describe("DownloadStepButton", () => {
         expect(renderMissing).toHaveBeenCalledWith("ins", { size: "2" });
         expect(apiPost).toHaveBeenCalledTimes(1);
         expect(statusPolls()).toBe(0);
+    });
+
+    it("says why, in the feature's words, when it refuses the configuration", async () => {
+        const user = userEvent.setup();
+        const showErrorToast = vi.spyOn(Notifications, "showErrorToast");
+        vi.mocked(renderMissing).mockRejectedValueOnce(
+            new UnbuildableError("pulley: refused", {
+                primitives: [],
+                edges: "",
+                mateConnectors: [],
+                bounds: [
+                    [0, 0, 0],
+                    [0, 0, 0]
+                ],
+                metallic: 0,
+                status: {
+                    type: "ERROR",
+                    message: "Bore cuts into the teeth.",
+                    parameters: []
+                }
+            })
+        );
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.RENDER,
+            url: "/api/step-file/insertable/ins?v=mv"
+        });
+        seedAccess(true);
+        renderButton();
+
+        await user.click(screen.getByText("Download STEP"));
+
+        await waitFor(() =>
+            expect(showErrorToast).toHaveBeenCalledWith(
+                "Bore cuts into the teeth.",
+                "step-export-ins"
+            )
+        );
+        expect(savedFiles).toEqual([]);
+    });
+
+    it("does nothing while the configuration is known to be refused", async () => {
+        const user = userEvent.setup();
+        seedAccess(true);
+        renderWithProviders(
+            <DownloadStepButton
+                insertable={{ ...INSERTABLE, isGenerated: true }}
+                isSaved={false}
+                source={UseSource.BROWSE}
+                refusal="Bore cuts into the teeth."
+            />,
+            queryClient
+        );
+
+        const button = screen.getByText("Download STEP");
+        await user.click(button);
+        expect(apiPost).not.toHaveBeenCalled();
+        await user.hover(button);
+        expect(
+            await screen.findByText("Bore cuts into the teeth.")
+        ).toBeDefined();
     });
 
     it("saves the stored file when the cache had a render's STEP file", async () => {

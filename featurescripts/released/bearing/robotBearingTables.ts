@@ -117,8 +117,9 @@ export function bearingNode(): Node {
     const columns = BEARING_SET.COLUMNS;
     const defaultValues = ["GENERIC", "FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313", "SHIELDED"];
     const defaults = Object.fromEntries(columns.map((column, index) => [column, defaultValues[index]!]));
+    // Thrust bearings lie on a face, not in a bore
     return partSetNode(
-        BEARING_SET.FRC.records,
+        { bearing: BEARING_SET.FRC.records.bearing! },
         BEARING_SET.LOCATIONS,
         columns,
         BEARING_SET.ENUMS,
@@ -127,16 +128,23 @@ export function bearingNode(): Node {
     );
 }
 
-/** The bushings set's bushings, by vendor, bore, size, material, and dimensions. */
+/**
+ * The bushings set's bushings which sit in a round bore, by vendor, type, bore, size, material, and dimensions: no
+ * thrust bushings, which lie on a face, and none with a hex or a step outside.
+ */
 export function bushingNode(): Node {
     const columns = BUSHING_SET.COLUMNS;
-    const defaults = { bore: "ROUNDED_HEX", size: "IN_1_2", material: "BRONZE", dimensions: "OD_0_75_X_0_313", vendor: "GENERIC" };
+    const pressed = BUSHING_SET.RECORDS.bushing!.items().filter(([, { bushing }]) => {
+        const { isHex, step } = bushing.dimensions;
+        return bushing.type !== "THRUST" && !isHex && step === undefined;
+    });
+    const defaults = { type: "FLANGED", bore: "ROUNDED_HEX", size: "IN_1_2", material: "BRONZE", dimensions: "OD_0_75_X_0_313", vendor: "GENERIC" };
     return partSetNode(
-        BUSHING_SET.RECORDS,
+        { bushing: new KeyMap((key: readonly string[]) => keyOf(key), pressed) },
         BUSHING_SET.LOCATIONS,
         columns,
         BUSHING_SET.ENUMS,
-        ["vendor", "bore", "size", "material", "dimensions"],
+        ["vendor", "type", "bore", "size", "material", "dimensions"],
         defaults
     );
 }

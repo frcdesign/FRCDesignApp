@@ -938,7 +938,10 @@ it.each([
     const offset = (clearanceIn * 0.0254) / 2;
     // The shaft's major and minor diameters (7.9 mm and 6.6 mm), each half the clearance bigger all round
     expectApprox(max(curves.map((curve) => curve.farthest())), 0.0079 / 2 + offset, { abs: 1e-9 });
-    expectApprox(min(curves.map((curve) => curve.nearest())), 0.0066 / 2 + offset, { abs: 1e-9 });
+    // A free fit's flanks meet 1 um short of the minor diameter, in place of a land that wide between them
+    const hasLands = curves.length === 15 * 4;
+    expect(hasLands).toBe(fit !== "FREE");
+    expectApprox(min(curves.map((curve) => curve.nearest())), 0.0066 / 2 + offset, { abs: hasLands ? 1e-9 : 2e-6 });
     // Every flank point is half the clearance from the shaft's flank: on the same base circle's involute, turned by
     // that over the base radius
     const base = ((0.0005 * 15) / 2) * Math.cos(radians(30));

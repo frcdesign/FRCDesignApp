@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "bushings/bushings.fs", version : "");
+import(path : "bearings/bearings.fs", version : "");
 import(path : "released/bearing/robotBearingTables.gen.fs", version : "");
 import(path : "testing.fs", version : "");
 
@@ -27,21 +28,59 @@ function leaves(level is map) returns array
 
 export function testEveryBushingsProfileCloses()
 {
-    for (var bushing in made(BUSHINGS))
+    for (var _, types in BUSHINGS)
     {
-        const points = bushingProfile(bushing);
-        expectEqual(points[0], points[size(points) - 1]);
-        // Its flange is above the origin, as wide as its flange and as thick
-        expectTolerantEquals(points[0][1], bushing.flangeThickness - bushing.width);
-        expectTrue(bushing.flangeDiameter > bushing.outerDiameter, bushing.name ~ "'s flange isn't wider than it");
+        for (var bushingType, bores in types)
+        {
+            for (var bushing in made(bores))
+            {
+                const points = bushingProfile(bushing, bushingType);
+                expectEqual(points[0], points[size(points) - 1]);
+                // One with a hex outside is revolved as its flange alone
+                expectTolerantEquals(points[size(points) - 2][1] - points[0][1], bushing.hexOutside == undefined ? bushing.width : bushing.flangeThickness);
+                // A flange or a thrust bushing is above the origin, the rest below it
+                const above = { BushingType.FLANGED : bushing.flangeThickness, BushingType.THRUST : bushing.width, BushingType.SLEEVE : 0 * meter };
+                expectTolerantEquals(points[size(points) - 2][1], above[bushingType]);
+                expectEqual(bushing.flangeDiameter != undefined, bushingType == BushingType.FLANGED);
+                expectTrue(bushing.flangeDiameter == undefined || bushing.flangeDiameter > bushing.outerDiameter, bushing.name ~ "'s flange isn't wider than it");
+            }
+        }
     }
+}
+
+export function testEveryBushingIsWiderThanItsBore()
+{
+    for (var _, types in BUSHINGS)
+    {
+        for (var _, bores in types)
+        {
+            for (var bore, sizes in bores)
+            {
+                for (var sizeId, materials in sizes)
+                {
+                    for (var bushing in made(materials))
+                    {
+                        expectTrue(bushing.outerDiameter / 2 > boreRadius(BUSHING_BORES[bore][sizeId]), bushing.name ~ " is inside its bore");
+                    }
+                }
+            }
+        }
+    }
+}
+
+export function testASteppedBushingsStepIsUnderItsFlange()
+{
+    const stepped = BUSHINGS[BushingVendor.REV][BushingType.FLANGED][BushingBore.ROUND][BushingSize.IN_3_4][BushingMaterial.BRONZE][BushingDimensions.OD_1_X_0_563_STEPPED];
+    const points = bushingProfile(stepped, BushingType.FLANGED);
+    expectTolerantEquals(points[2], vector(0.5, -0.125) * inch);
+    expectTolerantEquals(points[4], vector(0.5625, 0) * inch);
 }
 
 export function testEveryRobotBushingIsOneTheSetMakes()
 {
     for (var entry in leaves(bushingTable))
     {
-        expectTrue(BUSHINGS[entry.vendor][entry.bore][entry.size][entry.material][entry.dimensions] != undefined, entry.product.name);
+        expectTrue(BUSHINGS[entry.vendor][entry.bushingType][entry.bore][entry.size][entry.material][entry.dimensions] != undefined, entry.product.name);
         expectEqual(entry.product.configuration.vendor, toString(entry.vendor));
     }
 }

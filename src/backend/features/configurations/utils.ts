@@ -208,6 +208,19 @@ export function getVisibleOptions(
     return enumParameter.options.filter((option) => shown.has(option.id));
 }
 
+/** Whether a parameter has a row: its condition holds, and a list has an option to offer. */
+export function isParameterShown(
+    parameter: ConfigurationParameter,
+    selection: PartialSelection,
+    parameters: ConfigurationParameter[]
+): boolean {
+    return (
+        evaluateCondition(parameter.condition, selection, parameters) &&
+        (parameter.type !== ParameterType.ENUM ||
+            getVisibleOptions(parameter, selection, parameters).length > 0)
+    );
+}
+
 /** The selected option if still visible, else the default, else the first. */
 export function resolveSelectedOption(
     visibleOptions: EnumOption[],

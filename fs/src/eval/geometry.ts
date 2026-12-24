@@ -19,7 +19,7 @@ import { FSError } from "./errors.ts";
 import type { Interpreter } from "./interpreter.ts";
 import { evaluations, type Operation } from "./evaluations.ts";
 import { boolean, coordSystem, enumName, field, idParts, items, line, makerOf, motion, number, OperationError, optionalNumber, plane, vec3, type FeatureId } from "./geometry-values.ts";
-import { keyOfId, modelOf, POINT_TOLERANCE, type GeometryModel } from "./model.ts";
+import { keyOfId, modelOf, POINT_TOLERANCE, type GeometryModel, type Shown } from "./model.ts";
 import { booleanOperation, chamfer, constructionPlane, extrude, fillet, offsetFace, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
 import { evaluateQuery, matches } from "./queries.ts";
 import { RecordedSketch } from "./sketch.ts";
@@ -30,7 +30,7 @@ import { Sketch } from "./builtins.ts";
 import { FSArray, FSMap, keyOf, untag, type Value } from "./values.ts";
 
 export { toPlain, type FeatureId } from "./geometry-values.ts";
-export { geometryModel, modelOf, type Body, type BodyType, type Entity, type GeometryModel } from "./model.ts";
+export { geometryModel, modelOf, type Body, type BodyType, type Entity, type GeometryModel, type Shown } from "./model.ts";
 export { evaluateQuery, geometryType } from "./queries.ts";
 export { hasGeometryKernel, setGeometryKernel, type EntityKind } from "./solids.ts";
 
@@ -126,6 +126,12 @@ function propertyKey(definition: FSMap): string {
 
 const noop: Builtin = () => undefined;
 
+const SEVERITIES = ["OK", "INFO", "WARNING", "ERROR"];
+
+function severity(status: FSMap | undefined): number {
+    return SEVERITIES.indexOf(enumName(status?.getStr("statusType")) ?? "OK");
+}
+
 /** The evaluator's built-ins with these, which model geometry, added. */
 export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMap<string, Builtin> {
     const builtins = new Map(base);
@@ -149,31 +155,61 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
     });
     set("functionReportFeatureStatus", (_, args) => {
         const status = untag(args[2]);
-        if (status instanceof FSMap) modelOf(args[0]).statuses.set(keyOfId(idParts(args[1])), status);
+        const { statuses } = modelOf(args[0]);
+        const key = keyOfId(idParts(args[1]));
+        // Onshape keeps the most severe, and the last of those
+        if (status instanceof FSMap && severity(status) >= severity(statuses.get(key))) statuses.set(key, status);
         return undefined;
     });
     for (const name of [
         "setFeatureComputedParameter",
-        "setErrorEntities",
         "setHighlightedEntities",
         "setDimensionedEntities",
         "recordQuery",
         "setFeatureHiddenParameters",
         "skipOrderDisambiguation",
         "addManipulators",
-        "addAuxiliaryEntities",
         "addReferenceCSysFrame",
         "setPatternData",
         "setFeaturePatternInstanceData",
-        "unsetFeaturePatternInstanceData",
-        "transferSubfeatureErrorDisplay"
+        "unsetFeaturePatternInstanceData"
     ]) {
         set(name, noop);
     }
     set("clearFeatureStatus", (_, args) => {
-        modelOf(args[0]).statuses.delete(keyOfId(idParts(args[1])));
+        const model = modelOf(args[0]);
+        const key = keyOfId(idParts(args[1]));
+        model.statuses.delete(key);
+        if (untag(definitionOf(args).getStr("withDisplayData")) !== false) model.errorEntities.delete(key);
         return undefined;
     });
+    const showErrors = (model: GeometryModel, id: Value, shown: readonly Shown[]) => {
+        const key = keyOfId(idParts(id));
+        model.errorEntities.set(key, [...(model.errorEntities.get(key) ?? []), ...shown]);
+    };
+    set(
+        "setErrorEntities",
+        operation((_, model, args) => {
+            showErrors(model, args[1], model.shown(ids(model, definitionOf(args).getStr("entities")), "ERROR"));
+            return undefined;
+        })
+    );
+    set("transferSubfeatureErrorDisplay", (_, args) => {
+        const model = modelOf(args[0]);
+        const subfeature = keyOfId(idParts(definitionOf(args).getStr("subfeatureId")));
+        showErrors(model, args[1], model.errorEntities.get(subfeature) ?? []);
+        return undefined;
+    });
+    for (const [name, index] of [["addDebugEntities", 1], ["addAuxiliaryEntities", 2]] as const) {
+        set(
+            name,
+            operation((_, model, args) => {
+                const d = definitionOf(args, index);
+                model.debugEntities.push(...model.shown(ids(model, d.getStr("entities")), enumName(d.getStr("color")) ?? "RED"));
+                return undefined;
+            })
+        );
+    }
 
     // There are no tolerances or sheet metal, and no feature is in a feature pattern
     set("getTolerantParameterIds", () => new FSMap());

@@ -33,6 +33,12 @@ Parts modeled by hand aren't generated, whatever their configuration.
   files and metadata come from the parts cache, or a render.
 - A generated part's files are rendered from its release's render source, by
   `fs/src/cli/render-part.ts` at `RENDERER_VERSION`, and keyed by both.
+- A configuration its feature refuses has no files: nothing is cached or
+  uploaded for it. Its error, and the model of what's wrong, live only in the
+  browser that rendered it. They're the person's to fix, so they're never
+  reported as a render failure.
+- What a feature says of a configuration is shown in its own words, from its
+  FeatureScript, not from the app's messages.
 - A cached file is written once: the first write of a key wins, and nothing
   overwrites it.
 - Every renderer draws on a transparent background, the part fitted to its
@@ -58,6 +64,12 @@ Parts modeled by hand aren't generated, whatever their configuration.
   key and leaves the tab's name as it is, so renaming a part needs nothing done
   in Onshape. The tab's name can then lag behind, and the app shows the
   record's.
+- **Its groups come from the record.** Onshape's configurations have no groups,
+  so the record says which parameters share a heading in the insert menu. They
+  only lay it out: a selection, its key and Onshape never see them.
+- **`fs audit` shows the real insert menu.** `src/frontend/part-preview` mounts
+  it over a checkout's part sets, answering its requests in the page, so a
+  request the menu needs before it shows has to be answered there too.
 - **No check of the configuration against the records.** `fs release`
   writes both in one record, so they can't disagree.
 - **In the library's documents, not a library of their own.** Generated parts

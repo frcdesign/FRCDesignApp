@@ -5,8 +5,8 @@
 
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { buildFeature, BuildError } from "../src/eval/build-part.ts";
-import { meshPart } from "../src/cli/part-mesh.ts";
+import { buildFeature, BuildError, featureStatus } from "../src/eval/build-part.ts";
+import { highlightMesh, highlightsOf, meshPart, type PartMesh } from "../src/cli/part-mesh.ts";
 import { stepFile } from "../src/cli/part-step.ts";
 import { png, render } from "../src/cli/raster.ts";
 import { geometryType, type Body, type GeometryModel } from "../src/eval/geometry.ts";
@@ -155,6 +155,56 @@ export const painted = defineFeature(function(context is Context, id is Id, defi
         setProperty(context, { "entities" : first, "propertyType" : PropertyType.APPEARANCE, "value" : color(32 / 255, 64 / 255, 96 / 255) });
         setProperty(context, { "entities" : qCapEntity(id + 0 + "extrude", CapType.END, EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 1, 1) });
         setProperty(context, { "entities" : qCreatedBy(id + 1 + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Plain" });
+    });
+
+/** A cog of many edges sitting on a disc, bored through both: \`teeth\` fits the disc, or hangs past it. */
+annotation { "Feature Type Name" : "Cog" }
+export const cog = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Radius" }
+        isLength(definition.radius, LENGTH_BOUNDS);
+    }
+    {
+        var points = [];
+        for (var i = 0; i < 40; i += 1)
+        {
+            points = append(points, vector(cos(i * 9 * degree), sin(i * 9 * degree)) * (i % 2 == 0 ? definition.radius : definition.radius - 1 * millimeter));
+        }
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skPolyline(sketch, "teeth", { "points" : append(points, points[0]) });
+        skSolve(sketch);
+        opExtrude(context, id + "cog", { "entities" : qCreatedBy(id + "sketch", EntityType.FACE), "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND, "endDepth" : 5 * millimeter });
+        fCylinder(context, id + "disc", { "bottomCenter" : vector(0, 0, -2) * millimeter, "topCenter" : vector(0, 0, 0) * millimeter, "radius" : 12 * millimeter });
+        opBoolean(context, id + "union", { "tools" : qUnion(qCreatedBy(id + "cog", EntityType.BODY), qCreatedBy(id + "disc", EntityType.BODY)),
+                    "operationType" : BooleanOperationType.UNION });
+        fCylinder(context, id + "bore", { "bottomCenter" : vector(0, 0, -3) * millimeter, "topCenter" : vector(0, 0, 6) * millimeter, "radius" : 2 * millimeter });
+        opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "bore", EntityType.BODY), "targets" : qCreatedBy(id + "cog", EntityType.BODY),
+                    "operationType" : BooleanOperationType.SUBTRACTION });
+        opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+        reportFeatureInfo(context, id, evaluateQueryCount(context, qCreatedBy(id + "cut", EntityType.EDGE)) ~ " edges cut");
+    });
+
+annotation { "Feature Type Name" : "Refused" }
+export const refused = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Warn only" }
+        definition.warnOnly is boolean;
+    }
+    {
+        fCuboid(context, id + "part", { "corner1" : vector(0, 0, 0) * millimeter, "corner2" : vector(10, 10, 10) * millimeter });
+        fCuboid(context, id + "tool", { "corner1" : vector(4, 4, 4) * millimeter, "corner2" : vector(6, 6, 6) * millimeter });
+        const tool = qCreatedBy(id + "tool", EntityType.BODY);
+        addDebugEntities(context, qCreatedBy(id + "part", EntityType.BODY), DebugColor.BLUE);
+        if (!definition.warnOnly)
+        {
+            throw regenError("Too big.", ["size", "width"], tool);
+        }
+        addDebugEntities(context, tool, DebugColor.RED);
+        reportFeatureWarning(context, id, "Thin.", ["size"]);
+        reportFeatureInfo(context, id, "Less severe.");
     });
 
 annotation { "Feature Type Name" : "Broken" }
@@ -701,6 +751,54 @@ it("draws mate connectors over a part when asked, the size Onshape draws them", 
 it("reports a failing feature's error", () => {
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(BuildError);
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(/On purpose/);
+});
+
+it("keeps what a failing feature shows, though its geometry is rolled back", () => {
+    let caught: unknown;
+    try {
+        buildFeature(evaluator, "parts.fs", "refused", { warnOnly: "false" });
+    } catch (error) {
+        caught = error;
+    }
+    const { status, model } = (caught as BuildError).reported!;
+    expect(status).toEqual({ type: "ERROR", message: "Too big.", parameters: ["size", "width"] });
+    expect(model.parts()).toEqual([]);
+    const { primitives } = highlightsOf(model, "refused")!;
+    expect(primitives.map(({ color: [red, , blue] }) => (red > blue ? "red" : "blue")).sort()).toEqual(["blue", "red"]);
+
+    // The tool is inside the part, and shows through it
+    const mesh = highlightMesh(highlightsOf(model, "refused")!);
+    const middle = (each: PartMesh) => {
+        const { pixels } = render(each, "iso", 60);
+        const at = (30 * 60 + 30) * 3;
+        return [pixels[at]!, pixels[at + 2]!] as const;
+    };
+    const [red, blue] = middle(mesh);
+    expect(red).toBeGreaterThan(blue);
+    const [partRed, partBlue] = middle({ ...mesh, highlights: { primitives: primitives.filter(({ color }) => color[2] > color[0]), lines: [] } });
+    expect(partBlue).toBeGreaterThan(partRed);
+});
+
+it("builds a feature that warns, keeping its most severe status and what it highlights", () => {
+    const model = buildFeature(evaluator, "parts.fs", "refused", { warnOnly: "true" });
+    expect(featureStatus(evaluator, model, "refused")).toEqual({ type: "WARNING", message: "Thin.", parameters: ["size"] });
+    expect(model.parts()).toHaveLength(2);
+    expect(highlightsOf(model, "refused")!.primitives).toHaveLength(2);
+    // A thumbnail draws the part alone
+    expect(meshPart(model).highlights).toBeUndefined();
+});
+
+it.each([
+    ["on a disc wider than it", 11],
+    ["past the edge of a disc", 14]
+])("joins a face of many edges %s, exactly", (_, radius) => {
+    const model = buildFeature(evaluator, "parts.fs", "cog", { radius: `${radius} * millimeter` });
+    const [part] = model.parts();
+    const { volume } = model.solids.volume(part!.shape!.solid!);
+    const teeth = 20 * radius * (radius - 1) * Math.sin(Math.PI / 20);
+    expect(volume * 1e9).toBeCloseTo((teeth * 5 + Math.PI * 144 * 2) - Math.PI * 4 * 7, 1);
+    // The bore's alone are new: the rest keep what they were made by
+    expect(featureStatus(evaluator, model, "cog")!.message).toBe("2 edges cut");
 });
 
 it("rolls a failing feature's geometry back", () => {

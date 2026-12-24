@@ -8,7 +8,7 @@ FeatureScript by Alex Kempen.
 Dialog
     Sketch points to place bushings
     Merge scope
-    Bushing: Vendor | Bore | Size | Material | Dimensions
+    Bushing: Vendor | Type | Bore | Size | Material | Dimensions
     Start plane: Start from sketch plane | Start from selected plane
     Hole start plane or mate connector
     Opposite direction

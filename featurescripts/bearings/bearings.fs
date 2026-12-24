@@ -8,7 +8,7 @@ import(path : "core/robotProperties.fs", version : "");
 export import(path : "bearings/bearingTables.gen.fs", version : "");
 
 /**
- * FRCDesign's library bearings, generated for FRCDesignApp: flanged and radial ball bearings. They're made in a Part
+ * FRCDesign's library bearings, generated for FRCDesignApp: flanged, radial, and thrust bearings. They're made in a Part
  * Studio whose configuration sets every parameter and offers only what's made (see bearingTables.ts), so this dialog is
  * rarely seen: a flat list of enums, with no conditions, which the configuration filters. Each Part Studio fixes the
  * Catalog to its own, and the feature looks the bearing up in that catalog's alone, so an input its configuration hides
@@ -18,7 +18,8 @@ export import(path : "bearings/bearingTables.gen.fs", version : "");
  * flanged bearing's flange is above the origin, and the rest of it below; a radial bearing is below, its
  * top face at the origin. Each points out of the part it's on, as do the ones on its top and bottom faces, where what's
  * stacked on its shaft sits against it: a flange's top points up, and any bearing's bottom down. A radial bearing's top
- * is where it seats, so it has no other.
+ * is where it seats, so it has no other. A thrust bearing lies on a face, not in a hole: it's above the origin, its
+ * bottom face there.
  *
  * Every ball bearing's colors are the same, as WCP's models color them, whatever its vendor's: steel grey races, and
  * shields of `BEARING_RECESS` or black seals between them.
@@ -29,6 +30,13 @@ export import(path : "bearings/bearingTables.gen.fs", version : "");
 const RACE_FRACTION = 0.3;
 // How far the shields or seals between the races sit in from the faces, of the bearing's width
 const SHIELD_RECESS = 1 / 16;
+// Each of a thrust ball bearing's two washers, of its width, and how far the cage between them sits in from their inside
+// and outside, of the distance between those, as goBILDA's models of its 1613 series have them
+const WASHER_FRACTION = 0.26;
+const CAGE_RECESS = 0.1;
+// TODO: no vendor's model gives a needle-roller cage's rims, inside and outside its rollers: this much of the distance
+// between its bore and outer diameter, each
+const NEEDLE_RIM_FRACTION = 0.15;
 
 annotation { "Feature Type Name" : "Bearing",
         "Feature Type Description" : "A bearing from FRCDesign's library, seated at the origin." ~ CREDIT }
@@ -81,12 +89,14 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
         definition = choices.definition;
         const bearing = choices.made;
         const boreShape = BEARING_BORES[definition.bore][definition.size];
-        const isFlanged = definition.bearingType != BearingType.RADIAL;
+        const isThrust = isThrustBearing(definition.bearingType);
 
-        // 1. Revolve its races, from the axis out, with the shields or seals between them recessed
+        // 1. Revolve its races, from the axis out, with the shields or seals between them recessed; or a thrust bearing's
+        // washers and cage, around its bore
         const sketchId = id + "profile";
         const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
-        const points = bearingProfile(bearing, boreRadius(boreShape), definition.bearingType);
+        const points = isThrust ? thrustProfile(bearing, boreRadius(boreShape), definition.bearingType) :
+            bearingProfile(bearing, boreRadius(boreShape), definition.bearingType);
         skPolyline(sketch, "profile", { "points" : points });
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
@@ -97,15 +107,18 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
         const body = qCreatedBy(id + "revolve", EntityType.BODY);
 
         // 2. Cut its bore through
-        const bottom = points[0][1];
-        cutBore(context, id + "bore", body, boreShape, bottom, bearing.width);
+        const bottom = isThrust ? 0 * meter : points[0][1];
+        if (!isThrust)
+        {
+            cutBore(context, id + "bore", body, boreShape, bottom, bearing.width);
+        }
 
         // 3. Seat it, and mark its top and bottom, each pointing out of it
         opMateConnector(context, id + "mateConnector", {
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
-        if (isFlanged)
+        if (definition.bearingType != BearingType.RADIAL)
         {
             opMateConnector(context, id + "topMateConnector", {
                         "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, bottom + bearing.width), X_DIRECTION, Z_DIRECTION),
@@ -119,7 +132,16 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
         setBearingProperties(context, body, bearing);
-        if (definition.seal == BearingSeal.SHIELDED || definition.seal == BearingSeal.SEALED)
+        if (isThrust)
+        {
+            // The cage's faces, between the washers, or the rollers'
+            const cage = mapArray(cagePoints(points, definition.bearingType), function(point is Vector)
+                {
+                    return qOwnedByBody(body, EntityType.FACE)->qContainsPoint(vector(point[0], 0 * meter, point[1]));
+                });
+            setProperty(context, { "entities" : qUnion(cage), "propertyType" : PropertyType.APPEARANCE, "value" : BEARING_RECESS });
+        }
+        else if (definition.seal == BearingSeal.SHIELDED || definition.seal == BearingSeal.SEALED)
         {
             // The shields' or seals' faces, between the races
             const faces = qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.PLANE);
@@ -240,6 +262,51 @@ export function bearingProfile(bearing is map, boreRadius is ValueWithUnits, bea
                 [vector(outer, outerTop), vector(outer, outerTop - recess), vector(inner, outerTop - recess),
                     vector(inner, top), vector(zero, top), vector(zero, bottom)]
             ]);
+}
+
+/** Whether a bearing takes a load along its shaft, lying on a face. */
+export function isThrustBearing(bearingType is BearingType) returns boolean
+{
+    return bearingType == BearingType.THRUST_BALL || bearingType == BearingType.THRUST_NEEDLE;
+}
+
+/**
+ * A thrust bearing's section, revolved about the axis, above the origin, counterclockwise from its bottom at its bore: a
+ * ball one's two washers, with the cage between them recessed from their insides and outsides, or a needle roller one's
+ * cage, its rims recessed from the faces of the rollers between them.
+ */
+export function thrustProfile(bearing is map, boreRadius is ValueWithUnits, bearingType is BearingType) returns array
+{
+    const zero = 0 * meter;
+    const radius = bearing.outerDiameter / 2;
+    const top = bearing.width;
+    if (bearingType == BearingType.THRUST_NEEDLE)
+    {
+        const rim = (radius - boreRadius) * NEEDLE_RIM_FRACTION;
+        const inner = boreRadius + rim;
+        const outer = radius - rim;
+        const recess = bearing.width * SHIELD_RECESS;
+        return [vector(boreRadius, recess), vector(inner, recess), vector(inner, zero), vector(outer, zero), vector(outer, recess), vector(radius, recess),
+                vector(radius, top - recess), vector(outer, top - recess), vector(outer, top), vector(inner, top), vector(inner, top - recess), vector(boreRadius, top - recess),
+                vector(boreRadius, recess)];
+    }
+    const recess = (radius - boreRadius) * CAGE_RECESS;
+    const inner = boreRadius + recess;
+    const outer = radius - recess;
+    const washer = bearing.width * WASHER_FRACTION;
+    return [vector(boreRadius, zero), vector(radius, zero), vector(radius, washer), vector(outer, washer), vector(outer, top - washer), vector(radius, top - washer),
+            vector(radius, top), vector(boreRadius, top), vector(boreRadius, top - washer), vector(inner, top - washer), vector(inner, washer), vector(boreRadius, washer),
+            vector(boreRadius, zero)];
+}
+
+/** A point on each of a ball cage's sides, or each of the rollers' faces, from `thrustProfile`'s points. */
+function cagePoints(points is array, bearingType is BearingType) returns array
+{
+    const sides = bearingType == BearingType.THRUST_BALL ? [3, 9] : [2, 8];
+    return mapArray(sides, function(index is number)
+        {
+            return (points[index] + points[index + 1]) / 2;
+        });
 }
 
 /**

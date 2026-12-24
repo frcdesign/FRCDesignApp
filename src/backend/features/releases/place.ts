@@ -19,10 +19,9 @@ import { checkInsertable } from "../build-checker/checks";
 import type { Configuration, PartMetadata } from "../configurations/contract";
 import {
     GeneratedManifestError,
-    MAX_STEP_RESULT_BYTES,
-    parseRecords
+    MAX_STEP_RESULT_BYTES
 } from "../generated-parts/manifest";
-import { generatedConfiguration } from "../generated-parts/records";
+import { releasedConfiguration } from "../generated-parts/records";
 import { renderedThumbnailUrls } from "../generated-parts/parts-cache";
 import { RENDERER_VERSION } from "../generated-parts/render-contract";
 import { parseThumbnailUrl } from "../thumbnails/keys";
@@ -34,10 +33,8 @@ import type { LibraryId } from "../library/library-id";
 import type { Vendor } from "../library/vendors";
 import { ElementType } from "../../lib/onshape/element-type";
 import type { ElementPath } from "../../lib/onshape/path";
-import type { OnshapeConfigurationResponse } from "../../lib/onshape/types";
 import type { InsertableTarget, LoadContext } from "../load/context";
 import { cachePartFilesSteps, saveInsertable } from "../load/load-insertable";
-import { parseOnshapeConfiguration } from "../load/parse-configuration";
 import type { ReleaseTrackName } from "./record";
 import {
     branchStudiosOf,
@@ -374,12 +371,9 @@ function placedRelease({
     studio,
     release
 }: ReleasedStudio): PlacedRelease {
-    const parameters = parseOnshapeConfiguration(
-        studio.configuration as unknown as OnshapeConfigurationResponse
-    );
-    const generated = generatedConfiguration(
-        parameters,
-        parseRecords(studio.records, `${set}/${studioKey}`)
+    const { parameters, ...generated } = releasedConfiguration(
+        studio,
+        `${set}/${studioKey}`
     );
     const placed: PlacedRelease = {
         name: studio.name,

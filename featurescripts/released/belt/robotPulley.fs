@@ -6,6 +6,7 @@ export import(path : "released/belt/robotPulleyUi.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/bore.fs", version : "");
+import(path : "released/belt/pulleyFlange.fs", version : "");
 
 annotation {
         "Feature Type Name" : "Robot pulley",
@@ -395,75 +396,16 @@ function addFlanges(context is Context, id is Id, definition is map, pulleyDefin
     for (var i, pulleyDefinition in pulleyDefinitions)
     {
         const beltType = pulleyDefinition.beltType;
-        const pulleyPlane = pulleyDefinition.plane;
-        const pulleyTeethWidth = getPulleyTeethWidth(definition, beltType, pulleyDefinition.beltWidth);
-
-        const flangeRadiusOffset = getFlangeRadiusOffset(beltType, definition.flangeSize, definition.unitSystem);
-        const flangeRadius = getFlangeRadius(definition, pulleyDefinition);
-        const radius = flangeRadius - flangeRadiusOffset;
-
-        const flangeWidth = getFlangeWidth(beltType, definition.flangeSize, definition.unitSystem);
-
+        const flange = standardPulleyFlange(beltType, definition.flangeSize, definition.unitSystem);
         const flangeId = id + unstableIdComponent(i);
         if (pulleyDefinition.identity != undefined)
         {
             setExternalDisambiguation(context, flangeId, pulleyDefinition.identity);
         }
-
-        // Create a plane perpendicular to the pulley
-        // origin is the center of the pulley face, x is away from the pulley
-        const flangePlane = plane(pulleyPlane.origin + pulleyPlane.normal * pulleyTeethWidth / 2, pulleyPlane.x, pulleyPlane.normal);
-        const sketchId = flangeId + "sketch";
-        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : flangePlane });
-
-        skLineSegment(sketch, "inside", {
-                    "start" : zeroVector(2) * meter,
-                    "end" : vector(0 * meter, radius)
-                });
-
-        skLineSegment(sketch, "outside", {
-                    "start" : vector(flangeWidth, 0 * meter),
-                    "end" : vector(flangeWidth, flangeRadius)
-                });
-
-        skLineSegment(sketch, "bottom", {
-                    "start" : zeroVector(2) * meter,
-                    "end" : vector(flangeWidth, 0 * meter)
-                });
-
-        const topPoint = vector(flangeRadiusOffset, flangeRadius);
-        skLineSegment(sketch, "top", {
-                    "start" : topPoint,
-                    "end" : vector(flangeWidth, flangeRadius)
-                });
-        skLineSegment(sketch, "chamfer", {
-                    "start" : vector(0 * meter, radius),
-                    "end" : topPoint
-                });
-
-        skSolve(sketch);
-
-        opRevolve(context, flangeId + "revolve", {
-                    "entities" : qCreatedBy(sketchId, EntityType.FACE),
-                    "axis" : line(pulleyPlane.origin, pulleyPlane.normal),
-                    "angleForward" : 0 * radian
-                });
-
-        opPattern(context, flangeId + "mirror", {
-                    "entities" : qCreatedBy(flangeId + "revolve", EntityType.BODY),
-                    "transforms" : [mirrorAcross(pulleyPlane)],
-                    "instanceNames" : ["flangeCopy"]
-                });
-
-        opBoolean(context, flangeId + "boolean", {
-                    "tools" : qUnion(pulleys[i], qCreatedBy(flangeId, EntityType.BODY)->qBodyType(BodyType.SOLID)),
-                    "operationType" : BooleanOperationType.UNION
-                });
+        addPulleyFlanges(context, flangeId, pulleyDefinition.plane, getPulleyTeethWidth(definition, beltType, pulleyDefinition.beltWidth),
+            getFlangeRadius(definition, pulleyDefinition) - flange.height, flange, pulleys[i], ["flangeSize"]);
     }
-
-    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 }
-
 
 /**
  * An idler's diameter, for its name: like `1.125 in` or `28.5 mm`.

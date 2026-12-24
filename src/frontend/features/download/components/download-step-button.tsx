@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Button } from "@mantine/core";
+import { Button, Tooltip } from "@mantine/core";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { type InsertableOut } from "@backend/features/library/contract";
 import { type PartialSelection } from "@backend/features/configurations/contract";
@@ -13,11 +13,13 @@ import { m } from "../../../paraglide/messages";
 interface DownloadStepButtonProps extends DownloadArgs {
     insertable: InsertableOut;
     selection?: PartialSelection;
+    /** Why the part can't be built, which disables the button. */
+    refusal?: string;
 }
 
 /** Standalone only: inside Onshape the part is inserted, and Onshape exports it. */
 export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
-    const { insertable, selection, isSaved, source, fromList } = props;
+    const { insertable, selection, isSaved, source, fromList, refusal } = props;
     const isConnected = useIsConnectedToOnshape();
     const { signedIn, isPending } = useAccessData();
     const exportMutation = useStepExportMutation(insertable, selection, {
@@ -48,13 +50,17 @@ export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
     }
 
     return (
-        <Button
-            variant="filled"
-            leftSection={<DownloadSimpleIcon />}
-            loading={isLoadingConfiguration || exportMutation.isPending}
-            onClick={() => exportMutation.mutate()}
-        >
-            {m.downloadStepButton()}
-        </Button>
+        <Tooltip label={refusal} disabled={!refusal}>
+            {/* data-disabled, so the reason still shows on hover. */}
+            <Button
+                variant="filled"
+                leftSection={<DownloadSimpleIcon />}
+                loading={isLoadingConfiguration || exportMutation.isPending}
+                data-disabled={refusal !== undefined || undefined}
+                onClick={refusal ? undefined : () => exportMutation.mutate()}
+            >
+                {m.downloadStepButton()}
+            </Button>
+        </Tooltip>
     );
 }
