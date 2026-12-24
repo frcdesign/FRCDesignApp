@@ -17,7 +17,8 @@
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2066",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2066"
         },
         {
           "values": {
@@ -28,7 +29,8 @@
           "name": "Tube Plug (1 x 1 in, 3/32 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2065",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/tube-plugs"
         },
         {
           "values": {
@@ -39,7 +41,8 @@
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2064",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2064"
         },
         {
           "values": {
@@ -50,7 +53,8 @@
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2069",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2069"
         },
         {
           "values": {
@@ -61,7 +65,8 @@
           "name": "Tube Plug (2 x 1 in, 3/32 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2068",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/tube-plugs"
         },
         {
           "values": {
@@ -72,7 +77,8 @@
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2067",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2067"
         },
         {
           "values": {
@@ -83,7 +89,8 @@
           "name": "Tube Plug (1.5 x 1.5 in, 1/16 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2071",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2071"
         },
         {
           "values": {
@@ -94,7 +101,8 @@
           "name": "Tube Plug (1.5 x 1.5 in, 1/8 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2070",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2070"
         },
         {
           "values": {
@@ -105,7 +113,8 @@
           "name": "Tube Plug (2 x 2 in, 1/16 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2109",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2109"
         },
         {
           "values": {
@@ -116,7 +125,8 @@
           "name": "Tube Plug (2 x 2 in, 3/32 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2108",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2108"
         },
         {
           "values": {
@@ -127,7 +137,8 @@
           "name": "Tube Plug (2 x 2 in, 1/8 in Wall)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-2107",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2107"
         },
         {
           "values": {
@@ -139,7 +150,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2712",
           "material": "Aluminum - 6061",
-          "mass": 0.015
+          "mass": 0.015,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -151,7 +163,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3610",
           "material": "Aluminum - 6061",
-          "mass": 0.019
+          "mass": 0.019,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -163,7 +176,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3611",
           "material": "Aluminum - 6061",
-          "mass": 0.012
+          "mass": 0.012,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -175,7 +189,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2711",
           "material": "Aluminum - 6061",
-          "mass": 0.031
+          "mass": 0.031,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -187,7 +202,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2710",
           "material": "Aluminum - 6061",
-          "mass": 0.029
+          "mass": 0.029,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -199,7 +215,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3612",
           "material": "Aluminum - 6061",
-          "mass": 0.036
+          "mass": 0.036,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -211,7 +228,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3613",
           "material": "Aluminum - 6061",
-          "mass": 0.03
+          "mass": 0.03,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -223,7 +241,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3616",
           "material": "Aluminum - 6061",
-          "mass": 0.024
+          "mass": 0.024,
+          "url": "https://www.revrobotics.com/MAXTube-Endcaps/"
         },
         {
           "values": {
@@ -234,7 +253,8 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, MAXTube Classic)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0259",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -245,7 +265,8 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, 1/16 in Wall)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0259",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -256,7 +277,8 @@
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0259",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -267,7 +289,8 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, MAXTube Classic Light)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -278,7 +301,8 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, MAXTube Classic)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -289,7 +313,8 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.05 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -300,7 +325,8 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, 1/16 in Wall)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -311,7 +337,8 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.08 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -322,7 +349,8 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.1 in)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -333,7 +361,8 @@
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -344,7 +373,8 @@
           "name": "Tube Plug with Sleeve (2 x 2 in, 1/16 in Wall)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0261",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -355,7 +385,8 @@
           "name": "Tube Plug (2 x 2 in, 1/8 in Wall)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0261",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/thrifty-multi-tube-plugs"
         },
         {
           "values": {
@@ -366,7 +397,8 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, MAXTube Classic)",
           "vendor": "SWYFT Robotics",
           "partNumber": "SR-TUBEBLOCK-01",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://swyftrobotics.com/structure/swyft-tube-endcaps"
         },
         {
           "values": {
@@ -377,7 +409,8 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, 1/16 in Wall)",
           "vendor": "SWYFT Robotics",
           "partNumber": "SR-TUBEBLOCK-01",
-          "material": "Aluminum - 6061 and PLA"
+          "material": "Aluminum - 6061 and PLA",
+          "url": "https://swyftrobotics.com/structure/swyft-tube-endcaps"
         },
         {
           "values": {
@@ -388,7 +421,8 @@
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
           "vendor": "SWYFT Robotics",
           "partNumber": "SR-TUBEBLOCK-01",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/swyft-tube-endcaps"
         },
         {
           "values": {
@@ -399,7 +433,8 @@
           "name": "Lightened Tube Plug (2 x 1 in, 0.035 in Wall)",
           "vendor": "SWYFT Robotics",
           "partNumber": "SR-TUBEBLOCK-13",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/swyft-tube-endcaps"
         },
         {
           "values": {
@@ -410,7 +445,8 @@
           "name": "Lightened Tube Plug (2 x 1 in, 1/16 in Wall)",
           "vendor": "SWYFT Robotics",
           "partNumber": "SR-TUBEBLOCK-12",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/swyft-tube-endcaps"
         },
         {
           "values": {
@@ -421,7 +457,8 @@
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
           "vendor": "SWYFT Robotics",
           "partNumber": "SR-TUBEBLOCK-11",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/swyft-tube-endcaps"
         },
         {
           "values": {
@@ -450,7 +487,8 @@
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
           "vendor": "Last Anvil Innovations",
           "partNumber": "240102",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"
         },
         {
           "values": {
@@ -461,7 +499,8 @@
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
           "vendor": "Last Anvil Innovations",
           "partNumber": "240103",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"
         },
         {
           "values": {
@@ -472,7 +511,8 @@
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
           "vendor": "Last Anvil Innovations",
           "partNumber": "240104",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"
         },
         {
           "values": {
@@ -483,7 +523,8 @@
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
           "vendor": "Last Anvil Innovations",
           "partNumber": "240105",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"
         }
       ]
     }

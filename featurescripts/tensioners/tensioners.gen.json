@@ -16,7 +16,8 @@
           "vendor": "West Coast Products",
           "partNumber": "WCP-0051",
           "material": "Aluminum - 6061",
-          "mass": 0.018
+          "mass": 0.018,
+          "url": "https://wcproducts.com/products/wcp-0051"
         },
         {
           "values": {
@@ -27,7 +28,8 @@
           "vendor": "West Coast Products",
           "partNumber": "WCP-0052",
           "material": "Aluminum - 6061",
-          "mass": 0.038
+          "mass": 0.038,
+          "url": "https://wcproducts.com/products/wcp-0052"
         },
         {
           "values": {
@@ -38,7 +40,8 @@
           "vendor": "West Coast Products",
           "partNumber": "WCP-0247",
           "material": "Aluminum - 6061",
-          "mass": 0.015
+          "mass": 0.015,
+          "url": "https://wcproducts.com/products/wcp-0247"
         },
         {
           "values": {
@@ -49,7 +52,8 @@
           "vendor": "West Coast Products",
           "partNumber": "WCP-2027",
           "material": "Aluminum - 6061",
-          "mass": 0.012
+          "mass": 0.012,
+          "url": "https://wcproducts.com/products/wcp-2027"
         },
         {
           "values": {
@@ -60,7 +64,8 @@
           "vendor": "West Coast Products",
           "partNumber": "WCP-0963",
           "material": "Aluminum - 6061",
-          "mass": 0.029
+          "mass": 0.029,
+          "url": "https://wcproducts.com/products/wcp-0963"
         },
         {
           "values": {
@@ -71,7 +76,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2617",
           "material": "Aluminum - 6061",
-          "mass": 0.014
+          "mass": 0.014,
+          "url": "https://www.revrobotics.com/rev-21-2617/"
         },
         {
           "values": {
@@ -82,7 +88,8 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3705",
           "material": "Steel",
-          "mass": 0.033
+          "mass": 0.033,
+          "url": "https://www.revrobotics.com/rev-21-3705/"
         },
         {
           "values": {
@@ -92,7 +99,8 @@
           "vendor": "The Thrifty Bot",
           "partNumber": "ELEV-DRIVE-007",
           "material": "Steel",
-          "mass": 0.045
+          "mass": 0.045,
+          "url": "https://www.thethriftybot.com/products/qty-1-25-chain-tensioner"
         }
       ]
     }

@@ -11,10 +11,15 @@ import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/c
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { VENDORS, type VendorId, vendorEnum } from "../../fs/src/cli/vendors.ts";
+import { dirname } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+
+const FILES = definitionFiles();
+const productPage = productPages(FILES, dirname(dirname(modulePath(import.meta.url))));
 
 export const INCH = 0.0254;
 
@@ -312,7 +317,8 @@ export class Record_ {
             vendor: company(this.key),
             partNumber: this.plug.partNumber || undefined,
             material: this.plug.sleeve ? SLEEVED_MATERIAL : "Aluminum - 6061",
-            mass: publishedMass(this.plug)
+            mass: publishedMass(this.plug),
+            url: productPage(this.key[0], this.plug.partNumber)
         });
     }
 }
@@ -326,7 +332,7 @@ export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
 };
 
 // Where the studio was last released: `fs release tubePlugs` records it beside this file
-export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
+export const LOCATIONS = readLocations(FILES, modulePath(import.meta.url));
 
 // FeatureScript
 
