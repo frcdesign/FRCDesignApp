@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
+export import(path : "core/autoAssembly.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/location.fs", version : "");
 import(path : "core/unitSystemDisplay.fs", version : "");
@@ -11,6 +12,8 @@ import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 // Exports ChainType and SprocketType, parameter types
 export import(path : "chain/chainCommon.fs", version : "");
+// Exports the tables Tensioner chooses from
+export import(path : "chain/tensionerProducts.gen.fs", version : "");
 
 /**
  * Whether the chain goes around two sprockets, set as far apart as its links make them, or around any sprockets and
@@ -64,6 +67,7 @@ annotation {
         "<br>See also the Robot sprocket and Robot tensioner FeatureScripts, which work with this feature directly." ~ CREDIT,
         "Manipulator Change Function" : "robotChainManipulatorChange",
         "Editing Logic Function" : "robotChainEditLogic",
+        "Auto Assembly" : true,
         "Icon" : RobotIcon::BLOB_DATA
     }
 export const robotChain = defineFeature(function(context is Context, id is Id, definition is map)
@@ -76,6 +80,9 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
 
         if (isSimpleChain(definition))
         {
+            annotation { "Name" : "Sprocket one location type", "UIHint" : ["SHOW_LABEL"] }
+            definition.sprocketOneSelectionType is SprocketSelectionType;
+
             annotation {
                         "Name" : "Sprocket one location",
                         "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR || (EntityType.EDGE && GeometryType.CIRCLE) ||
@@ -85,14 +92,14 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
                     }
             definition.sprocketOneLocation is Query;
 
-            annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
-            definition.sprocketOneSelectionType is SprocketSelectionType;
-
             if (definition.sprocketOneSelectionType == SprocketSelectionType.CENTER)
             {
                 annotation { "Name" : "Sprocket one teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
                 isInteger(definition.sprocketOneTeeth, SPROCKET_TEETH_BOUNDS);
             }
+
+            annotation { "Name" : "Sprocket two location type", "UIHint" : ["SHOW_LABEL"] }
+            definition.sprocketTwoSelectionType is SprocketSelectionType;
 
             annotation {
                         "Name" : "Sprocket two location",
@@ -102,9 +109,6 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
                         "Description" : "Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket."
                     }
             definition.sprocketTwoLocation is Query;
-
-            annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
-            definition.sprocketTwoSelectionType is SprocketSelectionType;
 
             if (definition.sprocketTwoSelectionType == SprocketSelectionType.CENTER)
             {
@@ -123,6 +127,9 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
             definition.sprockets is array;
             for (var sprocket in definition.sprockets)
             {
+                annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
+                sprocket.selectionType is SprocketSelectionType;
+
                 annotation {
                             "Name" : "Location",
                             "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR || (EntityType.EDGE && GeometryType.CIRCLE) ||
@@ -131,9 +138,6 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
                             "Description" : "Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket."
                         }
                 sprocket.location is Query;
-
-                annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
-                sprocket.selectionType is SprocketSelectionType;
 
                 if (sprocket.selectionType != SprocketSelectionType.ROBOT_SPROCKET)
                 {
@@ -178,19 +182,41 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
         {
             annotation { "Group Name" : "Inline tensioner", "Collapsed By Default" : false, "Driving Parameter" : "inlineTensioner" }
             {
-                annotation { "Name" : "Tensioner length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
-                            "Description" : "How much of the chain the tensioner holds straight, end to end: it can't go around a sprocket." }
-                isLength(definition.tensionerLength, TENSIONER_LENGTH_BOUNDS);
+                if (definition.chainType == ChainType.ANSI_25 || definition.chainType == ChainType.ANSI_25H)
+                {
+                    annotation { "Name" : "Tensioner", "Lookup Table" : tensioner25Table, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                    definition.tensioner25 is LookupTablePath;
+                }
+                else if (definition.chainType == ChainType.ANSI_35)
+                {
+                    annotation { "Name" : "Tensioner", "Lookup Table" : tensioner35Table, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                    definition.tensioner35 is LookupTablePath;
+                }
 
-                annotation { "Name" : "Span",
-                            "Description" : "The straight run of chain it's on: span 1 runs from the first sprocket to the second, span 2 from the second to the next, and so on." }
+                // Set by editing logic, as Onshape can't show parameters by a lookup table's value
+                annotation { "Name" : "Custom tensioner", "UIHint" : ["ALWAYS_HIDDEN"], "Set By" : "isCustomTensionerChosen" }
+                definition.isCustomTensioner is boolean;
+
+                if (definition.isCustomTensioner)
+                {
+                    annotation { "Name" : "Tensioner length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
+                                "Description" : "How much of the chain the tensioner holds straight, end to end: it can't go around a sprocket." }
+                    isLength(definition.tensionerLength, TENSIONER_LENGTH_BOUNDS);
+                }
+                else
+                {
+                    showPreviewPredicate(definition);
+                }
+
+                annotation { "Name" : "Span number",
+                            "Description" : "Its straight run of chain: 1 is from the first sprocket to the second, 2 from the second to the next, and so on." }
                 isInteger(definition.tensionerSpan, TENSIONER_INDEX_BOUNDS);
 
                 annotation { "Name" : "Opposite end", "UIHint" : ["OPPOSITE_DIRECTION"] }
                 definition.tensionerOppositeEnd is boolean;
 
-                annotation { "Name" : "Angle on sprocket",
-                            "Description" : "The sprocket whose rotation the tensioner's travel is given in: 1 for the first, 2 for the second, and so on." }
+                annotation { "Name" : "Sprocket number",
+                            "Description" : "Which sprocket the tensioner's travel is given in degrees of: 1 is the first, 2 is the second, and so on." }
                 isInteger(definition.tensionerSprocket, TENSIONER_INDEX_BOUNDS);
 
                 annotation { "Name" : "Show target angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
@@ -251,9 +277,11 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
             addSideFlipManipulators(context, id, chainPlane, sketch.arcs, counterClockwise);
             reportLength(context, id, definition, info, loopLength(circles, counterClockwise));
         }
+        var tensioner;
         if (definition.inlineTensioner)
         {
-            showInlineTensioner(context, id, definition, info, chainPlane, circles, counterClockwise, sprockets.faceAttributes);
+            tensioner = chosenTensioner(definition, info);
+            tensioner.coordSystem = showInlineTensioner(context, id, definition, tensioner, chainPlane, circles, counterClockwise, sprockets.faceAttributes);
         }
 
         const chain = createChain(context, id + "chain", definition, info, chainPlane, sketch, sprockets.faceAttributes);
@@ -274,6 +302,17 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
         if (definition.addMateConnectors)
         {
             addMateConnectors(context, id + "mateConnector", chainPlane, circles, sprockets.faceAttributes, chain);
+        }
+        if (tensioner != undefined && tensioner.product != undefined && tensioner.coordSystem != undefined)
+        {
+            if (isInLibrary(tensioner))
+            {
+                declareTensioner(context, id + "tensioner", definition, tensioner, chain);
+            }
+            if (definition.showPreview)
+            {
+                previewTensioner(context, id + "tensionerPreview", tensioner);
+            }
         }
         cleanup(context, id + "delete", qCreatedBy(id + "sketch", EntityType.BODY));
     });
@@ -731,6 +770,118 @@ function addSideFlipManipulators(context is Context, id is Id, chainPlane is Pla
     addManipulators(context, id, manipulators);
 }
 
+/**
+ * The table an inline tensioner is chosen from for the chain, and what's chosen: `undefined` for a chain no tensioner in
+ * FRCDesign's set fits.
+ */
+function tensionerChoice(definition is map)
+{
+    return switch (definition.chainType) {
+                ChainType.ANSI_25 : { "table" : tensioner25Table, "parameterName" : "tensioner25" },
+                ChainType.ANSI_25H : { "table" : tensioner25Table, "parameterName" : "tensioner25" },
+                ChainType.ANSI_35 : { "table" : tensioner35Table, "parameterName" : "tensioner35" },
+                ChainType.ISO_05B : undefined
+            };
+}
+
+/**
+ * Custom tensioner: whether Tensioner length gives its size, so it shows.
+ */
+export function isCustomTensionerChosen(definition is map) returns boolean
+{
+    const choice = tensionerChoice(definition);
+    return choice == undefined || showsCustomTensioner(definition[choice.parameterName]);
+}
+
+/**
+ * The inline tensioner chosen: its size, in the chain's plane with x along the chain.
+ *
+ * @returns {{
+ *      @field parameterName {string} : The parameter which sets its length.
+ *      @field from {ValueWithUnits} : Its ends along the chain, from its connector.
+ *      @field to {ValueWithUnits} :
+ *      @field halfHeight {ValueWithUnits} : How far it goes each side of the chain's path.
+ *      @field halfDepth {ValueWithUnits} : How far it goes each side of the chain's plane.
+ *      @field product {map} : FRCDesign's part. A custom tensioner has none, nor the rest.
+ *      @field alongY {boolean} : Whether its part is modeled along Y, not X.
+ *      @field pieces {array} : Its pieces (see tensionerProducts.ts).
+ * }}
+ */
+function chosenTensioner(definition is map, info is map) returns map
+{
+    if (isCustomTensionerChosen(definition))
+    {
+        return {
+                "parameterName" : "tensionerLength",
+                "from" : -definition.tensionerLength / 2,
+                "to" : definition.tensionerLength / 2,
+                // Taller than its plates, to show around them
+                "halfHeight" : info.plateHeight,
+                "halfDepth" : info.width / 2
+            };
+    }
+    const choice = tensionerChoice(definition);
+    const tensioner = getLookupTable(choice.table, definition[choice.parameterName]);
+    return mergeMaps(tensioner, {
+                "parameterName" : choice.parameterName,
+                "from" : min(mapArray(tensioner.pieces, piece => piece.from)),
+                "to" : max(mapArray(tensioner.pieces, piece => piece.to)),
+                "halfHeight" : max(mapArray(tensioner.pieces, piece => abs(piece.offset) + piece.height / 2)),
+                "halfDepth" : max(mapArray(tensioner.pieces, piece => piece.depth / 2))
+            });
+}
+
+/**
+ * Whether FRCDesign's library has a tensioner's part: a part set's part has no document until its set is released.
+ */
+function isInLibrary(tensioner is map) returns boolean
+{
+    return tensioner.product.documentId != "";
+}
+
+/**
+ * Declares the tensioner for Auto Assembly, on the chain, where it's modeled.
+ */
+function declareTensioner(context is Context, id is Id, definition is map, tensioner is map, chain is Query)
+{
+    const along = tensioner.coordSystem;
+    declarePart(context, id, {
+                "owner" : chain,
+                "coordSystem" : tensioner.alongY ? coordSystem(along.origin, cross(along.xAxis, along.zAxis), along.zAxis) : along,
+                "connector" : "mateConnector",
+                "declaration" : autoAssemblyDeclaration(AutoAssemblyKind.TENSIONER, tensioner.product as Product, {
+                            "chainType" : definition.chainType,
+                            "length" : tensioner.to - tensioner.from
+                        })
+            });
+}
+
+/**
+ * Draws the tensioner as a box for each of its pieces.
+ */
+function previewTensioner(context is Context, id is Id, tensioner is map)
+{
+    for (var i, piece in tensioner.pieces)
+    {
+        const pieceId = id + ("piece" ~ i);
+        const sketch = newSketchOnPlane(context, pieceId + "sketch", { "sketchPlane" : plane(tensioner.coordSystem) });
+        skRectangle(sketch, "rectangle", {
+                    "firstCorner" : vector(piece.from, piece.offset - piece.height / 2),
+                    "secondCorner" : vector(piece.to, piece.offset + piece.height / 2)
+                });
+        skSolve(sketch);
+        opExtrude(context, pieceId + "extrude", {
+                    "entities" : qSketchRegion(pieceId + "sketch"),
+                    "direction" : tensioner.coordSystem.zAxis,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : piece.depth / 2,
+                    "startBound" : BoundingType.BLIND,
+                    "startDepth" : piece.depth / 2
+                });
+    }
+    drawPreview(context, id, qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID));
+}
+
 const TENSIONER_END_MANIPULATOR = "tensionerEndManipulator";
 
 /**
@@ -794,8 +945,12 @@ function sprocketName(definition is map, index is number, faceAttribute is Chain
  * with an arc of how far that turns the chosen sprocket, and where it is at the target angle (green, or red if it's
  * run into a sprocket by then). Reports how far it can travel as info, or a warning if it's longer than its span or
  * can't reach the target angle. A flip manipulator moves it to the span's other end.
+ *
+ * @param tensioner {map} : From `chosenTensioner`.
+ * @returns : Where it is, as a `CoordSystem` with x along the chain and z out of its plane, or `undefined` if it's longer
+ *      than its span.
  */
-function showInlineTensioner(context is Context, id is Id, definition is map, info is map, chainPlane is Plane, circles is array,
+function showInlineTensioner(context is Context, id is Id, definition is map, tensioner is map, chainPlane is Plane, circles is array,
     counterClockwise is boolean, faceAttributes is array)
 {
     const count = size(circles);
@@ -805,21 +960,22 @@ function showInlineTensioner(context is Context, id is Id, definition is map, in
     }
     if (definition.tensionerSprocket > count)
     {
-        throw regenError("The chain goes around " ~ count ~ " sprockets and idlers: choose one of them to give the angle on.", ["tensionerSprocket"]);
+        throw regenError("The chain goes around " ~ count ~ " sprockets and idlers: choose one of them for the sprocket number.", ["tensionerSprocket"]);
     }
-    const span = tensionerSpan(circles, counterClockwise, definition.tensionerSpan - 1, definition.tensionerOppositeEnd, definition.tensionerLength);
+    const length = tensioner.to - tensioner.from;
+    const span = tensionerSpan(circles, counterClockwise, definition.tensionerSpan - 1, definition.tensionerOppositeEnd, length);
     const index = definition.tensionerSprocket - 1;
     const circle = circles[index];
     const name = sprocketName(definition, index, faceAttributes[index]);
     const turn = tensionerTurnDirection(circle, counterClockwise, definition.tensionerOppositeEnd);
 
-    // The tensioner `offset` along the span from its end, as a box around the chain, twice as tall as its plates
+    // The tensioner `offset` along the span from its end, as a box around it
     const showTensioner = function(offset is ValueWithUnits, color is DebugColor)
         {
-            showChainBox(context, chainPlane, span.base + span.along * offset, span.base + span.along * (offset + definition.tensionerLength),
-                info.plateHeight, info.width / 2, color);
+            showChainBox(context, chainPlane, span.base + span.along * offset, span.base + span.along * (offset + length),
+                tensioner.halfHeight, tensioner.halfDepth, color);
         };
-    const middle = span.base + span.along * definition.tensionerLength / 2;
+    const middle = span.base + span.along * length / 2;
     // Arcs inside the sprocket's circle, starting toward the tensioner
     const arcRadius = circle.radius * 0.75;
     const startAngle = atan2(middle[1] - circle.location[1], middle[0] - circle.location[0]);
@@ -838,9 +994,11 @@ function showInlineTensioner(context is Context, id is Id, definition is map, in
     {
         showTensioner(0 * meter, DebugColor.RED);
         reportFeatureWarning(context, id, "The tensioner is " ~ makeValueString(definition.unitSystem, -span.travel) ~
-                " longer than its span: choose a longer span, or a shorter tensioner.", ["tensionerLength", "tensionerSpan"]);
-        return;
+                " longer than its span: choose a longer span, or a shorter tensioner.", [tensioner.parameterName, "tensionerSpan"]);
+        return undefined;
     }
+    const worldAlong = chainPlane.x * span.along[0] + yAxis(chainPlane) * span.along[1];
+    const tensionerSystem = coordSystem(planeToWorld(chainPlane, span.base - span.along * tensioner.from), worldAlong, chainPlane.normal);
     showTensioner(0 * meter, DebugColor.BLUE);
     showTensioner(span.travel, DebugColor.ORANGE);
     const maxAngle = chainTravelAngle(circle, span.travel);
@@ -858,12 +1016,15 @@ function showInlineTensioner(context is Context, id is Id, definition is map, in
             // The tensioner reaches sprocket one after 95.2° of sprocket one's rotation, short of the target angle.
             reportFeatureWarning(context, id, "The tensioner reaches a sprocket after " ~ angleString(maxAngle) ~ " of " ~ name ~
                     "'s rotation, short of the target angle.", ["targetAngle"]);
-            return;
+            return tensionerSystem;
         }
     }
     // The tensioner can travel 2.35 in before it reaches a sprocket: 95.2° of sprocket one's rotation.
     reportFeatureInfo(context, id, "The tensioner can travel " ~ makeValueString(definition.unitSystem, span.travel) ~
-            " before it reaches a sprocket: " ~ angleString(maxAngle) ~ " of " ~ name ~ "'s rotation.");
+            " before it reaches a sprocket: " ~ angleString(maxAngle) ~ " of " ~ name ~ "'s rotation." ~
+            (tensioner.product == undefined || isInLibrary(tensioner) ? "" :
+                    " FRCDesign's library doesn't have this tensioner yet, so it isn't declared for Auto Assembly."));
+    return tensionerSystem;
 }
 
 /**
@@ -960,6 +1121,7 @@ export function robotChainManipulatorChange(context is Context, definition is ma
 export function robotChainEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean,
     specifiedParameters is map, hiddenBodies is Query, clickedButton is string) returns map
 {
+    definition.isCustomTensioner = isCustomTensionerChosen(definition);
     const pitch = getChainInfo(definition.chainType).pitch;
     const kindOf = function(selection is Query)
         {

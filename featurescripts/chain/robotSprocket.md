@@ -90,6 +90,8 @@ they carry the declaration (`frcAutoAssembly`) and its `SprocketAttribute`, so a
 bore, profile offset, mate connectors and simplification are hidden, and off. See
 [auto-assembly.md](../../docs/featurescripts/auto-assembly.md).
 
+Show preview highlights the bodies while the dialog is open.
+
 ### Simplification
 
 Allow simplification (`core/simplify.fs`), in Other options: while the Part Studio's Simplified configuration

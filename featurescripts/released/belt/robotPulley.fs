@@ -129,6 +129,16 @@ function doRobotPulley(context is Context, id is Id, definition is map)
     if (library)
     {
         reportMissingProducts(context, definition, pulleyDefinitions, pulleys);
+        if (definition.showPreview)
+        {
+            for (var i, pulleyDefinition in pulleyDefinitions)
+            {
+                if (isLibraryDefinition(pulleyDefinition))
+                {
+                    addDebugEntities(context, pulleys[i], DebugColor.BLUE);
+                }
+            }
+        }
     }
 }
 

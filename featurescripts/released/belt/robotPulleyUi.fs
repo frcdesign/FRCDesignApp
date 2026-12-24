@@ -77,6 +77,8 @@ export predicate libraryPulleyPredicate(definition is map)
                 annotation { "Name" : "Vendor and bore", "Lookup Table" : pulleyProductTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
                 definition.pulleyProduct is LookupTablePath;
             }
+
+            showPreviewPredicate(definition);
         }
     }
 }

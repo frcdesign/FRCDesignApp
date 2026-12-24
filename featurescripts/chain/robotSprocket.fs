@@ -78,6 +78,8 @@ export const robotSprocket = defineFeature(function(context is Context, id is Id
                     annotation { "Name" : "Vendor and bore", "Lookup Table" : sprocketProductTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
                     definition.sprocketProduct is LookupTablePath;
                 }
+
+                showPreviewPredicate(definition);
             }
         }
 
@@ -156,6 +158,10 @@ export const robotSprocket = defineFeature(function(context is Context, id is Id
         if (definition.librarySprocket)
         {
             reportMissingProducts(definition, sprockets, bodies);
+            if (definition.showPreview)
+            {
+                addDebugEntities(context, qUnion(bodies), DebugColor.BLUE);
+            }
             return;
         }
         if (offsetProfile(definition))

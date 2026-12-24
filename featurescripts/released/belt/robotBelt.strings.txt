@@ -11,13 +11,13 @@ Dialog
     Belt mode: Simple | Complex
     [Selections]
         Standalone belt
+        Pulley one location type: Center | Robot pulley | Pitch circle
         Pulley one location
             "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
-        Location type: Center | Robot pulley | Pitch circle
         Pulley one teeth
+        Pulley two location type: Center | Robot pulley | Pitch circle
         Pulley two location
             "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
-        Location type: Center | Robot pulley | Pitch circle
         Pulley two teeth
         Open belt
         [Open belt]
@@ -26,9 +26,9 @@ Dialog
         Double sided belt
         Pulleys
             Each item: Pulley, #beltSide pulley
+            Location type: Center | Robot pulley | Pitch circle
             Pulley location
                 "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
-            Location type: Center | Robot pulley | Pitch circle
             Belt side: Inside | Outside
             Idler diameter
             Pulley teeth

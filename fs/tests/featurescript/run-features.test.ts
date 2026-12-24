@@ -4,12 +4,14 @@
  */
 
 import { beforeAll, expect, it } from "vitest";
+import { TABLES as TENSIONERS } from "../../../featurescripts/chain/tensionerProducts.ts";
 import * as tables from "../../../featurescripts/released/bearing/robotBearingTables.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
 import type { Node } from "../../src/cli/tables.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { geometryModel } from "../../src/eval/geometry.ts";
+import type { FSMap } from "../../src/eval/values.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { resolve } from "../../src/util/node-io.ts";
@@ -114,12 +116,25 @@ it("runs Robot chain between two points: a chain with a connector at each sprock
 }, 60_000);
 
 it("runs Robot chain's inline tensioner, which it only shows: at each end of its travel, and at the target angle", () => {
-    const made = run(CHAIN, "sprockets", { inlineTensioner: "true", showTargetAngle: "true" });
+    // No tensioner in FRCDesign's set is for 8mm chain
+    const custom = { chainType: "ISO_05B", inlineTensioner: "true" };
+    const made = run(CHAIN, "sprockets", { ...custom, showTargetAngle: "true" });
     expect(made.model.parts()).toHaveLength(1);
+    expect(connectors(made)).toBe(2);
     expect(new Set(made.model.debugEntities.map(({ color }) => color))).toEqual(new Set(["BLUE", "ORANGE", "GREEN"]));
-    const long = run(CHAIN, "sprockets", { inlineTensioner: "true", tensionerLength: "30 in" });
+    const long = run(CHAIN, "sprockets", { ...custom, tensionerLength: "30 in" });
     expect(long.status).toMatch(/longer than its span: choose a longer span, or a shorter tensioner\.$/);
     expect(new Set(long.model.debugEntities.map(({ color }) => color))).toEqual(new Set(["RED"]));
+}, 60_000);
+
+it("previews an inline tensioner from FRCDesign's set, and leaves nothing of it behind", () => {
+    const choices = { inlineTensioner: "true" };
+    const solids = ({ model }: FeatureRun): FeatureRun["model"]["debugEntities"] =>
+        model.debugEntities.filter(({ entity }) => "shape" in entity && entity.shape!.solid);
+    expect(solids(run(CHAIN, "sprockets", choices))).toEqual([]);
+    const made = run(CHAIN, "sprockets", { ...choices, showPreview: "true" });
+    expect(solids(made).length).toBeGreaterThan(0);
+    expect(made.model.parts()).toHaveLength(1);
 }, 60_000);
 
 it.each([
@@ -235,3 +250,46 @@ it("previews every hat its table offers, as thick as it is", () => {
         expect(model.parts()).toHaveLength(1);
     }
 }, 120_000);
+
+/** `libraryTensioner`'s part's lowest and highest points along its connector's x, y and z, in inches. */
+function libraryTensioner(configuration: FSMap): number[][] {
+    const { model } = run("tensioners/tensioners.fs", undefined, Object.fromEntries(configuration.sortedItems() as [string, string][]));
+    return model.solids.bounds(model.parts().map((body) => body.shape!.solid!)).map((point) => point.map((each) => each / INCH));
+}
+
+it("declares each inline tensioner where it draws it: its part, on the connector, is what's previewed", () => {
+    const chain = resolve(`featurescripts/${CHAIN}`);
+    for (const table of TENSIONERS) {
+        const offered = paths(table.node).filter(({ vendor }) => vendor !== "Custom");
+        expect(offered.length).toBeGreaterThan(0);
+        for (const path of offered) {
+            const context = evaluator.eval("newContextWithDefaults()");
+            evaluator.eval('scene(context, makeId("scene"))', resolve("fs/tests/featurescript/scenes/bore.fs"), { context });
+            const tensioner = evaluator.eval(`${lookup(table.name, path)}->mergeMaps({ "coordSystem" : WORLD_COORD_SYSTEM, "from" : 0, "to" : 0 })`, chain);
+            const configuration = evaluator.eval("tensioner.product.configuration", chain, { tensioner }) as FSMap;
+            evaluator.eval('previewTensioner(context, makeId("preview"), tensioner)', chain, { context, tensioner });
+            evaluator.eval(
+                'declareTensioner(context, makeId("tensioner"), { "chainType" : ChainType.ANSI_25 }, tensioner, qAllModifiableSolidBodies())',
+                chain,
+                { context, tensioner }
+            );
+            const model = geometryModel(context)!;
+            const connector = [...model.bodies.values()].find((body) => body.bodyType === "MATE_CONNECTOR")!.coordSystem!;
+            const [, x, z] = connector;
+            const y = [0, 1, 2].map((i) => z[(i + 1) % 3]! * x[(i + 2) % 3]! - z[(i + 2) % 3]! * x[(i + 1) % 3]!);
+            const [low, high] = libraryTensioner(configuration);
+            const placed = [0, 1, 2].map((i) =>
+                [low!, high!].map((point) => point[0]! * x[i]! + point[1]! * y[i]! + point[2]! * z[i]!).sort((a, b) => a - b)
+            );
+            const drawn = model.debugEntities.map(({ entity }) => model.solids.bounds([("shape" in entity ? entity.shape!.solid : undefined)!]));
+            for (const i of [0, 1, 2]) {
+                const ends = [Math.min(...drawn.map(([lo]) => lo![i]!)), Math.max(...drawn.map(([, hi]) => hi![i]!))].map((each) => each / INCH);
+                // Along the chain it's exact; across it, a hex is wider over its corners than its flats
+                for (const end of [0, 1]) {
+                    const off = Math.abs(ends[end]! - placed[i]![end]!);
+                    expect(off, `${JSON.stringify(path)} ${"xyz"[i]}`).toBeLessThan(i === 0 ? 0.001 : 0.05);
+                }
+            }
+        }
+    }
+}, 60_000);

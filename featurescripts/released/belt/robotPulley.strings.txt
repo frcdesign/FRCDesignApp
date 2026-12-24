@@ -16,6 +16,8 @@ Dialog
     [Library pulley]
         Pulley: Vendor | Bore | Belt type | Pulley
         Vendor and bore: Vendor | Bore
+        Show preview
+            "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
     [Pulley]
         Type: Pulley | Idler
         FRC belt type: Belt type | Belt width

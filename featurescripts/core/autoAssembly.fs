@@ -27,7 +27,8 @@ export enum AutoAssemblyKind
     BEARING_HAT,
     SCREW,
     PULLEY,
-    SPROCKET
+    SPROCKET,
+    TENSIONER
 }
 
 /**

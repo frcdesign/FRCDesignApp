@@ -114,6 +114,9 @@ export predicate simpleBeltSelectionPredicate(definition is map)
 
     if (!isStandaloneBelt(definition))
     {
+        annotation { "Name" : "Pulley one location type", "UIHint" : ["SHOW_LABEL"] }
+        definition.pulleyOneSelectionType is SelectionType;
+
         annotation {
                     "Name" : "Pulley one location",
                     "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR || (EntityType.BODY && BodyType.SOLID && ModifiableEntityOnly.YES) || (GeometryType.CIRCLE && EntityType.EDGE),
@@ -121,9 +124,6 @@ export predicate simpleBeltSelectionPredicate(definition is map)
                     "Description" : "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
                 }
         definition.pulleyOneSelection is Query;
-
-        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
-        definition.pulleyOneSelectionType is SelectionType;
     }
 
     if (isStandaloneBelt(definition) || definition.pulleyOneSelectionType == SelectionType.GEOMETRY)
@@ -134,6 +134,9 @@ export predicate simpleBeltSelectionPredicate(definition is map)
 
     if (!isStandaloneBelt(definition))
     {
+        annotation { "Name" : "Pulley two location type", "UIHint" : ["SHOW_LABEL"] }
+        definition.pulleyTwoSelectionType is SelectionType;
+
         annotation {
                     "Name" : "Pulley two location",
                     "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR || (EntityType.BODY && BodyType.SOLID && ModifiableEntityOnly.YES) || (GeometryType.CIRCLE && EntityType.EDGE),
@@ -141,9 +144,6 @@ export predicate simpleBeltSelectionPredicate(definition is map)
                     "Description" : "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
                 }
         definition.pulleyTwoSelection is Query;
-
-        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
-        definition.pulleyTwoSelectionType is SelectionType;
     }
 
     if (isStandaloneBelt(definition) || definition.pulleyTwoSelectionType == SelectionType.GEOMETRY)
@@ -184,6 +184,9 @@ export predicate complexBeltSelectionPredicate(definition is map)
     definition.pulleys is array;
     for (var pulley in definition.pulleys)
     {
+        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
+        pulley.selectionType is SelectionType;
+
         annotation {
                     "Name" : "Pulley location",
                     "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR || (EntityType.BODY && BodyType.SOLID && ModifiableEntityOnly.YES) || (EntityType.EDGE && GeometryType.CIRCLE),
@@ -191,9 +194,6 @@ export predicate complexBeltSelectionPredicate(definition is map)
                     "Description" : "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
                 }
         pulley.pulleySelection is Query;
-
-        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
-        pulley.selectionType is SelectionType;
 
         // A Robot pulley used as an idler (or a Robot pulley idler used as a pulley) is flagged by the feature
         annotation { "Name" : "Belt side", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
