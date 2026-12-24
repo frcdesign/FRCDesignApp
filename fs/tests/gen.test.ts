@@ -64,6 +64,8 @@ it("renders", () => {
             '            "Red" : {\n' +
             '                "name" : "size",\n' +
             '                "displayName" : "Size",\n' +
+            // Written even when it's the first: without one, Onshape picks the first in key order ("Large")
+            '                "default" : "Small",\n' +
             '                "entries" : {\n' +
             '                    "Small" : { "color" : Color.RED, "width" : 1 * inch },\n' +
             '                    "Large" : { "color" : Color.RED, "width" : 2.5 * inch },\n' +
@@ -293,6 +295,20 @@ it("generate writes exports beside the definition", async () => {
 
     fs.writeFileSync(exported!.output, exported!.code);
     expect((await generate(nodeFiles, tmp, "2960"))[1]!.changed).toBe(false);
+});
+
+it("options flagged with what they show write a function of a path", () => {
+    // True for a path choosing any of them, in any of the file's tables
+    const sizes = new Node("size", [new Value("Small"), new Value("Custom", {}, null, "customSize")]);
+    const vendors = new Node("vendor", [new Value("Acme", {}, sizes), new Value("Custom", {}, null, "customSize")]);
+    const other = new Node("kind", [new Value("Plain"), new Value("Fancy", {}, null, "fancy")]);
+    const code = render([new Table("parts", vendors), new Table("kinds", other)], "2615", "parts.ts");
+    expect(code).toContain(
+        'export function showsCustomSize(path is LookupTablePath) returns boolean\n{\n    return path["vendor"] == "Custom" || path["size"] == "Custom";\n}'
+    );
+    expect(code).toContain('export function showsFancy(path is LookupTablePath) returns boolean\n{\n    return path["kind"] == "Fancy";\n}');
+    const plain = new Node("kind", [new Value("Plain"), new Value("Other")]);
+    expect(render([new Table("plain", plain)], "2615", "plain.ts")).not.toContain("export function shows");
 });
 
 it("generate rejects exported Feature Studios", async () => {

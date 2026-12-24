@@ -176,11 +176,11 @@ describe("fs ui", () => {
             // A horizontal enum, without the hidden value
             "Edge",
             "Point",
-            // Each level of the lookup table, at its default
+            // Each level of the lookup table, at its default: with none named, the first in key order, as Onshape picks
             "Vendor",
-            "WCP",
+            "REV",
             "Size",
-            "1/2 in.",
+            "3/8 in.",
             // The branch for edges, without the hidden parameter
             "Edges",
             // From the predicate in another file, with its argument; the flip button joins its row
@@ -281,6 +281,28 @@ export const widget = defineFeature(function(context is Context, id is Id, defin
         expect(page).toContain("ng-hide");
         [page] = render(files, ["hasExtra=true"]);
         expect(texts(page).slice(1)).toEqual(["Extra", "Extra depth", "1 in"]);
+    });
+
+    it("a driven group's header comes before its else branch", () => {
+        // An off group's header is where its driving parameter is declared, then what the else shows
+        const files = repo(
+            DRIVEN_GROUP_FEATURE.replace(
+                `            }
+        }
+    }`,
+                `            }
+        }
+        else
+        {
+            annotation { "Name" : "Plain" }
+            definition.plain is boolean;
+        }
+    }`
+            )
+        );
+        const [page, warnings] = render(files);
+        expect(warnings).toEqual([]);
+        expect(texts(page).slice(1)).toEqual(["Extra", "Plain"]);
     });
 
     it("groups hidden with their driving parameters", () => {
@@ -435,7 +457,7 @@ export const widget = defineFeature(function(context is Context, id is Id, defin
         expect(tips).toEqual({
             // The feature's defaults map gives placement's default
             placement: { name: "Placement", default: "Edge", hints: "HORIZONTAL_ENUM" },
-            size: { name: "Size", default: "WCP &gt; 1/2 in." },
+            size: { name: "Size", default: "REV &gt; 3/8 in." },
             depth: { name: "Depth", default: "1 in" },
             flip: { name: "Flip", default: "false", hints: "OPPOSITE_DIRECTION" },
             hasSecond: { name: "Second", default: "true" }

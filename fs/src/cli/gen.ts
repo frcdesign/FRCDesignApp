@@ -20,6 +20,7 @@ import { rstrip } from "../util/text.ts";
 import { configuredStudios } from "./configured-studios.ts";
 import { type Definition, loadDefinition, setDefinitionFiles } from "./definitions.ts";
 import { GeometryUnavailable } from "./icons.ts";
+import { showsFunctions, Table } from "./tables.ts";
 
 export const GENERATED_SUFFIX = ".gen.fs";
 
@@ -85,7 +86,8 @@ export function render(
         imports.map((item) => item.renderWith(resolve!)).join("") +
         `\n/* Generated from ${sourceName} by \`fs gen\` -- DO NOT EDIT */\n`;
     const items = contents.filter((item): item is Item => !(item instanceof Import)).map((item) => item.render());
-    return [header, ...items].join("\n");
+    const tables = contents.filter((item): item is Table => item instanceof Table);
+    return [header, ...items, ...showsFunctions(tables)].join("\n");
 }
 
 export interface Generated {

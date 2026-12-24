@@ -8,10 +8,12 @@ import(path : "bushings/bushingTables.gen.fs", version : "");
 export const robotBearingTable = {
         "name" : "vendor",
         "displayName" : "Vendor",
+        "default" : "Generic",
         "entries" : {
             "Generic" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "bore",
@@ -21,6 +23,7 @@ export const robotBearingTable = {
                             "Hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "HEX", "size" : "IN_1_2" }, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.GENERIC },
                                     "3/8 in" : {
@@ -37,6 +40,7 @@ export const robotBearingTable = {
                             "Rounded hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "dimensions",
@@ -54,10 +58,12 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2", "seal" : "SHIELDED" }, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.GENERIC },
                                             "Sealed" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2", "seal" : "SEALED" }, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.GENERIC },
@@ -72,6 +78,7 @@ export const robotBearingTable = {
                                             "0.875 in OD x 0.281 in" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281", "seal" : "SHIELDED" }, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.GENERIC },
                                                     "Sealed" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281", "seal" : "SEALED" }, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.GENERIC },
@@ -86,6 +93,7 @@ export const robotBearingTable = {
                                     "1/4 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.5 in OD x 0.188 in",
                                         "entries" : {
                                             "0.5 in OD x 0.188 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_188, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_5_X_0_188" }, "name" : "1/4 in Round Flanged Bearing (0.5 in OD x 0.188 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.GENERIC },
                                             "0.625 in OD x 0.196 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_625_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_625_X_0_196" }, "name" : "1/4 in Round Flanged Bearing (0.625 in OD x 0.196 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.GENERIC },
@@ -94,6 +102,7 @@ export const robotBearingTable = {
                                     "5 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "8 mm OD x 2 mm",
                                         "entries" : {
                                             "8 mm OD x 2 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_8_X_2, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_8_X_2" }, "name" : "5 mm Round Flanged Bearing (8 mm OD x 2 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
                                             "9 mm OD x 2.5 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_9_X_2_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_9_X_2_5" }, "name" : "5 mm Round Flanged Bearing (9 mm OD x 2.5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
@@ -107,6 +116,7 @@ export const robotBearingTable = {
                                             "14 mm OD x 5 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_14_X_5", "seal" : "SHIELDED" }, "name" : "5 mm Round Flanged Bearing (14 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_14_X_5", "seal" : "OPEN" }, "name" : "5 mm Round Flanged Bearing (14 mm OD x 5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
@@ -115,6 +125,7 @@ export const robotBearingTable = {
                                             "16 mm OD x 5 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_16_X_5", "seal" : "SHIELDED" }, "name" : "5 mm Round Flanged Bearing (16 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_16_X_5", "seal" : "OPEN" }, "name" : "5 mm Round Flanged Bearing (16 mm OD x 5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
@@ -123,6 +134,7 @@ export const robotBearingTable = {
                                             "19 mm OD x 6 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "5 mm Round Flanged Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "5 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
@@ -133,6 +145,7 @@ export const robotBearingTable = {
                                     "6 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "10 mm OD x 2.5 mm",
                                         "entries" : {
                                             "10 mm OD x 2.5 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_10_X_2_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_10_X_2_5" }, "name" : "6 mm Round Flanged Bearing (10 mm OD x 2.5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
                                             "10 mm OD x 3 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_10_X_3, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_10_X_3" }, "name" : "6 mm Round Flanged Bearing (10 mm OD x 3 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
@@ -142,6 +155,7 @@ export const robotBearingTable = {
                                             "15 mm OD x 5 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_15_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_15_X_5", "seal" : "SHIELDED" }, "name" : "6 mm Round Flanged Bearing (15 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_15_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_15_X_5", "seal" : "OPEN" }, "name" : "6 mm Round Flanged Bearing (15 mm OD x 5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
@@ -150,6 +164,7 @@ export const robotBearingTable = {
                                             "17 mm OD x 6 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_17_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_17_X_6", "seal" : "SHIELDED" }, "name" : "6 mm Round Flanged Bearing (17 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_17_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_17_X_6", "seal" : "OPEN" }, "name" : "6 mm Round Flanged Bearing (17 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
@@ -158,6 +173,7 @@ export const robotBearingTable = {
                                             "19 mm OD x 6 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "6 mm Round Flanged Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "6 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
@@ -168,6 +184,7 @@ export const robotBearingTable = {
                                     "8 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.875 in OD x 0.281 in",
                                         "entries" : {
                                             "0.875 in OD x 0.281 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "OD_0_875_X_0_281" }, "name" : "8 mm Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
                                             "14 mm OD x 4 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_14_X_4" }, "name" : "8 mm Round Flanged Bearing (14 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
@@ -178,6 +195,7 @@ export const robotBearingTable = {
                                             "19 mm OD x 6 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
@@ -186,6 +204,7 @@ export const robotBearingTable = {
                                             "22 mm OD x 7 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_22_X_7", "seal" : "SHIELDED" }, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_22_X_7", "seal" : "OPEN" }, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
@@ -200,6 +219,7 @@ export const robotBearingTable = {
                                     "35 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_47_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_35", "seal" : "SHIELDED" }, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_35, "vendor" : BearingVendor.GENERIC },
                                             "Sealed" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_47_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_35", "seal" : "SEALED" }, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.MM_35, "vendor" : BearingVendor.GENERIC },
@@ -212,10 +232,12 @@ export const robotBearingTable = {
                     "Radial" : {
                         "name" : "bore",
                         "displayName" : "Bore",
+                        "default" : "Hex",
                         "entries" : {
                             "Hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "HEX", "size" : "IN_1_2" }, "name" : "1/2 in Hex Radial Bearing (1.125 in OD x 0.313 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.GENERIC },
                                     "3/8 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "HEX", "size" : "IN_3_8" }, "name" : "3/8 in Hex Radial Bearing (0.875 in OD x 0.281 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.GENERIC },
@@ -224,6 +246,7 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "dimensions",
@@ -235,6 +258,7 @@ export const robotBearingTable = {
                                             "1.125 in OD x 0.313 in" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_2", "dimensions" : "OD_1_125_X_0_313", "seal" : "SHIELDED" }, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.GENERIC },
                                                     "Sealed" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_2", "dimensions" : "OD_1_125_X_0_313", "seal" : "SEALED" }, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.GENERIC },
@@ -246,11 +270,13 @@ export const robotBearingTable = {
                                     "3/8 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.875 in OD x 0.219 in",
                                         "entries" : {
                                             "0.875 in OD x 0.219 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_219, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_219" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.219 in, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.GENERIC },
                                             "0.875 in OD x 0.281 in" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281", "seal" : "SHIELDED" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.GENERIC },
                                                     "Sealed" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281", "seal" : "SEALED" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.GENERIC },
@@ -262,6 +288,7 @@ export const robotBearingTable = {
                                     "3/16 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.5 in OD x 0.156 in",
                                         "entries" : {
                                             "0.5 in OD x 0.156 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_156, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_16", "dimensions" : "OD_0_5_X_0_156" }, "name" : "3/16 in Round Radial Bearing (0.5 in OD x 0.156 in, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.IN_3_16, "vendor" : BearingVendor.GENERIC },
                                             "0.5 in OD x 0.196 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_16", "dimensions" : "OD_0_5_X_0_196" }, "name" : "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_16, "vendor" : BearingVendor.GENERIC },
@@ -271,12 +298,14 @@ export const robotBearingTable = {
                                     "1/4 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.375 in OD x 0.125 in",
                                         "entries" : {
                                             "0.375 in OD x 0.125 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_375_X_0_125, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_375_X_0_125" }, "name" : "1/4 in Round Radial Bearing (0.375 in OD x 0.125 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.GENERIC },
                                             "0.5 in OD x 0.188 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_188, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_5_X_0_188" }, "name" : "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.GENERIC },
                                             "0.625 in OD x 0.196 in" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_625_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_625_X_0_196", "seal" : "SHIELDED" }, "name" : "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_625_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_625_X_0_196", "seal" : "OPEN" }, "name" : "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.GENERIC },
@@ -289,6 +318,7 @@ export const robotBearingTable = {
                                     "5 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "8 mm OD x 2.5 mm",
                                         "entries" : {
                                             "8 mm OD x 2.5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_8_X_2_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_8_X_2_5" }, "name" : "5 mm Round Radial Bearing (8 mm OD x 2.5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
                                             "9 mm OD x 3 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_9_X_3, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_9_X_3" }, "name" : "5 mm Round Radial Bearing (9 mm OD x 3 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
@@ -300,6 +330,7 @@ export const robotBearingTable = {
                                             "19 mm OD x 6 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "5 mm Round Radial Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "5 mm Round Radial Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.GENERIC },
@@ -310,6 +341,7 @@ export const robotBearingTable = {
                                     "6 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "12 mm OD x 4 mm",
                                         "entries" : {
                                             "12 mm OD x 4 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_12_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_12_X_4" }, "name" : "6 mm Round Radial Bearing (12 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
                                             "17 mm OD x 6 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_17_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_6", "dimensions" : "MM_17_X_6" }, "name" : "6 mm Round Radial Bearing (17 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.GENERIC },
@@ -318,12 +350,14 @@ export const robotBearingTable = {
                                     "7 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "14 mm OD x 5 mm",
                                         "entries" : {
                                             "14 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_7", "dimensions" : "MM_14_X_5" }, "name" : "7 mm Round Radial Bearing (14 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.GENERIC },
                                             "19 mm OD x 6 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_7", "dimensions" : "MM_19_X_6" }, "name" : "7 mm Round Radial Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.GENERIC },
                                             "22 mm OD x 7 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_7", "dimensions" : "MM_22_X_7", "seal" : "SHIELDED" }, "name" : "7 mm Round Radial Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.GENERIC },
                                                     "Sealed" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_7", "dimensions" : "MM_22_X_7", "seal" : "SEALED" }, "name" : "7 mm Round Radial Bearing (22 mm OD x 7 mm, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.GENERIC },
@@ -335,12 +369,14 @@ export const robotBearingTable = {
                                     "8 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "16 mm OD x 5 mm",
                                         "entries" : {
                                             "16 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_16_X_5" }, "name" : "8 mm Round Radial Bearing (16 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
                                             "19 mm OD x 6 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_19_X_6" }, "name" : "8 mm Round Radial Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
                                             "22 mm OD x 7 mm" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_22_X_7", "seal" : "SHIELDED" }, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
                                                     "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_22_X_7", "seal" : "OPEN" }, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.GENERIC },
@@ -352,6 +388,7 @@ export const robotBearingTable = {
                                     "12 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "21 mm OD x 5 mm",
                                         "entries" : {
                                             "21 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_21_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_12", "dimensions" : "MM_21_X_5" }, "name" : "12 mm Round Radial Bearing (21 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_12, "vendor" : BearingVendor.GENERIC },
                                             "28 mm OD x 8 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_28_X_8, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_12", "dimensions" : "MM_28_X_8" }, "name" : "12 mm Round Radial Bearing (28 mm OD x 8 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_12, "vendor" : BearingVendor.GENERIC },
@@ -360,6 +397,7 @@ export const robotBearingTable = {
                                     "15 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "21 mm OD x 4 mm",
                                         "entries" : {
                                             "21 mm OD x 4 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_21_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_15", "dimensions" : "MM_21_X_4" }, "name" : "15 mm Round Radial Bearing (21 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_15, "vendor" : BearingVendor.GENERIC },
                                             "24 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_24_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_15", "dimensions" : "MM_24_X_5" }, "name" : "15 mm Round Radial Bearing (24 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_15, "vendor" : BearingVendor.GENERIC },
@@ -369,6 +407,7 @@ export const robotBearingTable = {
                                     "17 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "23 mm OD x 4 mm",
                                         "entries" : {
                                             "23 mm OD x 4 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_23_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_17", "dimensions" : "MM_23_X_4" }, "name" : "17 mm Round Radial Bearing (23 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_17, "vendor" : BearingVendor.GENERIC },
                                             "26 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_26_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_17", "dimensions" : "MM_26_X_5" }, "name" : "17 mm Round Radial Bearing (26 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_17, "vendor" : BearingVendor.GENERIC },
@@ -377,6 +416,7 @@ export const robotBearingTable = {
                                     "25 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_37_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_25", "seal" : "SHIELDED" }, "name" : "25 mm Round Radial Bearing (37 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_25, "vendor" : BearingVendor.GENERIC },
                                             "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_37_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_25", "seal" : "OPEN" }, "name" : "25 mm Round Radial Bearing (37 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_25, "vendor" : BearingVendor.GENERIC },
@@ -385,6 +425,7 @@ export const robotBearingTable = {
                                     "30 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_42_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_30", "seal" : "SHIELDED" }, "name" : "30 mm Round Radial Bearing (42 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_30, "vendor" : BearingVendor.GENERIC },
                                             "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_42_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "GENERIC", "type" : "RADIAL", "bore" : "ROUND", "size" : "MM_30", "seal" : "OPEN" }, "name" : "30 mm Round Radial Bearing (42 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_30, "vendor" : BearingVendor.GENERIC },
@@ -401,6 +442,7 @@ export const robotBearingTable = {
             "WCP" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "bore",
@@ -410,6 +452,7 @@ export const robotBearingTable = {
                             "Hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "HEX", "size" : "IN_1_2" }, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.WCP },
                                     "3/8 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "HEX", "size" : "IN_3_8" }, "name" : "3/8 in Hex Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.WCP },
@@ -418,6 +461,7 @@ export const robotBearingTable = {
                             "Rounded hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "dimensions",
@@ -435,6 +479,7 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2" }, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.WCP },
                                     "3/8 in" : {
@@ -450,6 +495,7 @@ export const robotBearingTable = {
                                     "1/4 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.5 in OD x 0.188 in",
                                         "entries" : {
                                             "0.5 in OD x 0.188 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_188, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_5_X_0_188" }, "name" : "1/4 in Round Flanged Bearing (0.5 in OD x 0.188 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.WCP },
                                             "0.625 in OD x 0.196 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_625_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "dimensions" : "OD_0_625_X_0_196" }, "name" : "1/4 in Round Flanged Bearing (0.625 in OD x 0.196 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.WCP },
@@ -458,6 +504,7 @@ export const robotBearingTable = {
                                     "8 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.875 in OD x 0.281 in",
                                         "entries" : {
                                             "0.875 in OD x 0.281 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "OD_0_875_X_0_281" }, "name" : "8 mm Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.WCP },
                                             "16 mm OD x 5 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_16_X_5" }, "name" : "8 mm Round Flanged Bearing (16 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.WCP },
@@ -473,6 +520,7 @@ export const robotBearingTable = {
                     "Radial" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : {
                                 "name" : "dimensions",
@@ -488,6 +536,7 @@ export const robotBearingTable = {
                             "1/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.375 in OD x 0.125 in",
                                 "entries" : {
                                     "0.375 in OD x 0.125 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_375_X_0_125, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_375_X_0_125" }, "name" : "1/4 in Round Radial Bearing (0.375 in OD x 0.125 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.WCP },
                                     "0.5 in OD x 0.188 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_188, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_5_X_0_188" }, "name" : "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.WCP },
@@ -500,6 +549,7 @@ export const robotBearingTable = {
                             "15 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "24 mm OD x 5 mm",
                                 "entries" : {
                                     "24 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_24_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "RADIAL", "size" : "MM_15", "dimensions" : "MM_24_X_5" }, "name" : "15 mm Round Radial Bearing (24 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_15, "vendor" : BearingVendor.WCP },
                                     "28 mm OD x 7 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_28_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "RADIAL", "size" : "MM_15", "dimensions" : "MM_28_X_7" }, "name" : "15 mm Round Radial Bearing (28 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_15, "vendor" : BearingVendor.WCP },
@@ -508,6 +558,7 @@ export const robotBearingTable = {
                             "17 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "23 mm OD x 4 mm",
                                 "entries" : {
                                     "23 mm OD x 4 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_23_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "RADIAL", "size" : "MM_17", "dimensions" : "MM_23_X_4" }, "name" : "17 mm Round Radial Bearing (23 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_17, "vendor" : BearingVendor.WCP },
                                     "26 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_26_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "WCP", "type" : "RADIAL", "size" : "MM_17", "dimensions" : "MM_26_X_5" }, "name" : "17 mm Round Radial Bearing (26 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_17, "vendor" : BearingVendor.WCP },
@@ -522,14 +573,17 @@ export const robotBearingTable = {
             "AndyMark" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "bore",
                         "displayName" : "Bore",
+                        "default" : "Hex",
                         "entries" : {
                             "Hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "HEX", "size" : "IN_1_2" }, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.ANDYMARK },
                                     "3/8 in" : {
@@ -546,10 +600,12 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2", "seal" : "SHIELDED" }, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.ANDYMARK },
                                             "Sealed" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2", "seal" : "SEALED" }, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.ANDYMARK },
@@ -563,6 +619,7 @@ export const robotBearingTable = {
                                             "0.875 in OD x 0.281 in" : {
                                                 "name" : "seal",
                                                 "displayName" : "Seal",
+                                                "default" : "Shielded",
                                                 "entries" : {
                                                     "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281", "seal" : "SHIELDED" }, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.ANDYMARK },
                                                     "Sealed" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281", "seal" : "SEALED" }, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.ANDYMARK },
@@ -574,6 +631,7 @@ export const robotBearingTable = {
                                     "5 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "11 mm OD x 4 mm",
                                         "entries" : {
                                             "11 mm OD x 4 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_11_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_11_X_4" }, "name" : "5 mm Round Flanged Bearing (11 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.ANDYMARK },
                                             "13 mm OD x 4 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_13_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_5", "dimensions" : "MM_13_X_4" }, "name" : "5 mm Round Flanged Bearing (13 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.ANDYMARK },
@@ -583,6 +641,7 @@ export const robotBearingTable = {
                                     "8 mm" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "19 mm OD x 6 mm",
                                         "entries" : {
                                             "19 mm OD x 6 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_19_X_6" }, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.ANDYMARK },
                                             "22 mm OD x 7 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_8", "dimensions" : "MM_22_X_7" }, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.ANDYMARK },
@@ -596,10 +655,12 @@ export const robotBearingTable = {
                     "Radial" : {
                         "name" : "bore",
                         "displayName" : "Bore",
+                        "default" : "Hex",
                         "entries" : {
                             "Hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "RADIAL", "bore" : "HEX", "size" : "IN_1_2" }, "name" : "1/2 in Hex Radial Bearing (1.125 in OD x 0.313 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.ANDYMARK },
                                     "3/8 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "RADIAL", "bore" : "HEX", "size" : "IN_3_8" }, "name" : "3/8 in Hex Radial Bearing (0.875 in OD x 0.281 in, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.ANDYMARK },
@@ -608,11 +669,13 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_1_2" }, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.ANDYMARK },
                                     "3/8 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.875 in OD x 0.281 in",
                                         "entries" : {
                                             "0.875 in OD x 0.281 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.ANDYMARK },
                                             "1.125 in OD x 0.375 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_375, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "ANDYMARK", "type" : "RADIAL", "bore" : "ROUND", "size" : "IN_3_8", "dimensions" : "OD_1_125_X_0_375" }, "name" : "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.ANDYMARK },
@@ -633,6 +696,7 @@ export const robotBearingTable = {
             "REV" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "bore",
@@ -652,6 +716,7 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "#10 (0.19 in)",
                                 "entries" : {
                                     "#10 (0.19 in)" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "REV", "type" : "FLANGED", "bore" : "ROUND", "size" : "NO_10" }, "name" : "0.19 in Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.NO_10, "vendor" : BearingVendor.REV },
                                     "35 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_47_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "REV", "type" : "FLANGED", "bore" : "ROUND", "size" : "MM_35" }, "name" : "35 mm Round Flanged Bearing (47 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_35, "vendor" : BearingVendor.REV },
@@ -665,6 +730,7 @@ export const robotBearingTable = {
             "ThriftyBot" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "bore",
@@ -675,6 +741,7 @@ export const robotBearingTable = {
                             "Rounded hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUNDED_HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "FLANGED", "bore" : "ROUNDED_HEX", "size" : "IN_1_2" }, "name" : "1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.THRIFTYBOT },
                                     "3/8 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUNDED_HEX, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "FLANGED", "bore" : "ROUNDED_HEX", "size" : "IN_3_8" }, "name" : "3/8 in Rounded Hex Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.THRIFTYBOT },
@@ -683,6 +750,7 @@ export const robotBearingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2" }, "name" : "1/2 in Round Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.THRIFTYBOT },
                                     "3/8 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8" }, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.THRIFTYBOT },
@@ -695,11 +763,13 @@ export const robotBearingTable = {
                     "Radial" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "RADIAL", "size" : "IN_1_2" }, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.THRIFTYBOT },
                             "3/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.875 in OD x 0.281 in",
                                 "entries" : {
                                     "0.875 in OD x 0.281 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "RADIAL", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.THRIFTYBOT },
                                     "1.125 in OD x 0.375 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_375, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "RADIAL", "size" : "IN_3_8", "dimensions" : "OD_1_125_X_0_375" }, "name" : "3/8 in Round Radial Bearing (1.125 in OD x 0.375 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.THRIFTYBOT },
@@ -708,6 +778,7 @@ export const robotBearingTable = {
                             "1/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.375 in OD x 0.125 in",
                                 "entries" : {
                                     "0.375 in OD x 0.125 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_375_X_0_125, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_375_X_0_125" }, "name" : "1/4 in Round Radial Bearing (0.375 in OD x 0.125 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.THRIFTYBOT },
                                     "0.5 in OD x 0.188 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_188, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "THRIFTYBOT", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_5_X_0_188" }, "name" : "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.THRIFTYBOT },
@@ -722,11 +793,13 @@ export const robotBearingTable = {
             "Swyft" : {
                 "name" : "bore",
                 "displayName" : "Bore",
+                "default" : "Hex",
                 "entries" : {
                     "Hex" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.HEX, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SWYFT", "bore" : "HEX" }, "name" : "1/2 in Hex Flanged Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.SWYFT },
                     "Round" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "3/8 in",
                         "entries" : {
                             "3/8 in" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SWYFT", "bore" : "ROUND", "size" : "IN_3_8" }, "name" : "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.SWYFT },
                             "8 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SWYFT", "bore" : "ROUND", "size" : "MM_8" }, "name" : "8 mm Round Flanged Bearing (14 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.SWYFT },
@@ -737,17 +810,20 @@ export const robotBearingTable = {
             "SDS" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_17_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SDS", "type" : "FLANGED" }, "name" : "9 mm Round Flanged Bearing (17 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_9, "vendor" : BearingVendor.SDS },
                     "Radial" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_1_125_X_0_313, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SDS", "type" : "RADIAL", "size" : "IN_1_2" }, "name" : "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_2, "vendor" : BearingVendor.SDS },
                             "3/8 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SDS", "type" : "RADIAL", "size" : "IN_3_8" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.SDS },
                             "1/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.5 in OD x 0.188 in",
                                 "entries" : {
                                     "0.5 in OD x 0.188 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_188, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SDS", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_5_X_0_188" }, "name" : "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.SDS },
                                     "0.75 in OD x 0.281 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_75_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "SDS", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_75_X_0_281" }, "name" : "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.SDS },
@@ -762,14 +838,17 @@ export const robotBearingTable = {
             "McMaster-Carr" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "5 mm",
                         "entries" : {
                             "5 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "8 mm OD x 2 mm",
                                 "entries" : {
                                     "8 mm OD x 2 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_8_X_2, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_5", "dimensions" : "MM_8_X_2" }, "name" : "5 mm Round Flanged Bearing (8 mm OD x 2 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
                                     "9 mm OD x 2.5 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_9_X_2_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_5", "dimensions" : "MM_9_X_2_5" }, "name" : "5 mm Round Flanged Bearing (9 mm OD x 2.5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
@@ -783,6 +862,7 @@ export const robotBearingTable = {
                                     "14 mm OD x 5 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_5", "dimensions" : "MM_14_X_5", "seal" : "SHIELDED" }, "name" : "5 mm Round Flanged Bearing (14 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_5", "dimensions" : "MM_14_X_5", "seal" : "OPEN" }, "name" : "5 mm Round Flanged Bearing (14 mm OD x 5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
@@ -791,6 +871,7 @@ export const robotBearingTable = {
                                     "16 mm OD x 5 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_5", "dimensions" : "MM_16_X_5", "seal" : "SHIELDED" }, "name" : "5 mm Round Flanged Bearing (16 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_5", "dimensions" : "MM_16_X_5", "seal" : "OPEN" }, "name" : "5 mm Round Flanged Bearing (16 mm OD x 5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
@@ -802,6 +883,7 @@ export const robotBearingTable = {
                             "6 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "10 mm OD x 2.5 mm",
                                 "entries" : {
                                     "10 mm OD x 2.5 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_10_X_2_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_10_X_2_5" }, "name" : "6 mm Round Flanged Bearing (10 mm OD x 2.5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
                                     "10 mm OD x 3 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_10_X_3, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_10_X_3" }, "name" : "6 mm Round Flanged Bearing (10 mm OD x 3 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
@@ -810,6 +892,7 @@ export const robotBearingTable = {
                                     "15 mm OD x 5 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_15_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_15_X_5", "seal" : "SHIELDED" }, "name" : "6 mm Round Flanged Bearing (15 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_15_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_15_X_5", "seal" : "OPEN" }, "name" : "6 mm Round Flanged Bearing (15 mm OD x 5 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
@@ -818,6 +901,7 @@ export const robotBearingTable = {
                                     "17 mm OD x 6 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_17_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_17_X_6", "seal" : "SHIELDED" }, "name" : "6 mm Round Flanged Bearing (17 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_17_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_17_X_6", "seal" : "OPEN" }, "name" : "6 mm Round Flanged Bearing (17 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
@@ -826,6 +910,7 @@ export const robotBearingTable = {
                                     "19 mm OD x 6 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "6 mm Round Flanged Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_6", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "6 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_6, "vendor" : BearingVendor.MCMASTER },
@@ -836,6 +921,7 @@ export const robotBearingTable = {
                             "8 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "14 mm OD x 4 mm",
                                 "entries" : {
                                     "14 mm OD x 4 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_8", "dimensions" : "MM_14_X_4" }, "name" : "8 mm Round Flanged Bearing (14 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
                                     "16 mm OD x 4 mm" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_16_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_8", "dimensions" : "MM_16_X_4" }, "name" : "8 mm Round Flanged Bearing (16 mm OD x 4 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
@@ -843,6 +929,7 @@ export const robotBearingTable = {
                                     "19 mm OD x 6 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_8", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_8", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "8 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
@@ -851,6 +938,7 @@ export const robotBearingTable = {
                                     "22 mm OD x 7 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_8", "dimensions" : "MM_22_X_7", "seal" : "SHIELDED" }, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.FLANGED, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "MM_8", "dimensions" : "MM_22_X_7", "seal" : "OPEN" }, "name" : "8 mm Round Flanged Bearing (22 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
@@ -864,6 +952,7 @@ export const robotBearingTable = {
                     "Radial" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : {
                                 "name" : "dimensions",
@@ -877,6 +966,7 @@ export const robotBearingTable = {
                             "3/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.875 in OD x 0.219 in",
                                 "entries" : {
                                     "0.875 in OD x 0.219 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_219, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_219" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.219 in, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.MCMASTER },
                                     "0.875 in OD x 0.281 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_875_X_0_281, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "IN_3_8", "dimensions" : "OD_0_875_X_0_281" }, "name" : "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_8, "vendor" : BearingVendor.MCMASTER },
@@ -885,6 +975,7 @@ export const robotBearingTable = {
                             "3/16 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.5 in OD x 0.156 in",
                                 "entries" : {
                                     "0.5 in OD x 0.156 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_156, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "IN_3_16", "dimensions" : "OD_0_5_X_0_156" }, "name" : "3/16 in Round Radial Bearing (0.5 in OD x 0.156 in, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.IN_3_16, "vendor" : BearingVendor.MCMASTER },
                                     "0.5 in OD x 0.196 in" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_5_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "IN_3_16", "dimensions" : "OD_0_5_X_0_196" }, "name" : "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_3_16, "vendor" : BearingVendor.MCMASTER },
@@ -893,10 +984,12 @@ export const robotBearingTable = {
                             "1/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.625 in OD x 0.196 in",
                                 "entries" : {
                                     "0.625 in OD x 0.196 in" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_625_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_625_X_0_196", "seal" : "SHIELDED" }, "name" : "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.OD_0_625_X_0_196, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "IN_1_4", "dimensions" : "OD_0_625_X_0_196", "seal" : "OPEN" }, "name" : "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.IN_1_4, "vendor" : BearingVendor.MCMASTER },
@@ -908,6 +1001,7 @@ export const robotBearingTable = {
                             "5 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "8 mm OD x 2.5 mm",
                                 "entries" : {
                                     "8 mm OD x 2.5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_8_X_2_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_5", "dimensions" : "MM_8_X_2_5" }, "name" : "5 mm Round Radial Bearing (8 mm OD x 2.5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
                                     "9 mm OD x 3 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_9_X_3, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_5", "dimensions" : "MM_9_X_3" }, "name" : "5 mm Round Radial Bearing (9 mm OD x 3 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
@@ -919,6 +1013,7 @@ export const robotBearingTable = {
                                     "19 mm OD x 6 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_5", "dimensions" : "MM_19_X_6", "seal" : "SHIELDED" }, "name" : "5 mm Round Radial Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
                                             "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_5", "dimensions" : "MM_19_X_6", "seal" : "OPEN" }, "name" : "5 mm Round Radial Bearing (19 mm OD x 6 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_5, "vendor" : BearingVendor.MCMASTER },
@@ -929,12 +1024,14 @@ export const robotBearingTable = {
                             "7 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "14 mm OD x 5 mm",
                                 "entries" : {
                                     "14 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_14_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_7", "dimensions" : "MM_14_X_5" }, "name" : "7 mm Round Radial Bearing (14 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.MCMASTER },
                                     "19 mm OD x 6 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_19_X_6, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_7", "dimensions" : "MM_19_X_6" }, "name" : "7 mm Round Radial Bearing (19 mm OD x 6 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.MCMASTER },
                                     "22 mm OD x 7 mm" : {
                                         "name" : "seal",
                                         "displayName" : "Seal",
+                                        "default" : "Shielded",
                                         "entries" : {
                                             "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_7", "dimensions" : "MM_22_X_7", "seal" : "SHIELDED" }, "name" : "7 mm Round Radial Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.MCMASTER },
                                             "Sealed" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_7", "dimensions" : "MM_22_X_7", "seal" : "SEALED" }, "name" : "7 mm Round Radial Bearing (22 mm OD x 7 mm, Sealed)" }, "seal" : BearingSeal.SEALED, "size" : BearingSize.MM_7, "vendor" : BearingVendor.MCMASTER },
@@ -946,6 +1043,7 @@ export const robotBearingTable = {
                             "8 mm" : {
                                 "name" : "seal",
                                 "displayName" : "Seal",
+                                "default" : "Shielded",
                                 "entries" : {
                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_8", "seal" : "SHIELDED" }, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
                                     "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_22_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_8", "seal" : "OPEN" }, "name" : "8 mm Round Radial Bearing (22 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_8, "vendor" : BearingVendor.MCMASTER },
@@ -955,6 +1053,7 @@ export const robotBearingTable = {
                             "12 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "21 mm OD x 5 mm",
                                 "entries" : {
                                     "21 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_21_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_12", "dimensions" : "MM_21_X_5" }, "name" : "12 mm Round Radial Bearing (21 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_12, "vendor" : BearingVendor.MCMASTER },
                                     "28 mm OD x 8 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_28_X_8, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_12", "dimensions" : "MM_28_X_8" }, "name" : "12 mm Round Radial Bearing (28 mm OD x 8 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_12, "vendor" : BearingVendor.MCMASTER },
@@ -963,6 +1062,7 @@ export const robotBearingTable = {
                             "15 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "21 mm OD x 4 mm",
                                 "entries" : {
                                     "21 mm OD x 4 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_21_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_15", "dimensions" : "MM_21_X_4" }, "name" : "15 mm Round Radial Bearing (21 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_15, "vendor" : BearingVendor.MCMASTER },
                                     "24 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_24_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_15", "dimensions" : "MM_24_X_5" }, "name" : "15 mm Round Radial Bearing (24 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_15, "vendor" : BearingVendor.MCMASTER },
@@ -972,6 +1072,7 @@ export const robotBearingTable = {
                             "17 mm" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "23 mm OD x 4 mm",
                                 "entries" : {
                                     "23 mm OD x 4 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_23_X_4, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_17", "dimensions" : "MM_23_X_4" }, "name" : "17 mm Round Radial Bearing (23 mm OD x 4 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_17, "vendor" : BearingVendor.MCMASTER },
                                     "26 mm OD x 5 mm" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_26_X_5, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_17", "dimensions" : "MM_26_X_5" }, "name" : "17 mm Round Radial Bearing (26 mm OD x 5 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_17, "vendor" : BearingVendor.MCMASTER },
@@ -980,6 +1081,7 @@ export const robotBearingTable = {
                             "25 mm" : {
                                 "name" : "seal",
                                 "displayName" : "Seal",
+                                "default" : "Shielded",
                                 "entries" : {
                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_37_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_25", "seal" : "SHIELDED" }, "name" : "25 mm Round Radial Bearing (37 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_25, "vendor" : BearingVendor.MCMASTER },
                                     "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_37_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_25", "seal" : "OPEN" }, "name" : "25 mm Round Radial Bearing (37 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_25, "vendor" : BearingVendor.MCMASTER },
@@ -988,6 +1090,7 @@ export const robotBearingTable = {
                             "30 mm" : {
                                 "name" : "seal",
                                 "displayName" : "Seal",
+                                "default" : "Shielded",
                                 "entries" : {
                                     "Shielded" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_42_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_30", "seal" : "SHIELDED" }, "name" : "30 mm Round Radial Bearing (42 mm OD x 7 mm)" }, "seal" : BearingSeal.SHIELDED, "size" : BearingSize.MM_30, "vendor" : BearingVendor.MCMASTER },
                                     "Open" : { "bearingType" : BearingType.RADIAL, "bore" : BearingBore.ROUND, "dimensions" : BearingDimensions.MM_42_X_7, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "0d3d5f7ac66bce7f367ba3ac", "configuration" : { "vendor" : "MCMASTER", "type" : "RADIAL", "size" : "MM_30", "seal" : "OPEN" }, "name" : "30 mm Round Radial Bearing (42 mm OD x 7 mm, Open)" }, "seal" : BearingSeal.OPEN, "size" : BearingSize.MM_30, "vendor" : BearingVendor.MCMASTER },
@@ -1004,26 +1107,32 @@ export const robotBearingTable = {
 export const bushingTable = {
         "name" : "vendor",
         "displayName" : "Vendor",
+        "default" : "Generic",
         "entries" : {
             "Generic" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "bore",
                         "displayName" : "Bore",
+                        "default" : "Rounded hex",
                         "entries" : {
                             "Rounded hex" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.75 in OD x 0.313 in",
                                                 "entries" : {
                                                     "0.75 in OD x 0.313 in" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_75_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUNDED_HEX", "size" : "IN_1_2", "material" : "BRONZE", "dimensions" : "OD_0_75_X_0_313" }, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.GENERIC },
                                                     "0.75 in OD x 0.333 in" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_75_X_0_333, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUNDED_HEX", "size" : "IN_1_2", "material" : "BRONZE", "dimensions" : "OD_0_75_X_0_333" }, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.333 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.GENERIC },
@@ -1035,6 +1144,7 @@ export const bushingTable = {
                                     "3/8 in" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.625 in OD x 0.313 in",
                                         "entries" : {
                                             "0.625 in OD x 0.313 in" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUNDED_HEX", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_625_X_0_313" }, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.313 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
                                             "0.625 in OD x 0.375 in" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUNDED_HEX", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_625_X_0_375" }, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
@@ -1045,10 +1155,12 @@ export const bushingTable = {
                             "Round" : {
                                 "name" : "size",
                                 "displayName" : "Size",
+                                "default" : "1/2 in",
                                 "entries" : {
                                     "1/2 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
@@ -1070,6 +1182,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.625 in OD x 0.25 in",
                                                 "entries" : {
                                                     "0.625 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_25, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2", "material" : "NYLON", "dimensions" : "OD_0_625_X_0_25" }, "name" : "1/2 in Round Flanged Nylon Bushing (0.625 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.GENERIC },
                                                     "0.625 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_2", "material" : "NYLON", "dimensions" : "OD_0_625_X_0_375" }, "name" : "1/2 in Round Flanged Nylon Bushing (0.625 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.GENERIC },
@@ -1088,10 +1201,12 @@ export const bushingTable = {
                                     "3/8 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.5 in OD x 0.25 in",
                                                 "entries" : {
                                                     "0.5 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_5_X_0_25" }, "name" : "3/8 in Round Flanged Bronze Bushing (0.5 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
                                                     "0.5 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_5_X_0_5" }, "name" : "3/8 in Round Flanged Bronze Bushing (0.5 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
@@ -1107,6 +1222,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.5 in OD x 0.375 in",
                                                 "entries" : {
                                                     "0.5 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "material" : "NYLON", "dimensions" : "OD_0_5_X_0_375" }, "name" : "3/8 in Round Flanged Nylon Bushing (0.5 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
                                                     "0.5 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_5, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_8", "material" : "NYLON", "dimensions" : "OD_0_5_X_0_5" }, "name" : "3/8 in Round Flanged Nylon Bushing (0.5 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
@@ -1121,10 +1237,12 @@ export const bushingTable = {
                                     "3/16 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.3125 in OD x 0.25 in",
                                                 "entries" : {
                                                     "0.3125 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_16", "material" : "BRONZE", "dimensions" : "OD_0_3125_X_0_25" }, "name" : "3/16 in Round Flanged Bronze Bushing (0.3125 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.GENERIC },
                                                     "0.3125 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_16", "material" : "BRONZE", "dimensions" : "OD_0_3125_X_0_375" }, "name" : "3/16 in Round Flanged Bronze Bushing (0.3125 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.GENERIC },
@@ -1135,6 +1253,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.3125 in OD x 0.25 in",
                                                 "entries" : {
                                                     "0.3125 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_25, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_16", "material" : "NYLON", "dimensions" : "OD_0_3125_X_0_25" }, "name" : "3/16 in Round Flanged Nylon Bushing (0.3125 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.GENERIC },
                                                     "0.3125 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_5, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_16", "material" : "NYLON", "dimensions" : "OD_0_3125_X_0_5" }, "name" : "3/16 in Round Flanged Nylon Bushing (0.3125 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.GENERIC },
@@ -1145,10 +1264,12 @@ export const bushingTable = {
                                     "1/4 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.375 in OD x 0.25 in",
                                                 "entries" : {
                                                     "0.375 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "material" : "BRONZE", "dimensions" : "OD_0_375_X_0_25" }, "name" : "1/4 in Round Flanged Bronze Bushing (0.375 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.GENERIC },
                                                     "0.375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "material" : "BRONZE", "dimensions" : "OD_0_375_X_0_375" }, "name" : "1/4 in Round Flanged Bronze Bushing (0.375 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.GENERIC },
@@ -1163,6 +1284,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.375 in OD x 0.25 in",
                                                 "entries" : {
                                                     "0.375 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_25, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "material" : "NYLON", "dimensions" : "OD_0_375_X_0_25" }, "name" : "1/4 in Round Flanged Nylon Bushing (0.375 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.GENERIC },
                                                     "0.375 in OD x 0.3125 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_3125, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1_4", "material" : "NYLON", "dimensions" : "OD_0_375_X_0_3125" }, "name" : "1/4 in Round Flanged Nylon Bushing (0.375 in OD x 0.3125 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.GENERIC },
@@ -1175,10 +1297,12 @@ export const bushingTable = {
                                     "5/16 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.4375 in OD x 0.375 in",
                                                 "entries" : {
                                                     "0.4375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_5_16", "material" : "BRONZE", "dimensions" : "OD_0_4375_X_0_375" }, "name" : "5/16 in Round Flanged Bronze Bushing (0.4375 in OD x 0.375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.GENERIC },
                                                     "0.4375 in OD x 0.4375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_4375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_5_16", "material" : "BRONZE", "dimensions" : "OD_0_4375_X_0_4375" }, "name" : "5/16 in Round Flanged Bronze Bushing (0.4375 in OD x 0.4375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.GENERIC },
@@ -1193,6 +1317,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.4375 in OD x 0.375 in",
                                                 "entries" : {
                                                     "0.4375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_5_16", "material" : "NYLON", "dimensions" : "OD_0_4375_X_0_375" }, "name" : "5/16 in Round Flanged Nylon Bushing (0.4375 in OD x 0.375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.GENERIC },
                                                     "0.4375 in OD x 0.4375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_4375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_5_16", "material" : "NYLON", "dimensions" : "OD_0_4375_X_0_4375" }, "name" : "5/16 in Round Flanged Nylon Bushing (0.4375 in OD x 0.4375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.GENERIC },
@@ -1208,10 +1333,12 @@ export const bushingTable = {
                                     "3/4 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "0.875 in OD x 0.313 in",
                                                 "entries" : {
                                                     "0.875 in OD x 0.313 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_875_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_4", "material" : "BRONZE", "dimensions" : "OD_0_875_X_0_313" }, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.313 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.GENERIC },
                                                     "0.875 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_875_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_4", "material" : "BRONZE", "dimensions" : "OD_0_875_X_0_5" }, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.GENERIC },
@@ -1227,6 +1354,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "1 in OD x 0.5 in",
                                                 "entries" : {
                                                     "1 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_5, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_4", "material" : "NYLON", "dimensions" : "OD_1_X_0_5" }, "name" : "3/4 in Round Flanged Nylon Bushing (1 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.GENERIC },
                                                     "1 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_75, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_3_4", "material" : "NYLON", "dimensions" : "OD_1_X_0_75" }, "name" : "3/4 in Round Flanged Nylon Bushing (1 in OD x 0.75 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.GENERIC },
@@ -1239,10 +1367,12 @@ export const bushingTable = {
                                     "7/8 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "1 in OD x 0.5 in",
                                                 "entries" : {
                                                     "1 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_7_8", "material" : "BRONZE", "dimensions" : "OD_1_X_0_5" }, "name" : "7/8 in Round Flanged Bronze Bushing (1 in OD x 0.5 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.GENERIC },
                                                     "1 in OD x 1 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_1, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_7_8", "material" : "BRONZE", "dimensions" : "OD_1_X_1" }, "name" : "7/8 in Round Flanged Bronze Bushing (1 in OD x 1 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.GENERIC },
@@ -1255,6 +1385,7 @@ export const bushingTable = {
                                             "Plastic" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "1 in OD x 0.375 in",
                                                 "entries" : {
                                                     "1 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_375, "material" : BushingMaterial.PLASTIC, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_7_8", "material" : "PLASTIC", "dimensions" : "OD_1_X_0_375" }, "name" : "7/8 in Round Flanged Plastic Bushing (1 in OD x 0.375 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.GENERIC },
                                                     "1.125 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_375, "material" : BushingMaterial.PLASTIC, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_7_8", "material" : "PLASTIC", "dimensions" : "OD_1_125_X_0_375" }, "name" : "7/8 in Round Flanged Plastic Bushing (1.125 in OD x 0.375 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.GENERIC },
@@ -1266,10 +1397,12 @@ export const bushingTable = {
                                     "1 in" : {
                                         "name" : "material",
                                         "displayName" : "Material",
+                                        "default" : "Bronze",
                                         "entries" : {
                                             "Bronze" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "1.125 in OD x 0.313 in",
                                                 "entries" : {
                                                     "1.125 in OD x 0.313 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1", "material" : "BRONZE", "dimensions" : "OD_1_125_X_0_313" }, "name" : "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.313 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.GENERIC },
                                                     "1.125 in OD x 0.333 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_333, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1", "material" : "BRONZE", "dimensions" : "OD_1_125_X_0_333" }, "name" : "1 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.GENERIC },
@@ -1281,6 +1414,7 @@ export const bushingTable = {
                                             "Nylon" : {
                                                 "name" : "dimensions",
                                                 "displayName" : "Dimensions",
+                                                "default" : "1.125 in OD x 1 in",
                                                 "entries" : {
                                                     "1.125 in OD x 1 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_1, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1", "material" : "NYLON", "dimensions" : "OD_1_125_X_1" }, "name" : "1 in Round Flanged Nylon Bushing (1.125 in OD x 1 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.GENERIC },
                                                     "1.25 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_25_X_0_75, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "FLANGED", "bore" : "ROUND", "size" : "IN_1", "material" : "NYLON", "dimensions" : "OD_1_25_X_0_75" }, "name" : "1 in Round Flanged Nylon Bushing (1.25 in OD x 0.75 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.GENERIC },
@@ -1302,10 +1436,12 @@ export const bushingTable = {
                     "Sleeve" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.625 in OD x 0.375 in",
                                 "entries" : {
                                     "0.625 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_625_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_1_2", "dimensions" : "OD_0_625_X_0_375" }, "name" : "1/2 in Round Bronze Sleeve Bushing (0.625 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.GENERIC },
                                     "0.625 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_625_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_1_2", "dimensions" : "OD_0_625_X_0_5" }, "name" : "1/2 in Round Bronze Sleeve Bushing (0.625 in OD x 0.5 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.GENERIC },
@@ -1322,6 +1458,7 @@ export const bushingTable = {
                             "3/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.5 in OD x 0.25 in",
                                 "entries" : {
                                     "0.5 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_5_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_3_8", "dimensions" : "OD_0_5_X_0_25" }, "name" : "3/8 in Round Bronze Sleeve Bushing (0.5 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
                                     "0.5 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_5_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_3_8", "dimensions" : "OD_0_5_X_0_375" }, "name" : "3/8 in Round Bronze Sleeve Bushing (0.5 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.GENERIC },
@@ -1338,6 +1475,7 @@ export const bushingTable = {
                             "3/16 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.25 in OD x 0.25 in",
                                 "entries" : {
                                     "0.25 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_25_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_3_16", "dimensions" : "OD_0_25_X_0_25" }, "name" : "3/16 in Round Bronze Sleeve Bushing (0.25 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.GENERIC },
                                     "0.25 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_25_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_3_16", "dimensions" : "OD_0_25_X_0_375" }, "name" : "3/16 in Round Bronze Sleeve Bushing (0.25 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.GENERIC },
@@ -1352,10 +1490,12 @@ export const bushingTable = {
                             "1/4 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.3125 in OD x 0.25 in",
                                         "entries" : {
                                             "0.3125 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_3125_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_1_4", "material" : "BRONZE", "dimensions" : "OD_0_3125_X_0_25" }, "name" : "1/4 in Round Bronze Sleeve Bushing (0.3125 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.GENERIC },
                                             "0.3125 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_3125_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_1_4", "material" : "BRONZE", "dimensions" : "OD_0_3125_X_0_375" }, "name" : "1/4 in Round Bronze Sleeve Bushing (0.3125 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.GENERIC },
@@ -1378,6 +1518,7 @@ export const bushingTable = {
                             "5/16 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.375 in OD x 0.25 in",
                                 "entries" : {
                                     "0.375 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_375_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_5_16", "dimensions" : "OD_0_375_X_0_25" }, "name" : "5/16 in Round Bronze Sleeve Bushing (0.375 in OD x 0.25 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.GENERIC },
                                     "0.375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_375_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_5_16", "dimensions" : "OD_0_375_X_0_375" }, "name" : "5/16 in Round Bronze Sleeve Bushing (0.375 in OD x 0.375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.GENERIC },
@@ -1400,6 +1541,7 @@ export const bushingTable = {
                             "3/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.875 in OD x 0.5 in",
                                 "entries" : {
                                     "0.875 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_875_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_3_4", "dimensions" : "OD_0_875_X_0_5" }, "name" : "3/4 in Round Bronze Sleeve Bushing (0.875 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.GENERIC },
                                     "0.875 in OD x 0.625 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_875_X_0_625, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_3_4", "dimensions" : "OD_0_875_X_0_625" }, "name" : "3/4 in Round Bronze Sleeve Bushing (0.875 in OD x 0.625 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.GENERIC },
@@ -1415,6 +1557,7 @@ export const bushingTable = {
                             "7/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "1 in OD x 0.5 in",
                                 "entries" : {
                                     "1 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_7_8", "dimensions" : "OD_1_X_0_5" }, "name" : "7/8 in Round Bronze Sleeve Bushing (1 in OD x 0.5 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.GENERIC },
                                     "1 in OD x 0.625 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_X_0_625, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_7_8", "dimensions" : "OD_1_X_0_625" }, "name" : "7/8 in Round Bronze Sleeve Bushing (1 in OD x 0.625 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.GENERIC },
@@ -1427,6 +1570,7 @@ export const bushingTable = {
                             "1 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "1.125 in OD x 0.5 in",
                                 "entries" : {
                                     "1.125 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_125_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_1", "dimensions" : "OD_1_125_X_0_5" }, "name" : "1 in Round Bronze Sleeve Bushing (1.125 in OD x 0.5 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.GENERIC },
                                     "1.125 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_125_X_0_75, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "GENERIC", "type" : "SLEEVE", "size" : "IN_1", "dimensions" : "OD_1_125_X_0_75" }, "name" : "1 in Round Bronze Sleeve Bushing (1.125 in OD x 0.75 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.GENERIC },
@@ -1443,10 +1587,12 @@ export const bushingTable = {
             "WCP" : {
                 "name" : "bore",
                 "displayName" : "Bore",
+                "default" : "Rounded hex",
                 "entries" : {
                     "Rounded hex" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_75_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUNDED_HEX", "size" : "IN_1_2", "material" : "BRONZE" }, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.WCP },
                             "3/8 in" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUNDED_HEX", "size" : "IN_3_8", "material" : "BRONZE" }, "name" : "3/8 in Rounded Hex Flanged Bronze Bushing (0.625 in OD x 0.313 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.WCP },
@@ -1455,6 +1601,7 @@ export const bushingTable = {
                     "Round" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_75_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUND", "size" : "IN_1_2", "material" : "BRONZE" }, "name" : "1/2 in Round Flanged Bronze Bushing (0.75 in OD x 0.313 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.WCP },
                             "3/8 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUND", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_625_X_0_313" }, "name" : "3/8 in Round Flanged Bronze Bushing (0.625 in OD x 0.313 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.WCP },
@@ -1462,6 +1609,7 @@ export const bushingTable = {
                             "3/4 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_875_X_0_313, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUND", "size" : "IN_3_4", "material" : "BRONZE" }, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.313 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.WCP },
                                     "Plastic" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_375, "material" : BushingMaterial.PLASTIC, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUND", "size" : "IN_3_4", "material" : "PLASTIC", "dimensions" : "OD_1_125_X_0_375" }, "name" : "3/4 in Round Flanged Plastic Bushing (1.125 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.WCP },
@@ -1470,6 +1618,7 @@ export const bushingTable = {
                             "7/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "1 in OD x 0.375 in",
                                 "entries" : {
                                     "1 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_375, "material" : BushingMaterial.PLASTIC, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUND", "size" : "IN_7_8", "dimensions" : "OD_1_X_0_375" }, "name" : "7/8 in Round Flanged Plastic Bushing (1 in OD x 0.375 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.WCP },
                                     "1.125 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_375, "material" : BushingMaterial.PLASTIC, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "WCP", "bore" : "ROUND", "size" : "IN_7_8", "dimensions" : "OD_1_125_X_0_375" }, "name" : "7/8 in Round Flanged Plastic Bushing (1.125 in OD x 0.375 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.WCP },
@@ -1489,14 +1638,17 @@ export const bushingTable = {
             "ThriftyBot" : {
                 "name" : "bore",
                 "displayName" : "Bore",
+                "default" : "Rounded hex",
                 "entries" : {
                     "Rounded hex" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_75_X_0_333, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "THRIFTYBOT", "bore" : "ROUNDED_HEX", "size" : "IN_1_2", "material" : "BRONZE" }, "name" : "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.333 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.THRIFTYBOT },
                                     "Nylon" : { "bore" : BushingBore.ROUNDED_HEX, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_75_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "THRIFTYBOT", "bore" : "ROUNDED_HEX", "size" : "IN_1_2", "material" : "NYLON" }, "name" : "1/2 in Rounded Hex Flanged Nylon Bushing (0.75 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.THRIFTYBOT },
@@ -1508,6 +1660,7 @@ export const bushingTable = {
                     "Round" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "3/4 in",
                         "entries" : {
                             "3/4 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_333, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "THRIFTYBOT", "bore" : "ROUND", "size" : "IN_3_4" }, "name" : "3/4 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.THRIFTYBOT },
                             "7/8 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_0_333, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "THRIFTYBOT", "bore" : "ROUND", "size" : "IN_7_8" }, "name" : "7/8 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.THRIFTYBOT },
@@ -1519,10 +1672,12 @@ export const bushingTable = {
             "AndyMark" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "0.425 in (3/8 in hex)",
                         "entries" : {
                             "0.425 in (3/8 in hex)" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_6875_X_0_5, "material" : BushingMaterial.ACETAL, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "size" : "IN_0_425" }, "name" : "0.425 in Round Flanged Acetal Bushing (0.6875 in OD x 0.5 in)" }, "size" : BushingSize.IN_0_425, "vendor" : BushingVendor.ANDYMARK },
                             "7/8 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_1_25, "material" : BushingMaterial.IRON_COPPER, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "ANDYMARK", "type" : "FLANGED", "size" : "IN_7_8" }, "name" : "7/8 in Round Flanged Iron-copper Bushing (1.125 in OD x 1.25 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.ANDYMARK },
@@ -1534,18 +1689,22 @@ export const bushingTable = {
             "McMaster-Carr" : {
                 "name" : "type",
                 "displayName" : "Type",
+                "default" : "Flanged",
                 "entries" : {
                     "Flanged" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.625 in OD x 0.375 in",
                                         "entries" : {
                                             "0.625 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_2", "material" : "BRONZE", "dimensions" : "OD_0_625_X_0_375" }, "name" : "1/2 in Round Flanged Bronze Bushing (0.625 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.MCMASTER },
                                             "0.625 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_2", "material" : "BRONZE", "dimensions" : "OD_0_625_X_0_5" }, "name" : "1/2 in Round Flanged Bronze Bushing (0.625 in OD x 0.5 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.MCMASTER },
@@ -1561,6 +1720,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.625 in OD x 0.25 in",
                                         "entries" : {
                                             "0.625 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_25, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_2", "material" : "NYLON", "dimensions" : "OD_0_625_X_0_25" }, "name" : "1/2 in Round Flanged Nylon Bushing (0.625 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.MCMASTER },
                                             "0.625 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_625_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_2", "material" : "NYLON", "dimensions" : "OD_0_625_X_0_375" }, "name" : "1/2 in Round Flanged Nylon Bushing (0.625 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.MCMASTER },
@@ -1579,10 +1739,12 @@ export const bushingTable = {
                             "3/8 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.5 in OD x 0.25 in",
                                         "entries" : {
                                             "0.5 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_5_X_0_25" }, "name" : "3/8 in Round Flanged Bronze Bushing (0.5 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.MCMASTER },
                                             "0.5 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_8", "material" : "BRONZE", "dimensions" : "OD_0_5_X_0_5" }, "name" : "3/8 in Round Flanged Bronze Bushing (0.5 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.MCMASTER },
@@ -1597,6 +1759,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.5 in OD x 0.375 in",
                                         "entries" : {
                                             "0.5 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_8", "material" : "NYLON", "dimensions" : "OD_0_5_X_0_375" }, "name" : "3/8 in Round Flanged Nylon Bushing (0.5 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.MCMASTER },
                                             "0.5 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_5_X_0_5, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_8", "material" : "NYLON", "dimensions" : "OD_0_5_X_0_5" }, "name" : "3/8 in Round Flanged Nylon Bushing (0.5 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.MCMASTER },
@@ -1611,10 +1774,12 @@ export const bushingTable = {
                             "3/16 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.3125 in OD x 0.25 in",
                                         "entries" : {
                                             "0.3125 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_16", "material" : "BRONZE", "dimensions" : "OD_0_3125_X_0_25" }, "name" : "3/16 in Round Flanged Bronze Bushing (0.3125 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.MCMASTER },
                                             "0.3125 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_16", "material" : "BRONZE", "dimensions" : "OD_0_3125_X_0_375" }, "name" : "3/16 in Round Flanged Bronze Bushing (0.3125 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.MCMASTER },
@@ -1625,6 +1790,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.3125 in OD x 0.25 in",
                                         "entries" : {
                                             "0.3125 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_25, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_16", "material" : "NYLON", "dimensions" : "OD_0_3125_X_0_25" }, "name" : "3/16 in Round Flanged Nylon Bushing (0.3125 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.MCMASTER },
                                             "0.3125 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_3125_X_0_5, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_16", "material" : "NYLON", "dimensions" : "OD_0_3125_X_0_5" }, "name" : "3/16 in Round Flanged Nylon Bushing (0.3125 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.MCMASTER },
@@ -1635,10 +1801,12 @@ export const bushingTable = {
                             "1/4 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.375 in OD x 0.25 in",
                                         "entries" : {
                                             "0.375 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_4", "material" : "BRONZE", "dimensions" : "OD_0_375_X_0_25" }, "name" : "1/4 in Round Flanged Bronze Bushing (0.375 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.MCMASTER },
                                             "0.375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_4", "material" : "BRONZE", "dimensions" : "OD_0_375_X_0_375" }, "name" : "1/4 in Round Flanged Bronze Bushing (0.375 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.MCMASTER },
@@ -1652,6 +1820,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.375 in OD x 0.25 in",
                                         "entries" : {
                                             "0.375 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_25, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_4", "material" : "NYLON", "dimensions" : "OD_0_375_X_0_25" }, "name" : "1/4 in Round Flanged Nylon Bushing (0.375 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.MCMASTER },
                                             "0.375 in OD x 0.3125 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_375_X_0_3125, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1_4", "material" : "NYLON", "dimensions" : "OD_0_375_X_0_3125" }, "name" : "1/4 in Round Flanged Nylon Bushing (0.375 in OD x 0.3125 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.MCMASTER },
@@ -1664,10 +1833,12 @@ export const bushingTable = {
                             "5/16 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.4375 in OD x 0.375 in",
                                         "entries" : {
                                             "0.4375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_5_16", "material" : "BRONZE", "dimensions" : "OD_0_4375_X_0_375" }, "name" : "5/16 in Round Flanged Bronze Bushing (0.4375 in OD x 0.375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.MCMASTER },
                                             "0.4375 in OD x 0.4375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_4375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_5_16", "material" : "BRONZE", "dimensions" : "OD_0_4375_X_0_4375" }, "name" : "5/16 in Round Flanged Bronze Bushing (0.4375 in OD x 0.4375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.MCMASTER },
@@ -1682,6 +1853,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.4375 in OD x 0.375 in",
                                         "entries" : {
                                             "0.4375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_5_16", "material" : "NYLON", "dimensions" : "OD_0_4375_X_0_375" }, "name" : "5/16 in Round Flanged Nylon Bushing (0.4375 in OD x 0.375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.MCMASTER },
                                             "0.4375 in OD x 0.4375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_4375_X_0_4375, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_5_16", "material" : "NYLON", "dimensions" : "OD_0_4375_X_0_4375" }, "name" : "5/16 in Round Flanged Nylon Bushing (0.4375 in OD x 0.4375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.MCMASTER },
@@ -1696,10 +1868,12 @@ export const bushingTable = {
                             "3/4 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "0.875 in OD x 0.5 in",
                                         "entries" : {
                                             "0.875 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_875_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_4", "material" : "BRONZE", "dimensions" : "OD_0_875_X_0_5" }, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.MCMASTER },
                                             "0.875 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_0_875_X_0_75, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_4", "material" : "BRONZE", "dimensions" : "OD_0_875_X_0_75" }, "name" : "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.75 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.MCMASTER },
@@ -1713,6 +1887,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "1 in OD x 0.5 in",
                                         "entries" : {
                                             "1 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_5, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_4", "material" : "NYLON", "dimensions" : "OD_1_X_0_5" }, "name" : "3/4 in Round Flanged Nylon Bushing (1 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.MCMASTER },
                                             "1 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_75, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_3_4", "material" : "NYLON", "dimensions" : "OD_1_X_0_75" }, "name" : "3/4 in Round Flanged Nylon Bushing (1 in OD x 0.75 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.MCMASTER },
@@ -1724,10 +1899,12 @@ export const bushingTable = {
                             "7/8 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "1 in OD x 0.5 in",
                                         "entries" : {
                                             "1 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_7_8", "material" : "BRONZE", "dimensions" : "OD_1_X_0_5" }, "name" : "7/8 in Round Flanged Bronze Bushing (1 in OD x 0.5 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.MCMASTER },
                                             "1 in OD x 1 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_X_1, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_7_8", "material" : "BRONZE", "dimensions" : "OD_1_X_1" }, "name" : "7/8 in Round Flanged Bronze Bushing (1 in OD x 1 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.MCMASTER },
@@ -1741,10 +1918,12 @@ export const bushingTable = {
                             "1 in" : {
                                 "name" : "material",
                                 "displayName" : "Material",
+                                "default" : "Bronze",
                                 "entries" : {
                                     "Bronze" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "1.25 in OD x 0.75 in",
                                         "entries" : {
                                             "1.25 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_25_X_0_75, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1", "material" : "BRONZE", "dimensions" : "OD_1_25_X_0_75" }, "name" : "1 in Round Flanged Bronze Bushing (1.25 in OD x 0.75 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.MCMASTER },
                                             "1.25 in OD x 1 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_25_X_1, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1", "material" : "BRONZE", "dimensions" : "OD_1_25_X_1" }, "name" : "1 in Round Flanged Bronze Bushing (1.25 in OD x 1 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.MCMASTER },
@@ -1754,6 +1933,7 @@ export const bushingTable = {
                                     "Nylon" : {
                                         "name" : "dimensions",
                                         "displayName" : "Dimensions",
+                                        "default" : "1.125 in OD x 1 in",
                                         "entries" : {
                                             "1.125 in OD x 1 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_125_X_1, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1", "material" : "NYLON", "dimensions" : "OD_1_125_X_1" }, "name" : "1 in Round Flanged Nylon Bushing (1.125 in OD x 1 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.MCMASTER },
                                             "1.25 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.FLANGED, "dimensions" : BushingDimensions.OD_1_25_X_0_75, "material" : BushingMaterial.NYLON, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "FLANGED", "size" : "IN_1", "material" : "NYLON", "dimensions" : "OD_1_25_X_0_75" }, "name" : "1 in Round Flanged Nylon Bushing (1.25 in OD x 0.75 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.MCMASTER },
@@ -1767,10 +1947,12 @@ export const bushingTable = {
                     "Sleeve" : {
                         "name" : "size",
                         "displayName" : "Size",
+                        "default" : "1/2 in",
                         "entries" : {
                             "1/2 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.625 in OD x 0.375 in",
                                 "entries" : {
                                     "0.625 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_625_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_1_2", "dimensions" : "OD_0_625_X_0_375" }, "name" : "1/2 in Round Bronze Sleeve Bushing (0.625 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.MCMASTER },
                                     "0.625 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_625_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_1_2", "dimensions" : "OD_0_625_X_0_5" }, "name" : "1/2 in Round Bronze Sleeve Bushing (0.625 in OD x 0.5 in)" }, "size" : BushingSize.IN_1_2, "vendor" : BushingVendor.MCMASTER },
@@ -1787,6 +1969,7 @@ export const bushingTable = {
                             "3/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.5 in OD x 0.25 in",
                                 "entries" : {
                                     "0.5 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_5_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_3_8", "dimensions" : "OD_0_5_X_0_25" }, "name" : "3/8 in Round Bronze Sleeve Bushing (0.5 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.MCMASTER },
                                     "0.5 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_5_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_3_8", "dimensions" : "OD_0_5_X_0_375" }, "name" : "3/8 in Round Bronze Sleeve Bushing (0.5 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_8, "vendor" : BushingVendor.MCMASTER },
@@ -1803,6 +1986,7 @@ export const bushingTable = {
                             "3/16 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.25 in OD x 0.25 in",
                                 "entries" : {
                                     "0.25 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_25_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_3_16", "dimensions" : "OD_0_25_X_0_25" }, "name" : "3/16 in Round Bronze Sleeve Bushing (0.25 in OD x 0.25 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.MCMASTER },
                                     "0.25 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_25_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_3_16", "dimensions" : "OD_0_25_X_0_375" }, "name" : "3/16 in Round Bronze Sleeve Bushing (0.25 in OD x 0.375 in)" }, "size" : BushingSize.IN_3_16, "vendor" : BushingVendor.MCMASTER },
@@ -1817,6 +2001,7 @@ export const bushingTable = {
                             "1/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.3125 in OD x 0.25 in",
                                 "entries" : {
                                     "0.3125 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_3125_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_1_4", "dimensions" : "OD_0_3125_X_0_25" }, "name" : "1/4 in Round Bronze Sleeve Bushing (0.3125 in OD x 0.25 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.MCMASTER },
                                     "0.3125 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_3125_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_1_4", "dimensions" : "OD_0_3125_X_0_375" }, "name" : "1/4 in Round Bronze Sleeve Bushing (0.3125 in OD x 0.375 in)" }, "size" : BushingSize.IN_1_4, "vendor" : BushingVendor.MCMASTER },
@@ -1836,6 +2021,7 @@ export const bushingTable = {
                             "5/16 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.375 in OD x 0.25 in",
                                 "entries" : {
                                     "0.375 in OD x 0.25 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_375_X_0_25, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_5_16", "dimensions" : "OD_0_375_X_0_25" }, "name" : "5/16 in Round Bronze Sleeve Bushing (0.375 in OD x 0.25 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.MCMASTER },
                                     "0.375 in OD x 0.375 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_375_X_0_375, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_5_16", "dimensions" : "OD_0_375_X_0_375" }, "name" : "5/16 in Round Bronze Sleeve Bushing (0.375 in OD x 0.375 in)" }, "size" : BushingSize.IN_5_16, "vendor" : BushingVendor.MCMASTER },
@@ -1858,6 +2044,7 @@ export const bushingTable = {
                             "3/4 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "0.875 in OD x 0.5 in",
                                 "entries" : {
                                     "0.875 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_875_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_3_4", "dimensions" : "OD_0_875_X_0_5" }, "name" : "3/4 in Round Bronze Sleeve Bushing (0.875 in OD x 0.5 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.MCMASTER },
                                     "0.875 in OD x 0.625 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_0_875_X_0_625, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_3_4", "dimensions" : "OD_0_875_X_0_625" }, "name" : "3/4 in Round Bronze Sleeve Bushing (0.875 in OD x 0.625 in)" }, "size" : BushingSize.IN_3_4, "vendor" : BushingVendor.MCMASTER },
@@ -1873,6 +2060,7 @@ export const bushingTable = {
                             "7/8 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "1 in OD x 0.5 in",
                                 "entries" : {
                                     "1 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_7_8", "dimensions" : "OD_1_X_0_5" }, "name" : "7/8 in Round Bronze Sleeve Bushing (1 in OD x 0.5 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.MCMASTER },
                                     "1 in OD x 0.625 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_X_0_625, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_7_8", "dimensions" : "OD_1_X_0_625" }, "name" : "7/8 in Round Bronze Sleeve Bushing (1 in OD x 0.625 in)" }, "size" : BushingSize.IN_7_8, "vendor" : BushingVendor.MCMASTER },
@@ -1885,6 +2073,7 @@ export const bushingTable = {
                             "1 in" : {
                                 "name" : "dimensions",
                                 "displayName" : "Dimensions",
+                                "default" : "1.125 in OD x 0.5 in",
                                 "entries" : {
                                     "1.125 in OD x 0.5 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_125_X_0_5, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_1", "dimensions" : "OD_1_125_X_0_5" }, "name" : "1 in Round Bronze Sleeve Bushing (1.125 in OD x 0.5 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.MCMASTER },
                                     "1.125 in OD x 0.75 in" : { "bore" : BushingBore.ROUND, "bushingType" : BushingType.SLEEVE, "dimensions" : BushingDimensions.OD_1_125_X_0_75, "material" : BushingMaterial.BRONZE, "product" : { "documentId" : "836cd26e60025118646fa104", "elementId" : "8f52468cad4f3e2b63793895", "configuration" : { "vendor" : "MCMASTER", "type" : "SLEEVE", "size" : "IN_1", "dimensions" : "OD_1_125_X_0_75" }, "name" : "1 in Round Bronze Sleeve Bushing (1.125 in OD x 0.75 in)" }, "size" : BushingSize.IN_1, "vendor" : BushingVendor.MCMASTER },
@@ -1904,6 +2093,7 @@ export const bushingTable = {
 export const hatTable = {
         "name" : "vendor",
         "displayName" : "Vendor",
+        "default" : "WCP",
         "entries" : {
             "WCP" : {
                 "name" : "bore",
@@ -1933,6 +2123,7 @@ export const hatTable = {
             "ThriftyBot" : {
                 "name" : "style",
                 "displayName" : "Style",
+                "default" : "Center",
                 "entries" : {
                     "Center" : { "holeDiameter" : 0.191 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "871d0cad06b1c23db69c5d1e", "elementId" : "e8df399a1b2167e8c4a352d0", "configuration" : { "vendor" : "THRIFTYBOT", "style" : "CENTER" }, "name" : "1.125\" OD Bearing Retention Hat (2\" C-C)" }, "thickness" : 0.125 * inch },
                     "End" : { "holeDiameter" : 0.1969 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "871d0cad06b1c23db69c5d1e", "elementId" : "e8df399a1b2167e8c4a352d0", "configuration" : { "vendor" : "THRIFTYBOT", "style" : "END" }, "name" : "1.125\" OD Inline Bearing Hat" }, "thickness" : 0.125 * inch },
@@ -1946,6 +2137,7 @@ export const hatTable = {
                     "0.875 in" : {
                         "name" : "style",
                         "displayName" : "Style",
+                        "default" : "Center",
                         "entries" : {
                             "Center" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "871d0cad06b1c23db69c5d1e", "elementId" : "e8df399a1b2167e8c4a352d0", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "CENTER", "size" : "OD_0_875" }, "name" : "0.875\" OD Bearing Symmetric Retention Plate" }, "thickness" : 0.125 * inch },
                             "End" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "871d0cad06b1c23db69c5d1e", "elementId" : "e8df399a1b2167e8c4a352d0", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "END", "size" : "OD_0_875" }, "name" : "0.875\" OD Bearing Inline Retention Plate" }, "thickness" : 0.125 * inch },
@@ -1954,6 +2146,7 @@ export const hatTable = {
                     "1.125 in" : {
                         "name" : "style",
                         "displayName" : "Style",
+                        "default" : "Center",
                         "entries" : {
                             "Center" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "871d0cad06b1c23db69c5d1e", "elementId" : "e8df399a1b2167e8c4a352d0", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "CENTER", "size" : "OD_1_125" }, "name" : "1.125\" OD Bearing Symmetric Retention Plate" }, "thickness" : 0.125 * inch },
                             "End" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "871d0cad06b1c23db69c5d1e", "elementId" : "e8df399a1b2167e8c4a352d0", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "END", "size" : "OD_1_125" }, "name" : "1.125\" OD Bearing Inline Retention Plate" }, "thickness" : 0.125 * inch },
@@ -1968,6 +2161,7 @@ export const hatTable = {
 export const screwTable = {
         "name" : "vendor",
         "displayName" : "Vendor",
+        "default" : "Generic",
         "entries" : {
             "Generic" : {
                 "name" : "head",
@@ -1977,10 +2171,12 @@ export const screwTable = {
                     "Socket head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK" }, "name" : "#10-32 Socket Head Screw" } },
                                     "5/32 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK", "length" : "IN_0_15625" }, "name" : "#10-32 x 5/32 in Socket Head Screw" } },
@@ -2023,6 +2219,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Socket Head Screw (Zinc plated)" } },
                                     "5/32 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "ZINC_PLATED", "length" : "IN_0_15625" }, "name" : "#10-32 x 5/32 in Socket Head Screw (Zinc plated)" } },
@@ -2065,6 +2262,7 @@ export const screwTable = {
                             "Stainless steel" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "STAINLESS" }, "name" : "#10-32 Socket Head Screw (Stainless steel)" } },
                                     "5/32 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "STAINLESS", "length" : "IN_0_15625" }, "name" : "#10-32 x 5/32 in Socket Head Screw (Stainless steel)" } },
@@ -2109,10 +2307,12 @@ export const screwTable = {
                     "Button head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK" }, "name" : "#10-32 Button Head Screw" } },
                                     "1/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK", "length" : "IN_0_125" }, "name" : "#10-32 x 1/8 in Button Head Screw" } },
@@ -2147,6 +2347,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Button Head Screw (Zinc plated)" } },
                                     "1/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ZINC_PLATED", "length" : "IN_0_125" }, "name" : "#10-32 x 1/8 in Button Head Screw (Zinc plated)" } },
@@ -2181,6 +2382,7 @@ export const screwTable = {
                             "Aluminum" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ALUMINUM" }, "name" : "#10-32 Button Head Screw (Aluminum)" } },
                                     "1/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ALUMINUM", "length" : "IN_0_125" }, "name" : "#10-32 x 1/8 in Button Head Screw (Aluminum)" } },
@@ -2215,6 +2417,7 @@ export const screwTable = {
                             "Stainless steel" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "STAINLESS" }, "name" : "#10-32 Button Head Screw (Stainless steel)" } },
                                     "1/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "STAINLESS", "length" : "IN_0_125" }, "name" : "#10-32 x 1/8 in Button Head Screw (Stainless steel)" } },
@@ -2251,10 +2454,12 @@ export const screwTable = {
                     "Flat head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "FLAT", "finish" : "BLACK" }, "name" : "#10-32 Flat Head Screw" } },
                                     "3/16 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "FLAT", "finish" : "BLACK", "length" : "IN_0_1875" }, "name" : "#10-32 x 3/16 in Flat Head Screw" } },
@@ -2285,6 +2490,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "FLAT", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Flat Head Screw (Zinc plated)" } },
                                     "3/16 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "FLAT", "finish" : "ZINC_PLATED", "length" : "IN_0_1875" }, "name" : "#10-32 x 3/16 in Flat Head Screw (Zinc plated)" } },
@@ -2315,6 +2521,7 @@ export const screwTable = {
                             "Stainless steel" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "FLAT", "finish" : "STAINLESS" }, "name" : "#10-32 Flat Head Screw (Stainless steel)" } },
                                     "3/16 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "head" : "FLAT", "finish" : "STAINLESS", "length" : "IN_0_1875" }, "name" : "#10-32 x 3/16 in Flat Head Screw (Stainless steel)" } },
@@ -2354,10 +2561,12 @@ export const screwTable = {
                     "Socket head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK" }, "name" : "#10-32 Socket Head Screw" } },
                                     "5/32 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK", "length" : "IN_0_15625" }, "name" : "#10-32 x 5/32 in Socket Head Screw" } },
@@ -2399,6 +2608,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Socket Head Screw (Zinc plated)" } },
                                     "3/16 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "ZINC_PLATED", "length" : "IN_0_1875" }, "name" : "#10-32 x 3/16 in Socket Head Screw (Zinc plated)" } },
@@ -2430,10 +2640,12 @@ export const screwTable = {
                     "Button head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK" }, "name" : "#10-32 Button Head Screw" } },
                                     "1/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK", "length" : "IN_0_125" }, "name" : "#10-32 x 1/8 in Button Head Screw" } },
@@ -2463,6 +2675,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Button Head Screw (Zinc plated)" } },
                                     "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ZINC_PLATED", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Button Head Screw (Zinc plated)" } },
@@ -2482,6 +2695,7 @@ export const screwTable = {
                             "Stainless steel" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "STAINLESS" }, "name" : "#10-32 Button Head Screw (Stainless steel)" } },
                                     "1/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "STAINLESS", "length" : "IN_0_125" }, "name" : "#10-32 x 1/8 in Button Head Screw (Stainless steel)" } },
@@ -2514,10 +2728,12 @@ export const screwTable = {
                     "Flat head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "FLAT", "finish" : "BLACK" }, "name" : "#10-32 Flat Head Screw" } },
                                     "3/16 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "FLAT", "finish" : "BLACK", "length" : "IN_0_1875" }, "name" : "#10-32 x 3/16 in Flat Head Screw" } },
@@ -2548,6 +2764,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "FLAT", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Flat Head Screw (Zinc plated)" } },
                                     "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "head" : "FLAT", "finish" : "ZINC_PLATED", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Flat Head Screw (Zinc plated)" } },
@@ -2575,6 +2792,7 @@ export const screwTable = {
                     "Socket head" : {
                         "name" : "length",
                         "displayName" : "Length",
+                        "default" : "Automatic",
                         "entries" : {
                             "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK" }, "name" : "#10-32 Socket Head Screw" } },
                             "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Socket Head Screw" } },
@@ -2599,10 +2817,12 @@ export const screwTable = {
                     "Button head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK" }, "name" : "#10-32 Button Head Screw" } },
                                     "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Button Head Screw" } },
@@ -2626,6 +2846,7 @@ export const screwTable = {
                             "Zinc plated" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Button Head Screw (Zinc plated)" } },
                                     "3/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ZINC_PLATED", "length" : "IN_0_375" }, "name" : "#10-32 x 3/8 in Button Head Screw (Zinc plated)" } },
@@ -2637,6 +2858,7 @@ export const screwTable = {
                     "Flat head" : {
                         "name" : "length",
                         "displayName" : "Length",
+                        "default" : "Automatic",
                         "entries" : {
                             "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "FLAT", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Flat Head Screw (Zinc plated)" } },
                             "1/2 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "REV", "size" : "NO_10_32", "head" : "FLAT", "finish" : "ZINC_PLATED", "length" : "IN_0_5" }, "name" : "#10-32 x 1/2 in Flat Head Screw (Zinc plated)" } },
@@ -2652,6 +2874,7 @@ export const screwTable = {
                     "Socket head" : {
                         "name" : "length",
                         "displayName" : "Length",
+                        "default" : "Automatic",
                         "entries" : {
                             "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "WCP", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK" }, "name" : "#10-32 Socket Head Screw" } },
                             "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "WCP", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Socket Head Screw" } },
@@ -2682,10 +2905,12 @@ export const screwTable = {
                     "Button head" : {
                         "name" : "finish",
                         "displayName" : "Finish",
+                        "default" : "Black",
                         "entries" : {
                             "Black" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "WCP", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK" }, "name" : "#10-32 Button Head Screw" } },
                                     "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "WCP", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Button Head Screw" } },
@@ -2714,6 +2939,7 @@ export const screwTable = {
                             "Aluminum" : {
                                 "name" : "length",
                                 "displayName" : "Length",
+                                "default" : "Automatic",
                                 "entries" : {
                                     "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "WCP", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ALUMINUM" }, "name" : "#10-32 Button Head Screw (Aluminum)" } },
                                     "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "WCP", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "ALUMINUM", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Button Head Screw (Aluminum)" } },
@@ -2733,6 +2959,7 @@ export const screwTable = {
                     "Socket head" : {
                         "name" : "length",
                         "displayName" : "Length",
+                        "default" : "Automatic",
                         "entries" : {
                             "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK" }, "name" : "#10-32 Socket Head Screw" } },
                             "1/4 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "head" : "SOCKET", "finish" : "BLACK", "length" : "IN_0_25" }, "name" : "#10-32 x 1/4 in Socket Head Screw" } },
@@ -2759,6 +2986,7 @@ export const screwTable = {
                     "Button head" : {
                         "name" : "length",
                         "displayName" : "Length",
+                        "default" : "Automatic",
                         "entries" : {
                             "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK" }, "name" : "#10-32 Button Head Screw" } },
                             "3/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "head" : "BUTTON", "finish" : "BLACK", "length" : "IN_0_375" }, "name" : "#10-32 x 3/8 in Button Head Screw" } },
@@ -2774,6 +3002,7 @@ export const screwTable = {
                     "Flat head" : {
                         "name" : "length",
                         "displayName" : "Length",
+                        "default" : "Automatic",
                         "entries" : {
                             "Automatic" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "head" : "FLAT", "finish" : "BLACK" }, "name" : "#10-32 Flat Head Screw" } },
                             "3/8 in" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "33a58862fedc0f265077f7dd", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "head" : "FLAT", "finish" : "BLACK", "length" : "IN_0_375" }, "name" : "#10-32 x 3/8 in Flat Head Screw" } },
@@ -2799,6 +3028,7 @@ export const nutTable = {
             "Generic" : {
                 "name" : "type",
                 "displayName" : "Nut",
+                "default" : "Nylock",
                 "entries" : {
                     "Nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "type" : "NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Nylock Nut" } },
                     "Thin nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "GENERIC", "size" : "NO_10_32", "type" : "THIN_NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Thin Nylock Nut" } },
@@ -2810,6 +3040,7 @@ export const nutTable = {
             "McMaster-Carr" : {
                 "name" : "type",
                 "displayName" : "Nut",
+                "default" : "Nylock",
                 "entries" : {
                     "Nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Nylock Nut" } },
                     "Thin nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "MCMASTER", "size" : "NO_10_32", "type" : "THIN_NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Thin Nylock Nut" } },
@@ -2823,6 +3054,7 @@ export const nutTable = {
             "AndyMark" : {
                 "name" : "type",
                 "displayName" : "Nut",
+                "default" : "Nylock",
                 "entries" : {
                     "Nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "type" : "NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Nylock Nut" } },
                     "Thin nylock" : { "product" : { "documentId" : "77461d97ef7c9d816f0c7351", "elementId" : "7ea1af35e52d2ba86db5870a", "configuration" : { "vendor" : "ANDYMARK", "size" : "NO_10_32", "type" : "THIN_NYLOCK", "finish" : "ZINC_PLATED" }, "name" : "#10-32 Thin Nylock Nut" } },

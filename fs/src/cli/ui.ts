@@ -15,7 +15,7 @@ import { scan, type Token } from "../lsp/scanner.ts";
 import type { Files } from "../util/files.ts";
 import { join } from "../util/path.ts";
 import { formatG, PyMap, pyEquals, pyRepr, pyStr, truthy } from "../util/py-values.ts";
-import { capitalize, htmlEscape, strip } from "../util/text.ts";
+import { capitalize, compareStrings, htmlEscape, strip } from "../util/text.ts";
 import { DIALOG_CSS, ICONS_SVG, ONSHAPE_ICONS, PAGE_CSS } from "./assets.ts";
 import { SetBy, type SetByLoader } from "./set-by.ts";
 import { evaluatorSetBy } from "./set-by-eval.ts";
@@ -1038,11 +1038,12 @@ export class DialogBuilder {
                 condition = true;
             }
             const branch = (truthy(condition) ? node.args[1] : node.args[2]) as Node | null;
-            if (branch !== null) this.walk(branch, scope, items, new PyMap());
             if (!truthy(condition)) {
-                // Onshape still shows the header of a group driven by a parameter which is off (but shown)
+                // Onshape still shows the header of a group driven by a parameter which is off (but shown), where the
+                // group is: before what an else branch shows
                 items.push(...this.drivingGroups(node.args[1], scope));
             }
+            if (branch !== null) this.walk(branch, scope, items, new PyMap());
         } else if (kind === "declare") {
             const [name, value] = node.args as [string, Node | null];
             scope.set(name, this.evaluator.value(value, scope));
@@ -1258,12 +1259,17 @@ export function lookupLevels(table: PyMap, choices: string[]): Level[] {
                     `The lookup table has no ${pyRepr(choices[index])} at level ${index + 1}; choose one of ${pyRepr(entries.keys())}.`
                 );
             }
-            choice = entries.keys()[0];
+            choice = firstKey(entries.keys());
         }
         levels.push([pyStr(node.get("displayName", node.get("name", ""))), pyStr(choice), entries.keys().map((entry) => pyStr(entry))]);
         node = entries.get(choice);
     }
     return levels;
+}
+
+/** Onshape's default for a level which names none: the first in key order, as FeatureScript maps are sorted. */
+export function firstKey(keys: readonly unknown[]): unknown {
+    return [...keys].sort((a, b) => compareStrings(pyStr(a), pyStr(b)))[0];
 }
 
 /**

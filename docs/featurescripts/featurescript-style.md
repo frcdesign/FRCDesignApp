@@ -136,6 +136,19 @@ export function robotFrameEditLogic(context is Context, id is Id, oldDefinition 
     ...
 ```
 
+- **Let the table say which options show parameters**: flag them in the table's definition
+  (`new Value("Custom", {}, null, "customBelt")`), and `fs gen` writes a function of a path true when it chooses any of them
+  (`showsCustomBelt(path)`, in any of that file's tables), so the "Set By" function only says which path is in use:
+
+  ```
+  export function isCustomBeltChosen(definition is map) returns boolean
+  {
+      return showsCustomBelt(getBeltTableAndPath(definition).path);
+  }
+  ```
+
+  The hidden parameter and the line setting it in editing logic are still the feature's (Onshape needs both), and
+  `fs check --fix` adds the line.
 - **Always recompute it**, rather than when some parameters change: there's no list of them to keep up to date, and a
   lookup is cheap. Editing logic must declare `isCreating` to run on every change (see "Editing logic and
   manipulator change functions").
@@ -257,6 +270,32 @@ feature runs. Don't read or set it anywhere; a click only reaches editing logic,
   couldn't, would have to be stored in a hidden parameter (a status enum) for the body to report, a boomerang to
   avoid. Report what the dialog's state calls for instead, in the body ("Click add ribs to add the highlighted ribs."
   while Quick rib's Quick add has selections), and let a click do nothing when there's nothing to do.
+
+## Defaults
+
+Default to the most common real option, never Custom: a lookup table level defaults to its first entry as written
+(list the most common first, and Custom last), and an enum to its first value or its `"Default"`. `fs gen` writes each
+level's `"default"` into the table, as without one Onshape picks the first in key order (FeatureScript maps are
+sorted, so "Custom" before "REV" and "goBILDA"). Offer Custom only where something custom exists: not for a closed
+system like REV's RT25 belts.
+
+## Simplification
+
+A feature which can build something lighter (without teeth, pockets, and other detail) allows simplification, so a
+large robot regenerates faster: `simplificationPredicate` (`core/simplify.fs`) declares Allow simplification, in the
+feature's last group, and the body builds simplified while `isSimplified(context, definition)`: it's allowed, and the
+Part Studio's Simplified configuration variable is on. Its annotation says so with `"Simplification" : true` (ours,
+which Onshape ignores), which `fs release` writes into the feature's manifest entry for the FeatureScripts tab, and
+which `fs check` requires exactly when the feature has Allow simplification. Robot pulley and Robot sprocket build
+their pitch circles, without teeth. Mass changes when a part's simplified, so nothing should be measured from a
+simplified configuration.
+
+## Library parts (Auto Assembly)
+
+A feature can build an Auto Assembly body for an FRCDesignLib part: `makeAutoAssemblyBody` (`core/autoAssembly.fs`)
+declares the part on it, and `addRoundAutoAssemblyBody` makes a pulley's or sprocket's. The parts to choose from are a
+product table generated from a snapshot of the library (`fs/src/cli/library-products.ts`; see
+`released/belt/pulleyProducts.ts`). See [auto-assembly.md](auto-assembly.md).
 
 ## Remember previous values
 
@@ -481,6 +520,10 @@ feature shows what failed itself (see "Failing, and carrying on").
   an operation which worked may have used up what a later error wants to show: a boolean consumes its tools, and its
   targets become its result. Show the user's selections instead (they're always there), or rebuild what was used up
   under another id, show it, and delete it, as std's `processNewBodyIfNeeded` does with its `reconstructOp`.
+- **Draw what's being laid out before checking it**: a feature which lays something out (a belt's or chain's path)
+  adds its manipulators and draws it first, so an error about it shows it, wrong as it is (a belt on the wrong side of
+  a pulley), rather than nothing. Where there's nothing to draw (no path around circles inside each other), show what
+  it's laid out from: `sketchCircles` and `sketchOpenPath` in `core/loop.fs` sketch them for an error's entities.
 - **Check for nothing left after each step which can leave nothing**: an enclose, a boolean, a filter. An empty
   result isn't an error to the operations after it, so without a check the feature carries on, does nothing, and
   ends with no result and no useful message. Throw at the step which emptied it, saying why, and showing what's left

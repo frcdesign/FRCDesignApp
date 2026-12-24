@@ -122,7 +122,8 @@ function lookupLevels(tree, path) {
     const names = node.entries.map(([name]) => name);
     let choice = choices[levels.length] ?? node.default;
     if (!names.includes(choice)) {
-      choice = names[0];
+      // Onshape's default without one: the first in key order, as FeatureScript maps are sorted
+      choice = names.includes(node.default) ? node.default : [...names].sort()[0];
     }
     levels.push([node, choice]);
     node = node.entries[names.indexOf(choice)][1];
@@ -142,13 +143,14 @@ function setting(key) {
 }
 
 // A parameter's setting editing logic would set from its "Set By" function (see fs_cli.set_by.SetBy.tree): following
-// the tree by the settings of the parameters it read
+// the tree by the settings of the parameters it read, and for a lookup table, by its choice at the level a node names
 function setByValue(node) {
   while (node && node.k !== undefined) {
     const parameter = DIALOG.parameters[node.k];
     let value = parameter ? setting(node.k) : undefined;
     if (parameter && parameter.kind === "lookup" && parameter.tree) {
-      value = lookupLevels(parameter.tree, value).map(([, choice]) => choice).join(" > ");
+      const levels = lookupLevels(parameter.tree, value);
+      value = (levels.find(([level]) => level.name === node.l) ?? [])[1];
     }
     node = node.b[value];
   }
@@ -191,7 +193,8 @@ function shownItems(nodes, out, shown) {
       if (condition === U) {
         condition = true;
       }
-      shownItems(truthy(condition) ? node.a : node.b, out, shown);
+      // A group driven by a parameter which is off (but shown) still shows its header, where it is: before what an
+      // else branch shows
       if (!truthy(condition)) {
         for (const group of node.dg) {
           if (shown.has(group.drive)) {
@@ -199,6 +202,7 @@ function shownItems(nodes, out, shown) {
           }
         }
       }
+      shownItems(truthy(condition) ? node.a : node.b, out, shown);
     }
   }
 }

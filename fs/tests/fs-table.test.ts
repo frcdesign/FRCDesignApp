@@ -94,7 +94,8 @@ it("command", () => {
     findUses(evaluator.files, tables, config.codeDir);
     const out = toText(tables) + "\n";
     expect(out.startsWith(`TEST_TABLE  (${BENCH}, 4 rows)\nUsed by: ${BENCH}: Lookup table\n`)).toBe(true);
-    expect(out).toContain("WCP *   3/8 in.    Rounded *  3");
+    // REV: without a default, the first vendor in key order, as Onshape picks
+    expect(out).toContain("REV *   1/2 in. *             4");
 });
 
 it("lookup parameters", () => {
@@ -106,7 +107,8 @@ it("lookup parameters", () => {
 });
 
 it("options are shown as the dialog shows them", () => {
-    // In the order they're written, with a level's first option its default when it names none
+    // In the order they're written, with a level's first option in key order its default when it names none, as
+    // Onshape picks (FeatureScript maps are sorted): "#10" before "#8"
     const written = {
         name: "size",
         displayName: "Size",
@@ -117,8 +119,8 @@ it("options are shown as the dialog shows them", () => {
     };
     const shown = options("sizes", "sizes.fs", written);
     expect(shown.rows.map((row) => row.path)).toEqual([["#8", "32"], ["#8", "36"], ["#10", "24"], ["#10", "32"]]);
-    expect(shown.rows.map((row) => row.defaults)).toEqual([[true, true], [true, false], [false, false], [false, true]]);
-    expect(shown.rows.map((row) => row.isDefault)).toEqual([true, false, false, false]);
+    expect(shown.rows.map((row) => row.defaults)).toEqual([[false, true], [false, false], [true, false], [true, true]]);
+    expect(shown.rows.map((row) => row.isDefault)).toEqual([false, false, false, true]);
     // Values are matched to them by path
     const merged = withValues(shown, table());
     expect(entries(merged.rows[3]!.values)).toEqual({ diameter: "0.19 in", color: "#ff0080" });

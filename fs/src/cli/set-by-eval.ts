@@ -6,26 +6,24 @@ import type { Files } from "../util/files.ts";
 import { dirname } from "../util/path.ts";
 import type { PyMap } from "../util/py-values.ts";
 import { loadConfig } from "./config.ts";
-import { NeedKey, type SetByLoader, type SetByRuntime } from "./set-by.ts";
+import { NeedKey, NeedLevel, type SetByLoader, type SetByRuntime } from "./set-by.ts";
 
-/**
- * A definition map's entries (see `FSMap`), which throw `NeedKey` for a parameter in `open` (not chosen yet) when it's
- * read.
- */
+/** A map's entries (see `FSMap`), which throw `need(key)` for a key in `open` (not chosen yet) when it's read. */
 class Reads extends Map<string, Entry> {
     constructor(
         entries: Iterable<readonly [string, Entry]>,
-        public open: ReadonlySet<string>
+        public open: ReadonlySet<string>,
+        public need: (key: string) => Error
     ) {
         super(entries);
     }
 
     copied(): Reads {
-        return new Reads(this, this.open);
+        return new Reads(this, this.open, this.need);
     }
 
     private check(key: string): void {
-        if (this.open?.has(key) && !super.has(key)) throw new NeedKey(key.slice(1));
+        if (this.open?.has(key) && !super.has(key)) throw this.need(key.slice(1));
     }
 
     override get(key: string): Entry | undefined {
@@ -70,13 +68,19 @@ export function evaluatorSetBy(files: Files): SetByLoader {
         for (const loaded of evaluator.interpreter.modules.keys()) {
             if (!times.has(loaded)) times.set(loaded, statKey(files, loaded));
         }
+        let pathType: FSMap["tag"];
         return {
             enumValue: (type, value) => evaluator.eval(`${type}.${value}`, module),
             lookupPath: (levels: PyMap) => evaluator.eval("path as LookupTablePath", module, { path: new Map(levels.items()) }),
+            partialPath(key, levels, open) {
+                pathType ??= (evaluator.eval("{} as LookupTablePath", module) as FSMap).tag;
+                const entries: [string, Entry][] = levels.items().map(([level, choice]) => [keyOf(level as Value), [level as Value, choice as Value]]);
+                return new FSMap(new Reads(entries, new Set([...open].map((level) => keyOf(level))), () => new NeedLevel(key)), pathType);
+            },
             run(fn, chosen, open) {
                 const entries: [string, Entry][] = [];
                 for (const [key, value] of chosen) if (value !== undefined) entries.push([keyOf(key), [key, value as Value]]);
-                const definition = new FSMap(new Reads(entries, new Set([...open].map((key) => keyOf(key)))));
+                const definition = new FSMap(new Reads(entries, new Set([...open].map((key) => keyOf(key))), (key) => new NeedKey(key)));
                 return evaluator.eval(`${fn}(definition)`, module, { definition });
             }
         };

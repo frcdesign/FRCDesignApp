@@ -150,6 +150,7 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         modelOf(args[0]).abort(idParts(args[1]));
         return undefined;
     });
+    set("getLastActiveId", (_, args) => new FSArray([...modelOf(args[0]).activeFeature()]));
     set("functionGetFeatureStatus", (_, args) => {
         return modelOf(args[0]).statuses.get(keyOfId(idParts(args[1]))) ?? FSMap.of([["statusType", "OK"], ["statusEnum", "NO_ERROR"]]);
     });

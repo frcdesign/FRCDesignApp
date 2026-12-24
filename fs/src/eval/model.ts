@@ -244,6 +244,12 @@ export class GeometryModel {
         });
     }
 
+    /** The feature being run: the innermost started and not yet ended. */
+    activeFeature(): FeatureId {
+        const key = [...this.snapshots.keys()].at(-1);
+        return key === undefined ? [] : (JSON.parse(key) as FeatureId);
+    }
+
     end(feature: FeatureId): void {
         this.snapshots.delete(keyOfId(feature));
     }
