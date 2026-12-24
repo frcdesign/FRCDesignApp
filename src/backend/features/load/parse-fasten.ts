@@ -5,6 +5,7 @@ import { getAssembly } from "../../lib/onshape/endpoints/assemblies";
 import { getFeatures } from "../../lib/onshape/endpoints/part-studios";
 import { type BuildIssue, BuildIssueType } from "../build-checker/issues";
 import { type GeneratedFeature } from "../generated-parts/manifest";
+import { definitionKey } from "../auto-assembly/assembly";
 
 import { OnshapeApi } from "../../lib/onshape/client";
 import {
@@ -132,6 +133,13 @@ function searchFeatures(
     return undefined;
 }
 
+/** A part's studio, configuration and edit, and which of its parts it is. */
+function partKey(
+    part: Parameters<typeof definitionKey>[0] & { partId?: string }
+): string {
+    return `${definitionKey(part)}|${part.partId}`;
+}
+
 export function findAssemblyMateConnector(
     rawAssemblyInfo: OnshapeAssemblyDefinition
 ): FastenInfo | undefined {
@@ -142,16 +150,19 @@ export function findAssemblyMateConnector(
     );
     if (fromFeatures) return fromFeatures;
 
-    const parts = rawAssemblyInfo.parts;
-    const subAssemblies = rawAssemblyInfo.subAssemblies;
-    let partCounter = 0;
-    let subAssemblyCounter = 0;
+    // Each list holds a part or subassembly once, however many instances it has.
+    const parts = new Map(
+        rawAssemblyInfo.parts.map((part) => [partKey(part), part])
+    );
+    const subAssemblies = new Map(
+        rawAssemblyInfo.subAssemblies.map((sub) => [definitionKey(sub), sub])
+    );
 
     for (const instance of rootAssembly.instances) {
         const path = [instance.id];
         if (instance.type === "Part") {
-            const part = parts[partCounter++];
-            const mateConnectors = part.mateConnectors ?? [];
+            const mateConnectors =
+                parts.get(partKey(instance))?.mateConnectors ?? [];
             if (mateConnectors.length > 0) {
                 return {
                     mateConnectorId: mateConnectors[0].featureId,
@@ -160,9 +171,8 @@ export function findAssemblyMateConnector(
                 };
             }
         } else if (instance.type === "Assembly") {
-            const subAssembly = subAssemblies[subAssemblyCounter++];
             const found = searchFeatures(
-                subAssembly.features,
+                subAssemblies.get(definitionKey(instance))?.features ?? [],
                 MateLocation.Subassembly,
                 path
             );

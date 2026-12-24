@@ -115,6 +115,11 @@ The testbench's **Copy tab** tries both
   studio whose parts include a composite (`bodyType: "composite"`) beside the
   parts it is made of; the composite is the one to use, and its constituents
   are ignored — _observed_.
+- **An assembly definition lists each distinct part and subassembly once**, in
+  `parts` and `subAssemblies`, nested ones included, however many instances it
+  has. An instance finds its entry by tab, configuration, microversion and part
+  id, never by position — _documented_ (`BTAssemblyDefinitionInfo` in
+  <https://cad.onshape.com/api/openapi>).
 - A part studio's thumbnail is rendered when it is saved, and can still be
   being written out just after — _observed_.
 - A document's list of elements can leave out a tab created seconds before,

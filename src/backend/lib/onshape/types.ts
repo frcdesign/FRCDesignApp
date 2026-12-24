@@ -284,17 +284,19 @@ export interface OnshapeOccurrence {
     transform: number[];
 }
 
-/** A part in the assembly's flattened `parts` list. */
+/** A part in the assembly's flattened `parts` list, there once however many instances it has. */
 interface OnshapeAssemblyPart {
     mateConnectors?: { featureId: string }[];
     documentId?: string;
     elementId?: string;
     partId?: string;
     configuration?: string;
+    fullConfiguration?: string;
     documentVersion?: string;
+    documentMicroversion?: string;
 }
 
-/** A subassembly in the assembly's flattened `subAssemblies` list. */
+/** A subassembly in the assembly's flattened `subAssemblies` list, there once like a part. */
 interface OnshapeSubAssembly {
     features: OnshapeAssemblyFeature[];
     /** Which tab and configuration it is, as an Assembly instance names it. */
