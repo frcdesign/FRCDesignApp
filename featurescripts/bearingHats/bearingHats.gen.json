@@ -24,6 +24,7 @@
           "name": "0.875\" OD Bearing Retention Plate (1.25\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0487",
+          "url": "https://wcproducts.com/products/wcp-0487",
           "material": "Aluminum - 6061"
         },
         {
@@ -39,6 +40,7 @@
           "name": "0.875\" OD Bearing Retention Plate (2\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0327",
+          "url": "https://wcproducts.com/products/wcp-0327",
           "material": "Aluminum - 6061"
         },
         {
@@ -54,6 +56,7 @@
           "name": "1.125\" OD Bearing Retention Plate (1.5\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0488",
+          "url": "https://wcproducts.com/products/wcp-0488",
           "material": "Aluminum - 6061"
         },
         {
@@ -69,6 +72,7 @@
           "name": "1.125\" OD Bearing Retention Plate (2\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0328",
+          "url": "https://wcproducts.com/products/wcp-0328",
           "material": "Aluminum - 6061"
         },
         {
@@ -84,6 +88,7 @@
           "name": "0.875\" OD Bearing Roller Center Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0105",
+          "url": "https://wcproducts.com/products/wcp-0105",
           "material": "Aluminum - 6061"
         },
         {
@@ -99,6 +104,7 @@
           "name": "0.875\" OD Bearing Roller End Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0104",
+          "url": "https://wcproducts.com/products/wcp-0104",
           "material": "Aluminum - 6061"
         },
         {
@@ -114,6 +120,7 @@
           "name": "1.125\" OD Bearing Roller Center Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0476",
+          "url": "https://wcproducts.com/products/wcp-0476",
           "material": "Aluminum - 6061"
         },
         {
@@ -129,6 +136,7 @@
           "name": "1.125\" OD Bearing Roller End Plate",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0475",
+          "url": "https://wcproducts.com/products/wcp-0475",
           "material": "Aluminum - 6061"
         },
         {
@@ -144,6 +152,7 @@
           "name": "1.125\" OD Bearing Retention Hat (2\" C-C)",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0059",
+          "url": "https://www.thethriftybot.com/products/qty-4-bearing-retention-hats",
           "material": "Aluminum - 6061"
         },
         {
@@ -159,6 +168,7 @@
           "name": "1.125\" OD Inline Bearing Hat",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0101",
+          "url": "https://www.thethriftybot.com/products/qty-4-inline-bearing-hats",
           "material": "Aluminum - 6061"
         },
         {
@@ -174,6 +184,7 @@
           "name": "0.875\" OD Bearing Symmetric Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5669",
+          "url": "https://andymark.com/products/bearing-retention-and-mount-plates",
           "material": "Aluminum - 6061"
         },
         {
@@ -189,6 +200,7 @@
           "name": "1.125\" OD Bearing Symmetric Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5273a",
+          "url": "https://andymark.com/products/bearing-retention-and-mount-plates",
           "material": "Aluminum - 6061"
         },
         {
@@ -204,6 +216,7 @@
           "name": "0.875\" OD Bearing Symmetric Mount Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5671",
+          "url": "https://andymark.com/products/bearing-retention-and-mount-plates",
           "material": "Aluminum - 6061"
         },
         {
@@ -219,6 +232,7 @@
           "name": "1.125\" OD Bearing Symmetric Mount Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5670",
+          "url": "https://andymark.com/products/bearing-retention-and-mount-plates",
           "material": "Aluminum - 6061"
         },
         {
@@ -234,6 +248,7 @@
           "name": "0.875\" OD Bearing Inline Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5668",
+          "url": "https://andymark.com/products/bearing-retention-and-mount-plates",
           "material": "Aluminum - 6061"
         },
         {
@@ -249,6 +264,7 @@
           "name": "1.125\" OD Bearing Inline Retention Plate",
           "vendor": "AndyMark",
           "partNumber": "am-5667",
+          "url": "https://andymark.com/products/bearing-retention-and-mount-plates",
           "material": "Aluminum - 6061"
         },
         {
@@ -264,6 +280,7 @@
           "name": "Bearing Retaining Plate",
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2286",
+          "url": "https://www.revrobotics.com/rev-21-2286/",
           "material": "Nylon 6/6"
         }
       ]

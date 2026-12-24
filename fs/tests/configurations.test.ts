@@ -201,6 +201,7 @@ describe("configurations", () => {
         expect(withParts).toContain('<figure class="picture">');
         expect(withParts).not.toContain('class="studios"');
         expect(withParts).toContain("OPEN_SETTINGS = {&quot;size&quot;:&quot;A&quot;};");
-        expect(withParts).toContain("&lt;Part&gt;");
+        expect(withParts).toContain('"name":"\\u003cPart>"');
+        expect(withParts).not.toContain("<Part>");
     });
 });

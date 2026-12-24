@@ -3,7 +3,7 @@ import { Vendor } from "../library/vendors";
 import { NUT_MANIFEST } from "../../../__test_utils__/generated-fixtures";
 import { parseOnshapeConfiguration } from "../load/parse-configuration";
 import { type OnshapeConfigurationResponse } from "../../lib/onshape/types";
-import { generatedConfiguration } from "./records";
+import { generatedConfiguration, releasedConfiguration } from "./records";
 import { parseRecords } from "./manifest";
 import { searchRecordsOf } from "../search/records";
 
@@ -15,6 +15,30 @@ const parameters = parseOnshapeConfiguration({
     ...NUT_MANIFEST.studios.nut.configuration,
     btType: "BTConfigurationResponse-2019"
 } as unknown as OnshapeConfigurationResponse);
+
+describe("releasedConfiguration", () => {
+    it("puts each parameter in the group its record does", () => {
+        const { configuration, records } = NUT_MANIFEST.studios.nut;
+        const released = releasedConfiguration(
+            {
+                configuration,
+                records,
+                groups: [
+                    { name: "Shape", driver: "size", inputs: ["size", "type"] }
+                ]
+            },
+            "fasteners/nut"
+        );
+        const group = { name: "Shape", driver: "size" };
+        expect(released.parameters.map(({ id, group }) => [id, group])).toEqual(
+            [
+                ["vendor", undefined],
+                ["size", group],
+                ["type", group]
+            ]
+        );
+    });
+});
 
 describe("generatedConfiguration", () => {
     it("is the default's part, every other configuration's, and their vendors", () => {

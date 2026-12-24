@@ -5,7 +5,8 @@ import { ReactNode } from "react";
 import type { RecentInsert } from "@backend/features/recents/contract";
 import { InsertableOut } from "@backend/features/library/contract";
 import { UseSource } from "@backend/features/analytics/usage";
-import { openInsertMenu } from "../../insert/open-insert-menu";
+import { openInsertMenuFromRow } from "../../insert/open-insert-menu";
+import { useQuickInsert } from "../../insert/quick-insert";
 import {
     SavePartButton,
     SavePartItem
@@ -43,6 +44,13 @@ export function RecentCard(props: RecentCardProps): ReactNode {
         insertable.elementType
     );
 
+    const quickInsert = useQuickInsert({
+        insertable,
+        selection: recent.selection,
+        isSaved,
+        source: UseSource.RECENTS
+    });
+
     if (isHidden) {
         return null;
     }
@@ -59,12 +67,14 @@ export function RecentCard(props: RecentCardProps): ReactNode {
 
     return (
         <ItemRow
-            onClick={() => {
+            onClick={(event) => {
                 if (isAssemblyInPartStudio) {
                     openCannotDeriveAssemblyAlert();
                     return;
                 }
-                openInsertMenu({
+                openInsertMenuFromRow({
+                    event,
+                    quickInsert,
                     insertable,
                     initialSelection: recent.selection,
                     configurationKey: recent.configurationKey,

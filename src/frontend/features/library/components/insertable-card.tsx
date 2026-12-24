@@ -1,5 +1,5 @@
 import { Group } from "@mantine/core";
-import { PropsWithChildren, ReactNode } from "react";
+import { type MouseEvent, PropsWithChildren, ReactNode } from "react";
 import { InsertableOut } from "@backend/features/library/contract";
 import {
     type ConfigurationKey,
@@ -30,7 +30,8 @@ import { DownloadStepMenuSection } from "../../download/components/download-step
 import { ConfigurationHoverCard } from "../../insert/components/configuration-hover-card";
 import { openCannotDeriveAssemblyAlert } from "../../../components/alerts";
 import { useIsAssemblyInPartStudio } from "../../insert/insert-hooks";
-import { openInsertMenu } from "../../insert/open-insert-menu";
+import { openInsertMenuFromRow } from "../../insert/open-insert-menu";
+import { useQuickInsert } from "../../insert/quick-insert";
 import { useSavedPartsFor } from "../../saved-parts/queries";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { UseSource } from "@backend/features/analytics/usage";
@@ -66,6 +67,13 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
         insertable.elementType
     );
 
+    const quickInsert = useQuickInsert({
+        insertable,
+        selection: match?.values,
+        isSaved,
+        source
+    });
+
     // Every part's menu offers Report an issue, so opening any one sees it.
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
     const markReportOpened = useMarkHintSeen(Hint.OPENED_REPORT_ISSUE);
@@ -77,13 +85,15 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
     // What the hit names, for inserting and for prefilling the menu.
     const hitSelection = match?.values;
 
-    const openMenu = () => {
+    const openMenu = (event: MouseEvent) => {
         props.onClick?.();
         if (isAssemblyInPartStudio) {
             openCannotDeriveAssemblyAlert();
             return;
         }
-        openInsertMenu({
+        openInsertMenuFromRow({
+            event,
+            quickInsert,
             insertable,
             initialSelection: hitSelection,
             configurationKey: match?.configurationKey,

@@ -1,9 +1,14 @@
 import type { PartFileKind } from "@backend/features/generated-parts/render-contract";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
 import type { RenderReply, RenderRequest } from "./worker-protocol";
 
 /** The configuration doesn't build, so no render of it will. */
 export class UnbuildableError extends Error {
-    constructor(message: string) {
+    constructor(
+        message: string,
+        /** The feature's own error, with what it shows of what's wrong; none where it broke instead. */
+        readonly refusal?: PageMesh
+    ) {
         super(message);
         this.name = "UnbuildableError";
         Object.setPrototypeOf(this, new.target.prototype);
@@ -16,13 +21,23 @@ interface Pending {
     reject: (error: Error) => void;
 }
 
+let startWorker = () =>
+    new Worker(new URL("./render-worker.ts", import.meta.url), {
+        type: "module"
+    });
+
+/** For the part preview, which has no server to load the app's worker from. */
+export function setRenderWorker(start: () => Worker): void {
+    startWorker = start;
+}
+
 let worker: Worker | undefined;
 let nextId = 0;
 const pending = new Map<number, Pending>();
 
 function replyError(reply: Extract<RenderReply, { error: string }>): Error {
     const error = reply.unbuildable
-        ? new UnbuildableError(reply.error)
+        ? new UnbuildableError(reply.error, reply.refusal)
         : new Error(reply.error);
     error.stack = reply.stack ?? error.stack;
     return error;
@@ -39,9 +54,7 @@ function restartWorker(): void {
 
 function getWorker(): Worker {
     if (worker === undefined) {
-        worker = new Worker(new URL("./render-worker.ts", import.meta.url), {
-            type: "module"
-        });
+        worker = startWorker();
         worker.onmessage = (event: MessageEvent<RenderReply>) => {
             const reply = event.data;
             const waiting = pending.get(reply.id);

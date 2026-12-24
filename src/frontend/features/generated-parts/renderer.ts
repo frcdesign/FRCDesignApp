@@ -17,7 +17,7 @@ import type {
     Selection
 } from "@backend/features/configurations/contract";
 import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
-import { apiPost } from "../../lib/api-client";
+import { apiPost, baseHeaders } from "../../lib/api-client";
 import { renderInWorker, UnbuildableError } from "./worker-client";
 
 export { UnbuildableError };
@@ -37,10 +37,7 @@ function cacheUrl(ticket: RenderTicketOut, kind: PartFileKind): string {
                 `${encodeURIComponent(id)}=${encodeURIComponent(option)}`
         )
         .join("&");
-    return new URL(
-        `/__generated-parts/${ticket.release}/r${ticket.rendererVersion}/${ticket.studio}/${kind}?${choices}`,
-        window.location.origin
-    ).href;
+    return `/__generated-parts/${ticket.release}/r${ticket.rendererVersion}/${ticket.studio}/${kind}?${choices}`;
 }
 
 /** Cache Storage is missing outside a secure context and may refuse in a private window: a miss, then. */
@@ -111,6 +108,7 @@ async function upload(
     const response = await fetch(`/api/generated-parts/files/${kind}`, {
         method: "PUT",
         headers: {
+            ...baseHeaders(),
             [RENDER_TICKET_HEADER]: ticket,
             [CONTENT_SHA256_HEADER]: await sha256Hex(body)
         },
@@ -145,6 +143,9 @@ function reportFailure(
     }).catch(() => undefined);
 }
 
+/** The last configuration its feature refused: its thumbnail and its model both ask for it. */
+let lastRefused: { url: string; error: UnbuildableError } | undefined;
+
 /** A crash is tried once more, in the new worker it leaves. */
 async function renderWithRetry(
     insertableId: string,
@@ -156,6 +157,10 @@ async function renderWithRetry(
             return await renderInWorker(request);
         } catch (error) {
             const unbuildable = error instanceof UnbuildableError;
+            // What someone typed is wrong, not the renderer.
+            if (unbuildable && error.refusal !== undefined) {
+                throw error;
+            }
             reportFailure(
                 insertableId,
                 selection,
@@ -223,10 +228,19 @@ async function render(
     const kept = await readKept(cache, ticket);
     let files = kept;
     if (ticket.missing.some((kind) => kept[kind] === undefined)) {
+        const url = cacheUrl(ticket, PartFileKind.MESH);
+        if (lastRefused?.url === url) {
+            throw lastRefused.error;
+        }
         const rendered = await renderWithRetry(insertableId, selection, {
             sourceUrl: ticket.sourceUrl,
             studio: ticket.studio,
             choices: ticket.choices
+        }).catch((error: unknown) => {
+            if (error instanceof UnbuildableError && error.refusal) {
+                lastRefused = { url, error };
+            }
+            throw error;
         });
         // Kept once it can be: nothing waits on it
         void keep(cache, ticket, rendered);
@@ -283,16 +297,28 @@ export async function renderMissing(
     return (await renderShared(insertableId, selection)).files;
 }
 
-/** The configuration's mesh: the server's, or else this browser's render, shared with any render of it running. */
+/**
+ * The configuration's mesh: the server's, or else this browser's render, shared with any render of it running. One its
+ * feature refuses has the feature's error as its status, and what's wrong as its highlights.
+ */
 export async function loadMesh(
     insertableId: string,
     selection: PartialSelection,
     signal?: AbortSignal
 ): Promise<PageMesh> {
-    const { ticket, files } = await renderShared(insertableId, selection);
-    const rendered = files[PartFileKind.MESH];
-    if (rendered !== undefined) {
-        return JSON.parse(new TextDecoder().decode(rendered)) as PageMesh;
+    let rendered: Rendered;
+    try {
+        rendered = await renderShared(insertableId, selection);
+    } catch (error) {
+        if (error instanceof UnbuildableError && error.refusal) {
+            return error.refusal;
+        }
+        throw error;
+    }
+    const { ticket, files } = rendered;
+    const mesh = files[PartFileKind.MESH];
+    if (mesh !== undefined) {
+        return JSON.parse(new TextDecoder().decode(mesh)) as PageMesh;
     }
     const response = await fetch(ticket.meshUrl, { signal });
     if (!response.ok) {

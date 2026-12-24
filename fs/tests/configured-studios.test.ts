@@ -396,6 +396,57 @@ describe("configured studios", () => {
         expect(() => I("color", "Color", "color", [], { kind: "text" })).toThrow(/default/);
     });
 
+    it("a quantity is a length or angle typed in, in any unit, held in its own", () => {
+        const bore = I("bore", "Bore", "bore", [], { kind: "quantity", unit: "in", min: 0.1, max: 2, default: "0.375 in" });
+        const angle = I("angle", "Angle", "angle", [], { kind: "quantity", unit: "deg", min: 0, max: 60, default: "25 deg" });
+        const pulley = new ConfiguredStudio({ name: "pulley", feature: "pulley", inputs: [bore, angle] });
+        const [length, degrees] = pulley.configurationBody().configurationParameters as [Json, Json];
+        expect([length.btType, length.quantityType, length.rangeAndDefault]).toEqual([
+            "BTMConfigurationParameterQuantity-1826",
+            "LENGTH",
+            { btType: "BTQuantityRange-181", units: "inch", minValue: 0.1, maxValue: 2, defaultValue: 0.375 }
+        ]);
+        expect([degrees.quantityType, degrees.rangeAndDefault.units]).toEqual(["ANGLE", "degree"]);
+        expect(pulley.configuredParameters()[0]).toEqual({ btType: "BTMParameterQuantity-147", parameterId: "bore", expression: "#bore" });
+        // Its ends are in range in any unit
+        expect(["0.1 in", "50.8 mm", ".5 in", "50.9 mm", "0.5", "30 deg", "1 + 1 in"].map((value) => bore.takes(value))).toEqual([
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+        ]);
+        expect([bore.spelled("12.7 mm"), bore.spelled("0.50 inch")]).toEqual(["0.5 in", "0.5 in"]);
+        expect(() => bore.replace({ default: "3 in" })).toThrow(/a length from 0.1 in to 2 in/);
+        expect(() => bore.replace({ unit: undefined })).toThrow(/unit/);
+    });
+
+    it("a typed input shows by one condition, which can name a checkbox", () => {
+        const flanged = I("flanged", "Flanged", "flanged", [], { kind: "boolean", default: "true" });
+        const width = I("width", "Flange width", "width", [], {
+            kind: "quantity",
+            unit: "mm",
+            min: 0,
+            max: 5,
+            default: "1 mm",
+            shownWhen: [{ flanged: "true" }]
+        });
+        const pulley = new ConfiguredStudio({ name: "pulley", feature: "pulley", inputs: [flanged, width] });
+        // A checkbox's state stands alone in the AND, as Onshape's UI writes it
+        expect(pulley.configurationBody().configurationParameters[1].visibilityCondition).toEqual(logical("AND", equal("flanged", "true")));
+        expect(pulley.problems()).toEqual([]);
+        expect(pulley.combinations()).toEqual([{ flanged: "false" }, { flanged: "true" }]);
+        expect(() => new ConfiguredStudio({ name: "p", feature: "p", inputs: [flanged, width.replace({ shownWhen: [{ flanged: "yes" }] })] })).toThrow(
+            /unknown flanged=yes/
+        );
+        const either = width.replace({ shownWhen: [{ size: "A", flanged: "true" }, { size: "B", flanged: "false" }] });
+        expect(() => new ConfiguredStudio({ name: "p", feature: "p", inputs: [studio().inputs[0]!, flanged, either] })).toThrow(
+            /typed input width needs 2 conditions/
+        );
+    });
+
     it("combinations are what the configuration shows", () => {
         // L1 shows with any size, L2 only with B, L3 with either
         expect(studio().combinations()).toEqual([
@@ -822,6 +873,37 @@ describe("configured studios", () => {
         expect(diagnosis.accepted).toEqual(["an empty configuration", "the inputs, with no conditions"]);
         expect(diagnosis.refused?.[1]).toContain("feature list becoming invalid");
         expect(diagnosis.elementId).toBe("new");
+    });
+
+    describe("groups", () => {
+        const on = [{ boss: "true" }];
+        const grouped = (...groups: { name: string; driver?: string; inputs: string[] }[]) =>
+            new ConfiguredStudio({
+                name: "s",
+                feature: "f",
+                groups,
+                inputs: [
+                    I("size", "Size", "size", [O("A", "A", "A"), O("B", "B", "B")], { enumName: "Size" }),
+                    I("boss", "Boss", "boss", [], { kind: "boolean" }),
+                    I("wall", "Wall", "wall", [], { kind: "boolean", shownWhen: on }),
+                    I("height", "Height", "height", [], { kind: "boolean" })
+                ]
+            });
+
+        it("are in the manifest, for the app", () => {
+            const groups = [{ name: "Boss", driver: "boss", inputs: ["boss", "wall"] }, { name: "Rest", inputs: ["height"] }];
+            expect(grouped(...groups).manifest().groups).toEqual(groups);
+            expect("groups" in studio().manifest()).toBe(false);
+        });
+
+        it("are refused where the app couldn't show them", () => {
+            const refused = (...groups: Parameters<typeof grouped>) => expect(() => grouped(...groups));
+            refused({ name: "G", inputs: ["boss", "height"] }).toThrow("group G isn't inputs next to each other, in order");
+            refused({ name: "G", inputs: ["wall", "height"] }, { name: "H", inputs: ["height"] }).toThrow("height is in two groups");
+            refused({ name: "G", driver: "size", inputs: ["size", "boss"] }).toThrow("group G's driver size isn't a checkbox, first in it");
+            refused({ name: "G", driver: "boss", inputs: ["boss", "wall", "height"] }).toThrow("height shows without boss, its group's driver");
+            refused({ name: "G", driver: "boss", inputs: ["boss", "wall"] }).toThrow("height is in no group, so it goes before the groups");
+        });
     });
 
     it("problems are none for a studio kept to the rules", () => {

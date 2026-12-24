@@ -23,8 +23,10 @@ import {
     DialogBuilder,
     EnumValue,
     type Evaluator,
+    type Feature,
     featureTitle,
     isButton,
+    itemName,
     loadFeature,
     Node,
     type Parameter,
@@ -37,6 +39,10 @@ import {
 
 /** Where a typed value goes in its parameter's HTML */
 export const VALUE_TOKEN = "@@fs-value@@";
+/** Where an array item's position, label and parameters go in its HTML, and in its array's, its items and next length */
+const ITEM_TOKENS = { index: "@@fs-index@@", label: "@@fs-label@@", contents: "@@fs-contents@@", next: "@@fs-next@@" };
+/** Stands for an item's position in its parameters' keys: `items.#.length` is every item's `items.0.length` */
+const ANY_ITEM = "#";
 
 /** A predicate's parameter whose argument depends on the definition: a JavaScript variable. */
 export class JsVar {
@@ -46,6 +52,8 @@ export class JsVar {
 /** A node of the dialog's tree, for `RUNTIME`. */
 export type TreeNode =
     | { t: "p"; k: string }
+    /** An array's items: each item's parameters, whose keys have `ANY_ITEM` for its position */
+    | { t: "a"; k: string; c: TreeNode[] }
     | { t: "g"; name: string; attr: string; drive: string | null; collapsed: boolean; c: TreeNode[] }
     | { t: "if"; c: number; a: TreeNode[]; b: TreeNode[]; dg: TreeNode[] };
 
@@ -53,6 +61,8 @@ export class DialogCompiler {
     evaluator: Evaluator;
     conditions: string[] = [];
     variables = 0;
+    /** The prefix of the keys of the parameters being declared, inside an array's item */
+    prefix = "";
 
     constructor(
         public declarations: Declarations,
@@ -92,6 +102,16 @@ export class DialogCompiler {
             scope.set(name, value === null ? undefined : this.static(value, scope));
         } else if (kind === "expression") {
             this.expression(node.args[0], scope, out);
+        } else if (kind === "loop") {
+            const [body, variable, iterable] = node.args as [Node, string | null, Node | null];
+            const name = iterable !== null ? this.builder.parameterName(iterable, scope) : null;
+            if (name === null || variable === null || !this.builder.arrays.has(name)) return;
+            const outer = this.prefix;
+            this.prefix = `${name}.${ANY_ITEM}.`;
+            const children: TreeNode[] = [];
+            this.walk(body, new Map([...scope, [variable, new Definition(new Map(), this.prefix)]]), children, new PyMap());
+            this.prefix = outer;
+            out.push({ t: "a", k: name, c: children });
         }
     }
 
@@ -133,7 +153,7 @@ export class DialogCompiler {
     expression(node: Node, scope: Scope, out: TreeNode[]): void {
         if (node.kind === "is") {
             const name = this.builder.parameterName(node.args[0], scope);
-            if (name !== null) out.push({ t: "p", k: name });
+            if (name !== null) out.push({ t: "p", k: this.prefix + name });
             return;
         }
         if (node.kind !== "call" || node.args[0].kind !== "name") return;
@@ -141,7 +161,7 @@ export class DialogCompiler {
         const args = node.args[1] as Node[];
         if (Object.hasOwn(VALUE_CHECKS, fn) && args.length) {
             const name = this.builder.parameterName(args[0]!, scope);
-            if (name !== null) out.push({ t: "p", k: name });
+            if (name !== null) out.push({ t: "p", k: this.prefix + name });
             return;
         }
         const predicate = this.declarations.predicates.get(fn);
@@ -330,6 +350,7 @@ export function lookupTree(table: unknown): LookupTree | null {
 function settingText(parameter: Parameter): string {
     if (parameter.kind === "boolean") return truthy(parameter.value) ? "true" : "false";
     if (parameter.kind === "lookup") return parameter.default;
+    if (parameter.kind === "array") return parameter.defaultSetting;
     return parameter.value === undefined || parameter.value === null ? "" : pyStr(parameter.value);
 }
 
@@ -343,6 +364,11 @@ export interface ParameterData {
     button: boolean;
     default: string;
     enum?: string;
+    /** Each value's name, for an enum an array item's label can show */
+    names?: Map<string, string>;
+    /** An array's: its items' label template, if it has one, and what an item with no label is called */
+    template?: string;
+    itemName?: string;
     tree?: LookupTree | null;
     html?: Map<string, string>;
     setBy?: SetByTree;
@@ -372,6 +398,7 @@ export function parameterData(parameter: Parameter, theme: string): ParameterDat
     };
     if (parameter.kind === "enum" && parameter.enum !== null) {
         data.enum = parameter.enum.name;
+        if (parameter.key.includes(".")) data.names = new Map(parameter.enum.values);
         data.html = new Map([...parameter.enum.values.keys()].map((value) => [value, render(value)]));
     } else if (parameter.kind === "boolean") {
         data.html = new Map([
@@ -389,6 +416,15 @@ export function parameterData(parameter: Parameter, theme: string): ParameterDat
         const tree = lookupTree(parameter.annotation.get("Lookup Table"));
         data.tree = tree;
         if (tree === null) data.html = new Map([["plain", render(undefined)]]);
+    } else if (parameter.kind === "array") {
+        const renderer = new Renderer(theme);
+        const template = parameter.annotation.get("Item label template");
+        if (typeof template === "string") data.template = template;
+        data.itemName = itemName(parameter);
+        data.html = new Map([
+            ["list", renderer.arrayList(parameter, ITEM_TOKENS.contents, ITEM_TOKENS.next)],
+            ["item", renderer.arrayItem(parameter, ITEM_TOKENS.index, ITEM_TOKENS.label, ITEM_TOKENS.contents)]
+        ]);
     } else {
         data.html = new Map([["plain", render(parameter.value)]]);
     }
@@ -421,8 +457,9 @@ export function dialogData(
     const tree: TreeNode[] = [];
     compiler.walk(feature.precondition, new Map([["definition", new Definition()]]), tree, new PyMap());
     const parameters = new Map<string, ParameterData>();
-    for (const [key, parameter] of builder.parameters) {
-        if (!key.includes(".")) parameters.set(key, parameterData(parameter, theme));
+    for (const [key, parameter] of builder.parameters) parameters.set(key, parameterData(parameter, theme));
+    for (const parameter of itemParameters(declarations, feature, builder)) {
+        parameters.set(parameter.key, parameterData(parameter, theme));
     }
     for (const [key, found] of setByTrees(path, builder, setBy ?? evaluatorSetBy(project.files))) {
         const data = parameters.get(key);
@@ -432,6 +469,21 @@ export function dialogData(
     const conditions =
         "const CONDITIONS = [\n" + compiler.conditions.map((condition) => `  (v) => ${condition},\n`).join("") + "];\n";
     return [data, conditions];
+}
+
+/** Every parameter of the feature's arrays' items, as every item's: its key has `ANY_ITEM` for the item's position. */
+function itemParameters(declarations: Declarations, feature: Feature, builder: DialogBuilder): Parameter[] {
+    const arrays = [...builder.parameters.values()].filter((parameter) => parameter.kind === "array");
+    if (!arrays.length) return [];
+    // An array declares its items' parameters once it has an item
+    const filled = new DialogBuilder(declarations, new Map(arrays.map((array) => [array.key, "1"])));
+    filled.build(feature);
+    return arrays.flatMap((array) => {
+        const first = `${array.key}.0.`;
+        return [...filled.parameters.values()]
+            .filter((parameter) => parameter.key.startsWith(first))
+            .map((parameter) => Object.assign(parameter.copy(), { key: `${array.key}.${ANY_ITEM}.${parameter.name}` }));
+    });
 }
 
 /**
@@ -464,7 +516,10 @@ export function buttonsJson(): string {
  * tree, and the layout (mirroring ui.ts's Renderer). `DIALOG` (see `dialogData`) and `CONDITIONS` come before it.
  * `renderList(settings)` is the HTML of the dialog's parameters for some settings (as `fs ui --set` takes them).
  */
-export const RUNTIME = LIVE_DIALOG_RUNTIME.replaceAll("%BUTTONS%", buttonsJson()).replaceAll("%TOKEN%", VALUE_TOKEN);
+export const RUNTIME = LIVE_DIALOG_RUNTIME.replaceAll("%BUTTONS%", buttonsJson())
+    .replaceAll("%TOKEN%", VALUE_TOKEN)
+    .replaceAll("%ITEM_TOKENS%", jsonDumps(ITEM_TOKENS))
+    .replaceAll("%ANY_ITEM%", ANY_ITEM);
 
 /** The script defining a dialog's `DIALOG`, `CONDITIONS`, and `RUNTIME`, safe in a page's script element. */
 export function pageScript(data: DialogData, conditions: string): string {

@@ -43,6 +43,7 @@ export function releasedValues(
         releaseVersion:
             typeof record.version === "string" ? record.version : null,
         sourceUrl: record.sourceUrl ?? null,
+        autoAssembly: record.autoAssembly,
         iconHash: record.iconHash ?? null,
         exampleElementId: example?.elementId ?? null,
         exampleMicroversionId: example?.microversionId ?? null

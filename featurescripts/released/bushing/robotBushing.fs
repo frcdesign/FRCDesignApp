@@ -31,6 +31,8 @@ export const robotBushing = defineFeature(function(context is Context, id is Id,
         {
             autoAssemblyBodyPredicate(definition);
         }
+
+        showPreviewPredicate(definition);
     }
     {
         const part = chosenBushing(definition);
@@ -43,7 +45,7 @@ export const robotBushing = defineFeature(function(context is Context, id is Id,
     });
 
 /**
- * The bushing chosen, as FRCDesign's bushings part set makes it: its sizes and flange from the set's `BUSHINGS`,
+ * The bushing chosen, as FRCDesign's bushings part set makes it: its sizes and any flange from the set's `BUSHINGS`,
  * and its body's hole at its bore's corners (`boreRadius`).
  */
 function chosenBushing(definition is map) returns BearingPart
@@ -53,7 +55,7 @@ function chosenBushing(definition is map) returns BearingPart
     {
         throw regenError("Choose a different bushing.", ["bushing"]);
     }
-    const made = BUSHINGS[entry.vendor][entry.bore][entry.size][entry.material][entry.dimensions];
+    const made = BUSHINGS[entry.vendor][entry.bushingType][entry.bore][entry.size][entry.material][entry.dimensions];
     var part = {
         "outerDiameter" : made.outerDiameter,
         "width" : made.width,

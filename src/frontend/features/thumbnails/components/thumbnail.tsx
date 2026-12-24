@@ -13,7 +13,7 @@ import {
     RENDERER_VERSION
 } from "@backend/features/generated-parts/render-contract";
 import { ElementPath } from "@backend/lib/onshape/path";
-import { Box, Card, Center, Loader } from "@mantine/core";
+import { Box, Card, Center, Loader, Stack } from "@mantine/core";
 import { AppHoverCard } from "../../../components/app-hover-card";
 import { QuestionIcon } from "@phosphor-icons/react";
 
@@ -24,6 +24,8 @@ import {
     type PartialSelection
 } from "@backend/features/configurations/contract";
 import { thumbnailUrl } from "@backend/features/thumbnails/keys";
+import type { FeatureStatus } from "../../../../../fs/src/eval/build-part.ts";
+import { FeatureStatusCallout } from "../../generated-parts/components/feature-status-callout";
 import { SectionNotice, ErrorIcon } from "../../../components/app-notice";
 import { RENDER_BACKGROUND } from "../../../lib/style-constants";
 import { useTargetElementType } from "../../insert/insert-hooks";
@@ -36,6 +38,7 @@ import {
     PartModelPreview
 } from "../../generated-parts/components/part-model";
 import { type ModelSource, useMeshQuery } from "../../generated-parts/queries";
+import { UnbuildableError } from "../../generated-parts/renderer";
 
 const FIT_INSIDE_BOX = {
     objectFit: "contain",
@@ -213,7 +216,9 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
         // A render waits itself out; retrying would restart the wait.
         retry: loadRendered ? false : STORED_RETRIES
     });
-    const isLoaded = imageQuery.isSuccess && !imageQuery.isPlaceholderData;
+    // By its data, which a failed refetch keeps.
+    const isLoaded =
+        imageQuery.data !== undefined && !imageQuery.isPlaceholderData;
     // A count, not `isError`, which clears while a missed row refetches.
     const hasMissed = !isLoaded && imageQuery.errorUpdateCount > 0;
     const fallbackQuery = useQuery({
@@ -260,20 +265,25 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
 interface PreviewImageCardProps extends PreviewImageProps {
     /** The configuration isn't known yet, so there is nothing to show. */
     isSettling?: boolean;
+    /** What a generated part's feature says of the configuration. */
+    status?: FeatureStatus;
 }
 
 export function PreviewImageCard(props: PreviewImageCardProps): ReactNode {
-    const { isSettling = false, ...previewProps } = props;
+    const { isSettling = false, status, ...previewProps } = props;
     return (
-        <Card pos="relative" p="xs" radius="sm" bg={RENDER_BACKGROUND}>
-            <Center>
-                {isSettling ? (
-                    <PreviewSpinner />
-                ) : (
-                    <PreviewImage {...previewProps} />
-                )}
-            </Center>
-        </Card>
+        <Stack gap="xs">
+            <Card pos="relative" p="xs" radius="sm" bg={RENDER_BACKGROUND}>
+                <Center>
+                    {isSettling ? (
+                        <PreviewSpinner />
+                    ) : (
+                        <PreviewImage {...previewProps} />
+                    )}
+                </Center>
+            </Card>
+            {status && <FeatureStatusCallout status={status} />}
+        </Stack>
     );
 }
 
@@ -299,6 +309,25 @@ const PREVIEW_SIZE = ThumbnailSize.LARGE;
 const PREVIEW_SPINNER_SIZE = 36;
 
 const PREVIEW_HEIGHT_AND_WIDTH = getHeightAndWidth(PREVIEW_SIZE, 0.7);
+
+/** The most of the panel's height it takes: it's pinned, above what scrolls. */
+const PREVIEW_PANEL_SHARE = 0.26;
+
+/** Smaller in a short panel, as of when the menu opened. */
+function usePreviewSize(): HeightAndWidth {
+    const [size] = useState(() => {
+        const { height, width } = PREVIEW_HEIGHT_AND_WIDTH;
+        const scale = Math.min(
+            1,
+            (window.innerHeight * PREVIEW_PANEL_SHARE) / height
+        );
+        return {
+            height: Math.round(height * scale),
+            width: Math.round(width * scale)
+        };
+    });
+    return size;
+}
 
 /**
  * The first ask starts the render; later asks start nothing more. A generated
@@ -351,8 +380,9 @@ function PreviewBox(props: PreviewBoxProps): ReactNode {
 }
 
 function PreviewSpinner(): ReactNode {
+    const heightAndWidth = usePreviewSize();
     return (
-        <PreviewBox heightAndWidth={PREVIEW_HEIGHT_AND_WIDTH}>
+        <PreviewBox heightAndWidth={heightAndWidth}>
             <Loader size={PREVIEW_SPINNER_SIZE} />
         </PreviewBox>
     );
@@ -368,6 +398,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         microversionId
     );
     const targetElementType = useTargetElementType();
+    const heightAndWidth = usePreviewSize();
     // A generated part renders in this browser, so it needs no Onshape session.
     const isLive = signedIn || isGenerated;
     const isEnabled = !isFetchingConfiguration && !isPending && isLive;
@@ -384,7 +415,6 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         { keepPrevious: true, enabled: isEnabled }
     );
 
-    const heightAndWidth = PREVIEW_HEIGHT_AND_WIDTH;
     const spinner = <PreviewSpinner />;
 
     // Otherwise the stored thumbnail flashes before the live preview.
@@ -402,7 +432,12 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         );
     }
 
-    if (query.isError) {
+    const mesh = meshQuery.data;
+    // The feature's own error comes with a model of what's wrong, and its message is under the preview.
+    const isRefused =
+        query.error instanceof UnbuildableError &&
+        query.error.refusal !== undefined;
+    if (query.isError && !isRefused) {
         // The part itself failed to regenerate, not the thumbnail.
         if (isInvalidConfiguration(query.error)) {
             return (
@@ -438,15 +473,21 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
     ) : (
         spinner
     );
-    if (meshQuery.data !== undefined) {
+    if (mesh !== undefined) {
         return (
             <PartModel
-                mesh={meshQuery.data}
+                mesh={mesh}
                 {...heightAndWidth}
                 isUpdating={meshQuery.isPlaceholderData}
                 fill
             >
-                {image}
+                {mesh.status?.type === "ERROR" ? (
+                    <PreviewBox heightAndWidth={heightAndWidth}>
+                        <ErrorIcon />
+                    </PreviewBox>
+                ) : (
+                    image
+                )}
             </PartModel>
         );
     }

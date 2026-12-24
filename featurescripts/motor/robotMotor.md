@@ -102,7 +102,11 @@ also sets the shown Merge scope and Flip primary axis (see How it works).
       (`makeAutoAssemblyBody`: named for the library part, excluded from the bill of materials, translucent, with its own
       `face` connector carrying the declaration); otherwise it's named for the motor, colored, and given a mate
       connector on the plane.
-   7. Sketches are deleted.
+   7. With Show preview (an FRC motor or gearbox, as only those are declared), it's drawn while the dialog is open: the
+      block motor, where it was built, or one built for this and deleted (`previewMotor`). One with no block model (a
+      gearbox, a CIM) is drawn as its mounting face alone, a flat disc out to its holes, as our tables have no more of
+      its sizes.
+   8. Sketches are deleted.
 3. **Manipulator change function** (`robotMotorManipulatorChange`): toggling a hole sets Holes to skip to the
    selected holes (from 1); dragging the offset sets Starting offset's depth and its Opposite direction
    (`startOffsetManipulatorChange`); dragging the angle sets Angle and its Opposite direction

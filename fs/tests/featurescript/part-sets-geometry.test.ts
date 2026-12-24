@@ -10,7 +10,7 @@ import { beforeAll, expect, it } from "vitest";
 import { PICTURE_VIEWS } from "../../src/cli/audit.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { type CosmeticThread, threadAt } from "../../src/cli/cosmetic-thread.ts";
-import { pageMesh } from "../../src/cli/page-mesh.ts";
+import { type PageMesh, pageMesh } from "../../src/cli/page-mesh.ts";
 import { meshPart } from "../../src/cli/part-mesh.ts";
 import { render as draw } from "../../src/cli/raster.ts";
 import { build, configuration, featureParts, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
@@ -43,7 +43,7 @@ function diameterAndWidth([lo, hi]: [Vec3, Vec3]): [number, number] {
 it.each([
     ["bearings/bearing", { vendor: "REV", type: "FLANGED", bore: "ROUNDED_HEX", size: "IN_1_2" }, "REV-21-1916.STEP"],
     ["bearings/bearing", { vendor: "WCP", type: "FLANGED", bore: "ROUND", size: "MM_35" }, "WCP-1471.STEP"],
-    ["bearings/specialtyBearing", { type: "FLANGED", size: "MM_30" }, "WCP-0299.STEP"]
+    ["bearings/bearing", { type: "FLANGED", bore: "ROUND", size: "MM_30" }, "WCP-0299.STEP"]
 ])("%s %j measures its vendor's model", async (label, choices, step) => {
     const ref = studios.get(label)!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));
@@ -111,8 +111,8 @@ it("shades a cosmetic thread right-handed, and nothing past its ends", () => {
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
     const code = await renderCommand(config, {
-        targets: ["bearings/specialtyBearing"],
-        set: ["vendor=WCP", "type=FLANGED", "size=MM_30"],
+        targets: ["bearings/bearing"],
+        set: ["vendor=WCP", "type=FLANGED", "bore=ROUND", "size=MM_30"],
         all: true,
         checkAll: false,
         step: false,
@@ -127,7 +127,7 @@ it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STE
     };
     expect(index.configurations.length).toBeGreaterThan(0);
     for (const entry of index.configurations) {
-        expect(entry.studio).toBe("specialtyBearing");
+        expect(entry.studio).toBe("bearing");
         expect(entry.configuration).toMatchObject({ vendor: "WCP", type: "FLANGED", size: "MM_30" });
         expect(Object.keys(entry.files).sort()).toEqual(["300x300", "70x40", "json", "step"]);
         for (const [kind, size] of [["300x300", [300, 300]], ["70x40", [70, 40]]] as const) {
@@ -165,6 +165,28 @@ it("writes a 3D page of the configurations rendered, each option of an --each in
     fs.rmSync(output, { recursive: true, force: true });
 }, 120_000);
 
+it("shows what's wrong with a configuration its feature refuses, on the page and in a picture", async () => {
+    const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
+    const args = { targets: ["customPulleys/customPulley"], all: false, checkAll: false, step: false, view: "iso", size: 64, limit: 60, output };
+    expect(await renderCommand(config, { ...args, set: ["boreType=HEX_CUSTOM", "hexWidth=2 in"] })).toBe(1);
+    expect(fs.readdirSync(output).filter((file) => file.endsWith(".png"))).toHaveLength(1);
+    const page = fs.readFileSync(`${output}/index.html`, "utf8");
+    const { parts } = JSON.parse(/<script type="application\/json" id="parts-data">([\s\S]*?)<\/script>/.exec(page)![1]!) as {
+        parts: { mesh: PageMesh }[];
+    };
+    expect(parts).toHaveLength(1);
+    expect(parts[0]!.mesh.status).toEqual({
+        type: "ERROR",
+        message: "Bore is bigger than the pulley, shrink it or add teeth.",
+        parameters: ["teeth", "hexWidth"]
+    });
+    expect(parts[0]!.mesh.highlights!.primitives.length).toBeGreaterThan(1);
+    fs.rmSync(output, { recursive: true, force: true });
+    // As VS Code's preview builds it
+    const built = await new PartBuilder(config).build("customPulleys/customPulley", { boreType: "HEX_CUSTOM", hexWidth: "2 in" });
+    expect(built.mesh.status?.type).toBe("ERROR");
+}, 120_000);
+
 it("builds the part a configuration panel chooses, and an audit's parts", async () => {
     const builder = new PartBuilder(config);
     // A choice the panel shows but the configuration doesn't offer takes what the panel shows
@@ -178,7 +200,7 @@ it("builds the part a configuration panel chooses, and an audit's parts", async 
     expect(parts.map((each) => [each.target, each.configuration.vendor])).toEqual([
         ["bearings/bearing", "WCP"],
         ["bearings/bearing", "GENERIC"],
-        ["bearings/specialtyBearing", "GENERIC"],
+        ["bearings/thrustBearing", "GENERIC"],
         ["ftcBearings/bearing", "GOBILDA"]
     ]);
     expect(Object.keys(open)).toEqual(["bearings/bearing"]);

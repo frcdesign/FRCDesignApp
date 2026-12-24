@@ -6,7 +6,8 @@
  */
 
 import type { Value } from "../eval/values.ts";
-import { toPlain, type Body, type GeometryModel } from "../eval/geometry.ts";
+import { toPlain, type Body, type GeometryModel, type Shown } from "../eval/geometry.ts";
+import type { FaceMesh } from "../eval/solids.ts";
 import { norm, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import type { CosmeticThread } from "./cosmetic-thread.ts";
 
@@ -31,9 +32,16 @@ export interface MateConnector {
     zAxis: Vec3;
 }
 
+/** What a feature shows with its error or warning: translucent bodies and faces, and lines. */
+export interface Highlights {
+    primitives: Primitive[];
+    lines: { color: Color; edges: Vec3[][] }[];
+}
+
 export interface PartMesh {
     primitives: Primitive[];
     edges: Vec3[][];
+    highlights?: Highlights | undefined;
     mateConnectors: MateConnector[];
     bounds: [Vec3, Vec3];
     metallic: number;
@@ -83,12 +91,135 @@ function cosmeticThreads(model: GeometryModel): Map<string, CosmeticThread> {
 
 const METALS = ["steel", "aluminum", "aluminium", "brass", "bronze", "iron", "titanium", "zinc", "copper", "metal"];
 
+/** Triangles grouped by color and cosmetic thread. */
+class Primitives {
+    private readonly groups = new Map<string, Primitive>();
+
+    add(color: Color, { positions, normals, indices }: { [Key in keyof FaceMesh]: Iterable<number> }, thread?: CosmeticThread): void {
+        const added = [...indices];
+        if (!added.length) return;
+        const key = JSON.stringify([color, thread]);
+        const group = this.groups.get(key) ?? { color, positions: [], normals: [], indices: [], ...(thread && { thread }) };
+        this.groups.set(key, group);
+        const base = group.positions.length / 3;
+        for (const c of positions) group.positions.push(c);
+        for (const c of normals) group.normals.push(c);
+        for (const index of added) group.indices.push(index + base);
+    }
+
+    all(): Primitive[] {
+        return [...this.groups.values()];
+    }
+}
+
+/** A solid's edges, but seams and smooth edges between faces, which a drawing of the part doesn't show. */
+function drawnEdges(model: GeometryModel, solid: number, deflection: number, quality: number): Vec3[][] {
+    return [...model.solids.edgeFaces(solid)].flatMap(([edge, [a, b]]) => {
+        if (a === undefined || b === undefined || a === b || model.solids.isSmooth(edge, a, b)) return [];
+        const polyline = model.solids.polyline(edge, deflection, 0.1 / quality);
+        return polyline.length >= 2 ? [polyline] : [];
+    });
+}
+
+const HIGHLIGHT_COLORS: Record<string, Color> = {
+    ERROR: [0.88, 0.12, 0.12, 0.6],
+    RED: [0.88, 0.12, 0.12, 0.6],
+    GREEN: [0.13, 0.66, 0.27, 0.35],
+    BLUE: [0.16, 0.42, 0.89, 0.85],
+    CYAN: [0.1, 0.68, 0.76, 0.35],
+    MAGENTA: [0.8, 0.2, 0.7, 0.35],
+    YELLOW: [0.92, 0.77, 0.1, 0.35],
+    BLACK: [0.1, 0.1, 0.12, 0.35],
+    ORANGE: [0.95, 0.5, 0.1, 0.35]
+};
+// Fine enough for a body of any size a part is
+const HIGHLIGHT_DEFLECTION = 5e-5;
+
+/**
+ * What a top level feature shows: its error entities, and every debug entity. Undefined with none. Points and mate
+ * connectors aren't drawn.
+ */
+export function highlightsOf(model: GeometryModel, feature: string): Highlights | undefined {
+    const errors = model.errorEntities.get(JSON.stringify([feature])) ?? [];
+    const inError = new Set(errors.map((each) => each.tid));
+    const shown = new Map([...errors, ...model.debugEntities.filter((each) => !inError.has(each.tid))].map((each) => [`${each.color} ${each.tid}`, each]));
+    const primitives = new Primitives();
+    const lines: Highlights["lines"] = [];
+    for (const each of shown.values()) addHighlight(model, each, primitives, lines);
+    const drawn = drawingOrder(primitives.all());
+    return drawn.length || lines.length ? { primitives: drawn, lines } : undefined;
+}
+
+/**
+ * The order to draw highlights' faces in, each over the last: errors last, to show through the part they're in, unless
+ * they enclose everything else (a bore bigger than its pulley), which would be hidden under them.
+ */
+function drawingOrder(primitives: Primitive[]): Primitive[] {
+    const isError = ({ color }: Primitive) => color.join() === HIGHLIGHT_COLORS.ERROR!.join();
+    const errors = primitives.filter(isError);
+    const others = primitives.filter((each) => !isError(each)).sort((a, b) => a.color[3] - b.color[3]);
+    if (!errors.length || !others.length) return [...others, ...errors];
+    const [outer, inner] = [boundsOfPrimitives(errors), boundsOfPrimitives(others)];
+    const encloses = outer.every(([min, max], axis) => min <= inner[axis]![0] && max >= inner[axis]![1]);
+    return encloses ? [...errors, ...others] : [...others, ...errors];
+}
+
+/** The least and most of each axis. */
+function boundsOfPrimitives(primitives: readonly Primitive[]): [number, number][] {
+    return [0, 1, 2].map((axis) => {
+        let [min, max] = [Infinity, -Infinity];
+        for (const { positions } of primitives) {
+            for (let i = axis; i < positions.length; i += 3) {
+                min = Math.min(min, positions[i]!);
+                max = Math.max(max, positions[i]!);
+            }
+        }
+        return [min, max];
+    });
+}
+
+function addHighlight(model: GeometryModel, { color: name, entity }: Shown, primitives: Primitives, lines: Highlights["lines"]): void {
+    const color = HIGHLIGHT_COLORS[name] ?? HIGHLIGHT_COLORS.RED!;
+    const addFace = (face: number) => {
+        const { points, triangles } = model.solids.faceTriangles(face);
+        const normals = points.flatMap((point) => model.solids.normal(face, point));
+        primitives.add(color, { positions: points.flat(), normals, indices: triangles.flat() });
+    };
+    const addEdges = (edges: Vec3[][]) => {
+        if (edges.length) lines.push({ color, edges });
+    };
+    const polylines = (edges: readonly number[]) => edges.map((edge) => model.solids.polyline(edge, HIGHLIGHT_DEFLECTION, 0.1)).filter((line) => line.length >= 2);
+    if ("kind" in entity) {
+        if (entity.kind === "FACE") addFace(entity.handle);
+        else if (entity.kind === "EDGE") addEdges(polylines([entity.handle]));
+        return;
+    }
+    const { shape } = entity;
+    if (shape?.solid !== undefined) {
+        for (const face of model.solids.mesh(shape.solid, HIGHLIGHT_DEFLECTION, 0.15).values()) primitives.add(color, face);
+        addEdges(drawnEdges(model, shape.solid, HIGHLIGHT_DEFLECTION, 1));
+    } else if (shape !== undefined) {
+        shape.faces.forEach(addFace);
+        addEdges(polylines(shape.edges));
+    }
+}
+
+/** What a failed feature shows of what went wrong, with no part. */
+export function highlightMesh(highlights: Highlights): PartMesh {
+    const points = [
+        ...highlights.primitives.flatMap(({ positions }) => Array.from({ length: positions.length / 3 }, (_, i): Vec3 => [positions[i * 3]!, positions[i * 3 + 1]!, positions[i * 3 + 2]!])),
+        ...highlights.lines.flatMap(({ edges }) => edges.flat())
+    ];
+    const side = (pick: (a: number, b: number) => number): Vec3 => [0, 1, 2].map((axis) => points.reduce((found, point) => pick(found, point[axis]!), points[0]![axis]!)) as Vec3;
+    return { primitives: [], edges: [], highlights, mateConnectors: [], bounds: [side(Math.min), side(Math.max)], metallic: 0 };
+}
+
 /** Meshes a built part's parts, within a deflection relative to its size (`quality` > 1 finer). Fine enough to zoom into a preview's model. */
 export function meshPart(model: GeometryModel, quality = 1): PartMesh {
     const parts = partsOf(model);
     const bounds = boundsOf(model, parts);
     const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075 / quality;
-    const groups = new Map<string, Primitive>();
+    const groups = new Primitives();
     const threads = cosmeticThreads(model);
     const edges: Vec3[][] = [];
     for (const body of parts) {
@@ -97,28 +228,14 @@ export function meshPart(model: GeometryModel, quality = 1): PartMesh {
         const bodyColor = colorOf(body.properties.get("APPEARANCE")) ?? DEFAULT_COLOR;
         for (const tid of body.faces) {
             const color = colorOf(model.faceProperties.get(tid)?.get("APPEARANCE")) ?? bodyColor;
-            const { positions, normals, indices } = meshes.get(model.entities.get(tid)!.handle)!;
-            if (!indices.length) continue;
-            const thread = threads.get(tid);
-            const key = JSON.stringify([color, thread]);
-            const group = groups.get(key) ?? { color, positions: [], normals: [], indices: [], ...(thread && { thread }) };
-            groups.set(key, group);
-            const base = group.positions.length / 3;
-            for (const c of positions) group.positions.push(c);
-            for (const c of normals) group.normals.push(c);
-            for (const index of indices) group.indices.push(index + base);
+            groups.add(color, meshes.get(model.entities.get(tid)!.handle)!, threads.get(tid));
         }
-        // Edges, but seams and smooth edges between faces, which a drawing of the part doesn't show
-        for (const [edge, [a, b]] of model.solids.edgeFaces(solid)) {
-            if (a === undefined || b === undefined || a === b || model.solids.isSmooth(edge, a, b)) continue;
-            const polyline = model.solids.polyline(edge, deflection, 0.1 / quality);
-            if (polyline.length >= 2) edges.push(polyline);
-        }
+        edges.push(...drawnEdges(model, solid, deflection, quality));
     }
     const material = toPlain(parts[0]!.properties.get("MATERIAL")) as { name?: unknown } | undefined;
     const name = String(material?.name ?? "").toLowerCase();
     return {
-        primitives: [...groups.values()],
+        primitives: groups.all(),
         edges,
         mateConnectors: mateConnectors(model),
         bounds,

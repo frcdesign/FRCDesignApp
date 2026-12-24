@@ -118,6 +118,7 @@ describe("suggested FeatureScript", () => {
                     },
                     name: "Robot spacer",
                     description: "Generate spacers.",
+                    autoAssembly: false,
                     isVisible: true,
                     problems: []
                 }

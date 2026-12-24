@@ -70,6 +70,7 @@ const FEATURE: FeatureScriptOut = {
     },
     name: "Robot frame",
     description: "Add tube.",
+    autoAssembly: false,
     isVisible: true,
     problems: []
 };

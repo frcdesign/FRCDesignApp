@@ -151,6 +151,12 @@ export const robotMotor = defineFeature(function(context is Context, id is Id, d
         {
             simplificationPredicate(definition);
         }
+
+        // Only an FRC motor or gearbox is declared for Auto Assembly
+        if (isFrc(definition))
+        {
+            showPreviewPredicate(definition);
+        }
     }
     {
         const face = getMotorFace(definition);
@@ -215,6 +221,15 @@ export const robotMotor = defineFeature(function(context is Context, id is Id, d
         if (buildBlock)
         {
             buildBlockMotor(context, id + "block", face, plane, declaration);
+        }
+        const showPreview = isFrc(definition) && definition.showPreview;
+        if (showPreview && buildBlock)
+        {
+            addDebugEntities(context, qCreatedBy(id + "block", EntityType.BODY)->qBodyType(BodyType.SOLID), DebugColor.BLUE);
+        }
+        else if (showPreview)
+        {
+            previewMotor(context, id + "preview", definition, face, plane, positions);
         }
 
         cleanup(context, id + "delete", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
@@ -507,6 +522,30 @@ function buildBlockMotor(context is Context, id is Id, face is MotorFace, plane 
                 "coordSystem" : coordSystem(plane),
                 "owner" : motor
             });
+}
+
+/**
+ * Draws the motor or gearbox at `plane`: its block model, or for one with none, its mounting face, out to its holes.
+ * @param positions {array} : Its holes', on `plane`.
+ */
+function previewMotor(context is Context, id is Id, definition is map, face is MotorFace, plane is Plane, positions is array)
+{
+    if (hasBlockModel(face))
+    {
+        buildBlockMotor(context, id + "block", face, plane, undefined);
+        drawPreview(context, id, qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID));
+        return;
+    }
+    const screwDiameter = fastenerHoleDiameter(definition, face.screw);
+    const sketch = newSketchOnPlane(context, id + "face", { "sketchPlane" : plane });
+    skCircle(sketch, "outline", { "center" : vector(0, 0) * meter, "radius" : max(mapArray(positions, position => norm(position))) + screwDiameter });
+    skCircle(sketch, "pilot", { "center" : vector(0, 0) * meter, "radius" : face.pilotDiameter / 2 });
+    for (var i, position in positions)
+    {
+        skCircle(sketch, "hole" ~ i, { "center" : position, "radius" : screwDiameter / 2 });
+    }
+    skSolve(sketch);
+    drawPreview(context, id, qSketchRegion(id + "face", true));
 }
 
 /** FRCDesign's Block Motor's Motor list, by its FeatureScript id. */

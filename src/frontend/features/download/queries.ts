@@ -10,8 +10,12 @@ import { type InsertableOut } from "@backend/features/library/contract";
 import { type UseSource } from "@backend/features/analytics/usage";
 import { type PartialSelection } from "@backend/features/configurations/contract";
 import { apiGet, apiPost } from "../../lib/api-client";
-import { appError, getAppErrorHandler } from "../../lib/errors";
-import { showLoadingToast, showSuccessToast } from "../../lib/notifications";
+import { appError, handleAppError } from "../../lib/errors";
+import {
+    showErrorToast,
+    showLoadingToast,
+    showSuccessToast
+} from "../../lib/notifications";
 import { toInsertablePath } from "../../lib/api-paths";
 import { m } from "../../paraglide/messages";
 import { PartFileKind } from "@backend/features/generated-parts/render-contract";
@@ -62,7 +66,7 @@ async function renderStep(
             PartFileKind.STEP
         ];
     } catch (error) {
-        if (error instanceof UnbuildableError) {
+        if (error instanceof UnbuildableError && !error.refusal) {
             throw appError(m.downloadStepUnbuildable({ name }));
         }
         throw error;
@@ -141,7 +145,18 @@ export function useStepExportMutation(
                     break;
             }
         },
-        onError: getAppErrorHandler(m.downloadStepFailed({ name }), toastId),
+        onError: (error) => {
+            // The configuration's own error, so there's nothing to report.
+            const refusal =
+                error instanceof UnbuildableError
+                    ? error.refusal?.status?.message
+                    : undefined;
+            if (refusal !== undefined) {
+                showErrorToast(refusal, toastId);
+                return;
+            }
+            handleAppError(error, m.downloadStepFailed({ name }), toastId);
+        },
         onSuccess: () =>
             showSuccessToast(m.downloadStepDownloaded({ name }), toastId)
     });

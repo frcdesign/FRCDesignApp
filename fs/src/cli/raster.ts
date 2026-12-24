@@ -1,7 +1,7 @@
 /**
  * Drawing a part's mesh (`PartMesh`) to a PNG, in software: an orthographic view, shaded with two lights and a
- * highlight, its edges drawn over it, and its mate connectors over those if asked for, on a transparent background,
- * antialiased by drawing it larger and scaling down.
+ * highlight, its edges drawn over it, its mate connectors over those if asked for, and what its feature highlights over
+ * that, on a transparent background, antialiased by drawing it larger and scaling down.
  * No browser or GPU, so it draws the same anywhere, a cloud session's container included.
  */
 
@@ -9,7 +9,7 @@ import { zlibSync } from "fflate";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import { type CosmeticThread, threadAt, threadStrength } from "./cosmetic-thread.ts";
 import { MATE_GLYPH, MATE_GLYPH_REACH } from "./mate-glyph.ts";
-import { EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
+import { type Color, EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
 export const VIEWS: Record<string, Vec3> = {
@@ -55,10 +55,60 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 }
 
 /**
- * The part drawn from `view`, `width` by `height`, fitted and centered. With `mateScale`, its mate connectors are drawn
- * over it, that many times the size Onshape draws them.
+ * The part drawn from `view`, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
+ * translucent layer over the last, so what's inside the part shows. With `mateScale`, its mate
+ * connectors are drawn over it, that many times the size Onshape draws them.
  */
 export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0): Image {
+    const { highlights } = mesh;
+    if (highlights === undefined) return draw(mesh, mesh, view, width, height, supersample, mateScale);
+    const all: PartMesh = {
+        ...mesh,
+        primitives: [...mesh.primitives, ...highlights.primitives],
+        edges: [...mesh.edges, ...highlights.lines.flatMap(({ edges }) => edges)]
+    };
+    const layers = new Map<string, { color: Color; drawn: PartMesh }>();
+    for (const { color } of [...highlights.primitives, ...highlights.lines]) {
+        const key = color.join();
+        const drawn: PartMesh = {
+            ...mesh,
+            mateConnectors: [],
+            primitives: highlights.primitives.filter((primitive) => primitive.color.join() === key),
+            edges: highlights.lines.filter((line) => line.color.join() === key).flatMap(({ edges }) => edges)
+        };
+        layers.set(key, { color, drawn });
+    }
+    const image = draw(mesh, all, view, width, height, supersample, mateScale);
+    for (const { color, drawn } of layers.values()) {
+        const edgeColor = color.map((c) => c * 0.6) as Color;
+        blend(image, draw(drawn, all, view, width, height, supersample, mateScale, edgeColor), color[3]);
+    }
+    return image;
+}
+
+/** Draws `over` onto `image`, at `opacity`. */
+function blend(image: Image, over: Image, opacity: number): void {
+    for (let i = 0; i < image.alpha.length; i++) {
+        const above = over.alpha[i]! * opacity;
+        const below = image.alpha[i]! * (1 - above);
+        const alpha = above + below;
+        if (above === 0) continue;
+        for (let k = i * 3; k < i * 3 + 3; k++) image.pixels[k] = (over.pixels[k]! * above + image.pixels[k]! * below) / alpha;
+        image.alpha[i] = alpha;
+    }
+}
+
+/** `mesh`'s primitives, edges and mate connectors, at the fit of `fitted`'s. */
+function draw(
+    mesh: PartMesh,
+    fitted: PartMesh,
+    view: string,
+    width: number,
+    height: number,
+    supersample: number,
+    mateScale: number,
+    edgeColor = EDGE_COLOR
+): Image {
     const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
     const nx = width * supersample;
     const ny = height * supersample;
@@ -72,16 +122,16 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         outline.minUp = Math.min(outline.minUp, upward);
         outline.maxUp = Math.max(outline.maxUp, upward);
     };
-    for (const primitive of mesh.primitives) {
+    for (const primitive of fitted.primitives) {
         const positions = primitive.positions;
         for (let i = 0; i < positions.length; i += 3) extend([positions[i]!, positions[i + 1]!, positions[i + 2]!]);
     }
-    for (const polyline of mesh.edges) polyline.forEach(extend);
+    for (const polyline of fitted.edges) polyline.forEach(extend);
     const { minAcross, maxAcross, minUp, maxUp } = Number.isFinite(outline.minAcross)
         ? outline
         : { minAcross: -1, maxAcross: 1, minUp: -1, maxUp: 1 };
     // Room for a mate connector at the part's very edge
-    const glyphRoom = mesh.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
+    const glyphRoom = fitted.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
     const fit = Math.min(
         (nx * (1 - 2 * Math.max(MARGIN, glyphRoom / nx))) / Math.max(maxAcross - minAcross, 1e-9),
         (ny * (1 - 2 * Math.max(MARGIN, glyphRoom / ny))) / Math.max(maxUp - minUp, 1e-9)
@@ -231,7 +281,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
                         const cy = Math.floor(y + dy);
                         if (cx < 0 || cx >= nx || cy < 0 || cy >= ny) continue;
                         if (z + bias < depths[cy * nx + cx]!) continue;
-                        for (let k = 0; k < 3; k++) image[(cy * nx + cx) * 3 + k] = EDGE_COLOR[k]!;
+                        for (let k = 0; k < 3; k++) image[(cy * nx + cx) * 3 + k] = edgeColor[k]!;
                         covered[cy * nx + cx] = 1;
                     }
                 }

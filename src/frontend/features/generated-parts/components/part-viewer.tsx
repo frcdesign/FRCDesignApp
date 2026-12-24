@@ -1,15 +1,23 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+    type ReactNode,
+    type RefObject,
+    useEffect,
+    useRef,
+    useState
+} from "react";
 import {
     BufferAttribute,
     BufferGeometry,
     Color,
     DirectionalLight,
+    DoubleSide,
     Group,
     HemisphereLight,
     LineBasicMaterial,
     LineSegments,
     type Material,
     Mesh,
+    MeshBasicMaterial,
     MeshStandardMaterial,
     type Object3D,
     OrthographicCamera,
@@ -25,6 +33,13 @@ import {
 } from "../../../../../fs/src/cli/cosmetic-thread.ts";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 
+/** How a model has been turned and zoomed, from how it opens. */
+export interface PartView {
+    /** From the model to the camera. */
+    from: Vector3;
+    zoom: number;
+}
+
 export interface PartViewerProps {
     mesh: PageMesh;
     /** The thumbnail's size, which the model opens at. */
@@ -32,6 +47,8 @@ export interface PartViewerProps {
     height: number;
     /** Draws across the nearest positioned frame, so a zoomed model reaches its edges. */
     fill?: boolean;
+    /** Keeps the view as the model changes. */
+    viewRef: RefObject<PartView | undefined>;
     /** Shown when this browser has no WebGL. */
     fallback: ReactNode;
 }
@@ -83,48 +100,125 @@ function addThread(material: Material, thread: CosmeticThread): void {
     };
 }
 
+function lineGeometry(edges: string): BufferGeometry {
+    const geometry = new BufferGeometry();
+    geometry.setAttribute(
+        "position",
+        new BufferAttribute(new Float32Array(bytes(edges)), 3)
+    );
+    return geometry;
+}
+
+function faceGeometry(primitive: PageMesh["primitives"][number]) {
+    const geometry = lineGeometry(primitive.positions);
+    geometry.setAttribute(
+        "normal",
+        new BufferAttribute(new Float32Array(bytes(primitive.normals)), 3)
+    );
+    geometry.setIndex(
+        new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
+    );
+    return geometry;
+}
+
+/** Keeps the edges drawn over the faces they bound. */
+const BEHIND_EDGES = {
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1
+};
+
+/** Drawn after the part, whose materials aren't transparent. */
+const HIGHLIGHT_ORDER = 1;
+
+/**
+ * Drawn over the part, in their own order. Each color's faces are measured on
+ * their own first, so only its nearest surface is blended and hides its own
+ * edges, as `raster.ts` does, and what's under it still shows.
+ */
+function addHighlights(
+    part: Group,
+    { primitives, lines }: NonNullable<PageMesh["highlights"]>
+): void {
+    const colorOf = ([r, g, b]: number[]) =>
+        new Color().setRGB(r, g, b, SRGBColorSpace);
+    primitives.forEach((primitive, index) => {
+        const geometry = faceGeometry(primitive);
+        const depth = new Mesh(
+            geometry,
+            new MeshBasicMaterial({
+                colorWrite: false,
+                transparent: true,
+                side: DoubleSide,
+                ...BEHIND_EDGES
+            })
+        );
+        depth.renderOrder = HIGHLIGHT_ORDER + index;
+        depth.onBeforeRender = (renderer) => {
+            // WebGL clears no depth while writing it is off, as the last faces left it.
+            renderer.state.buffers.depth.setMask(true);
+            renderer.clearDepth();
+        };
+        const faces = new Mesh(
+            geometry,
+            new MeshStandardMaterial({
+                color: colorOf(primitive.color),
+                opacity: primitive.color[3],
+                transparent: true,
+                depthWrite: false,
+                roughness: 0.42,
+                side: DoubleSide,
+                ...BEHIND_EDGES
+            })
+        );
+        faces.renderOrder = HIGHLIGHT_ORDER + index + 0.5;
+        part.add(depth, faces);
+    });
+    for (const { color, edges } of lines) {
+        const bounding = primitives.findIndex(
+            (primitive) => primitive.color.join() === color.join()
+        );
+        const drawn = new LineSegments(
+            lineGeometry(edges),
+            new LineBasicMaterial({
+                color: colorOf(color),
+                transparent: true,
+                depthTest: bounding >= 0,
+                depthWrite: false
+            })
+        );
+        drawn.renderOrder =
+            HIGHLIGHT_ORDER +
+            (bounding >= 0 ? bounding + 0.75 : primitives.length);
+        part.add(drawn);
+    }
+}
+
 function buildPart(mesh: PageMesh): Group {
     const part = new Group();
     for (const primitive of mesh.primitives) {
-        const geometry = new BufferGeometry();
-        geometry.setAttribute(
-            "position",
-            new BufferAttribute(new Float32Array(bytes(primitive.positions)), 3)
-        );
-        geometry.setAttribute(
-            "normal",
-            new BufferAttribute(new Float32Array(bytes(primitive.normals)), 3)
-        );
-        geometry.setIndex(
-            new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
-        );
         const [r = 0.7, g = 0.7, b = 0.7] = primitive.color;
         const material = new MeshStandardMaterial({
             color: new Color().setRGB(r, g, b, SRGBColorSpace),
             metalness: mesh.metallic * 0.8,
             roughness: 0.42,
-            // Keeps the edges drawn over the faces they bound.
-            polygonOffset: true,
-            polygonOffsetFactor: 1,
-            polygonOffsetUnits: 1
+            ...BEHIND_EDGES
         });
         if (primitive.thread) {
             addThread(material, primitive.thread);
         }
-        part.add(new Mesh(geometry, material));
+        part.add(new Mesh(faceGeometry(primitive), material));
     }
     if (mesh.edges) {
-        const geometry = new BufferGeometry();
-        geometry.setAttribute(
-            "position",
-            new BufferAttribute(new Float32Array(bytes(mesh.edges)), 3)
-        );
         part.add(
             new LineSegments(
-                geometry,
+                lineGeometry(mesh.edges),
                 new LineBasicMaterial({ color: EDGE_COLOR })
             )
         );
+    }
+    if (mesh.highlights) {
+        addHighlights(part, mesh.highlights);
     }
     return part;
 }
@@ -231,21 +325,22 @@ function createStage(): Stage | undefined {
     return { renderer, scene, camera, controls, draw };
 }
 
-/** Aims the camera as the thumbnail was drawn, returning the scale it was drawn at, in units a pixel. */
+/** Aims the camera as `view` has it, or as the thumbnail was drawn, returning the scale it was drawn at, in units a pixel. */
 function show(
     stage: Stage,
     part: Group,
     width: number,
-    height: number
+    height: number,
+    view: PartView = { from: VIEW_FROM, zoom: 1 }
 ): number {
     const { camera, controls } = stage;
     const framing = frame(part, width / Math.max(height, 1));
     camera.near = -framing.depth * 10;
     camera.far = framing.depth * 10;
-    camera.zoom = 1;
+    camera.zoom = view.zoom;
     camera.position
         .copy(framing.target)
-        .addScaledVector(VIEW_FROM, framing.depth * 2);
+        .addScaledVector(view.from, framing.depth * 2);
     controls.target.copy(framing.target);
     controls.update();
     return (framing.halfHeight * 2) / Math.max(height, 1);
@@ -275,7 +370,7 @@ function hasWebGL(): boolean {
 
 /** A generated part's model, turned by dragging and zoomed by scrolling. Drawn only when it moves. */
 export default function PartViewer(props: PartViewerProps): ReactNode {
-    const { mesh, width, height, fill = false, fallback } = props;
+    const { mesh, width, height, fill = false, viewRef, fallback } = props;
     const boxRef = useRef<HTMLDivElement>(null);
     const [isDrawable] = useState(hasWebGL);
 
@@ -292,11 +387,16 @@ export default function PartViewer(props: PartViewerProps): ReactNode {
         box.appendChild(canvas);
         const part = buildPart(mesh);
         stage.scene.add(part);
-        const scale = show(stage, part, width, height);
+        const scale = show(stage, part, width, height, viewRef.current);
         resize(stage, box, scale);
         const observer = new ResizeObserver(() => resize(stage, box, scale));
         observer.observe(box);
         return () => {
+            const { camera, controls } = stage;
+            viewRef.current = {
+                from: camera.position.clone().sub(controls.target).normalize(),
+                zoom: camera.zoom
+            };
             observer.disconnect();
             canvas.remove();
             dispose(part);
@@ -305,7 +405,7 @@ export default function PartViewer(props: PartViewerProps): ReactNode {
             // Browsers cap live contexts, and a hover card opens one each time.
             stage.renderer.forceContextLoss();
         };
-    }, [isDrawable, mesh, width, height]);
+    }, [isDrawable, mesh, width, height, viewRef]);
 
     if (!isDrawable) {
         return fallback;

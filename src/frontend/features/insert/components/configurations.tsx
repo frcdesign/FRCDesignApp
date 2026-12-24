@@ -12,6 +12,7 @@ import {
     type ConfigurationKey,
     ConfigurationResult,
     ConfigurationParameter,
+    type ParameterGroup,
     SearchRecord
 } from "@backend/features/configurations/contract";
 import {
@@ -24,6 +25,8 @@ import {
     toStoredSelection,
     fillDerivationValues
 } from "@backend/features/configurations/selection";
+import { isParameterShown } from "@backend/features/configurations/utils";
+import { ParameterGroup as ParameterGroupSection } from "../../../components/parameter-group";
 import { useConfigurationQuery } from "../queries";
 import { SectionError } from "../../../components/app-notice";
 import {
@@ -57,6 +60,8 @@ interface ConfigurationWrapperProps {
     onReport?: (report: SelectionReport) => void;
     /** A person changed a row, as opposed to the panel settling on load. */
     onEdit?: () => void;
+    /** The ids of the parameters at fault for an error, which are marked. */
+    faulty?: string[];
 }
 
 function useReportSelection(
@@ -91,7 +96,8 @@ export function ConfigurationWrapper(
         selection,
         setSelection,
         onReport,
-        onEdit
+        onEdit,
+        faulty
     } = props;
 
     const query = useConfigurationQuery(insertableId, microversionId);
@@ -154,6 +160,7 @@ export function ConfigurationWrapper(
             isGenerated={isGenerated}
             selection={whole}
             setSelection={editSelection}
+            faulty={faulty}
         />
     );
 }
@@ -163,27 +170,84 @@ interface ConfigurationParametersProps {
     isGenerated: boolean;
     selection: Selection;
     setSelection: Dispatch<Selection>;
+    faulty?: string[];
+}
+
+interface ParameterRun {
+    group: ParameterGroup | undefined;
+    parameters: ConfigurationParameter[];
+}
+
+/** The parameters in order, neighbors of one group together. */
+function groupRuns(parameters: ConfigurationParameter[]): ParameterRun[] {
+    const runs: ParameterRun[] = [];
+    for (const parameter of parameters) {
+        const last = runs.at(-1);
+        if (last && last.group?.name === parameter.group?.name) {
+            last.parameters.push(parameter);
+        } else {
+            runs.push({ group: parameter.group, parameters: [parameter] });
+        }
+    }
+    return runs;
 }
 
 function ConfigurationParameters(
     props: ConfigurationParametersProps
 ): ReactNode {
-    const { configurationResult, isGenerated, selection, setSelection } = props;
+    const {
+        configurationResult,
+        isGenerated,
+        selection,
+        setSelection,
+        faulty
+    } = props;
+    const { parameters } = configurationResult;
 
-    return (
-        <ParameterGrid>
-            {configurationResult.parameters.map((parameter) => (
-                <ParameterRow
-                    key={parameter.id}
-                    parameter={parameter}
-                    isGenerated={isGenerated}
-                    selection={selection}
-                    setSelection={setSelection}
-                    parameters={configurationResult.parameters}
-                />
-            ))}
-        </ParameterGrid>
+    const toRow = (parameter: ConfigurationParameter) => (
+        <ParameterRow
+            key={parameter.id}
+            parameter={parameter}
+            isGenerated={isGenerated}
+            selection={selection}
+            setSelection={setSelection}
+            parameters={parameters}
+            isFaulty={faulty?.includes(parameter.id)}
+        />
     );
+
+    const toRun = ({ group, parameters: members }: ParameterRun) => {
+        if (!group) {
+            return members.map(toRow);
+        }
+        const isShown = members.some((parameter) =>
+            isParameterShown(parameter, selection, parameters)
+        );
+        if (!isShown) return null;
+        const driver = members.find(({ id }) => id === group.driver);
+        return (
+            <ParameterGroupSection
+                key={group.name}
+                title={group.name}
+                checked={driver && selection[driver.id] === "true"}
+                onCheckedChange={
+                    driver &&
+                    ((checked) =>
+                        setSelection(
+                            withParameterValue(
+                                selection,
+                                driver,
+                                String(checked)
+                            )
+                        ))
+                }
+            >
+                {members.filter((parameter) => parameter !== driver).map(toRow)}
+            </ParameterGroupSection>
+        );
+    };
+
+    return <ParameterGrid>{groupRuns(parameters).map(toRun)}</ParameterGrid>;
 }
 
 interface ParameterRowProps {
@@ -192,12 +256,19 @@ interface ParameterRowProps {
     selection: Selection;
     setSelection: Dispatch<Selection>;
     parameters: ConfigurationParameter[];
+    isFaulty?: boolean;
 }
 
 /** Its own component so its handler keeps a stable identity. */
 function ParameterRow(props: ParameterRowProps): ReactNode {
-    const { parameter, isGenerated, selection, setSelection, parameters } =
-        props;
+    const {
+        parameter,
+        isGenerated,
+        selection,
+        setSelection,
+        parameters,
+        isFaulty
+    } = props;
 
     const handleValueChange = useCallback(
         (newValue: string | undefined) => {
@@ -215,6 +286,7 @@ function ParameterRow(props: ParameterRowProps): ReactNode {
             onValueChange={handleValueChange}
             withAlpha={isGenerated}
             onSelectionChange={setSelection}
+            isFaulty={isFaulty}
         />
     );
 }

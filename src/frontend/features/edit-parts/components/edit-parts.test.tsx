@@ -14,12 +14,14 @@ import {
 import type { InsertableOut } from "@backend/features/library/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
+import type { PageMesh } from "../../../../../fs/src/cli/page-mesh";
 import { apiPost } from "../../../lib/api-client";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { queryClient } from "../../../lib/query-client";
 import {
     configurationQueryKey,
-    editCheckQueryKey
+    editCheckQueryKey,
+    partMeshQueryKey
 } from "../../../lib/query-keys";
 import {
     type OnshapeSelection,
@@ -272,5 +274,36 @@ describe("edit parts", () => {
             }
         });
         expect(useEditPicks.getState().parts).toEqual([]);
+    });
+
+    it("won't update a part to a configuration its feature refuses", async () => {
+        const message = "Bore cuts into the teeth.";
+        const generated = { ...SCREW, isGenerated: true };
+        queryClient.setQueryData(configurationQueryKey(SCREW.id, "mv"), {
+            parameters: PARAMETERS,
+            records: []
+        });
+        queryClient.setQueryData<Partial<PageMesh>>(
+            partMeshQueryKey(SCREW.id, "mv", "threads=true"),
+            { status: { type: "ERROR", message, parameters: ["threads"] } }
+        );
+        renderWithProviders(
+            <EditMenuContent
+                assembly={ASSEMBLY}
+                insertable={generated}
+                parts={[body("a")]}
+                check={CHECK}
+                applyToAll={false}
+            />,
+            queryClient
+        );
+        expect(screen.queryByText(message)).toBeNull();
+
+        await userEvent.click(screen.getByLabelText("Threads"));
+
+        expect(await screen.findByText(message)).toBeTruthy();
+        expect(
+            screen.getByRole("button", { name: "Update 1 part" })
+        ).toHaveProperty("disabled", true);
     });
 });

@@ -22,6 +22,10 @@ export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
 export const NYLON_12 = material("Nylon 12", 1.01 * gram / centimeter ^ 3);
 export const POLYCARBONATE = material("Polycarbonate", 1.2 * gram / centimeter ^ 3);
 export const ACETAL = material("Acetal", 1.41 * gram / centimeter ^ 3);
+/** Laser-sintered plastic, as WCP's printed bushings weigh. */
+export const SLS_PLASTIC = material("Plastic - SLS", 1.01 * gram / centimeter ^ 3);
+/** Oil-impregnated sintered iron-copper, SAE 863, as AndyMark's am-1725 weighs. */
+export const IRON_COPPER = material("Iron-Copper - SAE 863", 6.1 * gram / centimeter ^ 3);
 /** TPU 95A filament, as printed: printed belts. */
 export const TPU = material("TPU 95A", 1.22 * gram / centimeter ^ 3);
 

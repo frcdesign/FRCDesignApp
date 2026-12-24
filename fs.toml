@@ -79,7 +79,7 @@ url = "https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c"
 # Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
 # docs/featurescripts/fs-cli.md#holding-a-release).
 [held]
-robotBearingRetention = "Robot bearing hat's rework into Robot bearing retention (hats and screws around a bore's edge) hasn't been tried in Onshape."
+bearingHats = "The bearing hats are still being worked on."
 
 # Part sets: Part Studios built from a definition in `folder`, whose FeatureScript is in the backend document but only
 # they use. `fs build SET` builds them there as `<Part> (TEST)`; `fs release SET` releases them into their `frontend`,
@@ -176,3 +176,18 @@ definition = "blockTables.ts"
 title = "Tensioners"
 folder = "tensioners"
 definition = "tensionerTables.ts"
+
+# Custom pulleys, the Custom vendor's: Robot pulley's teeth, with flanges, a bore and bosses to order
+[parts.customPulleys]
+title = "Custom Pulleys"
+folder = "customPulleys"
+definition = "customPulleyTables.ts"
+frontend = "frcdesignlib-pulleys"
+
+# FTC's custom pulleys: the same Feature Studio, configured with goBILDA's and REV's belt types in millimeters, released
+# into ConfigLib
+[parts.ftcCustomPulleys]
+title = "FTC Custom Pulleys"
+folder = "customPulleys"
+definition = "ftcCustomPulleyTables.ts"
+frontend = "configlib-pulleys"

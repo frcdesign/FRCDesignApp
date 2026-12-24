@@ -26,7 +26,7 @@
           "name": "3/8 in Hex Flanged Bearing (0.875 in OD x 0.281 in, Sealed)",
           "vendor": "AndyMark",
           "partNumber": "am-4489",
-          "url": "https://andymark.com/am-4489",
+          "url": "https://andymark.com/products/3-8-0-375-in-hex-id-7-8-0-875-in-od-sealed-flanged-bearing-fr62rs-hex",
           "material": "Steel"
         },
         {
@@ -1183,6 +1183,295 @@
         },
         {
           "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_9_X_4",
+            "seal": "OPEN"
+          },
+          "name": "4 mm Round Thrust Ball Bearing (9 mm OD x 4 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "7806K54",
+          "url": "https://www.mcmaster.com/7806K54/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_5",
+            "dimensions": "MM_12_X_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Thrust Ball Bearing (12 mm OD x 4 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "7806K57",
+          "url": "https://www.mcmaster.com/7806K57/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_5",
+            "dimensions": "MM_12_X_4_92"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Thrust Ball Bearing (12 mm OD x 4.92 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K51",
+          "url": "https://www.mcmaster.com/6655K51/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_6",
+            "dimensions": "MM_12_X_4_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Thrust Ball Bearing (12 mm OD x 4.5 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "7806K58",
+          "url": "https://www.mcmaster.com/7806K58/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_6",
+            "dimensions": "MM_14_X_4_92"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Thrust Ball Bearing (14 mm OD x 4.92 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K52",
+          "url": "https://www.mcmaster.com/6655K52/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_6",
+            "dimensions": "MM_14_X_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Thrust Ball Bearing (14 mm OD x 5 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "7806K59",
+          "url": "https://www.mcmaster.com/7806K59/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_8",
+            "dimensions": "MM_16_X_4_92"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Thrust Ball Bearing (16 mm OD x 4.92 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K54",
+          "url": "https://www.mcmaster.com/6655K54/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_8",
+            "dimensions": "MM_16_X_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "7806K63",
+          "url": "https://www.mcmaster.com/7806K63/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_10"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_21_X_6_35",
+            "seal": "OPEN"
+          },
+          "name": "10 mm Round Thrust Ball Bearing (21 mm OD x 6.35 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K55",
+          "url": "https://www.mcmaster.com/6655K55/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_12"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_24_X_6_35",
+            "seal": "OPEN"
+          },
+          "name": "12 mm Round Thrust Ball Bearing (24 mm OD x 6.35 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K56",
+          "url": "https://www.mcmaster.com/6655K56/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_16"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_28_X_8_74",
+            "seal": "OPEN"
+          },
+          "name": "16 mm Round Thrust Ball Bearing (28 mm OD x 8.74 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K57",
+          "url": "https://www.mcmaster.com/6655K57/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_BALL",
+            "size": "MM_25"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_41_X_11_11",
+            "seal": "OPEN"
+          },
+          "name": "25 mm Round Thrust Ball Bearing (41 mm OD x 11.11 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6655K59",
+          "url": "https://www.mcmaster.com/6655K59/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_NEEDLE",
+            "size": "MM_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_15_X_2",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Thrust Needle Roller Bearing (15 mm OD x 2 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "5909K2",
+          "url": "https://www.mcmaster.com/5909K2/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_NEEDLE",
+            "size": "MM_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_19_X_2",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Thrust Needle Roller Bearing (19 mm OD x 2 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "5909K29",
+          "url": "https://www.mcmaster.com/5909K29/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_NEEDLE",
+            "size": "MM_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_21_X_2",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Thrust Needle Roller Bearing (21 mm OD x 2 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "5909K3",
+          "url": "https://www.mcmaster.com/5909K3/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_NEEDLE",
+            "size": "MM_10"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_24_X_2",
+            "seal": "OPEN"
+          },
+          "name": "10 mm Round Thrust Needle Roller Bearing (24 mm OD x 2 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "5909K11",
+          "url": "https://www.mcmaster.com/5909K11/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "THRUST_NEEDLE",
+            "size": "MM_12"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_26_X_2",
+            "seal": "OPEN"
+          },
+          "name": "12 mm Round Thrust Needle Roller Bearing (26 mm OD x 2 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "5909K12",
+          "url": "https://www.mcmaster.com/5909K12/",
+          "material": "Steel"
+        },
+        {
+          "values": {
             "vendor": "GOBILDA",
             "type": "FLANGED",
             "bore": "ROUND",
@@ -1426,6 +1715,57 @@
           "url": "https://www.gobilda.com/120mm-non-flanged-ball-bearing-136mm-od-8mm-thickness/",
           "material": "Steel",
           "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "THRUST_BALL",
+            "size": "MM_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_14_X_5",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Thrust Ball Bearing (14 mm OD x 5 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1613-0514-0006",
+          "url": "https://www.gobilda.com/1613-series-thrust-ball-bearing-6mm-id-x-14mm-od-5mm-thickness/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "THRUST_BALL",
+            "size": "MM_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_15_5_X_5",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Thrust Ball Bearing (15.5 mm OD x 5 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1613-0516-0008",
+          "url": "https://www.gobilda.com/8mm-id-thrust-ball-bearing-15-5mm-od-5mm-thickness/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "THRUST_BALL",
+            "size": "MM_12"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_21_X_5",
+            "seal": "OPEN"
+          },
+          "name": "12 mm Round Thrust Ball Bearing (21 mm OD x 5 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1613-0521-0012",
+          "url": "https://www.gobilda.com/12mm-id-thrust-ball-bearing-12mm-id-x-21mm-od-5mm-thickness/",
+          "material": "Steel"
         }
       ]
     }
@@ -1461,7 +1801,7 @@
       "flangeDiameter": 0.024765,
       "seal": "SEALED",
       "partNumber": "am-4489",
-      "url": "https://andymark.com/am-4489"
+      "url": "https://andymark.com/products/3-8-0-375-in-hex-id-7-8-0-875-in-od-sealed-flanged-bearing-fr62rs-hex"
     },
     {
       "vendor": "ANDYMARK",
@@ -2358,6 +2698,227 @@
       "url": "https://www.mcmaster.com/6656K216/"
     },
     {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_4",
+      "boreSize": 0.004,
+      "dimensions": "MM_9_X_4",
+      "outerDiameter": 0.009,
+      "width": 0.004,
+      "seal": "OPEN",
+      "partNumber": "7806K54",
+      "url": "https://www.mcmaster.com/7806K54/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_5",
+      "boreSize": 0.005,
+      "dimensions": "MM_12_X_4",
+      "outerDiameter": 0.012,
+      "width": 0.004,
+      "seal": "OPEN",
+      "partNumber": "7806K57",
+      "url": "https://www.mcmaster.com/7806K57/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_5",
+      "boreSize": 0.005,
+      "dimensions": "MM_12_X_4_92",
+      "outerDiameter": 0.012,
+      "width": 0.00492,
+      "seal": "OPEN",
+      "partNumber": "6655K51",
+      "url": "https://www.mcmaster.com/6655K51/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_6",
+      "boreSize": 0.006,
+      "dimensions": "MM_12_X_4_5",
+      "outerDiameter": 0.012,
+      "width": 0.0045,
+      "seal": "OPEN",
+      "partNumber": "7806K58",
+      "url": "https://www.mcmaster.com/7806K58/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_6",
+      "boreSize": 0.006,
+      "dimensions": "MM_14_X_4_92",
+      "outerDiameter": 0.014,
+      "width": 0.00492,
+      "seal": "OPEN",
+      "partNumber": "6655K52",
+      "url": "https://www.mcmaster.com/6655K52/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_6",
+      "boreSize": 0.006,
+      "dimensions": "MM_14_X_5",
+      "outerDiameter": 0.014,
+      "width": 0.005,
+      "seal": "OPEN",
+      "partNumber": "7806K59",
+      "url": "https://www.mcmaster.com/7806K59/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_8",
+      "boreSize": 0.008,
+      "dimensions": "MM_16_X_4_92",
+      "outerDiameter": 0.016,
+      "width": 0.00492,
+      "seal": "OPEN",
+      "partNumber": "6655K54",
+      "url": "https://www.mcmaster.com/6655K54/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_8",
+      "boreSize": 0.008,
+      "dimensions": "MM_16_X_5",
+      "outerDiameter": 0.016,
+      "width": 0.005,
+      "seal": "OPEN",
+      "partNumber": "7806K63",
+      "url": "https://www.mcmaster.com/7806K63/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_10",
+      "boreSize": 0.01,
+      "dimensions": "MM_21_X_6_35",
+      "outerDiameter": 0.021,
+      "width": 0.00635,
+      "seal": "OPEN",
+      "partNumber": "6655K55",
+      "url": "https://www.mcmaster.com/6655K55/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_12",
+      "boreSize": 0.012,
+      "dimensions": "MM_24_X_6_35",
+      "outerDiameter": 0.024,
+      "width": 0.00635,
+      "seal": "OPEN",
+      "partNumber": "6655K56",
+      "url": "https://www.mcmaster.com/6655K56/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_16",
+      "boreSize": 0.016,
+      "dimensions": "MM_28_X_8_74",
+      "outerDiameter": 0.028,
+      "width": 0.00874,
+      "seal": "OPEN",
+      "partNumber": "6655K57",
+      "url": "https://www.mcmaster.com/6655K57/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_25",
+      "boreSize": 0.025,
+      "dimensions": "MM_41_X_11_11",
+      "outerDiameter": 0.041,
+      "width": 0.01111,
+      "seal": "OPEN",
+      "partNumber": "6655K59",
+      "url": "https://www.mcmaster.com/6655K59/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_NEEDLE",
+      "bore": "ROUND",
+      "size": "MM_5",
+      "boreSize": 0.005,
+      "dimensions": "MM_15_X_2",
+      "outerDiameter": 0.015,
+      "width": 0.002,
+      "seal": "OPEN",
+      "partNumber": "5909K2",
+      "url": "https://www.mcmaster.com/5909K2/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_NEEDLE",
+      "bore": "ROUND",
+      "size": "MM_6",
+      "boreSize": 0.006,
+      "dimensions": "MM_19_X_2",
+      "outerDiameter": 0.019,
+      "width": 0.002,
+      "seal": "OPEN",
+      "partNumber": "5909K29",
+      "url": "https://www.mcmaster.com/5909K29/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_NEEDLE",
+      "bore": "ROUND",
+      "size": "MM_8",
+      "boreSize": 0.008,
+      "dimensions": "MM_21_X_2",
+      "outerDiameter": 0.021,
+      "width": 0.002,
+      "seal": "OPEN",
+      "partNumber": "5909K3",
+      "url": "https://www.mcmaster.com/5909K3/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_NEEDLE",
+      "bore": "ROUND",
+      "size": "MM_10",
+      "boreSize": 0.01,
+      "dimensions": "MM_24_X_2",
+      "outerDiameter": 0.024,
+      "width": 0.002,
+      "seal": "OPEN",
+      "partNumber": "5909K11",
+      "url": "https://www.mcmaster.com/5909K11/"
+    },
+    {
+      "vendor": "MCMASTER",
+      "type": "THRUST_NEEDLE",
+      "bore": "ROUND",
+      "size": "MM_12",
+      "boreSize": 0.012,
+      "dimensions": "MM_26_X_2",
+      "outerDiameter": 0.026,
+      "width": 0.002,
+      "seal": "OPEN",
+      "partNumber": "5909K12",
+      "url": "https://www.mcmaster.com/5909K12/"
+    },
+    {
       "vendor": "GOBILDA",
       "type": "FLANGED",
       "bore": "ROUND",
@@ -2546,6 +3107,45 @@
       "seal": "SHIELDED",
       "partNumber": "1600-0001-0120",
       "url": "https://www.gobilda.com/120mm-non-flanged-ball-bearing-136mm-od-8mm-thickness/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_6",
+      "boreSize": 0.006,
+      "dimensions": "MM_14_X_5",
+      "outerDiameter": 0.014,
+      "width": 0.005,
+      "seal": "OPEN",
+      "partNumber": "1613-0514-0006",
+      "url": "https://www.gobilda.com/1613-series-thrust-ball-bearing-6mm-id-x-14mm-od-5mm-thickness/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_8",
+      "boreSize": 0.008,
+      "dimensions": "MM_15_5_X_5",
+      "outerDiameter": 0.0155,
+      "width": 0.005,
+      "seal": "OPEN",
+      "partNumber": "1613-0516-0008",
+      "url": "https://www.gobilda.com/8mm-id-thrust-ball-bearing-15-5mm-od-5mm-thickness/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "THRUST_BALL",
+      "bore": "ROUND",
+      "size": "MM_12",
+      "boreSize": 0.012,
+      "dimensions": "MM_21_X_5",
+      "outerDiameter": 0.021,
+      "width": 0.005,
+      "seal": "OPEN",
+      "partNumber": "1613-0521-0012",
+      "url": "https://www.gobilda.com/12mm-id-thrust-ball-bearing-12mm-id-x-21mm-od-5mm-thickness/"
     }
   ]
 }

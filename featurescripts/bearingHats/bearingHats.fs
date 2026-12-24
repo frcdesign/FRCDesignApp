@@ -61,21 +61,9 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
 
         // 1. Its outline, joined by tangents: its corners, or about the bore and round each lobed mounting hole
         const holes = hatHoles(hat);
-        const shape = hatOutline(hat);
-        const circles = shape.circles;
-        const counterClockwise = shape.counterClockwise;
-        var connectingPoints = [];
-        for (var i, circle in circles)
-        {
-            connectingPoints = append(connectingPoints, circleToCircle(circles[(i + size(circles) - 1) % size(circles)], circle, counterClockwise));
-        }
         // One sketch, so its region is the outline: fs render's evaluator models sketch regions, not extractFaces' split face
         const outline = newSketchOnPlane(context, id + "outline", { "sketchPlane" : XY_PLANE });
-        for (var i, circle in circles)
-        {
-            skLineSegment(outline, "line" ~ i, { "start" : connectingPoints[i][0], "end" : connectingPoints[i][1] });
-            addArc(outline, "arc" ~ i, concatenateArrays([connectingPoints[i], connectingPoints[(i + 1) % size(circles)]]), circle, counterClockwise);
-        }
+        sketchHatOutline(outline, hat);
         skSolve(outline);
         opExtrude(context, id + "extrude", {
                     "entities" : qSketchRegion(id + "outline"),
@@ -168,6 +156,26 @@ export function hatOutline(hat is map) returns map
     return { "circles" : circles, "counterClockwise" : isCounterClockwise(lobes) };
 }
 
+/**
+ * Sketches a hat's outline (`hatOutline`): an arc round each circle, joined by tangents.
+ */
+export function sketchHatOutline(sketch is Sketch, hat is map)
+{
+    const shape = hatOutline(hat);
+    const circles = shape.circles;
+    const counterClockwise = shape.counterClockwise;
+    var connectingPoints = [];
+    for (var i, circle in circles)
+    {
+        connectingPoints = append(connectingPoints, circleToCircle(circles[(i + size(circles) - 1) % size(circles)], circle, counterClockwise));
+    }
+    for (var i, circle in circles)
+    {
+        skLineSegment(sketch, "line" ~ i, { "start" : connectingPoints[i][0], "end" : connectingPoints[i][1] });
+        addArc(sketch, "arc" ~ i, concatenateArrays([connectingPoints[i], connectingPoints[(i + 1) % size(circles)]]), circle, counterClockwise);
+    }
+}
+
 // A hole, or a slot running outward along X from it
 function sketchHole(sketch is Sketch, hole is Vector, hat is map)
 {
@@ -210,6 +218,7 @@ function setHatProperties(context is Context, body is Query, hat is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : hat.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : hat.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : hat.partNumber });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : hat.url });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : hat.material == "NYLON" ? NYLON : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : hat.appearance == "BLACK" ? BLACK : LIGHT_GRAY });
 }

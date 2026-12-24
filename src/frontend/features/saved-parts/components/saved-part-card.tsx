@@ -15,7 +15,8 @@ import {
 } from "@backend/features/saved-parts/contract";
 import { InsertableOut } from "@backend/features/library/contract";
 import { UseSource } from "@backend/features/analytics/usage";
-import { openInsertMenu } from "../../insert/open-insert-menu";
+import { openInsertMenuFromRow } from "../../insert/open-insert-menu";
+import { useQuickInsert } from "../../insert/quick-insert";
 import {
     CardTitle,
     ItemRow,
@@ -128,6 +129,12 @@ export function SavedPartCard(props: SavedPartCardProps): ReactNode {
         (state) => state.renamingId === savedPart.id
     );
     const updateMutation = useUpdateSavedPartMutation();
+    const quickInsert = useQuickInsert({
+        insertable,
+        selection: savedPart.selection,
+        isSaved: true,
+        source: UseSource.SAVED
+    });
     const deleteMutation = useDeleteSavedPartMutation();
 
     const thumbnail = (
@@ -174,13 +181,16 @@ export function SavedPartCard(props: SavedPartCardProps): ReactNode {
 
     return (
         <ItemRow
-            onClick={() => {
+            onClick={(event) => {
                 if (isRenaming) return;
                 if (isAssemblyInPartStudio) {
                     openCannotDeriveAssemblyAlert();
                     return;
                 }
-                openInsertMenu({
+                openInsertMenuFromRow({
+                    event,
+                    // A replaced part is configured again before it's used
+                    quickInsert: replacement ? undefined : quickInsert,
                     ...(replacement
                         ? { insertable: replacement }
                         : {

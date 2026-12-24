@@ -118,6 +118,7 @@ describe("featurescripts routes", () => {
             },
             name: "Robot belt",
             description: "Add a belt.",
+            autoAssembly: false,
             isVisible: true,
             problems: [
                 FeatureScriptProblem.NO_EXAMPLE,

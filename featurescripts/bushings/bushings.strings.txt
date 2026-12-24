@@ -6,22 +6,153 @@ A bushing from FRCDesign's library, seated at the origin.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: Generic | WCP | ThriftyBot
+    Vendor: Generic | WCP | ThriftyBot | AndyMark | REV | McMaster-Carr
+    Type: Flanged | Sleeve | Thrust
     Bore: Rounded hex | Round
-    Size: 1/2 in | 3/8 in | 1/4 in | 3/4 in | 7/8 in | 1 in
-    Material: Bronze | Nylon
+    Size:
+        | 1/2 in
+        | 3/8 in
+        | 3/16 in
+        | 1/4 in
+        | 5/16 in
+        | 0.425 in (3/8 in hex)
+        | 3/4 in
+        | 7/8 in
+        | 1 in
+        | 1 1/4 in
+        | 1 1/2 in
+        | 2 in
+        | 2 1/2 in
+        | 3 in
+        | 5 mm
+        | 6 mm
+        | 8 mm
+        | 10 mm
+        | 12 mm
+        | 16 mm
+    Material: Bronze | Nylon | Plastic | Acetal | Iron-copper | Steel
     Dimensions:
+        | 0.25 in OD x 0.25 in
+        | 0.25 in OD x 0.375 in
+        | 0.25 in OD x 0.5 in
+        | 0.3125 in OD x 0.25 in
+        | 0.3125 in OD x 0.375 in
+        | 0.3125 in OD x 0.5 in
+        | 0.3125 in OD x 0.625 in
+        | 0.3125 in OD x 0.75 in
+        | 0.315 in OD x 0.25 in
+        | 0.375 in OD x 0.0625 in
+        | 0.375 in OD x 0.25 in
+        | 0.375 in OD x 0.3125 in
+        | 0.375 in OD x 0.375 in
+        | 0.375 in OD x 0.5 in
+        | 0.375 in OD x 0.625 in
+        | 0.375 in OD x 0.75 in
+        | 0.375 in OD x 1 in
+        | 0.4375 in OD x 0.0625 in
+        | 0.4375 in OD x 0.25 in
+        | 0.4375 in OD x 0.375 in
+        | 0.4375 in OD x 0.4375 in
+        | 0.4375 in OD x 0.5 in
+        | 0.4375 in OD x 0.625 in
+        | 0.4375 in OD x 0.75 in
+        | 0.4375 in OD x 0.875 in
+        | 0.4375 in OD x 1 in
+        | 0.5 in OD x 0.0625 in
+        | 0.5 in OD x 0.25 in
         | 0.5 in OD x 0.313 in
+        | 0.5 in OD x 0.375 in
+        | 0.5 in OD x 0.5 in
+        | 0.5 in OD x 0.625 in
+        | 0.5 in OD x 0.75 in
+        | 0.5 in OD x 0.875 in
+        | 0.5 in OD x 1 in
+        | 0.5625 in OD x 0.5 in
+        | 0.5625 in OD x 0.75 in
+        | 0.625 in OD x 0.0625 in
+        | 0.625 in OD x 0.25 in
         | 0.625 in OD x 0.313 in
         | 0.625 in OD x 0.375 in
+        | 0.625 in OD x 0.5 in
+        | 0.625 in OD x 0.625 in
+        | 0.625 in OD x 0.75 in
+        | 0.625 in OD x 1 in
+        | 0.6875 in OD x 0.5 in
+        | 0.6875 in OD x 0.75 in
+        | 0.75 in OD x 0.03125 in
+        | 0.75 in OD x 0.0625 in
+        | 0.75 in OD x 0.125 in
         | 0.75 in OD x 0.313 in
         | 0.75 in OD x 0.333 in
         | 0.75 in OD x 0.375 in
+        | 0.75 in OD x 0.4375 in
+        | 0.75 in OD x 0.5 in
+        | 0.75 in OD x 0.625 in
+        | 0.75 in OD x 0.75 in
+        | 0.75 in OD x 1 in
+        | 0.875 in OD x 0.1875 in
         | 0.875 in OD x 0.313 in
+        | 0.875 in OD x 0.375 in
+        | 0.875 in OD x 0.5 in
+        | 0.875 in OD x 0.625 in
+        | 0.875 in OD x 0.75 in
+        | 0.875 in OD x 1 in
+        | 0.9375 in OD x 0.75 in
+        | 1 in OD x 0.0625 in
+        | 1 in OD x 0.09375 in
+        | 1 in OD x 0.125 in
+        | 1 in OD x 0.375 in
+        | 1 in OD x 0.5 in
+        | 1 in OD x 0.563 in (1.125 in OD step)
+        | 1 in OD x 0.625 in
+        | 1 in OD x 0.75 in
+        | 1 in OD x 1 in
         | 1.125 in OD x 0.313 in
         | 1.125 in OD x 0.333 in
+        | 1.125 in OD x 0.375 in
+        | 1.125 in OD x 0.5 in
+        | 1.125 in OD x 0.75 in
+        | 1.125 in OD x 1 in
+        | 1.125 in OD x 1.125 in
+        | 1.125 in OD x 1.25 in
+        | 1.25 in OD x 0.0625 in
+        | 1.25 in OD x 0.125 in
+        | 1.25 in OD x 0.5 in
+        | 1.25 in OD x 0.75 in
+        | 1.25 in OD x 1 in
+        | 1.375 in OD x 0.0625 in
+        | 1.375 in OD x 0.125 in
+        | 1.375 in OD x 0.25 in
+        | 1.375 in OD x 0.75 in
+        | 1.5 in OD x 0.0625 in
+        | 1.5 in OD x 0.125 in
+        | 1.5 in OD x 0.1875 in
+        | 1.5 in OD x 0.375 in
+        | 1.5625 in OD x 0.09375 in
+        | 1.625 in OD x 0.0625 in
+        | 1.625 in OD x 0.125 in
+        | 1.625 in OD x 0.25 in
+        | 1.75 in OD x 0.0625 in
+        | 1.75 in OD x 0.125 in
+        | 1.75 in OD x 0.375 in
+        | 2 in OD x 0.125 in
+        | 2 in OD x 0.1875 in
+        | 2.25 in OD x 0.375 in
+        | 2.75 in OD x 0.375 in
+        | 3.25 in OD x 0.375 in
+        | 0.5 in hex OD x 0.313 in
+        | 1 in hex OD x 0.5 in
+        | 1.125 in hex OD x 0.375 in
+        | 10 mm OD x 1.5 mm
+        | 12 mm OD x 1.5 mm
+        | 16 mm OD x 1.5 mm
+        | 18 mm OD x 1.5 mm
+        | 18 mm OD x 2 mm
+        | 24 mm OD x 2 mm
+        | 24 mm OD x 3 mm
 
 Messages
+    error:   Selected vendor does not make this type of bushing, change the type.
     error:   Selected vendor does not make this bushing with this bore, change the bore.
     error:   Selected vendor does not make this bushing in this size, change the size.
     error:   Selected vendor does not make this bushing in this material, change the material.

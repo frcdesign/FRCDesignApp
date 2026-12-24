@@ -38,8 +38,8 @@ The configuration only offers what's made, so these show only in the feature's o
 | AndyMark | `1.125" OD Bearing Symmetric Retention Plate`, `0.875" OD Bearing Inline Retention Plate`, `1.125" OD Bearing Symmetric Mount Plate` |
 | REV | `Bearing Retaining Plate` |
 
-Each has its vendor's name as its Vendor and its part number. Each is Aluminum - 6061 (`ALUMINUM`), but REV's, which is
-glass-filled nylon (`NYLON`). TTB's and REV's are black; the rest are light grey, as uncoated aluminum is.
+Each has its vendor's name as its Vendor, its part number, and its link as its description. Each is Aluminum - 6061
+(`ALUMINUM`), but REV's, which is glass-filled nylon (`NYLON`). TTB's and REV's are black; the rest are light grey, as uncoated aluminum is.
 
 ## How it works
 

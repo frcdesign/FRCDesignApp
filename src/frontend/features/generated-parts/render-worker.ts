@@ -3,22 +3,12 @@
  * Renders generated parts off the main thread with the renderer `fs render` uses. brepkit, its solid modeler (14 MB
  * of WebAssembly), loads on the first request.
  */
-import type { Evaluator } from "../../../../fs/src/eval/index.ts";
 import {
-    RenderError,
     type RenderSource,
-    renderPart,
     sourceEvaluator
 } from "../../../../fs/src/cli/render-part.ts";
 import { loadKernel } from "./load-kernel";
-import type { RenderReply, RenderRequest } from "./worker-protocol";
-
-declare const self: DedicatedWorkerGlobalScope;
-
-interface LoadedSource {
-    source: RenderSource;
-    evaluator: Evaluator;
-}
+import { type LoadedSource, serveRenders } from "./serve-renders";
 
 /** A release's source never changes, so each is fetched once; the evaluator keeps what it has parsed. */
 const sources = new Map<string, Promise<LoadedSource>>();
@@ -48,41 +38,4 @@ function loadSource(sourceUrl: string): Promise<LoadedSource> {
     return loaded;
 }
 
-async function handle(request: RenderRequest): Promise<RenderReply> {
-    try {
-        const { source, evaluator } = await loadSource(request.sourceUrl);
-        const { files } = renderPart(
-            evaluator,
-            source,
-            request.studio,
-            request.choices
-        );
-        return { id: request.id, files };
-    } catch (error) {
-        return {
-            id: request.id,
-            error: error instanceof Error ? error.message : String(error),
-            stack: error instanceof Error ? error.stack : undefined,
-            unbuildable: error instanceof RenderError
-        };
-    }
-}
-
-// One render at a time: each holds the kernel's memory, and they would only contend for one thread.
-let queue: Promise<void> = Promise.resolve();
-
-self.onmessage = (event: MessageEvent<RenderRequest>) => {
-    const request = event.data;
-    queue = queue.then(async () => {
-        const reply = await handle(request);
-        const transfer =
-            "files" in reply
-                ? [
-                      ...new Set(
-                          Object.values(reply.files).map((file) => file.buffer)
-                      )
-                  ]
-                : [];
-        self.postMessage(reply, transfer);
-    });
-};
+serveRenders(loadSource);

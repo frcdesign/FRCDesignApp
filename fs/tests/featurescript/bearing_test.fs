@@ -40,18 +40,18 @@ export function testWcpMakesHatsForItsTwoBores()
 
 export function testScrewHolesClearTheBore()
 {
-    for (var count in [ScrewCount.TWO, ScrewCount.THREE])
+    for (var count in [1, 2, 3, 8])
     {
-        const definition = { "retentionScrewCount" : count, "overrideHoleCircle" : false, "holeDiameter" : 0.201 * inch };
+        const definition = { "screwCount" : count, "overrideHoleCircle" : false, "holeDiameter" : 0.201 * inch };
         const positions = screwPositions(definition, 1.125 * inch);
-        expectEqual(size(positions), count == ScrewCount.TWO ? 2 : 3);
+        expectEqual(size(positions), count);
         for (var position in positions)
         {
             // Each hole's edge clears the bore by a wall
             expectTolerantEquals(norm(position) - 0.201 * inch / 2, 1.125 * inch / 2 + 0.03 * inch);
         }
     }
-    const overridden = screwPositions({ "retentionScrewCount" : ScrewCount.THREE, "overrideHoleCircle" : true, "holeCircleDiameter" : 2 * inch }, 1.125 * inch);
+    const overridden = screwPositions({ "screwCount" : 3, "overrideHoleCircle" : true, "holeCircleDiameter" : 2 * inch }, 1.125 * inch);
     expectTolerantEquals(norm(overridden[1]), 1 * inch);
 }
 
@@ -59,19 +59,8 @@ export function testEveryCotsHatIsOneTheHatSetMakes()
 {
     for (var entry in leaves(hatTable))
     {
-        // As the feature reads its configuration, whose hidden inputs are left out
-        const configuration = entry.product.configuration;
-        const definition = {
-                "vendor" : configuration.vendor == undefined ? undefined : BearingHatVendor[configuration.vendor],
-                "plateType" : configuration.plateType == undefined ? undefined : BearingHatType[configuration.plateType],
-                "style" : configuration.style == undefined ? undefined : BearingHatStyle[configuration.style],
-                "size" : configuration.size == undefined ? undefined : BearingHatSize[configuration.size],
-                "centers" : configuration.centers == undefined ? undefined : BearingHatCenters[configuration.centers]
-            };
-        const choices = resolveChoices(BEARING_HATS, definition, ["vendor", "plateType", "style", "size", "centers"]);
-        const made = choices.made;
-        expectTrue(made != undefined, entry.product.name);
-        expectEqual(choices.definition.plateType, BearingHatType.RETENTION);
+        // Its configuration leaves out the inputs its studio hides
+        const made = madeHat(entry.product);
         const screws = filter(made.holes, hole => hole.screw);
         expectEqual(size(screws), 2);
         expectEqual(entry.thickness, made.thickness);

@@ -17,17 +17,31 @@ vi.mock("./load-kernel", () => ({
         })
 }));
 
+const render = vi.hoisted(() => ({ refused: false }));
+
 // As the real evaluator does, a geometry evaluator refuses to start without the kernel.
-vi.mock("../../../../fs/src/cli/render-part.ts", () => ({
-    RenderError: class extends Error {},
-    sourceEvaluator: () => {
-        if (!kernel.loaded) {
-            throw new Error("Modeling geometry needs brepkit");
+vi.mock("../../../../fs/src/cli/render-part.ts", () => {
+    class RenderError extends Error {}
+    class FeatureError extends RenderError {
+        pageMesh = { status: { type: "ERROR", message: "Too big." } };
+    }
+    return {
+        RenderError,
+        FeatureError,
+        sourceEvaluator: () => {
+            if (!kernel.loaded) {
+                throw new Error("Modeling geometry needs brepkit");
+            }
+            return {};
+        },
+        renderPart: () => {
+            if (render.refused) {
+                throw new FeatureError("screw: Too big.");
+            }
+            return { files: { json: new Uint8Array([123, 125]) } };
         }
-        return {};
-    },
-    renderPart: () => ({ files: { json: new Uint8Array([123, 125]) } })
-}));
+    };
+});
 
 const REQUEST: RenderRequest = {
     id: 1,
@@ -41,6 +55,7 @@ let worker: { onmessage?: (event: { data: RenderRequest }) => void };
 
 beforeEach(async () => {
     kernel.loaded = false;
+    render.refused = false;
     replies = [];
     worker = {};
     vi.stubGlobal(
@@ -72,6 +87,19 @@ describe("render worker", () => {
         expect(replies[0]).toEqual({
             id: 1,
             files: { json: new Uint8Array([123, 125]) }
+        });
+    });
+
+    it("answers a feature's own error with what it shows", async () => {
+        render.refused = true;
+        worker.onmessage?.({ data: REQUEST });
+        await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+        kernel.release();
+
+        await vi.waitFor(() => expect(replies).toHaveLength(1));
+        expect(replies[0]).toMatchObject({
+            unbuildable: true,
+            refusal: { status: { type: "ERROR", message: "Too big." } }
         });
     });
 });

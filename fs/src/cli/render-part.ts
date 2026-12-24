@@ -4,7 +4,7 @@
  * brepkit first (`setGeometryKernel`). See docs/featurescripts/rendering.md.
  */
 
-import { BuildError, buildFeature } from "../eval/build-part.ts";
+import { BuildError, buildFeature, type FeatureStatus, featureStatus } from "../eval/build-part.ts";
 import type { GeometryModel } from "../eval/geometry.ts";
 import { Evaluator } from "../eval/index.ts";
 import { MemoryFiles } from "../util/files.ts";
@@ -14,11 +14,13 @@ import {
     type ConfiguredStudioFields,
     type Input,
     inputShows,
+    parseQuantity,
     reviveStudio,
-    shows
+    shows,
+    UNITS
 } from "./configured-studios.ts";
-import { pageMesh } from "./page-mesh.ts";
-import { meshPart, metadata } from "./part-mesh.ts";
+import { type PageMesh, pageMesh } from "./page-mesh.ts";
+import { highlightMesh, highlightsOf, meshPart, metadata, type PartMesh } from "./part-mesh.ts";
 import { stepFile } from "./part-step.ts";
 import { png, render } from "./raster.ts";
 import type { PartFileKind } from "./renderer-version.ts";
@@ -26,6 +28,24 @@ import type { PartFileKind } from "./renderer-version.ts";
 export { PART_FILE_KINDS, type PartFileKind, RENDERER_VERSION } from "./renderer-version.ts";
 
 export class RenderError extends Error {}
+
+/** The feature's own error for a configuration, for its user: what Onshape would show. */
+export class FeatureError extends RenderError {
+    constructor(
+        message: string,
+        /** Its parameters are the inputs shown that set them. */
+        readonly status: FeatureStatus,
+        /** What it shows of what's wrong. */
+        readonly mesh: PartMesh | undefined
+    ) {
+        super(message);
+    }
+
+    /** What a viewer shows for it: its status, over nothing where it shows no bodies. */
+    get pageMesh(): PageMesh {
+        return pageMesh(this.mesh ?? { primitives: [], edges: [], mateConnectors: [], bounds: [[0, 0, 0], [0, 0, 0]], metallic: 0 }, this.status);
+    }
+}
 
 /**
  * The thumbnails a catalog holds of each configuration, as FRCDesignApp stores Onshape's (its `ThumbnailSize`): wide by
@@ -74,14 +94,10 @@ export function configuration(studio: ConfiguredStudio, choices: Readonly<Record
     const combination: Record<string, string> = {};
     for (const input of inputs) {
         if (!inputShows(input, combination)) continue;
-        if (input.kind === "text") {
-            combination[input.id] = choices[input.id] ?? input.defaultOption;
-            continue;
-        }
-        if (input.kind === "variable") {
+        if (input.typed) {
             const typed = choices[input.id] ?? input.defaultOption;
-            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't an integer from ${input.min} to ${input.max}`);
-            combination[input.id] = String(Number(typed));
+            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't ${input.takesWhat()}`);
+            combination[input.id] = input.spelled(typed);
             continue;
         }
         const options = input.kind === "boolean" ? ["false", "true"] : input.options.filter((option) => shows(option, combination)).map((option) => option.id);
@@ -99,18 +115,17 @@ export function configuration(studio: ConfiguredStudio, choices: Readonly<Record
     return combination;
 }
 
-const UNITS: Record<string, string> = { in: "inch", inch: "inch", mm: "millimeter", cm: "centimeter", m: "meter", ft: "foot", deg: "degree", rad: "radian" };
-
 /** An Onshape quantity expression (`0.5 in`, `3 mm`) as FeatureScript (`0.5 * inch`). */
-function quantity(value: string): string {
-    const match = /^\s*([-+]?[\d.]+(?:e[-+]?\d+)?)\s*([a-z]+)\s*$/.exec(value);
-    if (match === null || UNITS[match[2]!] === undefined) throw new RenderError(`Can't read the quantity ${JSON.stringify(value)}`);
-    return `${match[1]} * ${UNITS[match[2]!]}`;
+function quantity(text: string): string {
+    const parsed = parseQuantity(text);
+    if (parsed === undefined) throw new RenderError(`Can't read the quantity ${JSON.stringify(text)}`);
+    return `${parsed.value} * ${UNITS[parsed.unit]!.name}`;
 }
 
 function expression(input: Input, chosen: string): string {
     if (input.kind === "boolean" || input.kind === "switch") return chosen === "true" ? "true" : "false";
     if (input.kind === "variable") return String(Number(chosen));
+    if (input.kind === "quantity") return quantity(chosen);
     if (input.kind === "text") return JSON.stringify(chosen);
     const option = input.options.find((item) => item.id === chosen);
     if (option === undefined) throw new RenderError(`${input.id}=${chosen} isn't an offered option`);
@@ -129,7 +144,7 @@ export function configurationName(studio: ConfiguredStudio, combination: Combina
             .configuredInputs()
             .flatMap((input) => combination[input.id] ?? [])
             // What's typed in can hold any character
-            .map((value) => value.replace(/[^\w.]+/g, "_"))
+            .map((value) => value.replace(/[^\w.-]+/g, "_"))
             .join("-") || "default"
     );
 }
@@ -141,14 +156,38 @@ export function buildStudio(evaluator: Evaluator, featureModule: string, studio:
     try {
         return buildFeature(evaluator, featureModule, studio.feature, featureDefinition(studio, combination));
     } catch (caught) {
-        if (caught instanceof BuildError) throw new RenderError(`${studio.name} ${configurationName(studio, combination)}: ${caught.message}`);
-        throw caught;
+        if (!(caught instanceof BuildError)) throw caught;
+        const message = `${studio.name} ${configurationName(studio, combination)}: ${caught.message}`;
+        if (caught.reported === undefined) throw new RenderError(message);
+        const { status, model } = caught.reported;
+        try {
+            const highlights = highlightsOf(model, studio.feature);
+            throw new FeatureError(message, inputStatus(studio, combination, status), highlights && highlightMesh(highlights));
+        } finally {
+            model.solids.dispose();
+        }
     }
 }
 
-/** A built configuration's files: its thumbnails from `THUMBNAIL_VIEW`, its STEP file and its metadata. */
-export function partFiles(model: GeometryModel): RenderedPart {
+/** A status whose parameters are the configuration's inputs, those it shows: another is set where nobody can see it. */
+function inputStatus(studio: ConfiguredStudio, combination: Combination, status: FeatureStatus): FeatureStatus {
+    const inputs = studio.configuredInputs().filter((input) => input.id in combination && status.parameters.includes(input.parameter));
+    return { ...status, parameters: inputs.map((input) => input.id) };
+}
+
+/** The warning or info a configuration built with; none where the feature reported nothing. */
+export function builtStatus(evaluator: Evaluator, model: GeometryModel, studio: ConfiguredStudio, combination: Combination): FeatureStatus | undefined {
+    const status = featureStatus(evaluator, model, studio.feature);
+    return status && inputStatus(studio, combination, status);
+}
+
+/**
+ * A built configuration's files: its thumbnails from `THUMBNAIL_VIEW`, its STEP file, its metadata, and its mesh, with
+ * what its feature says of it.
+ */
+export function partFiles(model: GeometryModel, feature?: string, status?: FeatureStatus): RenderedPart {
     const mesh = meshPart(model);
+    const highlights = status === undefined || feature === undefined ? undefined : highlightsOf(model, feature);
     const info = metadata(model);
     const thumbnail = ([width, height]: readonly [number, number]) => png(render(mesh, THUMBNAIL_VIEW, width, height));
     return {
@@ -157,7 +196,7 @@ export function partFiles(model: GeometryModel): RenderedPart {
             "70x40": thumbnail(APP_THUMBNAILS[1]!),
             step: stepFile(model),
             json: new TextEncoder().encode(JSON.stringify(info, null, 4) + "\n"),
-            mesh: new TextEncoder().encode(JSON.stringify(pageMesh(mesh)))
+            mesh: new TextEncoder().encode(JSON.stringify(pageMesh({ ...mesh, highlights }, status)))
         },
         info
     };
@@ -188,10 +227,11 @@ export function renderPart(
     const entry = source.studios[key];
     if (entry === undefined) throw new RenderError(`${source.release} has no studio ${JSON.stringify(key)}`);
     const studio = reviveStudio(entry.studio);
-    const model = buildStudio(evaluator, `/${entry.featureModule}`, studio, configuration(studio, choices));
+    const combination = configuration(studio, choices);
+    const model = buildStudio(evaluator, `/${entry.featureModule}`, studio, combination);
     try {
         if (model.parts().length !== 1) throw new RenderError(`${studio.name} made ${model.parts().length} parts, not 1`);
-        return partFiles(model);
+        return partFiles(model, studio.feature, builtStatus(evaluator, model, studio, combination));
     } finally {
         // Its WebAssembly memory, which isn't collected promptly
         model.solids.dispose();

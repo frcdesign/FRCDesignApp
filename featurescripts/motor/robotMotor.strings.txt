@@ -44,6 +44,8 @@ Dialog
     [Other options]
         Allow simplification
             "Build less while the Part Studio's Simplified configuration is on."
+    Show preview
+        "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
 
 Messages
     info:    The <part name> has <positions> holes, so holes to skip past <positions> are ignored.

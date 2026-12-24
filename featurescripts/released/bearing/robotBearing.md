@@ -77,7 +77,10 @@ which shows Style. Editing logic also sets Counterbore diameter and Counterbore 
       - Beside it, the bearing's other connectors (`bearingConnectors`): `topMateConnector` on the flange's top, z up
         (a radial bearing's top is its seat, so it has none), and `bottomMateConnector` on its bottom face, z down.
         They declare nothing.
-      - Each bearing's operations are under `place.bearing<n>`, so its connector is `<featureId>.place.bearing<n>.mateConnector`.
+      - With Show preview, the bearing's rings (`extrudeBearing`) are drawn at each while the dialog is open, then
+        deleted (`drawPreview`).
+      - Each bore's tools are under `place.tool<n>`, and after the cut, each bearing's operations are under
+        `place.bearing<n>`, so its connector is `<featureId>.place.bearing<n>.mateConnector`.
    5. Sketches are deleted.
 
 ### `try`s

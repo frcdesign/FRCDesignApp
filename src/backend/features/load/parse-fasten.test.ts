@@ -239,4 +239,56 @@ describe("findAssemblyMateConnector", () => {
             })
         ).toBeUndefined();
     });
+
+    const part = (partId: string) => ({
+        documentId: "doc",
+        elementId: "studio",
+        fullConfiguration: "default",
+        documentMicroversion: "mv",
+        partId
+    });
+
+    // Onshape lists a part once, so the instances outnumber the parts.
+    it("finds a part's connector past repeated instances of another", () => {
+        const result = findAssemblyMateConnector({
+            rootAssembly: {
+                features: [],
+                instances: [
+                    { id: "plain-1", type: "Part", ...part("plain") },
+                    { id: "plain-2", type: "Part", ...part("plain") },
+                    { id: "plain-3", type: "Part", ...part("plain") },
+                    { id: "mated-1", type: "Part", ...part("mated") }
+                ]
+            },
+            parts: [
+                part("plain"),
+                { ...part("mated"), mateConnectors: [{ featureId: "mc" }] }
+            ],
+            subAssemblies: []
+        });
+        expect(result).toEqual({
+            mateConnectorId: "mc",
+            mateLocation: MateLocation.Part,
+            path: ["mated-1"]
+        });
+    });
+
+    it("finds nothing in repeated instances without a connector", () => {
+        const sub = { documentId: "doc", elementId: "sub" };
+        expect(
+            findAssemblyMateConnector({
+                rootAssembly: {
+                    features: [],
+                    instances: [
+                        { id: "part-1", type: "Part", ...part("plain") },
+                        { id: "part-2", type: "Part", ...part("plain") },
+                        { id: "sub-1", type: "Assembly", ...sub },
+                        { id: "sub-2", type: "Assembly", ...sub }
+                    ]
+                },
+                parts: [part("plain")],
+                subAssemblies: [{ ...sub, features: [] }]
+            })
+        ).toBeUndefined();
+    });
 });

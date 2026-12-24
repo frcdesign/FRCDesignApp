@@ -10,7 +10,10 @@ import {
 } from "../configurations/contract";
 import { sameSelection, toSelection } from "../configurations/selection";
 import { parseVendor, type Vendor } from "../library/vendors";
-import { type GeneratedRecord } from "./manifest";
+import type { StudioRecord } from "../../../../fs/src/cli/release-record.ts";
+import type { OnshapeConfigurationResponse } from "../../lib/onshape/types";
+import { parseOnshapeConfiguration } from "../load/parse-configuration";
+import { type GeneratedRecord, parseRecords } from "./manifest";
 
 /** What a load stores for a generated studio, as it would from probing. */
 export interface GeneratedConfiguration {
@@ -34,6 +37,44 @@ function toRecord(record: GeneratedRecord): ConfigurationRecord {
         vendor: record.vendor,
         hasMultipleParts: false,
         isOpenComposite: false
+    };
+}
+
+/** The parameters, each in the group its release record puts it in. */
+function withGroups(
+    parameters: ConfigurationParameter[],
+    groups: StudioRecord["groups"] = []
+): ConfigurationParameter[] {
+    return parameters.map((parameter) => {
+        const group = groups.find(({ inputs }) =>
+            inputs.includes(parameter.id)
+        );
+        return group
+            ? {
+                  ...parameter,
+                  group: { name: group.name, driver: group.driver }
+              }
+            : parameter;
+    });
+}
+
+/** What a released studio's record says of its configuration, `name` naming it in an error. */
+export function releasedConfiguration(
+    studio: Pick<StudioRecord, "configuration" | "groups" | "records">,
+    name: string
+): GeneratedConfiguration & { parameters: ConfigurationParameter[] } {
+    const parameters = withGroups(
+        parseOnshapeConfiguration(
+            studio.configuration as unknown as OnshapeConfigurationResponse
+        ),
+        studio.groups
+    );
+    return {
+        parameters,
+        ...generatedConfiguration(
+            parameters,
+            parseRecords(studio.records, name)
+        )
     };
 }
 

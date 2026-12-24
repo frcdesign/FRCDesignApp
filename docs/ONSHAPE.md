@@ -115,6 +115,11 @@ The testbench's **Copy tab** tries both
   studio whose parts include a composite (`bodyType: "composite"`) beside the
   parts it is made of; the composite is the one to use, and its constituents
   are ignored — _observed_.
+- **An assembly definition lists each distinct part and subassembly once**, in
+  `parts` and `subAssemblies`, nested ones included, however many instances it
+  has. An instance finds its entry by tab, configuration, microversion and part
+  id, never by position — _documented_ (`BTAssemblyDefinitionInfo` in
+  <https://cad.onshape.com/api/openapi>).
 - A part studio's thumbnail is rendered when it is saved, and can still be
   being written out just after — _observed_.
 - A document's list of elements can leave out a tab created seconds before,
@@ -169,6 +174,8 @@ the app makes of them.
   as ConfigLib's custom pulleys' Teeth does — _observed_. A feature parameter
   reads it by the expression `#<parameterId>`. Writing one as `fs build` does
   (`rangeAndDefault` as `BTQuantityRange-181`, `units` empty) — _unverified_.
+  Nor is writing a length or angle one, with its `units` as Onshape spells
+  them (`inch`), or a condition that names a checkbox — _unverified_.
 - **A text parameter** (`BTMConfigurationParameterString-872`) holds its
   default in `defaultValue`, as ConfigLib's custom pulleys' Color does
   (`4DD188`) — _observed_. An `isAnything` feature parameter reads it by the
@@ -461,6 +468,23 @@ What the panel's window messages say about what's picked, in `SELECTION` and
   resumes a selection request it cancelled. _Observed._
 - A highlight of a whole instance, as an `OCCURRENCE` selection with its
   `occurrencePath` alone, lights that instance up. _Unverified._
+
+What the web client does with the messages the panel sends, read from its
+bundle on 2026-12-23. All _observed_:
+
+- `requestSelection` reads `messageId`, `requiredSelectionCount`,
+  `entityTypeSpecifier`, `bodyTypeSpecifier` and `geometryTypeSpecifier`, and
+  ignores anything else. It takes no `selections`, so a request can't start
+  with picks lit up, and there is no filter by `selectionType`.
+- Each specifier is an array. A pick has to match any one value of every array
+  given. Values the client doesn't know are skipped, and a request left with
+  none is refused. As a geometry type, `CIRCLE` is a closed circle and `ARC` an
+  open one.
+- `requestSelectionHighlight` cancels a pending request before anything else. An
+  empty `selections` clears what's selected, unless a selection list has focus,
+  and gets no answer.
+- The answer to `stopRequest` names the request it stopped as
+  `stoppedRequestId`, not the `stoppedMessageId` Onshape documents.
 
 ## Custom toolbar
 
