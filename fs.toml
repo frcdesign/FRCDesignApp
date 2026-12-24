@@ -111,6 +111,20 @@ folder = "fasteners"
 definition = "ftcRetainerTables.ts"
 frontend = "configlib-shafts"
 
+# FRC's shaft end screws, threaded inserts, tube nuts and rod ends, released beside the fasteners
+[parts.hardware]
+title = "Hardware"
+folder = "hardware"
+definition = "hardwareTables.ts"
+frontend = "frcdesignlib-fasteners"
+
+# FRC's cam followers: the hardware's Cam follower feature and tables, released beside the bearings
+[parts.camFollowers]
+title = "Cam Followers"
+folder = "hardware"
+definition = "camFollowerTables.ts"
+frontend = "frcdesignlib-bearings"
+
 # FRCDesign's flanged and radial bearings
 [parts.bearings]
 title = "Bearings"

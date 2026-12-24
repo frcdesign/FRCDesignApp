@@ -7,13 +7,17 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: Generic | WCP | ThriftyBot | AndyMark | REV | McMaster-Carr
-    Type: Flanged | Sleeve | Thrust
+    Type: Flanged | Sleeve | Thrust | Drill | Concentric (for V-groove bearings) | Eccentric (for V-groove bearings)
     Bore: Rounded hex | Round
     Size:
         | 1/2 in
         | 3/8 in
+        | 0.159 in
         | 3/16 in
+        | 0.191 in
+        | 0.196 in
         | 1/4 in
+        | 0.257 in (1/4 in clearance)
         | 5/16 in
         | 0.425 in (3/8 in hex)
         | 3/4 in
@@ -30,7 +34,7 @@ Dialog
         | 10 mm
         | 12 mm
         | 16 mm
-    Material: Bronze | Nylon | Plastic | Acetal | Iron-copper | Steel
+    Material: Bronze | Nylon | Plastic | Acetal | Iron-copper | Steel | Aluminum
     Dimensions:
         | 0.25 in OD x 0.25 in
         | 0.25 in OD x 0.375 in
@@ -45,9 +49,11 @@ Dialog
         | 0.375 in OD x 0.25 in
         | 0.375 in OD x 0.3125 in
         | 0.375 in OD x 0.375 in
+        | 0.375 in OD x 0.435 in
         | 0.375 in OD x 0.5 in
         | 0.375 in OD x 0.625 in
         | 0.375 in OD x 0.75 in
+        | 0.375 in OD x 0.812 in
         | 0.375 in OD x 1 in
         | 0.4375 in OD x 0.0625 in
         | 0.4375 in OD x 0.25 in

@@ -117,9 +117,10 @@ export function bearingNode(): Node {
     const columns = BEARING_SET.COLUMNS;
     const defaultValues = ["GENERIC", "FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313", "SHIELDED"];
     const defaults = Object.fromEntries(columns.map((column, index) => [column, defaultValues[index]!]));
-    // Thrust bearings lie on a face, not in a bore
+    // The rest lie on a face, run along a track, or need a housing of their own
+    const pressed = BEARING_SET.FRC.records.bearing!.items().filter(([, { bearing }]) => ["FLANGED", "RADIAL"].includes(bearing.type));
     return partSetNode(
-        { bearing: BEARING_SET.FRC.records.bearing! },
+        { bearing: new KeyMap((key: readonly string[]) => keyOf(key), pressed) },
         BEARING_SET.LOCATIONS,
         columns,
         BEARING_SET.ENUMS,
@@ -129,14 +130,14 @@ export function bearingNode(): Node {
 }
 
 /**
- * The bushings set's bushings which sit in a round bore, by vendor, type, bore, size, material, and dimensions: no
- * thrust bushings, which lie on a face, and none with a hex or a step outside.
+ * The bushings set's bushings a shaft turns in which sit in a round bore, by vendor, type, bore, size, material, and
+ * dimensions: flanged and sleeve ones, but none with a hex or a step outside.
  */
 export function bushingNode(): Node {
     const columns = BUSHING_SET.COLUMNS;
     const pressed = BUSHING_SET.RECORDS.bushing!.items().filter(([, { bushing }]) => {
         const { isHex, step } = bushing.dimensions;
-        return bushing.type !== "THRUST" && !isHex && step === undefined;
+        return ["FLANGED", "SLEEVE"].includes(bushing.type) && !isHex && step === undefined;
     });
     const defaults = { type: "FLANGED", bore: "ROUNDED_HEX", size: "IN_1_2", material: "BRONZE", dimensions: "OD_0_75_X_0_313", vendor: "GENERIC" };
     return partSetNode(
@@ -253,7 +254,9 @@ function levelsNode(keys: Key[], depth: number, levels: [string, string, Enum][]
  * sizes, to draw it by.
  */
 export function screwNode(): Node {
-    const made = FASTENER_SET.SCREW_RECORDS.items().filter(([key]) => key[1] === SCREW_SIZE && !key[5]);
+    const made = FASTENER_SET.SCREW_RECORDS.items().filter(
+        ([key]) => key[1] === SCREW_SIZE && !key[5] && !FASTENER_SET.SPECIALTY_HEADS.has(key[2] as string)
+    );
     const location = studio("screw");
     const records = new KeyMap<Key, fastenerSet.Record>(
         keyOf,

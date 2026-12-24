@@ -56,10 +56,13 @@ const VENDOR_NAMES: Record<string, string> = {
     MCMASTER: "McMaster-Carr"
 };
 
-export const BushingType = new Enum("BushingType", ["FLANGED", "SLEEVE", "THRUST"], {
+export const BushingType = new Enum("BushingType", ["FLANGED", "SLEEVE", "THRUST", "DRILL", "CONCENTRIC", "ECCENTRIC"], {
     FLANGED: "Flanged",
     SLEEVE: "Sleeve",
-    THRUST: "Thrust"
+    THRUST: "Thrust",
+    DRILL: "Drill",
+    CONCENTRIC: "Concentric (for V-groove bearings)",
+    ECCENTRIC: "Eccentric (for V-groove bearings)"
 });
 
 interface Material {
@@ -76,7 +79,8 @@ const MATERIALS: Record<string, Material> = {
     PLASTIC: { name: "Plastic", material: "SLS_PLASTIC", appearance: "BLACK", onshapeName: "Plastic - SLS" },
     ACETAL: { name: "Acetal", material: "ACETAL", appearance: "BLACK", onshapeName: "Acetal" },
     IRON_COPPER: { name: "Iron-copper", material: "IRON_COPPER", appearance: "UNCOATED_STEEL_GRAY", onshapeName: "Iron-Copper - SAE 863" },
-    STEEL: { name: "Steel", material: "STEEL", appearance: "STEEL_GRAY", onshapeName: "Steel" }
+    STEEL: { name: "Steel", material: "STEEL", appearance: "STEEL_GRAY", onshapeName: "Steel" },
+    ALUMINUM: { name: "Aluminum", material: "ALUMINUM", appearance: "MEDIUM_GRAY", onshapeName: "Aluminum - 6061" }
 };
 export const BushingMaterial = new Enum(
     "BushingMaterial",
@@ -103,8 +107,12 @@ export class Size {
 export const SIZES: Record<string, Size> = {
     IN_1_2: new Size("1/2 in", 0.5),
     IN_3_8: new Size("3/8 in", 0.375),
+    IN_0_159: new Size("0.159 in", 0.159),
     IN_3_16: new Size("3/16 in", 0.1875),
+    IN_0_191: new Size("0.191 in", 0.191),
+    IN_0_196: new Size("0.196 in", 0.196),
     IN_1_4: new Size("1/4 in", 0.25),
+    IN_0_257: new Size("0.257 in (1/4 in clearance)", 0.257, "in", "0.257 in"),
     IN_5_16: new Size("5/16 in", 0.3125),
     // AndyMark's Robits bushing, round, which a 3/8 in hex turns in
     IN_0_425: new Size("0.425 in (3/8 in hex)", 0.425, "in", "0.425 in"),
@@ -125,7 +133,9 @@ export const ROUNDED_DIAMETERS: Record<string, string> = { IN_1_2: mm(13.75), IN
 export class Flange {
     constructor(
         readonly diameter: number,
-        readonly thickness: number
+        readonly thickness: number,
+        /** Of a hex, `diameter` across its flats */
+        readonly isHex = false
     ) {}
 }
 
@@ -162,8 +172,12 @@ export class Bushing {
         readonly size: string,
         readonly material: string,
         readonly dimensions: Dimensions,
-        /** A flanged bushing's */
-        readonly flange?: Flange
+        /** A flanged bushing's, and all but a sleeve's and a thrust bushing's */
+        readonly flange?: Flange,
+        /** Its body's tip's and its flange's top's */
+        readonly chamfer?: number,
+        /** How far its bore is off its axis */
+        readonly eccentricity?: number
     ) {}
 
     /** What a configuration chooses it by, but its vendor. */
@@ -301,6 +315,25 @@ const ANDYMARK: [Bushing, string, string][] = [
     ]
 ];
 
+// Drill bushings, which press into a jig: WCP-0320.step to WCP-0322.step, and TTB-0016's three STEP files
+const DRILL = new Dimensions(0.375, 0.435);
+const drill = (size: string): Bushing => new Bushing("DRILL", "ROUND", size, "STEEL", DRILL, new Flange(0.4724, 0.06), 0.02);
+const thriftyDrill = (size: string): Bushing =>
+    new Bushing("DRILL", "ROUND", size, "STEEL", new Dimensions(0.3125, 0.5), new Flange(0.4219, 0.125));
+// What REV's V-groove bearings turn on, a screw through them: REV-21-1030.STEP and REV-21-1029.STEP
+const vGroove = (type: string, eccentricity?: number): Bushing =>
+    new Bushing(type, "ROUND", "IN_0_257", "ALUMINUM", new Dimensions(0.375, 0.812), new Flange(0.499, 0.375, true), undefined, eccentricity);
+const SPECIALTY: [string, Bushing, string][] = [
+    ["WCP", drill("IN_0_159"), "WCP-0320"],
+    ["WCP", drill("IN_0_196"), "WCP-0321"],
+    ["WCP", drill("IN_1_4"), "WCP-0322"],
+    ["THRIFTYBOT", thriftyDrill("IN_0_159"), "TTB-0016-5/32"],
+    ["THRIFTYBOT", thriftyDrill("IN_0_191"), "TTB-0016-3/16"],
+    ["THRIFTYBOT", thriftyDrill("MM_5"), "TTB-0016-No.10"],
+    ["REV", vGroove("CONCENTRIC"), "REV-21-1030"],
+    ["REV", vGroove("ECCENTRIC", 0.04), "REV-21-1029"]
+];
+
 interface McmasterRow {
     type: string;
     material: string;
@@ -347,6 +380,7 @@ function catalog(): Bushings {
     for (const [bushing, part, page] of ANDYMARK) {
         sold.set(["ANDYMARK", ...bushing.key], [bushing, new Stock(part, `https://andymark.com/products/${page}`)]);
     }
+    for (const [vendor, bushing, part] of SPECIALTY) sold.set([vendor, ...bushing.key], [bushing, new Stock(part, productPage(vendor, part))]);
     for (const [key, made] of mcmasterBushings()) sold.set(key, made);
 
     const all: Bushings = new KeyMap(keyOf, sold.items());
@@ -387,7 +421,14 @@ export const BushingDimensions = new Enum(
 export function bushingName(bushing: Bushing): string {
     const bore = bushing.bore === "ROUNDED_HEX" ? "Rounded Hex" : "Round";
     const material = MATERIALS[bushing.material]!.name;
-    const kind = { FLANGED: `Flanged ${material}`, SLEEVE: `${material} Sleeve`, THRUST: `${material} Thrust` }[bushing.type]!;
+    const kind = {
+        FLANGED: `Flanged ${material}`,
+        SLEEVE: `${material} Sleeve`,
+        THRUST: `${material} Thrust`,
+        DRILL: `${material} Drill`,
+        CONCENTRIC: `${material} Concentric`,
+        ECCENTRIC: `${material} Eccentric`
+    }[bushing.type]!;
     return `${SIZES[bushing.size]!.partName} ${bore} ${kind} Bushing (${bushing.dimensions.name})`;
 }
 
@@ -515,7 +556,7 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 
 const length = (value: number, unit: Unit): string => (unit === "in" ? inch(value) : mm(value));
 
-function bushingFields(key: Key, { dimensions, flange, material: id }: Bushing, name: string, stock: Stock): string {
+function bushingFields(key: Key, { dimensions, flange, chamfer, eccentricity, material: id }: Bushing, name: string, stock: Stock): string {
     const { material, appearance } = MATERIALS[id]!;
     const vendor = VENDOR_NAMES[key[0]!];
     const { unit, step } = dimensions;
@@ -525,6 +566,9 @@ function bushingFields(key: Key, { dimensions, flange, material: id }: Bushing, 
         ...(dimensions.isHex ? { hexOutside: "true" } : {}),
         ...(step ? { stepDiameter: length(step, unit), stepThickness: length(STEP_THICKNESS, unit) } : {}),
         ...(flange ? { flangeDiameter: length(flange.diameter, unit), flangeThickness: length(flange.thickness, unit) } : {}),
+        ...(flange?.isHex ? { hexFlange: "true" } : {}),
+        ...(chamfer ? { chamfer: length(chamfer, unit) } : {}),
+        ...(eccentricity ? { eccentricity: length(eccentricity, unit) } : {}),
         name: string(name),
         ...(vendor ? { vendor: string(vendor) } : {}),
         ...(stock.partNumber ? { partNumber: string(stock.partNumber) } : {}),
@@ -567,7 +611,8 @@ export const CONTENTS = [
     ),
     new Code(
         "/** What each vendor makes, by vendor, type, bore, size, material, and dimensions: each bushing's sizes, any" +
-            " flange or step, and its properties. An `outerDiameter` is across the flats where `hexOutside`. */\nexport const BUSHINGS = " +
+            " flange or step, and its properties. An `outerDiameter` is across the flats where `hexOutside`, a `flangeDiameter`" +
+            " where `hexFlange`. */\nexport const BUSHINGS = " +
             nested(
                 BUSHINGS.items().map(([key, [bushing, stock]]): [Key, string] => [key, bushingFields(key, bushing, bushingName(bushing), stock)]),
                 [BushingVendor, BushingType, BushingBore, BushingSize, BushingMaterial, BushingDimensions]

@@ -8,6 +8,8 @@ import * as DEFINITION from "../../../featurescripts/fasteners/fastenerTables.ts
 import * as FTC_DEFINITION from "../../../featurescripts/fasteners/ftcFastenerTables.ts";
 import * as FTC_RETAINERS from "../../../featurescripts/fasteners/ftcRetainerTables.ts";
 import * as RETAINERS from "../../../featurescripts/fasteners/retainerTables.ts";
+import * as CAM_FOLLOWERS from "../../../featurescripts/hardware/camFollowerTables.ts";
+import * as HARDWARE from "../../../featurescripts/hardware/hardwareTables.ts";
 import { type ConfiguredStudio, inputShows, type LookupTable, shows } from "../../src/cli/configured-studios.ts";
 import { Fraction } from "../../src/util/pyformat.ts";
 
@@ -47,12 +49,18 @@ describe("fasteners manifest", () => {
         // The group's 3/4 in. is WCP-0254, which WCP no longer lists
         expect(wcpButton.get(F(3, 4))!.get(STANDARD)!.partNumber).toBe("WCP-0135");
         expect(wcpButton.get(F(3, 4))!.get(STANDARD)!.url).toBe("https://wcproducts.com/products/wcp-0135");
-        // Sizes the group has none of from WCP, and its aluminum screws, but none of its ultra low profile ones
+        // Sizes the group has none of from WCP, and its aluminum screws, but no ultra low profile one as another head
         expect(screws.get(["WCP", "NO_8_32", "BUTTON"])!.get(F(1, 2))!.get(STANDARD)!.partNumber).toBe("WCP-0250");
         const aluminum = wcpButton.get(F(1, 4))!.get(new Variant("ALUMINUM"))!;
         expect([aluminum.partNumber, aluminum.material.name]).toEqual(["WCP-2110", "Aluminum - 6061"]);
         expect(screws.has(["WCP", "NO_10_32", "FLAT"])).toBe(false);
+        expect(screws.get(["WCP", "NO_10_32", "ULTRA_LOW"])!.get(F(3, 8))!.get(STANDARD)!.partNumber).toBe("WCP-0034");
         expect(screws.get(["ANDYMARK", "QUARTER_20", "BUTTON"])!.get(F(1))!.get(STANDARD)!.partNumber).toBe("am-1525");
+    });
+
+    it("Auto Assembly isn't offered ultra low profile screws", () => {
+        expect(MANIFEST.heads.map((head: any) => head.id)).toEqual(["SOCKET", "BUTTON", "FLAT"]);
+        expect(MANIFEST.screws.some((screw: any) => screw.head === "ULTRA_LOW")).toBe(false);
     });
 
     it("a store screw without a thread lock patch is preferred", () => {
@@ -828,5 +836,38 @@ describe("FTC fasteners", () => {
         expect(heads.get("FLAT").sizes.M4).toEqual({ diameter: 0.008, height: 0.0023, countersunk: true });
         expect(DEFINITION.HEADS.M4!.FLAT!.countersinkAngle).toBe(90);
         expect(DEFINITION.HEADS.NO_10_32!.FLAT!.countersinkAngle).toBe(82);
+    });
+});
+
+describe("hardware manifest", () => {
+    const partNumbers = (exported: Record<string, string>, studio: string): (string | undefined)[] => {
+        const [text] = Object.values(exported);
+        return JSON.parse(text!).studios[studio].records.map((record: any) => record.partNumber);
+    };
+
+    it("makes the parts of FRCDesign's it replaces, by the same part numbers", () => {
+        expect(partNumbers(HARDWARE.EXPORTS, "shaftEndScrew")).toEqual(
+            expect.arrayContaining(["REV-21-2805", "REV-21-3741", "WCP-0571", "WCP-1740", "WCP-2397", "WCP-2404"])
+        );
+        expect(partNumbers(HARDWARE.EXPORTS, "insert")).toEqual(
+            expect.arrayContaining(["WCP-0297", "WCP-0305", "WCP-0306", "WCP-0469", "WCP-0470", "TTB-0074"])
+        );
+        expect(partNumbers(HARDWARE.EXPORTS, "tubeNut")).toEqual(
+            expect.arrayContaining(["REV-21-2382", "REV-21-2383", "WCP-0428", "WCP-0431", "WCP-1187", "WCP-1190"])
+        );
+        expect(partNumbers(HARDWARE.EXPORTS, "rodEnd")).toEqual(["REV-21-2596", "REV-21-2597", "WCP-0019", "WCP-0020"]);
+        expect(partNumbers(CAM_FOLLOWERS.EXPORTS, "camFollower")).toContain("WCP-2073");
+    });
+
+    it("each studio's configuration makes only its records", () => {
+        for (const [studios, records] of [
+            [HARDWARE.STUDIOS, HARDWARE.RECORDS],
+            [CAM_FOLLOWERS.STUDIOS, CAM_FOLLOWERS.RECORDS]
+        ] as const) {
+            for (const [name, studio] of Object.entries(studios as Record<string, ConfiguredStudio>)) {
+                expect(studio.problems()).toEqual([]);
+                expect(studio.combinations()).toHaveLength((records as Record<string, { size: number }>)[name]!.size);
+            }
+        }
     });
 });

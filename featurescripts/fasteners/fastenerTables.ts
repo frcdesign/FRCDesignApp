@@ -143,12 +143,15 @@ export const FastenerSize = new Enum(
     Object.fromEntries(ALL_SIZES.map((size) => [size.id, size.name]))
 );
 
-export const ScrewHead = new Enum("ScrewHead", ["SOCKET", "BUTTON", "FLAT", "HEX"], {
+export const ScrewHead = new Enum("ScrewHead", ["SOCKET", "BUTTON", "FLAT", "HEX", "ULTRA_LOW"], {
     SOCKET: "Socket head",
     BUTTON: "Button head",
     FLAT: "Flat head",
-    HEX: "Hex head"
+    HEX: "Hex head",
+    ULTRA_LOW: "Ultra low profile head"
 });
+// Their shallow sockets take little torque, so Auto Assembly and Robot bearing retention don't offer them
+export const SPECIALTY_HEADS = new Set(["ULTRA_LOW"]);
 export const HEAD_CODES: Record<string, string> = { SHCS: "SOCKET", BHCS: "BUTTON", FHCS: "FLAT" };
 
 export class Head {
@@ -163,7 +166,9 @@ export class Head {
         readonly unit = "in",
         readonly countersinkAngle = 82,
         /** A hex head's */
-        readonly acrossFlats: number | null = null
+        readonly acrossFlats: number | null = null,
+        /** Where it isn't a standard part of the head's height */
+        readonly socketDepth: number | null = null
     ) {}
 }
 
@@ -175,7 +180,13 @@ export const HEADS: Record<string, Record<string, Head>> = {
     NO_4_40: { SOCKET: new Head(0.183, 0.112, 3 / 32), BUTTON: new Head(0.213, 0.059, 5 / 64), FLAT: new Head(0.255, 0.083, 1 / 16, true) },
     NO_6_32: { SOCKET: new Head(0.226, 0.138, 7 / 64), BUTTON: new Head(0.262, 0.074, 5 / 64), FLAT: new Head(0.307, 0.097, 5 / 64, true) },
     NO_8_32: { SOCKET: new Head(0.27, 0.164, 9 / 64), BUTTON: new Head(0.312, 0.087, 3 / 32), FLAT: new Head(0.359, 0.115, 3 / 32, true) },
-    NO_10_32: { SOCKET: new Head(0.312, 0.19, 5 / 32), BUTTON: new Head(0.375, 0.102, 1 / 8), FLAT: new Head(0.411, 0.132, 1 / 8, true) },
+    NO_10_32: {
+        SOCKET: new Head(0.312, 0.19, 5 / 32),
+        BUTTON: new Head(0.375, 0.102, 1 / 8),
+        FLAT: new Head(0.411, 0.132, 1 / 8, true),
+        // WCP-0034.step, whose socket goes into its shank
+        ULTRA_LOW: new Head(0.333, 0.0625, 3 / 32, false, "in", 82, null, 0.07)
+    },
     QUARTER_20: { SOCKET: new Head(0.375, 0.25, 3 / 16), BUTTON: new Head(0.437, 0.132, 5 / 32), FLAT: new Head(0.531, 0.153, 5 / 32, true) },
     // ISO 4762, 7380 and 10642, which McMaster-Carr's and goBILDA's models measure to (docs/featurescripts/ftc-fasteners.md); a flat
     // head sits in a 90 degree countersink. M3's hex heads are REV's hex caps, M4's goBILDA's.
@@ -493,6 +504,8 @@ function stockedScrews(): Screws {
     }
     for (const [key, lengths] of storeScrews()) stocked.set(key, lengths);
     for (const [key, lengths] of mcmasterInchScrews()) stocked.set(key, lengths);
+    const ultraLow = new Stock("WCP-0034", productPage("WCP", "WCP-0034"));
+    stocked.setDefault(["WCP", "NO_10_32", "ULTRA_LOW"], lengthsMap).set(new Fraction(3, 8), variantsMap([[STANDARD, ultraLow]]));
     for (const lengths of stocked.values()) {
         for (const variants of lengths.values()) {
             // Where a length is only sold fully threaded, that's its standard
@@ -1679,7 +1692,7 @@ export function shoulderScrewName(screw: ShoulderScrew): string {
 // What each part is called and sold as: the features set these, and FRCDesignApp indexes the same records
 
 export const SIZES_BY_ID: Record<string, Size | MetricSize> = Object.fromEntries(ALL_SIZES.map((size) => [size.id, size]));
-export const HEAD_NAMES: Record<string, string> = { SOCKET: "Socket Head", BUTTON: "Button Head", FLAT: "Flat Head", HEX: "Hex Head" };
+export const HEAD_NAMES: Record<string, string> = { SOCKET: "Socket Head", BUTTON: "Button Head", FLAT: "Flat Head", HEX: "Hex Head", ULTRA_LOW: "Ultra Low Profile Head" };
 export const NUT_NAMES: Record<string, string> = { NYLOCK: "Nylock", THIN_NYLOCK: "Thin Nylock", HEX: "Hex", THIN_HEX: "Thin Hex", SQUARE: "Square" };
 // The finish a metric nut's or washer's name leaves unsaid
 export const METRIC_PLAIN_FINISH = "ZINC_PLATED";
@@ -2287,6 +2300,7 @@ function headFields(head: Head): string {
     if (head.socket !== null) result.socketSize = length(head.socket, head.unit);
     if (head.countersunk) result.countersinkAngle = `${head.countersinkAngle} * degree`;
     if (head.acrossFlats !== null) result.acrossFlats = length(head.acrossFlats, head.unit);
+    if (head.socketDepth !== null) result.socketDepth = length(head.socketDepth, head.unit);
     return fields(result);
 }
 
@@ -2589,7 +2603,7 @@ export function manifest(
 ): Record<string, unknown> {
     const vendors = new Set([...catalog.screws.keys(), ...catalog.nuts.keys(), ...catalog.washers.keys()].map((key) => key[0]!));
     const sizes = catalog.sizes.map((size) => SIZES_BY_ID[size]!);
-    const heads = ScrewHead.values.filter((head) => sizes.some((size) => head in HEADS[size.id]!));
+    const heads = ScrewHead.values.filter((head) => !SPECIALTY_HEADS.has(head) && sizes.some((size) => head in HEADS[size.id]!));
     const metric = sizes.every((size) => METRIC.has(size.id));
     const first = catalog.screwFinishes ?? [];
     const screwFinishes = [...first, ...ScrewFinish.values.filter((finish) => !first.includes(finish))];
@@ -2620,7 +2634,7 @@ export function manifest(
         })),
         screws: catalog.screws.items().flatMap(([[vendor, size, head], lengths]) =>
             screwFinishes
-                .filter((finish) => lengths.values().some((variants) => variants.has(new Variant(finish))))
+                .filter((finish) => !SPECIALTY_HEADS.has(head!) && lengths.values().some((variants) => variants.has(new Variant(finish))))
                 .map((finish) => ({
                     vendor,
                     size,

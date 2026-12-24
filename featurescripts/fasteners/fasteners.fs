@@ -123,7 +123,7 @@ export const fastenerScrew = defineFeature(function(context is Context, id is Id
 /**
  * Cuts a screw's hex socket, `socketSize` across its flats, down from the top of its head.
  */
-function addSocket(context is Context, socketId is Id, screw is Query, socketSize is ValueWithUnits, top is ValueWithUnits,
+export function addSocket(context is Context, socketId is Id, screw is Query, socketSize is ValueWithUnits, top is ValueWithUnits,
     depth is ValueWithUnits)
 {
     const socketSketch = newSketchOnPlane(context, socketId + "sketch", {
@@ -884,7 +884,7 @@ function mirrorCurve(curve is map) returns map
 /**
  * A mate connector at the origin, pointing up: fastened to an edge, the part sits on it.
  */
-function addSeatMateConnector(context is Context, id is Id, owner is Query)
+export function addSeatMateConnector(context is Context, id is Id, owner is Query)
 {
     opMateConnector(context, id, {
                 "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
@@ -915,6 +915,10 @@ export function tipChamfer(size is map) returns ValueWithUnits
 
 export function socketDepth(size is map, head is map, headType is ScrewHead) returns ValueWithUnits
 {
+    if (head.socketDepth != undefined)
+    {
+        return head.socketDepth;
+    }
     if (headType == ScrewHead.FLAT)
     {
         return 0.46 * flatHeadHeight(size, head);
@@ -1015,7 +1019,7 @@ export function buttonDome(head is map) returns map
  * @param shankLength : How far its shank runs up from its tip.
  * @param threadedLength : How far its threads do.
  */
-function addScrewThread(context is Context, id is Id, screw is Query, size is map, length is ValueWithUnits,
+export function addScrewThread(context is Context, id is Id, screw is Query, size is map, length is ValueWithUnits,
     shankLength is ValueWithUnits, threadedLength is ValueWithUnits)
 {
     const radius = size.majorDiameter / 2;
@@ -1067,8 +1071,19 @@ function addScrewThread(context is Context, id is Id, screw is Query, size is ma
  */
 function addNutThread(context is Context, id is Id, nut is Query, size is map, height is ValueWithUnits)
 {
-    const bore = qOwnedByBody(nut, EntityType.FACE)->qGeometry(GeometryType.CYLINDER)
-        ->qContainsPoint(vector(size.tapDrillDiameter / 2, 0 * meter, height / 2));
+    addTappedThread(context, id, nut, size, 0 * meter, height);
+}
+
+/**
+ * Taps a bore on the Z axis, as std's Hole feature does: its hole attribute, and a cosmetic thread.
+ *
+ * @param bottom : The height its threads start at.
+ * @param length : How far they run up from it.
+ */
+export function addTappedThread(context is Context, id is Id, body is Query, size is map, bottom is ValueWithUnits, length is ValueWithUnits)
+{
+    const bore = qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.CYLINDER)
+        ->qContainsPoint(vector(size.tapDrillDiameter / 2, 0 * meter, bottom + length / 2));
 
     var attribute = makeHoleAttribute(true, toAttributeId(id), HoleStyle.SIMPLE);
     attribute.endType = HoleEndStyle.THROUGH;
@@ -1088,7 +1103,7 @@ function addNutThread(context is Context, id is Id, nut is Query, size is map, h
     setAttribute(context, { "entities" : bore, "attribute" : attribute });
 
     addCosmeticThreadAttribute(context, bore, createCosmeticThreadDataFromEntity(
-                coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), height / meter, size.threadPitch / meter));
+                coordSystem(vector(0 * meter, 0 * meter, bottom), X_DIRECTION, Z_DIRECTION), length / meter, size.threadPitch / meter));
 }
 
 // A rivet's head: its rim's height, of the head's, below the dome; its mandrel's recess, of the head's height
@@ -1159,7 +1174,7 @@ export function rivetDome(size is map) returns map
  * number, and a link to buy it where it has them, and its material and its finish's appearance. FRCDesignApp indexes
  * the same records, so these are the only properties set.
  */
-function setFastenerProperties(context is Context, body is Query, entry is map)
+export function setFastenerProperties(context is Context, body is Query, entry is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : entry.name });
     if (entry.vendor != undefined)

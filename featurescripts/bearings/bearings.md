@@ -3,9 +3,9 @@
 ## Summary
 
 FRCDesign's library bearings, generated for FRCDesignApp: `libraryBearing`, built in one Part Studio whose
-configuration sets every parameter, in place of FRCDesign's hand-made Flanged Radial Bearing, Radial Bearing, and Thrust
-Bearing, and of
-ConfigLib's goBILDA Radial Bearing for FTC. Files: `bearings.fs` (the feature), `bearingTables.ts` (the catalog, read
+configuration sets every parameter, in place of FRCDesign's hand-made Flanged Radial Bearing, Radial Bearing, Thrust
+Bearing, X-Contact Bearing, Needle Roller Bearing, V-Groove Bearing and Linear Bearing, and of
+ConfigLib's goBILDA Radial Bearing and V-Groove Bearing for FTC. Files: `bearings.fs` (the feature), `bearingTables.ts` (the catalog, read
 from FRCDesign's two bearings in `vendor/frcdesign-bearings.json` and refreshed by `npx tsx
 featurescripts/bearings/bearingTables.ts fetch`, and FTC's vendors' bearings: the enums and data in
 `bearingTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bearings.gen.json`). `vendor/` holds
@@ -45,7 +45,7 @@ The configuration only offers what's made, so these show only in the feature's o
 
 | Part | Name |
 | --- | --- |
-| Bearing | `<size> <bore> <type> Bearing (<OD> OD x <width>)`, with any seal but shields after its dimensions: `1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)`, `3/8 in Round Radial Bearing (0.875 in OD x 0.281 in, Sealed)`, `8 mm Round Flanged Bearing (16 mm OD x 5 mm)`, `8 mm REX Flanged Bearing (14 mm OD x 5 mm)`, `8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)`, `5/16 in Round Thrust Needle Roller Bearing (0.75 in OD x 0.078 in)`; R166ZZEE's dimensions are `0.375 in OD x 0.156 in (extended inner race)` |
+| Bearing | `<size> <bore> <type> Bearing (<OD> OD x <width>)`, with any seal but shields after its dimensions: `1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)`, `3/8 in Round Radial Bearing (0.875 in OD x 0.281 in, Sealed)`, `8 mm Round Flanged Bearing (16 mm OD x 5 mm)`, `8 mm REX Flanged Bearing (14 mm OD x 5 mm)`, `8 mm Round Thrust Ball Bearing (16 mm OD x 5 mm)`, `5/16 in Round Thrust Needle Roller Bearing (0.75 in OD x 0.078 in)`, `3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)`, `3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)`, `4 mm Round V-Groove Bearing (13 mm OD x 6 mm)`, `1/2 in Round Linear Bearing (0.875 in OD x 1.25 in)`; R166ZZEE's dimensions are `0.375 in OD x 0.156 in (extended inner race)` |
 
 Every ball bearing has the same colors, whatever its vendor's model has or it's made of: its races in the standards' steel grey
 (#B3B3B3), with bearing recess (#CAC1A4) shields or black seals between them. Each is steel, but some of McMaster-Carr's, which are 440C stainless.
@@ -66,7 +66,13 @@ McMaster-Carr's 6655K and 7806K. A thrust needle roller bearing is its cage alon
 AndyMark's am-2345 and McMaster-Carr's 5909K. Neither is in Robot bearing's list, as neither sits in a bore. WCP's and
 AndyMark's sizes are from their stores.
 
-Each configuration asks Vendor, then Type (Flanged, Radial, Thrust ball, or Thrust needle roller), Bore (Hex, Rounded hex, Round, or REX), Size
+X-contact, needle roller, V-groove, and linear bearings are in the same studio as the flanged and radial ones (`FRC_ROWS`, and
+`GOBILDA_MOTION` for FTC). An X-contact bearing is built as a radial one is. The others aren't two plain races, so each
+has a section of its own (`SECTIONS`), measured from its vendor's STEP file: a needle roller bearing's rollers inside its
+shell, a V-groove bearing's groove, and a linear bearing's seals and retaining ring grooves. Their sizes are from their
+vendors' stores. Robot bearing offers none of the four, only flanged and radial ones.
+
+Each configuration asks Vendor, then Type (Flanged, Radial, X-contact, Needle roller, V-groove, Linear, Thrust ball, or Thrust needle roller), Bore (Hex, Rounded hex, Round, or REX), Size
 (1/2 in and 3/8 in, then the rest from smallest), Dimensions (outer diameter by width), and Seal (Shielded, Sealed,
 or Open), each laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's "Configured Part Studios"): an
 input shows only where the vendor makes more than one of its options with the choices before it, so Dimensions shows
@@ -117,19 +123,21 @@ designation's standard. None is assumed.
    axis, with the shields between its races recessed a sixteenth of its width from each face. Each race is 0.3 of the
    way from the bore's corners (`boreRadius`) to the outer diameter, as REV's and AndyMark's models have them. A
    flanged bearing's flange is above the origin and the rest below it, so the origin is the flange's underside; a
-   radial bearing is below the origin, its top face there. R166ZZEE's inner race (0.156 in) stands out of both faces of
+   radial, X-contact, needle roller, V-groove, or linear bearing is below the origin, its top face there. R166ZZEE's inner race (0.156 in) stands out of both faces of
    its outer race (0.125 in).
+   A bearing with a section of its own is revolved around its bore (`sectionProfile`): its table gives the half above its
+   middle, which is the same below.
    A thrust bearing is above the origin, its bottom face there, as it lies on a face: its section (`thrustProfile`)
    is around its bore, a ball one's cage recessed between its washers, each 0.26 of its width, as goBILDA's models have
    them, and a needle roller one's rims recessed from its rollers. Their cage or rollers are bearing recess.
-3. Cuts the bore through (`cutBore`): a circle, or a hexagon across its flats, with a round of `diameter` where its
+3. Cuts the bore through (`cutBore`), but for the sections already around it: a circle, or a hexagon across its flats, with a round of `diameter` where its
    corners are rounded (13.75 mm for a 1/2 in rounded hex, 10.25 mm for 3/8 in, as Robot shaft rounds its shafts); the
    bore is the sketch region around the axis. goBILDA's 8 mm REX bore
    is a 7 mm hex with sharp corners, as its STEP file has it.
 4. Adds its mate connectors on the axis, each pointing out of the part it's on: where it seats, at the origin pointing
    up (`id + "mateConnector"`); a flanged bearing's top, on its flange's top face, pointing up
    (`id + "topMateConnector"`); and its bottom, on its bottom face, pointing down (`id + "bottomMateConnector"`). What's
-   stacked on its shaft (a spacer, a collar, another bearing) sits against these. A radial bearing's top is where it
+   stacked on its shaft (a spacer, a collar, another bearing) sits against these. An unflanged bearing's top is where it
    seats, so it makes no top connector: its records in the manifest name `mateConnector` as their `topMateConnector`,
    in place of the studio's (see docs/featurescripts/parts.md). Then it deletes the sketches, sets the part's properties
    (`setBearingProperties`), and colors a shielded bearing's shields and a sealed one's seals.
@@ -145,6 +153,8 @@ There are no `try`s.
 - AndyMark's FR82RS model (am-4465) is 0.375 in wide; AndyMark lists it, and FRCDesign has it, 0.313 in, as built.
 - No vendor's model gives a needle roller cage's rims, so their width is assumed (`NEEDLE_RIM_FRACTION`); its overall
   size is as listed.
+- FRCDesign has TTB-0081 0.375 in wide; its model and ThriftyBot's store have it 0.5 in, as built.
+- goBILDA's 1612 series is built as plain sleeves in its listed sizes, with no seals; its models are up to 0.16 mm shorter.
 - goBILDA lists 1613-0516-0008 15.5 mm OD, as built; its model's washers are 15.72 mm.
 - goBILDA's 12 x 32 x 10 mm flanged bearing (1601-1032-0012) narrows between its body and its 2.3 mm flange in its STEP
   file, and the vendors' 1.125 in OD flanged bearings are undercut under their flanges; both are built as a plain step.

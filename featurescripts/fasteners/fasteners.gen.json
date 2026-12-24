@@ -10370,6 +10370,32 @@
         {
           "values": {
             "vendor": "GENERIC",
+            "size": "NO_10_32",
+            "head": "ULTRA_LOW",
+            "finish": "BLACK"
+          },
+          "locked": {
+            "length": "IN_0_375"
+          },
+          "name": "#10-32 x 3/8 in Ultra Low Profile Head Screw",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "NO_10_32",
+            "head": "ULTRA_LOW",
+            "finish": "STAINLESS"
+          },
+          "locked": {
+            "length": "IN_0_375"
+          },
+          "name": "#10-32 x 3/8 in Ultra Low Profile Head Screw (Stainless steel)",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
             "size": "QUARTER_20",
             "head": "SOCKET",
             "finish": "BLACK",
@@ -24195,6 +24221,22 @@
           "vendor": "WCP",
           "partNumber": "WCP-1656",
           "url": "https://wcproducts.com/products/wcp-1656",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "NO_10_32",
+            "head": "ULTRA_LOW"
+          },
+          "locked": {
+            "finish": "BLACK",
+            "length": "IN_0_375"
+          },
+          "name": "#10-32 x 3/8 in Ultra Low Profile Head Screw",
+          "vendor": "WCP",
+          "partNumber": "WCP-0034",
+          "url": "https://wcproducts.com/products/wcp-0034",
           "material": "Steel"
         },
         {

@@ -104,6 +104,9 @@ Studios"), with no part numbers: a screw in every length and every finish any ve
 black and stainless, and fully threaded where one is sold both ways; every nut; and every washer, in the finishes it's
 sold in, besides black for FRC and SAE's or ISO 7089's own.
 
+Auto Assembly's catalog and Robot bearing retention leave out ultra low profile screws (`SPECIALTY_HEADS`), whose shallow
+sockets take little torque: they're only picked by hand.
+
 FRC's default screw is McMaster-Carr's black #10-32 x 1/2 in button head. Its black screws make nearly every size, head
 and length, each with a part number, so the default holds when one changes. Half an inch takes a 1/8 in plate on a 1/8 in
 tube wall with a nylock. The library's analytics favor whatever was already the default, so they don't decide it. The
@@ -131,7 +134,8 @@ and where it's sold both ways needs several.
    chamfer around its top, a flat head a short band above its cone (`flatHeadDepth`), and a button head a short side
    below its dome, an arc (`buttonDome`) up to a flat top 1.4 times its socket's size across.
 2. Cuts a hex socket from the top of the head (`addSocket`, `socketDepth`: half a socket head's height, 0.45 of a
-   button head's, 0.46 of a flat head's cone). A hex head has none.
+   button head's, 0.46 of a flat head's cone). An ultra low profile head's (WCP-0034, built as a socket head) gives its
+   own depth, on into the shank. A hex head has none.
 3. Threads the shank as std's External thread does: a hole attribute on the shank and the edge above the tip
    chamfer, and on the chamfer as its chamfer face, and a cosmetic thread up the shank from that edge, at the size's
    pitch, `threadLength` long. That's up to the head, except on a standard socket head, threaded 2D plus its size's

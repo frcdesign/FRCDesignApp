@@ -244,6 +244,21 @@ describe("bearings manifest", () => {
         expect(JSON.stringify(bearingNode())).not.toContain("THRUST");
     });
 
+    it("offers X-contact, needle roller, V-groove and linear bearings, but not to Robot bearing", () => {
+        const partOf = (key: string[]) => BEARINGS.get(key)![1].partNumber;
+        expect(partOf(["WCP", "X_CONTACT", "ROUND", "IN_3_1_2", "OD_4_X_0_25", "SEALED"])).toBe("WCP-0896");
+        expect(partOf(["THRIFTYBOT", "X_CONTACT", "ROUND", "IN_7_1_2", "OD_8_X_0_25", "SHIELDED"])).toBe("TTB-0362");
+        expect(partOf(["REV", "NEEDLE_ROLLER", "ROUND", "IN_3_4", "OD_1_X_0_5", "OPEN"])).toBe("REV-21-2386");
+        expect(partOf(["WCP", "LINEAR", "ROUND", "IN_1", "OD_1_5625_X_2_25", "OPEN"])).toBe("WCP-0246");
+        // Seated at their tops, as radial ones are, and named by a seal only where they come in more than one
+        const names = (MANIFEST.studios.bearing.records as any[]).filter((record) => record.vendor === "REV" && record.name.includes("V-Groove"));
+        expect(names).toMatchObject([{ name: "3/8 in Round V-Groove Bearing (1.21 in OD x 0.437 in)", topMateConnector: "mateConnector" }]);
+        const grooved = FTC_BEARINGS.keys().filter((key) => key[1] === "V_GROOVE");
+        expect(grooved.map((key) => key[4])).toEqual(["MM_10_5_X_6", "MM_13_X_6"]);
+        const table = JSON.stringify(bearingNode());
+        for (const type of ["X_CONTACT", "NEEDLE_ROLLER", "V_GROOVE", "LINEAR"]) expect(table).not.toContain(type);
+    });
+
     it("every other FRC bearing is in the one studio, whose configuration offers each", () => {
         expect(Object.keys(MANIFEST.studios)).toEqual(["bearing", "thrustBearing"]);
         const { bearing, thrustBearing } = DEFINITION.RECORDS;
@@ -304,6 +319,8 @@ describe("bushings manifest", () => {
         expect(partOf(["WCP", "FLANGED", "ROUND", "MM_16", "PLASTIC", "OD_0_875_X_0_375"])).toBe("WCP-2468");
         expect(partOf(["WCP", "FLANGED", "ROUND", "IN_3_8", "BRONZE", "HEX_0_5_X_0_313"])).toBe("WCP-0567");
         expect(partOf(["REV", "FLANGED", "ROUND", "IN_3_4", "BRONZE", "OD_1_X_0_563_STEPPED"])).toBe("REV-21-2396");
+        expect(partOf(["THRIFTYBOT", "DRILL", "ROUND", "MM_5", "STEEL", "OD_0_3125_X_0_5"])).toBe("TTB-0016-No.10");
+        expect(partOf(["REV", "ECCENTRIC", "ROUND", "IN_0_257", "ALUMINUM", "OD_0_375_X_0_812"])).toBe("REV-21-1029");
         expect(partOf(["ANDYMARK", "FLANGED", "ROUND", "IN_0_425", "ACETAL", "OD_0_6875_X_0_5"])).toBe("am-5021");
         expect(partOf(["MCMASTER", "THRUST", "ROUND", "IN_1_4", "BRONZE", "OD_0_625_X_0_0625"])).toBe("5906K531");
         // Of two only their flanges tell apart, the cheapest
@@ -321,6 +338,6 @@ describe("bushings manifest", () => {
     it("Robot bushing offers only those a round bore takes", () => {
         const table = JSON.stringify(bushingNode());
         expect(table).toContain("SLEEVE");
-        for (const id of ["THRUST", "HEX_0_5", "STEPPED"]) expect(table).not.toContain(id);
+        for (const id of ["THRUST", "HEX_0_5", "STEPPED", "DRILL", "CENTRIC"]) expect(table).not.toContain(id);
     });
 });

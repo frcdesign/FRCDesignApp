@@ -17,6 +17,8 @@ export const STAINLESS_STEEL = material("Stainless Steel", 0.289 * pound / inch 
 export const PLASTIC = material("Onyx", 1.18 * gram / centimeter ^ 3);
 /** Oil-impregnated sintered bronze, SAE 841: flanged bronze bushings. */
 export const BRONZE = material("Bronze - SAE 841", 6.4 * gram / centimeter ^ 3);
+/** Free-machining brass, C36000: threaded inserts. */
+export const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
 export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
 export const ACETAL = material("Acetal", 1.41 * gram / centimeter ^ 3);
 /** Laser-sintered plastic, as WCP's printed bushings weigh. */

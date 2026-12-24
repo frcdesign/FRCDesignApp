@@ -37,11 +37,16 @@ export function testEveryBushingsProfileCloses()
                 const points = bushingProfile(bushing, bushingType);
                 expectEqual(points[0], points[size(points) - 1]);
                 // One with a hex outside is revolved as its flange alone
-                expectTolerantEquals(points[size(points) - 2][1] - points[0][1], bushing.hexOutside == undefined ? bushing.width : bushing.flangeThickness);
+                // and one with a hex flange as its body alone
+                const isHexFlanged = bushing.hexFlange != undefined;
+                const revolved = isHexFlanged ? bushing.width - bushing.flangeThickness : (bushing.hexOutside == undefined ? bushing.width : bushing.flangeThickness);
+                expectTolerantEquals(points[size(points) - 2][1] - points[0][1], revolved);
                 // A flange or a thrust bushing is above the origin, the rest below it
-                const above = { BushingType.FLANGED : bushing.flangeThickness, BushingType.THRUST : bushing.width, BushingType.SLEEVE : 0 * meter };
-                expectTolerantEquals(points[size(points) - 2][1], above[bushingType]);
-                expectEqual(bushing.flangeDiameter != undefined, bushingType == BushingType.FLANGED);
+                const above = { BushingType.THRUST : bushing.width, BushingType.SLEEVE : 0 * meter };
+                const top = above[bushingType] == undefined ? bushing.flangeThickness : above[bushingType];
+                expectTolerantEquals(bushingTop(bushing, bushingType), top);
+                expectTolerantEquals(points[size(points) - 2][1], isHexFlanged ? 0 * meter : top);
+                expectEqual(bushing.flangeDiameter == undefined, bushingType == BushingType.SLEEVE || bushingType == BushingType.THRUST);
                 expectTrue(bushing.flangeDiameter == undefined || bushing.flangeDiameter > bushing.outerDiameter, bushing.name ~ "'s flange isn't wider than it");
             }
         }

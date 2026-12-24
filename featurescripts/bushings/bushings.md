@@ -2,9 +2,9 @@
 
 ## Summary
 
-FRCDesign's library bushings, generated for FRCDesignApp: `libraryBushing`, flanged, sleeve, and thrust bushings, built
-in one Part Studio whose configuration sets every parameter, in place of FRCDesign's hand-made Flanged Bushing and Thrust
-Bushing. Files: `bushings.fs` (the feature), `bushingTables.ts` (the catalog: the enums and data in
+FRCDesign's library bushings, generated for FRCDesignApp: `libraryBushing`, flanged, sleeve, thrust, and drill bushings, and the
+two REV's V-groove bearings turn on, built in one Part Studio whose configuration sets every parameter, in place of
+FRCDesign's hand-made Flanged Bushing, Thrust Bushing, Drill Bushing (WCP and TTB) and Specialty Bushing. Files: `bushings.fs` (the feature), `bushingTables.ts` (the catalog: the enums and data in
 `bushingTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bushings.gen.json`), and `vendor/`
 (FRCDesign's records, refreshed by `npx tsx featurescripts/bushings/bushingTables.ts fetch`, McMaster-Carr's tables,
 and the vendors' models and drawings).
@@ -32,6 +32,8 @@ The configuration only offers what's made, so these show only in the feature's o
 | Flanged | `<size> <bore> Flanged <material> Bushing (<OD> OD x <width>)`: `1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)`, `3/8 in Round Flanged Bronze Bushing (0.5 in hex OD x 0.313 in)`, `3/4 in Round Flanged Bronze Bushing (1 in OD x 0.563 in (1.125 in OD step))` |
 | Sleeve | `1/4 in Round Bronze Sleeve Bushing (0.375 in OD x 0.5 in)` |
 | Thrust | `1/4 in Round Bronze Thrust Bushing (0.625 in OD x 0.0625 in)` |
+| Drill | `0.159 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)` |
+| Concentric, eccentric | `0.257 in Round Aluminum Concentric Bushing (0.375 in OD x 0.812 in)` |
 
 | Material | Whose | Color |
 | --- | --- | --- |
@@ -40,13 +42,14 @@ The configuration only offers what's made, so these show only in the feature's o
 | Plastic: WCP's drawing says only Printed (SLS); its density is what WCP's listed weights give | WCP | Black |
 | Acetal | AndyMark's am-5021 | Black |
 | Iron-copper: SAE 863, its density from AndyMark's listed weight | AndyMark's am-1725 | Uncoated steel |
-| Steel | AndyMark's am-0603 | Steel grey |
+| Steel | AndyMark's am-0603, the drill bushings | Steel grey |
+| Aluminum: 6061 | REV-21-1030, REV-21-1029 | Medium grey |
 
 Each has its vendor as its Vendor and its part number, and its link as its description; Generic has none.
 
 ## How it works
 
-The configuration asks Vendor, then Type (Flanged, Sleeve, or Thrust), Bore (Rounded hex or Round), Size (1/2 in and
+The configuration asks Vendor, then Type (Flanged, Sleeve, Thrust, Drill, Concentric, or Eccentric), Bore (Rounded hex or Round), Size (1/2 in and
 3/8 in, then the rest from smallest), Material, and Dimensions (outer diameter by overall width), each laid out by
 `LookupTable` (see docs/featurescripts/fs-cli.md's "Configured Part Studios") as the bearings' are: an input shows only
 where more than one of its options is made with the choices before it. A configuration saved before Type was asked takes
@@ -57,6 +60,8 @@ its default, Flanged, which is what it made. The dialog is a flat list of the sa
 | WCP, ThriftyBot, REV | Bronze and nylon flanged, WCP-0567's 1/2 in hex outside and REV-21-2396's step among them | FRCDesign's records (`parse`), each flange from the vendor's model or drawing (`FLANGES`) |
 | WCP | 18 printed flanged ones, 9 with a 1 in or 1.125 in hex outside | WCP's Plastic Bushings drawing, 2026-11-12 (`WCP_PLASTIC`) |
 | AndyMark | am-5021, am-1725, am-0603 | Its drawings and store (`ANDYMARK`) |
+| WCP, ThriftyBot | Drill bushings: WCP-0320 to WCP-0322, TTB-0016 | Their STEP files (`SPECIALTY`) |
+| REV | REV-21-1030, concentric, and REV-21-1029, its bore 0.04 in off its axis, for its V-groove bearings | Its STEP files (`SPECIALTY`) |
 | McMaster-Carr | Bronze and nylon flanged, bronze sleeve, and bronze thrust, 3/16 to 1 in, up to 1 in long; metric bronze thrust, 5 to 12 mm | Its tables, transcribed on 2026-12-23 (`vendor/mcmaster-bushings.json`) |
 
 Where only their flanges tell two of McMaster-Carr's apart, the cheapest is offered. Generic makes every bushing a
@@ -75,10 +80,11 @@ Not offered:
    stands for the one option made there. Anything else not made is an error.
 2. Revolves its half section (`bushingProfile`, in `PROFILE_PLANE`) a full turn about Z: a flanged one's flange above
    the origin and its body, with any step, below; a sleeve below; a thrust bushing, which lies on a face, above. A hex
-   outside is extruded under its flange and joined to it (`addHexBody`), its corners rounded to the flange's diameter
-   where they'd pass it (WCP's 1.125 in hexes).
+   outside is extruded under its flange and joined to it (`addHex`), its corners rounded to the flange's diameter
+   where they'd pass it (WCP's 1.125 in hexes), and a concentric or eccentric bushing's hex is extruded above its body.
 3. Cuts the bore through with the bearings' `cutBore`: a circle, or a hexagon across its flats rounded to 13.75 mm for
-   1/2 in, 10.25 mm for 3/8 in (`BUSHING_BORES`), as Robot shaft rounds its shafts.
+   1/2 in, 10.25 mm for 3/8 in (`BUSHING_BORES`), as Robot shaft rounds its shafts. An
+   eccentric one's is cut off its axis, along X; its connectors stay on its axis, the bearing's.
 4. Adds its mate connectors on the axis, each pointing out of the part it's on, as the bearings' do: where it seats, the
    flange's underside at the origin pointing up (`mateConnector`); its flange's top, pointing up (`topMateConnector`);
    and its bottom, pointing down (`bottomMateConnector`). A sleeve's top is where it seats, so it has no top connector: its

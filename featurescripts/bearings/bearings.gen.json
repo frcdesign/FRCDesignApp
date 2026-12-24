@@ -1675,6 +1675,456 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_1"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_375_X_0_188",
+            "seal": "SHIELDED"
+          },
+          "name": "1 in Round X-Contact Bearing (1.375 in OD x 0.188 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_1_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_875_X_0_188",
+            "seal": "SHIELDED"
+          },
+          "name": "1 1/2 in Round X-Contact Bearing (1.875 in OD x 0.188 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_1_3_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_2_125_X_0_188",
+            "seal": "SHIELDED"
+          },
+          "name": "1 3/4 in Round X-Contact Bearing (2.125 in OD x 0.188 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_2_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "2 in Round X-Contact Bearing (2.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "dimensions": "OD_3_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "dimensions": "OD_3_X_0_25",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in, Sealed)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "dimensions": "OD_3_125_X_0_313"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3.125 in OD x 0.313 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_3",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_5_X_0_25"
+          },
+          "name": "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_3",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_5_X_0_25"
+          },
+          "name": "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in, Sealed)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_3_1_2",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_X_0_25"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_3_1_2",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_X_0_25"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "4 in Round X-Contact Bearing (4.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_4_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "4 1/2 in Round X-Contact Bearing (5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_5_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "5 in Round X-Contact Bearing (5.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_5_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_6_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "5 1/2 in Round X-Contact Bearing (6 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_6_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "6 in Round X-Contact Bearing (6.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_7"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_7_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "7 in Round X-Contact Bearing (7.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_7_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_8_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "7 1/2 in Round X-Contact Bearing (8 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_8_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "8 in Round X-Contact Bearing (8.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_9"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_9_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "9 in Round X-Contact Bearing (9.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "X_CONTACT",
+            "size": "IN_10"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_10_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "10 in Round X-Contact Bearing (10.5 in OD x 0.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_5_16"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_5_X_0_438",
+            "seal": "OPEN"
+          },
+          "name": "5/16 in Round Needle Roller Bearing (0.5 in OD x 0.438 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_3_4",
+            "dimensions": "OD_1_X_0_375"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_3_4",
+            "dimensions": "OD_1_X_0_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Needle Roller Bearing (1 in OD x 0.5 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_7_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_125_X_0_5",
+            "seal": "OPEN"
+          },
+          "name": "7/8 in Round Needle Roller Bearing (1.125 in OD x 0.5 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "V_GROOVE"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "dimensions": "OD_1_21_X_0_437",
+            "seal": "SHIELDED"
+          },
+          "name": "3/8 in Round V-Groove Bearing (1.21 in OD x 0.437 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "LINEAR",
+            "size": "IN_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_875_X_1_25",
+            "seal": "OPEN"
+          },
+          "name": "1/2 in Round Linear Bearing (0.875 in OD x 1.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "LINEAR",
+            "size": "IN_3_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_625_X_0_875",
+            "seal": "OPEN"
+          },
+          "name": "3/8 in Round Linear Bearing (0.625 in OD x 0.875 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "LINEAR",
+            "size": "IN_3_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_25_X_1_625",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Linear Bearing (1.25 in OD x 1.625 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "LINEAR",
+            "size": "IN_1"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_5625_X_2_25",
+            "seal": "OPEN"
+          },
+          "name": "1 in Round Linear Bearing (1.5625 in OD x 2.25 in)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
             "vendor": "WCP",
             "type": "FLANGED",
             "bore": "HEX",
@@ -2259,6 +2709,438 @@
         },
         {
           "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_1"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_375_X_0_188",
+            "seal": "SHIELDED"
+          },
+          "name": "1 in Round X-Contact Bearing (1.375 in OD x 0.188 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1868",
+          "url": "https://wcproducts.com/products/wcp-1868",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_1_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_875_X_0_188",
+            "seal": "SHIELDED"
+          },
+          "name": "1 1/2 in Round X-Contact Bearing (1.875 in OD x 0.188 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1869",
+          "url": "https://wcproducts.com/products/wcp-1869",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_1_3_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_2_125_X_0_188",
+            "seal": "SHIELDED"
+          },
+          "name": "1 3/4 in Round X-Contact Bearing (2.125 in OD x 0.188 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1870",
+          "url": "https://wcproducts.com/products/wcp-1870",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_2_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "2 in Round X-Contact Bearing (2.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1871",
+          "url": "https://wcproducts.com/products/wcp-1871",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "dimensions": "OD_3_X_0_25"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1503",
+          "url": "https://wcproducts.com/products/wcp-1503",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "dimensions": "OD_3_125_X_0_313"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3.125 in OD x 0.313 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1111",
+          "url": "https://wcproducts.com/products/wcp-1111",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_3",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_5_X_0_25"
+          },
+          "name": "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0357",
+          "url": "https://wcproducts.com/products/wcp-0357",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_3",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_5_X_0_25"
+          },
+          "name": "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in, Sealed)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0887",
+          "url": "https://wcproducts.com/products/wcp-0887",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_3_1_2",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_X_0_25"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0037",
+          "url": "https://wcproducts.com/products/wcp-0037",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_3_1_2",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_X_0_25"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0896",
+          "url": "https://wcproducts.com/products/wcp-0896",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "4 in Round X-Contact Bearing (4.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0216",
+          "url": "https://wcproducts.com/products/wcp-0216",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_4_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "4 1/2 in Round X-Contact Bearing (5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1557",
+          "url": "https://wcproducts.com/products/wcp-1557",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_5_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "5 in Round X-Contact Bearing (5.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2499",
+          "url": "https://wcproducts.com/products/wcp-2499",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_6_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "6 in Round X-Contact Bearing (6.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0302",
+          "url": "https://wcproducts.com/products/wcp-0302",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_7"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_7_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "7 in Round X-Contact Bearing (7.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2500",
+          "url": "https://wcproducts.com/products/wcp-2500",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_8_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "8 in Round X-Contact Bearing (8.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0337",
+          "url": "https://wcproducts.com/products/wcp-0337",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_9"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_9_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "9 in Round X-Contact Bearing (9.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2501",
+          "url": "https://wcproducts.com/products/wcp-2501",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "X_CONTACT",
+            "size": "IN_10"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_10_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "10 in Round X-Contact Bearing (10.5 in OD x 0.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1045",
+          "url": "https://wcproducts.com/products/wcp-1045",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_5_16"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_5_X_0_438",
+            "seal": "OPEN"
+          },
+          "name": "5/16 in Round Needle Roller Bearing (0.5 in OD x 0.438 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2114",
+          "url": "https://wcproducts.com/products/wcp-2114",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_3_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_X_0_375",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0906",
+          "url": "https://wcproducts.com/products/wcp-0906",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "LINEAR",
+            "size": "IN_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_875_X_1_25",
+            "seal": "OPEN"
+          },
+          "name": "1/2 in Round Linear Bearing (0.875 in OD x 1.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0245",
+          "url": "https://wcproducts.com/products/wcp-0245",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "LINEAR",
+            "size": "IN_3_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_625_X_0_875",
+            "seal": "OPEN"
+          },
+          "name": "3/8 in Round Linear Bearing (0.625 in OD x 0.875 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0244",
+          "url": "https://wcproducts.com/products/wcp-0244",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "LINEAR",
+            "size": "IN_3_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_25_X_1_625",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Linear Bearing (1.25 in OD x 1.625 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1910",
+          "url": "https://wcproducts.com/products/wcp-1910",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "LINEAR",
+            "size": "IN_1"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_5625_X_2_25",
+            "seal": "OPEN"
+          },
+          "name": "1 in Round Linear Bearing (1.5625 in OD x 2.25 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0246",
+          "url": "https://wcproducts.com/products/wcp-0246",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
             "vendor": "ANDYMARK",
             "type": "FLANGED",
             "bore": "HEX",
@@ -2695,6 +3577,24 @@
         },
         {
           "values": {
+            "vendor": "ANDYMARK",
+            "type": "X_CONTACT"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_3_1_2",
+            "dimensions": "OD_4_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5231",
+          "url": "https://andymark.com/products/sds-3-5-in-id-4-in-od-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
             "vendor": "REV",
             "type": "FLANGED",
             "bore": "HEX"
@@ -2796,6 +3696,42 @@
           "vendor": "REV",
           "partNumber": "REV-29-3296",
           "url": "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "NEEDLE_ROLLER"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_3_4",
+            "dimensions": "OD_1_X_0_5",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Needle Roller Bearing (1 in OD x 0.5 in)",
+          "vendor": "REV",
+          "partNumber": "REV-21-2386",
+          "url": "https://www.revrobotics.com/ION-Bearings/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V_GROOVE"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "dimensions": "OD_1_21_X_0_437",
+            "seal": "SHIELDED"
+          },
+          "name": "3/8 in Round V-Groove Bearing (1.21 in OD x 0.437 in)",
+          "vendor": "REV",
+          "partNumber": "REV-29-1014",
+          "url": "https://www.revrobotics.com/ION-Bearings/",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -3046,6 +3982,294 @@
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0064",
           "url": "https://www.thethriftybot.com/products/qty-2-radial-35mm-x-47mm-ball-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_X_0_25"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0039",
+          "url": "https://www.thethriftybot.com/products/3-od-x-2-5-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_2_1_2",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_X_0_25"
+          },
+          "name": "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in, Sealed)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0115",
+          "url": "https://www.thethriftybot.com/products/sealed-3-od-x-2-5-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_3",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_5_X_0_25"
+          },
+          "name": "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0026",
+          "url": "https://www.thethriftybot.com/products/3-5-od-x-3-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_3",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_3_5_X_0_25"
+          },
+          "name": "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in, Sealed)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0114",
+          "url": "https://www.thethriftybot.com/products/sealed-3-5-od-x-3-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_3_1_2",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_X_0_25"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0003",
+          "url": "https://www.thethriftybot.com/products/4-od-x-3-5-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_3_1_2",
+            "seal": "SEALED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_X_0_25"
+          },
+          "name": "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0050",
+          "url": "https://www.thethriftybot.com/products/sealed-4-od-x-3-5-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_4_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "4 in Round X-Contact Bearing (4.5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0091",
+          "url": "https://www.thethriftybot.com/products/4-5-od-x-4-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_4_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "4 1/2 in Round X-Contact Bearing (5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0467",
+          "url": "https://www.thethriftybot.com/products/5-od-x-4-5-id-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_5_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "5 in Round X-Contact Bearing (5.5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0468",
+          "url": "https://www.thethriftybot.com/products/5-5-od-x-5-0-id-x-25-x-contact-bearing-copy",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_5_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_6_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "5 1/2 in Round X-Contact Bearing (6 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0329",
+          "url": "https://www.thethriftybot.com/products/6-x-5-5-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_6_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "6 in Round X-Contact Bearing (6.5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0328",
+          "url": "https://www.thethriftybot.com/products/6-5-x-6-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_7"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_7_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "7 in Round X-Contact Bearing (7.5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0327",
+          "url": "https://www.thethriftybot.com/products/7-5-x-7-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_7_1_2"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_8_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "7 1/2 in Round X-Contact Bearing (8 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0362",
+          "url": "https://www.thethriftybot.com/products/8-x-7-5-x-25-x-contact",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "X_CONTACT",
+            "size": "IN_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_8_5_X_0_25",
+            "seal": "SHIELDED"
+          },
+          "name": "8 in Round X-Contact Bearing (8.5 in OD x 0.25 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0363",
+          "url": "https://www.thethriftybot.com/products/8-5-x-8-x-25-x-contact-bearing",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_3_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_X_0_375",
+            "seal": "OPEN"
+          },
+          "name": "3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0099",
+          "url": "https://www.thethriftybot.com/products/qty-10-75-id-x-1-od-x-375-wd-needle-roller-bearings",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "NEEDLE_ROLLER",
+            "size": "IN_7_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_1_125_X_0_5",
+            "seal": "OPEN"
+          },
+          "name": "7/8 in Round Needle Roller Bearing (1.125 in OD x 0.5 in)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0081",
+          "url": "https://www.thethriftybot.com/products/qty-10-75-id-x-1-125-od-x-5-wd-needle-roller-bearings",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -7062,6 +8286,336 @@
     },
     {
       "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_1",
+      "boreSize": 0.0254,
+      "dimensions": "OD_1_375_X_0_188",
+      "outerDiameter": 0.034925,
+      "width": 0.0047752,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_1_1_2",
+      "boreSize": 0.0381,
+      "dimensions": "OD_1_875_X_0_188",
+      "outerDiameter": 0.047625,
+      "width": 0.0047752,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_1_3_4",
+      "boreSize": 0.04445,
+      "dimensions": "OD_2_125_X_0_188",
+      "outerDiameter": 0.053975,
+      "width": 0.0047752,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2",
+      "boreSize": 0.0508,
+      "dimensions": "OD_2_5_X_0_25",
+      "outerDiameter": 0.0635,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_X_0_25",
+      "outerDiameter": 0.0762,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_X_0_25",
+      "outerDiameter": 0.0762,
+      "width": 0.00635,
+      "seal": "SEALED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_125_X_0_313",
+      "outerDiameter": 0.079375,
+      "width": 0.0079502,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3",
+      "boreSize": 0.0762,
+      "dimensions": "OD_3_5_X_0_25",
+      "outerDiameter": 0.0889,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3",
+      "boreSize": 0.0762,
+      "dimensions": "OD_3_5_X_0_25",
+      "outerDiameter": 0.0889,
+      "width": 0.00635,
+      "seal": "SEALED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SEALED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_4",
+      "boreSize": 0.1016,
+      "dimensions": "OD_4_5_X_0_25",
+      "outerDiameter": 0.1143,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_4_1_2",
+      "boreSize": 0.1143,
+      "dimensions": "OD_5_X_0_25",
+      "outerDiameter": 0.127,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_5",
+      "boreSize": 0.127,
+      "dimensions": "OD_5_5_X_0_25",
+      "outerDiameter": 0.1397,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_5_1_2",
+      "boreSize": 0.1397,
+      "dimensions": "OD_6_X_0_25",
+      "outerDiameter": 0.1524,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_6",
+      "boreSize": 0.1524,
+      "dimensions": "OD_6_5_X_0_25",
+      "outerDiameter": 0.1651,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_7",
+      "boreSize": 0.1778,
+      "dimensions": "OD_7_5_X_0_25",
+      "outerDiameter": 0.1905,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_7_1_2",
+      "boreSize": 0.1905,
+      "dimensions": "OD_8_X_0_25",
+      "outerDiameter": 0.2032,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_8",
+      "boreSize": 0.2032,
+      "dimensions": "OD_8_5_X_0_25",
+      "outerDiameter": 0.2159,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_9",
+      "boreSize": 0.2286,
+      "dimensions": "OD_9_5_X_0_25",
+      "outerDiameter": 0.2413,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_10",
+      "boreSize": 0.254,
+      "dimensions": "OD_10_5_X_0_25",
+      "outerDiameter": 0.2667,
+      "width": 0.00635,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_5_16",
+      "boreSize": 0.0079375,
+      "dimensions": "OD_0_5_X_0_438",
+      "outerDiameter": 0.0127,
+      "width": 0.0111252,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_X_0_375",
+      "outerDiameter": 0.0254,
+      "width": 0.009525,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_X_0_5",
+      "outerDiameter": 0.0254,
+      "width": 0.0127,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_7_8",
+      "boreSize": 0.022225,
+      "dimensions": "OD_1_125_X_0_5",
+      "outerDiameter": 0.028575,
+      "width": 0.0127,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "V_GROOVE",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "boreSize": 0.009525,
+      "dimensions": "OD_1_21_X_0_437",
+      "outerDiameter": 0.030734,
+      "width": 0.0110998,
+      "seal": "SHIELDED"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_1_2",
+      "boreSize": 0.0127,
+      "dimensions": "OD_0_875_X_1_25",
+      "outerDiameter": 0.022225,
+      "width": 0.03175,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "boreSize": 0.009525,
+      "dimensions": "OD_0_625_X_0_875",
+      "outerDiameter": 0.015875,
+      "width": 0.022225,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_25_X_1_625",
+      "outerDiameter": 0.03175,
+      "width": 0.041275,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_1",
+      "boreSize": 0.0254,
+      "dimensions": "OD_1_5625_X_2_25",
+      "outerDiameter": 0.0396875,
+      "width": 0.05715,
+      "seal": "OPEN"
+    },
+    {
+      "vendor": "GENERIC",
       "type": "THRUST_BALL",
       "bore": "ROUND",
       "size": "IN_1_2",
@@ -7915,6 +9469,318 @@
     },
     {
       "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_1",
+      "boreSize": 0.0254,
+      "dimensions": "OD_1_375_X_0_188",
+      "outerDiameter": 0.034925,
+      "width": 0.0047752,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1868",
+      "url": "https://wcproducts.com/products/wcp-1868"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_1_1_2",
+      "boreSize": 0.0381,
+      "dimensions": "OD_1_875_X_0_188",
+      "outerDiameter": 0.047625,
+      "width": 0.0047752,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1869",
+      "url": "https://wcproducts.com/products/wcp-1869"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_1_3_4",
+      "boreSize": 0.04445,
+      "dimensions": "OD_2_125_X_0_188",
+      "outerDiameter": 0.053975,
+      "width": 0.0047752,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1870",
+      "url": "https://wcproducts.com/products/wcp-1870"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2",
+      "boreSize": 0.0508,
+      "dimensions": "OD_2_5_X_0_25",
+      "outerDiameter": 0.0635,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1871",
+      "url": "https://wcproducts.com/products/wcp-1871"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_X_0_25",
+      "outerDiameter": 0.0762,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1503",
+      "url": "https://wcproducts.com/products/wcp-1503"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_125_X_0_313",
+      "outerDiameter": 0.079375,
+      "width": 0.0079502,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1111",
+      "url": "https://wcproducts.com/products/wcp-1111"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3",
+      "boreSize": 0.0762,
+      "dimensions": "OD_3_5_X_0_25",
+      "outerDiameter": 0.0889,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-0357",
+      "url": "https://wcproducts.com/products/wcp-0357"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3",
+      "boreSize": 0.0762,
+      "dimensions": "OD_3_5_X_0_25",
+      "outerDiameter": 0.0889,
+      "width": 0.00635,
+      "seal": "SEALED",
+      "partNumber": "WCP-0887",
+      "url": "https://wcproducts.com/products/wcp-0887"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-0037",
+      "url": "https://wcproducts.com/products/wcp-0037"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SEALED",
+      "partNumber": "WCP-0896",
+      "url": "https://wcproducts.com/products/wcp-0896"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_4",
+      "boreSize": 0.1016,
+      "dimensions": "OD_4_5_X_0_25",
+      "outerDiameter": 0.1143,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-0216",
+      "url": "https://wcproducts.com/products/wcp-0216"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_4_1_2",
+      "boreSize": 0.1143,
+      "dimensions": "OD_5_X_0_25",
+      "outerDiameter": 0.127,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1557",
+      "url": "https://wcproducts.com/products/wcp-1557"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_5",
+      "boreSize": 0.127,
+      "dimensions": "OD_5_5_X_0_25",
+      "outerDiameter": 0.1397,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-2499",
+      "url": "https://wcproducts.com/products/wcp-2499"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_6",
+      "boreSize": 0.1524,
+      "dimensions": "OD_6_5_X_0_25",
+      "outerDiameter": 0.1651,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-0302",
+      "url": "https://wcproducts.com/products/wcp-0302"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_7",
+      "boreSize": 0.1778,
+      "dimensions": "OD_7_5_X_0_25",
+      "outerDiameter": 0.1905,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-2500",
+      "url": "https://wcproducts.com/products/wcp-2500"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_8",
+      "boreSize": 0.2032,
+      "dimensions": "OD_8_5_X_0_25",
+      "outerDiameter": 0.2159,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-0337",
+      "url": "https://wcproducts.com/products/wcp-0337"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_9",
+      "boreSize": 0.2286,
+      "dimensions": "OD_9_5_X_0_25",
+      "outerDiameter": 0.2413,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-2501",
+      "url": "https://wcproducts.com/products/wcp-2501"
+    },
+    {
+      "vendor": "WCP",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_10",
+      "boreSize": 0.254,
+      "dimensions": "OD_10_5_X_0_25",
+      "outerDiameter": 0.2667,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "WCP-1045",
+      "url": "https://wcproducts.com/products/wcp-1045"
+    },
+    {
+      "vendor": "WCP",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_5_16",
+      "boreSize": 0.0079375,
+      "dimensions": "OD_0_5_X_0_438",
+      "outerDiameter": 0.0127,
+      "width": 0.0111252,
+      "seal": "OPEN",
+      "partNumber": "WCP-2114",
+      "url": "https://wcproducts.com/products/wcp-2114"
+    },
+    {
+      "vendor": "WCP",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_X_0_375",
+      "outerDiameter": 0.0254,
+      "width": 0.009525,
+      "seal": "OPEN",
+      "partNumber": "WCP-0906",
+      "url": "https://wcproducts.com/products/wcp-0906"
+    },
+    {
+      "vendor": "WCP",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_1_2",
+      "boreSize": 0.0127,
+      "dimensions": "OD_0_875_X_1_25",
+      "outerDiameter": 0.022225,
+      "width": 0.03175,
+      "seal": "OPEN",
+      "partNumber": "WCP-0245",
+      "url": "https://wcproducts.com/products/wcp-0245"
+    },
+    {
+      "vendor": "WCP",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "boreSize": 0.009525,
+      "dimensions": "OD_0_625_X_0_875",
+      "outerDiameter": 0.015875,
+      "width": 0.022225,
+      "seal": "OPEN",
+      "partNumber": "WCP-0244",
+      "url": "https://wcproducts.com/products/wcp-0244"
+    },
+    {
+      "vendor": "WCP",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_25_X_1_625",
+      "outerDiameter": 0.03175,
+      "width": 0.041275,
+      "seal": "OPEN",
+      "partNumber": "WCP-1910",
+      "url": "https://wcproducts.com/products/wcp-1910"
+    },
+    {
+      "vendor": "WCP",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "IN_1",
+      "boreSize": 0.0254,
+      "dimensions": "OD_1_5625_X_2_25",
+      "outerDiameter": 0.0396875,
+      "width": 0.05715,
+      "seal": "OPEN",
+      "partNumber": "WCP-0246",
+      "url": "https://wcproducts.com/products/wcp-0246"
+    },
+    {
+      "vendor": "WCP",
       "type": "THRUST_BALL",
       "bore": "ROUND",
       "size": "MM_8",
@@ -8267,6 +10133,19 @@
     },
     {
       "vendor": "ANDYMARK",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "am-5231",
+      "url": "https://andymark.com/products/sds-3-5-in-id-4-in-od-x-contact-bearing"
+    },
+    {
+      "vendor": "ANDYMARK",
       "type": "THRUST_NEEDLE",
       "bore": "ROUND",
       "size": "IN_5_16",
@@ -8360,6 +10239,32 @@
       "seal": "SHIELDED",
       "partNumber": "REV-29-3296",
       "url": "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/"
+    },
+    {
+      "vendor": "REV",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_X_0_5",
+      "outerDiameter": 0.0254,
+      "width": 0.0127,
+      "seal": "OPEN",
+      "partNumber": "REV-21-2386",
+      "url": "https://www.revrobotics.com/ION-Bearings/"
+    },
+    {
+      "vendor": "REV",
+      "type": "V_GROOVE",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "boreSize": 0.009525,
+      "dimensions": "OD_1_21_X_0_437",
+      "outerDiameter": 0.030734,
+      "width": 0.0110998,
+      "seal": "SHIELDED",
+      "partNumber": "REV-29-1014",
+      "url": "https://www.revrobotics.com/ION-Bearings/"
     },
     {
       "vendor": "THRIFTYBOT",
@@ -8549,6 +10454,214 @@
       "seal": "SHIELDED",
       "partNumber": "TTB-0064",
       "url": "https://www.thethriftybot.com/products/qty-2-radial-35mm-x-47mm-ball-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_X_0_25",
+      "outerDiameter": 0.0762,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0039",
+      "url": "https://www.thethriftybot.com/products/3-od-x-2-5-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_2_1_2",
+      "boreSize": 0.0635,
+      "dimensions": "OD_3_X_0_25",
+      "outerDiameter": 0.0762,
+      "width": 0.00635,
+      "seal": "SEALED",
+      "partNumber": "TTB-0115",
+      "url": "https://www.thethriftybot.com/products/sealed-3-od-x-2-5-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3",
+      "boreSize": 0.0762,
+      "dimensions": "OD_3_5_X_0_25",
+      "outerDiameter": 0.0889,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0026",
+      "url": "https://www.thethriftybot.com/products/3-5-od-x-3-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3",
+      "boreSize": 0.0762,
+      "dimensions": "OD_3_5_X_0_25",
+      "outerDiameter": 0.0889,
+      "width": 0.00635,
+      "seal": "SEALED",
+      "partNumber": "TTB-0114",
+      "url": "https://www.thethriftybot.com/products/sealed-3-5-od-x-3-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0003",
+      "url": "https://www.thethriftybot.com/products/4-od-x-3-5-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_3_1_2",
+      "boreSize": 0.0889,
+      "dimensions": "OD_4_X_0_25",
+      "outerDiameter": 0.1016,
+      "width": 0.00635,
+      "seal": "SEALED",
+      "partNumber": "TTB-0050",
+      "url": "https://www.thethriftybot.com/products/sealed-4-od-x-3-5-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_4",
+      "boreSize": 0.1016,
+      "dimensions": "OD_4_5_X_0_25",
+      "outerDiameter": 0.1143,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0091",
+      "url": "https://www.thethriftybot.com/products/4-5-od-x-4-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_4_1_2",
+      "boreSize": 0.1143,
+      "dimensions": "OD_5_X_0_25",
+      "outerDiameter": 0.127,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0467",
+      "url": "https://www.thethriftybot.com/products/5-od-x-4-5-id-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_5",
+      "boreSize": 0.127,
+      "dimensions": "OD_5_5_X_0_25",
+      "outerDiameter": 0.1397,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0468",
+      "url": "https://www.thethriftybot.com/products/5-5-od-x-5-0-id-x-25-x-contact-bearing-copy"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_5_1_2",
+      "boreSize": 0.1397,
+      "dimensions": "OD_6_X_0_25",
+      "outerDiameter": 0.1524,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0329",
+      "url": "https://www.thethriftybot.com/products/6-x-5-5-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_6",
+      "boreSize": 0.1524,
+      "dimensions": "OD_6_5_X_0_25",
+      "outerDiameter": 0.1651,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0328",
+      "url": "https://www.thethriftybot.com/products/6-5-x-6-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_7",
+      "boreSize": 0.1778,
+      "dimensions": "OD_7_5_X_0_25",
+      "outerDiameter": 0.1905,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0327",
+      "url": "https://www.thethriftybot.com/products/7-5-x-7-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_7_1_2",
+      "boreSize": 0.1905,
+      "dimensions": "OD_8_X_0_25",
+      "outerDiameter": 0.2032,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0362",
+      "url": "https://www.thethriftybot.com/products/8-x-7-5-x-25-x-contact"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "X_CONTACT",
+      "bore": "ROUND",
+      "size": "IN_8",
+      "boreSize": 0.2032,
+      "dimensions": "OD_8_5_X_0_25",
+      "outerDiameter": 0.2159,
+      "width": 0.00635,
+      "seal": "SHIELDED",
+      "partNumber": "TTB-0363",
+      "url": "https://www.thethriftybot.com/products/8-5-x-8-x-25-x-contact-bearing"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_3_4",
+      "boreSize": 0.01905,
+      "dimensions": "OD_1_X_0_375",
+      "outerDiameter": 0.0254,
+      "width": 0.009525,
+      "seal": "OPEN",
+      "partNumber": "TTB-0099",
+      "url": "https://www.thethriftybot.com/products/qty-10-75-id-x-1-od-x-375-wd-needle-roller-bearings"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "NEEDLE_ROLLER",
+      "bore": "ROUND",
+      "size": "IN_7_8",
+      "boreSize": 0.022225,
+      "dimensions": "OD_1_125_X_0_5",
+      "outerDiameter": 0.028575,
+      "width": 0.0127,
+      "seal": "OPEN",
+      "partNumber": "TTB-0081",
+      "url": "https://www.thethriftybot.com/products/qty-10-75-id-x-1-125-od-x-5-wd-needle-roller-bearings"
     },
     {
       "vendor": "SWYFT",

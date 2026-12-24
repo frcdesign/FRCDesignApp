@@ -8,7 +8,7 @@ FeatureScript by Alex Kempen.
 Dialog
     Vendor: Generic | McMaster-Carr | goBILDA | REV | WCP | AndyMark
     Size: #4-40 | #6-32 | #8-32 | #10-32 | 1/4-20 | M3 x 0.5 | M4 x 0.7
-    Head: Socket head | Button head | Flat head | Hex head
+    Head: Socket head | Button head | Flat head | Hex head | Ultra low profile head
     Finish: Black | Zinc plated | Aluminum | Stainless steel
     Length:
         | 3/32 in

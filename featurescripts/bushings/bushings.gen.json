@@ -3266,13 +3266,125 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
+            "type": "DRILL",
+            "size": "IN_0_159",
+            "dimensions": "OD_0_3125_X_0_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL"
+          },
+          "name": "0.159 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "DRILL",
+            "size": "IN_0_159",
+            "dimensions": "OD_0_375_X_0_435"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL"
+          },
+          "name": "0.159 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "DRILL",
+            "size": "IN_0_191"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_3125_X_0_5"
+          },
+          "name": "0.191 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "DRILL",
+            "size": "IN_0_196"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_375_X_0_435"
+          },
+          "name": "0.196 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "DRILL",
+            "size": "IN_1_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_375_X_0_435"
+          },
+          "name": "1/4 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "DRILL",
+            "size": "MM_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_3125_X_0_5"
+          },
+          "name": "5 mm Round Steel Drill Bushing (0.3125 in OD x 0.5 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "CONCENTRIC"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_0_257",
+            "material": "ALUMINUM",
+            "dimensions": "OD_0_375_X_0_812"
+          },
+          "name": "0.257 in Round Aluminum Concentric Bushing (0.375 in OD x 0.812 in)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "ECCENTRIC"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_0_257",
+            "material": "ALUMINUM",
+            "dimensions": "OD_0_375_X_0_812"
+          },
+          "name": "0.257 in Round Aluminum Eccentric Bushing (0.375 in OD x 0.812 in)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_1_2",
             "material": "BRONZE"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_0_75_X_0_313"
           },
           "common": true,
@@ -3285,12 +3397,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_1_2",
             "material": "PLASTIC"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "HEX_1_X_0_5"
           },
           "name": "1/2 in Rounded Hex Flanged Plastic Bushing (1 in hex OD x 0.5 in)",
@@ -3302,12 +3414,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_3_8",
             "material": "BRONZE"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_0_625_X_0_313"
           },
           "common": true,
@@ -3320,12 +3432,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_3_8",
             "material": "PLASTIC"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "HEX_1_X_0_5"
           },
           "name": "3/8 in Rounded Hex Flanged Plastic Bushing (1 in hex OD x 0.5 in)",
@@ -3337,12 +3449,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1_2",
             "material": "BRONZE"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_0_75_X_0_313"
           },
           "name": "1/2 in Round Flanged Bronze Bushing (0.75 in OD x 0.313 in)",
@@ -3354,12 +3466,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1_2",
             "material": "PLASTIC"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "HEX_1_X_0_5"
           },
           "name": "1/2 in Round Flanged Plastic Bushing (1 in hex OD x 0.5 in)",
@@ -3371,13 +3483,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_8",
             "material": "BRONZE",
             "dimensions": "OD_0_625_X_0_313"
-          },
-          "locked": {
-            "type": "FLANGED"
           },
           "common": true,
           "name": "3/8 in Round Flanged Bronze Bushing (0.625 in OD x 0.313 in)",
@@ -3389,13 +3499,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_8",
             "material": "BRONZE",
             "dimensions": "HEX_0_5_X_0_313"
-          },
-          "locked": {
-            "type": "FLANGED"
           },
           "common": true,
           "name": "3/8 in Round Flanged Bronze Bushing (0.5 in hex OD x 0.313 in)",
@@ -3407,12 +3515,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_8",
             "material": "PLASTIC"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "HEX_1_X_0_5"
           },
           "name": "3/8 in Round Flanged Plastic Bushing (1 in hex OD x 0.5 in)",
@@ -3424,11 +3532,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1_4"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "BRONZE",
             "dimensions": "OD_0_5_X_0_313"
           },
@@ -3442,12 +3550,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_4",
             "material": "BRONZE"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_0_875_X_0_313"
           },
           "name": "3/4 in Round Flanged Bronze Bushing (0.875 in OD x 0.313 in)",
@@ -3459,13 +3567,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_4",
             "material": "PLASTIC",
             "dimensions": "OD_1_125_X_0_375"
-          },
-          "locked": {
-            "type": "FLANGED"
           },
           "name": "3/4 in Round Flanged Plastic Bushing (1.125 in OD x 0.375 in)",
           "vendor": "West Coast Products",
@@ -3476,13 +3582,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_4",
             "material": "PLASTIC",
             "dimensions": "HEX_1_X_0_5"
-          },
-          "locked": {
-            "type": "FLANGED"
           },
           "name": "3/4 in Round Flanged Plastic Bushing (1 in hex OD x 0.5 in)",
           "vendor": "West Coast Products",
@@ -3493,13 +3597,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_4",
             "material": "PLASTIC",
             "dimensions": "HEX_1_125_X_0_375"
-          },
-          "locked": {
-            "type": "FLANGED"
           },
           "name": "3/4 in Round Flanged Plastic Bushing (1.125 in hex OD x 0.375 in)",
           "vendor": "West Coast Products",
@@ -3510,12 +3612,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_7_8",
             "dimensions": "OD_1_X_0_375"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC"
           },
           "name": "7/8 in Round Flanged Plastic Bushing (1 in OD x 0.375 in)",
@@ -3527,12 +3629,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_7_8",
             "dimensions": "OD_1_125_X_0_375"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC"
           },
           "name": "7/8 in Round Flanged Plastic Bushing (1.125 in OD x 0.375 in)",
@@ -3544,12 +3646,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_7_8",
             "dimensions": "HEX_1_125_X_0_375"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC"
           },
           "name": "7/8 in Round Flanged Plastic Bushing (1.125 in hex OD x 0.375 in)",
@@ -3561,12 +3663,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1",
             "material": "BRONZE"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_1_125_X_0_313"
           },
           "common": true,
@@ -3579,12 +3681,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1",
             "material": "PLASTIC"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "HEX_1_125_X_0_375"
           },
           "name": "1 in Round Flanged Plastic Bushing (1.125 in hex OD x 0.375 in)",
@@ -3596,11 +3698,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1_1_4"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC",
             "dimensions": "OD_1_5_X_0_375"
           },
@@ -3613,11 +3715,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1_1_2"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC",
             "dimensions": "OD_1_75_X_0_375"
           },
@@ -3630,11 +3732,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_2"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC",
             "dimensions": "OD_2_25_X_0_375"
           },
@@ -3647,11 +3749,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_2_1_2"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC",
             "dimensions": "OD_2_75_X_0_375"
           },
@@ -3664,11 +3766,11 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC",
             "dimensions": "OD_3_25_X_0_375"
           },
@@ -3681,12 +3783,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "MM_16",
             "dimensions": "OD_0_875_X_0_375"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC"
           },
           "name": "16 mm Round Flanged Plastic Bushing (0.875 in OD x 0.375 in)",
@@ -3698,12 +3800,12 @@
         {
           "values": {
             "vendor": "WCP",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "MM_16",
             "dimensions": "HEX_1_X_0_5"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "PLASTIC"
           },
           "name": "16 mm Round Flanged Plastic Bushing (1 in hex OD x 0.5 in)",
@@ -3714,13 +3816,64 @@
         },
         {
           "values": {
+            "vendor": "WCP",
+            "type": "DRILL",
+            "size": "IN_0_159"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_375_X_0_435"
+          },
+          "name": "0.159 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0320",
+          "url": "https://wcproducts.com/products/wcp-0320",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "DRILL",
+            "size": "IN_0_196"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_375_X_0_435"
+          },
+          "name": "0.196 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0321",
+          "url": "https://wcproducts.com/products/wcp-0321",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "DRILL",
+            "size": "IN_1_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_375_X_0_435"
+          },
+          "name": "1/4 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0322",
+          "url": "https://wcproducts.com/products/wcp-0322",
+          "material": "Steel"
+        },
+        {
+          "values": {
             "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_1_2",
             "material": "BRONZE"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_0_75_X_0_333"
           },
           "name": "1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.333 in)",
@@ -3732,12 +3885,12 @@
         {
           "values": {
             "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_1_2",
             "material": "NYLON"
           },
           "locked": {
-            "type": "FLANGED",
             "dimensions": "OD_0_75_X_0_375"
           },
           "name": "1/2 in Rounded Hex Flanged Nylon Bushing (0.75 in OD x 0.375 in)",
@@ -3749,11 +3902,11 @@
         {
           "values": {
             "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
             "bore": "ROUNDED_HEX",
             "size": "IN_3_8"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "BRONZE",
             "dimensions": "OD_0_625_X_0_375"
           },
@@ -3766,11 +3919,11 @@
         {
           "values": {
             "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_4"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "BRONZE",
             "dimensions": "OD_1_125_X_0_333"
           },
@@ -3783,11 +3936,11 @@
         {
           "values": {
             "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_7_8"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "BRONZE",
             "dimensions": "OD_1_125_X_0_333"
           },
@@ -3800,11 +3953,11 @@
         {
           "values": {
             "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_1"
           },
           "locked": {
-            "type": "FLANGED",
             "material": "BRONZE",
             "dimensions": "OD_1_125_X_0_333"
           },
@@ -3813,6 +3966,57 @@
           "partNumber": "TTB-0270",
           "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings",
           "material": "Bronze - SAE 841"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "DRILL",
+            "size": "IN_0_159"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_3125_X_0_5"
+          },
+          "name": "0.159 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0016-5/32",
+          "url": "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "DRILL",
+            "size": "IN_0_191"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_3125_X_0_5"
+          },
+          "name": "0.191 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0016-3/16",
+          "url": "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "DRILL",
+            "size": "MM_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "material": "STEEL",
+            "dimensions": "OD_0_3125_X_0_5"
+          },
+          "name": "5 mm Round Steel Drill Bushing (0.3125 in OD x 0.5 in)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0016-No.10",
+          "url": "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings",
+          "material": "Steel"
         },
         {
           "values": {
@@ -3868,10 +4072,10 @@
         },
         {
           "values": {
-            "vendor": "REV"
+            "vendor": "REV",
+            "type": "FLANGED"
           },
           "locked": {
-            "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_4",
             "material": "BRONZE",
@@ -3883,6 +4087,40 @@
           "partNumber": "REV-21-2396",
           "url": "https://www.revrobotics.com/rev-21-2396/",
           "material": "Bronze - SAE 841"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "CONCENTRIC"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_0_257",
+            "material": "ALUMINUM",
+            "dimensions": "OD_0_375_X_0_812"
+          },
+          "name": "0.257 in Round Aluminum Concentric Bushing (0.375 in OD x 0.812 in)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1030",
+          "url": "https://www.revrobotics.com/rev-21-1030/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "ECCENTRIC"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "IN_0_257",
+            "material": "ALUMINUM",
+            "dimensions": "OD_0_375_X_0_812"
+          },
+          "name": "0.257 in Round Aluminum Eccentric Bushing (0.375 in OD x 0.812 in)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1029",
+          "url": "https://www.revrobotics.com/rev-21-1029/",
+          "material": "Aluminum - 6061"
         },
         {
           "values": {
@@ -10259,6 +10497,102 @@
       "width": 0.003
     },
     {
+      "vendor": "GENERIC",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_159",
+      "boreSize": 0.0040386,
+      "dimensions": "OD_0_3125_X_0_5",
+      "outerDiameter": 0.0079375,
+      "width": 0.0127,
+      "flangeDiameter": 0.01071626
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_159",
+      "boreSize": 0.0040386,
+      "dimensions": "OD_0_375_X_0_435",
+      "outerDiameter": 0.009525,
+      "width": 0.011049,
+      "flangeDiameter": 0.01199896
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_191",
+      "boreSize": 0.0048514,
+      "dimensions": "OD_0_3125_X_0_5",
+      "outerDiameter": 0.0079375,
+      "width": 0.0127,
+      "flangeDiameter": 0.01071626
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_196",
+      "boreSize": 0.0049784,
+      "dimensions": "OD_0_375_X_0_435",
+      "outerDiameter": 0.009525,
+      "width": 0.011049,
+      "flangeDiameter": 0.01199896
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "boreSize": 0.00635,
+      "dimensions": "OD_0_375_X_0_435",
+      "outerDiameter": 0.009525,
+      "width": 0.011049,
+      "flangeDiameter": 0.01199896
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "MM_5",
+      "boreSize": 0.005,
+      "dimensions": "OD_0_3125_X_0_5",
+      "outerDiameter": 0.0079375,
+      "width": 0.0127,
+      "flangeDiameter": 0.01071626
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "CONCENTRIC",
+      "material": "ALUMINUM",
+      "bore": "ROUND",
+      "size": "IN_0_257",
+      "boreSize": 0.0065278,
+      "dimensions": "OD_0_375_X_0_812",
+      "outerDiameter": 0.009525,
+      "width": 0.0206248,
+      "flangeDiameter": 0.0126746
+    },
+    {
+      "vendor": "GENERIC",
+      "type": "ECCENTRIC",
+      "material": "ALUMINUM",
+      "bore": "ROUND",
+      "size": "IN_0_257",
+      "boreSize": 0.0065278,
+      "dimensions": "OD_0_375_X_0_812",
+      "outerDiameter": 0.009525,
+      "width": 0.0206248,
+      "flangeDiameter": 0.0126746
+    },
+    {
       "vendor": "WCP",
       "type": "FLANGED",
       "material": "BRONZE",
@@ -10633,6 +10967,48 @@
       "url": "https://wcproducts.com/products/wcp-2462"
     },
     {
+      "vendor": "WCP",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_159",
+      "boreSize": 0.0040386,
+      "dimensions": "OD_0_375_X_0_435",
+      "outerDiameter": 0.009525,
+      "width": 0.011049,
+      "flangeDiameter": 0.01199896,
+      "partNumber": "WCP-0320",
+      "url": "https://wcproducts.com/products/wcp-0320"
+    },
+    {
+      "vendor": "WCP",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_196",
+      "boreSize": 0.0049784,
+      "dimensions": "OD_0_375_X_0_435",
+      "outerDiameter": 0.009525,
+      "width": 0.011049,
+      "flangeDiameter": 0.01199896,
+      "partNumber": "WCP-0321",
+      "url": "https://wcproducts.com/products/wcp-0321"
+    },
+    {
+      "vendor": "WCP",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "boreSize": 0.00635,
+      "dimensions": "OD_0_375_X_0_435",
+      "outerDiameter": 0.009525,
+      "width": 0.011049,
+      "flangeDiameter": 0.01199896,
+      "partNumber": "WCP-0322",
+      "url": "https://wcproducts.com/products/wcp-0322"
+    },
+    {
       "vendor": "THRIFTYBOT",
       "type": "FLANGED",
       "material": "BRONZE",
@@ -10717,6 +11093,48 @@
       "url": "https://www.thethriftybot.com/products/flanged-bronze-bushings"
     },
     {
+      "vendor": "THRIFTYBOT",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_159",
+      "boreSize": 0.0040386,
+      "dimensions": "OD_0_3125_X_0_5",
+      "outerDiameter": 0.0079375,
+      "width": 0.0127,
+      "flangeDiameter": 0.01071626,
+      "partNumber": "TTB-0016-5/32",
+      "url": "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "IN_0_191",
+      "boreSize": 0.0048514,
+      "dimensions": "OD_0_3125_X_0_5",
+      "outerDiameter": 0.0079375,
+      "width": 0.0127,
+      "flangeDiameter": 0.01071626,
+      "partNumber": "TTB-0016-3/16",
+      "url": "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "type": "DRILL",
+      "material": "STEEL",
+      "bore": "ROUND",
+      "size": "MM_5",
+      "boreSize": 0.005,
+      "dimensions": "OD_0_3125_X_0_5",
+      "outerDiameter": 0.0079375,
+      "width": 0.0127,
+      "flangeDiameter": 0.01071626,
+      "partNumber": "TTB-0016-No.10",
+      "url": "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings"
+    },
+    {
       "vendor": "ANDYMARK",
       "type": "FLANGED",
       "material": "ACETAL",
@@ -10770,6 +11188,34 @@
       "flangeDiameter": 0.031115,
       "partNumber": "REV-21-2396",
       "url": "https://www.revrobotics.com/rev-21-2396/"
+    },
+    {
+      "vendor": "REV",
+      "type": "CONCENTRIC",
+      "material": "ALUMINUM",
+      "bore": "ROUND",
+      "size": "IN_0_257",
+      "boreSize": 0.0065278,
+      "dimensions": "OD_0_375_X_0_812",
+      "outerDiameter": 0.009525,
+      "width": 0.0206248,
+      "flangeDiameter": 0.0126746,
+      "partNumber": "REV-21-1030",
+      "url": "https://www.revrobotics.com/rev-21-1030/"
+    },
+    {
+      "vendor": "REV",
+      "type": "ECCENTRIC",
+      "material": "ALUMINUM",
+      "bore": "ROUND",
+      "size": "IN_0_257",
+      "boreSize": 0.0065278,
+      "dimensions": "OD_0_375_X_0_812",
+      "outerDiameter": 0.009525,
+      "width": 0.0206248,
+      "flangeDiameter": 0.0126746,
+      "partNumber": "REV-21-1029",
+      "url": "https://www.revrobotics.com/rev-21-1029/"
     },
     {
       "vendor": "MCMASTER",
