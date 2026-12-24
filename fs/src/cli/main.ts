@@ -1510,7 +1510,9 @@ async function release(workspace: Workspace, args: Args): Promise<number> {
     );
     print(`  1. Create version ${plan.versionName} in the backend document`);
     const steps = [`Point ${plan.studio.name} in the ${plan.label} at that version`];
-    if (plan.example === undefined || plan.example === null) {
+    if (plan.exampleFile !== undefined) {
+        steps.push(`Draw its example, ${displayPath(plan.exampleFile)}`);
+    } else if (plan.example === undefined || plan.example === null) {
         steps.push(`Create an empty example Part Studio, ${plan.displayName}, in the ${plan.label}`);
     } else steps.push(`Keep ${plan.example.name} as its example`);
     steps.push(`Delete ${MANIFEST_TAB} and its icon tab there, if it has them`);

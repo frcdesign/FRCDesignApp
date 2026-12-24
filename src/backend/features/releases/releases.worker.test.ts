@@ -515,6 +515,38 @@ describe("POST /api/releases for a FeatureScript", () => {
         ).toBeUndefined();
     });
 
+    it("shows an example in code by its pictures, with no Part Studio, until they change", async () => {
+        await post(featureScriptRecord());
+        const drawn = (large: string) =>
+            featureScriptRecord({
+                example: undefined,
+                drawnExample: { small: btoa("small"), large: btoa(large) }
+            });
+        await post(drawn("drawn"));
+        const [first] = (await listed()).features;
+        expect(first.exampleElementId).toBeUndefined();
+        expect(first.problems).toEqual([]);
+        const picture = await createTestApp().request(
+            first.thumbnailUrls!.large,
+            {},
+            env
+        );
+        expect(picture.headers.get("Content-Type")).toBe("image/png");
+        expect(new TextDecoder().decode(await picture.arrayBuffer())).toBe(
+            "drawn"
+        );
+
+        await post(drawn("drawn"));
+        expect((await listed()).features[0].thumbnailUrls).toEqual(
+            first.thumbnailUrls
+        );
+        // Its url is cached for a year, so a new picture needs a new one
+        await post(drawn("redrawn"));
+        expect((await listed()).features[0].thumbnailUrls).not.toEqual(
+            first.thumbnailUrls
+        );
+    });
+
     it("keeps the owner's choice across releases, taking each record's example", async () => {
         await post(featureScriptRecord());
         const [before] = await db.select().from(featureScripts).all();

@@ -1,4 +1,5 @@
 import { type Db } from "../../db/client";
+import type { ThumbnailSubject } from "../thumbnails/keys";
 import { thumbnailUrls } from "../thumbnails/store";
 import { placementOf } from "./categories";
 import {
@@ -19,6 +20,21 @@ export function iconKey(hash: string): string {
 /** The app url serving an icon; its hash makes it immutable. */
 export function iconUrl(hash: string): string {
     return `/api/featurescripts/icons/${hash}`;
+}
+
+/** What a feature's thumbnails are stored under: its example Part Studio, or its own Feature Studio for one in code. */
+export function exampleSubject(
+    row: Pick<
+        FeatureScriptRow,
+        "elementId" | "exampleElementId" | "exampleMicroversionId"
+    >
+): ThumbnailSubject | undefined {
+    return row.exampleMicroversionId === null
+        ? undefined
+        : {
+              elementId: row.exampleElementId ?? row.elementId,
+              microversionId: row.exampleMicroversionId
+          };
 }
 
 export async function getCacheVersion(db: Db): Promise<number> {
@@ -54,7 +70,8 @@ function featureScriptOut(
     category: FeatureScriptOut["category"]
 ): FeatureScriptOut {
     const problems: FeatureScriptProblem[] = [];
-    if (row.exampleElementId === null) {
+    const example = exampleSubject(row);
+    if (row.exampleElementId === null && example === undefined) {
         problems.push(FeatureScriptProblem.NO_EXAMPLE);
     }
     if (row.iconHash === null) {
@@ -80,9 +97,7 @@ function featureScriptOut(
         iconUrl: row.iconHash ? iconUrl(row.iconHash) : undefined,
         exampleElementId: row.exampleElementId ?? undefined,
         thumbnailUrls:
-            row.exampleElementId && row.exampleMicroversionId
-                ? thumbnailUrls(row.exampleElementId, row.exampleMicroversionId)
-                : undefined,
+            example && thumbnailUrls(example.elementId, example.microversionId),
         problems
     };
 }

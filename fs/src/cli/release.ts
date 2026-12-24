@@ -6,7 +6,7 @@
  *     2. Points the frontend document's Feature Studio of the same name at that version, using a small generated
  *        studio that re-exports the backend studio.
  *     3. Creates an empty example Part Studio named for the feature in the frontend document if it has none (see
- *        frontend.ts), and deletes the tabs FRCDesignApp read before release records.
+ *        frontend.ts) and none in code (see examples.ts), and deletes the tabs FRCDesignApp read before release records.
  *     4. A hard release (`--hard`) also creates the version in the frontend document, which is what people's documents
  *        update to. A soft release skips it: `fs publish` versions the frontend for it later.
  *     5. Writes the app's release records (see records.ts): staging's, and a hard release's production's too.
@@ -20,6 +20,7 @@
 
 import * as fs from "node:fs";
 import type { Document, PartSet } from "./config.ts";
+import { drawExample, exampleFile } from "./examples.ts";
 import * as frontend from "./frontend.ts";
 import type { FrontendTab } from "./frontend.ts";
 import { headCommit } from "./git.ts";
@@ -88,7 +89,9 @@ export class ReleasePlan {
         public released: ReleasedVersion,
         /** The name the app shows: its Feature Type Name, which its example is named for. */
         public displayName = "",
-        public example: FrontendTab | undefined = undefined
+        public example: FrontendTab | undefined = undefined,
+        /** Its example in code, which it's drawn from in place of `example`. */
+        public exampleFile: string | undefined = undefined
     ) {}
 
     get label(): string {
@@ -144,14 +147,15 @@ export async function planRelease(
     const tabs = await remote.frontendTabs(target);
     const studioId = tabs.find((tab) => tab.name === remoteStudio.name && tab.elementType === "FEATURESTUDIO")?.elementId;
     const example = frontend.findExample(tabs, studioId, displayName);
-    if (example === undefined && hard) {
+    const inCode = exampleFile(workspace.config, studio.path);
+    if (example === undefined && inCode === undefined && hard) {
         throw new UsageError(
             `${displayName} has no example in the frontend document, so its release can't be hard yet: ` +
                 `release it soft (without --hard), which creates an empty Part Studio named ${displayName}, model an ` +
                 "example in it, then `fs publish` versions the frontend for it."
         );
     }
-    return new ReleasePlan(studio, featureName, previous, released.name, document, target, released, displayName, example);
+    return new ReleasePlan(studio, featureName, previous, released.name, document, target, released, displayName, example, inCode);
 }
 
 export async function runRelease(
@@ -206,7 +210,7 @@ export async function writeForApp(
     const remote = workspace.remoteFor(plan.document);
     const name = plan.displayName;
     let created: RemoteStudio | undefined;
-    if (plan.example === undefined) {
+    if (plan.example === undefined && plan.exampleFile === undefined) {
         log(`Created ${name}; model an example in it before its release is hard (\`fs publish\`).`);
         created = await remote.createPartStudio(plan.target, name);
     }
@@ -599,11 +603,13 @@ export async function featureScriptRecordAt(
     const frontendWorkspace = await workspace.instanceOf(document);
     // Staging's source is the backend, so its example is the frontend workspace's
     const exampleAt = app === App.STAGING ? frontendWorkspace : source;
+    const inCode = file !== undefined ? exampleFile(workspace.config, file) : undefined;
+    const drawnExample = inCode !== undefined ? await drawExample(workspace.config, file!, inCode) : undefined;
     let example: ExampleRecord | undefined;
     if (made?.example !== undefined) {
         const { elementId, microversionId } = made.example;
         example = { workspaceId: frontendWorkspace.instanceId, elementId, microversionId };
-    } else if (!deprecated) {
+    } else if (!deprecated && drawnExample === undefined) {
         example = await exampleOf(remote, frontendWorkspace, exampleAt, frontendStudio.elementId, entry.name);
     }
     return parseReleaseRecord({
@@ -625,6 +631,7 @@ export async function featureScriptRecordAt(
         microversionId: sourceStudio.microversionId,
         icon: icon !== undefined ? nodeFiles.readText(icon) : undefined,
         example,
+        drawnExample,
         deprecated: deprecated || undefined
     });
 }
@@ -749,7 +756,7 @@ export async function softReleases(workspace: Workspace, names?: ReadonlySet<str
 
 /**
  * The FeatureScripts' soft releases whose example in the frontend is missing or has no features, which publishing
- * would version empty. One whose studio isn't synced with a file here goes unchecked.
+ * would version empty. One whose studio isn't synced with a file here goes unchecked, as does one with an example in code.
  */
 export async function unmodeledExamples(workspace: Workspace, releases: readonly SoftRelease[]): Promise<SoftRelease[]> {
     const studios = new Map<string, RemoteStudio>();
@@ -764,6 +771,7 @@ export async function unmodeledExamples(workspace: Workspace, releases: readonly
         const file = studio !== undefined ? files[studio.elementId] : undefined;
         const path = file !== undefined ? join(workspace.config.codeDir, file) : undefined;
         if (studio === undefined || path === undefined || !nodeFiles.stat(path)?.isFile) continue;
+        if (exampleFile(workspace.config, file!) !== undefined) continue;
         const document = release.document;
         const target = await workspace.instanceOf(document);
         const remote = workspace.remoteFor(document);

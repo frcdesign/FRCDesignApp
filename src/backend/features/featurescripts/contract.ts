@@ -40,6 +40,7 @@ export interface FeatureScriptOut {
     isVisible: boolean;
     /** Absent without an icon. */
     iconUrl?: string;
+    /** Absent for an example in code, which has no Part Studio to open. */
     exampleElementId?: string;
     /** Absent without an example, or until a record brings its thumbnails. */
     thumbnailUrls?: ThumbnailUrls;

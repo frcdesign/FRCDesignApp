@@ -5,12 +5,13 @@
 
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
+import { drawExample, EXAMPLE_SUFFIX, runExample } from "../../src/cli/examples.ts";
 import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { geometryModel } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
-import { resolve } from "../../src/util/node-io.ts";
+import { resolve, rglob } from "../../src/util/node-io.ts";
 
 const INCH = 0.0254;
 
@@ -96,4 +97,21 @@ it("runs a feature's editing logic for its choices, and says when a scene select
     const frame = run("released/frame/robotFrame.fs", "edge");
     expect(frame.logicErrors).toEqual([]);
     expect(() => run("released/frame/robotFrame.fs", "pulleys")).toThrow(/pulleyOneSelection, which isn't a parameter/);
+}, 60_000);
+
+/** Each feature with an example in code, from the code folder. */
+const EXAMPLES = rglob(resolve("featurescripts"), (name) => name.endsWith(EXAMPLE_SUFFIX))
+    .map((path) => path.slice(resolve("featurescripts").length + 1, -EXAMPLE_SUFFIX.length))
+    .sort();
+
+it.each(EXAMPLES)("draws the example of %s, with nothing to report", async (feature) => {
+    const example = resolve(`featurescripts/${feature}${EXAMPLE_SUFFIX}`);
+    const made = runExample(config, evaluator, `${feature}.fs`, example);
+    expect(made.logicErrors).toEqual([]);
+    expect(made.status).toBeUndefined();
+    const { small, large } = await drawExample(config, `${feature}.fs`, example);
+    // A PNG's width and height, from its header
+    const size = (png: string): number[] => [16, 20].map((at) => Buffer.from(png, "base64").readUInt32BE(at));
+    expect(size(small)).toEqual([70, 40]);
+    expect(size(large)).toEqual([300, 300]);
 }, 60_000);

@@ -298,7 +298,7 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   `fs deprecate`: about 12. Each release record: a few anonymous listings, 1 more to list a frontend's versions for
   production's, and for a part set's, 1 per Part Studio to read its configuration. A FeatureScript's: up to 3 more to
   find its example (the frontend's tabs and Part Studios) and 2 for its thumbnails, which `fs publish` spends again for
-  staging's.
+  staging's; none for one [in code](#examples).
 - `fs post`: as a release record, plus 1 or 2 to list versions, 1 or 2 to list tabs (the frontend workspace's, and
   production's version's) and 1 to read a FeatureScript's code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
@@ -350,7 +350,8 @@ description = "Adds hubs"   # internal, as --description
 ```
 
 A release from a file is soft (see [Soft and hard releases](#soft-and-hard-releases)): it makes the backend version
-and updates the frontend, but doesn't version the frontend. Check it there, and model a new feature's example; then
+and updates the frontend, but doesn't version the frontend. Check it there, and model a new feature's example unless
+it's [in code](#examples); then
 the push that brings it to `main` publishes it. Without a `publish_branch`, `hard = true` makes it a hard release, but
 never a FeatureScript's first, whose examples need making. `fs releases` (a pull request's check) reports a file
 asking for what it can't do.
@@ -373,7 +374,8 @@ release. `fs releases` lists and checks the pending files without calling Onshap
   a Preview with its file by name, commits its element id to `fs-studios.json`, and deletes the tabs of deleted files
   (see [environments.md](../architecture/environments.md)). A run whose commit isn't origin's `staging` any more (another push came after it) fails its
   releases, and the next run makes them.
-- On `main`: `fs publish --yes`, which makes every soft release hard. A feature whose example is
+- On `main`: once production has deployed the commit, as the app before it would drop what it doesn't know of a record,
+  `fs publish --yes`, which makes every soft release hard. A feature whose example is
   still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on
   `main`).
 
@@ -727,7 +729,7 @@ API calls. Without a `publish_branch`, it diffs against the backend version of t
 `fs publish` creates the release versions the backend has that their frontends don't: each FeatureScript's and part
 set's newest (a version made now holds the frontend as it is, so older ones are left out), and a FeatureScript's
 deprecation (see [Deprecating](#deprecating)). It holds back a FeatureScript whose example in the frontend has no
-features (one anonymous call each), publishes the rest, and fails, so an empty example is never in a frontend version.
+features (one anonymous call each) and that has none in code, publishes the rest, and fails, so an empty example is never in a frontend version.
 
 ```
 npm run fs -- publish                # on main: version the frontends for every soft release
@@ -760,7 +762,7 @@ and reads nothing from Onshape. Its categories and their order are in the app's 
 `src/backend/features/featurescripts/categories.ts`: add a new feature there. A release keeps the frontend document's
 side (`fs/src/cli/frontend.ts`):
 
-- **The example**: a Part Studio named for the feature, its Feature Type Name in any case (`Multi extrude`), preferring
+- **The example**, unless it's [in code](#examples): a Part Studio named for the feature, its Feature Type Name in any case (`Multi extrude`), preferring
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
   sharing an example sit before it in one folder. Deprecated tabs and folders are skipped. A feature with none gets an
   empty one, named for it, at the top level, and `fs publish` holds it back until the example has features, so an empty
@@ -781,6 +783,21 @@ side (`fs/src/cli/frontend.ts`):
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
 by hand. The folders are for people browsing the document; the app doesn't read them. `fs deprecate` renames its example `DEPRECATED ...` (unless another feature's example is it too), and deletes
 its icon tab and `featurescripts.json` where they're left.
+
+### Examples
+
+A feature's example is best in code: a scene (see [rendering.md](rendering.md#running-a-feature)) in
+`<feature>.example.local.fs` beside its `.fs`. `fs release`, `fs publish` and `fs post` run the feature on it offline,
+draw its two thumbnails from the isometric view, and send them in the release record. No Part Studio is made for it or
+read, `fs publish` doesn't wait for one, and the app has none to open. Return any parameter the example sets from the
+scene, not only selections. Being `.local`, it's never pushed. To see one:
+
+```
+npm run fs -- run featurescripts/released/bearing/robotBearing.fs --scene featurescripts/released/bearing/robotBearing.example.local.fs
+```
+
+`run-features.test.ts` draws every one, so a change that breaks one fails its tests. A feature using what the evaluator
+doesn't model (see [rendering.md](rendering.md#how-it-works)) needs a Part Studio, made by hand in the frontend.
 
 ### Release records
 
@@ -814,7 +831,7 @@ It also holds the manifest's catalog and the render source. For staging to inser
 first builds the set's Part Studios in the backend's main workspace (see [parts.md](parts.md#releasing)).
 
 A FeatureScript's record holds what the app shows of it (above), its Feature Studio in the frontend and in the
-version, its icon's SVG, and its example: the Part Studio's tab and microversion, and its small and large thumbnails as
+version, its icon's SVG, and its example: the thumbnails of one [in code](#examples), or the Part Studio's tab and microversion, and its small and large thumbnails as
 Onshape renders them. Staging's example is the frontend workspace's, and production's the frontend version's, falling
 back to the workspace's thumbnail where the version's fails. The empty example a first
 release makes goes without thumbnails, taken from Onshape's answer to making it, as the list of tabs can lag behind.

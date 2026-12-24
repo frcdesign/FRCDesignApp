@@ -67,13 +67,16 @@ const partSetSchema = z.object({
 /** The sizes of a thumbnail, as Onshape names them (`WxH`): a list row's, and a card's. */
 export const THUMBNAIL_SIZES = { small: "70x40", large: "300x300" } as const;
 
+/** Each of `THUMBNAIL_SIZES`, base64. */
+const thumbnailsSchema = z.object({ small: text, large: text });
+
 /** A feature's example Part Studio in the frontend workspace, which **Open example** opens. */
 const exampleSchema = z.object({
     workspaceId: text,
     elementId: text,
     microversionId: text,
-    /** Each of `THUMBNAIL_SIZES`, base64, as Onshape renders it; absent for an empty example, or where Onshape has none. */
-    thumbnails: z.object({ small: text, large: text }).optional()
+    /** As Onshape renders it; absent for an empty example, or where Onshape has none. */
+    thumbnails: thumbnailsSchema.optional()
 });
 
 const featureScriptSchema = z.object({
@@ -93,6 +96,8 @@ const featureScriptSchema = z.object({
     /** Its SVG. */
     icon: text.optional(),
     example: exampleSchema.optional(),
+    /** The pictures of an example in code, as `fs` draws them (see examples.ts): it has no Part Studio, so no `example`. */
+    drawnExample: thumbnailsSchema.optional(),
     deprecated: z.literal(true).optional()
 });
 
@@ -105,6 +110,7 @@ export type ReleaseSource = z.infer<typeof sourceSchema>;
 export type ReleaseTrack = z.infer<typeof trackSchema>;
 type ReleaseBase = z.infer<typeof baseSchema>;
 export type StudioRecord = z.infer<typeof studioSchema>;
+export type ExampleThumbnails = z.infer<typeof thumbnailsSchema>;
 export type ExampleRecord = z.infer<typeof exampleSchema>;
 export type PartSetRecord = z.infer<typeof partSetSchema> & ReleaseTrack & ReleaseBase;
 export type FeatureScriptRecord = z.infer<typeof featureScriptSchema> & ReleaseTrack & ReleaseBase;

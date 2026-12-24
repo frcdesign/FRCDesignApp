@@ -24,6 +24,12 @@ import { Captured, tempRepo } from "./cli-helpers.ts";
 import { FakeOnshape, VERSION_CREATED_AT } from "./fake-onshape.ts";
 
 const regenerated: string[] = [];
+// Drawing an example needs std, which these repos don't have
+vi.mock("../src/cli/examples.ts", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../src/cli/examples.ts")>()),
+    drawExample: async () => ({ small: "c21hbGw=", large: "bGFyZ2U=" })
+}));
+
 vi.mock("../src/lsp/tools/update-stdlib.ts", async (importOriginal) => ({
     ...(await importOriginal<object>()),
     regenerate: (stdDir: string) => {
@@ -2468,6 +2474,23 @@ describe("release records", () => {
         expect(postedTo("https://staging.test/api/releases")).toEqual([
             expect.objectContaining({ example: expect.objectContaining({ thumbnails: expect.anything() }) })
         ]);
+    });
+
+    it("draws an example in code, needing no Part Studio to release or publish", async () => {
+        gitRepo();
+        await appFrame();
+        write("released/frame/robotFrame.example.local.fs", "FeatureScript 1;\n");
+        commitAll("Frame");
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        expect(capsys.readouterr().out).toContain("Draw its example, featurescripts/released/frame/robotFrame.example.local.fs");
+        expect([...onshape.partStudiosOf("front", "fw").keys()]).toEqual([]);
+
+        expect(await run(onshape, "publish", "-y")).toBe(0);
+        expect(versionNames("front")).toEqual(["Robot frame - v0.1.0"]);
+        const drawnExample = { small: "c21hbGw=", large: "bGFyZ2U=" };
+        const [production] = postedTo("https://app.test/api/releases");
+        expect(production).toMatchObject({ drawnExample });
+        expect(production).not.toHaveProperty("example");
     });
 
     it("a failed post leaves the release done, and says how to send it again", async () => {
