@@ -13,7 +13,6 @@ Dialog
     Pulley, sprocket, or idler
         "The one to adjust: the belt's or chain's curved face around it, its mate connector, or a Robot pulley or sprocket."
     Direction
-        "The direction to move it in, like along a slot."
 
 Messages
     error:   Only an idler can be resized: select one, or move this instead.

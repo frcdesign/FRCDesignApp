@@ -24,3 +24,17 @@ export function testOnlyTrueSimplifies()
     expectEqual(isSimplifiedValue(1), false);
     expectEqual(isSimplifiedValue(undefined), false);
 }
+
+export function testNotSimplifiedWithoutTheVariable()
+{
+    expectEqual(isSimplified(newContext(), { "allowSimplification" : true }), false);
+}
+
+export function testFindProductTakesTheFirstOrTheOneOrderedFirst()
+{
+    const products = [{ "teeth" : 18, "width" : 15 }, { "teeth" : 18, "width" : 9 }, { "teeth" : 24, "width" : 9 }];
+    const is18T = function(product) { return product.teeth == 18; };
+    expectEqual(findProduct(products, is18T, undefined).width, 15);
+    expectEqual(findProduct(products, is18T, function(product) { return product.width; }).width, 9);
+    expectEqual(findProduct(products, function(product) { return product.teeth == 30; }, undefined), undefined);
+}

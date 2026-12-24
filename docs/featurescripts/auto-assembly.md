@@ -1,9 +1,10 @@
 # Auto Assembly from FeatureScripts, and simplification
 
-**Status: Robot motor, Robot bearing, Robot bearing retention and Robot bushing declare their parts, and FRCDesignApp's
-**Assemble FeatureScript parts** places them; none of it is tried in Onshape yet.** Built: the annotations and their
+**Status: Robot motor, Robot bearing, Robot bearing retention, Robot bushing, Robot pulley and Robot sprocket declare
+their parts, and FRCDesignApp's **Assemble FeatureScript parts** places the first four's; none of it is tried in Onshape
+yet.** Built: the annotations and their
 checks, `core/autoAssembly.fs`, `core/simplify.fs`, `core/bearing.fs`, the library snapshots
-(`fs/src/cli/library.ts`), the bushings and bearing hats part sets, and those features. Not yet: Robot gear, Robot
+(`fs/src/cli/library.ts`, `library-products.ts`), the bushings and bearing hats part sets, and those features. Not yet: Robot gear, Robot
 lighten, Robot shaft's hardware, swapping an Auto Assembly body for its part, and the app's simplification. This is the
 contract between the FeatureScripts and the app for two things built together:
 
@@ -56,6 +57,8 @@ The first declarations:
 - **Robot bearing** and **Robot bushing** (both new): the bearing or bushing in each bore they cut. **Robot bearing
   retention** (Robot bearing hat, renamed): a bearing's hat, or its screws (see
   [Robot bearing and Robot bushing](#robot-bearing-and-robot-bushing)).
+- **Robot pulley** and **Robot sprocket**, with Library pulley or Library sprocket: one of FRCDesignLib's (see
+  [Library pulleys and sprockets](#library-pulleys-and-sprockets)).
 
 ### The declaration
 
@@ -64,7 +67,7 @@ A declaration is an attribute, `frcAutoAssembly`, naming a library Part Studio a
 ```
 {
     "version" : 1,
-    "kind" : AutoAssemblyKind.BEARING,      // MOTOR, GEARBOX, BEARING, BUSHING, BEARING_HAT, SCREW
+    "kind" : AutoAssemblyKind.BEARING,      // MOTOR, GEARBOX, BEARING, BUSHING, BEARING_HAT, SCREW, PULLEY, SPROCKET
     "documentId" : "...",                   // the library Part Studio, with no version
     "elementId" : "...",
     "configuration" : { "size" : "IN_1_2" },   // parameter id to option id
@@ -102,7 +105,8 @@ connector by its whole id, each part joined with `.`: Robot bearing's first is `
 
 ### Auto Assembly bodies
 
-Robot bushing and Robot motor have an **Auto assembly body** checkbox, on by default and remembered. An Auto
+Robot bushing and Robot motor have an **Auto assembly body** checkbox, on by default and remembered; Robot pulley and
+Robot sprocket build one for each library part instead of a printed one. An Auto
 Assembly body is a separate, simple solid part for the part's envelope, which carries the declaration too: a ring at
 the part's outside diameter, with its bore, and a flanged part's flange.
 
@@ -124,6 +128,7 @@ as the part's connector it takes, so it's fastened to the same way.
 | Bearing, bushing | `mateConnector`: where it seats, as FRCDesign's bearings part set's is (`featurescripts/bearings/`): on its axis, at a flange's underside or a radial bearing's top face, Z out of the hole. `topMateConnector` on a flange's top, Z up (a radial bearing's top is its seat), and `bottomMateConnector` on its bottom face, Z down (`bearingConnectors`) |
 | Bearing hat | `mateConnector`: the center of its bore on the face it sits on, Z out of the face, X toward a mounting hole (the bearing hats part set's) |
 | Screw | `mateConnector`: the center of the head's underside, Z from shank to head (the fasteners' convention) |
+| Pulley, sprocket | `bottom` and `top`: on its axis, on each face of its teeth, Z out of the face, X the same for both |
 
 The library's own studios name their connectors with Mate connector features of those names; a generated part set's
 studios make them, and its manifest names them, as the fasteners' do.
@@ -180,7 +185,8 @@ generated part set never changes a released option id (`AGENTS.md`).
   configurations and the manifest, so a feature knows a part's sizes, as Robot bearing retention knows a hat's thickness. Until
   a set is released, its parts have no document, and the features declare nothing and say so. After a set's first
   release, run `fs gen`, so the features' tables name its studios, and release the features after that.
-- **The library's own studios**, for Robot motor's motors, from a snapshot of FRCDesignLib (`fs/src/cli/library.ts`). A
+- **The library's own studios**, for Robot motor's motors, and Robot pulley's and Robot sprocket's, from snapshots of
+  FRCDesignLib (`fs/src/cli/library.ts`). A
   studio whose connector a configuration loses is caught by the library's load as it is today
   (`UNSTABLE_MATE_CONNECTOR`).
 
@@ -220,7 +226,8 @@ What each feature builds when simplified:
 | Robot gear | Its pitch-circle disc with its bore, as an Auto Assembly body's (a bevel gear: its pitch cone's frustum) |
 | Robot lighten | Nothing: the part, unpocketed |
 | Robot motor | The cut, and its own envelope in place of FRCDesign's Block Motor, which it then doesn't derive |
-| Later: Robot belt, Robot chain, Robot pulley, Robot sprocket | Their pitch path or pitch circle, without teeth |
+| Robot pulley, Robot sprocket | Their pitch circle (with the profile offset), without teeth or engraving |
+| Later: Robot belt, Robot chain | Their pitch path, without teeth |
 | Later: Robot shaft | The shaft, with no end holes, grooves or flutes |
 
 Mass changes when a part is simplified, so the app never reports mass, and nothing should be measured, from a
@@ -321,6 +328,27 @@ it leaves the block motor out where there's a merge scope to carry the declarati
 envelope of our own in its place needs each Block Motor motor's diameter, length, pilot height and shaft, read from
 Block Motor's sketches (an Onshape call or two). In an assembly, a motor placed by Auto Assembly is placed with its
 Simplified Model on when the assembly is simplified.
+
+## Library pulleys and sprockets
+
+Robot pulley's **Library pulley** (FRC only) and Robot sprocket's **Library sprocket** build an Auto Assembly body for
+one of FRCDesignLib's, in place of a printed one.
+
+**Which product.** `released/belt/pulleyProducts.ts` and `chain/sprocketProducts.ts` read a snapshot of the library's
+group: one product per configuration with a part number, read from its record's name, as a studio's option ids don't
+always match their names. In Manual, a table chooses the product, by vendor, bore, belt type or chain, and teeth. In
+Belt or Chain, the belt or chain has set each one's type and teeth, so a table chooses only a vendor and a bore, and
+each is that vendor's: a pulley's the narrowest at least as wide as its belt, and a sprocket's its first (#25's for
+#25H chain). A vendor without one is an error saying which it has. Idlers, round belt pulleys, and double sprockets are
+left out.
+
+**Auto Assembly body.** A disc at the pitch circle (`addRoundAutoAssemblyBody`), as wide as the pulley, or as the chain's
+teeth for a sprocket, whose records don't give its width, with a hole its shaft fits in, and the product's part number. It
+and its connectors carry the feature's own attribute too, so a belt or chain goes around it as around a printed one. The
+printed one's options are hidden, and off.
+
+**No host connector**: the feature cuts nothing, so only the body carries the declaration. Its part takes its place once
+the app swaps bodies.
 
 ## Robot bearing and Robot bushing
 

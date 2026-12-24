@@ -2,24 +2,31 @@ Generated from robotChain.fs by `fs gen` -- DO NOT EDIT
 
 Robot chain
 ===========
-Create #25, #35, and 8mm roller chain around sprockets and idlers, and check its length.
+Create #25, #25H, #35, and 8mm roller chain around sprockets and idlers, and check its length.
 See also the Robot sprocket and Robot tensioner FeatureScripts, which work with this feature directly.
 FeatureScript by Alex Kempen.
 
 Dialog
     Unit system: Inch | Metric
+    Chain mode: Simple | Complex
+    Sprocket one location
+        "Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket."
+    Location type: Center | Pitch circle | Robot sprocket
+    Sprocket one teeth
+    Sprocket two location
+        "Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket."
+    Location type: Center | Pitch circle | Robot sprocket
+    Sprocket two teeth
     Sprockets
         Each item: Sprocket, #chainSide #sprocketType
         Location
             "Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket."
         Location type: Center | Pitch circle | Robot sprocket
-            "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
         Type: Sprocket | Idler
         Teeth
         Idler diameter
             "The diameter the chain's rollers run on."
         Chain side: Inside | Outside
-            "Which side of the chain it's on: inside its loop, or outside it."
     Starting offset
     [Starting offset]
         Depth
@@ -28,28 +35,53 @@ Dialog
         Reference entity
             "A reference point, planar edge, or plane to measure the offset from."
     [Chain]
-        Chain type: #25 | #35 | 8mm (05B)
+        Chain type: #25 | #25H | #35 | 8mm (05B)
         Links
         Select closest links
-            "Sets Links to the even number of links nearest the length of the path around the sprockets."
+    Inline tensioner
+    [Inline tensioner]
+        Tensioner length
+            "How much of the chain the tensioner holds straight, end to end: it can't go around a sprocket."
+        Span
+            "The straight run of chain it's on: span 1 runs from the first sprocket to the second, span 2 from the second to the next, and so on."
+        Opposite end
+        Angle on sprocket
+            "The sprocket whose rotation the tensioner's travel is given in: 1 for the first, 2 for the second, and so on."
+        Show target angle
+        Target angle
+            "How far the sprocket turns from where it's modeled: the tensioner's shown where it is then."
     [Other options]
         Add mate connectors
+        Center to center adjustment
         Chain fit adjustment
             "How much longer the path around the sprockets should be than the chain: positive for a looser chain."
 
 Messages
-    error:   Add the sprockets and idlers the chain goes around.
-    error:   Add at least two sprockets.
-    error:   Select the sprocket's or idler's center, pitch circle, or Robot sprocket.
     error:   Select a sprocket made by Robot sprocket, or one of its mate connectors.
     error:   Select a circle the size of the sprocket's pitch circle.
     error:   The selected pitch circle is too small for the chain.
+    error:   Add the sprockets and idlers the chain goes around.
+    error:   Add at least two sprockets.
+    error:   Select the sprocket's or idler's center, pitch circle, or Robot sprocket.
+    error:   Select sprocket one's center, pitch circle, or Robot sprocket.
+    error:   Select sprocket two's center, pitch circle, or Robot sprocket.
+    error:   The selected sprockets are on the same axis.
+    error:   The <links> link chain is too short for its sprockets.
+    error:   Center to center adjustment is too large, decrease the value.
+    info:    The <links> link chain fits the sprockets. [An odd number of links needs an offset link.]
+    warning: To use this chain, update the part studio so the distance between the sprockets is <ideal> [An odd number of links needs an offset link.]
     warning: A selected pitch circle isn't the size of a sprocket with a whole number of teeth: it's used as the nearest one.
     warning: A selected Robot sprocket is for another type of chain.
     warning: A selected sprocket or idler isn't lined up with the first: the chain goes around where it is in the first one's plane.
+    warning: A sprocket has an odd number of teeth, which few sold sprockets have: check that one's available.
     error:   Select a sketch point, mate connector, circle, or cylinder (or set the location type to Robot sprocket).
-    info:    The <links> link chain fits the sprockets. [An odd number of links needs an offset link.]
     warning: The <links> link chain is <value> too <long|short> for the sprockets: <closest links> links are closest. Get the distance close, then use Robot tensioner to make it exact. [An odd number of links needs an offset link.]
+    error:   The chain has <count> spans: choose one of them for the tensioner.
+    error:   The chain goes around <count> sprockets and idlers: choose one of them to give the angle on.
+    warning: The tensioner is <travel> longer than its span: choose a longer span, or a shorter tensioner.
+    warning: The tensioner reaches a sprocket after <angle> of <sprocket <one|two>|<idler |sprocket ><index>>'s rotation, short of the target angle.
+    info:    The tensioner can travel <travel> before it reaches a sprocket: <angle> of <sprocket <one|two>|<idler |sprocket ><index>>'s rotation.
+    error:   There's no path around the sprockets.
 
 Messages from core/boundary.fs
     error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
