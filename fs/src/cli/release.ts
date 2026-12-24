@@ -20,7 +20,7 @@
 
 import * as fs from "node:fs";
 import type { Document, PartSet } from "./config.ts";
-import { drawExample, exampleFile } from "./examples.ts";
+import { exampleFile, exampleThumbnails } from "./examples.ts";
 import * as frontend from "./frontend.ts";
 import type { FrontendTab } from "./frontend.ts";
 import { headCommit } from "./git.ts";
@@ -604,7 +604,7 @@ export async function featureScriptRecordAt(
     // Staging's source is the backend, so its example is the frontend workspace's
     const exampleAt = app === App.STAGING ? frontendWorkspace : source;
     const inCode = file !== undefined ? exampleFile(workspace.config, file) : undefined;
-    const drawnExample = inCode !== undefined ? await drawExample(workspace.config, file!, inCode) : undefined;
+    const drawnExample = inCode !== undefined ? await exampleThumbnails(workspace.config, file!, inCode) : undefined;
     let example: ExampleRecord | undefined;
     if (made?.example !== undefined) {
         const { elementId, microversionId } = made.example;

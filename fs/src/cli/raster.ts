@@ -9,7 +9,7 @@ import { zlibSync } from "fflate";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import { type CosmeticThread, threadAt, threadStrength } from "./cosmetic-thread.ts";
 import { MATE_GLYPH, MATE_GLYPH_REACH } from "./mate-glyph.ts";
-import { type Color, EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
+import { type Color, EDGE_COLOR, type PartMesh, type Primitive } from "./part-mesh.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
 export const VIEWS: Record<string, Vec3> = {
@@ -56,7 +56,7 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 
 /**
  * The part drawn from `view`, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
- * translucent layer over the last, so what's inside the part shows. With `mateScale`, its mate
+ * translucent layer over the last, so what's inside the part shows, unless they're `occluded`. With `mateScale`, its mate
  * connectors are drawn over it, that many times the size Onshape draws them.
  */
 export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0): Image {
@@ -81,7 +81,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
     const image = draw(mesh, all, view, width, height, supersample, mateScale);
     for (const { color, drawn } of layers.values()) {
         const edgeColor = color.map((c) => c * 0.6) as Color;
-        blend(image, draw(drawn, all, view, width, height, supersample, mateScale, edgeColor), color[3]);
+        blend(image, draw(drawn, all, view, width, height, supersample, mateScale, edgeColor, highlights.occluded ? mesh.primitives : []), color[3]);
     }
     return image;
 }
@@ -98,7 +98,7 @@ function blend(image: Image, over: Image, opacity: number): void {
     }
 }
 
-/** `mesh`'s primitives, edges and mate connectors, at the fit of `fitted`'s. */
+/** `mesh`'s primitives, edges and mate connectors, at the fit of `fitted`'s, but for what `occluders`, not drawn, hide. */
 function draw(
     mesh: PartMesh,
     fitted: PartMesh,
@@ -107,7 +107,8 @@ function draw(
     height: number,
     supersample: number,
     mateScale: number,
-    edgeColor = EDGE_COLOR
+    edgeColor = EDGE_COLOR,
+    occluders: readonly Primitive[] = []
 ): Image {
     const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
     const nx = width * supersample;
@@ -158,7 +159,9 @@ function draw(
     // Depth first, so only each sample's nearest triangle is shaded
     const nearest = new Int32Array(nx * ny).fill(-1);
     const triangles: { a: number; b: number; c: number; surface: Surface }[] = [];
-    for (const { color, positions, normals, indices, thread } of mesh.primitives) {
+    const occluding = new Set(occluders);
+    for (const primitive of [...occluders, ...mesh.primitives]) {
+        const { color, positions, normals, indices, thread } = primitive;
         const count = positions.length / 3;
         const surface: Surface = {
             // Lit in linear light
@@ -171,6 +174,9 @@ function draw(
             // A turn's height on the image, in pixels
             strength: thread ? threadStrength((thread.pitch * fit * Math.hypot(dot(thread.axis, right), dot(thread.axis, up))) / supersample) : 0
         };
+        const occludes = occluding.has(primitive);
+        // Set back a little, so highlighting one of the part's own faces shows
+        const setBack = occludes ? 2 / fit : 0;
         const { x: sx, y: sy } = surface;
         const sz = new Float64Array(count);
         for (let i = 0; i < count; i++) {
@@ -197,11 +203,11 @@ function draw(
                     const w1 = ((cx - gx) * (ay - gy) - (cy - gy) * (ax - gx)) / area;
                     const w2 = 1 - w0 - w1;
                     if (w1 < -1e-6 || w2 < -1e-6) continue;
-                    const depth = w0 * az + w1 * bz + w2 * cz;
+                    const depth = w0 * az + w1 * bz + w2 * cz - setBack;
                     const index = y * nx + x;
                     if (!(depth > depths[index]!)) continue;
                     depths[index] = depth;
-                    nearest[index] = id;
+                    nearest[index] = occludes ? -1 : id;
                 }
             }
         }

@@ -31,6 +31,8 @@ const UNITS: Record<string, readonly string[]> = {
 const EMPTY_QUERY = "qNothing()";
 
 export interface FeatureRun {
+    /** The feature run: its exported constant, which `highlightsOf` takes */
+    feature: string;
     model: GeometryModel;
     /** The definition the feature ran with, after its editing logic */
     definition: FSMap;
@@ -103,7 +105,7 @@ export function runFeature(project: Project, evaluator: Evaluator, path: string,
         if (failed !== undefined) throw new BuildError(failed);
         const status = model.statuses.get(JSON.stringify([name]));
         const said = toDisplay(status?.getStr("statusMsg") ?? status?.getStr("statusEnum") ?? "NO_ERROR");
-        return { model, definition, logicErrors: [...new Set(logicErrors)], ...(said === "NO_ERROR" ? {} : { status: said }) };
+        return { feature: name, model, definition, logicErrors: [...new Set(logicErrors)], ...(said === "NO_ERROR" ? {} : { status: said }) };
     } catch (caught) {
         if (caught instanceof FSError) throw new BuildError(caught.message);
         throw caught;
@@ -170,6 +172,10 @@ class Definition {
             case "integer":
             case "real":
                 return this.bounded(parameter);
+            case "other": {
+                const given = parameter.annotation.get("Default");
+                return typeof given === "string" ? this.expression(given) : undefined;
+            }
             default:
                 return undefined;
         }

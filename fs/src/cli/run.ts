@@ -11,6 +11,7 @@ import { displayPath, mkdirs, resolve, writeText } from "../util/node-io.ts";
 import { join, stem } from "../util/path.ts";
 import type { Config } from "./config.ts";
 import { pageMesh } from "./page-mesh.ts";
+import { meshRun } from "./part-mesh.ts";
 import { partPage } from "./part-page.ts";
 import { VIEWS } from "./raster.ts";
 import { geometryEvaluator, RenderError, writeConfiguration } from "./render.ts";
@@ -56,7 +57,7 @@ export async function runCommand(config: Config, project: Project, args: RunArgs
     }
     const output = args.output ?? join(config.root, ".fs-render", name);
     mkdirs(output);
-    const { info, mesh } = writeConfiguration(model, output, name, { view: args.view, size: args.size, step: args.step });
+    const { info, mesh } = writeConfiguration(model, output, name, { view: args.view, size: args.size, step: args.step }, meshRun(run));
     for (const part of info.parts as { name?: string; mass?: number; volume: number }[]) {
         const size = part.mass ? `${(part.mass * 1000).toFixed(2)} g` : `${(part.volume * 1e6).toFixed(3)} cm^3`;
         console.log(`${part.name ?? "Part"}: ${size}`);

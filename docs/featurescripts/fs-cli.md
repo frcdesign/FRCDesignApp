@@ -791,7 +791,9 @@ A feature's example is best in code: a scene (see [rendering.md](rendering.md#ru
 `<feature>.example.local.fs` beside its `.fs`. `fs release`, `fs publish` and `fs post` run the feature on it offline,
 draw its two thumbnails from the isometric view, and send them in the release record. No Part Studio is made for it or
 read, `fs publish` doesn't wait for one, and the app has none to open. Return any parameter the example sets from the
-scene, not only selections. Being `.local`, it's never pushed. To see one:
+scene, not only selections. Being `.local`, it's never pushed. Show one use of the feature, big enough to read at 70 by
+40 pixels. What the feature draws while its dialog is open is drawn too, so set `showPreview` in one that declares parts for
+Auto Assembly. To see one:
 
 ```
 npm run fs -- run featurescripts/released/bearing/robotBearing.fs --scene featurescripts/released/bearing/robotBearing.example.local.fs

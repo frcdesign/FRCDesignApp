@@ -6,7 +6,7 @@
 
 import type { FeatureRun } from "./run-feature.ts";
 import type { Config } from "./config.ts";
-import { meshPart } from "./part-mesh.ts";
+import { meshRun } from "./part-mesh.ts";
 import { png, render } from "./raster.ts";
 import { type ExampleThumbnails, THUMBNAIL_SIZES } from "./release-record.ts";
 import { geometryEvaluator, RenderError } from "./render.ts";
@@ -34,18 +34,23 @@ export function runExample(config: Config, evaluator: Evaluator, studio: string,
     });
 }
 
-/** The thumbnails of the example of the feature in `studio`, as the app stores them. */
-export async function drawExample(config: Config, studio: string, example: string): Promise<ExampleThumbnails> {
-    const { model } = runExample(config, await geometryEvaluator(config), studio, example);
+/** The thumbnails of an example that ran, as the app stores them. */
+export function drawExample(run: FeatureRun): ExampleThumbnails {
+    if (!run.model.parts().length) throw new RenderError(`${run.feature}'s example made no parts`);
+    const mesh = meshRun(run);
+    const drawn = (size: string): string => {
+        const [width, height] = size.split("x").map(Number);
+        return Buffer.from(png(render(mesh, THUMBNAIL_VIEW, width!, height!))).toString("base64");
+    };
+    return { small: drawn(THUMBNAIL_SIZES.small), large: drawn(THUMBNAIL_SIZES.large) };
+}
+
+/** Runs the feature in `studio` on its example, and draws it. */
+export async function exampleThumbnails(config: Config, studio: string, example: string): Promise<ExampleThumbnails> {
+    const run = runExample(config, await geometryEvaluator(config), studio, example);
     try {
-        if (!model.parts().length) throw new RenderError(`${studio}'s example made no parts`);
-        const mesh = meshPart(model);
-        const drawn = (size: string): string => {
-            const [width, height] = size.split("x").map(Number);
-            return Buffer.from(png(render(mesh, THUMBNAIL_VIEW, width!, height!))).toString("base64");
-        };
-        return { small: drawn(THUMBNAIL_SIZES.small), large: drawn(THUMBNAIL_SIZES.large) };
+        return drawExample(run);
     } finally {
-        model.solids.dispose();
+        run.model.solids.dispose();
     }
 }

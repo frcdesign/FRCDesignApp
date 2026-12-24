@@ -9,6 +9,7 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { drawExample, EXAMPLE_SUFFIX, runExample } from "../../src/cli/examples.ts";
 import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
 import type { Node } from "../../src/cli/tables.ts";
+import { featureStatus } from "../../src/eval/build-part.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { geometryModel } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -194,12 +195,13 @@ const EXAMPLES = rglob(resolve("featurescripts"), (name) => name.endsWith(EXAMPL
     .map((path) => path.slice(resolve("featurescripts").length + 1, -EXAMPLE_SUFFIX.length))
     .sort();
 
-it.each(EXAMPLES)("draws the example of %s, with nothing to report", async (feature) => {
+it.each(EXAMPLES)("draws the example of %s, with nothing wrong", (feature) => {
     const example = resolve(`featurescripts/${feature}${EXAMPLE_SUFFIX}`);
     const made = runExample(config, evaluator, `${feature}.fs`, example);
     expect(made.logicErrors).toEqual([]);
-    expect(made.status).toBeUndefined();
-    const { small, large } = await drawExample(config, `${feature}.fs`, example);
+    // Info is as intended, like a gear's pitch diameter
+    expect(featureStatus(evaluator, made.model, made.feature)?.type).not.toBe("WARNING");
+    const { small, large } = drawExample(made);
     // A PNG's width and height, from its header
     const size = (png: string): number[] => [16, 20].map((at) => Buffer.from(png, "base64").readUInt32BE(at));
     expect(size(small)).toEqual([70, 40]);

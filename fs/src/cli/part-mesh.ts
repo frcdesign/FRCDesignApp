@@ -36,6 +36,8 @@ export interface MateConnector {
 export interface Highlights {
     primitives: Primitive[];
     lines: { color: Color; edges: Vec3[][] }[];
+    /** Whether the part hides what's inside or behind it, rather than showing it through */
+    occluded?: boolean;
 }
 
 export interface PartMesh {
@@ -241,6 +243,12 @@ export function meshPart(model: GeometryModel, quality = 1): PartMesh {
         bounds,
         metallic: METALS.some((metal) => name.includes(metal)) ? 0.55 : 0
     };
+}
+
+/** A feature that ran: its parts, and what it draws while its dialog is open, like Show preview's parts, in place among them. */
+export function meshRun({ model, feature }: { model: GeometryModel; feature: string }): PartMesh {
+    const highlights = highlightsOf(model, feature);
+    return { ...meshPart(model), highlights: highlights && { ...highlights, occluded: true } };
 }
 
 function hex(color: Record<string, unknown>): string {

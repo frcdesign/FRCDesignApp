@@ -1,28 +1,18 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-/** A length of 2x1 tube with a flanged bushing at each end, for a shaft through each. */
+/** A plate bored for one flanged bushing, with the bushing previewed in it. */
 export function scene(context is Context, id is Id) returns map
 {
-    const profile = newSketchOnPlane(context, id + "profile", { "sketchPlane" : YZ_PLANE });
-    skRectangle(profile, "outer", { "firstCorner" : vector(-1, 0) * inch, "secondCorner" : vector(1, 1) * inch });
-    skRectangle(profile, "inner", { "firstCorner" : vector(-0.875, 0.125) * inch, "secondCorner" : vector(0.875, 0.875) * inch });
-    skSolve(profile);
-    opExtrude(context, id + "tube", {
-                "entities" : qSketchRegion(id + "profile", true),
-                "direction" : X_DIRECTION,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : 5 * inch
-            });
-
-    const shafts = newSketchOnPlane(context, id + "shafts", { "sketchPlane" : plane(vector(0, 0, 1) * inch, Z_DIRECTION) });
-    for (var i, x in [1, 4])
-    {
-        skPoint(shafts, "shaft" ~ i, { "position" : vector(x, 0) * inch });
-    }
-    skSolve(shafts);
+    fCuboid(context, id + "plate", { "corner1" : vector(-0.75, -0.75, -0.25) * inch, "corner2" : vector(0.75, 0.75, 0) * inch });
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    skPoint(sketch, "point", { "position" : vector(0, 0) * inch });
+    skSolve(sketch);
     return {
-            "locations" : qCreatedBy(id + "shafts", EntityType.VERTEX),
-            "scope" : qCreatedBy(id + "tube", EntityType.BODY)
+            "locations" : sketchEntityQuery(id + "sketch", EntityType.VERTEX, "point"),
+            "scope" : qCreatedBy(id + "plate", EntityType.BODY),
+            // The preview shows it instead, as Robot bearing's does
+            "autoAssemblyBody" : false,
+            "showPreview" : true
         };
 }

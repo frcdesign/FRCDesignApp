@@ -27,7 +27,7 @@ const regenerated: string[] = [];
 // Drawing an example needs std, which these repos don't have
 vi.mock("../src/cli/examples.ts", async (importOriginal) => ({
     ...(await importOriginal<typeof import("../src/cli/examples.ts")>()),
-    drawExample: async () => ({ small: "c21hbGw=", large: "bGFyZ2U=" })
+    exampleThumbnails: async () => ({ small: "c21hbGw=", large: "bGFyZ2U=" })
 }));
 
 vi.mock("../src/lsp/tools/update-stdlib.ts", async (importOriginal) => ({

@@ -748,6 +748,27 @@ it("draws mate connectors over a part when asked, the size Onshape draws them", 
     expect(Math.abs(blueRows(2) - 43)).toBeLessThanOrEqual(4);
 });
 
+it("hides a preview inside the part it's in, but shows one on its face", () => {
+    const mesh = meshPart(buildFeature(evaluator, "parts.fs", "drilledBlock", {}));
+    const [lo, hi] = mesh.bounds;
+    const [x, y] = [lo[0] + (hi[0] - lo[0]) * 0.1, lo[1] + (hi[1] - lo[1]) * 0.1];
+    // A blue square near the block's corner, facing up
+    const square = (z: number, occluded: boolean): PartMesh => {
+        const d = (hi[0] - lo[0]) * 0.05;
+        const positions = [x - d, y - d, z, x + d, y - d, z, x + d, y + d, z, x - d, y + d, z];
+        const primitive = { color: [0, 0, 1, 1] as [number, number, number, number], positions, normals: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], indices: [0, 1, 2, 0, 2, 3] };
+        return { ...mesh, highlights: { primitives: [primitive], lines: [], occluded } };
+    };
+    const showsBlue = (each: PartMesh) => {
+        const { pixels } = render(each, "top", 100);
+        return Array.from({ length: 100 * 100 }, (_, i) => i * 3).some((at) => pixels[at + 2]! > pixels[at]! + 0.3);
+    };
+    const inside = (lo[2] + hi[2]) / 2;
+    expect(showsBlue(square(inside, false))).toBe(true);
+    expect(showsBlue(square(inside, true))).toBe(false);
+    expect(showsBlue(square(hi[2], true))).toBe(true);
+});
+
 it("reports a failing feature's error", () => {
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(BuildError);
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(/On purpose/);
