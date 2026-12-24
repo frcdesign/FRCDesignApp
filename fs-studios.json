@@ -24,7 +24,6 @@
     "21762d39019c8b2289e2fbb8": "core/stdExtrude.fs",
     "22a68dd7bb1bbb7d5df9ee93": "printedBelts/printedBeltTables.gen.fs",
     "2a16115a92783f73dc3b6fac": "color/colorTables.gen.fs",
-    "2af9335de51b991d9fabeaa9": "released/belt/pulleyText.fs",
     "35acc10879cd067431ae1122": "core/boreProfiles.gen.fs",
     "3651d7ff6d8577f322b85723": "core/program.fs",
     "3f4d7ba701aa8ac59cf992e6": "color/colors.fs",

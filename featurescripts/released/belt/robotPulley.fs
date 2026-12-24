@@ -11,6 +11,9 @@ import(path : "released/belt/pulleyFlange.fs", version : "");
 annotation {
         "Feature Type Name" : "Robot pulley",
         "Manipulator Change Function" : "robotPulleyManipulatorChange",
+        "Auto Assembly" : true,
+        "Simplification" : true,
+        "Editing Logic Function" : "robotPulleyEditLogic",
         "Feature Type Description" : "Create GT2, HTD, and RT25 pulleys and idlers." ~
         "<br>See also the Robot belt FeatureScript, which works directly with this feature." ~ CREDIT,
         "Icon" : RobotIcon::BLOB_DATA
@@ -21,11 +24,37 @@ export const robotPulley = defineFeature(function(context is Context, id is Id, 
         pulleyPredicate(definition);
     }
     {
+        // Sizes in FRC's inches, or FTC's millimeters
+        definition.unitSystem = isFrc(definition) ? UnitSystem.IMPERIAL : UnitSystem.METRIC;
         doRobotPulley(context, id, definition);
     });
 
+/**
+ * Sets Custom belt width, which shows Belt width, from the belt chosen.
+ */
+export function robotPulleyEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean) returns map
+{
+    definition.isCustomBeltWidth = isCustomWidthPulley(definition);
+    return definition;
+}
+
 function doRobotPulley(context is Context, id is Id, definition is map)
 {
+    // Library pulleys have none of a printed pulley's options (hidden, they keep their values)
+    const library = isLibraryPulley(definition);
+    if (library)
+    {
+        definition = mergeMaps(definition, {
+                    "twoBelts" : false,
+                    "addFlanges" : false,
+                    "addBore" : false,
+                    "addText" : false,
+                    "addProfileOffset" : false,
+                    "allowSimplification" : false,
+                    "addMateConnectors" : true
+                });
+    }
+
     var pulleyDefinitions;
     if (definition.creationMethod == CreationMethod.MANUAL)
     {
@@ -39,13 +68,25 @@ function doRobotPulley(context is Context, id is Id, definition is map)
         pulleyDefinitions = getBeltPulleyDefinitions(context, definition);
     }
 
+    // In Belt, each pulley is its vendor's for it (in Manual, the library pulley chosen is the pulley)
+    if (library && definition.creationMethod == CreationMethod.BELT)
+    {
+        pulleyDefinitions = mapArray(pulleyDefinitions, function(pulleyDefinition)
+            {
+                return isIdlerDefinition(pulleyDefinition) ? pulleyDefinition : withLibraryProduct(definition, pulleyDefinition);
+            });
+    }
+
+    // Simplified: its pitch circle, without teeth or engraving
+    const simplified = isSimplified(context, definition);
+
     // Try to add manipulators as early as possible
-    if (hasText(definition, pulleyDefinitions[0]))
+    if (hasText(definition, pulleyDefinitions[0]) && !simplified)
     {
         addTextPositionManipulator(context, id, definition, pulleyDefinitions[0]);
     }
 
-    const pulleys = createPulleys(context, id + "pulley", definition, pulleyDefinitions);
+    const pulleys = createPulleys(context, id + "pulley", definition, pulleyDefinitions, simplified);
 
     if (offsetProfile(definition))
     {
@@ -54,7 +95,10 @@ function doRobotPulley(context is Context, id is Id, definition is map)
 
     for (var i, pulleyDefinition in pulleyDefinitions)
     {
-        setPulleyProperties(context, definition, pulleyDefinition, pulleys[i]);
+        if (!isLibraryDefinition(pulleyDefinition))
+        {
+            setPulleyProperties(context, definition, pulleyDefinition, pulleys[i]);
+        }
     }
 
     if (definition.addFlanges)
@@ -74,13 +118,118 @@ function doRobotPulley(context is Context, id is Id, definition is map)
     }
 
     // Add last to allow handling bore overlap error
-    if (any(pulleyDefinitions, function(pulleyDefinition)
+    if (!simplified && any(pulleyDefinitions, function(pulleyDefinition)
                 {
                     return hasText(definition, pulleyDefinition);
                 }))
     {
         addText(context, id + "text", definition, pulleyDefinitions, pulleys);
     }
+
+    if (library)
+    {
+        reportMissingProducts(context, definition, pulleyDefinitions, pulleys);
+    }
+}
+
+/**
+ * Manual's library pulley: the one chosen.
+ */
+function getManualLibraryPulley(definition is map) returns map
+{
+    const choice = getLookupTable(libraryPulleyTable, definition.libraryPulleyPath);
+    return PULLEY_PRODUCTS[choice.vendor][choice.bore][choice.index];
+}
+
+/**
+ * `pulleyDefinition` with the library pulley it's built as (`product`, its vendor's and bore's, of its belt type and
+ * teeth, the narrowest at least as wide as its belt), or `missing` if its vendor has none.
+ */
+function withLibraryProduct(definition is map, pulleyDefinition is PulleyDefinition) returns PulleyDefinition
+{
+    const choice = getLookupTable(pulleyProductTable, definition.pulleyProduct);
+    const products = PULLEY_PRODUCTS[choice.vendor][choice.bore];
+    const product = findProduct(products, function(product)
+        {
+            return product.beltType == pulleyDefinition.beltType && product.teeth == pulleyDefinition.teeth &&
+                product.width >= pulleyDefinition.beltWidth - TOLERANCE.zeroLength * meter;
+        }, function(product)
+        {
+            return product.width;
+        });
+    if (product == undefined)
+    {
+        pulleyDefinition.missing = true;
+    }
+    else
+    {
+        pulleyDefinition.product = product;
+    }
+    return pulleyDefinition;
+}
+
+/**
+ * Whether it's built as a library pulley's Auto Assembly body (or, its vendor having none, as one would be, to show).
+ */
+predicate isLibraryDefinition(pulleyDefinition is PulleyDefinition)
+{
+    pulleyDefinition.product != undefined || pulleyDefinition.missing != undefined;
+}
+
+/**
+ * Errors if a pulley's vendor has none of its belt type and teeth, at least as wide as its belt, showing where
+ * those would be, and the teeth and widths it has.
+ */
+function reportMissingProducts(context is Context, definition is map, pulleyDefinitions is array, pulleys is array)
+{
+    var missing = [];
+    for (var i, pulleyDefinition in pulleyDefinitions)
+    {
+        if (pulleyDefinition.missing != undefined)
+        {
+            missing = append(missing, i);
+        }
+    }
+    if (missing == [])
+    {
+        return;
+    }
+    const pulleyDefinition = pulleyDefinitions[missing[0]];
+    const choice = getLookupTable(pulleyProductTable, definition.pulleyProduct);
+    const beltName = getBeltTypeName(pulleyDefinition.beltType);
+    // Its teeth and widths, once each, in order
+    var teeth = [];
+    var widths = [];
+    for (var product in PULLEY_PRODUCTS[choice.vendor][choice.bore])
+    {
+        if (product.beltType == pulleyDefinition.beltType)
+        {
+            teeth = isIn(product.teeth ~ "T", teeth) ? teeth : append(teeth, product.teeth ~ "T");
+            widths = isIn(widthString(product.width), widths) ? widths : append(widths, widthString(product.width));
+        }
+    }
+    const what = choice.vendorName ~ " has no " ~ pulleyDefinition.teeth ~ "T " ~ beltName ~ " pulley " ~ widthString(pulleyDefinition.beltWidth) ~
+        " or wider with a " ~ choice.bore ~ " bore";
+    const has = teeth == [] ? "it has no " ~ beltName ~ " pulleys with that bore." :
+        "its " ~ beltName ~ " ones have " ~ join(teeth, ", ") ~ " (" ~ join(widths, ", ") ~ " wide).";
+    throw regenError(what ~ ": " ~ has, ["pulleyProduct"], qUnion(mapArray(missing, function(i)
+                    {
+                        return pulleys[i];
+                    })));
+}
+
+/**
+ * A pulley's width, as its vendor gives it: like `9 mm`, or `0.5 in`.
+ */
+function widthString(width is ValueWithUnits) returns string
+{
+    // The width in millimeters, if it's a whole or half number of them
+    const millimeters = round(width / millimeter * 2) / 2;
+    if (tolerantEquals(width, millimeters * millimeter))
+    {
+        return millimeters ~ " mm";
+    }
+    return roundToPrecision(width / inch, 3) ~ " in";
 }
 
 function addManualManipulators(context is Context, id is Id, definition is map, pulleyDefinition is PulleyDefinition, pointDistances is array)
@@ -170,6 +319,11 @@ function getPulleyWidth(definition is map, beltType is BeltType, beltWidth is Va
  */
 function getPointDistances(definition is map) returns array
 {
+    if (isLibraryPulley(definition))
+    {
+        const pulleyWidth = getManualLibraryPulley(definition).width;
+        return vector([0 * meter, pulleyWidth, -pulleyWidth]) / 2;
+    }
     const beltValue = getBeltTypeValue(definition);
     const pulleyWidth = getPulleyWidth(definition, beltValue.beltType, beltValue.beltWidth);
     if (!definition.twoBelts)
@@ -207,6 +361,19 @@ function getManualPulleyDefinition(context is Context, definition is map, pointD
 
     var plane = applyStartOffset(context, definition, basePlane);
     plane = applyPointManipulator(definition, plane, pointDistances);
+
+    if (isLibraryPulley(definition))
+    {
+        // The library pulley chosen: its belt is as wide as it, for its attributes
+        const product = getManualLibraryPulley(definition);
+        return {
+                    "plane" : plane,
+                    "beltType" : product.beltType,
+                    "beltWidth" : product.width,
+                    "teeth" : product.teeth,
+                    "product" : product
+                } as PulleyDefinition;
+    }
 
     const beltValue = getBeltTypeValue(definition);
     var pulleyDefinition = {
@@ -286,7 +453,7 @@ function getBeltPulleyFaceAttribute(context is Context, selection is Query)
             });
 }
 
-function createPulleys(context is Context, id is Id, definition is map, pulleyDefinitions is array) returns array
+function createPulleys(context is Context, id is Id, definition is map, pulleyDefinitions is array, simplified is boolean) returns array
 {
     const profileOffset = getProfileOffset(definition);
     var pulleys = [];
@@ -305,6 +472,22 @@ function createPulleys(context is Context, id is Id, definition is map, pulleyDe
             skCircle(sketch, "idler", {
                         "center" : vector(0, 0) * meter,
                         "radius" : pulleyDefinition.idlerRadius + profileOffset
+                    });
+            skSolve(sketch);
+            profile = qCreatedBy(pulleyId + "profile", EntityType.FACE);
+        }
+        else if (pulleyDefinition.product != undefined)
+        {
+            pulleys = append(pulleys, addLibraryPulley(context, pulleyId, definition, pulleyDefinition));
+            continue;
+        }
+        else if (simplified || pulleyDefinition.missing != undefined)
+        {
+            // Its pitch circle, without teeth (or as a missing library pulley would be, to show)
+            const sketch = newSketchOnPlane(context, pulleyId + "profile", { "sketchPlane" : plane });
+            skCircle(sketch, "pitchCircle", {
+                        "center" : vector(0, 0) * meter,
+                        "radius" : getPulleyRadius(getBeltPitch(pulleyDefinition.beltType), pulleyDefinition.teeth) + profileOffset
                     });
             skSolve(sketch);
             profile = qCreatedBy(pulleyId + "profile", EntityType.FACE);
@@ -334,10 +517,48 @@ function createPulleys(context is Context, id is Id, definition is map, pulleyDe
     return pulleys;
 }
 
+/**
+ * A library pulley's Auto Assembly body, as wide as it is, with its pulley attributes, on its body and its mate
+ * connectors, so a belt goes around it as around a pulley.
+ */
+function addLibraryPulley(context is Context, id is Id, definition is map, pulleyDefinition is PulleyDefinition) returns Query
+{
+    const product = pulleyDefinition.product;
+    const added = addRoundAutoAssemblyBody(context, id + "autoAssembly", {
+                "plane" : pulleyDefinition.plane,
+                "radius" : getPulleyRadius(getBeltPitch(pulleyDefinition.beltType), pulleyDefinition.teeth),
+                "width" : product.width,
+                "boreDiameter" : product.boreDiameter,
+                "kind" : AutoAssemblyKind.PULLEY,
+                "product" : product as Product,
+                "spec" : {
+                    "beltType" : pulleyDefinition.beltType,
+                    "teeth" : pulleyDefinition.teeth,
+                    "beltWidth" : pulleyDefinition.beltWidth
+                }
+            });
+    setAttribute(context, {
+                "entities" : added.body,
+                "name" : PULLEY_ATTRIBUTE,
+                "attribute" : pulleyAttribute(definition, pulleyDefinition, "body")
+            });
+    setAttribute(context, {
+                "entities" : added.connectors,
+                "name" : PULLEY_ATTRIBUTE,
+                "attribute" : pulleyAttribute(definition, pulleyDefinition, "libraryMateConnector")
+            });
+    return added.body;
+}
+
 function addMateConnectors(context is Context, id is Id, definition is map, pulleyDefinitions is array, pulleys is array)
 {
     for (var i, pulleyDefinition in pulleyDefinitions)
     {
+        // A library pulley has its own
+        if (isLibraryDefinition(pulleyDefinition))
+        {
+            continue;
+        }
         const mateConnectorId = id + unstableIdComponent(i);
         if (pulleyDefinition.identity != undefined)
         {

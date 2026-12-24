@@ -86,6 +86,54 @@ it.each([
     expect(area(model)).toBeCloseTo(drawn(profile), 6);
 }, 60_000);
 
+it("a belt too short for its pulleys says so, where its pulleys are shown", () => {
+    expect(() => run("released/belt/robotBelt.fs", "pulleys", { pulleyOneTeeth: "120", pulleyTwoTeeth: "120" })).toThrow(
+        "The selected belt is too small for its pulleys."
+    );
+}, 60_000);
+
+const CHAIN = "chain/robotChain.fs";
+
+it("a chain whose sprockets are inside each other says so", () => {
+    expect(() => run(CHAIN, "nestedSprockets")).toThrow("The path can't go around a pulley, sprocket, or circle inside another.");
+}, 60_000);
+
+function connectors({ model }: FeatureRun): number {
+    return [...model.bodies.values()].filter((body) => body.bodyType === "MATE_CONNECTOR").length;
+}
+
+it("runs Robot chain between two points: a chain with a connector at each sprocket, as far apart as its links make them", () => {
+    const made = run(CHAIN, "sprockets");
+    expect(made.status).toMatch(/^To use this chain, update the part studio so the distance between the sprockets is /);
+    expect(connectors(made)).toBe(2);
+    const distance = Number(/is ([\d.]+) in/.exec(made.status!)![1]);
+    const [, across, along] = sizes(made);
+    expect(along! - across!).toBeCloseTo(distance, 2);
+}, 60_000);
+
+it("runs Robot chain's inline tensioner, which it only shows: at each end of its travel, and at the target angle", () => {
+    const made = run(CHAIN, "sprockets", { inlineTensioner: "true", showTargetAngle: "true" });
+    expect(made.model.parts()).toHaveLength(1);
+    expect(new Set(made.model.debugEntities.map(({ color }) => color))).toEqual(new Set(["BLUE", "ORANGE", "GREEN"]));
+    const long = run(CHAIN, "sprockets", { inlineTensioner: "true", tensionerLength: "30 in" });
+    expect(long.status).toMatch(/longer than its span: choose a longer span, or a shorter tensioner\.$/);
+    expect(new Set(long.model.debugEntities.map(({ color }) => color))).toEqual(new Set(["RED"]));
+}, 60_000);
+
+it.each([
+    ["released/belt/robotPulley.fs", { libraryPulley: "true" }],
+    ["chain/robotSprocket.fs", { librarySprocket: "true" }]
+])("runs %s's library part: an Auto Assembly body with a connector on each face", (path, choices) => {
+    const made = run(path, "point", choices);
+    expect(made.model.parts()).toHaveLength(1);
+    expect(connectors(made)).toBe(2);
+    // A disc, with a hole its shaft fits in: less than the whole disc
+    const [width, across, along] = sizes(made);
+    expect(across).toBeCloseTo(along!, 2);
+    expect(area(made.model)).toBeLessThan((Math.PI * along! ** 2) / 4);
+    expect(width).toBeGreaterThan(0);
+}, 60_000);
+
 it("cuts a spline bore with its fit out of a part", () => {
     const { model } = run(SPLINES, "block", { operationType: "REMOVE", splineType: "SPLINE_XS", endBound: "THROUGH_ALL" });
     expect(model.parts()).toHaveLength(1);

@@ -26,8 +26,8 @@ const BELT_TYPE_NAMES: Record<string, string> = {
 // Robot belt's types, named for the dialog: Robot belt's own enum has no names, as it's only ever a lookup table's value
 export const PulleyBeltType = new Enum("PulleyBeltType", BeltType.values, BELT_TYPE_NAMES);
 
-// The belts each type comes in, by width, as Robot pulley has them (`beltTypeTable`): a pulley's own width follows from
-// its belt's, unless it's custom
+// The belts each type comes in, by width, as Robot pulley has them (`frcBeltTypeTable`, `ftcBeltTypeTable`): a pulley's
+// own width follows from its belt's, unless it's custom
 export const PulleyBeltWidth = new Enum("PulleyBeltWidth", ["_6_MM", "_9_MM", "_15_MM", "_18_MM", "_1_2_IN", "CUSTOM"], {
     _6_MM: "6 mm",
     _9_MM: "9 mm",

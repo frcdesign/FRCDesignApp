@@ -7,36 +7,36 @@ See also the Robot pulley and Robot tensioner FeatureScripts, which work with th
 FeatureScript by Alex Kempen.
 
 Dialog
-    Unit system: Inch | Metric
-    Belt mode: Simple | Complex | Open
-    Double sided belt
+    Program: FRC | FTC
+    Belt mode: Simple | Complex
     [Selections]
         Standalone belt
-            "A belt on its own, with its pulleys as far apart as it puts them, rather than between selections."
         Pulley one location
             "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
         Location type: Center | Robot pulley | Pitch circle
-            "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
         Pulley one teeth
         Pulley two location
             "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
         Location type: Center | Robot pulley | Pitch circle
-            "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
         Pulley two teeth
-        Start
-            "Where the belt starts: where its end is clamped."
+        Open belt
+        [Open belt]
+            Start
+            End
+        Double sided belt
         Pulleys
             Each item: Pulley, #beltSide pulley
             Pulley location
                 "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
             Location type: Center | Robot pulley | Pitch circle
-                "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
             Belt side: Inside | Outside
-                "Which side of the belt it's on: its teeth's (inside), or its back (outside, an idler)."
             Idler diameter
             Pulley teeth
-        End
-            "Where the belt ends: where its other end is clamped."
+        Move a pulley to fit
+        [Move a pulley to fit]
+            Pulley to move
+                "Its number in Pulleys, or click its point."
+            Direction
     Starting offset
     [Starting offset]
         Depth
@@ -45,21 +45,27 @@ Dialog
         Reference entity
             "A reference point, planar edge, or plane to measure the offset from."
     [Belt]
-        Belt type table: Belt type | Belt width
-        Belt table: Belt type | Belt supplier | Teeth | Belt width
-        Double belt table: Belt type | Belt width | Belt supplier | Teeth
+        Use closest belt
+        FRC belt type: Belt type | Belt width
+        FTC belt type: Belt type | Belt width
+        FRC belt size: Belt supplier | Belt type | Belt width
+        FTC belt size: Belt supplier | Belt type
+        FRC belt: Belt supplier | Belt type | Belt width | Teeth
+        FTC belt: Belt supplier | Belt type | Teeth
+        FRC double sided belt: Belt supplier | Belt width | Teeth
+        FTC double sided belt: Belt supplier
+        Belt type: 5mm HTD | 3mm GT2 | 3mm HTD | 2mm GT2
+        Belt width
         Belt teeth
         Select closest belt
-            "Sets the belt to the one which fits the selections best: of those its supplier sells, or any."
         Model belt teeth
     [Other options]
         Add mate connectors
         Center to center adjustment
-            "An adjustment to apply to the center to center distance. Useful for making slight adjustments to the tension of belts."
         Belt fit adjustment
-            "An adjustment to apply to the fit of the belt. Useful for making slight adjustments to the tension of belts."
+            "How much longer the path around the pulleys should be than the belt: positive for a looser belt."
         Disable belt validation
-            "Disable errors related to incorrect center to center distance and/or belt size."
+            "Hides the warnings that the pulleys are the wrong distance apart, or the belt the wrong length."
 
 Messages
     error:   Select where the belt ends.
@@ -85,9 +91,17 @@ Messages
     warning: A selected Robot pulley is for another type of belt.
     error:   Select a sketch point, circle, or mate connector.
     warning: To use this belt, update the part studio so the distance between your selections is <center to center>
+    info:    The closest belt, a <belt teeth>T <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> belt, fits the selections.
+    warning: No belt is on pitch for the selections: the closest, a <belt teeth>T <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> belt, puts the pulleys <ideal center to center> apart
     info:    Your selections match the selected <belt teeth>T belt. Note you may still want to design an adjustable tensioner to ensure proper fit.
     warning: The selected belt is <value> too <long|short>. To use this belt, get the distance close by selecting a <smaller|larger> belt and/or <increasing|decreasing> the total perimeter, then use Robot tensioner to compute an exact solution.
     error:   The selected belt is too small for its pulleys.
+    error:   Select one of the belt's pulleys to move: its number in Pulleys, or click its point.
+    error:   Select a direction to move the pulley in.
+    error:   Select an edge, axis, or face to move the pulley along (or a face to move it out of).
+    error:   The direction can't be across the belt: the pulley has to move in its plane.
+    error:   Moving the pulley that way doesn't make the belt fit: try another direction, or another belt.
+    info:    Pulley <move pulley number> moves <offset> <along|against> the direction to fit the belt.
     error:   There's no path around the selections.
 
 Messages from core/boundary.fs

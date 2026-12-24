@@ -38,7 +38,8 @@ function outcome(ref: StudioRef, choices: Combination): { built: boolean; messag
         return { built: true, message: status?.message, parameters: status?.parameters };
     } catch (caught) {
         if (!(caught instanceof FeatureError)) throw caught;
-        const { primitives, lines } = caught.mesh!.highlights!;
+        // With too few teeth, there's nothing to show
+        const { primitives, lines } = caught.mesh?.highlights ?? { primitives: [], lines: [] };
         const drawn = [...primitives, ...lines].map(({ color }) => color);
         return {
             built: false,
@@ -161,6 +162,10 @@ describe("custom pulleys that can't be made", () => {
         expect(result).toMatchObject({ built: false, message, parameters });
         expect(result.reds).toBeGreaterThan(0);
         expect(result.blues).toBeGreaterThan(0);
+    }, 60_000);
+
+    it("too few teeth has nothing to show", () => {
+        expect(outcome(studios.FRC!, { teeth: "8" })).toEqual({ built: false, message: TOO_FEW_TEETH, parameters: ["teeth"], reds: 0, blues: 0 });
     }, 60_000);
 
     it("shows the pulley over a bore it's inside, and under one inside it", () => {

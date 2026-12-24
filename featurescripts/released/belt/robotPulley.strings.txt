@@ -7,14 +7,20 @@ See also the Robot belt FeatureScript, which works directly with this feature.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Unit system: Inch | Metric
+    Program: FRC | FTC
     Creation method: Manual | Belt
     Sketch point to place pulley
     Curved belt faces or mate connectors
+    Library pulley
+        "Model a simple body for one of FRCDesignLib's pulleys, which FRCDesign's Auto Assembly swaps for the part."
+    [Library pulley]
+        Pulley: Vendor | Bore | Belt type | Pulley
+        Vendor and bore: Vendor | Bore
     [Pulley]
         Type: Pulley | Idler
-            "A pulley, with teeth, or an idler, smooth, for a belt's back."
-        Belt type table: Belt type | Belt width
+        FRC belt type: Belt type | Belt width
+        FTC belt type: Belt type | Belt width
+        Belt width
         Pulley teeth
         Idler diameter
     Starting offset
@@ -52,8 +58,11 @@ Dialog
         Profile offset
         Opposite direction
         Add mate connectors
+        Allow simplification
+            "Build less while the Part Studio's Simplified configuration is on."
 
 Messages
+    error:   <vendor name> has no <teeth>T <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley <width> or wider with a <bore> bore: <it has no <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulleys with that bore.|its <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> ones have <value> (<value> wide).>
     error:   Select curved belt faces or belt mate connectors to use.
     error:   Select a curved face or mate connector of a belt made by Robot belt (one made by an older Robot belt needs updating first).
     error:   Failed to engrave text.

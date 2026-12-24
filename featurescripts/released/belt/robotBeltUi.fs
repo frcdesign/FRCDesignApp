@@ -6,8 +6,18 @@ export import(path : "released/belt/robotBeltCommon.fs", version : "");
 export import(path : "core/unitSystem.fs", version : "");
 export import(path : "core/startOffset.fs", version : "");
 export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
+export import(path : "core/program.fs", version : "");
 
 const BELT_TEETH_BOUNDS = { (unitless) : [1, 100, 1e50] } as IntegerBoundSpec;
+const MOVE_PULLEY_BOUNDS = { (unitless) : [1, 1, 1000] } as IntegerBoundSpec;
+
+/**
+ * A complex belt which is a loop, made to fit by moving one of its pulleys or idlers along a direction.
+ */
+export predicate isMovePulleyBelt(definition is map)
+{
+    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt && definition.movePulley;
+}
 
 export predicate isSimpleBelt(definition is map)
 {
@@ -19,15 +29,35 @@ export predicate isComplexBelt(definition is map)
     definition.beltMode == BeltMode.COMPLEX;
 }
 
+/**
+ * A simple belt between selections, which is whichever belt its supplier sells (of the type and width chosen) is
+ * closest to their distance, rather than one chosen.
+ */
+export predicate isClosestBelt(definition is map)
+{
+    definition.beltMode == BeltMode.SIMPLE && !definition.isStandaloneBelt && definition.useClosestBelt;
+}
+
+/**
+ * A complex belt with ends (clamped, like a linear slide's), rather than a loop.
+ */
 export predicate isOpenBelt(definition is map)
 {
-    definition.beltMode == BeltMode.OPEN;
+    definition.beltMode == BeltMode.COMPLEX && definition.openBelt;
+}
+
+/**
+ * A complex belt which is a loop.
+ */
+export predicate isLoopComplexBelt(definition is map)
+{
+    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt;
 }
 
 export predicate isDoubleSidedBelt(definition is map)
 {
-    // Nested predicates not allowed
-    definition.beltMode == BeltMode.COMPLEX && definition.isDoubleSidedBelt;
+    // Nested predicates not allowed. An open belt's single sided.
+    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt && definition.isDoubleSidedBelt;
 }
 
 export predicate isStandaloneBelt(definition is map)
@@ -79,8 +109,7 @@ export predicate selectionPredicate(definition is map)
 
 export predicate simpleBeltSelectionPredicate(definition is map)
 {
-    annotation { "Name" : "Standalone belt", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
-                "Description" : "A belt on its own, with its pulleys as far apart as it puts them, rather than between selections." }
+    annotation { "Name" : "Standalone belt", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
     definition.isStandaloneBelt is boolean;
 
     if (!isStandaloneBelt(definition))
@@ -93,7 +122,7 @@ export predicate simpleBeltSelectionPredicate(definition is map)
                 }
         definition.pulleyOneSelection is Query;
 
-        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"], "Description" : "What the location is. Set from what's selected: a circle the size of a pitch circle is one." }
+        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
         definition.pulleyOneSelectionType is SelectionType;
     }
 
@@ -113,7 +142,7 @@ export predicate simpleBeltSelectionPredicate(definition is map)
                 }
         definition.pulleyTwoSelection is Query;
 
-        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"], "Description" : "What the location is. Set from what's selected: a circle the size of a pitch circle is one." }
+        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
         definition.pulleyTwoSelectionType is SelectionType;
     }
 
@@ -126,18 +155,30 @@ export predicate simpleBeltSelectionPredicate(definition is map)
 
 export predicate complexBeltSelectionPredicate(definition is map)
 {
-    if (isOpenBelt(definition))
+    annotation { "Name" : "Open belt", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+    definition.openBelt is boolean;
+
+    if (definition.openBelt)
     {
-        annotation { "Name" : "Start", "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1,
-                    "Description" : "Where the belt starts: where its end is clamped." }
-        definition.startPoint is Query;
+        annotation { "Group Name" : "Open belt", "Collapsed By Default" : false, "Driving Parameter" : "openBelt" }
+        {
+            annotation { "Name" : "Start", "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
+            definition.startPoint is Query;
+
+            annotation { "Name" : "End", "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
+            definition.endPoint is Query;
+        }
+    }
+    else
+    {
+        annotation { "Name" : "Double sided belt" }
+        definition.isDoubleSidedBelt is boolean;
     }
 
     annotation {
                 "Name" : "Pulleys",
                 "Item name" : "Pulley",
                 "Item label template" : "#beltSide pulley",
-                "UIHint" : [UIHint.FOCUS_INNER_QUERY],
                 "Driven query" : "pulleySelection"
             }
     definition.pulleys is array;
@@ -151,12 +192,11 @@ export predicate complexBeltSelectionPredicate(definition is map)
                 }
         pulley.pulleySelection is Query;
 
-        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"], "Description" : "What the location is. Set from what's selected: a circle the size of a pitch circle is one." }
+        annotation { "Name" : "Location type", "UIHint" : ["SHOW_LABEL"] }
         pulley.selectionType is SelectionType;
 
         // A Robot pulley used as an idler (or a Robot pulley idler used as a pulley) is flagged by the feature
-        annotation { "Name" : "Belt side", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"],
-                    "Description" : "Which side of the belt it's on: its teeth's (inside), or its back (outside, an idler)." }
+        annotation { "Name" : "Belt side", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
         pulley.beltSide is BeltSide;
 
         if (!isDoubleSidedBelt(definition) && pulley.beltSide == BeltSide.OUTSIDE)
@@ -176,11 +216,22 @@ export predicate complexBeltSelectionPredicate(definition is map)
         }
     }
 
-    if (isOpenBelt(definition))
+    if (!definition.openBelt)
     {
-        annotation { "Name" : "End", "Filter" : (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1,
-                    "Description" : "Where the belt ends: where its other end is clamped." }
-        definition.endPoint is Query;
+        annotation { "Name" : "Move a pulley to fit", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.movePulley is boolean;
+
+        if (definition.movePulley)
+        {
+            annotation { "Group Name" : "Move a pulley to fit", "Collapsed By Default" : false, "Driving Parameter" : "movePulley" }
+            {
+                annotation { "Name" : "Pulley to move", "Description" : "Its number in Pulleys, or click its point." }
+                isInteger(definition.movePulleyNumber, MOVE_PULLEY_BOUNDS);
+
+                annotation { "Name" : "Direction", "Filter" : QueryFilterCompound.ALLOWS_DIRECTION, "MaxNumberOfPicks" : 1 }
+                definition.moveDirection is Query;
+            }
+        }
     }
 }
 
@@ -189,28 +240,82 @@ export predicate beltPredicate(definition is map)
 {
     annotation { "Group Name" : "Belt", "Collapsed By Default" : false }
     {
+        if (isSimpleBelt(definition) && !definition.isStandaloneBelt)
+        {
+            annotation { "Name" : "Use closest belt", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.useClosestBelt is boolean;
+        }
+
         if (isOpenBelt(definition))
         {
             // An open belt's cut to length
             beltTypePredicate(definition);
         }
-        else
+        else if (isClosestBelt(definition))
         {
-            if (!isDoubleSidedBelt(definition))
+            // The belt's teeth are the closest's
+            if (isFrc(definition))
             {
-                beltTablePredicate(definition);
+                annotation { "Name" : "FRC belt size", "Lookup Table" : frcBeltSizeTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.frcBeltSizePath is LookupTablePath;
             }
             else
             {
-                doubleBeltTablePredicate(definition);
+                annotation { "Name" : "FTC belt size", "Lookup Table" : ftcBeltSizeTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.ftcBeltSizePath is LookupTablePath;
+            }
+        }
+        else if (!isDoubleSidedBelt(definition))
+        {
+            if (isFrc(definition))
+            {
+                annotation { "Name" : "FRC belt", "Lookup Table" : frcBeltTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.frcBeltPath is LookupTablePath;
+            }
+            else
+            {
+                annotation { "Name" : "FTC belt", "Lookup Table" : ftcBeltTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.ftcBeltPath is LookupTablePath;
+            }
+        }
+        else if (isFrc(definition))
+        {
+            annotation { "Name" : "FRC double sided belt", "Lookup Table" : frcDoubleBeltTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.frcDoubleBeltPath is LookupTablePath;
+        }
+        else
+        {
+            annotation { "Name" : "FTC double sided belt", "Lookup Table" : ftcDoubleBeltTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.ftcDoubleBeltPath is LookupTablePath;
+        }
+
+        // Set by editing logic, as Onshape can't show parameters by a lookup table's value
+        annotation { "Name" : "Custom belt", "UIHint" : ["ALWAYS_HIDDEN"], "Set By" : "isCustomBeltChosen" }
+        definition.isCustomBelt is boolean;
+
+        if (definition.isCustomBelt)
+        {
+            // An open belt's type is its table's, and it has no teeth to count
+            if (!isOpenBelt(definition))
+            {
+                annotation { "Name" : "Belt type", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
+                definition.customBeltType is CustomBeltType;
             }
 
-            annotation { "Name" : "Belt teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-            isInteger(definition.beltTeeth, BELT_TEETH_BOUNDS);
+            customBeltWidthPredicate(definition);
 
-            if (!isStandaloneBelt(definition))
+            if (!isOpenBelt(definition) && !isClosestBelt(definition))
             {
-                annotation { "Name" : "Select closest belt", "Description" : "Sets the belt to the one which fits the selections best: of those its supplier sells, or any." }
+                annotation { "Name" : "Belt teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                isInteger(definition.beltTeeth, BELT_TEETH_BOUNDS);
+            }
+        }
+
+        if (!isOpenBelt(definition))
+        {
+            if (!isStandaloneBelt(definition) && !isClosestBelt(definition))
+            {
+                annotation { "Name" : "Select closest belt" }
                 isButton(definition.selectClosestBelt);
             }
 
@@ -243,15 +348,14 @@ export predicate optionsPredicate(definition is map)
 
         if (isSimpleBelt(definition))
         {
-            annotation { "Name" : "Center to center adjustment", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
-                        "Description" : "An adjustment to apply to the center to center distance. Useful for making slight adjustments to the tension of belts."
+            annotation { "Name" : "Center to center adjustment", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"]
                     }
             isLength(definition.centerToCenterAdjustment, ZERO_DEFAULT_LENGTH_BOUNDS);
         }
-        else if (isComplexBelt(definition))
+        else if (isLoopComplexBelt(definition))
         {
             annotation { "Name" : "Belt fit adjustment", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
-                        "Description" : "An adjustment to apply to the fit of the belt. Useful for making slight adjustments to the tension of belts."
+                        "Description" : "How much longer the path around the pulleys should be than the belt: positive for a looser belt."
                     }
             isLength(definition.beltFitAdjustment, ZERO_DEFAULT_LENGTH_BOUNDS);
         }
@@ -259,7 +363,7 @@ export predicate optionsPredicate(definition is map)
         if (!isOpenBelt(definition))
         {
             annotation { "Name" : "Disable belt validation",
-                        "Description" : "Disable errors related to incorrect center to center distance and/or belt size." }
+                        "Description" : "Hides the warnings that the pulleys are the wrong distance apart, or the belt the wrong length." }
             definition.disableBeltValidation is boolean;
         }
     }
@@ -267,16 +371,10 @@ export predicate optionsPredicate(definition is map)
 
 export predicate robotBeltPredicate(definition is map)
 {
-    unitSystemPredicate(definition);
+    programPredicate(definition);
 
     annotation { "Name" : "Belt mode", "UIHint" : ["HORIZONTAL_ENUM", "REMEMBER_PREVIOUS_VALUE"] }
     definition.beltMode is BeltMode;
-
-    if (isComplexBelt(definition))
-    {
-        annotation { "Name" : "Double sided belt" }
-        definition.isDoubleSidedBelt is boolean;
-    }
 
     selectionPredicate(definition);
 
@@ -286,17 +384,56 @@ export predicate robotBeltPredicate(definition is map)
 }
 
 /**
- * The lookup table the belt's chosen from, and its path in it: an open belt's is only its type and width.
+ * The name of the parameter the belt's chosen with: its lookup table's (by its program, and whether it's open or
+ * double sided).
+ */
+export function getBeltPathName(definition is map) returns string
+{
+    const program = isFrc(definition) ? "frc" : "ftc";
+    if (isOpenBelt(definition))
+    {
+        return program ~ "BeltTypePath";
+    }
+    if (isClosestBelt(definition))
+    {
+        return program ~ "BeltSizePath";
+    }
+    return program ~ (isDoubleSidedBelt(definition) ? "DoubleBeltPath" : "BeltPath");
+}
+
+/**
+ * The lookup table the belt's chosen from, and its path in it (an open belt's is only its type and width), and what
+ * the table leaves to the feature (see `getBeltValue`): a Custom belt's type, width, and teeth, or an open belt's
+ * Custom width.
  */
 export function getBeltTableAndPath(definition is map) returns map
 {
-    if (isOpenBelt(definition))
-    {
-        return { "table" : beltTypeTable, "path" : definition.beltTypePath };
-    }
-    if (isDoubleSidedBelt(definition))
-    {
-        return { "table" : doubleBeltTable, "path" : definition.doubleBeltPath };
-    }
-    return { "table" : beltTable, "path" : definition.beltPath };
+    const tables = {
+            "frcBeltTypePath" : frcBeltTypeTable,
+            "ftcBeltTypePath" : ftcBeltTypeTable,
+            "frcBeltPath" : frcBeltTable,
+            "ftcBeltPath" : ftcBeltTable,
+            "frcDoubleBeltPath" : frcDoubleBeltTable,
+            "ftcDoubleBeltPath" : ftcDoubleBeltTable,
+            "frcBeltSizePath" : frcBeltSizeTable,
+            "ftcBeltSizePath" : ftcBeltSizeTable
+        };
+    const name = getBeltPathName(definition);
+    return {
+            "table" : tables[name],
+            // A size's belts are the full table's at its path
+            "optionsTable" : isClosestBelt(definition) ? (isFrc(definition) ? frcBeltTable : ftcBeltTable) : tables[name],
+            "path" : definition[name],
+            "customType" : getCustomBeltType(definition.customBeltType),
+            "customWidth" : definition.customBeltWidth,
+            "customTeeth" : definition.beltTeeth
+        };
+}
+
+/**
+ * Custom belt: whether the belt chosen is Custom (an open belt's, its width), so the Custom belt parameters show.
+ */
+export function isCustomBeltChosen(definition is map) returns boolean
+{
+    return showsCustomBelt(getBeltTableAndPath(definition).path);
 }
