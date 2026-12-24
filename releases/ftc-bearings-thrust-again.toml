@@ -1,3 +1,3 @@
 name = "ftcBearings"
-bump = "minor"
+bump = "patch"
 description = "Adds goBILDA's and McMaster-Carr's metric thrust bearings"
