@@ -58,6 +58,8 @@ export const robotBearing = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Counterbore depth", "UIHint" : ["SHOW_EXPRESSION"], "Icon" : Icon.HOLE_COUNTERBORE_DEPTH }
             isLength(definition.cBoreDepth, HOLE_DEPTH_BOUNDS);
         }
+
+        showPreviewPredicate(definition);
     }
     {
         const part = chosenBearing(definition);

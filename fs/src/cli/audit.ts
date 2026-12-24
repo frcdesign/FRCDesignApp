@@ -45,7 +45,8 @@ export const DIALOG_PAGE_SCRIPT = DIALOG_PAGE_SOURCE;
 /** A rendered dialog page's shell (with `\0` where its parameters go) and its parameters. */
 export function splitPage(page: string): [string, string] {
     const start = page.indexOf(LIST_START) + LIST_START.length;
-    const end = page.indexOf(LIST_END, start);
+    // The last: an array's items hold lists of their own
+    const end = page.lastIndexOf(LIST_END);
     if (start < LIST_START.length || end < 0) throw new Error("Not a rendered dialog page.");
     return [page.slice(0, start) + "\0" + page.slice(end), page.slice(start, end)];
 }
@@ -307,7 +308,6 @@ function replaceFirst(text: string, find: string, replacement: string): string {
 function frame(label: string, shell: string, script: string, settings: Readonly<Record<string, string>>): string {
     let page = shell.replaceAll("\0", "");
     const open = `const OPEN_SETTINGS = ${safe(JSON.stringify(settings))};`;
-    page = replaceFirst(page, "<body>", "<body>" + DIALOG_TOOLBAR);
     page = replaceFirst(page, "</body>", `<script>${script}\n${safe(DIALOG_PAGE_SCRIPT)}\n${open}\n${DIALOG_SCRIPT}</script></body>`);
     page = replaceFirst(page, "<style>", "<style>" + DIALOG_STYLE);
     return `<iframe class="dialog-frame" title="${htmlEscape(label)}" srcdoc="${htmlEscape(page, true)}"></iframe>\n`;
@@ -342,7 +342,6 @@ export const SECTION_STYLE =
 ` + TABLE_STYLE;
 
 const DIALOG_STYLE = `
-#fs-note { margin: 0 0 8px; font: 12px system-ui, sans-serif; color: #f59e0b; }
 /* A long press shows a tooltip, rather than selecting text or opening the browser's menu */
 #feature-dialog { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* The frame fits the dialog, so its list needn't scroll */
@@ -350,8 +349,6 @@ const DIALOG_STYLE = `
 /* By touch, typed values' fields are taller, to tap */
 @media (pointer: coarse) { #feature-dialog .os-param-number { min-height: 34px; } }
 `;
-
-const DIALOG_TOOLBAR = "<div id='fs-note' hidden></div>";
 
 /** The page's glue (audit-dialog.js): clicks set settings, and the dialog is drawn again (`renderList`) */
 const DIALOG_SCRIPT = AUDIT_DIALOG_SCRIPT;

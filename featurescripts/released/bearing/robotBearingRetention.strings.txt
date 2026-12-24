@@ -25,7 +25,7 @@ Dialog
         Cut mounting holes
     [Screws]
         Screw locations
-        Screw count: 2 | 3
+        Screw count
         Override hole circle
         Hole circle diameter
     [Mounting holes]
@@ -37,10 +37,14 @@ Dialog
     Auto assembly
         "Declare a screw in each hole, for FRCDesign's Auto Assembly to insert."
     [Auto assembly]
-        Screw: Vendor | Head | Finish | Length
-            "Automatic lets Auto Assembly choose each screw's length from what its hole goes through."
-        Nut: Nut vendor | Nut
-            "The nut on each screw, where it comes out the far side."
+        [Screw]
+            Screw: Vendor | Head | Finish | Length
+                "Automatic lets Auto Assembly choose each screw's length from what its hole goes through."
+        [Nut]
+            Nut: Vendor | Type
+                "The nut on each screw, where it comes out the far side."
+    Show preview
+        "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
 
 Messages
     error:   Select a bearing edge to use.

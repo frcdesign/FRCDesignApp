@@ -199,6 +199,28 @@ describe("fs audit", () => {
         ]);
     });
 
+    it.skipIf(!chromium())("starts arrays with two items, which can be added and removed", () => {
+        const script = `
+        const results = [];
+        const record = () => results.push([...document.querySelectorAll(".os-param-array-item-title")].map((title) => title.textContent));
+        record();
+        const second = document.querySelector('input[data-set="items.1.itemName"]');
+        second.value = "Second";
+        second.dispatchEvent(new Event("change", { bubbles: true }));
+        document.querySelector(".os-param-array-add-button").click();
+        record();
+        // The item after it moves up, with its settings
+        document.querySelector('[data-remove="items"][data-index="0"]').click();
+        record();
+        document.querySelector(".os-param-array-clear-button").click();
+        record();
+        document.body.dataset.results = JSON.stringify([results, settings]);
+        `;
+        const [titles, settings] = JSON.parse(unescape(/data-results="(.*?)"/.exec(dump(script))![1]!)) as unknown[];
+        expect(titles).toEqual([["Item", "Item"], ["Item", "Second", "Item"], ["Second", "Item"], []]);
+        expect(settings).toEqual({ items: "0" });
+    });
+
     it.skipIf(!chromium())("a panel shows its choice's part, or saves it for Claude to build", async () => {
         const path = `${ROOT}/featurescripts/bearingHats/bearingHats.fs`;
         const views = await loadPartSetViews(config, nodeFiles, path);

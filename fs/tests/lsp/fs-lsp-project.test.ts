@@ -1196,7 +1196,10 @@ describe("project", () => {
             `FeatureScript 2909;\n${STD}\nexport function declarePart(context is Context) {}\n` +
                 "export predicate simplificationPredicate(definition is map)\n{\n" +
                 '    annotation { "Name" : "Allow simplification", "Default" : true }\n' +
-                "    definition.allowSimplification is boolean;\n}\n"
+                "    definition.allowSimplification is boolean;\n}\n" +
+                "export predicate showPreviewPredicate(definition is map)\n{\n" +
+                '    annotation { "Name" : "Show preview" }\n' +
+                "    definition.showPreview is boolean;\n}\n"
         );
         write(
             "core/helper.fs",
@@ -1217,11 +1220,17 @@ describe("project", () => {
         expect(
             feature(
                 ', "Auto Assembly" : true, "Simplification" : true',
-                "        simplificationPredicate(definition);\n",
+                "        simplificationPredicate(definition);\n        showPreviewPredicate(definition);\n",
                 "        place(context);\n"
             )
         ).toEqual([]);
-        expect(feature("", "        simplificationPredicate(definition);\n", "        place(context);\n")).toEqual([
+        // Every feature which declares parts previews them
+        expect(feature(', "Auto Assembly" : true', "", "        place(context);\n")).toEqual([
+            "The feature declares parts, so its precondition needs Show preview (showPreviewPredicate, from " +
+                "core/autoAssembly.fs)."
+        ]);
+        const both = "        simplificationPredicate(definition);\n        showPreviewPredicate(definition);\n";
+        expect(feature("", both, "        place(context);\n")).toEqual([
             'The feature declares parts, so its annotation needs "Auto Assembly" : true, for FRCDesignApp to show it.',
             'The feature allows simplification, so its annotation needs "Simplification" : true, for FRCDesignApp to ' +
                 "show it."

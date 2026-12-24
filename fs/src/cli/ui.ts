@@ -1796,7 +1796,6 @@ export class Renderer {
      * one.
      */
     array(array: Parameter): string {
-        const itemName = pyStr(array.annotation.get("Item name", "item"));
         const template = array.annotation.get("Item label template");
         const entries = array.items.map((children, index) => {
             // As the dialog shows them: an enum by its name
@@ -1804,23 +1803,31 @@ export class Renderer {
             for (const child of children) {
                 if (child instanceof Parameter) {
                     const shown = child.enum !== null ? (child.enum.values.get(child.value as string) ?? child.value) : child.value;
-                    values.set(child.name, text(shown));
+                    values.set(child.name, shown === undefined || shown === null ? "" : text(shown));
                 }
             }
-            let label = `${capitalize(itemName)} ${index + 1}`;
-            if (typeof template === "string") {
-                label = template.replace(/#(\w+)/g, (whole, name: string) => values.get(name) ?? whole);
-            }
-            return (
-                `<li class='os-param-array-item' data-parent-parameter-id='${attribute(array.name)}'>` +
-                "<div class='os-param-selection-list-entry'>" +
-                "<node-expander class='os-param-array-item-expander hidden-on-init visible' data-toggle>" +
-                `<div class='os-center-content'>${sprite("collapsed", ' class="os-svg-icon expanded"')}</div></node-expander>` +
-                `<span class='os-param-query-list-entry-text os-param-array-item-title'>${htmlEscape(label)}</span>` +
-                `<span class='os-param-selection-list-entry-delete' data-remove='${attribute(array.key)}' data-index='${index}'>&times;</span></div>` +
-                `<div class='os-param-array-item-contents'><os-parameter-list-view>${this.items(children)}</os-parameter-list-view></div></li>`
-            );
+            const label =
+                typeof template === "string" ? template.replace(/#(\w+)/g, (whole, name: string) => values.get(name) ?? whole).trim() : "";
+            return this.arrayItem(array, index, label || `${itemName(array)} ${index + 1}`, this.items(children));
         });
+        return this.arrayList(array, entries.join(""), array.count + 1);
+    }
+
+    /** An array's item, under a header with its label. */
+    arrayItem(array: Parameter, index: number | string, label: string, contents: string): string {
+        return (
+            `<li class='os-param-array-item' data-parent-parameter-id='${attribute(array.name)}'>` +
+            "<div class='os-param-selection-list-entry'>" +
+            "<node-expander class='os-param-array-item-expander hidden-on-init visible' data-toggle>" +
+            `<div class='os-center-content'>${sprite("collapsed", ' class="os-svg-icon expanded"')}</div></node-expander>` +
+            `<span class='os-param-query-list-entry-text os-param-array-item-title'>${htmlEscape(label)}</span>` +
+            `<span class='os-param-selection-list-entry-delete' data-remove='${attribute(array.key)}' data-index='${index}'>&times;</span></div>` +
+            `<div class='os-param-array-item-contents'><os-parameter-list-view>${contents}</os-parameter-list-view></div></li>`
+        );
+    }
+
+    /** An array's items under its label, and a button which adds one, making it `next` long. */
+    arrayList(array: Parameter, entries: string, next: number | string): string {
         return (
             "<os-array-parameter data-parameter-type='os-array-parameter'>" +
             `<div class='os-param-array os-param-container os-param-query-list-resize os-param-selection-list' data-parameter-id='${attribute(array.name)}'>` +
@@ -1829,11 +1836,16 @@ export class Renderer {
             `<label class='os-param-query-list-label os-grow os-param-query-list-small-label'>${htmlEscape(array.label)}</label>` +
             `<button class='os-param-query-list-reorder-button'>${sprite("reorder-items-button", " class=os-svg-icon")}</button>` +
             `<button class='os-param-array-clear-button'${setting(array.key, 0)}><small>CLEAR</small></button></div>` +
-            `<ul class='os-param-list-container'>${entries.join("")}</ul>` +
-            `<button class='btn btn-secondary os-param-button os-param-array-add-button os-no-shrink'${setting(array.key, array.count + 1)}>` +
-            `Add ${htmlEscape(itemName)}</button></div></div></os-array-parameter>`
+            `<ul class='os-param-list-container'>${entries}</ul>` +
+            `<button class='btn btn-secondary os-param-button os-param-array-add-button os-no-shrink'${setting(array.key, next)}>` +
+            `Add ${htmlEscape(pyStr(array.annotation.get("Item name", "item")))}</button></div></div></os-array-parameter>`
         );
     }
+}
+
+/** What an array calls an item with no label of its own, before its number. */
+export function itemName(array: Parameter): string {
+    return capitalize(pyStr(array.annotation.get("Item name", "item")));
 }
 
 // Rendering a feature

@@ -140,7 +140,8 @@ export function placeBearings(context is Context, id is Id, definition is map, p
     var starts = [];
     for (var i, face in planes)
     {
-        const bearingId = id + bearingIdComponent(i);
+        // Not under the location's own id, whose operations come after the cut
+        const toolId = id + ("tool" ~ (i + 1));
         const plane = holeStartPlane(context, definition, face);
         starts = append(starts, plane);
         const bounds = evBox3d(context, { "topology" : definition.scope, "cSys" : coordSystem(plane), "tight" : false });
@@ -152,10 +153,10 @@ export function placeBearings(context is Context, id is Id, definition is map, p
         // Before the cut, which can split it
         hosts = append(hosts, partBehind(context, definition.scope, plane));
 
-        extrudeCircle(context, bearingId + "boreTool", plane, bore.diameter, depth);
+        extrudeCircle(context, toolId + "bore", plane, bore.diameter, depth);
         if (bore.counterboreDiameter != undefined)
         {
-            extrudeCircle(context, bearingId + "counterboreTool", plane, bore.counterboreDiameter, bore.counterboreDepth);
+            extrudeCircle(context, toolId + "counterbore", plane, bore.counterboreDiameter, bore.counterboreDepth);
         }
     }
     const tools = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
@@ -211,6 +212,12 @@ export function placeBearings(context is Context, id is Id, definition is map, p
         {
             buildBearingBody(context, bearingId + "autoAssemblyBody", seat, part, declaration);
         }
+        if (definition.showPreview)
+        {
+            const previewId = bearingId + "preview";
+            extrudeBearing(context, previewId, seat, part);
+            drawPreview(context, previewId, qCreatedBy(previewId, EntityType.BODY)->qBodyType(BodyType.SOLID));
+        }
     }
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 }
@@ -232,7 +239,7 @@ function extrudeCircle(context is Context, id is Id, plane is Plane, diameter is
 }
 
 /**
- * The id under which the `i`th location's bore, connector and Auto Assembly body are made: `bearing1`, `bearing2`.
+ * The id under which the `i`th location's connectors, Auto Assembly body and preview are made: `bearing1`, `bearing2`.
  */
 function bearingIdComponent(i is number) returns string
 {
@@ -240,19 +247,12 @@ function bearingIdComponent(i is number) returns string
 }
 
 /**
- * A ring at the part's outside and inner diameters into the bore from `plane`, and a flanged part's flange on it: one
- * extrude each, unioned.
+ * A bearing or bushing's Auto Assembly body: its rings (`extrudeBearing`), unioned.
  */
 function buildBearingBody(context is Context, id is Id, plane is Plane, part is BearingPart, declaration)
 {
-    const flanged = part.flangeDiameter != undefined;
-    const below = flanged ? part.width - part.flangeThickness : part.width;
-    extrudeRing(context, id + "body", plane, part.outerDiameter, part.innerDiameter, -plane.normal, below);
-    if (flanged)
-    {
-        extrudeRing(context, id + "flange", plane, part.flangeDiameter, part.innerDiameter, plane.normal, part.flangeThickness);
-    }
-    if (flanged)
+    extrudeBearing(context, id, plane, part);
+    if (part.flangeDiameter != undefined)
     {
         opBoolean(context, id + "union", {
                     "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
@@ -266,6 +266,21 @@ function buildBearingBody(context is Context, id is Id, plane is Plane, part is 
                 "name" : part.product.name
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+}
+
+/**
+ * A ring at the part's outside and inner diameters into the bore from `plane`, and a flanged part's flange on it: one
+ * extrude each.
+ */
+function extrudeBearing(context is Context, id is Id, plane is Plane, part is BearingPart)
+{
+    const flanged = part.flangeDiameter != undefined;
+    const below = flanged ? part.width - part.flangeThickness : part.width;
+    extrudeRing(context, id + "body", plane, part.outerDiameter, part.innerDiameter, -plane.normal, below);
+    if (flanged)
+    {
+        extrudeRing(context, id + "flange", plane, part.flangeDiameter, part.innerDiameter, plane.normal, part.flangeThickness);
+    }
 }
 
 /**

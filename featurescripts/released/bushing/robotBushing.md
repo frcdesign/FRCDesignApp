@@ -43,6 +43,7 @@ Style or Bore fit: a COTS bushing is pressed in, so its bore is its outside diam
 3. With Auto assembly body, each bore's Auto Assembly body: a ring at its outside diameter, its hole at its bore's
    corners, into the bore, and its flange on the face (`buildBearingBody`, `makeAutoAssemblyBody`), with all three of
    the bushing's connectors.
+4. With Show preview, those rings are drawn at each bore while the dialog is open, as Robot bearing's are.
 
 ## Issues found
 

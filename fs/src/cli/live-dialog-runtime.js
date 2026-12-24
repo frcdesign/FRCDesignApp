@@ -1,6 +1,7 @@
 
 const U = { unknown: true };
 const BUTTON_HINTS = new Set(%BUTTONS%);
+const ITEM_TOKENS = %ITEM_TOKENS%;
 
 function truthy(value) {
   if (value === undefined || value === null || value === false || value === 0 || value === "") {
@@ -133,11 +134,16 @@ function lookupLevels(tree, path) {
 
 let SETTINGS = {};
 
+// A key's parameter: an array's items (`items.0.length`) share theirs (`items.#.length`)
+function parameterOf(key) {
+  return DIALOG.parameters[key.replace(/\.\d+\./, ".%ANY_ITEM%.")];
+}
+
 function setting(key) {
   if (key in SETTINGS) {
     return SETTINGS[key];
   }
-  const parameter = DIALOG.parameters[key];
+  const parameter = parameterOf(key);
   const set = parameter.setBy ? setByValue(parameter.setBy) : undefined;
   return set === undefined || set === null ? parameter.default : set;
 }
@@ -159,7 +165,7 @@ function setByValue(node) {
 
 // A parameter's value, as conditions read it (as fs_cli.ui.DialogBuilder.declare sets the definition's)
 function v(key) {
-  const parameter = DIALOG.parameters[key];
+  const parameter = parameterOf(key);
   if (!parameter) {
     return undefined;
   }
@@ -176,20 +182,31 @@ function v(key) {
   return undefined;
 }
 
-// The parameters and groups shown, by walking the tree
-function shownItems(nodes, out, shown) {
+// The parameters and groups shown, by walking the tree; `at` is an array's item's key, for the parameters in it
+function shownItems(nodes, out, shown, at = (key) => key) {
   for (const node of nodes) {
     if (node.t === "p") {
-      if (DIALOG.parameters[node.k] && !shown.has(node.k)) {
-        shown.add(node.k);
-        out.push(node);
+      const key = at(node.k);
+      if (parameterOf(key) && !shown.has(key)) {
+        const item = { t: "p", k: key };
+        shown.set(key, item);
+        out.push(item);
+      }
+    } else if (node.t === "a") {
+      const array = shown.get(node.k);
+      if (array) {
+        array.items = Array.from({ length: Number(setting(node.k)) }, (_, index) => {
+          const children = [];
+          shownItems(node.c, children, shown, (key) => key.replace(".%ANY_ITEM%.", `.${index}.`));
+          return children;
+        });
       }
     } else if (node.t === "g") {
       const children = [];
       out.push({ ...node, c: children });
-      shownItems(node.c, children, shown);
+      shownItems(node.c, children, shown, at);
     } else {
-      let condition = CONDITIONS[node.c](v);
+      let condition = CONDITIONS[node.c]((key) => v(at(key)));
       if (condition === U) {
         condition = true;
       }
@@ -202,7 +219,7 @@ function shownItems(nodes, out, shown) {
           }
         }
       }
-      shownItems(truthy(condition) ? node.a : node.b, out, shown);
+      shownItems(truthy(condition) ? node.a : node.b, out, shown, at);
     }
   }
 }
@@ -215,7 +232,7 @@ function sprite(name, attributes) {
 }
 
 function meta(item) {
-  return DIALOG.parameters[item.k];
+  return parameterOf(item.k);
 }
 
 function hasHint(item, hint) {
@@ -265,9 +282,43 @@ function lookupHtml(item) {
     "</os-lookup-table-parameter>";
 }
 
-function parameterHtml(item) {
+function fill(html, values) {
+  return Object.entries(values).reduce((filled, [name, value]) => filled.split(ITEM_TOKENS[name]).join(value), html);
+}
+
+// What an array's item's label shows for one of its parameters
+function labelValue(item) {
   const parameter = meta(item);
   const value = setting(item.k);
+  if (parameter.names) {
+    return parameter.names[value] ?? value;
+  }
+  return parameter.kind === "boolean" || parameter.html.typed !== undefined ? value : "";
+}
+
+function arrayHtml(item) {
+  const { html, template, itemName } = meta(item);
+  const items = item.items ?? [];
+  const entries = items.map((children, index) => {
+    const values = new Map(children.filter((child) => child.t === "p").map((child) => [meta(child).name, labelValue(child)]));
+    const label = (template ?? "").replace(/#(\w+)/g, (whole, name) => values.get(name) ?? whole).trim();
+    return fill(html.item, { index, label: escapeHtml(label || `${itemName} ${index + 1}`), contents: itemsHtml(children) });
+  });
+  return fill(html.list, { next: items.length + 1, contents: entries.join("") });
+}
+
+function parameterHtml(item) {
+  // An array's items share their parameters' HTML, which sets every item's
+  const html = valueHtml(item);
+  return item.k.includes(".") ? html.split(item.k.replace(/\.\d+\./, ".%ANY_ITEM%.")).join(item.k) : html;
+}
+
+function valueHtml(item) {
+  const parameter = meta(item);
+  const value = setting(item.k);
+  if (parameter.kind === "array") {
+    return arrayHtml(item);
+  }
   if (parameter.kind === "lookup" && parameter.tree) {
     return lookupHtml(item);
   }
@@ -408,7 +459,7 @@ function renderList(settings) {
   SETTINGS = settings;
   focused = false;
   const items = [];
-  const shown = new Set();
+  const shown = new Map();
   shownItems(DIALOG.tree, items, shown);
-  return { html: itemsHtml(items), shown: [...shown] };
+  return { html: itemsHtml(items), shown: [...shown.keys()] };
 }

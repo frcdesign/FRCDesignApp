@@ -69,8 +69,6 @@ function states(render: (settings: Settings) => string, limit: number): Settings
         for (const match of page.matchAll(SETTING)) {
             const name = unescape(match[1]!);
             const value = unescape(match[2]!);
-            // Array items are added by count, which the page doesn't do
-            if (/^\d+$/.test(value)) continue;
             const settings = { ...found[index]!, [name]: value };
             if (!seen.has(key(settings))) {
                 seen.add(key(settings));
@@ -108,6 +106,28 @@ describe("live dialog", () => {
             const expected = splitPage(cached(settings))[1];
             expect(same(drawn[index]!.html), `${name} with ${JSON.stringify(settings)}`).toBe(same(expected));
         });
+    });
+
+    it("arrays' items are drawn, each with its own settings", () => {
+        const cases: [string, Settings[]][] = [
+            [
+                "uiTestBench.local.fs",
+                [{ items: "2" }, { items: "3", "items.1.itemName": "Bolt <1>", "items.2.itemLength": "2 in", "items.0.itemCheckbox": "true" }]
+            ],
+            // An item's conditions read its own parameters, and the feature's
+            [
+                "robotBelt.fs",
+                [{ selectionType: "COMPLEX", pulleys: "2", "pulleys.0.beltSide": "OUTSIDE" }, { pulleys: "2", "pulleys.1.selectionType": "ROBOT_PULLEY" }]
+            ]
+        ];
+        for (const [name, states] of cases) {
+            const path = feature(name);
+            const [data, conditions] = dialogData(project, config.stdDir, path, null);
+            const drawn = runScript(pageScript(data, conditions), states);
+            states.forEach((settings, index) => {
+                expect(same(drawn[index]!.html), `${name} with ${JSON.stringify(settings)}`).toBe(same(splitPage(render(path, settings))[1]));
+            });
+        }
     });
 
     it("typed values are drawn", () => {

@@ -5,9 +5,7 @@
  * (fs/vscode-extension/src/uiPreview.ts), which draw the dialog differently, so each gives it a `host`:
  *
  *   set(key, value)     a control was set, as `fs ui --set` takes it
- *   remove(key, index)  an array's item was removed; without it, array items can't be added or removed, and `note`
- *                       says so
- *   note(text)          shows a message (optional)
+ *   remove(key, index)  an array's item was removed
  *   toggled             which groups and array items were opened or closed, by key, kept across draws
  *   saveToggled()       called when `toggled` changes (optional)
  *   resized()           called when the dialog's height may have changed, like an open menu's (optional)
@@ -144,11 +142,6 @@ function dialogPage(root, host) {
       return;
     }
     const remove = target.closest("[data-remove]");
-    if (!host.remove && (remove || target.closest(".os-param-array-add-button, .os-param-array-clear-button"))) {
-      host.note?.("Array items can't be added or removed here: use fs ui --set, or VS Code's preview.");
-      resized();
-      return;
-    }
     if (remove) {
       host.remove(remove.dataset.remove, Number(remove.dataset.index));
       return;

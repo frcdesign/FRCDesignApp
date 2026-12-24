@@ -73,6 +73,7 @@ function featureScriptOut(
         },
         name: row.name,
         description: row.description,
+        autoAssembly: row.autoAssembly,
         category,
         releaseVersion: row.releaseVersion ?? undefined,
         sourceUrl: row.sourceUrl ?? undefined,

@@ -43,6 +43,10 @@ export const featureScripts = sqliteTable("featurescripts", {
     releaseVersion: text("release_version"),
     /** The released file on GitHub. */
     sourceUrl: text("source_url"),
+    /** Whether it declares parts Auto Assembly places. */
+    autoAssembly: integer("auto_assembly", { mode: "boolean" })
+        .notNull()
+        .default(false),
     /** The owner's choice, which a record never writes; a new feature starts shown. */
     isVisible: integer("is_visible", { mode: "boolean" })
         .notNull()
