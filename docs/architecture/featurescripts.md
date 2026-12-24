@@ -28,8 +28,9 @@ tables, metrics or pages.
 It is not:
 
 - **Documentation.** A feature shows its own `"Feature Type Description"`,
-  without its credit line. Documentation in the app is a later project, and
-  `featurescripts.description` is where it would hang from.
+  without its credit line, and a few tips on what people miss. Documentation in
+  the app is a later project, and `featurescripts.description` is where it would
+  hang from.
 - **The custom toolbar.** Onshape refuses every toolbar call from the app's
   token ([ONSHAPE.md](../ONSHAPE.md#custom-toolbar)), so the app adds a feature
   to a Part Studio rather than a tool to someone's toolbar.
@@ -84,6 +85,10 @@ It is not:
   reorder tabs ([ONSHAPE.md](../ONSHAPE.md#documents-workspaces-versions-and-microversions)), so folders couldn't be
   kept from code. `categories.ts` is reviewed like any change and needs no
   load: a category is a message, so its name is translated as the rest are.
+- **Tips are in source.** They are the app's own messages, by the feature's type
+  (`tips.ts` in the frontend), so they are reviewed and translated as the rest
+  are, and rewording one needs no release. They describe the latest release, so
+  one about a new option waits for it.
 - **The example in the record.** `fs` already reads the frontend to find the
   example, so it renders the thumbnails and posts them. The app calls Onshape
   for nothing, and has no load to run, claim or report.

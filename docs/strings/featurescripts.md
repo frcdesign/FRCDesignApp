@@ -28,16 +28,27 @@ messages.
 
 ## The popup
 
-| String                                                                           | Kind              | Where                      | When                                                 | Review    |
-| -------------------------------------------------------------------------------- | ----------------- | -------------------------- | ---------------------------------------------------- | --------- |
-| "{name}"                                                                         | Popup title       | Beside the feature's icon  | Opened from a row                                    |           |
-| "No example yet"                                                                 | Empty state title | In place of the hero image | The feature has no example Part Studio               | **⚑** New |
-| "Open example"                                                                   | Button            | The footer                 | The feature has an example                           | **⚑** New |
-| "Add to Part Studio"                                                             | Button            | The footer, last           | In a Part Studio or an assembly                      | **⚑** New |
-| "Adding {name}..."                                                               | Loading toast     |                            | The add started                                      | **⚑** New |
-| "Added {name}."                                                                  | Success toast     |                            | The add landed; its dialog opens in Onshape          | **⚑** New |
-| "Failed to add {name}."                                                          | Error toast       |                            | Onshape refused it, without a worded reason          | **⚑** New |
-| "Onshape timed out while adding. If your feature doesn't appear, file a report." | Error toast       |                            | Onshape gave no answer in 60 s; worded by the server | **⚑** New |
+| String                                                                                                                             | Kind              | Where                      | When                                                 | Review    |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------------- | ---------------------------------------------------- | --------- |
+| "{name}"                                                                                                                           | Popup title       | Beside the feature's icon  | Opened from a row                                    |           |
+| "No example yet"                                                                                                                   | Empty state title | In place of the hero image | The feature has no example Part Studio               | **⚑** New |
+| "Auto Assembly can place this feature's parts. In an assembly, open the Auto Assembly tab and click Assemble FeatureScript parts." | Callout           | Under the description      | The feature declares parts for Auto Assembly         | **⚑** New |
+| "Auto Assembly"                                                                                                                    | Callout button    | In it                      | Same, in an assembly; opens the tab                  |           |
+| "Tips"                                                                                                                             | Section title     | Under that                 | The feature has tips: Robot frame                    | **⚑** New |
+| "Position the frame with its nine points"                                                                                          | Tip title         | In it                      | Robot frame                                          | **⚑** New |
+| "Click one of the nine points halfway along the frame to choose which part of it sits on your edge or point."                      | Tip               | Under it                   | Same                                                 | **⚑** New |
+| "Place it without an edge"                                                                                                         | Tip title         | In it                      | Robot frame                                          | **⚑** New |
+| "Change Selection type to put the frame on a face, between two holes, or out from a sketch point."                                 | Tip               | Under it                   | Same                                                 | **⚑** New |
+| "Tie holes to end"                                                                                                                 | Tip title         | In it                      | Robot frame                                          | **⚑** New |
+| "Tied holes move with the end of the frame when its length changes, so anything attached to them does too."                        | Tip               | Under it                   | Same                                                 | **⚑** New |
+| "Why some holes are blue"                                                                                                          | Tip title         | In it                      | Robot frame                                          | **⚑** New |
+| "Blue marks the tied holes and the end they're tied to. Turn off Color tied holes to only show it while editing the frame."        | Tip               | Under it                   | Same                                                 | **⚑** New |
+| "Open example"                                                                                                                     | Button            | The footer                 | The feature has an example                           | **⚑** New |
+| "Add to Part Studio"                                                                                                               | Button            | The footer, last           | In a Part Studio or an assembly                      | **⚑** New |
+| "Adding {name}..."                                                                                                                 | Loading toast     |                            | The add started                                      | **⚑** New |
+| "Added {name}."                                                                                                                    | Success toast     |                            | The add landed; its dialog opens in Onshape          | **⚑** New |
+| "Failed to add {name}."                                                                                                            | Error toast       |                            | Onshape refused it, without a worded reason          | **⚑** New |
+| "Onshape timed out while adding. If your feature doesn't appear, file a report."                                                   | Error toast       |                            | Onshape gave no answer in 60 s; worded by the server | **⚑** New |
 
 ## A part's insert menu
 

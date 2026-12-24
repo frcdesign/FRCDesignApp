@@ -32,6 +32,8 @@ export interface FeatureScriptOut {
     elementId: string;
     /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`. */
     addedFrom: VersionedStudio;
+    /** Its exported constant, which `categories.ts` and its tips go by. */
+    featureType: string;
     name: string;
     description: string;
     /** Whether it declares parts Auto Assembly places. */
