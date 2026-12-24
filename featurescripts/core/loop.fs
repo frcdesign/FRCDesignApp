@@ -127,6 +127,14 @@ export function loopCounterClockwise(circles is array) returns boolean
  */
 export function nearestRoot(f is function, step is ValueWithUnits, precision is ValueWithUnits)
 {
+    return nearestRoot(f, step, precision, inf * meter);
+}
+
+/**
+ * `nearestRoot`, walking by at most `maxStep` at a time, for an `f` whose sign can change back again soon after.
+ */
+export function nearestRoot(f is function, step is ValueWithUnits, precision is ValueWithUnits, maxStep is ValueWithUnits)
+{
     const start = f(0 * meter);
     if (start == undefined)
     {
@@ -144,7 +152,7 @@ export function nearestRoot(f is function, step is ValueWithUnits, precision is 
         var inside = 0 * meter;
         var outside = undefined;
         var distance = step;
-        for (var i = 0; i < 40; i += 1)
+        for (var i = 0; i < 60; i += 1)
         {
             const x = direction * distance;
             const value = f(x);
@@ -158,7 +166,7 @@ export function nearestRoot(f is function, step is ValueWithUnits, precision is 
                 break;
             }
             inside = x;
-            distance *= 2;
+            distance += min(distance, maxStep);
         }
         if (outside == undefined)
         {

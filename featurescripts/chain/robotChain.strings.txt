@@ -46,12 +46,10 @@ Dialog
             "How much of the chain the tensioner holds straight, end to end: it can't go around a sprocket."
         Show preview
             "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
-        Span number
-            "Its straight run of chain: 1 is from the first sprocket to the second, 2 from the second to the next, and so on."
+        Other chain run
         Opposite end
-        Sprocket number
-            "Which sprocket the tensioner's travel is given in degrees of: 1 is the first, 2 is the second, and so on."
         Show target angle
+        Target sprocket: Sprocket one | Sprocket two
         Target angle
             "How far the sprocket turns from where it's modeled: the tensioner's shown where it is then."
     [Other options]
@@ -80,11 +78,9 @@ Messages
     warning: A sprocket has an odd number of teeth, which few sold sprockets have: check that one's available.
     error:   Select a sketch point, mate connector, circle, or cylinder (or set the location type to Robot sprocket).
     warning: The <links> link chain is <value> too <long|short> for the sprockets: <closest links> links are closest. Get the distance close, then use Robot tensioner to make it exact. [An odd number of links needs an offset link.]
-    error:   The chain has <count> spans: choose one of them for the tensioner.
-    error:   The chain goes around <count> sprockets and idlers: choose one of them for the sprocket number.
-    warning: The tensioner is <travel> longer than its span: choose a longer span, or a shorter tensioner.
-    warning: The tensioner reaches a sprocket after <angle> of <sprocket <one|two>|<idler |sprocket ><index>>'s rotation, short of the target angle.
-    info:    The tensioner can travel <travel> before it reaches a sprocket: <angle> of <sprocket <one|two>|<idler |sprocket ><index>>'s rotation. [FRCDesign's library doesn't have this tensioner yet, so it isn't declared for Auto Assembly.]
+    warning: The tensioner is <travel> longer than the chain between the sprockets.
+    warning: The tensioner reaches a sprocket after sprocket <one|two> turns <angle>, short of the target angle.
+    info:    The tensioner can travel <travel> before it reaches a sprocket: <angle> of sprocket one, <angle> of sprocket two. [FRCDesign's library doesn't have this tensioner yet, so it isn't declared for Auto Assembly.]
     error:   There's no path around the sprockets.
 
 Messages from core/boundary.fs

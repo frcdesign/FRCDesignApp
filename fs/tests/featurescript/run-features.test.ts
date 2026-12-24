@@ -123,8 +123,45 @@ it("runs Robot chain's inline tensioner, which it only shows: at each end of its
     expect(connectors(made)).toBe(2);
     expect(new Set(made.model.debugEntities.map(({ color }) => color))).toEqual(new Set(["BLUE", "ORANGE", "GREEN"]));
     const long = run(CHAIN, "sprockets", { ...custom, tensionerLength: "30 in" });
-    expect(long.status).toMatch(/longer than its span: choose a longer span, or a shorter tensioner\.$/);
+    expect(long.status).toMatch(/longer than the chain between the sprockets\.$/);
     expect(new Set(long.model.debugEntities.map(({ color }) => color))).toEqual(new Set(["RED"]));
+}, 60_000);
+
+it("shows no inline tensioner on a complex chain, though it's still ticked", () => {
+    const made = run(CHAIN, "complexChain", { inlineTensioner: "true" });
+    expect(made.status).not.toMatch(/tensioner can travel/);
+    expect(made.model.debugEntities).toEqual([]);
+}, 60_000);
+
+/** How far, in the units given, a message says something moves. */
+function moved(made: FeatureRun, pattern: RegExp): number {
+    expect(made.status).toMatch(pattern);
+    return Number(pattern.exec(made.status!)![1]);
+}
+
+it("moves the pulley clicked, along a direction or on a swing arm, until the belt fits", () => {
+    const slide = run("released/belt/robotBelt.fs", "movedPulley");
+    const across = (made: FeatureRun): number => sizes(made)[2]!;
+    const distance = moved(slide, /^The pulley moves ([\d.]+) in as shown to fit the belt\.$/);
+    expect(distance).toBeGreaterThan(0);
+    const swing = run("released/belt/robotBelt.fs", "movedPulley", { pulleyMovement: "SWING_ARM" });
+    const angle = moved(swing, /^The pulley swings ([\d.]+)° as shown to fit the belt\.$/);
+    // The arm is 3 in. long, across the direction: about as far either way
+    expect(3 * Math.sin((angle * Math.PI) / 180)).toBeCloseTo(distance, 1);
+    expect(across(swing)).toBeCloseTo(across(slide), 1);
+}, 60_000);
+
+it("asks for the pulley to move, with the belt around where they're selected", () => {
+    const made = run("released/belt/robotBelt.fs", "movedPulley", { selectingPulley: "true" });
+    expect(made.status).toBe("Click the pulley to move.");
+    expect(made.model.debugEntities).toEqual([]);
+}, 60_000);
+
+it.each([
+    ["MOVE", /^Move it ([\d.]+) in as shown \(against the direction\) to fit the test chain\.$/, 0.5],
+    ["SWING", /^Swing it ([\d.]+)° as shown to fit the test chain\.$/, (Math.acos((5.5 ** 2 - 18) / 18) * 180) / Math.PI]
+])("runs Robot tensioner's %s on a loop whose second circle is half an inch too far", (adjustmentType, pattern, expected) => {
+    expect(moved(run("released/tensioner/robotTensioner.fs", "loop", { adjustmentType }), pattern)).toBeCloseTo(expected, 2);
 }, 60_000);
 
 it("previews an inline tensioner from FRCDesign's set, and leaves nothing of it behind", () => {

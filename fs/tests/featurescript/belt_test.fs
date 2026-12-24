@@ -7,6 +7,7 @@ import(path : "testing.fs", version : "");
 function beltDefinition(teeth is string) returns map
 {
     return {
+            "pulleys" : [],
             "program" : Program.FTC,
             "beltMode" : BeltMode.SIMPLE,
             // Selections can't be evaluated here: a standalone belt has none
@@ -139,9 +140,10 @@ export function testClickingAPulleysPointChoosesIt()
 {
     var definition = beltDefinition("44T");
     definition.startOffset = false;
-    definition.movePulleyNumber = 1;
-    definition.pulleys = [];
-    // The points manipulator's third point: pulley 3
-    const changed = robotBeltManipulatorChange(newContext(), definition, { "movePulleyManipulator" : { "index" : 2 } });
-    expectEqual(changed.movePulleyNumber, 3);
+    definition.selectingPulley = true;
+    definition.movesPulley = true;
+    definition.pulleys = [{ "isMoved" : true }, { "isMoved" : false }, { "isMoved" : false }];
+    const changed = robotBeltManipulatorChange(newContext(), definition, { "movePulleyManipulator" : { "selectedIndices" : [2] } });
+    expectEqual(mapArray(changed.pulleys, pulley => pulley.isMoved), [false, false, true]);
+    expectTrue(changed.movesPulley && !changed.selectingPulley, "It's chosen, so its movement shows");
 }

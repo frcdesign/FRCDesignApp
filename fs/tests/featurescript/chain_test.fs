@@ -58,39 +58,35 @@ function twoCircles() returns array
         ];
 }
 
-export function testTensionerSpanFromStart()
+export function testTensionerRunFromStart()
 {
-    const span = tensionerSpan(twoCircles(), true, 0, false, 2 * inch);
-    expectTolerantEquals(norm(span.base - vector(0, -1) * inch), 0 * inch);
-    expectTolerantEquals(norm(span.along - vector(1, 0)), 0);
-    expectTolerantEquals(span.spanLength, 10 * inch);
-    expectTolerantEquals(span.travel, 8 * inch);
+    const run = tensionerRun(twoCircles(), true, false, false, 2 * inch);
+    expectTolerantEquals(norm(run.base - vector(0, -1) * inch), 0 * inch);
+    expectTolerantEquals(norm(run.along - vector(1, 0)), 0);
+    expectTolerantEquals(run.runLength, 10 * inch);
+    expectTolerantEquals(run.travel, 8 * inch);
 }
 
-export function testTensionerSpanFromEnd()
+export function testTensionerRunFromEnd()
 {
-    // From the second span's end: it runs back along y = 1 in, from the second circle to the first
-    const span = tensionerSpan(twoCircles(), true, 1, true, 2 * inch);
-    expectTolerantEquals(norm(span.base - vector(0, 1) * inch), 0 * inch);
-    expectTolerantEquals(norm(span.along - vector(1, 0)), 0);
-    expectTolerantEquals(span.travel, 8 * inch);
+    // From the other run's end: it runs back along y = 1 in, from the second circle to the first
+    const run = tensionerRun(twoCircles(), true, true, true, 2 * inch);
+    expectTolerantEquals(norm(run.base - vector(0, 1) * inch), 0 * inch);
+    expectTolerantEquals(norm(run.along - vector(1, 0)), 0);
+    expectTolerantEquals(run.travel, 8 * inch);
 }
 
-export function testTensionerLongerThanSpan()
+export function testTensionerLongerThanRun()
 {
-    expectTolerantEquals(tensionerSpan(twoCircles(), true, 0, false, 12 * inch).travel, -2 * inch);
+    expectTolerantEquals(tensionerRun(twoCircles(), true, false, false, 12 * inch).travel, -2 * inch);
 }
 
 export function testTensionerTurnDirection()
 {
-    const circles = twoCircles();
     // The bottom of the loop moving toward +x turns both circles counter clockwise
-    expectEqual(tensionerTurnDirection(circles[0], true, false), 1);
-    expectEqual(tensionerTurnDirection(circles[0], true, true), -1);
-    expectEqual(tensionerTurnDirection(circles[0], false, false), -1);
-    var outside = circles[1];
-    outside.flipped = true;
-    expectEqual(tensionerTurnDirection(outside, true, false), -1);
+    expectEqual(tensionerTurnDirection(true, false), 1);
+    expectEqual(tensionerTurnDirection(true, true), -1);
+    expectEqual(tensionerTurnDirection(false, false), -1);
 }
 
 export function testChainTravelAngle()

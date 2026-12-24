@@ -4,6 +4,7 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/unitSystemDisplay.fs", version : "");
 export import(path : "core/unitSystem.fs", version : "");
 import(path : "core/loop.fs", version : "");
+import(path : "core/loopMove.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 import(path : "chain/chainCommon.fs", version : "");
 
@@ -13,12 +14,14 @@ export enum AdjustmentType
 {
     annotation { "Name" : "Move" }
     MOVE,
+    annotation { "Name" : "Swing" }
+    SWING,
     annotation { "Name" : "Resize" }
     RESIZE
 }
 
 /**
- * Finds how far to move a pulley, sprocket, or idler, along a direction, or how big to make an idler, for a belt or
+ * Finds how far to move a pulley, sprocket, or idler, along a direction or around a pivot, or how big to make an idler, for a belt or
  * chain (made by Robot belt or Robot chain, with their `LOOP_ATTRIBUTE`) to be just the length it should be, and
  * shows the belt's or chain's path then.
  */
@@ -46,8 +49,11 @@ export const robotBeltTuner = defineFeature(function(context is Context, id is I
 
         if (definition.adjustmentType == AdjustmentType.MOVE)
         {
-            annotation { "Name" : "Direction", "Filter" : QueryFilterCompound.ALLOWS_DIRECTION, "MaxNumberOfPicks" : 1 }
-            definition.direction is Query;
+            moveDirectionPredicate(definition);
+        }
+        else if (definition.adjustmentType == AdjustmentType.SWING)
+        {
+            movePivotPredicate(definition);
         }
     }
     {
@@ -57,15 +63,20 @@ export const robotBeltTuner = defineFeature(function(context is Context, id is I
         const counterClockwise = attribute.counterClockwise;
         const index = getAdjustIndex(context, definition, loopPlane, circles);
 
+        // `undefined` if it's resized
+        const move = switch (definition.adjustmentType) {
+                    AdjustmentType.MOVE : slideMove(context, definition, loopPlane, circles[index].location),
+                    AdjustmentType.SWING : swingMove(context, definition, loopPlane, circles[index].location),
+                    AdjustmentType.RESIZE : undefined
+                };
         var adjusted;
-        if (definition.adjustmentType == AdjustmentType.MOVE)
+        if (move != undefined)
         {
-            const direction = getDirection(context, definition, loopPlane);
-            adjusted = function(offset is ValueWithUnits) returns array
+            adjusted = function(offset is ValueWithUnits)
                 {
                     var result = circles;
-                    result[index].location += direction * offset;
-                    return result;
+                    result[index].location = move.locationAt(offset);
+                    return result[index].location == undefined ? undefined : result;
                 };
         }
         else
@@ -84,7 +95,8 @@ export const robotBeltTuner = defineFeature(function(context is Context, id is I
         // How much longer the path is than the belt or chain, adjusted by `offset`
         const tooShortBy = function(offset is ValueWithUnits)
             {
-                const length = tryLoopLength(adjusted(offset), counterClockwise);
+                const adjustedCircles = adjusted(offset);
+                const length = adjustedCircles == undefined ? undefined : tryLoopLength(adjustedCircles, counterClockwise);
                 return length == undefined ? undefined : length - attribute.length;
             };
 
@@ -95,12 +107,16 @@ export const robotBeltTuner = defineFeature(function(context is Context, id is I
             return;
         }
 
-        const offset = nearestRoot(tooShortBy, 0.1 * millimeter, TOLERANCE.zeroLength * meter);
+        const offset = nearestRoot(tooShortBy, 0.1 * millimeter, TOLERANCE.zeroLength * meter, move == undefined ? inf * meter : move.maxStep);
         if (offset == undefined)
         {
             if (definition.adjustmentType == AdjustmentType.MOVE)
             {
-                throw regenError("Moving it that way doesn't make the " ~ attribute.name ~ " fit: try another direction.", ["direction"], definition.direction);
+                throw regenError("Moving it that way doesn't make the " ~ attribute.name ~ " fit: try another direction.", ["moveDirection"], definition.moveDirection);
+            }
+            if (definition.adjustmentType == AdjustmentType.SWING)
+            {
+                throw regenError("Swinging it around the pivot doesn't make the " ~ attribute.name ~ " fit: try another pivot.", ["movePivot"], definition.movePivot);
             }
             throw regenError("No size of idler makes the " ~ attribute.name ~ " fit: try moving it instead.", ["adjustmentType"]);
         }
@@ -109,12 +125,16 @@ export const robotBeltTuner = defineFeature(function(context is Context, id is I
 
         if (definition.adjustmentType == AdjustmentType.MOVE)
         {
-            const start = planeToWorld(loopPlane, circles[index].location);
-            const end = planeToWorld(loopPlane, solved[index].location);
-            addDebugArrow(context, start, end, norm(end - start) * 0.2, DebugColor.GREEN);
+            showMove(context, loopPlane, move, offset);
             // Move it 0.1234 in as shown (along the direction) to fit the 100T 5mm HTD belt.
-            reportFeatureInfo(context, id, "Move it " ~ makeValueString(definition.unitSystem, abs(offset), true) ~ " as shown (" ~
+            reportFeatureInfo(context, id, "Move it " ~ moveString(definition, move, offset) ~ " as shown (" ~
                     (offset > 0 * meter ? "along" : "against") ~ " the direction) to fit the " ~ attribute.name ~ ".");
+        }
+        else if (definition.adjustmentType == AdjustmentType.SWING)
+        {
+            showMove(context, loopPlane, move, offset);
+            // Swing it 4.31° as shown to fit the 100T 5mm HTD belt.
+            reportFeatureInfo(context, id, "Swing it " ~ moveString(definition, move, offset) ~ " as shown to fit the " ~ attribute.name ~ ".");
         }
         else
         {
@@ -186,25 +206,6 @@ function getAdjustIndex(context is Context, definition is map, loopPlane is Plan
         }
     }
     throw regenError("The selection isn't around one of the belt's or chain's pulleys, sprockets, or idlers.", ["adjust"], definition.adjust);
-}
-
-/**
- * The selected direction, in the loop's plane (as a 2D unit vector).
- */
-function getDirection(context is Context, definition is map, loopPlane is Plane) returns Vector
-{
-    verifyNonemptyQuery(context, definition, "direction", "Select a direction to move it in.");
-    const direction = extractDirection(context, definition.direction);
-    if (direction == undefined)
-    {
-        throw regenError("Select an edge, axis, or face to move it along (or a face to move it out of).", ["direction"], definition.direction);
-    }
-    const inPlane = worldToPlane(loopPlane, loopPlane.origin + direction * meter) / meter;
-    if (tolerantEqualsZero(norm(inPlane)))
-    {
-        throw regenError("The direction can't be across the belt or chain: it has to move in its plane.", ["direction"], definition.direction);
-    }
-    return normalize(inPlane);
 }
 
 /**

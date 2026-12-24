@@ -57,6 +57,16 @@ export function testNearestRootPicksNearer()
     expectTolerantEquals(root, -1 * millimeter);
 }
 
+export function testNearestRootStepsNoFurther()
+{
+    // Its sign's only different from 100 mm to 110 mm, which doubling steps go past
+    const f = function(x)
+        {
+            return (x - 100 * millimeter) * (x - 110 * millimeter) / meter;
+        };
+    expectTolerantEquals(nearestRoot(f, 0.1 * millimeter, 1e-12 * meter, 5 * millimeter), 100 * millimeter);
+}
+
 export function testNearestRootNone()
 {
     expectEqual(nearestRoot(function(x)

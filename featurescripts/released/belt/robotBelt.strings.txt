@@ -32,11 +32,6 @@ Dialog
             Belt side: Inside | Outside
             Idler diameter
             Pulley teeth
-        Move a pulley to fit
-        [Move a pulley to fit]
-            Pulley to move
-                "Its number in Pulleys, or click its point."
-            Direction
     Starting offset
     [Starting offset]
         Depth
@@ -59,6 +54,12 @@ Dialog
         Belt teeth
         Select closest belt
         Model belt teeth
+    [Move a pulley to fit]
+        Select pulley to move
+        Don't move a pulley
+        Movement type: Slide | Swing arm
+        Direction
+        Pivot
     [Other options]
         Add mate connectors
         Center to center adjustment
@@ -68,6 +69,7 @@ Dialog
             "Hides the warnings that the pulleys are the wrong distance apart, or the belt the wrong length."
 
 Messages
+    info:    Click the pulley to move.
     error:   Select where the belt ends.
     error:   An open belt's teeth face its pulleys, and its back its idlers, so its pulleys must all be on one side of it, and its idlers on the other.
     info:    The belt is <length> long: <value> teeth.
@@ -96,12 +98,10 @@ Messages
     info:    Your selections match the selected <belt teeth>T belt. Note you may still want to design an adjustable tensioner to ensure proper fit.
     warning: The selected belt is <value> too <long|short>. To use this belt, get the distance close by selecting a <smaller|larger> belt and/or <increasing|decreasing> the total perimeter, then use Robot tensioner to compute an exact solution.
     error:   The selected belt is too small for its pulleys.
-    error:   Select one of the belt's pulleys to move: its number in Pulleys, or click its point.
-    error:   Select a direction to move the pulley in.
-    error:   Select an edge, axis, or face to move the pulley along (or a face to move it out of).
-    error:   The direction can't be across the belt: the pulley has to move in its plane.
+    error:   Swinging the pulley around the pivot doesn't make the belt fit: try another pivot, or another belt.
     error:   Moving the pulley that way doesn't make the belt fit: try another direction, or another belt.
-    info:    Pulley <move pulley number> moves <offset> <along|against> the direction to fit the belt.
+    info:    The pulley fits the belt where it is.
+    info:    The pulley <swings |moves ><move> as shown to fit the belt.
     error:   There's no path around the selections.
 
 Messages from core/boundary.fs
@@ -115,6 +115,14 @@ Messages from core/loop.fs
     error:   Two of the belt's points or pulleys are in the same place.
     error:   The belt can't go around its pulleys: one's inside another, or its start or end is inside one.
     error:   A pulley is too small for the belt to wrap around.
+
+Messages from core/loopMove.fs
+    error:   Select a direction to move it in.
+    error:   Select an edge, axis, or face to move it along (or a face to move it out of).
+    error:   The direction can't be across the belt or chain: it has to move in its plane.
+    error:   Select what the swing arm turns around.
+    error:   Select a point, mate connector, circle, or cylinder for the pivot.
+    error:   The pivot can't be at the center of what it moves.
 
 Messages from core/startOffset.fs
     error:   Selected start offset bound entity is not planar.  (Onshape's)

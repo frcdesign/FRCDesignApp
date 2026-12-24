@@ -76,8 +76,6 @@ function values(vendor: string, type: string, tensioner: Tensioner): Record<stri
     );
     return {
         product: product(vendor, type),
-        // The set's turnbuckles lie along X, but its Spartans' screws and teeth are along Y
-        alongY: String(tensioner.kind === "spartan"),
         pieces: `[${pieces.join(", ")}]`
     };
 }

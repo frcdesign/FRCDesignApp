@@ -7,6 +7,7 @@ import(path : "released/belt/robotBeltModel.fs", version : "");
 import(path : "core/unitSystemDisplay.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/loop.fs", version : "");
+import(path : "core/loopMove.fs", version : "");
 
 export import(path : "released/belt/robotBeltUi.fs", version : "");
 
@@ -57,7 +58,12 @@ function doRobotBelt(context is Context, id is Id, definition is map)
         addStartOffsetManipulator(context, id, definition, beltDefinition.beltPlane);
     }
 
-    if (isMovePulleyBelt(definition))
+    if (isSelectingPulley(definition))
+    {
+        addMovePulleyManipulator(context, id, beltDefinition);
+        reportFeatureInfo(context, id, "Click the pulley to move.");
+    }
+    else if (isMovePulleyBelt(definition))
     {
         beltDefinition = movePulleyToFit(context, id, definition, beltDefinition);
     }
@@ -74,7 +80,7 @@ function doRobotBelt(context is Context, id is Id, definition is map)
         throw mergeMaps(error, { "entities" : sketchCircles(context, id + "errorCircles", beltDefinition.beltPlane, circles) });
     }
 
-    if (isComplexBelt(definition))
+    if (isComplexBelt(definition) && !isSelectingPulley(definition))
     {
         addBeltFlipManipulators(context, id, beltDefinition, sketch.arcs, counterClockwise);
         // One moved to fit fits
@@ -847,75 +853,69 @@ function createMateConnectors(context is Context, id is Id, beltDefinition is Be
 const MOVE_PULLEY_MANIPULATOR = "movePulleyManipulator";
 
 /**
- * A complex belt's definition with its Pulley to move moved along its Direction, as far as makes the path around its
- * pulleys and idlers the belt's length (with the fit adjustment), nearest where it's selected; reported as info, with
- * an arrow from where it's selected. A points manipulator on each pulley's center chooses the one to move (added
- * first, so it's there to fix an error with).
+ * A point on each of the belt's pulleys and idlers, to click the one to move.
+ */
+function addMovePulleyManipulator(context is Context, id is Id, beltDefinition is BeltDefinition)
+{
+    addManipulators(context, id, {
+                (MOVE_PULLEY_MANIPULATOR) : togglePointsManipulator({
+                        "points" : mapArray(beltDefinition.pulleyDefinitions, pulley => planeToWorld(beltDefinition.beltPlane, pulley.location)),
+                        "selectedIndices" : [],
+                        "suppressedIndices" : []
+                    })
+            });
+}
+
+/**
+ * A complex belt's definition with its chosen pulley moved along its Direction, or around its Pivot, as far as makes the
+ * path around its pulleys and idlers the belt's length (with the fit adjustment), nearest where it's selected. How far
+ * is reported as info, with an arrow from where it's selected, and its circle where it's moved to.
  */
 function movePulleyToFit(context is Context, id is Id, definition is map, beltDefinition is BeltDefinition) returns BeltDefinition
 {
     const plane = beltDefinition.beltPlane;
     const circles = getBoundaryCircles(beltDefinition);
-    const index = definition.movePulleyNumber - 1;
-    addManipulators(context, id, {
-                (MOVE_PULLEY_MANIPULATOR) : pointsManipulator({
-                        "points" : mapArray(circles, function(circle)
-                            {
-                                return planeToWorld(plane, circle.location);
-                            }),
-                        "index" : min(index, size(circles) - 1)
-                    })
-            });
-    if (index >= size(circles))
-    {
-        throw regenError("Select one of the belt's pulleys to move: its number in Pulleys, or click its point.", ["movePulleyNumber"]);
-    }
-
-    verifyNonemptyQuery(context, definition, "moveDirection", "Select a direction to move the pulley in.");
-    const worldDirection = extractDirection(context, definition.moveDirection);
-    if (worldDirection == undefined)
-    {
-        throw regenError("Select an edge, axis, or face to move the pulley along (or a face to move it out of).", ["moveDirection"], definition.moveDirection);
-    }
-    const inPlane = worldToPlane(plane, plane.origin + worldDirection * meter) / meter;
-    if (tolerantEqualsZero(norm(inPlane)))
-    {
-        throw regenError("The direction can't be across the belt: the pulley has to move in its plane.", ["moveDirection"], definition.moveDirection);
-    }
-    const direction = normalize(inPlane);
+    const index = indexOf(mapArray(definition.pulleys, pulley => pulley.isMoved), true);
+    const swings = definition.pulleyMovement == PulleyMovement.SWING_ARM;
+    const location = circles[index].location;
+    const move = swings ? swingMove(context, definition, plane, location) : slideMove(context, definition, plane, location);
 
     const length = getBeltPitch(beltDefinition.beltType) * beltDefinition.beltTeeth + definition.beltFitAdjustment;
-    const moved = function(offset is ValueWithUnits) returns array
-        {
-            var result = circles;
-            result[index].location += direction * offset;
-            return result;
-        };
     // How much longer the path is than the belt, with the pulley moved `offset`
     const tooLongBy = function(offset is ValueWithUnits)
         {
-            const circlesThen = moved(offset);
-            const pathLength = tryLoopLength(circlesThen, loopCounterClockwise(circlesThen));
+            const location = move.locationAt(offset);
+            if (location == undefined)
+            {
+                return undefined;
+            }
+            var moved = circles;
+            moved[index].location = location;
+            const pathLength = tryLoopLength(moved, loopCounterClockwise(moved));
             return pathLength == undefined ? undefined : pathLength - length;
         };
-    const offset = nearestRoot(tooLongBy, 0.1 * millimeter, TOLERANCE.zeroLength * meter);
+    const offset = nearestRoot(tooLongBy, 0.1 * millimeter, TOLERANCE.zeroLength * meter, move.maxStep);
     if (offset == undefined)
     {
+        const parameterName = swings ? "movePivot" : "moveDirection";
         // Show the pulleys where they're selected
-        throw regenError("Moving the pulley that way doesn't make the belt fit: try another direction, or another belt.", ["moveDirection"],
-            qUnion([definition.moveDirection, sketchCircles(context, id + "errorCircles", plane, circles)]));
+        throw regenError(swings ? "Swinging the pulley around the pivot doesn't make the belt fit: try another pivot, or another belt." :
+                "Moving the pulley that way doesn't make the belt fit: try another direction, or another belt.", [parameterName],
+            qUnion([definition[parameterName], sketchCircles(context, id + "errorCircles", plane, circles)]));
     }
 
-    const start = planeToWorld(plane, circles[index].location);
-    const end = planeToWorld(plane, circles[index].location + direction * offset);
-    if (!tolerantEquals(start, end))
+    beltDefinition.pulleyDefinitions[index].location = move.locationAt(offset);
+    if (withinDisplayPrecision(definition, abs(offset), 0 * meter, true))
     {
-        addDebugArrow(context, start, end, norm(end - start) * 0.2, DebugColor.GREEN);
+        reportFeatureInfo(context, id, "The pulley fits the belt where it is.");
+        return beltDefinition;
     }
-    // Pulley 2 moves 0.1234 in along the direction to fit the belt.
-    reportFeatureInfo(context, id, "Pulley " ~ definition.movePulleyNumber ~ " moves " ~ makeValueString(definition.unitSystem, abs(offset), true) ~
-            " " ~ (offset >= 0 * meter ? "along" : "against") ~ " the direction to fit the belt.");
-    beltDefinition.pulleyDefinitions[index].location += direction * offset;
+    showMove(context, plane, move, offset);
+    const movedCircle = { "location" : move.locationAt(offset), "radius" : circles[index].radius };
+    addDebugEntities(context, sketchCircles(context, id + "movedPulley", plane, [movedCircle]), DebugColor.GREEN);
+    opDeleteBodies(context, id + "deleteMovedPulley", { "entities" : qCreatedBy(id + "movedPulley", EntityType.BODY) });
+    // The pulley moves 0.1234 in as shown to fit the belt.
+    reportFeatureInfo(context, id, "The pulley " ~ (swings ? "swings " : "moves ") ~ moveString(definition, move, offset) ~ " as shown to fit the belt.");
     return beltDefinition;
 }
 
@@ -968,6 +968,20 @@ function addOpenBeltFlipManipulators(context is Context, id is Id, plane is Plan
     addManipulators(context, id, manipulators);
 }
 
+/**
+ * The definition with the pulley at `index` the one to move, or none for `undefined`.
+ */
+function setMovedPulley(definition is map, index) returns map
+{
+    for (var i, _ in definition.pulleys)
+    {
+        definition.pulleys[i].isMoved = i == index;
+    }
+    definition.movesPulley = hasMovedPulley(definition);
+    definition.selectingPulley = false;
+    return definition;
+}
+
 export function robotBeltManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     for (var key, manipulator in newManipulators)
@@ -982,9 +996,9 @@ export function robotBeltManipulatorChange(context is Context, definition is map
         }
     }
     const pointChosen = newManipulators[MOVE_PULLEY_MANIPULATOR];
-    if (pointChosen != undefined && pointChosen.index != undefined)
+    if (pointChosen != undefined && pointChosen.selectedIndices != [])
     {
-        definition.movePulleyNumber = pointChosen.index + 1;
+        definition = setMovedPulley(definition, pointChosen.selectedIndices[0]);
     }
     definition = startOffsetManipulatorChange(definition, newManipulators);
     return definition;
@@ -1000,6 +1014,15 @@ export function robotBeltEditLogic(context is Context, id is Id, oldDefinition i
     specifiedParameters is map, hiddenBodies is Query, clickedButton is string) returns map
 {
     definition.isCustomBelt = isCustomBeltChosen(definition);
+    if (clickedButton == "clearMovedPulley")
+    {
+        definition = setMovedPulley(definition, undefined);
+    }
+    else if (clickedButton == "selectPulley")
+    {
+        definition.selectingPulley = true;
+    }
+    definition.movesPulley = hasMovedPulley(definition);
     const selections = setSelectionTypes(context, oldDefinition, definition);
     definition = selections.definition;
 

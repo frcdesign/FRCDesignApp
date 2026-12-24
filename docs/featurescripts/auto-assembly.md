@@ -131,7 +131,7 @@ as the part's connector it takes, so it's fastened to the same way.
 | Bearing hat | `mateConnector`: the center of its bore on the face it sits on, Z out of the face, X toward a mounting hole (the bearing hats part set's) |
 | Screw | `mateConnector`: the center of the head's underside, Z from shank to head (the fasteners' convention) |
 | Pulley, sprocket | `bottom` and `top`: on its axis, on each face of its teeth, Z out of the face, X the same for both |
-| Tensioner | `mateConnector`: its middle, on the chain's path, Z along the chain's pins, X along the chain (a Spartan's Y is along it, as the tensioners set models them) |
+| Tensioner | `mateConnector`: its middle, on the chain's path, Z along the chain's pins, X along the chain |
 
 The library's own studios name their connectors with Mate connector features of those names; a generated part set's
 studios make them, and its manifest names them, as the fasteners' do.

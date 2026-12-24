@@ -8,18 +8,21 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Unit system: Inch | Metric
-    Adjustment type: Move | Resize
+    Adjustment type: Move | Swing | Resize
     Belt or chain
     Pulley, sprocket, or idler
         "The one to adjust: the belt's or chain's curved face around it, its mate connector, or a Robot pulley or sprocket."
     Direction
+    Pivot
 
 Messages
     error:   Only an idler can be resized: select one, or move this instead.
     info:    The <name> fits already, so this feature can be deleted.
     error:   Moving it that way doesn't make the <name> fit: try another direction.
+    error:   Swinging it around the pivot doesn't make the <name> fit: try another pivot.
     error:   No size of idler makes the <name> fit: try moving it instead.
-    info:    Move it <offset> as shown (<along|against> the direction) to fit the <name>.
+    info:    Move it <move> as shown (<along|against> the direction) to fit the <name>.
+    info:    Swing it <move> as shown to fit the <name>.
     info:    Make the idler <diameter> across to fit the <name>.
     error:   Select a belt or chain to tension.
     error:   Select a belt or chain made by Robot belt or Robot chain (one made by an older Robot belt needs updating first).
@@ -28,10 +31,18 @@ Messages
     error:   Select a Robot pulley or sprocket, or the belt's or chain's face around one, or its mate connector.
     error:   Select a face of the selected belt or chain.
     error:   The selection isn't around one of the belt's or chain's pulleys, sprockets, or idlers.
-    error:   Select a direction to move it in.
-    error:   Select an edge, axis, or face to move it along (or a face to move it out of).
-    error:   The direction can't be across the belt or chain: it has to move in its plane.
 
 Messages from core/boundary.fs
     error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
     error:   The path can't go around a pulley, sprocket, or circle inside another.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/loopMove.fs
+    error:   Select a direction to move it in.
+    error:   Select an edge, axis, or face to move it along (or a face to move it out of).
+    error:   The direction can't be across the belt or chain: it has to move in its plane.
+    error:   Select what the swing arm turns around.
+    error:   Select a point, mate connector, circle, or cylinder for the pivot.
+    error:   The pivot can't be at the center of what it moves.

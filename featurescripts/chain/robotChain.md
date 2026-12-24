@@ -3,11 +3,11 @@
 Makes #25, #25H, #35, or 8mm (05B, goBILDA's) roller chain around sprockets and idlers: its path goes around each
 sprocket's pitch circle (or an idler, with the chain's rollers on it), with lines tangent between them. Simple chains go
 around two sprockets, the second as far from the first as the chain's links make it; complex ones go around any
-sprockets and idlers where they're selected, and the feature says whether the chain's links fit that path, and how
-many would. An inline tensioner (a turnbuckle or the like, holding a section of the chain straight) can be shown on one
-of its spans, with how far the sprockets can turn before it reaches one, and where it is at a target angle. It's one of
-FRCDesign's tensioners, declared for Auto Assembly, or a custom length. Robot sprocket makes sprockets where the chain
-goes, and Robot tensioner finds where to put a sprocket or idler for it to fit exactly.
+sprockets and idlers where they're selected, and the feature says whether the chain's links fit that path, and how many
+would. An inline tensioner (a turnbuckle or the like, holding a section of the chain straight) can be shown on either
+run of a simple chain, with how far the sprockets can turn before it reaches one, and where it is at a target angle.
+It's one of FRCDesign's tensioners, declared for Auto Assembly, or a custom length. Robot sprocket makes sprockets where
+the chain goes, and Robot tensioner finds where to put a sprocket or idler for it to fit exactly.
 
 | File | What it is |
 | --- | --- |
@@ -64,16 +64,13 @@ Editing logic also sets the shown Location types (see Execution order).
 | The `<links>` link chain fits the sprockets. | Complex: the path is the chain's length (to the display's precision); Simple: the sprockets are selected as far apart as the chain makes them (to the display's precision) | |
 | The `<links>` link chain is `<distance>` too long for the sprockets: `<closest>` links are closest. Get the distance close, then use Robot tensioner to make it exact. | Complex, it isn't (or "too short") | `links` |
 | To use this chain, update the part studio so the distance between the sprockets is `<distance>` | Simple, the sprockets aren't selected that far apart: sprocket two is put that far from sprocket one, toward its selection | `sprocketTwoLocation` |
-| The chain has `<n>` spans: choose one of them for the tensioner. | Inline tensioner, Span number is more than the sprockets and idlers | `tensionerSpan` |
-| The chain goes around `<n>` sprockets and idlers: choose one of them for the sprocket number. | Inline tensioner, Sprocket number is more than them | `tensionerSprocket` |
-| The tensioner is `<distance>` longer than its span: choose a longer span, or a shorter tensioner. | Inline tensioner, longer than its span's line | `tensioner25` or `tensioner35` (or a custom one's `tensionerLength`), `tensionerSpan`, the tensioner in red |
-| The tensioner reaches a sprocket after `<angle>` of sprocket `<n>`'s rotation, short of the target angle. | Show target angle, and the target's travel is past the farthest | `targetAngle`, the tensioner there in red |
-| The tensioner can travel `<distance>` before it reaches a sprocket: `<angle>` of sprocket `<n>`'s rotation. | Inline tensioner, otherwise | the tensioner (blue), at its farthest (orange, with the angle's arc), and at the target angle (green) |
+| The tensioner is `<distance>` longer than the chain between the sprockets. | Inline tensioner, longer than its run's line | `tensioner25` or `tensioner35` (or a custom one's `tensionerLength`), the tensioner in red |
+| The tensioner reaches a sprocket after sprocket one turns `<angle>`, short of the target angle. | Show target angle, and the target's travel is past the farthest (or "sprocket two", as Target sprocket) | `targetAngle`, the tensioner there in red |
+| The tensioner can travel `<distance>` before it reaches a sprocket: `<angle>` of sprocket one, `<angle>` of sprocket two. | Inline tensioner, otherwise | the tensioner (blue), at its farthest (orange, with each sprocket's angle's arc), and at the target angle (green) |
 
 The tensioner's info ends with "FRCDesign's library doesn't have this tensioner yet, so it isn't declared for Auto
-Assembly." until its part set is released. The chain's length messages, and Simple's distance, end with "An odd number of links needs an offset link." for an odd
-number of links. `<angle>` is in degrees, to a tenth. A sprocket is a simple chain's "sprocket one" or "sprocket two",
-or a complex chain's "sprocket" or "idler" and its place in the list, like "sprocket 2".
+Assembly." until its part set is released. The chain's length messages, and Simple's distance, end with "An odd number
+of links needs an offset link." for an odd number of links. `<angle>` is in degrees, to a tenth.
 
 Simple's distance has no period after it, as Robot belt's hasn't, to copy it.
 
@@ -90,8 +87,9 @@ shows its warning over the tensioner's info.
 1. **Precondition**: Chain mode; Simple: Sprocket one location type, Sprocket one location, and (for a center) Sprocket
    one teeth, and the same for sprocket two; Complex: Sprockets (each: Location type, Location, then (but for a Robot
    sprocket) Type, and Teeth or Idler diameter, and Chain side); the starting offset, Chain type, Links, Select closest
-   links, Inline tensioner (Tensioner, from the chain's own table, with Show preview, or Tensioner length for a custom
-   one; Span number, Opposite end, Sprocket number, and Show target angle, with its Target angle), Add mate connectors, and Center to center adjustment (Simple) or Chain fit adjustment (Complex).
+   links, Inline tensioner (Simple: Tensioner, from the chain's own table, with Show preview, or Tensioner length for a
+   custom one; Other chain run, Opposite end, and Show target angle, with its Target sprocket and Target angle), Add
+   mate connectors, and Center to center adjustment (Simple) or Chain fit adjustment (Complex).
 2. **Editing logic** (`robotChainEditLogic`):
    1. Custom tensioner is set from the Tensioner chosen.
    2. For each sprocket (Simple's two, or Complex's items) whose location is new or changed (`selectionChanged`, or
@@ -128,26 +126,26 @@ shows its warning over the tensioner's info.
       length (links times pitch, plus the fit adjustment) with the path's (`loopLength`), as info or a warning.
       Simple: `reportSimpleFit` reports whether the sprockets were selected as far apart as the chain makes them, as
       info, or a warning of the distance.
-   4. Inline tensioner (`showInlineTensioner`): `chosenTensioner` gives its ends along the chain, from its connector, and
-      how far it goes across it, by its pieces, or by a custom one's length. `tensionerSpan` finds its span, the line of the path from sprocket
-      Span number to the next (`loopConnectingPoints`), and its end of it (the start, or the end with Opposite end), and how
-      far it can travel along it: the span's length less its own. As it travels, the chain moves that far around each
-      sprocket, turning the sprocket numbered Sprocket number by the travel over its circle's radius (`chainTravelAngle`: a sprocket's pitch
-      radius, or an idler's plus the chain's roller's), one way or the other (`tensionerTurnDirection`). It's shown
-      with debug lines, as a box as big as it is, or for a custom one, twice as tall as the chain's plates (`showChainBox`): where it is (blue), at
-      its farthest (orange, with an arc around the sprocket from toward the tensioner, as far as it turns, at most once
-      around), and with Show target angle, where it is once the sprocket's turned the target angle (green, with a
-      spoke on the arc; red, and a warning, past its farthest). A flip manipulator at it, along the span, moves it to
-      the span's other end (Opposite end).
+   4. Simple, with Inline tensioner (`showInlineTensioner`): `chosenTensioner` gives its ends along the chain, from its
+      connector, and how far it goes across it, by its pieces, or by a custom one's length. `tensionerRun` finds its
+      run, the line of the path from sprocket one to sprocket two (or back, with Other chain run), its end of it (the
+      start, or the end with Opposite end), and how far it can travel along it: the run's length less its own. As it
+      travels, the chain moves that far around each sprocket, turning it by the travel over its pitch radius
+      (`chainTravelAngle`), one way or the other (`tensionerTurnDirection`). It's shown with debug lines, as a box as
+      big as it is, or for a custom one, twice as tall as the chain's plates (`showChainBox`): where it is (blue), at
+      its farthest (orange, with an arc around each sprocket from toward the tensioner, as far as it turns, at most once
+      around), and with Show target angle, where it is once Target sprocket's turned the target angle (green, with a
+      spoke on the arc; red, and a warning, past its farthest). A flip manipulator at it, along the run, moves it to the
+      run's other end (Opposite end).
    5. `createChain` thickens the path by the plates' height (half to each side) and extrudes it as wide as the chain,
       both ways from its plane: the chain's envelope, not its links. Its curved faces around each sprocket (tracked
       from the path's arcs) get that sprocket's `ChainFaceAttribute`, for Robot sprocket.
    6. `LOOP_ATTRIBUTE` is set on it (its plane, circles, and the length its path should be, for Robot tensioner),
       its properties, and a mate connector at each sprocket's center (with its `ChainFaceAttribute` too).
-   7. A tensioner from the set, if it fits its span, is declared for Auto Assembly (`declareTensioner`) by a mate
-      connector on the chain, `<featureId>.tensioner`: where the tensioner's own is, at its end of the span, with X along
-      the chain and Z out of its plane. The set's Spartans are modeled along Y, so theirs is turned a quarter turn. Until
-      the set is released, nothing is declared. Show preview draws a box for each of its pieces.
+   7. A tensioner from the set, if it fits its run, is declared for Auto Assembly (`declareTensioner`) by a mate
+      connector on the chain, `<featureId>.tensioner`: where the tensioner's own is, at its end of the run, with X along
+      the chain and Z out of its plane. Until the set is released, nothing is declared. Show preview draws a box for
+      each of its pieces.
 4. **Manipulator change** (`robotChainManipulatorChange`): the inline tensioner's flip manipulator sets Opposite end;
    otherwise, the chain side flip manipulators (Complex's), and the starting offset's.
 
