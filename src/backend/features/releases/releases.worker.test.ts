@@ -419,7 +419,7 @@ describe("POST /api/releases for a FeatureScript", () => {
     });
 
     it("lists the feature with its icon and example, adding from its source", async () => {
-        const res = await post(featureScriptRecord());
+        const res = await post(featureScriptRecord({ autoAssembly: true }));
         expect(res.status).toBe(200);
 
         const { features } = await listed();
@@ -433,6 +433,7 @@ describe("POST /api/releases for a FeatureScript", () => {
                 },
                 name: "Multi extrude",
                 description: "Extrudes many.",
+                autoAssembly: true,
                 category: FeatureScriptCategory.UTILITIES,
                 releaseVersion: "2.0.0",
                 isVisible: true,

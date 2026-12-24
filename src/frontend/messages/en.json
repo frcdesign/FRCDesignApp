@@ -1251,6 +1251,7 @@
     "featureScriptsSaveFailed": "Failed to save {name}.",
     "featureScriptsUnsaveFailed": "Failed to unsave {name}.",
     "featureScriptsAddShort": "Add",
+    "featureScriptsAutoAssembly": "Auto Assembly can place its parts.",
     "featureScriptsAddInAssembly": "FeatureScripts can only be added to Part Studios.",
     "featureScriptsSuggested": "This part can also be made using the {name} FeatureScript.",
     "featureScriptsSuggestedOpen": "Open",

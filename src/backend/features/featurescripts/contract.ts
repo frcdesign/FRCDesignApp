@@ -34,6 +34,8 @@ export interface FeatureScriptOut {
     addedFrom: VersionedStudio;
     name: string;
     description: string;
+    /** Whether it declares parts Auto Assembly places. */
+    autoAssembly: boolean;
     /** Absent for a feature no category lists. */
     category?: FeatureScriptCategory;
     /** Shown to everyone; the owner sees a hidden one too, marked. */

@@ -61,6 +61,7 @@ const FRAME: FeatureScriptOut = {
     addedFrom: { documentId: "frontend", versionId: "v-1", elementId: "e-frame" },
     name: "Robot frame",
     description: "Add tube along an edge.\nOr extrude it from a point.",
+    autoAssembly: false,
     isVisible: true,
     problems: []
 };
@@ -198,6 +199,7 @@ function feature(
         },
         name,
         description: `${name}.`,
+        autoAssembly: false,
         category,
         isVisible: true,
         problems: []
@@ -313,6 +315,27 @@ describe("FeatureScriptList", () => {
         expect(apiPost).toHaveBeenCalledWith("/featurescripts/rib/add", {
             body: { targetPath: expect.anything() }
         });
+    });
+
+    it("marks only the features Auto Assembly can place parts for", async () => {
+        const user = userEvent.setup();
+        const features = LISTED.map((each) => ({
+            ...each,
+            iconUrl: "/icon.svg",
+            autoAssembly: each.id === "rib"
+        }));
+        renderList([], { features });
+
+        await screen.findByText("Quick rib");
+        // The feature's own icon is an <img>, so the mark is the row's first svg.
+        const iconsOf = (name: string) =>
+            screen.getByText(name).closest("tr")?.querySelectorAll("svg") ?? [];
+        const [mark, ...others] = iconsOf("Quick rib");
+        expect(iconsOf("Robot frame")).toHaveLength(others.length);
+        await user.hover(mark);
+        expect(
+            await screen.findByText("Auto Assembly can place its parts.")
+        ).toBeTruthy();
     });
 
     it("leaves a hidden feature out for users, and shows it marked to the owner", async () => {

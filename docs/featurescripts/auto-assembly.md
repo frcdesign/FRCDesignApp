@@ -432,9 +432,9 @@ default Hat centers, and a custom hat's bore is its edge's.
 
 ## Icons in the FeatureScripts tab
 
-Each feature's card shows two small icons beside its name: **Auto Assembly** (the panel's `assembly.svg`) when it
-declares parts, and **Simplified** (a new icon: the gear's own outline reduced to a disc) when it allows
-simplification, each with a hover saying what it means.
+Each feature's card shows a small icon beside its name when it declares parts: the Auto Assembly tab's own, with a
+hover saying what it means. Not built yet: **Simplified** (a new icon: the gear's own outline reduced to a disc), when it
+allows simplification.
 
 A feature says what it supports in its own annotation, beside its name:
 

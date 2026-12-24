@@ -5,6 +5,7 @@ import { CardTitle, ItemRow } from "../../../components/item-row";
 import { IconSize } from "../../../lib/style-constants";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { openFeatureScriptMenu } from "../open-featurescript-menu";
+import { AutoAssemblyBadge } from "./auto-assembly-badge";
 import { FeatureScriptAddButton } from "./featurescript-add-button";
 import { FeatureScriptSaveButton } from "./featurescript-save-button";
 import { FeatureScriptIcon } from "./featurescript-icon";
@@ -30,7 +31,12 @@ export function FeatureScriptCard(props: FeatureScriptCardProps): ReactNode {
                             size={IconSize.CONTROL}
                         />
                     }
-                    badge={<FeatureScriptStatus feature={feature} />}
+                    badge={
+                        <>
+                            {feature.autoAssembly && <AutoAssemblyBadge />}
+                            <FeatureScriptStatus feature={feature} />
+                        </>
+                    }
                 />
             }
             menuItems={<FeatureScriptMenuItems feature={feature} />}
