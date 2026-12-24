@@ -15,8 +15,7 @@ overlap it (any number around the bore, or at locations picked). It declares a C
 
 ## Changelog
 
-Held back from release (`[held]` in `fs.toml`) until it's tried in Onshape. Since Robot bearing hat's
-last release:
+Since Robot bearing hat's last release:
 
 - Renamed Robot bearing retention. It still takes the bore's edge.
 - A top level Retention type: Hat (the old feature's hats) or Screws. A second top level option is Hat type, or
