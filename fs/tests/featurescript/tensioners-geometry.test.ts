@@ -25,12 +25,12 @@ beforeAll(async () => {
 }, 60_000);
 
 /**
- * Each STEP file, in mm: a turnbuckle's length tip to tip, along X; a Spartan's length along X and its height across
- * both blocks, along Y; and its solids' volumes summed, in mm³. The Thrifty Bot's lists each nut twice: counted once.
+ * Each STEP file, in mm: a turnbuckle's length tip to tip, along X; a Spartan's height across both
+ * blocks along X, and its length along Y; and its solids' volumes summed, in mm³. The Thrifty Bot's lists each nut twice: counted once.
  */
 const MEASURED: [string, string, number, number | undefined, number][] = [
-    ["WCP", "SPARTAN_25", 33.592, 33.225, 4580],
-    ["WCP", "SPARTAN_35", 38.354, 51.925, 10215],
+    ["WCP", "SPARTAN_25", 33.225, 33.592, 4580],
+    ["WCP", "SPARTAN_35", 51.925, 38.354, 10215],
     ["WCP", "TURNBUCKLE_25", 50.8, undefined, 3219],
     ["WCP", "MINI_TURNBUCKLE_25", 42.546, undefined, 2090],
     ["WCP", "TURNBUCKLE_35", 59.64, undefined, 6549],
@@ -45,15 +45,15 @@ const LENGTH_TOLERANCE = 0.3;
 // kg/m³: Aluminum - 6061 and Steel, as core/robotProperties.fs has them
 const DENSITY: Record<string, number> = { "Aluminum - 6061": 2712.63, Steel: 7861.09 };
 
-it.each(MEASURED)("%s's %s is one solid, its STEP file's size and volume, at its weight", (vendor, tensioner, length, height, volume) => {
+it.each(MEASURED)("%s's %s is one solid, its STEP file's size and volume, at its weight", (vendor, tensioner, along, across, volume) => {
     const model = build(evaluator, studio, configuration(studio.studio, { vendor, tensioner }));
     const parts = model.parts();
     expect(parts).toHaveLength(1);
     const solid = parts[0]!.shape!.solid!;
     expect(model.solids.pieces(solid)).toHaveLength(1);
     const [lo, hi] = model.solids.bounds([solid]);
-    expect(Math.abs((hi[0] - lo[0]) * 1000 - length)).toBeLessThan(LENGTH_TOLERANCE);
-    if (height !== undefined) expect(Math.abs((hi[1] - lo[1]) * 1000 - height)).toBeLessThan(LENGTH_TOLERANCE);
+    expect(Math.abs((hi[0] - lo[0]) * 1000 - along)).toBeLessThan(LENGTH_TOLERANCE);
+    if (across !== undefined) expect(Math.abs((hi[1] - lo[1]) * 1000 - across)).toBeLessThan(LENGTH_TOLERANCE);
 
     const [info] = (metadata(model) as { parts: { partNumber: string; material: string; density: number; volume: number }[] }).parts;
     expect(Math.abs((info!.volume * 1e9) / volume - 1)).toBeLessThan(VOLUME_TOLERANCE);

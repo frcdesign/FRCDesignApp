@@ -15,8 +15,8 @@ export import(path : "tensioners/tensionerTables.gen.fs", version : "");
  * tensionerTables.ts).
  *
  * Each is one part, built from a few measured dimensions. The chain runs along X in the XY plane, its pins along Z. A
- * turnbuckle lies along X, centered on the origin. A Spartan's blocks sit either side of the origin along Y, between the
- * chain's two runs. A mate connector at the origin points up.
+ * turnbuckle lies along X, centered on the origin. A Spartan's blocks sit either side of the origin along X, their teeth out along
+ * the chain. A mate connector at the origin points up.
  */
 annotation { "Feature Type Name" : "Chain tensioner",
         "Feature Type Description" : "A chain tensioner from FRCDesign's library, centered on the origin." ~ CREDIT }
@@ -60,8 +60,8 @@ export const libraryTensioner = defineFeature(function(context is Context, id is
     });
 
 /**
- * A Spartan tensioner's pieces: two blocks, mirrored across the XZ plane, and two screws through them, heads on the +Y
- * block and nuts on the -Y one.
+ * A Spartan tensioner's pieces: two blocks, mirrored across the YZ plane, and two screws through them, heads on the +X
+ * block and nuts on the -X one.
  */
 function buildSpartan(context is Context, id is Id, spartan is map)
 {
@@ -73,46 +73,46 @@ function buildSpartan(context is Context, id is Id, spartan is map)
     for (var side in [1, -1])
     {
         const screwId = id + (side > 0 ? "plusScrew" : "minusScrew");
-        const x = side * spartan.holeSpacing / 2;
+        const y = side * spartan.holeSpacing / 2;
         // Its shank ends inside its head and nut
-        cylinder(context, screwId + "shank", vector(x, -face - spartan.nutThickness / 2, 0 * meter), vector(x, face + spartan.headHeight / 2, 0 * meter), spartan.screwDiameter);
-        cylinder(context, screwId + "head", vector(x, face, 0 * meter), vector(x, face + spartan.headHeight, 0 * meter), spartan.headDiameter);
+        cylinder(context, screwId + "shank", vector(-face - spartan.nutThickness / 2, y, 0 * meter), vector(face + spartan.headHeight / 2, y, 0 * meter), spartan.screwDiameter);
+        cylinder(context, screwId + "head", vector(face, y, 0 * meter), vector(face + spartan.headHeight, y, 0 * meter), spartan.headDiameter);
         // Flats toward the tooth and the end tab, which it only just clears
-        const nut = hexPrism(context, screwId + "nut", plane(vector(x, -face, 0 * meter), -Y_DIRECTION, X_DIRECTION), spartan.nutThickness, spartan.nutFlats);
+        const nut = hexPrism(context, screwId + "nut", plane(vector(-face, y, 0 * meter), -X_DIRECTION, Y_DIRECTION), spartan.nutThickness, spartan.nutFlats);
         colorFaces(context, nut, ZINC_COATED_STEEL);
     }
 }
 
 /**
- * One of a Spartan's blocks, out from the XZ plane along `side` * Y: its base, with a low tab at each end, and its tooth.
+ * One of a Spartan's blocks, out from the YZ plane along `side` * X: its base, with a low tab at each end, and its tooth.
  */
 function buildBlock(context is Context, id is Id, spartan is map, side is number)
 {
     const start = spartan.gap / 2;
     const top = start + spartan.base;
-    // Between two opposite corners, their y out from the XZ plane
+    // Between two opposite corners, their x out from the YZ plane
     const cuboid = function(name is string, x1 is ValueWithUnits, y1 is ValueWithUnits, x2 is ValueWithUnits, y2 is ValueWithUnits, depth is ValueWithUnits) returns Query
         {
             return prism(context, id + name, plane(-depth / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), depth, function(sketch is Sketch)
                 {
-                    skRectangle(sketch, "rectangle", { "firstCorner" : vector(x1, side * y1), "secondCorner" : vector(x2, side * y2) });
+                    skRectangle(sketch, "rectangle", { "firstCorner" : vector(side * x1, y1), "secondCorner" : vector(side * x2, y2) });
                 });
         };
 
-    const base = plane(side * start * Y_DIRECTION, side * Y_DIRECTION, X_DIRECTION);
+    const base = plane(side * start * X_DIRECTION, side * X_DIRECTION, Y_DIRECTION);
     const block = prism(context, id + "block", base, spartan.base + spartan.tabHeight, function(sketch is Sketch)
         {
             skRoundedRectangle(sketch, spartan.length, spartan.width, spartan.cornerRadius);
         });
 
-    const betweenTabs = cuboid("betweenTabs", -spartan.tabStart, top, spartan.tabStart, top + 2 * spartan.tabHeight, 2 * spartan.width);
+    const betweenTabs = cuboid("betweenTabs", top, -spartan.tabStart, top + 2 * spartan.tabHeight, spartan.tabStart, 2 * spartan.width);
     subtract(context, id + "cutBetweenTabs", block, betweenTabs);
 
-    const tooth = cuboid("tooth", -spartan.toothWidth / 2, start + spartan.base / 2, spartan.toothWidth / 2, top + spartan.toothHeight, spartan.toothDepth);
+    const tooth = cuboid("tooth", start + spartan.base / 2, -spartan.toothWidth / 2, top + spartan.toothHeight, spartan.toothWidth / 2, spartan.toothDepth);
     if (spartan.slotDepth > 0 * meter)
     {
         const tip = top + spartan.toothHeight;
-        const slot = cuboid("slot", -spartan.slotWidth / 2, tip - spartan.slotDepth, spartan.slotWidth / 2, tip + spartan.slotDepth, 2 * spartan.toothDepth);
+        const slot = cuboid("slot", tip - spartan.slotDepth, -spartan.slotWidth / 2, tip + spartan.slotDepth, spartan.slotWidth / 2, 2 * spartan.toothDepth);
         subtract(context, id + "cutSlot", tooth, slot);
     }
     colorFaces(context, qUnion(block, tooth), BLACK);

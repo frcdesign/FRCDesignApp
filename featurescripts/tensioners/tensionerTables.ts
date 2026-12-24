@@ -333,7 +333,8 @@ export class Record_ {
             vendor: VENDORS[this.key[0] as keyof typeof VENDORS].company,
             partNumber: this.tensioner.partNumber,
             material: this.tensioner.material === "ALUMINUM" ? "Aluminum - 6061" : "Steel",
-            mass: this.tensioner.grams / 1000
+            mass: this.tensioner.grams / 1000,
+            url: productUrl(this.key, this.tensioner)
         });
     }
 }

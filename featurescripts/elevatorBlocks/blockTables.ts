@@ -11,10 +11,15 @@ import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/c
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest, type Key } from "../../fs/src/cli/part-sets.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, number, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
+import { dirname } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+
+const FILES = definitionFiles();
+const productPage = productPages(FILES, dirname(dirname(modulePath(import.meta.url))));
 
 export const ElevatorBlockVendor = vendorEnum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "THRIFTYBOT"]);
 
@@ -310,7 +315,8 @@ export class Record_ {
             vendor: ElevatorBlockVendor.names![this.block.vendor],
             partNumber: this.block.partNumber,
             material: this.block.material === "STEEL" ? "Steel" : "Aluminum - 6061",
-            mass: this.block.mass
+            mass: this.block.mass,
+            url: productPage(this.block.vendor, this.block.partNumber)
         });
     }
 }
@@ -324,7 +330,7 @@ export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
 };
 
 // Where the studio was last released: `fs release elevatorBlocks` records it beside this file
-export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
+export const LOCATIONS = readLocations(FILES, modulePath(import.meta.url));
 
 // FeatureScript
 

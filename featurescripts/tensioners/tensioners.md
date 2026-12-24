@@ -53,13 +53,13 @@ chain.
 Every piece is a plain extrusion (`prism`). `libraryTensioner` unites them into one part, and `setPartProperties`
 (`core/libraryPart.fs`) sets its properties.
 
-A Spartan tensioner (`buildSpartan`) is two blocks either side of the XZ plane, their bases `gap` apart. Each block
-(`buildBlock`) is:
+A Spartan tensioner (`buildSpartan`) is two blocks either side of the YZ plane, pulled together along the chain, their
+bases `gap` apart. Each block (`buildBlock`) is:
 
 1. A plate, its corners rounded, out from the gap, cut down to its base between its two low end tabs.
 2. A tooth up its middle, which goes in the chain, split by a slot on the #35.
 
-Two screws run through both blocks: each a shank, a round head on the +Y block's base and a hex nut on the -Y one's.
+Two screws run through both blocks: each a shank, a round head on the +X block's base and a hex nut on the -X one's.
 A shank ends inside its head and its nut. The screws' and nuts' sizes are the fasteners part set's.
 
 A turnbuckle (`buildTurnbuckle`) lies along X, centered on the origin:
