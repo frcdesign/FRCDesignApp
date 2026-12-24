@@ -38,6 +38,9 @@ const FILLER = /\b(?:please|successfully|basically|simply|actually|robustly|in o
 /** A clause saying why, or what follows */
 const CLAUSE = /, (?:so|which)\b|\brather than\b|\binstead of\b/;
 
+/** A sentence with this many is flagged */
+const MANY_COMMAS = 2;
+
 /** Words a description repeats its label without adding to: "Whether to use a snap on" for "Snap on" */
 const EMPTY_WORDS = new Set(
     "a an the to of for in on at by with and or is are be this that it its if true false whether use used using enable set select".split(" ")
@@ -46,10 +49,10 @@ const EMPTY_WORDS = new Set(
 export function wordingProblems(project: Project, module: Module): Problem[] {
     if (module.script) return [];
     const problems: Problem[] = [];
-    const report = (token: Token, pieces: Piece[], code: string, message: string): void => {
+    const report = (token: Token, kind: string, pieces: Piece[], code: string, message: string): void => {
         // A word twice is a typo; the rest is for a person to judge
         const [severity, name] = code === "repeated" ? (["warning", "repeated-word"] as const) : (["info", `wording-${code}`] as const);
-        problems.push(new Problem(token.offset, token.end, severity, `"${pieceText(pieces)}" ${message}`, name));
+        problems.push(new Problem(token.offset, token.end, severity, `${shownAs(kind)} "${pieceText(pieces)}" ${message}`, name));
     };
     const reader = new Reader(project);
     let label = "";
@@ -62,17 +65,17 @@ export function wordingProblems(project: Project, module: Module): Problem[] {
             // A part's own name, with its number, is a title
             const partName = kind === "enum value" && /\([^)]*\d[^)]*\)$/.test(text);
             const word = partName ? undefined : capitalized(text);
-            if (word) report(token, pieces, "case", `is sentence case, but for names: "${word}" is "${word.toLowerCase()}".`);
+            if (word) report(token, kind, pieces, "case", `is sentence case, but for names: "${word}" is "${word.toLowerCase()}".`);
         } else if (kind === "description" || kind === "feature description") {
-            checkText(pieces, (code, message) => report(token, pieces, code, message), kind === "description");
+            checkText(pieces, (code, message) => report(token, kind, pieces, code, message), kind === "description");
             if (kind === "description" && restates(label, text)) {
-                report(token, pieces, "restates", `says no more than its label, "${label}": leave it out.`);
+                report(token, kind, pieces, "restates", `says no more than its label, "${label}": leave it out.`);
             }
         }
     }
-    for (const { token, pieces, std } of new FeatureReader(project).messagesIn([[module, EVERYTHING]])) {
+    for (const { token, kind, pieces, std } of new FeatureReader(project).messagesIn([[module, EVERYTHING]])) {
         if (std) continue;
-        const found = (code: string, message: string): void => report(token, pieces, code, message);
+        const found = (code: string, message: string): void => report(token, kind, pieces, code, message);
         checkText(pieces, found, true);
         const texts = variants(pieces);
         const word = capitalized(texts[0]!);
@@ -80,6 +83,12 @@ export function wordingProblems(project: Project, module: Module): Problem[] {
         if (texts.some((text) => text.startsWith("The "))) found("the", 'starts with "The", which few of std\'s errors do.');
     }
     return problems;
+}
+
+/** What a string is, as its note says: "warning message", so it doesn't read as the note's own severity. */
+function shownAs(kind: string): string {
+    if (kind === "error" || kind === "warning" || kind === "info") return `${kind} message`;
+    return kind === "name" ? "label" : kind;
 }
 
 /** What's asked of descriptions and messages both; `short` for those which are one sentence. */
@@ -92,6 +101,9 @@ function checkText(pieces: Piece[], found: (code: string, message: string) => vo
     if (repeated) found("repeated", `says "${repeated[1]}" twice.`);
     const filler = texts.map((text) => FILLER.exec(text)).find(Boolean);
     if (filler) found("filler", `has filler: leave out "${filler[0]}", or say it plainly.`);
+    const sentences = texts.flatMap((text) => text.split(/(?<=[.!?]\)?)(?:\s+|<br>)/));
+    const commas = Math.max(...sentences.map((sentence) => sentence.split(/,\s/).length - 1));
+    if (commas >= MANY_COMMAS) found("commas", `has a sentence with ${commas} commas: shorten it, or split it.`);
     if (!short) return;
     const length = Math.max(...texts.map((text) => text.length));
     if (length > MAX_LENGTH) found("length", `is ${length} characters: keep it under ${MAX_LENGTH}.`);

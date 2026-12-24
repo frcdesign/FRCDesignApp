@@ -140,10 +140,10 @@ export function testClickingAPulleysPointChoosesIt()
 {
     var definition = beltDefinition("44T");
     definition.startOffset = false;
-    definition.selectingPulley = true;
-    definition.movesPulley = true;
+    definition.selectingMoved = true;
+    definition.hasMoved = true;
     definition.pulleys = [{ "isMoved" : true }, { "isMoved" : false }, { "isMoved" : false }];
-    const changed = robotBeltManipulatorChange(newContext(), definition, { "movePulleyManipulator" : { "selectedIndices" : [2] } });
+    const changed = robotBeltManipulatorChange(newContext(), definition, { "selectMovedManipulator" : { "selectedIndices" : [2] } });
     expectEqual(mapArray(changed.pulleys, pulley => pulley.isMoved), [false, false, true]);
-    expectTrue(changed.movesPulley && !changed.selectingPulley, "It's chosen, so its movement shows");
+    expectTrue(changed.hasMoved && !changed.selectingMoved, "It's chosen, so its movement shows");
 }

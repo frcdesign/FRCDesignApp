@@ -7,7 +7,8 @@ export import(path : "core/unitSystem.fs", version : "");
 export import(path : "core/startOffset.fs", version : "");
 export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
 export import(path : "core/program.fs", version : "");
-import(path : "core/loopMove.fs", version : "");
+// Exports LoopMovement, a parameter type
+export import(path : "core/loopMove.fs", version : "");
 
 const BELT_TEETH_BOUNDS = { (unitless) : [1, 100, 1e50] } as IntegerBoundSpec;
 
@@ -16,7 +17,7 @@ const BELT_TEETH_BOUNDS = { (unitless) : [1, 100, 1e50] } as IntegerBoundSpec;
  */
 export predicate isMovePulleyBelt(definition is map)
 {
-    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt && definition.movesPulley && !definition.selectingPulley;
+    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt && definition.hasMoved && !definition.selectingMoved;
 }
 
 /**
@@ -24,15 +25,7 @@ export predicate isMovePulleyBelt(definition is map)
  */
 export predicate isSelectingPulley(definition is map)
 {
-    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt && definition.selectingPulley;
-}
-
-/**
- * Whether one of the pulleys is the one to move.
- */
-export function hasMovedPulley(definition is map) returns boolean
-{
-    return any(definition.pulleys, pulley => pulley.isMoved);
+    definition.beltMode == BeltMode.COMPLEX && !definition.openBelt && definition.selectingMoved;
 }
 
 export predicate isSimpleBelt(definition is map)
@@ -101,17 +94,6 @@ export enum SelectionType
     ROBOT_PULLEY,
     annotation { "Name" : "Pitch circle" }
     PITCH_CIRCLE
-}
-
-/**
- * How a pulley moves to fit its belt.
- */
-export enum PulleyMovement
-{
-    annotation { "Name" : "Slide" }
-    SLIDE,
-    annotation { "Name" : "Swing arm" }
-    SWING_ARM
 }
 
 export predicate selectionPredicate(definition is map)
@@ -226,7 +208,7 @@ export predicate complexBeltSelectionPredicate(definition is map)
         annotation { "Name" : "Belt side", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
         pulley.beltSide is BeltSide;
 
-        // The one Select pulley to move chose: on its item, so it's still that one when they're reordered
+        // The one to move to fit (see core/loopMove.fs)
         annotation { "Name" : "Moved", "UIHint" : ["ALWAYS_HIDDEN"] }
         pulley.isMoved is boolean;
 
@@ -253,39 +235,20 @@ export predicate complexBeltSelectionPredicate(definition is map)
  */
 export predicate movePulleyPredicate(definition is map)
 {
-    // Whether the pulley to move is being clicked
-    annotation { "Name" : "Selecting pulley", "UIHint" : ["ALWAYS_HIDDEN"] }
-    definition.selectingPulley is boolean;
-
-    // Whether one of the pulleys is the one to move (`hasMovedPulley`): set with it, as predicates can't search an array
-    annotation { "Name" : "Moves pulley", "UIHint" : ["ALWAYS_HIDDEN"] }
-    definition.movesPulley is boolean;
+    loopMoveStatePredicate(definition);
 
     annotation { "Group Name" : "Move a pulley to fit", "Collapsed By Default" : false }
     {
         annotation { "Name" : "Select pulley to move" }
-        isButton(definition.selectPulley);
+        isButton(definition.selectMoved);
 
-        if (definition.selectingPulley || definition.movesPulley)
+        if (definition.selectingMoved || definition.hasMoved)
         {
             annotation { "Name" : "Don't move a pulley" }
-            isButton(definition.clearMovedPulley);
+            isButton(definition.clearMoved);
         }
 
-        if (definition.movesPulley && !definition.selectingPulley)
-        {
-            annotation { "Name" : "Movement type", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
-            definition.pulleyMovement is PulleyMovement;
-
-            if (definition.pulleyMovement == PulleyMovement.SLIDE)
-            {
-                moveDirectionPredicate(definition);
-            }
-            else
-            {
-                movePivotPredicate(definition);
-            }
-        }
+        loopMovementPredicate(definition);
     }
 }
 

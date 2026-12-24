@@ -8,6 +8,8 @@ import(path : "core/unitSystemDisplay.fs", version : "");
 export import(path : "core/unitSystem.fs", version : "");
 export import(path : "core/startOffset.fs", version : "");
 import(path : "core/loop.fs", version : "");
+// Exports LoopMovement, a parameter type
+export import(path : "core/loopMove.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 // Exports ChainType and SprocketType, parameter types
@@ -74,7 +76,7 @@ const TARGET_ANGLE_BOUNDS = { (degree) : [0, 90, 36000] } as AngleBoundSpec;
 annotation {
         "Feature Type Name" : "Robot chain",
         "Feature Type Description" : "Create #25, #25H, #35, and 8mm roller chain around sprockets and idlers, and check its length." ~
-        "<br>See also the Robot sprocket and Robot tensioner FeatureScripts, which work with this feature directly." ~ CREDIT,
+        "<br>See also the Robot sprocket FeatureScript, which works with this feature directly." ~ CREDIT,
         "Manipulator Change Function" : "robotChainManipulatorChange",
         "Editing Logic Function" : "robotChainEditLogic",
         "Auto Assembly" : true,
@@ -168,6 +170,10 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
 
                 annotation { "Name" : "Chain side", "UIHint" : ["SHOW_LABEL"] }
                 sprocket.chainSide is ChainSide;
+
+                // The one to move to fit (see core/loopMove.fs)
+                annotation { "Name" : "Moved", "UIHint" : ["ALWAYS_HIDDEN"] }
+                sprocket.isMoved is boolean;
             }
         }
 
@@ -242,6 +248,25 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
             }
         }
 
+        if (!isSimpleChain(definition))
+        {
+            loopMoveStatePredicate(definition);
+
+            annotation { "Group Name" : "Move a sprocket to fit", "Collapsed By Default" : false }
+            {
+                annotation { "Name" : "Select sprocket to move" }
+                isButton(definition.selectMoved);
+
+                if (definition.selectingMoved || definition.hasMoved)
+                {
+                    annotation { "Name" : "Don't move a sprocket" }
+                    isButton(definition.clearMoved);
+                }
+
+                loopMovementPredicate(definition);
+            }
+        }
+
         annotation { "Group Name" : "Other options", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Add mate connectors", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
@@ -265,9 +290,16 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
         const sprockets = isSimpleChain(definition) ? getSimpleSprockets(context, id, definition, info) : getSprockets(context, definition, info);
         reportSprocketWarnings(context, id, sprockets);
         const chainPlane = sprockets.plane;
-        const circles = sprockets.circles;
         addStartOffsetManipulator(context, id, definition, chainPlane);
 
+        const isSelectingMoved = !isSimpleChain(definition) && definition.selectingMoved;
+        const movesToFit = !isSimpleChain(definition) && definition.hasMoved && !definition.selectingMoved;
+        if (isSelectingMoved)
+        {
+            addSelectMovedManipulator(context, id, chainPlane, sprockets.circles);
+            reportFeatureInfo(context, id, "Click the sprocket to move.");
+        }
+        const circles = movesToFit ? moveSprocketToFit(context, id, definition, sprockets) : sprockets.circles;
         const counterClockwise = loopCounterClockwise(circles);
         var sketch;
         try
@@ -283,10 +315,14 @@ export const robotChain = defineFeature(function(context is Context, id is Id, d
         {
             reportSimpleFit(context, id, definition, sprockets);
         }
-        else
+        else if (!isSelectingMoved)
         {
             addSideFlipManipulators(context, id, chainPlane, sketch.arcs, counterClockwise);
-            reportLength(context, id, definition, info, loopLength(circles, counterClockwise));
+            // One moved to fit fits
+            if (!movesToFit)
+            {
+                reportLength(context, id, definition, info, loopLength(circles, counterClockwise));
+            }
         }
         var tensioner;
         if (isSimpleChain(definition) && definition.inlineTensioner)
@@ -577,7 +613,7 @@ function getSimpleSprockets(context is Context, id is Id, definition is map, inf
             sprocketCircle(info, choices[0], result.faceAttributes[0], zeroVector(2) * meter),
             sprocketCircle(info, choices[1], result.faceAttributes[1], worldToPlane(plane, plane.origin + normalize(toSecond) * distance))
         ];
-    // The path at the chain's distance (with the adjustment) is what Robot tensioner tensions it to
+    // The path at the chain's distance (with the adjustment), for `LOOP_ATTRIBUTE`
     result.length = tryTwoCircleLength(radii, result.ideal);
     if (result.length == undefined)
     {
@@ -587,12 +623,38 @@ function getSimpleSprockets(context is Context, id is Id, definition is map, inf
 }
 
 /**
+ * What messages about an odd number of links end with.
+ */
+function oddLinksNote(definition is map) returns string
+{
+    return definition.links % 2 == 1 ? " An odd number of links needs an offset link." : "";
+}
+
+/**
+ * A complex chain's circles, with its chosen sprocket's or idler's moved to fit it (see `moveToFit`).
+ */
+function moveSprocketToFit(context is Context, id is Id, definition is map, sprockets is map) returns array
+{
+    const index = indexOf(mapArray(definition.sprockets, sprocket => sprocket.isMoved), true);
+    var circles = sprockets.circles;
+    circles[index].location = moveToFit(context, id, definition, "sprockets", {
+                "plane" : sprockets.plane,
+                "circles" : circles,
+                "length" : sprockets.length,
+                "name" : "chain",
+                "itemName" : "sprocket",
+                "note" : oddLinksNote(definition)
+            });
+    return circles;
+}
+
+/**
  * Reports whether a simple chain's sprockets are selected as far apart as its links make them: info if they are, and
  * if they aren't, a warning of how far apart they should be.
  */
 function reportSimpleFit(context is Context, id is Id, definition is map, sprockets is map)
 {
-    const oddNote = definition.links % 2 == 1 ? " An odd number of links needs an offset link." : "";
+    const oddNote = oddLinksNote(definition);
     if (sprockets.fits)
     {
         reportFeatureInfo(context, id, "The " ~ definition.links ~ " link chain fits the sprockets." ~ oddNote);
@@ -651,7 +713,7 @@ function getLocationPlane(context is Context, selection is Query, parameterName 
 function reportLength(context is Context, id is Id, definition is map, info is map, pathLength is ValueWithUnits)
 {
     const chainLength = info.pitch * definition.links + definition.fitAdjustment;
-    const oddNote = definition.links % 2 == 1 ? " An odd number of links needs an offset link." : "";
+    const oddNote = oddLinksNote(definition);
     if (withinDisplayPrecision(definition, pathLength, chainLength))
     {
         reportFeatureInfo(context, id, "The " ~ definition.links ~ " link chain fits the sprockets." ~ oddNote);
@@ -659,10 +721,10 @@ function reportLength(context is Context, id is Id, definition is map, info is m
     }
     const tooLong = chainLength > pathLength;
     // The 100 link chain is 0.25 in too long for the sprockets: 98 links are closest. Get the distance close, then
-    // use Robot tensioner to make it exact.
+    // move a sprocket to fit.
     reportFeatureWarning(context, id, "The " ~ definition.links ~ " link chain is " ~ makeValueString(definition.unitSystem, abs(chainLength - pathLength)) ~
             " too " ~ (tooLong ? "long" : "short") ~ " for the sprockets: " ~ closestLinks(info, pathLength - definition.fitAdjustment) ~
-            " links are closest. Get the distance close, then use Robot tensioner to make it exact." ~ oddNote, ["links"]);
+            " links are closest. Get the distance close, then move a sprocket to fit." ~ oddNote, ["links"]);
 }
 
 /**
@@ -1099,6 +1161,7 @@ export function robotChainManipulatorChange(context is Context, definition is ma
             definition.sprockets[index].chainSide = side == ChainSide.INSIDE ? ChainSide.OUTSIDE : ChainSide.INSIDE;
         }
     }
+    definition = selectMovedManipulatorChange(definition, "sprockets", newManipulators);
     return startOffsetManipulatorChange(definition, newManipulators);
 }
 
@@ -1111,6 +1174,7 @@ export function robotChainEditLogic(context is Context, id is Id, oldDefinition 
     specifiedParameters is map, hiddenBodies is Query, clickedButton is string) returns map
 {
     definition.isCustomTensioner = isCustomTensionerChosen(definition);
+    definition = selectMovedEditLogic(definition, "sprockets", clickedButton);
     const pitch = getChainInfo(definition.chainType).pitch;
     const kindOf = function(selection is Query)
         {

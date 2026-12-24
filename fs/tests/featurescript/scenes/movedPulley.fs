@@ -26,8 +26,8 @@ export function scene(context is Context, id is Id) returns map
     return {
             "beltMode" : BeltMode.COMPLEX,
             "pulleys" : [pulley("one", false), pulley("two", false), pulley("three", true)],
-            "movesPulley" : true,
-            "pulleyMovement" : PulleyMovement.SLIDE,
+            "hasMoved" : true,
+            "loopMovement" : LoopMovement.SLIDE,
             "moveDirection" : sketchEntityQuery(id + "sketch", EntityType.EDGE, "direction"),
             "movePivot" : point("pivot")
         };

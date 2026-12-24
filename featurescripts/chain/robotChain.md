@@ -4,10 +4,10 @@ Makes #25, #25H, #35, or 8mm (05B, goBILDA's) roller chain around sprockets and 
 sprocket's pitch circle (or an idler, with the chain's rollers on it), with lines tangent between them. Simple chains go
 around two sprockets, the second as far from the first as the chain's links make it; complex ones go around any
 sprockets and idlers where they're selected, and the feature says whether the chain's links fit that path, and how many
-would. An inline tensioner (a turnbuckle or the like, holding a section of the chain straight) can be shown on either
-run of a simple chain, with how far the sprockets can turn before it reaches one, and where it is at a target angle.
-It's one of FRCDesign's tensioners, declared for Auto Assembly, or a custom length. Robot sprocket makes sprockets where
-the chain goes, and Robot tensioner finds where to put a sprocket or idler for it to fit exactly.
+would, or moves one of them, along a direction or on a swing arm, for the chain to fit. An inline tensioner (a
+turnbuckle or the like, holding a section of the chain straight) can be shown on either run of a simple chain, with how
+far the sprockets can turn before it reaches one, and where it is at a target angle. It's one of FRCDesign's tensioners,
+declared for Auto Assembly, or a custom length. Robot sprocket makes sprockets where the chain goes.
 
 | File | What it is |
 | --- | --- |
@@ -15,6 +15,7 @@ the chain goes, and Robot tensioner finds where to put a sprocket or idler for i
 | `chainCommon.fs` | Chain sizes, sprockets' geometry, and the attributes Robot chain and Robot sprocket read of each other's |
 | `tensionerProducts.ts` | The tensioners for each chain (generating `tensionerProducts.gen.fs`), from FRCDesign's tensioners part set (`../tensioners/`) |
 | `../core/loop.fs` | The path around circles, its length, how far apart two circles are for a path's length, the attribute Robot tensioner reads, and what a selected location is (shared with Robot belt) |
+| `../core/loopMove.fs` | Moving a sprocket along a direction or around a pivot, and choosing it (shared with Robot belt) |
 | `../core/boundary.fs` | Lines tangent between circles, and arcs around them |
 | `../core/startOffset.fs` | The starting offset |
 | `../core/location.fs` | A selection's plane: a sketch point's, mate connector's, circle's, or cylinder's (shared with Robot sprocket, belt, and pulley) |
@@ -37,6 +38,9 @@ Its material is steel, and its appearance steel gray.
 
 Custom tensioner (`isCustomTensioner`), set by editing logic (`isCustomTensionerChosen`): the Tensioner chosen is
 Custom, or the chain is 8mm, which none of the set fits. It shows Tensioner length, in place of Show preview.
+
+Move a sprocket to fit's (`core/loopMove.fs`): Selecting moved (`selectingMoved`), while its sprocket's being clicked;
+Has moved (`hasMoved`), when one's chosen; and each sprocket's own Moved (`isMoved`), on the one chosen.
 
 Editing logic also sets the shown Location types (see Execution order).
 
@@ -62,15 +66,28 @@ Editing logic also sets the shown Location types (see Execution order).
 | A selected sprocket or idler isn't lined up with the first: the chain goes around where it is in the first one's plane. | a sprocket's plane isn't the first's (or coplanar with it) | those `location`s |
 | A sprocket has an odd number of teeth, which few sold sprockets have: check that one's available. | a sprocket's entered Teeth, or its pitch circle's, are odd (not a Robot sprocket's, which Robot sprocket made) | those `teeth` (or the pitch circle's `location`) |
 | The `<links>` link chain fits the sprockets. | Complex: the path is the chain's length (to the display's precision); Simple: the sprockets are selected as far apart as the chain makes them (to the display's precision) | |
-| The `<links>` link chain is `<distance>` too long for the sprockets: `<closest>` links are closest. Get the distance close, then use Robot tensioner to make it exact. | Complex, it isn't (or "too short") | `links` |
+| The `<links>` link chain is `<distance>` too long for the sprockets: `<closest>` links are closest. Get the distance close, then move a sprocket to fit. | Complex, it isn't (or "too short") | `links` |
 | To use this chain, update the part studio so the distance between the sprockets is `<distance>` | Simple, the sprockets aren't selected that far apart: sprocket two is put that far from sprocket one, toward its selection | `sprocketTwoLocation` |
+| Click the sprocket to move. | Select sprocket to move was clicked | a point on each sprocket and idler |
+| The `<item name>` moves `<move>` as shown to fit the `<name>`.`<note>` | Move a sprocket to fit, Slide (Swing arm: "swings") | an arrow, the swing arm before (orange) and after (green), and the moved sprocket's circle |
+| The `<item name>` fits the `<name>`.`<note>` | Move a sprocket to fit, but it needn't move (to the display's strict precision) | |
+| Moving the `<item name>` that way doesn't make the `<name>` fit: try another direction, or another `<name>`. | Slide, no fit along the direction | `moveDirection`, it, every sprocket's circle |
+| Swinging the `<item name>` around the pivot doesn't make the `<name>` fit: try another pivot, or another `<name>`. | Swing arm, no fit within half a turn either way | `movePivot`, it, every sprocket's circle |
+| Select a direction to move it in. | Slide, with no direction | `moveDirection` |
+| Select an edge, axis, or face to move it along (or a face to move it out of). | no direction can be found from it | `moveDirection`, it |
+| The direction can't be across the belt or chain: it has to move in its plane. | the direction is the chain's plane's normal | `moveDirection`, it |
+| Select what the swing arm turns around. | Swing arm, with no pivot | `movePivot` |
+| Select a point, mate connector, circle, or cylinder for the pivot. | the pivot isn't one | `movePivot`, it |
+| The pivot can't be at the center of what it moves. | the pivot's where the sprocket is | `movePivot`, it |
 | The tensioner is `<distance>` longer than the chain between the sprockets. | Inline tensioner, longer than its run's line | `tensioner25` or `tensioner35` (or a custom one's `tensionerLength`), the tensioner in red |
 | The tensioner reaches a sprocket after sprocket one turns `<angle>`, short of the target angle. | Show target angle, and the target's travel is past the farthest (or "sprocket two", as Target sprocket) | `targetAngle`, the tensioner there in red |
 | The tensioner can travel `<distance>` before it reaches a sprocket: `<angle>` of sprocket one, `<angle>` of sprocket two. | Inline tensioner, otherwise | the tensioner (blue), at its farthest (orange, with each sprocket's angle's arc), and at the target angle (green) |
 
 The tensioner's info ends with "FRCDesign's library doesn't have this tensioner yet, so it isn't declared for Auto
-Assembly." until its part set is released. The chain's length messages, and Simple's distance, end with "An odd number
-of links needs an offset link." for an odd number of links. `<angle>` is in degrees, to a tenth.
+Assembly." until its part set is released. The chain's length messages, Simple's distance, and Move a sprocket to
+fit's info, end with "An odd number of links needs an offset link." for an odd number of links. `<angle>` is in degrees,
+to a tenth. The `<item name>` is "sprocket" and the `<name>` "chain", and `<move>` a distance, or a swing arm's angle in
+degrees, to a hundredth. `<note>` is that ending.
 
 Simple's distance has no period after it, as Robot belt's hasn't, to copy it.
 
@@ -88,15 +105,19 @@ shows its warning over the tensioner's info.
    one teeth, and the same for sprocket two; Complex: Sprockets (each: Location type, Location, then (but for a Robot
    sprocket) Type, and Teeth or Idler diameter, and Chain side); the starting offset, Chain type, Links, Select closest
    links, Inline tensioner (Simple: Tensioner, from the chain's own table, with Show preview, or Tensioner length for a
-   custom one; Other chain run, Opposite end, and Show target angle, with its Target sprocket and Target angle), Add
-   mate connectors, and Center to center adjustment (Simple) or Chain fit adjustment (Complex).
+   custom one; Other chain run, Opposite end, and Show target angle, with its Target sprocket and Target angle), Move a
+   sprocket to fit (Complex: Select sprocket to move, Don't move a sprocket, and once one's chosen, Movement type, with
+   its Direction or Pivot), Add mate connectors, and Center to center adjustment (Simple) or Chain fit adjustment
+   (Complex).
 2. **Editing logic** (`robotChainEditLogic`):
    1. Custom tensioner is set from the Tensioner chosen.
-   2. For each sprocket (Simple's two, or Complex's items) whose location is new or changed (`selectionChanged`, or
+   2. Select sprocket to move and Don't move a sprocket start and stop choosing one, and one that's been deleted moves no
+      more (`selectMovedEditLogic`).
+   3. For each sprocket (Simple's two, or Complex's items) whose location is new or changed (`selectionChanged`, or
       `areQueriesEquivalent` for Simple's), `locationKind` sets its Location type: Robot sprocket for a part or mate
       connector with a `SprocketAttribute`, Pitch circle for a circle the size of a sprocket with a whole number of
       teeth (`pitchCircleTeeth`, within 0.01), and Center for anything else.
-   3. Select closest links sets Links to `closestLinks` of `selectedPathLength`: the path's length around the
+   4. Select closest links sets Links to `closestLinks` of `selectedPathLength`: the path's length around the
       sprockets where they're selected, less the fit adjustment (Complex), or around Simple's two at their selected
       distance less the center to center adjustment. The even number nearest it, as chain is joined with a master
       link.
@@ -121,12 +142,17 @@ shows its warning over the tensioner's info.
       Pitch circles of a fraction of teeth, Robot sprockets for another chain's sprockets, sprockets not in the
       first's plane, and odd entered teeth (or pitch circles of them) are reported as warnings
       (`reportSprocketWarnings`). Odd tooth sprockets work, but few are sold.
-   2. `sketchLoop` (`core/loop.fs`) sketches the path, around the sprockets in the order they're listed.
-   3. Complex: a flip manipulator on each arc swaps its sprocket's chain side; `reportLength` compares the chain's
-      length (links times pitch, plus the fit adjustment) with the path's (`loopLength`), as info or a warning.
+   2. Complex, while its sprocket to move is being chosen: a point manipulator on each. Once it is, `moveToFit`
+      (`core/loopMove.fs`) moves its circle to where the path is its length, nearest where it's selected: along
+      Direction (`slideMove`), or around Pivot (`swingMove`, up to half a turn either way), by `nearestRoot`. The rest
+      of the feature uses it there.
+   3. `sketchLoop` (`core/loop.fs`) sketches the path, around the sprockets in the order they're listed.
+   4. Complex: a flip manipulator on each arc swaps its sprocket's chain side (but not while the sprocket to move is
+      being chosen); `reportLength` compares the chain's length (links times pitch, plus the fit adjustment) with the
+      path's (`loopLength`), as info or a warning, unless one's moved to fit.
       Simple: `reportSimpleFit` reports whether the sprockets were selected as far apart as the chain makes them, as
       info, or a warning of the distance.
-   4. Simple, with Inline tensioner (`showInlineTensioner`): `chosenTensioner` gives its ends along the chain, from its
+   5. Simple, with Inline tensioner (`showInlineTensioner`): `chosenTensioner` gives its ends along the chain, from its
       connector, and how far it goes across it, by its pieces, or by a custom one's length. `tensionerRun` finds its
       run, the line of the path from sprocket one to sprocket two (or back, with Other chain run), its end of it (the
       start, or the end with Opposite end), and how far it can travel along it: the run's length less its own. As it
@@ -137,17 +163,18 @@ shows its warning over the tensioner's info.
       around), and with Show target angle, where it is once Target sprocket's turned the target angle (green, with a
       spoke on the arc; red, and a warning, past its farthest). A flip manipulator at it, along the run, moves it to the
       run's other end (Opposite end).
-   5. `createChain` thickens the path by the plates' height (half to each side) and extrudes it as wide as the chain,
+   6. `createChain` thickens the path by the plates' height (half to each side) and extrudes it as wide as the chain,
       both ways from its plane: the chain's envelope, not its links. Its curved faces around each sprocket (tracked
       from the path's arcs) get that sprocket's `ChainFaceAttribute`, for Robot sprocket.
-   6. `LOOP_ATTRIBUTE` is set on it (its plane, circles, and the length its path should be, for Robot tensioner),
+   7. `LOOP_ATTRIBUTE` is set on it (its plane, circles, and the length its path should be, for Robot tensioner),
       its properties, and a mate connector at each sprocket's center (with its `ChainFaceAttribute` too).
-   7. A tensioner from the set, if it fits its run, is declared for Auto Assembly (`declareTensioner`) by a mate
+   8. A tensioner from the set, if it fits its run, is declared for Auto Assembly (`declareTensioner`) by a mate
       connector on the chain, `<featureId>.tensioner`: where the tensioner's own is, at its end of the run, with X along
       the chain and Z out of its plane. Until the set is released, nothing is declared. Show preview draws a box for
       each of its pieces.
 4. **Manipulator change** (`robotChainManipulatorChange`): the inline tensioner's flip manipulator sets Opposite end;
-   otherwise, the chain side flip manipulators (Complex's), and the starting offset's.
+   otherwise, the chain side flip manipulators, and the point of the sprocket to move (Complex's), and the starting
+   offset's.
 
 The path goes around pitch circles, as chain length formulas do: a chain on a sprocket is really a polygon of its
 links, a little shorter than the arc it wraps (about 1% at 12 teeth, and less on bigger sprockets).

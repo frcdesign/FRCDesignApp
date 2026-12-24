@@ -81,8 +81,18 @@ it("check notes wording, and fails on a strings file which is out of date", asyn
     expect(await main(["check"])).toBe(0);
     expect(capsys.readouterr().out).not.toContain("[wording-period]");
     expect(await main(["check", "--wording"])).toBe(0);
-    expect(capsys.readouterr().out).toContain('info: "Select an edge" doesn\'t end with a period. [wording-period]');
+    expect(capsys.readouterr().out).toContain('info: error message "Select an edge" doesn\'t end with a period. [wording-period]');
 
+    writeFile(`${repo}/featurescripts/feature.fs`, feature("Select an edge, face, or point. Then, a plane."));
+    expect(await main(["check", "--wording", "--fix"])).toBe(0);
+    expect(capsys.readouterr().out).toContain("has a sentence with 2 commas: shorten it, or split it. [wording-commas]");
+    writeFile(`${repo}/featurescripts/feature.fs`, feature("Select an edge, or a face. Then, a plane."));
+    expect(await main(["check", "--wording", "--fix"])).toBe(0);
+    expect(capsys.readouterr().out).not.toContain("wording-commas");
+
+    writeFile(`${repo}/featurescripts/feature.fs`, feature("Select an edge"));
+    expect(await main(["gen"])).toBe(0);
+    capsys.readouterr();
     const ignored = feature("Select an edge").replace("{ throw", "// fs check: ignore wording (why)\n    { throw");
     writeFile(`${repo}/featurescripts/feature.fs`, ignored);
     expect(await main(["check"])).toBe(0);

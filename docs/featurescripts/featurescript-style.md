@@ -802,7 +802,8 @@ Onshape warns about a variable which is set but never used. Name one you don't n
 - Notes on wording to review, which don't fail it (see [Strings files](fs-cli.md#strings-files)): a capital in a label or
   message which isn't a name's (`wording-case`), no period at the end of a description or message (`wording-period`),
   filler like "whether to" and "in order to" (`wording-filler`), over 120 characters (`wording-length`), a second idea
-  tacked on by "so", "which" or "rather than" (`wording-clause`), a description which says no more than its label
+  tacked on by "so", "which" or "rather than" (`wording-clause`), a sentence with two or more commas
+  (`wording-commas`), a description which says no more than its label
   (`wording-restates`), and a message starting with "The" (`wording-the`).
 - No map keys written as bare names which are also constants or variables (`{ KEY : 1 }` is the string `"KEY"`;
   write `{ (KEY) : 1 }` to use KEY's value).

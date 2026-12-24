@@ -3,7 +3,7 @@ Generated from robotChain.fs by `fs gen` -- DO NOT EDIT
 Robot chain
 ===========
 Create #25, #25H, #35, and 8mm roller chain around sprockets and idlers, and check its length.
-See also the Robot sprocket and Robot tensioner FeatureScripts, which work with this feature directly.
+See also the Robot sprocket FeatureScript, which works with this feature directly.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -52,6 +52,12 @@ Dialog
         Target sprocket: Sprocket one | Sprocket two
         Target angle
             "How far the sprocket turns from where it's modeled: the tensioner's shown where it is then."
+    [Move a sprocket to fit]
+        Select sprocket to move
+        Don't move a sprocket
+        Movement type: Slide | Swing arm
+        Direction
+        Pivot
     [Other options]
         Add mate connectors
         Center to center adjustment
@@ -59,6 +65,7 @@ Dialog
             "How much longer the path around the sprockets should be than the chain: positive for a looser chain."
 
 Messages
+    info:    Click the sprocket to move.
     error:   Select a sprocket made by Robot sprocket, or one of its mate connectors.
     error:   Select a circle the size of the sprocket's pitch circle.
     error:   The selected pitch circle is too small for the chain.
@@ -77,7 +84,7 @@ Messages
     warning: A selected sprocket or idler isn't lined up with the first: the chain goes around where it is in the first one's plane.
     warning: A sprocket has an odd number of teeth, which few sold sprockets have: check that one's available.
     error:   Select a sketch point, mate connector, circle, or cylinder (or set the location type to Robot sprocket).
-    warning: The <links> link chain is <value> too <long|short> for the sprockets: <closest links> links are closest. Get the distance close, then use Robot tensioner to make it exact. [An odd number of links needs an offset link.]
+    warning: The <links> link chain is <value> too <long|short> for the sprockets: <closest links> links are closest. Get the distance close, then move a sprocket to fit. [An odd number of links needs an offset link.]
     warning: The tensioner is <travel> longer than the chain between the sprockets.
     warning: The tensioner reaches a sprocket after sprocket <one|two> turns <angle>, short of the target angle.
     info:    The tensioner can travel <travel> before it reaches a sprocket: <angle> of sprocket one, <angle> of sprocket two. [FRCDesign's library doesn't have this tensioner yet, so it isn't declared for Auto Assembly.]
@@ -89,6 +96,18 @@ Messages from core/boundary.fs
 
 Messages from core/coreUtils.fs
     error:   Expected a sketch vertex or mate connector.
+
+Messages from core/loopMove.fs
+    error:   Select a direction to move it in.
+    error:   Select an edge, axis, or face to move it along (or a face to move it out of).
+    error:   The direction can't be across the belt or chain: it has to move in its plane.
+    error:   Select what the swing arm turns around.
+    error:   Select a point, mate connector, circle, or cylinder for the pivot.
+    error:   The pivot can't be at the center of what it moves.
+    error:   Swinging the <item name> around the pivot doesn't make the <name> fit: try another pivot, or another <name>.
+    error:   Moving the <item name> that way doesn't make the <name> fit: try another direction, or another <name>.
+    info:    The <item name> fits the <name>.<note>
+    info:    The <item name> <swings|moves> <move> as shown to fit the <name>.<note>
 
 Messages from core/startOffset.fs
     error:   Selected start offset bound entity is not planar.  (Onshape's)

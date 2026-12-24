@@ -524,7 +524,7 @@ plain from the code. `fs check` reports a strings file which is out of date.
 
 Some wording is worth a second look: `wording-...` notes, whose rules are in the style guide's "What `fs check`
 enforces". They're for the user to review, and never fail `fs check`, which only counts them. `fs check --wording` lists
-them, and `fs audit` lists a file's under **Wording to review**. Many are fine as they are:
+them, each saying whether its string is an error, warning, info message, label or description, and `fs audit` lists a file's under **Wording to review**. Many are fine as they are:
 
 - For a string you add or change, reword it if the note's right, or leave it and show the user the note.
 - Don't reword other strings unasked.

@@ -139,29 +139,33 @@ function moved(made: FeatureRun, pattern: RegExp): number {
     return Number(pattern.exec(made.status!)![1]);
 }
 
-it("moves the pulley clicked, along a direction or on a swing arm, until the belt fits", () => {
-    const slide = run("released/belt/robotBelt.fs", "movedPulley");
-    const across = (made: FeatureRun): number => sizes(made)[2]!;
-    const distance = moved(slide, /^The pulley moves ([\d.]+) in as shown to fit the belt\.$/);
+const BELT = "released/belt/robotBelt.fs";
+
+it.each([
+    [BELT, "movedPulley", "pulley", "belt"],
+    [CHAIN, "movedSprocket", "sprocket", "chain"]
+])("%s moves the one clicked, along a direction or on a swing arm, until it fits", (path, scene, item, loop) => {
+    const slide = run(path, scene);
+    const distance = moved(slide, new RegExp(`^The ${item} moves ([\\d.]+) in as shown to fit the ${loop}\\.$`));
     expect(distance).toBeGreaterThan(0);
-    const swing = run("released/belt/robotBelt.fs", "movedPulley", { pulleyMovement: "SWING_ARM" });
-    const angle = moved(swing, /^The pulley swings ([\d.]+)° as shown to fit the belt\.$/);
+    const swing = run(path, scene, { loopMovement: "SWING_ARM" });
+    const angle = moved(swing, new RegExp(`^The ${item} swings ([\\d.]+)° as shown to fit the ${loop}\\.$`));
     // The arm is 3 in. long, across the direction: about as far either way
     expect(3 * Math.sin((angle * Math.PI) / 180)).toBeCloseTo(distance, 1);
-    expect(across(swing)).toBeCloseTo(across(slide), 1);
-}, 60_000);
-
-it("asks for the pulley to move, with the belt around where they're selected", () => {
-    const made = run("released/belt/robotBelt.fs", "movedPulley", { selectingPulley: "true" });
-    expect(made.status).toBe("Click the pulley to move.");
-    expect(made.model.debugEntities).toEqual([]);
+    expect(sizes(swing)[2]).toBeCloseTo(sizes(slide)[2]!, 1);
 }, 60_000);
 
 it.each([
-    ["MOVE", /^Move it ([\d.]+) in as shown \(against the direction\) to fit the test chain\.$/, 0.5],
-    ["SWING", /^Swing it ([\d.]+)° as shown to fit the test chain\.$/, (Math.acos((5.5 ** 2 - 18) / 18) * 180) / Math.PI]
-])("runs Robot tensioner's %s on a loop whose second circle is half an inch too far", (adjustmentType, pattern, expected) => {
-    expect(moved(run("released/tensioner/robotTensioner.fs", "loop", { adjustmentType }), pattern)).toBeCloseTo(expected, 2);
+    [BELT, "movedPulley", "pulley"],
+    [CHAIN, "movedSprocket", "sprocket"]
+])("%s asks for the one to move, around where they're selected", (path, scene, item) => {
+    const made = run(path, scene, { selectingMoved: "true" });
+    expect(made.status).toBe(`Click the ${item} to move.`);
+    expect(made.model.debugEntities).toEqual([]);
+}, 60_000);
+
+it("moves a sprocket to fit a chain of an odd number of links, which it still notes", () => {
+    expect(run(CHAIN, "movedSprocket", { links: "117" }).status).toMatch(/to fit the chain\. An odd number of links needs an offset link\.$/);
 }, 60_000);
 
 it("previews an inline tensioner from FRCDesign's set, and leaves nothing of it behind", () => {

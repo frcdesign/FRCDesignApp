@@ -17,7 +17,8 @@ export function scene(context is Context, id is Id) returns map
                     "selectionType" : SprocketSelectionType.CENTER,
                     "sprocketType" : SprocketType.SPROCKET,
                     "teeth" : teeth,
-                    "chainSide" : ChainSide.INSIDE
+                    "chainSide" : ChainSide.INSIDE,
+                "isMoved" : false
                 };
         };
     return { "chainMode" : ChainMode.COMPLEX, "sprockets" : [sprocket("one", 60), sprocket("two", 16)] };

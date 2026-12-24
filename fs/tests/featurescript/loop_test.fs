@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/loop.fs", version : "");
+import(path : "core/loopMove.fs", version : "");
 import(path : "testing.fs", version : "");
 
 function circle(x is number, y is number, radius is number, flipped is boolean) returns BoundaryCircle
@@ -88,4 +89,20 @@ export function testTwoCircleDistanceTooShort()
 {
     // Shorter than around the circles
     expectEqual(twoCircleDistance([1 * inch, 1 * inch], 5 * inch, 0 * meter), undefined);
+}
+
+export function testChoosingTheOneToMove()
+{
+    const choose = (definition, button) => selectMovedEditLogic(definition, "items", button);
+    var definition = choose({ "items" : [{ "isMoved" : false }, { "isMoved" : false }], "hasMoved" : false, "selectingMoved" : false }, "selectMoved");
+    expectTrue(definition.selectingMoved && !definition.hasMoved, "None's clicked yet");
+    definition = selectMovedManipulatorChange(definition, "items", { "selectMovedManipulator" : { "selectedIndices" : [1] } });
+    expectEqual(definition.items, [{ "isMoved" : false }, { "isMoved" : true }]);
+    expectTrue(definition.hasMoved && !definition.selectingMoved, "One's clicked");
+
+    expectEqual(choose(definition, "clearMoved").items, [{ "isMoved" : false }, { "isMoved" : false }]);
+    expectEqual(choose(definition, "clearMoved").hasMoved, false);
+    // The one chosen, deleted
+    definition.items = [definition.items[0]];
+    expectEqual(choose(definition, "").hasMoved, false);
 }

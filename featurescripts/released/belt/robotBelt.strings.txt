@@ -3,7 +3,7 @@ Generated from robotBelt.fs by `fs gen` -- DO NOT EDIT
 Robot belt
 ==========
 Create GT2, HTD, and RT25 belts and position and size them automatically based on model geometry.
-See also the Robot pulley and Robot tensioner FeatureScripts, which work with this feature directly.
+See also the Robot pulley FeatureScript, which works with this feature directly.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -71,7 +71,7 @@ Dialog
 Messages
     info:    Click the pulley to move.
     error:   Select where the belt ends.
-    error:   An open belt's teeth face its pulleys, and its back its idlers, so its pulleys must all be on one side of it, and its idlers on the other.
+    error:   Put all the pulleys on one side of the belt, and all the idlers on the other.
     info:    The belt is <length> long: <value> teeth.
     info:    The selected belt has a <center to center> center to center distance.
     error:   Select a sketch point, circle, mate connector, or Robot pulley to use for pulley one.
@@ -94,14 +94,10 @@ Messages
     error:   Select a sketch point, circle, or mate connector.
     warning: To use this belt, update the part studio so the distance between your selections is <center to center>
     info:    The closest belt, a <belt teeth>T <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> belt, fits the selections.
-    warning: No belt is on pitch for the selections: the closest, a <belt teeth>T <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> belt, puts the pulleys <ideal center to center> apart
+    warning: No belt is on pitch for the selections: the closest, a <belt teeth>T <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> belt, puts the pulleys <ideal center to center> apart.
     info:    Your selections match the selected <belt teeth>T belt. Note you may still want to design an adjustable tensioner to ensure proper fit.
-    warning: The selected belt is <value> too <long|short>. To use this belt, get the distance close by selecting a <smaller|larger> belt and/or <increasing|decreasing> the total perimeter, then use Robot tensioner to compute an exact solution.
+    warning: The selected belt is <value> too <long|short>. To use this belt, get the distance close by selecting a <smaller|larger> belt and/or <increasing|decreasing> the total perimeter, then move a pulley to fit.
     error:   The selected belt is too small for its pulleys.
-    error:   Swinging the pulley around the pivot doesn't make the belt fit: try another pivot, or another belt.
-    error:   Moving the pulley that way doesn't make the belt fit: try another direction, or another belt.
-    info:    The pulley fits the belt where it is.
-    info:    The pulley <swings |moves ><move> as shown to fit the belt.
     error:   There's no path around the selections.
 
 Messages from core/boundary.fs
@@ -123,6 +119,10 @@ Messages from core/loopMove.fs
     error:   Select what the swing arm turns around.
     error:   Select a point, mate connector, circle, or cylinder for the pivot.
     error:   The pivot can't be at the center of what it moves.
+    error:   Swinging the <item name> around the pivot doesn't make the <name> fit: try another pivot, or another <name>.
+    error:   Moving the <item name> that way doesn't make the <name> fit: try another direction, or another <name>.
+    info:    The <item name> fits the <name>.<note>
+    info:    The <item name> <swings|moves> <move> as shown to fit the <name>.<note>
 
 Messages from core/startOffset.fs
     error:   Selected start offset bound entity is not planar.  (Onshape's)
