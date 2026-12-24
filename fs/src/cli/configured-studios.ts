@@ -71,7 +71,27 @@ export class Option implements OptionFields {
     }
 }
 
-export type InputKind = "enum" | "length" | "switch" | "boolean" | "variable" | "text";
+export type InputKind = "enum" | "length" | "switch" | "boolean" | "variable" | "quantity" | "text";
+
+/** A unit a quantity's typed in, by the name typed: Onshape's name for it, what it measures, and its size in base units. */
+export const UNITS: Readonly<Record<string, { name: string; type: "LENGTH" | "ANGLE"; size: number }>> = {
+    in: { name: "inch", type: "LENGTH", size: 0.0254 },
+    mm: { name: "millimeter", type: "LENGTH", size: 0.001 },
+    cm: { name: "centimeter", type: "LENGTH", size: 0.01 },
+    m: { name: "meter", type: "LENGTH", size: 1 },
+    ft: { name: "foot", type: "LENGTH", size: 0.3048 },
+    yd: { name: "yard", type: "LENGTH", size: 0.9144 },
+    deg: { name: "degree", type: "ANGLE", size: Math.PI / 180 },
+    rad: { name: "radian", type: "ANGLE", size: 1 }
+};
+
+/** A quantity as Onshape takes one (`0.5 in`, `25 deg`); undefined for anything else. */
+export function parseQuantity(text: string): { value: number; unit: string } | undefined {
+    const match = /^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*([a-z]+)\s*$/.exec(text);
+    if (match === null) return undefined;
+    const unit = Object.keys(UNITS).find((id) => id === match[2] || UNITS[id]!.name === match[2]);
+    return unit === undefined ? undefined : { value: Number(match[1]), unit };
+}
 
 export interface InputFields {
     /** The input's id, which configurations are encoded with (`size=NO_10_32;washer=true`). */
@@ -83,13 +103,16 @@ export interface InputFields {
     /**
      * A List of `options` configuring an enum (`enumName` its type), a length, or a boolean (`switch`: options `false`
      * and `true`, which unlike a checkbox's can show by any number of conditions), a checkbox configuring a boolean, or
-     * a variable typed in, which the feature's parameter reads (`#<id>`): an integer from `min` to `max`, or any text
-     * (`text`), which an `isAnything` parameter reads.
+     * a variable typed in, which the feature's parameter reads (`#<id>`): an integer from `min` to `max` (`variable`),
+     * a length or angle from `min` to `max` in `unit` (`quantity`), or any text (`text`), which an `isAnything`
+     * parameter reads.
      */
     kind?: InputKind | undefined;
-    /** A variable's range. */
+    /** A variable's or quantity's range. */
     min?: number | undefined;
     max?: number | undefined;
+    /** What a quantity's range is in, and what it's shown in where a document's units aren't known: one of `UNITS`. */
+    unit?: string | undefined;
     enumName?: string | undefined;
     default?: string | undefined;
     /**
@@ -111,6 +134,7 @@ export class Input {
     readonly shownWhen?: Combinations | undefined;
     readonly min?: number | undefined;
     readonly max?: number | undefined;
+    readonly unit?: string | undefined;
 
     constructor(fields: InputFields) {
         this.id = fields.id;
@@ -123,6 +147,7 @@ export class Input {
         this.shownWhen = fields.shownWhen ?? undefined;
         this.min = fields.min ?? undefined;
         this.max = fields.max ?? undefined;
+        this.unit = fields.unit ?? undefined;
         this.check();
     }
 
@@ -135,22 +160,28 @@ export class Input {
             return;
         }
         if (this.kind === "text") {
-            if (this.options.length || this.shownWhen !== undefined) {
-                throw new Error(`Input ${this.id} is text: it has no options, and always shows`);
-            }
+            if (this.options.length) throw new Error(`Input ${this.id} is text: it has no options`);
             if (this.default === undefined) throw new Error(`Input ${this.id} is text, so it needs a default`);
             return;
         }
         if (this.kind === "variable") {
             const [min, max] = [this.min, this.max];
-            if (this.options.length || this.shownWhen !== undefined) {
-                throw new Error(`Input ${this.id} is a variable: it has no options, and always shows`);
-            }
+            if (this.options.length) throw new Error(`Input ${this.id} is a variable: it has no options`);
             if (min === undefined || max === undefined || !Number.isInteger(min) || !Number.isInteger(max) || min > max) {
                 throw new Error(`Input ${this.id} is a variable, so it needs an integer min and max`);
             }
             if (!isIntegerIn(this.default, min, max)) {
                 throw new Error(`Input ${this.id} has default ${repr(this.default)}, which isn't an integer from ${min} to ${max}`);
+            }
+            return;
+        }
+        if (this.kind === "quantity") {
+            if (this.options.length) throw new Error(`Input ${this.id} is a quantity: it has no options`);
+            if (this.min === undefined || this.max === undefined || this.min > this.max || UNITS[this.unit ?? ""] === undefined) {
+                throw new Error(`Input ${this.id} is a quantity, so it needs a min, a max and their unit`);
+            }
+            if (this.default === undefined || this.quantityIn(this.default) === undefined) {
+                throw new Error(`Input ${this.id} has default ${repr(this.default)}, which isn't ${this.takesWhat()}`);
             }
             return;
         }
@@ -176,7 +207,7 @@ export class Input {
 
     get defaultOption(): string {
         if (this.kind === "boolean") return this.default || "false";
-        if (this.kind === "variable" || this.kind === "text") return this.default!;
+        if (this.typed) return this.default!;
         return this.default || this.options[0]!.id;
     }
 
@@ -186,7 +217,30 @@ export class Input {
 
     /** Whether it's typed in, so has no options. */
     get typed(): boolean {
-        return this.kind === "variable" || this.kind === "text";
+        return this.kind === "variable" || this.kind === "quantity" || this.kind === "text";
+    }
+
+    /** A quantity's value in its own unit, if it's one the input takes. */
+    private quantityIn(value: string): number | undefined {
+        const parsed = parseQuantity(value);
+        const [unit, own] = [UNITS[parsed?.unit ?? ""], UNITS[this.unit!]!];
+        if (parsed === undefined || unit?.type !== own.type) return undefined;
+        // Rounded past what converting it loses, so a range's ends are in it in any unit
+        const converted = parsed.unit === this.unit ? parsed.value : Number(((parsed.value * unit.size) / own.size).toPrecision(12));
+        return converted >= this.min! && converted <= this.max! ? converted : undefined;
+    }
+
+    /** A value it takes, as a configuration holds it: a number or quantity spelled one way, its quantity in its own unit. */
+    spelled(value: string): string {
+        if (this.kind === "variable") return String(Number(value));
+        return this.kind === "quantity" ? `${this.quantityIn(value)} ${this.unit}` : value;
+    }
+
+    /** What a typed input takes, for errors: `an integer from 10 to 500`. */
+    takesWhat(): string {
+        if (this.kind === "text") return "text";
+        const unit = this.unit === undefined ? "" : ` ${this.unit}`;
+        return `${this.kind === "variable" ? "an integer" : UNITS[this.unit!]!.type === "ANGLE" ? "an angle" : "a length"} from ${this.min}${unit} to ${this.max}${unit}`;
     }
 
     /** Whether it's a List of one option, which the configuration leaves out. */
@@ -194,10 +248,11 @@ export class Input {
         return this.kind !== "boolean" && !this.typed && this.options.length === 1;
     }
 
-    /** Whether `value` is one the input takes: a variable's integer in range, any text, or one of a List's options. */
+    /** Whether `value` is one the input takes: a variable's integer or a quantity in range, any text, or one of a List's options. */
     takes(value: string): boolean {
         if (this.kind === "text") return true;
         if (this.kind === "variable") return isIntegerIn(value, this.min!, this.max!);
+        if (this.kind === "quantity") return this.quantityIn(value) !== undefined;
         if (this.kind === "boolean") return value === "true" || value === "false";
         return this.optionIds().has(value);
     }
@@ -228,12 +283,22 @@ export interface OptionRange {
     readonly tolerance: number;
 }
 
+/** Inputs FRCDesignApp shows under one heading, as an Onshape feature dialog's group is. Onshape's configuration panel has none. */
+export interface InputGroup {
+    name: string;
+    /** A checkbox shown as the heading, which the others show with. */
+    driver?: string | undefined;
+    /** Next to each other in the studio's order, the driver first. */
+    inputs: readonly string[];
+}
+
 export interface ConfiguredStudioFields {
     /** Its key in the definition, like `screw`. */
     name: string;
     /** The constant `defineFeature` is exported as. */
     feature: string;
     inputs: readonly Input[];
+    groups?: readonly InputGroup[] | undefined;
     /** Its tab's name, which `build` finds it by; `name` capitalized when undefined. */
     tab?: string | undefined;
     /** Inputs to factor visibility conditions by before the rest, which are in order. */
@@ -253,6 +318,7 @@ export class ConfiguredStudio {
     readonly name: string;
     readonly feature: string;
     readonly inputs: readonly Input[];
+    readonly groups: readonly InputGroup[];
     readonly tab?: string | undefined;
     readonly factorFirst: readonly string[];
     readonly mateConnector?: string | undefined;
@@ -265,6 +331,7 @@ export class ConfiguredStudio {
         this.name = fields.name;
         this.feature = fields.feature;
         this.inputs = fields.inputs;
+        this.groups = fields.groups ?? [];
         this.tab = fields.tab ?? undefined;
         this.factorFirst = fields.factorFirst ?? [];
         this.mateConnector = fields.mateConnector ?? undefined;
@@ -303,21 +370,21 @@ export class ConfiguredStudio {
                     for (const [id, value] of Object.entries(combination)) {
                         const parent = earlier.get(id);
                         if (parent === undefined) throw new Error(`${this.name}: ${what} shows by ${id}, which isn't before it`);
-                        if (parent.kind === "boolean" || parent.typed || !parent.optionIds().has(value)) {
+                        if (parent.typed || !parent.takes(value)) {
                             throw new Error(`${this.name}: ${what} shows with unknown ${id}=${value}`);
                         }
                         if (parent.fixed) throw new Error(`${this.name}: ${what} shows by ${id}, which is fixed`);
-                        if (!inputShows(parent, combination) || !shows(optionOf(parent, value), combination)) {
+                        if (!inputShows(parent, combination) || (parent.kind !== "boolean" && !shows(optionOf(parent, value), combination))) {
                             throw new Error(`${this.name}: ${what} shows by ${id}=${value}, which isn't shown there`);
                         }
                     }
                 }
             }
-            if (input.kind === "boolean" && input.shownWhen !== undefined) {
+            if ((input.kind === "boolean" || input.typed) && input.shownWhen !== undefined) {
                 const count = products(input.shownWhen, this.factorOrder()).length;
                 if (count > 1) {
                     throw new Error(
-                        `${this.name}: checkbox ${input.id} needs ${count} conditions to show where it does, and Onshape ` +
+                        `${this.name}: ${input.typed ? "typed input" : "checkbox"} ${input.id} needs ${count} conditions to show where it does, and Onshape ` +
                             "gives an input one (an AND of inputs); a List's options take any number"
                     );
                 }
@@ -333,6 +400,32 @@ export class ConfiguredStudio {
             defaults[input.id] = input.defaultOption;
             earlier.set(input.id, input);
         }
+        this.checkGroups();
+    }
+
+    private checkGroups(): void {
+        const order = this.configuredInputs().map((input) => input.id);
+        const grouped = new Set<string>();
+        for (const { name, driver, inputs } of this.groups) {
+            const start = order.indexOf(inputs[0] ?? "");
+            if (start < 0 || !deepEqual(order.slice(start, start + inputs.length), [...inputs])) {
+                throw new Error(`${this.name}: group ${name} isn't inputs next to each other, in order: ${repr([...inputs])}`);
+            }
+            for (const id of inputs) {
+                if (grouped.has(id)) throw new Error(`${this.name}: ${id} is in two groups`);
+                grouped.add(id);
+            }
+            if (driver === undefined) continue;
+            const [first, ...rest] = inputs.map((id) => this.inputs.find((input) => input.id === id)!);
+            if (first!.id !== driver || first!.kind !== "boolean") {
+                throw new Error(`${this.name}: group ${name}'s driver ${driver} isn't a checkbox, first in it`);
+            }
+            const always = rest.find((input) => !input.shownWhen?.every((combination) => combination[driver] === "true"));
+            if (always) throw new Error(`${this.name}: ${always.id} shows without ${driver}, its group's driver`);
+        }
+        if (!grouped.size) return;
+        const late = order.slice(order.findIndex((id) => grouped.has(id))).find((id) => !grouped.has(id));
+        if (late) throw new Error(`${this.name}: ${late} is in no group, so it goes before the groups`);
     }
 
     /** What a vendor makes that Generic doesn't, where Generic is one of its vendors. `fs gen` refuses any. */
@@ -380,6 +473,7 @@ export class ConfiguredStudio {
         for (const parameter of parameters) {
             options[parameter.parameterId] = (parameter.options ?? []).map((option: Json) => option.option);
         }
+        const checkboxes = this.checkboxes();
         const earlier = new Set<string>();
         for (const parameter of parameters) {
             const id: string = parameter.parameterId;
@@ -387,7 +481,7 @@ export class ConfiguredStudio {
             const conditions: Json[] = rules.map((rule) => rule.condition);
             if ("visibilityCondition" in parameter) conditions.push(parameter.visibilityCondition);
             for (const condition of conditions) {
-                for (const problem of conditionProblems(condition, earlier, options)) {
+                for (const problem of conditionProblems(condition, earlier, options, checkboxes)) {
                     found.push(`${this.name}: ${id}: ${problem}`);
                 }
             }
@@ -459,8 +553,13 @@ export class ConfiguredStudio {
             feature: this.feature,
             ...(this.mateConnector ? { mateConnector: this.mateConnector } : {}),
             ...(this.topMateConnector ? { topMateConnector: this.topMateConnector } : {}),
-            ...(this.bottomMateConnector ? { bottomMateConnector: this.bottomMateConnector } : {})
+            ...(this.bottomMateConnector ? { bottomMateConnector: this.bottomMateConnector } : {}),
+            ...(this.groups.length ? { groups: this.groups } : {})
         };
+    }
+
+    private checkboxes(): Set<string> {
+        return new Set(this.inputs.filter((input) => input.kind === "boolean").map((input) => input.id));
     }
 
     factorOrder(): string[] {
@@ -469,11 +568,10 @@ export class ConfiguredStudio {
 
     /** The body of `POST /elements/.../configuration` setting the studio's inputs. */
     configurationBody(): Json {
+        const visibility = { order: this.factorOrder(), checkboxes: this.checkboxes() };
         return {
             btType: "BTConfigurationUpdateCall-2933",
-            configurationParameters: this.configuredInputs().map((input) =>
-                configurationParameter(input, this.factorOrder())
-            )
+            configurationParameters: this.configuredInputs().map((input) => configurationParameter(input, visibility))
         };
     }
 
@@ -628,43 +726,54 @@ function matches(shownWhen: Combinations | undefined, selection: Readonly<Record
     return shownWhen.some((combination) => Object.entries(combination).every(([id, value]) => selection[id] === value));
 }
 
-function configurationParameter(input: Input, order: readonly string[]): Json {
+/** What conditions are written with: the order to factor by, and the inputs that are checkboxes. */
+interface Visibility {
+    order: readonly string[];
+    checkboxes: ReadonlySet<string>;
+}
+
+/** The one condition a checkbox or typed input shows by. */
+function ownCondition(input: Input, { order, checkboxes }: Visibility): Json {
+    if (input.shownWhen === undefined) return {};
+    const found = products(input.shownWhen, order);
+    if (found.length !== 1) throw new Error(`Input ${input.id} needs ${found.length} conditions`);
+    return { visibilityCondition: productCondition(found[0]!, checkboxes) };
+}
+
+function configurationParameter(input: Input, visibility: Visibility): Json {
     if (input.kind === "text") {
         return {
             btType: "BTMConfigurationParameterString-872",
             parameterId: input.id,
             parameterName: input.name,
-            defaultValue: input.defaultOption
+            defaultValue: input.defaultOption,
+            ...ownCondition(input, visibility)
         };
     }
-    if (input.kind === "variable") {
+    if (input.kind === "variable" || input.kind === "quantity") {
+        const unit = UNITS[input.unit ?? ""];
         return {
             btType: "BTMConfigurationParameterQuantity-1826",
             parameterId: input.id,
             parameterName: input.name,
-            quantityType: "INTEGER",
+            quantityType: unit?.type ?? "INTEGER",
             rangeAndDefault: {
                 btType: "BTQuantityRange-181",
-                units: "",
+                units: unit?.name ?? "",
                 minValue: input.min,
                 maxValue: input.max,
-                defaultValue: Number(input.defaultOption)
-            }
+                defaultValue: Number.parseFloat(input.spelled(input.defaultOption))
+            },
+            ...ownCondition(input, visibility)
         };
     }
     if (input.kind === "boolean") {
-        let visibility = {};
-        if (input.shownWhen !== undefined) {
-            const found = products(input.shownWhen, order);
-            if (found.length !== 1) throw new Error(`Input ${input.id} needs ${found.length} conditions`);
-            visibility = { visibilityCondition: productCondition(found[0]!) };
-        }
         return {
             btType: "BTMConfigurationParameterBoolean-2550",
             parameterId: input.id,
             parameterName: input.name,
             defaultValue: input.defaultOption === "true",
-            ...visibility
+            ...ownCondition(input, visibility)
         };
     }
     const parameter: Json = {
@@ -680,7 +789,7 @@ function configurationParameter(input: Input, order: readonly string[]): Json {
             optionName: option.name
         }))
     };
-    const conditions = optionVisibility(input, order);
+    const conditions = optionVisibility(input, visibility);
     if (conditions.length) {
         parameter.enumOptionVisibilityConditions = {
             btType: "BTEnumOptionVisibilityConditionList-2936",
@@ -697,7 +806,7 @@ export type Product = Record<string, string[]>;
  * A rule per product, controlling the options it shows, and one showing the rest always, as Onshape's UI ends its
  * rules. A List with none of its options shown is hidden, so a List's own visibility is folded into its options'.
  */
-function optionVisibility(input: Input, order: readonly string[]): Json[] {
+function optionVisibility(input: Input, { order, checkboxes }: Visibility): Json[] {
     const shown: Product[] = input.shownWhen === undefined ? [{}] : products(input.shownWhen, order);
     const rules = new Map<string, [Product, string[]]>();
     const always: string[] = [];
@@ -723,19 +832,20 @@ function optionVisibility(input: Input, order: readonly string[]): Json[] {
     }
     if (!rules.size) return [];
     return [
-        ...[...rules.values()].map(([product, options]) => optionRule(options, productCondition(product))),
+        ...[...rules.values()].map(([product, options]) => optionRule(options, productCondition(product, checkboxes))),
         ...(always.length ? [optionRule(always, ALWAYS_SHOWN)] : [])
     ];
 }
 
 /**
  * Why Onshape would refuse a condition: it takes only an AND of inputs before the one it's on, each an OR of some of
- * their options, or the rule showing the rest always.
+ * their options, or a checkbox's one state, or the rule showing the rest always.
  */
 export function conditionProblems(
     condition: Json,
     earlier: ReadonlySet<string>,
-    options: Readonly<Record<string, readonly string[]>>
+    options: Readonly<Record<string, readonly string[]>>,
+    checkboxes: ReadonlySet<string> = new Set()
 ): string[] {
     if (deepEqual(condition, ALWAYS_SHOWN)) return [];
     if (condition.btType !== "BTParameterVisibilityLogical-178" || condition.operation !== "AND") {
@@ -744,6 +854,13 @@ export function conditionProblems(
     const found: string[] = [];
     const named: string[] = [];
     for (const child of (condition.children ?? []) as Json[]) {
+        if (child.btType === "BTParameterVisibilityOnEqual-180" && checkboxes.has(child.parameterId)) {
+            const id = child.parameterId as string;
+            named.push(id);
+            if (!earlier.has(id)) found.push(`a condition names ${id}, which isn't a configured input before it`);
+            if (child.value !== "true" && child.value !== "false") found.push(`a condition names ${id}'s state ${repr(child.value)}, not true or false`);
+            continue;
+        }
         if (child.btType !== "BTParameterVisibilityLogical-178" || child.operation !== "OR") {
             found.push("an AND holds something other than an OR");
             continue;
@@ -838,20 +955,17 @@ function intersect(a: Product, b: Product): Product | undefined {
     return both;
 }
 
-function productCondition(product: Product): Json {
+function productCondition(product: Product, checkboxes: ReadonlySet<string>): Json {
+    const equal = (id: string, value: string): Json => ({ btType: "BTParameterVisibilityOnEqual-180", parameterId: id, value, inArray: false });
     return {
         btType: "BTParameterVisibilityLogical-178",
         operation: "AND",
-        children: Object.entries(product).map(([id, values]) => ({
-            btType: "BTParameterVisibilityLogical-178",
-            operation: "OR",
-            children: values.map((value) => ({
-                btType: "BTParameterVisibilityOnEqual-180",
-                parameterId: id,
-                value,
-                inArray: false
-            }))
-        }))
+        children: Object.entries(product).map(([id, values]) =>
+            // Onshape's UI writes a checkbox's one state alone, not as an OR
+            checkboxes.has(id) && values.length === 1
+                ? equal(id, values[0]!)
+                : { btType: "BTParameterVisibilityLogical-178", operation: "OR", children: values.map((value) => equal(id, value)) }
+        )
     };
 }
 

@@ -22,11 +22,13 @@ export interface ColorPickerInputProps {
     /** Whether the part takes an opacity, as a FeatureScript-generated part does. */
     withAlpha: boolean;
     onColorChange: (color: Rgba) => void;
+    /** Marked as what's wrong with the configuration. */
+    isFaulty?: boolean;
 }
 
 /** A color, typed as a hex code or picked, with FRCDesign's preset colors as swatches. */
 export function ColorPickerInput(props: ColorPickerInputProps): ReactNode {
-    const { id, value, withAlpha, onColorChange } = props;
+    const { id, value, withAlpha, onColorChange, isFaulty } = props;
     // Sent once it's left: Mantine ends a change at every valid keystroke.
     const [typed, setTyped] = useState<string | undefined>(undefined);
     // Set for the rest of a keystroke's event, so only the picker's changes are sent at once.
@@ -50,6 +52,7 @@ export function ColorPickerInput(props: ColorPickerInputProps): ReactNode {
         <ColorInput
             {...selectAll}
             id={id}
+            error={isFaulty}
             format={withAlpha ? "hexa" : "hex"}
             swatches={withAlpha ? SWATCHES : OPAQUE_SWATCHES}
             swatchesPerRow={8}

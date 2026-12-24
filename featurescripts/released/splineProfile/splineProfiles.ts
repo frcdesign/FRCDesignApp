@@ -103,6 +103,19 @@ export function involute(angle: number): number {
     return Math.tan(angle) - angle;
 }
 
+/** In millimeters: shorter, and an edge is too small to cut or print. */
+const SHORTEST_ARC = 0.01;
+
+/** Where a decreasing function crosses zero, between `low` and `high`. */
+function bisect(value: (at: number) => number, low: number, high: number): number {
+    for (let step = 0; step < 60; step++) {
+        const middle = (low + high) / 2;
+        if (value(middle) > 0) low = middle;
+        else high = middle;
+    }
+    return (low + high) / 2;
+}
+
 /**
  * The hole an involute spline shaft fits in (an ISO 4156 internal spline, with flat roots and sharp corners).
  *
@@ -129,7 +142,6 @@ export function internalSpline(
     const baseRadius = pitchRadius * Math.cos(radians(pressureAngle));
     // The basic space width at the pitch circle is half the circular pitch
     const pitchHalfAngle = (Math.PI * module) / 2 / (2 * pitchRadius);
-    const inner = minorDiameter / 2 + offset;
     const outer = majorDiameter / 2 + offset;
 
     /** Half the angle a space spans at a radius, in degrees. */
@@ -140,6 +152,11 @@ export function internalSpline(
                 involute(Math.acos(baseRadius / radius)) +
                 offset / baseRadius
         );
+
+    // An offset can leave no more than a sliver of the arc between two spaces: their flanks go on in until they meet
+    const minorRadius = minorDiameter / 2 + offset;
+    const hasLands = radians(360 / teeth - 2 * halfAngle(minorRadius)) * minorRadius > SHORTEST_ARC;
+    const inner = hasLands ? minorRadius : bisect((radius) => halfAngle(radius) - 180 / teeth, baseRadius, outer);
 
     const flank = (center: number, side: number): FitSpline => {
         const radii = Array.from({ length: 9 }, (_, i) => inner + ((outer - inner) * i) / 8);
@@ -156,12 +173,12 @@ export function internalSpline(
             before,
             Arc.around(ORIGIN, outer * MM, center - halfAngle(outer), center + halfAngle(outer)),
             new FitSpline([...after.points].reverse()),
-            Arc.around(ORIGIN, inner * MM, center + halfAngle(inner), nextCenter - halfAngle(inner))
+            ...(hasLands ? [Arc.around(ORIGIN, inner * MM, center + halfAngle(inner), nextCenter - halfAngle(inner))] : [])
         );
     }
     // Join the arcs to the flanks exactly, so the profile closes
-    for (let index = 1; index < entities.length; index += 2) {
-        const arc = entities[index] as Arc;
+    for (const [index, arc] of entities.entries()) {
+        if (!(arc instanceof Arc)) continue;
         entities[index] = new Arc(
             (entities[index - 1] as FitSpline).end,
             arc.mid,

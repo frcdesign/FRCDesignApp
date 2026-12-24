@@ -59,9 +59,10 @@ The folder holds:
   tab's name, its feature, and its configuration's inputs. Its `EXPORTS` write what reads the set outside Onshape
   (FRCDesignApp's manifest, `fasteners.gen.json`), including where each Part Studio was last released.
 
-`fs audit` on the set's Feature Studio, and VS Code's feature preview of it, show its Part Studios' configurations as
-Onshape will, choices and all, rather than the feature's own dialog, with their parts (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
-calls, so it's the first place to look at a change. Its page is titled a part audit (`Bearing hat part audit`), apart
+`fs audit` on the set's Feature Studio shows its parts as people will meet them: in FRCDesignApp's insert menu, which
+builds whatever is chosen in it, and as Onshape's configuration panels, rather than the feature's own dialog (see
+[fs-cli.md](fs-cli.md)'s `fs audit`). VS Code's feature preview shows the panels. Neither makes API calls, so it's the first place to
+look at a change. Its page is titled a part audit (`Bearing hat part audit`), apart
 from the FeatureScripts' (`Robot bearing retention audit`).
 
 ## Trying a change

@@ -106,6 +106,13 @@ export enum ParameterRole {
     TESSELLATION = "tessellation"
 }
 
+/** A heading a generated part's parameters are shown under, together. */
+export interface ParameterGroup {
+    name: string;
+    /** The id of the checkbox shown as the heading, itself in the group. */
+    driver?: string;
+}
+
 interface ConfigurationParameterBase {
     id: string;
     name: string;
@@ -113,7 +120,10 @@ interface ConfigurationParameterBase {
     condition?: VisibilityCondition;
     /** Absent for an ordinary parameter, which is most of them. */
     role?: ParameterRole;
+    /** Its neighbors with the same group are shown with it. */
+    group?: ParameterGroup;
 }
+
 export interface BooleanParameter extends ConfigurationParameterBase {
     type: ParameterType.BOOLEAN;
 }

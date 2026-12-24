@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { Button } from "@mantine/core";
 import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { type EditCheckOut } from "@backend/features/edit-parts/contract";
@@ -18,7 +18,12 @@ import {
 } from "../../../lib/selection";
 import { Status } from "../../../lib/status";
 import { m } from "../../../paraglide/messages";
-import { ConfigurationWrapper } from "../../insert/components/configurations";
+import {
+    ConfigurationWrapper,
+    type SelectionReport
+} from "../../insert/components/configurations";
+import { FeatureStatusCallout } from "../../generated-parts/components/feature-status-callout";
+import { faultyParameters, usePartStatus } from "../../generated-parts/queries";
 import { setEditParts } from "../edit-picks";
 import { useEditCheck, useEditPartsMutation } from "../queries";
 
@@ -53,6 +58,7 @@ export function EditMenuContent(props: EditMenuContentProps): ReactNode {
     );
     // Settled against the parameters, which the starting point is measured from.
     const [initial, setInitial] = useState<Selection>();
+    const [report, setReport] = useState<SelectionReport>();
     const editMutation = useEditPartsMutation(insertable.name);
 
     const changes = useMemo(
@@ -60,6 +66,16 @@ export function EditMenuContent(props: EditMenuContentProps): ReactNode {
         [selection, initial]
     );
     const hasChanges = Object.keys(changes).length > 0;
+    const { status, refusal } = usePartStatus(
+        insertable.isGenerated && hasChanges && report
+            ? {
+                  insertableId: insertable.id,
+                  microversionId: insertable.microversionId,
+                  configurationKey: report.configurationKey,
+                  selection: report.selection
+              }
+            : undefined
+    );
     const entities = useMemo(() => toSelectedEntities(parts), [parts]);
     const checkBody = useMemo(
         () => (hasChanges ? { assembly, parts: entities, changes } : undefined),
@@ -68,6 +84,11 @@ export function EditMenuContent(props: EditMenuContentProps): ReactNode {
     const { check: changed } = useEditCheck(checkBody);
     const stuck = changed?.problems.length ?? 0;
     const count = applyToAll ? check.matchingCount : check.pickedCount;
+
+    const onReport = useCallback((next: SelectionReport) => {
+        setReport(next);
+        setInitial((current) => current ?? next.selection);
+    }, []);
 
     const update = () => {
         editMutation.mutate(
@@ -101,11 +122,11 @@ export function EditMenuContent(props: EditMenuContentProps): ReactNode {
                         microversionId={insertable.microversionId}
                         selection={selection}
                         setSelection={setSelection}
-                        onReport={(report) =>
-                            setInitial((current) => current ?? report.selection)
-                        }
+                        onReport={onReport}
+                        faulty={faultyParameters(status)}
                     />
                 )}
+                {status && <FeatureStatusCallout status={status} />}
                 {stuck > 0 && (
                     <Callout
                         status={Status.WARNING}
@@ -120,7 +141,7 @@ export function EditMenuContent(props: EditMenuContentProps): ReactNode {
                 <Button
                     variant="filled"
                     leftSection={<PencilSimpleIcon />}
-                    disabled={!hasChanges}
+                    disabled={!hasChanges || refusal !== undefined}
                     loading={editMutation.isPending}
                     onClick={update}
                 >

@@ -125,6 +125,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); o
 .sheet h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
 .studio { font-size: 12px; color: var(--dimmed); margin: 0 0 2px; }
 /* Badges, variant light, gray */
+/* What the feature says of the configuration */
+.said { margin: 0; padding: 8px 10px; border-left: 3px solid var(--said); background: color-mix(in srgb, var(--said) 12%, transparent); font-size: 14px; }
+.said.error { --said: #e03131; }
+.said.warning { --said: #f08c00; }
+.said.info { --said: #1c7ed6; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
   background: var(--hover); border-radius: 999px; padding: 2px 10px; font-size: 12px; line-height: 1.5; font-weight: 500;

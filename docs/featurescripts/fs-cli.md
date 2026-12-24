@@ -459,6 +459,14 @@ what it shows (`Configuration.state`), and the page's script (its `RUNTIME`) doe
 alike, and another that every configuration a part set's manifest lists shows its own choices. The panels are read
 from the definitions as they are on disk, as `fs build` would build them.
 
+The page opens on the app instead, though, as that's where people choose a part: **In the app** is FRCDesignApp's own
+insert menu, for the studio picked, and **In Onshape** is the panels. The menu is the app's code from the same checkout
+(`src/frontend/part-preview`), given the studios as a release would record them, so its groups, list, options, preview
+and errors are what the app will show. It builds whatever is chosen in it, in the page, with the renderer the app uses;
+beside it is what the part is. Nothing is inserted or saved: Insert says so, and the menu reopens. `fs audit` builds it
+with Vite and packs it, brepkit and the FeatureScript it renders from into the page, which makes the page about 10 MB
+(`fs/src/cli/app-preview.ts`). VS Code's preview shows the panels alone.
+
 Beside each panel, the page has pictures of its part from several sides, and what the part is (`featureParts` in
 `fs/src/cli/render.ts`, built offline; see [rendering.md](rendering.md)). It has each studio's default configuration,
 and with `--set INPUT=OPTION`, the one chosen, which its panel then opens at. Choosing one the page doesn't have dims
@@ -467,7 +475,7 @@ the picture and says it isn't built.
 `fs audit --artifact` writes the page as a claude.ai Artifact's, to publish (Claude Code's Artifact tool) so people can
 comment on it: without the document around it (publishing adds one), its colors following the viewer's theme (`--theme`
 then sets only the dialog's), and its side gutter clearing a phone's system bars. An Artifact which declares the `db`
-capability saves what's set in each dialog, to run `fs audit --set` with: `choices/<target>` (the studio's target, or the
+capability saves what's set in each dialog and in the app's menu, to run `fs audit --set` with: `choices/<target>` (the studio's target, or the
 Feature Studio's path, with `-` for `/`) holds `{file, target, values, at}`. Without it, an unbuilt part's **Copy for
 Claude** button copies the choice.
 
@@ -590,14 +598,19 @@ parameter. An input is one of:
 - a List, of enum values or lengths, its options shown only for some combinations of the inputs before it (a lookup
   table, laid out as a configuration);
 - for a boolean, a checkbox, or a `switch`: a List of `false` and `true`;
-- a variable, typed in: an integer from `min` to `max` (`kind: "variable"`), or text (`kind: "text"`). Onshape names
-  it a configuration variable. The feature's parameter reads it by expression (`#teeth`), an `isAnything` parameter for
-  text, and it always shows.
+- a variable, typed in: an integer from `min` to `max` (`kind: "variable"`), a length or angle from `min` to `max` in
+  its `unit` (`kind: "quantity"`), or text (`kind: "text"`). Onshape names it a configuration variable. The feature's
+  parameter reads it by expression (`#teeth`), an `isAnything` parameter for text.
 
 A whole input can be shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps
 whatever value it was last set to. A variable is left out of `combinations()` too, as it has no options: what reads
 the studio outside Onshape lists records that hold any value of it. A List of one option is fixed: it's left out of
 the configuration, and its parameter set to that option when the feature's inserted.
+
+A studio with many inputs puts them in `groups`, each a heading and the inputs under it, which FRCDesignApp shows as an
+Onshape dialog's groups; Onshape's own configuration panel has none. A group's `driver`, a checkbox first in it, becomes
+the heading's checkbox, and the rest show only with it checked. Inputs in no group come before every group. The custom
+pulleys have groups; a studio with half a dozen inputs doesn't need them.
 
 A `LookupTable` lays a table out by these rules, from what's made, each thing a combination of its inputs' options
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
@@ -645,10 +658,11 @@ an option are factored by input, earliest first (or by `factorFirst`), into such
 the options it shows: an option shows while a rule controlling it holds. As Onshape's UI does, a last rule shows the
 rest always, since Onshape hides an option no rule controls. Onshape also refuses a List whose default is hidden while
 the inputs before it are at theirs, as the studio checks. A List with none of its options shown is
-hidden, so a List's own visibility is folded into its options'. A checkbox has no options, and shows by a single
-condition, which the studio checks; one needing more is a `switch`. `fs build SET --diagnose` finds a part of a
+hidden, so a List's own visibility is folded into its options'. A checkbox or a variable has no options, and shows by a
+single condition, which the studio checks; a checkbox needing more is a `switch`. A condition can name a checkbox too,
+by the one state it shows for. `fs build SET --diagnose` finds a part of a
 configuration Onshape refuses (see [docs/featurescripts/parts.md](parts.md)). `ConfiguredStudio.manifest()` gives what FRCDesign reads of
-a studio outside Onshape: its feature and the id the feature gives its mate connector. FRCDesign reads the configuration
+a studio outside Onshape: its feature, the id the feature gives its mate connector, and its groups. FRCDesign reads the configuration
 from the tab.
 
 Feature icons are generated the same way: a definition which exports `ICON` (an `Icon` from `fs/src/cli/icons.ts`, drawn

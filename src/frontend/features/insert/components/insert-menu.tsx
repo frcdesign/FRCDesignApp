@@ -60,6 +60,7 @@ import {
     useUiState
 } from "../../../lib/ui-state";
 import { insertMenuSize, offersList } from "../insert-menu-size";
+import { faultyParameters, usePartStatus } from "../../generated-parts/queries";
 import { ConfigurationList } from "../../generated-parts/components/configuration-list";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { Hint } from "@backend/features/hints/contract";
@@ -144,6 +145,17 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         report === undefined &&
         props.initialSelection !== undefined &&
         props.initialConfigurationKey === undefined;
+    const isSettled = report !== undefined || !insertable.isConfigurable;
+    const { status, refusal } = usePartStatus(
+        insertable.isGenerated && isSettled
+            ? {
+                  insertableId: insertable.id,
+                  microversionId: insertable.microversionId,
+                  configurationKey,
+                  selection: report?.selection ?? {}
+              }
+            : undefined
+    );
     useThumbnailWaitTip(configurationKey);
     const menuInsert = useMenuInsert({
         insertable,
@@ -151,6 +163,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         isSaved,
         source,
         fromList: isList,
+        refusal,
         onInsert: () => {
             onDone();
             modal.close();
@@ -235,6 +248,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 setSelection={setSelection}
                 onReport={setReport}
                 onEdit={onEdit}
+                faulty={faultyParameters(status)}
             />
         );
     }
@@ -307,6 +321,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                             selection={report?.selection ?? selection ?? {}}
                             isGenerated={insertable.isGenerated}
                             isSettling={isSettling}
+                            status={status}
                         />
                     )}
                 </Stack>
@@ -344,6 +359,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     source={source}
                     fromList={isList}
                     menuInsert={menuInsert}
+                    refusal={refusal}
                 />
             )}
         </>
@@ -367,6 +383,8 @@ interface InsertMenuFooterProps {
     /** The configuration came from the list, which the buttons record. */
     fromList: boolean;
     menuInsert: MenuInsert | undefined;
+    /** Why the part can't be built, which disables the buttons. */
+    refusal: string | undefined;
 }
 
 /** Saving and the row's own menu, then the buttons that do the inserting. */
@@ -382,7 +400,8 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
         configurationKey,
         source,
         fromList,
-        menuInsert
+        menuInsert,
+        refusal
     } = props;
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
     const markReportOpened = useMarkHintSeen(Hint.OPENED_REPORT_ISSUE);
@@ -433,6 +452,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 isSaved={isSaved}
                 source={source}
                 fromList={fromList}
+                refusal={refusal}
             />
         </AppModalFooter>
     );
@@ -444,12 +464,14 @@ interface MenuInsertOptions {
     isSaved: boolean;
     source: UseSource;
     fromList: boolean;
+    /** Why the part can't be built. */
+    refusal: string | undefined;
     onInsert: () => void;
 }
 
 interface MenuInsert {
     label: string;
-    /** Undefined while held: by Onshape's limit, or for something to fasten to. */
+    /** Undefined while held: by a part that can't be built, Onshape's limit, or for something to fasten to. */
     insert?: () => void;
     isLoading: boolean;
     /** Why it waits. */
@@ -471,8 +493,15 @@ function missingPick(mode: FastenMode): string | undefined {
 
 /** Inserting what the menu is set to; undefined standalone, where there is nothing to insert into. */
 function useMenuInsert(options: MenuInsertOptions): MenuInsert | undefined {
-    const { insertable, selection, isSaved, source, fromList, onInsert } =
-        options;
+    const {
+        insertable,
+        selection,
+        isSaved,
+        source,
+        fromList,
+        refusal,
+        onInsert
+    } = options;
 
     const targetElementType = useTargetElementType();
     const insertMutation = useInsertMutation(insertable, selection, {
@@ -495,7 +524,7 @@ function useMenuInsert(options: MenuInsertOptions): MenuInsert | undefined {
     }
     const pickHold =
         canFasten && !hasTargets ? missingPick(fastenMode) : undefined;
-    const hold = rateLimitHold ?? pickHold;
+    const hold = refusal ?? rateLimitHold ?? pickHold;
     const fasten = canFasten && fastenMode !== FastenMode.OFF;
     const insert = () => {
         insertMutation.mutate(fasten);

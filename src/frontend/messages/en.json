@@ -1477,5 +1477,6 @@
     "pushFeatureScriptsBuilt": "Pushed to your document's group",
     "pushFeatureScriptsBuildFailed": "Failed to build: {error}",
     "parameterColorChannels": "Color",
-    "parameterDerivationNote": "Filled with a unique value, so each derive is its own configuration."
+    "parameterDerivationNote": "Filled with a unique value, so each derive is its own configuration.",
+    "partPreviewOnly": "This is a preview, so nothing is inserted or saved."
 }

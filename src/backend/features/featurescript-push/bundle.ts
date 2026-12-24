@@ -21,6 +21,7 @@ export interface BundledStudio {
     mateConnector?: string;
     topMateConnector?: string;
     bottomMateConnector?: string;
+    groups?: { name: string; driver?: string; inputs: string[] }[];
     records: Record<string, unknown>[];
 }
 

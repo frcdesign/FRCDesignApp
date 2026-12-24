@@ -10,7 +10,7 @@ import { expect, it } from "vitest";
 import { loadConfig } from "../../src/cli/config.ts";
 import { parseConfiguration } from "../../src/cli/configurations.ts";
 import { loadPartSetViews, runDefinition } from "../../src/cli/configurations-node.ts";
-import { type ConfiguredStudio, configuredStudios } from "../../src/cli/configured-studios.ts";
+import { type ConfiguredStudio, configuredStudios, inputShows } from "../../src/cli/configured-studios.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { join } from "../../src/util/path.ts";
 
@@ -28,13 +28,11 @@ for (const partSet of CONFIG.parts) {
 it.each(studios)("each configuration shows its own choices: %s", (_, studio) => {
     const configuration = parseConfiguration(studio.configurationBody());
     // What's typed in has no options to combine, so shows its default
-    const variables = studio
-        .configuredInputs()
-        .filter((input) => input.typed)
-        .map((input) => [input.id, input.defaultOption]);
+    const typed = studio.configuredInputs().filter((input) => input.typed);
     for (const combination of studio.combinations()) {
         const state = configuration.state(new Map(Object.entries(combination)));
-        const expected = { ...combination, ...Object.fromEntries(variables) };
+        const shown = typed.filter((input) => inputShows(input, combination)).map((input) => [input.id, input.defaultOption]);
+        const expected = { ...combination, ...Object.fromEntries(shown) };
         expect(Object.fromEntries(state.map((item) => [item.input.id, item.value]))).toEqual(expected);
     }
 });

@@ -53,6 +53,14 @@ export function entitiesOf(body: Body, kind: EntityKind): readonly string[] {
     return kind === "FACE" ? body.faces : kind === "EDGE" ? body.edges : body.vertices;
 }
 
+/** What a feature shows besides what it makes: an entity its error or warning is about ("ERROR"), or a debug entity, in its `DebugColor`. */
+export interface Shown {
+    color: string;
+    /** As it was when it was shown, so a feature's rollback leaves it. */
+    entity: Body | Entity;
+    tid: string;
+}
+
 /** Where a face, edge or vertex of a new body comes from: the id it keeps, if any, who made it, and its role. */
 export interface Lineage {
     tid?: string;
@@ -87,6 +95,9 @@ export class GeometryModel {
     readonly solids = new Solids();
     entities = new Map<string, Entity>();
     readonly statuses = new Map<string, FSMap>();
+    /** The entities shown in red for each feature, by its id's key. */
+    readonly errorEntities = new Map<string, Shown[]>();
+    readonly debugEntities: Shown[] = [];
     attributes: { entity: string; name: string | undefined; value: Value }[] = [];
     faceProperties = new Map<string, Map<string, Value>>();
     readonly sketches = new Map<string, SketchRegions>();
@@ -217,6 +228,11 @@ export class GeometryModel {
         this.attributes.push(...this.attributes.filter((each) => each.entity === from).map((each) => ({ ...each, entity: to })));
         const properties = this.faceProperties.get(from);
         if (properties !== undefined) this.faceProperties.set(to, properties);
+    }
+
+    /** Each entity as it is now, to show in `color`. */
+    shown(tids: readonly string[], color: string): Shown[] {
+        return tids.map((tid) => ({ color, tid, entity: this.bodies.get(tid) ?? this.entity(tid) }));
     }
 
     snapshot(feature: FeatureId): void {
