@@ -77,10 +77,8 @@ export function wordingProblems(project: Project, module: Module): Problem[] {
         if (std) continue;
         const found = (code: string, message: string): void => report(token, kind, pieces, code, message);
         checkText(pieces, found, true);
-        const texts = variants(pieces);
-        const word = capitalized(texts[0]!);
+        const word = capitalized(variants(pieces)[0]!);
         if (word) found("case", `is sentence case, but for names: "${word}" is "${word.toLowerCase()}".`);
-        if (texts.some((text) => text.startsWith("The "))) found("the", 'starts with "The", which few of std\'s errors do.');
     }
     return problems;
 }
@@ -96,7 +94,8 @@ function checkText(pieces: Piece[], found: (code: string, message: string) => vo
     const texts = variants(pieces);
     // A period added only where there isn't one is always there
     const complete = texts.filter((text) => !texts.includes(`${text}.`)).map((text) => text.replace(/(?:<br>|\s)+$/, ""));
-    if (complete.some((text) => !/[.!?]\)?$/.test(text))) found("period", "doesn't end with a period.");
+    // A value right after a sentence's end is another sentence, or nothing: `fits the belt.<note>`
+    if (complete.some((text) => !/[.!?]\)?(?:<[^<>]*>)?$/.test(text))) found("period", "doesn't end with a period.");
     const repeated = texts.map((text) => /\b([a-z]+) \1\b/i.exec(text)).find(Boolean);
     if (repeated) found("repeated", `says "${repeated[1]}" twice.`);
     const filler = texts.map((text) => FILLER.exec(text)).find(Boolean);

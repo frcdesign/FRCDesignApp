@@ -171,7 +171,12 @@ it("wording: messages", () => {
     expect(message('"Select a Robot pulley from FRCDesign\'s Auto Assembly."')).toEqual([]);
     expect(message('"Select an edge"')).toEqual(["period"]);
     expect(message('"Select an edge" ~ (a ? "." : ", or a face")')).toEqual(["period"]);
-    expect(message('"The wall is too thick."')).toEqual(["the"]);
+    expect(message('"The wall is too thick."')).toEqual([]);
+    // A value after a sentence's end needs no period, though one within a sentence does
+    expect(message('"The wall fits." ~ note')).toEqual([]);
+    expect(message('"The wall is " ~ note')).toEqual(["period"]);
+    expect(message('"Select an edge, face, or point. Then, a plane."')).toEqual(["commas"]);
+    expect(message('"Select an edge, or a face. Then, a plane."')).toEqual([]);
     expect(message('"Check the Wall thickness."')).toEqual(["case"]);
     expect(message('"Check Opposite direction."')).toEqual([]);
     expect(message('"Please select an edge."')).toEqual(["filler"]);

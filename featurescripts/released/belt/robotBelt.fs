@@ -699,7 +699,6 @@ function computeBeltCenterToCenter(beltType is BeltType, teeth is number, pulley
     if (distance == undefined)
     {
         // The selected belt is way too small, e.g., it's smaller than the circumference of one of the pulleys
-        // fs check: ignore wording (reviewed)
         throw regenError("The selected belt is too small for its pulleys.", ["pulleyOneTeeth", "pulleyTwoTeeth", "beltTeeth"]);
     }
     return distance;
