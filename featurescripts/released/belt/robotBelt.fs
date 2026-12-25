@@ -6,6 +6,7 @@ import(path : "core/location.fs", version : "");
 import(path : "released/belt/robotBeltModel.fs", version : "");
 import(path : "core/unitSystemDisplay.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "core/loop.fs", version : "");
 
 export import(path : "released/belt/robotBeltUi.fs", version : "");
@@ -731,6 +732,7 @@ function setBeltProperties(context is Context, belt is Query, name is string)
                 "propertyType" : PropertyType.NAME,
                 "value" : name
             });
+    tagStock(context, belt, { "form" : StockForm.FINISHED });
 }
 
 /**

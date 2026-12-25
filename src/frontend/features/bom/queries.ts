@@ -51,18 +51,17 @@ async function measureStudios(
     return parts;
 }
 
-/** What the report's parts are cut from, once the cut list is opened: each Part Studio is a call to Onshape. */
+/** What the report's parts are cut from. Each Part Studio not measured before is a call to Onshape. */
 export function useBomCutsQuery(
     assembly: ElementPath,
     report: BomReportOut | undefined,
-    reportReadAt: number,
-    isOpen: boolean
+    reportReadAt: number
 ) {
     const isSignedIn = useIsSignedIn();
     return useQuery<BomCutsOut["parts"]>({
         queryKey: bomCutsQueryKey(assembly, reportReadAt),
         queryFn:
-            report && isOpen && isSignedIn
+            report && isSignedIn
                 ? () => measureStudios(report.studios)
                 : skipToken,
         staleTime: Infinity

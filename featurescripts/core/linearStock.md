@@ -60,10 +60,12 @@ for FTC (`136 mm`).
 | Property | Value |
 | --- | --- |
 | Name | `<length> <partName>`, e.g. `24 in. 2x1 Tube (WCP, 1/16 in. wall)` |
+| Vendor | the part's `vendor` |
 | Part number | the `partNumber` of the shortest `stock` length it fits in, if any |
 | Description | that stock length's `url`, or the part's `url` if it's longer than all of them (if not empty) |
 | Material | always Aluminum - 6061 (`ALUMINUM`) |
 | Appearance | the part's `appearance` |
+| `frcStock` attribute | `stockTag`: its shape, size, wall, `partName` and sold lengths, for FRCDesignApp's BOM (`core/stockTags.fs`) |
 
 With Show tied holes, tied holes and the end face are colored `HIGHLIGHT_BLUE` (Color tied holes) or shown as blue
 debug entities; tying by Length also shows a blue rectangle across the stock where tied holes start (`showTieMark`).

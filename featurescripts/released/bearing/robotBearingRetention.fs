@@ -5,6 +5,7 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/boundary.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "core/stdHole.fs", version : "");
 // FRCDesign's bearing hats part set: a COTS hat's outline
 import(path : "bearingHats/bearingHats.fs", version : "");
@@ -865,6 +866,7 @@ function setBearingHatProperties(context is Context, bearingHat is Query)
                 "propertyType" : PropertyType.MATERIAL,
                 "value" : PLASTIC
             });
+    tagPrinted(context, bearingHat, PLASTIC);
 }
 
 function cutMountingHoles(context is Context, id is Id, definition is map, circlePlane is Plane, mountingLocations is array, scope is Query)

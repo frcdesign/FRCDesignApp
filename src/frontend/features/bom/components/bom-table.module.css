@@ -1,0 +1,18 @@
+.table td {
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+.group,
+.group:hover {
+    background-color: var(--mantine-color-default-hover);
+}
+
+.outerGroup,
+.outerGroup:hover {
+    background-color: transparent;
+}
+
+.outerGroup td {
+    padding-top: var(--mantine-spacing-md);
+}

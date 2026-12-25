@@ -76,7 +76,9 @@ export enum SectionShape {
     RECTANGLE = "rectangle",
     ROUND = "round",
     HEX = "hex",
-    /** Any other extrusion, such as angle or channel; its size is the rectangle around it. */
+    ANGLE = "angle",
+    CHANNEL = "channel",
+    /** Any other extrusion, which its `name` says if anything does; its size is the rectangle around it. */
     PROFILE = "profile"
 }
 
@@ -90,29 +92,36 @@ export interface BarSection {
     wall?: number;
 }
 
-/** Lengths are in meters. */
-export interface BarCut {
-    kind: CutKind.BAR;
+interface MeasuredBase {
     partId: string;
+    /** The material its feature printed it from, which it's still printed from while that's its material. */
+    printedFrom?: string;
+    /** Its feature makes it at its size, as a belt is, so it's never cut. */
+    isFinished?: boolean;
+}
+
+/** Lengths are in meters. */
+export interface BarCut extends MeasuredBase {
+    kind: CutKind.BAR;
     length: number;
     section: BarSection;
-    /** A frame's profile, as its feature names it. */
-    profile?: string;
+    /** Its stock, as the feature that made it names it. */
+    name?: string;
+    /** The lengths its stock is sold in. */
+    soldLengths?: number[];
     /** Each end's angle from a square cut, in degrees; undefined for an end that isn't flat, or a part that isn't a frame. */
     angles?: [number | undefined, number | undefined];
 }
 
-export interface SheetCut {
+export interface SheetCut extends MeasuredBase {
     kind: CutKind.SHEET;
-    partId: string;
     thickness: number;
     length: number;
     width: number;
 }
 
-export interface OtherCut {
+export interface OtherCut extends MeasuredBase {
     kind: CutKind.OTHER;
-    partId: string;
     /** Longest first. */
     size: [number, number, number];
 }

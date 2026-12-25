@@ -1,7 +1,6 @@
 import { Card, Group, Stack } from "@mantine/core";
 import { type ReactNode } from "react";
-import { sendHighlightMessage, showFocused } from "../lib/messages";
-import { useTargetElement } from "../lib/onshape-params";
+import { useHighlight } from "../lib/use-highlight";
 import styles from "./highlight-list.module.css";
 
 interface HighlightListProps {
@@ -10,17 +9,11 @@ interface HighlightListProps {
 
 /** A card of rows, each lighting its parts up in Onshape while hovered. */
 export function HighlightList({ children }: HighlightListProps): ReactNode {
-    const target = useTargetElement();
-
-    const leave = (): void => {
-        if (target) {
-            showFocused(target);
-        }
-    };
+    const { clear } = useHighlight();
 
     return (
         <Card p="xs">
-            <Stack gap={0} onMouseLeave={leave}>
+            <Stack gap={0} onMouseLeave={clear}>
                 {children}
             </Stack>
         </Card>
@@ -35,16 +28,7 @@ interface HighlightRowProps {
 
 export function HighlightRow(props: HighlightRowProps): ReactNode {
     const { occurrences, children } = props;
-    const target = useTargetElement();
-
-    const show = (): void => {
-        if (target) {
-            sendHighlightMessage(
-                target,
-                occurrences.map((occurrencePath) => ({ occurrencePath }))
-            );
-        }
-    };
+    const { show } = useHighlight();
 
     return (
         <Group
@@ -53,7 +37,7 @@ export function HighlightRow(props: HighlightRowProps): ReactNode {
             wrap="nowrap"
             px="xs"
             py={6}
-            onMouseEnter={show}
+            onMouseEnter={() => show(occurrences)}
         >
             {children}
         </Group>

@@ -8,6 +8,7 @@ export import(path : "core/startOffset.fs", version : "");
 import(path : "core/location.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "core/profileOffset.fs", version : "");
 // Exports BoreShape, Fit, and SplineType, parameter types
 export import(path : "core/bore.fs", version : "");
@@ -2662,6 +2663,7 @@ function setGearProperties(context is Context, gear is Query, definition is map,
                 "propertyType" : PropertyType.MATERIAL,
                 "value" : PLASTIC
             });
+    tagPrinted(context, gear, PLASTIC);
     setProperty(context, {
                 "entities" : gear,
                 "propertyType" : PropertyType.APPEARANCE,

@@ -119,6 +119,7 @@ where they come up, and show only once it's done; of several, the last of the mo
 robotLighten
 --> getRemainderPatternTransform                   // in a mirror or pattern: where the face goes
 --> getFace, getIgnoredFaces, getAdditionalBodies, getWallOverrides   // selections, checked before anything's built
+--> tagIfPlate                                     // the part tagged as plate, if it is, for FRCDesignApp's BOM (core/stockTags.fs)
 --> getRibGroups --> ribGroups                     // ribs by thickness (maybe none); later overrides win
 --> relativeTransform                              // how ribs and regions move relative to the face (in a pattern)
 --> verifyParallel                                 // the ribs' sketches, parallel to the face

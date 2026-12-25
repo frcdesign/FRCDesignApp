@@ -9,7 +9,10 @@ import {
 } from "@mantine/core";
 import { CopyIcon, FileCsvIcon, TableIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
-import { type BomReportOut } from "@backend/features/bom/contract";
+import {
+    type BomItem,
+    type BomReportOut
+} from "@backend/features/bom/contract";
 import { FeedbackTopic } from "@backend/features/feedback/contract";
 import { type ElementPath } from "@backend/lib/onshape/path";
 import { AppIcon } from "../../../components/app-icon";
@@ -50,7 +53,7 @@ import {
     toPartsTable,
     toTsv
 } from "../export";
-import { toLengthDisplay } from "../format";
+import { itemStockName, toLengthDisplay } from "../format";
 import { useBomCutsQuery, useBomReportQuery } from "../queries";
 import { CutsView } from "./cuts-view";
 import { LengthInput } from "./length-input";
@@ -84,12 +87,7 @@ export function BomPanel({ assembly }: BomPanelProps): ReactNode {
     const unitInfo = useUnitInfo();
     const hold = useRateLimitHold(HoldScope.BOM);
     const report = useBomReportQuery(assembly);
-    const cuts = useBomCutsQuery(
-        assembly,
-        report.data,
-        report.dataUpdatedAt,
-        view === BomView.CUTS
-    );
+    const cuts = useBomCutsQuery(assembly, report.data, report.dataUpdatedAt);
     const [assemblyId, setAssemblyId] = useState<string>();
     const [quantity, setQuantity] = useState(1);
 
@@ -112,7 +110,9 @@ export function BomPanel({ assembly }: BomPanelProps): ReactNode {
         quantity
     );
     const isCuts = view === BomView.CUTS;
-    const partGroups = groupItems(placed, groupBy).map((group) => ({
+    const stockOf = (item: BomItem): string | undefined =>
+        itemStockName(item, cuts.data, display);
+    const partGroups = groupItems(placed, groupBy, stockOf).map((group) => ({
         ...group,
         items: mergeParts(group.items)
     }));
@@ -128,7 +128,11 @@ export function BomPanel({ assembly }: BomPanelProps): ReactNode {
     const toTable = (): ExportTable =>
         isCuts
             ? toCutsTable(cutGroups ?? [], display)
-            : toPartsTable(partGroups, groupBy === BomGroupBy.ASSEMBLY);
+            : toPartsTable(
+                  partGroups,
+                  groupBy === BomGroupBy.ASSEMBLY,
+                  stockOf
+              );
 
     const renderCuts = (): ReactNode => {
         if (cuts.isError) {
@@ -161,7 +165,20 @@ export function BomPanel({ assembly }: BomPanelProps): ReactNode {
         partGroups.length === 0 ? (
             <SectionNotice icon={EMPTY_ICON} title={m.bomNoParts()} />
         ) : (
-            <PartsView groups={partGroups} groupBy={groupBy} />
+            <>
+                {/* The parts are all here without their stock */}
+                {cuts.isError && (
+                    <Callout
+                        status={Status.WARNING}
+                        text={hold ?? m.bomMeasureFailed()}
+                    />
+                )}
+                <PartsView
+                    groups={partGroups}
+                    groupBy={groupBy}
+                    stockOf={stockOf}
+                />
+            </>
         );
 
     return (

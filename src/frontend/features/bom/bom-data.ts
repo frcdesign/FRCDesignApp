@@ -69,6 +69,8 @@ export interface BomGroup<T> {
     key: string;
     /** Undefined for the only group, of everything. */
     name?: string;
+    /** More of what its items share. */
+    detail?: string;
     items: T;
 }
 
@@ -98,6 +100,7 @@ export function mergeParts(placed: PlacedItem[]): BomPart[] {
 interface GroupLabel {
     key: string;
     name?: string;
+    detail?: string;
     /** Lower goes first; those with the same go by name. */
     order: number;
 }
@@ -115,10 +118,21 @@ function vendorGroup(item: BomItem): GroupLabel {
     return { key: `vendor-${name}`, name, order: 0 };
 }
 
-function materialGroup(item: BomItem): GroupLabel {
-    return item.material
-        ? { key: `material-${item.material}`, name: item.material, order: 0 }
-        : { key: "none", name: m.bomGroupNoMaterial(), order: 1 };
+function materialGroup(
+    { material }: BomItem,
+    stock: string | undefined
+): GroupLabel {
+    if (stock === undefined) {
+        return material
+            ? { key: `material-${material}`, name: material, order: 1 }
+            : { key: "none", name: m.bomGroupNoMaterial(), order: 2 };
+    }
+    return {
+        key: `stock-${stock}|${material ?? ""}`,
+        name: stock,
+        detail: material,
+        order: 0
+    };
 }
 
 function assemblyGroup(trail: BomAssembly[], index: number): GroupLabel {
@@ -133,10 +147,11 @@ function assemblyGroup(trail: BomAssembly[], index: number): GroupLabel {
     };
 }
 
-/** The placed items under what they're grouped by. */
+/** The placed items under what they're grouped by; `stockOf` names what an item is made from, where that's known. */
 export function groupItems(
     placed: PlacedItem[],
-    groupBy: BomGroupBy
+    groupBy: BomGroupBy,
+    stockOf: (item: BomItem) => string | undefined = () => undefined
 ): BomGroup<PlacedItem[]>[] {
     const labelOf = (each: PlacedItem, index: number): GroupLabel => {
         switch (groupBy) {
@@ -145,7 +160,7 @@ export function groupItems(
             case BomGroupBy.ASSEMBLY:
                 return assemblyGroup(each.trail, index);
             case BomGroupBy.MATERIAL:
-                return materialGroup(each.item);
+                return materialGroup(each.item, stockOf(each.item));
             case BomGroupBy.NONE:
                 return { key: "all", order: 0 };
         }
@@ -165,7 +180,7 @@ export function groupItems(
             (a, b) =>
                 a.order - b.order || byName.compare(a.name ?? "", b.name ?? "")
         )
-        .map(({ key, name, items }) => ({ key, name, items }));
+        .map(({ key, name, detail, items }) => ({ key, name, detail, items }));
 }
 
 export function countOf(items: { count: number }[]): number {

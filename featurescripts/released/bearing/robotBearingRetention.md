@@ -38,7 +38,7 @@ Its labels, descriptions and messages are in [robotBearingRetention.strings.txt]
 
 | String | Where |
 | --- | --- |
-| Bearing Hat `<n>` | a standard or custom hat's part name |
+| Bearing Hat `<n>` | a standard or custom hat's part name (it's tagged as 3D printed for FRCDesignApp's BOM, by `core/stockTags.fs`) |
 
 ### Hidden parameters
 

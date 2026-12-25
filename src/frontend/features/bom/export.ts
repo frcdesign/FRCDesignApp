@@ -1,3 +1,4 @@
+import { type BomItem } from "@backend/features/bom/contract";
 import { getUnitDisplayStr } from "@backend/features/configurations/enums";
 import { vendorLabel } from "@backend/features/library/vendors";
 import { m } from "../../paraglide/messages";
@@ -26,10 +27,11 @@ function withoutBlankColumns(table: ExportTable): ExportTable {
         : table.map((row) => row.filter((_, column) => kept[column]));
 }
 
-/** `isByAssembly` names each group's assembly; the vendor and material have columns already. */
+/** `isByAssembly` names each group's assembly; the vendor and material have columns already. `stockOf` names what an item is made from. */
 export function toPartsTable(
     groups: BomGroup<BomPart[]>[],
-    isByAssembly: boolean
+    isByAssembly: boolean,
+    stockOf: (item: BomItem) => string | undefined
 ): ExportTable {
     return withoutBlankColumns([
         [
@@ -38,6 +40,7 @@ export function toPartsTable(
             m.bomColumnQuantity(),
             m.bomColumnVendor(),
             m.bomColumnPartNumber(),
+            m.bomColumnStock(),
             m.bomColumnMaterial(),
             m.bomColumnLink()
         ],
@@ -48,6 +51,7 @@ export function toPartsTable(
                 String(count),
                 item.vendor ? vendorLabel(item.vendor) : "",
                 item.partNumber ?? "",
+                stockOf(item) ?? "",
                 item.material ?? "",
                 item.url ?? ""
             ])
@@ -106,6 +110,15 @@ export function toCutsTable(
                 formatParts(row.parts),
                 String(row.count),
                 ...sizes(...row.size),
+                ""
+            ]),
+            ...list.printed.map((part) => [
+                name,
+                m.bomPrintedParts(),
+                part.item.material ?? "",
+                part.item.name,
+                String(part.count),
+                ...sizes(),
                 ""
             ]),
             ...list.unmeasured.map((part) => [

@@ -50,20 +50,19 @@ function scanStock(stock: string): MeasuredPart[] {
 
 const inches = (value: number): unknown => expect.closeTo(value * INCH, 6);
 
+const BOX_TUBE = {
+    kind: CutKind.BAR,
+    length: inches(10),
+    section: {
+        shape: "rectangle",
+        width: inches(2),
+        height: inches(1),
+        wall: inches(0.125)
+    }
+};
+
 it.each<[string, object]>([
-    [
-        "boxTube",
-        {
-            kind: CutKind.BAR,
-            length: inches(10),
-            section: {
-                shape: "rectangle",
-                width: inches(2),
-                height: inches(1),
-                wall: inches(0.125)
-            }
-        }
-    ],
+    ["boxTube", BOX_TUBE],
     [
         "angle",
         {
@@ -108,6 +107,26 @@ it.each<[string, object]>([
         }
     ],
     [
+        "lightenedPlate",
+        {
+            kind: CutKind.SHEET,
+            thickness: inches(0.25),
+            length: inches(6),
+            width: inches(4)
+        }
+    ],
+    [
+        "thickenedPlate",
+        {
+            kind: CutKind.SHEET,
+            thickness: inches(0.25),
+            length: inches(6),
+            width: inches(4)
+        }
+    ],
+    ["lightenedTube", BOX_TUBE],
+    ["mistaggedTube", BOX_TUBE],
+    [
         "steppedBlock",
         { kind: CutKind.OTHER, size: [inches(4), inches(3), inches(3)] }
     ],
@@ -121,7 +140,7 @@ it.each<[string, object]>([
                 width: inches(1),
                 height: inches(1)
             },
-            profile: "1x1 Bar",
+            name: "1x1 Bar",
             angles: [expect.closeTo(0, 6), expect.closeTo(45, 6)]
         }
     ]
@@ -148,24 +167,72 @@ it("measures every part of a Part Studio", () => {
     ]);
 }, 60_000);
 
-it("reads Robot frame's tube as its profile, its holes and all", () => {
+/** What the app makes of the only part a feature builds with its defaults, but for `choices`. */
+function scanFeature(
+    path: string,
+    scene: string,
+    choices: Record<string, string> = {}
+): MeasuredPart {
     const made = runFeature(
         config.project(nodeFiles),
         evaluator,
-        `${config.codeDir}/released/frame/robotFrame.fs`,
+        `${config.codeDir}/${path}.fs`,
         {
+            choices: new Map(Object.entries(choices)),
             scene: evaluator.module(
-                resolve("fs/tests/featurescript/scenes/edge.fs")
+                resolve(`fs/tests/featurescript/scenes/${scene}.fs`)
             )
         }
     );
     const [part, ...others] = scan(made.context);
     expect(others).toEqual([]);
-    expect(part).toMatchObject({
+    return part;
+}
+
+it("reads Robot frame's tube as its stock, its holes and all", () => {
+    expect(scanFeature("released/frame/robotFrame", "edge")).toMatchObject({
         kind: CutKind.BAR,
         length: inches(12),
-        section: { shape: "rectangle", width: inches(2), height: inches(1) },
-        profile: expect.stringContaining("Tube"),
+        section: {
+            shape: "rectangle",
+            width: inches(2),
+            height: inches(1),
+            wall: inches(1 / 16)
+        },
+        name: expect.stringContaining("2x1 Tube"),
+        soldLengths: [inches(47)],
         angles: [expect.closeTo(0, 6), expect.closeTo(0, 6)]
+    });
+}, 60_000);
+
+it("reads Robot nut strip as itself, not as the bar it's shaped like", () => {
+    expect(
+        scanFeature("released/nutStrip/robotNutStrip", "edge")
+    ).toMatchObject({
+        kind: CutKind.BAR,
+        length: inches(12),
+        section: { shape: "profile" },
+        name: expect.stringContaining("Nut Strip")
+    });
+}, 60_000);
+
+it("reads Robot shaft as its stock", () => {
+    const shaft = scanFeature("released/shaft/robotShaft", "point");
+    expect(shaft).toMatchObject({
+        kind: CutKind.BAR,
+        name: expect.stringContaining("Shaft"),
+        soldLengths: expect.arrayContaining([expect.any(Number)])
+    });
+}, 60_000);
+
+it("reads Robot spacer as printed", () => {
+    expect(scanFeature("released/spacer/robotSpacer", "point")).toMatchObject({
+        printedFrom: "Onyx"
+    });
+}, 60_000);
+
+it("reads Robot belt as finished", () => {
+    expect(scanFeature("released/belt/robotBelt", "pulleys")).toMatchObject({
+        isFinished: true
     });
 }, 60_000);

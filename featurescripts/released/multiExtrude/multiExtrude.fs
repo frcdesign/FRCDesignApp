@@ -5,6 +5,7 @@ export import(path : "onshape/std/extrudeCommon.fs", version : "2960.0");
 import(path : "core/stdExtrude.fs", version : "");
 
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 
 ExtrudeIcon::import(path : "released/multiExtrude/extrude.svg", version : "");
 
@@ -120,6 +121,11 @@ export const multiExtrude = defineFeature(function(context is Context, id is Id,
                         "subfeatureId" : extrudeId,
                         "propagateErrorDisplay" : true
                     });
+            const caps = qCapEntity(extrudeId, CapType.START, EntityType.FACE)->qBodyType(BodyType.SOLID)->qGeometry(GeometryType.PLANE);
+            if (operationType == NewBodyOperationType.NEW && !isQueryEmpty(context, caps))
+            {
+                tagIfPlate(context, caps);
+            }
         }
     });
 

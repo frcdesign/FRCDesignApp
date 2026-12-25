@@ -6,6 +6,7 @@ export import(path : "released/spacer/robotSpacerUi.fs", version : "");
 import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "core/unitSystemDisplay.fs", version : "");
 RobotSpacerIcon::import(path : "released/spacer/robotSpacerIcon.svg", version : "");
 
@@ -270,6 +271,7 @@ function setSpacerProperties(context is Context, definition is map, spacer is Qu
                 "propertyType" : PropertyType.MATERIAL,
                 "value" : PLASTIC
             });
+    tagPrinted(context, spacer, PLASTIC);
 }
 
 export function robotSpacerManipulatorChange(context is Context, definition is map, newManipulators is map) returns map

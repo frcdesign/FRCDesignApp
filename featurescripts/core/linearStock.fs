@@ -18,6 +18,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/sketchData.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "released/splineProfile/splineProfiles.gen.fs", version : "");
 // Exported since features' preconditions use their predicates (and enums) through this module's
 export import(path : "core/location.fs", version : "");
@@ -1721,8 +1722,8 @@ export function lengthString(definition is map, length is ValueWithUnits) return
 }
 
 /**
- * Names stock (its length, then its `partName`), gives it the part number of the stock it's cut from and a link to buy
- * it, and sets its material and appearance.
+ * Names stock (its length, then its `partName`), gives it its vendor, the part number of the stock it's cut from and a
+ * link to buy it, sets its material and appearance, and tags it with its stock (see `core/stockTags.fs`).
  */
 export function setStockProperties(context is Context, body is Query, definition is map, part is Stock, length is ValueWithUnits)
 {
@@ -1731,6 +1732,7 @@ export function setStockProperties(context is Context, body is Query, definition
                 "propertyType" : PropertyType.NAME,
                 "value" : lengthString(definition, length) ~ " " ~ part.partName
             });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : part.vendor });
     const stock = stockFor(part, length);
     if (stock != undefined)
     {
@@ -1759,6 +1761,33 @@ export function setStockProperties(context is Context, body is Query, definition
                 "propertyType" : PropertyType.APPEARANCE,
                 "value" : part.appearance
             });
+    tagStock(context, body, stockTag(part));
+}
+
+/**
+ * What stock is, for its tag (see `tagStock`): its shape where it's a plain tube, bar, angle or channel, else a profile
+ * of its own, which its name says.
+ */
+export function stockTag(part is Stock) returns map
+{
+    var form = StockForm.PROFILE;
+    var wall = undefined;
+    // A nut strip is solid, but isn't bar without its holes
+    const isPlain = part.profile == undefined && part.bore == undefined && !(part.solid ?? false);
+    if (isPlain && tolerantEquals(part.wallX, part.wallY))
+    {
+        wall = part.wallX;
+        form = (part.angle ?? false) ? StockForm.ANGLE : ((part.open ?? false) ? StockForm.CHANNEL : StockForm.TUBE);
+    }
+    return {
+            "form" : form,
+            "width" : part.width,
+            "height" : part.height,
+            "wall" : wall,
+            // A custom one's says nothing more
+            "name" : part.vendor == "Custom" ? undefined : part.partName,
+            "lengths" : mapArray(part.stock, sold => sold.length)
+        };
 }
 
 /**

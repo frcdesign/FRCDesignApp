@@ -21,7 +21,7 @@ import {
 import { toCutList, UnmeasuredReason } from "./cut-list";
 import { planCuts } from "./cut-plan";
 import { toCsv, toCutsTable, toPartsTable } from "./export";
-import { formatAngles, stockName } from "./format";
+import { formatAngles, itemStockName, stockName } from "./format";
 
 const INCH = 0.0254;
 const DISPLAY = { unit: Unit.INCH, precision: 3 };
@@ -92,6 +92,22 @@ describe("groupItems", () => {
             "West Coast Products",
             "No vendor",
             "Custom parts"
+        ]);
+    });
+
+    it("tells one stock from another of the same material", () => {
+        const aluminum = { material: "Aluminum" };
+        const placed = placeItems(
+            [item("Plate", aluminum), item("Tube", aluminum), item("Bolt")],
+            1
+        );
+        const groups = groupItems(placed, BomGroupBy.MATERIAL, ({ name }) =>
+            name === "Bolt" ? undefined : `${name} stock`
+        );
+        expect(groups.map(({ name, detail }) => [name, detail])).toEqual([
+            ["Plate stock", "Aluminum"],
+            ["Tube stock", "Aluminum"],
+            ["No material", undefined]
         ]);
     });
 
@@ -194,6 +210,19 @@ describe("toCutList", () => {
         expect(sheets).toEqual([]);
     });
 
+    it("lists printed parts apart from what's cut", () => {
+        const { bars, printed } = cutList([
+            [
+                "Spacer",
+                { ...bar(1), printedFrom: "Onyx" },
+                { material: "Onyx" }
+            ],
+            ["Belt", { ...bar(1), isFinished: true }]
+        ]);
+        expect(bars).toEqual([]);
+        expect(printed).toMatchObject([{ item: { name: "Spacer" }, count: 2 }]);
+    });
+
     it("lists what it can't size, rather than dropping it", () => {
         const { unmeasured } = cutList([
             ["Refused", undefined],
@@ -219,20 +248,88 @@ describe("toCutList", () => {
 });
 
 describe("stockName", () => {
+    const { RECTANGLE, ROUND, HEX, ANGLE, PROFILE } = SectionShape;
+    const section = (
+        shape: SectionShape,
+        width: number,
+        height = width,
+        wall?: number
+    ) => ({
+        shape,
+        width: width * INCH,
+        height: height * INCH,
+        ...(wall ? { wall: wall * INCH } : {})
+    });
+
     it.each([
-        [TUBE, "2 × 1 × 0.125 in tube"],
-        [{ ...TUBE, wall: undefined }, "2 × 1 in bar"],
-        [{ ...TUBE, shape: SectionShape.PROFILE }, "2 × 1 × 0.125 in profile"],
-        [
-            {
-                shape: SectionShape.HEX,
-                width: 0.5 * INCH,
-                height: 0.5 * INCH
-            },
-            "0.5 in hex"
-        ]
-    ])("names %j as someone would ask for it", (section, name) => {
-        expect(stockName({ section }, DISPLAY)).toBe(name);
+        [section(RECTANGLE, 2, 1, 0.0625), '2x1 1/16" wall box tube'],
+        // As WCP writes 1/16
+        [section(RECTANGLE, 1.5, 1, 0.063), '1.5x1 1/16" wall box tube'],
+        // Not a fraction, so not called one
+        [section(RECTANGLE, 2, 1, 0.08), '2x1 0.08" wall box tube'],
+        [section(RECTANGLE, 0.5, 0.25), '1/2"x1/4" bar'],
+        [section(ANGLE, 1, 1, 0.125), '1x1 1/8" wall angle'],
+        [section(ROUND, 0.75, 0.75, 0.125), '3/4" OD 1/8" wall round tube'],
+        [section(HEX, 0.375), '3/8" hex']
+    ])("names %j as someone would ask for it", (given, name) => {
+        expect(stockName({ section: given }, DISPLAY)).toBe(name);
+    });
+
+    it("goes by millimeters in a metric document", () => {
+        const metric = {
+            shape: RECTANGLE,
+            width: 0.05,
+            height: 0.025,
+            wall: 0.0015
+        };
+        expect(
+            stockName(
+                { section: metric },
+                { unit: Unit.MILLIMETER, precision: 1 }
+            )
+        ).toBe("50x25 mm 1.5 mm wall box tube");
+    });
+
+    it("goes by what it's sold as when its shape has no name", () => {
+        const name = "MAXSpline Shaft (REV)";
+        expect(
+            stockName({ section: section(PROFILE, 1.375), name }, DISPLAY)
+        ).toBe(name);
+    });
+});
+
+describe("itemStockName", () => {
+    const sheet: MeasuredPart = {
+        kind: CutKind.SHEET,
+        partId: "p",
+        thickness: 0.125 * INCH,
+        length: 0.1,
+        width: 0.1
+    };
+    const nameOf = (part: MeasuredPart, overrides: Partial<BomItem> = {}) =>
+        itemStockName(
+            item("Part", {
+                cut: { studioKey: "s", partId: "p", isMixed: false },
+                ...overrides
+            }),
+            { s: [part] },
+            DISPLAY
+        );
+
+    it("says what a part's made from", () => {
+        expect(nameOf(sheet)).toBe('1/8" plate');
+        expect(nameOf(bar(12))).toBe('2x1 1/8" wall box tube');
+    });
+
+    it("says nothing of a part bought or made at its size", () => {
+        expect(nameOf(sheet, { isMade: false })).toBeUndefined();
+        expect(nameOf({ ...bar(12), isFinished: true })).toBeUndefined();
+    });
+
+    it("says a part's printed only while its material is what it's printed from", () => {
+        const printed = { ...sheet, printedFrom: "Onyx" };
+        expect(nameOf(printed, { material: "Onyx" })).toBe("3D printed");
+        expect(nameOf(printed, { material: "Aluminum" })).toBe('1/8" plate');
     });
 });
 
@@ -278,7 +375,7 @@ describe("the exported tables", () => {
             placeItems(ROBOT, 1),
             BomGroupBy.ASSEMBLY
         ).map((group) => ({ ...group, items: mergeParts(group.items) }));
-        const [header, ...lines] = toPartsTable(groups, true);
+        const [header, ...lines] = toPartsTable(groups, true, () => undefined);
         expect(header).toEqual(["Assembly", "Name", "Quantity", "Vendor"]);
         expect(lines).toContainEqual([
             "Drivetrain › Module",
@@ -295,7 +392,7 @@ describe("the exported tables", () => {
         );
         expect(table).toEqual([
             ["Stock", "Parts", "Quantity", "Length (in)"],
-            ["2 × 1 × 0.125 in tube", "Rail", "2", "24"]
+            ['2x1 1/8" wall box tube', "Rail", "2", "24"]
         ]);
     });
 

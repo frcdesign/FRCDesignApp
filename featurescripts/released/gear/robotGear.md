@@ -51,7 +51,7 @@ Its labels, descriptions and messages are in [robotGear.strings.txt](robotGear.s
 | --- | --- |
 | `<teeth>`T `<pitch>` `<kind>`: the pitch is like 20DP, Module 0.8, or 0.25 in. CP (or mm, see `pitchUnits`), and the kind Gear, Bevel Gear, or Internal Gear, after Helical or Herringbone if it's helical | part name |
 
-A gear's material is Onyx, and its appearance black. A cut rack leaves its part's properties as they are.
+A gear's material is Onyx, and its appearance black. It's tagged as 3D printed for FRCDesignApp's BOM (`core/stockTags.fs`). A cut rack leaves its part's properties as they are.
 
 ### Hidden parameters
 

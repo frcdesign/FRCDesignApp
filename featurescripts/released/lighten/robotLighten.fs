@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 // With a variable #logging of true, it logs each step
 import(path : "core/logging.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 RobotLightenIcon::import(path : "released/lighten/robotLightenIcon.svg", version : "");
 
 const WALL_BOUNDS = { (meter) : [1e-5, 0.003175, 500], (inch) : 0.125, (millimeter) : 3 } as LengthBoundSpec;
@@ -177,6 +178,7 @@ export const robotLighten = defineFeature(function(context is Context, id is Id,
         // Mirrored or patterned onto another part (a feature mirror or pattern without the part): everything's built
         // where the face is, and the pockets moved by this onto that part
         const patternTransform = getRemainderPatternTransform(context, { "references" : face });
+        tagIfPlate(context, face);
         const ignoredFaces = getIgnoredFaces(context, definition);
         const additionalBodies = getAdditionalBodies(context, definition, part);
         const wallOverrides = getWallOverrides(context, definition, face);

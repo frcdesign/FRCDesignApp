@@ -15,6 +15,7 @@ import(path : "core/profileSide.fs", version : "");
 import(path : "core/location.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 // Also exports the enum used as a parameter type
 export import(path : "core/program.fs", version : "");
 // Exports Fit: released shafts have a fit parameter, and Onshape looks up its enum in the feature's file to load them
@@ -657,6 +658,7 @@ export const robotShaft = defineFeature(function(context is Context, id is Id, d
             setShaftProperties(context, definition, shaft);
             setShaftName(context, shaft, definition, shaftLength);
         }
+        tagStock(context, shaft, shaftStock(definition, cots, preset));
 
         // Cleanup after boolean to avoid deleting profile faces to early
         cleanup(context, id + "deleteProfiles", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
@@ -1094,7 +1096,44 @@ function measureShaftLength(context is Context, shaft is Query, shaftPlane is Pl
     return bounds.maxCorner[2] - bounds.minCorner[2];
 }
 
-function setShaftName(context is Context, shaft is Query, definition is map, length is ValueWithUnits)
+/**
+ * What a shaft's cut from, for its tag (see `core/stockTags.fs`).
+ *
+ * @param cots : A COTS shaft's table entry, or `undefined`.
+ * @param preset : Whether it's sold at its length, so it isn't cut.
+ */
+export function shaftStock(definition is map, cots, preset is boolean) returns map
+{
+    if (preset)
+    {
+        return { "form" : StockForm.FINISHED };
+    }
+    const isHex = definition.shaftType == ShaftType.HEX;
+    const width = isHex ? getHexWidth(definition) : splineDiameter(definition.splineType);
+    const isPlainHex = isHex && definition.hexType == HexType.STOCK;
+    var name = undefined;
+    if (cots != undefined)
+    {
+        name = cots.partName;
+    }
+    else if (!isPlainHex)
+    {
+        // A spline comes in one size, which its name says
+        name = isHex ? shaftLengthString(definition, width) ~ " " ~ getShaftName(definition) : getShaftName(definition);
+    }
+    return {
+            "form" : isPlainHex ? StockForm.HEX : StockForm.PROFILE,
+            "width" : width,
+            "height" : width,
+            "name" : name,
+            "lengths" : cots == undefined ? [] : mapArray(cots.stock, sold => sold.length)
+        };
+}
+
+/**
+ * A custom shaft's kind, e.g. `Rounded Hex Shaft`.
+ */
+function getShaftName(definition is map) returns string
 {
     var shaftName;
     if (definition.shaftType == ShaftType.HEX)
@@ -1112,12 +1151,16 @@ function setShaftName(context is Context, shaft is Query, definition is map, len
     {
         shaftName = splineName(definition.splineType);
     }
+    return shaftName ~ " Shaft";
+}
 
+function setShaftName(context is Context, shaft is Query, definition is map, length is ValueWithUnits)
+{
     setProperty(context, {
                 "entities" : shaft,
                 "propertyType" : PropertyType.NAME,
                 // 3 in. Hex Shaft, or 136 mm Hex Shaft: its length as a COTS shaft's is
-                "value" : shaftLengthString(definition, length) ~ " " ~ shaftName ~ " Shaft"
+                "value" : shaftLengthString(definition, length) ~ " " ~ getShaftName(definition)
             });
 }
 

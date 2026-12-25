@@ -1,19 +1,9 @@
-import { Group, Stack, Text, Title } from "@mantine/core";
-import { type ReactNode } from "react";
-import {
-    HighlightList,
-    HighlightRow
-} from "../../../components/highlight-list";
-import { Section } from "../../../components/section";
-import { FontWeight, StatusColor } from "../../../lib/style-constants";
+import { Table, Text } from "@mantine/core";
+import { Fragment, type ReactNode } from "react";
+import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { type BomGroup } from "../bom-data";
-import {
-    type BarStock,
-    type CutList,
-    totalLength,
-    UnmeasuredReason
-} from "../cut-list";
+import { type BomGroup, countOf } from "../bom-data";
+import { type BarStock, type CutList, UnmeasuredReason } from "../cut-list";
 import {
     formatAngles,
     formatLength,
@@ -21,10 +11,14 @@ import {
     formatSizes,
     type LengthDisplay,
     sheetName,
+    stockDetail,
     stockName
 } from "../format";
-import { RowCount } from "./row-count";
+import { BomTable, GroupRow, PartRow } from "./bom-table";
 import { StockPlan } from "./stock-plan";
+
+/** The cut and the part. */
+const SPAN = 2;
 
 interface CutsViewProps {
     groups: BomGroup<CutList>[];
@@ -33,104 +27,122 @@ interface CutsViewProps {
 
 /** What to cut, by stock; under each assembly where it's split by one. */
 export function CutsView({ groups, display }: CutsViewProps): ReactNode {
-    return groups.map(({ key, name, items }) =>
-        name === undefined ? (
-            <CutSections key={key} list={items} display={display} withPlans />
-        ) : (
-            <Stack key={key} gap="md">
-                <Title order={3}>{name}</Title>
-                <CutSections list={items} display={display} />
-            </Stack>
-        )
+    return (
+        <BomTable
+            columns={[
+                { label: m.bomColumnCut(), width: "40%" },
+                { label: m.bomColumnPart() }
+            ]}
+        >
+            {groups.map(({ key, name, items }) => (
+                <Fragment key={key}>
+                    {name !== undefined && (
+                        <GroupRow title={name} span={SPAN} isOuter />
+                    )}
+                    <CutRows
+                        list={items}
+                        display={display}
+                        withPlans={name === undefined}
+                    />
+                </Fragment>
+            ))}
+        </BomTable>
     );
 }
 
-interface CutSectionsProps {
+interface CutRowsProps {
     list: CutList;
     display: LengthDisplay;
     /** Stock is bought for the whole list, so a part of one plans nothing. */
-    withPlans?: boolean;
+    withPlans: boolean;
 }
 
-function CutSections(props: CutSectionsProps): ReactNode {
-    const { list, display, withPlans } = props;
-    const order = withPlans ? 3 : 5;
+function CutRows({ list, display, withPlans }: CutRowsProps): ReactNode {
+    const { bars, sheets, others, printed, unmeasured } = list;
     return (
         <>
-            {list.bars.map((stock) => (
-                <BarSectionCard
+            {bars.map((stock) => (
+                <BarRows
                     key={stock.key}
                     stock={stock}
                     display={display}
-                    order={order}
                     withPlan={withPlans}
                 />
             ))}
-            {list.sheets.map((stock) => (
-                <Section
-                    key={stock.key}
-                    order={order}
-                    title={sheetName(stock.thickness, display)}
-                    caption={stock.material ?? m.bomGroupNoMaterial()}
-                >
-                    <HighlightList>
-                        {stock.rows.map((row) => (
-                            <CutRow
-                                key={row.parts[0].item.itemKey}
-                                title={formatSizes(
-                                    [row.length, row.width],
-                                    display
-                                )}
-                                caption={formatParts(row.parts)}
-                                count={row.count}
-                                occurrences={row.occurrences}
-                            />
-                        ))}
-                    </HighlightList>
-                </Section>
+            {sheets.map((stock) => (
+                <Fragment key={stock.key}>
+                    <GroupRow
+                        title={sheetName(stock.thickness, display)}
+                        detail={stock.material ?? m.bomGroupNoMaterial()}
+                        count={countOf(stock.rows)}
+                        span={SPAN}
+                    />
+                    {stock.rows.map((row) => (
+                        <CutRow
+                            key={row.parts[0].item.itemKey}
+                            cut={formatSizes([row.length, row.width], display)}
+                            part={formatParts(row.parts)}
+                            count={row.count}
+                            occurrences={row.occurrences}
+                        />
+                    ))}
+                </Fragment>
             ))}
-            {list.others.length > 0 && (
-                <Section order={order} title={m.bomOtherParts()}>
-                    <HighlightList>
-                        {list.others.map((row) => {
-                            const { item } = row.parts[0];
-                            const size = formatSizes(row.size, display);
-                            return (
-                                <CutRow
-                                    key={item.itemKey}
-                                    title={item.name}
-                                    caption={[size, item.material]
-                                        .filter(Boolean)
-                                        .join(" · ")}
-                                    count={row.count}
-                                    occurrences={row.occurrences}
-                                />
-                            );
-                        })}
-                    </HighlightList>
-                </Section>
+            {others.length > 0 && (
+                <GroupRow
+                    title={m.bomOtherParts()}
+                    count={countOf(others)}
+                    span={SPAN}
+                />
             )}
-            {list.unmeasured.length > 0 && (
-                <Section order={order} title={m.bomUnmeasuredParts()}>
-                    <HighlightList>
-                        {list.unmeasured.map((part) => (
-                            <CutRow
-                                key={part.item.id}
-                                title={part.item.name}
-                                caption={unmeasuredCaption(part.reason)}
-                                count={part.count}
-                                occurrences={part.item.occurrences}
-                            />
-                        ))}
-                    </HighlightList>
-                </Section>
+            {others.map((row) => (
+                <CutRow
+                    key={row.parts[0].item.itemKey}
+                    cut={formatSizes(row.size, display)}
+                    part={formatParts(row.parts)}
+                    detail={row.parts[0].item.material}
+                    count={row.count}
+                    occurrences={row.occurrences}
+                />
+            ))}
+            {printed.length > 0 && (
+                <GroupRow
+                    title={m.bomPrintedParts()}
+                    count={countOf(printed)}
+                    span={SPAN}
+                />
             )}
+            {printed.map((part) => (
+                <CutRow
+                    key={part.item.itemKey}
+                    part={part.item.name}
+                    detail={part.item.material}
+                    count={part.count}
+                    occurrences={part.occurrences}
+                />
+            ))}
+            {unmeasured.length > 0 && (
+                <GroupRow
+                    title={m.bomUnmeasuredParts()}
+                    count={countOf(unmeasured)}
+                    span={SPAN}
+                />
+            )}
+            {unmeasured.map((part) => (
+                <CutRow
+                    key={part.item.id}
+                    part={part.item.name}
+                    detail={unmeasuredDetail(part.reason)}
+                    count={part.count}
+                    occurrences={part.occurrences}
+                />
+            ))}
         </>
     );
 }
 
-/** The section's title says the rest. */
-function unmeasuredCaption(reason: UnmeasuredReason): string | undefined {
+/** The group's title says the rest. */
+function unmeasuredDetail(reason: UnmeasuredReason): string | undefined {
     switch (reason) {
         case UnmeasuredReason.FAILED:
             return undefined;
@@ -139,78 +151,77 @@ function unmeasuredCaption(reason: UnmeasuredReason): string | undefined {
     }
 }
 
-interface BarSectionCardProps {
+interface BarRowsProps {
     stock: BarStock;
     display: LengthDisplay;
-    order: 3 | 5;
-    withPlan?: boolean;
+    withPlan: boolean;
 }
 
-function BarSectionCard(props: BarSectionCardProps): ReactNode {
-    const { stock, display, order, withPlan } = props;
+function BarRows({ stock, display, withPlan }: BarRowsProps): ReactNode {
     return (
-        <Section
-            order={order}
-            title={stockName(stock, display)}
-            caption={stock.material ?? m.bomGroupNoMaterial()}
-        >
-            <HighlightList>
-                {stock.rows.map((row) => {
-                    const angles = formatAngles(row.angles);
-                    return (
-                        <CutRow
-                            key={`${row.length}|${angles}`}
-                            title={formatLength(row.length, display)}
-                            detail={angles}
-                            caption={formatParts(row.parts)}
-                            count={row.count}
-                            occurrences={row.occurrences}
-                        />
-                    );
-                })}
-            </HighlightList>
-            <Text size="sm" c={StatusColor.DIMMED}>
-                {m.bomTotalLength({
-                    length: formatLength(totalLength(stock), display)
-                })}
-            </Text>
-            {withPlan && <StockPlan stock={stock} display={display} />}
-        </Section>
+        <>
+            <GroupRow
+                title={stockName(stock, display)}
+                detail={stockDetail(stock)}
+                count={countOf(stock.rows)}
+                span={SPAN}
+            />
+            {stock.rows.map((row) => {
+                const angles = formatAngles(row.angles);
+                return (
+                    <CutRow
+                        key={`${row.length}|${angles}`}
+                        cut={formatLength(row.length, display)}
+                        angles={angles}
+                        part={formatParts(row.parts)}
+                        count={row.count}
+                        occurrences={row.occurrences}
+                    />
+                );
+            })}
+            {withPlan && (
+                <Table.Tr>
+                    <Table.Td colSpan={SPAN + 1}>
+                        <StockPlan stock={stock} display={display} />
+                    </Table.Td>
+                </Table.Tr>
+            )}
+        </>
     );
 }
 
 interface CutRowProps {
-    title: string;
-    /** Beside the title: a bar's end angles. */
+    /** Unset for a part with no size to give, whose name takes its place. */
+    cut?: string;
+    angles?: string;
+    part: string;
     detail?: string;
-    caption?: string;
     count: number;
     occurrences: string[][];
 }
 
 function CutRow(props: CutRowProps): ReactNode {
-    const { title, detail, caption, count, occurrences } = props;
+    const { cut, angles, part, detail, count, occurrences } = props;
     return (
-        <HighlightRow occurrences={occurrences}>
-            <Stack gap={0} miw={0}>
-                <Group gap="xs" wrap="nowrap">
-                    <Text fw={FontWeight.SEMI_BOLD} truncate title={title}>
-                        {title}
-                    </Text>
-                    {detail && <Text c={StatusColor.DIMMED}>{detail}</Text>}
-                </Group>
-                {caption && (
-                    <Text
-                        size="xs"
-                        c={StatusColor.DIMMED}
-                        truncate
-                        title={caption}
-                    >
-                        {caption}
+        <PartRow count={count} occurrences={occurrences}>
+            {cut && (
+                <Table.Td>
+                    {cut}
+                    {angles && (
+                        <Text size="xs" c={StatusColor.DIMMED}>
+                            {angles}
+                        </Text>
+                    )}
+                </Table.Td>
+            )}
+            <Table.Td colSpan={cut ? 1 : SPAN}>
+                {part}
+                {detail && (
+                    <Text size="xs" c={StatusColor.DIMMED}>
+                        {detail}
                     </Text>
                 )}
-            </Stack>
-            <RowCount count={count} />
-        </HighlightRow>
+            </Table.Td>
+        </PartRow>
     );
 }

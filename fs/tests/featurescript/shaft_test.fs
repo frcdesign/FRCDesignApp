@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "released/shaft/robotShaft.fs", version : "");
 import(path : "released/shaft/robotShaftTables.gen.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "testing.fs", version : "");
 
 /**
@@ -230,4 +231,22 @@ export function testTappedHoleKeepsItsSystemsChoice()
     const inch = robotShaftEditLogic(newContext(), newId(), tappedShaft(HexSize._11_MM, M3), tappedShaft(HexSize._1_2_IN, M3), false, {}, qNothing());
     expectEqual(inch.firstEndTappedHolePath, TEN_32);
     expectEqual(inch.firstEndHoleDiameter, "0.1590 in");
+}
+
+export function testAPresetShaftIsntCut()
+{
+    const cots = { "partName" : "REX", "stock" : [{ "length" : 48 * millimeter }] };
+    expectEqual(shaftStock(ftcShaft(ShaftSource.COTS), cots, true).form, StockForm.FINISHED);
+    const cut = shaftStock(ftcShaft(ShaftSource.COTS), cots, false);
+    expectEqual(cut.name, "REX");
+    expectEqual(cut.lengths, [48 * millimeter]);
+}
+
+export function testACustomShaftIsNamedUnlessItsPlainHex()
+{
+    expectEqual(shaftStock(ftcShaft(ShaftSource.CUSTOM), undefined, false).name, "7 mm REX Shaft");
+    const hex = shaftStock(mergeMaps(ringShaft(false), { "hexType" : HexType.STOCK }), undefined, false);
+    expectEqual(hex.form, StockForm.HEX);
+    expectEqual(hex.width, 0.5 * inch);
+    expectEqual(hex.name, undefined);
 }

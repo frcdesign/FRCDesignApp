@@ -9,6 +9,7 @@ export import(path : "core/startOffset.fs", version : "");
 import(path : "core/loop.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 // Exports ChainType and SprocketType, parameter types
 export import(path : "chain/chainCommon.fs", version : "");
 
@@ -396,6 +397,7 @@ function setChainProperties(context is Context, chain is Query, definition is ma
                 "propertyType" : PropertyType.APPEARANCE,
                 "value" : STEEL_GRAY
             });
+    tagStock(context, chain, { "form" : StockForm.FINISHED });
 }
 
 function addMateConnectors(context is Context, id is Id, chainPlane is Plane, circles is array, faceAttributes is array, chain is Query)

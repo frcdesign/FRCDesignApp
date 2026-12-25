@@ -4,8 +4,7 @@ import {
     type BomCutsOut,
     type BomItem,
     CutKind,
-    type MeasuredPart,
-    SectionShape
+    type MeasuredPart
 } from "@backend/features/bom/contract";
 import { byName, type PlacedItem } from "./bom-data";
 
@@ -13,6 +12,8 @@ import { byName, type PlacedItem } from "./bom-data";
 export interface CutPart {
     item: BomItem;
     count: number;
+    /** Each instance of it, wherever it's placed. */
+    occurrences: string[][];
 }
 
 interface CutRowBase {
@@ -46,7 +47,10 @@ interface StockBase {
 
 export interface BarStock extends StockBase {
     section: BarSection;
-    profile?: string;
+    /** What it's sold as. */
+    name?: string;
+    /** The lengths it's sold in. */
+    soldLengths?: number[];
     rows: BarRow[];
 }
 
@@ -70,6 +74,7 @@ export interface CutList {
     bars: BarStock[];
     sheets: SheetStock[];
     others: OtherRow[];
+    printed: CutPart[];
     /** Parts that may need cutting, but whose size the list can't give. */
     unmeasured: UnmeasuredPart[];
 }
@@ -86,9 +91,30 @@ const BOUGHT_BAR_RATIO = 2;
 function isBoughtStock(part: MeasuredPart): part is BarCut {
     return (
         part.kind === CutKind.BAR &&
-        (part.profile !== undefined ||
+        (part.name !== undefined ||
             part.length >= part.section.width * BOUGHT_BAR_RATIO)
     );
+}
+
+/** What the scan made of an item; undefined for one it didn't measure. */
+export function measuredPartOf(
+    item: BomItem,
+    measured: BomCutsOut["parts"]
+): MeasuredPart | undefined {
+    if (!item.cut) return undefined;
+    const { studioKey, partId } = item.cut;
+    const studio = measured[studioKey] as MeasuredPart[] | undefined;
+    return studio?.find((part) => part.partId === partId);
+}
+
+/** Its feature printed it, and nobody's made it of anything else since. */
+export function isPrinted(item: BomItem, part: MeasuredPart): boolean {
+    return part.printedFrom !== undefined && part.printedFrom === item.material;
+}
+
+/** Whether a part is cut from stock, or printed, rather than bought at its size. */
+export function isFabricated(item: BomItem, part: MeasuredPart): boolean {
+    return !part.isFinished && (item.isMade || isBoughtStock(part));
 }
 
 function sizeKey(size: number | undefined): string {
@@ -133,7 +159,7 @@ function addTo<T extends CutRowBase>(
         rows.push({
             ...row,
             count,
-            parts: [{ item, count }],
+            parts: [{ item, count, occurrences: item.occurrences }],
             occurrences: item.occurrences
         } as T);
         return;
@@ -147,8 +173,9 @@ function addPart(parts: CutPart[], item: BomItem, count: number): void {
     const part = parts.find((each) => each.item.itemKey === item.itemKey);
     if (part) {
         part.count += count;
+        part.occurrences = [...part.occurrences, ...item.occurrences];
     } else {
-        parts.push({ item, count });
+        parts.push({ item, count, occurrences: item.occurrences });
     }
 }
 
@@ -166,38 +193,47 @@ export function toCutList(
     const bars = new Map<string, BarStock>();
     const sheets = new Map<string, SheetStock>();
     const others: OtherRow[] = [];
+    const printed: CutPart[] = [];
     const unmeasured: UnmeasuredPart[] = [];
 
     for (const each of placed) {
         const { item, count } = each;
         if (!item.cut) continue;
-        const { studioKey, partId, isMixed } = item.cut;
-        const studio = measured[studioKey] as MeasuredPart[] | undefined;
-        const cut = studio?.find((part) => part.partId === partId);
+        const cut = measuredPartOf(item, measured);
         if (!cut) {
             // One with no solid body, such as a motor's composite, isn't cut
-            if (item.isMade || !studio) {
+            if (item.isMade || !(item.cut.studioKey in measured)) {
                 unmeasured.push({
                     item,
                     count,
+                    occurrences: item.occurrences,
                     reason: UnmeasuredReason.FAILED
                 });
             }
             continue;
         }
-        if (!item.isMade && !isBoughtStock(cut)) continue;
-        if (isMixed) {
-            unmeasured.push({ item, count, reason: UnmeasuredReason.MIXED });
+        if (!isFabricated(item, cut)) continue;
+        if (isPrinted(item, cut)) {
+            addPart(printed, item, count);
+            continue;
+        }
+        if (item.cut.isMixed) {
+            unmeasured.push({
+                item,
+                count,
+                occurrences: item.occurrences,
+                reason: UnmeasuredReason.MIXED
+            });
             continue;
         }
 
         const { material } = item;
         switch (cut.kind) {
             case CutKind.BAR: {
-                const { section, profile, length } = cut;
+                const { section, name, soldLengths, length } = cut;
                 const key = [
                     material ?? "",
-                    profile ?? "",
+                    name ?? "",
                     section.shape,
                     sizeKey(section.width),
                     sizeKey(section.height),
@@ -207,7 +243,8 @@ export function toCutList(
                     key,
                     material,
                     section,
-                    profile,
+                    name,
+                    soldLengths,
                     rows: []
                 }));
                 const angles = toAngles(cut);
@@ -256,6 +293,7 @@ export function toCutList(
     for (const stock of bars.values()) stock.rows.sort(byLongest);
     for (const stock of sheets.values()) stock.rows.sort(byPart);
     others.sort(byPart);
+    printed.sort((a, b) => byName.compare(a.item.name, b.item.name));
     return {
         bars: [...bars.values()].sort(
             (a, b) =>
@@ -269,6 +307,7 @@ export function toCutList(
                 b.thickness - a.thickness
         ),
         others,
+        printed,
         unmeasured
     };
 }
@@ -283,11 +322,7 @@ export function isEmptyCutList(list: CutList): boolean {
         list.bars.length === 0 &&
         list.sheets.length === 0 &&
         list.others.length === 0 &&
+        list.printed.length === 0 &&
         list.unmeasured.length === 0
     );
-}
-
-/** Whether a section is a closed tube, rather than bar or an open profile. */
-export function isTube(section: BarSection): boolean {
-    return section.wall !== undefined && section.shape !== SectionShape.PROFILE;
 }

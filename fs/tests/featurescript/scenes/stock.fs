@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/frameTags.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 
 /** Turned out of line with the Part Studio's axes, as parts often are. */
 const TURNED = plane(vector(3, 1, 2) * inch, normalize(vector(1, 2, 3)));
@@ -85,6 +86,46 @@ export function plateWithPocket(context is Context, id is Id) returns Query
             rectangle(sketch, "outer", 6, 4);
             rectangle(sketch, "inner", 3, 2);
         });
+}
+
+/** A 6 x 4 in. plate of 1/4 in. sheet, tagged then lightened to a 1/4 in. wall around it, which is less than half of it. */
+export function lightenedPlate(context is Context, id is Id) returns Query
+{
+    const plate = extruded(context, id + "plate", 0.25 * inch, function(sketch)
+        {
+            rectangle(sketch, "outer", 6, 4);
+        });
+    tagIfPlate(context, qCapEntity(id + "plate" + "extrude", CapType.START, EntityType.FACE));
+    const pocket = extruded(context, id + "pocket", 0.25 * inch, function(sketch)
+        {
+            rectangle(sketch, "outer", 5.5, 3.5);
+        });
+    opBoolean(context, id + "cut", { "tools" : pocket, "targets" : plate, "operationType" : BooleanOperationType.SUBTRACTION });
+    return plate;
+}
+
+/** The box tube, asked whether it's a plate, as lightening one of its walls does. */
+export function lightenedTube(context is Context, id is Id) returns Query
+{
+    const tube = boxTube(context, id);
+    tagIfPlate(context, qOwnedByBody(tube, EntityType.FACE)->qLargest());
+    return tube;
+}
+
+/** Tagged as 1/8 in. plate, but 1/4 in. thick: as one made thicker since. */
+export function thickenedPlate(context is Context, id is Id) returns Query
+{
+    const plate = plateWithPocket(context, id);
+    tagStock(context, plate, { "form" : StockForm.PLATE, "thickness" : 0.125 * inch });
+    return plate;
+}
+
+/** Tagged as 1x1 tube, but 2x1. */
+export function mistaggedTube(context is Context, id is Id) returns Query
+{
+    const tube = boxTube(context, id);
+    tagStock(context, tube, { "form" : StockForm.TUBE, "width" : 1 * inch, "height" : 1 * inch, "wall" : 0.0625 * inch });
+    return tube;
 }
 
 /** A block stepped along its length, which no stock is shaped as. */

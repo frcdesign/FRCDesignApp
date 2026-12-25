@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/linearStock.fs", version : "");
 import(path : "core/cutStock.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "testing.fs", version : "");
 
 function positions(tied is array) returns array
@@ -281,4 +282,20 @@ export function testTurnedOnOffsetsDefaultToExtendingBetweenHolesAndInAlongAnEdg
     expectEqual(edge.edgeStartOffsetOppositeDirection, true);
     // The end's offset, still off, is left
     expectEqual(edge.edgeEndOffsetOppositeDirection, false);
+}
+
+/** The form `stockTag` gives the tube, changed. */
+function taggedForm(changes is map) returns StockForm
+{
+    return stockTag(mergeMaps(tube(), mergeMaps({ "vendor" : "WCP" }, changes)) as Stock).form;
+}
+
+export function testStockIsTaggedByItsShapeWhereThatSaysWhatItIs()
+{
+    expectEqual(taggedForm({}), StockForm.TUBE);
+    expectEqual(taggedForm({ "open" : true }), StockForm.CHANNEL);
+    expectEqual(taggedForm({ "angle" : true }), StockForm.ANGLE);
+    // Its size and one wall don't say what these are
+    expectEqual(taggedForm({ "wallX" : 0.125 * inch }), StockForm.PROFILE);
+    expectEqual(taggedForm({ "solid" : true, "wallX" : undefined, "wallY" : undefined }), StockForm.PROFILE);
 }

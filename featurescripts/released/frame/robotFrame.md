@@ -84,7 +84,7 @@ And linear stock's, with `<name>` "frame".
 
 Linear stock's, with the entry's `partName`, e.g. `24 in. 2x1 Tube (WCP, 1/16 in. wall)`; a custom frame's is
 `<width>x<height> Tube` or `Angle` `(Custom, <wall> wall)` (for the Custom size, `<Height>x<Width>`), with the wall
-from `lengthString` (to 3 places), and it's Medium Gray (`MEDIUM_GRAY`), with no part number or link. Frames are tagged as frames (profile, swept faces, caps).
+from `lengthString` (to 3 places), and it's Medium Gray (`MEDIUM_GRAY`), with Custom as its vendor and no part number or link. Frames are tagged as frames (profile, swept faces, caps).
 
 ## How it works
 

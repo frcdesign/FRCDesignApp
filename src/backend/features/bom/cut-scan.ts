@@ -10,7 +10,7 @@ import CUT_SCAN_SOURCE from "./cut-scan.fs?raw";
 export const CUT_SCAN = CUT_SCAN_SOURCE.trim();
 
 /** Bumped when the scan or how it's read changes, so no cached answer is an older one's. */
-const CUT_SCAN_VERSION = 1;
+const CUT_SCAN_VERSION = 2;
 
 /** A month: a key is never stale, so this only bounds what's kept. */
 const CUT_SCAN_TTL_SECONDS = 30 * 24 * 60 * 60;

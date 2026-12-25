@@ -5,6 +5,7 @@ import(path : "core/coreUtils.fs", version : "");
 export import(path : "released/belt/robotPulleyUi.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stockTags.fs", version : "");
 import(path : "core/bore.fs", version : "");
 import(path : "released/belt/pulleyFlange.fs", version : "");
 
@@ -435,6 +436,7 @@ function setPulleyProperties(context is Context, definition is map, pulleyDefini
                 "propertyType" : PropertyType.MATERIAL,
                 "value" : PLASTIC
             });
+    tagPrinted(context, pulley, PLASTIC);
 
     setProperty(context, {
                 "entities" : pulley,

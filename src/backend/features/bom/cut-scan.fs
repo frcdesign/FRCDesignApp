@@ -11,7 +11,8 @@
  *              of its wall seen along each axis (`walls`, `undefined` where it's solid), and whether it's round about
  *              each (`round`). A frame's third axis is along its length, and it has its `frame`: its profile's
  *              `description` and `standard`, and its ends' angles from square (`startAngle` and `endAngle`,
- *              `undefined` for an end that isn't flat).
+ *              `undefined` for an end that isn't flat). `stock` is what the feature that made it tagged it with, if it
+ *              did (see `featurescripts/core/stockTags.fs`).
  * }}
  */
 function(context is Context, queries)
@@ -83,6 +84,24 @@ function(context is Context, queries)
             }
             const angle = angleBetween(cap.normal, direction) / degree;
             return angle > 90 ? 180 - angle : angle;
+        };
+    const stockTag = function(body is Query)
+        {
+            const tag = getAttribute(context, { "entity" : body, "name" : "frcStock" });
+            if (!(tag is map))
+            {
+                return undefined;
+            }
+            var stock = { "version" : tag.version, "form" : toString(tag.form), "name" : tag.name, "material" : tag.material };
+            for (var size in ["thickness", "width", "height", "wall"])
+            {
+                stock[size] = tag[size] == undefined ? undefined : tag[size] / meter;
+            }
+            stock.lengths = mapArray(tag.lengths ?? [], function(length)
+                {
+                    return length / meter;
+                });
+            return stock;
         };
     // Its flattest side, and that side's longest edge, are how someone would measure it
     const partAxes = function(faces is array) returns CoordSystem
@@ -224,7 +243,8 @@ function(context is Context, queries)
                     "areas" : areas,
                     "walls" : walls,
                     "round" : round,
-                    "frame" : frame
+                    "frame" : frame,
+                    "stock" : stockTag(body)
                 });
     }
     return { "parts" : parts };

@@ -73,6 +73,7 @@ When an end modification fails, the shaft is shown in blue (`addDebugEntities`) 
 | Appearance | the entry's | black, or medium gray for UltraHex, MAXSpline, and SplineXS |
 | Vendor | the entry's | (none) |
 | Part number, description (link) | the stock it's cut from, if it fits one | (none) |
+| `frcStock` attribute | `shaftStock`: its stock's size, name and sold lengths, or that a preset length isn't cut, for FRCDesignApp's BOM (`core/stockTags.fs`) | same, without sold lengths |
 | `robotShaftAttribute` | shaft type, hex type, hex size, spline type, on shafts whose ends can be modified | same |
 
 Holes get std's hole attributes (they're made by std's `hole`).
@@ -117,7 +118,7 @@ Holes get std's hole attributes (they're made by std's `hole`).
       (`modifyShaftEnd`), and the shaft attribute is set.
    6. The shaft is mirrored, if mirroring (`mirrorShaftAcrossEnd`), and its length measured along its axis
       (`measureShaftLength`).
-   7. Properties: `setCotsShaftProperties` (with its warnings), or `setShaftProperties` and `setShaftName`.
+   7. Properties: `setCotsShaftProperties` (with its warnings), or `setShaftProperties` and `setShaftName`; then `tagStock`.
    8. The profile sketch is deleted.
 4. **Manipulator change**: std's `extrudeManipulatorChange` (depth and direction).
 
@@ -137,7 +138,7 @@ Holes get std's hole attributes (they're made by std's `hole`).
 | `getGrooveDefinition` | A groove's diameter and width, and how far from the end it is: a retaining ring's for 1/2 in. and 3/8 in. hex, side mount or not, or an e-clip's for 7 mm and 11 mm. `extrudeShaftGrooveTool` uses an end's Groove diameter instead, if it's overridden. |
 | `grooveOverrideStarted`, `updateGrooveDiameter` | Editing logic: an end's Groove diameter is set to `getGrooveDefinition`'s when Override groove diameter is turned on, or the hex size or Side mount ring changes with it on. |
 | `measureShaftLength` | How far the shaft goes along its axis: its tight bounding box in the shaft plane's coordinates. |
-| `setCotsShaftProperties`, `setShaftProperties`, `setShaftName`, `shaftLengthString` | Properties and names, above. |
+| `setCotsShaftProperties`, `setShaftProperties`, `setShaftName`, `shaftLengthString`, `shaftStock` | Properties, names and the stock tag, above. |
 | `robotShaftEditLogic`, `applyTableDefinition`, `updateTappedHolePath`, `updateCaptiveShaftParameters`, `activePathChanged`, `shaftChanged` | Editing logic, above. |
 | `getEndOperation`, `getEndOperationParameter`, `getTableAndPath`, `getShaftEndParameter`, `getShaftEndString` | Read an end's parameters (`firstEnd...` or `secondEnd...`); SplineXS ends are always tapped, and a metric hex shaft's are its `...MetricOperation`, an e-clip read as a retaining ring (a groove). |
 

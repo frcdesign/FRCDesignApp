@@ -10,6 +10,42 @@ import {
 const triple = z.tuple([z.number(), z.number(), z.number()]);
 const optionalNumber = z.number().optional();
 
+/** `StockForm`, in `featurescripts/core/stockTags.fs`. */
+enum StockForm {
+    PLATE = "PLATE",
+    TUBE = "TUBE",
+    ANGLE = "ANGLE",
+    CHANNEL = "CHANNEL",
+    HEX = "HEX",
+    PROFILE = "PROFILE",
+    PRINTED = "PRINTED",
+    FINISHED = "FINISHED"
+}
+
+const nullishNumber = z
+    .number()
+    .nullish()
+    .transform((value) => value ?? undefined);
+const nullishString = z
+    .string()
+    .nullish()
+    .transform((value) => value?.trim() || undefined);
+
+/** What its feature says a part is cut from, in meters. */
+const stockTagSchema = z.object({
+    version: z.literal(1),
+    form: z.enum(StockForm),
+    name: nullishString,
+    material: nullishString,
+    thickness: nullishNumber,
+    width: nullishNumber,
+    height: nullishNumber,
+    wall: nullishNumber,
+    lengths: z.array(z.number())
+});
+
+type StockTag = z.infer<typeof stockTagSchema>;
+
 const scannedPartSchema = z.object({
     partId: z.string(),
     size: triple,
@@ -27,7 +63,9 @@ const scannedPartSchema = z.object({
             startAngle: optionalNumber,
             endAngle: optionalNumber
         })
-        .optional()
+        .optional(),
+    // One this can't read, from a newer FeatureScript, is as good as none
+    stock: stockTagSchema.optional().catch(undefined)
 });
 
 const scanSchema = z.object({ parts: z.array(scannedPartSchema) });
@@ -46,6 +84,9 @@ const BAR_FILL_MIN = 0.55;
 
 /** Holes in the end itself, such as a shaft's tapped one, leave the rest more than the end's prism. */
 const BAR_FILL_MAX = 1.2;
+
+/** Meters: a part this much off its tagged thickness has been changed since. */
+const PLATE_TOLERANCE = 1e-5;
 
 /** A face's prism holds no less than the part, but for rounding. */
 const SHEET_FILL_MAX = 1.02;
@@ -104,27 +145,98 @@ function fill(part: ScannedPart, axis: number): number {
     return prism > 0 ? part.volume / prism : 0;
 }
 
+/** Of a tagged size, how far off a part's own may be and still be it; a spline or rounded hex isn't quite its nominal size. */
+const TAG_TOLERANCE = 0.1;
+
+function isNear(size: number, tagged: number): boolean {
+    return Math.abs(size - tagged) <= tagged * TAG_TOLERANCE;
+}
+
+const TAGGED_SHAPES: Partial<Record<StockForm, SectionShape>> = {
+    [StockForm.TUBE]: SectionShape.RECTANGLE,
+    [StockForm.ANGLE]: SectionShape.ANGLE,
+    [StockForm.CHANNEL]: SectionShape.CHANNEL,
+    [StockForm.HEX]: SectionShape.HEX,
+    [StockForm.PROFILE]: SectionShape.PROFILE
+};
+
+/** The section a part's tag gives it, and the axis it runs along; undefined for a part cut into something else since. */
+function toTaggedBar(
+    part: ScannedPart,
+    tag: StockTag
+): { axis: number; section: BarSection } | undefined {
+    const shape = TAGGED_SHAPES[tag.form];
+    if (!shape || !tag.width || !tag.height) {
+        return undefined;
+    }
+    const width = Math.max(tag.width, tag.height);
+    const height = Math.min(tag.width, tag.height);
+    // The longest of the axes it fits along, since a short tube can fit along another too
+    const axis = (part.frame ? [2] : byLength(part)).find((each) => {
+        const measured = toSection(part, each);
+        return (
+            isNear(measured.height, height) &&
+            // Across a hex's corners, which its size isn't
+            measured.width <= width * (HEX_RATIO + TAG_TOLERANCE) &&
+            measured.width >= width * (1 - TAG_TOLERANCE)
+        );
+    });
+    if (axis === undefined) {
+        return undefined;
+    }
+    const { wall } = tag;
+    return {
+        axis,
+        section: { shape, width, height, ...(wall ? { wall } : {}) }
+    };
+}
+
+/** The part's axes, longest first. */
+function byLength({ size }: ScannedPart): number[] {
+    return [0, 1, 2].sort((a, b) => size[b] - size[a]);
+}
+
 function toMeasuredPart(part: ScannedPart): MeasuredPart {
-    const { partId, size, frame } = part;
-    if (frame) {
-        const profile = frame.description?.trim();
+    const { stock } = part;
+    return {
+        ...toCut(part),
+        ...(stock?.form === StockForm.PRINTED && stock.material
+            ? { printedFrom: stock.material }
+            : {}),
+        ...(stock?.form === StockForm.FINISHED ? { isFinished: true } : {})
+    };
+}
+
+function toCut(part: ScannedPart): MeasuredPart {
+    const { partId, size, frame, stock } = part;
+    const tagged = stock && toTaggedBar(part, stock);
+    if (frame || tagged) {
+        const axis = tagged?.axis ?? 2;
+        const name = (tagged && stock.name) ?? frame?.description?.trim();
         return {
             kind: CutKind.BAR,
             partId,
-            length: size[2],
-            section: toSection(part, 2),
-            ...(profile ? { profile } : {}),
-            angles: [frame.startAngle, frame.endAngle]
+            length: size[axis],
+            section: tagged?.section ?? toSection(part, axis),
+            ...(name ? { name } : {}),
+            ...(tagged && stock.lengths.length > 0
+                ? { soldLengths: stock.lengths }
+                : {}),
+            ...(frame ? { angles: [frame.startAngle, frame.endAngle] } : {})
         };
     }
-    // Longest first
-    const axes = [0, 1, 2].sort((a, b) => size[b] - size[a]);
+    const axes = byLength(part);
     const [long, middle, thin] = axes;
     const sheetFill = fill(part, thin);
+    // Its feature tagged a plate before it was lightened, so what's left of it doesn't matter
+    const isTaggedPlate =
+        stock?.form === StockForm.PLATE &&
+        stock.thickness !== undefined &&
+        Math.abs(size[thin] - stock.thickness) < PLATE_TOLERANCE;
     if (
         size[middle] >= size[thin] * SHEET_WIDTH_RATIO &&
-        sheetFill >= SHEET_FILL_MIN &&
-        sheetFill <= SHEET_FILL_MAX
+        (isTaggedPlate ||
+            (sheetFill >= SHEET_FILL_MIN && sheetFill <= SHEET_FILL_MAX))
     ) {
         return {
             kind: CutKind.SHEET,

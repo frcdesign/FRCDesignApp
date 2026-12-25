@@ -70,35 +70,40 @@ const REPORT: BomReportOut = {
     studios: { s: { ...ASSEMBLY, elementId: "studio" } }
 };
 
-/** The section a title heads. */
-async function section(title: string): Promise<HTMLElement> {
-    const heading = await screen.findByRole("heading", { name: title });
-    const found = heading.closest<HTMLElement>(".mantine-Stack-root");
-    if (!found) throw new Error(`No section for ${title}`);
-    return found;
+/** What the table says, a line for each row. */
+function rows(): string[] {
+    return screen
+        .getAllByRole("row")
+        .map((row) =>
+            within(row)
+                .queryAllByRole("cell")
+                .map((cell) => cell.textContent)
+                .join(" | ")
+        )
+        .filter(Boolean);
 }
+
+const MEASURED = {
+    s: [
+        {
+            kind: CutKind.BAR,
+            partId: "rail",
+            length: 24 * INCH,
+            section: {
+                shape: SectionShape.RECTANGLE,
+                width: 2 * INCH,
+                height: INCH,
+                wall: 0.125 * INCH
+            }
+        }
+    ]
+};
 
 const initial = useUiState.getInitialState();
 
 beforeEach(() => {
     vi.mocked(apiGet).mockResolvedValue(REPORT);
-    vi.mocked(apiPost).mockResolvedValue({
-        parts: {
-            s: [
-                {
-                    kind: CutKind.BAR,
-                    partId: "rail",
-                    length: 24 * INCH,
-                    section: {
-                        shape: SectionShape.RECTANGLE,
-                        width: 2 * INCH,
-                        height: INCH,
-                        wall: 0.125 * INCH
-                    }
-                }
-            ]
-        }
-    });
+    vi.mocked(apiPost).mockResolvedValue({ parts: MEASURED });
 });
 
 afterEach(() => {
@@ -110,15 +115,26 @@ describe("BomPanel", () => {
     it("lists what to buy by vendor, linked to its page, then what's custom", async () => {
         renderWithProviders(<BomPanel assembly={ASSEMBLY} />);
 
-        const bought = within(await section("West Coast Products"));
+        const link = await screen.findByRole("link", { name: /WCP-0001/ });
+        expect(link.getAttribute("href")).toBe("https://example.com/bearing");
+        // A part's material says what it's cut from, once that's measured
+        await screen.findByText('2x1 1/8" wall box tube');
+        expect(rows()).toEqual([
+            "West Coast Products | 1",
+            "BearingWCP-0001 |  | 1",
+            "Custom parts | 4",
+            'Rail | 2x1 1/8" wall box tubeAluminum | 4'
+        ]);
+    });
+
+    it("lists its parts even when none can be measured", async () => {
+        vi.mocked(apiPost).mockRejectedValue(new Error("Onshape is down"));
+        renderWithProviders(<BomPanel assembly={ASSEMBLY} />);
+
         expect(
-            bought.getByRole("link", { name: /WCP-0001/ }).getAttribute("href")
-        ).toBe("https://example.com/bearing");
-        const made = within(await section("Custom parts"));
-        expect(made.getByText("Rail")).toBeTruthy();
-        expect(made.getByText("×4")).toBeTruthy();
-        // Each Part Studio measured is a call to Onshape
-        expect(apiPost).not.toHaveBeenCalled();
+            await screen.findByText("Failed to measure the parts")
+        ).toBeTruthy();
+        expect(rows()).toContain("Rail | Aluminum | 4");
     });
 
     it("lists only the assembly picked", async () => {
@@ -139,18 +155,36 @@ describe("BomPanel", () => {
         renderWithProviders(<BomPanel assembly={ASSEMBLY} />);
 
         await userEvent.click(await screen.findByText("Cut list"));
-        const stock = within(await section("2 × 1 × 0.125 in tube"));
-        expect(stock.getByText("24 in")).toBeTruthy();
-        expect(stock.getByText("Total: 96 in")).toBeTruthy();
+        await screen.findByText("24 in");
+        expect(rows().slice(0, 2)).toEqual([
+            '2x1 1/8" wall box tubeAluminum | 4',
+            "24 in | Rail | 4"
+        ]);
+        expect(screen.queryByText(/needed/)).toBeNull();
 
         await userEvent.type(
-            stock.getByLabelText("Stock length"),
+            screen.getByLabelText("Stock length"),
             "4 ft{Enter}"
         );
 
         // Two 24 in cuts and the saw's don't fit in 48 in
-        expect(await stock.findByText("4 lengths needed")).toBeTruthy();
-        expect(stock.getByText("24 in left over")).toBeTruthy();
+        expect(await screen.findByText("4 lengths needed")).toBeTruthy();
+        expect(rows()).toContain("24 in | 24 in | 4");
+    });
+
+    it("plans with the longest length its stock is sold in, unless that's cleared", async () => {
+        const [rail] = MEASURED.s;
+        vi.mocked(apiPost).mockResolvedValue({
+            parts: { s: [{ ...rail, soldLengths: [24 * INCH, 48 * INCH] }] }
+        });
+        renderWithProviders(<BomPanel assembly={ASSEMBLY} />);
+
+        await userEvent.click(await screen.findByText("Cut list"));
+        expect(await screen.findByText("4 lengths needed")).toBeTruthy();
+
+        await userEvent.clear(screen.getByLabelText("Stock length"));
+        await userEvent.tab();
+        expect(screen.queryByText(/needed/)).toBeNull();
     });
 
     it("says a length it can't read, and keeps the plan as it was", async () => {
@@ -168,8 +202,7 @@ describe("BomPanel", () => {
 
     it("measures again after a refresh", async () => {
         renderWithProviders(<BomPanel assembly={ASSEMBLY} />);
-        await userEvent.click(await screen.findByText("Cut list"));
-        await section("2 × 1 × 0.125 in tube");
+        await screen.findByText('2x1 1/8" wall box tube');
 
         const buttons = screen.getAllByRole("button");
         await userEvent.click(buttons[buttons.length - 1]);

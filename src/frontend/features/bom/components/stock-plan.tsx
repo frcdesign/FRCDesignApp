@@ -1,4 +1,4 @@
-import { Group, Stack, Text } from "@mantine/core";
+import { Group, Stack, Table, Text } from "@mantine/core";
 import { type ReactNode } from "react";
 import { Callout } from "../../../components/callout";
 import { Status } from "../../../lib/status";
@@ -6,50 +6,58 @@ import { StatusColor } from "../../../lib/style-constants";
 import { updateUiState, useUiState } from "../../../lib/ui-state";
 import { m } from "../../../paraglide/messages";
 import { countOf } from "../bom-data";
-import { type BarStock } from "../cut-list";
+import { type BarStock, totalLength } from "../cut-list";
 import { planCuts, type PlannedStick } from "../cut-plan";
 import { formatLength, type LengthDisplay } from "../format";
 import { LengthInput } from "./length-input";
-import { RowCount } from "./row-count";
 
 interface StockPlanProps {
     stock: BarStock;
     display: LengthDisplay;
 }
 
-/** How many lengths of the stock to buy, and what to cut from each, once its length is given. */
+/** How many lengths of the stock to buy, and what to cut from each: of the longest it's sold in, unless another's given. */
 export function StockPlan({ stock, display }: StockPlanProps): ReactNode {
     const stockLengths = useUiState((state) => state.bomStockLengths);
     const kerf = useUiState((state) => state.bomSawKerf);
-    const stockLength = stockLengths[stock.key];
-    const plan = stockLength
-        ? planCuts(stock.rows, stockLength, kerf)
-        : undefined;
+    const { soldLengths = [] } = stock;
+    const stockLength =
+        stockLengths[stock.key] ??
+        (soldLengths.length > 0 ? Math.max(...soldLengths) : 0);
+    const plan =
+        stockLength > 0 ? planCuts(stock.rows, stockLength, kerf) : undefined;
 
     return (
-        <Stack gap="xs">
+        <Stack gap="xs" pb="xs">
             <Group align="end" gap="sm">
                 <LengthInput
                     label={m.bomStockLength()}
                     placeholder={m.bomStockLengthPlaceholder()}
-                    value={stockLength}
+                    value={stockLength || undefined}
                     display={display}
-                    w={140}
+                    w={120}
                     onChange={(length) =>
                         updateUiState({
                             bomStockLengths: {
                                 ...stockLengths,
-                                // A stock of no length plans nothing
-                                [stock.key]: length || undefined
+                                // 0 plans nothing, even of stock with a length it's sold in
+                                [stock.key]: length ?? 0
                             }
                         })
                     }
                 />
-                {plan && (
-                    <Text py={6}>
-                        {m.bomStockNeeded({ count: countOf(plan.sticks) })}
+                <div>
+                    {plan && (
+                        <Text inherit>
+                            {m.bomStockNeeded({ count: countOf(plan.sticks) })}
+                        </Text>
+                    )}
+                    <Text size="xs" c={StatusColor.DIMMED}>
+                        {m.bomTotalLength({
+                            length: formatLength(totalLength(stock), display)
+                        })}
                     </Text>
-                )}
+                </div>
             </Group>
             {plan && plan.tooLong > 0 && (
                 <Callout
@@ -57,41 +65,49 @@ export function StockPlan({ stock, display }: StockPlanProps): ReactNode {
                     text={m.bomCutsTooLong({ count: plan.tooLong })}
                 />
             )}
-            {plan?.sticks.map((stick) => (
-                <StickRow
-                    key={JSON.stringify(stick.cuts)}
-                    stick={stick}
-                    display={display}
-                />
-            ))}
+            {plan && plan.sticks.length > 0 && (
+                <Table
+                    layout="fixed"
+                    fz="xs"
+                    verticalSpacing={4}
+                    horizontalSpacing={0}
+                    withRowBorders={false}
+                    highlightOnHover={false}
+                >
+                    <Table.Thead>
+                        <Table.Tr c={StatusColor.DIMMED}>
+                            <Table.Th>{m.bomColumnCuts()}</Table.Th>
+                            <Table.Th w={80}>{m.bomColumnLeft()}</Table.Th>
+                            <Table.Th w={36} ta="right">
+                                {m.bomColumnCount()}
+                            </Table.Th>
+                        </Table.Tr>
+                    </Table.Thead>
+                    <Table.Tbody>
+                        {plan.sticks.map((stick) => (
+                            <Table.Tr key={JSON.stringify(stick.cuts)}>
+                                <Table.Td>
+                                    {formatCuts(stick, display)}
+                                </Table.Td>
+                                <Table.Td>
+                                    {formatLength(stick.left, display)}
+                                </Table.Td>
+                                <Table.Td ta="right">{stick.count}</Table.Td>
+                            </Table.Tr>
+                        ))}
+                    </Table.Tbody>
+                </Table>
+            )}
         </Stack>
     );
 }
 
-interface StickRowProps {
-    stick: PlannedStick;
-    display: LengthDisplay;
-}
-
-function StickRow({ stick, display }: StickRowProps): ReactNode {
-    const cuts = stick.cuts
-        .map(({ length, count }) =>
-            count === 1
-                ? formatLength(length, display)
-                : m.bomPartCount({ name: formatLength(length, display), count })
-        )
+/** "30 in ×2, 26.5 in" */
+function formatCuts(stick: PlannedStick, display: LengthDisplay): string {
+    return stick.cuts
+        .map(({ length, count }) => {
+            const name = formatLength(length, display);
+            return count === 1 ? name : m.bomPartCount({ name, count });
+        })
         .join(", ");
-    return (
-        <Group justify="space-between" wrap="nowrap" fz="sm">
-            <Stack gap={0} miw={0}>
-                <Text inherit>{cuts}</Text>
-                <Text size="xs" c={StatusColor.DIMMED}>
-                    {m.bomStockLeft({
-                        length: formatLength(stick.left, display)
-                    })}
-                </Text>
-            </Stack>
-            {stick.count > 1 && <RowCount count={stick.count} />}
-        </Group>
-    );
 }

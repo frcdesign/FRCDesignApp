@@ -646,6 +646,9 @@ To tag faces (with attributes, like a frame's), tag them by history as they're m
 entities through later operations (split pieces each keep them, patterned copies get them, and merged entities keep
 both; std's attributes.fs), so they needn't be found again on the finished part.
 
+A feature which makes a part tags it with what it's cut from, that it's printed, or that it's never cut, with
+`tagStock`, `tagPrinted` or `tagIfPlate` (`core/stockTags.fs`): FRCDesignApp's BOM lists it by that.
+
 To follow entities through later operations which change them (an offset, a shell, a boolean), wrap the query in
 `startTracking` before those operations: `startTracking(context, qCreatedBy(id + "fillet", EntityType.FACE))` resolves,
 afterwards, to what the fillet's faces became. A plain `qCreatedBy` used after an operation changed what it made isn't

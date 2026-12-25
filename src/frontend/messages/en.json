@@ -1364,36 +1364,24 @@
     "bomGroupNoVendor": "No vendor",
     "bomGroupNoMaterial": "No material",
     "bomGroupTopLevel": "Top level",
-    "bomPartsCaption": [
-        {
-            "declarations": [
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "{formatted} part",
-                "countPlural=other": "{formatted} parts"
-            }
-        }
-    ],
-    "bomQuantity": "×{count: number}",
     "bomPartCount": "{name} ×{count: number}",
     "bomNoParts": "No parts in this assembly",
     "bomNoCuts": "Nothing to cut",
     "bomMeasuring": "Measuring parts...",
     "bomMeasureFailed": "Failed to measure the parts",
     "bomMeasureRetry": "Try again",
-    "bomStockTube": "{size} tube",
+    "bomStockTube": "{size} {wall} wall box tube",
     "bomStockBar": "{size} bar",
-    "bomStockRoundTube": "{size} round tube",
+    "bomStockRoundTube": "{size} OD {wall} wall round tube",
     "bomStockRod": "{size} rod",
     "bomStockHex": "{size} hex",
-    "bomStockHexTube": "{size} hex tube",
+    "bomStockHexTube": "{size} {wall} wall hex tube",
+    "bomStockAngle": "{size} {wall} wall angle",
+    "bomStockChannel": "{size} {wall} wall channel",
     "bomStockProfile": "{size} profile",
-    "bomStockSheet": "{size} sheet",
+    "bomStockSheet": "{size} plate",
     "bomOtherParts": "Other parts",
+    "bomPrintedParts": "3D printed",
     "bomUnmeasuredParts": "Not measured",
     "bomUnmeasuredMixed": "Several configurations in one row",
     "bomTotalLength": "Total: {length}",
@@ -1427,13 +1415,17 @@
             }
         }
     ],
-    "bomStockLeft": "{length} left over",
     "bomSawKerf": "Saw kerf",
     "bomLengthInvalid": "Not a length",
     "bomCopy": "Copy table",
     "bomCopied": "Table copied",
     "bomCopyFailed": "Failed to copy the table",
     "bomDownloadCsv": "Download CSV",
+    "bomColumnPart": "Part",
+    "bomColumnCut": "Cut",
+    "bomColumnCuts": "Cuts",
+    "bomColumnLeft": "Left over",
+    "bomColumnCount": "Qty",
     "bomColumnAssembly": "Assembly",
     "bomColumnName": "Name",
     "bomColumnQuantity": "Quantity",
