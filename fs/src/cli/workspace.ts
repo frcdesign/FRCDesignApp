@@ -152,7 +152,9 @@ export class Targets {
         if (this.folders.has(target)) return target === "" || studio.path.startsWith(target + "/");
         if (this.paths.has(target)) return target === studio.path;
         const name = studio.name;
-        return [name, removeSuffix(name, ".fs"), fileNameFor(name)].includes(target);
+        // A released studio's tab keeps its name when its file is renamed
+        const file = basename(studio.path);
+        return [name, removeSuffix(name, ".fs"), fileNameFor(name), file, removeSuffix(file, ".fs")].includes(target);
     }
 
     all(): Set<string> {
