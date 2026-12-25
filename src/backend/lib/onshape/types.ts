@@ -374,6 +374,12 @@ export interface OnshapeBomItemSource {
     wvmId?: string;
     configuration?: string;
     fullConfiguration?: string;
+    /** The configurations of the part the row counts, which can be several. */
+    distinctConfigurations?: string[];
+    /** With `includeItemMicroversions`: pins the item's tab to the edit the BOM read. */
+    sourceElementMicroversionId?: string;
+    /** From Onshape's standard content library. */
+    isStandardContent?: boolean;
     /** Set for a row added to the BOM by hand, which has no geometry. */
     nonGeometricItemId?: string;
 }

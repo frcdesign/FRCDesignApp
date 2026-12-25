@@ -47,6 +47,7 @@ const UTILITIES: UtilityTab[] = [
     UtilityTab.VERSION_MANAGER,
     UtilityTab.AUTO_ASSEMBLY,
     UtilityTab.MASS_ANALYSIS,
+    UtilityTab.BOM,
     UtilityTab.FRCSHAPER
 ];
 
@@ -63,6 +64,8 @@ function describeUtility(tab: UtilityTab): string {
             return m.splashScreenFeatureScriptsDescription();
         case UtilityTab.MASS_ANALYSIS:
             return m.splashScreenMassAnalysisDescription();
+        case UtilityTab.BOM:
+            return m.splashScreenBomDescription();
         case UtilityTab.FRCSHAPER:
             return m.splashScreenFrcShaperDescription();
     }

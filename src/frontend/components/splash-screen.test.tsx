@@ -64,6 +64,7 @@ describe("the splash screen", () => {
             "Version Manager",
             "Auto Assembly",
             "Mass Analysis",
+            "BOM",
             "FRCShaper"
         ].map((name) => names.findIndex((text) => text?.includes(name)));
         expect(order).not.toContain(-1);

@@ -31,6 +31,7 @@ const UNITS: Record<string, readonly string[]> = {
 const EMPTY_QUERY = "qNothing()";
 
 export interface FeatureRun {
+    context: Value;
     model: GeometryModel;
     /** The definition the feature ran with, after its editing logic */
     definition: FSMap;
@@ -103,7 +104,7 @@ export function runFeature(project: Project, evaluator: Evaluator, path: string,
         if (failed !== undefined) throw new BuildError(failed);
         const status = model.statuses.get(JSON.stringify([name]));
         const said = toDisplay(status?.getStr("statusMsg") ?? status?.getStr("statusEnum") ?? "NO_ERROR");
-        return { model, definition, logicErrors: [...new Set(logicErrors)], ...(said === "NO_ERROR" ? {} : { status: said }) };
+        return { context, model, definition, logicErrors: [...new Set(logicErrors)], ...(said === "NO_ERROR" ? {} : { status: said }) };
     } catch (caught) {
         if (caught instanceof FSError) throw new BuildError(caught.message);
         throw caught;

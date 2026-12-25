@@ -26,6 +26,18 @@ export enum ConfigurationView {
     LIST = "list"
 }
 
+export enum BomView {
+    PARTS = "parts",
+    CUTS = "cuts"
+}
+
+export enum BomGroupBy {
+    VENDOR = "vendor",
+    ASSEMBLY = "assembly",
+    MATERIAL = "material",
+    NONE = "none"
+}
+
 /** Every folding section whose open state is remembered, on a page or in a card. */
 export enum SectionId {
     /** Spelled as browsers already hold it. */
@@ -87,6 +99,15 @@ interface UiState {
     openInsertableId?: string;
     openSelection?: PartialSelection;
     openSavedPartId?: string;
+    bomView: BomView;
+    /** What the BOM's parts are grouped by. */
+    bomGroupBy: BomGroupBy;
+    /** Whether the cut list is split by assembly, rather than by stock alone. */
+    bomCutsByAssembly: boolean;
+    /** The length each stock comes in, in meters, by its key; see `cut-list`. */
+    bomStockLengths: Partial<Record<string, number>>;
+    /** What a saw cut takes, in meters. */
+    bomSawKerf: number;
     /** Hints dismissed in this browser, which a refetch of the server's list can't bring back. */
     seenHints: Hint[];
 }
@@ -103,6 +124,12 @@ export const useUiState = create<UiState>()(
             configurationView: ConfigurationView.FORM,
             catalogFilters: true,
             fasten: true,
+            bomView: BomView.PARTS,
+            bomGroupBy: BomGroupBy.VENDOR,
+            bomCutsByAssembly: false,
+            bomStockLengths: {},
+            // 1/8 in, a chop saw's
+            bomSawKerf: 0.003175,
             seenHints: [],
             fastenSelectionMode: SelectionMode.LOCATIONS,
             fastenCircularEdgesTipCount: 0

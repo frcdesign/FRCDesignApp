@@ -57,6 +57,8 @@ function utilityRoute(tab: UtilityTab) {
             return "/app/featurescripts" as const;
         case UtilityTab.MASS_ANALYSIS:
             return "/app/mass-analysis" as const;
+        case UtilityTab.BOM:
+            return "/app/bom" as const;
         case UtilityTab.FRCSHAPER:
             return "/app/frcshaper" as const;
     }
@@ -64,8 +66,8 @@ function utilityRoute(tab: UtilityTab) {
 
 /**
  * Whether a utility page has what it acts on. The Version Manager acts on the
- * workspace Onshape launched the app in, and Auto Assembly and Mass Analysis on
- * its tab; none has a page without one.
+ * workspace Onshape launched the app in, and Auto Assembly, Mass Analysis and
+ * the BOM on its tab; none has a page without one.
  */
 function canResume(tab: UtilityTab, search: Record<string, unknown>): boolean {
     switch (tab) {
@@ -75,6 +77,7 @@ function canResume(tab: UtilityTab, search: Record<string, unknown>): boolean {
             );
         case UtilityTab.AUTO_ASSEMBLY:
         case UtilityTab.MASS_ANALYSIS:
+        case UtilityTab.BOM:
             return (
                 toTargetElement(OnshapeLaunchType.parse(search)) !== undefined
             );

@@ -19,6 +19,7 @@ import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/au
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
+import { Route as AppBomRouteImport } from './routes/app/bom'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
 import { Route as PagesVersionErrorRouteImport } from './routes/_pages/version-error'
 import { Route as PagesSignInErrorRouteImport } from './routes/_pages/sign-in-error'
@@ -86,6 +87,11 @@ const AppMassAnalysisRoute = AppMassAnalysisRouteImport.update({
 const AppFrcshaperRoute = AppFrcshaperRouteImport.update({
   id: '/frcshaper',
   path: '/frcshaper',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppBomRoute = AppBomRouteImport.update({
+  id: '/bom',
+  path: '/bom',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppAutoAssemblyRoute = AppAutoAssemblyRouteImport.update({
@@ -202,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
+  '/app/bom': typeof AppBomRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
+  '/app/bom': typeof AppBomRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/_pages/sign-in-error': typeof PagesSignInErrorRoute
   '/_pages/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
+  '/app/bom': typeof AppBomRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/version-error'
     | '/app/auto-assembly'
+    | '/app/bom'
     | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/version-error'
     | '/app/auto-assembly'
+    | '/app/bom'
     | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
@@ -347,6 +358,7 @@ export interface FileRouteTypes {
     | '/_pages/sign-in-error'
     | '/_pages/version-error'
     | '/app/auto-assembly'
+    | '/app/bom'
     | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
@@ -448,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/frcshaper'
       fullPath: '/app/frcshaper'
       preLoaderRoute: typeof AppFrcshaperRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/bom': {
+      id: '/app/bom'
+      path: '/bom'
+      fullPath: '/app/bom'
+      preLoaderRoute: typeof AppBomRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/app/auto-assembly': {
@@ -613,6 +632,7 @@ const AppLibraryLibraryIdRouteRouteWithChildren =
 interface AppRouteRouteChildren {
   AppFeaturescriptsRouteRoute: typeof AppFeaturescriptsRouteRouteWithChildren
   AppAutoAssemblyRoute: typeof AppAutoAssemblyRoute
+  AppBomRoute: typeof AppBomRoute
   AppFrcshaperRoute: typeof AppFrcshaperRoute
   AppMassAnalysisRoute: typeof AppMassAnalysisRoute
   AppVersionManagerRoute: typeof AppVersionManagerRoute
@@ -622,6 +642,7 @@ interface AppRouteRouteChildren {
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppFeaturescriptsRouteRoute: AppFeaturescriptsRouteRouteWithChildren,
   AppAutoAssemblyRoute: AppAutoAssemblyRoute,
+  AppBomRoute: AppBomRoute,
   AppFrcshaperRoute: AppFrcshaperRoute,
   AppMassAnalysisRoute: AppMassAnalysisRoute,
   AppVersionManagerRoute: AppVersionManagerRoute,

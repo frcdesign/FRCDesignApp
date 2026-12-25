@@ -2,13 +2,10 @@
  * The declared-part scan: the lambda in `part-scan.fs`, evaluated in a Part
  * Studio, decoded, and cached by what pins the studio, as the hole scan is.
  */
-import { HttpStatus } from "http-status-ts";
 import { z } from "zod";
-import { internalError } from "../../lib/api-error";
 import { kvStore, putQuietly } from "../../lib/kv-store";
 import { type OnshapeApi } from "../../lib/onshape/client";
-import { evaluateFeatureScript } from "../../lib/onshape/endpoints/part-studios";
-import { decodeFeatureScriptValue, type StudioSource } from "./scan";
+import { evaluateScript, type StudioSource } from "./scan";
 import PART_SCAN_SOURCE from "./part-scan.fs?raw";
 
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
@@ -100,27 +97,8 @@ export async function scanDeclaredParts(
     if (cached) {
         return cached;
     }
-    const response = await evaluateFeatureScript(
-        client,
-        source.path,
-        DECLARED_SCAN,
-        {
-            configuration: source.configuration,
-            elementMicroversionId: source.elementMicroversionId
-        }
-    );
-    if (!response.result) {
-        const notices = (response.notices ?? [])
-            .map((notice) => notice.message?.message)
-            .filter(Boolean)
-            .join("; ");
-        throw internalError(
-            `The part scan failed: ${notices}`,
-            HttpStatus.BAD_GATEWAY
-        );
-    }
     const connectors = parseDeclaredScan(
-        decodeFeatureScriptValue(response.result)
+        await evaluateScript(client, source, DECLARED_SCAN, "part scan")
     );
     await putQuietly(declaredScans, kv, id, connectors);
     return connectors;

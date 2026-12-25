@@ -14,7 +14,9 @@ export enum HoldScope {
     AUTO_ASSEMBLY = "auto-assembly",
     /** Inserting into an assembly or Part Studio, fastened or not. */
     INSERT = "insert",
-    INSERT_LOCATION = "insert-location"
+    INSERT_LOCATION = "insert-location",
+    /** Measuring parts for the BOM's cut list. */
+    BOM = "bom"
 }
 
 interface HoldState {

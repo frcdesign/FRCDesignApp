@@ -414,20 +414,17 @@ export function trackSavedSelection(
     );
 }
 
-/** As `trackInsert`, once the BOM is read. Not a use: it belongs to no library. */
-export function trackMassReport(
+/** As `trackInsert`, once an assembly's BOM is read. Not a use: it belongs to no library. */
+export function trackAssemblyReport(
     c: AppContext,
+    type: EventType.MASS_REPORT | EventType.BOM_REPORT,
     assembly: ElementPath
 ): Promise<void> {
-    return runInBackground(c, "record a mass report", async () =>
+    return runInBackground(c, "record an assembly report", async () =>
         record(
             c.env,
             {
-                ...eventCore(
-                    EventType.MASS_REPORT,
-                    null,
-                    await c.var.getUserId()
-                ),
+                ...eventCore(type, null, await c.var.getUserId()),
                 documentId: assembly.documentId,
                 instanceType: assembly.instanceType,
                 instanceId: assembly.instanceId,

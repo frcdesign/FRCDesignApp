@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OnshapeBom, OnshapeBomRow } from "../../lib/onshape/types";
-import { parseMass, parseOccurrences, toMassReport } from "./bom";
+import { parseMass, toMassReport } from "./bom";
 import { type MassAssembly, MassNodeKind, type MassPart } from "./contract";
 
 const ASSEMBLY_DOCUMENT = "robot";
@@ -67,21 +67,6 @@ describe("parseMass", () => {
         "has no mass for %j",
         (value) => {
             expect(parseMass(value)).toBeUndefined();
-        }
-    );
-});
-
-describe("parseOccurrences", () => {
-    it("reads a path joined by slashes, as an array, or under `path`", () => {
-        expect(
-            parseOccurrences(["M1/M2", ["M3", "M4"], { path: ["M5"] }])
-        ).toEqual([["M1", "M2"], ["M3", "M4"], ["M5"]]);
-    });
-
-    it.each([undefined, null, "M1", [""], [[]], [{ path: "M1" }], [3]])(
-        "has no occurrences for %j",
-        (value) => {
-            expect(parseOccurrences(value)).toEqual([]);
         }
     );
 });

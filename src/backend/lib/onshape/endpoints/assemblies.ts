@@ -37,21 +37,26 @@ export function getAssembly(
 }
 
 /**
- * Every row of every level, subassemblies expanded, including what the BOM
- * excludes and ignoring each subassembly's BOM behavior, so nothing's mass is
- * left out.
+ * Every row of every level, subassemblies expanded.
+ *
+ * @param options.includeHidden Lists what the BOM excludes too, and every
+ * subassembly's parts whatever its BOM behavior.
  */
 export function getAssemblyBom(
     client: OnshapeApi,
-    assemblyPath: ElementPath
+    assemblyPath: ElementPath,
+    options: { includeHidden: boolean }
 ): Promise<OnshapeBom> {
+    const includeHidden = String(options.includeHidden);
     return client.get(`/assemblies${toElementApiPath(assemblyPath)}/bom`, {
         query: {
             indented: "true",
             multiLevel: "true",
             generateIfAbsent: "true",
-            includeExcluded: "true",
-            ignoreSubassemblyBomBehavior: "true",
+            includeExcluded: includeHidden,
+            ignoreSubassemblyBomBehavior: includeHidden,
+            respectSubassemblyBomBehavior: String(!options.includeHidden),
+            includeItemMicroversions: "true",
             thumbnail: "false"
         }
     });

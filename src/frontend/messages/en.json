@@ -344,6 +344,7 @@
     "feedbackTopicVersionManager": "Version Manager",
     "feedbackTopicAutoAssembly": "Auto Assembly",
     "feedbackTopicMassAnalysis": "Mass Analysis",
+    "feedbackTopicBom": "BOM",
     "feedbackTopicFrcDesignLib": "FRCDesignLib",
     "feedbackTopicMkcad": "MKCad",
     "feedbackTopicConfigLib": "ConfigLib",
@@ -1185,6 +1186,7 @@
     "feedbackAreaVersionManager": "Version Manager",
     "feedbackAreaAutoAssembly": "Auto Assembly",
     "feedbackAreaMassAnalysis": "Mass Analysis",
+    "feedbackAreaBom": "BOM",
     "feedbackAreaFeatureScripts": "FeatureScripts",
     "feedbackLibraryLabel": "Library",
     "feedbackFeatureScriptLabel": "FeatureScript",
@@ -1337,6 +1339,115 @@
     ],
     "massAnalysisMissingNone": "Every part has a mass",
     "massAnalysisQuantity": "×{count: number}",
+    "bomTabName": "BOM",
+    "bomOpenAssemblyTitle": "Open an assembly to list its parts",
+    "bomOpenAssemblyDescription": "The BOM lists an assembly's parts and what to cut. Open it from an assembly's panel.",
+    "bomOnshapeOnlyTitle": "BOM is not available",
+    "bomOnshapeOnlyDescription": "To use the BOM, open FRCDesignApp in an Onshape assembly.",
+    "bomSignInTitle": "Sign in to list your assembly's parts",
+    "bomSignInDescription": "The BOM reads your assembly's parts and their sizes.",
+    "bomSignIn": "Sign in",
+    "bomLoading": "Loading parts...",
+    "bomLoadFailed": "Failed to read the assembly's parts",
+    "bomPartsView": "Parts",
+    "bomCutsView": "Cut list",
+    "bomAssembly": "Assembly",
+    "bomWholeAssembly": "Whole assembly",
+    "bomQuantityInput": "Quantity",
+    "bomGroupBy": "Group by",
+    "bomGroupByVendor": "Vendor",
+    "bomGroupByAssembly": "Assembly",
+    "bomGroupByMaterial": "Material",
+    "bomGroupByNone": "None",
+    "bomGroupByStock": "Stock",
+    "bomGroupMade": "Custom parts",
+    "bomGroupNoVendor": "No vendor",
+    "bomGroupNoMaterial": "No material",
+    "bomGroupTopLevel": "Top level",
+    "bomPartsCaption": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} part",
+                "countPlural=other": "{formatted} parts"
+            }
+        }
+    ],
+    "bomQuantity": "×{count: number}",
+    "bomPartCount": "{name} ×{count: number}",
+    "bomNoParts": "No parts in this assembly",
+    "bomNoCuts": "Nothing to cut",
+    "bomMeasuring": "Measuring parts...",
+    "bomMeasureFailed": "Failed to measure the parts",
+    "bomMeasureRetry": "Try again",
+    "bomStockTube": "{size} tube",
+    "bomStockBar": "{size} bar",
+    "bomStockRoundTube": "{size} round tube",
+    "bomStockRod": "{size} rod",
+    "bomStockHex": "{size} hex",
+    "bomStockHexTube": "{size} hex tube",
+    "bomStockProfile": "{size} profile",
+    "bomStockSheet": "{size} sheet",
+    "bomOtherParts": "Other parts",
+    "bomUnmeasuredParts": "Not measured",
+    "bomUnmeasuredMixed": "Several configurations in one row",
+    "bomTotalLength": "Total: {length}",
+    "bomStockLength": "Stock length",
+    "bomStockLengthPlaceholder": "e.g. 8 ft",
+    "bomStockNeeded": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} length needed",
+                "countPlural=other": "{formatted} lengths needed"
+            }
+        }
+    ],
+    "bomCutsTooLong": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} cut is longer than the stock.",
+                "countPlural=other": "{formatted} cuts are longer than the stock."
+            }
+        }
+    ],
+    "bomStockLeft": "{length} left over",
+    "bomSawKerf": "Saw kerf",
+    "bomLengthInvalid": "Not a length",
+    "bomCopy": "Copy table",
+    "bomCopied": "Table copied",
+    "bomCopyFailed": "Failed to copy the table",
+    "bomDownloadCsv": "Download CSV",
+    "bomColumnAssembly": "Assembly",
+    "bomColumnName": "Name",
+    "bomColumnQuantity": "Quantity",
+    "bomColumnVendor": "Vendor",
+    "bomColumnPartNumber": "Part number",
+    "bomColumnMaterial": "Material",
+    "bomColumnLink": "Link",
+    "bomColumnStock": "Stock",
+    "bomColumnParts": "Parts",
+    "bomColumnLength": "Length ({unit})",
+    "bomColumnWidth": "Width ({unit})",
+    "bomColumnHeight": "Height ({unit})",
+    "bomColumnAngles": "End angles",
+    "dashboardFeatureBom": "BOM",
     "dashboardFeatureMassAnalysis": "Mass Analysis",
     "dashboardFeatureFrcShaper": "FRCShaper",
     "splashScreenTitle": "Welcome to the FRCDesignApp!",
@@ -1346,6 +1457,7 @@
     "splashScreenVersionManagerDescription": "Push and pull versions between linked documents",
     "splashScreenAutoAssemblyDescription": "Quickly add hardware to an assembly",
     "splashScreenMassAnalysisDescription": "Visualize the distribution of weight in an assembly",
+    "splashScreenBomDescription": "List an assembly's parts and what to cut",
     "splashScreenFrcShaperDescription": "An Onshape extension that inserts and mates FRC parts",
     "dashboardAssemblyLoading": "Loading Auto Assembly...",
     "dashboardAssemblyRuns": "Runs",

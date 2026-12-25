@@ -4,6 +4,7 @@ import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
 import { insertables, releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
+import { sha256Hex } from "../../lib/hash";
 import type { FeatureScriptRecord } from "../../../../fs/src/cli/release-record.ts";
 import { bumpLibraryVersion } from "../library/db";
 import { pushFeatureScriptsChanged } from "../push/notify";
@@ -51,15 +52,7 @@ export function releasedValues(
 }
 
 /** The SHA-256 hex of an icon's SVG, which names it in R2. */
-export async function iconHash(svg: string): Promise<string> {
-    const digest = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(svg)
-    );
-    return Array.from(new Uint8Array(digest), (byte) =>
-        byte.toString(16).padStart(2, "0")
-    ).join("");
-}
+export const iconHash = sha256Hex;
 
 /** Each size of a stored example's thumbnail, by its key in a record. */
 export const EXAMPLE_THUMBNAIL_SIZES = {

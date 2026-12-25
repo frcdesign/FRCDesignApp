@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { CutKind } from "../../../features/bom/contract";
+import { CUT_SCAN } from "../../../features/bom/cut-scan";
+import { toMeasuredParts } from "../../../features/bom/measure";
 import { ApiError } from "../../api-error";
 import { OnshapeApi, OnshapeApiError, setOnshapeEmulator } from "../client";
 import {
@@ -97,7 +100,7 @@ describe("EmulatedOnshape", () => {
             INSTANCES.length
         );
         const report = toMassReport(
-            await getAssemblyBom(api, ASSEMBLY),
+            await getAssemblyBom(api, ASSEMBLY, { includeHidden: true }),
             new Set()
         );
         const quantities = report.children.map((node) => node.quantity);
@@ -121,6 +124,22 @@ describe("EmulatedOnshape", () => {
         expect(Object.keys(scan.parts)).toEqual(
             PARTS.map((part) => part.partId)
         );
+    });
+
+    it("answers the cut scan with each part as long as it's configured", async () => {
+        const response = await evaluateFeatureScript(
+            api,
+            PART_STUDIO,
+            CUT_SCAN,
+            { configuration: "length=10 in" }
+        );
+        const [part] = toMeasuredParts(
+            decodeFeatureScriptValue(response.result)
+        );
+        expect(part).toMatchObject({
+            kind: CutKind.SHEET,
+            length: expect.closeTo(10 * 0.0254, 6)
+        });
     });
 
     it("answers writes as Onshape would, changing nothing", async () => {

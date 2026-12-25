@@ -10,6 +10,7 @@ import {
     encodeConfiguration
 } from "../../../features/configurations/utils";
 import { DECLARED_SCAN } from "../../../features/auto-assembly/part-scan";
+import { CUT_SCAN } from "../../../features/bom/cut-scan";
 import { HOLE_SCAN } from "../../../features/auto-assembly/scan";
 import { type OnshapeCall } from "../client";
 import { type OnshapeWebhookInfo } from "../endpoints/webhooks";
@@ -45,10 +46,12 @@ import {
     EMULATED_USER_ID,
     type EmulatedDocument,
     type EmulatedInstance,
+    type EmulatedPart,
     type EmulatedTab,
     type EmulatedVersion,
     findDocument,
     INSTANCES,
+    lengthOf,
     massOf,
     materialName,
     PART_STUDIO,
@@ -293,7 +296,26 @@ function toFeatureScriptValue(value: unknown): OnshapeFeatureScriptValue {
     }
 }
 
-/** The scans Auto Assembly runs: the emulated parts have no holes and declare nothing. */
+/** What the cut scan answers for a part: a bar or plate as long as its configuration says. */
+function toCutScan(part: EmulatedPart, selection: Selection) {
+    const INCH = 0.0254;
+    const { width, height, wall } = part.section;
+    const size = [width, height, lengthOf(selection)].map(
+        (each) => each * INCH
+    );
+    const hollow = wall ? (width - 2 * wall) * (height - 2 * wall) : 0;
+    const end = (width * height - hollow) * INCH ** 2;
+    return {
+        partId: part.partId,
+        size,
+        volume: end * size[2],
+        areas: [size[1] * size[2], size[0] * size[2], end],
+        walls: [undefined, undefined, wall && wall * INCH],
+        round: [false, false, false]
+    };
+}
+
+/** The scans the app runs: the emulated parts have no holes and declare nothing. */
 export function evaluateFeatureScript(call: OnshapeCall): Answer | undefined {
     const script = (call.body as { script?: string } | undefined)?.script ?? "";
     let result: unknown;
@@ -307,6 +329,11 @@ export function evaluateFeatureScript(call: OnshapeCall): Answer | undefined {
         };
     } else if (script === DECLARED_SCAN) {
         result = { connectors: [] };
+    } else if (script === CUT_SCAN) {
+        const selection = decodeConfiguration(
+            call.query.get("configuration") ?? ""
+        );
+        result = { parts: PARTS.map((part) => toCutScan(part, selection)) };
     } else {
         return undefined;
     }

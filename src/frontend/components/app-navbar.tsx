@@ -60,6 +60,7 @@ import {
     useIsAutoAssemblyNew
 } from "../features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "../features/featurescripts/navigation";
+import { useIsBom, useIsBomNew } from "../features/bom/navigation";
 import { useIsMassAnalysis } from "../features/mass-analysis/navigation";
 import {
     useIsFrcShaper,
@@ -117,12 +118,14 @@ export function AppNavbar(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isBom = useIsBom();
     const isFrcShaper = useIsFrcShaper();
     const isLibrary =
         !isVersionManager &&
         !isAutoAssembly &&
         !isFeatureScripts &&
         !isMassAnalysis &&
+        !isBom &&
         !isFrcShaper;
     const workspace = useTargetWorkspace();
 
@@ -187,6 +190,7 @@ interface AppPage {
 
 function useAppPages(): AppPage[] {
     const isAutoAssemblyNew = useIsAutoAssemblyNew();
+    const isBomNew = useIsBomNew();
     const isFrcShaperNew = useIsFrcShaperNew();
     const program = useUiState((state) => state.program);
 
@@ -221,6 +225,7 @@ function useAppPages(): AppPage[] {
         utility(UtilityTab.VERSION_MANAGER),
         utility(UtilityTab.AUTO_ASSEMBLY, isAutoAssemblyNew),
         utility(UtilityTab.MASS_ANALYSIS),
+        utility(UtilityTab.BOM, isBomNew),
         utility(UtilityTab.FRCSHAPER, isFrcShaperNew)
     ];
 }
@@ -247,12 +252,14 @@ function useCurrentTab(): AppTab {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isBom = useIsBom();
     const isFrcShaper = useIsFrcShaper();
 
     if (isVersionManager) return UtilityTab.VERSION_MANAGER;
     if (isAutoAssembly) return UtilityTab.AUTO_ASSEMBLY;
     if (isFeatureScripts) return UtilityTab.FEATURESCRIPTS;
     if (isMassAnalysis) return UtilityTab.MASS_ANALYSIS;
+    if (isBom) return UtilityTab.BOM;
     if (isFrcShaper) return UtilityTab.FRCSHAPER;
     return currentLibraryId;
 }

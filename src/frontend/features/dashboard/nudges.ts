@@ -116,6 +116,16 @@ export const NUDGES: readonly Nudge[] = [
         change: NudgeChange.ADDED
     },
     {
+        feature: AppFeature.BOM,
+        kind: NudgeKind.DOT,
+        change: NudgeChange.ADDED
+    },
+    {
+        feature: AppFeature.BOM,
+        kind: NudgeKind.SPLASH_SCREEN,
+        change: NudgeChange.ADDED
+    },
+    {
         feature: AppFeature.FRCSHAPER,
         kind: NudgeKind.DOT,
         change: NudgeChange.ADDED

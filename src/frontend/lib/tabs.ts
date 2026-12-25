@@ -5,7 +5,8 @@ import {
     type Icon,
     PuzzlePieceIcon,
     ScalesIcon,
-    ScrewdriverIcon
+    ScrewdriverIcon,
+    TableIcon
 } from "@phosphor-icons/react";
 import { type AppTab, getTabPath, isLibraryTab, UtilityTab } from "./app-tab";
 import { getLibraryName } from "./library";
@@ -42,6 +43,8 @@ export function getUtilityName(tabId: UtilityTab): string {
             return m.featureScriptsTabName();
         case UtilityTab.MASS_ANALYSIS:
             return m.massAnalysisTabName();
+        case UtilityTab.BOM:
+            return m.bomTabName();
         case UtilityTab.FRCSHAPER:
             return m.frcShaperTabName();
     }
@@ -57,6 +60,8 @@ export function getUtilityIcon(tabId: UtilityTab): Icon {
             return PuzzlePieceIcon;
         case UtilityTab.MASS_ANALYSIS:
             return ScalesIcon;
+        case UtilityTab.BOM:
+            return TableIcon;
         case UtilityTab.FRCSHAPER:
             return FrcShaperLogo;
     }
@@ -73,6 +78,8 @@ export function getUtilityColor(tabId: UtilityTab): string {
             return AppColor.FEATURESCRIPTS;
         case UtilityTab.MASS_ANALYSIS:
             return AppColor.MASS_ANALYSIS;
+        case UtilityTab.BOM:
+            return AppColor.BOM;
         case UtilityTab.FRCSHAPER:
             return AppColor.FRCSHAPER;
     }

@@ -182,12 +182,32 @@ export interface EmulatedPart {
     partNumber: string;
     /** Its mass for each inch of length, as a share of a plate's. */
     perInch: number;
+    /** Across it, in inches; its wall too, where it's a tube. */
+    section: { width: number; height: number; wall?: number };
 }
 
 export const PARTS: EmulatedPart[] = [
-    { partId: "JHD", name: "Plate", partNumber: "EMU-101", perInch: 1 },
-    { partId: "JID", name: "Spacer", partNumber: "EMU-102", perInch: 0.25 },
-    { partId: "JJD", name: "Bracket", partNumber: "EMU-103", perInch: 0.5 }
+    {
+        partId: "JHD",
+        name: "Plate",
+        partNumber: "EMU-101",
+        perInch: 1,
+        section: { width: 4, height: 0.25 }
+    },
+    {
+        partId: "JID",
+        name: "Spacer",
+        partNumber: "EMU-102",
+        perInch: 0.25,
+        section: { width: 1, height: 1, wall: 0.125 }
+    },
+    {
+        partId: "JJD",
+        name: "Bracket",
+        partNumber: "EMU-103",
+        perInch: 0.5,
+        section: { width: 2, height: 1, wall: 0.0625 }
+    }
 ];
 
 export function materialOf(selection: Selection): Material {
@@ -200,10 +220,14 @@ export function materialName(selection: Selection): string {
     return MATERIAL_NAMES[materialOf(selection)];
 }
 
-/** In kilograms; the length is read in inches, as the parameter is. */
+/** In inches, as the parameter is. */
+export function lengthOf(selection: Selection): number {
+    return parseFloat(selection.length ?? "") || 4;
+}
+
+/** In kilograms. */
 export function massOf(part: EmulatedPart, selection: Selection): number {
-    const length = parseFloat(selection.length ?? "") || 4;
-    return length * part.perInch * DENSITY[materialOf(selection)];
+    return lengthOf(selection) * part.perInch * DENSITY[materialOf(selection)];
 }
 
 export interface EmulatedInstance {

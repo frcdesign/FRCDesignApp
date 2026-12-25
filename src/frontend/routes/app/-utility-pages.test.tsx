@@ -8,6 +8,7 @@ import { apiPost } from "../../lib/api-client";
 import { Route as FrcShaperRoute } from "./frcshaper";
 import { Hint } from "@backend/features/hints/contract";
 import { Route as AutoAssemblyRoute } from "./auto-assembly";
+import { Route as BomRoute } from "./bom";
 import { Route as MassAnalysisRoute } from "./mass-analysis";
 import { Route as VersionManagerRoute } from "./version-manager";
 
@@ -23,6 +24,7 @@ vi.mock("../../lib/api-client", () => ({
 const PAGES: [string, ComponentType][] = [
     ["Auto Assembly", AutoAssemblyRoute.options.component as ComponentType],
     ["Mass Analysis", MassAnalysisRoute.options.component as ComponentType],
+    ["BOM", BomRoute.options.component as ComponentType],
     ["Version Manager", VersionManagerRoute.options.component as ComponentType]
 ];
 
@@ -37,7 +39,7 @@ describe("a utility page without what it acts on", () => {
         expect(screen.getByText(`${name} is not available`)).toBeTruthy();
     });
 
-    it.each(PAGES.slice(0, 2))(
+    it.each(PAGES.slice(0, 3))(
         "says %s needs an assembly, in a Part Studio",
         (name, Page) => {
             useOnshapeLaunch.setState({

@@ -22,6 +22,7 @@ import { libraryRoutes } from "./features/library/routes";
 import { thumbnailRoutes } from "./features/thumbnails/routes";
 import { versionManagerRoutes } from "./features/version-manager/routes";
 import { autoAssemblyRoutes } from "./features/auto-assembly/routes";
+import { bomRoutes } from "./features/bom/routes";
 import { massAnalysisRoutes } from "./features/mass-analysis/routes";
 import { frcShaperRoutes } from "./features/frcshaper/routes";
 import { editPartsRoutes } from "./features/edit-parts/routes";
@@ -72,6 +73,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["feedback", feedbackRoutes],
     ["auto-assembly", autoAssemblyRoutes],
     ["mass-analysis", massAnalysisRoutes],
+    ["bom", bomRoutes],
     ["frcshaper", frcShaperRoutes],
     ["edit-parts", editPartsRoutes],
     ["download", downloadRoutes],

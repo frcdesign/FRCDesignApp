@@ -246,31 +246,28 @@ function toStudioScan(
     };
 }
 
-async function evaluateScan(
+/** What a lambda gives evaluated in a Part Studio, as plain JSON. `description` names it where it fails. */
+export async function evaluateScript(
     client: OnshapeApi,
     source: StudioSource,
-    selection: StudioSelection
-): Promise<StudioScan> {
-    const response = await evaluateFeatureScript(
-        client,
-        source.path,
-        scanScript(selection),
-        {
-            configuration: source.configuration,
-            elementMicroversionId: source.elementMicroversionId
-        }
-    );
+    script: string,
+    description: string
+): Promise<unknown> {
+    const response = await evaluateFeatureScript(client, source.path, script, {
+        configuration: source.configuration,
+        elementMicroversionId: source.elementMicroversionId
+    });
     if (!response.result) {
         const notices = (response.notices ?? [])
             .map((notice) => notice.message?.message)
             .filter(Boolean)
             .join("; ");
         throw internalError(
-            `The hole scan failed: ${notices}`,
+            `The ${description} failed: ${notices}`,
             HttpStatus.BAD_GATEWAY
         );
     }
-    return parseStudioScan(decodeFeatureScriptValue(response.result));
+    return decodeFeatureScriptValue(response.result);
 }
 
 /**
@@ -294,7 +291,9 @@ export async function scanStudio(
     if (cachedParts && isSelectionEmpty(missing)) {
         return toStudioScan(cachedParts, known, selection);
     }
-    const scan = await evaluateScan(client, source, missing);
+    const scan = parseStudioScan(
+        await evaluateScript(client, source, scanScript(missing), "hole scan")
+    );
     const found = withScanned(known, missing, scan);
     if (!cachedParts) {
         await putQuietly(holeScans, kv, id, scan.parts);

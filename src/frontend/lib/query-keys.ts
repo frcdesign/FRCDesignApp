@@ -207,16 +207,31 @@ export function featureScriptStatsQueryKey() {
 }
 
 /** By the path alone, so a launch's extra fields don't make a second entry. */
-export function massReportQueryKey(assembly: ElementPath | undefined) {
-    return [
-        "mass-report",
+function assemblyPathKey(assembly: ElementPath | undefined) {
+    return (
         assembly && [
             assembly.documentId,
             assembly.instanceType,
             assembly.instanceId,
             assembly.elementId
         ]
-    ];
+    );
+}
+
+export function bomReportQueryKey(assembly: ElementPath | undefined) {
+    return ["bom-report", assemblyPathKey(assembly)];
+}
+
+/** What a report's parts are cut from: read again with each report. */
+export function bomCutsQueryKey(
+    assembly: ElementPath | undefined,
+    reportReadAt: number
+) {
+    return ["bom-cuts", assemblyPathKey(assembly), reportReadAt];
+}
+
+export function massReportQueryKey(assembly: ElementPath | undefined) {
+    return ["mass-report", assemblyPathKey(assembly)];
 }
 
 /** A generated part's model, by the configuration it renders. */

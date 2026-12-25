@@ -699,6 +699,7 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
     ["parseJson", bParseJson],
     ["print", bPrint],
     // Contexts
+    ["transientIdToString", (_interpreter, [id]) => String(untag(id!))],
     ["isContext", bIsContext],
     ["newContext", bNewContext],
     ["isAtVersionOrLater", bIsAtVersionOrLater],

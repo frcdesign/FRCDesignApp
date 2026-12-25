@@ -408,6 +408,7 @@ function formatTimes(count: number, feature: AppFeature): string {
         case AppFeature.SAVED_CONFIGURATION:
             return m.dashboardFeatureReachSaves({ count });
         case AppFeature.MASS_ANALYSIS:
+        case AppFeature.BOM:
             return m.dashboardFeatureReachViews({ count });
         case AppFeature.FRCSHAPER:
             return m.dashboardFeatureReachClicks({ count });

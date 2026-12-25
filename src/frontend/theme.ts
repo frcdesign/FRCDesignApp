@@ -27,6 +27,7 @@ import { LibraryId } from "@backend/features/library/library-id";
 import { useIsVersionManager } from "./features/version-manager/navigation";
 import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
+import { useIsBom } from "./features/bom/navigation";
 import { useIsMassAnalysis } from "./features/mass-analysis/navigation";
 import { useIsFrcShaper } from "./features/frcshaper/navigation";
 import {
@@ -88,6 +89,8 @@ export const AppColor = {
     FEATURESCRIPTS: "blue",
     /** Mass Analysis acts on the open assembly, which is no library's. */
     MASS_ANALYSIS: "blue",
+    /** The BOM is the open assembly's, which is no library's. */
+    BOM: "blue",
     /** FRCShaper's page is an extension's, in its own red. */
     FRCSHAPER: "red"
 } as const;
@@ -103,6 +106,7 @@ export function useAppColor(libraryId: string): string {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isBom = useIsBom();
     const isFrcShaper = useIsFrcShaper();
 
     if (isDashboard) {
@@ -121,6 +125,9 @@ export function useAppColor(libraryId: string): string {
     }
     if (isMassAnalysis) {
         return AppColor.MASS_ANALYSIS;
+    }
+    if (isBom) {
+        return AppColor.BOM;
     }
     if (isFrcShaper) {
         return AppColor.FRCSHAPER;

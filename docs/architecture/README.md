@@ -38,6 +38,7 @@ adds an invariant, or reverses a decision. Most changes touch none.
 | [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks    |
 | [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: release records, categories, examples, adding a feature    |
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                 |
+| [bom.md](./bom.md)                         | The BOM: an assembly's parts to buy and make, and the cut list measured from them  |
 | [frcshaper.md](./frcshaper.md)             | FRCShaper: the extension's homepage in a tab of its own, and its store clicks      |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
 

@@ -1,7 +1,7 @@
 # Adding a utility tab
 
 A utility is a top-level page that is not a library: FeatureScripts, the
-Version Manager, Auto Assembly and Mass Analysis. Each is one value of
+Version Manager, Auto Assembly, Mass Analysis and the BOM. Each is one value of
 `UtilityTab` in `src/frontend/lib/app-tab.ts`, and each is wired into the same
 places. This guide walks through them in order. FRCShaper is a
 `UtilityTab` too, but a link out filed under Partners: it skips the zero
@@ -115,7 +115,7 @@ steps are:
   `src/backend/features/analytics/usage.ts` and decide its columns in
   `src/backend/features/analytics/logged-event.ts`.
 - Add a `track<Event>` function to
-  `src/backend/features/analytics/tracking.ts`, as `trackMassReport` does. It
+  `src/backend/features/analytics/tracking.ts`, as `trackAssemblyReport` does. It
   records through `runInBackground`, so tracking never slows or fails the
   request. Call it from the route once the work has succeeded.
 - Add an `AppFeature` value, and map the event to it in `featuresOf`

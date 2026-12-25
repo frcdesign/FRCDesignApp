@@ -50,6 +50,9 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
     }
+    if (event.type === EventType.BOM_REPORT) {
+        return [AppFeature.BOM];
+    }
     if (event.type === EventType.FRCSHAPER_CLICK) {
         return [AppFeature.FRCSHAPER];
     }

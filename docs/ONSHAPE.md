@@ -197,7 +197,8 @@ the app makes of them.
 
 ## Bill of materials
 
-[mass-analysis.md](./architecture/mass-analysis.md) is built on these.
+[mass-analysis.md](./architecture/mass-analysis.md) and
+[bom.md](./architecture/bom.md) are built on these.
 
 - **The BOM** (`GET /assemblies/d/{did}/{wvm}/{wvmid}/e/{eid}/bom`) answers
   `headers` and `rows`. Each row's cells are `headerIdToValue`, keyed by a
@@ -208,11 +209,24 @@ the app makes of them.
 - **A BOM row's `itemSource`** names the item's `documentId`, `elementId`,
   `partId`, `wvmType`, `wvmId` and `configuration`. `nonGeometricItemId` marks
   a row added by hand — the fields _documented_, their meaning _unverified_.
+- **Every column is answered**, shown in Onshape's table or not, unless
+  `bomColumnIds` or `onlyVisibleColumns` is set — _documented_.
+- **`includeItemMicroversions`** gives each `itemSource` a
+  `sourceElementMicroversionId`, "the element microversion that contains the
+  item". FeatureScript evaluation takes one as `elementMicroversionId`, so a
+  part in a workspace is pinned without another call — each _documented_, the
+  two together _unverified_.
+- **`rowId` isn't unique**: it comes from the part number, and is missing
+  without one — _documented_.
+- **One row can count several configurations** of a part, which
+  `distinctConfigurations` lists — _documented_.
 - **What the app assumes of the BOM**, all _unverified_:
     - a subassembly's rows follow it at `indentLevel` one deeper, and it has no
       `partId`;
     - a row's quantity is per one of its parent;
-    - the columns are named "Name", "Quantity", "Mass" and "Mass override";
+    - the columns are named "Name", "Quantity", "Mass", "Mass override",
+      "Material", "Vendor", "Part number" and "Description";
+    - a subassembly set to show only itself has no rows under it;
     - a Mass cell is a number, a string such as `1.5 lb`, or an object holding
       a value and unit; a part with no material has none;
     - a row's `relatedOccurrences` are its item's instances, each a path of

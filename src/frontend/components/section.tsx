@@ -36,13 +36,19 @@ export function Section({
             {caption === undefined && aside === undefined ? (
                 heading
             ) : (
-                // A control that doesn't fit beside the title wraps below it; the title never shrinks.
+                // A control or caption that doesn't fit beside the title wraps below it; the title never shrinks.
                 <Group
                     justify="space-between"
                     wrap="wrap"
                     preventGrowOverflow={false}
                 >
-                    <Group gap="xs" align="baseline" style={{ flexShrink: 0 }}>
+                    <Group
+                        gap="0 var(--mantine-spacing-xs)"
+                        align="baseline"
+                        wrap="wrap"
+                        maw="100%"
+                        style={{ flexShrink: 0 }}
+                    >
                         {heading}
                         {caption && <Text c="dimmed">{caption}</Text>}
                     </Group>

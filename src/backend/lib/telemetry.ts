@@ -34,6 +34,7 @@ export type Feature =
     | "library"
     | "load"
     | "mass-analysis"
+    | "bom"
     | "performance"
     | "push"
     | "recents"

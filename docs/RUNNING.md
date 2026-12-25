@@ -37,7 +37,7 @@ Or pick a Part Studio or Assembly under **Testing**, **Emulate Onshape**, in
 the settings (`lib/onshape-emulation.ts`); no `FORCE_SIGNED_IN` needed. It stands in for a launch in that browser tab,
 in a generated document the Worker answers for without calling Onshape
 (`lib/onshape/emulated/` in the backend), so the guarded pages work: the
-Version Manager, Auto Assembly, Mass Analysis, insert and derive. A call it
+Version Manager, Auto Assembly, Mass Analysis, the BOM, insert and derive. A call it
 doesn't cover fails naming the endpoint; add a function for it in
 `endpoints.ts`. A real launch always wins. **Add links** links the emulated
 document to a parent and a child, for the Version Manager.

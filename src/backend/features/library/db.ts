@@ -14,6 +14,15 @@ import { buildSearchDb } from "../search/build";
 import { searchRecordsOf } from "../search/records";
 import { atCurrentRenderer } from "../generated-parts/parts-cache";
 
+/** The documents every library's groups are loaded from. */
+export async function getLibraryDocumentIds(db: Db): Promise<Set<string>> {
+    const rows = await db
+        .selectDistinct({ documentId: groups.documentId })
+        .from(groups)
+        .all();
+    return new Set(rows.map((row) => row.documentId));
+}
+
 export async function getLibraryOut(
     db: Db,
     libraryId: LibraryId

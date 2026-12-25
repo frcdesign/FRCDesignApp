@@ -2,12 +2,13 @@ import { z } from "zod";
 import { cacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
-import { type Db, getDb } from "../../db/client";
-import { groups } from "../../db/schema";
+import { getDb } from "../../db/client";
 import { INSTANCE_TYPES } from "../../lib/onshape/path";
 import { getAssemblyBom } from "../../lib/onshape/endpoints/assemblies";
 import { requireSignInMiddleware } from "../auth/guards";
-import { trackMassReport } from "../analytics/tracking";
+import { trackAssemblyReport } from "../analytics/tracking";
+import { EventType } from "../analytics/usage";
+import { getLibraryDocumentIds } from "../library/db";
 import { withGeneratedMasses } from "./generated-mass";
 import { toMassReport } from "./bom";
 import { type MassReportOut } from "./contract";
@@ -20,14 +21,6 @@ const elementPathSchema = z.object({
     instanceId: z.string().min(1),
     elementId: z.string().min(1)
 });
-
-async function getLibraryDocumentIds(db: Db): Promise<Set<string>> {
-    const rows = await db
-        .selectDistinct({ documentId: groups.documentId })
-        .from(groups)
-        .all();
-    return new Set(rows.map((row) => row.documentId));
-}
 
 /**
  * GET /api/mass-analysis?documentId=&instanceType=&instanceId=&elementId= —
@@ -42,7 +35,10 @@ massAnalysisRoutes.get(
     async (c) => {
         const assembly = c.req.valid("query");
         const [bom, libraryDocumentIds] = await Promise.all([
-            getAssemblyBom(await c.var.getOnshapeApi(), assembly),
+            getAssemblyBom(await c.var.getOnshapeApi(), assembly, {
+                // So nothing's mass is left out
+                includeHidden: true
+            }),
             getLibraryDocumentIds(getDb(c.env.DB))
         ]);
         const report = await withGeneratedMasses(
@@ -50,7 +46,7 @@ massAnalysisRoutes.get(
             c.env.PARTS,
             toMassReport(bom, libraryDocumentIds)
         );
-        await trackMassReport(c, assembly);
+        await trackAssemblyReport(c, EventType.MASS_REPORT, assembly);
         return c.json(report satisfies MassReportOut);
     }
 );
