@@ -1,0 +1,3 @@
+name = "robotBearing"
+bump = "patch"
+description = "Draws the example from code: a flanged 1/2 in. hex bearing"
