@@ -54,7 +54,9 @@ export const CATEGORIES: readonly CategoryFeatures[] = [
 export const BOTH_PROGRAMS: readonly string[] = [
     "robotFrame",
     "robotShaft",
-    "robotNutStrip"
+    "robotNutStrip",
+    "frcBeltCalculator",
+    "robotPulley"
 ];
 
 /** Where a feature goes in the list. */

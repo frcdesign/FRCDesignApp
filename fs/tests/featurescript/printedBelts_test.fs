@@ -58,7 +58,7 @@ export function testTeethAreRobotBeltsAtItsPitch()
 
 export function testTooFewTeethIsAnError()
 {
-    expectContains(expectThrows(function() { printedBeltProfile(BeltType._3_MM_GT2, 6, 1.6 * millimeter); }), "Too few teeth");
+    expectContains(expectThrows(function() { printedBeltProfile(BeltType._3_MM_GT2, 5, 1.6 * millimeter); }), "Too few teeth");
 }
 
 export function testNamesMatchTheRecords()

@@ -25,7 +25,10 @@ export enum AutoAssemblyKind
     BEARING,
     BUSHING,
     BEARING_HAT,
-    SCREW
+    SCREW,
+    PULLEY,
+    SPROCKET,
+    TENSIONER
 }
 
 /**
@@ -40,6 +43,7 @@ export type Product typecheck canBeProduct;
  * @field configuration {map} : Each configuration parameter's id to its option's id (or a quantity's value, as a
  *          string); empty for the defaults.
  * @field name {string} : The part's name, for its Auto Assembly body and for messages when it can't be placed.
+ * @field partNumber {string} : @optional Its vendor's part number, for its Auto Assembly body.
  */
 export predicate canBeProduct(value)
 {
@@ -48,6 +52,7 @@ export predicate canBeProduct(value)
     value.elementId is string;
     value.configuration is map;
     value.name is string;
+    value.partNumber is string || value.partNumber == undefined;
 }
 
 /**
@@ -152,6 +157,83 @@ export function makeAutoAssemblyBody(context is Context, id is Id, definition is
                     "declaration" : declaration
                 });
     }
+}
+
+/**
+ * Makes a round part's Auto Assembly body (see `makeAutoAssemblyBody`): a disc centered on `plane`, with connectors
+ * `bottom` and `top` on its axis, on each face, Z out of it and X along the plane's, as a pulley's or sprocket's library
+ * part has them.
+ * @param definition {{
+ *      @field plane {Plane} : Its middle, square to its axis.
+ *      @field radius {ValueWithUnits} : Its radius.
+ *      @field width {ValueWithUnits} : How thick it is.
+ *      @field boreDiameter {ValueWithUnits} : @optional The hole through it.
+ *      @field kind {AutoAssemblyKind} : What it declares.
+ *      @field product {Product} : The library part it's for.
+ *      @field spec {map} : What the feature built it for (see `autoAssemblyDeclaration`).
+ * }}
+ * @returns {{
+ *      @field body {Query} : The disc.
+ *      @field connectors {Query} : Its mate connectors.
+ * }}
+ */
+export function addRoundAutoAssemblyBody(context is Context, id is Id, definition is map) returns map
+{
+    const plane = definition.plane;
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
+    skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : definition.radius });
+    if (definition.boreDiameter != undefined)
+    {
+        skCircle(sketch, "bore", { "center" : vector(0, 0) * meter, "radius" : definition.boreDiameter / 2 });
+    }
+    skSolve(sketch);
+    const halfWidth = definition.width / 2;
+    opExtrude(context, id + "extrude", {
+                // Its face, not the bore's
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : plane.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : halfWidth,
+                "startBound" : BoundingType.BLIND,
+                "startDepth" : halfWidth
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+
+    const body = qCreatedBy(id + "extrude", EntityType.BODY);
+    const product = definition.product;
+    if (product.partNumber != undefined)
+    {
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : product.partNumber });
+    }
+    makeAutoAssemblyBody(context, id, {
+                "body" : body,
+                "connectors" : {
+                    "bottom" : coordSystem(plane.origin - plane.normal * halfWidth, plane.x, -plane.normal),
+                    "top" : coordSystem(plane.origin + plane.normal * halfWidth, plane.x, plane.normal)
+                },
+                "declaration" : autoAssemblyDeclaration(definition.kind, product, definition.spec)
+            });
+    return {
+            "body" : body,
+            "connectors" : qUnion(qCreatedBy(id + "bottom", EntityType.BODY), qCreatedBy(id + "top", EntityType.BODY))
+        };
+}
+
+/**
+ * Of `products` (a product table's, for one vendor and bore), the first `matches` takes, or with `order` (a function of
+ * a product), the one it orders first. `undefined` if it takes none.
+ */
+export function findProduct(products is array, matches is function, order)
+{
+    var found;
+    for (var product in products)
+    {
+        if (matches(product) && (found == undefined || (order != undefined && order(product) < order(found))))
+        {
+            found = product;
+        }
+    }
+    return found;
 }
 
 /**

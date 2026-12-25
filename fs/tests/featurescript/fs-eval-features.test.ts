@@ -22,7 +22,7 @@ it.each([
 ] as const)("simple belt center distance is exact (%i teeth, %j)", (teeth, pulleys) => {
     const distance = evaluate(`computeBeltCenterToCenter(BeltType._5_MM_HTD, ${teeth}, [${pulleys[0]}, ${pulleys[1]}], 0 * meter)`, BELT);
     const radii = pulleys.map((n) => `getPulleyRadius(5 * millimeter, ${n})`);
-    const length = evaluate(`tryTwoPulleyLength([${radii[0]}, ${radii[1]}], distance)`, BELT, { distance });
+    const length = evaluate(`tryTwoCircleLength([${radii[0]}, ${radii[1]}], distance)`, BELT, { distance });
     // To the solver's precision, std's zero length tolerance
     expectApprox(toPython(length), teeth * 0.005, { abs: 1e-8 });
 });
@@ -285,4 +285,94 @@ it.each([
     const result = evaluate(`robotShaftEditLogic(newContext(), newId(), ${old}, ${definition}, false, {}, qNothing())`, SHAFT);
     const extra = (toPython(evaluate("keys(result)", SHAFT, { result })) as string[]).filter((key) => !parameters.has(key));
     expect(extra).toEqual([]);
+});
+
+// Robot pulley's and Robot sprocket's library parts (docs/featurescripts/auto-assembly.md): which of a vendor's products
+// each pulley or sprocket they build is, and what they say when the vendor has none
+const PULLEY = "released/belt/robotPulley.fs";
+const SPROCKET = "chain/robotSprocket.fs";
+const HALF_HEX = '1/2" Hex';
+
+function lookupPath(levels: Record<string, string>): string {
+    const pairs = Object.entries(levels).map(([level, choice]) => `${JSON.stringify(level)} : ${JSON.stringify(choice)}`);
+    return `{ ${pairs.join(", ")} } as LookupTablePath`;
+}
+
+/** `withLibraryProduct` of a belt's pulley, in Belt. */
+function libraryPulley(vendor: string, teeth: number, width: string): string {
+    const definition = `{ "creationMethod" : CreationMethod.BELT, "pulleyProduct" : ${lookupPath({ vendor, bore: HALF_HEX })} }`;
+    const pulley = `{ "plane" : XY_PLANE, "beltType" : BeltType._5_MM_HTD, "beltWidth" : ${width}, "teeth" : ${teeth} } as PulleyDefinition`;
+    return `withLibraryProduct(${definition}, ${pulley})`;
+}
+
+/** `withLibraryProduct` of a chain's sprocket, in Chain. */
+function librarySprocket(chainType: string, teeth: number): string {
+    const definition = `{ "sprocketProduct" : ${lookupPath({ vendor: "WCP", bore: HALF_HEX })} }`;
+    return `withLibraryProduct(${definition}, { "plane" : XY_PLANE, "chainType" : ChainType.${chainType}, "teeth" : ${teeth} })`;
+}
+
+function partNumber(expression: string, module: string): unknown {
+    return evaluate(`${expression}.partNumber`, module);
+}
+
+/** What `call` throws: its message, and the parameters at fault. */
+function caught(call: string, module: string): Record<string, unknown> {
+    return toPython(evaluate(`(function() { try { ${call}; } catch (error) { return error; } })()`, module)) as Record<string, unknown>;
+}
+
+it.each([
+    ["WCP", 18, "9 * millimeter", "WCP-0563"],
+    // The narrowest at least as wide as the belt: The Thrifty Bot's are 9.5 and 18.5 mm
+    ["The Thrifty Bot", 18, "9 * millimeter", "TTB-0346"],
+    ["The Thrifty Bot", 18, "15 * millimeter", "TTB-0347"]
+])("a library pulley is its vendor's of its teeth and width (%s, %iT, %s)", (vendor, teeth, width, number) => {
+    expect(partNumber(`${libraryPulley(vendor, teeth, width)}.product`, PULLEY)).toBe(number);
+});
+
+it("a vendor without the pulley says what it has", () => {
+    const pulley = libraryPulley("WCP", 17, "9 * millimeter");
+    expect(evaluate(`${pulley}.missing`, PULLEY)).toBe(true);
+    const definition = `{ "pulleyProduct" : ${lookupPath({ vendor: "WCP", bore: HALF_HEX })} }`;
+    expect(caught(`reportMissingProducts(newContext(), ${definition}, [${pulley}], [qNothing()])`, PULLEY)).toMatchObject({
+        customMessage:
+            'WCP has no 17T 5mm HTD pulley 9 mm or wider with a 1/2" Hex bore: ' +
+            "its 5mm HTD ones have 15T, 18T, 20T, 24T, 30T, 36T (9 mm, 15 mm wide).",
+        faultyParameters: ["pulleyProduct"]
+    });
+});
+
+it("pulleys' widths are named in their vendors' units", () => {
+    expect(evaluate("widthString(9.5 * millimeter)", PULLEY)).toBe("9.5 mm");
+    expect(evaluate("widthString(9 * millimeter)", PULLEY)).toBe("9 mm");
+    expect(evaluate("widthString(0.5 * inch)", PULLEY)).toBe("0.5 in");
+});
+
+it("a library sprocket is its vendor's first of its teeth", () => {
+    // WCP's 16t #25 sprockets are aluminum and steel (and a double, left out): the first
+    expect(partNumber(`${librarySprocket("ANSI_25", 16)}.product`, SPROCKET)).toBe("WCP-0578");
+    // #25H chain goes on #25 sprockets
+    expect(partNumber(`${librarySprocket("ANSI_25H", 16)}.product`, SPROCKET)).toBe("WCP-0578");
+});
+
+it("a vendor without the sprocket says what it has", () => {
+    const sprocket = librarySprocket("ANSI_35", 16);
+    expect(evaluate(`${sprocket}.missing`, SPROCKET)).toBe(true);
+    const definition = `{ "sprocketProduct" : ${lookupPath({ vendor: "WCP", bore: HALF_HEX })} }`;
+    expect(caught(`reportMissingProducts(${definition}, [${sprocket}], [qNothing()])`, SPROCKET)).toMatchObject({
+        customMessage: 'WCP has no 16T #35 sprocket with a 1/2" Hex bore: its #35 ones have 9T, 12T, 15T, 18T.',
+        faultyParameters: ["sprocketProduct"]
+    });
+});
+
+it.each([
+    [{ vendor: "WCP", bore: HALF_HEX, beltType: "5mm HTD", pulley: "24T 15 mm" }, "WCP-0992"],
+    [{ vendor: "WCP", bore: HALF_HEX, beltType: "3mm GT2", pulley: "36T" }, "WCP-0663"]
+])("in Manual, the library pulley chosen is the pulley (%j)", (levels, number) => {
+    expect(partNumber(`getManualLibraryPulley({ "libraryPulleyPath" : ${lookupPath(levels)} })`, PULLEY)).toBe(number);
+});
+
+it("in Manual, the library sprocket chosen is the sprocket", () => {
+    const levels = lookupPath({ vendor: "WCP", bore: HALF_HEX, chainType: "#25", teeth: "16T" });
+    const choice = evaluate(`getLookupTable(librarySprocketTable, ${levels})`, SPROCKET);
+    expect(toPython(evaluate("SPROCKET_PRODUCTS[choice.vendor][choice.bore][choice.index].partNumber", SPROCKET, { choice }))).toBe("WCP-0578");
 });

@@ -6,24 +6,27 @@ import { ThumbnailSize } from "../thumbnails/contract";
 import { BOTH_PROGRAMS, CATEGORIES, placementOf } from "./categories";
 import { FeatureScriptCategory } from "./contract";
 
-/** The features defined in `dir`, or those whose files have `text`. */
-function releasedFeatureTypes(dir: string, text = ""): string[] {
+const RELEASED = "featurescripts/released";
+
+function filesIn(dir: string, extension: string): string[] {
     return readdirSync(dir, { recursive: true, encoding: "utf8" })
-        .filter((file) => file.endsWith(".fs"))
-        .map((file) => readFileSync(join(dir, file), "utf8"))
-        .filter((code) => code.includes(text))
-        .flatMap((code) =>
-            [
-                ...code.matchAll(/export const (\w+) = defineFeature/g)
-            ].map((match) => match[1])
-        );
+        .filter((file) => file.endsWith(extension))
+        .map((file) => join(dir, file));
+}
+
+function featureTypesOf(file: string): string[] {
+    return [
+        ...readFileSync(file, "utf8").matchAll(
+            /export const (\w+) = defineFeature/g
+        )
+    ].map((match) => match[1]);
 }
 
 describe("the FeatureScripts' categories", () => {
     const listed = CATEGORIES.flatMap((each) => each.featureTypes);
 
     it("list each released feature at most once", () => {
-        const released = releasedFeatureTypes("featurescripts/released");
+        const released = filesIn(RELEASED, ".fs").flatMap(featureTypesOf);
         expect(listed.filter((type) => !released.includes(type))).toEqual([]);
         expect(new Set(listed).size).toBe(listed.length);
     });
@@ -47,10 +50,10 @@ describe("the FeatureScripts' categories", () => {
 });
 
 it("lists the features for both programs, as those with a Program parameter", () => {
-    const both = releasedFeatureTypes(
-        "featurescripts/released",
-        "programPredicate(definition)"
-    );
+    const strings = ".strings.txt";
+    const both = filesIn(RELEASED, strings)
+        .filter((file) => /^ +Program: /m.test(readFileSync(file, "utf8")))
+        .flatMap((file) => featureTypesOf(file.replace(strings, ".fs")));
     expect([...BOTH_PROGRAMS].sort()).toEqual(both.sort());
 });
 

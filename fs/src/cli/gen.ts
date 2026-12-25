@@ -20,6 +20,7 @@ import { rstrip } from "../util/text.ts";
 import { configuredStudios } from "./configured-studios.ts";
 import { type Definition, loadDefinition, setDefinitionFiles } from "./definitions.ts";
 import { GeometryUnavailable } from "./icons.ts";
+import { showsFunctions, Table } from "./tables.ts";
 
 export const GENERATED_SUFFIX = ".gen.fs";
 
@@ -40,11 +41,13 @@ export interface Item {
 export class Import {
     constructor(
         readonly path: string,
-        readonly exported = false
+        readonly exported = false,
+        /** Imported into this namespace, as an image tab is for its `BLOB_DATA`. */
+        readonly namespace?: string
     ) {}
 
     renderWith(resolve: Resolver): string {
-        const prefix = this.exported ? "export " : "";
+        const prefix = (this.exported ? "export " : "") + (this.namespace === undefined ? "" : `${this.namespace}::`);
         return `${prefix}import(path : "${resolve(this.path)}", version : "");\n`;
     }
 }
@@ -85,7 +88,8 @@ export function render(
         imports.map((item) => item.renderWith(resolve!)).join("") +
         `\n/* Generated from ${sourceName} by \`fs gen\` -- DO NOT EDIT */\n`;
     const items = contents.filter((item): item is Item => !(item instanceof Import)).map((item) => item.render());
-    return [header, ...items].join("\n");
+    const tables = contents.filter((item): item is Table => item instanceof Table);
+    return [header, ...items, ...showsFunctions(tables)].join("\n");
 }
 
 export interface Generated {
@@ -97,9 +101,9 @@ export interface Generated {
     skipped?: string;
 }
 
-/** Whether a `.ts` file in the code folder is a definition (not a test or a declaration file). */
+/** Whether a `.ts` file in the code folder is a definition (not a test, a declaration file, or a module in a `lib/` folder). */
 export function isDefinition(path: string): boolean {
-    return path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.endsWith(".d.ts");
+    return path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.endsWith(".d.ts") && !/(^|\/)lib\//.test(path);
 }
 
 /**

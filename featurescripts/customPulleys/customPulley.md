@@ -102,4 +102,4 @@ sketch. It reports that as Clearance's error, showing the bore without it. It is
 - A spline bore has no chamfer, though Onshape could make one: the app's renderer can't.
 - A SplineXS bore with a Custom fit takes about 10 seconds in the app's renderer, as its faces are offset. Its standard
   fits are sketched, and take about 1.
-- The first build of a 300 tooth pulley takes about 15 seconds in the app's renderer. 60 teeth take about 1.
+- The first build of a 300 tooth pulley takes about 25 seconds in the app's renderer. 60 teeth take about 2.

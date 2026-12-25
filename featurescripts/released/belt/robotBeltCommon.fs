@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 export import(path : "released/belt/robotBeltUiCommon.fs", version : "");
 export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
+export import(path : "core/program.fs", version : "");
 
 /**
  * What a belt's body is modeled as (see `extrudeBelt`).
@@ -17,6 +18,7 @@ export predicate canBeBeltModel(value)
     value.beltWidth is ValueWithUnits;
     value.modelBeltTeeth is boolean;
     value.isDoubleSidedBelt is boolean;
+    value.outsideThickness is ValueWithUnits;
 }
 
 /**
@@ -45,17 +47,15 @@ export predicate canBeBeltFaceAttribute(value)
 }
 
 /**
- * Whether the belt is a simple two-pulley belt, a complex belt with multiple pulleys and idlers, or an open belt with
- * ends (clamped, like a linear slide's).
+ * Whether the belt is a simple two-pulley belt, or a complex belt with multiple pulleys and idlers (a loop, or an open
+ * belt with ends, clamped like a linear slide's).
  */
 export enum BeltMode
 {
     annotation { "Name" : "Simple" }
     SIMPLE,
     annotation { "Name" : "Complex" }
-    COMPLEX,
-    annotation { "Name" : "Open" }
-    OPEN
+    COMPLEX
 }
 
 export enum PulleyType
@@ -81,10 +81,47 @@ export predicate isOutside(pulleyType is PulleyType)
 }
 
 
+/**
+ * A belt's type and width, without a supplier (an open belt's, cut to length, or a pulley's): FRC's or FTC's.
+ */
 export predicate beltTypePredicate(definition is map)
 {
-    annotation { "Name" : "Belt type table", "Lookup Table" : beltTypeTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-    definition.beltTypePath is LookupTablePath;
+    if (isFrc(definition))
+    {
+        annotation { "Name" : "FRC belt type", "Lookup Table" : frcBeltTypeTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.frcBeltTypePath is LookupTablePath;
+    }
+    else
+    {
+        annotation { "Name" : "FTC belt type", "Lookup Table" : ftcBeltTypeTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.ftcBeltTypePath is LookupTablePath;
+    }
+}
+
+/**
+ * The lookup table a belt's type and width are chosen from (see `beltTypePredicate`), and its path in it, and its
+ * Belt width if its width is Custom (see `getBeltValue`).
+ */
+export function getBeltTypeTableAndPath(definition is map) returns map
+{
+    return {
+            "table" : isFrc(definition) ? frcBeltTypeTable : ftcBeltTypeTable,
+            "path" : isFrc(definition) ? definition.frcBeltTypePath : definition.ftcBeltTypePath,
+            "customWidth" : definition.customBeltWidth
+        };
+}
+
+/**
+ * The belt type chosen (see `beltTypePredicate`). Used by Robot pulley.
+ *
+ * @returns {{
+ *      @field beltType {BeltType} :
+ *      @field beltWidth {ValueWithUnits} :
+ * }}
+ */
+export function getBeltTypeValue(definition is map) returns map
+{
+    return getBeltValue(getBeltTypeTableAndPath(definition));
 }
 
 export function getBeltPitch(beltType is BeltType) returns ValueWithUnits
@@ -110,11 +147,12 @@ export function getBeltTypeName(beltType is BeltType) returns string
 }
 
 /**
- * The thickness of a belt's back, outside its pitch line: an idler's path is this much bigger than it.
+ * The thickness of a belt's back, outside its pitch line: an idler's path is this much bigger than it. A belt table's
+ * value's `backThickness` (a rubber coated belt's), or its type's.
  */
-export function getBeltOutsideThickness(beltType is BeltType) returns ValueWithUnits
+export function getBeltOutsideThickness(beltValue is map) returns ValueWithUnits
 {
-    return getBeltModelInfo(beltType).outsideThickness;
+    return beltValue.backThickness ?? getBeltModelInfo(beltValue.beltType).outsideThickness;
 }
 
 /**
@@ -126,7 +164,8 @@ export function getBeltModelInsideThickness(beltInfo is map, modelBeltTeeth is b
 }
 
 /**
- * Returns information used specifically for modeling a belt.
+ * Returns information used specifically for modeling a belt. Teeth are modeled as their tips' arcs (circles): a GT2
+ * tooth's flanks are left out. Robot pulley's grooves are its own (`getPulleyGroove`), which the modeled teeth fit in.
  *
  * @returns {{
  *      @field outsideThickness : The thickness of the back of the belt measured from the pitch circle.
@@ -141,22 +180,24 @@ export function getBeltModelInfo(beltType is BeltType)
 {
     if (beltType == BeltType._2_MM_GT2)
     {
+        // Gates' 2mm GT2: 0.75 mm tall, R3 0.555 mm, R1 0.15 mm, and its pitch line 0.254 mm outside its inside
         return {
                 "outsideThickness" : (0.63 - 0.254) * millimeter,
                 "insideThickness" : 0.254 * millimeter,
                 "toothOffset" : (0.254 + 0.75 - 0.555) * millimeter,
                 "toothRadius" : 0.555 * millimeter,
-                "toothFilletRadius" : 0.15 * millimeter,
+                "toothFilletRadius" : 0.15 * millimeter
             };
     }
     else if (beltType == BeltType._3_MM_GT2)
     {
+        // Gates' 3mm GT2: 1.14 mm tall, R3 0.85 mm, R1 0.25 mm, and its pitch line 0.381 mm outside its inside
         return {
                 "outsideThickness" : 0.81 * millimeter,
-                "insideThickness" : 0.38 * millimeter,
-                "toothOffset" : 0.73 * millimeter,
-                "toothRadius" : 0.87 * millimeter,
-                "toothFilletRadius" : 0.42 * millimeter,
+                "insideThickness" : 0.381 * millimeter,
+                "toothOffset" : (0.381 + 1.14 - 0.85) * millimeter,
+                "toothRadius" : 0.85 * millimeter,
+                "toothFilletRadius" : 0.25 * millimeter
             };
     }
     else if (beltType == BeltType._3_MM_HTD)
@@ -166,17 +207,18 @@ export function getBeltModelInfo(beltType is BeltType)
         return {
                 "outsideThickness" : 1.16 * 0.6 * millimeter,
                 "insideThickness" : 0.381 * millimeter,
-                "toothOffset" : 1.16 * 0.6 * millimeter,
+                "toothOffset" : (0.5715 + 2.06 - 1.49) * 0.6 * millimeter,
                 "toothRadius" : 1.49 * 0.6 * millimeter,
                 "toothFilletRadius" : 0.42 * 0.6 * millimeter,
             };
     }
     else if (beltType == BeltType._5_MM_HTD)
     {
+        // Its teeth 2.06 mm tall, and its pitch line 0.5715 mm outside its inside
         return {
                 "outsideThickness" : 1.16 * millimeter,
-                "insideThickness" : 0.57 * millimeter,
-                "toothOffset" : 1.16 * millimeter,
+                "insideThickness" : 0.5715 * millimeter,
+                "toothOffset" : (0.5715 + 2.06 - 1.49) * millimeter,
                 "toothRadius" : 1.49 * millimeter,
                 "toothFilletRadius" : 0.42 * millimeter,
             };

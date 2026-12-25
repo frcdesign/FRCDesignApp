@@ -1,0 +1,25 @@
+Generated from tubePlugs.fs by `fs gen` -- DO NOT EDIT
+
+Tube plug
+=========
+A tube plug from FRCDesign's library, flush with the tube's end at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | REV | ThriftyBot | Swyft | SDS | LAI
+    Dimensions: 1 x 1 in | 2 x 1 in | 1.5 x 1.5 in | 2 x 2 in
+    Wall:
+        | 0.035 in
+        | MAXTube Classic Light
+        | MAXTube Classic
+        | VersaTube 0.05 in
+        | 1/16 in
+        | VersaTube 0.08 in
+        | 3/32 in
+        | VersaTube 0.1 in
+        | 1/8 in
+        | 3/16 in
+
+Messages
+    error:   Selected vendor does not make this tube plug in these dimensions, change the dimensions.
+    error:   Selected vendor does not make this tube plug for this wall, change the wall.

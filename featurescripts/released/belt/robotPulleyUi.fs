@@ -7,6 +7,10 @@ export import(path : "released/belt/robotBeltCommon.fs", version : "");
 export import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
 export import(path : "core/unitSystem.fs", version : "");
 export import(path : "core/location.fs", version : "");
+export import(path : "core/simplify.fs", version : "");
+export import(path : "core/autoAssembly.fs", version : "");
+// Exports pulleyProductTable and PULLEY_PRODUCTS, FRCDesignLib's pulleys
+export import(path : "released/belt/pulleyProducts.gen.fs", version : "");
 export import(path : "core/stdHole.fs", version : "");
 export import(path : "core/pointManipulator.fs", version : "");
 export import(path : "core/startOffset.fs", version : "");
@@ -37,16 +41,73 @@ export enum PulleyKind
 export predicate isManualIdler(definition is map)
 {
     definition.creationMethod == CreationMethod.MANUAL && definition.pulleyKind == PulleyKind.IDLER;
+    // A library pulley is a pulley (isLibraryPulley, which a precondition's condition can't call)
+    definition.program != Program.FRC || !definition.libraryPulley;
+}
+
+/**
+ * Whether it builds Auto Assembly bodies for FRCDesignLib's pulleys (FRC's), rather than pulleys to print. In Manual, the library pulley chosen is the pulley; in Belt, each is its vendor's for the belt's
+ * pulley there, and idlers are made as they are otherwise.
+ */
+export predicate isLibraryPulley(definition is map)
+{
+    // isFrc, which a precondition's condition can't call
+    definition.program == Program.FRC;
+    definition.libraryPulley;
+}
+
+export predicate libraryPulleyPredicate(definition is map)
+{
+    annotation { "Name" : "Library pulley", "Default" : false, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"],
+                "Description" : "Model a simple body for one of FRCDesignLib's pulleys, which FRCDesign's Auto Assembly swaps for the part." }
+    definition.libraryPulley is boolean;
+
+    if (definition.libraryPulley)
+    {
+        annotation { "Group Name" : "Library pulley", "Collapsed By Default" : false, "Driving Parameter" : "libraryPulley" }
+        {
+            // In Manual, the pulley; in Belt, the belt sets each pulley's type and teeth, so a vendor and bore
+            if (definition.creationMethod == CreationMethod.MANUAL)
+            {
+                annotation { "Name" : "Pulley", "Lookup Table" : libraryPulleyTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.libraryPulleyPath is LookupTablePath;
+            }
+            else
+            {
+                annotation { "Name" : "Vendor and bore", "Lookup Table" : pulleyProductTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.pulleyProduct is LookupTablePath;
+            }
+
+            showPreviewPredicate(definition);
+        }
+    }
+}
+
+/**
+ * Custom belt width: whether Manual's belt's width is Custom, so its Belt width shows.
+ */
+export function isCustomWidthPulley(definition is map) returns boolean
+{
+    return showsCustomBelt(getBeltTypeTableAndPath(definition).path);
 }
 
 export predicate pulleyGeneralPredicate(definition is map)
 {
     annotation { "Group Name" : "Pulley", "Collapsed By Default" : false }
     {
-        annotation { "Name" : "Type", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"], "Description" : "A pulley, with teeth, or an idler, smooth, for a belt's back." }
+        annotation { "Name" : "Type", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
         definition.pulleyKind is PulleyKind;
 
         beltTypePredicate(definition);
+
+        // Set by editing logic, as Onshape can't show parameters by a lookup table's value
+        annotation { "Name" : "Custom belt width", "UIHint" : ["ALWAYS_HIDDEN"], "Set By" : "isCustomWidthPulley" }
+        definition.isCustomBeltWidth is boolean;
+
+        if (definition.isCustomBeltWidth)
+        {
+            customBeltWidthPredicate(definition);
+        }
 
         if (definition.pulleyKind == PulleyKind.PULLEY)
         {
@@ -170,7 +231,7 @@ export predicate pulleyBorePredicate(definition is map)
 
 export predicate pulleyPredicate(definition is map)
 {
-    unitSystemPredicate(definition);
+    programPredicate(definition);
 
     annotation { "Name" : "Creation method", "UIHint" : ["HORIZONTAL_ENUM", "REMEMBER_PREVIOUS_VALUE"], "Default" : "BELT" }
     definition.creationMethod is CreationMethod;
@@ -185,41 +246,57 @@ export predicate pulleyPredicate(definition is map)
         definition.beltSelections is Query;
     }
 
+    // FRCDesignLib's pulleys are FRC's
+    if (isFrc(definition))
+    {
+        libraryPulleyPredicate(definition);
+    }
+
     if (definition.creationMethod == CreationMethod.MANUAL)
     {
-        pulleyGeneralPredicate(definition);
+        // A library pulley is the pulley
+        if (!isLibraryPulley(definition))
+        {
+            pulleyGeneralPredicate(definition);
+        }
 
         startOffsetPredicate(definition);
     }
 
-    pulleyFlangePredicate(definition);
-
-    pulleyBorePredicate(definition);
-
-    // An idler has no teeth to engrave the count of
-    if (definition.addFlanges && !isManualIdler(definition))
+    // A library pulley has none of a printed pulley's options
+    if (!isLibraryPulley(definition))
     {
-        pulleyTextPredicate(definition);
-    }
+        pulleyFlangePredicate(definition);
 
-    annotation { "Group Name" : "Other options", "Collapsed By Default" : true }
-    {
-        annotation { "Name" : "Two belts" }
-        definition.twoBelts is boolean;
+        pulleyBorePredicate(definition);
 
-        if (definition.twoBelts && definition.creationMethod == CreationMethod.BELT)
+        // An idler has no teeth to engrave the count of
+        if (definition.addFlanges && !isManualIdler(definition))
         {
-            annotation { "Name" : "Flip side", "UIHint" : ["REMEMBER_PREVIOUS_VALUE", "OPPOSITE_DIRECTION"] }
-            definition.flipTwoBeltSide is boolean;
+            pulleyTextPredicate(definition);
         }
 
-        profileOffsetPredicate(definition);
-
-        // A two belt pulley always has them, for its belts
-        if (!definition.twoBelts)
+        annotation { "Group Name" : "Other options", "Collapsed By Default" : true }
         {
-            annotation { "Name" : "Add mate connectors", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-            definition.addMateConnectors is boolean;
+            annotation { "Name" : "Two belts" }
+            definition.twoBelts is boolean;
+
+            if (definition.twoBelts && definition.creationMethod == CreationMethod.BELT)
+            {
+                annotation { "Name" : "Flip side", "UIHint" : ["REMEMBER_PREVIOUS_VALUE", "OPPOSITE_DIRECTION"] }
+                definition.flipTwoBeltSide is boolean;
+            }
+
+            profileOffsetPredicate(definition);
+
+            // A two belt pulley always has them, for its belts
+            if (!definition.twoBelts)
+            {
+                annotation { "Name" : "Add mate connectors", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.addMateConnectors is boolean;
+            }
+
+            simplificationPredicate(definition);
         }
     }
 

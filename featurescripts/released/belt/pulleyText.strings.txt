@@ -1,7 +1,0 @@
-Generated from pulleyText.fs by `fs gen` -- DO NOT EDIT
-
-Pulley text
-===========
-
-Dialog
-    Pulley diameter
