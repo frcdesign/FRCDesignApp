@@ -1,7 +1,8 @@
 # FRCDesign for AI agents
 
 FRCDesignLib and ConfigLib parts for designing robots with an AI agent: find a part, and get its STEP file, part number,
-mass and mate connectors. It runs on your computer, with no Onshape account.
+mass and mate connectors. Then put parts together in an assembly file, which it checks for problems, such as screws that
+don't fit, and shows in 3D in your browser. It runs on your computer, with no Onshape account.
 
 ## Install
 
@@ -29,7 +30,8 @@ Then install FRCDesign from the plugins directory. To update it, run `codex plug
 **Any other agent that reads [Agent Skills](https://agentskills.io)**: copy `frcdesign/skills/frc-parts` into its skills
 folder, usually `.agents/skills` in your project.
 
-Then ask for a part, like "get me a 1/2 in hex bearing from WCP".
+Then ask for a part, like "get me a 1/2 in hex bearing from WCP", or for a mechanism, like "design an intake roller and
+show it to me".
 
 ## Changing it
 

@@ -1,0 +1,41 @@
+.row {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    height: 1.875rem;
+    padding-inline-end: var(--mantine-spacing-xs);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--mantine-color-default-hover);
+    }
+
+    &[data-selected] {
+        background-color: var(--mantine-primary-color-light);
+        color: var(--mantine-primary-color-light-color);
+    }
+}
+
+.caret {
+    flex: none;
+    transition: rotate 100ms ease;
+
+    &[data-expanded] {
+        rotate: 90deg;
+    }
+}
+
+.icon {
+    flex: none;
+}
+
+/* Gives up its room first, since the name beside it is how the file is read. */
+.detail {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Only on the row in hand, or that has something hidden. */
+.row:not(:hover) .action:not([data-shown]) {
+    display: none;
+}

@@ -1,6 +1,6 @@
 /**
  * Builds the FRCDesign plugin for AI agents, whole, into a folder: `skill/plugin`,
- * the parts command, its geometry kernel and the library.
+ * the parts command, its geometry kernel, the assembly viewer and the library.
  *
  *     npm run skill:build -- [folder]
  */
@@ -9,6 +9,7 @@ import {
     appendFileSync,
     cpSync,
     mkdirSync,
+    readdirSync,
     readFileSync,
     rmSync,
     writeFileSync
@@ -16,6 +17,7 @@ import {
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { build } from "vite";
+import { appPage } from "../fs/src/cli/app-preview.ts";
 import { partLibrary } from "./part-library.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -41,7 +43,7 @@ for (const name of [
 mkdirSync(scripts, { recursive: true });
 cpSync(join(root, "skill/plugin"), output, { recursive: true });
 
-await build({
+const command = await build({
     root,
     configFile: false,
     logLevel: "warn",
@@ -59,17 +61,42 @@ await build({
     }
 });
 
-for (const [name, license] of [
-    ["FRCDesignApp", "LICENSE"],
-    ["FRCDesignApp's FeatureScript tooling", "fs/LICENSE"],
-    ["Onshape's FeatureScript standard library", "fs/std/LICENSE.txt"],
-    ["fflate", "node_modules/fflate/LICENSE"],
-    ["smol-toml", "node_modules/smol-toml/LICENSE"]
-]) {
-    const text = readFileSync(join(root, license), "utf-8").trim();
+const viewer = await appPage(root, "src/frontend/assembly-viewer/index.tsx");
+writeFileSync(join(scripts, "viewer.html"), viewer.page);
+
+const modules = [command]
+    .flat()
+    .flatMap((each) => ("output" in each ? each.output : []))
+    .flatMap((file) => (file.type === "chunk" ? file.moduleIds : []))
+    .concat(viewer.modules);
+const packages = new Set(
+    modules.flatMap(
+        (id) => /.*\/node_modules\/(?:@[^/]+\/)?[^/]+(?=\/)/.exec(id) ?? []
+    )
+);
+const notices = [
+    ["FRCDesignApp", join(root, "LICENSE")],
+    ["FRCDesignApp's FeatureScript tooling", join(root, "fs/LICENSE")],
+    [
+        "Onshape's FeatureScript standard library",
+        join(root, "fs/std/LICENSE.txt")
+    ],
+    ...[...packages].sort().map((folder) => {
+        const name = folder.split("/node_modules/").at(-1)!;
+        const license = readdirSync(folder).find((file) =>
+            /^licen[cs]e(\.|$)/i.test(file)
+        );
+        return [name, join(folder, license ?? "package.json")];
+    })
+];
+for (const [name, path] of notices) {
+    const text = readFileSync(path, "utf-8").trim();
+    const license = path.endsWith("package.json")
+        ? `${(JSON.parse(text) as { license: string }).license} license`
+        : text;
     appendFileSync(
         join(output, "NOTICE.md"),
-        `\n## ${name}\n\n\`\`\`\n${text}\n\`\`\`\n`
+        `\n## ${name}\n\n\`\`\`\n${license}\n\`\`\`\n`
     );
 }
 

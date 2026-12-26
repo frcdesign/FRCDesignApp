@@ -1,6 +1,6 @@
 ---
 name: frc-parts
-description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes and swerve modules. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
+description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes and swerve modules. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
 license: AGPL-3.0-only
 compatibility: Needs Node 22 or later and a shell. Works offline.
 ---
@@ -21,6 +21,10 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                   |
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
+| `assembly check <file>`            | Problems in an assembly, such as a screw too big for its hole     |
+| `assembly show <file>`             | A picture of it, and where each part is                           |
+| `assembly bom <file>`              | Its parts, counted                                                |
+| `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
 
 `list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.
 `get` writes to `./parts`, or `--out DIR`. Its picture is from `--view iso`, or `front`, `back`, `left`, `right`, `top`,
@@ -43,6 +47,12 @@ choice holding a space.
 most gearboxes and electronics aren't in it yet. Offer a plain stand-in shape, call it a stand-in, and don't give it a part
 number. Don't quote a size, mass or part number from memory for a part the library has: `get` it.
 
+## Assemblies
+
+To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
+change. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
+other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it.
+
 ## Block parts
 
 Motors, planetaries and swerve modules (`blockMotors/`, `blockPlanetaries/` and `blockSwerves/`) are simple solid shapes
@@ -64,7 +74,7 @@ A part can have only `main`. To stack a part on another's `top`, put its `main` 
 its `bottom` there with them opposite. Look at the picture before relying on which way a part faces: it draws each
 connector, with Z blue.
 
-Work positions out from connectors and sizes, not by eye. Then check the design for overlaps and gaps.
+Work positions out from connectors and sizes, not by eye. An assembly file does this for you.
 
 ## Mass
 

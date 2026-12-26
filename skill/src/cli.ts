@@ -10,6 +10,8 @@ process.exitCode = await main(process.argv.slice(2), () => ({
     library: JSON.parse(
         readFileSync(new URL("./library.json", import.meta.url), "utf-8")
     ) as PartLibrary,
+    viewerPage: () =>
+        readFileSync(new URL("./viewer.html", import.meta.url), "utf-8"),
     loadKernel: () =>
         setGeometryKernel(
             createRequire(import.meta.url)(

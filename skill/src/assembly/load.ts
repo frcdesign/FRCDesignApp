@@ -70,6 +70,17 @@ interface Entry {
     units: Units;
     /** None for an assembly, which is only a place. */
     model?: Model;
+    /** The file it names, if it's an assembly. */
+    assembly?: { name: string; path: string };
+}
+
+/** An assembly inside another, by its entry's id. */
+export interface SubAssembly {
+    id: string;
+    folder: string;
+    entry: PartEntry;
+    name: string;
+    path: string;
 }
 
 /** One part, placed: an entry on several connectors is a part on each. */
@@ -85,6 +96,8 @@ export interface Assembly {
     paths: string[];
     libraryVersion: string;
     parts: Part[];
+    /** At any depth. */
+    assemblies: SubAssembly[];
     /** `start` first. */
     poses: string[];
     /** Where each of `parts` is in a pose. */
@@ -163,6 +176,10 @@ export class Loader {
             paths,
             libraryVersion: this.library.version,
             parts,
+            assemblies: [...entries.values()].flatMap(
+                ({ id, folder, entry, assembly }) =>
+                    assembly ? [{ id, folder, entry, ...assembly }] : []
+            ),
             poses,
             placed
         };
@@ -188,13 +205,12 @@ export class Loader {
             const made: Entry = { id, folder, entry, units };
             entries.set(id, made);
             if ("assembly" in entry) {
-                this.read(
-                    resolve(dirname(path), entry.assembly),
-                    `${id}/`,
-                    entries,
-                    paths,
-                    [...inside, path]
-                );
+                const inner = resolve(dirname(path), entry.assembly);
+                const { name } = this.read(inner, `${id}/`, entries, paths, [
+                    ...inside,
+                    path
+                ]);
+                made.assembly = { name, path: inner };
             } else {
                 made.model = this.model(id, entry, units, dirname(path));
                 if ("step" in entry) {

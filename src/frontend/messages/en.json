@@ -1489,5 +1489,48 @@
     "pushFeatureScriptsBuildFailed": "Failed to build: {error}",
     "parameterColorChannels": "Color",
     "parameterDerivationNote": "Filled with a unique value, so each derive is its own configuration.",
-    "partPreviewOnly": "This is a preview, so nothing is inserted or saved."
+    "partPreviewOnly": "This is a preview, so nothing is inserted or saved.",
+    "assemblyViewerFileError": "The file has an error, so this is how it last was.",
+    "assemblyViewerFileErrorFirst": "The file has an error.",
+    "assemblyViewerStopped": "The viewer has stopped. Start it again to see changes.",
+    "assemblyViewerNoWebGl": "This browser can't show 3D models",
+    "assemblyViewerPartCount": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} part",
+                "countPlural=other": "{formatted} parts"
+            }
+        }
+    ],
+    "assemblyViewerMassAtLeast": "At least {mass}",
+    "assemblyViewerProblems": "Problems",
+    "assemblyViewerNoProblems": "No problems found",
+    "assemblyViewerAccepted": "Accepted",
+    "assemblyViewerInstances": "Instances",
+    "assemblyViewerSearch": "Search instances",
+    "assemblyViewerNoMatches": "No instances match",
+    "assemblyViewerPoseStart": "Start",
+    "assemblyViewerOpen": "Open assembly",
+    "assemblyViewerShow": "Show",
+    "assemblyViewerMouse": "Mouse controls",
+    "assemblyViewerMouseOnshape": "Right-drag rotates and middle-drag pans.",
+    "assemblyViewerMouseSolidworks": "Middle-drag rotates and Ctrl + middle-drag pans.",
+    "assemblyViewerMouseInventor": "Shift + middle-drag rotates and middle-drag pans.",
+    "assemblyViewerReverseWheel": "Reverse scroll zoom",
+    "assemblyViewerFit": "Zoom to fit",
+    "assemblyViewerIsolate": "Isolate",
+    "assemblyViewerHide": "Hide",
+    "assemblyViewerShowAll": "Show all",
+    "assemblyViewerCubeFront": "Front",
+    "assemblyViewerCubeBack": "Back",
+    "assemblyViewerCubeLeft": "Left",
+    "assemblyViewerCubeRight": "Right",
+    "assemblyViewerCubeTop": "Top",
+    "assemblyViewerCubeBottom": "Bottom"
 }

@@ -178,7 +178,11 @@ describe("get", () => {
 
 it("refuses an unknown command, option or part", async () => {
     const run = (...argv: string[]) =>
-        command(argv, { library, loadKernel: loadGeometryKernel });
+        command(argv, {
+            library,
+            viewerPage: () => "",
+            loadKernel: loadGeometryKernel
+        });
     await expect(run("make")).rejects.toThrow("Usage:");
     await expect(run("find", "nut", "--nope")).rejects.toThrow("--nope");
     await expect(run("get", "CIM motor")).rejects.toThrow(

@@ -1,0 +1,47 @@
+.viewer {
+    height: 100%;
+    background-color: var(--mantine-color-body);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.canvas {
+    position: relative;
+    height: 100%;
+}
+
+.drawing {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Over the drawing, which still turns between them. */
+.controls {
+    position: absolute;
+    inset: var(--mantine-spacing-sm);
+    pointer-events: none;
+}
+
+.controls > * {
+    position: absolute;
+    pointer-events: auto;
+}
+
+.tabs {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}

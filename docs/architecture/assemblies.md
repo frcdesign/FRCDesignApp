@@ -1,0 +1,47 @@
+# Assemblies
+
+## Purpose
+
+Lets a team and its AI agent design a robot from the library's generated parts,
+as a text file in the team's own repository. The parts command
+([agent-plugin.md](./agent-plugin.md)) checks it, draws it, and shows it in a
+viewer. `skill/src/assembly/` holds the file format and checks,
+`src/frontend/features/assemblies/` the viewer, and
+`src/frontend/assembly-viewer/` the page the command serves.
+
+## Invariants
+
+- The file is the whole design: nothing about it is kept anywhere else, and the
+  viewer only reads it.
+- `format` is 1. A file saved today must load, and mean the same, in every later
+  version: add fields, and give a changed meaning a new `format`.
+- A field, name or choice it doesn't know is an error, never ignored.
+- Every length inside is in millimeters. Meters are only in what's drawn, as the
+  generated parts' meshes are.
+- A check that can't tell says nothing, except that a missing mass is always
+  named: a wrong finding sends an agent off to break a good design.
+- A finding names its parts and what to change, since an agent acts on its words
+  alone.
+- Season limits are in the file, never in the code.
+- The local viewer listens on this computer alone, and answers only requests made
+  to it by that name, so no website can read a team's design.
+- The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
+  asks for nothing itself, so that the app can host it.
+- The viewer hosted in the app (not built yet) requires signing in to Onshape.
+  The local one works without, and may only offer it.
+
+## Decisions
+
+- **It looks and moves as CAD does.** It fills the window, with an instance tree
+  on the left at any width, and its mouse controls are Onshape's unless someone
+  picks another program's.
+- **A sub-assembly opens as its own file**, with its own origin, poses, limits
+  and checks, as it would in CAD.
+- **A file, not a program.** An agent and a person both edit it, a diff reads as
+  the change to the robot, and it can be opened without running anyone's code.
+- **Parts mount on connectors.** Moving a part moves what's on it, and an agent
+  gets far fewer positions wrong.
+- **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails
+  on solids that touch, which bolted parts always do.
+- **Poses are checked where they end**, not on the way, which would take many
+  times as long.

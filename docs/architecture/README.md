@@ -40,6 +40,7 @@ adds an invariant, or reverses a decision. Most changes touch none.
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                 |
 | [frcshaper.md](./frcshaper.md)             | FRCShaper: the extension's homepage in a tab of its own, and its store clicks      |
 | [agent-plugin.md](./agent-plugin.md)       | The plugin for AI agents: the parts skill, its command, and what of it is public   |
+| [assemblies.md](./assemblies.md)           | Assembly files, their checks, and the viewer                                       |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
 
 [REFERENCE.md](../REFERENCE.md) is the tour of the whole system,

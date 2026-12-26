@@ -8,6 +8,7 @@ import { check } from "./assembly/checks.ts";
 import { billOfMaterials, describe } from "./assembly/describe.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
+import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
     findPart,
@@ -26,17 +27,20 @@ const USAGE = `Usage:
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
-  parts assembly bom <file>`;
+  parts assembly bom <file>
+  parts assembly view <file> [--port 4310]`;
 
 export interface Installed {
     library: PartLibrary;
+    /** The page that shows an assembly. */
+    viewerPage: () => string;
     loadKernel: () => Promise<void> | void;
 }
 
 /** What a command answers, as JSON. */
 export async function command(
     argv: readonly string[],
-    { library, loadKernel }: Installed
+    { library, viewerPage, loadKernel }: Installed
 ): Promise<unknown> {
     const { values, positionals } = parse(argv);
     const [name, ...rest] = positionals;
@@ -109,7 +113,17 @@ export async function command(
             if (!path) throw new PartsError(USAGE);
             checkView(values.view);
             await loadKernel();
-            const assembly = new Loader(library).load(path);
+            const loader = new Loader(library);
+            if (action === "view") {
+                const { url } = await serveViewer(
+                    loader,
+                    path,
+                    viewerPage(),
+                    Number(values.port)
+                );
+                return { url, runsUntil: "stopped" };
+            }
+            const assembly = loader.load(path);
             switch (action) {
                 case "check":
                     return check(assembly);
@@ -149,7 +163,8 @@ function parse(argv: readonly string[]) {
                 limit: { type: "string", default: "10" },
                 out: { type: "string", default: "parts" },
                 view: { type: "string", default: "iso" },
-                pose: { type: "string", default: "start" }
+                pose: { type: "string", default: "start" },
+                port: { type: "string", default: "4310" }
             }
         });
     } catch (error) {

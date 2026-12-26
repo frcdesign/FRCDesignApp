@@ -16,7 +16,8 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   nothing installed but Node.
 - What `parts.mjs` takes and answers is public: people's designs and scripts
   hold its part ids, input and option ids, and JSON fields. Add to them, but
-  never rename or remove one.
+  never rename or remove one. Assembly files are public too
+  ([assemblies.md](./assemblies.md)).
 - Lengths it answers are in millimeters, in the STEP file's own axes, and a
   field's name says its unit.
 - A choice is honored or refused, never ignored, and every input left at its
@@ -39,7 +40,7 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   person's computer. Rendering on Cloudflare would cost us for every part, and
   could not build a team's own FeatureScript.
 - **A command, not an MCP server.** A skill can run a script, and nothing here
-  has to keep running. A viewer an agent shares with a person would.
+  has to keep running but the assembly viewer, which a command starts too.
 - **A repository of its own, for the built plugin alone.** Installing from this
   one would give teams the whole app. Its source stays here, beside the
   FeatureScripts it is built from.
