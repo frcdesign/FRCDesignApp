@@ -11,7 +11,7 @@ export const PART_CATEGORIES: PartCategory[] = [
     "billet",
     "lathe",
     "other",
-    "undecided"
+    "mockup"
 ];
 
 export function categoryName(category: PartCategory): string {
@@ -32,7 +32,7 @@ export function categoryName(category: PartCategory): string {
             return m.assemblyViewerCategoryLathe();
         case "other":
             return m.assemblyViewerCategoryOther();
-        case "undecided":
-            return m.assemblyViewerCategoryUndecided();
+        case "mockup":
+            return m.assemblyViewerCategoryMockup();
     }
 }

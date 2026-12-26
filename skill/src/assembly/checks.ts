@@ -1,8 +1,9 @@
-import type { PartEntry, Units } from "./file.ts";
+import type { AssemblyFile, PartEntry, Units } from "./file.ts";
 import {
     add,
     dot,
     type Frame,
+    frame,
     inverse,
     norm,
     pointFrom,
@@ -15,6 +16,7 @@ import type { Round } from "./geometry.ts";
 import {
     fits,
     footprint,
+    frameOutline,
     outsideBy,
     perimeter,
     type Point
@@ -22,12 +24,21 @@ import {
 import { accept } from "./accept.ts";
 import { checkArms, checkRuns } from "./drives.ts";
 import { checkElectronics } from "./electronics.ts";
+import { isMockup } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import type { Assembly, Part } from "./load.ts";
 import { checkCorners, checkCrushing, checkShop } from "./made-parts.ts";
 import { holds, overlap } from "./overlap.ts";
-import type { CheckId, Finding, Joint, Report } from "./report.ts";
-import { checkShafts } from "./shaft-slide.ts";
+import {
+    type CheckId,
+    type Finding,
+    type Joint,
+    labelOf,
+    listed,
+    type Report
+} from "./report.ts";
+import { checkRunFit } from "./runs.ts";
+import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import {
@@ -57,6 +68,8 @@ const GEAR_SPACING = 0.12;
 const LB = 453.59237;
 /** How far apart two axes can be and still be one, in millimeters. */
 const SAME_AXIS = 0.5;
+/** How far a robot can be from its origin, in millimeters: 1/16 in. */
+const OFF_CENTER = 1.6;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
 const UNEVEN = 0.8;
 
@@ -90,7 +103,8 @@ export function check(assembly: Assembly): Report {
         settled,
         findings
     );
-    checkHeld(assembly, joints, findings);
+    const turning = shaftsInBearings(worlds);
+    checkHeld(assembly, joints, turning, findings);
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
@@ -99,9 +113,31 @@ export function check(assembly: Assembly): Report {
     checkParts(assembly, findings);
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
+    checkRunFit(assembly, findings);
     checkArms(assembly, findings);
     checkElectronics(assembly, findings);
     checkShop(assembly, findings);
+    for (const { id, around, run } of assembly.runs) {
+        const [own] = worlds.filter(({ part }) => part.id === id);
+        for (const world of worlds) {
+            const isOn =
+                around.includes(world.part) ||
+                (run.tensioner !== undefined &&
+                    isPartOf(
+                        world.part,
+                        own.part.entry.folder + run.tensioner
+                    ));
+            if (isOn) settled.add(own, world);
+        }
+    }
+    // Its race turns to meet a hex shaft's flats, so only its size matters
+    for (const [bearing, shaft] of turning) {
+        const { origin, z } = bearing.at;
+        const turned = worldOf(bearing.part, frame(origin, z, shaft.at.x));
+        if (overlap(turned.placed, shaft.placed) === undefined) {
+            settled.add(bearing, shaft);
+        }
+    }
     checkOverlaps(assembly, worlds, settled, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
@@ -116,6 +152,9 @@ export function check(assembly: Assembly): Report {
         parts: parts.length,
         massGrams: rounded(massGrams),
         massUnknown,
+        mockups: [
+            ...new Set(parts.filter(isMockup).map(({ entry }) => entry.id))
+        ],
         sizeMm: Object.fromEntries(
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
@@ -173,22 +212,26 @@ function checkFasteners(
             check: CheckId,
             severity: Finding["severity"],
             others: World[],
-            message: string
+            message: string,
+            fix?: string
         ) =>
             findings.push({
                 check,
                 severity,
                 parts: [id, ...others.map(({ part }) => part.id)],
-                message: `${id} ${message}`,
+                message: `${labelOf(id)} ${message}`,
+                fix,
                 atMm: origin
             });
 
         const reached: Reached[] = [];
         for (const world of worlds) {
             const { model } = world.part;
+            // A block's holes are real where it has them
+            const isBlock = model.isStandIn && model.part !== undefined;
             if (
                 world === screw ||
-                model.isStandIn ||
+                (model.isStandIn && !isBlock) ||
                 model.fastener === "nut" ||
                 model.fastener === "screw" ||
                 !near(screw, world)
@@ -200,7 +243,7 @@ function checkFasteners(
                 if (beside === undefined) continue;
                 const { offset, from, to } = beside;
                 const isIn =
-                    offset < hole.radius + shank.radius &&
+                    offset < (isBlock ? ON_AXIS : hole.radius + shank.radius) &&
                     Math.min(to, depthOfTip) - Math.max(from, 0) > 0.1;
                 if (isIn && hole.radius < shank.radius * NOT_ITS_HOLE) {
                     reached.push({ world, hole, offset, from, to });
@@ -247,18 +290,19 @@ function checkFasteners(
                         "thread",
                         "error",
                         [world],
-                        `is ${thread}, but ${part.id} is tapped ${tap.thread}`
+                        `is ${thread}, but ${labelOf(part.id)} is tapped ${tap.thread}.`
                     );
                     continue;
                 }
                 isCaught = true;
                 const engaged = Math.min(to, depthOfTip) - Math.max(from, 0);
-                if (engaged < major * 0.99) {
+                if (engaged < major * 0.95) {
                     report(
                         "screw-length",
                         "warning",
                         [world],
-                        `is only ${mm(engaged)} into the threads in ${part.id}. Aim for ${mm(major)} or more`
+                        `is only ${mm(engaged)} into the threads in ${labelOf(part.id)}.`,
+                        `Use one that goes ${mm(major)} deep or more.`
                     );
                 }
                 continue;
@@ -269,7 +313,8 @@ function checkFasteners(
                     "hole-size",
                     "error",
                     [world],
-                    `is ${mm(widest)} across, too big for the ${mm(across)} hole in ${part.id}`
+                    `is too big for its hole in ${labelOf(part.id)}.`,
+                    `Make the hole larger than ${mm(widest)}. It's ${mm(across)}.`
                 );
             } else if (offset > room / 2 + 0.05) {
                 settled.add(screw, world);
@@ -277,7 +322,8 @@ function checkFasteners(
                     "hole-size",
                     "error",
                     [world],
-                    `is ${mm(offset)} off the center of the ${mm(across)} hole in ${part.id}, so it won't go through`
+                    `misses its hole in ${labelOf(part.id)}.`,
+                    `Move it ${mm(offset)}, to the center of the hole.`
                 );
             } else if (
                 across > widest * LOOSE_HOLE &&
@@ -288,7 +334,8 @@ function checkFasteners(
                     "hole-size",
                     "warning",
                     [world],
-                    `is ${mm(widest)} across, loose in the ${mm(across)} hole in ${part.id}`
+                    `is loose in its hole in ${labelOf(part.id)}.`,
+                    `Make the hole closer to ${mm(widest)}. It's ${mm(across)}.`
                 );
             }
         }
@@ -315,21 +362,23 @@ function checkFasteners(
                     "thread",
                     "error",
                     [nut],
-                    `is ${thread}, but its nut ${nut.part.id} is ${nutThread}`
+                    `is ${thread}, but ${labelOf(nut.part.id)} is ${nutThread}.`
                 );
             } else if (depthOfTip < end - 0.05) {
                 report(
                     "screw-length",
                     "error",
                     [nut],
-                    `is ${mm(end - depthOfTip)} too short to come through its nut ${nut.part.id}`
+                    `is too short to reach through ${labelOf(nut.part.id)}.`,
+                    `Use one ${mm(end - depthOfTip)} longer or more.`
                 );
             } else if (depthOfTip > end + Math.max(major * 2, 6)) {
                 report(
                     "screw-length",
                     "warning",
                     [nut],
-                    `sticks ${mm(depthOfTip - end)} past its nut ${nut.part.id}`
+                    `sticks out ${mm(depthOfTip - end)} past ${labelOf(nut.part.id)}.`,
+                    "Use a shorter one."
                 );
             }
         }
@@ -337,7 +386,12 @@ function checkFasteners(
         // Into a solid stand-in, whose real holes aren't modeled
         for (const world of worlds) {
             const { model } = world.part;
-            if (!model.isStandIn || !near(screw, world)) continue;
+            // One with holes for this screw is only held in those
+            const hasHoles = world.holes.some(({ radius }) => {
+                const across = (radius * 2) / major;
+                return across >= THREADED[0] && across <= THREADED[1];
+            });
+            if (!model.isStandIn || hasHoles || !near(screw, world)) continue;
             const isInside = [0.25, 0.5, 0.75, 0.98].some((part) =>
                 holds(world.placed, add(origin, scale(axis, depthOfTip * part)))
             );
@@ -353,8 +407,11 @@ function checkFasteners(
                 "error",
                 [],
                 reached.length
-                    ? "has no nut, and nothing it goes through is tapped for it"
-                    : "goes through nothing"
+                    ? "has nothing to thread into."
+                    : "goes through nothing.",
+                reached.length
+                    ? "Add a nut, or tap the last hole it goes through."
+                    : undefined
             );
         }
         if (fastener === "screw") {
@@ -385,7 +442,7 @@ function checkFasteners(
             check: "loose-nut",
             severity: "warning",
             parts: [nut.part.id],
-            message: `${nut.part.id} is on no screw`,
+            message: `${labelOf(nut.part.id)} isn't on a screw.`,
             atMm: nut.at.origin
         });
     }
@@ -471,15 +528,12 @@ function checkGroups(
             : parts
                   .map(({ id }) => id)
                   .filter((id) => group.has(id) && isStructure(id));
-        const what =
-            names.length > 3
-                ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`
-                : names.join(" and ");
         findings.push({
             check: "loose-part",
             severity: "warning",
             parts: names,
-            message: `Nothing holds ${what} to the rest. Fasten ${whole ? "it" : "them"}, or list what ${whole ? "it's" : "they're"} welded or glued to in fixedTo`
+            message: `Nothing holds ${listed(names)} to the rest.`,
+            inFile: "Fasten it, or list what it's welded or glued to in fixedTo"
         });
     }
 }
@@ -488,15 +542,17 @@ function checkGroups(
 function checkHeld(
     assembly: Assembly,
     joints: readonly Joint[],
+    turning: readonly [World, World][],
     findings: Finding[]
 ): void {
     const welds = fixed(assembly);
     const byId = new Map(assembly.parts.map((part) => [part.id, part]));
     const isStructure = (id: string) => {
-        const { entry, model } = byId.get(id)!;
-        const { entry: made } = entry;
+        const part = byId.get(id)!;
+        const { entry: made } = part.entry;
         const isShaft = "shape" in made && made.shape === "shaft";
-        return model.part === undefined && !isShaft;
+        const isRun = "around" in made;
+        return !part.model.part && !isShaft && !isRun && !isMockup(part);
     };
     if (assembly.parts.length > 1) {
         for (const { id } of assembly.parts) {
@@ -509,13 +565,18 @@ function checkHeld(
                 check: "loose-part",
                 severity: "warning",
                 parts: [id],
-                message: `Nothing holds ${id}. Fasten it, or list what it's welded or glued to in fixedTo`
+                message: `Nothing holds ${labelOf(id)}.`,
+                inFile: "Fasten it, or list what it's welded or glued to in fixedTo"
             });
         }
     }
     checkGroups(
         assembly,
-        [...joints.map(({ between }) => between), ...welds],
+        [
+            ...joints.map(({ between }) => between),
+            ...welds,
+            ...turning.map((pair) => pair.map(({ part }) => part.id))
+        ],
         isStructure,
         findings
     );
@@ -538,7 +599,8 @@ function checkHeld(
             check: "single-screw",
             severity: "warning",
             parts: [a, b],
-            message: `One screw holds ${a} to ${b}, so it can turn`
+            message: `${labelOf(a)} can turn on the one screw holding it to ${labelOf(b)}.`,
+            fix: "Add a second screw."
         });
     }
 }
@@ -572,8 +634,8 @@ function checkBearings(
                 const room = hole.radius * 2 - across;
                 // A shaft's own hole, or one the bearing only passes over
                 if (room < -across / 4 || room > across / 4) continue;
-                const is = `${id} is ${length(across, units)} across`;
-                const hers = `the ${length(hole.radius * 2, units)} hole in ${part.id}`;
+                const holeIn = `its hole in ${labelOf(part.id)}`;
+                const fix = `Make the hole ${length(across, units)}. It's ${length(hole.radius * 2, units)}.`;
                 const finding: Pick<Finding, "check" | "parts" | "atMm"> = {
                     check: "bearing-fit",
                     parts: [id, part.id],
@@ -584,13 +646,15 @@ function checkBearings(
                     findings.push({
                         ...finding,
                         severity: "error",
-                        message: `${is}, too big for ${hers}`
+                        message: `${labelOf(id)} is too big for ${holeIn}.`,
+                        fix
                     });
                 } else if (room > BEARING_LOOSE) {
                     findings.push({
                         ...finding,
                         severity: "warning",
-                        message: `${is}, loose in ${hers}`
+                        message: `${labelOf(id)} is loose in ${holeIn}.`,
+                        fix
                     });
                 }
             }
@@ -610,7 +674,8 @@ function checkParts({ file, parts }: Assembly, findings: Finding[]): void {
                 check: "discontinued",
                 severity: "warning",
                 parts: [entry.id],
-                message: `${entry.id} is ${model.vendor ?? ""} ${model.partNumber.replace(" (Discontinued)", "")}, which is discontinued`
+                message: `${labelOf(entry.id)} is discontinued.`,
+                inFile: `It's ${model.vendor ?? ""} ${model.partNumber.replace(" (Discontinued)", "")}`
             });
         }
         if (model.defaulted?.length) {
@@ -621,7 +686,8 @@ function checkParts({ file, parts }: Assembly, findings: Finding[]): void {
                 check: "defaults",
                 severity: "warning",
                 parts: [entry.id],
-                message: `${entry.id} has choices nobody made: ${chose.join(" ")}. Add them to its choices if they're right`
+                message: `${labelOf(entry.id)} has options nobody chose.`,
+                inFile: `Add these to its choices if they're right: ${chose.join(" ")}`
             });
         }
         checkEdges(entry, units, findings);
@@ -680,7 +746,9 @@ function checkRollers(
                 check: "uneven-edge",
                 severity: "warning",
                 parts: [part.id, roller.part.id],
-                message: `${part.id} has ${length(least, units)} of material on one side of its hole ${name} for ${roller.part.id}, and ${length(most, units)} on another. Make them the same`,
+                message: `${labelOf(part.id)} has uneven material around ${labelOf(roller.part.id)}.`,
+                fix: `Leave the same on every side. It's ${length(least, units)} on one and ${length(most, units)} on another.`,
+                inFile: `Its hole ${name}`,
                 atMm: start
             });
         }
@@ -754,15 +822,20 @@ function checkEdges(
         // Half a screw hole's diameter, but no more than a bearing hole needs
         const enough = Math.min(hole.radius * mm, 4) / mm;
         if (wall > enough - 1e-6) return;
-        const what = toEdge < toHole ? "the edge" : "another hole";
+        const what = toEdge < toHole ? "its edge" : "another hole";
         findings.push({
             check: "hole-edge",
             severity: wall < 0 ? "error" : "warning",
             parts: [id],
             message:
                 wall < 0
-                    ? `${id}'s hole ${hole.name} runs into ${what}`
-                    : `${id}'s hole ${hole.name} is ${length(wall * mm, units)} from ${what}. Leave ${length(enough * mm, units)} or more`
+                    ? `${labelOf(id)} has a hole that runs into ${what}.`
+                    : `${labelOf(id)} has a hole too close to ${what}.`,
+            fix:
+                wall < 0
+                    ? undefined
+                    : `Leave ${length(enough * mm, units)} or more between them. There's ${length(wall * mm, units)}.`,
+            inFile: `Its hole ${hole.name}`
         });
     });
 }
@@ -776,8 +849,12 @@ function toSegment([x, y]: Point, [ax, ay]: Point, [bx, by]: Point): number {
 
 /** A gear's teeth, those it's spaced as, and its pitch, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
 function gearOf({
-    model
+    model,
+    entry: { entry }
 }: Part): { spaced: number; pitch: number } | undefined {
+    if ("shape" in entry && entry.shape === "gear") {
+        return { spaced: entry.teeth, pitch: entry.pitch };
+    }
     if (model.part !== "gears/gear") return undefined;
     const [, teeth, pitch] = /^(\d+)t .*\((\d+) DP/.exec(model.name) ?? [];
     if (!pitch) return undefined;
@@ -805,7 +882,8 @@ function meshing(
                     check: "gear-spacing",
                     severity: "error",
                     parts,
-                    message: `${parts.join(" and ")} don't mesh: one is ${one.pitch} DP and the other ${other.pitch}`
+                    message: `${listed(parts)} have different pitches.`,
+                    fix: `One is ${one.pitch} DP and the other ${other.pitch} DP.`
                 }
             };
         }
@@ -817,7 +895,8 @@ function meshing(
                 check: "gear-spacing",
                 severity: "error",
                 parts,
-                message: `${parts.join(" and ")} are ${length(Math.abs(off), units)} too ${off < 0 ? "close" : "far apart"}. Space them ${length(ideal, units)}`
+                message: `${listed(parts)} are too ${off < 0 ? "close together" : "far apart"} to mesh.`,
+                fix: `Space their centers ${length(ideal, units)} apart. They're ${length(apart, units)} apart.`
             }
         };
     }
@@ -874,7 +953,7 @@ function checkOverlaps(
                     check: "overlap",
                     severity: "error",
                     parts: names,
-                    message: `${names.join(" and ")} overlap near ${at.map((value) => length(value, file.units).split(" ")[0]).join(", ")}${pose === "start" ? "" : ` in ${pose}`}`,
+                    message: `${listed(names)} overlap${pose === "start" ? "" : ` in ${pose}`}.`,
                     atMm: at,
                     ...(pose === "start" ? {} : { pose })
                 });
@@ -923,10 +1002,8 @@ function isStill(
     );
 }
 
-function checkSizes(
-    { file, parts, poses, placed: placedIn }: Assembly,
-    findings: Finding[]
-): Vec3[] {
+function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
+    const { file, parts, poses, placed: placedIn } = assembly;
     const { limits = {}, units } = file;
     const mm = MM_IN[units];
     const say = (value: number) => length(value, units);
@@ -946,9 +1023,12 @@ function checkSizes(
             }
             return corners;
         });
+    const over = (is: number, most: number) =>
+        `It's ${say(is)}, and the most allowed is ${say(most)}.`;
     const add = (
         check: CheckId,
         message: string,
+        fix: string,
         pose: string,
         blamed: string[] = []
     ) =>
@@ -957,39 +1037,39 @@ function checkSizes(
             severity: "error",
             parts: blamed,
             message,
+            fix,
             ...(pose === "start" ? {} : { pose })
         });
     if (!parts.length) return poses.map(() => [0, 0, 0]);
     const start = cornersIn("start");
-    const isFrame = ({ id, entry }: Part) =>
-        limits.frame === undefined ||
-        limits.frame.some((name) => name === id || name === entry.id);
     const unknown = limits.frame?.filter(
         (name) =>
             !parts.some(({ id, entry }) => name === id || name === entry.id)
     );
     if (unknown?.length) {
-        add(
-            "size",
-            `limits.frame names ${unknown.join(", ")}, not a part`,
-            "start"
-        );
+        findings.push({
+            check: "size",
+            severity: "error",
+            parts: [],
+            message: "The frame perimeter names a part that isn't there.",
+            inFile: `limits.frame has ${unknown.join(", ")}`
+        });
     }
-    const hull = footprint(
-        start.flatMap((each, i) => (isFrame(parts[i]) ? each : []))
-    );
+    const hull = frameOutline(assembly);
+    checkOrigin(file, hull, spanOf(start.flat(), 2)[0], findings);
     const around = perimeter(hull);
     if (limits.perimeter && around > limits.perimeter * mm + 0.05) {
         add(
             "size",
-            `The frame perimeter is ${say(around)}, over the limit of ${say(limits.perimeter * mm)}`,
+            "The frame perimeter is too long.",
+            over(around, limits.perimeter * mm),
             "start"
         );
     }
     const [floor] = spanOf(start.flat(), 2);
     return poses.map((pose) => {
         const corners = pose === "start" ? start : cornersIn(pose);
-        const where = pose === "start" ? "at the start" : `in ${pose}`;
+        const where = pose === "start" ? "" : ` in ${pose}`;
         const tops = corners.map((each) => spanOf(each, 2)[1]);
         const height = Math.max(...tops) - floor;
         const tallest = parts[tops.indexOf(Math.max(...tops))].id;
@@ -1008,7 +1088,8 @@ function checkSizes(
         if (height > highest * mm + 0.05) {
             add(
                 "size",
-                `It's ${say(height)} tall ${where}, over the limit of ${say(highest * mm)}. ${tallest} is the top`,
+                `${labelOf(tallest)} is too high${where}.`,
+                over(height, highest * mm),
                 pose,
                 [tallest]
             );
@@ -1018,7 +1099,8 @@ function checkSizes(
             if (!fits(footprint(all), x, y) || size[2] > z + 0.05) {
                 add(
                     "size",
-                    `It's ${size.map(say).join(" x ")} at the start, which doesn't fit in ${[x, y, z].map(say).join(" x ")}`,
+                    `${file.name} doesn't fit in its starting size.`,
+                    `It's ${size.map(say).join(" x ")}, and the most allowed is ${[x, y, z].map(say).join(" x ")}.`,
                     pose
                 );
             }
@@ -1035,13 +1117,39 @@ function checkSizes(
                 const id = parts[past.indexOf(furthest)].id;
                 add(
                     "reach",
-                    `${id} reaches ${say(furthest)} past the frame perimeter ${where}, over the limit of ${say(most)}`,
+                    `${labelOf(id)} reaches too far past the frame${where}.`,
+                    over(furthest, most),
                     pose,
                     [id]
                 );
             }
         }
         return size;
+    });
+}
+
+/** A robot's origin has to be where its drivetrain's is, for one to go in the other: under the middle of its frame. */
+function checkOrigin(
+    { kind, limits, units }: AssemblyFile,
+    frame: readonly Point[],
+    floor: number,
+    findings: Finding[]
+): void {
+    if (kind !== "robot" && kind !== "drivetrain") return;
+    if (!limits?.frame) return;
+    const middle = [0, 1].map((axis) => {
+        const values = frame.map((point) => point[axis]);
+        return (Math.min(...values) + Math.max(...values)) / 2;
+    });
+    const off = [...middle, floor];
+    if (off.every((value) => Math.abs(value) < OFF_CENTER)) return;
+    findings.push({
+        check: "origin",
+        severity: "warning",
+        parts: [],
+        message: `The ${kind} isn't centered on the origin.`,
+        fix: "Center its frame there, with its wheels on the ground.",
+        inFile: `Move it all by ${off.map((value) => length(-value, units).split(" ")[0]).join(", ")}`
     });
 }
 
@@ -1082,15 +1190,21 @@ function checkMass(
             check: "mass",
             severity: "error",
             parts: [],
-            message: `It weighs ${say(massGrams)}, over the limit of ${say(most)}`
+            message: `${file.name} is too heavy.`,
+            fix: `It weighs ${say(massGrams)}, and the most allowed is ${say(most)}.`
         });
     }
-    if (massUnknown.length) {
+    const unsaid = parts
+        .filter((part) => !part.model.massGrams && !isMockup(part))
+        .map(({ entry }) => entry.id);
+    if (unsaid.length) {
         findings.push({
             check: "mass",
             severity: "warning",
-            parts: massUnknown,
-            message: `The total leaves out ${massUnknown.length === 1 ? "a part" : `${massUnknown.length} parts`} of unknown mass: ${massUnknown.join(", ")}. Give each a material, massLb or massKg`
+            parts: [...new Set(unsaid)],
+            message: `${listed(unsaid)} ${new Set(unsaid).size > 1 ? "have" : "has"} no known weight.`,
+            fix: `The total leaves ${new Set(unsaid).size > 1 ? "them" : "it"} out.`,
+            inFile: "Give each a material, massLb or massKg"
         });
     }
     return { massGrams, massUnknown };

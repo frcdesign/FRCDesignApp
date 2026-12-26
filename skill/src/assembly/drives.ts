@@ -2,7 +2,7 @@ import type { Units } from "./file.ts";
 import type { Vec3 } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
-import type { Finding } from "./report.ts";
+import { type Finding, labelOf } from "./report.ts";
 
 /** An arm that takes this much to hold level is a big one, in newton meters: about 45 in lb. */
 const BIG_ARM = 5;
@@ -23,7 +23,9 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
                 check: "chain-run",
                 severity: "warning",
                 parts: around.map(({ id }) => id),
-                message: `Nothing tensions the chain ${folder}${name}, and chain gets longer as it wears. Add a tensioner, or a way to slide what one sprocket is on, and name that part as its tensioner`
+                message: `${name} has no tensioner.`,
+                fix: "Add one, or a way to slide a sprocket. Chain gets longer as it wears.",
+                inFile: `Name the part that tensions it as the tensioner of the run ${folder}${name}`
             });
         }
     }
@@ -40,14 +42,15 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
             check: "chain-run",
             severity: "warning",
             parts: [id],
-            message: `No chain in runs goes around ${id}. Add its run, with what tensions it`
+            message: `${labelOf(id)} has no chain.`,
+            inFile: "Add its chain to runs, with what tensions it"
         });
     }
 }
 
 /** Arms heavy enough that how they're driven and measured matters. */
 export function checkArms(assembly: Assembly, findings: Finding[]): void {
-    const { file, parts } = assembly;
+    const { file, parts, assemblies } = assembly;
     const measures = eachFile(assembly).flatMap(({ file: each, folder }) =>
         Object.entries(each.parts).flatMap(([id, entry]) =>
             "measures" in entry && entry.measures
@@ -73,8 +76,8 @@ export function checkArms(assembly: Assembly, findings: Finding[]): void {
         )
     );
     const seen = new Set<string>();
-    for (const { entry } of parts) {
-        const { id, entry: made } = entry;
+    const entries = [...parts.map(({ entry }) => entry), ...assemblies];
+    for (const { id, entry: made } of entries) {
         if (seen.has(id) || made.moves?.type !== "turn") continue;
         seen.add(id);
         const angles = [
@@ -90,19 +93,22 @@ export function checkArms(assembly: Assembly, findings: Finding[]): void {
                 check: "arm-encoder",
                 severity: "warning",
                 parts: [encoder.id, id],
-                message: `${encoder.id} turns ${Number(turned.toFixed(2))} times while ${id} moves ${travel} degrees, so it reads the same in two places. Gear it to turn less than once`
+                message: `${labelOf(encoder.id)} reads the same in two places.`,
+                fix: `Gear it to turn less than once as ${labelOf(id)} moves. It turns ${Number(turned.toFixed(2))} times.`
             });
         }
 
         const { moment, carried } = liftOf(assembly, id);
         if (moment < BIG_ARM) continue;
-        const takes = `Holding up ${id} takes up to ${torque(moment, file.units)}`;
+        const takes = `Holding it up takes up to ${torque(moment, file.units)}.`;
         if (!encoders.length) {
             findings.push({
                 check: "arm-encoder",
                 severity: "consideration",
                 parts: [id],
-                message: `${takes}, and no absolute encoder measures it, so the robot can't tell where it is when it's turned on. Would one help? Give the encoder measures`
+                message: `${labelOf(id)} has no absolute encoder.`,
+                fix: `Add one, so the robot knows where it is when it turns on. ${takes}`,
+                inFile: `Add the encoder, with measures naming ${id}`
             });
         }
         if (!carried.some((part) => chained.has(part))) {
@@ -110,7 +116,9 @@ export function checkArms(assembly: Assembly, findings: Finding[]): void {
                 check: "arm-drive",
                 severity: "consideration",
                 parts: [id],
-                message: `${takes}, and no chain in runs drives it. Is chain a better last stage than what does, since it shares the load over more teeth?`
+                message: `${labelOf(id)} isn't driven by chain.`,
+                fix: `Consider chain for its last stage, which shares the load over more teeth. ${takes}`,
+                inFile: "If it is, add the chain to runs"
             });
         }
     }

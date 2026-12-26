@@ -159,11 +159,20 @@ export async function command(
                         open: all.filter(({ status }) => status === "open")
                             .length,
                         comments: shown.map(
-                            ({ path, id, status, parts, pose, messages }) => ({
+                            ({
+                                path,
+                                id,
+                                status,
+                                parts,
+                                drawnOn,
+                                pose,
+                                messages
+                            }) => ({
                                 id,
                                 file: path,
                                 status,
                                 parts,
+                                drawnOn,
                                 pose,
                                 picture: picturePath(path, id),
                                 messages

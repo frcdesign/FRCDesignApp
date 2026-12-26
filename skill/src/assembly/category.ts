@@ -6,7 +6,14 @@ const FILAMENTS = ["abs", "asa", "onyx", "petg", "pla", "tpu"];
 /** The vendor of a library part the team makes itself. */
 const OWN = "Custom";
 
+/** Whether it only holds the place of a part still to be designed. */
+export function isMockup(part: Part): boolean {
+    return categoryOf(part) === "mockup";
+}
+
 export function categoryOf({ entry: { entry }, model }: Part): PartCategory {
+    if ("around" in entry) return "cots";
+    if ("mockup" in entry && entry.mockup) return "mockup";
     if (model.part) return model.vendor === OWN ? "print" : "cots";
     if ("buy" in entry && entry.buy) return "cots";
     if ("grooves" in entry && entry.grooves) return "lathe";
@@ -17,10 +24,11 @@ export function categoryOf({ entry: { entry }, model }: Part): PartCategory {
         case "shaft":
             return "stock";
         case "plate":
+        case "gear":
             return "plate";
         case "box":
         case "cylinder":
-            return "undecided";
+            return "mockup";
         case undefined:
             return "other";
     }

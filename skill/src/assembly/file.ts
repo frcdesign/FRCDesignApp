@@ -9,6 +9,9 @@ export type AssemblyFile = z.infer<typeof assemblyFile>;
 export type PartEntry = AssemblyFile["parts"][string];
 export type Limits = NonNullable<AssemblyFile["limits"]>;
 export type Units = AssemblyFile["units"];
+export type Run = NonNullable<AssemblyFile["runs"]>[string];
+/** A run as a part of its own, which goes where its pulleys are. */
+export type RunEntry = Run & z.infer<z.ZodObject<typeof place>>;
 
 const positive = z.number().positive();
 const point2 = z.tuple([z.number(), z.number()]);
@@ -17,7 +20,14 @@ const point3 = z.tuple([z.number(), z.number(), z.number()]);
 // `.` parts a connector from its part, `#` one copy from the rest, and `/` a part from the assembly it's in
 const name = z
     .string()
-    .regex(/^[\w-]+$/, "names take only letters, numbers, - and _");
+    .regex(
+        /^[A-Z0-9]\w*( [A-Z0-9]\w*)*$/,
+        "names are capitalized words with no hyphens, like Left Rail"
+    );
+/** A hole's or connector's. */
+const word = z
+    .string()
+    .regex(/^\w+$/, "holes and connectors are one word, like motor");
 
 const hole = {
     /** Each hole's center. More than one makes a pattern. */
@@ -28,6 +38,18 @@ const hole = {
 };
 
 const outline = z.array(point2).min(3);
+
+const connectors = z
+    .record(
+        word,
+        z.strictObject({
+            /** More than one makes a pattern, as holes do. */
+            at: z.union([point3, z.array(point3).min(1)]),
+            zAxis: point3.default([0, 0, 1]),
+            xAxis: point3.optional()
+        })
+    )
+    .optional();
 
 const place = {
     /** What it's mounted on: a part, or one of its connectors as `part.connector`. The assembly's own origin without. */
@@ -52,6 +74,8 @@ const place = {
         .optional(),
     /** Parts it's welded, glued or pressed to. */
     fixedTo: z.array(z.string()).optional(),
+    /** Places to mount on it, besides its own. A real part keeps those of the mockup it takes over from. */
+    connectors,
     massLb: positive.optional(),
     massKg: positive.optional()
 };
@@ -64,9 +88,21 @@ const measures = z
     .strictObject({ part: z.string(), turns: positive.default(1) })
     .optional();
 
+/** For a part that's bought, but isn't in the library. */
+const buy = z
+    .strictObject({
+        name: z.string(),
+        vendor: z.string(),
+        partNumber: z.string().optional(),
+        url: z.url({ protocol: /^https?$/ }).optional()
+    })
+    .optional();
+
 const made = {
     ...place,
     measures,
+    /** Whether it only holds the place of a part still to be designed. A box or cylinder does unless it says how it's got. */
+    mockup: z.boolean().optional(),
     /** What it does in the robot's electronics. A motor's is known from its choices. */
     electrical: z
         .enum([
@@ -91,15 +127,7 @@ const made = {
             "other"
         ])
         .optional(),
-    /** For a part that's bought, but isn't in the library. */
-    buy: z
-        .strictObject({
-            name: z.string(),
-            vendor: z.string(),
-            partNumber: z.string().optional(),
-            url: z.url({ protocol: /^https?$/ }).optional()
-        })
-        .optional(),
+    buy,
     modified,
     material: z.string().optional(),
     color: z
@@ -117,12 +145,23 @@ const plate = z.strictObject({
     thickness: positive,
     holes: z
         .record(
-            name,
+            word,
             z.strictObject({ ...hole, countersink: positive.optional() })
         )
         .optional(),
     cutouts: z
         .array(z.strictObject({ outline, corner: positive.optional() }))
+        .optional(),
+    /** Pocketed all the way through, leaving triangles of ribs. */
+    lighten: z
+        .strictObject({
+            /** What's left along its edges and around its holes. */
+            wall: positive,
+            rib: positive,
+            /** Along each side of a triangle, from rib to rib. */
+            spacing: positive,
+            corner: positive.optional()
+        })
         .optional()
 });
 
@@ -135,7 +174,7 @@ const tube = z.strictObject({
     length: positive,
     holes: z
         .record(
-            name,
+            word,
             z.strictObject({
                 ...hole,
                 face: z.enum(["+y", "-y", "+z", "-z"]),
@@ -169,7 +208,23 @@ const shaft = z.strictObject({
         .optional()
 });
 
-/** Plain stand-ins, for a part whose real shape isn't known. */
+/** A spur gear the team makes, centered on Z and up from Z 0. */
+const gear = z.strictObject({
+    shape: z.literal("gear"),
+    ...made,
+    teeth: z.int().min(6),
+    /** Its diametral pitch: teeth for each inch across. */
+    pitch: positive,
+    pressureAngle: positive.default(14.5),
+    thickness: positive,
+    /** Its middle hole. */
+    bore: z
+        .strictObject({ profile: z.enum(["round", "hex"]), across: positive })
+        .optional(),
+    holes: z.record(word, z.strictObject(hole)).optional()
+});
+
+/** Plain shapes, for a mockup, or a bought part the library doesn't have. */
 const box = z.strictObject({
     shape: z.literal("box"),
     ...made,
@@ -186,17 +241,7 @@ const cylinder = z.strictObject({
 const step = z.strictObject({
     /** A STEP file, from this file's folder. */
     step: z.string(),
-    ...made,
-    connectors: z
-        .record(
-            name,
-            z.strictObject({
-                at: point3,
-                zAxis: point3.default([0, 0, 1]),
-                xAxis: point3.optional()
-            })
-        )
-        .optional()
+    ...made
 });
 
 const library = z.strictObject({
@@ -221,7 +266,7 @@ const entry = z.unknown().transform((value, context) => {
         context.addIssue({
             code: "custom",
             message:
-                "needs one of: part, partNumber, shape (plate, tube, shaft, box or cylinder), step, assembly"
+                "needs one of: part, partNumber, shape (plate, tube, shaft, gear, box or cylinder), step, assembly"
         });
         return z.NEVER;
     }
@@ -259,6 +304,7 @@ const KINDS = {
     plate,
     tube,
     shaft,
+    gear,
     box,
     cylinder,
     step,
@@ -272,9 +318,40 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
     if ("step" in value) return "step";
     if ("assembly" in value) return "assembly";
     const shape = "shape" in value ? value.shape : undefined;
-    const shapes = ["plate", "tube", "shaft", "box", "cylinder"] as const;
+    const shapes = [
+        "plate",
+        "tube",
+        "shaft",
+        "gear",
+        "box",
+        "cylinder"
+    ] as const;
     return shapes.find((each) => each === shape);
 }
+
+const run = z.strictObject({
+    type: z.enum(["chain", "belt"]),
+    around: z.array(z.string()).min(2),
+    /** The part that takes up its slack. */
+    tensioner: z.string().optional(),
+    /** What size it is, where its pulleys don't say. */
+    size: z
+        .enum([
+            "2mm GT2",
+            "3mm GT2",
+            "3mm HTD",
+            "5mm HTD",
+            "RT25",
+            "#25",
+            "#35"
+        ])
+        .optional(),
+    /** A belt's. */
+    width: positive.optional(),
+    /** How many teeth or links it's bought with. */
+    teeth: z.int().positive().optional(),
+    buy
+});
 
 const assemblyFile = z.strictObject({
     format: z.literal(1),
@@ -282,7 +359,7 @@ const assemblyFile = z.strictObject({
     units: z.enum(["in", "mm"]),
     /** What it's an assembly of. A robot or drivetrain has to have its electronics. */
     kind: z.enum(["robot", "drivetrain", "mechanism"]).optional(),
-    /** The game's, or the team's own. */
+    /** The game's, or the team's own. A robot's origin is the middle of its frame, on the floor, with its front toward -Y. */
     limits: z
         .strictObject({
             /** The parts whose outline is the frame perimeter; all of them without. */
@@ -299,20 +376,12 @@ const assemblyFile = z.strictObject({
         })
         .optional(),
     parts: z.record(name, entry),
+    /** Parts listed together, by what to call them. It moves and holds nothing. */
+    folders: z.record(name, z.array(z.string()).min(1)).optional(),
     /** How far each part that moves has gone, a slide in `units` and a turn in degrees. All 0 in `start`. */
     poses: z.record(name, z.record(z.string(), z.number())).optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
-    runs: z
-        .record(
-            name,
-            z.strictObject({
-                type: z.enum(["chain", "belt"]),
-                around: z.array(z.string()).min(2),
-                /** The part that takes up its slack. */
-                tensioner: z.string().optional()
-            })
-        )
-        .optional(),
+    runs: z.record(name, run).optional(),
     /** What's wired to what: each list is parts wired one to the next. */
     wires: z.array(z.array(z.string()).min(2)).optional(),
     /** Findings to leave out, each with why. */
@@ -339,7 +408,8 @@ export function parseAssembly(text: string, path: string): AssemblyFile {
     const parsed = assemblyFile.safeParse(json);
     if (parsed.success) return parsed.data;
     const issues = parsed.error.issues.map(
-        (issue) => `  ${issue.path.join(".") || "the file"}: ${issue.message}`
+        (issue) =>
+            `  ${issue.path.join(".") || "the file"}: ${issue.code === "invalid_key" ? issue.issues[0].message : issue.message}`
     );
     throw new PartsError(
         `${path} isn't a valid assembly:\n${issues.join("\n")}`

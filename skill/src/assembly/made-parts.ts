@@ -5,7 +5,7 @@ import type { Point } from "./footprint.ts";
 import { add, pointFrom, scale } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { holds } from "./overlap.ts";
-import type { Finding } from "./report.ts";
+import { type Finding, labelOf } from "./report.ts";
 import type { Process } from "./settings.ts";
 import { MM_IN } from "./shapes.ts";
 import { besideAxis, length, PARALLEL, type World } from "./world.ts";
@@ -18,9 +18,9 @@ const BIT_RADIUS = 1.58;
 const SHARP_TURN = 30;
 
 const MADE_BY: Record<Process, string> = {
-    pocketed: "a plate with pockets part of the way through",
-    billet: "milled from billet",
-    lathe: "made on a lathe"
+    pocketed: "needs pockets milled part of the way through",
+    billet: "has to be milled from billet",
+    lathe: "has to be made on a lathe"
 };
 
 /** Parts made a way the team hasn't said it can, or that nobody has said how to make. */
@@ -45,7 +45,9 @@ export function checkShop(
                 check: "shop",
                 severity: "error",
                 parts: [id],
-                message: `${id} is ${MADE_BY[process]}, which this team hasn't said it can do. Change it, or if the person says they can, add "${process}" to allow in frcdesign.json`
+                message: `${labelOf(id)} ${MADE_BY[process]}.`,
+                fix: "Make it another way, unless your team can do that.",
+                inFile: `Only if the person says they can, add "${process}" to allow in frcdesign.json`
             });
         } else if (process === "other") {
             const isUnsaid = !("category" in entry && entry.category);
@@ -53,9 +55,15 @@ export function checkShop(
                 check: "shop",
                 severity: isUnsaid ? "warning" : "consideration",
                 parts: [id],
-                message: isUnsaid
-                    ? `Nothing says how ${id} is made. Give it a category, or buy if it's bought`
-                    : `${id} isn't cut stock, a plate or a print. Is it something this team can make?`
+                ...(isUnsaid
+                    ? {
+                          message: `Nothing says how ${labelOf(id)} is made.`,
+                          inFile: "Give it a category, or buy if it's bought"
+                      }
+                    : {
+                          message: `${labelOf(id)} may be hard to make.`,
+                          fix: "Check that your team can. It isn't cut stock, a plate or a print."
+                      })
             });
         }
     }
@@ -103,14 +111,13 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
         ].filter(({ inside, outside }) => inside + outside > 0);
         if (!loops.length) continue;
         const names = loops.map(({ name }) => name).join(" and ");
-        const why = loops.some(({ inside }) => inside)
-            ? ". A router can't cut the ones inside, and cracks start there"
-            : "";
+        const isUncut = loops.some(({ inside }) => inside);
         findings.push({
             check: "sharp-corner",
             severity: "warning",
             parts: [id],
-            message: `${id} has sharp corners on its ${names}${why}. Give each a corner radius`
+            message: `${labelOf(id)} has unfilleted corners.`,
+            inFile: `Give its ${names} a corner${isUncut ? ", of 0.0625 in or more inside, which is what a 1/8 in router bit leaves" : ""}`
         });
     }
 }
@@ -196,7 +203,8 @@ export function checkCrushing(
                 check: "tube-crush",
                 severity: "consideration",
                 parts: [screw.part.id, tube.part.id],
-                message: `${screw.part.id} squeezes both walls of ${tube.part.id}, which are ${length(wall, units)} thick with nothing between them there, so tightening it can crush the tube. Put a block or spacer inside, or fasten to one wall`,
+                message: `${labelOf(screw.part.id)} can crush ${labelOf(tube.part.id)}.`,
+                fix: `Put a block or spacer inside the tube, or fasten to one wall. Its walls are ${length(wall, units)} thick.`,
                 atMm: origin
             });
         }

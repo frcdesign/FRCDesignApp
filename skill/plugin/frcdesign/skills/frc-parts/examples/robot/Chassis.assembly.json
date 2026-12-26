@@ -1,0 +1,59 @@
+{
+    "format": 1,
+    "name": "Chassis",
+    "units": "in",
+    "kind": "drivetrain",
+    "limits": {
+        "frame": [
+            "Drivetrain/Front Rail",
+            "Drivetrain/Back Rail",
+            "Drivetrain/Left Rail",
+            "Drivetrain/Right Rail",
+            "Drivetrain/Front Left Module",
+            "Drivetrain/Front Right Module",
+            "Drivetrain/Back Left Module",
+            "Drivetrain/Back Right Module"
+        ],
+        "perimeter": 120
+    },
+    "parts": {
+        "Drivetrain": {
+            "assembly": "Drivetrain.assembly.json"
+        },
+        "Intake Mount": {
+            "assembly": "Intake Mount.assembly.json"
+        },
+        "Mount Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": [
+                "Drivetrain/Left Rail.upright.back",
+                "Drivetrain/Right Rail.upright.back"
+            ]
+        },
+        "Mount Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Intake Mount/Left Upright.rail",
+                "Intake Mount/Right Upright.rail"
+            ]
+        }
+    },
+    "wires": [
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake Mount/Pivot Gearbox/Pivot Motor"
+        ]
+    ]
+}

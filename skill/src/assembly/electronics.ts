@@ -1,7 +1,7 @@
 import type { AssemblyFile } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
-import type { Finding } from "./report.ts";
+import { type Finding, labelOf, listed } from "./report.ts";
 
 type Role = NonNullable<
     Extract<AssemblyFile["parts"][string], { shape: "box" }>["electrical"]
@@ -12,7 +12,7 @@ const REQUIRED: [Role, string][] = [
     ["battery", "battery"],
     ["main-breaker", "main breaker"],
     ["power-distribution", "power distribution"],
-    ["robot-controller", "robot controller, such as a Systemcore"],
+    ["robot-controller", "robot controller"],
     ["radio", "radio"],
     ["signal-light", "robot signal light"]
 ];
@@ -53,7 +53,8 @@ export function checkElectronics(
             check: "electronics",
             severity: "warning",
             parts: [],
-            message: `The ${kind} has no ${missing.map(([, name]) => name).join(", no ")}. Add each, with electrical saying which it is`
+            message: `The ${kind} has no ${orList(missing.map(([, name]) => name))}.`,
+            inFile: `Add a part for each, with electrical: ${missing.map(([role]) => role).join(", ")}`
         });
     }
 
@@ -90,7 +91,8 @@ export function checkElectronics(
             check: "wiring",
             severity: "warning",
             parts: [from[0].id, to[0].id],
-            message: `${from[0].id} isn't wired to ${to[0].id}. All of the robot's power goes from its battery, through its main breaker, to its power distribution`
+            message: `${labelOf(from[0].id)} isn't wired to ${labelOf(to[0].id)}.`,
+            inFile: "Add it to wires"
         });
     }
 
@@ -116,7 +118,9 @@ export function checkElectronics(
             check: "wiring",
             severity: "warning",
             parts: dark.map(({ id }) => id),
-            message: `${listed(dark)} ${dark.length > 1 ? "have" : "has"} no power. Add wires to ${power[0].id}`
+            message: `${listed(dark.map(({ id }) => id))} ${dark.length > 1 ? "have" : "has"} no power.`,
+            fix: `Wire ${dark.length > 1 ? "them" : "it"} to ${labelOf(power[0].id)}.`,
+            inFile: "Add it to wires"
         });
     }
 
@@ -126,12 +130,13 @@ export function checkElectronics(
             (each) => roleOf(each) === "motor-controller"
         );
         if (own.length >= needed.length) continue;
-        const has = own.length ? `only ${own.length}` : "none";
         findings.push({
             check: "motor-controller",
             severity: "warning",
             parts: [part.id],
-            message: `${part.id} needs ${needed.join(" and ")}, and is wired to ${has}`
+            message: `${labelOf(part.id)} has no motor controller${own.length ? " for one of its motors" : ""}.`,
+            fix: `It needs ${needed.join(" and ")}.`,
+            inFile: "Add the controller, and wires from it to the motor"
         });
     }
     for (const controller of having("motor-controller")) {
@@ -143,7 +148,8 @@ export function checkElectronics(
             check: "motor-controller",
             severity: "error",
             parts: [controller.id, ...run.map(({ id }) => id)],
-            message: `${controller.id} is wired to ${listed(run)}. A brushless motor needs a controller of its own`
+            message: `${labelOf(controller.id)} is wired to more than one motor.`,
+            fix: "Give each brushless motor a controller of its own."
         });
     }
 }
@@ -172,9 +178,8 @@ function reachedFrom(
     return reached;
 }
 
-function listed(parts: readonly Part[]): string {
-    const names = parts.map(({ id }) => id);
-    return names.length > 4
-        ? `${names.slice(0, 4).join(", ")} and ${names.length - 4} more`
-        : names.join(" and ");
+function orList(names: readonly string[]): string {
+    return names.length > 1
+        ? `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`
+        : names.join("");
 }

@@ -1,8 +1,10 @@
+import type { Part } from "./load.ts";
+import type { RunPart } from "./runs.ts";
 import type { Fastened } from "./fastened.ts";
 import { dot, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import { overlaps } from "./overlap.ts";
-import type { Finding } from "./report.ts";
+import { type Finding, labelOf, listed } from "./report.ts";
 import {
     besideAxis,
     isBearing,
@@ -53,6 +55,7 @@ export function checkShafts(
                     )
             )
         );
+        const riding = carriedBy(own, supports, worlds, groups);
         const isGround = (each: World) =>
             holders.has(each) ||
             each.part.model.isStandIn ||
@@ -70,7 +73,12 @@ export function checkShafts(
             { name: "start", way: -1 },
             { name: "end", way: 1 }
         ].flatMap(({ name, way }) => {
-            const pushed = slid(worlds, own, scale(shaft.at.z, way), isGround);
+            const pushed = slid(
+                worlds,
+                riding,
+                scale(shaft.at.z, way),
+                isGround
+            );
             return pushed ? [{ name, pushed }] : [];
         });
         if (!loose.length) continue;
@@ -82,16 +90,69 @@ export function checkShafts(
         const where =
             loose.length > 1 ? "either way" : `toward its ${loose[0].name}`;
         const fix = bearings.length
-            ? `It pushes ${[...new Set(bearings)].join(" and ")} out, since only a flange on the other side would hold. Turn around the bearing, or stop the shaft from outside it`
-            : "Add a screw and washer in its end, an e-clip, a collar, or spacers up to its bearings";
+            ? `Turn ${listed(bearings)} around, or stop the shaft from outside. It pushes ${bearings.length > 1 ? "them" : "it"} out.`
+            : "Stop it with a screw and washer in its end, an e-clip, a collar or spacers.";
         findings.push({
             check: "shaft-slide",
             severity: "warning",
             parts: [id],
-            message: `Nothing stops ${id} sliding ${where}. ${fix}`,
+            message: `${labelOf(id)} can slide out${loose.length > 1 ? " either way" : ""}.`,
+            fix,
+            inFile: `It slides ${where}`,
             atMm: shaft.at.origin
         });
     }
+}
+
+/** All that goes along with a shaft that's joined to more than itself: the bearings in it, and what turns in those. */
+function carriedBy(
+    own: ReadonlySet<World>,
+    supports: readonly World[],
+    worlds: readonly World[],
+    groups: Groups<World>
+): Set<World> {
+    const riding = new Set(own);
+    const others = new Set(
+        worlds.filter(({ part }) => isBearing(part) || isRun(part))
+    );
+    [...supports, ...own].forEach((each) => others.delete(each));
+    let found = 0;
+    while (found !== riding.size) {
+        found = riding.size;
+        for (const each of others) {
+            const { part } = each;
+            const isRiding = isRun(part)
+                ? part.around.every((one) =>
+                      [...riding].some((world) => world.part === one)
+                  )
+                : [...riding].some((one) => isIn(each, one));
+            if (!isRiding) continue;
+            others.delete(each);
+            groups.of(each).forEach((one) => riding.add(one));
+            if (isRun(part)) continue;
+            for (const shaft of worlds) {
+                if (!isShaft(shaft) || !isAround(each, shaft)) continue;
+                groups.of(shaft).forEach((one) => riding.add(one));
+            }
+        }
+    }
+    return riding;
+}
+
+function isRun(part: Part): part is RunPart {
+    return "run" in part;
+}
+
+/** Each bearing with a shaft through it. */
+export function shaftsInBearings(worlds: readonly World[]): [World, World][] {
+    const shafts = worlds.filter(isShaft);
+    return worlds
+        .filter(({ part }) => isBearing(part))
+        .flatMap((bearing) =>
+            shafts
+                .filter((shaft) => isAround(bearing, shaft))
+                .map((shaft): [World, World] => [bearing, shaft])
+        );
 }
 
 function isShaft({ part }: World): boolean {

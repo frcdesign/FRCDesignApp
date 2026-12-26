@@ -14,6 +14,7 @@ import type {
     CommentMessage,
     PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
+import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { showErrorToast } from "../../../lib/notifications";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -46,7 +47,8 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                         </Text>
                     }
                     description={
-                        comment.parts.length > 0 && comment.parts.join(", ")
+                        comment.parts.length > 0 &&
+                        comment.parts.map(labelOf).join(", ")
                     }
                     leftSection={
                         number !== undefined && (

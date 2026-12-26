@@ -29,13 +29,22 @@
     flex: none;
 }
 
+/* On every row, but quiet until it's in hand or has something hidden. */
+.eye {
+    flex: none;
+
+    .row:not(:hover) &:not([data-hidden]) {
+        opacity: 0.35;
+    }
+}
+
 /* Gives up its room first, since the name beside it is how the file is read. */
 .detail {
     flex: 1 1 0;
     min-width: 0;
 }
 
-/* Only on the row in hand, or that has something hidden. */
-.row:not(:hover) .action:not([data-shown]) {
-    display: none;
+/* A right-click under the last row is for no part. */
+.rows {
+    flex: 1 0 auto;
 }

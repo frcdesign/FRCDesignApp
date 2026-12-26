@@ -1,0 +1,279 @@
+{
+    "format": 1,
+    "name": "Electronics",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Belly Pan": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.25,
+            "outline": [
+                [-6.2, -14],
+                [6.2, -14],
+                [6.2, -7.6],
+                [14, -7.6],
+                [14, 7.6],
+                [6.2, 7.6],
+                [6.2, 14],
+                [-6.2, 14],
+                [-6.2, 7.6],
+                [-14, 7.6],
+                [-14, -7.6],
+                [-6.2, -7.6]
+            ],
+            "holes": {
+                "rails": {
+                    "at": [
+                        [-5, -13.5],
+                        [0, -13.5],
+                        [5, -13.5],
+                        [0, 13.5],
+                        [5, 13.5],
+                        [-13.5, -7],
+                        [-13.5, 1],
+                        [-13.5, 7],
+                        [13.5, -7],
+                        [13.5, 1],
+                        [13.5, 7]
+                    ],
+                    "diameter": 0.201
+                },
+                "shelf": {
+                    "at": [
+                        [-5.6, 13.5],
+                        [-4.6, 13.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "tray": {
+                    "at": [
+                        [-2.5, 6.59],
+                        [2.5, 6.59],
+                        [-2.5, 10.21],
+                        [2.5, 10.21]
+                    ],
+                    "diameter": 0.201
+                },
+                "breaker": {
+                    "at": [
+                        [4.675, 9.715],
+                        [5.806, 7.485]
+                    ],
+                    "diameter": 0.201
+                },
+                "hub": {
+                    "at": [
+                        [-4.25, 1.4],
+                        [4.25, 1.4],
+                        [-4.25, 5.4],
+                        [4.25, 5.4]
+                    ],
+                    "diameter": 0.201
+                },
+                "controller": {
+                    "at": [
+                        [-2.52, -5.26],
+                        [2.52, -5.26],
+                        [-2.52, -2.74],
+                        [2.52, -2.74]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "wall": 0.4,
+                "rib": 0.2,
+                "spacing": 2.5,
+                "corner": 0.125
+            }
+        },
+        "Battery Tray": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "PETG",
+            "corner": 0.25,
+            "at": [0, 8.4, 0.125],
+            "outline": [
+                [-4.125, -2.06],
+                [4.125, -2.06],
+                [4.125, 2.06],
+                [-4.125, 2.06]
+            ],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-3.625, -1.56],
+                        [3.625, -1.56],
+                        [3.625, 1.56],
+                        [-3.625, 1.56]
+                    ],
+                    "corner": 0.125
+                }
+            ],
+            "holes": {
+                "pan": {
+                    "at": [
+                        [-2.5, -1.81],
+                        [2.5, -1.81],
+                        [-2.5, 1.81],
+                        [2.5, 1.81]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Tray Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Belly Pan.tray.back"
+        },
+        "Tray Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Battery Tray.pan"
+        },
+        "Battery": {
+            "shape": "box",
+            "size": [7.126, 2.992, 6.575],
+            "color": "#2f3136",
+            "massKg": 5.86,
+            "electrical": "battery",
+            "buy": {
+                "name": "Robot Battery",
+                "vendor": "MK Battery",
+                "partNumber": "ES17-12"
+            },
+            "at": [0, 8.4, 0.185]
+        },
+        "Battery Strap": {
+            "shape": "tube",
+            "size": [3.1, 6.685],
+            "wall": 0.05,
+            "length": 1.5,
+            "color": "#d8a13a",
+            "massLb": 0.1,
+            "at": [-0.75, 8.4, 3.4725],
+            "buy": {
+                "name": "Vertical Battery Mount Strap",
+                "vendor": "AndyMark",
+                "partNumber": "am-3965a"
+            },
+            "fixedTo": ["Battery", "Belly Pan"]
+        },
+        "Main Breaker": {
+            "shape": "box",
+            "size": [1.9, 2.89, 1.63],
+            "color": "#8f2f2a",
+            "massKg": 0.109,
+            "electrical": "main-breaker",
+            "buy": {
+                "name": "120A Main Breaker",
+                "vendor": "AndyMark",
+                "partNumber": "am-0282a"
+            },
+            "at": [5.2, 8.6, 0.125]
+        },
+        "Breaker Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Belly Pan.breaker.back"
+        },
+        "Power Distribution Hub": {
+            "shape": "box",
+            "size": [4.375, 8.875, 1.563],
+            "color": "#3b3f46",
+            "massKg": 0.517,
+            "electrical": "power-distribution",
+            "buy": {
+                "name": "Power Distribution Hub",
+                "vendor": "REV Robotics",
+                "partNumber": "REV-11-1850"
+            },
+            "at": [0, 3.4, 0.125],
+            "turn": 90
+        },
+        "Hub Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Belly Pan.hub.back"
+        },
+        "Systemcore": {
+            "shape": "box",
+            "size": [5.335, 2.815, 1.1],
+            "color": "#4a5a78",
+            "massKg": 0.215,
+            "electrical": "robot-controller",
+            "buy": {
+                "name": "Systemcore",
+                "vendor": "AndyMark",
+                "partNumber": "am-6000"
+            },
+            "at": [0, -4, 0.125]
+        },
+        "Controller Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Belly Pan.controller.back"
+        },
+        "Robot Radio": {
+            "shape": "box",
+            "size": [4.525, 2.126, 1.181],
+            "color": "#565b63",
+            "massKg": 0.181,
+            "electrical": "radio",
+            "buy": {
+                "name": "VH-109 Radio",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1538"
+            },
+            "at": [-8, -1.5, 0.125],
+            "turn": 90,
+            "fixedTo": ["Belly Pan"]
+        }
+    },
+    "folders": {
+        "Power": [
+            "Battery",
+            "Battery Tray",
+            "Battery Strap",
+            "Main Breaker",
+            "Power Distribution Hub"
+        ],
+        "Control": ["Systemcore", "Robot Radio"]
+    },
+    "wires": [
+        ["Battery", "Main Breaker", "Power Distribution Hub"],
+        ["Power Distribution Hub", "Systemcore"],
+        ["Power Distribution Hub", "Robot Radio"]
+    ]
+}

@@ -22,6 +22,8 @@ export interface NewComment {
     text: string;
     /** The ids of the parts it's about. */
     parts: string[];
+    /** Those behind what's drawn on its picture, which someone may not have meant: for an AI to go by. */
+    drawnOn?: string[];
     /** Where on its first part its pin is, in that part's axes and meters. */
     pin?: [number, number, number];
     pose?: string;
@@ -31,7 +33,7 @@ export interface NewComment {
 export interface Comment extends Omit<NewComment, "text"> {
     id: string;
     status: "open" | "resolved";
-    /** Whether someone drew on a picture of it. */
+    /** Whether it has a screenshot, drawn on or not. */
     hasPicture: boolean;
     /** The first is the comment, and the rest replies. */
     messages: CommentMessage[];

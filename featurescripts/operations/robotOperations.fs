@@ -1,0 +1,523 @@
+FeatureScript 2960;
+/**
+ * What the features build, as functions of plain numbers instead of a dialog's selections, for code (and FRCDesignApp's
+ * assembly files) to call.
+ */
+import(path : "onshape/std/common.fs", version : "2960.0");
+
+import(path : "released/belt/robotBeltCommon.fs", version : "");
+import(path : "released/gear/gearCommon.fs", version : "");
+export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
+
+/**
+ * Creates a spur gear centered on `plane`, up along its normal: Robot gear's involute teeth.
+ *
+ * @param definition {{
+ *      @field plane {Plane} :
+ *      @field module {ValueWithUnits} : 1 in. over its diametral pitch.
+ *      @field teeth {number} :
+ *      @field pressureAngle {ValueWithUnits} :
+ *      @field thickness {ValueWithUnits} :
+ *      @field boreDiameter {ValueWithUnits} : @optional Across a hex's flats.
+ *      @field hexBore {boolean} : @requiredif {`boreDiameter` is set}
+ *      @field holes {array} : @optional Each a map of `center` (a Vector on the plane) and `diameter`.
+ * }}
+ */
+export function opRobotGear(context is Context, id is Id, definition is map)
+{
+    const form = getGearForm(definition.module, definition.teeth, definition.pressureAngle, 1, 0 * meter);
+    const profile = sketchGearProfile(context, id + "profile", definition.plane, form, undefined);
+    opExtrude(context, id + "gear", {
+                "entities" : profile,
+                "direction" : definition.plane.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : definition.thickness
+            });
+
+    const holes = definition.holes ?? [];
+    if (definition.boreDiameter != undefined || holes != [])
+    {
+        const sketch = newSketchOnPlane(context, id + "holes", { "sketchPlane" : definition.plane });
+        if (definition.boreDiameter != undefined && definition.hexBore)
+        {
+            const radius = definition.boreDiameter / sqrt(3);
+            skRegularPolygon(sketch, "bore", { "center" : vector(0, 0) * meter, "firstVertex" : vector(radius, 0 * meter), "sides" : 6 });
+        }
+        else if (definition.boreDiameter != undefined)
+        {
+            skCircle(sketch, "bore", { "center" : vector(0, 0) * meter, "radius" : definition.boreDiameter / 2 });
+        }
+        for (var i, hole in holes)
+        {
+            skCircle(sketch, "hole" ~ i, { "center" : hole.center, "radius" : hole.diameter / 2 });
+        }
+        skSolve(sketch);
+        opExtrude(context, id + "cutters", {
+                    "entities" : qSketchRegion(id + "holes"),
+                    "direction" : definition.plane.normal,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : definition.thickness
+                });
+        opBoolean(context, id + "cut", {
+                    "targets" : qCreatedBy(id + "gear", EntityType.BODY),
+                    "tools" : qCreatedBy(id + "cutters", EntityType.BODY),
+                    "operationType" : BooleanOperationType.SUBTRACTION
+                });
+    }
+    opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES) });
+}
+
+/**
+ * Creates a belt or chain pulled tight around pulleys, all inside it, as a smooth band.
+ *
+ * @param definition {{
+ *      @field plane {Plane} : The middle of its width.
+ *      @field pulleys {array} : Each a map of `center` (a Vector on the plane) and pitch `radius`.
+ *      @field inside {ValueWithUnits} : How far inside its pitch line it reaches.
+ *      @field outside {ValueWithUnits} : How far outside.
+ *      @field width {ValueWithUnits} :
+ * }}
+ * @returns {ValueWithUnits} : The length of its pitch line.
+ */
+export function opRobotBelt(context is Context, id is Id, definition is map) returns ValueWithUnits
+{
+    const path = beltPath(definition.pulleys);
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : definition.plane });
+    for (var side, offset in { "outside" : definition.outside, "inside" : -definition.inside })
+    {
+        for (var i, arc in path)
+        {
+            const next = path[(i + 1) % size(path)];
+            const radius = arc.radius + offset;
+            skArc(sketch, side ~ "Arc" ~ i, {
+                        "start" : arc.center + toward(arc.from) * radius,
+                        "mid" : arc.center + toward((arc.from + arc.to) / 2) * radius,
+                        "end" : arc.center + toward(arc.to) * radius
+                    });
+            skLineSegment(sketch, side ~ "Line" ~ i, {
+                        "start" : arc.center + toward(arc.to) * radius,
+                        "end" : next.center + toward(arc.to) * (next.radius + offset)
+                    });
+        }
+    }
+    skSolve(sketch);
+    opExtrude(context, id + "belt", {
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : definition.plane.normal,
+                "startBound" : BoundingType.BLIND,
+                "startDepth" : definition.width / 2,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : definition.width / 2
+            });
+    opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+    return beltLength(definition.pulleys);
+}
+
+/** The length of the pitch line of a belt pulled tight around `pulleys` (see `opRobotBelt`). */
+export function beltLength(pulleys is array) returns ValueWithUnits
+{
+    const path = beltPath(pulleys);
+    var length = 0 * meter;
+    for (var i, arc in path)
+    {
+        const next = path[(i + 1) % size(path)];
+        const start = arc.center + toward(arc.to) * arc.radius;
+        length += arc.radius * (arc.to - arc.from) / radian + norm(next.center + toward(arc.to) * next.radius - start);
+    }
+    return length;
+}
+
+/** A belt type's pitch, and how far its band reaches inside and outside its pitch line. */
+export function beltBand(beltType is BeltType) returns map
+{
+    const info = getBeltModelInfo(beltType);
+    return { "pitch" : getBeltPitch(beltType), "inside" : info.insideThickness, "outside" : info.outsideThickness };
+}
+
+function toward(angle is ValueWithUnits) returns Vector
+{
+    return vector(cos(angle), sin(angle));
+}
+
+/**
+ * The arcs a belt lies on, counterclockwise: each pulley's, `from` one angle `to` another. A side leaves two pulleys at the
+ * same angle, where they reach equally far that way.
+ */
+function beltPath(pulleys is array) returns array
+{
+    if (size(pulleys) < 2)
+    {
+        throw regenError("A belt goes around two pulleys or more.");
+    }
+    var angles = [];
+    for (var i, pulley in pulleys)
+    {
+        for (var j, other in pulleys)
+        {
+            const away = other.center - pulley.center;
+            const distance = norm(away);
+            if (i == j)
+            {
+                continue;
+            }
+            if (distance <= abs(pulley.radius - other.radius))
+            {
+                throw regenError("A belt's pulleys can't be inside each other.");
+            }
+            // From this one to the other, its side is square to where the belt faces
+            const angle = atan2(away[1], away[0]) - acos((pulley.radius - other.radius) / distance);
+            const reach = dot(pulley.center, toward(angle)) + pulley.radius;
+            var isOutside = true;
+            for (var each in pulleys)
+            {
+                isOutside = isOutside && dot(each.center, toward(angle)) + each.radius <= reach + TOLERANCE.zeroLength * meter;
+            }
+            if (isOutside)
+            {
+                angles = append(angles, { "from" : i, "to" : j, "angle" : angle, "distance" : distance });
+            }
+        }
+    }
+    var path = [];
+    var at = 0;
+    while (at < size(angles) && size(path) < size(pulleys))
+    {
+        const side = angles[at];
+        const pulley = pulleys[side.to];
+        // The side it leaves by: the first one counterclockwise, and the nearest pulley where several are in line
+        var next = undefined;
+        var turn = undefined;
+        for (var i, each in angles)
+        {
+            if (each.from != side.to)
+            {
+                continue;
+            }
+            var angle = each.angle - side.angle;
+            while (angle < -TOLERANCE.zeroAngle * radian)
+            {
+                angle += 360 * degree;
+            }
+            const isNearer = next == undefined || angle < turn - TOLERANCE.zeroAngle * radian ||
+                (abs(angle - turn) <= TOLERANCE.zeroAngle * radian && each.distance < angles[next].distance);
+            if (isNearer)
+            {
+                next = i;
+                turn = angle;
+            }
+        }
+        if (next == undefined)
+        {
+            break;
+        }
+        path = append(path, { "center" : pulley.center, "radius" : pulley.radius, "from" : side.angle, "to" : side.angle + turn });
+        at = next;
+        if (at == 0)
+        {
+            break;
+        }
+    }
+    return path;
+}
+
+/**
+ * Cuts a triangular grid of pockets through a plate: `lightenPockets`.
+ *
+ * @param definition {{
+ *      @field body {Query} : The plate.
+ *      @field plane {Plane} : Its bottom, which `loops` and `holes` are on.
+ *      @field thickness {ValueWithUnits} :
+ *      @field unit {ValueWithUnits} : What the numbers `lightenPockets` takes are in.
+ * }} : And what `lightenPockets` takes.
+ */
+export function opRobotLighten(context is Context, id is Id, definition is map)
+{
+    const pockets = lightenPockets(definition);
+    if (pockets == [])
+    {
+        throw regenError("Walls and ribs do not leave room for pockets.");
+    }
+    const sketch = newSketchOnPlane(context, id + "pockets", { "sketchPlane" : definition.plane });
+    for (var i, pocket in pockets)
+    {
+        for (var j, side in roundedSides(pocket, definition.corner))
+        {
+            skLineSegment(sketch, "line" ~ i ~ "_" ~ j, { "start" : side.start * definition.unit, "end" : side.end * definition.unit });
+            skArc(sketch, "arc" ~ i ~ "_" ~ j, {
+                        "start" : side.end * definition.unit,
+                        "mid" : side.mid * definition.unit,
+                        "end" : side.next * definition.unit
+                    });
+        }
+    }
+    skSolve(sketch);
+    opExtrude(context, id + "cutters", {
+                "entities" : qSketchRegion(id + "pockets"),
+                "direction" : definition.plane.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : definition.thickness
+            });
+    opBoolean(context, id + "cut", {
+                "targets" : definition.body,
+                "tools" : qCreatedBy(id + "cutters", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+    opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id + "pockets", EntityType.BODY) });
+}
+
+/**
+ * The pockets that lighten a plate: a grid of triangles, each cut back to leave its walls and ribs. Every number is in one
+ * unit, whichever it is.
+ *
+ * @param definition {{
+ *      @field loops {array} : The plate's outline, counterclockwise, then each cutout, clockwise, as arrays of points.
+ *      @field holes {array} : Each a map of `center` and `radius`.
+ *      @field wall {number} : What's left along the edges and around the holes, at least.
+ *      @field rib {number} : What's left between pockets.
+ *      @field spacing {number} : Along each side of a triangle, from rib to rib.
+ *      @field corner {number} : The pockets' corners' radius, which each has room for.
+ * }}
+ * @returns {array} : Each pocket's corners, counterclockwise, sharp.
+ */
+export function lightenPockets(definition is map) returns array
+{
+    const outline = definition.loops[0];
+    const xs = mapArray(outline, point => point[0]);
+    const ys = mapArray(outline, point => point[1]);
+    const height = definition.spacing * sqrt(3) / 2;
+    const rows = ceil((max(ys) - min(ys)) / height);
+    const columns = ceil((max(xs) - min(xs)) / definition.spacing) + 1;
+    // Centered, so that a plate the same on both sides stays so
+    const left = (max(xs) + min(xs) - columns * definition.spacing) / 2;
+    const bottom = (max(ys) + min(ys) - rows * height) / 2;
+    var pockets = [];
+    for (var row = 0; row < rows; row += 1)
+    {
+        for (var column = -1; column <= 2 * columns; column += 1)
+        {
+            const isUp = (row + column) % 2 == 0;
+            const x = left + column * definition.spacing / 2;
+            const low = bottom + row * height;
+            const flat = isUp ? low : low + height;
+            const point = isUp ? low + height : low;
+            const triangle = isUp ?
+                [vector(x, flat), vector(x + definition.spacing, flat), vector(x + definition.spacing / 2, point)] :
+                [vector(x, flat), vector(x + definition.spacing / 2, point), vector(x + definition.spacing, flat)];
+            const pocket = withRoom(trimmed(triangle, definition), definition.corner);
+            if (pocket != [])
+            {
+                pockets = append(pockets, pocket);
+            }
+        }
+    }
+    return pockets;
+}
+
+/** A triangle of the grid, less its ribs and the walls that reach into it; `[]` where nothing's left. */
+function trimmed(triangle is array, definition is map) returns array
+{
+    var pocket = triangle;
+    for (var i, start in triangle)
+    {
+        pocket = cutBack(pocket, start, inward(start, triangle[(i + 1) % 3]), definition.rib / 2);
+    }
+    for (var loop in definition.loops)
+    {
+        for (var i, start in loop)
+        {
+            const end = loop[(i + 1) % size(loop)];
+            if (pocket != [] && awayFrom(pocket, start, end) < definition.wall)
+            {
+                pocket = cutBack(pocket, start, inward(start, end), definition.wall);
+            }
+        }
+    }
+    for (var hole in definition.holes)
+    {
+        const clear = hole.radius + definition.wall;
+        if (pocket == [] || awayFrom(pocket, hole.center, hole.center) >= clear)
+        {
+            continue;
+        }
+        // Cut square to the way that leaves the most
+        var best = [];
+        for (var corner in append(pocket, middleOf(pocket)))
+        {
+            if (corner == hole.center)
+            {
+                continue;
+            }
+            const left = cutBack(pocket, hole.center, normalize(corner - hole.center), clear);
+            if (areaOf(left) > areaOf(best))
+            {
+                best = left;
+            }
+        }
+        pocket = best;
+    }
+    if (pocket == [])
+    {
+        return [];
+    }
+    // One past the outline, or in a cutout, has no wall near it to be cut back from
+    const middle = middleOf(pocket);
+    for (var i, loop in definition.loops)
+    {
+        if (isInside(loop, middle) != (i == 0))
+        {
+            return [];
+        }
+    }
+    return pocket;
+}
+
+/** A pocket with fewer corners where they're too close to be rounded; `[]` where it's too small to be. */
+function withRoom(pocket is array, corner is number) returns array
+{
+    var left = pocket;
+    while (size(left) >= 3)
+    {
+        const count = size(left);
+        const backs = mapArray(range(0, count - 1), i => corner / tan(cornerAngle(left, i) / 2));
+        var tight = undefined;
+        for (var i = 0; i < count; i += 1)
+        {
+            const next = (i + 1) % count;
+            if (norm(left[next] - left[i]) < backs[i] + backs[next])
+            {
+                tight = i;
+                break;
+            }
+        }
+        if (tight == undefined)
+        {
+            return left;
+        }
+        const either = mapArray([tight, (tight + 1) % count], i => removeElementAt(left, i));
+        left = areaOf(either[0]) > areaOf(either[1]) ? either[0] : either[1];
+    }
+    return [];
+}
+
+/** Each side of a pocket between its rounded corners, then the arc after it: `start`, `end`, `mid` and `next`. */
+function roundedSides(pocket is array, corner is number) returns array
+{
+    const count = size(pocket);
+    return mapArray(range(0, count - 1), function(i)
+        {
+            const start = pocket[i];
+            const end = pocket[(i + 1) % count];
+            const after = pocket[(i + 2) % count];
+            const half = cornerAngle(pocket, (i + 1) % count) / 2;
+            const back = corner / tan(half);
+            const before = normalize(end - start);
+            const beyond = normalize(after - end);
+            const middle = normalize(beyond - before);
+            return {
+                    "start" : start + before * corner / tan(cornerAngle(pocket, i) / 2),
+                    "end" : end - before * back,
+                    "mid" : end + middle * (corner / sin(half) - corner),
+                    "next" : end + beyond * back
+                };
+        });
+}
+
+function cornerAngle(pocket is array, i is number) returns ValueWithUnits
+{
+    const count = size(pocket);
+    const before = normalize(pocket[(i + count - 1) % count] - pocket[i]);
+    const after = normalize(pocket[(i + 1) % count] - pocket[i]);
+    return acos(clamp(dot(before, after), -1, 1));
+}
+
+/** The way into a counterclockwise loop, square to its side from `start` to `end`. */
+function inward(start is Vector, end is Vector) returns Vector
+{
+    return normalize(vector(start[1] - end[1], end[0] - start[0]));
+}
+
+/** What's left of a convex pocket at least `distance` past `start` along `way`. */
+function cutBack(pocket is array, start is Vector, way is Vector, distance is number) returns array
+{
+    var left = [];
+    for (var i, point in pocket)
+    {
+        const next = pocket[(i + 1) % size(pocket)];
+        const depth = dot(point - start, way) - distance;
+        const nextDepth = dot(next - start, way) - distance;
+        if (depth >= 0)
+        {
+            left = append(left, point);
+        }
+        if ((depth > 0 && nextDepth < 0) || (depth < 0 && nextDepth > 0))
+        {
+            left = append(left, point + (next - point) * depth / (depth - nextDepth));
+        }
+    }
+    return size(left) < 3 ? [] : left;
+}
+
+/** How far a convex pocket is from a segment: 0 where they meet. */
+function awayFrom(pocket is array, start is Vector, end is Vector) returns number
+{
+    if (isInside(pocket, start))
+    {
+        return 0;
+    }
+    var least = undefined;
+    for (var i, point in pocket)
+    {
+        const next = pocket[(i + 1) % size(pocket)];
+        if (side(point, next, start) * side(point, next, end) < 0 && side(start, end, point) * side(start, end, next) < 0)
+        {
+            return 0;
+        }
+        const near = min([toSegment(point, start, end), toSegment(start, point, next), toSegment(end, point, next)]);
+        least = least == undefined ? near : min(least, near);
+    }
+    return least;
+}
+
+function side(start is Vector, end is Vector, point is Vector) returns number
+{
+    return (end[0] - start[0]) * (point[1] - start[1]) - (end[1] - start[1]) * (point[0] - start[0]);
+}
+
+function toSegment(point is Vector, start is Vector, end is Vector) returns number
+{
+    const along = end - start;
+    const length = squaredNorm(along);
+    const part = length == 0 ? 0 : clamp(dot(point - start, along) / length, 0, 1);
+    return norm(point - start - along * part);
+}
+
+function isInside(loop is array, point is Vector) returns boolean
+{
+    var isIn = false;
+    for (var i, start in loop)
+    {
+        const end = loop[(i + 1) % size(loop)];
+        if ((start[1] > point[1]) != (end[1] > point[1]) &&
+            point[0] < (end[0] - start[0]) * (point[1] - start[1]) / (end[1] - start[1]) + start[0])
+        {
+            isIn = !isIn;
+        }
+    }
+    return isIn;
+}
+
+function areaOf(pocket is array) returns number
+{
+    var area = 0;
+    for (var i, point in pocket)
+    {
+        const next = pocket[(i + 1) % size(pocket)];
+        area += (point[0] * next[1] - next[0] * point[1]) / 2;
+    }
+    return area;
+}
+
+function middleOf(pocket is array) returns Vector
+{
+    return sum(pocket) / size(pocket);
+}

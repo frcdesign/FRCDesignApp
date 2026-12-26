@@ -1,5 +1,6 @@
 import { Group, Stack, Text } from "@mantine/core";
 import type { ReactNode } from "react";
+import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyScene,
     ScenePart
@@ -28,7 +29,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             <Text>
                 {names.length > MOST_NAMES
                     ? m.assemblyViewerPartCount({ count: picked.length })
-                    : names.join(", ")}
+                    : names.map(labelOf).join(", ")}
             </Text>
         );
     }
@@ -45,7 +46,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
     return (
         <Stack gap={2}>
             <Text fw={FontWeight.SEMI_BOLD}>
-                {picked.length > 1 ? first.entry : first.id}
+                {labelOf(picked.length > 1 ? first.entry : first.id)}
             </Text>
             <Text>{model.name}</Text>
             <Group gap="sm" c={StatusColor.DIMMED}>

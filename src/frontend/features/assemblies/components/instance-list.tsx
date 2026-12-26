@@ -12,7 +12,6 @@ import {
     type TreeStore
 } from "@mantine/core";
 import {
-    ArrowSquareInIcon,
     CaretRightIcon,
     CubeIcon,
     EyeIcon,
@@ -31,6 +30,8 @@ import { m } from "../../../paraglide/messages";
 import { categoryName, PART_CATEGORIES } from "../category-name";
 import type { Instance } from "../instance-tree";
 import styles from "./instance-list.module.css";
+import { SubAssemblyIcon } from "./sub-assembly-icon";
+import { ViewerMenu } from "./viewer-menu";
 
 interface InstanceListProps {
     /** Of only the parts in `category`, when there's one. */
@@ -42,8 +43,12 @@ interface InstanceListProps {
     /** Its selection is each row that's wholly picked. */
     store: TreeStore;
     hidden: ReadonlySet<string>;
-    onSelect: (parts: string[], isAdding: boolean) => void;
+    /** Picks these too, or no longer. */
+    onToggle: (parts: string[]) => void;
     onHide: (parts: string[], isHidden: boolean) => void;
+    /** Before the menu opens for a row, or for none. */
+    onMenu: (instance: Instance | undefined) => void;
+    menuItems: ReactNode;
     /** Shows an assembly by itself. */
     onOpen: (file: string) => void;
 }
@@ -51,7 +56,8 @@ interface InstanceListProps {
 /** The assembly's parts and assemblies, as a CAD program lists them. */
 export function InstanceList(props: InstanceListProps): ReactNode {
     const { instances, parts, category, onCategory } = props;
-    const { store, hidden, onSelect, onHide, onOpen } = props;
+    const { store, hidden, onToggle, onHide, onMenu, onOpen } = props;
+    const { menuItems } = props;
     const [query, setQuery] = useState("");
     const shown = useMemo(() => filter(instances, query), [instances, query]);
 
@@ -95,21 +101,29 @@ export function InstanceList(props: InstanceListProps): ReactNode {
                     {m.assemblyViewerNoMatches()}
                 </Text>
             )}
-            <Tree
-                data={shown}
-                store={store}
-                expandOnClick={false}
-                allowRangeSelection={false}
-                renderNode={(node) => (
-                    <InstanceRow
-                        {...node}
-                        hidden={hidden}
-                        onSelect={onSelect}
-                        onHide={onHide}
-                        onOpen={onOpen}
-                    />
-                )}
-            />
+            <ViewerMenu
+                items={menuItems}
+                className={styles.rows}
+                onContextMenuCapture={() => onMenu(undefined)}
+            >
+                <Tree
+                    data={shown}
+                    store={store}
+                    expandOnClick={false}
+                    expandOnSpace={false}
+                    allowRangeSelection={false}
+                    renderNode={(node) => (
+                        <InstanceRow
+                            {...node}
+                            hidden={hidden}
+                            onToggle={onToggle}
+                            onHide={onHide}
+                            onMenu={onMenu}
+                            onOpen={onOpen}
+                        />
+                    )}
+                />
+            </ViewerMenu>
         </>
     );
 }
@@ -125,18 +139,24 @@ function filter(instances: Instance[], query: string): Instance[] {
 }
 
 type InstanceRowProps = RenderTreeNodePayload &
-    Pick<InstanceListProps, "hidden" | "onSelect" | "onHide" | "onOpen">;
+    Pick<
+        InstanceListProps,
+        "hidden" | "onToggle" | "onHide" | "onMenu" | "onOpen"
+    >;
 
 function InstanceRow(props: InstanceRowProps): ReactNode {
     const { node, expanded, hasChildren, elementProps, store } = props;
-    const { hidden, onSelect, onHide, onOpen } = props;
-    const { value, label, detail, parts, assembly } = node as Instance;
+    const { hidden, onToggle, onHide, onMenu, onOpen } = props;
+    const instance = node as Instance;
+    const { value, label, detail, parts, assembly, isFolder } = instance;
     const isHidden = parts.every((id) => hidden.has(id));
-    const Icon = assembly
+    const Icon = isFolder
         ? FolderSimpleIcon
-        : hasChildren
-          ? StackIcon
-          : CubeIcon;
+        : assembly
+          ? SubAssemblyIcon
+          : hasChildren
+            ? StackIcon
+            : CubeIcon;
 
     // Each button is inside the row, whose own click picks it
     const alone = (act: () => void) => (event: MouseEvent) => {
@@ -148,12 +168,8 @@ function InstanceRow(props: InstanceRowProps): ReactNode {
         <div
             {...elementProps}
             className={`${elementProps.className} ${styles.row}`}
-            onClick={(event) =>
-                onSelect(
-                    parts,
-                    event.ctrlKey || event.metaKey || event.shiftKey
-                )
-            }
+            onClick={() => onToggle(parts)}
+            onContextMenu={() => onMenu(instance)}
             onDoubleClick={() => assembly && onOpen(assembly.file)}
         >
             <ActionIcon
@@ -186,18 +202,10 @@ function InstanceRow(props: InstanceRowProps): ReactNode {
             >
                 {detail}
             </Text>
-            {assembly && (
-                <Tooltip label={m.assemblyViewerOpen()}>
-                    <ActionIcon
-                        size="sm"
-                        variant="subtle"
-                        color={StatusColor.NEUTRAL}
-                        className={styles.action}
-                        onClick={alone(() => onOpen(assembly.file))}
-                    >
-                        <ArrowSquareInIcon size={IconSize.SMALL} />
-                    </ActionIcon>
-                </Tooltip>
+            {hasChildren && !assembly && !isFolder && (
+                <Text size="xs" c={StatusColor.DIMMED}>
+                    ×{parts.length}
+                </Text>
             )}
             <Tooltip
                 label={
@@ -208,9 +216,10 @@ function InstanceRow(props: InstanceRowProps): ReactNode {
                     size="sm"
                     variant="subtle"
                     color={StatusColor.NEUTRAL}
-                    className={styles.action}
-                    data-shown={isHidden || undefined}
+                    className={styles.eye}
+                    data-hidden={isHidden || undefined}
                     onClick={alone(() => onHide(parts, !isHidden))}
+                    onDoubleClick={(event) => event.stopPropagation()}
                 >
                     {isHidden ? (
                         <EyeSlashIcon size={IconSize.SMALL} />
@@ -219,11 +228,6 @@ function InstanceRow(props: InstanceRowProps): ReactNode {
                     )}
                 </ActionIcon>
             </Tooltip>
-            {hasChildren && !assembly && (
-                <Text size="xs" c={StatusColor.DIMMED}>
-                    ×{parts.length}
-                </Text>
-            )}
         </div>
     );
 }

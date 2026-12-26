@@ -3,16 +3,19 @@ import type { Frame as Plane, Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { type Frame, frame, type Vec3, WORLD } from "./frames.ts";
+import type { Gear, Operations, Point } from "./operations.ts";
 
 type Shape = Extract<PartEntry, { shape: string }>;
 type Shaped<Name> = Extract<Shape, { shape: Name }>;
-type Point = [number, number];
 
 /** What the kernel works in, from millimeters. */
 const METERS = 1e-3;
 export const MM_IN: Record<Units, number> = { in: 25.4, mm: 1 };
 /** A flat head screw's, in degrees, by which units its size is in. */
 const COUNTERSINK: Record<Units, number> = { in: 82, mm: 90 };
+
+/** What a 1/4 in router bit leaves in a pocket's corners, in millimeters. */
+const ROUTER_CORNER = 3.175;
 
 /** A part made from an assembly file, its connectors in millimeters. */
 export interface MadeShape {
@@ -60,11 +63,7 @@ function polygon(
     corners: readonly Point[],
     corner = 0
 ): RegionLoop {
-    const area = corners.reduce((sum, [x, y], i) => {
-        const [nextX, nextY] = corners[(i + 1) % corners.length];
-        return sum + x * nextY - nextX * y;
-    }, 0);
-    const points = (area < 0 ? [...corners].reverse() : corners).map(
+    const points = (areaOf(corners) < 0 ? [...corners].reverse() : corners).map(
         ([x, y]): Point => [x * METERS, y * METERS]
     );
     const radius = corner * METERS;
@@ -161,7 +160,7 @@ function facing(
 export function makeShape(
     solids: Solids,
     id: string,
-    shape: Shape,
+    shape: Exclude<Shape, { shape: "gear" }>,
     units: Units
 ): MadeShape {
     switch (shape.shape) {
@@ -278,6 +277,97 @@ function hexagon(across: number): Point[] {
         const angle = (i * Math.PI) / 3;
         return [radius * Math.cos(angle), radius * Math.sin(angle)];
     });
+}
+
+/** What the gear operation takes, in millimeters. */
+export function gearIn(
+    {
+        teeth,
+        pitch,
+        pressureAngle,
+        thickness,
+        bore,
+        holes = {}
+    }: Shaped<"gear">,
+    units: Units
+): Gear {
+    const mm = MM_IN[units];
+    return {
+        moduleMm: MM_IN.in / pitch,
+        teeth,
+        pressureAngle,
+        thicknessMm: thickness * mm,
+        bore: bore && {
+            isHex: bore.profile === "hex",
+            acrossMm: bore.across * mm
+        },
+        holes: Object.values(holes).flatMap(({ at, diameter }) =>
+            centers(at, mm).map((center) => ({
+                center,
+                diameterMm: diameter * mm
+            }))
+        )
+    };
+}
+
+export function gearConnectors(
+    { thickness, holes = {} }: Shaped<"gear">,
+    units: Units
+): MadeShape["connectors"] {
+    const mm = MM_IN[units];
+    const connectors = ends(thickness * mm);
+    for (const [name, { at }] of Object.entries(holes)) {
+        const points = centers(at, mm);
+        connectors.set(name, facing(WORLD, points, thickness * mm));
+        connectors.set(`${name}.back`, facing(WORLD, points, 0, true));
+    }
+    return connectors;
+}
+
+/** A plate with the pockets that lighten it as cutouts. */
+export function lightened(
+    operations: Operations,
+    plate: Shaped<"plate">,
+    units: Units
+): Shaped<"plate"> {
+    const { lighten, outline, cutouts = [], holes = {} } = plate;
+    if (!lighten) return plate;
+    const { corner = ROUTER_CORNER / MM_IN[units] } = lighten;
+    const turned = (loop: Point[], isLeft: boolean) =>
+        areaOf(loop) > 0 === isLeft ? loop : [...loop].reverse();
+    const pockets = operations.pockets({
+        ...lighten,
+        corner,
+        loops: [
+            turned(outline, true),
+            ...cutouts.map((cutout) => turned(cutout.outline, false))
+        ],
+        holes: Object.values(holes).flatMap((hole) =>
+            centers(hole.at, 1).map((center) => ({
+                center,
+                radius: Math.max(hole.diameter, hole.countersink ?? 0) / 2
+            }))
+        )
+    });
+    if (!pockets.length) {
+        throw new PartsError(
+            "its walls and ribs leave no room for pockets to lighten it"
+        );
+    }
+    return {
+        ...plate,
+        cutouts: [
+            ...cutouts,
+            ...pockets.map((pocket) => ({ outline: pocket, corner }))
+        ]
+    };
+}
+
+function areaOf(loop: readonly Point[]): number {
+    return loop.reduce((sum, [x, y], i) => {
+        const [nextX, nextY] = loop[(i + 1) % loop.length];
+        return sum + x * nextY - nextX * y;
+    }, 0);
 }
 
 function makePlate(

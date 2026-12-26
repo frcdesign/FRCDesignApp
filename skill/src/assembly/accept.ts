@@ -57,11 +57,11 @@ export function accept(
             old
                 ? {
                       ...finding,
-                      message: `${finding.message} (${
+                      inFile: `${finding.inFile ? `${finding.inFile}. ` : ""}${
                           old.each.state === undefined
                               ? "Its accept needs this state"
                               : "Its parts have changed since it was accepted"
-                      }: "${old.each.why}")`
+                      }: "${old.each.why}"`
                   }
                 : finding
         );
@@ -72,7 +72,8 @@ export function accept(
             check: "accept",
             severity: "warning",
             parts: [],
-            message: `accept lists ${each.check} for ${each.parts.join(" and ")}, which isn't found any more. Remove it`
+            message: "A problem that was accepted is gone.",
+            inFile: `accept lists ${each.check} for ${each.parts.join(" and ")}. Remove it`
         });
     }
     return { kept, accepted };

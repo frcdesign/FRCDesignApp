@@ -20,6 +20,7 @@ const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const point = z.tuple([z.number(), z.number(), z.number()]);
 const about = {
     parts: z.array(z.string()),
+    drawnOn: z.array(z.string()).optional(),
     pin: point.optional(),
     pose: z.string().optional(),
     view: z
@@ -83,7 +84,7 @@ export function picturePath(path: string, id: string): string | undefined {
 
 export function addComment(
     path: string,
-    { text, parts, pin, pose, view }: NewComment,
+    { text, parts, drawnOn, pin, pose, view }: NewComment,
     by: Author,
     picture?: Buffer
 ): Comment {
@@ -97,6 +98,7 @@ export function addComment(
         format: 1,
         status: "open",
         parts,
+        drawnOn,
         pin,
         pose,
         view,
@@ -145,7 +147,8 @@ export function commentsIn(
         readComments(path).map((comment) => ({
             ...comment,
             path,
-            parts: comment.parts.map((id) => folder + id)
+            parts: comment.parts.map((id) => folder + id),
+            drawnOn: comment.drawnOn?.map((id) => folder + id)
         }))
     );
 }
@@ -159,9 +162,19 @@ export function checkParts(assembly: Assembly, parts: readonly string[]): void {
 }
 
 function withId(path: string, id: string, comment: Saved): Comment {
-    const { status, parts, pin, pose, view, messages } = comment;
+    const { messages, status, parts, drawnOn, pin, pose, view } = comment;
     const hasPicture = picturePath(path, id) !== undefined;
-    return { id, status, parts, pin, pose, view, hasPicture, messages };
+    return {
+        id,
+        status,
+        parts,
+        drawnOn,
+        pin,
+        pose,
+        view,
+        hasPicture,
+        messages
+    };
 }
 
 function readSaved(path: string, id: string): Saved {

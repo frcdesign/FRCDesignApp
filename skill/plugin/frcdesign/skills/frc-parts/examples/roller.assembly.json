@@ -1,15 +1,15 @@
 {
     "format": 1,
-    "name": "Swinging roller",
+    "name": "Swinging Roller",
     "units": "in",
     "limits": {
-        "frame": ["left-rail", "right-rail", "pan"],
+        "frame": ["Left Rail", "Right Rail", "Pan"],
         "startSize": [18, 14, 14],
         "reach": 9,
         "massLb": 15
     },
     "parts": {
-        "left-rail": {
+        "Left Rail": {
             "shape": "tube",
             "size": [1, 2],
             "wall": 0.125,
@@ -33,7 +33,7 @@
                 }
             }
         },
-        "right-rail": {
+        "Right Rail": {
             "shape": "tube",
             "size": [1, 2],
             "wall": 0.125,
@@ -57,7 +57,7 @@
                 }
             }
         },
-        "pan": {
+        "Pan": {
             "shape": "plate",
             "thickness": 0.125,
             "material": "aluminum",
@@ -83,7 +83,7 @@
             },
             "corner": 0.25
         },
-        "pan-screws": {
+        "Pan Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -92,17 +92,17 @@
                 "finish": "BLACK",
                 "length": "IN_2_5"
             },
-            "on": "pan.rails.back"
+            "on": "Pan.rails.back"
         },
-        "pan-nuts": {
+        "Pan Nuts": {
             "partNumber": "90631A411",
-            "on": ["left-rail.pan.back", "right-rail.pan.back"]
+            "on": ["Left Rail.pan.back", "Right Rail.pan.back"]
         },
-        "pivot-bearings": {
+        "Pivot Bearings": {
             "partNumber": "WCP-0783",
-            "on": ["left-rail.pivot", "right-rail.pivot"]
+            "on": ["Left Rail.pivot", "Right Rail.pivot"]
         },
-        "pivot": {
+        "Pivot": {
             "shape": "shaft",
             "profile": "hex",
             "across": 0.5,
@@ -110,14 +110,14 @@
             "bore": 0.201,
             "tap": "1/4-20",
             "material": "steel",
-            "on": "pivot-bearings#2.top",
+            "on": "Pivot Bearings#2.top",
             "flip": true,
             "moves": {
                 "type": "turn"
             },
             "turn": 180
         },
-        "right-arm": {
+        "Right Arm": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
@@ -138,11 +138,11 @@
                     "diameter": 1.125
                 }
             },
-            "fixedTo": ["pivot"],
-            "on": "pivot",
+            "fixedTo": ["Pivot"],
+            "on": "Pivot",
             "at": [0, 0, 1.313]
         },
-        "left-arm": {
+        "Left Arm": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
@@ -163,15 +163,15 @@
                     "diameter": 1.125
                 }
             },
-            "fixedTo": ["pivot"],
-            "on": "pivot",
+            "fixedTo": ["Pivot"],
+            "on": "Pivot",
             "at": [0, 0, 9.563]
         },
-        "axle-bearings": {
+        "Axle Bearings": {
             "partNumber": "WCP-0783",
-            "on": ["right-arm.axle.back", "left-arm.axle"]
+            "on": ["Right Arm.axle.back", "Left Arm.axle"]
         },
-        "axle": {
+        "Axle": {
             "shape": "shaft",
             "profile": "hex",
             "across": 0.5,
@@ -179,19 +179,19 @@
             "bore": 0.201,
             "tap": "1/4-20",
             "material": "aluminum",
-            "on": "axle-bearings#1.top",
+            "on": "Axle Bearings#1.top",
             "flip": true
         },
-        "roller": {
+        "Roller": {
             "shape": "cylinder",
             "diameter": 2,
             "length": 7,
             "material": "polycarbonate",
-            "on": "axle",
+            "on": "Axle",
             "at": [0, 0, 0.8],
-            "fixedTo": ["axle"]
+            "fixedTo": ["Axle"]
         },
-        "end-washers": {
+        "End Washers": {
             "part": "fasteners/washer",
             "choices": {
                 "vendor": "GENERIC",
@@ -199,9 +199,9 @@
                 "type": "OD_5_8_X_0_065",
                 "finish": "BLACK"
             },
-            "on": ["pivot.start", "pivot.end", "axle.start", "axle.end"]
+            "on": ["Pivot.start", "Pivot.end", "Axle.start", "Axle.end"]
         },
-        "end-screws": {
+        "End Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -210,12 +210,12 @@
                 "finish": "BLACK",
                 "length": "IN_0_5"
             },
-            "on": "end-washers.top"
+            "on": "End Washers.top"
         }
     },
     "poses": {
-        "deployed": {
-            "pivot": -90
+        "Deployed": {
+            "Pivot": -90
         }
     }
 }

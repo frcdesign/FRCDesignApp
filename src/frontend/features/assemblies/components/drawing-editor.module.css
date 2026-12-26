@@ -1,0 +1,29 @@
+/* As big as the canvas in it, for the text box to be placed on. */
+.picture {
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.canvas {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 13rem);
+    border: 1px solid var(--mantine-color-default-border);
+    cursor: crosshair;
+    touch-action: none;
+
+    &[data-tool="text"] {
+        cursor: text;
+    }
+}
+
+.text {
+    position: absolute;
+    width: 14rem;
+    transform: translateY(-50%);
+}
+
+.swatch {
+    cursor: pointer;
+}

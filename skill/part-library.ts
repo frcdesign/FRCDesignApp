@@ -1,6 +1,8 @@
 import { loadConfig } from "../fs/src/cli/config.ts";
 import { offlinePartSet } from "../fs/src/cli/parts.ts";
+import { sourcesOf } from "../fs/src/cli/render-source.ts";
 import { nodeFiles } from "../fs/src/util/node-files.ts";
+import { OPERATIONS } from "./src/assembly/operations.ts";
 import type { LibraryPart, PartLibrary, PartRecord } from "./src/library.ts";
 
 /** The checkout's part sets (or those named), as `fs release` would release them. Calls no Onshape. */
@@ -11,8 +13,7 @@ export async function partLibrary(
 ): Promise<PartLibrary> {
     const config = loadConfig(nodeFiles, root);
     const parts: Record<string, LibraryPart> = {};
-    const files: Record<string, string> = {};
-    let folders = { codeDir: "", stdDir: "" };
+    const { files, ...folders } = await sourcesOf(config, OPERATIONS);
     for (const partSet of config.parts) {
         if (sets && !sets.includes(partSet.name)) continue;
         const { studios, renderSource } = await offlinePartSet(
@@ -20,8 +21,6 @@ export async function partLibrary(
             partSet,
             partSet.name
         );
-        const { codeDir, stdDir } = renderSource;
-        folders = { codeDir, stdDir };
         Object.assign(files, renderSource.files);
         for (const [key, source] of Object.entries(renderSource.studios)) {
             parts[`${partSet.name}/${key}`] = {

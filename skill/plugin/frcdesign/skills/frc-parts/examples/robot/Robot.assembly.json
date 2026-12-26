@@ -1,0 +1,172 @@
+{
+    "format": 1,
+    "name": "Robot",
+    "units": "in",
+    "kind": "robot",
+    "limits": {
+        "frame": [
+            "Chassis/Drivetrain/Front Rail",
+            "Chassis/Drivetrain/Back Rail",
+            "Chassis/Drivetrain/Left Rail",
+            "Chassis/Drivetrain/Right Rail",
+            "Chassis/Drivetrain/Front Left Module",
+            "Chassis/Drivetrain/Front Right Module",
+            "Chassis/Drivetrain/Back Left Module",
+            "Chassis/Drivetrain/Back Right Module"
+        ],
+        "perimeter": 120,
+        "startHeight": 42,
+        "reach": 18,
+        "massLb": 135
+    },
+    "parts": {
+        "Chassis": {
+            "assembly": "Chassis.assembly.json"
+        },
+        "Bumpers": {
+            "assembly": "Bumpers.assembly.json",
+            "at": [0, 0, 2]
+        },
+        "Bumper Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": [
+                "Chassis/Drivetrain/Front Rail.bumper",
+                "Chassis/Drivetrain/Back Rail.bumper",
+                "Chassis/Drivetrain/Left Rail.bumper",
+                "Chassis/Drivetrain/Right Rail.bumper"
+            ]
+        },
+        "Intake": {
+            "assembly": "Intake.assembly.json",
+            "at": [0, -11.78, 12.2],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.9957, 0.0924],
+            "moves": {
+                "type": "turn",
+                "axis": "x"
+            }
+        },
+        "Pivot Encoder": {
+            "shape": "plate",
+            "thickness": 0.52,
+            "massKg": 0.023,
+            "color": "#2b2d33",
+            "corner": 0.1,
+            "at": [13.0625, -5.25, 9],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": [
+                [-0.55, -1.42],
+                [0.55, -1.42],
+                [0.55, 0.3],
+                [0.3, 0.55],
+                [-0.3, 0.55],
+                [-0.55, 0.3]
+            ],
+            "holes": {
+                "shaft": {
+                    "at": [0, 0],
+                    "diameter": 0.6
+                }
+            },
+            "buy": {
+                "name": "Through Bore Encoder",
+                "vendor": "REV Robotics",
+                "partNumber": "REV-11-1271",
+                "url": "https://www.revrobotics.com/rev-11-1271/"
+            },
+            "fixedTo": ["Chassis/Intake Mount/Right Upright"],
+            "measures": {
+                "part": "Intake",
+                "turns": 2.25
+            }
+        },
+        "Chain Tensioner": {
+            "partNumber": "WCP-2027",
+            "at": [11.65, -6.0049, 10.2372],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -0.8446, 0.5354],
+            "moves": {
+                "type": "slide",
+                "axis": "x"
+            }
+        }
+    },
+    "runs": {
+        "Intake Chain": {
+            "type": "chain",
+            "around": [
+                "Chassis/Intake Mount/Pivot Gearbox/Drive Sprocket",
+                "Intake/Pivot Sprocket"
+            ],
+            "tensioner": "Chain Tensioner"
+        }
+    },
+    "poses": {
+        "Deployed": {
+            "Intake": 135,
+            "Chain Tensioner": 3.375
+        }
+    },
+    "wires": [
+        [
+            "Chassis/Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Roller Motor"
+        ],
+        [
+            "Chassis/Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Centering Belts/Motor Plate/Belt Motors"
+        ]
+    ],
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": [
+                "Chassis/Intake Mount/Crossbar Screws#1",
+                "Bumpers/Left Board"
+            ],
+            "why": "The bumpers come off first",
+            "state": "47822702"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Chassis/Intake Mount/Crossbar Screws#2",
+                "Bumpers/Right Board"
+            ],
+            "why": "The bumpers come off first",
+            "state": "fa51a653"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Chassis/Mount Bolts#1", "Bumpers/Left Foam"],
+            "why": "The bumpers come off first",
+            "state": "aa3cb449"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Chassis/Mount Bolts#2", "Bumpers/Left Foam"],
+            "why": "The bumpers come off first",
+            "state": "aa3cb449"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Chassis/Mount Bolts#3", "Bumpers/Right Foam"],
+            "why": "The bumpers come off first",
+            "state": "9130a638"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Chassis/Mount Bolts#4", "Bumpers/Right Foam"],
+            "why": "The bumpers come off first",
+            "state": "9130a638"
+        }
+    ]
+}

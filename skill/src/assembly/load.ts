@@ -16,6 +16,7 @@ import {
     type AssemblyFile,
     parseAssembly,
     type PartEntry,
+    type RunEntry,
     type Units
 } from "./file.ts";
 import {
@@ -31,7 +32,15 @@ import {
 import { type Geometry, geometryOf } from "./geometry.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { eachFile, partsNamed } from "./names.ts";
-import { makeShape, MM_IN } from "./shapes.ts";
+import { type Made, Operations } from "./operations.ts";
+import { frameOfRun, type RunPart, runParts } from "./runs.ts";
+import {
+    gearConnectors,
+    gearIn,
+    lightened,
+    makeShape,
+    MM_IN
+} from "./shapes.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
 
@@ -64,14 +73,15 @@ export interface Model {
 }
 
 /** One entry of the file, or of an assembly in it, by the path of names to it. */
-interface Entry {
+export interface Entry {
     id: string;
     /** The assembly it's in, `/` last, or nothing for the file itself. */
     folder: string;
-    entry: PartEntry;
+    entry: PartEntry | RunEntry;
     units: Units;
     /** None for an assembly, which is only a place. */
     model?: Model;
+    connectors: Model["connectors"];
     /** The file it names, if it's an assembly. */
     assembly?: Pick<SubAssembly, "name" | "path" | "file">;
 }
@@ -80,7 +90,7 @@ interface Entry {
 export interface SubAssembly {
     id: string;
     folder: string;
-    entry: PartEntry;
+    entry: Entry["entry"];
     name: string;
     path: string;
     file: AssemblyFile;
@@ -100,6 +110,8 @@ export interface Assembly {
     paths: string[];
     libraryVersion: string;
     parts: Part[];
+    /** Those of `parts` that are belts and chains. */
+    runs: RunPart[];
     /** At any depth. */
     assemblies: SubAssembly[];
     /** `start` first. */
@@ -142,9 +154,11 @@ const MAIN = "main";
 export class Loader {
     private readonly models = new Map<string, Model>();
     private readonly evaluator: Evaluator;
+    private readonly operations: Operations;
 
     constructor(private readonly library: PartLibrary) {
         this.evaluator = partEvaluator(library);
+        this.operations = new Operations(this.evaluator);
     }
 
     load(path: string): Assembly {
@@ -158,23 +172,47 @@ export class Loader {
             ...Object.keys(file.poses ?? {}).filter((name) => name !== "start")
         ];
         checkPoses(file, entries);
-        const parts: Part[] = [];
+        const made: Part[] = [];
         const frames = placements(entries, {});
         for (const entry of entries.values()) {
             if (entry.model === undefined) continue;
             const { model } = entry;
             frames.get(entry.id)!.forEach((_, i, all) => {
                 const id = all.length > 1 ? `${entry.id}#${i + 1}` : entry.id;
-                parts.push({ id, entry, model });
+                made.push({ id, entry, model });
             });
         }
         checkFixed(entries);
-        const known = new Map<string, Frame[]>();
-        const placedAt = (amounts: Record<string, number>) => {
+        const assemblies = [...entries.values()].flatMap(
+            ({ id, folder, entry, assembly }) =>
+                assembly ? [{ id, folder, entry, ...assembly }] : []
+        );
+        checkNames({ file, assemblies, parts: made });
+        const indexOf = new Map(made.map((part, i) => [part, i]));
+        const partFrames = (amounts: Record<string, number>) => {
             const at = placements(entries, amounts);
             return [...entries.values()].flatMap((entry) =>
                 entry.model ? at.get(entry.id)! : []
             );
+        };
+        const atStart = partFrames({});
+        const runs = runParts(
+            { file, assemblies, parts: made },
+            (part) => atStart[indexOf.get(part)!],
+            this.operations,
+            (key, looks, make) =>
+                this.kept(key, () => modelFrom(key, looks, make()))
+        );
+        const parts = [...made, ...runs];
+        const known = new Map<string, Frame[]>();
+        const placedAt = (amounts: Record<string, number>) => {
+            const at = partFrames(amounts);
+            return [
+                ...at,
+                ...runs.map(({ around }) =>
+                    frameOfRun(around, (part) => at[indexOf.get(part)!])
+                )
+            ];
         };
         const placed = (pose: string): Frame[] => {
             let found = known.get(pose);
@@ -184,22 +222,18 @@ export class Loader {
             }
             return found;
         };
-        const assembly: Assembly = {
+        return {
             file,
             settings,
             paths,
             libraryVersion: this.library.version,
             parts,
-            assemblies: [...entries.values()].flatMap(
-                ({ id, folder, entry, assembly }) =>
-                    assembly ? [{ id, folder, entry, ...assembly }] : []
-            ),
+            runs,
+            assemblies,
             poses,
             placed,
             placedAt
         };
-        checkNames(assembly);
-        return assembly;
     }
 
     private read(
@@ -219,7 +253,8 @@ export class Loader {
         for (const [name, entry] of Object.entries(file.parts)) {
             const id = folder + name;
             const { units } = file;
-            const made: Entry = { id, folder, entry, units };
+            const own = ownConnectors(entry, units);
+            const made: Entry = { id, folder, entry, units, connectors: own };
             entries.set(id, made);
             if ("assembly" in entry) {
                 const innerPath = resolve(dirname(path), entry.assembly);
@@ -233,7 +268,14 @@ export class Loader {
                     file: inner
                 };
             } else {
-                made.model = this.model(id, entry, units, dirname(path));
+                const model = this.model(id, entry, units, dirname(path));
+                made.model = own.size
+                    ? {
+                          ...model,
+                          connectors: new Map([...model.connectors, ...own])
+                      }
+                    : model;
+                made.connectors = made.model.connectors;
                 if ("step" in entry) {
                     paths.push(resolve(dirname(path), entry.step));
                 }
@@ -346,14 +388,35 @@ export class Loader {
     ): Model {
         const key = JSON.stringify([units, { ...entry, ...NOWHERE }]);
         return this.kept(key, () => {
+            const name = shapeName(entry, units);
+            if (entry.shape === "gear") {
+                const gear = gearIn(entry, units);
+                return {
+                    ...modelFrom(
+                        key,
+                        entry,
+                        explained(id, () => this.operations.gear(gear)),
+                        id
+                    ),
+                    name,
+                    connectors: gearConnectors(entry, units)
+                };
+            }
             const solids = new Solids();
             try {
                 const made = explained(id, () =>
-                    makeShape(solids, id, entry, units)
+                    makeShape(
+                        solids,
+                        id,
+                        entry.shape === "plate"
+                            ? lightened(this.operations, entry, units)
+                            : entry,
+                        units
+                    )
                 );
                 return {
                     key,
-                    name: shapeName(entry, units),
+                    name,
                     isStandIn:
                         entry.shape === "box" || entry.shape === "cylinder",
                     ...madeOf(id, entry, solids, [made.solid]),
@@ -389,20 +452,12 @@ export class Loader {
                 if (!handles.length) {
                     throw new PartsError(`${id}: ${entry.step} has no solids`);
                 }
-                const mm = MM_IN[units];
                 return {
                     key,
                     name: entry.step.split("/").at(-1)!,
                     isStandIn: false,
                     ...madeOf(id, entry, solids, handles),
-                    connectors: new Map(
-                        Object.entries(entry.connectors ?? {}).map(
-                            ([name, { at, zAxis, xAxis }]) => [
-                                name,
-                                [frame(scaled(at, mm), zAxis, xAxis)]
-                            ]
-                        )
-                    ),
+                    connectors: new Map(),
                     taps: []
                 };
             } finally {
@@ -410,6 +465,42 @@ export class Loader {
             }
         });
     }
+}
+
+/** A model of a solid made by one of the operations, which it's done with after. */
+function modelFrom(
+    key: string,
+    looks: { material?: string; color?: string },
+    { solids, handles }: Made,
+    id = key
+): Model {
+    try {
+        return {
+            key,
+            name: key,
+            isStandIn: false,
+            ...madeOf(id, looks, solids, handles),
+            connectors: new Map(),
+            taps: []
+        };
+    } finally {
+        solids.dispose();
+    }
+}
+
+function ownConnectors(
+    { connectors }: PartEntry,
+    units: Units
+): Model["connectors"] {
+    const mm = MM_IN[units];
+    return new Map(
+        Object.entries(connectors ?? {}).map(([name, own]) => [
+            name,
+            ((typeof own.at[0] === "number" ? [own.at] : own.at) as Vec3[]).map(
+                (at) => frame(scaled(at, mm), own.zAxis, own.xAxis)
+            )
+        ])
+    );
 }
 
 /** What two entries making the same thing can differ in. */
@@ -425,6 +516,8 @@ const NOWHERE = {
     fixedTo: undefined,
     measures: undefined,
     electrical: undefined,
+    mockup: undefined,
+    connectors: undefined,
     massLb: undefined,
     massKg: undefined
 };
@@ -498,9 +591,11 @@ function shapeName(
             return `${entry.size.join(" x ")} x ${entry.wall} ${units}${of} tube, ${entry.length} ${units} long`;
         case "shaft":
             return `${entry.across} ${units}${of} ${entry.profile} shaft, ${entry.length} ${units} long`;
+        case "gear":
+            return `${entry.teeth}t${of} gear, ${entry.pitch} DP`;
         case "box":
         case "cylinder":
-            return `Stand-in ${entry.shape}`;
+            return `Mockup ${entry.shape}`;
     }
 }
 
@@ -539,8 +634,28 @@ function checkPoses(file: AssemblyFile, entries: Map<string, Entry>): void {
 }
 
 /** Each part that runs, wires and encoders name. */
-function checkNames(assembly: Assembly): void {
+function checkNames(
+    assembly: Pick<Assembly, "file" | "assemblies" | "parts">
+): void {
     for (const { file, folder } of eachFile(assembly)) {
+        const isTwice = new Set<string>();
+        for (const [name, inside] of Object.entries(file.folders ?? {})) {
+            for (const each of inside) {
+                if (!(each in file.parts) && !(each in (file.runs ?? {}))) {
+                    throw new PartsError(
+                        `The folder ${folder}${name} lists ${each}, which isn't a part`
+                    );
+                }
+                if (isTwice.has(each)) {
+                    throw new PartsError(`${folder}${each} is in two folders`);
+                }
+                isTwice.add(each);
+            }
+        }
+        for (const run of Object.keys(file.runs ?? {})) {
+            if (!(run in file.parts)) continue;
+            throw new PartsError(`${folder}${run} names both a part and a run`);
+        }
         const named = [
             ...Object.entries(file.runs ?? {}).flatMap(
                 ([run, { around, tensioner }]) =>
@@ -558,7 +673,11 @@ function checkNames(assembly: Assembly): void {
             )
         ];
         for (const { what, name } of named) {
+            const isAssembly = assembly.assemblies.some(
+                ({ id }) => id === folder + name
+            );
             if (partsNamed(assembly, folder + name).length) continue;
+            if (isAssembly && what.endsWith("measures")) continue;
             throw new PartsError(
                 `${what} names ${folder}${name}, which isn't a part`
             );
@@ -595,7 +714,7 @@ function placements(
             );
         }
         finding.push(id);
-        const { entry, folder, units, model } = entries.get(id)!;
+        const { entry, folder, units, model, connectors } = entries.get(id)!;
         const mm = MM_IN[units];
         const { on, at = [0, 0, 0], zAxis, xAxis, turn = 0, moves } = entry;
         const base = folder ? framesOf(folder.slice(0, -1)) : [WORLD];
@@ -623,7 +742,7 @@ function placements(
                     : turnedAbout(moves.axis, amount)
             );
         }
-        const { own, isFacingOut } = mountOf(id, entry, model);
+        const { own, isFacingOut } = mountOf(id, entry, connectors, model);
         if (isFacingOut !== (entry.flip ?? false)) {
             local = within(local, turnedAbout("x", 180));
         }
@@ -655,7 +774,7 @@ function placements(
         }
         const frames = copy ? [all[Number(copy) - 1]] : all;
         if (connector === undefined) return frames;
-        const own = connectorOf(from, reference, target.model, connector);
+        const own = connectorOf(from, reference, target.connectors, connector);
         return frames.flatMap((each) =>
             own.map((inner) => within(each, inner))
         );
@@ -669,14 +788,14 @@ function placements(
 function connectorOf(
     from: string,
     reference: string,
-    model: Model | undefined,
+    connectors: Model["connectors"],
     connector: string
 ): Frame[] {
     const [, index] = /#(\d+)/.exec(connector) ?? [];
-    const frames = model?.connectors.get(connector.replace(/#\d+/, ""));
+    const frames = connectors.get(connector.replace(/#\d+/, ""));
     const found = frames && (index ? [frames[Number(index) - 1]] : frames);
     if (!found?.[0]) {
-        const names = [...(model?.connectors.keys() ?? [])];
+        const names = [...connectors.keys()];
         throw new PartsError(
             `${from} uses ${reference}, but there's no such connector. There are: ${names.join(", ") || "none"}`
         );
@@ -687,14 +806,15 @@ function connectorOf(
 /** The connector a part is mounted by. Each faces out of its part, so meets another face to face, but a library part's `main`. */
 function mountOf(
     id: string,
-    { by }: PartEntry,
+    { by }: Entry["entry"],
+    connectors: Model["connectors"],
     model: Model | undefined
 ): { own: Frame; isFacingOut: boolean } {
     if (by === undefined) {
         const main = model?.part && model.connectors.get(MAIN);
         return { own: main ? main[0] : WORLD, isFacingOut: false };
     }
-    const frames = connectorOf(id, by, model, by);
+    const frames = connectorOf(id, by, connectors, by);
     if (frames.length > 1) {
         throw new PartsError(
             `${id} is mounted by ${by}, which is ${frames.length} holes. Name one, like ${by}#1`

@@ -13,8 +13,8 @@ export type PartCategory =
     | "billet"
     | "lathe"
     | "other"
-    /** A stand-in, for a part nobody has chosen yet. */
-    | "undecided";
+    /** Holds the place of a part still to be designed. */
+    | "mockup";
 
 export interface SceneModel {
     name: string;
@@ -46,6 +46,22 @@ export interface SceneAssembly {
     file: string;
 }
 
+/** Parts listed together. */
+export interface SceneFolder {
+    /** Its name, after those of the assemblies it's in. */
+    id: string;
+    /** The entries and assemblies in it. */
+    entries: string[];
+}
+
+/** How far a robot may go, in meters. */
+export interface SceneLimits {
+    /** The frame perimeter's corners, seen from above, counterclockwise. */
+    frame: [number, number][];
+    reach: number;
+    height?: number;
+}
+
 /** An assembly that can be shown by itself. */
 export interface AssemblyDocument {
     /** Its path from the top assembly's folder. */
@@ -61,6 +77,10 @@ export interface AssemblyScene {
     parts: ScenePart[];
     /** The assemblies inside it, at any depth. A part's id starts with those it's in. */
     assemblies: SceneAssembly[];
+    /** At any depth. */
+    folders: SceneFolder[];
+    /** Where the file says how far it may reach. */
+    limits?: SceneLimits;
 }
 
 /** What the local viewer is sent: an assembly as it now is, or what's wrong with its file. */

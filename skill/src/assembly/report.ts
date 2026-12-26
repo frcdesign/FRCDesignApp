@@ -16,8 +16,10 @@ export type CheckId =
     | "loose-part"
     | "mass"
     | "motor-controller"
+    | "origin"
     | "overlap"
     | "reach"
+    | "run-fit"
     | "screw-hold"
     | "screw-length"
     | "single-screw"
@@ -39,7 +41,12 @@ export interface Finding {
      */
     severity: "error" | "warning" | "consideration";
     parts: string[];
+    /** What's wrong, in a sentence anyone can read. */
     message: string;
+    /** What to do about it, where the message doesn't make that plain. */
+    fix?: string;
+    /** What to change in the file, by its fields' names: for an agent, and never shown to a person. */
+    inFile?: string;
     /** Where, in millimeters. */
     atMm?: [number, number, number];
     /** What its parts are now. `accept` repeats it, so that changing them asks again. */
@@ -63,6 +70,29 @@ export interface Report {
     massGrams: number;
     /** Parts whose mass isn't known, so isn't in the total. */
     massUnknown: string[];
+    /** Entries still to be designed. */
+    mockups: string[];
     /** The most it spans along X, Y and Z, by pose. */
     sizeMm: Record<string, [number, number, number]>;
+}
+
+/** What people call a part: its own name, and which copy, as `Pan Screws <2>`. */
+export function labelOf(id: string): string {
+    return id
+        .split("/")
+        .at(-1)!
+        .replace(/#(\d+)$/, " <$1>");
+}
+
+/** A few parts in words, and how many more there are. */
+export function listed(ids: readonly string[], most = 3): string {
+    const names = [...new Set(ids.map(labelOf))];
+    if (names.length > most) {
+        const rest = names.length - most;
+        return `${names.slice(0, most).join(", ")} and ${rest} more`;
+    }
+    const last = names.at(-1) ?? "";
+    return names.length > 1
+        ? `${names.slice(0, -1).join(", ")} and ${last}`
+        : last;
 }

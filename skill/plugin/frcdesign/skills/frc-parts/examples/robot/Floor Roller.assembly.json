@@ -1,0 +1,62 @@
+{
+    "format": 1,
+    "name": "Floor Roller",
+    "units": "in",
+    "parts": {
+        "Axle": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 25.627,
+            "bore": 0.201,
+            "tap": "1/4-20",
+            "material": "aluminum",
+            "at": [-12.8135, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Tube": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 2,
+            "bore": 1.75,
+            "length": 24.5,
+            "material": "polycarbonate",
+            "on": "Axle",
+            "at": [0, 0, 0.5635],
+            "fixedTo": ["Plugs"]
+        },
+        "Plugs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.745,
+            "bore": 0.584,
+            "length": 0.75,
+            "material": "PETG",
+            "on": ["Tube.start", "Tube.end"],
+            "at": [0, 0, -0.75],
+            "fixedTo": ["Axle"]
+        },
+        "End Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Axle.start", "Axle.end"]
+        },
+        "End Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "End Washers.top"
+        }
+    }
+}

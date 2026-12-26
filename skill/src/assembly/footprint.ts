@@ -1,6 +1,7 @@
 /** An assembly seen from above, in millimeters. */
 
-import type { Vec3 } from "./frames.ts";
+import { pointFrom, type Vec3 } from "./frames.ts";
+import type { Assembly } from "./load.ts";
 
 export type Point = [number, number];
 
@@ -24,6 +25,26 @@ export function footprint(points: readonly Vec3[]): Point[] {
     };
     const outline = [...half(sorted), ...half(sorted.reverse())];
     return outline.length ? outline : sorted.slice(0, 1);
+}
+
+/** The outline of the parts a file says are its frame, or of them all, at the start. */
+export function frameOutline({ file, parts, placed }: Assembly): Point[] {
+    const names = file.limits?.frame;
+    const frames = placed("start");
+    return footprint(
+        parts.flatMap(({ id, entry, model }, i) => {
+            if (names && !names.includes(id) && !names.includes(entry.id)) {
+                return [];
+            }
+            const { triangles } = model.geometry.mesh;
+            const corners: Vec3[] = [];
+            for (let k = 0; k < triangles.length; k += 3) {
+                const [x, y, z] = triangles.subarray(k, k + 3);
+                corners.push(pointFrom(frames[i], [x, y, z]));
+            }
+            return corners;
+        })
+    );
 }
 
 function turn([ax, ay]: Point, [bx, by]: Point, [cx, cy]: Point): number {

@@ -15,7 +15,7 @@ import {
 } from "./frames.ts";
 import type { Assembly } from "./load.ts";
 import { overlaps, placed, type Placed } from "./overlap.ts";
-import type { Finding } from "./report.ts";
+import { type Finding, labelOf, listed } from "./report.ts";
 import { boxOf, near, type World, worldsIn } from "./world.ts";
 
 /** How far a driver or socket reaches back from its screw to a hand, in millimeters. */
@@ -98,21 +98,33 @@ function findingFor(each: World, { always, later, outside }: Blocked): Finding {
           ? [later, "warning" as const]
           : [outside, "consideration" as const];
     const names = [...new Set(blocking.map(({ part }) => part.id))];
-    const what =
-        names.length > 3
-            ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`
-            : names.join(" and ");
-    const are = names.length > 1 ? "are" : "is";
-    const message = {
-        error: `No tool can reach ${id}, since ${what} ${are} in the way. Move it, turn it around, or cut an access hole`,
-        warning: `No tool can reach ${id} once ${what} ${are} on. Move it, or if it's tightened first, put it and what it holds in an assembly of their own`,
-        consideration: `No tool can reach ${id} on the robot, since ${what} ${are} in the way. Will anyone need to tighten it, or take apart what it holds, there?`
+    const isMany = names.length > 1;
+    const what = `${listed(names)} ${isMany ? "are" : "is"} in the way.`;
+    const own = labelOf(id);
+    const { message, fix, inFile } = {
+        error: {
+            message: `No tool can reach ${own}.`,
+            fix: `Move it, turn it around, or cut an access hole. ${what}`,
+            inFile: undefined
+        },
+        warning: {
+            message: `No tool can reach ${own} once ${listed(names)} ${isMany ? "are" : "is"} on.`,
+            fix: "Move it, or tighten it first.",
+            inFile: "If it's tightened first, put it and what it holds in an assembly of their own"
+        },
+        consideration: {
+            message: `No tool can reach ${own} on the robot.`,
+            fix: `Check that nobody needs to tighten it there. ${what}`,
+            inFile: undefined
+        }
     }[severity];
     return {
         check: "tool-access",
         severity,
         parts: [id, ...names],
         message,
+        fix,
+        inFile,
         atMm: each.at.origin
     };
 }

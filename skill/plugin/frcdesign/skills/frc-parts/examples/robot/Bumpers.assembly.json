@@ -1,0 +1,181 @@
+{
+    "format": 1,
+    "name": "Bumpers",
+    "units": "in",
+    "parts": {
+        "Front Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14.75, -2.5],
+                [14.75, -2.5],
+                [14.75, 2.5],
+                [-14.75, 2.5]
+            ],
+            "at": [0, -14, 2.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [-3, -1.75],
+                        [3, -1.75]
+                    ],
+                    "diameter": 0.201,
+                    "tap": "1/4-20"
+                }
+            }
+        },
+        "Back Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14.75, -2.5],
+                [14.75, -2.5],
+                [14.75, 2.5],
+                [-14.75, 2.5]
+            ],
+            "at": [0, 14, 2.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [-3, -1.75],
+                        [3, -1.75]
+                    ],
+                    "diameter": 0.201,
+                    "tap": "1/4-20"
+                }
+            }
+        },
+        "Left Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14, -2.5],
+                [14, -2.5],
+                [14, 2.5],
+                [-14, 2.5]
+            ],
+            "at": [-14, 0, 2.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [2, -1.75],
+                        [-3, -1.75]
+                    ],
+                    "diameter": 0.201,
+                    "tap": "1/4-20"
+                },
+                "clearance": {
+                    "at": [
+                        [5.75, -1.75],
+                        [4.75, -1.75]
+                    ],
+                    "diameter": 0.7
+                }
+            }
+        },
+        "Right Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14, -2.5],
+                [14, -2.5],
+                [14, 2.5],
+                [-14, 2.5]
+            ],
+            "at": [14, 0, 2.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [-2, -1.75],
+                        [3, -1.75]
+                    ],
+                    "diameter": 0.201,
+                    "tap": "1/4-20"
+                },
+                "clearance": {
+                    "at": [
+                        [-5.75, -1.75],
+                        [-4.75, -1.75]
+                    ],
+                    "diameter": 0.7
+                }
+            }
+        },
+        "Front Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-17.25, -17.25],
+                [17.25, -17.25],
+                [14.75, -14.75],
+                [-14.75, -14.75]
+            ],
+            "thickness": 5,
+            "color": "#b3202c",
+            "massLb": 1.6,
+            "fixedTo": ["Front Board", "Left Foam", "Right Foam"]
+        },
+        "Back Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-14.75, 14.75],
+                [14.75, 14.75],
+                [17.25, 17.25],
+                [-17.25, 17.25]
+            ],
+            "thickness": 5,
+            "color": "#b3202c",
+            "massLb": 1.6,
+            "fixedTo": ["Back Board", "Left Foam", "Right Foam"]
+        },
+        "Left Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-17.25, -17.25],
+                [-14.75, -14.75],
+                [-14.75, 14.75],
+                [-17.25, 17.25]
+            ],
+            "thickness": 5,
+            "color": "#b3202c",
+            "massLb": 1.6,
+            "fixedTo": ["Left Board"]
+        },
+        "Right Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [14.75, -14.75],
+                [17.25, -17.25],
+                [17.25, 17.25],
+                [14.75, 14.75]
+            ],
+            "thickness": 5,
+            "color": "#b3202c",
+            "massLb": 1.6,
+            "fixedTo": ["Right Board"]
+        }
+    },
+    "folders": {
+        "Backing": ["Front Board", "Back Board", "Left Board", "Right Board"],
+        "Padding": ["Front Foam", "Back Foam", "Left Foam", "Right Foam"]
+    }
+}

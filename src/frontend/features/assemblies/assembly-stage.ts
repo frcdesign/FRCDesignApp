@@ -7,6 +7,7 @@ import {
     type Material,
     Matrix4,
     Mesh,
+    MeshBasicMaterial,
     MeshStandardMaterial,
     MOUSE,
     type Object3D,
@@ -16,7 +17,8 @@ import {
     Scene,
     Vector2,
     Vector3,
-    WebGLRenderer
+    WebGLRenderer,
+    WebGLRenderTarget
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type {
@@ -24,7 +26,8 @@ import type {
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
-import { type Stroke, toPixels } from "./comments";
+import type { Screenshot } from "./drawing";
+import { type GuideColors, Guides, type GuidesShown } from "./guides";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
 import {
     DEFAULT_MOUSE_CONTROLS,
@@ -49,10 +52,10 @@ const MOVE_MS = 300;
 /** Further than this and a press is a drag, in pixels. */
 const CLICK_SLOP = 4;
 const MARGIN = 1.15;
-/** How many points across a circle are tried for parts. */
-const SAMPLES = 24;
+/** How many pixels across each point of a screenshot that knows its part is. */
+const SEEN_STEP = 2;
 
-export interface StageColors extends CubeColors {
+export interface StageColors extends CubeColors, GuideColors {
     selected: string;
 }
 
@@ -71,6 +74,14 @@ export interface Pin {
     part: string;
     /** In the part's own axes. Its middle without. */
     at?: [number, number, number];
+}
+
+/** What someone does with the part under the pointer, or with none. */
+export interface StageActions {
+    /** `at` is where on it, in its own axes. */
+    onPick: (id: string | undefined, at: Pin["at"]) => void;
+    /** Before a `contextmenu` event for it, which only comes when the press wasn't a drag. */
+    onMenu: (id: string | undefined) => void;
 }
 
 interface PlacedPart {
@@ -94,6 +105,7 @@ export class AssemblyStage {
     private readonly camera = new OrthographicCamera();
     private readonly controls: OrbitControls;
     private readonly cube: ViewCube;
+    private readonly guides: Guides;
     private readonly observer: ResizeObserver;
     private readonly selectedFace: MeshStandardMaterial;
     private readonly selectedEdge: LineBasicMaterial;
@@ -114,7 +126,7 @@ export class AssemblyStage {
     private shown: Shown | undefined;
     private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
-    private pressedAt: Vector2 | undefined;
+    private pressed: { button: number; at: Vector2 } | undefined;
     private moving = 0;
     private turning = 0;
     private queued: number | undefined;
@@ -125,13 +137,7 @@ export class AssemblyStage {
         private readonly box: HTMLElement,
         labels: CubeLabels,
         colors: StageColors,
-        /** `isAdding` when it's to go with what's already picked. */
-        private readonly onPick: (
-            id: string | undefined,
-            isAdding: boolean,
-            /** Where on it, in its own axes. */
-            at: [number, number, number] | undefined
-        ) => void
+        private readonly actions: StageActions
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setPixelRatio(window.devicePixelRatio || 1);
@@ -154,6 +160,8 @@ export class AssemblyStage {
             color: threeColor(colors.line)
         });
         this.cube = new ViewCube(labels, colors);
+        this.guides = new Guides(colors);
+        this.scene.add(this.guides.root);
 
         this.controls = new OrbitControls(this.camera, canvas);
         this.controls.zoomToCursor = true;
@@ -164,9 +172,11 @@ export class AssemblyStage {
             capture: true,
             passive: true
         });
+        box.addEventListener("contextmenu", this.steerMenu, { capture: true });
         canvas.addEventListener("pointerdown", this.press);
         canvas.addEventListener("pointermove", this.hover);
         canvas.addEventListener("pointerup", this.release);
+        canvas.addEventListener("click", this.click);
         canvas.addEventListener("pointerleave", this.leave);
         this.observer = new ResizeObserver(this.resize);
         this.observer.observe(box);
@@ -191,6 +201,7 @@ export class AssemblyStage {
             this.scene.add(object);
             return { part, object, own };
         });
+        this.guides.load(scene.limits);
         this.shown = undefined;
         this.show({
             pose: scene.poses[0],
@@ -226,6 +237,11 @@ export class AssemblyStage {
         this.queue();
     }
 
+    showGuides(shown: GuidesShown): void {
+        this.guides.show(shown);
+        this.queue();
+    }
+
     /** Keeps each element over its pin's part from now on. */
     setPins(pins: { pin: Pin; element: HTMLElement }[]): void {
         this.pins = pins;
@@ -251,7 +267,7 @@ export class AssemblyStage {
     }
 
     /** A picture of what's shown, without the cube, to draw on. */
-    picture(background: string): HTMLCanvasElement {
+    capture(background: string): Screenshot {
         const { domElement } = this.renderer;
         const picture = document.createElement("canvas");
         picture.width = domElement.width;
@@ -262,54 +278,65 @@ export class AssemblyStage {
         // What's drawn is gone once this returns to the browser
         this.renderer.render(this.scene, this.camera);
         context.drawImage(domElement, 0, 0);
+        const screenshot = {
+            picture,
+            width: this.box.clientWidth,
+            height: this.box.clientHeight,
+            view: this.view(),
+            pose: this.shown!.pose,
+            partAt: this.partsSeen()
+        };
         this.queue();
-        return picture;
+        return screenshot;
     }
 
-    /** The parts a line goes around, the most seen first, or the one it points at if it goes around nothing. */
-    partsUnder(drawn: Stroke): string[] {
+    /** Finds the part at a point of what's shown now, even once that changes. */
+    private partsSeen(): Screenshot["partAt"] {
+        const shown = this.shown!;
         const { clientWidth, clientHeight } = this.box;
-        const stroke = toPixels(drawn, {
-            width: clientWidth,
-            height: clientHeight
-        });
-        const xs = stroke.map(([x]) => x);
-        const ys = stroke.map(([, y]) => y);
-        const [left, right] = [Math.min(...xs), Math.max(...xs)];
-        const [top, bottom] = [Math.min(...ys), Math.max(...ys)];
-        const [first, last] = [stroke[0], stroke.at(-1)!];
-        const gap = Math.hypot(first[0] - last[0], first[1] - last[1]);
-        if (gap > Math.hypot(right - left, bottom - top) * 0.4) {
-            const hit = this.hitAt(last[0], last[1]) ?? this.hitAt(...first);
-            return hit ? [hit.id] : [];
-        }
-        const hits = new Map<string, number>();
-        for (let i = 0; i < SAMPLES; i++) {
-            for (let k = 0; k < SAMPLES; k++) {
-                const x = left + ((right - left) * (i + 0.5)) / SAMPLES;
-                const y = top + ((bottom - top) * (k + 0.5)) / SAMPLES;
-                if (!isInside(stroke, x, y)) continue;
-                const hit = this.hitAt(x, y);
-                if (hit) hits.set(hit.id, (hits.get(hit.id) ?? 0) + 1);
+        const width = Math.ceil(clientWidth / SEEN_STEP);
+        const height = Math.ceil(clientHeight / SEEN_STEP);
+        // Each part is drawn in a color that's its place in the list, counted from 1
+        const materials = this.parts.map(({ part, object, own }, i) => {
+            const material = new MeshBasicMaterial();
+            material.color.setRGB(
+                ((i + 1) & 255) / 255,
+                ((i + 1) >> 8) / 255,
+                0
+            );
+            object.visible &&= !shown.isGhosted || shown.selected.has(part.id);
+            for (const child of own.keys()) {
+                if (child instanceof LineSegments) child.visible = false;
+                else (child as Mesh).material = material;
             }
+            return material;
+        });
+        this.guides.root.visible = false;
+        const target = new WebGLRenderTarget(width, height);
+        const seen = new Uint8Array(width * height * 4);
+        this.renderer.setRenderTarget(target);
+        this.renderer.render(this.scene, this.camera);
+        this.renderer.readRenderTargetPixels(target, 0, 0, width, height, seen);
+        this.renderer.setRenderTarget(null);
+        target.dispose();
+        materials.forEach((material) => material.dispose());
+        this.guides.root.visible = true;
+        for (const { own } of this.parts) {
+            for (const child of own.keys()) child.visible = true;
         }
-        // What's behind the parts someone circles reaches far past the circle
-        const centered = [...hits.keys()]
-            .sort((a, b) => hits.get(b)! - hits.get(a)!)
-            .filter((id) => {
-                const { object } = this.parts.find(
-                    ({ part }) => part.id === id
-                )!;
-                const middle = new Box3()
-                    .setFromObject(object)
-                    .getCenter(new Vector3());
-                return isInside(stroke, ...this.toPixels(middle));
-            });
-        if (centered.length || !hits.size) return centered;
-        const most = Math.max(...hits.values());
-        return [...hits]
-            .filter(([, count]) => count === most)
-            .map(([id]) => id);
+        this.show(shown);
+
+        const ids = this.parts.map(({ part }) => part.id);
+        return (x, y) => {
+            const column = Math.floor((x / clientWidth) * width);
+            // It's read from the bottom up
+            const row = height - 1 - Math.floor((y / clientHeight) * height);
+            if (column < 0 || column >= width || row < 0 || row >= height) {
+                return undefined;
+            }
+            const i = (row * width + column) * 4;
+            return ids[seen[i] + seen[i + 1] * 256 - 1];
+        };
     }
 
     /** Fits what's shown, or some of it, to the canvas, turning to a view if it's given one. */
@@ -325,6 +352,7 @@ export class AssemblyStage {
             }
         }
         if (around.isEmpty()) return;
+        if (!only) around.union(this.guides.bounds());
         const target = around.getCenter(new Vector3());
         const direction = from ?? this.direction();
         const right = new Vector3().crossVectors(UP, direction);
@@ -349,9 +377,11 @@ export class AssemblyStage {
         this.observer.disconnect();
         this.box.removeEventListener("pointerdown", this.steer, true);
         this.box.removeEventListener("wheel", this.steerWheel, true);
+        this.box.removeEventListener("contextmenu", this.steerMenu, true);
         this.controls.dispose();
         this.clear();
         this.cube.dispose();
+        this.guides.dispose();
         this.selectedFace.dispose();
         this.selectedEdge.dispose();
         this.ghostFace.dispose();
@@ -382,6 +412,8 @@ export class AssemblyStage {
     private readonly draw = () => {
         cancelAnimationFrame(this.queued ?? 0);
         this.queued = undefined;
+        const { clientHeight } = this.box;
+        this.guides.resize(this.span / this.camera.zoom / clientHeight);
         this.renderer.render(this.scene, this.camera);
         const up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
         this.cube.draw(this.renderer, this.direction(), up);
@@ -531,7 +563,7 @@ export class AssemblyStage {
     };
 
     /** The view of the cube at a pointer, or undefined off it. */
-    private cubeView({ offsetX, offsetY }: PointerEvent): Vector3 | undefined {
+    private cubeView({ offsetX, offsetY }: MouseEvent): Vector3 | undefined {
         const x = offsetX - (this.box.clientWidth - CUBE_SIZE);
         if (x < 0 || offsetY > CUBE_SIZE) return undefined;
         return this.cube.viewAt(
@@ -541,11 +573,19 @@ export class AssemblyStage {
     }
 
     private readonly press = (event: PointerEvent) => {
-        this.pressedAt =
-            event.button === 0
-                ? new Vector2(event.offsetX, event.offsetY)
-                : undefined;
+        const at = new Vector2(event.offsetX, event.offsetY);
+        this.pressed = { button: event.button, at };
     };
+
+    /** Whether a button was let go where it was pressed. */
+    private isClick(event: MouseEvent): boolean {
+        const { pressed } = this;
+        const at = new Vector2(event.offsetX, event.offsetY);
+        return (
+            pressed?.button === event.button &&
+            pressed.at.distanceTo(at) < CLICK_SLOP
+        );
+    }
 
     private readonly hover = (event: PointerEvent) => {
         const view = event.buttons ? undefined : this.cubeView(event);
@@ -557,25 +597,45 @@ export class AssemblyStage {
         if (this.cube.highlight(undefined)) this.queue();
     };
 
-    private readonly release = (event: PointerEvent) => {
-        const at = new Vector2(event.offsetX, event.offsetY);
-        const isClick =
-            this.pressedAt && this.pressedAt.distanceTo(at) < CLICK_SLOP;
-        this.pressedAt = undefined;
-        if (!isClick) return;
+    private readonly click = (event: MouseEvent) => {
+        if (!this.isClick(event)) return;
         const view = this.cubeView(event);
         if (view) {
             this.cube.highlight(undefined);
-            this.fit(true, undefined, view.normalize());
+            this.fit(true, undefined, view.clone().normalize());
             return;
         }
-        const hit = this.hitAt(at.x, at.y);
-        this.onPick(
-            hit?.id,
-            event.ctrlKey || event.metaKey || event.shiftKey,
-            hit?.at
-        );
+        const hit = this.hitAt(event.offsetX, event.offsetY);
+        this.actions.onPick(hit?.id, hit?.at);
     };
+
+    private readonly release = (event: PointerEvent) => {
+        if (event.button === 2 && this.isClick(event)) this.openMenu(event);
+    };
+
+    /** Waits for the button to be let go, since a Mac sends this as it's pressed, before it can be a drag. */
+    private readonly steerMenu = (event: MouseEvent) => {
+        if (!event.isTrusted) return;
+        event.preventDefault();
+        event.stopPropagation();
+        // Ctrl and a click on a Mac, which is no drag
+        if (event.button === 0) this.openMenu(event);
+    };
+
+    private openMenu(event: MouseEvent): void {
+        if (this.cubeView(event)) return;
+        const { clientX, clientY } = event;
+        this.actions.onMenu(this.hitAt(event.offsetX, event.offsetY)?.id);
+        this.box.dispatchEvent(
+            new MouseEvent("contextmenu", {
+                bubbles: true,
+                cancelable: true,
+                button: 2,
+                clientX,
+                clientY
+            })
+        );
+    }
 
     /** The part at a point of the canvas, and where on it in its own axes. */
     private hitAt(
@@ -618,17 +678,4 @@ function animate(
         if (part < 1) onFrame(requestAnimationFrame(next));
     };
     return requestAnimationFrame(next);
-}
-
-/** Whether a point is within a line, its ends joined. */
-function isInside(stroke: Stroke, x: number, y: number): boolean {
-    let isIn = false;
-    stroke.forEach(([ax, ay], i) => {
-        const [bx, by] = stroke[(i + 1) % stroke.length];
-        const isAcross = ay > y !== by > y;
-        if (isAcross && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) {
-            isIn = !isIn;
-        }
-    });
-    return isIn;
 }

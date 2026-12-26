@@ -1,0 +1,482 @@
+{
+    "format": 1,
+    "name": "Intake",
+    "units": "in",
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Pivot Sprocket"],
+            "why": "Its chain comes from the intake mount, so it's in Robot"
+        }
+    ],
+    "parts": {
+        "Pivot Shaft": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 26.502,
+            "bore": 0.201,
+            "tap": "1/4-20",
+            "material": "steel",
+            "at": [-13.251, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Pivot Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Pivot Shaft.start", "Pivot Shaft.end"]
+        },
+        "Pivot Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Pivot Washers.top"
+        },
+        "Pivot Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.18,
+            "material": "polycarbonate",
+            "on": ["Left Plate.pivot.back", "Right Plate.pivot"]
+        },
+        "Pivot Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T36_ALUMINUM"
+            },
+            "on": "Pivot Shaft",
+            "at": [0, 0, 24.901],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Left Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.4,
+            "at": [-12.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": [
+                [-15, 7.75],
+                [-15, -0.75],
+                [-13, -0.75],
+                [-10.6, 1.05],
+                [-5.5, 1.05],
+                [-1, -1],
+                [1, -1],
+                [1, 1],
+                [0.35, 4.95],
+                [-1.4, 5.6],
+                [-5.9, 7.75]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.584
+                },
+                "rollers": {
+                    "at": [
+                        [-14, 6.75],
+                        [-10.4567, 6.75],
+                        [-6.9134, 6.75]
+                    ],
+                    "diameter": 1.125
+                },
+                "floor": {
+                    "at": [-14, 0.25],
+                    "diameter": 1.125
+                },
+                "ramp": {
+                    "at": [
+                        [-11.4, 1.75],
+                        [-5.4, 1.75]
+                    ],
+                    "diameter": 0.266
+                },
+                "crossbar": {
+                    "at": [
+                        [-0.75, 3.45],
+                        [-0.75, 4.45]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "wall": 0.35,
+                "rib": 0.25,
+                "spacing": 2.4,
+                "corner": 0.125
+            },
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Right Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.4,
+            "at": [12.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": [
+                [-15, 7.75],
+                [-15, -0.75],
+                [-13, -0.75],
+                [-10.6, 1.05],
+                [-5.5, 1.05],
+                [-1, -1],
+                [1, -1],
+                [1, 1],
+                [0.35, 4.95],
+                [-1.4, 5.6],
+                [-3.3, 6.4],
+                [-3.3, 10.7521],
+                [-6.1, 10.7521],
+                [-7.9, 7.75]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.584
+                },
+                "rollers": {
+                    "at": [
+                        [-14, 6.75],
+                        [-10.4567, 6.75],
+                        [-6.9134, 6.75]
+                    ],
+                    "diameter": 1.125
+                },
+                "floor": {
+                    "at": [-14, 0.25],
+                    "diameter": 1.125
+                },
+                "ramp": {
+                    "at": [
+                        [-11.4, 1.75],
+                        [-5.4, 1.75]
+                    ],
+                    "diameter": 0.266
+                },
+                "crossbar": {
+                    "at": [
+                        [-0.75, 3.45],
+                        [-0.75, 4.45]
+                    ],
+                    "diameter": 0.201
+                },
+                "motor": {
+                    "at": [-4.6884, 9.4021],
+                    "diameter": 0.76
+                },
+                "mounts": {
+                    "at": [
+                        [-3.9813, 10.1092],
+                        [-5.3955, 10.1092],
+                        [-5.3955, 8.695],
+                        [-3.9813, 8.695]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "wall": 0.35,
+                "rib": 0.25,
+                "spacing": 2.4,
+                "corner": 0.125
+            },
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Front Roller": {
+            "assembly": "Roller.assembly.json",
+            "at": [0, -14, 6.75]
+        },
+        "Middle Roller": {
+            "assembly": "Roller.assembly.json",
+            "at": [0, -10.4567, 6.75]
+        },
+        "Back Roller": {
+            "assembly": "Roller.assembly.json",
+            "at": [0, -6.9134, 6.75]
+        },
+        "Floor Roller": {
+            "assembly": "Floor Roller.assembly.json",
+            "at": [0, -14, 0.25]
+        },
+        "Roller Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Left Plate.rollers.back",
+                "Right Plate.rollers",
+                "Left Plate.floor.back",
+                "Right Plate.floor"
+            ]
+        },
+        "Roller Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X60",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Right Plate.motor.back",
+            "flip": true
+        },
+        "Roller Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Plate.mounts"
+        },
+        "Motor Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "SPLINE_XS",
+                "teeth": "T12_ALUMINUM",
+                "width": "MM_15"
+            },
+            "on": "Roller Motor",
+            "at": [0, 0, 0.765],
+            "fixedTo": ["Roller Motor"]
+        },
+        "Driven Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T36_ALUMINUM",
+                "width": "MM_15"
+            },
+            "on": "Back Roller/Axle",
+            "at": [0, 0, 27.015],
+            "fixedTo": ["Back Roller/Axle"]
+        },
+        "Right Roller Pulleys": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM",
+                "width": "MM_15"
+            },
+            "on": ["Front Roller/Axle", "Middle Roller/Axle"],
+            "at": [0, 0, 27.015],
+            "fixedTo": ["Front Roller/Axle", "Middle Roller/Axle"]
+        },
+        "Left Roller Pulleys": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM",
+                "width": "MM_15"
+            },
+            "on": ["Middle Roller/Axle", "Back Roller/Axle"],
+            "at": [0, 0, 0.485],
+            "fixedTo": ["Middle Roller/Axle", "Back Roller/Axle"]
+        },
+        "Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.875,
+            "bore": 0.64,
+            "length": 0.875,
+            "material": "polycarbonate",
+            "on": "Front Roller/Axle",
+            "at": [0, 0, 0.0475],
+            "fixedTo": ["Front Roller/Axle"]
+        },
+        "Ramp": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.125,
+            "at": [0, 0, 1.125],
+            "outline": [
+                [-12.45, -12.6],
+                [12.45, -12.6],
+                [12.45, -4.2],
+                [-12.45, -4.2]
+            ],
+            "holes": {
+                "rails": {
+                    "at": [
+                        [-12, -10.4],
+                        [-12, -6.4],
+                        [12, -10.4],
+                        [12, -6.4]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Ramp Rail": {
+            "shape": "tube",
+            "size": [1, 1],
+            "wall": 0.125,
+            "length": 8,
+            "material": "aluminum",
+            "at": [-12, -12.4, 1.75],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "side": {
+                    "face": "+y",
+                    "at": [
+                        [1, 0],
+                        [7, 0]
+                    ],
+                    "diameter": 0.266
+                },
+                "ramp": {
+                    "face": "-z",
+                    "at": [
+                        [2, 0],
+                        [6, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Ramp Rail": {
+            "shape": "tube",
+            "size": [1, 1],
+            "wall": 0.125,
+            "length": 8,
+            "material": "aluminum",
+            "at": [12, -12.4, 1.75],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "side": {
+                    "face": "-y",
+                    "at": [
+                        [1, 0],
+                        [7, 0]
+                    ],
+                    "diameter": 0.266
+                },
+                "ramp": {
+                    "face": "-z",
+                    "at": [
+                        [2, 0],
+                        [6, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Ramp Rail Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": ["Left Ramp Rail.side.back", "Right Ramp Rail.side.back"]
+        },
+        "Ramp Rail Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Plate.ramp.back", "Right Plate.ramp"]
+        },
+        "Ramp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Ramp.rails.back"
+        },
+        "Ramp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Ramp Rail.ramp.back", "Right Ramp Rail.ramp.back"]
+        },
+        "Centering Belts": {
+            "assembly": "Centering Belts.assembly.json",
+            "at": [0, -2.55, 3.5]
+        },
+        "Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": ["Left Plate.crossbar.back", "Right Plate.crossbar"]
+        }
+    },
+    "runs": {
+        "Drive Belt": {
+            "type": "belt",
+            "around": ["Motor Pulley", "Driven Pulley"],
+            "teeth": 60
+        },
+        "Middle Roller Belt": {
+            "type": "belt",
+            "around": ["Left Roller Pulleys#1", "Left Roller Pulleys#2"],
+            "teeth": 60
+        },
+        "First Roller Belt": {
+            "type": "belt",
+            "around": ["Right Roller Pulleys#1", "Right Roller Pulleys#2"],
+            "teeth": 60
+        }
+    },
+    "folders": {
+        "Roller Drive": [
+            "Roller Motor",
+            "Motor Pulley",
+            "Driven Pulley",
+            "Left Roller Pulleys",
+            "Right Roller Pulleys",
+            "Drive Belt",
+            "Middle Roller Belt",
+            "First Roller Belt"
+        ],
+        "Ramps": ["Ramp", "Left Ramp Rail", "Right Ramp Rail"]
+    }
+}

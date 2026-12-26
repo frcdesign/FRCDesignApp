@@ -20,7 +20,8 @@ import {
 import {
     type SplitterPaneSize,
     useLocalStorage,
-    useSessionStorage
+    useSessionStorage,
+    useWindowEvent
 } from "@mantine/hooks";
 import { ChatCircleIcon, CornersOutIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
@@ -32,26 +33,35 @@ import type {
 import type {
     AssemblyDocument,
     AssemblyScene,
-    PartCategory
+    PartCategory,
+    SceneAssembly
 } from "../../../../../skill/src/assembly/scene.ts";
 import { STATUS_COLOR } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Pin } from "../assembly-stage";
-import { type CommentStore, namesOf, partsOf, type Stroke } from "../comments";
+import { type CommentStore, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass, massOf } from "../format-mass";
-import { instanceTree, rowsWithin } from "../instance-tree";
+import type { GuidesShown } from "../guides";
+import {
+    folderValue,
+    type Instance,
+    instanceTree,
+    rowsWithin
+} from "../instance-tree";
 import { DEFAULT_MOUSE_CONTROLS } from "../mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
-import { CommentEditor } from "./comment-editor";
+import { type CommentDraft, CommentWindow } from "./comment-window";
 import { CommentsList } from "./comments-list";
-import { DrawingLayer } from "./drawing-layer";
 import { FindingsList } from "./findings-list";
 import { InstanceList } from "./instance-list";
+import { PartMenuItems, SpaceMenuItems } from "./menu-items";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
+import { ViewOptions } from "./view-options";
+import { ViewerMenu } from "./viewer-menu";
 
 interface AssemblyViewerProps {
     /** Give each assembly shown its own `key`, since what's picked is one's own. */
@@ -74,6 +84,13 @@ interface AssemblyViewerProps {
 }
 
 const NONE: ReadonlySet<string> = new Set();
+const DEFAULT_GUIDES: GuidesShown = { hasOrigin: true, hasLimits: false };
+
+/** What the menu is open for: some parts, or none. */
+interface MenuTarget {
+    isOnPart: boolean;
+    assembly?: SceneAssembly;
+}
 
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
@@ -98,13 +115,19 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [activeComment, setActiveComment] = useState<string>();
     /** What was last clicked, and where on it. */
     const [touched, setTouched] = useState<Pin>();
-    /** The comment being written, by the lines drawn for it. */
-    const [draft, setDraft] = useState<Stroke[]>();
-    const [isDrawing, setIsDrawing] = useState(false);
+    const [isCommenting, setIsCommenting] = useState(false);
+    const [menuTarget, setMenuTarget] = useState<MenuTarget>({
+        isOnPart: false
+    });
     const [chosenCategory, setChosenCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useLocalStorage({
         key: "assembly-viewer-mouse",
         defaultValue: DEFAULT_MOUSE_CONTROLS
+    });
+    const [guides, setGuides] = useLocalStorage({
+        key: "assembly-viewer-guides",
+        defaultValue: DEFAULT_GUIDES,
+        getInitialValueInEffect: false
     });
     // A saved file can lose the category's last part
     const category = scene.parts.some(
@@ -138,24 +161,47 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const findings = report?.findings ?? [];
     const picked = parts.filter((part) => selected.has(part.id));
 
-    const select = (ids: string[], isAdding = false) => {
-        const isAlready = ids.every((id) => selected.has(id));
-        const others = [...selected].filter((id) => !ids.includes(id));
-        setSelected(
-            new Set([
-                ...(isAdding ? others : []),
-                ...(isAdding && isAlready ? [] : ids)
-            ])
-        );
+    const select = (ids: Iterable<string>) => {
+        setSelected(new Set(ids));
         setIsGhosted(false);
     };
-    const pick = (id: string | undefined, isAdding: boolean, at: Pin["at"]) => {
-        if (id) {
-            setTouched({ part: id, at });
-            select([id], isAdding);
-            tree.scrollTo(id);
-        } else if (!isAdding) select([]);
+    const toggle = (ids: string[]) => {
+        const others = [...selected].filter((id) => !ids.includes(id));
+        const isAlready = ids.every((id) => selected.has(id));
+        select(isAlready ? others : [...others, ...ids]);
     };
+    const pick = (id: string | undefined, at: Pin["at"]) => {
+        if (!id) {
+            select([]);
+            return;
+        }
+        if (!selected.has(id)) setTouched({ part: id, at });
+        toggle([id]);
+        tree.scrollTo(id);
+    };
+    /** Gets the menu ready for some parts, which it's then for along with any picked with them. */
+    const openMenu = (ids: string[], assembly?: SceneAssembly) => {
+        setMenuTarget({ isOnPart: ids.length > 0, assembly });
+        if (!ids.every((id) => selected.has(id))) select(ids);
+    };
+    /** The closest assembly around a part or folder. */
+    const assemblyAround = (id: string) =>
+        scene.assemblies
+            .filter((each) => id.startsWith(`${each.id}/`))
+            .sort((a, b) => b.id.length - a.id.length)
+            .at(0);
+    const openPartMenu = (id: string | undefined) =>
+        openMenu(id ? [id] : [], id ? assemblyAround(id) : undefined);
+    const openRowMenu = (row: Instance | undefined) =>
+        openMenu(
+            row?.parts ?? [],
+            row && (row.assembly ?? assemblyAround(row.value))
+        );
+    useWindowEvent("keydown", (event) => {
+        if (event.key !== " " || hasOwnSpace(event.target)) return;
+        event.preventDefault();
+        select([]);
+    });
     const setHiddenParts = (ids: string[], isHidden: boolean) => {
         const others = [...hidden].filter((id) => !ids.includes(id));
         setHidden(new Set(isHidden ? [...others, ...ids] : others));
@@ -179,8 +225,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         setIsGhosted(ids.length > 0);
         // Its parts can be inside assemblies that are closed
         if (value) {
+            const closed = [
+                ...scene.assemblies.map(({ id }) => id),
+                ...scene.folders.map(({ id }) => folderValue(id))
+            ];
             tree.setExpandedState(
-                Object.fromEntries(scene.assemblies.map(({ id }) => [id, true]))
+                Object.fromEntries(closed.map((each) => [each, true]))
             );
         }
     };
@@ -217,23 +267,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         }
         if (comment.view) canvasRef.current?.lookFrom(comment.view);
     };
-    const draw = (stroke: Stroke) => {
-        setDraft([...(draft ?? []), stroke]);
-        const circled = canvasRef.current?.partsUnder(stroke) ?? [];
-        if (circled.length && !selected.has(touched?.part ?? "")) {
-            setTouched({ part: circled[0] });
-        }
-        select([...new Set([...selected, ...circled])]);
-    };
-    const closeDraft = () => {
-        setDraft(undefined);
-        setIsDrawing(false);
-    };
-    const saveComment = async (text: string) => {
+    const saveComment = async (draft: CommentDraft) => {
         const names = namesOf(parts, selected);
         const isPinned = touched && names.includes(touched.part);
         await comments?.add({
-            text,
+            ...draft,
             // Its pin is on the first
             parts: isPinned
                 ? [
@@ -242,24 +280,47 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                   ]
                 : names,
             pin: isPinned ? touched.at : undefined,
-            pose,
-            view: canvasRef.current?.view(),
-            picture: draft?.length
-                ? canvasRef.current?.picture(draft)
-                : undefined
+            pose: draft.pose ?? pose,
+            view: draft.view ?? canvasRef.current?.view()
         });
-        closeDraft();
+        setIsCommenting(false);
         setTab("comments");
     };
-    const hide = () => {
-        setHiddenParts([...selected], true);
-        select([]);
+    const hide = (ids: string[], isHidden: boolean) => {
+        setHiddenParts(ids, isHidden);
+        if (isHidden) select([]);
     };
     const isolate = () => {
         const others = parts.filter(({ id }) => !selected.has(id));
         setHidden(new Set(others.map(({ id }) => id)));
         canvasRef.current?.fit(selected);
     };
+
+    const fit = () => canvasRef.current?.fit();
+    const showAll = () => setHidden(NONE);
+    const comment = comments && (() => setIsCommenting(true));
+    const menuItems =
+        menuTarget.isOnPart && selected.size > 0 ? (
+            <PartMenuItems
+                parts={parts}
+                picked={selected}
+                hidden={hidden}
+                assembly={menuTarget.assembly}
+                onSelect={select}
+                onHide={hide}
+                onIsolate={isolate}
+                onZoom={() => canvasRef.current?.fit(selected)}
+                onOpen={onOpen}
+                onComment={comment}
+            />
+        ) : (
+            <SpaceMenuItems
+                onShowAll={hidden.size > 0 ? showAll : undefined}
+                onClear={selected.size > 0 ? () => select([]) : undefined}
+                onFit={fit}
+                onComment={comment}
+            />
+        );
 
     const mass = formatMass(grams, units);
     return (
@@ -364,8 +425,10 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 onCategory={showCategory}
                                 store={tree}
                                 hidden={hidden}
-                                onSelect={select}
-                                onHide={setHiddenParts}
+                                onToggle={toggle}
+                                onHide={hide}
+                                onMenu={openRowMenu}
+                                menuItems={menuItems}
                                 onOpen={onOpen}
                             />
                         </Tabs.Panel>
@@ -403,16 +466,30 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         // Most open before anyone would see it
                         transitionProps={{ enterDelay: 150 }}
                     />
-                    <AssemblyCanvas
-                        ref={canvasRef}
-                        scene={scene}
-                        shown={shown}
-                        mouse={mouse}
-                        onPick={pick}
-                        pins={pins}
-                    />
-                    {(isDrawing || (draft?.length ?? 0) > 0) && (
-                        <DrawingLayer strokes={draft ?? []} onDraw={draw} />
+                    <ViewerMenu items={menuItems} className={styles.drawing}>
+                        <AssemblyCanvas
+                            ref={canvasRef}
+                            scene={scene}
+                            shown={shown}
+                            mouse={mouse}
+                            guides={guides}
+                            onPick={pick}
+                            onMenu={openPartMenu}
+                            pins={pins}
+                        />
+                    </ViewerMenu>
+                    {isCommenting && (
+                        <CommentWindow
+                            names={namesOf(parts, selected)}
+                            onRemove={(name) =>
+                                toggle(
+                                    partsOf(parts, [name]).map(({ id }) => id)
+                                )
+                            }
+                            onCapture={() => canvasRef.current?.capture()}
+                            onSave={saveComment}
+                            onClose={() => setIsCommenting(false)}
+                        />
                     )}
                     <div className={styles.controls}>
                         {scene.poses.length > 1 && (
@@ -430,78 +507,29 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 }))}
                             />
                         )}
-                        {draft && (
+                        {picked.length > 0 && (
                             <Card
                                 bottom={0}
                                 left={0}
-                                w="min(24rem, calc(100% - 7rem))"
-                                padding="sm"
-                                shadow="md"
-                            >
-                                <CommentEditor
-                                    names={namesOf(parts, selected)}
-                                    onRemove={(name) =>
-                                        select(
-                                            partsOf(parts, [name]).map(
-                                                ({ id }) => id
-                                            ),
-                                            true
-                                        )
-                                    }
-                                    isDrawing={isDrawing}
-                                    onDrawing={setIsDrawing}
-                                    onUndo={
-                                        draft.length
-                                            ? () => setDraft(draft.slice(0, -1))
-                                            : undefined
-                                    }
-                                    onSave={saveComment}
-                                    onCancel={closeDraft}
-                                />
-                            </Card>
-                        )}
-                        {picked.length > 0 && !draft && (
-                            <Card
-                                bottom={0}
-                                left={0}
-                                maw="min(24rem, calc(100% - 7rem))"
+                                maw="min(24rem, calc(100% - 12rem))"
                                 padding="sm"
                                 shadow="md"
                             >
                                 <PartDetails scene={scene} picked={picked} />
-                                <Group gap="xs" mt="xs">
-                                    <Button size="compact-sm" onClick={isolate}>
-                                        {m.assemblyViewerIsolate()}
-                                    </Button>
-                                    <Button size="compact-sm" onClick={hide}>
-                                        {m.assemblyViewerHide()}
-                                    </Button>
-                                    {comments && (
-                                        <Button
-                                            size="compact-sm"
-                                            onClick={() => setDraft([])}
-                                        >
-                                            {m.assemblyViewerComment()}
-                                        </Button>
-                                    )}
-                                </Group>
                             </Card>
                         )}
                         <Group bottom={0} right={0} gap="xs">
                             {hidden.size > 0 && (
-                                <Button
-                                    size="compact-sm"
-                                    onClick={() => setHidden(NONE)}
-                                >
+                                <Button size="compact-sm" onClick={showAll}>
                                     {m.assemblyViewerShowAll()}
                                 </Button>
                             )}
-                            {comments && !draft && (
+                            {comments && !isCommenting && (
                                 <Tooltip label={m.assemblyViewerComment()}>
                                     <ActionIcon
                                         variant="default"
                                         size="lg"
-                                        onClick={() => setDraft([])}
+                                        onClick={comment}
                                     >
                                         <ChatCircleIcon
                                             size={IconSize.MEDIUM}
@@ -509,12 +537,17 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     </ActionIcon>
                                 </Tooltip>
                             )}
+                            <ViewOptions
+                                guides={guides}
+                                onChange={setGuides}
+                                canShowLimits={scene.limits !== undefined}
+                            />
                             <MouseSettings mouse={mouse} onChange={setMouse} />
                             <Tooltip label={m.assemblyViewerFit()}>
                                 <ActionIcon
                                     variant="default"
                                     size="lg"
-                                    onClick={() => canvasRef.current?.fit()}
+                                    onClick={fit}
                                 >
                                     <CornersOutIcon size={IconSize.MEDIUM} />
                                 </ActionIcon>
@@ -529,4 +562,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
 
 function openOf(store: CommentStore | undefined): PlacedComment[] {
     return (store?.comments ?? []).filter(({ status }) => status === "open");
+}
+
+/** Whether a space is typed there, or presses what's there. */
+function hasOwnSpace(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false;
+    if (target.closest("[role=dialog], [role=menu]")) return true;
+    if (target instanceof HTMLInputElement) return target.type !== "radio";
+    return target instanceof HTMLTextAreaElement || target.isContentEditable;
 }

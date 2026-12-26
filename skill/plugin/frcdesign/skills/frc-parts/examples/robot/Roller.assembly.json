@@ -1,0 +1,94 @@
+{
+    "format": 1,
+    "name": "Roller",
+    "units": "in",
+    "parts": {
+        "Axle": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 27.5,
+            "bore": 0.201,
+            "tap": "1/4-20",
+            "material": "aluminum",
+            "at": [-13.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "wheels": {
+                    "at": [
+                        [0, 0, 3.25],
+                        [0, 0, 6.75],
+                        [0, 0, 10.25],
+                        [0, 0, 13.75],
+                        [0, 0, 17.25],
+                        [0, 0, 20.75],
+                        [0, 0, 24.25]
+                    ]
+                },
+                "gaps": {
+                    "at": [
+                        [0, 0, 3.75],
+                        [0, 0, 7.25],
+                        [0, 0, 10.75],
+                        [0, 0, 14.25],
+                        [0, 0, 17.75],
+                        [0, 0, 21.25]
+                    ]
+                },
+                "sides": {
+                    "at": [
+                        [0, 0, 1.3],
+                        [0, 0, 24.75]
+                    ]
+                }
+            }
+        },
+        "Wheels": {
+            "partNumber": "WCP-1300",
+            "on": "Axle.wheels",
+            "fixedTo": ["Axle"]
+        },
+        "Wheel Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.875,
+            "bore": 0.64,
+            "length": 2.5,
+            "material": "polycarbonate",
+            "on": "Axle.gaps",
+            "fixedTo": ["Axle"]
+        },
+        "Side Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.875,
+            "bore": 0.64,
+            "length": 1.45,
+            "material": "polycarbonate",
+            "on": "Axle.sides",
+            "fixedTo": ["Axle"]
+        },
+        "End Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Axle.start", "Axle.end"]
+        },
+        "End Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "End Washers.top"
+        }
+    }
+}

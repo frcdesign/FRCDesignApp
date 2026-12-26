@@ -98,8 +98,8 @@ interface Bill {
     billet: Line[];
     lathe: Line[];
     other: Line[];
-    /** Stand-ins, which can be neither bought nor made. */
-    undecided: Line[];
+    /** Still to be designed, so they can be neither bought nor made. */
+    mockups: Line[];
 }
 
 /** What it takes to build: what to order, and what to make each way. */
@@ -174,6 +174,6 @@ export function billOfMaterials({ parts }: Assembly): Bill {
         billet: linesOf("billet"),
         lathe: linesOf("lathe"),
         other: linesOf("other"),
-        undecided: linesOf("undecided")
+        mockups: linesOf("mockup")
     };
 }

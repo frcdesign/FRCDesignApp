@@ -20,8 +20,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   generated parts' meshes are.
 - A check that can't tell says nothing, except that a missing mass is always
   named: a wrong finding sends an agent off to break a good design.
-- A finding names its parts and what to change, since an agent acts on its words
-  alone.
+- A finding's `message` and `fix` are for people, in plain words. What to change
+  in the file is in `inFile`, which only an agent gets, so it names the field.
+- A robot's origin is the middle of its frame, on the floor, with its front toward
+  -Y. The viewer's cube, origin and limits rely on it.
 - Season limits are in the file, never in the code. What a team can make is in
   its `frcdesign.json`, and anything unusual is refused until it's there.
 - A consideration is only accepted with its `state`, so a reason lasts no longer
@@ -38,8 +40,14 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 
 - **Comments are a file each, in the team's repository.** Two people commenting
   at once don't conflict, and they reach teammates and agents as the design does.
-- **A drawing also picks out parts.** An agent gets their names along with the
-  picture, since names are what it can edit.
+- **People pick a comment's parts, and a drawing doesn't.** What's under a drawing
+  goes to the agent apart, as `drawnOn`, since a stroke crosses parts nobody
+  meant.
+- **A mockup is an ordinary entry that isn't designed yet.** It keeps its name and
+  connectors when a real part takes over, so what's on it stays put.
+- **Gears, belts and lightening are plain functions** in
+  `featurescripts/operations/`, which a file's fields call. The features people
+  use have dialogs, queries and defaults an agent would have to guess at.
 - **A model is shown before it's checked.** Checking a whole robot takes seconds,
   so it's a request of its own, and runs in a thread of its own to leave the
   server free to open another assembly meanwhile.

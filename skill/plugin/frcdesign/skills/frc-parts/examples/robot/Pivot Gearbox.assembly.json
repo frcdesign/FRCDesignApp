@@ -1,0 +1,110 @@
+{
+    "format": 1,
+    "name": "Pivot Gearbox",
+    "units": "in",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.25,
+            "outline": [
+                [-1.35, -2.1],
+                [1.35, -2.1],
+                [1.35, 2.1],
+                [-1.35, 2.1]
+            ],
+            "holes": {
+                "output": {
+                    "at": [0, 0],
+                    "diameter": 0.8
+                },
+                "planetary": {
+                    "at": [
+                        [1, 0],
+                        [-1, 0],
+                        [0.7071, -0.7071],
+                        [-0.7071, 0.7071]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [-0.55, -1.7],
+                        [0.55, -1.7],
+                        [-0.55, 1.7],
+                        [0.55, 1.7]
+                    ],
+                    "diameter": 0.266
+                }
+            }
+        },
+        "Gearbox": {
+            "part": "blockPlanetaries/maxPlanetary",
+            "choices": {
+                "inputKit": "STANDARD",
+                "stages": "STAGES_2",
+                "output": "HEX_BORE"
+            },
+            "massKg": 0.537,
+            "on": "Plate",
+            "zAxis": [0, 0, -1],
+            "xAxis": [1, 0, 0]
+        },
+        "Gearbox Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Plate.planetary"
+        },
+        "Pivot Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X60",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Gearbox.inputMateConnector",
+            "flip": true,
+            "fixedTo": ["Gearbox"]
+        },
+        "Output Shaft": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 3.4,
+            "material": "steel",
+            "at": [0, 0, -0.8],
+            "turn": 90,
+            "fixedTo": ["Gearbox"]
+        },
+        "Drive Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T16_STEEL"
+            },
+            "on": "Output Shaft",
+            "at": [0, 0, 1.45],
+            "fixedTo": ["Output Shaft"]
+        }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Drive Sprocket"],
+            "why": "Its chain goes to the intake, so it's in Robot"
+        }
+    ]
+}

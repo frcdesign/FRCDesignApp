@@ -1,14 +1,27 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import {
+    cleanup,
+    fireEvent,
+    screen,
+    waitFor,
+    within
+} from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type { Finding } from "../../../../../skill/src/assembly/report.ts";
-import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    SceneLimits
+} from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
+import { partsUnder, type Screenshot, type Shape } from "../drawing";
+import { outlineAround } from "../guides";
 import { dragAction, wheelZoomsInToward } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
+import { DrawingEditor } from "./drawing-editor";
 
 afterEach(() => {
+    vi.restoreAllMocks();
     localStorage.clear();
     sessionStorage.clear();
 });
@@ -16,12 +29,17 @@ afterEach(() => {
 const tight = (copy: number): Finding => ({
     check: "hole-size",
     severity: "error",
-    parts: [`arm/screws#${copy}`, "plate"],
-    message: `arm/screws#${copy} is 0.19 in across, too big for the 0.188 in hole in plate`
+    parts: [`Arm/Screws#${copy}`, "Plate"],
+    message: `Screws <${copy}> is too big for its hole in Plate`,
+    fix: `Drill the hole for Screws <${copy}> to 0.196 in`
 });
 
-/** A plate, and an arm holding two screws. */
-function show(findings: Finding[] | undefined, comments?: CommentStore) {
+/** A plate in a folder, and an arm holding two screws. */
+function show(
+    findings: Finding[] | undefined,
+    comments?: CommentStore,
+    limits?: SceneLimits
+) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
     const scene = {
@@ -34,28 +52,30 @@ function show(findings: Finding[] | undefined, comments?: CommentStore) {
         ],
         parts: [
             {
-                id: "plate",
-                entry: "plate",
+                id: "Plate",
+                entry: "Plate",
                 category: "plate",
                 model: 0,
                 placed
             },
             {
-                id: "arm/screws#1",
-                entry: "arm/screws",
+                id: "Arm/Screws#1",
+                entry: "Arm/Screws",
                 category: "cots",
                 model: 1,
                 placed
             },
             {
-                id: "arm/screws#2",
-                entry: "arm/screws",
+                id: "Arm/Screws#2",
+                entry: "Arm/Screws",
                 category: "cots",
                 model: 1,
                 placed
             }
         ],
-        assemblies: [{ id: "arm", name: "Arm", file: "arm.assembly.json" }]
+        assemblies: [{ id: "Arm", name: "Arm", file: "arm.assembly.json" }],
+        folders: [{ id: "Drivetrain", entries: ["Plate"] }],
+        limits
     } as unknown as AssemblyScene;
     const onOpen = vi.fn();
     renderWithProviders(
@@ -68,7 +88,8 @@ function show(findings: Finding[] | undefined, comments?: CommentStore) {
                     joints: [],
                     parts: 3,
                     massGrams: 453.59237,
-                    massUnknown: ["arm/screws"],
+                    massUnknown: ["Arm/Screws"],
+                    mockups: [],
                     sizeMm: {}
                 }
             }
@@ -91,53 +112,141 @@ const row = (label: string) =>
 const expand = (label: string) =>
     fireEvent.click(within(row(label)).getAllByRole("button")[0]);
 
-it("lists a problem its copies share once, and picks their parts", () => {
+const isPicked = (label: string) => row(label).dataset.selected === "true";
+
+const choose = async (label: string, item: string) => {
+    fireEvent.contextMenu(row(label));
+    fireEvent.click(await screen.findByRole("menuitem", { name: item }));
+};
+
+/** Its corner's buttons have only icons: view options, the mouse, then fit. */
+const openViewOptions = () =>
+    fireEvent.click(screen.getAllByRole("button").at(-3)!);
+
+it("lists a problem its copies share once, with how to fix it, and picks their parts", () => {
     show([tight(1), tight(2)]);
     expect(screen.getByText("At least 1.00 lb")).toBeDefined();
     fireEvent.click(screen.getByText("Problems"));
 
-    const problem = screen.getByText(/too big for/);
-    expect(problem.textContent).toBe(
-        "arm/screws is 0.19 in across, too big for the 0.188 in hole in plate"
+    expect(
+        screen.getByText("Drill the hole for Screws to 0.196 in")
+    ).toBeDefined();
+    fireEvent.click(
+        screen.getByText("Screws is too big for its hole in Plate")
     );
-    fireEvent.click(problem);
-    expect(screen.getByText("plate, arm/screws")).toBeDefined();
+    expect(screen.getByText("Plate, Screws")).toBeDefined();
 });
 
 it("lists an assembly's parts under it, and its copies under them", () => {
     show([]);
-    expect(screen.queryByTitle("screws")).toBeNull();
-    expand("arm");
-    fireEvent.click(row("screws"));
+    expect(screen.queryByTitle("Screws")).toBeNull();
+    expand("Arm");
+    fireEvent.click(row("Screws"));
     expect(screen.getByText("WCP-0253")).toBeDefined();
-    expect(row("arm").dataset.selected).toBe("true");
+    expect(isPicked("Arm")).toBe(true);
 
-    expand("screws");
-    fireEvent.click(row("screws#2"));
-    expect(row("screws#2").dataset.selected).toBe("true");
-    expect(row("screws").dataset.selected).toBeUndefined();
+    expand("Screws");
+    fireEvent.click(row("Screws <2>"));
+    expect(isPicked("Screws <1>")).toBe(true);
+    expect(isPicked("Screws <2>")).toBe(false);
+    expect(isPicked("Screws")).toBe(false);
+});
+
+it("lists a folder's parts under it, and picks them together", () => {
+    show([]);
+    expect(screen.queryByTitle("Plate")).toBeNull();
+    fireEvent.click(row("Drivetrain"));
+    expand("Drivetrain");
+    expect(isPicked("Plate")).toBe(true);
+});
+
+it("adds each part clicked, until a space clears them", () => {
+    show([]);
+    expand("Drivetrain");
+    fireEvent.click(row("Plate"));
+    fireEvent.click(row("Arm"));
+    expect(screen.getByText("Plate, Screws")).toBeDefined();
+    fireEvent.click(row("Arm"));
+    expect(isPicked("Plate")).toBe(true);
+    expect(isPicked("Arm")).toBe(false);
+
+    fireEvent.keyDown(screen.getByPlaceholderText("Search instances"), {
+        key: " "
+    });
+    expect(isPicked("Plate")).toBe(true);
+    fireEvent.keyDown(document.body, { key: " " });
+    expect(isPicked("Plate")).toBe(false);
 });
 
 it("shows only the parts got one way, wherever they are", () => {
     show([]);
     fireEvent.click(screen.getByPlaceholderText("All categories"));
     fireEvent.click(screen.getByText("COTS (2)"));
-    expect(screen.queryByTitle("plate")).toBeNull();
-    expect(row("screws").dataset.selected).toBe("true");
+    expect(screen.queryByTitle("Drivetrain")).toBeNull();
+    expect(isPicked("Screws")).toBe(true);
 });
 
-it("hides a part, and shows it again", () => {
+it("hides a part's every instance from its menu, and shows them again", async () => {
     show([]);
-    fireEvent.click(row("plate"));
-    fireEvent.click(screen.getByText("Hide"));
+    expand("Arm");
+    expand("Screws");
+    await choose("Screws <1>", "Hide all instances");
+    // Its row, its copies', and the assembly of nothing else
+    const hidden = ["Arm", "Screws", "Screws <1>", "Screws <2>"];
+    for (const label of hidden) {
+        expect(within(row(label)).getByText(label).style.opacity).toBe("0.5");
+    }
     fireEvent.click(screen.getByText("Show all"));
-    expect(screen.queryByText("Show all")).toBeNull();
+    expect(within(row("Screws")).getByText("Screws").style.opacity).toBe("1");
 });
 
-it("opens an assembly by itself", () => {
+it("hides and shows a part from its row's eye", () => {
+    show([]);
+    expand("Drivetrain");
+    const eye = () => within(row("Plate")).getAllByRole("button").at(-1)!;
+    fireEvent.click(eye());
+    expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("0.5");
+    expect(isPicked("Plate")).toBe(false);
+    fireEvent.click(eye());
+    expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("1");
+});
+
+it("hides everything in a folder from its menu", async () => {
+    show([]);
+    await choose("Drivetrain", "Hide");
+    expand("Drivetrain");
+    expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("0.5");
+});
+
+it("opens an assembly by itself", async () => {
     const onOpen = show([]);
-    fireEvent.doubleClick(row("arm"));
+    fireEvent.doubleClick(row("Arm"));
     expect(onOpen).toHaveBeenCalledWith("arm.assembly.json");
+    await choose("Arm", "Open Arm");
+    expect(onOpen).toHaveBeenCalledTimes(2);
+});
+
+it("offers the extension limits only where the assembly has them", async () => {
+    show([]);
+    openViewOptions();
+    expect(await screen.findByLabelText("Origin")).toBeDefined();
+    expect(screen.queryByLabelText("Extension limits")).toBeNull();
+    cleanup();
+
+    const frame: [number, number][] = [
+        [0, 0],
+        [1, 0],
+        [1, 1]
+    ];
+    show([], undefined, { frame, reach: 0.3 });
+    openViewOptions();
+    fireEvent.click(await screen.findByLabelText("Extension limits"));
+    expect(JSON.parse(localStorage.getItem("assembly-viewer-guides")!)).toEqual(
+        {
+            hasOrigin: true,
+            hasLimits: true
+        }
+    );
 });
 
 it("moves the view as each program does", () => {
@@ -166,26 +275,105 @@ it("moves the view as each program does", () => {
     );
 });
 
-it("comments on what's picked, by the name its copies share", async () => {
+it("comments on what's picked, with no screenshot", async () => {
     const add = vi.fn(() => Promise.resolve());
     show([], { comments: [], add, reply: vi.fn(), pictureUrl: () => "" });
-    expand("arm");
-    fireEvent.click(row("screws"));
-    fireEvent.click(screen.getByText("Comment"));
+    expand("Arm");
+    await choose("Screws", "Comment");
     fireEvent.change(screen.getByPlaceholderText("What should change?"), {
         target: { value: "Use longer ones" }
     });
-    fireEvent.click(screen.getByText("Comment"));
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
     await waitFor(() =>
         expect(add).toHaveBeenCalledWith(
             expect.objectContaining({
                 text: "Use longer ones",
-                parts: ["arm/screws"],
+                parts: ["Arm/Screws"],
+                picture: undefined,
+                drawnOn: undefined,
                 pose: "start"
             })
         )
     );
     expect(await screen.findByText("No comments yet")).toBeDefined();
+});
+
+/** 100 by 100 pixels: a part on its left half, and another on its right. */
+const screenshot: Screenshot = {
+    picture: document.createElement("canvas"),
+    width: 100,
+    height: 100,
+    view: { direction: [0, -1, 0], target: [0, 0, 0], height: 1 },
+    pose: "start",
+    partAt: (x) => (x < 50 ? "Left" : "Right")
+};
+
+it("draws on a screenshot, and takes it back", async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    HTMLElement.prototype.setPointerCapture = vi.fn();
+    const onDone = vi.fn();
+    renderWithProviders(
+        <DrawingEditor
+            screenshot={screenshot}
+            shapes={[]}
+            onDone={onDone}
+            onCancel={vi.fn()}
+        />
+    );
+    fireEvent.click(await screen.findByText("Text"));
+    const canvas = document.querySelector("canvas")!;
+    canvas.getBoundingClientRect = () => new DOMRect(0, 0, 200, 200);
+    const write = (text: string) => {
+        fireEvent.pointerDown(canvas, { button: 0, clientX: 20, clientY: 40 });
+        const input = screen.getByPlaceholderText("Text");
+        fireEvent.change(input, { target: { value: text } });
+        fireEvent.keyDown(input, { key: "Enter" });
+    };
+    write("Longer");
+    write("Wrong");
+    fireEvent.click(screen.getByText("Undo"));
+    fireEvent.click(screen.getByText("Done"));
+    expect(onDone).toHaveBeenCalledWith([
+        expect.objectContaining({ kind: "text", text: "Longer", at: [10, 20] })
+    ]);
+});
+
+it("finds the parts a drawing is about", () => {
+    const color = "red";
+    const under = (shape: Shape) => partsUnder([shape], screenshot);
+    expect(
+        under({ kind: "arrow", color, from: [10, 10], to: [90, 10] })
+    ).toEqual(["Right"]);
+    expect(under({ kind: "box", color, from: [48, 100], to: [0, 0] })).toEqual([
+        "Left"
+    ]);
+    // Mostly within neither, so the most seen
+    expect(
+        under({ kind: "circle", color, from: [40, 40], to: [80, 80] })
+    ).toEqual(["Right"]);
+    expect(under({ kind: "text", color, at: [10, 10], text: "Here" })).toEqual(
+        []
+    );
+});
+
+it("draws the extension limits as far out from a corner as from a side", () => {
+    const outline = outlineAround(
+        [
+            [0, 0],
+            [2, 0],
+            [2, 2],
+            [0, 2]
+        ],
+        1
+    );
+    const far = outline.map(([x, y]) =>
+        Math.hypot(
+            x - Math.min(2, Math.max(0, x)),
+            y - Math.min(2, Math.max(0, y))
+        )
+    );
+    for (const each of far) expect(each).toBeCloseTo(1);
+    expect(Math.max(...outline.map(([x]) => x))).toBeCloseTo(3);
 });
 
 it("shows a comment's parts and replies, and resolves it", async () => {
@@ -194,7 +382,7 @@ it("shows a comment's parts and replies, and resolves it", async () => {
         id: "abcdefgh",
         file: "robot.assembly.json",
         status: "open",
-        parts: ["arm/screws"],
+        parts: ["Arm/Screws"],
         hasPicture: false,
         messages: [
             { by: "team", at, text: "Too short" },
@@ -212,7 +400,7 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     fireEvent.click(screen.getByText("Too short"));
     expect(screen.getByText("Which ones?")).toBeDefined();
     expect(screen.getByText("AI")).toBeDefined();
-    expect(screen.getByText("Hide")).toBeDefined();
+    expect(screen.getByText("WCP-0253")).toBeDefined();
 
     fireEvent.click(screen.getByText("Resolve"));
     await waitFor(() =>
@@ -225,7 +413,7 @@ it("shows a comment's parts and replies, and resolves it", async () => {
 
 it("shows an assembly before it's checked", () => {
     show(undefined);
-    expect(row("plate")).toBeDefined();
+    expect(row("Arm")).toBeDefined();
     expect(screen.getByText("At least 1.00 lb")).toBeDefined();
     fireEvent.click(screen.getByText("Problems"));
     expect(screen.queryByText("No problems found")).toBeNull();

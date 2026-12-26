@@ -35,10 +35,11 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     }
                 />
             )}
-            {groupCopies(findings).map(([message, group]) => (
+            {groupCopies(findings).map(({ message, fix, group }) => (
                 <NavLink
-                    key={message}
+                    key={`${message} ${fix}`}
                     label={message}
+                    description={fix}
                     leftSection={
                         <StatusIcon
                             status={findingStatus(group[0])}
@@ -58,9 +59,9 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     my="xs"
                 />
             )}
-            {groupCopies(accepted).map(([message, group]) => (
+            {groupCopies(accepted).map(({ message, fix, group }) => (
                 <NavLink
-                    key={message}
+                    key={`${message} ${fix}`}
                     label={message}
                     description={group[0].why}
                     rightSection={<Count of={group} />}
@@ -81,15 +82,28 @@ function Count(props: CountProps): ReactNode {
     return length > 1 && <Text c={StatusColor.DIMMED}>×{length}</Text>;
 }
 
-/** Findings by message, those that differ only in the copy, such as `screws#2`, as one. */
-function groupCopies<T extends Finding>(findings: T[]): [string, T[]][] {
-    const groups = new Map<string, T[]>();
+interface FindingGroup<T> {
+    message: string;
+    fix?: string;
+    group: T[];
+}
+
+/** Findings that differ only in the copy, such as `Screws <2>`, as one. */
+function groupCopies<T extends Finding>(findings: T[]): FindingGroup<T>[] {
+    const groups = new Map<string, FindingGroup<T>>();
     for (const finding of findings) {
-        const message = finding.message.replace(/#\d+/g, "");
-        groups.set(message, [...(groups.get(message) ?? []), finding]);
+        const message = withoutCopies(finding.message);
+        const fix = finding.fix && withoutCopies(finding.fix);
+        const key = `${message}\n${fix}`;
+        const { group } = groups.get(key) ?? { group: [] };
+        groups.set(key, { message, fix, group: [...group, finding] });
     }
-    return [...groups].map(([message, group]) => [
-        group.length > 1 ? message : group[0].message,
-        group
-    ]);
+    return [...groups.values()].map((each) => {
+        const { message, fix } = each.group[0];
+        return each.group.length > 1 ? each : { ...each, message, fix };
+    });
+}
+
+function withoutCopies(text: string): string {
+    return text.replace(/ <\d+>/g, "");
 }
