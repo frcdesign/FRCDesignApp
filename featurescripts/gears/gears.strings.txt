@@ -2,7 +2,7 @@ Generated from gears.fs by `fs gen` -- DO NOT EDIT
 
 Gear
 ====
-A gear from FRCDesign's library, centered on the origin.
+A gear.
 FeatureScript by Alex Kempen.
 
 Dialog

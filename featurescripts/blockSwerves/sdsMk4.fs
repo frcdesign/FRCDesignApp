@@ -85,5 +85,5 @@ export function buildSdsMk4(context is Context, id is Id, definition is map)
                 "bump" : vector(-1, 0)
             });
     buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
-    finishSdsModule(context, id, ORIGIN, "MK4 Swerve Module");
+    finishSdsModule(context, id, ORIGIN, { "name" : "MK4 Swerve Module", "url" : "https://www.swervedrivespecialties.com/products/mk4-swerve-module" });
 }

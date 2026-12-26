@@ -284,7 +284,8 @@
           "name": "Elevator Bearing Block (Long Spacers)",
           "vendor": "SDS",
           "material": "Aluminum - 6061",
-          "mass": 0.1179340162
+          "mass": 0.1179340162,
+          "url": "https://www.swervedrivespecialties.com/products/billet-elevator-bearing-block"
         },
         {
           "values": {
@@ -294,7 +295,8 @@
           "name": "Elevator Bearing Block (Short Spacers)",
           "vendor": "SDS",
           "material": "Aluminum - 6061",
-          "mass": 0.1133980925
+          "mass": 0.1133980925,
+          "url": "https://www.swervedrivespecialties.com/products/billet-elevator-bearing-block"
         },
         {
           "values": {

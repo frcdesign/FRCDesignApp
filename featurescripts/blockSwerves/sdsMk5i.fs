@@ -56,6 +56,7 @@ export function buildSdsMk5i(context is Context, id is Id, definition is map)
     const lobe = 1.225 * inch;
     buildMk5(context, id, {
                 "name" : "MK5i Swerve Module",
+                "url" : "https://www.swervedrivespecialties.com/products/mk5i-swerve-module",
                 "origin" : ORIGIN,
                 "plate" : plate,
                 "rails" : [rail, mirrorOutline(rail)],

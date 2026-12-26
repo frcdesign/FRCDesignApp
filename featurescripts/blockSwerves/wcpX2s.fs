@@ -179,6 +179,7 @@ export function buildWcpX2s(context is Context, id is Id, definition is map)
                             WcpX2sStyle.X2S_RIGHT : "Swerve X2S Right Module",
                             WcpX2sStyle.X2ST_LEFT : "Swerve X2St Left Module",
                             WcpX2sStyle.X2ST_RIGHT : "Swerve X2St Right Module" }[definition.style],
+                "url" : isX2st ? "https://wcproducts.com/products/swerve-x2st" : "https://wcproducts.com/products/swerve-x2-s",
                 "mount" : { "point" : LEG_HOLES[1], "height" : FRAME_BOTTOM, "normal" : Z_DIRECTION }
             });
 }

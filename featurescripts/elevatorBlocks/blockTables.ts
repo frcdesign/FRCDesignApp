@@ -297,6 +297,13 @@ export const STUDIOS = {
     })
 };
 
+// SDS gives its block no part number
+function blockPage({ vendor, partNumber }: Block): string | undefined {
+    return vendor === "SDS"
+        ? "https://www.swervedrivespecialties.com/products/billet-elevator-bearing-block"
+        : productPage(vendor, partNumber);
+}
+
 /** One configuration of the studio: its inputs' options, and the part it makes. */
 export class Record_ {
     constructor(
@@ -315,7 +322,7 @@ export class Record_ {
             partNumber: this.block.partNumber,
             material: this.block.material === "STEEL" ? "Steel" : "Aluminum - 6061",
             mass: this.block.mass,
-            url: productPage(this.block.vendor, this.block.partNumber)
+            url: blockPage(this.block)
         });
     }
 }
@@ -340,6 +347,7 @@ function blockFields(block: Block): string {
         name: string(block.name),
         vendor: string(ElevatorBlockVendor.names![block.vendor]!),
         ...(block.partNumber ? { partNumber: string(block.partNumber) } : {}),
+        ...(blockPage(block) ? { url: string(blockPage(block)!) } : {}),
         material: string(block.material ?? "ALUMINUM"),
         color: string(block.color),
         mass: `${number(Number(block.mass.toPrecision(6)))} * kilogram`

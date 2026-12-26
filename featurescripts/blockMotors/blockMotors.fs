@@ -13,7 +13,7 @@ export import(path : "blockMotors/blockMotor.fs", version : "");
  * Each has a mate connector at the center of its mounting face, pointing along its shaft.
  */
 annotation { "Feature Type Name" : "Block motor",
-        "Feature Type Description" : "A low-detail motor from FRCDesign's library, its mounting face at the origin." ~ CREDIT }
+        "Feature Type Description" : "A low-detail motor." ~ CREDIT }
 export const blockMotor = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -59,6 +59,7 @@ function setMotorProperties(context is Context, body is Query, motor is map, pow
 {
     const boardMass = powerpoleBoard && motor.boardMass != undefined ? motor.boardMass : 0 * kilogram;
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : motor.name });
+    setDescription(context, body, motor);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : motor.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : motor.partNumber });
     // Its housing's; its published weight overrides what that would weigh

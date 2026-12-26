@@ -77,6 +77,7 @@ export function buildSdsMk5n(context is Context, id is Id, definition is map)
     const sided = outline => mirrored ? mirrorOutline(outline) : outline;
     buildMk5(context, id, {
                 "name" : "MK5n Swerve Module",
+                "url" : "https://www.swervedrivespecialties.com/products/mk5n-swerve-module",
                 "origin" : ORIGIN,
                 "plate" : sided(plate),
                 "rails" : [sided(armRail), sided(motorRail)],

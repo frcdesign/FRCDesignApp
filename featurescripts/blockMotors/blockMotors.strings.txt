@@ -2,7 +2,7 @@ Generated from blockMotors.fs by `fs gen` -- DO NOT EDIT
 
 Block motor
 ===========
-A low-detail motor from FRCDesign's library, its mounting face at the origin.
+A low-detail motor.
 FeatureScript by Alex Kempen.
 
 Dialog

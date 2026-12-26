@@ -18,7 +18,7 @@ export import(path : "pulleys/pulleyTables.gen.fs", version : "");
  * connector is at the origin, with Z along the axis and X toward +X, and ones on its +Z and -Z ends point out of it.
  */
 annotation { "Feature Type Name" : "Pulley",
-        "Feature Type Description" : "A pulley from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A pulley." ~ CREDIT }
 export const libraryPulley = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

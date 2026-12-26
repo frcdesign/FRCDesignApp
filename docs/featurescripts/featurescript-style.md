@@ -181,8 +181,8 @@ optional selection (Stop reference). Don't describe a parameter just to restate 
 optional, or explain a standard term (Module, Diametral pitch, Helix angle, Center to center adjustment).
 
 A library part's feature is described by what it makes alone ("A bushing."): not that it's from the library, nor where
-its origin or mate connector is. The part's own Description is its product page, or else its name, as most of
-FRCDesignLib's are.
+its origin or mate connector is. The part's own Description is its product page, or else its name, as FRCDesignLib's
+are: set it with `setDescription`, and give every part a vendor sells its page.
 
 ## Vendor goes first
 

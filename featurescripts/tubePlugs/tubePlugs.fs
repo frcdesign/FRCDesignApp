@@ -245,7 +245,7 @@ predicate isHoleSurface(cylinder is Cylinder, axis is CoordSystem, diameter is V
 function setTubePlugProperties(context is Context, body is Query, plug is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : plug.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : plug.name });
+    setDescription(context, body, plug);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : plug.vendor });
     if (plug.partNumber != undefined)
     {

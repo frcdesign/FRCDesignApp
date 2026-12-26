@@ -2,7 +2,7 @@ Generated from sprockets.fs by `fs gen` -- DO NOT EDIT
 
 Sprocket
 ========
-A sprocket from FRCDesign's library, centered on the origin.
+A sprocket.
 FeatureScript by Alex Kempen.
 
 Dialog

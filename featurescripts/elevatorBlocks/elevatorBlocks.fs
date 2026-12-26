@@ -78,7 +78,7 @@ const BUILDERS = {
 function setBlockProperties(context is Context, body is Query, block is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : block.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : block.name });
+    setDescription(context, body, block);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : block.vendor });
     if (block.partNumber != undefined)
     {

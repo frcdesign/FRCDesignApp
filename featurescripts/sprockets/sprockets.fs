@@ -26,7 +26,7 @@ import(path : "sprockets/sprocketCutouts.fs", version : "");
 const PAST = 0.05 * inch;
 
 annotation { "Feature Type Name" : "Sprocket",
-        "Feature Type Description" : "A sprocket from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A sprocket." ~ CREDIT }
 export const librarySprocket = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

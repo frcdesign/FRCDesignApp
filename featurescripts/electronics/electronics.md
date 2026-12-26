@@ -35,7 +35,8 @@ messages of its own.
 | SPARK MAX | SPARK MAX Brushless Motor Controller | REV | REV-11-2158 | 113 g | REV's STEP file |
 | Mini Power Module | Mini Power Module (MPM) | REV | REV-11-1956 | 57 g, estimated | REV's STEP file |
 
-Names are FRCDesignLib's, and a part's Description is its name, as FRCDesignLib's are. The mass is always an override: a simplified device's volume doesn't give its weight.
+Names are FRCDesignLib's, and each Description is its product page. The mass is always an override: a simplified
+device's volume doesn't give its weight.
 
 ## How it works
 

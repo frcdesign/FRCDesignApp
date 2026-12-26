@@ -268,12 +268,14 @@ const storeOf = ({ vendor }: Motor): string => STORE_IDS[vendor] ?? vendor;
 
 function motorFields(motor: Motor): string {
     const { name, vendor, partNumber, mass, boardMass, shape } = motor;
+    const url = productPage(storeOf(motor), partNumber);
     const { back, flats, bump, slant, boss, shaft } = shape;
     return fields(
         {
             name: string(name),
             vendor: string(vendor),
             partNumber: string(listedPartNumber(storeOf(motor), partNumber)),
+            url: url && string(url),
             mass: `${pyRound(mass, 4)} * kilogram`,
             boardMass: boardMass === undefined ? undefined : `${boardMass} * kilogram`,
             frontDiameter: mm(shape.frontDiameter),

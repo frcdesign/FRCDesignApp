@@ -108,5 +108,5 @@ export function buildSdsMk4c(context is Context, id is Id, definition is map)
                 "lPlate" : definition.lPlate,
                 "customSpacing" : definition.lPlateSpacing
             });
-    finishSdsModule(context, id, ORIGIN, "MK4c Swerve Module");
+    finishSdsModule(context, id, ORIGIN, { "name" : "MK4c Swerve Module", "url" : "https://www.swervedrivespecialties.com/products/mk4c-swerve-module" });
 }

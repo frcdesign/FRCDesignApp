@@ -224,6 +224,7 @@ export function buildWcpX2(context is Context, id is Id, definition is map)
 
     finishModule(context, id, frame, {
                 "name" : layout.name,
+                "url" : layout.url,
                 "mount" : { "point" : onTube ? vector(0.5, 2.5) * inch : vector(-0.5, 5.5) * inch, "height" : 0 * inch, "normal" : -Z_DIRECTION }
             });
 }
@@ -266,6 +267,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
     {
         return mergeMaps(standing, {
                     "name" : "Swerve X2 Module",
+                    "url" : "https://wcproducts.com/products/swerve-x2",
                     "mirrored" : false,
                     "drive" : { "center" : DRIVE_MOTOR, "bump" : vector(-1, 1) },
                     "steer" : { "center" : STEER_MOTOR, "bump" : vector(1, -1) }
@@ -275,6 +277,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
     {
         return mergeMaps(standing, {
                     "name" : configuration == WcpX2Configuration.X2_RIGHT ? "Swerve X2 Right Module" : "Swerve X2 Left Module",
+                    "url" : "https://wcproducts.com/products/swerve-x2",
                     "mirrored" : configuration == WcpX2Configuration.X2_LEFT,
                     // Its drive motor is the X2's across the module's center line
                     "drive" : { "center" : vector(2 * CENTER[0] - DRIVE_MOTOR[0], DRIVE_MOTOR[1]), "bump" : vector(-1, 1) },
@@ -293,6 +296,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
         const firstHoles = { "outer" : [45, 75, 105], "inner" : [-15, 45, 105, 165] };
         return mergeMaps(hanging, {
                     "name" : "Swerve X2i Module",
+                    "url" : "https://wcproducts.com/products/swerve-x2i",
                     "mirrored" : false,
                     "hangingBeside" : true,
                     "steer" : { "center" : FIRST_MOTOR, "bump" : vector(-1, 0) },
@@ -313,6 +317,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
     {
         return mergeMaps(hanging, {
                     "name" : configuration == WcpX2Configuration.X2T_RIGHT ? "Swerve X2t Right Module" : "Swerve X2t Left Module",
+                    "url" : "https://wcproducts.com/products/swerve-x2t",
                     "mirrored" : configuration == WcpX2Configuration.X2T_LEFT,
                     "gusset" : true,
                     "steer" : { "center" : X2T_SECOND_MOTOR, "bump" : vector(1, 0) },
@@ -358,6 +363,7 @@ export function x2Module(configuration is WcpX2Configuration) returns map
         ];
     return mergeMaps(hanging, {
                 "name" : configuration == WcpX2Configuration.X2C_RIGHT ? "Swerve X2c Right Module" : "Swerve X2c Left Module",
+                "url" : "https://wcproducts.com/products/swerve-x2c",
                 "mirrored" : configuration == WcpX2Configuration.X2C_LEFT,
                 "steer" : { "center" : X2C_SECOND_MOTOR, "bump" : vector(0, 1) },
                 "deck" : {

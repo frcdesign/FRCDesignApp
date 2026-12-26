@@ -67,3 +67,9 @@ export const COPPER = STANDARD_COLORS[StandardColor.COPPER];
 export const BEARING_RECESS = STANDARD_COLORS[StandardColor.BEARING_RECESS];
 /** Light blue: what a feature highlights on a part, like Linear stock's tied holes. */
 export const HIGHLIGHT_BLUE = STANDARD_COLORS[StandardColor.LIGHT_BLUE];
+
+/** Sets a library part's Description, as FRCDesignLib's have it: the page selling it (`url`), or else its `name`. */
+export function setDescription(context is Context, body is Query, part is map)
+{
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : part.url ?? part.name });
+}

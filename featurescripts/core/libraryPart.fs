@@ -6,6 +6,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
  * its vendor's model in layers, turned profiles and cuts, with a mate connector on its axis and one on each end.
  */
 export import(path : "core/sketchData.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 
 /**
  * The XZ plane, with the sketch's X out from the Z axis and its Y along it: where a part's profiles about its axis are
@@ -142,19 +143,16 @@ export function addEndConnectors(context is Context, id is Id, body is Query, or
 }
 
 /**
- * A library part's properties, from its table's entry: its `name`, `vendor`, `partNumber`, and its product page
- * (`url`) as its Description; `material` and `appearance`. Where its vendor publishes its weight (`mass`), that is
- * its mass override.
+ * A library part's properties, from its table's entry: its `name`, `vendor`, `partNumber`, Description (see
+ * `setDescription`), `material` and `appearance`. Where its vendor publishes its weight (`mass`), that is its mass
+ * override.
  */
 export function setPartProperties(context is Context, body is Query, entry is map, partMaterial is Material, appearance is Color)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : entry.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : entry.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : entry.partNumber });
-    if (entry.url != undefined)
-    {
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : entry.url });
-    }
+    setDescription(context, body, entry);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : partMaterial });
     if (entry.mass != undefined)
     {

@@ -2,7 +2,7 @@ Generated from pulleys.fs by `fs gen` -- DO NOT EDIT
 
 Pulley
 ======
-A pulley from FRCDesign's library, centered on the origin.
+A pulley.
 FeatureScript by Alex Kempen.
 
 Dialog

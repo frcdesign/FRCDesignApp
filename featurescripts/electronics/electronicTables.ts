@@ -219,12 +219,13 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 // FeatureScript
 
-function deviceFields({ builder, name, vendor, partNumber, material, color, mass }: Device): string {
+function deviceFields({ builder, name, vendor, partNumber, url, material, color, mass }: Device): string {
     return fsFields({
         builder: string(builder),
         name: string(name),
         vendor: string(ElectronicVendor.names![vendor]!),
         partNumber: string(partNumber),
+        url: string(url),
         material,
         color,
         mass: `${number(Number(mass.toPrecision(6)))} * kilogram`

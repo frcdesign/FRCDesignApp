@@ -353,9 +353,9 @@ export function cutSdsTopScrews(context is Context, id is Id, targets is Query, 
 
 /**
  * Joins everything a module's builder made under `id` into one part, with a mate connector at the world origin and one
- * on its frame corner facing the frame, and names it.
+ * on its frame corner facing the frame, and sets its `module`'s `name` and `url`.
  */
-export function finishSdsModule(context is Context, id is Id, origin is Vector, name is string)
+export function finishSdsModule(context is Context, id is Id, origin is Vector, module is map)
 {
     uniteSolids(context, id + "unite", solidsOf(id));
     const body = solidsOf(id);
@@ -368,7 +368,8 @@ export function finishSdsModule(context is Context, id is Id, origin is Vector, 
                 "owner" : body
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : name });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : module.name });
+    setDescription(context, body, module);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "Swerve Drive Specialties" });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : LIGHT_GRAY });
 }

@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 import(path : "electronics/limelightElectronics.fs", version : "");
 import(path : "electronics/powerElectronics.fs", version : "");
 import(path : "electronics/revElectronics.fs", version : "");
@@ -56,7 +57,7 @@ const BUILDERS = {
 function setDeviceProperties(context is Context, body is Query, device is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : device.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : device.name });
+    setDescription(context, body, device);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : device.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : device.partNumber });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : device.material });

@@ -245,6 +245,7 @@ function deleteSketches(context is Context, id is Id)
  * @param definition {{
  *      @field name {string}
  *      @field vendor {string}
+ *      @field url {string} : The page selling it.
  *      @field frameCorner {Vector} : The frame corner, on top of the frame, in 3D.
  * }}
  */
@@ -262,6 +263,7 @@ export function finishModule(context is Context, id is Id, definition is map) re
                 "owner" : body
             });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : definition.name });
+    setDescription(context, body, definition);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : definition.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });
     return body;

@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "wheels/wheelTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
@@ -24,7 +25,7 @@ import(path : "wheels/stealthWheel.fs", version : "");
  * pointing out.
  */
 annotation { "Feature Type Name" : "Wheel",
-        "Feature Type Description" : "A wheel from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A wheel." ~ CREDIT }
 export const libraryWheel = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -131,6 +132,7 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
 function setWheelProperties(context is Context, body is Query, wheel is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : wheel.name });
+    setDescription(context, body, wheel);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : wheel.vendor });
     if (wheel.partNumber != undefined)
     {

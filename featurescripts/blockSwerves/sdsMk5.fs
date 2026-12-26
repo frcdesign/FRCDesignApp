@@ -131,7 +131,7 @@ export function buildMk5(context is Context, id is Id, module is map, lPlate is 
         }
     }
 
-    finishSdsModule(context, id, origin, module.name);
+    finishSdsModule(context, id, origin, module);
 }
 
 /** The points of the line tangent to each circle a boundary goes round, counterclockwise, and the arcs between them. */

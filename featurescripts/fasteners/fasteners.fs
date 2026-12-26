@@ -1163,8 +1163,8 @@ export function rivetDome(size is map) returns map
 
 /**
  * Sets a part's properties from its table entry (see fastenerTables.ts's `Record`): its name, its vendor and part
- * number, and a link to buy it where it has them, and its material and its finish's appearance. FRCDesignApp indexes
- * the same records, so these are the only properties set.
+ * number where it has them, its Description (see `setDescription`), and its material and its finish's appearance.
+ * FRCDesignApp indexes the same records, so these are the only properties set.
  */
 function setFastenerProperties(context is Context, body is Query, entry is map)
 {
@@ -1177,10 +1177,7 @@ function setFastenerProperties(context is Context, body is Query, entry is map)
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : entry.partNumber });
     }
-    if (entry.url != undefined)
-    {
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : entry.url });
-    }
+    setDescription(context, body, entry);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : entry.material });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : entry.appearance });
 }
