@@ -20,12 +20,12 @@ import type { Interpreter } from "./interpreter.ts";
 import { evaluations, type Operation } from "./evaluations.ts";
 import { boolean, coordSystem, enumName, field, idParts, items, line, makerOf, motion, number, OperationError, optionalNumber, plane, vec3, type FeatureId } from "./geometry-values.ts";
 import { keyOfId, modelOf, POINT_TOLERANCE, type GeometryModel, type Shown } from "./model.ts";
-import { booleanOperation, chamfer, constructionPlane, extrude, fillet, offsetFace, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
+import { booleanOperation, chamfer, constructionPlane, draft, extrude, fillet, offsetFace, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
 import { evaluateQuery, matches } from "./queries.ts";
 import { RecordedSketch } from "./sketch.ts";
 import { sketchRegions, toPiece } from "./regions.ts";
 import type { EntityKind, Frame } from "./solids.ts";
-import { add, cross, scale } from "./vectors.ts";
+import { add, cross, norm, scale, unit } from "./vectors.ts";
 import { Sketch } from "./builtins.ts";
 import { FSArray, FSMap, keyOf, untag, type Value } from "./values.ts";
 
@@ -314,6 +314,16 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         // Two offsets, or an angle, are measured from one of an edge's faces, and which one Onshape takes isn't known
         if (type !== "EQUAL_OFFSETS") throw new OperationError(`A chamfer by ${type} isn't supported`);
         chamfer(model, idParts(args[1]), ids(model, d.getStr("entities")), number(d.getStr("width")), boolean(d.getStr("tangentPropagation")));
+        return undefined;
+    });
+    setOperation("opDraft", (_, model, args) => {
+        const d = definitionOf(args);
+        const type = enumName(d.getStr("draftType"));
+        if (type !== "REFERENCE_SURFACE") throw new OperationError(`A draft by ${type} isn't supported`);
+        const [neutral, normal] = plane(d.getStr("referenceSurface"));
+        const pull = unit(vec3(d.getStr("pullVec")));
+        if (norm(cross(normal, pull)) > 1e-9) throw new OperationError("A draft's reference plane must be across its pull direction");
+        draft(model, ids(model, d.getStr("draftFaces")), pull, neutral, number(d.getStr("angle")));
         return undefined;
     });
     setOperation("opSplitPart", (_, model, args) => {

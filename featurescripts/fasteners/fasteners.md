@@ -150,7 +150,7 @@ and where it's sold both ways needs several.
 4. Adds the mate connector, deletes the sketches, names the part, and colors a nylock's insert white.
 
 `fastenerRetainer` makes e-clips and retaining rings, its Type, named for the shaft each goes on. FRC's e-clips are
-FRCDesign's E-Clip's: 2 mm, 3/16 in, 3/8 in, and 1/2 in, from McMaster-Carr and from WCP (2 mm) or AndyMark (the rest); its
+FRCDesign's E-Clip's: 2 mm, 3/16 in, 3/8 in, and 1/2 in, from McMaster-Carr and from WCP (2 mm) or AndyMark (1/2 in); its
 bowed one, unused, is left out. Its retaining rings are FRCDesign's External Retaining Ring's: 3/8 in and 1/2 in, from
 McMaster-Carr and WCP. Both are measured from the models FRCDesign's derive. FTC has e-clips alone, so its studio has no
 Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.md). Generic has every size. Its Part Studio is the

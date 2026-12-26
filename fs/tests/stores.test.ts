@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+    discontinuedParts,
     type Fetcher,
     plainText,
     productPages,
@@ -169,6 +170,7 @@ describe("fs stores", () => {
                 product("screws", "#10-32 Socket Head Screws", [screw, variant("REV-29-2916-PK50")]),
                 product("nut", "#10-32 Nylock Nuts", [variant("REV-29-1016-PK100")]),
                 product("shaft", "MAXSpline Shaft", [variant("932")], "Fits bearings (REV-21-1915-PK4) and bushings."),
+                product("supports", "MAXTube Internal Supports", [variant("REV-21-3717-PK30")]),
                 product("bearings", "ION Bearings", [variant("871")], "Hex Bearing - 4 Pack (REV-21-1915-PK4)")
             ]
         };
@@ -182,5 +184,31 @@ describe("fs stores", () => {
         expect(page("SDS", "R8ZZ")).toBeUndefined();
         // A page the snapshot can't name the part of
         expect(page("GOBILDA", "2800-0004-0010")).toContain("10mm-length");
+        // A sprocket whose number a pack of something else shares
+        expect(page("REV", "REV-21-3717")).toContain("ION-35-Sprockets");
+    });
+
+    it("finds a discontinued part by its store's tag, its description, or the hand-kept list", () => {
+        const product = (sku: string, tags: string[], description: string) => ({
+            url: "",
+            title: "",
+            type: "",
+            tags,
+            description,
+            variants: [{ sku, title: "", price: "", available: true }]
+        });
+        const snapshot: StoreSnapshot = {
+            vendor: "REV",
+            source: "",
+            products: [
+                product("REV-1", ["Discontinued"], ""),
+                product("REV-2-PK10", [], "This product has been discontinued and replaced by REV-3."),
+                product("REV-3", ["New"], "Replaces a discontinued part.")
+            ]
+        };
+        const files = { "/code/stores/rev.json": JSON.stringify(snapshot), "/code/stores/discontinued.json": '{ "WCP": ["WCP-1"] }' };
+        const isDiscontinued = discontinuedParts(new MemoryFiles(files), "/code");
+        expect(["REV-1", "REV-2", "REV-3"].map((part) => isDiscontinued("REV", part))).toEqual([true, true, false]);
+        expect([isDiscontinued("WCP", "WCP-1"), isDiscontinued("WCP", "WCP-2")]).toEqual([true, false]);
     });
 });

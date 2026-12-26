@@ -140,6 +140,12 @@ folder = "bearingHats"
 definition = "hatTables.ts"
 frontend = "frcdesignlib-shafts"
 
+# Simplified MAXPlanetary and PlanetaryX, modeled after FRCDesignLib's block document. Not released yet, so no frontend.
+[parts.blockPlanetaries]
+title = "Block Planetaries"
+folder = "blockPlanetaries"
+definition = "blockPlanetaryTables.ts"
+
 # 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
 # the pulleys they go on
 [parts.printedBelts]
@@ -198,3 +204,42 @@ title = "FTC Custom Pulleys"
 folder = "customPulleys"
 definition = "ftcCustomPulleyTables.ts"
 frontend = "configlib-pulleys"
+
+# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.gears]
+title = "Gears"
+folder = "gears"
+definition = "gearTables.ts"
+
+# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys
+[parts.pulleys]
+title = "Pulleys"
+folder = "pulleys"
+definition = "pulleyTables.ts"
+frontend = "frcdesignlib-pulleys"
+
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.sprockets]
+title = "Sprockets"
+folder = "sprockets"
+definition = "sprocketTables.ts"
+
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot, SDS and Swyft. Not released yet: give it its FRCDesignLib document as
+# its frontend.
+[parts.wheels]
+title = "Wheels"
+folder = "wheels"
+definition = "wheelTables.ts"
+
+# FRC's motors as low-detail blocks, for block CAD: the block planetaries and swerves build theirs from the same function
+[parts.blockMotors]
+title = "Block Motors"
+folder = "blockMotors"
+definition = "blockMotorTables.ts"
+
+# Vendors' swerve modules as low-detail blocks, for block CAD, their motors built by the block motors' function
+[parts.blockSwerves]
+title = "Block Swerves"
+folder = "blockSwerves"
+definition = "blockSwerveTables.ts"

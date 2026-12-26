@@ -182,8 +182,6 @@ describe("bearings manifest", () => {
     });
 
     it("discontinued parts are dropped", () => {
-        const sold = new Set(BEARINGS.items().map(([key, [, stock]]) => keyOf([key[0]!, stock.partNumber ?? "\u0001None"])));
-        expect([...sold].filter((each) => DEFINITION.DISCONTINUED.has(each))).toEqual([]);
         // Generic still makes a standard bearing only a discontinued part was, by its designation: AndyMark's 1621ZZ
         const generic = BEARINGS.get(["GENERIC", "RADIAL", "ROUND", "IN_1_2", "OD_1_375_X_0_438", "SHIELDED"])![1];
         expect(generic.partNumber).toBe("1621ZZ");

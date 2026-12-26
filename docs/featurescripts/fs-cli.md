@@ -622,7 +622,8 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
 
 - An input shows where more than one of its options is made with the choices shown before it, offering those, and is
-  hidden where only one is. An input never shown is fixed, as the FTC retainers' Type is (all are e-clips).
+  hidden where only one is. An input never shown is fixed, as the FTC retainers' Type is (all are e-clips). One whose
+  other options were `dropped` still shows, with one.
 - A condition names an input only where it shows: where it's hidden, Onshape and FRCDesign read its value
   differently, so the options after it show by the choices before it alone. The studio checks this.
 - The feature resolves a hidden input to the one option made there, whatever value its parameter holds, and builds

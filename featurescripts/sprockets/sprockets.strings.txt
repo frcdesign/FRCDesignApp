@@ -1,0 +1,104 @@
+Generated from sprockets.fs by `fs gen` -- DO NOT EDIT
+
+Sprocket
+========
+A sprocket from FRCDesign's library, centered on the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Chain: #25 | #35
+    Bore:
+        | SplineXS
+        | 1/2 in hex
+        | 1/2 in rounded hex
+        | HXL
+        | 3/8 in hex
+        | SplineXL
+        | MAXSpline
+        | 1.125 in bearing
+        | Falcon spline
+        | 8 mm keyed
+    Teeth:
+        | 7T Steel
+        | 9T Steel
+        | 10T Aluminum
+        | 10T Aluminum (Single Hub)
+        | 10T Steel
+        | 11T Steel
+        | 12T Aluminum
+        | 12T Steel
+        | 12T Steel (Double)
+        | 14T Aluminum
+        | 14T Steel
+        | 15T Aluminum
+        | 15T Steel
+        | 16T Aluminum
+        | 16T Steel
+        | 16T Steel (Double)
+        | 17T Aluminum
+        | 17T Aluminum (Double)
+        | 17T Steel (Double)
+        | 18T Aluminum
+        | 18T Steel
+        | 20T Aluminum
+        | 22T Aluminum
+        | 24T Aluminum
+        | 24T Aluminum (Plate)
+        | 26T Aluminum
+        | 28T Aluminum
+        | 28T Aluminum (Billet)
+        | 30T Aluminum
+        | 32T Aluminum
+        | 32T Aluminum (Billet)
+        | 34T Aluminum
+        | 36T Aluminum
+        | 36T Aluminum (Plate)
+        | 36T Aluminum (Billet)
+        | 38T Aluminum
+        | 40T Aluminum
+        | 40T Aluminum (Billet)
+        | 42T Aluminum
+        | 44T Aluminum
+        | 44T Aluminum (Billet)
+        | 46T Aluminum
+        | 48T Aluminum
+        | 48T Aluminum (Plate)
+        | 48T Aluminum (Billet)
+        | 50T Aluminum
+        | 52T Aluminum
+        | 52T Aluminum (Billet)
+        | 54T Aluminum
+        | 56T Aluminum
+        | 56T Aluminum (Billet)
+        | 58T Aluminum
+        | 60T Aluminum
+        | 60T Aluminum (Plate)
+        | 60T Aluminum (Billet)
+        | 62T Aluminum
+        | 64T Aluminum
+        | 64T Aluminum (Plate)
+        | 64T Aluminum (Billet)
+        | 66T Aluminum
+        | 68T Aluminum
+        | 68T Aluminum (Billet)
+        | 72T Aluminum
+        | 72T Aluminum (Plate)
+        | 72T Aluminum (Billet)
+        | 74T Aluminum
+        | 76T Aluminum (Billet)
+        | 80T Aluminum (Billet)
+        | 84T Aluminum
+        | 84T Aluminum (Plate)
+        | 84T Aluminum (Billet)
+
+Messages
+    error:   Selected vendor does not make this sprocket for this chain, change the chain.
+    error:   Selected vendor does not make this sprocket with this bore, change the bore.
+    error:   Selected vendor does not make this sprocket with these teeth, change the teeth.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.
+
+Messages from sprockets/sprocketCutouts.fs
+    error:   Window is too narrow for its fillets.

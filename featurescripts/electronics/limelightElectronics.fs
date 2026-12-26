@@ -18,7 +18,7 @@ export const buildSystemCore = function(context is Context, id is Id)
         const usbPorts = mapArray([4.99, 16.16, 27.33, 38.49], x => [[x, -30.72], [x + 6.94, -16.4]]);
         const jackOpening = [[53.96, 0.38], [60.6, 0.38], [60.6, 3.1], [63.36, 3.1], [63.36, 9.5], [60.6, 9.5], [60.6, 12.22], [53.96, 12.22]];
 
-        buildPiece(context, id + "housing", BLACK, [
+        buildPiece(context, id + "housing", BLACK, [[
                     prism(Z_DIRECTION, 0, 22.68, [roundedRectangle([-67.75, -35.75], [67.75, 35.75], 3)]),
                     // The housing's sides lean in 0.5 mm toward its top
                     prism(Z_DIRECTION, 22, 23.18, [roundedRectangle([-67.2, -35.2], [67.2, 35.2], 3)]),
@@ -47,24 +47,24 @@ export const buildSystemCore = function(context is Context, id is Id)
                     prism(Z_DIRECTION, 20.68, 30, [rectangle([-42.93, 19.45], [-33.41, 32.99])]),
                     // Under its Ethernet jack and inserts
                     prism(Z_DIRECTION, 18.5, 30, [rectangle([44.5, -1.7], [63.6, 14.3]), circle([-0.29, -30.56], 3.4), circle([50.71, -30.56], 3.4)])
-                ], millimeter);
+                ]], millimeter);
 
         buildPiece(context, id + "jack", MEDIUM_GRAY,
-            [prism(Z_DIRECTION, 17.5, 28.62, [rectangle([43.43, -2.8], [64.08, 15.39])])],
-            [prism(Z_DIRECTION, 18.5, 30, [jackOpening])], millimeter);
+            [[prism(Z_DIRECTION, 17.5, 28.62, [rectangle([43.43, -2.8], [64.08, 15.39])])],
+            [prism(Z_DIRECTION, 18.5, 30, [jackOpening])]], millimeter);
         buildPiece(context, id + "usb", MEDIUM_GRAY,
-            [prism(Z_DIRECTION, 10, 26.48, mapArray(usbPorts, port => rectangle([port[0][0] + 0.61, -30.11], [port[1][0] - 0.61, -17.01])))],
-            [prism(Z_DIRECTION, 14, 30, mapArray(usbPorts, port => rectangle([port[0][0] + 1, -29.7], [port[1][0] - 1, -17.4])))], millimeter);
+            [[prism(Z_DIRECTION, 10, 26.48, mapArray(usbPorts, port => rectangle([port[0][0] + 0.61, -30.11], [port[1][0] - 0.61, -17.01])))],
+            [prism(Z_DIRECTION, 14, 30, mapArray(usbPorts, port => rectangle([port[0][0] + 1, -29.7], [port[1][0] - 1, -17.4])))]], millimeter);
         buildPiece(context, id + "tongues", STANDARD_COLORS[StandardColor.BLUE_NITRILE],
-            [prism(Z_DIRECTION, 12, 25, mapArray(usbPorts, port => rectangle([port[0][0] + 1.4, -29.2], [port[0][0] + 3.3, -17.9])))], [], millimeter);
+            [[prism(Z_DIRECTION, 12, 25, mapArray(usbPorts, port => rectangle([port[0][0] + 1.4, -29.2], [port[0][0] + 3.3, -17.9])))]], millimeter);
         buildPiece(context, id + "link", MEDIUM_GRAY,
-            [prism(Z_DIRECTION, 16, 21, [slot([-24.13, 28.34], [-18.35, 28.34], 3.16)])],
-            [prism(Z_DIRECTION, 18, 22, [slot([-24.13, 28.34], [-18.35, 28.34], 2.4)])], millimeter);
+            [[prism(Z_DIRECTION, 16, 21, [slot([-24.13, 28.34], [-18.35, 28.34], 3.16)])],
+            [prism(Z_DIRECTION, 18, 22, [slot([-24.13, 28.34], [-18.35, 28.34], 2.4)])]], millimeter);
         buildPiece(context, id + "display", STANDARD_COLORS[StandardColor.DARK_BLACK],
-            [prism(Z_DIRECTION, 21, 23.13, [rectangle([-23.03, -0.11], [0.05, 12.19])])], [], millimeter);
+            [[prism(Z_DIRECTION, 21, 23.13, [rectangle([-23.03, -0.11], [0.05, 12.19])])]], millimeter);
         buildPiece(context, id + "lights", WHITE,
-            [prism(Z_DIRECTION, 21, 23.13, mapArray([-0.11, 4.49, 9.09], y => rectangle([-29.91, y], [-24.53, y + 3.1])))], [], millimeter);
+            [[prism(Z_DIRECTION, 21, 23.13, mapArray([-0.11, 4.49, 9.09], y => rectangle([-29.91, y], [-24.53, y + 3.1])))]], millimeter);
         buildPiece(context, id + "inserts", BRASS_YELLOW,
-            [prism(Z_DIRECTION, 18.4, 23.3, [circle([-0.29, -30.56], 4.34), circle([50.71, -30.56], 4.34)])],
-            [prism(Z_DIRECTION, 18.45, 24, [circle([-0.29, -30.56], 2.5), circle([50.71, -30.56], 2.5)])], millimeter);
+            [[prism(Z_DIRECTION, 18.4, 23.3, [circle([-0.29, -30.56], 4.34), circle([50.71, -30.56], 4.34)])],
+            [prism(Z_DIRECTION, 18.45, 24, [circle([-0.29, -30.56], 2.5), circle([50.71, -30.56], 2.5)])]], millimeter);
     };

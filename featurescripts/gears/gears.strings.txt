@@ -1,0 +1,220 @@
+Generated from gears.fs by `fs gen` -- DO NOT EDIT
+
+Gear
+====
+A gear from FRCDesign's library, centered on the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV
+    Pitch: 10 DP | 20 DP | 32 DP
+    Bore:
+        | SplineXS
+        | 1/2 in hex
+        | HXL
+        | 3/8 in hex
+        | SplineXL
+        | Falcon spline
+        | 8 mm keyed
+        | 8 mm round
+        | 550 motor
+        | 550/775 motor
+        | 775 motor
+        | BAG motor
+    Teeth:
+        | 6T Steel (8T CD)
+        | 8T Steel (10T CD)
+        | 8T Steel (10T CD, 1/2 in Wide)
+        | 9T Steel (10T CD)
+        | 9T Steel (10T CD, 1/2 in Wide)
+        | 10T Aluminum
+        | 10T Steel
+        | 10T Steel (12T CD)
+        | 10T Steel (12T CD, 1/2 in Wide)
+        | 11T Steel (12T CD)
+        | 11T Steel (12T CD, 1/2 in Wide)
+        | 12T Brass
+        | 12T Steel
+        | 12T Steel (14T CD)
+        | 12T Steel (1/2 in Wide)
+        | 12T Steel (14T CD, 1/2 in Wide)
+        | 13T Steel (14T CD)
+        | 13T Steel (14T CD, 1/2 in Wide)
+        | 14T Aluminum
+        | 14T Aluminum (16T CD)
+        | 14T Steel
+        | 14T Steel (16T CD)
+        | 14T Steel (1/2 in Wide)
+        | 14T Steel (16T CD, 1/2 in Wide)
+        | 14T Steel (16T CD, Rounded Hex)
+        | 15T Steel
+        | 15T Steel (16T CD)
+        | 15T Steel (16T CD, 1/2 in Wide)
+        | 15T Steel (16T CD, Rounded Hex)
+        | 16T Aluminum
+        | 16T Aluminum (18T CD)
+        | 16T Steel
+        | 16T Steel (18T CD)
+        | 16T Steel (1/2 in Wide)
+        | 16T Steel (Rounded Hex)
+        | 17T Steel
+        | 18T Aluminum
+        | 18T Steel
+        | 18T Steel (1/2 in Wide)
+        | 19T Steel
+        | 20T Aluminum
+        | 20T Steel
+        | 20T Steel (1/2 in Wide)
+        | 21T Steel
+        | 22T Aluminum
+        | 22T Steel
+        | 22T Steel (1/2 in Wide)
+        | 24T Aluminum
+        | 24T Steel
+        | 24T Steel (1/2 in Wide)
+        | 25T Steel
+        | 25T Steel (Pocketed)
+        | 26T Aluminum
+        | 26T Steel
+        | 26T Steel (Pocketed)
+        | 28T Aluminum
+        | 28T Steel
+        | 28T Steel (Pocketed)
+        | 29T Steel
+        | 29T Steel (Pocketed)
+        | 30T Aluminum
+        | 30T Steel (Pocketed)
+        | 32T Aluminum
+        | 32T Steel
+        | 32T Steel (Pocketed)
+        | 34T Aluminum
+        | 34T Steel
+        | 34T Steel (Pocketed)
+        | 35T Aluminum (Pocketed)
+        | 35T Steel
+        | 35T Steel (Pocketed)
+        | 36T Aluminum
+        | 36T Steel
+        | 36T Steel (Pocketed)
+        | 38T Aluminum
+        | 38T Steel
+        | 38T Steel (Pocketed)
+        | 40T Aluminum
+        | 40T Aluminum (Pocketed)
+        | 40T Steel
+        | 40T Steel (Pocketed)
+        | 42T Aluminum
+        | 42T Aluminum (Pocketed)
+        | 42T Steel
+        | 42T Steel (Pocketed)
+        | 43T Aluminum (Pocketed)
+        | 43T Steel
+        | 43T Steel (Pocketed)
+        | 44T Aluminum
+        | 44T Aluminum (Pocketed)
+        | 44T Steel
+        | 44T Steel (Pocketed)
+        | 45T Aluminum (Pocketed)
+        | 45T Steel
+        | 45T Steel (Pocketed)
+        | 46T Aluminum
+        | 46T Aluminum (Pocketed)
+        | 46T Steel
+        | 46T Steel (Pocketed)
+        | 48T Aluminum
+        | 48T Aluminum (Pocketed)
+        | 48T Steel
+        | 48T Steel (Pocketed)
+        | 50T Aluminum
+        | 50T Aluminum (Pocketed)
+        | 50T Steel
+        | 50T Steel (Pocketed)
+        | 52T Aluminum
+        | 52T Aluminum (Pocketed)
+        | 52T Steel
+        | 52T Steel (Pocketed)
+        | 52T Steel (Pocketed, MotionX)
+        | 54T Aluminum
+        | 54T Aluminum (Pocketed)
+        | 54T Steel
+        | 54T Steel (Pocketed)
+        | 54T Steel (Pocketed, MotionX)
+        | 56T Aluminum
+        | 56T Aluminum (Pocketed)
+        | 56T Steel
+        | 56T Steel (Pocketed)
+        | 56T Steel (Pocketed, MotionX)
+        | 58T Aluminum
+        | 58T Aluminum (Pocketed)
+        | 58T Steel
+        | 58T Steel (Pocketed)
+        | 58T Steel (Pocketed, MotionX)
+        | 60T Aluminum
+        | 60T Aluminum (Pocketed)
+        | 60T Steel
+        | 60T Steel (Pocketed)
+        | 60T Steel (Pocketed, MotionX)
+        | 62T Aluminum
+        | 62T Aluminum (Pocketed)
+        | 62T Steel
+        | 62T Steel (Pocketed)
+        | 62T Steel (Pocketed, MotionX)
+        | 64T Aluminum
+        | 64T Aluminum (Pocketed)
+        | 64T Steel
+        | 64T Steel (Pocketed)
+        | 64T Steel (Pocketed, MotionX)
+        | 66T Aluminum
+        | 66T Aluminum (Pocketed)
+        | 66T Steel
+        | 66T Steel (Pocketed)
+        | 66T Steel (Pocketed, MotionX)
+        | 68T Aluminum
+        | 68T Aluminum (Pocketed)
+        | 68T Steel
+        | 68T Steel (Pocketed)
+        | 68T Steel (Pocketed, MotionX)
+        | 70T Aluminum
+        | 70T Aluminum (Pocketed)
+        | 70T Steel
+        | 70T Steel (Pocketed, MotionX)
+        | 72T Aluminum
+        | 72T Aluminum (Pocketed)
+        | 72T Steel
+        | 72T Steel (Pocketed)
+        | 72T Steel (Pocketed, MotionX)
+        | 74T Aluminum
+        | 74T Aluminum (Pocketed)
+        | 74T Steel
+        | 74T Steel (Pocketed, MotionX)
+        | 76T Aluminum
+        | 76T Aluminum (Pocketed)
+        | 76T Steel
+        | 76T Steel (Pocketed, MotionX)
+        | 78T Aluminum
+        | 78T Aluminum (Pocketed)
+        | 78T Steel
+        | 78T Steel (Pocketed, MotionX)
+        | 80T Aluminum
+        | 80T Aluminum (Pocketed)
+        | 80T Steel
+        | 80T Steel (Pocketed)
+        | 80T Steel (Pocketed, MotionX)
+        | 82T Aluminum
+        | 82T Aluminum (Pocketed)
+        | 82T Steel
+        | 82T Steel (Pocketed, MotionX)
+        | 84T Aluminum
+        | 84T Aluminum (Pocketed)
+        | 84T Steel
+        | 84T Steel (Pocketed, MotionX)
+        | 85T Steel (Pocketed)
+        | 100T Steel
+
+Messages
+    error:   Selected vendor does not make this gear in this pitch, change the pitch.
+    error:   Selected vendor does not make this gear with this bore, change the bore.
+    error:   Selected vendor does not make this gear with these teeth, change the teeth.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

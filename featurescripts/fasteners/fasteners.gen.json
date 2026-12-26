@@ -24249,22 +24249,6 @@
         {
           "values": {
             "vendor": "ANDYMARK",
-            "size": "NO_4_40",
-            "head": "FLAT"
-          },
-          "locked": {
-            "finish": "BLACK",
-            "length": "IN_0_375"
-          },
-          "name": "#4-40 x 3/8 in Flat Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1586",
-          "url": "https://andymark.com/products/4-40-x-0-375-in-flat-head-cap-screw-with-nylon-patch",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
             "size": "NO_6_32",
             "head": "SOCKET"
           },
@@ -24276,22 +24260,6 @@
           "vendor": "AndyMark",
           "partNumber": "am-1657",
           "url": "https://andymark.com/products/6-32-x-2-125-in-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "NO_6_32",
-            "head": "FLAT"
-          },
-          "locked": {
-            "finish": "BLACK",
-            "length": "IN_0_625"
-          },
-          "name": "#6-32 x 5/8 in Flat Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1570",
-          "url": "https://andymark.com/products/6-32-x-0-625-in-flat-head-socket-cap-screw",
           "material": "Steel"
         },
         {
@@ -24428,23 +24396,6 @@
           "vendor": "AndyMark",
           "partNumber": "am-1056",
           "url": "https://andymark.com/products/10-32-x-1-in-socket-head-cap-screw-1",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "NO_10_32",
-            "head": "SOCKET",
-            "length": "IN_1_125"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "common": true,
-          "name": "#10-32 x 1-1/8 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1013",
-          "url": "https://andymark.com/products/10-32-x-1-125-in-socket-head-cap-screw-1",
           "material": "Steel"
         },
         {
@@ -24664,8 +24615,8 @@
           "common": true,
           "name": "#10-32 x 1/2 in Button Head Screw",
           "vendor": "AndyMark",
-          "partNumber": "am-1512",
-          "url": "https://andymark.com/products/10-32-x-0-5-in-button-head-cap-screw",
+          "partNumber": "am-1676",
+          "url": "https://andymark.com/products/10-32-x-0-5-in-button-head-cap-screw-with-nylon-patch",
           "material": "Steel"
         },
         {
@@ -24800,25 +24751,8 @@
           "common": true,
           "name": "#10-32 x 1/2 in Flat Head Screw",
           "vendor": "AndyMark",
-          "partNumber": "am-1404",
-          "url": "https://andymark.com/products/10-32-x-0-5-in-flat-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "NO_10_32",
-            "head": "FLAT",
-            "length": "IN_0_625"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "common": true,
-          "name": "#10-32 x 5/8 in Flat Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1252",
-          "url": "https://andymark.com/products/10-32-x-0-625-in-flat-head-cap-screw",
+          "partNumber": "am-1505",
+          "url": "https://andymark.com/products/10-32-x-0-5-in-hex-drive-flat-head-cap-screw-with-nylon-patch",
           "material": "Steel"
         },
         {
@@ -24887,151 +24821,6 @@
           "vendor": "AndyMark",
           "partNumber": "am-1756",
           "url": "https://andymark.com/products/10-32-x-1-500-in-flat-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "NO_10_32",
-            "head": "FLAT",
-            "length": "IN_2"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "common": true,
-          "name": "#10-32 x 2 in Flat Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1383",
-          "url": "https://andymark.com/products/10-32-x-2-in-flat-head-cap-screw-black-oxide",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_0_625"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 5/8 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1053",
-          "url": "https://andymark.com/products/1-4-20-x-0-625-in-hex-drive-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_1"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 1 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1341",
-          "url": "https://andymark.com/products/1-4-20-x-1-in-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_1_5"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 1-1/2 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1131",
-          "url": "https://andymark.com/products/1-4-20-x-1-5-in-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_1_75"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 1-3/4 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1058",
-          "url": "https://andymark.com/products/1-4-20-x-1-75-in-hex-drive-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_2"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 2 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1012",
-          "url": "https://andymark.com/products/1-4-20-x-2-in-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_2_5"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 2-1/2 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1031",
-          "url": "https://andymark.com/products/1-4-20-x-2-5-in-hex-drive-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_3"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 3 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1030",
-          "url": "https://andymark.com/products/1-4-20-x-3-in-socket-head-cap-screw-1",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "SOCKET",
-            "length": "IN_3_25"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 3-1/4 in Socket Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-3338",
-          "url": "https://andymark.com/products/1-4-20-x-3-25-in-socket-head-cap-screw",
           "material": "Steel"
         },
         {
@@ -25184,38 +24973,6 @@
           "vendor": "AndyMark",
           "partNumber": "am-1695",
           "url": "https://andymark.com/products/1-4-20-x-2-5-in-button-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "FLAT",
-            "length": "IN_0_75"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 3/4 in Flat Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1672",
-          "url": "https://andymark.com/products/1-4-20-x-0-75-in-flat-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "QUARTER_20",
-            "head": "FLAT",
-            "length": "IN_2"
-          },
-          "locked": {
-            "finish": "BLACK"
-          },
-          "name": "1/4-20 x 2 in Flat Head Screw",
-          "vendor": "AndyMark",
-          "partNumber": "am-1707",
-          "url": "https://andymark.com/products/1-4-20-x-2-in-flat-head-cap-screw",
           "material": "Steel"
         }
       ]
@@ -44356,20 +44113,6 @@
     },
     {
       "vendor": "ANDYMARK",
-      "size": "NO_4_40",
-      "head": "FLAT",
-      "finish": "BLACK",
-      "lengths": [
-        {
-          "id": "IN_0_375",
-          "name": "3/8 in",
-          "length": 0.009525,
-          "fullThreadChoice": false
-        }
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
       "size": "NO_6_32",
       "head": "SOCKET",
       "finish": "BLACK",
@@ -44378,20 +44121,6 @@
           "id": "IN_2_125",
           "name": "2-1/8 in",
           "length": 0.053975,
-          "fullThreadChoice": false
-        }
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "NO_6_32",
-      "head": "FLAT",
-      "finish": "BLACK",
-      "lengths": [
-        {
-          "id": "IN_0_625",
-          "name": "5/8 in",
-          "length": 0.015875,
           "fullThreadChoice": false
         }
       ]
@@ -44456,12 +44185,6 @@
           "id": "IN_1",
           "name": "1 in",
           "length": 0.0254,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_1_125",
-          "name": "1-1/8 in",
-          "length": 0.028575,
           "fullThreadChoice": false
         },
         {
@@ -44607,12 +44330,6 @@
           "fullThreadChoice": false
         },
         {
-          "id": "IN_0_625",
-          "name": "5/8 in",
-          "length": 0.015875,
-          "fullThreadChoice": false
-        },
-        {
           "id": "IN_0_75",
           "name": "3/4 in",
           "length": 0.01905,
@@ -44634,68 +44351,6 @@
           "id": "IN_1_5",
           "name": "1-1/2 in",
           "length": 0.0381,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_2",
-          "name": "2 in",
-          "length": 0.0508,
-          "fullThreadChoice": false
-        }
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "QUARTER_20",
-      "head": "SOCKET",
-      "finish": "BLACK",
-      "lengths": [
-        {
-          "id": "IN_0_625",
-          "name": "5/8 in",
-          "length": 0.015875,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_1",
-          "name": "1 in",
-          "length": 0.0254,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_1_5",
-          "name": "1-1/2 in",
-          "length": 0.0381,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_1_75",
-          "name": "1-3/4 in",
-          "length": 0.04445,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_2",
-          "name": "2 in",
-          "length": 0.0508,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_2_5",
-          "name": "2-1/2 in",
-          "length": 0.0635,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_3",
-          "name": "3 in",
-          "length": 0.0762,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_3_25",
-          "name": "3-1/4 in",
-          "length": 0.08255,
           "fullThreadChoice": false
         }
       ]
@@ -44772,26 +44427,6 @@
           "id": "IN_0_75",
           "name": "3/4 in",
           "length": 0.01905,
-          "fullThreadChoice": false
-        }
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "QUARTER_20",
-      "head": "FLAT",
-      "finish": "BLACK",
-      "lengths": [
-        {
-          "id": "IN_0_75",
-          "name": "3/4 in",
-          "length": 0.01905,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "IN_2",
-          "name": "2 in",
-          "length": 0.0508,
           "fullThreadChoice": false
         }
       ]

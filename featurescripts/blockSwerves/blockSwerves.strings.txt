@@ -1,0 +1,322 @@
+Generated from blockSwerves.fs by `fs gen` -- DO NOT EDIT
+
+Block MK4i
+==========
+A low-detail MK4i swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Drive powerpole board
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Steer powerpole board
+    L plate:
+        | Below frame
+        | Below frame + TTB corner block
+        | Below frame + lowering kit
+        | Above frame
+        | Below frame custom
+        | None
+    Custom L plate spacing
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block MK4n
+==========
+A low-detail MK4n swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Module type: A | B
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Drive powerpole board
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Steer powerpole board
+    L plate:
+        | Below frame
+        | Below frame + TTB corner block
+        | Below frame + lowering kit
+        | Above frame
+        | Below frame custom
+        | None
+    Custom L plate spacing
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block MK4c
+==========
+A low-detail MK4c swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    L plate:
+        | Below frame
+        | Below frame + TTB corner block
+        | Below frame + lowering kit
+        | Above frame
+        | Below frame custom
+        | None
+    Custom L plate spacing
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block MK4
+=========
+A low-detail MK4 swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block MK5i
+==========
+A low-detail MK5i swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | None
+    Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO V1.1 | None
+    L plate:
+        | Below frame
+        | Below frame + TTB corner block
+        | Below frame + lowering kit
+        | Above frame
+        | Below frame custom
+        | None
+    Custom L plate spacing
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Messages from core/boundary.fs
+    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
+    error:   The path can't go around a pulley, sprocket, or circle inside another.
+
+Block MK5n
+==========
+A low-detail MK5n swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Module type: A | B
+    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | None
+    Drive powerpole board
+    Steer motor: Kraken X44 | None
+    Steer powerpole board
+    L plate:
+        | Below frame
+        | Below frame + TTB corner block
+        | Below frame + lowering kit
+        | Above frame
+        | Below frame custom
+        | None
+    Custom L plate spacing
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Messages from core/boundary.fs
+    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
+    error:   The path can't go around a pulley, sprocket, or circle inside another.
+
+Block MAXSwerve
+===============
+A low-detail MAXSwerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor: NEO Vortex | NEO | Kraken X60 | Falcon 500 V1/V2
+    Assembly direction: Left | Right
+    Motor controller bracket
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block Thrifty Swerve
+====================
+A low-detail Thrifty Swerve module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
+    Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
+    Corner block
+    Bottom plate
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block Thrifty Swerve Narrow
+===========================
+A low-detail Thrifty Swerve Narrow module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Side: A | B
+    Drive motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
+    Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
+    Bottom plate
+    Encoder cover
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block Swerve X2
+===============
+A low-detail Swerve X2, X2i, X2t or X2c module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Configuration: X2 | X2 Right | X2 Left | X2i | X2t Right | X2t Left | X2c Right | X2c Left
+    Mount: Corner | Tube
+    Bottom support plate
+    Plate offset
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Encoder orientation: Straight | Diagonal
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.
+
+Block Swerve X2S
+================
+A low-detail Swerve X2S or X2St module.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Style: X2S (Left) | X2S (Right) | X2St (Left) | X2St (Right)
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+    Mounting: Standard | Lower Support
+
+Messages from blockMotors/blockMotor.fs
+    error:   Pinion is past the end of the shaft, reduce its offset.

@@ -1,0 +1,20 @@
+Generated from blockPlanetaries.fs by `fs gen` -- DO NOT EDIT
+
+Block MAXPlanetary
+==================
+A simplified MAXPlanetary from FRCDesign's library.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Input kit: Standard | Vortex | X44 & Minion | 775 & 550
+    Stages: 1 | 2 | 3 | 4
+    Output: 1/2" Hex Bore | MAX 90 Degree Gearbox
+
+Block PlanetaryX
+================
+A simplified PlanetaryX from FRCDesign's library.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Input: Motor | 1/2" Hex Male | 1/2" Hex Female | 180 Degree Gearbox
+    Stages: 1 | 2 | 3

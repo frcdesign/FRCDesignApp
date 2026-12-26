@@ -345,6 +345,9 @@ export const TAP_10_32 = inch(0.159);
 // SplineXS stub shafts are tapped #10-32 1/2 in. deep at each end, "for a 3/8 in. long bolt" (ThriftyBot's page)
 export const SPLINE_XS_STUB_FACTORY = factory(tapped10_32(inch(0.5)), []);
 
+// Lists VEX's too, whose own pages are gone
+const DISCONTINUED_STOCK = "https://wcproducts.com/products/discontinued-systems-and-structure";
+
 export function wcp(partNumber: string): string {
     return `https://wcproducts.com/products/${partNumber.toLowerCase()}`;
 }
@@ -368,7 +371,7 @@ export const WCP = vendor("WCP", [
     wcpShaft("Hex", "3/8 in.", "Hex Shaft (WCP 3/8 in.)", hex("STOCK", THREE_EIGHTHS), "WCP-0912"),
     wcpShaft("Hex Lite", "1/2 in.", "Hex Lite Shaft (WCP 1/2 in.)", hex("HEX_LITE", HALF_INCH), "WCP-0917"),
     wcpShaft("Hex Lite", "3/8 in.", "Hex Lite Shaft (WCP 3/8 in.)", hex("HEX_LITE", THREE_EIGHTHS), "WCP-1418"),
-    shaft("SplineXL", null, null, "SplineXL Shaft (WCP)", spline("SPLINE_XL"), "ALUMINUM", "BLACK", one(inch(47), "WCP-0918", wcp("WCP-0918"))),
+    shaft("SplineXL", null, null, "SplineXL Shaft (WCP)", spline("SPLINE_XL"), "ALUMINUM", "BLACK", one(inch(47), "WCP-0918 (Discontinued)", DISCONTINUED_STOCK)),
     // Its page has no drawing yet; assumed to have a through hole to tap #10-32, like ThriftyBot's 7075 stock. The
     // stub's ends look tapped, which the shaft's ends can draw
     shaft("SplineXS", null, "Aluminum", "SplineXS Shaft (WCP, aluminum)", spline("SPLINE_XS"), "ALUMINUM", "BLACK",
@@ -433,20 +436,16 @@ export const SWYFT = vendor("Swyft", [
         "ALUMINUM", "BLACK", one(inch(36), "SR-AXLE-HEXtoSPLINE-0.5in-36in-AL6061", SWYFT_URL))
 ]);
 
-export function vex(partNumber: string): string {
-    return `https://www.vexrobotics.com/${partNumber}.html`;
-}
-
 // FRCDesign "Hex Shaft (VEX)": ThunderHex is VEX's rounded hex
 export const VEX = vendor("VEX", [
     shaft("ThunderHex", "1/2 in.", null, "ThunderHex Shaft (VEX 1/2 in.)", hex("ROUNDED_HEX", HALF_INCH), "ALUMINUM", "BLACK",
-        one(inch(36), "217-8631", vex("217-8631"))),
+        one(inch(36), "217-8631 (Discontinued)", DISCONTINUED_STOCK)),
     shaft("ThunderHex", "3/8 in.", null, "ThunderHex Shaft (VEX 3/8 in.)", hex("ROUNDED_HEX", THREE_EIGHTHS), "ALUMINUM", "BLACK",
-        one(inch(36), "217-5837", vex("217-5837"))),
+        one(inch(36), "217-5837 (Discontinued)", DISCONTINUED_STOCK)),
     shaft("Hex", "1/2 in.", null, "Hex Shaft (VEX 1/2 in.)", hex("STOCK", HALF_INCH), "ALUMINUM", "MEDIUM_GRAY",
-        one(inch(36), "217-2753", vex("217-2753"))),
+        one(inch(36), "217-2753 (Discontinued)", DISCONTINUED_STOCK)),
     shaft("Hex", "3/8 in.", null, "Hex Shaft (VEX 3/8 in.)", hex("STOCK", THREE_EIGHTHS), "ALUMINUM", "MEDIUM_GRAY",
-        one(inch(36), "217-2754", vex("217-2754")))
+        one(inch(36), "217-2754 (Discontinued)", ""))
 ]);
 
 export function ttb(handle: string): string {

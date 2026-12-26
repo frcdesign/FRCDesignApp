@@ -141,7 +141,7 @@ export const frcShaftTable = {
                             "3/8 in." : { "appearance" : BLACK, "hexSize" : HexSize._3_8_IN, "hexType" : HexType.HEX_LITE, "material" : ALUMINUM, "partName" : "Hex Lite Shaft (WCP 3/8 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "WCP-1418", "url" : "https://wcproducts.com/products/wcp-1418" }], "vendor" : "WCP" },
                         },
                     },
-                    "SplineXL" : { "appearance" : BLACK, "material" : ALUMINUM, "partName" : "SplineXL Shaft (WCP)", "shaftType" : ShaftType.SPLINE, "splineType" : SplineType.SPLINE_XL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-0918", "url" : "https://wcproducts.com/products/wcp-0918" }], "vendor" : "WCP" },
+                    "SplineXL" : { "appearance" : BLACK, "material" : ALUMINUM, "partName" : "SplineXL Shaft (WCP)", "shaftType" : ShaftType.SPLINE, "splineType" : SplineType.SPLINE_XL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-0918 (Discontinued)", "url" : "https://wcproducts.com/products/discontinued-systems-and-structure" }], "vendor" : "WCP" },
                     "SplineXS" : { "appearance" : BLACK, "material" : ALUMINUM, "partName" : "SplineXS Shaft (WCP, aluminum)", "predrilledHoleDiameter" : 0.159 * inch, "shaftType" : ShaftType.SPLINE, "splineType" : SplineType.SPLINE_XS, "stock" : [{ "length" : 36 * inch, "partNumber" : "WCP-1379", "url" : "https://wcproducts.com/products/wcp-1379" }], "vendor" : "WCP" },
                     "SplineXS stub" : {
                         "name" : "length",
@@ -202,8 +202,8 @@ export const frcShaftTable = {
                         "displayName" : "Size",
                         "default" : "1/2 in.",
                         "entries" : {
-                            "1/2 in." : { "appearance" : BLACK, "hexSize" : HexSize._1_2_IN, "hexType" : HexType.ROUNDED_HEX, "material" : ALUMINUM, "partName" : "ThunderHex Shaft (VEX 1/2 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-8631", "url" : "https://www.vexrobotics.com/217-8631.html" }], "vendor" : "VEX" },
-                            "3/8 in." : { "appearance" : BLACK, "hexSize" : HexSize._3_8_IN, "hexType" : HexType.ROUNDED_HEX, "material" : ALUMINUM, "partName" : "ThunderHex Shaft (VEX 3/8 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-5837", "url" : "https://www.vexrobotics.com/217-5837.html" }], "vendor" : "VEX" },
+                            "1/2 in." : { "appearance" : BLACK, "hexSize" : HexSize._1_2_IN, "hexType" : HexType.ROUNDED_HEX, "material" : ALUMINUM, "partName" : "ThunderHex Shaft (VEX 1/2 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-8631 (Discontinued)", "url" : "https://wcproducts.com/products/discontinued-systems-and-structure" }], "vendor" : "VEX" },
+                            "3/8 in." : { "appearance" : BLACK, "hexSize" : HexSize._3_8_IN, "hexType" : HexType.ROUNDED_HEX, "material" : ALUMINUM, "partName" : "ThunderHex Shaft (VEX 3/8 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-5837 (Discontinued)", "url" : "https://wcproducts.com/products/discontinued-systems-and-structure" }], "vendor" : "VEX" },
                         },
                     },
                     "Hex" : {
@@ -211,8 +211,8 @@ export const frcShaftTable = {
                         "displayName" : "Size",
                         "default" : "1/2 in.",
                         "entries" : {
-                            "1/2 in." : { "appearance" : MEDIUM_GRAY, "hexSize" : HexSize._1_2_IN, "hexType" : HexType.STOCK, "material" : ALUMINUM, "partName" : "Hex Shaft (VEX 1/2 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-2753", "url" : "https://www.vexrobotics.com/217-2753.html" }], "vendor" : "VEX" },
-                            "3/8 in." : { "appearance" : MEDIUM_GRAY, "hexSize" : HexSize._3_8_IN, "hexType" : HexType.STOCK, "material" : ALUMINUM, "partName" : "Hex Shaft (VEX 3/8 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-2754", "url" : "https://www.vexrobotics.com/217-2754.html" }], "vendor" : "VEX" },
+                            "1/2 in." : { "appearance" : MEDIUM_GRAY, "hexSize" : HexSize._1_2_IN, "hexType" : HexType.STOCK, "material" : ALUMINUM, "partName" : "Hex Shaft (VEX 1/2 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-2753 (Discontinued)", "url" : "https://wcproducts.com/products/discontinued-systems-and-structure" }], "vendor" : "VEX" },
+                            "3/8 in." : { "appearance" : MEDIUM_GRAY, "hexSize" : HexSize._3_8_IN, "hexType" : HexType.STOCK, "material" : ALUMINUM, "partName" : "Hex Shaft (VEX 3/8 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "217-2754 (Discontinued)", "url" : "" }], "vendor" : "VEX" },
                         },
                     },
                 },

@@ -1,0 +1,60 @@
+Generated from pulleys.fs by `fs gen` -- DO NOT EDIT
+
+Pulley
+======
+A pulley from FRCDesign's library, centered on the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | LAI | REV | ThriftyBot
+    Belt: HTD 5mm | GT2 3mm
+    Bore:
+        | SplineXS
+        | 1/2 in hex
+        | HXL
+        | 3/8 in hex
+        | 1.125 in bearing
+        | Hub
+        | Falcon spline
+        | 8 mm keyed
+        | 550 motor
+        | 775 motor
+    Teeth:
+        | 11T Aluminum
+        | 12T Aluminum
+        | 12T Aluminum (Long)
+        | 14T Aluminum
+        | 14T Plastic
+        | 15T Aluminum
+        | 16T Aluminum
+        | 18T Aluminum
+        | 20T Aluminum
+        | 24T Aluminum
+        | 24T Aluminum (Reinforced)
+        | 30T Aluminum
+        | 30T Aluminum (Reinforced)
+        | 30T Plastic
+        | 36T Aluminum
+        | 36T Aluminum (Reinforced)
+        | 36T Plastic
+        | 39T Plastic
+        | 42T Plastic
+        | 48T Aluminum
+        | 48T Plastic
+        | 60T Aluminum
+        | 60T Plastic
+        | 72T Plastic
+    Width: 9 mm | 15 mm | 18 mm | 18.5 mm | 2x 15 mm | 5/16 in
+
+Messages
+    error:   Selected vendor does not make this pulley for this belt, change the belt.
+    error:   Selected vendor does not make this pulley with this bore, change the bore.
+    error:   Selected vendor does not make this pulley with these teeth, change the teeth.
+    error:   Selected vendor does not make this pulley in this width, change the width.
+
+Messages from released/belt/robotPulleyCommon.fs
+    error:   The profile offset is too large for this belt's teeth.
+    error:   A <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley needs more teeth than <teeth>.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

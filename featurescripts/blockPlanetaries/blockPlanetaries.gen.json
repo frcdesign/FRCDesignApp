@@ -1,0 +1,17 @@
+{
+  "source": "featurescripts/blockPlanetaries/blockPlanetaryTables.ts",
+  "studios": {
+    "maxPlanetary": {
+      "name": "Block MAXPlanetary",
+      "feature": "blockMaxPlanetary",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "planetaryX": {
+      "name": "Block PlanetaryX",
+      "feature": "blockPlanetaryX",
+      "mateConnector": "mateConnector",
+      "location": null
+    }
+  }
+}

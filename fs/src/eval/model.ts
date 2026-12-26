@@ -143,6 +143,9 @@ export class GeometryModel {
                     ...(from?.sketchEntity === undefined ? {} : { sketchEntity: from.sketchEntity }),
                     ...(parents === undefined ? {} : { parents })
                 });
+                // Each piece of a split face keeps its appearance
+                const properties = source === undefined ? undefined : this.faceProperties.get(source.tid);
+                if (properties !== undefined) this.faceProperties.set(id, properties);
                 return id;
             });
         const [faces, edges, vertices] = [named("FACE", shape?.faces), named("EDGE", shape?.edges), named("VERTEX", shape?.vertices)];

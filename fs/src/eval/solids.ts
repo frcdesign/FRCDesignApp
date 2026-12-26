@@ -435,6 +435,13 @@ export class Solids {
         return { shape: this.shapeOf(made), origins };
     }
 
+    /** A solid with faces leaned in by `angle` along `pull`, turned about where the plane through `neutral` across it meets them. */
+    drafted(solid: number, faces: readonly number[], pull: Vec3, neutral: Vec3, angle: number): Shape {
+        const made = this.exactly("draft", () => this.kernel.draft(solid, [...faces], ...pull, ...millimeters(neutral), (angle * 180) / Math.PI));
+        this.kernel.convertToElementary(made);
+        return this.shapeOf(made);
+    }
+
     /** Whether some of a solid's edges bound its flat faces without crossing, and don't go through any other face. */
     private isClear(solid: number, edges: readonly number[]): boolean {
         const faces = [...this.kernel.getSolidFaces(solid)].map((face) => ({ face, ends: new Set(this.kernel.getFaceVertices(face)), edges: new Set(this.faceEdges(face)) }));

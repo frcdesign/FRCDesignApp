@@ -98,6 +98,7 @@ Dialog
 Messages
     error:   Selected vendor does not make this screw, change the length.
     error:   Selected vendor does not make this screw in this finish, change the finish.
+    error:   Selected vendor no longer sells this part, change the vendor.
 
 Washer
 ======
@@ -135,6 +136,7 @@ Dialog
 Messages
     error:   Selected vendor does not make this washer in this finish, change the finish.
     error:   Selected vendor does not make this washer, change the type.
+    error:   Selected vendor no longer sells this part, change the vendor.
 
 Nut
 ===
@@ -150,6 +152,7 @@ Dialog
 Messages
     error:   Selected vendor does not make this nut in this finish, change the finish.
     error:   Selected vendor does not make this nut, change the type.
+    error:   Selected vendor no longer sells this part, change the vendor.
 
 Retention ring
 ==============
@@ -163,6 +166,7 @@ Dialog
 
 Messages
     error:   Selected vendor does not make this retention ring for this shaft, change the shaft size.
+    error:   Selected vendor no longer sells this part, change the vendor.
 
 Rivet
 =====
@@ -213,6 +217,7 @@ Dialog
 
 Messages
     error:   Selected vendor does not make this rivet, change the grip.
+    error:   Selected vendor no longer sells this part, change the vendor.
 
 Shoulder screw
 ==============
@@ -271,3 +276,4 @@ Dialog
 
 Messages
     error:   Selected vendor does not make this shoulder screw, change the shoulder length.
+    error:   Selected vendor no longer sells this part, change the vendor.

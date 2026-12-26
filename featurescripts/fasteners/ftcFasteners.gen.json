@@ -10346,20 +10346,6 @@
             "size": "M3",
             "head": "SOCKET",
             "finish": "ZINC_PLATED",
-            "length": "MM_6"
-          },
-          "name": "M3 x 6 mm Socket Head Screw (Zinc plated)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1254",
-          "url": "https://andymark.com/products/m3-0-5-x-6-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M3",
-            "head": "SOCKET",
-            "finish": "ZINC_PLATED",
             "length": "MM_8"
           },
           "name": "M3 x 8 mm Socket Head Screw (Zinc plated)",
@@ -10406,8 +10392,8 @@
           },
           "name": "M3 x 14 mm Socket Head Screw (Zinc plated)",
           "vendor": "AndyMark",
-          "partNumber": "am-1367",
-          "url": "https://andymark.com/products/m3-0-5-x-14-mm-socket-head-cap-screw",
+          "partNumber": "am-1750",
+          "url": "https://andymark.com/products/m3-0-5-x-14-mm-socket-head-cap-screw-with-nylon-thread-lock-patch",
           "material": "Steel"
         },
         {
@@ -10520,21 +10506,6 @@
             "size": "M4",
             "head": "SOCKET",
             "finish": "ZINC_PLATED",
-            "length": "MM_5"
-          },
-          "common": true,
-          "name": "M4 x 5 mm Socket Head Screw (Zinc plated)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1343",
-          "url": "https://andymark.com/products/m4-0-7-x-5-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M4",
-            "head": "SOCKET",
-            "finish": "ZINC_PLATED",
             "length": "MM_10"
           },
           "common": true,
@@ -10550,21 +10521,6 @@
             "size": "M4",
             "head": "SOCKET",
             "finish": "ZINC_PLATED",
-            "length": "MM_25"
-          },
-          "common": true,
-          "name": "M4 x 25 mm Socket Head Screw (Zinc plated)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1532",
-          "url": "https://andymark.com/products/m4-0-7-x-25-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M4",
-            "head": "SOCKET",
-            "finish": "ZINC_PLATED",
             "length": "MM_30"
           },
           "common": true,
@@ -10572,70 +10528,6 @@
           "vendor": "AndyMark",
           "partNumber": "am-1533",
           "url": "https://andymark.com/products/m4-0-7-x-30-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M4",
-            "head": "SOCKET",
-            "finish": "ZINC_PLATED",
-            "length": "MM_40"
-          },
-          "common": true,
-          "name": "M4 x 40 mm Socket Head Screw (Zinc plated)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1422",
-          "url": "https://andymark.com/products/m4-0-7-x-40-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M4",
-            "head": "SOCKET",
-            "finish": "ZINC_PLATED",
-            "length": "MM_50"
-          },
-          "common": true,
-          "name": "M4 x 50 mm Socket Head Screw (Zinc plated)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1401",
-          "url": "https://andymark.com/products/m4-0-7-x-50-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M4",
-            "head": "SOCKET",
-            "finish": "BLACK"
-          },
-          "locked": {
-            "length": "MM_55"
-          },
-          "common": true,
-          "name": "M4 x 55 mm Socket Head Screw (Black)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1251",
-          "url": "https://andymark.com/products/m4-0-7-x-55-mm-socket-head-cap-screw",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M4",
-            "head": "BUTTON"
-          },
-          "locked": {
-            "finish": "BLACK",
-            "length": "MM_35"
-          },
-          "common": true,
-          "name": "M4 x 35 mm Button Head Screw (Black)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1441",
-          "url": "https://andymark.com/products/m4-0-7-x-35-mm-black-oxide-button-head-cap-screw-1",
           "material": "Steel"
         }
       ]
@@ -11037,36 +10929,6 @@
           "vendor": "AndyMark",
           "partNumber": "am-1023",
           "url": "https://andymark.com/products/m3-0-5-nylock-nut",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M3",
-            "type": "HEX"
-          },
-          "locked": {
-            "finish": "ZINC_PLATED"
-          },
-          "name": "M3 Hex Nut",
-          "vendor": "AndyMark",
-          "partNumber": "am-1386",
-          "url": "https://andymark.com/products/m3-nut",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "M3",
-            "type": "THIN_HEX"
-          },
-          "locked": {
-            "finish": "ZINC_PLATED"
-          },
-          "name": "M3 Thin Hex Nut",
-          "vendor": "AndyMark",
-          "partNumber": "am-1405",
-          "url": "https://andymark.com/products/m3-0-5-jam-nut",
           "material": "Steel"
         },
         {
@@ -16582,12 +16444,6 @@
           "fullThreadChoice": false
         },
         {
-          "id": "MM_6",
-          "name": "6 mm",
-          "length": 0.006,
-          "fullThreadChoice": false
-        },
-        {
           "id": "MM_8",
           "name": "8 mm",
           "length": 0.008,
@@ -16658,67 +16514,15 @@
       "finish": "ZINC_PLATED",
       "lengths": [
         {
-          "id": "MM_5",
-          "name": "5 mm",
-          "length": 0.005,
-          "fullThreadChoice": false
-        },
-        {
           "id": "MM_10",
           "name": "10 mm",
           "length": 0.01,
           "fullThreadChoice": false
         },
         {
-          "id": "MM_25",
-          "name": "25 mm",
-          "length": 0.025,
-          "fullThreadChoice": false
-        },
-        {
           "id": "MM_30",
           "name": "30 mm",
           "length": 0.03,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "MM_40",
-          "name": "40 mm",
-          "length": 0.04,
-          "fullThreadChoice": false
-        },
-        {
-          "id": "MM_50",
-          "name": "50 mm",
-          "length": 0.05,
-          "fullThreadChoice": false
-        }
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "M4",
-      "head": "SOCKET",
-      "finish": "BLACK",
-      "lengths": [
-        {
-          "id": "MM_55",
-          "name": "55 mm",
-          "length": 0.055,
-          "fullThreadChoice": false
-        }
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "M4",
-      "head": "BUTTON",
-      "finish": "BLACK",
-      "lengths": [
-        {
-          "id": "MM_35",
-          "name": "35 mm",
-          "length": 0.035,
           "fullThreadChoice": false
         }
       ]
@@ -16939,30 +16743,6 @@
       "height": 0.004,
       "partNumber": "am-1023",
       "url": "https://andymark.com/products/m3-0-5-nylock-nut",
-      "finishes": [
-        "ZINC_PLATED"
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "M3",
-      "type": "HEX",
-      "acrossFlats": 0.0055,
-      "height": 0.0024,
-      "partNumber": "am-1386",
-      "url": "https://andymark.com/products/m3-nut",
-      "finishes": [
-        "ZINC_PLATED"
-      ]
-    },
-    {
-      "vendor": "ANDYMARK",
-      "size": "M3",
-      "type": "THIN_HEX",
-      "acrossFlats": 0.0055,
-      "height": 0.0018,
-      "partNumber": "am-1405",
-      "url": "https://andymark.com/products/m3-0-5-jam-nut",
       "finishes": [
         "ZINC_PLATED"
       ]
