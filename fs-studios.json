@@ -43,6 +43,7 @@
     "3019fe35483f54b54e32ed85": "elevatorBlocks/sdsBlocks.fs",
     "304eb7788ababeeeb9e36cb7": "blockSwerves/sdsMk4.fs",
     "33362f54c5cb3dc2eb1f5159": "blockMotors/blockMotors.fs",
+    "346da9fab01e381cf5189d29": "elevatorBlocks/blockBearings.fs",
     "35acc10879cd067431ae1122": "core/boreProfiles.gen.fs",
     "3651d7ff6d8577f322b85723": "core/program.fs",
     "3b0b561b439cc6b9d11f9429": "blockSwerves/wcpX2.fs",
@@ -157,6 +158,7 @@
     "f9a57bf84c97524d1eb789d6": "released/multiExtrude/multiExtrude.fs",
     "f9a7532fe0d68211bd3a8112": "released/gear/gearCommon.fs",
     "fa546ac288fd67f32a419717": "customPulleys/customPulleyTables.gen.fs",
+    "fc2ba5e64320980e2027b517": "elevatorBlocks/blockFasteners.fs",
     "ff444db0395e01aaa8c7e555": "released/frame/frameTables.gen.fs",
     "ffda1381ce1343a1958df5ca": "bearingHats/bearingHats.fs"
   },
