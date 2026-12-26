@@ -1,0 +1,150 @@
+{
+    "vendors": {
+        "WCP": {
+            "name": "WCP",
+            "fullName": "West Coast Products"
+        },
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        },
+        "TTB": {
+            "name": "TTB",
+            "fullName": "The Thrifty Bot"
+        },
+        "SWYFT": {
+            "name": "Swyft",
+            "fullName": "Swyft Robotics"
+        }
+    },
+    "types": {
+        "FLYWHEEL": "Flywheel"
+    },
+    "bores": {
+        "TRIANGLE_1_2": "1/2 in triangle",
+        "ROUND_1_2": "1/2 in round",
+        "ROUND_1": "1 in round",
+        "ROUND_1_3": "1.3 in round",
+        "ROUND_14MM": "14 mm round"
+    },
+    "materials": {
+        "BRASS": {
+            "name": "Brass",
+            "density": 8.5
+        },
+        "STEEL": {
+            "name": "Steel",
+            "density": 7.85
+        },
+        "STAINLESS_STEEL": {
+            "name": "Stainless steel",
+            "density": 8
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "WCP",
+            "type": "FLYWHEEL",
+            "bore": "TRIANGLE_1_2",
+            "size": {
+                "diameter": 3.99,
+                "width": 0.5
+            },
+            "partNumber": "WCP-2818",
+            "name": "4\" Stainless Flywheel (1/2\" Hex)",
+            "model": "wcp/WCP-2818",
+            "material": "STAINLESS_STEEL"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLYWHEEL",
+            "bore": "TRIANGLE_1_2",
+            "size": {
+                "diameter": 3.95,
+                "width": 0.75
+            },
+            "partNumber": "am-5564",
+            "name": "SDS 4 in. Brass Flywheel",
+            "model": "doc/sds-brass-flywheel",
+            "material": "BRASS"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLYWHEEL",
+            "bore": "ROUND_1",
+            "size": {
+                "diameter": 2.3,
+                "width": 0.375
+            },
+            "partNumber": "am-5437",
+            "name": "Flywheel for 3 in. Stealth Wheel",
+            "model": "doc/stealth-flywheel-3in",
+            "material": "STEEL"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLYWHEEL",
+            "bore": "ROUND_1",
+            "size": {
+                "diameter": 3.3,
+                "width": 0.375
+            },
+            "partNumber": "am-4685",
+            "name": "Flywheel for 4 in. Stealth Wheel",
+            "model": "doc/stealth-flywheel-4in",
+            "material": "STEEL"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLYWHEEL",
+            "bore": "ROUND_1_3",
+            "size": {
+                "diameter": 2.37,
+                "width": 0.25
+            },
+            "partNumber": "TTB-0336",
+            "name": "3\" Solid Rubber Wheel Flywheel",
+            "model": "doc/ttb-solid-rubber-flywheel-3in",
+            "material": "STEEL"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLYWHEEL",
+            "bore": "ROUND_14MM",
+            "size": {
+                "diameter": 2.83,
+                "width": 0.244
+            },
+            "partNumber": "SR-FLYWHEEL-72mm",
+            "name": "72mm Flywheel (14mm Bore)",
+            "model": "doc/swyft-steel-flywheel-72mm",
+            "material": "STEEL"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLYWHEEL",
+            "bore": "ROUND_14MM",
+            "size": {
+                "diameter": 3.78,
+                "width": 0.244
+            },
+            "partNumber": "SR-FLYWHEEL-96mm",
+            "name": "96mm Flywheel (14mm Bore)",
+            "model": "doc/swyft-steel-flywheel-96mm",
+            "material": "STEEL"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLYWHEEL",
+            "bore": "ROUND_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.25
+            },
+            "partNumber": "SR-FLYWHEEL-4in",
+            "name": "4\" Steel Flywheel",
+            "model": "doc/swyft-steel-flywheel-4in",
+            "material": "STEEL"
+        }
+    ]
+}

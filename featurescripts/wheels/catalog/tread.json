@@ -1,0 +1,280 @@
+{
+    "vendors": {
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        }
+    },
+    "types": {
+        "HIGRIP": "HiGrip Wheel",
+        "SMOOTHGRIP": "SmoothGrip Wheel",
+        "PLACTION": "Plaction Wheel",
+        "PERFORMANCE": "Performance Wheel",
+        "PNEUMATIC": "Pneumatic Wheel"
+    },
+    "bores": {
+        "HEX_1_2": "1/2 in hex",
+        "BEARING_1_125": "1-1/8 in bearing"
+    },
+    "variants": {
+        "NO_TREAD": "no tread",
+        "WEDGETOP": "Wedgetop tread",
+        "BLUE_NITRILE": "blue nitrile tread",
+        "PLASTIC": "plastic"
+    },
+    "materials": {
+        "POLYCARBONATE": {
+            "name": "Polycarbonate",
+            "density": 1.2
+        },
+        "ALUMINUM": {
+            "name": "Aluminum",
+            "density": 2.7
+        },
+        "RUBBER": {
+            "name": "Rubber",
+            "density": 1.15
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "AM",
+            "type": "HIGRIP",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 1.375
+            },
+            "durometer": "A80",
+            "partNumber": "am-2256",
+            "name": "4 in. HiGrip Wheel",
+            "model": "doc/am-2256",
+            "material": "POLYCARBONATE",
+            "color": "#EDEDED"
+        },
+        {
+            "vendor": "AM",
+            "type": "HIGRIP",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 1.375
+            },
+            "durometer": "A80",
+            "partNumber": "am-0940b",
+            "name": "6 in. HiGrip Wheel 80 Durometer White",
+            "model": "doc/am-0940b",
+            "material": "POLYCARBONATE",
+            "color": "#EDEDED"
+        },
+        {
+            "vendor": "AM",
+            "type": "SMOOTHGRIP",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 1.375
+            },
+            "partNumber": "am-0144a",
+            "name": "6 in. SmoothGrip Wheel",
+            "model": "doc/am-0144a",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "SMOOTHGRIP",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 8,
+                "width": 1.5
+            },
+            "partNumber": "am-0420",
+            "name": "8 in. SmoothGrip Wheel",
+            "model": "doc/am-0420",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 1.625,
+                "variant": "NO_TREAD"
+            },
+            "partNumber": "am-0198",
+            "name": "4 in. Plaction Wheel",
+            "model": "doc/am-0198",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 1.5,
+                "variant": "NO_TREAD"
+            },
+            "partNumber": "am-0199",
+            "name": "6 in. Plaction Wheel",
+            "model": "doc/am-0199",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 8,
+                "width": 1.625,
+                "variant": "NO_TREAD"
+            },
+            "partNumber": "am-0512",
+            "name": "8 in. Plaction Wheel",
+            "model": "doc/am-0512",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 1.625,
+                "variant": "WEDGETOP"
+            },
+            "partNumber": "am-0436",
+            "name": "4 in. Plaction Wheel w/ Wedgetop Tread",
+            "model": "doc/am-0436",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 1.5,
+                "variant": "WEDGETOP"
+            },
+            "partNumber": "am-0438",
+            "name": "6 in. Plaction Wheel w/ Wedgetop Tread",
+            "model": "doc/am-0438",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 8,
+                "width": 1.625,
+                "variant": "WEDGETOP"
+            },
+            "partNumber": "am-0514",
+            "name": "8 in. Plaction Wheel with Wedgetop Tread",
+            "model": "doc/am-0514",
+            "material": "POLYCARBONATE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 1.625,
+                "variant": "BLUE_NITRILE"
+            },
+            "partNumber": "am-3315",
+            "name": "4 in. Plaction Wheel with Blue Nitrile Tread",
+            "model": "doc/am-3315",
+            "material": "POLYCARBONATE",
+            "color": "#2B6CB0",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 1.5,
+                "variant": "BLUE_NITRILE"
+            },
+            "partNumber": "am-3316",
+            "name": "6 in. Plaction Wheel with Blue Nitrile Tread",
+            "model": "doc/am-3316",
+            "material": "POLYCARBONATE",
+            "color": "#2B6CB0",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PLACTION",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 8,
+                "width": 1.625,
+                "variant": "BLUE_NITRILE"
+            },
+            "partNumber": "am-3317",
+            "name": "8 in. Plaction Wheel with Blue Nitrile Tread",
+            "model": "doc/am-3317",
+            "material": "POLYCARBONATE",
+            "color": "#2B6CB0",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "PERFORMANCE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1.25
+            },
+            "partNumber": "am-3608",
+            "name": "4 in. Performance Wheel with 0.5 in. Hex Bore",
+            "model": "doc/am-perf-4in-hex",
+            "material": "ALUMINUM",
+            "color": "#B8BCC2"
+        },
+        {
+            "vendor": "AM",
+            "type": "PERFORMANCE",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 1.125
+            },
+            "partNumber": "am-3611",
+            "name": "4 in. Performance Wheel with 1.125 in. Bearing Bore",
+            "model": "doc/am-perf-4in-bearing",
+            "material": "ALUMINUM",
+            "color": "#B8BCC2"
+        },
+        {
+            "vendor": "AM",
+            "type": "PNEUMATIC",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2.1875,
+                "variant": "PLASTIC"
+            },
+            "partNumber": "am-4189",
+            "name": "6 in. Pneumatic Wheel",
+            "model": "doc/am-pneu-6in-plastic",
+            "material": "RUBBER",
+            "color": "#373737"
+        }
+    ]
+}

@@ -211,3 +211,10 @@ frontend = "frcdesignlib-pulleys"
 title = "Sprockets"
 folder = "sprockets"
 definition = "sprocketTables.ts"
+
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot, SDS and Swyft. Not released yet: give it its FRCDesignLib document as
+# its frontend.
+[parts.wheels]
+title = "Wheels"
+folder = "wheels"
+definition = "wheelTables.ts"
