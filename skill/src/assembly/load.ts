@@ -43,8 +43,8 @@ import { frameOfRun, type RunPart, runParts } from "./runs.ts";
 import {
     gearConnectors,
     gearIn,
-    lightened,
     makeShape,
+    wholePlate,
     MM_IN,
     blankOf
 } from "./shapes.ts";
@@ -436,7 +436,7 @@ export class Loader {
                         solids,
                         id,
                         entry.shape === "plate"
-                            ? lightened(this.operations, entry, units)
+                            ? wholePlate(this.operations, entry, units)
                             : entry,
                         units,
                         blank

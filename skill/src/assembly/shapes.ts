@@ -3,6 +3,7 @@ import type { Frame as Plane, Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { type Frame, frame, type Vec3, WORLD } from "./frames.ts";
+import { areaOf, outlineOf } from "./outline.ts";
 import type { Gear, Made, Operations, Point, Stock } from "./operations.ts";
 
 type Shape = Extract<PartEntry, { shape: string }>;
@@ -69,6 +70,7 @@ function polygon(
         ([x, y]): Point => [x * METERS, y * METERS]
     );
     const radius = corner * METERS;
+    if (!radius) return curved(points);
     const rounds = points.map((point, i) => {
         const before = points[(i + points.length - 1) % points.length];
         const after = points[(i + 1) % points.length];
@@ -115,6 +117,71 @@ function polygon(
             ...line
         ];
     });
+}
+
+/** How far a curve drawn as points can turn at one, in radians: 6 degrees. */
+const CURVE_TURN = 0.105;
+
+/** A loop through points, with one arc for each run of them that's evenly around a circle. */
+function curved(points: readonly Point[]): RegionLoop {
+    const count = points.length;
+    const at = (i: number) => points[(i + count) % count];
+    const side = (i: number): Point => [
+        at(i + 1)[0] - at(i)[0],
+        at(i + 1)[1] - at(i)[1]
+    ];
+    const turnAt = (i: number) => {
+        const [a, b] = [side(i - 1), side(i)];
+        return Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]);
+    };
+    /** Whether a point carries on the curve the side before it is on. */
+    const isSame = (i: number, turn: number) =>
+        Math.abs(turnAt(i) - turn) < 1e-4 &&
+        Math.abs(Math.hypot(...side(i)) - Math.hypot(...side(i - 1))) < 1e-8;
+    const isCurve = (i: number) => {
+        const turn = turnAt(i);
+        return (
+            Math.abs(turn) > 1e-4 &&
+            Math.abs(turn) < CURVE_TURN &&
+            isSame(i, turn)
+        );
+    };
+    // Somewhere no curve runs through
+    const first = Math.max(
+        points.findIndex((_, i) => !isCurve(i)),
+        0
+    );
+    const pieces: Piece[] = [];
+    for (let i = first; i < first + count; ) {
+        const turn = turnAt(i + 1);
+        let end = i + 1;
+        if (isCurve(i + 1)) {
+            while (end < first + count && isSame(end, turn)) end++;
+        }
+        const [start, stop] = [at(i), at(end)];
+        if (end - i < 3) {
+            pieces.push({ kind: "line", start, end: at(i + 1) });
+            i++;
+            continue;
+        }
+        const [dx, dy] = side(i);
+        const size = Math.hypot(dx, dy);
+        const radius = size / 2 / Math.sin(Math.abs(turn) / 2);
+        const away = (radius * Math.cos(turn / 2) * Math.sign(turn)) / size;
+        pieces.push({
+            kind: "arc",
+            start,
+            end: stop,
+            center: [
+                start[0] + dx / 2 - dy * away,
+                start[1] + dy / 2 + dx * away
+            ],
+            radius,
+            sweep: turn * (end - i)
+        });
+        i = end;
+    }
+    return pieces;
 }
 
 function direction([x, y]: Point, [toX, toY]: Point): Point {
@@ -202,7 +269,7 @@ export function blankOf(
 export function makeShape(
     solids: Solids,
     id: string,
-    shape: Exclude<Shape, { shape: "gear" }>,
+    shape: Exclude<Shape, { shape: "gear" | "plate" }> | WholePlate,
     units: Units,
     blank?: Blank
 ): MadeShape {
@@ -391,14 +458,25 @@ export function gearConnectors(
     return connectors;
 }
 
-/** A plate with the pockets that lighten it as cutouts. */
-export function lightened(
+/** A plate whose outline is drawn. */
+type WholePlate = Omit<Shaped<"plate">, "outline"> & { outline: Point[] };
+
+/** A plate with its outline drawn, and the pockets that lighten it as cutouts. */
+export function wholePlate(
     operations: Operations,
     plate: Shaped<"plate">,
     units: Units
-): Shaped<"plate"> {
-    const { lighten, outline, cutouts = [], holes = {} } = plate;
-    if (!lighten) return plate;
+): WholePlate {
+    const { lighten, holes = {} } = plate;
+    const { outline, windows } = outlineOf(plate);
+    const cutouts = [
+        ...windows.map((window) => ({ outline: window, corner: undefined })),
+        ...(plate.cutouts ?? [])
+    ];
+    // Its corners are already round
+    const corners = Array.isArray(plate.outline) ? plate.corner : undefined;
+    const whole = { ...plate, outline, corner: corners, cutouts };
+    if (!lighten) return whole;
     const { corner = ROUTER_CORNER / MM_IN[units] } = lighten;
     const turned = (loop: Point[], isLeft: boolean) =>
         areaOf(loop) > 0 === isLeft ? loop : [...loop].reverse();
@@ -422,7 +500,7 @@ export function lightened(
         );
     }
     return {
-        ...plate,
+        ...whole,
         cutouts: [
             ...cutouts,
             ...pockets.map((pocket) => ({ outline: pocket, corner }))
@@ -430,17 +508,10 @@ export function lightened(
     };
 }
 
-function areaOf(loop: readonly Point[]): number {
-    return loop.reduce((sum, [x, y], i) => {
-        const [nextX, nextY] = loop[(i + 1) % loop.length];
-        return sum + x * nextY - nextX * y;
-    }, 0);
-}
-
 function makePlate(
     solids: Solids,
     id: string,
-    { outline, corner, thickness, holes = {}, cutouts = [] }: Shaped<"plate">,
+    { outline, corner, thickness, holes = {}, cutouts = [] }: WholePlate,
     units: Units
 ): MadeShape {
     const mm = MM_IN[units];

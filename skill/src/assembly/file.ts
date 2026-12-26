@@ -141,14 +141,28 @@ const made = {
 const plate = z.strictObject({
     shape: z.literal("plate"),
     ...made,
-    /** Its corners in order, on XY. It's `thickness` tall, up from Z 0. */
-    outline,
+    /**
+     * Its corners in order, on XY, or what to leave around its holes: then it's a string pulled around them all, or around
+     * those of each link. It's `thickness` tall, up from Z 0.
+     */
+    outline: z.union([
+        outline,
+        z.strictObject({
+            wall: positive,
+            links: z.array(z.array(z.string()).min(1)).min(1).optional()
+        })
+    ]),
     corner: positive.optional(),
     thickness: positive,
     holes: z
         .record(
             word,
-            z.strictObject({ ...hole, countersink: positive.optional() })
+            z.strictObject({
+                ...hole,
+                countersink: positive.optional(),
+                /** What an outline drawn around it leaves, instead of the outline's own. */
+                wall: positive.optional()
+            })
         )
         .optional(),
     cutouts: z

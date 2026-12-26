@@ -31,7 +31,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
    can't tell that a part faces the wrong way.
 4. Choose fastener lengths from what `check` says, not by guessing: it names how far a screw is off.
 5. Before you call it done, `check` must find nothing, or only what's in `accept` with a reason: the person's for an
-   error or warning, and yours or theirs for a consideration.
+   error or warning, and yours or theirs for guidance.
 
 ### From a mockup to the real thing
 
@@ -117,7 +117,10 @@ Each entry in `parts` is one of:
 - **A library part**: `"part": "bearings/bearing"` with `choices`, or `"partNumber": "WCP-0783"`. Get both from `find`.
 - **A shape to make**: `"shape"`, with a `material`, or for a tube or shaft, `stock`, the part number of what it's cut from.
   `parts stock 2x1` lists it, prepunched tube included:
-    - `plate`: `outline` (its corners), `corner` (their radius), `thickness`, `holes`, `cutouts`. Its bottom is on Z 0.
+    - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
+      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. `links` pulls one around each group
+      instead, and joins them, so that it dips in between: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
+      Where holes don't decide its shape, `outline` is its corners, and `corner` their radius.
     - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
       `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
     - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur
@@ -136,7 +139,8 @@ Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xA
 
 `holes` names each set: `{ "motor": { "at": [[0, 1], [0, -1]], "diameter": 0.201 } }`. `at` is one hole or a list. A tube's hole
 also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goes through both walls unless `through` is
-`false`. `tap` names a tapped hole's thread, such as `#10-32`. A plate's hole can have a `countersink` diameter.
+`false`. `tap` names a tapped hole's thread, such as `#10-32`. A plate's hole can have a `countersink` diameter, and a `wall` of its own,
+such as less around a small screw beside a bearing.
 
 ## Placing parts
 
@@ -251,9 +255,12 @@ Each finding's `message` is the problem as people read it, and `fix` what to do 
 for you: what to change in the file. When you tell the person about a problem, say it as `message` and `fix` do, without field
 names such as `fixedTo`.
 
-How to build a robot that lasts is in the findings, not here. Many say "Consider", and are about choices to make early, such
-as how an arm is driven, what's past the frame or where the battery goes. So `check` a rough layout too, and act on them
-before adding detail.
+`findings` are what's wrong. `guidance` is apart: what's often a mistake, and has to be decided. How to build a robot that
+lasts is there, not here, and much of it is about choices to make early, such as how an arm is driven or where the battery
+goes. So `check` a rough layout too, and act on its guidance before adding detail.
+
+One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
+`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all.
 
 A sub-assembly is checked by its own file for its own `limits` and `poses`, so `check` each file. The top one checks the
 parts of all of them together, and keeps what each accepts about its own parts. What goes past the frame is only known where
@@ -263,7 +270,7 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 
 - An **error** won't go together or breaks a limit. Fix it.
 - A **warning** is probably wrong. Fix it, or `accept` it if the person agrees.
-- A **consideration** is often a mistake, but depends on something the check can't see. Think about this one, then change the
+- **Guidance** is often a mistake, but depends on something the check can't see. Think about this one, then change the
   design or `accept` it. The `why` has to be about these parts, such as "Only holds a sensor, so it's snugged by hand",
   since the person reads it in the viewer. Ask them when you don't know.
 
@@ -286,7 +293,7 @@ An assembly is taken to be built by itself, then put on what it's in. So for `to
 - What a screw holds in the way, or another part of an assembly it holds, is an error.
 - Another part of its own assembly in the way is a warning, since order matters. If the screw goes in first, put it and
   what it holds in an assembly of their own, which says so.
-- What's outside its assembly in the way is a consideration: it goes together, but can't be tightened on the robot.
+- What's outside its assembly in the way is guidance: it goes together, but can't be tightened on the robot.
 
 A nut in a printed part's pocket needs no tool.
 

@@ -16,6 +16,7 @@ import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
+import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
@@ -37,6 +38,7 @@ const USAGE = `Usage:
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
+  parts assembly guide [name]
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
   parts assembly comments <file> [--all]
@@ -50,6 +52,21 @@ export interface Installed {
     loadKernel: () => Promise<void> | void;
     /** Checks assemblies in a thread of its own, so that the viewer isn't kept waiting. */
     checkApart?: () => (path: string) => Promise<Report>;
+}
+
+function guideNamed(name: string | undefined): unknown {
+    if (name === undefined) {
+        return Object.entries(GUIDES).map(([guide, { title }]) => ({
+            guide,
+            title
+        }));
+    }
+    if (!Object.hasOwn(GUIDES, name)) {
+        throw new PartsError(
+            `There's no guide ${name}. There are: ${Object.keys(GUIDES).join(", ")}`
+        );
+    }
+    return GUIDES[name as GuideId];
 }
 
 /** What a command answers, as JSON. */
@@ -132,6 +149,7 @@ export async function command(
         }
         case "assembly": {
             const [action, path, only, text] = rest;
+            if (action === "guide") return guideNamed(path);
             if (!path) throw new PartsError(USAGE);
             checkView(values.view);
             await loadKernel();

@@ -1,14 +1,15 @@
 import { categoryOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
-import type { PartEntry, Units } from "./file.ts";
-import type { Point } from "./footprint.ts";
+import type { Units } from "./file.ts";
+import { footprint, type Point } from "./footprint.ts";
 import { add, pointFrom, scale } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { holds } from "./overlap.ts";
-import { type Finding, labelOf } from "./report.ts";
+import { areaOf, holesOf } from "./outline.ts";
+import { type Finding, labelOf, listed } from "./report.ts";
 import type { Process } from "./settings.ts";
 import { MM_IN } from "./shapes.ts";
-import { besideAxis, length, PARALLEL, type World } from "./world.ts";
+import { besideAxis, length, near, PARALLEL, type World } from "./world.ts";
 
 /** A tube's walls this thin or thinner bend in under a screw through both, in millimeters: 1/16 in. */
 const THIN_WALL = 1.6;
@@ -16,6 +17,11 @@ const THIN_WALL = 1.6;
 const BIT_RADIUS = 1.58;
 /** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
 const SHARP_TURN = 30;
+
+/** What a plate leaves around a small hole, in millimeters: 1/4 in. */
+const HOLE_WALL = 6.35;
+/** How many times what its holes need a plate can cover. */
+const SPARE = 1.4;
 
 const MADE_BY: Record<Process, string> = {
     pocketed: "needs pockets milled part of the way through",
@@ -86,6 +92,118 @@ export function checkTubes({ parts }: Assembly, findings: Finding[]): void {
     }
 }
 
+/** Tubes that end at something, with nothing in them to screw it to. */
+export function checkTubeEnds(
+    worlds: readonly World[],
+    welds: readonly (readonly string[])[],
+    findings: Finding[]
+): void {
+    for (const tube of worlds) {
+        const { part, at } = tube;
+        const { entry } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "tube" || entry.mockup) {
+            continue;
+        }
+        if (welds.some((pair) => pair.includes(part.id))) continue;
+        const { bounds } = part.model.geometry;
+        const [long, y, z] = bounds[1];
+        const wall = part.model.wallMm ?? 0;
+        const others = worlds.filter(
+            (each) => each !== tube && !each.part.model.fastener
+        );
+        const holding = (points: Point3[], most: number) =>
+            others.find(
+                (each) =>
+                    near(tube, { box: grown(each.box) }) &&
+                    points.filter((point) =>
+                        holds(each.placed, pointFrom(at, point))
+                    ).length >= most
+            );
+        const against = [0, long].flatMap((end) => {
+            const out = end ? 1 : -1;
+            const [sideY, sideZ] = [y - wall / 2, z - wall / 2];
+            const past = end + out * 0.5;
+            const met = holding(
+                [
+                    [past, sideY, 0.3],
+                    [past, -sideY, 0.3],
+                    [past, 0.3, sideZ],
+                    [past, 0.3, -sideZ]
+                ],
+                3
+            );
+            if (!met) return [];
+            const inside = end - out * 4;
+            const isFilled = holding(
+                [0.35, 0.6, 0.8].flatMap((part): Point3[] => [
+                    [inside, y * part, z * part],
+                    [inside, -y * part, z * part],
+                    [inside, y * part, -z * part],
+                    [inside, -y * part, -z * part]
+                ]),
+                2
+            );
+            return isFilled ? [] : [met.part.id];
+        });
+        if (!against.length) continue;
+        findings.push({
+            check: "tube-plug",
+            severity: "consideration",
+            parts: [part.id, ...new Set(against)],
+            message: `${labelOf(part.id)} has no plug where it meets ${listed(against)}.`,
+            fix: "Consider a tube plug in its end, with screws into it."
+        });
+    }
+}
+
+type Point3 = [number, number, number];
+
+function grown([low, high]: World["box"]): World["box"] {
+    return [
+        low.map((value) => value - 1) as Point3,
+        high.map((value) => value + 1) as Point3
+    ];
+}
+
+/** Plates with far more to them than their holes need. */
+export function checkPlateSizes(
+    { parts }: Assembly,
+    findings: Finding[]
+): void {
+    for (const part of eachEntry(parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        if (categoryOf(part) !== "plate" || !Array.isArray(entry.outline)) {
+            continue;
+        }
+        const holes = holesOf(entry);
+        if (holes.length < 3) continue;
+        const mm = MM_IN[units];
+        const needed = areaOf(
+            footprint(
+                holes.flatMap(({ at: [x, y], radius }) => {
+                    const reach = radius + Math.max(radius, HOLE_WALL / mm);
+                    return around(reach).map(
+                        ([dx, dy]): Point3 => [x + dx, y + dy, 0]
+                    );
+                })
+            )
+        );
+        const own = Math.abs(areaOf(entry.outline));
+        if (own < needed * SPARE) continue;
+        const size = (area: number) =>
+            `${Number(area.toPrecision(3))} sq ${units}`;
+        findings.push({
+            check: "plate-size",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} reaches well past its holes.`,
+            fix: `Consider drawing its outline around them. It covers ${size(own)}, and they need about ${size(needed)}.`,
+            inFile: 'Give its outline as { "wall": 0.25 }, with links for the holes to join'
+        });
+    }
+}
+
 /** Whether a plate along one of its own axes has a flat face between its top and bottom. */
 function hasPockets({ model }: Part): boolean {
     const { bounds, mesh } = model.geometry;
@@ -111,8 +229,6 @@ function eachEntry(parts: readonly Part[]): Part[] {
     });
 }
 
-type Plate = Extract<PartEntry, { shape: "plate" }>;
-
 /** Plates with corners a router can't cut, or that are sharp to touch. */
 export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
     for (const part of eachEntry(parts)) {
@@ -120,7 +236,16 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
         if (!("shape" in entry) || entry.shape !== "plate") continue;
         if (categoryOf(part) !== "plate") continue;
         const loops = [
-            { name: "outline", ...loopOf(entry, units, false) },
+            {
+                name: "outline",
+                ...(Array.isArray(entry.outline)
+                    ? loopOf(
+                          { outline: entry.outline, corner: entry.corner },
+                          units,
+                          false
+                      )
+                    : { inside: 0, outside: 0 })
+            },
             ...(entry.cutouts ?? []).map((cutout, i) => ({
                 name: `cutout ${i + 1}`,
                 ...loopOf(cutout, units, true)
@@ -141,11 +266,11 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
 
 /** How many of a loop's corners are sharp, by whether they're inside ones: those the plate goes around. */
 function loopOf(
-    { outline, corner = 0 }: Pick<Plate, "outline" | "corner">,
+    { outline, corner = 0 }: { outline: readonly Point[]; corner?: number },
     units: Units,
     isCutout: boolean
 ): { inside: number; outside: number } {
-    const isLeftTurn = area(outline) > 0;
+    const isLeftTurn = areaOf(outline) > 0;
     let inside = 0;
     let outside = 0;
     outline.forEach((at, i) => {
@@ -164,13 +289,6 @@ function loopOf(
         } else if (corner * MM_IN[units] < BIT_RADIUS) inside++;
     });
     return { inside, outside };
-}
-
-function area(outline: readonly Point[]): number {
-    return outline.reduce((sum, [x, y], i) => {
-        const [nextX, nextY] = outline[(i + 1) % outline.length];
-        return sum + x * nextY - nextX * y;
-    }, 0);
 }
 
 /** Screws clamping both walls of a thin tube, with nothing in it to press against. */

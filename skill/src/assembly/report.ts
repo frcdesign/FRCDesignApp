@@ -1,5 +1,7 @@
 /** What's found wrong with an assembly, and what it adds up to. A leaf: the viewer reads it too. */
 
+import type { GuideId } from "./guides.ts";
+
 export type CheckId =
     | "accept"
     | "arm-drive"
@@ -26,7 +28,7 @@ export type CheckId =
     | "outside-frame"
     | "overlap"
     | "piece-sensor"
-    | "power-hub"
+    | "plate-size"
     | "reach"
     | "run-fit"
     | "screw-hold"
@@ -36,10 +38,13 @@ export type CheckId =
     | "sharp-corner"
     | "shop"
     | "size"
+    | "thin-jackshaft"
     | "thread"
     | "tool-access"
     | "tube-crush"
+    | "tube-plug"
     | "uneven-edge"
+    | "upright-electronics"
     | "wire-room"
     | "wiring";
 
@@ -55,6 +60,8 @@ export interface Finding {
     message: string;
     /** What to do about it, where the message doesn't make that plain. */
     fix?: string;
+    /** Where there's more about it. */
+    guide?: GuideId;
     /** What to change in the file, by its fields' names: for an agent, and never shown to a person. */
     inFile?: string;
     /** Where, in millimeters. */
@@ -72,7 +79,10 @@ export interface Joint {
 }
 
 export interface Report {
+    /** Errors, then warnings. */
     findings: Finding[];
+    /** Considerations, by subject. */
+    guidance: Finding[];
     /** Findings the file accepts, with its reason. */
     accepted: (Finding & { why: string })[];
     joints: Joint[];

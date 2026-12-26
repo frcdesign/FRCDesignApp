@@ -26,7 +26,8 @@ import { Solids } from "../../../fs/src/eval/solids.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check } from "./checks.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
-import { Loader } from "./load.ts";
+import { type Assembly, Loader } from "./load.ts";
+import type { Finding } from "./report.ts";
 import type { SceneUpdate } from "./scene.ts";
 import type { PlacedComment } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
@@ -81,9 +82,15 @@ function load(parts: object, rest: object = {}) {
     return loader.load(save("test.assembly.json", JSON.stringify(file)));
 }
 
+/** What's wrong with an assembly, then what there is to consider. */
+function allOf(assembly: Assembly): Finding[] {
+    const { findings, guidance } = check(assembly);
+    return [...findings, ...guidance];
+}
+
 /** Each finding as its check and parts. */
 function found(parts: object, rest: object = {}): string[] {
-    return check(load(parts, rest)).findings.map((finding) =>
+    return allOf(load(parts, rest)).map((finding) =>
         [finding.check, ...finding.parts].join(" ")
     );
 }
@@ -797,13 +804,13 @@ it.each(readdirSync(join(EXAMPLES, "robot")))(
     "the example robot's %s is sound",
     (file) => {
         const example = loader.load(join(EXAMPLES, "robot", file));
-        expect(check(example).findings).toEqual([]);
+        expect(allOf(example)).toEqual([]);
     }
 );
 
 it("the example is sound", () => {
     const example = loader.load(join(EXAMPLES, "roller.assembly.json"));
-    expect(check(example).findings).toEqual([]);
+    expect(allOf(example)).toEqual([]);
     expect(
         billOfMaterials(example).cots.map(({ count, partNumber }) => [
             count,
@@ -857,7 +864,7 @@ describe("considering how it's made and put together", () => {
     });
 
     it("asks again once what was accepted has changed", () => {
-        const [{ state }] = check(load(clamped(0.0625))).findings;
+        const [{ state }] = check(load(clamped(0.0625))).guidance;
         const accept = [
             {
                 check: "tube-crush",
@@ -914,6 +921,29 @@ describe("considering how it's made and put together", () => {
             expect.stringMatching(/Give its cutout 1 a corner, of/)
         ]);
         expect(messages({ corner: undefined, material: "PLA" })).toEqual([]);
+    });
+
+    it("asks about a plate much bigger than its holes need", () => {
+        const holes = {
+            m: {
+                at: [
+                    [1, 1],
+                    [3, 1],
+                    [2, 2]
+                ],
+                diameter: 0.201
+            }
+        };
+        const outline = (x: number, y: number) => [
+            [0, 0],
+            [x, 0],
+            [x, y],
+            [0, y]
+        ];
+        const sizes = (changes: object) =>
+            found({ A: plate({ holes, fixedTo: ["A"], ...changes }) });
+        expect(sizes({ outline: outline(8, 6) })).toEqual(["plate-size A"]);
+        expect(sizes({ outline: { wall: 0.25 } })).toEqual([]);
     });
 
     it("allows only the ways of making parts a team says it has", () => {
@@ -1094,7 +1124,7 @@ describe("getting a tool to a fastener", () => {
         save("Inner.assembly.json", JSON.stringify(file));
         const lid = { ...block([2, 1, 0.8]), fixedTo: ["Inner"] };
         const parts = { Inner: { assembly: "Inner.assembly.json" }, Lid: lid };
-        expect(check(load(parts)).findings).toMatchObject([
+        expect(check(load(parts)).guidance).toMatchObject([
             {
                 severity: "consideration",
                 parts: ["Inner/Screws#1", "Lid"]
@@ -1168,13 +1198,14 @@ describe("driving an arm", () => {
     const poses = { Up: { Pivot: 100 } };
 
     it("asks about how a big one is driven and measured", () => {
-        const { findings } = check(load(arm(18), { poses }));
-        expect(findings).toMatchObject([
-            { check: "arm-encoder", severity: "consideration" },
-            { check: "arm-drive", severity: "consideration" }
+        const { findings, guidance } = check(load(arm(18), { poses }));
+        expect(findings).toEqual([]);
+        expect(guidance).toMatchObject([
+            { check: "arm-encoder", guide: "arm-drives" },
+            { check: "arm-drive", guide: "arm-drives" }
         ]);
         // 10 lb, 10 in out
-        expect(findings[0].fix).toMatch(/takes up to 100 in lb/);
+        expect(guidance[0].fix).toMatch(/takes up to 100 in lb/);
         expect(found(arm(3), { poses })).toEqual([]);
         // One that turns flat lifts nothing
         const flat = arm(18, {
@@ -1219,6 +1250,40 @@ describe("driving an arm", () => {
         expect(encoders(4)).toEqual(["arm-encoder Encoder Pivot"]);
     });
 
+    it("asks about a thin shaft between its sides", () => {
+        const sprocket = (bore: string, at: number) => ({
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "WCP",
+                chain: "ANSI_25",
+                bore,
+                teeth: "T24_ALUMINUM"
+            },
+            at: [0, 0, at],
+            fixedTo: ["Shaft"]
+        });
+        const across = (shaft: object, bore: string, apart: number) =>
+            found(
+                {
+                    Shaft: { shape: "shaft", length: 20, ...shaft },
+                    Left: sprocket(bore, 1),
+                    Right: sprocket(bore, 1 + apart),
+                    Lifted: { ...sprocket(bore, 1), at: [0, 6, 1] }
+                },
+                {
+                    runs: {
+                        Lift: { type: "chain", around: ["Left", "Lifted"] }
+                    }
+                }
+            ).filter((each) => each.startsWith("thin-jackshaft"));
+        const thin = { profile: "hex", across: 0.5, material: "steel" };
+        expect(across(thin, "HEX_1_2", 18)).toEqual([
+            "thin-jackshaft Shaft Left Right"
+        ]);
+        expect(across(thin, "HEX_1_2", 2)).toEqual([]);
+        expect(across({ stock: "WCP-2063" }, "HXL", 18)).toEqual([]);
+    });
+
     it("needs its chain tensioned", () => {
         const sprocket = {
             part: "sprockets/sprocket",
@@ -1244,8 +1309,8 @@ describe("driving an arm", () => {
             runs: { Lift: { type: "chain", around: ["Small", "Big"], ...more } }
         });
         const checks = (rest: object, more: object = {}) =>
-            check(load({ ...parts, ...more }, rest))
-                .findings.map((each) => each.check)
+            allOf(load({ ...parts, ...more }, rest))
+                .map((each) => each.check)
                 .filter((each) => each !== "overlap");
         expect(checks({ poses })).toEqual([
             "chain-run",
@@ -1344,13 +1409,12 @@ describe("what's outside the frame", () => {
         expect(past(held)).toEqual([]);
         // Only a consideration for one that never leaves the frame
         const severity = (at: number) =>
-            check(
+            allOf(
                 load(
                     { ...frame, Arm: { ...frame.Arm, at: [at, 0, 0.25] } },
                     limits
                 )
-            ).findings.find((each) => each.check === "bearing-retention")
-                ?.severity;
+            ).find((each) => each.check === "bearing-retention")?.severity;
         expect(severity(9)).toBe("warning");
         expect(severity(1)).toBe("consideration");
     });
@@ -1470,7 +1534,7 @@ describe("a robot's electronics", () => {
 describe("how electronics are mounted", () => {
     const names = (parts: object, rest: object = {}) =>
         found(parts, { kind: "robot", ...rest }).filter((each) =>
-            /^(battery|power-hub|imu|wire-room)/.test(each)
+            /^(battery|upright|imu|wire-room)/.test(each)
         );
     const upright = { zAxis: [0, -1, 0], xAxis: [1, 0, 0] };
     const sound = {
@@ -1481,7 +1545,7 @@ describe("how electronics are mounted", () => {
             ...upright,
             fixedTo: ["Plate"]
         },
-        Hub: { partNumber: "REV-11-1850", at: [0, 20, 6], ...upright },
+        Hub: { partNumber: "REV-11-1850", at: [0, 26, 6] },
         Pigeon: {
             shape: "box",
             size: [1.77, 1.77, 0.51],
@@ -1491,7 +1555,7 @@ describe("how electronics are mounted", () => {
         }
     };
 
-    it("finds a battery on end or loose, a flat hub, and an IMU off to a side", () => {
+    it("finds a battery on end or loose, a hub on edge, and an IMU off to a side", () => {
         expect(names(sound)).toEqual([]);
         const { Battery, Hub, Pigeon } = sound;
         const standing = { zAxis: [0, 0, 1] };
@@ -1501,8 +1565,8 @@ describe("how electronics are mounted", () => {
         expect(
             names({ ...sound, Battery: { ...Battery, fixedTo: [] } })
         ).toEqual(["battery Battery"]);
-        expect(names({ ...sound, Hub: { ...Hub, ...standing } })).toEqual([
-            "power-hub Hub"
+        expect(names({ ...sound, Hub: { ...Hub, ...upright } })).toEqual([
+            "upright-electronics Hub"
         ]);
         expect(
             names({ ...sound, Pigeon: { ...Pigeon, at: [6, 0, 1] } })
@@ -1513,7 +1577,7 @@ describe("how electronics are mounted", () => {
 
     it("keeps clear where the hub's wires leave, on both sides", () => {
         const box = (x: number) => ({
-            Box: { shape: "box", size: [1, 1, 1], massLb: 1, at: [x, 19, 6] }
+            Box: { shape: "box", size: [1, 1, 1], massLb: 1, at: [x, 25, 6] }
         });
         for (const x of [-3, 3]) {
             expect(names({ ...sound, ...box(x) })).toEqual([
@@ -1538,9 +1602,8 @@ describe("how electronics are mounted", () => {
             ...sound,
             Lug: { ...sound.Pigeon, on: "Hub.batteryPositive" }
         };
-        // At the hub's lower end, with its wire leaving down
         const lug = load(wired).placed("start").at(-1)!;
-        expect(lug.z[2]).toBeCloseTo(-1);
+        expect(lug.z[1]).toBeCloseTo(-1);
     });
 });
 
@@ -1599,6 +1662,33 @@ describe("cutting stock", () => {
         expect(
             tubes({ Rail: { ...custom, size: [1, 1], wall: 0.125 } })
         ).toEqual(["custom-tube Rail"]);
+    });
+
+    it("asks for a plug where a tube ends at a plate", () => {
+        const end = (more: object = {}) => ({
+            Rail: rail(),
+            End: plate({
+                at: [10, -2, -1],
+                zAxis: [1, 0, 0],
+                xAxis: [0, 1, 0]
+            }),
+            ...more
+        });
+        const plugs = (parts: object) =>
+            found(parts).filter((each) => each.startsWith("tube-plug"));
+        expect(plugs({ Rail: rail() })).toEqual([]);
+        expect(plugs(end())).toEqual(["tube-plug Rail End"]);
+        const Plug = {
+            part: "tubePlugs/tubePlug",
+            choices: {
+                vendor: "WCP",
+                dimensions: "TUBE_2X1",
+                wall: "WALL_1_8"
+            },
+            on: "Rail.end",
+            turn: 90
+        };
+        expect(plugs(end({ Plug }))).toEqual([]);
     });
 
     it("cuts HXL tube, which fits what's made for its bore", () => {
@@ -1678,7 +1768,7 @@ describe("a robot that tips", () => {
             poses: { Raised: { Mast: up } }
         });
         const tips = (up: number) =>
-            check(load(base, rest(up))).findings.filter(
+            allOf(load(base, rest(up))).filter(
                 (each) => each.check === "balance"
             );
         expect(tips(0.1)).toEqual([]);
@@ -1798,6 +1888,51 @@ describe("parts the operations make", () => {
         const [, { model }] = load(pair(1.5)).parts;
         // Two teeth over the pitch diameter
         expect(model.geometry.bounds[1][0] * 2).toBeCloseTo(42 * 1.27, 0);
+    });
+
+    it("draw a plate around its holes, and only those each link has", () => {
+        const holes = {
+            a: { at: [0, 0], diameter: 0.5 },
+            b: {
+                at: [
+                    [4, 0],
+                    [0, 4]
+                ],
+                diameter: 0.5
+            }
+        };
+        const area = (outline: object) => {
+            const { parts } = load({
+                Plate: { ...plate({ holes, corner: undefined }), outline }
+            });
+            const [{ model }] = parts;
+            return model.massGrams! / 2.7 / (0.635 * 2.54 ** 2);
+        };
+        const drilled = 3 * Math.PI * 0.25 ** 2;
+        // A triangle, half an inch outside its corners
+        const whole = 8 + (8 + Math.sqrt(32)) * 0.5 + Math.PI * 0.25 - drilled;
+        expect(area({ wall: 0.25 })).toBeCloseTo(whole, 2);
+        const links = [
+            ["a", "b#1"],
+            ["a", "b#2"]
+        ];
+        // Two links with round ends, less what both cover, and an inside corner a quarter inch round
+        const link = 4 + Math.PI * 0.25;
+        const both = 0.25 + (3 * Math.PI) / 16;
+        const legs = 2 * link - both + (1 - Math.PI / 4) * 0.0625 - drilled;
+        expect(area({ wall: 0.25, links })).toBeCloseTo(legs, 2);
+        expect(
+            fits({
+                Plate: {
+                    ...plate({ holes }),
+                    outline: { wall: 0.25, links },
+                    fixedTo: ["Plate"]
+                }
+            })
+        ).toEqual([]);
+        expect(() => area({ wall: 0.25, links: [["a"], ["b"]] })).toThrow(
+            /share a hole/
+        );
     });
 
     it("lighten a plate, keeping its walls", () => {

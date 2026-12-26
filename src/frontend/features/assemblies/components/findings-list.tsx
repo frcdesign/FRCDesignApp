@@ -1,32 +1,33 @@
 import { Divider, NavLink, Stack, Text } from "@mantine/core";
 import type { ReactNode } from "react";
-import type {
-    Finding,
-    Report
-} from "../../../../../skill/src/assembly/report.ts";
+import type { Finding } from "../../../../../skill/src/assembly/report.ts";
 import { StatusIcon } from "../../../components/status-icon";
 import { Status } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { findingStatus } from "../finding-status";
+import { GuideText } from "./guide-text";
 
 interface FindingsListProps {
-    report: Report;
+    findings: Finding[];
+    /** Those the file accepts, with why. */
+    accepted: (Finding & { why: string })[];
+    /** Said where there are none. */
+    empty: string;
     /** Shows the parts of findings that are the same but for the copy, in the pose they're in. */
     onShow: (findings: Finding[]) => void;
 }
 
-/** What the checks found, in their own words, the worst first. */
+/** What the checks found, in their own words, with more to go on where there is any. */
 export function FindingsList(props: FindingsListProps): ReactNode {
-    const { report, onShow } = props;
-    const { findings, accepted } = report;
+    const { findings, accepted, empty, onShow } = props;
     return (
         <Stack gap={0}>
             {findings.length === 0 && (
                 <NavLink
                     component="div"
                     disabled
-                    label={m.assemblyViewerNoProblems()}
+                    label={empty}
                     leftSection={
                         <StatusIcon
                             status={Status.SUCCESS}
@@ -38,7 +39,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
             {groupCopies(findings).map(({ message, fix, group }) => (
                 <NavLink
                     key={`${message} ${fix}`}
-                    label={message}
+                    label={<Message group={group}>{message}</Message>}
                     description={fix}
                     leftSection={
                         <StatusIcon
@@ -46,10 +47,10 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                             size={IconSize.SMALL}
                         />
                     }
-                    rightSection={<Count of={group} />}
-                    disableRightSectionRotation
                     onClick={() => onShow(group)}
-                />
+                >
+                    {group[0].guide && <GuideText guide={group[0].guide} />}
+                </NavLink>
             ))}
             {accepted.length > 0 && (
                 <Divider
@@ -62,10 +63,8 @@ export function FindingsList(props: FindingsListProps): ReactNode {
             {groupCopies(accepted).map(({ message, fix, group }) => (
                 <NavLink
                     key={`${message} ${fix}`}
-                    label={message}
+                    label={<Message group={group}>{message}</Message>}
                     description={group[0].why}
-                    rightSection={<Count of={group} />}
-                    disableRightSectionRotation
                     onClick={() => onShow(group)}
                 />
             ))}
@@ -73,13 +72,24 @@ export function FindingsList(props: FindingsListProps): ReactNode {
     );
 }
 
-interface CountProps {
-    of: Finding[];
+interface MessageProps {
+    /** Every finding it's said of. */
+    group: Finding[];
+    children: string;
 }
 
-function Count(props: CountProps): ReactNode {
-    const { length } = props.of;
-    return length > 1 && <Text c={StatusColor.DIMMED}>×{length}</Text>;
+function Message(props: MessageProps): ReactNode {
+    const { group, children } = props;
+    return (
+        <>
+            {children}
+            {group.length > 1 && (
+                <Text span inherit c={StatusColor.DIMMED}>
+                    {` ×${group.length}`}
+                </Text>
+            )}
+        </>
+    );
 }
 
 interface FindingGroup<T> {

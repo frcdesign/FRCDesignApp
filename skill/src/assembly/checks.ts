@@ -1,4 +1,4 @@
-import type { AssemblyFile, PartEntry, Units } from "./file.ts";
+import type { AssemblyFile, Units } from "./file.ts";
 import {
     add,
     dot,
@@ -22,7 +22,7 @@ import {
     type Point
 } from "./footprint.ts";
 import { accept } from "./accept.ts";
-import { checkArms, checkRuns } from "./drives.ts";
+import { checkArms, checkJackshafts, checkRuns } from "./drives.ts";
 import { checkElectronics, checkWireRoom } from "./electronics.ts";
 import { isMockup } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
@@ -31,11 +31,15 @@ import {
     checkCorners,
     checkCrushing,
     checkShop,
-    checkTubes
+    checkTubes,
+    checkPlateSizes,
+    checkTubeEnds
 } from "./made-parts.ts";
 import { checkBalance } from "./balance.ts";
 import { checkOutside } from "./outside.ts";
 import { checkRetention } from "./retention.ts";
+import { guideFor } from "./guides.ts";
+import { holesOf, outlineOf } from "./outline.ts";
 import { holds, overlap } from "./overlap.ts";
 import {
     type CheckId,
@@ -125,6 +129,7 @@ export function check(assembly: Assembly): Report {
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
     checkArms(assembly, joints, findings);
+    checkJackshafts(assembly, worlds, file.units, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
@@ -132,6 +137,8 @@ export function check(assembly: Assembly): Report {
     checkBalance(assembly, findings);
     checkShop(assembly, findings);
     checkTubes(assembly, findings);
+    checkTubeEnds(worlds, fixed(assembly), findings);
+    checkPlateSizes(assembly, findings);
     for (const { id, around, run } of assembly.runs) {
         const [own] = worlds.filter(({ part }) => part.id === id);
         for (const world of worlds) {
@@ -158,9 +165,16 @@ export function check(assembly: Assembly): Report {
     const { massGrams, massUnknown } = checkMass(assembly, findings);
     const { kept, accepted } = accept(assembly, findings);
     const rank = { error: 0, warning: 1, consideration: 2 };
+    const subject = ({ check }: Finding) => guideFor(check) ?? check;
     return {
         findings: kept
+            .filter(({ severity }) => severity !== "consideration")
             .sort((a, b) => rank[a.severity] - rank[b.severity])
+            .map(tidy),
+        // What's about one subject together
+        guidance: kept
+            .filter(({ severity }) => severity === "consideration")
+            .sort((a, b) => subject(a).localeCompare(subject(b)))
             .map(tidy),
         accepted: accepted.map(tidy),
         joints,
@@ -181,8 +195,13 @@ function rounded(value: number): number {
 }
 
 function tidy<Each extends Finding>(finding: Each): Each {
-    const { atMm } = finding;
-    return atMm ? { ...finding, atMm: atMm.map(rounded) } : finding;
+    const { atMm, check } = finding;
+    const guide = guideFor(check);
+    return {
+        ...finding,
+        ...(atMm && { atMm: atMm.map(rounded) }),
+        ...(guide && { guide })
+    };
 }
 
 interface Reached {
@@ -709,22 +728,7 @@ function checkParts({ file, parts }: Assembly, findings: Finding[]): void {
     }
 }
 
-type Plate = Extract<PartEntry, { shape: "plate" }>;
-
 /** Each hole of a plate, in its own units. */
-function holesIn(plate: Plate): { name: string; at: Point; radius: number }[] {
-    return Object.entries(plate.holes ?? {}).flatMap(([name, hole]) => {
-        const points = (
-            typeof hole.at[0] === "number" ? [hole.at] : hole.at
-        ) as Point[];
-        return points.map((at, i) => ({
-            name: points.length > 1 ? `${name}#${i + 1}` : name,
-            at,
-            radius: hole.diameter / 2
-        }));
-    });
-}
-
 function isRoller({ entry: { entry }, model }: Part): boolean {
     if (model.part) return model.part === "wheels/wheel";
     return "shape" in entry && entry.shape === "cylinder";
@@ -741,7 +745,7 @@ function checkRollers(
         const { entry, units: own } = part.entry;
         if (!("shape" in entry) || entry.shape !== "plate") continue;
         const mm = MM_IN[own];
-        for (const { name, at, radius } of holesIn(entry)) {
+        for (const { name, at, radius } of holesOf(entry)) {
             const start = pointFrom(frame, [at[0] * mm, at[1] * mm, 0]);
             const end = add(start, scale(frame.z, entry.thickness * mm));
             const round: Round = { radius: radius * mm, start, end };
@@ -751,7 +755,7 @@ function checkRollers(
             });
             if (roller === undefined) continue;
             // Further than the hole is wide, it's the rest of the plate, not its end
-            const walls = edgesAround(at, entry.outline)
+            const walls = edgesAround(at, outlineOf(entry).outline)
                 .map((away) => (away - radius) * mm)
                 .filter((wall) => wall > 0 && wall <= radius * mm * 2);
             const [least, most] = [Math.min(...walls), Math.max(...walls)];
@@ -811,11 +815,13 @@ function checkEdges(
 ): void {
     if (!("shape" in entry) || entry.shape !== "plate") return;
     const mm = MM_IN[own];
+    const { outline, windows } = outlineOf(entry);
     const loops = [
-        entry.outline,
+        outline,
+        ...windows,
         ...(entry.cutouts ?? []).map((each) => each.outline)
     ];
-    const holes = holesIn(entry);
+    const holes = holesOf(entry);
     holes.forEach((hole, i) => {
         const toEdge = Math.min(
             ...loops.flatMap((loop) =>

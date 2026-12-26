@@ -1,12 +1,18 @@
 import type { Units } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
+import { add } from "./frames.ts";
 import { eachFile, partsNamed } from "./names.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
-import { middleOf } from "./world.ts";
+import { isShaft } from "./shaft-slide.ts";
+import { besideAxis, length, middleOf, type World } from "./world.ts";
 
 /** An arm that takes this much to hold level is a big one, in newton meters: about 45 in lb. */
 const BIG_ARM = 5;
 const GRAVITY = 9.81;
+/** Shafts this wide or narrower twist, in millimeters: 1/2 in hex. */
+const THIN_SHAFT = 13;
+/** How far apart what a thin shaft drives can be, in millimeters: 4 in. Assumed. */
+const LONG_DRIVE = 102;
 const IN_LB = 0.112985;
 
 /** Chain with nothing to take up its slack, and sprockets nobody has said the chain of. */
@@ -144,6 +150,74 @@ export function checkArms(
                 inFile: "If it is, add the chain to runs"
             });
         }
+    }
+}
+
+/** Thin shafts that take a chain's pull a long way from what turns them. */
+export function checkJackshafts(
+    assembly: Assembly,
+    worlds: readonly World[],
+    units: Units,
+    findings: Finding[]
+): void {
+    const chained = new Set(
+        eachFile(assembly).flatMap(({ file, folder }) =>
+            Object.values(file.runs ?? {})
+                .filter(({ type }) => type === "chain")
+                .flatMap(({ around }) =>
+                    around.flatMap((name) =>
+                        partsNamed(assembly, folder + name)
+                    )
+                )
+        )
+    );
+    for (const shaft of worlds.filter(isShaft)) {
+        const { bounds } = shaft.part.model.geometry;
+        const long = bounds[1][2];
+        const across = Math.min(
+            ...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis])
+        );
+        if (across > THIN_SHAFT) continue;
+        const turned = worlds.flatMap((world) => {
+            if (
+                !/^(gears|pulleys|sprockets)\//.test(
+                    world.part.model.part ?? ""
+                )
+            ) {
+                return [];
+            }
+            const { origin, z } = shaft.at;
+            const at = besideAxis(
+                {
+                    radius: 0,
+                    start: world.at.origin,
+                    end: add(world.at.origin, world.at.z)
+                },
+                origin,
+                z
+            );
+            if (!at || at.offset > 0.5 || at.to < 0 || at.from > long)
+                return [];
+            // One with a round bore turns on a bearing, not with the shaft
+            const isLoose = world.holes.some((hole) => {
+                const beside = besideAxis(hole, origin, z);
+                return beside !== undefined && beside.offset < 0.5;
+            });
+            return isLoose ? [] : [{ part: world.part, at: at.from }];
+        });
+        if (!turned.some(({ part }) => chained.has(part))) continue;
+        const [first, last] = [
+            turned.reduce((a, b) => (b.at < a.at ? b : a)),
+            turned.reduce((a, b) => (b.at > a.at ? b : a))
+        ];
+        if (last.at - first.at < LONG_DRIVE) continue;
+        findings.push({
+            check: "thin-jackshaft",
+            severity: "consideration",
+            parts: [shaft.part.id, first.part.id, last.part.id],
+            message: `${labelOf(shaft.part.id)} is thin for how far it carries the load.`,
+            fix: `Consider a large tube shaft, such as HXL or MAXSpline. It's ${length(last.at - first.at, units)} between ${listed([first.part.id, last.part.id])}.`
+        });
     }
 }
 

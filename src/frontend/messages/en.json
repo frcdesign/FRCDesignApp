@@ -1509,7 +1509,9 @@
         }
     ],
     "assemblyViewerMassAtLeast": "At least {mass}",
+    "assemblyViewerGuidance": "Guidance",
     "assemblyViewerProblems": "Problems",
+    "assemblyViewerNoGuidance": "No guidance",
     "assemblyViewerNoProblems": "No problems found",
     "assemblyViewerAccepted": "Accepted",
     "assemblyViewerComments": "Comments",

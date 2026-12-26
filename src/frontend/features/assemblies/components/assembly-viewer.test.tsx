@@ -83,7 +83,12 @@ function show(
             scene={scene}
             report={
                 findings && {
-                    findings,
+                    findings: findings.filter(
+                        ({ severity }) => severity !== "consideration"
+                    ),
+                    guidance: findings.filter(
+                        ({ severity }) => severity === "consideration"
+                    ),
                     accepted: [],
                     joints: [],
                     parts: 3,
@@ -135,6 +140,24 @@ it("lists a problem its copies share once, with how to fix it, and picks their p
         screen.getByText("Screws is too big for its hole in Plate")
     );
     expect(screen.getByText("Plate, Screws")).toBeDefined();
+});
+
+it("lists what's a matter of judgment apart, with more about it", () => {
+    show([
+        {
+            check: "bearing-retention",
+            severity: "consideration",
+            parts: ["Plate"],
+            message: "Only a tight fit holds Plate in.",
+            guide: "bearings"
+        }
+    ]);
+    fireEvent.click(screen.getByText("Problems"));
+    expect(screen.getByText("No problems found")).toBeDefined();
+    fireEvent.click(screen.getByText("Guidance"));
+    fireEvent.click(screen.getByText("Only a tight fit holds Plate in."));
+    expect(screen.getByText("Holding bearings in")).toBeDefined();
+    expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
 });
 
 it("lists an assembly's parts under it, and its copies under them", () => {

@@ -170,7 +170,7 @@ export function checkElectronics(
     }
 }
 
-/** How the battery, the power distribution and the IMU sit. */
+/** How the battery, the boards and the IMU sit. */
 function checkMounting(
     kind: string,
     worlds: readonly World[],
@@ -220,14 +220,16 @@ function checkMounting(
             inFile: "List it in the strap's fixedTo"
         });
     }
-    for (const hub of having("power-distribution")) {
-        if (!liesFlat(hub)) continue;
-        consider(
-            "power-hub",
-            hub,
-            "lies flat.",
-            "Consider standing it up. Its wires leave from both sides, and are easier to reach."
-        );
+    for (const role of ["power-distribution", "robot-controller"] as const) {
+        for (const board of having(role)) {
+            if (liesFlat(board)) continue;
+            consider(
+                "upright-electronics",
+                board,
+                "stands upright.",
+                "Consider laying it flat. If there's no room, put it on standoffs over something low, such as the IMU."
+            );
+        }
     }
     if (kind !== "robot") return;
     const imus = having("imu");

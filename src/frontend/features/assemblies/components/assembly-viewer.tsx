@@ -157,7 +157,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     );
     const { parts, units } = scene;
     const { grams, isPartial } = massOf(scene);
-    const findings = report?.findings ?? [];
+    const { findings = [], guidance = [], accepted = [] } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
 
     const select = (ids: Iterable<string>) => {
@@ -402,6 +402,21 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             >
                                 {m.assemblyViewerProblems()}
                             </Tabs.Tab>
+                            <Tabs.Tab
+                                value="guidance"
+                                rightSection={
+                                    guidance.length > 0 && (
+                                        <Badge
+                                            color={StatusColor.INFO}
+                                            miw="fit-content"
+                                        >
+                                            {guidance.length}
+                                        </Badge>
+                                    )
+                                }
+                            >
+                                {m.assemblyViewerGuidance()}
+                            </Tabs.Tab>
                             {comments && (
                                 <Tabs.Tab
                                     value="comments"
@@ -438,7 +453,29 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         <Tabs.Panel value="problems" className={styles.list}>
                             {report ? (
                                 <FindingsList
-                                    report={report}
+                                    findings={findings}
+                                    accepted={accepted.filter(
+                                        ({ severity }) =>
+                                            severity !== "consideration"
+                                    )}
+                                    empty={m.assemblyViewerNoProblems()}
+                                    onShow={showFindings}
+                                />
+                            ) : (
+                                <Center p="md">
+                                    <Loader />
+                                </Center>
+                            )}
+                        </Tabs.Panel>
+                        <Tabs.Panel value="guidance" className={styles.list}>
+                            {report ? (
+                                <FindingsList
+                                    findings={guidance}
+                                    accepted={accepted.filter(
+                                        ({ severity }) =>
+                                            severity === "consideration"
+                                    )}
+                                    empty={m.assemblyViewerNoGuidance()}
                                     onShow={showFindings}
                                 />
                             ) : (
