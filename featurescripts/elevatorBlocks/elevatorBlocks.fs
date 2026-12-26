@@ -17,8 +17,8 @@ export import(path : "elevatorBlocks/blockTables.gen.fs", version : "");
  * FRCDesign's library elevator blocks, generated for FRCDesignApp: each vendor's bearing blocks, in a Part Studio whose
  * configuration sets every parameter and offers only what's made (see blockTables.ts).
  *
- * Each block is one part: its plates or housing with their mounting holes, and its bearings and rollers as cylinders
- * where they stand, each in its own color. It sits with the tube face it rides on, or mounts to, on the XY plane at the
+ * Each block is one part, in full detail: its body, bearings, shafts, spacers and fasteners where they stand, each in its
+ * own color. It sits with the tube face it rides on, or mounts to, on the XY plane at the
  * origin, out of it along +Z, and has a mate connector there, pointing up.
  */
 annotation { "Feature Type Name" : "Elevator block",
@@ -84,7 +84,7 @@ function setBlockProperties(context is Context, body is Query, block is map)
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : block.partNumber });
     }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : block.material == "STEEL" ? STEEL : ALUMINUM });
-    // It's simplified, and solid where its vendor's is hollow, so its volume doesn't give its weight
+    // Its pieces are of several materials, so its volume doesn't give its weight
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : block.mass });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : block.color == "BLACK" ? BLACK : LIGHT_GRAY });
 }

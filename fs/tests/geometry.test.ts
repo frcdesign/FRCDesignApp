@@ -157,6 +157,21 @@ export const painted = defineFeature(function(context is Context, id is Id, defi
         setProperty(context, { "entities" : qCreatedBy(id + 1 + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Plain" });
     });
 
+/** A block with a white top, slotted across it. */
+annotation { "Feature Type Name" : "Slotted" }
+export const slotted = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        fCuboid(context, id + "block", { "corner1" : vector(0, 0, 0) * millimeter, "corner2" : vector(10, 10, 5) * millimeter });
+        setProperty(context, { "entities" : qCreatedBy(id + "block", EntityType.FACE)->qParallelPlanes(XY_PLANE)->qFarthestAlong(Z_DIRECTION),
+                    "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 1, 1) });
+        fCuboid(context, id + "slot", { "corner1" : vector(4, -1, 3) * millimeter, "corner2" : vector(6, 11, 6) * millimeter });
+        opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "slot", EntityType.BODY), "targets" : qCreatedBy(id + "block", EntityType.BODY),
+                    "operationType" : BooleanOperationType.SUBTRACTION });
+    });
+
 /** A cog of many edges sitting on a disc, bored through both: \`teeth\` fits the disc, or hangs past it. */
 annotation { "Feature Type Name" : "Cog" }
 export const cog = defineFeature(function(context is Context, id is Id, definition is map)
@@ -744,6 +759,11 @@ it("names and colors a STEP file's parts, and the faces with a color of their ow
         { name: "Bob's 1/4\" \\ Ø5 \u6750", color: "#204060", faceColors: ["#ffffff"] },
         { name: "Plain", color: undefined, faceColors: [] }
     ]);
+}, 60_000);
+
+it("keeps a face's color on each piece it's split into", async () => {
+    const [part] = await readStepParts(stepFile(buildFeature(evaluator, "parts.fs", "slotted", {})));
+    expect(part!.faceColors).toEqual(["#ffffff", "#ffffff"]);
 }, 60_000);
 
 it("draws a part's thumbnails at the size asked, the part fitted in them", () => {

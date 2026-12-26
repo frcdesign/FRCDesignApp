@@ -3,18 +3,22 @@
 ## Summary
 
 FRCDesignLib's elevator blocks, generated for FRCDesignApp: `libraryElevatorBlock`, WCP's, REV's, SDS's and The Thrifty
-Bot's bearing blocks, in one Part Studio whose configuration sets every parameter. Each block is one simplified part:
+Bot's bearing blocks, in one Part Studio whose configuration sets every parameter. Each block is one part, in its
+vendor's full detail:
 
-- its plates or housing, with their outline and mounting holes;
-- its bearings, rollers and pulley, as plain cylinders where they stand;
-- the bolt heads and nuts that stick out, as plain cylinders.
+- its plates or housing, with their pockets, fillets, countersinks and mounting holes;
+- its bearings, with their races and shields, cam followers and pulley;
+- its shafts, spacers and washers;
+- its bolts and nuts, with their sockets, hexes and nylon inserts.
 
 Files:
 
 - `elevatorBlocks.fs`: the feature.
 - `wcpBlocks.fs`, `revBlocks.fs`, `sdsBlocks.fs`, `ttbBlocks.fs`: a function for each block, building it from its
   dimensions.
-- `blockShapes.fs`: the shapes they draw with.
+- `blockShapes.fs`: the shapes they draw with: prisms and turned profiles.
+- `blockBearings.fs`: their ball bearings, drawn from the bearings set's section.
+- `blockFasteners.fs`: their screws and nuts, which the fasteners set draws, and their shoulder bolts and cam followers.
 - `blockTables.ts`: the catalog. It generates the configuration's enums and data (`blockTables.gen.fs`) and
   FRCDesign's manifest (`elevatorBlocks.gen.json`).
 
@@ -39,9 +43,18 @@ The configuration only offers what's made, so these show only in the feature's o
 | The block | FRCDesignLib's assembly name, with what the configuration changes: `Elevator Bearing Block - Inline (3/4 in Bearings)` |
 
 It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot) and the kit's part number. Its color and
-material are its main body's. Its bearings, bolts and pulley keep their own colors on their faces.
+material are its main body's. Its other pieces keep their own colors on their faces, from FRCDesignLib's color standards:
 
-Its mass is always an override, since a simplified block's volume doesn't give its weight:
+| Color | Pieces |
+| --- | --- |
+| General black | REV's, The Thrifty Bot's, and WCP's Clamping and Inline bodies; black oxide bolts, cam followers and alignment pins; the belt-in-tube block's pulley, spacers and hardstops |
+| Light grey | Every other body, aluminum spacers, and the belt-in-tube block's axle |
+| Steel & neodymium grey | Bearings' races, dowels, pins and washers |
+| Bearing recess | Bearings' shields |
+| Zinc-coated steel | Nuts, and REV's Clamping block's M3 screw |
+| General white | Nuts' nylon inserts, and the Inline block's printed spacers |
+
+Its mass is always an override, since its pieces are of several materials:
 
 - its vendor's published weight, for the configuration sold (`published` in `blockTables.ts`);
 - otherwise what the parts in its vendor's STEP file weigh, each at its material's density (`modeled`).
@@ -57,21 +70,22 @@ The face of the tube a block rides on, or mounts to, is on the XY plane at the o
 
 1. `resolveChoices` finds the block in `ELEVATOR_BLOCKS`, nested by `ELEVATOR_BLOCK_INPUTS`. Its entry has its
    properties, the name of its builder, and the sizes the builder takes, in inches.
-2. The builder makes the block's pieces, one for each color, with `buildPiece`. It extrudes and unites the piece's
-   solids, then cuts its holes and pockets. Each solid is a sketch of circles, and loops of lines and arcs.
+2. The builder makes the block's pieces with `buildPiece`, each in one color. It unites the piece's solids, then cuts
+   its holes and pockets, in as many stages as it needs. Each solid is a sketch of circles, lines and arcs, extruded or
+   turned.
 3. The pieces are united into one part. Each runs into the next rather than only touching it, so the union leaves one
    solid: `fs render --check-all` fails a configuration that makes more.
 4. Each tapped hole gets the Hole feature's attributes and a cosmetic thread (`markTappedHoles`).
 5. A mate connector at the origin points up (`mateConnector`).
 
-The belt-in-tube block's pulley is a cylinder with two flanges, at its belt's size. It doesn't use the pulleys set.
+The pulleys set draws the belt-in-tube block's toothed pulley. Its smooth one is a turned profile.
 
 ## Issues found
 
 - Not yet tried in Onshape: none of it has regenerated there.
-- Left out of the models: SDS's six mounting screws, lightening pockets, countersinks and counterbores, axle slots, zip tie holes, small fillets,
-  hex and nut shapes, and screws inside a block. Washers and shims are one shoulder with what they're beside.
-- Clearances inside a block aren't modeled: a bearing runs into its shoulder, so the block is one solid.
+- Left out of the models: SDS's six mounting screws and its engraved logo.
+- A piece runs 0.001 in into the one it seats on, so the block is one solid.
+- FRCDesignLib's Inline block is silver with black spacers. Here it's black with white ones, as WCP's guide pictures it.
 - No weight is published for WCP-1458 (the plate block), the TTB V1 block, or an option a kit isn't sold with.
 - WCP publishes 0.248 lb (112 g) for WCP-2113, stored for no pulley and custom hardstops. The parts in its STEP file
   weigh 104 g with WCP's hardstops and no pulley, and 114 g with the smooth pulley and none. So its published weight
