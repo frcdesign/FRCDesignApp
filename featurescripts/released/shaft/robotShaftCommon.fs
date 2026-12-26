@@ -9,7 +9,9 @@ export enum ShaftType
     annotation { "Name" : "Hex" }
     HEX,
     annotation { "Name" : "Spline" }
-    SPLINE
+    SPLINE,
+    annotation { "Name" : "HXL tube" }
+    HXL
 }
 
 export const SHAFT_ATTRIBUTE = "robotShaftAttribute";
@@ -26,9 +28,13 @@ export predicate canBeShaftAttribute(value)
         value.hexType is HexType;
         value.hexSize is HexSize;
     }
-    else
+    else if (value.shaftType == ShaftType.SPLINE)
     {
         value.splineType is SplineType;
+    }
+    else
+    {
+        value.hxlInside is HxlInside;
     }
 }
 
@@ -56,6 +62,50 @@ export enum HexSize
     _7_MM,
     annotation { "Name" : "11 mm (12mm REX)" }
     _11_MM
+}
+
+/**
+ * Across the flats inside WCP's HXL tube.
+ */
+export enum HxlInside
+{
+    annotation { "Name" : "7/8 in." }
+    _7_8_IN,
+    annotation { "Name" : "1 in." }
+    _1_IN,
+    annotation { "Name" : "1-1/16 in." }
+    _1_1_16_IN
+}
+
+/** HXL tube's outside: across its flats, and the circle its corners are on. */
+export const HXL_WIDTH = 1.124 * inch;
+export const HXL_CORNER_DIAMETER = 1.249 * inch;
+
+export function getHxlInsideWidth(hxlInside is HxlInside) returns ValueWithUnits
+{
+    return switch (hxlInside) {
+                HxlInside._7_8_IN : 0.875 * inch,
+                HxlInside._1_IN : 1 * inch,
+                HxlInside._1_1_16_IN : 1.0625 * inch
+            };
+}
+
+/**
+ * Sketches HXL tube's outside, or anything else shaped like it: a hex centered on the sketch's origin with a corner on
+ * its X axis, its corners on a circle.
+ */
+export function skHxlOutside(sketch is Sketch, sketchId is string, width is ValueWithUnits, cornerDiameter is ValueWithUnits)
+{
+    const radius = cornerDiameter / 2;
+    // From the middle of a flat to where it meets the circle
+    const half = acos(width / cornerDiameter);
+    const at = angle => vector(cos(angle), sin(angle)) * radius;
+    for (var i = 0; i < 6; i += 1)
+    {
+        const flat = (60 * i + 30) * degree;
+        skLineSegment(sketch, sketchId ~ "Flat" ~ i, { "start" : at(flat - half), "end" : at(flat + half) });
+        skArc(sketch, sketchId ~ "Corner" ~ i, { "start" : at(flat + half), "mid" : at(flat + 30 * degree), "end" : at(flat + 60 * degree - half) });
+    }
 }
 
 /**

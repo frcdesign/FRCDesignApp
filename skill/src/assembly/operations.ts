@@ -69,8 +69,6 @@ export interface Stock {
     /** The choices naming it in its feature's table. */
     path: Record<string, string>;
     tube?: TubeStock;
-    /** Across the flats inside an HXL tube, in millimeters. */
-    insideMm?: number;
 }
 
 /** Tube's own, in millimeters: its size across Y and Z, as an assembly's tubes are. */
@@ -136,8 +134,7 @@ export class Operations {
     stock(): readonly Stock[] {
         this.stocks ??= [
             ...this.soldIn("tube", "frcFrameTable"),
-            ...this.soldIn("shaft", "frcShaftTable"),
-            ...this.hxlTubes()
+            ...this.soldIn("shaft", "frcShaftTable")
         ];
         return this.stocks;
     }
@@ -145,11 +142,6 @@ export class Operations {
     /** A length of it: a tube along X from 0, or a shaft up from the XY plane. */
     cut(stock: Stock, lengthMm: number, firstHoleMm?: number): Made {
         const { kind, path } = stock;
-        if (stock.insideMm) {
-            return this.build(
-                `opHxlTube(context, makeId("shaft"), { "plane" : XY_PLANE, "inside" : ${mm(stock.insideMm)}, "length" : ${mm(lengthMm)} })`
-            );
-        }
         const choices = Object.entries(path).map(
             ([name, value]) =>
                 `${JSON.stringify(name)} : ${JSON.stringify(value)}`
@@ -160,27 +152,6 @@ export class Operations {
                 ? `opRobotFrame(context, makeId("tube"), { "location" : coordSystem(vector(0, 0, 0) * meter, vector(0, 0, 1), vector(1, 0, 0)),
                     "frame" : ${table}, "length" : ${mm(lengthMm)}${firstHoleMm ? `, "holeStart" : ${mm(firstHoleMm)}` : ""} })`
                 : `opRobotShaft(context, makeId("shaft"), { "plane" : XY_PLANE, "shaft" : ${table}, "length" : ${mm(lengthMm)} })`
-        );
-    }
-
-    private hxlTubes(): Stock[] {
-        const tubes = toPython(this.eval("HXL_TUBES"), "millimeter") as Record<
-            string,
-            { inside: number; material: string; partName: string }
-        >;
-        return Object.entries(tubes).map(
-            ([partNumber, { inside, material, partName }]) => ({
-                kind: "shaft",
-                name: partName,
-                vendor: "WCP",
-                partNumber,
-                url: `https://wcproducts.com/products/${partNumber.toLowerCase()}`,
-                lengthMm: 47 * 25.4,
-                material,
-                color: material === "Aluminum" ? "#2b2b2b" : "#c9d6de",
-                path: {},
-                insideMm: inside
-            })
         );
     }
 

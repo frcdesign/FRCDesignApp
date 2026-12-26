@@ -231,3 +231,42 @@ export function testTappedHoleKeepsItsSystemsChoice()
     expectEqual(inch.firstEndTappedHolePath, TEN_32);
     expectEqual(inch.firstEndHoleDiameter, "0.1590 in");
 }
+
+/**
+ * WCP's HXL tube of a size, in the Shaft table.
+ */
+function hxlPath(tubeSize is string, tubeMaterial is string) returns LookupTablePath
+{
+    return { "vendor" : "WCP", "type" : "HXL", "size" : tubeSize, "material" : tubeMaterial } as LookupTablePath;
+}
+
+export function testHxlTubesAreSoldAsWcpNumbersThem()
+{
+    const sold = [
+            [hxlPath("7/8 in. inside, 1/8 in. wall", "Aluminum"), HxlInside._7_8_IN, "WCP-2063"],
+            [hxlPath("7/8 in. inside, 1/8 in. wall", "Polycarbonate"), HxlInside._7_8_IN, "WCP-2185"],
+            [hxlPath("1 in. inside, 1/16 in. wall", "Aluminum"), HxlInside._1_IN, "WCP-2022"],
+            [hxlPath("1 in. inside, 1/16 in. wall", "Polycarbonate"), HxlInside._1_IN, "WCP-2094"],
+            [{ "vendor" : "WCP", "type" : "HXL", "size" : "1-1/16 in. inside, 1/32 in. wall" } as LookupTablePath, HxlInside._1_1_16_IN, "WCP-2062"]
+        ];
+    for (var tube in sold)
+    {
+        const shaft = getLookupTable(frcShaftTable, tube[0]);
+        expectEqual(shaft.shaftType, ShaftType.HXL);
+        expectEqual(shaft.hxlInside, tube[1]);
+        expectEqual(size(shaft.stock), 1);
+        expectEqual(shaft.stock[0].partNumber, tube[2]);
+        expectEqual(shaft.stock[0].length, 47 * inch);
+    }
+}
+
+export function testCotsHxlTubeCopiesItsProfile()
+{
+    var definition = ftcShaft(ShaftSource.COTS);
+    definition.program = Program.FRC;
+    definition.hxlInside = HxlInside._7_8_IN;
+    definition.frcShaft = hxlPath("1 in. inside, 1/16 in. wall", "Aluminum");
+    const edited = robotShaftEditLogic(newContext(), newId(), definition, definition, false, {}, qNothing());
+    expectEqual(edited.shaftType, ShaftType.HXL);
+    expectEqual(edited.hxlInside, HxlInside._1_IN);
+}

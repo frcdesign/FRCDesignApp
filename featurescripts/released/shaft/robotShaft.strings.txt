@@ -8,13 +8,15 @@ FeatureScript by Alex Kempen.
 Dialog
     Program: FRC | FTC
     Source: COTS | Custom
-    Shaft: Vendor | Type | Size | Length | Material
+    Shaft: Vendor | Type | Size | Material | Length
     Shaft: Vendor | Type | Length | Material
     [Shaft]
-        Shaft type: Hex | Spline
+        Shaft type: Hex | Spline | HXL tube
         Hex type: Stock | Rounded hex | UltraHex | Churro | Hex Lite
         Shaft size: 1/2 in. | 3/8 in. | 7 mm (8mm REX) | 11 mm (12mm REX)
         Spline type: MAXSpline | SplineXL | SplineXS
+        Inside: 7/8 in. | 1 in. | 1-1/16 in.
+            "Across the flats of the hex inside the tube."
     [Extrude]
         Sketch point to place shaft
         End type: Blind | Up to next | Up to face | Up to vertex

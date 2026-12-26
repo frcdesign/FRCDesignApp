@@ -2,8 +2,11 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "released/shaft/robotShaftCommon.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "color/colorTables.gen.fs", version : "");
 
 /* Generated from robotShaftTables.ts by `fs gen` -- DO NOT EDIT */
+
+const ALUMINUM_7005 = material("Aluminum - 7005", 2.78 * gram / centimeter ^ 3);
 
 export const tappedHoleTable = {
         "name" : "size",
@@ -139,6 +142,32 @@ export const frcShaftTable = {
                         "entries" : {
                             "1/2 in." : { "appearance" : BLACK, "hexSize" : HexSize._1_2_IN, "hexType" : HexType.HEX_LITE, "material" : ALUMINUM, "partName" : "Hex Lite Shaft (WCP 1/2 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "WCP-0917", "url" : "https://wcproducts.com/products/wcp-0917" }], "vendor" : "WCP" },
                             "3/8 in." : { "appearance" : BLACK, "hexSize" : HexSize._3_8_IN, "hexType" : HexType.HEX_LITE, "material" : ALUMINUM, "partName" : "Hex Lite Shaft (WCP 3/8 in.)", "shaftType" : ShaftType.HEX, "stock" : [{ "length" : 36 * inch, "partNumber" : "WCP-1418", "url" : "https://wcproducts.com/products/wcp-1418" }], "vendor" : "WCP" },
+                        },
+                    },
+                    "HXL" : {
+                        "name" : "size",
+                        "displayName" : "Size",
+                        "default" : "1 in. inside, 1/16 in. wall",
+                        "entries" : {
+                            "1 in. inside, 1/16 in. wall" : {
+                                "name" : "material",
+                                "displayName" : "Material",
+                                "default" : "Aluminum",
+                                "entries" : {
+                                    "Aluminum" : { "appearance" : BLACK, "hxlInside" : HxlInside._1_IN, "material" : ALUMINUM_7005, "partName" : "HXL Tube (WCP, 1/16 in. wall)", "shaftType" : ShaftType.HXL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-2022", "url" : "https://wcproducts.com/products/wcp-2022" }], "vendor" : "WCP" },
+                                    "Polycarbonate" : { "appearance" : STANDARD_COLORS[StandardColor.CLEAR_POLYCARBONATE], "hxlInside" : HxlInside._1_IN, "material" : POLYCARBONATE, "partName" : "HXL Tube (WCP, 1/16 in. wall, polycarbonate)", "shaftType" : ShaftType.HXL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-2094", "url" : "https://wcproducts.com/products/wcp-2094" }], "vendor" : "WCP" },
+                                },
+                            },
+                            "7/8 in. inside, 1/8 in. wall" : {
+                                "name" : "material",
+                                "displayName" : "Material",
+                                "default" : "Aluminum",
+                                "entries" : {
+                                    "Aluminum" : { "appearance" : BLACK, "hxlInside" : HxlInside._7_8_IN, "material" : ALUMINUM_7005, "partName" : "HXL Tube (WCP, 1/8 in. wall)", "shaftType" : ShaftType.HXL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-2063", "url" : "https://wcproducts.com/products/wcp-2063" }], "vendor" : "WCP" },
+                                    "Polycarbonate" : { "appearance" : STANDARD_COLORS[StandardColor.CLEAR_POLYCARBONATE], "hxlInside" : HxlInside._7_8_IN, "material" : POLYCARBONATE, "partName" : "HXL Tube (WCP, 1/8 in. wall, polycarbonate)", "shaftType" : ShaftType.HXL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-2185", "url" : "https://wcproducts.com/products/wcp-2185" }], "vendor" : "WCP" },
+                                },
+                            },
+                            "1-1/16 in. inside, 1/32 in. wall" : { "appearance" : BLACK, "hxlInside" : HxlInside._1_1_16_IN, "material" : ALUMINUM_7005, "partName" : "HXL Tube (WCP, 1/32 in. wall)", "shaftType" : ShaftType.HXL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-2062", "url" : "https://wcproducts.com/products/wcp-2062" }], "vendor" : "WCP" },
                         },
                     },
                     "SplineXL" : { "appearance" : BLACK, "material" : ALUMINUM, "partName" : "SplineXL Shaft (WCP)", "shaftType" : ShaftType.SPLINE, "splineType" : SplineType.SPLINE_XL, "stock" : [{ "length" : 47 * inch, "partNumber" : "WCP-0918 (Discontinued)", "url" : "https://wcproducts.com/products/discontinued-systems-and-structure" }], "vendor" : "WCP" },

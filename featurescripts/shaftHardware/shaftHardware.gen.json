@@ -1,0 +1,305 @@
+{
+  "source": "featurescripts/shaftHardware/shaftHardwareTables.ts",
+  "studios": {
+    "hub": {
+      "name": "Hub",
+      "feature": "libraryShaftHub",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "hubType": "MOTIONX",
+            "bore": "ROUND_0_159"
+          },
+          "name": ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2011",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-2011"
+        },
+        {
+          "values": {
+            "hubType": "MOTIONX",
+            "bore": "HEX_1_2",
+            "outside": "HXL",
+            "holes": "CLEARANCE"
+          },
+          "name": "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2012",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-2012"
+        },
+        {
+          "values": {
+            "hubType": "MOTIONX",
+            "bore": "HEX_1_2",
+            "outside": "HXL",
+            "holes": "TAPPED"
+          },
+          "name": "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Tapped)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2013",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-2013"
+        },
+        {
+          "values": {
+            "hubType": "MOTIONX",
+            "bore": "HEX_1_2",
+            "outside": "HEX_1"
+          },
+          "name": "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2014",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-2014"
+        },
+        {
+          "values": {
+            "hubType": "MOTIONX",
+            "bore": "HXL"
+          },
+          "name": "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2015",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-2015"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER",
+            "outside": "HXL"
+          },
+          "name": "1/2\" Hex ID x HXL OD Aluminum Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2095",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2095"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER",
+            "outside": "HEX_1"
+          },
+          "name": "1/2\" Hex ID x 1\" Hex OD Aluminum Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2097",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2097"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER_SLEEVE",
+            "bore": "ROUND_7_8"
+          },
+          "name": "7/8\" ID x 1\" Hex OD Aluminum Roller Sleeve",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2099",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2099"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER_SLEEVE",
+            "bore": "ROUND_1_1_8"
+          },
+          "name": "1-1/8\" ID x 1\" Hex OD Aluminum Roller Sleeve",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2100",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2100"
+        }
+      ]
+    },
+    "collar": {
+      "name": "Shaft collar",
+      "feature": "libraryShaftCollar",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "outside": "OD_2"
+          },
+          "name": "HXL Bore x 2\" OD Clamping Shaft Collar (Split)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2207",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2207"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2"
+          },
+          "name": "HXL Bore x 2-1/2\" OD Clamping Shaft Collar (Split)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2208",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2208"
+        }
+      ]
+    },
+    "spacer": {
+      "name": "Shaft spacer",
+      "feature": "libraryShaftSpacer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_32"
+          },
+          "name": "1/32\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2186",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2186"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_16"
+          },
+          "name": "1/16\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2187",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2187"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_8"
+          },
+          "name": "1/8\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2188",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2188"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_4"
+          },
+          "name": "1/4\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2189",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2189"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_2"
+          },
+          "name": "1/2\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2190",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2190"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_32"
+          },
+          "name": "1/32\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2191",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2191"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_16"
+          },
+          "name": "1/16\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2192",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2192"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_8"
+          },
+          "name": "1/8\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2193",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2193"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_4"
+          },
+          "name": "1/4\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2194",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2194"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_2"
+          },
+          "name": "1/2\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2195",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2195"
+        }
+      ]
+    },
+    "block": {
+      "name": "Shaft block",
+      "feature": "libraryShaftBlock",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "blockType": "MOTION_BLOCK"
+          },
+          "name": "2\" HXL Bore Motion Block (Centered)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2023",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2023"
+        },
+        {
+          "values": {
+            "blockType": "TUBE_MOUNT"
+          },
+          "name": "HXL Bore to 2\" x 1\" x 0.125\" Box Tube (#10-32 Tapped)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2392",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2392"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}
