@@ -191,3 +191,23 @@ title = "FTC Custom Pulleys"
 folder = "customPulleys"
 definition = "ftcCustomPulleyTables.ts"
 frontend = "configlib-pulleys"
+
+# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.gears]
+title = "Gears"
+folder = "gears"
+definition = "gearTables.ts"
+
+# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys
+[parts.pulleys]
+title = "Pulleys"
+folder = "pulleys"
+definition = "pulleyTables.ts"
+frontend = "frcdesignlib-pulleys"
+
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.sprockets]
+title = "Sprockets"
+folder = "sprockets"
+definition = "sprocketTables.ts"

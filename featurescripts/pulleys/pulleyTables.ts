@@ -1,0 +1,765 @@
+/**
+ * FRCDesign's library timing pulleys, generated for FRCDesignApp: WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty
+ * Bot's HTD 5mm and GT2 3mm pulleys, each built from a few dimensions measured from its vendor's STEP file (`Shape`).
+ *
+ * The studio asks Vendor, Belt, Bore, Teeth and Width, each shown only where more than one is made with the choices
+ * before it (`LookupTable`). FRCDesign stores its configurations in documents, so never rename or remove a released
+ * option id.
+ */
+
+import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
+import { Code } from "../../fs/src/cli/gen.ts";
+import { fsFields, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest, type Key } from "../../fs/src/cli/part-sets.ts";
+import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
+import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
+import { jsonDumps } from "../../fs/src/util/text.ts";
+import { boreEnum } from "../core/lib/bores.ts";
+
+export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "LAI", "REV", "TTB"], {
+    WCP: "WCP",
+    AM: "AndyMark",
+    LAI: "LAI",
+    REV: "REV",
+    TTB: "ThriftyBot"
+});
+const VENDOR_NAMES: Record<string, string> = {
+    WCP: "West Coast Products",
+    AM: "AndyMark",
+    LAI: "Last Anvil Innovations",
+    REV: "REV Robotics",
+    TTB: "The Thrifty Bot"
+};
+export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm" });
+// Each belt's pitch, and how far in from the pitch circle Robot pulley has its teeth's tips and roots, in mm
+const BELTS: Record<string, { pitch: number; land: number; root: number }> = {
+    HTD_5MM: { pitch: 5, land: 0.57, root: 1.16 + 1.49 },
+    GT2_3MM: { pitch: 3, land: 0.38, root: 0.73 + 0.87 }
+};
+export const PulleyBore = boreEnum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"]);
+export const PulleyMaterial = new Enum("PulleyMaterial", ["ALUMINUM", "PLASTIC"], { ALUMINUM: "Aluminum", PLASTIC: "Plastic" });
+export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "MM_18", "MM_18_5", "MM_15_X2", "IN_5_16"], {
+    MM_9: "9 mm",
+    MM_15: "15 mm",
+    MM_18: "18 mm",
+    MM_18_5: "18.5 mm",
+    MM_15_X2: "2x 15 mm",
+    IN_5_16: "5/16 in"
+});
+
+// Shapes
+
+/** A flange, `thickness` thick beyond the teeth: flat, or flared away from them by `rise` from `flatDiameter` to its rim. */
+interface Flange {
+    diameter: number;
+    thickness: number;
+    flatDiameter?: number;
+    rise?: number;
+}
+
+/** Holes through the pulley, one at each angle (degrees about Z from +X), `radius` out. */
+interface Holes {
+    radius: number;
+    diameter: number;
+    angles: readonly number[];
+}
+
+/** Windows, each a sector of the annulus from `inner` to `outer`: cut through, or from each side down to `floor`. */
+interface Windows {
+    inner: number;
+    outer: number;
+    sweep: number;
+    angles: readonly number[];
+    floor?: number;
+}
+
+/** A pulley's dimensions, in mm: alike each side of its middle, which heights are from. */
+export interface Shape {
+    teethWidth: number;
+    // Its teeth's tips cut back to this, where Robot pulley's are a sliver brepkit can't unite
+    tipDiameter?: number;
+    // None on a slice
+    flange?: Flange;
+    // Its faces inside the flange, from its axis out: each one's outer diameter and height
+    faces?: readonly (readonly [diameter: number, height: number])[];
+    holes?: readonly Holes[];
+    windows?: readonly Windows[];
+    // Its bore's size, where its bore alone (`BORE_FIELDS`) doesn't give it
+    bore?: Record<string, number>;
+}
+
+/** Every `step` degrees, from `start`. */
+const every = (step: number, start = 0): number[] => Array.from({ length: 360 / step }, (_, i) => start + i * step);
+
+/** WCP's aluminum HTD flanges and hub, in mm, the same at both widths, from its drawings and STEP files. */
+interface HtdShape {
+    // 1 mm thick, flat out to `flatDiameter` on their outside, then flared by `flareAngle` (degrees)
+    flangeDiameter: number;
+    flatDiameter: number;
+    flareAngle: number;
+    hubDiameter: number;
+    // Past the hub to the pulley's ends; without one the hub reaches them
+    bossDiameter?: number;
+    // A pocket in each side, from the boss out, down to a web between them
+    pocketDiameter?: number;
+}
+
+const HTD_FLANGE_THICKNESS = 1;
+// Past each flange, below a boss
+const HTD_HUB_LENGTH = 0.75;
+const HTD_WEB_THICKNESS = 3.175;
+const SPLINE_XS_BOSS = 11.112;
+const HEX_BOSS = 19.05;
+
+const HTD_SHAPES: Record<number, HtdShape> = {
+    12: { flangeDiameter: 23, flatDiameter: 20, flareAngle: 15, hubDiameter: 14 },
+    14: { flangeDiameter: 26, flatDiameter: 21.5, flareAngle: 9.5, hubDiameter: 17, bossDiameter: SPLINE_XS_BOSS },
+    15: { flangeDiameter: 28, flatDiameter: 24, flareAngle: 10, hubDiameter: 17.8, bossDiameter: SPLINE_XS_BOSS },
+    16: { flangeDiameter: 29, flatDiameter: 24.5, flareAngle: 9.5, hubDiameter: 20, bossDiameter: SPLINE_XS_BOSS },
+    18: { flangeDiameter: 32, flatDiameter: 27.5, flareAngle: 9.5, hubDiameter: 23, bossDiameter: SPLINE_XS_BOSS },
+    20: { flangeDiameter: 36, flatDiameter: 31, flareAngle: 15, hubDiameter: 25, bossDiameter: SPLINE_XS_BOSS },
+    24: { flangeDiameter: 42, flatDiameter: 38, flareAngle: 9.5, hubDiameter: 30.5, bossDiameter: SPLINE_XS_BOSS },
+    30: { flangeDiameter: 51, flatDiameter: 46.6, flareAngle: 9.5, hubDiameter: 39, bossDiameter: SPLINE_XS_BOSS, pocketDiameter: 34.238 },
+    36: { flangeDiameter: 60, flatDiameter: 56, flareAngle: 9.5, hubDiameter: 47, bossDiameter: SPLINE_XS_BOSS, pocketDiameter: 42.238 }
+};
+// The drawings' Inner Width and Overall Width: 0.405 in. and 9/16 in., 0.7175 in. and 7/8 in.
+const HTD_WIDTHS: Record<string, { teeth: number; overall: number }> = {
+    MM_9: { teeth: 10.2875, overall: 14.2875 },
+    MM_15: { teeth: 18.225, overall: 22.225 }
+};
+
+/** A WCP aluminum HTD pulley: a 1/2 in. hex one is its SplineXS one with a bigger boss, but the 15T, which has none. */
+function htdShape(teeth: number, bore: string, width: string): Shape {
+    const shape = HTD_SHAPES[teeth]!;
+    const hex = bore === "HEX_1_2";
+    const boss = hex ? (teeth === 15 ? undefined : HEX_BOSS) : shape.bossDiameter;
+    const { teeth: teethWidth, overall } = HTD_WIDTHS[width]!;
+    const end = overall / 2;
+    const hub = teethWidth / 2 + HTD_FLANGE_THICKNESS + HTD_HUB_LENGTH;
+    const flare = (shape.flareAngle * Math.PI) / 180;
+    // On the flange's inside, the bend is a little further out. brepkit can't unite one that grazes the teeth's tips
+    const tips = (teeth * BELTS.HTD_5MM!.pitch) / Math.PI / 2 - BELTS.HTD_5MM!.land;
+    const bend = Math.max(shape.flatDiameter / 2 + HTD_FLANGE_THICKNESS * Math.tan(flare / 2), tips + 0.5);
+    return {
+        teethWidth,
+        flange: {
+            diameter: shape.flangeDiameter,
+            thickness: HTD_FLANGE_THICKNESS,
+            flatDiameter: pyRound(2 * bend, 3),
+            rise: pyRound((shape.flangeDiameter / 2 - bend) * Math.tan(flare), 3)
+        },
+        faces:
+            boss === undefined
+                ? [[shape.hubDiameter, end]]
+                : [
+                      [boss, end],
+                      ...(shape.pocketDiameter === undefined ? [] : [[shape.pocketDiameter, HTD_WEB_THICKNESS / 2] as const]),
+                      [shape.hubDiameter, hub]
+                  ],
+        ...(hex ? { bore: { across: 12.75 } } : {})
+    };
+}
+
+// A #10 screw's clearance, as WCP molds its HXL pulleys' 2 in. bolt circle
+const HXL_HOLES: Holes = { radius: 25.4, diameter: 4.978, angles: every(30) };
+const HXL_OUTER_HOLES: Holes = { radius: 34.853, diameter: 4.978, angles: [60, 120, 240, 300] };
+const HXL_RIM_HOLES: Holes = { radius: 50.8, diameter: 4.978, angles: every(60) };
+const HXL_WINDOW = { inner: 19.858, outer: 30.942, sweep: 16.4, floor: 2.3 };
+const HXL_LONG_WINDOW = { ...HXL_WINDOW, outer: 40.395, angles: [60, 120, 240, 300] };
+// A slice's, between its ribs, down to a 2.5 mm web
+const sliceWindows = (inner: number, outer: number, sweep: number): Windows => ({ inner, outer, sweep, angles: every(30, 15), floor: 1.25 });
+
+/** WCP's molded HXL pulleys' flanges (the drawing's Outer Diameter), holes, and the windows in a 9 mm one's faces and a slice's. */
+const HXL_SHAPES: Record<number, { flangeDiameter: number; holes: Holes[]; windows: Windows[]; slice: Windows[] }> = {
+    30: { flangeDiameter: 50.8, holes: [], windows: [], slice: [] },
+    36: { flangeDiameter: 60.325, holes: [], windows: [], slice: [sliceWindows(17.2, 23.534, 18)] },
+    42: { flangeDiameter: 69.85, holes: [HXL_HOLES], windows: [], slice: [sliceWindows(17.2, 28.337, 11)] },
+    48: {
+        flangeDiameter: 79.375,
+        holes: [HXL_HOLES],
+        windows: [{ ...HXL_WINDOW, angles: every(60) }],
+        slice: [sliceWindows(17.2, 32.966, 13)]
+    },
+    60: {
+        flangeDiameter: 98.425,
+        holes: [HXL_HOLES, HXL_OUTER_HOLES],
+        windows: [{ ...HXL_WINDOW, angles: [0, 180] }, HXL_LONG_WINDOW],
+        slice: [sliceWindows(17.2, 42.643, 13)]
+    },
+    72: {
+        flangeDiameter: 117.475,
+        holes: [HXL_HOLES, HXL_OUTER_HOLES, HXL_RIM_HOLES],
+        windows: [{ ...HXL_WINDOW, angles: [0, 180] }, HXL_LONG_WINDOW],
+        slice: [sliceWindows(17.2, 52.066, 13)]
+    }
+};
+const HXL_FLANGE_THICKNESS = 1.5;
+
+/** A WCP molded pulley: a 9 mm one has flanges and a counterbore each side, and a 5/16 in. slice neither. */
+function hxlShape(teeth: number, width: string): Shape {
+    const { flangeDiameter, holes, windows, slice } = HXL_SHAPES[teeth]!;
+    if (width === "IN_5_16") return { teethWidth: 7.9375, holes, windows: slice };
+    // The 48T is 0.5625 in. wide, the rest 0.5555 in.
+    const teethWidth = teeth === 48 ? 11.2875 : 11.1125;
+    return {
+        teethWidth,
+        flange: { diameter: flangeDiameter, thickness: HXL_FLANGE_THICKNESS },
+        faces: [[35.052, teethWidth / 2 + HXL_FLANGE_THICKNESS - 1.592]],
+        holes,
+        windows
+    };
+}
+
+const WCP_12T_FLANGE: Flange = { diameter: 23, thickness: 1, flatDiameter: 20.263, rise: 0.367 };
+const WCP_GT2_16T_FLANGE: Flange = { diameter: 17.5, thickness: 1, flatDiameter: 15.45, rise: 0.367 };
+// Robot pulley's are 0.013 mm wide, 10.7 mm across
+const GT2_12T_TIP_DIAMETER = 10.6;
+const WCP_GT2_12T_FLANGE: Flange = { diameter: 15, thickness: 1, flatDiameter: 12.95, rise: 0.367 };
+const WCP_8MM_KEY = { diameter: 8.04, keyWidth: 2, keyHeight: 5.02 };
+const WCP_GT2_HEX = { across: 12.802 };
+const TTB_11T: Shape = { teethWidth: 18.5, flange: { diameter: 18.364, thickness: 1.588 } };
+const laiShape = (diameter: number): Shape => ({
+    teethWidth: 11,
+    flange: { diameter, thickness: 1.375 },
+    faces: [[20, 7.25]],
+    bore: { across: 12.751 }
+});
+const laiReinforcedShape = (diameter: number): Shape => ({
+    teethWidth: 11,
+    flange: { diameter, thickness: 2 },
+    faces: [[19.05, 7.9375]],
+    bore: { across: 12.751 }
+});
+
+/** Every other pulley's shape, by part number, from its STEP file. */
+const SHAPES: Record<string, Shape> = {
+    "WCP-1017": { teethWidth: 14.94, flange: WCP_12T_FLANGE, faces: [[14, 9.525]] },
+    "WCP-1018": { teethWidth: 27.508, flange: WCP_12T_FLANGE, faces: [[14, 15.869]] },
+    "WCP-0319": { teethWidth: 26.5, flange: WCP_12T_FLANGE, faces: [[14, 15.05]] },
+    "WCP-0076": { teethWidth: 11, flange: WCP_12T_FLANGE, faces: [[14, 7.25]], bore: WCP_8MM_KEY },
+    "WCP-0077": { teethWidth: 18.5, flange: WCP_12T_FLANGE, faces: [[14, 11]], bore: WCP_8MM_KEY },
+    "WCP-1659": {
+        teethWidth: 10.2875,
+        flange: { diameter: 32, thickness: 1, flatDiameter: 28.75, rise: 0.362 },
+        faces: [
+            [SPLINE_XS_BOSS, 7.144],
+            [23, 6.794]
+        ],
+        bore: WCP_8MM_KEY
+    },
+    "WCP-1178": { teethWidth: 15, flange: WCP_GT2_16T_FLANGE, faces: [[11.6, 9.525]] },
+    "WCP-1179": { teethWidth: 27.508, flange: WCP_GT2_16T_FLANGE, faces: [[11.6, 15.869]] },
+    "WCP-0603": { teethWidth: 15, flange: WCP_GT2_16T_FLANGE, faces: [[11.6, 9.525]] },
+    "WCP-0318": { teethWidth: 26.04, flange: WCP_GT2_16T_FLANGE, faces: [[11.6, 15.075]] },
+    "WCP-0662": { teethWidth: 10.668, flange: { diameter: 25.4, thickness: 1, flatDiameter: 22.97, rise: 0.434 }, faces: [[17.78, 7.9375]], bore: WCP_GT2_HEX },
+    "WCP-0663": { teethWidth: 10.668, flange: { diameter: 39, thickness: 1, flatDiameter: 35.58, rise: 0.549 }, faces: [[17.78, 7.9375]], bore: WCP_GT2_HEX },
+    "WCP-0664": {
+        teethWidth: 10.668,
+        flange: { diameter: 51, thickness: 1, flatDiameter: 47.89, rise: 0.501 },
+        faces: [
+            [17.78, 7.9375],
+            [33.782, 2.381],
+            [39, 7.144]
+        ],
+        bore: WCP_GT2_HEX
+    },
+    "WCP-0665": {
+        teethWidth: 10.668,
+        flange: { diameter: 61, thickness: 1, flatDiameter: 57.62, rise: 0.543 },
+        faces: [
+            [17.78, 7.9375],
+            [43.79, 2.381],
+            [49, 7.144]
+        ],
+        bore: WCP_GT2_HEX
+    },
+    "WCP-0614": { teethWidth: 13.5, tipDiameter: GT2_12T_TIP_DIAMETER, flange: WCP_GT2_12T_FLANGE, faces: [[8, 8.75]], bore: { diameter: 3.136 } },
+    "WCP-0616": { teethWidth: 13.5, tipDiameter: GT2_12T_TIP_DIAMETER, flange: WCP_GT2_12T_FLANGE, faces: [[8, 9.75]], bore: { diameter: 4.96 } },
+    "REV-21-1908": {
+        teethWidth: 11.88, tipDiameter: GT2_12T_TIP_DIAMETER,
+        flange: { diameter: 15, thickness: 1.5, flatDiameter: 12.91, rise: 0.35 },
+        faces: [[8, 7.9375]],
+        bore: { diameter: 3.15 }
+    },
+    "REV-21-1909": {
+        teethWidth: 21.4,
+        flange: { diameter: 20, thickness: 1.5, flatDiameter: 17.9, rise: 0.35 },
+        faces: [[11.6, 12.7]],
+        bore: { diameter: 8, keyWidth: 2, keyHeight: 5 }
+    },
+    "am-4625": {
+        teethWidth: 9.5,
+        flange: { diameter: 41.275, thickness: 0.787 },
+        faces: [
+            [19.05, 6.35],
+            [28.575, 6.147]
+        ],
+        bore: { across: 12.7 }
+    },
+    "am-4626": {
+        teethWidth: 18.5,
+        flange: { diameter: 41.275, thickness: 0.787 },
+        faces: [
+            [19.05, 11.1125],
+            [28.575, 10.647]
+        ],
+        bore: { across: 12.7 }
+    },
+    "am-4960": {
+        teethWidth: 8.992,
+        flange: { diameter: 23.876, thickness: 0.762, flatDiameter: 18.64, rise: 0.506 },
+        faces: [[15.876, 6.35]],
+        bore: { across: 9.55 }
+    },
+    // Two halves, for two belts, its teeth and flanges past its hub's ends; its holes are the 1.875 in. bolt circle
+    "am-2361a": {
+        teethWidth: 33.02,
+        flange: { diameter: 66.9925, thickness: 2.159 },
+        faces: [[55.5, 14.148]],
+        holes: [{ radius: 23.8125, diameter: 4.9, angles: every(60, 30) }],
+        windows: [{ inner: 16.06, outer: 25.215, sweep: 22.4, angles: every(60) }],
+        bore: { diameter: 24.333 }
+    },
+    "TTB-0061": { ...TTB_11T, bore: { diameter: 8.025, keyWidth: 2.108, keyHeight: 5.08 } },
+    "TTB-0062": TTB_11T,
+    "TTB-0125": TTB_11T,
+    // The 1.875 in. and 2 in. bolt circles
+    "TTB-0128": {
+        teethWidth: 18.5,
+        flange: { diameter: 79.25, thickness: 2.095 },
+        holes: [
+            { radius: 23.8125, diameter: 5.106, angles: every(60) },
+            { radius: 25.4, diameter: 5.106, angles: every(60, 30) }
+        ],
+        bore: { diameter: 28.6 }
+    },
+    "240107": laiShape(32.152),
+    "240108": laiShape(41.702),
+    "240109": laiShape(51.252),
+    "240110": laiShape(60.802),
+    "240328": laiReinforcedShape(41.702),
+    "240329": laiReinforcedShape(51.252),
+    "240330": laiReinforcedShape(60.802)
+};
+
+// Catalog
+
+const VARIANT_NAMES = { REINFORCED: "Reinforced", LONG: "Long" };
+
+/** A pulley as its vendor's page lists it. */
+interface Spec {
+    vendor: string;
+    belt: string;
+    bore: string;
+    teeth: number;
+    material: string;
+    width: string;
+    partNumber: string;
+    name: string;
+    url: string;
+    // Where a vendor makes two of the same teeth, bore and width: the other
+    variant?: keyof typeof VARIANT_NAMES;
+}
+
+const WCP_GT2 = "https://wcproducts.com/products/gt2-timing-pulleys-belts";
+const WCP_HTD = "https://wcproducts.com/products/htd-timing-pulleys";
+const AM = "https://andymark.com/products/";
+const TTB = "https://www.thethriftybot.com/products/";
+const LAI = "https://lastanvil.com/products/";
+
+// Every pulley but WCP's HTD 5mm families, which are below
+const OTHER_PULLEYS: Spec[] = [
+    ...(
+        [
+            [24, "WCP-0662"],
+            [36, "WCP-0663"],
+            [48, "WCP-0664"],
+            [60, "WCP-0665"]
+        ] as const
+    ).map(([teeth, partNumber]) => ({
+        vendor: "WCP", belt: "GT2_3MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
+        name: `${teeth}t x 9mm Wide Aluminum Pulley (GT2 3mm, 1/2" Hex Bore)`, url: WCP_GT2
+    })),
+    { vendor: "WCP", belt: "GT2_3MM", bore: "SPLINE_XS", teeth: 16, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1178", name: "16t x 9mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "SPLINE_XS", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-1179", name: "16t x 15mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "FALCON", teeth: 16, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0603", name: "16t x 9mm Wide Aluminum Pulley (GT2 3mm, Falcon Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "FALCON", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0318", name: "16t x 15mm Wide Aluminum Pulley (GT2 3mm, Falcon Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0614", name: "12t x 9mm Wide Aluminum Pulley (GT2 3mm, RS550 Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "RS775", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0616", name: "12t x 9mm Wide Aluminum Pulley (GT2 3mm, RS775 Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0076", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0077", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 18, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1659", name: "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1017", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)", url: WCP_HTD, variant: "LONG" },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-1018", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)", url: WCP_HTD, variant: "LONG" },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "FALCON", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0319", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, Falcon Bore)", url: WCP_HTD },
+    { vendor: "REV", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "REV-21-1908", name: "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth", url: "https://www.revrobotics.com/550-motor-pinions/" },
+    { vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "REV-21-1909", name: "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T", url: "https://www.revrobotics.com/neo-pinions/" },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_9", partNumber: "am-4625", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-9-mm-wide-aluminum-pulley` },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_18", partNumber: "am-4626", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 18 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-18-mm-wide-aluminum-pulley` },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HUB", teeth: 39, material: "PLASTIC", width: "MM_15_X2", partNumber: "am-2361a", name: "39 Tooth HTD Plastic Pulley Kit", url: `${AM}39-tooth-htd-plastic-pulley-kit` },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HEX_3_8", teeth: 14, material: "PLASTIC", width: "MM_9", partNumber: "am-4960", name: "14 Tooth 0.375 in. Hex Bore HTD Pulley", url: `${AM}14-tooth-0-375-in-hex-bore-htd-pulley` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0061", name: "11 Tooth HTD 8mm Keyed Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0062", name: "11 Tooth HTD Falcon Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-falcon-motor-output-pulley` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0125", name: "18.5mm Wide 11 Tooth Spline XS Pulley", url: `${TTB}kraken-spline-pulleys` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: 48, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0128", name: "48 Tooth HTD Pulley - Bearing / Hub Bore", url: `${TTB}qty-1-48-tooth-htd-pulley-bearing-hub-bore` },
+    ...(
+        [
+            [18, "240107"],
+            [24, "240108"],
+            [30, "240109"],
+            [36, "240110"]
+        ] as const
+    ).map(([teeth, partNumber]) => ({
+        vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
+        name: `${teeth}T Pulley HTD 5mm - 9mm Wide`, url: `${LAI}pulley-htd-5-mm`
+    })),
+    ...(
+        [
+            [24, "240328"],
+            [30, "240329"],
+            [36, "240330"]
+        ] as const
+    ).map(([teeth, partNumber]) => ({
+        vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
+        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, variant: "REINFORCED" as const
+    }))
+];
+/** One pulley a vendor sells, and everything it's built from. */
+export class Pulley {
+    constructor(
+        readonly spec: Spec,
+        readonly shape: Shape
+    ) {}
+
+    get key(): Key {
+        const { vendor, belt, bore, width } = this.spec;
+        return [vendor, belt, bore, this.teethOption, width];
+    }
+
+    /** Its teeth, material and variant, as `T24_ALUMINUM_REINFORCED`. */
+    get teethOption(): string {
+        const { teeth, material, variant } = this.spec;
+        return `T${teeth}_${material}${variant ? `_${variant}` : ""}`;
+    }
+
+    get teethName(): string {
+        const { teeth, material, variant } = this.spec;
+        return `${teeth}T ${PulleyMaterial.names![material]}${variant ? ` (${VARIANT_NAMES[variant]})` : ""}`;
+    }
+
+    get pitchDiameter(): number {
+        return (this.spec.teeth * BELTS[this.spec.belt]!.pitch) / Math.PI;
+    }
+
+    get rootDiameter(): number {
+        return this.pitchDiameter - 2 * BELTS[this.spec.belt]!.root;
+    }
+
+    /** From its middle to its ends. */
+    get halfWidth(): number {
+        const { teethWidth, flange, faces = [] } = this.shape;
+        return Math.max(teethWidth / 2 + (flange ? flange.thickness + (flange.rise ?? 0) : 0), ...faces.map(([, height]) => height));
+    }
+}
+
+// WCP's HTD 5mm families, as its pages list them: each tooth count's 9 mm and 15 mm pulleys
+const SPLINE_XS_PART_NUMBERS: [number, string, string][] = [
+    [12, "WCP-2576", "WCP-2577"],
+    [14, "WCP-1801", "WCP-1803"],
+    [15, "WCP-2253", "WCP-2258"],
+    [16, "WCP-1802", "WCP-1804"],
+    [18, "WCP-1634", "WCP-1805"],
+    [20, "WCP-2254", "WCP-2259"],
+    [24, "WCP-2255", "WCP-2260"],
+    [30, "WCP-2256", "WCP-2261"],
+    [36, "WCP-2257", "WCP-2262"]
+];
+const HEX_PART_NUMBERS: [number, string, string][] = [
+    [15, "WCP-1420", "WCP-0562"],
+    [18, "WCP-0563", "WCP-0991"],
+    [20, "WCP-1754", "WCP-1755"],
+    [24, "WCP-0564", "WCP-0992"],
+    [30, "WCP-0565", "WCP-0993"],
+    [36, "WCP-0990", "WCP-0994"]
+];
+// Each tooth count's 9 mm pulley and its slice
+const HXL_PART_NUMBERS: [number, string, string][] = [
+    [30, "WCP-2036", "WCP-2037"],
+    [36, "WCP-2038", "WCP-2039"],
+    [42, "WCP-2040", "WCP-2041"],
+    [48, "WCP-2042", "WCP-2043"],
+    [60, "WCP-2044", "WCP-2045"],
+    [72, "WCP-2046", "WCP-2047"]
+];
+
+const FAMILIES = [
+    { bore: "SPLINE_XS", rows: SPLINE_XS_PART_NUMBERS, wide: "MM_15", boreName: "8mm SplineXS Bore", url: "https://wcproducts.com/products/splinexs-htd-timing-pulleys" },
+    { bore: "HEX_1_2", rows: HEX_PART_NUMBERS, wide: "MM_15", boreName: '1/2" Hex Bore', url: WCP_HTD },
+    { bore: "HXL", rows: HXL_PART_NUMBERS, wide: "IN_5_16", boreName: "HXL Bore", url: "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys" }
+];
+const WIDTH_LABELS: Record<string, string> = { MM_9: "9mm", MM_15: "15mm", IN_5_16: '5/16"' };
+
+const ALL_PULLEYS: Pulley[] = [
+    ...FAMILIES.flatMap(({ bore, rows, wide, boreName, url }) =>
+        rows.flatMap(([teeth, ...partNumbers]) =>
+            [["MM_9", partNumbers[0]] as const, [wide, partNumbers[1]] as const].map(([width, partNumber]) => {
+                const molded = bore === "HXL";
+                const kind = `${molded ? "Plastic" : "Aluminum"} Pulley${width === "IN_5_16" ? " Slice" : ""}`;
+                const name = `${teeth}t x ${WIDTH_LABELS[width]} Wide ${kind} (HTD 5mm, ${boreName})`;
+                const spec = { vendor: "WCP", belt: "HTD_5MM", bore, teeth, material: molded ? "PLASTIC" : "ALUMINUM", width, partNumber, name, url };
+                return new Pulley(spec, molded ? hxlShape(teeth, width) : htdShape(teeth, bore, width));
+            })
+        )
+    ),
+    ...OTHER_PULLEYS.map((spec) => new Pulley(spec, SHAPES[spec.partNumber]!))
+];
+
+const teethSorted = [...ALL_PULLEYS].sort(
+    ({ spec: a }, { spec: b }) =>
+        a.teeth - b.teeth ||
+        PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material) ||
+        Number(!!a.variant) - Number(!!b.variant)
+);
+export const PulleyTeeth = new Enum(
+    "PulleyTeeth",
+    [...new Set(teethSorted.map((pulley) => pulley.teethOption))],
+    Object.fromEntries(ALL_PULLEYS.map((pulley) => [pulley.teethOption, pulley.teethName]))
+);
+
+const KEY_ENUMS = [PulleyVendor, PulleyBelt, PulleyBore, PulleyTeeth, PulleyWidth];
+/** Every pulley, by vendor, belt, bore, teeth (and material) and width, in the order of their enums. */
+export const PULLEYS = new KeyMap<Key, Pulley>(
+    keyOf,
+    [...ALL_PULLEYS]
+        .sort((a, b) => KEY_ENUMS.reduce((found, { values }, i) => found || values.indexOf(a.key[i]!) - values.indexOf(b.key[i]!), 0))
+        .map((pulley): [Key, Pulley] => [pulley.key, pulley])
+);
+if (PULLEYS.size !== ALL_PULLEYS.length) throw new Error("Two pulleys have the same configuration");
+
+/**
+ * Each pulley's weight as its vendor's page gives it, by part number: WCP's and AndyMark's in pounds, Last Anvil's in
+ * ounces. REV, The Thrifty Bot and AndyMark's 14T (am-4960) publish none.
+ */
+const PUBLISHED_WEIGHTS: Record<string, string> = {
+    "240107": "0.54 * ounce",
+    "240108": "1.18 * ounce",
+    "240109": "2.00 * ounce",
+    "240110": "3.05 * ounce",
+    "240328": "1.37 * ounce",
+    "240329": "2.29 * ounce",
+    "240330": "3.34 * ounce",
+    "am-2361a": "0.32 * pound",
+    "am-4625": "0.074 * pound",
+    "am-4626": "0.119 * pound",
+    "WCP-0076": "0.010 * pound",
+    "WCP-0077": "0.019 * pound",
+    "WCP-0318": "0.023 * pound",
+    "WCP-0319": "0.028 * pound",
+    "WCP-0562": "0.038 * pound",
+    "WCP-0563": "0.038 * pound",
+    "WCP-0564": "0.070 * pound",
+    "WCP-0565": "0.094 * pound",
+    "WCP-0603": "0.010 * pound",
+    "WCP-0614": "0.010 * pound",
+    "WCP-0616": "0.009 * pound",
+    "WCP-0662": "0.016 * pound",
+    "WCP-0663": "0.051 * pound",
+    "WCP-0664": "0.080 * pound",
+    "WCP-0665": "0.120 * pound",
+    "WCP-0990": "0.113 * pound",
+    "WCP-0991": "0.050 * pound",
+    "WCP-0992": "0.100 * pound",
+    "WCP-0993": "0.119 * pound",
+    "WCP-0994": "0.163 * pound",
+    "WCP-1017": "0.018 * pound",
+    "WCP-1018": "0.029 * pound",
+    "WCP-1178": "0.011 * pound",
+    "WCP-1179": "0.018 * pound",
+    "WCP-1420": "0.020 * pound",
+    "WCP-1634": "0.039 * pound",
+    "WCP-1659": "0.039 * pound",
+    "WCP-1754": "0.044 * pound",
+    "WCP-1755": "0.067 * pound",
+    "WCP-1801": "0.021 * pound",
+    "WCP-1802": "0.030 * pound",
+    "WCP-1803": "0.032 * pound",
+    "WCP-1804": "0.046 * pound",
+    "WCP-1805": "0.061 * pound",
+    "WCP-2036": "0.030 * pound",
+    "WCP-2037": "0.017 * pound",
+    "WCP-2038": "0.047 * pound",
+    "WCP-2039": "0.025 * pound",
+    "WCP-2040": "0.069 * pound",
+    "WCP-2041": "0.037 * pound",
+    "WCP-2042": "0.093 * pound",
+    "WCP-2043": "0.049 * pound",
+    "WCP-2044": "0.150 * pound",
+    "WCP-2045": "0.083 * pound",
+    "WCP-2046": "0.212 * pound",
+    "WCP-2047": "0.114 * pound",
+    "WCP-2253": "0.026 * pound",
+    "WCP-2254": "0.050 * pound",
+    "WCP-2255": "0.077 * pound",
+    "WCP-2256": "0.074 * pound",
+    "WCP-2257": "0.103 * pound",
+    "WCP-2258": "0.039 * pound",
+    "WCP-2259": "0.077 * pound",
+    "WCP-2260": "0.119 * pound",
+    "WCP-2261": "0.105 * pound",
+    "WCP-2262": "0.147 * pound",
+    "WCP-2576": "0.014 * pound",
+    "WCP-2577": "0.021 * pound"
+};
+
+const MATERIALS: Record<string, string> = { aluminum: "Aluminum - 6061", polycarbonate: "Polycarbonate", nylon12: "Nylon 12" };
+
+/** What it's made of: aluminum, AndyMark's black polycarbonate, or WCP's laser sintered nylon. */
+function materialOf({ spec }: Pulley): string {
+    if (spec.material !== "PLASTIC") return "aluminum";
+    return spec.vendor === "AM" ? "polycarbonate" : "nylon12";
+}
+
+/** One configuration of the studio: its inputs' options, and the pulley it makes. */
+class Record_ {
+    constructor(
+        readonly values: Record<string, string>,
+        readonly pulley: Pulley
+    ) {}
+
+    get name(): string {
+        return this.pulley.spec.name;
+    }
+
+    manifest(): Record<string, unknown> {
+        const { vendor, partNumber, url } = this.pulley.spec;
+        return partManifest(this.values, {
+            name: this.name,
+            vendor: VENDOR_NAMES[vendor],
+            partNumber,
+            url,
+            material: MATERIALS[materialOf(this.pulley)]
+        });
+    }
+}
+
+export const COLUMNS = ["vendor", "belt", "bore", "teeth", "width"];
+const INPUT_NAMES = ["Vendor", "Belt", "Bore", "Teeth", "Width"];
+// The most used: WCP's 24T, 9 mm wide, 1/2 in. hex pulley
+const DEFAULTS = ["WCP", "HTD_5MM", "HEX_1_2", "T24_ALUMINUM", "MM_9"];
+
+export const TABLE = new LookupTable(COLUMNS, PULLEYS.keys());
+
+export const STUDIOS = {
+    pulley: new ConfiguredStudio({
+        name: "pulley",
+        feature: "libraryPulley",
+        inputs: COLUMNS.map((id, i) => TABLE.input(listInput({ id, name: INPUT_NAMES[i]!, enumeration: KEY_ENUMS[i]!, default: DEFAULTS[i]! }))),
+        tab: "Pulley",
+        mateConnector: "mateConnector",
+        topMateConnector: "topMateConnector",
+        bottomMateConnector: "bottomMateConnector"
+    })
+};
+export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
+    pulley: new KeyMap(
+        keyOf,
+        PULLEYS.items().map(([key, pulley]): [Key, Record_] => [key, new Record_(TABLE.shown(key), pulley)])
+    )
+};
+
+// Where the studio was last released: `fs release pulleys` records it beside this file
+export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
+
+// FeatureScript
+
+const list = (values: readonly string[]): string => `[${values.join(", ")}]`;
+const lengths = (values: Record<string, number>): Record<string, string> =>
+    Object.fromEntries(Object.entries(values).map(([name, value]) => [name, mm(value)]));
+const degrees = (values: readonly number[]): string => list(values.map((value) => `${number(value)} * degree`));
+
+const BORE_SHAPES: Record<string, string> = {
+    SPLINE_XS: "splineXs",
+    HEX_1_2: "hex",
+    HEX_3_8: "hex",
+    HXL: "hxl",
+    FALCON: "falcon",
+    KEY_8MM: "keyed",
+    RS550: "round",
+    RS775: "round",
+    BEARING: "round",
+    HUB: "round"
+};
+
+function pulleyFields(pulley: Pulley): string {
+    const { spec, shape } = pulley;
+    const { flange, faces = [], holes = [], windows = [] } = shape;
+    const mass = PUBLISHED_WEIGHTS[spec.partNumber];
+    return fsFields({
+        teeth: number(spec.teeth),
+        belt: PulleyBelt.get(spec.belt),
+        rootDiameter: mm(pyRound(pulley.rootDiameter, 3)),
+        teethHalfWidth: mm(shape.teethWidth / 2),
+        ...(shape.tipDiameter ? { tipDiameter: mm(shape.tipDiameter) } : {}),
+        halfWidth: mm(pyRound(pulley.halfWidth, 4)),
+        ...(flange ? { flange: fsFields(lengths({ ...flange })) } : {}),
+        faces: list(faces.map(([diameter, height]) => fsFields(lengths({ diameter, height: pyRound(height, 4) })))),
+        ...(holes.length
+            ? { holes: list(holes.map(({ angles, ...sizes }) => fsFields({ ...lengths(sizes), angles: degrees(angles) }))) }
+            : {}),
+        ...(windows.length
+            ? {
+                  windows: list(
+                      windows.map(({ angles, sweep, ...sizes }) =>
+                          fsFields({ ...lengths(sizes), sweep: `${number(sweep)} * degree`, angles: degrees(angles) })
+                      )
+                  )
+              }
+            : {}),
+        bore: fsFields({ shape: string(BORE_SHAPES[spec.bore]!), ...lengths(shape.bore ?? {}) }),
+        name: string(spec.name),
+        vendor: string(VENDOR_NAMES[spec.vendor]!),
+        partNumber: string(spec.partNumber),
+        url: string(spec.url),
+        ...(mass !== undefined ? { mass } : {}),
+        material: string(materialOf(pulley)),
+        // AndyMark's aluminum pulleys are clear anodized; the rest black
+        clear: String(spec.vendor === "AM" && spec.material === "ALUMINUM")
+    });
+}
+
+export const CONTENTS = [
+    ...KEY_ENUMS,
+    new Code(
+        "/** What each vendor makes, by vendor, belt, bore, teeth and width: each pulley's sizes and properties. */\n" +
+            `export const PULLEYS = ${nested(PULLEYS.items(), KEY_ENUMS, pulleyFields)};`
+    )
+];
+
+// FRCDesign's manifest
+
+const meters = (millimeters: number): number => pyRound(millimeters / 1000, 9);
+
+/** The part set's manifest, for FRCDesign: its studio and records, and its catalog. */
+export function manifest(): Record<string, unknown> {
+    return {
+        source: "featurescripts/pulleys/pulleyTables.ts",
+        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        vendors: vendorsManifest(PulleyVendor),
+        pulleys: PULLEYS.items().map(([[vendor, belt, bore, teeth, width], pulley]) => ({
+            vendor,
+            belt,
+            bore,
+            teeth,
+            material: pulley.spec.material,
+            toothCount: pulley.spec.teeth,
+            width,
+            pitchDiameter: meters(pulley.pitchDiameter),
+            ...(pulley.shape.flange ? { flangeDiameter: meters(pulley.shape.flange.diameter) } : {}),
+            overallWidth: meters(2 * pulley.halfWidth),
+            partNumber: pulley.spec.partNumber,
+            url: pulley.spec.url
+        }))
+    };
+}
+
+export const EXPORTS = { "pulleys.gen.json": jsonDumps(manifest(), 2) + "\n" };
