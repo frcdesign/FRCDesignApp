@@ -15,6 +15,7 @@ import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
+import { listedPartNumber } from "../core/lib/pages.ts";
 
 export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "LAI", "REV", "TTB"], {
     WCP: "WCP",
@@ -638,7 +639,7 @@ class Record_ {
         return partManifest(this.values, {
             name: this.name,
             vendor: VENDOR_NAMES[vendor],
-            partNumber,
+            partNumber: listedPartNumber(vendor, partNumber),
             url,
             material: MATERIALS[materialOf(this.pulley)]
         });
@@ -721,7 +722,7 @@ function pulleyFields(pulley: Pulley): string {
         bore: fsFields({ shape: string(BORE_SHAPES[spec.bore]!), ...lengths(shape.bore ?? {}) }),
         name: string(spec.name),
         vendor: string(VENDOR_NAMES[spec.vendor]!),
-        partNumber: string(spec.partNumber),
+        partNumber: string(listedPartNumber(spec.vendor, spec.partNumber)),
         url: string(spec.url),
         ...(mass !== undefined ? { mass } : {}),
         material: string(materialOf(pulley)),

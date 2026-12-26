@@ -202,6 +202,29 @@ export function productPages(
     };
 }
 
+/** By vendor, the parts whose stores say they're discontinued only in tables their pages load, so transcribed by hand. */
+const DISCONTINUED_FILE = "discontinued.json";
+
+/** Finds whether a vendor has discontinued a part: its store tags or describes it so, or `discontinued.json` lists it. */
+export function discontinuedParts(files: Files, codeFolder: string): (vendor: string, partNumber: string) => boolean {
+    const path = join(codeFolder, STORES_FOLDER, DISCONTINUED_FILE);
+    const listed: Record<string, string[]> = files.stat(path)?.isFile ? JSON.parse(files.readText(path)) : {};
+    const stores = new Map<string, Set<string>>();
+    return (vendor, partNumber) => {
+        let parts = stores.get(vendor);
+        if (!parts) {
+            const products = (loadStore(files, codeFolder, vendor)?.products ?? []).filter(
+                ({ tags, description }) =>
+                    tags.includes("Discontinued") || description.includes("This product has been discontinued")
+            );
+            const skus = products.flatMap(({ variants }) => variants.map(({ sku }) => sku));
+            parts = new Set([...skus, ...(listed[vendor] ?? [])].map(barePart));
+            stores.set(vendor, parts);
+        }
+        return parts.has(barePart(partNumber));
+    };
+}
+
 export function dumpSnapshot(snapshot: StoreSnapshot): string {
     return dumpJson(snapshot, 1) + "\n";
 }

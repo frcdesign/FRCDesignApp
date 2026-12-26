@@ -76,8 +76,8 @@ its Seal is hidden. The dialog is a flat list of the same enums, with no conditi
 
 What FRC's vendors make comes from FRCDesign's records, by each record's Dimensions option, which names its bore, outer
 diameter, width, and seal (its record names disagree with it in places, such as WCP-2058's width), but for parts their
-vendors no longer sell (`DISCONTINUED`): those AndyMark's store tags Discontinued, WCP-0782 and 217-5830, which WCP's
-store no longer lists, and every VEX bearing, since VEX sells none. Generic makes every bearing any of them does, and
+vendors no longer sell (`discontinuedParts`): those AndyMark's store tags Discontinued, WCP-0782 and 217-5830, which WCP
+lists as discontinued, and every VEX bearing, since VEX sells none. Generic makes every bearing any of them does, and
 every standard one FRCDesign's Generic records name by its designation, so a standard bearing only a discontinued part
 was (1621ZZ, say) is still Generic's. A Generic record with no designation is a vendor's own bearing (a rounded hex,
 say), Generic's only while some vendor sells it: VEX's ThunderSquare bearing and the 3/4 in flanged bearing WCP and VEX

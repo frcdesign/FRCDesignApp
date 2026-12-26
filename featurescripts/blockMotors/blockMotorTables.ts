@@ -14,7 +14,7 @@ import { Code } from "../../fs/src/cli/gen.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import { productPage } from "../core/lib/pages.ts";
+import { listedPartNumber, productPage } from "../core/lib/pages.ts";
 
 /** A motor's dimensions, in millimeters: its mounting face's center is the origin, its shaft up (+Z). */
 export interface MotorShape {
@@ -264,13 +264,16 @@ function fields(values: Record<string, string | undefined>, indent: string): str
     return "{\n" + entries.map(([key, value]) => `${indent}    ${string(key)} : ${value}`).join(",\n") + `\n${indent}}`;
 }
 
-function motorFields({ name, vendor, partNumber, mass, boardMass, shape }: Motor): string {
+const storeOf = ({ vendor }: Motor): string => STORE_IDS[vendor] ?? vendor;
+
+function motorFields(motor: Motor): string {
+    const { name, vendor, partNumber, mass, boardMass, shape } = motor;
     const { back, flats, bump, slant, boss, shaft } = shape;
     return fields(
         {
             name: string(name),
             vendor: string(vendor),
-            partNumber: string(partNumber),
+            partNumber: string(listedPartNumber(storeOf(motor), partNumber)),
             mass: `${pyRound(mass, 4)} * kilogram`,
             boardMass: boardMass === undefined ? undefined : `${boardMass} * kilogram`,
             frontDiameter: mm(shape.frontDiameter),
@@ -331,8 +334,8 @@ export function manifest(): Record<string, unknown> {
                         values: { motor: id },
                         name: MOTORS[id]!.name,
                         vendor: MOTORS[id]!.vendor,
-                        partNumber: MOTORS[id]!.partNumber,
-                        url: productPage(STORE_IDS[MOTORS[id]!.vendor] ?? MOTORS[id]!.vendor, MOTORS[id]!.partNumber)
+                        partNumber: listedPartNumber(storeOf(MOTORS[id]!), MOTORS[id]!.partNumber),
+                        url: productPage(storeOf(MOTORS[id]!), MOTORS[id]!.partNumber)
                     }))
                 }
             ])

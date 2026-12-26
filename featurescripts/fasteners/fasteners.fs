@@ -57,7 +57,7 @@ export const fastenerScrew = defineFeature(function(context is Context, id is Id
         definition.fullyThreaded is boolean;
     }
     {
-        const choices = resolveChoices(SCREWS, definition, ["vendor", "size", "head", "finish", "length"]);
+        const choices = resolveChoices(SCREWS, DROPPED_SCREWS, definition, ["vendor", "size", "head", "finish", "length"]);
         if (choices.unmade == "length")
         {
             throw regenError("Selected vendor does not make this screw, change the length.", ["length"]);
@@ -227,7 +227,7 @@ export const fastenerWasher = defineFeature(function(context is Context, id is I
         definition.finish is WasherFinish;
     }
     {
-        const choices = resolveChoices(WASHERS, definition, ["vendor", "size", "washerType", "finish"]);
+        const choices = resolveChoices(WASHERS, {}, definition, ["vendor", "size", "washerType", "finish"]);
         if (choices.unmade == "finish")
         {
             throw regenError("Selected vendor does not make this washer in this finish, change the finish.", ["finish"]);
@@ -285,7 +285,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
         definition.finish is NutFinish;
     }
     {
-        const choices = resolveChoices(NUTS, definition, ["vendor", "size", "nutType", "finish"]);
+        const choices = resolveChoices(NUTS, DROPPED_NUTS, definition, ["vendor", "size", "nutType", "finish"]);
         if (choices.unmade == "finish")
         {
             throw regenError("Selected vendor does not make this nut in this finish, change the finish.", ["finish"]);
@@ -378,7 +378,7 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
         definition.size is RetainerSize;
     }
     {
-        const choices = resolveChoices(RETAINERS, definition, ["vendor", "retainerType", "size"]);
+        const choices = resolveChoices(RETAINERS, DROPPED_RETAINERS, definition, ["vendor", "retainerType", "size"]);
         if (choices.unmade != undefined)
         {
             throw regenError("Selected vendor does not make this retention ring for this shaft, change the shaft size.", ["size"]);
@@ -455,7 +455,7 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
         definition.grip is RivetGrip;
     }
     {
-        const choices = resolveChoices(RIVETS, definition, ["vendor", "size", "rivetHead", "material", "grip"]);
+        const choices = resolveChoices(RIVETS, {}, definition, ["vendor", "size", "rivetHead", "material", "grip"]);
         if (choices.unmade != undefined)
         {
             throw regenError("Selected vendor does not make this rivet, change the grip.", ["grip"]);
@@ -514,7 +514,7 @@ export const fastenerShoulderScrew = defineFeature(function(context is Context, 
         definition.shoulderLength is ShoulderLength;
     }
     {
-        const choices = resolveChoices(SHOULDER_SCREWS, definition,
+        const choices = resolveChoices(SHOULDER_SCREWS, {}, definition,
             ["vendor", "shoulderDiameter", "headProfile", "thread", "shoulderLength"]);
         if (choices.unmade != undefined)
         {
@@ -609,20 +609,27 @@ predicate sizePredicate(definition is map)
 
 /**
  * `definition` with each of `parameters`, a level of `entries` each, set to the option it stands for (see `resolve`),
- * and what they make (`made`); or the first parameter nothing is made in (`unmade`).
+ * and what they make (`made`); or the first parameter nothing is made in (`unmade`). Refuses a part in `dropped`, laid
+ * out as `entries` are: one its vendor no longer sells.
  */
-export function resolveChoices(entries is map, definition is map, parameters is array) returns map
+export function resolveChoices(entries is map, dropped is map, definition is map, parameters is array) returns map
 {
     var level = entries;
+    var droppedLevel = dropped;
     for (var parameter in parameters)
     {
-        const option = resolve(level, definition[parameter]);
+        const option = resolve(mergeMaps(droppedLevel, level), definition[parameter]);
         if (option == undefined)
         {
             return { "unmade" : parameter };
         }
         definition[parameter] = option;
-        level = level[option];
+        level = level[option] == undefined ? {} : level[option];
+        droppedLevel = droppedLevel[option] == undefined ? {} : droppedLevel[option];
+    }
+    if (droppedLevel is boolean)
+    {
+        throw regenError("Selected vendor no longer sells this part, change the vendor.", ["vendor"]);
     }
     return { "definition" : definition, "made" : level };
 }

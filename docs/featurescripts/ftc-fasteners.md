@@ -89,21 +89,19 @@ models for these, so they take the standard's nominal dimensions (ISO 4762, ISO 
 
 | Part | Lengths (mm), SKU |
 | --- | --- |
-| M4 socket head, 3 mm hex | 5 am-1343, 10 am-1264, 25 am-1532, 30 am-1533, 40 am-1422, 50 am-1401, 55 am-1251 (black oxide) |
-| M4 button head, 2.5 mm hex | 35 am-1441 (black oxide) |
+| M4 socket head, 3 mm hex | 10 am-1264, 30 am-1533 |
 | M4 flat head | 8 am-1788, 12 am-1789: Phillips drive, so left out (ConfigLib's countersunk M4s are hex drive) |
-| M3 socket head, 2.5 mm hex | 6 am-1254, 10 am-1021, 14 am-1367, 30 am-1578, 35 am-1671, 45 am-1659 (stainless), 55 am-1379 (stainless) |
-| M3 socket head, thread lock patch | 5 am-1675, 8 am-1500, 12 am-1706 (14 am-1750 has a plain twin) |
+| M3 socket head, 2.5 mm hex | 10 am-1021, 30 am-1578, 35 am-1671, 45 am-1659 (stainless), 55 am-1379 (stainless) |
+| M3 socket head, thread lock patch | 5 am-1675, 8 am-1500, 12 am-1706, 14 am-1750 |
 | M3 flat head, 2 mm hex | 8 am-1723, 12 am-1765; 5 am-1724 with a thread lock patch |
 
 | Part | SKU | Dimensions |
 | --- | --- | --- |
 | M4 nylock nut | am-1435 | 5.0 tall |
 | M3 nylock nut | am-1023 | Not stated |
-| M3 hex nut | am-1386 | 2.4 tall |
-| M3 jam nut | am-1405 | 1.8 tall |
 
-AndyMark sells no metric flat washer for M3 or M4.
+AndyMark has discontinued am-1251, am-1254, am-1343, am-1367, am-1386, am-1401, am-1405, am-1422, am-1441, and am-1532,
+so they're dropped (see stores.md's "Discontinued parts"). It sells no metric flat washer for M3 or M4.
 
 Lock washers are left out, goBILDA's split and tooth ones and AndyMark's split ones alike: a nylock or thread
 locker does the job on an FTC robot.

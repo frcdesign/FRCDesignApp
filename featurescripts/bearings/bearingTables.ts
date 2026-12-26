@@ -16,7 +16,7 @@
  * What each vendor makes, and its part numbers, come from FRCDesign's own Flanged Radial Bearing and Radial Bearing
  * (vendor/frcdesign-bearings.json, a snapshot of their configurations from FRCDesign's public API), by each record's
  * Dimensions option, which names its bore, outer diameter, width, and seal, but for parts their vendors no longer sell
- * (`DISCONTINUED`). McMaster-Carr's come from vendor/mcmaster-bearings.json, transcribed by hand. Generic offers every
+ * (`discontinuedParts`). McMaster-Carr's come from vendor/mcmaster-bearings.json, transcribed by hand. Generic offers every
  * bearing any vendor makes, with the bearing's designation (FR8ZZ) as its part number where FRCDesign gives one.
  *
  * FTC's are goBILDA's (the only bearings in ConfigLib), REV's from its FTC catalog, and AndyMark's its store tags for
@@ -30,7 +30,7 @@
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
-import { productPages } from "../../fs/src/cli/stores.ts";
+import { discontinuedParts, productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -100,6 +100,7 @@ export const SNAPSHOT = JSON.parse(definitionFiles().readText(SNAPSHOT_PATH));
 export const INCH = 0.0254;
 
 const productPage = productPages(definitionFiles(), dirname(FOLDER));
+const isDiscontinued = discontinuedParts(definitionFiles(), dirname(FOLDER));
 
 type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
@@ -420,16 +421,7 @@ function order([key, [bearing]]: [Key, [Bearing, Stock]]): unknown[] {
     ];
 }
 
-// Parts FRCDesign's records offer which their vendors no longer sell: AndyMark's store tags these Discontinued, and WCP's
-// lists neither of its own (checked 2026-11-16). VEX sells no bearings at all.
-export const DISCONTINUED = new Set([
-    ...[
-        "am-0027", "am-0029", "am-0031", "am-0936", "am-2095", "am-4149", "am-4455", "am-4459", "am-4462", "am-4464",
-        "am-4466", "am-4467", "am-4468", "am-4469"
-    ].map((part) => keyOf(["ANDYMARK", part])),
-    keyOf(["WCP", "WCP-0782"]),
-    keyOf(["WCP", "217-5830"])
-]);
+// VEX sells no bearings at all
 export const DISCONTINUED_VENDORS = new Set(["VEX"]);
 
 /**
@@ -446,7 +438,7 @@ function frcVendorBearings(): [Bearings, KeyMap<Key, [Bearing, string]>] {
             const options = optionNames(part, record);
             const vendor = VENDOR_NAMES[options.Vendor!]!;
             const partNumber: string | null = record.partNumber ?? null;
-            if (DISCONTINUED_VENDORS.has(vendor) || DISCONTINUED.has(keyOf([vendor, String(partNumber)]))) continue;
+            if (DISCONTINUED_VENDORS.has(vendor) || (partNumber !== null && isDiscontinued(vendor, partNumber))) continue;
             if (vendor === "GENERIC") {
                 const designation = designationOf(partNumber);
                 if (designation !== null) {

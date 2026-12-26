@@ -111,7 +111,7 @@ export const BLOCK_MOTORS = {
     BlockMotorType.FALCON_500_V1_V2 : {
         "name" : "Falcon 500 Brushless Motor (V1/2)",
         "vendor" : "VEXpro",
-        "partNumber" : "217-6515",
+        "partNumber" : "217-6515 (Discontinued)",
         "mass" : 0.499 * kilogram,
         "frontDiameter" : 60 * millimeter,
         "frontLength" : 55.4 * millimeter,
@@ -128,7 +128,7 @@ export const BLOCK_MOTORS = {
     BlockMotorType.FALCON_500_V3 : {
         "name" : "Falcon 500 Brushless Motor (V3)",
         "vendor" : "VEXpro",
-        "partNumber" : "217-6515",
+        "partNumber" : "217-6515 (Discontinued)",
         "mass" : 0.567 * kilogram,
         "frontDiameter" : 60 * millimeter,
         "frontLength" : 64.25 * millimeter,
@@ -145,7 +145,7 @@ export const BLOCK_MOTORS = {
     BlockMotorType.NEO : {
         "name" : "NEO Brushless Motor V1.1",
         "vendor" : "REV Robotics",
-        "partNumber" : "REV-21-1650",
+        "partNumber" : "REV-21-1650 (Discontinued)",
         "mass" : 0.425 * kilogram,
         "frontDiameter" : 60 * millimeter,
         "frontLength" : 58.25 * millimeter,
@@ -157,7 +157,7 @@ export const BLOCK_MOTORS = {
     BlockMotorType.NEO_1_0 : {
         "name" : "NEO Brushless Motor V1.0",
         "vendor" : "REV Robotics",
-        "partNumber" : "REV-21-1650",
+        "partNumber" : "REV-21-1650 (Discontinued)",
         "mass" : 0.425 * kilogram,
         "frontDiameter" : 60 * millimeter,
         "frontLength" : 58.25 * millimeter,

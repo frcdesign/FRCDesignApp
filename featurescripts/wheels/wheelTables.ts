@@ -15,7 +15,7 @@ import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import { productPage } from "../core/lib/pages.ts";
+import { listedPartNumber, productPage } from "../core/lib/pages.ts";
 import { kindOf } from "./lib/kinds.ts";
 import { TREADS } from "./lib/treads.ts";
 import { publishedMass } from "./lib/weights.ts";
@@ -203,7 +203,7 @@ export class Record_ {
             values: this.values,
             name: this.wheel.name,
             vendor: VENDORS[this.wheel.vendor]!.fullName,
-            ...(this.wheel.partNumber ? { partNumber: this.wheel.partNumber } : {}),
+            ...(this.wheel.partNumber ? { partNumber: listedPartNumber(this.wheel.vendor, this.wheel.partNumber) } : {}),
             material: MATERIALS[this.wheel.material]!.name,
             ...(url === undefined ? {} : { url })
         };
@@ -274,7 +274,7 @@ function wheelFields(wheel: CatalogWheel): string {
         model: string(wheel.model),
         name: string(wheel.name),
         vendor: string(VENDORS[wheel.vendor]!.fullName),
-        ...(wheel.partNumber ? { partNumber: string(wheel.partNumber) } : {}),
+        ...(wheel.partNumber ? { partNumber: string(listedPartNumber(wheel.vendor, wheel.partNumber)) } : {}),
         material: `WHEEL_MATERIALS[${string(wheel.material)}]`,
         appearance: hexColor(color),
         ...(hubColor === undefined ? {} : { hubAppearance: hexColor(hubColor) }),

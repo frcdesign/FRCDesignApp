@@ -44,7 +44,7 @@
  * (`ANSI_V2ClearanceHoleTable`), and tap drills std's 75% engagement ones.
  */
 
-import { loadStore, productPages, type StoreSnapshot } from "../../fs/src/cli/stores.ts";
+import { discontinuedParts, loadStore, productPages, type StoreSnapshot } from "../../fs/src/cli/stores.ts";
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, type OptionRange, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Constant, Import } from "../../fs/src/cli/gen.ts";
@@ -325,6 +325,7 @@ export function storeSnapshot(vendor: string): StoreSnapshot {
 }
 
 const productPage = productPages(definitionFiles(), dirname(FOLDER));
+const isDiscontinued = discontinuedParts(definitionFiles(), dirname(FOLDER));
 
 /** The stores' products, each as its first variant: what `storeScrew` and `metricStoreScrew` read. */
 export function storeProducts(): { store: string; title: string; sku: string; url: string }[] {
@@ -411,16 +412,37 @@ export function storeScrew(product: any): StoreScrew | null {
     };
 }
 
-/** The screws chosen from a store's products: one per length and variant, one without a thread lock patch where both. */
+// What a vendor resold and has discontinued, which others still sell, by the studios' inputs: offered no more, but never
+// taken for another part (see `LookupTable`)
+const DROPPED_SCREWS: Key[] = [];
+const DROPPED_NUTS: Key[] = [
+    ["ANDYMARK", "M3", "HEX", "ZINC_PLATED"],
+    ["ANDYMARK", "M3", "THIN_HEX", "ZINC_PLATED"]
+];
+const DROPPED_RETAINERS: Key[] = [
+    ["ANDYMARK", "E_CLIP", "IN_3_16"],
+    ["ANDYMARK", "E_CLIP", "IN_3_8"]
+];
+
+/**
+ * The screws chosen from a store's products it still sells: one per length and variant, one without a thread lock patch
+ * where both.
+ */
 function chooseStoreScrews(read: (product: any) => StoreScrew | null): Screws {
     const chosen = new Map<string, StoreScrew>();
+    const dropped = new Map<string, Key>();
     for (const product of storeProducts()) {
         const screw = read(product);
         if (screw === null) continue;
         const slot = keyOf([keyOf(screw.key), screw.length, screw.variant]);
+        if (isDiscontinued(STORES[product.store]!, product.sku)) {
+            dropped.set(slot, [...screw.key, screw.variant.finish, lengthId(screw.length)]);
+            continue;
+        }
         const existing = chosen.get(slot);
         if (existing === undefined || (existing.hasPatch && !screw.hasPatch)) chosen.set(slot, screw);
     }
+    for (const [slot, key] of dropped) if (!chosen.has(slot)) DROPPED_SCREWS.push(key);
     const screws = screwsMap();
     for (const screw of chosen.values()) {
         screws.setDefault(screw.key, lengthsMap).setDefault(screw.length, () => variantsMap()).set(screw.variant, screw.stock);
@@ -878,8 +900,6 @@ export const METRIC_NUT_DIMENSIONS = new KeyMap<Key, Nut>(keyOf, [
     [["REV", "M3", "NYLOCK"], M3_NYLOCK],
     [["REV", "M3", "HEX"], new Nut(5.5, 2.4, null, null, "mm")],
     [["ANDYMARK", "M3", "NYLOCK"], M3_NYLOCK],
-    [["ANDYMARK", "M3", "HEX"], new Nut(5.5, 2.4, null, null, "mm")],
-    [["ANDYMARK", "M3", "THIN_HEX"], new Nut(5.5, 1.8, null, null, "mm")],
     [["ANDYMARK", "M4", "NYLOCK"], M4_NYLOCK]
 ]);
 const GOBILDA_NUTS: [Key, string][] = [
@@ -893,8 +913,6 @@ const REV_NUTS: [Key, string][] = [
 ];
 const ANDYMARK_NUTS: [Key, [string, string]][] = [
     [["M3", "NYLOCK"], ["am-1023", "m3-0-5-nylock-nut"]],
-    [["M3", "HEX"], ["am-1386", "m3-nut"]],
-    [["M3", "THIN_HEX"], ["am-1405", "m3-0-5-jam-nut"]],
     [["M4", "NYLOCK"], ["am-1435", "m4-0-7-nylock-nut"]]
 ];
 
@@ -915,6 +933,8 @@ function metricNuts(): KeyMap<Key, Stock> {
     for (const [[size, type], [part, handle]] of ANDYMARK_NUTS) {
         stocked.set(["ANDYMARK", size!, type!, "ZINC_PLATED"], new Stock(part, `https://andymark.com/products/${handle}`));
     }
+    // A released option, which no vendor here sells now
+    stocked.set(["GENERIC", "M3", "THIN_HEX", "ZINC_PLATED"], genericStock("ZINC_PLATED"));
     addGenericNuts(stocked);
     const have = new Set(stocked.keys().map((key) => keyOf(key.slice(0, 3))));
     const need = new Set(METRIC_NUT_DIMENSIONS.keys().map(keyOf));
@@ -1239,8 +1259,6 @@ export const RETAINER_STOCK = new KeyMap<Key, Stock>(keyOf, [
     [["GOBILDA", "E_CLIP", "MM_8"], retainer()],
     [["GOBILDA", "E_CLIP", "MM_12"], retainer()],
     [["WCP", "E_CLIP", "MM_2"], storeStock("WCP", "WCP-0227", CARBON_STEEL)],
-    [["ANDYMARK", "E_CLIP", "IN_3_16"], storeStock("ANDYMARK", "am-1155", CARBON_STEEL)],
-    [["ANDYMARK", "E_CLIP", "IN_3_8"], storeStock("ANDYMARK", "am-1124", CARBON_STEEL)],
     [["ANDYMARK", "E_CLIP", "IN_1_2"], storeStock("ANDYMARK", "am-0206", CARBON_STEEL)],
     ...Object.keys(RETAINING_RINGS).map((size): [Key, Stock] => [["GENERIC", "RETAINING_RING", size], retainer()]),
     [["MCMASTER", "RETAINING_RING", "IN_3_8"], mcmasterRetainer("97633A170")],
@@ -1843,11 +1861,20 @@ export class Catalog {
             ["vendor", "size", "head", "finish", "length"],
             this.screws.items().flatMap(([key, lengths]) =>
                 lengths.items().flatMap(([length, variants]) => variants.keys().map((variant) => [...key, variant.finish, lengthId(length)]))
-            )
+            ),
+            DROPPED_SCREWS.filter((key) => sizes.has(key[1]!))
         );
-        this.nutTable = new LookupTable(["vendor", "size", "type", "finish"], this.nuts.keys());
+        this.nutTable = new LookupTable(
+            ["vendor", "size", "type", "finish"],
+            this.nuts.keys(),
+            DROPPED_NUTS.filter((key) => sizes.has(key[1]!))
+        );
         this.washerTable = new LookupTable(["vendor", "size", "type", "finish"], this.washers.keys());
-        this.retainerTable = new LookupTable(["vendor", "type", "size"], this.retainers.keys());
+        this.retainerTable = new LookupTable(
+            ["vendor", "type", "size"],
+            this.retainers.keys(),
+            DROPPED_RETAINERS.filter((key) => METRIC_E_CLIP_SIZES.has(key[2]!) === metric)
+        );
         this.rivets = nutsMap(defaults.rivet ? RIVET_STOCK.items() : []);
         this.rivetTable = defaults.rivet ? new LookupTable(["vendor", "size", "head", "material", "grip"], this.rivets.keys()) : null;
         this.shoulderScrews = new KeyMap(keyOf, defaults.shoulderScrew ? SHOULDER_SCREWS.items() : []);
@@ -2291,6 +2318,8 @@ function headFields(head: Head): string {
 }
 
 /** Each screw's records, by vendor, size, head, finish, and length: partly threaded (false) and fully (true). */
+const dropped = (key: Key): [Key, boolean] => [key, true];
+
 export function screwTable(): [Key, Map<boolean, Record_>][] {
     const table = new KeyMap<Key, Map<boolean, Record_>>(keyOf);
     for (const [key, record] of ALL_RECORDS.screw!) {
@@ -2425,6 +2454,13 @@ export const CONTENTS = [
         "SCREWS",
         nested(screwTable(), [FastenerVendor, FastenerSize, ScrewHead, ScrewFinish, ScrewLength], screwFields, 4)
     ),
+    documented(
+        "The screws, nuts and retention rings a vendor sold once, as `SCREWS`, `NUTS` and `RETAINERS` are laid out.",
+        "DROPPED_SCREWS",
+        nested(DROPPED_SCREWS.map(dropped), [FastenerVendor, FastenerSize, ScrewHead, ScrewFinish, ScrewLength], String, 4)
+    ),
+    new Constant("DROPPED_NUTS", nested(DROPPED_NUTS.map(dropped), [FastenerVendor, FastenerSize, NutType, NutFinish], String)),
+    new Constant("DROPPED_RETAINERS", nested(DROPPED_RETAINERS.map(dropped), [RetainerVendor, RetainerType, RetainerSize], String)),
     new Constant(
         "NUTS",
         nested(

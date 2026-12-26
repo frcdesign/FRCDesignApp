@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
+import { listedPartNumber } from "../../../featurescripts/core/lib/pages.ts";
 import { COLUMNS, publishedMass, SPROCKETS } from "../../../featurescripts/sprockets/sprocketTables.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
@@ -45,7 +46,7 @@ describe("sprockets", () => {
                 const value = part!.properties.get(name);
                 return value === undefined ? undefined : toPlain(value);
             };
-            expect(property("PART_NUMBER")).toBe(sku);
+            expect(property("PART_NUMBER")).toBe(listedPartNumber(sprocket.vendor, sku));
             const published = publishedMass(sprocket);
             if (published === undefined) expect(property("MASS_OVERRIDE")).toBeUndefined();
             else expect(property("MASS_OVERRIDE")).toBeCloseTo(published, 6);
@@ -66,6 +67,6 @@ describe("sprockets", () => {
         const records = MANIFEST.studios.sprocket.records as { partNumber: string; vendor: string }[];
         expect(new Set(records.map((record) => record.partNumber)).size).toBe(160);
         expect([...new Set(records.map((record) => record.vendor))]).toEqual(["West Coast Products", "AndyMark", "REV Robotics", "The Thrifty Bot"]);
-        expect(records.map((record) => record.partNumber).sort()).toEqual(Object.keys(VOLUMES).sort());
+        expect(records.map((record) => record.partNumber.replace(" (Discontinued)", "")).sort()).toEqual(Object.keys(VOLUMES).sort());
     });
 });

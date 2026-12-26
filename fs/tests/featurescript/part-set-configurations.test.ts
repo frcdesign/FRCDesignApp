@@ -11,6 +11,7 @@ import { loadConfig } from "../../src/cli/config.ts";
 import { parseConfiguration } from "../../src/cli/configurations.ts";
 import { loadPartSetViews, runDefinition } from "../../src/cli/configurations-node.ts";
 import { type ConfiguredStudio, configuredStudios, inputShows } from "../../src/cli/configured-studios.ts";
+import { discontinuedParts, STORES } from "../../src/cli/stores.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { join } from "../../src/util/path.ts";
 
@@ -58,4 +59,18 @@ it("every part a synced store or McMaster-Carr sells links to its page, not a se
         }
     }
     expect([...new Set(searched)].sort()).toEqual(WITHOUT_PAGES);
+});
+
+it("every part its vendor has discontinued says so in its part number", () => {
+    const isDiscontinued = discontinuedParts(nodeFiles, CONFIG.codeDir);
+    const unmarked: string[] = [];
+    for (const partSet of CONFIG.parts) {
+        const manifest = JSON.parse(nodeFiles.readText(join(CONFIG.codeDir, partSet.folder, `${partSet.name}.gen.json`)));
+        for (const studio of Object.values<any>(manifest.studios)) {
+            for (const { partNumber } of studio.records ?? []) {
+                if (partNumber && STORES.some(({ vendor }) => isDiscontinued(vendor, partNumber))) unmarked.push(partNumber);
+            }
+        }
+    }
+    expect(unmarked).toEqual([]);
 });

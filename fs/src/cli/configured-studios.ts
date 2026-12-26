@@ -120,6 +120,8 @@ export interface InputFields {
      * combination names an input only where that input and its option show.
      */
     shownWhen?: Combinations | undefined;
+    /** Whether it may show one option, the rest there having been dropped (see `LookupTable`). */
+    showsOne?: boolean | undefined;
 }
 
 /** A configuration input, configuring one of the feature's parameters. */
@@ -132,6 +134,7 @@ export class Input {
     readonly enumName?: string | undefined;
     readonly default?: string | undefined;
     readonly shownWhen?: Combinations | undefined;
+    readonly showsOne?: boolean | undefined;
     readonly min?: number | undefined;
     readonly max?: number | undefined;
     readonly unit?: string | undefined;
@@ -145,6 +148,7 @@ export class Input {
         this.enumName = fields.enumName ?? undefined;
         this.default = fields.default ?? undefined;
         this.shownWhen = fields.shownWhen ?? undefined;
+        this.showsOne = fields.showsOne ?? undefined;
         this.min = fields.min ?? undefined;
         this.max = fields.max ?? undefined;
         this.unit = fields.unit ?? undefined;
@@ -497,7 +501,7 @@ export class ConfiguredStudio {
         const configured = this.configuredInputs();
         for (const combination of this.combinations()) {
             configured.forEach((input, index) => {
-                if (input.kind === "boolean" || input.typed || !inputShows(input, combination)) return;
+                if (input.kind === "boolean" || input.typed || input.showsOne || !inputShows(input, combination)) return;
                 const shown = input.options.filter((option) => shows(option, combination)).map((option) => option.id);
                 const ids = configured.slice(0, index).map((each) => each.id);
                 const before = Object.fromEntries(Object.entries(combination).filter(([id]) => ids.includes(id)));
@@ -621,29 +625,39 @@ export class LookupTable implements Made {
     readonly ids: string[];
     readonly rows: readonly (readonly string[])[];
     // For each input, the options made in each context: the choices shown before it
-    private madeIn: Map<string, { context: [string, string][]; values: string[] }>[] = [];
+    private madeIn: Map<string, { context: [string, string][]; values: string[]; dropped: boolean }>[] = [];
     private shownBy: Map<string, [string, string][]>;
 
-    constructor(ids: readonly string[], made: readonly (readonly string[])[]) {
+    /**
+     * @param dropped What was offered once and isn't now. An input that chose it still shows, if with one option: hidden,
+     * it would stand for that option, and a document holding what was dropped would build another part.
+     */
+    constructor(ids: readonly string[], made: readonly (readonly string[])[], dropped: readonly (readonly string[])[] = []) {
         this.ids = [...ids];
+        const isMade = new Set(made.map(keyOf));
         this.rows = made;
         let contexts = new Map<string, { key: readonly string[]; context: [string, string][] }>();
-        for (const key of made) {
+        for (const key of [...made, ...dropped]) {
             const id = keyOf(key);
             if (!contexts.has(id)) contexts.set(id, { key, context: [] });
         }
         this.ids.forEach((id, index) => {
-            const madeIn = new Map<string, { context: [string, string][]; values: string[] }>();
-            for (const { key, context } of contexts.values()) {
+            const madeIn = new Map<string, { context: [string, string][]; values: string[]; dropped: boolean }>();
+            const chosen = new Map<string, Set<string>>();
+            for (const [keyId, { key, context }] of contexts) {
                 const contextKey = keyOf(context);
+                if (!chosen.has(contextKey)) chosen.set(contextKey, new Set());
+                chosen.get(contextKey)!.add(key[index]!);
+                if (!isMade.has(keyId)) continue;
                 let entry = madeIn.get(contextKey);
-                if (entry === undefined) madeIn.set(contextKey, (entry = { context, values: [] }));
+                if (entry === undefined) madeIn.set(contextKey, (entry = { context, values: [], dropped: false }));
                 if (!entry.values.includes(key[index]!)) entry.values.push(key[index]!);
             }
+            for (const [contextKey, entry] of madeIn) entry.dropped = chosen.get(contextKey)!.size > entry.values.length;
             this.madeIn.push(madeIn);
             const next = new Map<string, { key: readonly string[]; context: [string, string][] }>();
             for (const [keyId, { key, context }] of contexts) {
-                const many = madeIn.get(keyOf(context))!.values.length > 1;
+                const many = chosen.get(keyOf(context))!.size > 1;
                 next.set(keyId, { key, context: many ? [...context, [id, key[index]!]] : context });
             }
             contexts = next;
@@ -676,8 +690,8 @@ export class LookupTable implements Made {
         const unknown = [...made].filter((value) => !offered.has(value));
         if (unknown.length) throw new Error(`Input ${spec.id} has no option for ${repr(unknown.sort())}`);
         const shownIn = new Map<string, Record<string, string>[]>();
-        for (const { context, values } of madeIn.values()) {
-            if (values.length > 1) {
+        for (const { context, values, dropped } of madeIn.values()) {
+            if (values.length > 1 || dropped) {
                 for (const value of values) {
                     if (!shownIn.has(value)) shownIn.set(value, []);
                     shownIn.get(value)!.push(Object.fromEntries(context));
@@ -690,7 +704,8 @@ export class LookupTable implements Made {
                 const shownWhen = shownIn.get(option.id)!;
                 return option.replace({ shownWhen: shownWhen.length === madeIn.size ? undefined : shownWhen });
             });
-        if (options.length) return spec.replace({ options });
+        const showsOne = [...madeIn.values()].some(({ values, dropped }) => dropped && values.length === 1);
+        if (options.length) return spec.replace({ options, ...(showsOne ? { showsOne } : {}) });
         const fixed =
             spec.default !== undefined && made.has(spec.default)
                 ? spec.default

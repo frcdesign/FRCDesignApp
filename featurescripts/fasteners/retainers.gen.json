@@ -178,34 +178,6 @@
         {
           "values": {
             "vendor": "ANDYMARK",
-            "size": "IN_3_16"
-          },
-          "locked": {
-            "type": "E_CLIP"
-          },
-          "name": "3/16 in E-Clip",
-          "vendor": "AndyMark",
-          "partNumber": "am-1155",
-          "url": "https://andymark.com/products/3-16-in-e-clip",
-          "material": "Carbon Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "IN_3_8"
-          },
-          "locked": {
-            "type": "E_CLIP"
-          },
-          "name": "3/8 in E-Clip",
-          "vendor": "AndyMark",
-          "partNumber": "am-1124",
-          "url": "https://andymark.com/products/3-8-in-e-clip",
-          "material": "Carbon Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
             "size": "IN_1_2"
           },
           "locked": {

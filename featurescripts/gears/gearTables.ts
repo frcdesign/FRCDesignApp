@@ -17,7 +17,7 @@ import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
-import { productPage, searchUrl } from "../core/lib/pages.ts";
+import { listedPartNumber, productPage, searchUrl } from "../core/lib/pages.ts";
 import { publishedMass } from "./lib/weights.ts";
 
 export const INCH = 0.0254;
@@ -568,7 +568,7 @@ export class Record_ {
             values: this.values,
             name: this.gear.listing.title,
             vendor: VENDOR_NAMES[this.gear.listing.vendor],
-            partNumber: this.gear.listing.partNumber,
+            partNumber: listedPartNumber(this.gear.listing.vendor, this.gear.listing.partNumber),
             material: this.gear.material,
             url: gearUrl(this.gear.listing)
         };
@@ -656,7 +656,7 @@ export function gearFields({ listing, dimensions }: Gear): string {
     const mass = publishedMass(listing.partNumber);
     return fields({
         name: string(listing.title),
-        partNumber: string(listing.partNumber),
+        partNumber: string(listedPartNumber(listing.vendor, listing.partNumber)),
         url: string(gearUrl(listing)),
         material: GearMaterial.get(listing.material),
         ...(mass === undefined ? {} : { mass }),

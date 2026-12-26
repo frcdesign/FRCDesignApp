@@ -67,3 +67,15 @@ A part's link is the page selling it, never a search: tables look it up by part 
 any pack size of it, or a page listing several parts. `UNLISTED_PAGES` names the pages a snapshot can't. A part no page
 sells keeps the link its table has, or none, and FRCDesignApp makes one from its part number
 (`getVendorPartUrl`).
+
+## Discontinued parts
+
+`discontinuedParts` says whether a vendor has discontinued a part: its store tags it `Discontinued` (AndyMark) or says so
+in its description (REV, goBILDA), or `stores/discontinued.json` lists it. That file is transcribed by hand from WCP's
+Discontinued pages, whose tables no sync can read; they load by script, so read them in a browser.
+
+- A part its maker discontinued stays, marked as FRCDesignLib marks one: `217-6515 (Discontinued)` as its part number
+  (`listedPartNumber`).
+- A part only a reseller discontinued is dropped, since it's still sold elsewhere: AndyMark's screws, say, which
+  McMaster-Carr sells. A released set lists it as dropped (`LookupTable`'s `dropped`), so a document holding it fails with
+  a message rather than building the vendor's one other part.

@@ -1,6 +1,7 @@
 // What gearTables.ts offers, laid out by vendor, pitch, bore and teeth; and a gear of each construction, built offline
 // as `fs render` builds it.
 
+import { listedPartNumber } from "../../../featurescripts/core/lib/pages.ts";
 import { beforeAll, describe, expect, it } from "vitest";
 import { COLUMNS, GEAR_LIST, HOLES, manifest, STUDIOS } from "../../../featurescripts/gears/gearTables.ts";
 import { publishedMass } from "../../../featurescripts/gears/lib/weights.ts";
@@ -81,7 +82,7 @@ describe("gears' geometry", () => {
         expect(hi[0] / INCH).toBeLessThan(gear.dimensions.tipRadius + 1e-6);
         expect(hi[0] / INCH).toBeGreaterThan(gear.dimensions.rootRadius);
         if (volume !== undefined) expect(Math.abs(model.solids.volume(solid).volume / INCH ** 3 / volume - 1)).toBeLessThan(0.02);
-        expect(toPlain(parts[0]!.properties.get("PART_NUMBER")!)).toBe(partNumber);
+        expect(toPlain(parts[0]!.properties.get("PART_NUMBER")!)).toBe(listedPartNumber(gear.listing.vendor, partNumber));
         expect(parts[0]!.properties.get("MASS_OVERRIDE") !== undefined).toBe(publishedMass(partNumber) !== undefined);
     }, 30_000);
 });

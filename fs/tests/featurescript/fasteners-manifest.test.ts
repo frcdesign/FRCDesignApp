@@ -418,7 +418,7 @@ describe("fastener configuration rules", () => {
                         .filter((option) => inputShows(input, combination) && shows(option, combination))
                         .map((option) => option.id);
                     const where = JSON.stringify([input.id, combination]);
-                    expect(shown.length, where).not.toBe(1);
+                    if (!input.showsOne) expect(shown.length, where).not.toBe(1);
                     expect(input.id in combination, where).toBe(shown.length > 0);
                 }
             }

@@ -3,6 +3,7 @@
  * the same size, and near their volume. `fs render pulleys --check-all` builds the rest.
  */
 
+import { listedPartNumber } from "../core/lib/pages.ts";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadConfig } from "../../fs/src/cli/config.ts";
 import { build, configuration, geometryEvaluator, partSetStudios, type StudioRef } from "../../fs/src/cli/render.ts";
@@ -40,11 +41,11 @@ describe("pulleys, built", () => {
 
     /** The one part a pulley's configuration makes. */
     function part(partNumber: string) {
-        const [key] = PULLEYS.items().find(([, pulley]) => pulley.spec.partNumber === partNumber)!;
+        const [key, { spec }] = PULLEYS.items().find(([, pulley]) => pulley.spec.partNumber === partNumber)!;
         const model = build(evaluator, studio, configuration(studio.studio, Object.fromEntries(COLUMNS.map((column, i) => [column, key[i]!]))));
         expect(model.parts()).toHaveLength(1);
         const [made] = model.parts();
-        expect(made!.properties.get("PART_NUMBER")).toBe(partNumber);
+        expect(made!.properties.get("PART_NUMBER")).toBe(listedPartNumber(spec.vendor, partNumber));
         const solid = made!.shape!.solid!;
         const [lo, hi] = model.solids.bounds([solid]);
         return { size: [0, 1, 2].map((axis) => (hi[axis]! - lo[axis]!) * 1000), volume: model.solids.volume(solid).volume * 1e9 };

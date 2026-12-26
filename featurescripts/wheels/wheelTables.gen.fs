@@ -799,12 +799,12 @@ export const WHEELS = {
         WheelType.PERFORMANCE : {
             WheelBore.HEX_1_2 : {
                 WheelSize.D4_W1_25 : {
-                    WheelDurometer.NONE : { "model" : "doc/am-perf-4in-hex", "name" : "4 in. Performance Wheel with 0.5 in. Hex Bore", "vendor" : "AndyMark", "partNumber" : "am-3608", "material" : WHEEL_MATERIALS["ALUMINUM"], "appearance" : color(184 / 255, 188 / 255, 194 / 255) }
+                    WheelDurometer.NONE : { "model" : "doc/am-perf-4in-hex", "name" : "4 in. Performance Wheel with 0.5 in. Hex Bore", "vendor" : "AndyMark", "partNumber" : "am-3608 (Discontinued)", "material" : WHEEL_MATERIALS["ALUMINUM"], "appearance" : color(184 / 255, 188 / 255, 194 / 255) }
                 }
             },
             WheelBore.BEARING_1_125 : {
                 WheelSize.D4_W1_125 : {
-                    WheelDurometer.NONE : { "model" : "doc/am-perf-4in-bearing", "name" : "4 in. Performance Wheel with 1.125 in. Bearing Bore", "vendor" : "AndyMark", "partNumber" : "am-3611", "material" : WHEEL_MATERIALS["ALUMINUM"], "appearance" : color(184 / 255, 188 / 255, 194 / 255) }
+                    WheelDurometer.NONE : { "model" : "doc/am-perf-4in-bearing", "name" : "4 in. Performance Wheel with 1.125 in. Bearing Bore", "vendor" : "AndyMark", "partNumber" : "am-3611 (Discontinued)", "material" : WHEEL_MATERIALS["ALUMINUM"], "appearance" : color(184 / 255, 188 / 255, 194 / 255) }
                 }
             }
         },
