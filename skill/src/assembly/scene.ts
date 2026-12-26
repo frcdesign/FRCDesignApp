@@ -8,7 +8,11 @@ export type PartCategory =
     | "cots"
     | "stock"
     | "plate"
+    /** A plate with pockets part of the way through. */
+    | "pocketed"
     | "print"
+    | "billet"
+    | "lathe"
     | "other"
     /** A stand-in, for a part nobody has chosen yet. */
     | "undecided";

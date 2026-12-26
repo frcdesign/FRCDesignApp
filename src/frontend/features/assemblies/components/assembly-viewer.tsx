@@ -23,8 +23,10 @@ import type {
     AssemblyScene,
     PartCategory
 } from "../../../../../skill/src/assembly/scene.ts";
+import { STATUS_COLOR } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
 import { instanceTree, rowsWithin } from "../instance-tree";
 import { DEFAULT_MOUSE_CONTROLS } from "../mouse-controls";
@@ -204,7 +206,14 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 rightSection={
                                     report.findings.length > 0 && (
                                         <Badge
-                                            color={worstColor(report.findings)}
+                                            color={
+                                                STATUS_COLOR[
+                                                    // The worst is first
+                                                    findingStatus(
+                                                        report.findings[0]
+                                                    )
+                                                ]
+                                            }
                                         >
                                             {report.findings.length}
                                         </Badge>
@@ -305,10 +314,4 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             </Splitter.Pane>
         </Splitter>
     );
-}
-
-function worstColor(findings: readonly Finding[]): string {
-    return findings.some(({ severity }) => severity === "error")
-        ? StatusColor.ERROR
-        : StatusColor.WARNING;
 }

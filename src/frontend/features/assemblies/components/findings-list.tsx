@@ -8,6 +8,7 @@ import { StatusIcon } from "../../../components/status-icon";
 import { Status } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { findingStatus } from "../finding-status";
 
 interface FindingsListProps {
     report: Report;
@@ -40,11 +41,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     label={message}
                     leftSection={
                         <StatusIcon
-                            status={
-                                group[0].severity === "error"
-                                    ? Status.ERROR
-                                    : Status.WARNING
-                            }
+                            status={findingStatus(group[0])}
                             size={IconSize.SMALL}
                         />
                     }

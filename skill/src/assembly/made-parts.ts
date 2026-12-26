@@ -1,0 +1,211 @@
+import { categoryOf } from "./category.ts";
+import type { Fastened } from "./fastened.ts";
+import type { PartEntry, Units } from "./file.ts";
+import type { Point } from "./footprint.ts";
+import { add, pointFrom, scale } from "./frames.ts";
+import type { Assembly, Part } from "./load.ts";
+import { holds } from "./overlap.ts";
+import type { Finding } from "./report.ts";
+import type { Process } from "./settings.ts";
+import { MM_IN } from "./shapes.ts";
+import { besideAxis, length, PARALLEL, type World } from "./world.ts";
+
+/** A tube's walls this thin or thinner bend in under a screw through both, in millimeters: 1/16 in. */
+const THIN_WALL = 1.6;
+/** The radius a 1/8 in router bit leaves, in millimeters. */
+const BIT_RADIUS = 1.58;
+/** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
+const SHARP_TURN = 30;
+
+const MADE_BY: Record<Process, string> = {
+    pocketed: "a plate with pockets part of the way through",
+    billet: "milled from billet",
+    lathe: "made on a lathe"
+};
+
+/** Parts made a way the team hasn't said it can, or that nobody has said how to make. */
+export function checkShop(
+    { parts, settings }: Assembly,
+    findings: Finding[]
+): void {
+    for (const part of eachEntry(parts)) {
+        const { id, entry } = part.entry;
+        const category = categoryOf(part);
+        const isPocketed =
+            category === "pocketed" ||
+            (category === "plate" && "step" in entry && hasPockets(part));
+        const process = isPocketed ? "pocketed" : category;
+        if (
+            process === "pocketed" ||
+            process === "billet" ||
+            process === "lathe"
+        ) {
+            if (settings.allow.includes(process)) continue;
+            findings.push({
+                check: "shop",
+                severity: "error",
+                parts: [id],
+                message: `${id} is ${MADE_BY[process]}, which this team hasn't said it can do. Change it, or if the person says they can, add "${process}" to allow in frcdesign.json`
+            });
+        } else if (process === "other") {
+            const isUnsaid = !("category" in entry && entry.category);
+            findings.push({
+                check: "shop",
+                severity: isUnsaid ? "warning" : "consideration",
+                parts: [id],
+                message: isUnsaid
+                    ? `Nothing says how ${id} is made. Give it a category, or buy if it's bought`
+                    : `${id} isn't cut stock, a plate or a print. Is it something this team can make?`
+            });
+        }
+    }
+}
+
+/** Whether a plate along one of its own axes has a flat face between its top and bottom. */
+function hasPockets({ model }: Part): boolean {
+    const { bounds, mesh } = model.geometry;
+    const sizes = [0, 1, 2].map((axis) => bounds[1][axis] - bounds[0][axis]);
+    const axis = sizes.indexOf(Math.min(...sizes));
+    const { triangles, normals } = mesh;
+    for (let i = 0; i < normals.length; i += 3) {
+        if (Math.abs(normals[i + axis]) < PARALLEL) continue;
+        const at = triangles[i * 3 + axis];
+        if (at > bounds[0][axis] + 0.05 && at < bounds[1][axis] - 0.05) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function eachEntry(parts: readonly Part[]): Part[] {
+    const seen = new Set<string>();
+    return parts.filter(({ entry }) => {
+        if (seen.has(entry.id)) return false;
+        seen.add(entry.id);
+        return true;
+    });
+}
+
+type Plate = Extract<PartEntry, { shape: "plate" }>;
+
+/** Plates with corners a router can't cut, or that are sharp to touch. */
+export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
+    for (const part of eachEntry(parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        if (categoryOf(part) !== "plate") continue;
+        const loops = [
+            { name: "outline", ...loopOf(entry, units, false) },
+            ...(entry.cutouts ?? []).map((cutout, i) => ({
+                name: `cutout ${i + 1}`,
+                ...loopOf(cutout, units, true)
+            }))
+        ].filter(({ inside, outside }) => inside + outside > 0);
+        if (!loops.length) continue;
+        const names = loops.map(({ name }) => name).join(" and ");
+        const why = loops.some(({ inside }) => inside)
+            ? ". A router can't cut the ones inside, and cracks start there"
+            : "";
+        findings.push({
+            check: "sharp-corner",
+            severity: "warning",
+            parts: [id],
+            message: `${id} has sharp corners on its ${names}${why}. Give each a corner radius`
+        });
+    }
+}
+
+/** How many of a loop's corners are sharp, by whether they're inside ones: those the plate goes around. */
+function loopOf(
+    { outline, corner = 0 }: Pick<Plate, "outline" | "corner">,
+    units: Units,
+    isCutout: boolean
+): { inside: number; outside: number } {
+    const isLeftTurn = area(outline) > 0;
+    let inside = 0;
+    let outside = 0;
+    outline.forEach((at, i) => {
+        const before = outline.at(i - 1)!;
+        const after = outline[(i + 1) % outline.length];
+        const a = [at[0] - before[0], at[1] - before[1]];
+        const b = [after[0] - at[0], after[1] - at[1]];
+        const turn =
+            (Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) *
+                180) /
+            Math.PI;
+        if (Math.abs(turn) < SHARP_TURN) return;
+        const isConvex = turn > 0 === isLeftTurn;
+        if (isConvex !== isCutout) {
+            if (corner === 0) outside++;
+        } else if (corner * MM_IN[units] < BIT_RADIUS) inside++;
+    });
+    return { inside, outside };
+}
+
+function area(outline: readonly Point[]): number {
+    return outline.reduce((sum, [x, y], i) => {
+        const [nextX, nextY] = outline[(i + 1) % outline.length];
+        return sum + x * nextY - nextX * y;
+    }, 0);
+}
+
+/** Screws clamping both walls of a thin tube, with nothing in it to press against. */
+export function checkCrushing(
+    worlds: readonly World[],
+    fastened: readonly Fastened[],
+    units: Units,
+    findings: Finding[]
+): void {
+    for (const { screw, held, tip, radius } of fastened) {
+        const { origin } = screw.at;
+        const axis = scale(screw.at.z, -1);
+        for (const tube of held) {
+            const { entry, units: own } = tube.part.entry;
+            if (!("shape" in entry) || entry.shape !== "tube") continue;
+            const wall = entry.wall * MM_IN[own];
+            if (wall > THIN_WALL) continue;
+            // Its hole in each wall, along the screw
+            const spans = tube.holes.flatMap((hole) => {
+                const beside = besideAxis(hole, origin, axis);
+                return beside && beside.offset < hole.radius ? [beside] : [];
+            });
+            const from = Math.min(...spans.map((span) => span.from));
+            const to = Math.max(...spans.map((span) => span.to));
+            if (to - from < wall * 3 || from < -0.5 || tip < to - 0.1) continue;
+            const inside = [0.1, 0.5, 0.9].map(
+                (part) => from + wall + (to - from - wall * 2) * part
+            );
+            const isFilled = worlds.some(
+                (each) =>
+                    each !== tube &&
+                    each !== screw &&
+                    inside.every((depth) =>
+                        around(radius + 1).some(([x, y]) =>
+                            holds(
+                                each.placed,
+                                add(
+                                    pointFrom(screw.at, [x, y, 0]),
+                                    scale(axis, depth)
+                                )
+                            )
+                        )
+                    )
+            );
+            if (isFilled) continue;
+            findings.push({
+                check: "tube-crush",
+                severity: "consideration",
+                parts: [screw.part.id, tube.part.id],
+                message: `${screw.part.id} squeezes both walls of ${tube.part.id}, which are ${length(wall, units)} thick with nothing between them there, so tightening it can crush the tube. Put a block or spacer inside, or fasten to one wall`,
+                atMm: origin
+            });
+        }
+    }
+}
+
+function around(radius: number): Point[] {
+    return Array.from({ length: 8 }, (_, i): Point => {
+        const angle = (i * Math.PI) / 4;
+        return [radius * Math.cos(angle), radius * Math.sin(angle)];
+    });
+}

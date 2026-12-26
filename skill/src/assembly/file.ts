@@ -62,7 +62,17 @@ const modified = z.string().min(1).optional();
 const made = {
     ...place,
     /** How it's made, where its shape and material don't say. */
-    category: z.enum(["stock", "plate", "print", "other"]).optional(),
+    category: z
+        .enum([
+            "stock",
+            "plate",
+            "pocketed",
+            "print",
+            "billet",
+            "lathe",
+            "other"
+        ])
+        .optional(),
     /** For a part that's bought, but isn't in the library. */
     buy: z
         .strictObject({
@@ -128,7 +138,17 @@ const shaft = z.strictObject({
     length: positive,
     /** A hole down its middle. */
     bore: positive.optional(),
-    tap: z.string().optional()
+    tap: z.string().optional(),
+    /** For e-clips and retaining rings: where each starts from `start`, how wide it is, and across its bottom. */
+    grooves: z
+        .array(
+            z.strictObject({
+                at: positive,
+                width: positive,
+                diameter: positive
+            })
+        )
+        .optional()
 });
 
 /** Plain stand-ins, for a part whose real shape isn't known. */
@@ -266,7 +286,9 @@ const assemblyFile = z.strictObject({
             z.strictObject({
                 check: z.string(),
                 parts: z.array(z.string()),
-                why: z.string()
+                why: z.string(),
+                /** The finding's own, which a consideration has to have. */
+                state: z.string().optional()
             })
         )
         .optional()

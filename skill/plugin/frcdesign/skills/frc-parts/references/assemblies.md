@@ -23,7 +23,8 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 3. Add a few parts at a time. After each change run `check`, fix what it finds, then look at a `show` picture. A check
    can't tell that a part faces the wrong way.
 4. Choose fastener lengths from what `check` says, not by guessing: it names how far a screw is off.
-5. Before you call it done, `check` must find nothing, or only what's in `accept` with a reason the person agrees with.
+5. Before you call it done, `check` must find nothing, or only what's in `accept` with a reason: the person's for an
+   error or warning, and yours or theirs for a consideration.
 
 The checks cover geometry and fit, not strength, wiring, motor sizing or whether the mechanism works. Say so rather than
 calling a design proven.
@@ -60,7 +61,7 @@ always in millimeters and grams.
   `startHeight`, `reach` (past the frame, in any pose), `height` (in any pose), `massLb` or `massKg`. Leave out any that
   don't apply.
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0.
-- `accept`: problems to leave out, by `check` and `parts`, each with a `why`.
+- `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
 
 ## Parts
 
@@ -70,7 +71,8 @@ Each entry in `parts` is one of:
 - **A shape to make**: `"shape"`, with a `material`:
     - `plate`: `outline` (its corners), `corner` (their radius), `thickness`, `holes`, `cutouts`. Its bottom is on Z 0.
     - `tube`: `size` `[y, z]`, `wall`, `length`, `holes`. It runs along X from 0, centered on it.
-    - `shaft`: `profile` `round` or `hex`, `across`, `length`, `bore`, `tap`. It runs up Z from 0.
+    - `shaft`: `profile` `round` or `hex`, `across`, `length`, `bore`, `tap`, and `grooves` for e-clips, each `at`,
+      `width` and `diameter`. It runs up Z from 0.
 - **A stand-in**, for a part whose real shape you don't know: `box` with `size`, or `cylinder` with `diameter` and
   `length`. Both are centered on X and Y, and up from Z 0. Give it `massLb` or `massKg` if you know it.
 - **A STEP file**: `"step": "cad/gearbox.step"`, with any `connectors` as `{ "NAME": { "at", "zAxis", "xAxis" } }`.
@@ -97,7 +99,8 @@ Connectors point out of the material:
 - Plates, tubes, shafts and stand-ins have `start` and `end`.
 - Library parts have `main`, `top` and `bottom`, as in SKILL.md, and mount by `main` without `by`.
 
-With `by`, two connectors meet face to face: `"on": "washer.top", "by": "bottom"`.
+With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"`. Washers have no `bottom`: they sit on what
+`on` names without `by`.
 
 `moves` makes a part move in poses: `{ "type": "turn" }` or `"slide"`, on its own `axis`, `z` unless you say. What's mounted
 on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
@@ -111,7 +114,10 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
 | `cots`      | Bought: library parts, and anything with `buy`                                                       |
 | `stock`     | Cut to length from bought stock: `tube` and `shaft`                                                  |
 | `plate`     | Cut from sheet: `plate`                                                                              |
+| `pocketed`  | A plate with pockets part of the way through. Only if you say, or a STEP plate has them              |
 | `print`     | 3D printed: a shape in ABS, ASA, Onyx, PETG, PLA or TPU, and the library's printed pulleys and belts |
+| `billet`    | Milled from solid. Only if you say                                                                   |
+| `lathe`     | Turned: a shaft with `grooves`, or if you say                                                        |
 | `other`     | Made another way: a STEP file, unless you say                                                        |
 | `undecided` | A stand-in. Choose a real part, or say how it's got, before calling the design done                  |
 
@@ -124,6 +130,17 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
 
 `stock` gives the total length of each tube or shaft, with nothing added for the saw or for lengths that don't divide
 evenly, so say that when you tell someone what to order.
+
+### What a team can make
+
+`pocketed`, `billet` and `lathe` parts are errors until the team says it can make them, in `frcdesign.json` in the project's
+top folder:
+
+```json
+{ "format": 1, "allow": ["pocketed", "lathe"] }
+```
+
+Ask the person before you add to it: it says what their shop can do, not what the design needs.
 
 ## What `check` finds
 
@@ -143,13 +160,57 @@ evenly, so say that when you tell someone what to order.
 | `overlap`      | Two parts are in the same place, in any pose                              |
 | `size`         | It's over `startSize`, `startHeight` or `perimeter`                       |
 | `reach`        | It goes too far past the frame or too high, in any pose                   |
+| `shaft-slide`  | A shaft can slide out of its bearings, or push one out                    |
+| `tool-access`  | No tool fits on a screw or nut, or there's no room to put the screw in    |
+| `tube-crush`   | A screw squeezes both walls of a thin tube with nothing inside            |
+| `sharp-corner` | A plate has a corner with no radius, or one too small for a router bit    |
+| `shop`         | A part is made a way the team hasn't allowed, or nothing says how         |
 | `mass`         | It's over the weight limit, or a part's mass is unknown                   |
 | `discontinued` | A part isn't made any more                                                |
 | `defaults`     | A library part has choices nobody made                                    |
 | `accept`       | `accept` lists a problem that's gone                                      |
 
-A sub-assembly is checked by its own file for its own `limits`, `poses` and `accept`, so `check` each file. The top one
-checks the parts of all of them together.
+A sub-assembly is checked by its own file for its own `limits` and `poses`, so `check` each file. The top one checks the
+parts of all of them together, and keeps what each accepts about its own parts.
+
+### Answering what `check` finds
+
+- An **error** won't go together or breaks a limit. Fix it.
+- A **warning** is probably wrong. Fix it, or `accept` it if the person agrees.
+- A **consideration** is often a mistake, but depends on something the check can't see. Think about this one, then change the
+  design or `accept` it. The `why` has to be about these parts, such as "Only holds a sensor, so it's snugged by hand",
+  since the person reads it in the viewer. Ask them when you don't know.
+
+```json
+{
+    "check": "tube-crush",
+    "parts": ["sensor-screw", "rail"],
+    "why": "Only holds a sensor, so it's snugged by hand",
+    "state": "1f0c9a2e"
+}
+```
+
+`state` is the finding's own. It changes when those parts do, and then the finding is back with the old reason beside it:
+think again, and copy the new `state` only if the reason still holds.
+
+### Getting to fasteners
+
+An assembly is taken to be built by itself, then put on what it's in. So for `tool-access`:
+
+- What a screw holds in the way, or another part of an assembly it holds, is an error.
+- Another part of its own assembly in the way is a warning, since order matters. If the screw goes in first, put it and
+  what it holds in an assembly of their own, which says so.
+- What's outside its assembly in the way is a consideration: it goes together, but can't be tightened on the robot.
+
+It tries a straight driver, a ball end leaning 20 degrees, an L key, a socket and a wrench, in every pose. A nut in a printed
+part's pocket needs no tool.
+
+### Holding shafts
+
+`shaft-slide` slides each shaft that's in a bearing 1/8 in each way, and looks for something that stops it. Most often that's
+a screw and washer in each end: give the shaft a `bore` and `tap`. An e-clip needs `grooves`, whose sizes are on the clip's page.
+A collar is a `cylinder` with `buy`, `fixedTo` the shaft. `fixedTo` counts as held along the shaft too, so don't use it for a
+hub that's only keyed and can slide.
 
 `joints` counts the screws between each pair of parts. Poses are checked where they end, not on the way there: for a move
 that could hit something, add poses partway.

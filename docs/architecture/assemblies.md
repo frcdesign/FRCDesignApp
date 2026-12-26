@@ -22,7 +22,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   named: a wrong finding sends an agent off to break a good design.
 - A finding names its parts and what to change, since an agent acts on its words
   alone.
-- Season limits are in the file, never in the code.
+- Season limits are in the file, never in the code. What a team can make is in
+  its `frcdesign.json`, and anything unusual is refused until it's there.
+- A consideration is only accepted with its `state`, so a reason lasts no longer
+  than the parts it was about.
 - The local viewer listens on this computer alone, and answers only requests made
   to it by that name, so no website can read a team's design.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
@@ -43,6 +46,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   stock, plate, print or other. Cut stock is apart since it's both ordered and
   made. A bought part that's changed stays bought, marked `modified`, so it's
   still ordered.
+- **Checks slide and reach, rather than look for known hardware.** A shaft is
+  held if something stops it, and a fastener can be reached if a tool's shape
+  fits, whatever is around them.
+- **A sub-assembly is an order of assembly.** It's built by itself first, so what
+  is outside it can only be in the way of a repair.
 - **Parts mount on connectors.** Moving a part moves what's on it, and an agent
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails

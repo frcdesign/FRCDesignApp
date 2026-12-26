@@ -16,18 +16,28 @@ export type CheckId =
     | "screw-hold"
     | "screw-length"
     | "single-screw"
+    | "shaft-slide"
+    | "sharp-corner"
+    | "shop"
     | "size"
     | "thread"
+    | "tool-access"
+    | "tube-crush"
     | "uneven-edge";
 
 export interface Finding {
     check: CheckId;
-    /** An error won't go together, or breaks a limit. A warning might be meant. */
-    severity: "error" | "warning";
+    /**
+     * An error won't go together, or breaks a limit. A warning is probably wrong. A consideration is often a mistake, but
+     * someone has to decide.
+     */
+    severity: "error" | "warning" | "consideration";
     parts: string[];
     message: string;
     /** Where, in millimeters. */
     atMm?: [number, number, number];
+    /** What its parts are now. `accept` repeats it, so that changing them asks again. */
+    state?: string;
     /** The pose it's in, where that's not `start`. */
     pose?: string;
 }

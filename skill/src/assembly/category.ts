@@ -9,6 +9,7 @@ const OWN = "Custom";
 export function categoryOf({ entry: { entry }, model }: Part): PartCategory {
     if (model.part) return model.vendor === OWN ? "print" : "cots";
     if ("buy" in entry && entry.buy) return "cots";
+    if ("grooves" in entry && entry.grooves) return "lathe";
     if ("category" in entry && entry.category) return entry.category;
     if (FILAMENTS.includes(model.material?.toLowerCase() ?? "")) return "print";
     switch ("shape" in entry ? entry.shape : undefined) {

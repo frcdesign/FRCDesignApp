@@ -19,13 +19,26 @@ import {
     perimeter,
     type Point
 } from "./footprint.ts";
+import { accept } from "./accept.ts";
+import type { Fastened } from "./fastened.ts";
 import type { Assembly, Part } from "./load.ts";
-import { holds, overlap, type Placed, placed } from "./overlap.ts";
+import { checkCorners, checkCrushing, checkShop } from "./made-parts.ts";
+import { holds, overlap } from "./overlap.ts";
 import type { CheckId, Finding, Joint, Report } from "./report.ts";
+import { checkShafts } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
+import { checkToolAccess } from "./tool-access.ts";
+import {
+    besideAxis,
+    isBearing,
+    length,
+    near,
+    PARALLEL,
+    type World,
+    worldOf,
+    worldsIn
+} from "./world.ts";
 
-/** How parallel axes are, as a cosine, to be one. */
-const PARALLEL = 0.9999;
 /** How far off its hole's or nut's axis a screw can be and still go in, in millimeters. */
 const ON_AXIS = 0.3;
 /** A hole this much wider than its screw lets the parts shift. A #10 screw's free fit is 1.06. */
@@ -44,67 +57,6 @@ const LB = 453.59237;
 const SAME_AXIS = 0.5;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
 const UNEVEN = 0.8;
-
-interface World {
-    part: Part;
-    at: Frame;
-    holes: Round[];
-    shanks: Round[];
-    box: [Vec3, Vec3];
-    placed: Placed;
-}
-
-function roundsAt(rounds: readonly Round[], at: Frame): Round[] {
-    return rounds.map(({ radius, start, end }) => ({
-        radius,
-        start: pointFrom(at, start),
-        end: pointFrom(at, end)
-    }));
-}
-
-function worldOf(part: Part, at: Frame): World {
-    const { mesh, holes, shanks } = part.model.geometry;
-    const body = placed(mesh, at);
-    const box = body.root.box;
-    return {
-        part,
-        at,
-        holes: roundsAt(holes, at),
-        shanks: roundsAt(shanks, at),
-        box: [
-            [box[0], box[1], box[2]],
-            [box[3], box[4], box[5]]
-        ],
-        placed: body
-    };
-}
-
-function near(a: World, b: World): boolean {
-    return [0, 1, 2].every(
-        (i) => a.box[0][i] <= b.box[1][i] && b.box[0][i] <= a.box[1][i]
-    );
-}
-
-/** A length as people read it, in the file's units. */
-function length(mm: number, units: Units): string {
-    const places = units === "in" ? 3 : 2;
-    return `${Number((mm / MM_IN[units]).toFixed(places)) + 0} ${units}`;
-}
-
-/** Where a round part of `body` and a line from `origin` along `axis` are together: how far apart, and from where to where along it. */
-function besideAxis(round: Round, origin: Vec3, axis: Vec3) {
-    const along = sub(round.end, round.start);
-    const size = norm(along);
-    if (Math.abs(dot(along, axis)) < PARALLEL * size) return undefined;
-    const from = sub(round.start, origin);
-    const depth = dot(from, axis);
-    const other = dot(sub(round.end, origin), axis);
-    return {
-        offset: norm(sub(from, scale(axis, depth))),
-        from: Math.min(depth, other),
-        to: Math.max(depth, other)
-    };
-}
 
 /** Every pair a check has settled, so it isn't an overlap as well. */
 class Pairs {
@@ -130,16 +82,26 @@ export function check(assembly: Assembly): Report {
         worldOf(part, assembly.placed("start")[i])
     );
     const settled = new Pairs();
-    const joints = checkFasteners(worlds, file.units, settled, findings);
+    const { joints, fastened } = checkFasteners(
+        worlds,
+        file.units,
+        settled,
+        findings
+    );
     checkHeld(assembly, joints, findings);
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
+    checkShafts(worlds, fastened, fixed(assembly), findings);
+    checkCrushing(worlds, fastened, file.units, findings);
+    checkToolAccess(assembly, worlds, fastened, findings);
     checkParts(assembly, findings);
+    checkCorners(assembly, findings);
+    checkShop(assembly, findings);
     checkOverlaps(assembly, worlds, settled, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
     const { kept, accepted } = accept(assembly, findings);
-    const rank = { error: 0, warning: 1 };
+    const rank = { error: 0, warning: 1, consideration: 2 };
     return {
         findings: kept
             .sort((a, b) => rank[a.severity] - rank[b.severity])
@@ -179,7 +141,8 @@ function checkFasteners(
     units: Units,
     settled: Pairs,
     findings: Finding[]
-): Joint[] {
+): { joints: Joint[]; fastened: Fastened[] } {
+    const fastened: Fastened[] = [];
     const mm = (value: number) => length(value, units);
     const joined = new Map<string, Joint>();
     const usedNuts = new Set<World>();
@@ -241,6 +204,7 @@ function checkFasteners(
         }
 
         const held = new Set<World>();
+        const ownNuts: World[] = [];
         let isCaught = fastener === "rivet";
         for (const { world, hole, offset, from, to } of reached) {
             const { part } = world;
@@ -337,6 +301,7 @@ function checkFasteners(
             // Further along than any screw it could be meant for
             if (start < -0.5 || start > depthOfTip + major * 2) continue;
             usedNuts.add(nut);
+            ownNuts.push(nut);
             settled.add(screw, nut);
             isCaught = true;
             const nutThread = nut.part.model.thread;
@@ -387,6 +352,15 @@ function checkFasteners(
                     : "goes through nothing"
             );
         }
+        if (fastener === "screw") {
+            fastened.push({
+                screw,
+                nuts: ownNuts,
+                held: [...held],
+                tip: depthOfTip,
+                radius: shank.radius
+            });
+        }
         const between = [...held].map(({ part }) => part.id).sort();
         between.forEach((a, i) => {
             for (const b of between.slice(i + 1)) {
@@ -410,7 +384,7 @@ function checkFasteners(
             atMm: nut.at.origin
         });
     }
-    return [...joined.values()];
+    return { joints: [...joined.values()], fastened };
 }
 
 /** The parts each is fixed to, as the file says. */
@@ -562,10 +536,6 @@ function checkHeld(
             message: `One screw holds ${a} to ${b}, so it can turn`
         });
     }
-}
-
-function isBearing({ model }: Part): boolean {
-    return /^(ftcB|b)(earings|ushings)\//.test(model.part ?? "");
 }
 
 function checkBearings(
@@ -859,21 +829,14 @@ function checkOverlaps(
     settled: Pairs,
     findings: Finding[]
 ): void {
-    const { file, parts, poses } = assembly;
+    const { file, poses } = assembly;
     const welded = new Set(
         fixed(assembly).map((pair) => JSON.stringify(pair.sort()))
     );
     const reported = new Set<string>();
     for (const pose of poses) {
         const frames = assembly.placed(pose);
-        const worlds =
-            pose === "start"
-                ? start
-                : parts.map((part, i) =>
-                      frames[i] === assembly.placed("start")[i]
-                          ? start[i]
-                          : worldOf(part, frames[i])
-                  );
+        const worlds = worldsIn(assembly, start, pose);
         for (let i = 0; i < worlds.length; i++) {
             for (let k = i + 1; k < worlds.length; k++) {
                 const [a, b] = [worlds[i], worlds[k]];
@@ -1126,41 +1089,4 @@ function checkMass(
         });
     }
     return { massGrams, massUnknown };
-}
-
-/** Takes out what the file accepts, and reports what it accepts that's no longer found. */
-function accept(
-    { file, parts }: Assembly,
-    findings: readonly Finding[]
-): { kept: Finding[]; accepted: Report["accepted"] } {
-    const entryOf = new Map(parts.map(({ id, entry }) => [id, entry.id]));
-    const kept: Finding[] = [];
-    const accepted: Report["accepted"] = [];
-    const used = new Set<object>();
-    for (const finding of findings) {
-        const match = file.accept?.find(
-            (each) =>
-                each.check === finding.check &&
-                each.parts.length === finding.parts.length &&
-                each.parts.every((name) =>
-                    finding.parts.some(
-                        (id) => id === name || entryOf.get(id) === name
-                    )
-                )
-        );
-        if (match) {
-            used.add(match);
-            accepted.push({ ...finding, why: match.why });
-        } else kept.push(finding);
-    }
-    for (const each of file.accept ?? []) {
-        if (used.has(each)) continue;
-        kept.push({
-            check: "accept",
-            severity: "warning",
-            parts: [],
-            message: `accept lists ${each.check} for ${each.parts.join(" and ")}, which isn't found any more. Remove it`
-        });
-    }
-    return { kept, accepted };
 }

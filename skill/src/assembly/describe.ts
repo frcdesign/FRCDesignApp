@@ -93,7 +93,10 @@ interface Bill {
     }[];
     /** By the sheet each is cut from. */
     plate: { sheet: string; parts: Line[] }[];
+    pocketed: Line[];
     print: Line[];
+    billet: Line[];
+    lathe: Line[];
     other: Line[];
     /** Stand-ins, which can be neither bought nor made. */
     undecided: Line[];
@@ -166,7 +169,10 @@ export function billOfMaterials({ parts }: Assembly): Bill {
         modify: linesOf("cots").filter(({ modified }) => modified),
         stock: [...stock.values()],
         plate: [...plate].map(([sheet, lines]) => ({ sheet, parts: lines })),
+        pocketed: linesOf("pocketed"),
         print: linesOf("print"),
+        billet: linesOf("billet"),
+        lathe: linesOf("lathe"),
         other: linesOf("other"),
         undecided: linesOf("undecided")
     };

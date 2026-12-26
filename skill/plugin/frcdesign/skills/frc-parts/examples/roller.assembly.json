@@ -80,7 +80,8 @@
                     ],
                     "diameter": 0.201
                 }
-            }
+            },
+            "corner": 0.25
         },
         "pan-screws": {
             "part": "fasteners/screw",
@@ -105,10 +106,11 @@
             "shape": "shaft",
             "profile": "hex",
             "across": 0.5,
-            "length": 12,
+            "length": 11.126,
+            "bore": 0.201,
+            "tap": "1/4-20",
             "material": "steel",
-            "on": "right-rail.pivot",
-            "at": [0, 0, 0.5],
+            "on": "pivot-bearings#2.top",
             "flip": true,
             "moves": {
                 "type": "turn"
@@ -138,7 +140,7 @@
             },
             "fixedTo": ["pivot"],
             "on": "pivot",
-            "at": [0, 0, 1.75]
+            "at": [0, 0, 1.313]
         },
         "left-arm": {
             "shape": "plate",
@@ -163,7 +165,7 @@
             },
             "fixedTo": ["pivot"],
             "on": "pivot",
-            "at": [0, 0, 10]
+            "at": [0, 0, 9.563]
         },
         "axle-bearings": {
             "partNumber": "WCP-0783",
@@ -173,10 +175,11 @@
             "shape": "shaft",
             "profile": "hex",
             "across": 0.5,
-            "length": 9,
+            "length": 8.626,
+            "bore": 0.201,
+            "tap": "1/4-20",
             "material": "aluminum",
-            "on": "right-arm.axle.back",
-            "at": [0, 0, 0.25],
+            "on": "axle-bearings#1.top",
             "flip": true
         },
         "roller": {
@@ -185,8 +188,29 @@
             "length": 7,
             "material": "polycarbonate",
             "on": "axle",
-            "at": [0, 0, 1],
+            "at": [0, 0, 0.8],
             "fixedTo": ["axle"]
+        },
+        "end-washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["pivot.start", "pivot.end", "axle.start", "axle.end"]
+        },
+        "end-screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "end-washers.top"
         }
     },
     "poses": {

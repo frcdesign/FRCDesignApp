@@ -170,7 +170,7 @@ export function makeShape(
         case "tube":
             return makeTube(solids, id, shape, units);
         case "shaft": {
-            const { profile, bore, tap } = shape;
+            const { profile, bore, tap, grooves = [] } = shape;
             const mm = MM_IN[units];
             const across = shape.across * mm;
             const length = shape.length * mm;
@@ -179,7 +179,13 @@ export function makeShape(
                     ? circle([0, 0], across)
                     : polygon(id, hexagon(across));
             const holes = bore ? [circle([0, 0], bore * mm)] : [];
-            const solid = extruded(solids, WORLD, outer, holes, length);
+            const blank = extruded(solids, WORLD, outer, holes, length);
+            const cuts = grooves.map(({ at, width, diameter }) =>
+                ring(solids, at * mm, width * mm, diameter * mm, across)
+            );
+            const solid = cuts.length
+                ? solids.cutAll(blank, cuts).solid
+                : blank;
             const connectors = ends(length);
             const taps = tap
                 ? connectors.get("end")!.map((at) => ({ at, thread: tap }))
@@ -206,6 +212,45 @@ export function makeShape(
             };
         }
     }
+}
+
+/** What a groove takes from a shaft: a ring around Z, from the groove's bottom to outside the shaft. */
+function ring(
+    solids: Solids,
+    from: number,
+    width: number,
+    diameter: number,
+    across: number
+): number {
+    const [inner, outer] = [(diameter / 2) * METERS, across * METERS];
+    const [low, high] = [from * METERS, (from + width) * METERS];
+    const corners: Point[] = [
+        [inner, low],
+        [outer, low],
+        [outer, high],
+        [inner, high]
+    ];
+    const face = solids.regionFace(
+        {
+            outer: corners.map((start, i) => ({
+                kind: "line",
+                start,
+                end: corners[(i + 1) % 4]
+            })),
+            holes: [],
+            nested: false
+        },
+        { origin: [0, 0, 0], x: [1, 0, 0], y: [0, 0, 1], normal: [0, -1, 0] }
+    );
+    return solids.revolve(
+        [face],
+        [
+            [0, 0, 0],
+            [0, 0, 1]
+        ],
+        0,
+        2 * Math.PI
+    )[0];
 }
 
 /** The connectors at the ends of what's `length` along Z, each facing out. */

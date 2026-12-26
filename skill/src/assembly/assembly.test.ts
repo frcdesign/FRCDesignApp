@@ -54,6 +54,7 @@ const plate = (changes: object = {}, diameter = 0.201) => ({
     shape: "plate",
     material: "aluminum",
     thickness: 0.25,
+    corner: 0.25,
     outline: [
         [0, 0],
         [4, 0],
@@ -218,6 +219,7 @@ describe("checking what fits", () => {
                 shape: "plate",
                 material: "aluminum",
                 thickness: 0.25,
+                corner: outline.length > 4 ? undefined : 0.25,
                 outline,
                 holes: { axle: { at: [0, 0], diameter: 1.125 } },
                 fixedTo
@@ -245,10 +247,15 @@ describe("checking what fits", () => {
             ])
         ];
         expect(found(arm(end(1)))).toEqual([]);
-        expect(found(arm(round(0)))).toEqual([]);
+        // Too many short edges to round
+        const sharp = "sharp-corner arm";
+        expect(found(arm(round(0)))).toEqual([sharp]);
         expect(found(arm(end(1.25)))).toEqual(["uneven-edge arm roller"]);
         expect(found(arm(end(1, 1.4)))).toEqual(["uneven-edge arm roller"]);
-        expect(found(arm(round(0.2)))).toEqual(["uneven-edge arm roller"]);
+        expect(found(arm(round(0.2)))).toEqual([
+            "uneven-edge arm roller",
+            sharp
+        ]);
         // Far from its hole on one side, it's a plate that holds other things too
         expect(found(arm(end(1, 6)))).toEqual([]);
     });
@@ -483,6 +490,7 @@ describe("placing", () => {
             ...JOINT,
             bottom: {
                 step: "plate.step",
+                category: "plate",
                 material: "aluminum",
                 connectors: {
                     m: { at: [1, 1, 0.25] },
@@ -672,6 +680,283 @@ it("the example is sound", () => {
     ).toEqual([
         [6, undefined],
         [6, "90631A411"],
-        [4, "WCP-0783"]
+        [4, "WCP-0783"],
+        [4, undefined],
+        [4, undefined]
     ]);
+});
+
+describe("considering how it's made and put together", () => {
+    const tube = (wall: number) => ({
+        shape: "tube",
+        size: [2, 1],
+        wall,
+        length: 6,
+        material: "aluminum",
+        holes: { m: { face: "+z", at: [3, 0], diameter: 0.201 } }
+    });
+    const clamped = (wall: number, more: object = {}) => ({
+        tube: { ...tube(wall), fixedTo: ["tube"] },
+        screw: screw("IN_1_25", "tube.m"),
+        nut: nut("tube.m.back"),
+        ...more
+    });
+
+    it("asks about a screw through both walls of a thin tube", () => {
+        expect(found(clamped(0.0625))).toEqual(["tube-crush screw tube"]);
+        expect(found(clamped(0.125))).toEqual([]);
+        const block = plate({
+            outline: [
+                [2, -0.8],
+                [4, -0.8],
+                [4, 0.8],
+                [2, 0.8]
+            ],
+            thickness: 0.875,
+            material: "PETG",
+            at: [0, 0, -0.4375],
+            fixedTo: ["tube"],
+            holes: { m: { at: [3, 0], diameter: 0.201 } }
+        });
+        expect(found(clamped(0.0625, { block }))).toEqual([]);
+    });
+
+    it("asks again once what was accepted has changed", () => {
+        const [{ state }] = check(load(clamped(0.0625))).findings;
+        const accept = [
+            {
+                check: "tube-crush",
+                parts: ["screw", "tube"],
+                why: "Loose",
+                state
+            }
+        ];
+        const crush = ["tube-crush screw tube"];
+        expect(found(clamped(0.0625), { accept })).toEqual([]);
+        expect(found(clamped(0.05), { accept })).toEqual(crush);
+        expect(
+            found(clamped(0.0625), {
+                accept: [{ ...accept[0], state: undefined }]
+            })
+        ).toEqual(crush);
+        // Where the assembly itself is doesn't matter, and its own file's reasons still count
+        const parts = clamped(0.0625);
+        const file = { format: 1, name: "In", units: "in", parts, accept };
+        save("inner.assembly.json", JSON.stringify(file));
+        const inner = {
+            assembly: "inner.assembly.json",
+            at: [1.03, 7, 2],
+            turn: 33
+        };
+        expect(found({ inner })).toEqual([]);
+    });
+
+    it("finds sharp corners, and inside ones a router can't cut", () => {
+        const outline = [
+            [0, 0],
+            [4, 0],
+            [4, 1],
+            [2, 1],
+            [2, 3],
+            [0, 3]
+        ];
+        const messages = (changes: object) =>
+            check(
+                load({
+                    a: plate({ holes: {}, outline, fixedTo: ["a"], ...changes })
+                })
+            ).findings.map(({ message }) => message);
+        expect(messages({ corner: undefined })).toEqual([
+            expect.stringMatching(/its outline\. A router/)
+        ]);
+        expect(messages({})).toEqual([]);
+        const square = [
+            [0.4, 0.4],
+            [1, 0.4],
+            [1, 0.8]
+        ];
+        expect(messages({ cutouts: [{ outline: square }] })).toEqual([
+            expect.stringMatching(/its cutout 1\. A router/)
+        ]);
+        expect(messages({ corner: undefined, material: "PLA" })).toEqual([]);
+    });
+
+    it("allows only the ways of making parts a team says it has", () => {
+        const billet = { shape: "box", size: [1, 1, 1], massLb: 1 };
+        const parts = { hub: { ...billet, category: "billet" } };
+        const settings = join(folder, "frcdesign.json");
+        expect(found(parts)).toEqual(["shop hub"]);
+        try {
+            save("frcdesign.json", `{ "format": 1, "allow": ["billet"] }`);
+            expect(found(parts)).toEqual([]);
+            save("frcdesign.json", `{ "format": 1, "allow": ["forge"] }`);
+            expect(() => load(parts)).toThrow(/frcdesign.json isn't valid/);
+        } finally {
+            rmSync(settings);
+        }
+    });
+
+    describe("a shaft", () => {
+        const wall = (at: number) => ({
+            ...plate({
+                holes: { b: { at: [2, 1], diameter: 1.125 } },
+                at: [0, 0, at]
+            }),
+            fixedTo: ["left"]
+        });
+        const end = (on: string) => ({
+            ...screw("IN_0_5", on, "QUARTER_20"),
+            on
+        });
+        const shaft = (more: object, changes: object = {}) => ({
+            left: wall(0),
+            right: { ...wall(4), fixedTo: ["left"] },
+            bearings: {
+                partNumber: "WCP-0783",
+                on: ["left.b.back", "right.b"]
+            },
+            shaft: {
+                shape: "shaft",
+                profile: "hex",
+                across: 0.5,
+                // Between the flanges' outsides
+                length: 4.376,
+                bore: 0.201,
+                material: "steel",
+                on: "bearings#1.top",
+                flip: true,
+                ...changes
+            },
+            ...more
+        });
+        const ends = {
+            washers: {
+                part: "fasteners/washer",
+                choices: {
+                    vendor: "GENERIC",
+                    size: "QUARTER_20",
+                    type: "OD_5_8_X_0_065",
+                    finish: "BLACK"
+                },
+                on: ["shaft.start", "shaft.end"]
+            },
+            screws: end("washers.top")
+        };
+        const stuck = (parts: object) =>
+            check(load(parts))
+                .findings.filter(({ check }) => check === "shaft-slide")
+                .map(({ message }) => /sliding ([\w ]+)/.exec(message)![1]);
+
+        it("has to be stopped at both ends", () => {
+            expect(stuck(shaft({}))).toEqual(["either way"]);
+            expect(stuck(shaft(ends))).toEqual([]);
+            const one = {
+                washers: { ...ends.washers, on: "shaft.end" },
+                screws: end("washers.top")
+            };
+            // The screw at its end only stops it going toward its start
+            expect(stuck(shaft(one))).toEqual(["toward its end"]);
+        });
+
+        it("can be stopped by what's fixed to it, or spacers", () => {
+            const collar = (at: number) => ({
+                shape: "cylinder",
+                diameter: 1,
+                length: 0.4,
+                massLb: 0.1,
+                buy: { name: "Collar", vendor: "Any" },
+                on: "shaft",
+                at: [0, 0, at],
+                fixedTo: ["shaft"]
+            });
+            const outward = shaft({ a: collar(0.4), b: collar(3.57) });
+            expect(stuck(outward)).toEqual(["either way"]);
+            const [{ message }] = check(load(outward)).findings;
+            expect(message).toMatch(/pushes bearings#1 and bearings#2 out/);
+
+            const inward = (at: number) => ({
+                ...shaft(
+                    { a: collar(0.35), b: collar(at) },
+                    { on: "bearings#1.bottom", length: 4.25 }
+                ),
+                bearings: {
+                    partNumber: "WCP-0783",
+                    on: ["left.b", "right.b.back"]
+                }
+            });
+            expect(stuck(inward(3.5))).toEqual([]);
+            expect(stuck(inward(2))).toEqual(["toward its end"]);
+        });
+
+        it("with grooves is lathe work", () => {
+            const grooves = [{ at: 0.5, width: 0.05, diameter: 0.4 }];
+            expect(found(shaft(ends, { grooves }))).toEqual(["shop shaft"]);
+        });
+    });
+});
+
+describe("getting a tool to a fastener", () => {
+    const block = (at: number[], size = [4, 2, 1]) => ({
+        shape: "box",
+        size,
+        massLb: 1,
+        at,
+        fixedTo: ["bottom"]
+    });
+
+    it("has to come before what covers it", () => {
+        const over = { ...JOINT, lid: block([2, 1, 0.8]) };
+        // The lid can go on last
+        expect(check(load(over)).findings).toMatchObject([
+            { check: "tool-access", severity: "warning" },
+            { check: "tool-access", severity: "warning" }
+        ]);
+        expect(found({ ...JOINT, lid: block([2, 1, 6]) })).toEqual([]);
+    });
+
+    it("asks about one covered only by another assembly", () => {
+        const file = { format: 1, name: "In", units: "in", parts: JOINT };
+        save("inner.assembly.json", JSON.stringify(file));
+        const lid = { ...block([2, 1, 0.8]), fixedTo: ["inner"] };
+        const parts = { inner: { assembly: "inner.assembly.json" }, lid };
+        expect(check(load(parts)).findings).toMatchObject([
+            {
+                severity: "consideration",
+                parts: ["inner/screws#1", "lid"]
+            },
+            {
+                severity: "consideration",
+                parts: ["inner/screws#2", "lid"]
+            }
+        ]);
+        // Out of the way in some pose is enough
+        const slide = { ...lid, moves: { type: "slide", axis: "z" } };
+        const poses = { up: { lid: 6 } };
+        expect(found({ ...parts, lid: slide }, { poses })).toEqual([]);
+    });
+
+    it("can't go through an assembly that's already together", () => {
+        const parts = {
+            base: plate({ fixedTo: ["base"] }),
+            lid: { ...block([2, 1, 0.75]), fixedTo: ["base"] }
+        };
+        const file = { format: 1, name: "In", units: "in", parts };
+        save("inner.assembly.json", JSON.stringify(file));
+        const joint = {
+            bottom: plate(),
+            inner: {
+                assembly: "inner.assembly.json",
+                on: "bottom",
+                at: [0, 0, 0.25]
+            },
+            screws: screw("IN_0_75", "inner/base.m"),
+            nuts: nut("bottom.m.back")
+        };
+        expect(check(load(joint)).findings).toMatchObject(
+            [1, 2].map((copy) => ({
+                severity: "error",
+                parts: [`screws#${copy}`, "inner/lid"]
+            }))
+        );
+    });
 });

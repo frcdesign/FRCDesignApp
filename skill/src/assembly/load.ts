@@ -29,6 +29,7 @@ import {
     WORLD
 } from "./frames.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
+import { readSettings, type Settings } from "./settings.ts";
 import { makeShape, MM_IN } from "./shapes.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -71,7 +72,7 @@ interface Entry {
     /** None for an assembly, which is only a place. */
     model?: Model;
     /** The file it names, if it's an assembly. */
-    assembly?: { name: string; path: string };
+    assembly?: Pick<SubAssembly, "name" | "path" | "accept">;
 }
 
 /** An assembly inside another, by its entry's id. */
@@ -81,6 +82,8 @@ export interface SubAssembly {
     entry: PartEntry;
     name: string;
     path: string;
+    /** What its own file accepts. */
+    accept: AssemblyFile["accept"];
 }
 
 /** One part, placed: an entry on several connectors is a part on each. */
@@ -92,6 +95,7 @@ export interface Part {
 
 export interface Assembly {
     file: AssemblyFile;
+    settings: Settings;
     /** Every file it was read from. */
     paths: string[];
     libraryVersion: string;
@@ -144,7 +148,8 @@ export class Loader {
     load(path: string): Assembly {
         const start = resolve(path);
         const entries = new Map<string, Entry>();
-        const paths: string[] = [];
+        const settings = readSettings(dirname(start));
+        const paths = settings.path ? [settings.path] : [];
         const file = this.read(start, "", entries, paths, []);
         const poses = [
             "start",
@@ -176,6 +181,7 @@ export class Loader {
         };
         return {
             file,
+            settings,
             paths,
             libraryVersion: this.library.version,
             parts,
@@ -209,11 +215,14 @@ export class Loader {
             entries.set(id, made);
             if ("assembly" in entry) {
                 const inner = resolve(dirname(path), entry.assembly);
-                const { name } = this.read(inner, `${id}/`, entries, paths, [
-                    ...inside,
-                    path
-                ]);
-                made.assembly = { name, path: inner };
+                const { name, accept } = this.read(
+                    inner,
+                    `${id}/`,
+                    entries,
+                    paths,
+                    [...inside, path]
+                );
+                made.assembly = { name, path: inner, accept };
             } else {
                 made.model = this.model(id, entry, units, dirname(path));
                 if ("step" in entry) {
