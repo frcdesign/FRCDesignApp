@@ -202,55 +202,73 @@
                 "Right Rail.top1#34"
             ]
         },
-        "Light Panel": {
+        "Light Bracket": {
             "shape": "plate",
-            "thickness": 0.125,
-            "material": "polycarbonate",
-            "at": [0, 13, 2.75],
+            "category": "print",
+            "material": "PETG",
+            "thickness": 2.25,
+            "corner": 0.1,
+            "at": [13, 2.375, 0],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0],
-            "outline": {
-                "wall": 0.3
-            },
-            "holes": {
+            "outline": [
+                [-0.35, 2],
+                [0, 2],
+                [0, 7.6],
+                [-2.5, 7.6],
+                [-2.5, 7.25],
+                [-1.6, 7.25],
+                [-0.35, 5.9]
+            ],
+            "drilled": {
                 "rail": {
                     "at": [
-                        [-1, 0.5],
-                        [1, 0.5]
+                        [-0.35, 2.25, 0.375],
+                        [-0.35, 3.25, 0.375],
+                        [-0.35, 2.25, 1.875],
+                        [-0.35, 3.25, 1.875]
                     ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.35,
                     "diameter": 0.201
                 },
                 "light": {
-                    "at": [0, 5.6],
-                    "diameter": 0.886,
-                    "wall": 0.7
+                    "at": [-1.25, 7.6, 1.125],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.35,
+                    "diameter": 0.886
                 }
             }
         },
-        "Light Panel Screws": {
+        "Light Bracket Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_375"
+                "length": "IN_1_625"
             },
-            "on": "Light Panel.rail"
+            "on": "Light Bracket.rail"
         },
-        "Light Panel Nuts": {
+        "Light Bracket Nuts": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": ["Back Rail.left3#18", "Back Rail.left3#22"]
+            "on": [
+                "Right Rail.right1#24",
+                "Right Rail.right3#24",
+                "Right Rail.right1#21",
+                "Right Rail.right3#21"
+            ]
         },
         "Robot Signal Light": {
             "partNumber": "am-3583",
-            "on": "Light Panel.light.back",
-            "fixedTo": ["Light Panel"]
+            "on": "Light Bracket.light",
+            "fixedTo": ["Light Bracket"]
         }
     },
     "folders": {
@@ -270,16 +288,6 @@
         ["Electronics/SystemCore", "Robot Signal Light"]
     ],
     "accept": [
-        {
-            "check": "tool-access",
-            "parts": ["Light Panel Screws#1", "Electronics/Battery"],
-            "why": "The light's panel goes on before the battery does"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Light Panel Screws#2", "Electronics/Battery"],
-            "why": "The light's panel goes on before the battery does"
-        },
         {
             "check": "mass",
             "parts": [

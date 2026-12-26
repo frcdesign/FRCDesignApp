@@ -517,7 +517,8 @@ function makePlate(
         thickness,
         holes = {},
         cutouts = [],
-        bosses = {}
+        bosses = {},
+        drilled = {}
     }: WholePlate,
     units: Units
 ): MadeShape {
@@ -559,8 +560,8 @@ function makePlate(
         }
     }
     const outer = polygon(id, scaled(outline), round);
-    const blank = extruded(solids, WORLD, outer, loops.map(clockwise), height);
-    let solid = sinks.length ? solids.cutAll(blank, sinks).solid : blank;
+    const inside = loops.map(clockwise);
+    const below: Frame = { ...WORLD, origin: [0, 0, -1] };
     const posts: number[] = [];
     const bores: number[] = [];
     for (const [name, boss] of Object.entries(bosses)) {
@@ -571,15 +572,66 @@ function makePlate(
         for (const point of points) {
             const post = circle(point, boss.across * mm);
             posts.push(extruded(solids, WORLD, post, [], tall));
-            const below: Frame = { ...WORLD, origin: [0, 0, -1] };
             const bore = circle(point, boss.diameter * mm);
             bores.push(extruded(solids, below, bore, [], tall + 2));
         }
     }
+    let solid: number;
     if (posts.length) {
-        const joined = solids.uniteAll([solid, ...posts]).solid;
-        solid = solids.cutAll(joined, bores).solid;
+        // The kernel can't join posts to a plate that has many holes already
+        const whole = extruded(solids, WORLD, outer, [], height);
+        const joined = solids.uniteAll([whole, ...posts]).solid;
+        const cuts = loops.map((loop) =>
+            extruded(solids, below, loop, [], height + 1.1)
+        );
+        solid = solids.cutAll(joined, [...cuts, ...bores]).solid;
+    } else {
+        solid = extruded(solids, WORLD, outer, inside, height);
     }
+    if (sinks.length) solid = solids.cutAll(solid, sinks).solid;
+    const drills: number[] = [];
+    for (const [name, hole] of Object.entries(drilled)) {
+        if (connectors.has(name)) {
+            throw new PartsError(`${id}: it has two holes named ${name}`);
+        }
+        const points = (
+            typeof hole.at[0] === "number" ? [hole.at] : hole.at
+        ) as Vec3[];
+        const mouths = points.map((point) =>
+            frame(
+                point.map((value) => value * mm) as Vec3,
+                hole.zAxis,
+                [0, 0, 1]
+            )
+        );
+        const depth = hole.depth * mm;
+        connectors.set(name, mouths);
+        connectors.set(
+            `${name}.back`,
+            mouths.flatMap((mouth) => facing(mouth, [[0, 0]], -depth, true))
+        );
+        for (const mouth of mouths) {
+            const face = solids.regionFace(
+                {
+                    outer: circle([0, 0], hole.diameter * mm),
+                    holes: [],
+                    nested: false
+                },
+                plane(mouth)
+            );
+            // Past its end by enough that the kernel sees it reach a face there
+            drills.push(
+                ...solids.extrude(
+                    [face],
+                    mouth.z,
+                    (depth + 0.1) * METERS,
+                    METERS
+                )
+            );
+            if (hole.tap) taps.push({ at: mouth, thread: hole.tap });
+        }
+    }
+    if (drills.length) solid = solids.cutAll(solid, drills).solid;
     return { solid, connectors, taps };
 }
 

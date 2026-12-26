@@ -242,6 +242,67 @@ describe("checking a joint", () => {
         );
     });
 
+    it("doesn't take one threaded hole's thread for another's in line with it", () => {
+        const tube = (tap: string) => ({
+            Tube: {
+                shape: "tube",
+                size: [2, 1],
+                wall: 0.125,
+                material: "aluminum",
+                length: 4,
+                holes: {
+                    near: {
+                        at: [1, 0],
+                        diameter: 0.201,
+                        face: "+z",
+                        through: false
+                    },
+                    far: {
+                        at: [1, 0],
+                        diameter: 0.159,
+                        face: "-z",
+                        through: false,
+                        tap
+                    }
+                }
+            },
+            // Its end is still inside the tube
+            Screw: screw("IN_0_5", "Tube.near")
+        });
+        const checks = found(tube("#10-32"));
+        expect(checks).toContain("screw-hold Screw");
+        expect(checks.join()).not.toContain("screw-length");
+    });
+
+    it("measures a screw's grip past a threaded hole's chamfer", () => {
+        const collar = (length: string) =>
+            found({
+                Collar: { partNumber: "WCP-2208" },
+                Arm: plate({
+                    at: [0, 0, 0.25],
+                    outline: [
+                        [-1.3, -1.3],
+                        [1.3, -1.3],
+                        [1.3, 1.3],
+                        [-1.3, 1.3]
+                    ],
+                    holes: {
+                        clamp: {
+                            at: [
+                                [0, 1],
+                                [0.5, 0.866],
+                                [0, -1]
+                            ],
+                            diameter: 0.201
+                        }
+                    }
+                }),
+                Screws: screw(length, "Arm.clamp")
+            }).filter((each) => each.startsWith("screw-length"));
+        expect(collar("IN_0_625")).toEqual([]);
+        expect(collar("IN_0_375")).toHaveLength(3);
+    });
+
     it("takes a screw into a stand-in as held", () => {
         const parts = {
             Box: { shape: "box", size: [4, 2, 1], massLb: 1 },
@@ -809,22 +870,20 @@ it.each(readdirSync(join(EXAMPLES, "robot")))(
     }
 );
 
-it("the example is sound", () => {
-    const example = loader.load(join(EXAMPLES, "roller.assembly.json"));
-    expect(allOf(example)).toEqual([]);
+it("counts what's in an assembly once for each", () => {
+    const example = loader.load(
+        join(EXAMPLES, "robot/Top Roller.assembly.json")
+    );
     expect(
         billOfMaterials(example).cots.map(({ count, partNumber }) => [
             count,
             partNumber
         ])
     ).toEqual([
-        [6, undefined],
-        [22, "90631A411"],
-        [8, undefined],
-        [4, "WCP-0783"],
-        [8, undefined],
-        [4, undefined],
-        [4, undefined]
+        [7, "WCP-1300"],
+        [1, "WCP-0564"],
+        [2, undefined],
+        [2, undefined]
     ]);
 });
 
@@ -1285,6 +1344,78 @@ describe("driving an arm", () => {
         expect(across({ stock: "WCP-2063" }, "HXL", 18)).toEqual([]);
     });
 
+    it("can be turned by a large tube shaft that's clamped to it", () => {
+        const sprocket = {
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "WCP",
+                chain: "ANSI_25",
+                bore: "HXL",
+                teeth: "T36_ALUMINUM"
+            }
+        };
+        const clamp = [60, 90, 120, 240, 270, 300].map((degrees) => {
+            const angle = (degrees * Math.PI) / 180;
+            return [Math.cos(angle), Math.sin(angle)];
+        });
+        const lift = (more: object) => ({
+            Base: { ...box, at: [0, 0, -9] },
+            Shaft: {
+                shape: "shaft",
+                stock: "WCP-2022",
+                length: 8,
+                fixedTo: ["Base"],
+                moves: { type: "turn", axis: "z" }
+            },
+            Big: {
+                ...sprocket,
+                on: "Shaft",
+                at: [0, 0, 4],
+                fixedTo: ["Shaft"]
+            },
+            Collar: {
+                partNumber: "WCP-2208",
+                on: "Shaft",
+                at: [0, 0, 1],
+                fixedTo: ["Shaft"]
+            },
+            Plate: {
+                ...plate({
+                    on: "Shaft",
+                    at: [0, 0, 1.25],
+                    corner: undefined,
+                    outline: { wall: 0.4 },
+                    holes: {
+                        shaft: { at: [0, 0], diameter: 1.35 },
+                        clamp: { at: clamp, diameter: 0.201 }
+                    }
+                })
+            },
+            Small: {
+                ...sprocket,
+                at: [0, 6, 4],
+                fixedTo: ["Base"]
+            },
+            ...more
+        });
+        const drives = (more: object) =>
+            found(lift(more), {
+                poses: { Up: { Shaft: 100 } },
+                runs: {
+                    Lift: {
+                        type: "chain",
+                        around: ["Small", "Big"],
+                        tensioner: "Base"
+                    }
+                }
+            }).filter((each) => each.startsWith("arm-drive"));
+        expect(drives({ Screws: screw("IN_0_625", "Plate.clamp") })).toEqual(
+            []
+        );
+        // Nothing turns its plate with the shaft
+        expect(drives({})).toEqual(["arm-drive Shaft Big"]);
+    });
+
     it("needs its chain tensioned", () => {
         const sprocket = {
             part: "sprockets/sprocket",
@@ -1408,6 +1539,20 @@ describe("what's outside the frame", () => {
             Nuts: nut("Arm.m.back")
         };
         expect(past(held)).toEqual([]);
+        // A tapped shaft through it isn't the plate it's in
+        const Shaft = {
+            shape: "shaft",
+            stock: "WCP-0914",
+            length: 1,
+            bore: 0.201,
+            tap: "1/4-20",
+            on: "Bearing",
+            at: [0, 0, -0.5]
+        };
+        const parts = { Shaft, ...frame, ...held };
+        expect(
+            found(parts, limits).filter((each) => each.startsWith("bearing"))
+        ).toEqual([]);
         // Only a consideration for one that never leaves the frame
         const severity = (at: number) =>
             allOf(
@@ -1978,6 +2123,90 @@ describe("parts the operations make", () => {
             Nuts: nut("Mount.legs")
         };
         expect(fits(screws)).toEqual([]);
+    });
+
+    it("join bosses to a plate that has many holes", () => {
+        const at = (radius: number) =>
+            [0, 1, 2, 3].map((i) => [
+                radius * Math.cos((i * Math.PI) / 2 + 0.3),
+                radius * Math.sin((i * Math.PI) / 2 + 0.3)
+            ]);
+        const mount = plate({
+            corner: undefined,
+            outline: { wall: 0.3 },
+            holes: {
+                motor: { at: [0, 0], diameter: 0.76 },
+                mounts: { at: at(1), diameter: 0.201 },
+                shafts: { at: at(2.2), diameter: 1.125 }
+            },
+            bosses: {
+                legs: { at: at(3.4), across: 0.6, height: 1, diameter: 0.201 }
+            }
+        });
+        const [{ model }] = load({ Mount: mount }).parts;
+        expect(model.geometry.holes).toHaveLength(13);
+    });
+
+    it("drill a plate's edges, square to them or not", () => {
+        const slope = Math.SQRT1_2;
+        const bracket = plate({
+            material: "PETG",
+            category: "print",
+            thickness: 1.5,
+            corner: undefined,
+            outline: [
+                [0, 0],
+                [3, 0],
+                [2, 1],
+                [0, 1]
+            ],
+            holes: undefined,
+            drilled: {
+                top: {
+                    at: [
+                        [0.5, 1, 0.5],
+                        [0.5, 1, 1]
+                    ],
+                    zAxis: [0, 1, 0],
+                    depth: 1,
+                    diameter: 0.201
+                },
+                slant: {
+                    at: [2.5, 0.5, 0.75],
+                    zAxis: [slope, slope, 0],
+                    depth: 0.4,
+                    diameter: 0.159,
+                    tap: "#10-32"
+                }
+            }
+        });
+        const [{ model }] = load({ Bracket: bracket }).parts;
+        const lengths = model.geometry.holes
+            .map(({ start, end }) =>
+                Math.hypot(...start.map((value, i) => value - end[i]))
+            )
+            .sort((a, b) => a - b);
+        expect(lengths[0] / 25.4).toBeCloseTo(0.4, 1);
+        expect(lengths.slice(1).map((each) => each / 25.4)).toEqual([
+            expect.closeTo(1, 2),
+            expect.closeTo(1, 2)
+        ]);
+        expect(
+            fits({
+                Bracket: { ...bracket, fixedTo: ["Bracket"] },
+                Screws: screw("IN_1_25", "Bracket.top"),
+                Nuts: nut("Bracket.top.back"),
+                Set: screw("IN_0_375", "Bracket.slant")
+            })
+        ).toEqual([]);
+        expect(() =>
+            load({
+                Bracket: {
+                    ...bracket,
+                    holes: { top: { at: [1, 0.5], diameter: 0.2 } }
+                }
+            })
+        ).toThrow(/two holes named top/);
     });
 
     it("lighten a plate, keeping its walls", () => {

@@ -19,12 +19,15 @@ export const GUIDES: Record<GuideId, Guide> = {
     "arm-drives": {
         title: "Driving an arm",
         points: [
-            "Bolt the big sprocket straight to the arm's plate, and let both turn on bearings around a fixed shaft. Then the chain pulls on the plate, and no shaft carries the load.",
-            "Drive both sides, or the arm twists. Either run one large tube shaft across, such as WCP's HXL or REV's MAXSpline, or drive each side with chain of its own from a shaft that's short and well held.",
+            "Put the pivot as low and as near the bumpers as what's under it allows. Everything on the arm gets closer and lower with it.",
+            "One good way: a large tube shaft, such as WCP's HXL or REV's MAXSpline, is the pivot. Clamp a collar to it at each arm, and bolt the arm's plate to the collar.",
+            "The other: bolt a big sprocket to each arm's plate, and let them turn on bearings around a fixed shaft, with chain to both sides. Pick one, since both together only add parts.",
             "Don't run 1/2 in hex across the robot. It's strong enough to turn a roller, but winds up and bends between two sides of an arm.",
-            "With a large tube shaft, the gearbox can hang on it in the middle. Tie it loosely to the tube below, just enough to stop it turning, so it doesn't fight the shaft's own bearings.",
+            "The gearbox can hang on a large tube shaft, in the middle. Fold it up low behind the frame's front tube, and zip tie it there, just enough to stop it turning.",
+            "Make chain the last stage, about 2:1, such as 18 teeth to 36. Take up its slack with a cam that turns against it and clamps there. A tensioner in the chain needs a much longer run.",
             "An intake's pivot is usually geared 30:1 to 40:1 in all, with its chain. More is slow, and harder to push back when it's hit.",
-            "Give chain a tensioner, and measure the arm itself with an absolute encoder rather than the motor."
+            "Rest the arm on hard stops bolted to the robot's side plates. Bumpers give, so an arm that rests on them is never in the same place twice. Leave room over them.",
+            "Measure where the arm is with an absolute encoder. It can be on the gearbox's last shaft, if that turns less than once as the arm moves."
         ]
     },
     bearings: {
@@ -71,7 +74,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Point the sensor at the piece's widest side, where it's always in the way. Look across a pipe, not down its end, which is mostly a hole.",
             "Two sensors along it, a little further apart than it's long, can center it. While one sees it, move it away from that one. When neither does, it's in the middle.",
             "Use a distance sensor where only one side can hold something, and a beam break where both can.",
-            "Mount it where the piece can't hit it, and leave its view clear in every position."
+            "Mount it where the piece can't hit it, and leave its view clear in every position. A printed bracket can aim it over what's in the way."
         ]
     },
     tubes: {

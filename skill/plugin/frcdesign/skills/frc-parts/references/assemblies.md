@@ -2,11 +2,9 @@
 
 An assembly is one `NAME.assembly.json` in the person's project. You and the person both edit it, so keep it tidy: names
 that say what a part is, and one entry for parts that repeat. Names are capitalized words with no hyphens, such as
-`Left Rail` or `Pivot Bearings`. Two whole examples have no problems, so copy their shape:
-
-- [`examples/roller.assembly.json`](../examples/roller.assembly.json): one swinging roller, in one file.
-- [`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json): a swerve drivetrain with electronics and
-  bumpers, and a two roller intake that swings out over them. Each part of it that's built on its own is a file.
+`Left Rail` or `Pivot Bearings`. A whole example has no problems, so copy its shape:
+[`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json) is a swerve drivetrain with electronics and
+bumpers, and an intake that swings out over them. Each part of it that's built on its own is a file.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -123,6 +121,8 @@ Each entry in `parts` is one of:
       Where there's no hole to go around, a link can have `[x, y, radius]`. Where holes don't decide its shape, `outline` is
       its corners, and `corner` their radius. `bosses` are round posts up from its top, for a printed mount, by name as holes
       are: `at`, `across`, `height`, and the `diameter` of the hole all the way through each. They mount as holes do.
+      `drilled` is straight holes in any direction, such as in the edges of a printed bracket whose side is its outline: each
+      has `at` `[x, y, z]` on the face it goes into, `zAxis` the way that face points, `depth`, `diameter` and maybe `tap`.
     - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
       `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
     - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur

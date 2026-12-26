@@ -13,6 +13,8 @@ const GRAVITY = 9.81;
 const THIN_SHAFT = 13;
 /** How far apart what a thin shaft drives can be, in millimeters: 4 in. Assumed. */
 const LONG_DRIVE = 102;
+/** A tube shaft at least this wide is stiff enough to turn an arm by, in millimeters: 1 in. */
+const STIFF_SHAFT = 25.4;
 const IN_LB = 0.112985;
 
 /** Chain with nothing to take up its slack, and sprockets nobody has said the chain of. */
@@ -57,10 +59,25 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
 /** Arms heavy enough that how they're driven and measured matters. */
 export function checkArms(
     assembly: Assembly,
+    worlds: readonly World[],
     joints: readonly Joint[],
     findings: Finding[]
 ): void {
     const { file, parts, assemblies } = assembly;
+    const isBolted = ({ id }: Part) =>
+        joints.some(
+            ({ between, fasteners }) => between.includes(id) && fasteners > 1
+        );
+    // What turns with a stiff shaft that's clamped to the arm's plates
+    const stiff = new Set(
+        worlds
+            .filter((shaft) => isShaft(shaft) && widthOf(shaft) >= STIFF_SHAFT)
+            .map((shaft) =>
+                turnedBy(shaft, worlds, /^(sprockets|shaftHardware)\//)
+            )
+            .filter((turned) => turned.some(({ part }) => isBolted(part)))
+            .flatMap((turned) => turned.map(({ part }) => part))
+    );
     const measures = eachFile(assembly).flatMap(({ file: each, folder }) =>
         Object.entries(each.parts).flatMap(([id, entry]) =>
             "measures" in entry && entry.measures
@@ -113,10 +130,8 @@ export function checkArms(
         const unbolted = driven.filter(
             (part) =>
                 part.model.part === "sprockets/sprocket" &&
-                !joints.some(
-                    ({ between, fasteners }) =>
-                        between.includes(part.id) && fasteners > 1
-                )
+                !isBolted(part) &&
+                !stiff.has(part)
         );
         if (unbolted.length) {
             const own = listed(unbolted.map((part) => part.id));
@@ -125,7 +140,7 @@ export function checkArms(
                 severity: "warning",
                 parts: [id, ...unbolted.map((part) => part.id)],
                 message: `${own} isn't bolted to ${labelOf(id)}.`,
-                fix: "Bolt it straight to the arm's plate, on a bearing. A hex shaft between them can bend and twist."
+                fix: "Bolt it straight to the arm's plate, on a bearing, or clamp a large tube shaft such as HXL to both. A hex shaft between them can bend and twist."
             });
         }
         if (moment < BIG_ARM) continue;
@@ -153,6 +168,41 @@ export function checkArms(
     }
 }
 
+/** How wide a shaft is, at its narrowest. */
+function widthOf({ part }: World): number {
+    const { bounds } = part.model.geometry;
+    return Math.min(...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis]));
+}
+
+/** The library parts of some sets that turn with a shaft, and how far along it each is. */
+function turnedBy(
+    shaft: World,
+    worlds: readonly World[],
+    sets: RegExp
+): { part: Part; at: number }[] {
+    const { origin, z } = shaft.at;
+    const long = shaft.part.model.geometry.bounds[1][2];
+    return worlds.flatMap((world) => {
+        if (!sets.test(world.part.model.part ?? "")) return [];
+        const at = besideAxis(
+            {
+                radius: 0,
+                start: world.at.origin,
+                end: add(world.at.origin, world.at.z)
+            },
+            origin,
+            z
+        );
+        if (!at || at.offset > 0.5 || at.to < 0 || at.from > long) return [];
+        // One with a round bore turns on a bearing, not with the shaft
+        const isLoose = world.holes.some((hole) => {
+            const beside = besideAxis(hole, origin, z);
+            return beside !== undefined && beside.offset < 0.5;
+        });
+        return isLoose ? [] : [{ part: world.part, at: at.from }];
+    });
+}
+
 /** Thin shafts that take a chain's pull a long way from what turns them. */
 export function checkJackshafts(
     assembly: Assembly,
@@ -172,39 +222,8 @@ export function checkJackshafts(
         )
     );
     for (const shaft of worlds.filter(isShaft)) {
-        const { bounds } = shaft.part.model.geometry;
-        const long = bounds[1][2];
-        const across = Math.min(
-            ...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis])
-        );
-        if (across > THIN_SHAFT) continue;
-        const turned = worlds.flatMap((world) => {
-            if (
-                !/^(gears|pulleys|sprockets)\//.test(
-                    world.part.model.part ?? ""
-                )
-            ) {
-                return [];
-            }
-            const { origin, z } = shaft.at;
-            const at = besideAxis(
-                {
-                    radius: 0,
-                    start: world.at.origin,
-                    end: add(world.at.origin, world.at.z)
-                },
-                origin,
-                z
-            );
-            if (!at || at.offset > 0.5 || at.to < 0 || at.from > long)
-                return [];
-            // One with a round bore turns on a bearing, not with the shaft
-            const isLoose = world.holes.some((hole) => {
-                const beside = besideAxis(hole, origin, z);
-                return beside !== undefined && beside.offset < 0.5;
-            });
-            return isLoose ? [] : [{ part: world.part, at: at.from }];
-        });
+        if (widthOf(shaft) > THIN_SHAFT) continue;
+        const turned = turnedBy(shaft, worlds, /^(gears|pulleys|sprockets)\//);
         if (!turned.some(({ part }) => chained.has(part))) continue;
         const [first, last] = [
             turned.reduce((a, b) => (b.at < a.at ? b : a)),

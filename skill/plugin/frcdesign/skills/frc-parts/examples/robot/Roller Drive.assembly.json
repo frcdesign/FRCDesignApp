@@ -11,44 +11,44 @@
             "outline": {
                 "wall": 0.3,
                 "links": [
-                    ["legs#1", "legs#3", "motor", "mounts"],
                     [
+                        "legs#1",
+                        "legs#4",
                         "motor",
                         "mounts",
                         "shafts",
-                        "retention",
-                        "legs#2",
-                        "legs#4"
-                    ]
+                        "retention"
+                    ],
+                    ["shafts", "retention", "legs#2", "legs#3"]
                 ]
             },
             "holes": {
                 "motor": {
-                    "at": [-8.4863, -1.8982],
+                    "at": [-8.8563, 2.0756],
                     "diameter": 0.76
                 },
                 "mounts": {
                     "at": [
-                        [-7.4863, -1.8982],
-                        [-8.4863, -0.8982],
-                        [-9.4863, -1.8982],
-                        [-8.4863, -2.8982]
+                        [-8.1491, 2.7827],
+                        [-9.5634, 2.7827],
+                        [-9.5634, 1.3685],
+                        [-8.1491, 1.3685]
                     ],
                     "diameter": 0.201
                 },
                 "shafts": {
                     "at": [
-                        [-11.3293, -2.2706],
-                        [-9.4055, -2.8175]
+                        [-10.1491, 2.2115],
+                        [-9.812, 0.2401]
                     ],
                     "diameter": 1.125
                 },
                 "retention": {
                     "at": [
-                        [-11.3293, -2.9906],
-                        [-11.3293, -1.5506],
-                        [-8.8964, -3.3266],
-                        [-9.9146, -2.3084]
+                        [-10.1491, 1.4915],
+                        [-10.1491, 2.9315],
+                        [-9.3029, -0.269],
+                        [-10.3211, 0.7492]
                     ],
                     "diameter": 0.201
                 }
@@ -56,10 +56,10 @@
             "bosses": {
                 "legs": {
                     "at": [
-                        [-7.1, -1.2],
-                        [-10.4402, -1.0009],
-                        [-6.95, -2.9],
-                        [-12.7008, -1.4465]
+                        [-7.6685, 2.9073],
+                        [-11.4482, 2.9615],
+                        [-10.9228, -0.692],
+                        [-7.388, 1.3909]
                     ],
                     "across": 0.6,
                     "height": 1.4,
@@ -80,7 +80,7 @@
             },
             "on": "Motor Mount.motor.back",
             "flip": true,
-            "turn": 30
+            "turn": 75
         },
         "Motor Screws": {
             "part": "fasteners/screw",
@@ -137,7 +137,7 @@
             "bore": 0.201,
             "boreDepth": 0.75,
             "tap": "1/4-20",
-            "at": [-11.3293, -2.2706, 0]
+            "at": [-10.1491, 2.2115, 0]
         },
         "Top Gear": {
             "part": "gears/gear",
@@ -182,7 +182,7 @@
             "bore": 0.201,
             "boreDepth": 0.75,
             "tap": "1/4-20",
-            "at": [-9.4055, -2.8175, 0]
+            "at": [-9.812, 0.2401, 0]
         },
         "Bottom Gear": {
             "part": "gears/gear",
@@ -243,17 +243,22 @@
         },
         {
             "check": "tool-access",
-            "parts": ["Motor Screws#3", "Bottom Gear", "Bottom Pulley"],
+            "parts": ["Motor Screws#2", "Top Gear"],
             "why": "The motor goes on its plate before the gears go in"
         },
         {
             "check": "tool-access",
-            "parts": ["Motor Screws#4", "Bottom Gear", "Bottom Pulley"],
+            "parts": ["Motor Screws#3", "Top Gear", "Bottom Gear"],
             "why": "The motor goes on its plate before the gears go in"
         },
         {
             "check": "tool-access",
             "parts": ["Bearing Screws#1", "Top Gear", "Top Pulley"],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Bearing Nuts#1", "Roller Motor"],
             "why": "The bearings are screwed in before what is on their shafts"
         },
         {

@@ -184,6 +184,21 @@ const plate = z.strictObject({
             })
         )
         .optional(),
+    /** Straight holes in any direction, such as in the edges of a printed bracket. */
+    drilled: z
+        .record(
+            word,
+            z.strictObject({
+                /** Their centers, on the faces they go into. */
+                at: z.union([point3, z.array(point3).min(1)]),
+                /** Which way those faces point. */
+                zAxis: point3,
+                depth: positive,
+                diameter: positive,
+                tap: z.string().optional()
+            })
+        )
+        .optional(),
     /** Pocketed all the way through, leaving triangles of ribs. */
     lighten: z
         .strictObject({

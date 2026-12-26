@@ -128,7 +128,7 @@ export function check(assembly: Assembly): Report {
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
-    checkArms(assembly, joints, findings);
+    checkArms(assembly, worlds, joints, findings);
     checkJackshafts(assembly, worlds, file.units, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
@@ -301,11 +301,24 @@ function checkFasteners(
                     .map((each) => each.radius * 2)
             );
             const room = across - widest;
+            // The chamfer or counterbore at a threaded hole's end isn't threaded
+            const isMouth = world.holes.some((other) => {
+                const beside = besideAxis(other, origin, axis);
+                return (
+                    beside !== undefined &&
+                    Math.abs(beside.offset - offset) < ON_AXIS &&
+                    other.radius < hole.radius - 0.05 &&
+                    other.radius * 2 >= major * THREADED[0] &&
+                    (Math.abs(beside.from - to) < 0.1 ||
+                        Math.abs(beside.to - from) < 0.1)
+                );
+            });
             const tap = part.model.taps.find(({ at }) => {
                 const spot = within(world.at, at);
                 const away = sub(spot.origin, origin);
                 const depth = dot(away, axis);
                 return (
+                    !isMouth &&
                     // Another in line with it may not be threaded
                     depth > from - 0.1 &&
                     depth < to + 0.1 &&

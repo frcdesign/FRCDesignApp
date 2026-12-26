@@ -2,6 +2,33 @@
     "format": 1,
     "name": "Pivot Gearbox",
     "units": "in",
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Output Sprocket"],
+            "why": "Its chain goes to the intake's shaft, so it's in Robot"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Motor Screws#2", "First Gear", "Second Gear"],
+            "why": "The motor goes on its plate before the gears go in"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Motor Screws#3", "First Gear"],
+            "why": "The motor goes on its plate before the gears go in"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Screws#1", "First Gear"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Screws#2", "First Gear", "Second Gear"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
+        }
+    ],
     "parts": {
         "Motor Plate": {
             "shape": "plate",
@@ -11,64 +38,91 @@
                 "wall": 0.3,
                 "links": [
                     [
+                        "pivot",
+                        "pivotRetention",
                         "output",
                         "outputRetention",
-                        "shaft",
-                        "shaftRetention",
-                        "standoffs",
+                        "cam",
+                        "standoffs#2"
+                    ],
+                    [
+                        "output",
+                        "outputRetention",
+                        "middle",
+                        "middleRetention",
+                        "standoffs#3",
                         "motor",
                         "mounts"
                     ],
-                    ["mounts", "standoffs#1", "tie"]
+                    [
+                        "middle",
+                        "middleRetention",
+                        "standoffs#1",
+                        "standoffs#2",
+                        "cam"
+                    ]
                 ]
             },
             "holes": {
-                "output": {
-                    "at": [-3.4, 7.4],
+                "pivot": {
+                    "at": [-11.75, 7.6],
                     "diameter": 1.8504
                 },
-                "outputRetention": {
+                "pivotRetention": {
                     "at": [
-                        [-2.9859, 8.4406],
-                        [-3.8141, 6.3594]
+                        [-12.87, 7.6],
+                        [-10.63, 7.6]
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32"
                 },
-                "shaft": {
-                    "at": [-5.4905, 8.2319],
+                "output": {
+                    "at": [-9.9727, 5.4819],
                     "diameter": 1.125
                 },
-                "shaftRetention": {
+                "outputRetention": {
                     "at": [
-                        [-5.9997, 8.741],
-                        [-4.9814, 7.7228]
+                        [-10.4818, 4.9728],
+                        [-9.4636, 5.991]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "middle": {
+                    "at": [-11.2632, 3.6388],
+                    "diameter": 1.125
+                },
+                "middleRetention": {
+                    "at": [
+                        [-11.5095, 2.9622],
+                        [-11.017, 4.3154]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
                 },
                 "standoffs": {
                     "at": [
-                        [-7.4729, 7.0896],
-                        [-5.2127, 9.8076],
-                        [-1.2334, 7.018]
+                        [-12.58, 2.35],
+                        [-12.58, 4.5],
+                        [-8.3, 3.55]
                     ],
                     "diameter": 0.201
                 },
+                "cam": {
+                    "at": [-12.0749, 5.3269],
+                    "diameter": 0.266
+                },
                 "motor": {
-                    "at": [-6.0449, 6.8378],
+                    "at": [-9.8537, 3.1258],
                     "diameter": 0.76
                 },
                 "mounts": {
                     "at": [
-                        [-5.1789, 7.3378],
-                        [-6.5449, 7.7038],
-                        [-6.9109, 6.3378],
-                        [-5.5449, 5.9718]
+                        [-8.9877, 3.6258],
+                        [-10.3537, 3.9918],
+                        [-10.7197, 2.6258],
+                        [-9.3537, 2.2597]
                     ],
-                    "diameter": 0.201
-                },
-                "tie": {
-                    "at": [-12.5, 4.25],
                     "diameter": 0.201
                 }
             }
@@ -81,55 +135,87 @@
                 "wall": 0.3,
                 "links": [
                     [
+                        "pivot",
+                        "pivotRetention",
                         "output",
                         "outputRetention",
-                        "shaft",
-                        "shaftRetention",
-                        "standoffs"
+                        "cam",
+                        "standoffs#2"
+                    ],
+                    [
+                        "output",
+                        "outputRetention",
+                        "middle",
+                        "middleRetention",
+                        "standoffs#3"
+                    ],
+                    [
+                        "middle",
+                        "middleRetention",
+                        "standoffs#1",
+                        "standoffs#2",
+                        "cam"
                     ]
                 ]
             },
             "holes": {
-                "output": {
-                    "at": [-3.4, 7.4],
+                "pivot": {
+                    "at": [-11.75, 7.6],
                     "diameter": 1.8504
                 },
-                "outputRetention": {
+                "pivotRetention": {
                     "at": [
-                        [-2.9859, 8.4406],
-                        [-3.8141, 6.3594]
+                        [-12.87, 7.6],
+                        [-10.63, 7.6]
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32"
                 },
-                "shaft": {
-                    "at": [-5.4905, 8.2319],
+                "output": {
+                    "at": [-9.9727, 5.4819],
                     "diameter": 1.125
                 },
-                "shaftRetention": {
+                "outputRetention": {
                     "at": [
-                        [-5.9997, 8.741],
-                        [-4.9814, 7.7228]
+                        [-10.4818, 4.9728],
+                        [-9.4636, 5.991]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "middle": {
+                    "at": [-11.2632, 3.6388],
+                    "diameter": 1.125
+                },
+                "middleRetention": {
+                    "at": [
+                        [-11.5095, 2.9622],
+                        [-11.017, 4.3154]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
                 },
                 "standoffs": {
                     "at": [
-                        [-7.4729, 7.0896],
-                        [-5.2127, 9.8076],
-                        [-1.2334, 7.018]
+                        [-12.58, 2.35],
+                        [-12.58, 4.5],
+                        [-8.3, 3.55]
                     ],
                     "diameter": 0.201
+                },
+                "cam": {
+                    "at": [-12.0749, 5.3269],
+                    "diameter": 0.266
                 }
             },
-            "at": [0, 0, 1.625]
+            "at": [0, 0, 1.9]
         },
         "Standoffs": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.5,
             "bore": 0.201,
-            "length": 1.375,
+            "length": 1.65,
             "material": "aluminum",
             "on": "Motor Plate.standoffs"
         },
@@ -140,7 +226,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_2_25"
+                "length": "IN_2_5"
             },
             "on": "Motor Plate.standoffs.back"
         },
@@ -178,42 +264,15 @@
             },
             "on": "Motor Plate.mounts"
         },
-        "Shaft Bearings": {
+        "Middle Bearings": {
             "partNumber": "WCP-0783",
-            "on": ["Motor Plate.shaft", "Outer Plate.shaft.back"]
-        },
-        "Shaft Bearing Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_625"
-            },
-            "on": [
-                "Motor Plate.shaftRetention",
-                "Outer Plate.shaftRetention.back"
-            ],
-            "at": [0, 0, 0.0625]
-        },
-        "Shaft Bearing Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": [
-                "Motor Plate.shaftRetention.back",
-                "Outer Plate.shaftRetention"
-            ]
+            "on": ["Motor Plate.middle", "Outer Plate.middle"]
         },
         "Output Bearings": {
-            "partNumber": "WCP-1471",
+            "partNumber": "WCP-0783",
             "on": ["Motor Plate.output.back", "Outer Plate.output"]
         },
-        "Output Bearing Screws": {
+        "Shaft Bearing Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -223,19 +282,71 @@
                 "length": "IN_0_3125"
             },
             "on": [
+                "Motor Plate.middleRetention",
+                "Outer Plate.middleRetention",
                 "Motor Plate.outputRetention.back",
                 "Outer Plate.outputRetention"
+            ],
+            "at": [0, 0, 0.0625]
+        },
+        "Pivot Bearings": {
+            "partNumber": "WCP-1471",
+            "on": ["Motor Plate.pivot.back", "Outer Plate.pivot"]
+        },
+        "Pivot Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": [
+                "Motor Plate.pivotRetention.back",
+                "Outer Plate.pivotRetention"
             ],
             "at": [0, 0, 0.0591]
         },
         "Middle Shaft": {
             "shape": "shaft",
             "stock": "WCP-0914",
-            "length": 1.875,
+            "length": 2.2125,
             "bore": 0.201,
             "boreDepth": 0.75,
             "tap": "1/4-20",
-            "at": [-5.4905, 8.2319, 0]
+            "at": [-11.2632, 3.6388, 0]
+        },
+        "Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.48,
+            "material": "polycarbonate",
+            "on": "Middle Shaft",
+            "at": [0, 0, 1.41],
+            "fixedTo": ["Middle Shaft"]
+        },
+        "Output Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 3.0125,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-9.9727, 5.4819, -0.0625]
+        },
+        "Output Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.62,
+            "material": "polycarbonate",
+            "on": "Output Shaft",
+            "at": [0, 0, 0.3325],
+            "fixedTo": ["Output Shaft"]
         },
         "Shaft Washers": {
             "part": "fasteners/washer",
@@ -245,7 +356,12 @@
                 "type": "OD_5_8_X_0_065",
                 "finish": "BLACK"
             },
-            "on": ["Middle Shaft.start", "Middle Shaft.end"]
+            "on": [
+                "Middle Shaft.start",
+                "Middle Shaft.end",
+                "Output Shaft.start",
+                "Output Shaft.end"
+            ]
         },
         "Shaft Screws": {
             "part": "fasteners/screw",
@@ -293,47 +409,91 @@
             "on": "Middle Shaft",
             "at": [0, 0, 1.15],
             "fixedTo": ["Middle Shaft"]
+        },
+        "Second Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T72_ALUMINUM"
+            },
+            "on": "Output Shaft",
+            "at": [0, 0, 1.2125],
+            "fixedTo": ["Output Shaft"]
+        },
+        "Output Sprocket": {
+            "partNumber": "WCP-0559",
+            "on": "Output Shaft",
+            "at": [0, 0, 1.7425],
+            "fixedTo": ["Output Shaft"]
+        },
+        "Chain Cam": {
+            "shape": "plate",
+            "category": "print",
+            "material": "nylon",
+            "thickness": 0.36,
+            "outline": {
+                "wall": 0.2,
+                "links": [["screw", [-0.0964, 0.1149, 0.5]]]
+            },
+            "holes": {
+                "screw": {
+                    "at": [0, 0],
+                    "diameter": 0.266,
+                    "wall": 0.1
+                }
+            },
+            "at": [-12.0749, 5.3269, 1.5]
+        },
+        "Cam Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.25,
+            "material": "aluminum",
+            "on": "Motor Plate.cam"
+        },
+        "Cam Shim": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.04,
+            "material": "aluminum",
+            "on": "Chain Cam.screw"
+        },
+        "Cam Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Motor Plate.cam.back"
+        },
+        "Cam Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Outer Plate.cam"
         }
     },
     "folders": {
-        "Gears": ["Motor Pinion", "First Gear", "Second Pinion"],
-        "Bearings": ["Shaft Bearings", "Output Bearings"]
-    },
-    "accept": [
-        {
-            "check": "tool-access",
-            "parts": ["Motor Screws#1", "First Gear"],
-            "why": "The motor goes on its plate before the gears go in"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Motor Screws#2", "First Gear"],
-            "why": "The motor goes on its plate before the gears go in"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Shaft Bearing Screws#1", "First Gear"],
-            "why": "The bearings are screwed in before the gears and the motor go on"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Shaft Bearing Screws#2", "First Gear"],
-            "why": "The bearings are screwed in before the gears and the motor go on"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Shaft Bearing Nuts#2", "Pivot Motor"],
-            "why": "The bearings are screwed in before the gears and the motor go on"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Shaft Bearing Screws#3", "First Gear"],
-            "why": "The bearings are screwed in before the gears and the motor go on"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Shaft Bearing Screws#4", "First Gear"],
-            "why": "The bearings are screwed in before the gears and the motor go on"
-        }
-    ]
+        "Gears": ["Motor Pinion", "First Gear", "Second Pinion", "Second Gear"],
+        "Bearings": ["Middle Bearings", "Output Bearings", "Pivot Bearings"],
+        "Tensioner": [
+            "Chain Cam",
+            "Cam Spacer",
+            "Cam Shim",
+            "Cam Screw",
+            "Cam Nut"
+        ]
+    }
 }
