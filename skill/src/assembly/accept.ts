@@ -66,14 +66,15 @@ export function accept(
                 : finding
         );
     }
-    for (const { each } of own) {
+    for (const [i, { each }] of own.entries()) {
         if (used.has(each)) continue;
         kept.push({
             check: "accept",
             severity: "warning",
             parts: [],
             message: "A problem that was accepted is gone.",
-            inFile: `accept lists ${each.check} for ${each.parts.join(" and ")}. Remove it`
+            inFile: `accept lists ${each.check} for ${each.parts.join(" and ")}. Remove it`,
+            changes: [{ folder: "", at: ["accept", i] }]
         });
     }
     return { kept, accepted };

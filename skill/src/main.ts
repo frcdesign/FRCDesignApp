@@ -13,6 +13,7 @@ import {
     replyTo
 } from "./assembly/comments.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
+import { fix } from "./assembly/fix.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
@@ -37,6 +38,7 @@ const USAGE = `Usage:
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
+  parts assembly fix <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts assembly bom <file>
@@ -164,6 +166,7 @@ export async function command(
                 );
                 return { url, runsUntil: "stopped" };
             }
+            if (action === "fix") return fix(loader, library, resolve(path));
             const assembly = loader.load(path);
             switch (action) {
                 case "check": {

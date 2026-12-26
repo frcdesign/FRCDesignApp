@@ -7,10 +7,14 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/cutStock.fs", version : "");
 import(path : "core/linearStock.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
+import(path : "released/belt/robotPulley.fs", version : "");
+import(path : "released/belt/robotPulleyCommon.fs", version : "");
 import(path : "released/frame/robotFrame.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
 import(path : "released/nutStrip/robotNutStrip.fs", version : "");
+import(path : "released/printAdapter/robotPrintAdapter.fs", version : "");
 import(path : "released/shaft/robotShaft.fs", version : "");
 export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
 export import(path : "released/frame/frameTables.gen.fs", version : "");
@@ -73,9 +77,7 @@ export function opRobotNutStrip(context is Context, id is Id, definition is map)
  */
 export function opRobotShaft(context is Context, id is Id, definition is map)
 {
-    const sketch = newSketchOnPlane(context, id + "location", { "sketchPlane" : definition.plane });
-    skPoint(sketch, "point", { "position" : vector(0, 0) * meter });
-    skSolve(sketch);
+    const location = sketchLocation(context, id + "location", definition.plane);
     // Which deletes the sketch, too
     robotShaft(context, id, {
                 "program" : Program.FRC,
@@ -84,7 +86,7 @@ export function opRobotShaft(context is Context, id is Id, definition is map)
                 "factoryGrooved" : false,
                 "factoryEnd" : false,
                 "frcShaft" : definition.shaft,
-                "location" : sketchEntityQuery(id + "location", EntityType.VERTEX, "point"),
+                "location" : location,
                 "endBound" : StockBoundingType.BLIND,
                 "secondDirectionBound" : StockBoundingType.BLIND,
                 "depth" : definition.length,
@@ -157,6 +159,242 @@ export function opRobotGear(context is Context, id is Id, definition is map)
                 });
     }
     opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES) });
+}
+
+/**
+ * Creates a printed pulley centered on `plane`, its axis along its normal: Robot pulley's.
+ *
+ * @param definition {{
+ *      @field plane {Plane} :
+ *      @field belt {string} : In `frcBeltTypeTable`: `5mm HTD`, `3mm GT2` or `RT25`.
+ *      @field beltWidth {ValueWithUnits} : @optional An RT25 belt has only one.
+ *      @field teeth {number} :
+ *      @field flangeSize {FlangeSize} : @optional Without, it has none.
+ *      @field boreDiameter {ValueWithUnits} : @optional Of the shaft it goes on, across a hex's flats.
+ *      @field hexBore {boolean} : @requiredif {`boreDiameter` is set}
+ * }}
+ */
+export function opRobotPulley(context is Context, id is Id, definition is map)
+{
+    robotPulley(context, id, mergeMaps(robotPulleyBelt(definition), {
+                    "creationMethod" : CreationMethod.MANUAL,
+                    "location" : sketchLocation(context, id + "location", definition.plane),
+                    "libraryPulley" : false,
+                    "pulleyKind" : PulleyKind.PULLEY,
+                    "isCustomBeltWidth" : definition.belt != "RT25",
+                    "pulleyTeeth" : definition.teeth,
+                    "startOffset" : false,
+                    "addFlanges" : definition.flangeSize != undefined,
+                    "flangeSize" : definition.flangeSize,
+                    "addBore" : definition.boreDiameter != undefined,
+                    "boreType" : definition.hexBore ?? false ? BoreType.HEX : BoreType.HOLE,
+                    "hexWidth" : definition.boreDiameter,
+                    "boreDiameter" : definition.boreDiameter,
+                    "fit" : Fit.CLOSE,
+                    "entranceChamfer" : false,
+                    "addText" : false,
+                    "twoBelts" : false,
+                    "addProfileOffset" : false,
+                    "addMateConnectors" : false,
+                    "allowSimplification" : false,
+                    "index" : 0
+                }));
+    opDeleteBodies(context, id + "deleteLocation", { "entities" : qCreatedBy(id + "location", EntityType.BODY) });
+}
+
+/**
+ * Creates one printed part from `layers` stacked up from `plane`: pulleys, gears and plain rounds, with a bore through
+ * them all and a seat for a bearing in each end.
+ *
+ * @param definition {{
+ *      @field plane {Plane} :
+ *      @field layers {array} : From the bottom, each what `opRobotPulley` or `opRobotGear` takes, or a round's `across` and `length`.
+ *      @field boreDiameter {ValueWithUnits} : @optional Across a hex's flats.
+ *      @field hexBore {boolean} : @requiredif {`boreDiameter` is set}
+ *      @field seatDiameter {ValueWithUnits} : @optional
+ *      @field seatDepth {ValueWithUnits} : @requiredif {`seatDiameter` is set}
+ * }}
+ */
+export function opRobotHub(context is Context, id is Id, definition is map)
+{
+    const lengths = hubLayerLengths(definition.layers);
+    const up = function(height) { return plane(definition.plane.origin + definition.plane.normal * height, definition.plane.normal, definition.plane.x); };
+    const round = function(roundId, diameter, from, to)
+        {
+            fCylinder(context, roundId, { "bottomCenter" : up(from).origin, "topCenter" : up(to).origin, "radius" : diameter / 2 });
+        };
+    var height = 0 * meter;
+    for (var i, layer in definition.layers)
+    {
+        const layerId = id + "layer" + i;
+        if (layer.belt != undefined)
+        {
+            opRobotPulley(context, layerId, mergeMaps(layer, { "plane" : up(height + lengths[i] / 2) }));
+        }
+        else if (layer.module != undefined)
+        {
+            opRobotGear(context, layerId, mergeMaps(layer, { "plane" : up(height) }));
+        }
+        else
+        {
+            round(layerId, layer.across, height, height + lengths[i]);
+        }
+        height += lengths[i];
+    }
+    const hub = qCreatedBy(id + "layer", EntityType.BODY)->qBodyType(BodyType.SOLID);
+    if (size(lengths) > 1)
+    {
+        opBoolean(context, id + "union", { "tools" : hub, "operationType" : BooleanOperationType.UNION });
+    }
+    if (definition.boreDiameter != undefined)
+    {
+        if (definition.hexBore)
+        {
+            const sketch = newSketchOnPlane(context, id + "boreSketch", { "sketchPlane" : definition.plane });
+            skRegularPolygon(sketch, "bore", { "center" : vector(0, 0) * meter, "firstVertex" : vector(definition.boreDiameter / sqrt(3), 0 * meter), "sides" : 6 });
+            skSolve(sketch);
+            opExtrude(context, id + "cutter" + "bore", {
+                        "entities" : qSketchRegion(id + "boreSketch"),
+                        "direction" : definition.plane.normal,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : height
+                    });
+            opDeleteBodies(context, id + "deleteBoreSketch", { "entities" : qCreatedBy(id + "boreSketch", EntityType.BODY) });
+        }
+        else
+        {
+            round(id + "cutter" + "bore", definition.boreDiameter, 0 * meter, height);
+        }
+    }
+    if (definition.seatDiameter != undefined)
+    {
+        round(id + "cutter" + "bottomSeat", definition.seatDiameter, 0 * meter, definition.seatDepth);
+        round(id + "cutter" + "topSeat", definition.seatDiameter, height - definition.seatDepth, height);
+    }
+    const cutters = qCreatedBy(id + "cutter", EntityType.BODY)->qBodyType(BodyType.SOLID);
+    if (!isQueryEmpty(context, cutters))
+    {
+        opBoolean(context, id + "cut", { "targets" : hub, "tools" : cutters, "operationType" : BooleanOperationType.SUBTRACTION });
+    }
+}
+
+/** How long each layer of an `opRobotHub` is along its axis. */
+export function hubLayerLengths(layers is array) returns array
+{
+    return mapArray(layers, function(layer)
+        {
+            if (layer.belt == undefined)
+            {
+                return layer.thickness ?? layer.length;
+            }
+            const belt = getBeltTypeValue(robotPulleyBelt(layer));
+            const flanges = layer.flangeSize == undefined ? 0 * meter : 2 * getFlangeWidth(belt.beltType, layer.flangeSize, UnitSystem.IMPERIAL);
+            return getBasePulleyTeethWidth(belt.beltType, belt.beltWidth, UnitSystem.IMPERIAL) + flanges;
+        });
+}
+
+/** Robot pulley's belt, for `opRobotPulley`'s. */
+function robotPulleyBelt(definition is map) returns map
+{
+    const path = definition.belt == "RT25" ? { "beltType" : definition.belt } : { "beltType" : definition.belt, "width" : "Custom" };
+    return { "program" : Program.FRC, "frcBeltTypePath" : path as LookupTablePath, "customBeltWidth" : definition.beltWidth };
+}
+
+/**
+ * Cuts the pocket for a 3D print adapter into the end of `body`: Robot print adapter's.
+ *
+ * @param definition {{
+ *      @field body {Query} :
+ *      @field plane {Plane} : On its axis, facing the end the adapter is pressed into.
+ *      @field partNumber {string} : One of `PRINT_ADAPTERS`'.
+ * }}
+ */
+export function opRobotPrintAdapterPocket(context is Context, id is Id, definition is map)
+{
+    const bounds = evBox3d(context, { "topology" : definition.body, "cSys" : planeToCSys(definition.plane), "tight" : true });
+    const end = plane(definition.plane.origin + definition.plane.normal * bounds.maxCorner[2], definition.plane.normal, definition.plane.x);
+    robotPrintAdapter(context, id, mergeMaps(printAdapterChoice(definition.partNumber), {
+                    "useBoss" : true,
+                    "location" : sketchLocation(context, id + "location", end),
+                    "oppositeDirection" : false,
+                    "fit" : Fit.CLOSE,
+                    "scope" : definition.body,
+                    "addBore" : false
+                }));
+    opDeleteBodies(context, id + "deleteLocation", { "entities" : qCreatedBy(id + "location", EntityType.BODY) });
+}
+
+/**
+ * Creates a 3D print adapter itself, up from `plane`: the one Robot print adapter cuts a pocket for.
+ *
+ * @param definition {{
+ *      @field plane {Plane} :
+ *      @field partNumber {string} : One of `PRINT_ADAPTERS`'.
+ * }}
+ */
+export function opRobotPrintAdapter(context is Context, id is Id, definition is map)
+{
+    const choice = printAdapterChoice(definition.partNumber);
+    const adapter = getPrintAdapter(choice);
+    createSketchDataArray(context, id + "profile", { "plane" : definition.plane, "sketchDataArray" : adapter.profile });
+    const bore = sketchBoreProfile(context, id + "bore", mergeMaps(choice, { "boreType" : PrintBoreType.SPLINE_XS }), definition.plane);
+    for (var name, faces in { "adapter" : qCreatedBy(id + "profile", EntityType.FACE), "cutter" : bore })
+    {
+        opExtrude(context, id + name, {
+                    "entities" : faces,
+                    "direction" : definition.plane.normal,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : adapter.depth
+                });
+    }
+    opBoolean(context, id + "cut", {
+                "targets" : qCreatedBy(id + "adapter", EntityType.BODY),
+                "tools" : qCreatedBy(id + "cutter", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+    opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES) });
+}
+
+/**
+ * What a 3D print adapter is called, and how far into a print it goes.
+ */
+export function printAdapterInfo(partNumber is string) returns map
+{
+    const choice = printAdapterChoice(partNumber);
+    const adapter = getPrintAdapter(choice);
+    return {
+            "partNumber" : adapter.partNumber,
+            "url" : adapter.url,
+            "vendor" : adapter.vendor,
+            "pocket" : getPocketDepth(mergeMaps(choice, { "useBoss" : true }))
+        };
+}
+
+/** Robot print adapter's choice of the adapter sold as `partNumber`. */
+function printAdapterChoice(partNumber is string) returns map
+{
+    var numbers = [];
+    for (var vendor, adapters in PRINT_ADAPTERS)
+    {
+        for (var value, adapter in adapters)
+        {
+            if (adapter.partNumber == partNumber)
+            {
+                return { "adapterVendor" : vendor, (PRINT_ADAPTER_PARAMETERS[vendor]) : value };
+            }
+            numbers = append(numbers, adapter.partNumber);
+        }
+    }
+    throw regenError("No 3D print adapter is sold as " ~ partNumber ~ ". There are " ~ join(numbers, ", ") ~ ".");
+}
+
+/** A sketch point at `plane`'s origin, for a feature to go on. */
+function sketchLocation(context is Context, id is Id, location is Plane) returns Query
+{
+    const sketch = newSketchOnPlane(context, id, { "sketchPlane" : location });
+    skPoint(sketch, "point", { "position" : vector(0, 0) * meter });
+    skSolve(sketch);
+    return sketchEntityQuery(id, EntityType.VERTEX, "point");
 }
 
 /**

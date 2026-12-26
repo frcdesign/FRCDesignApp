@@ -9,7 +9,7 @@ import {
     within
 } from "./frames.ts";
 import type { Assembly, Entry, Model, Part } from "./load.ts";
-import { eachFile, partsNamed } from "./names.ts";
+import { type Around, aroundNamed, eachFile, layersOf } from "./names.ts";
 import type { Band, BeltSize, Made, Operations, Pulley } from "./operations.ts";
 import { PartsError } from "../library.ts";
 import { type Finding, labelOf } from "./report.ts";
@@ -20,6 +20,9 @@ import { length } from "./world.ts";
 const SIZES: Record<string, BeltSize> = {
     HTD_5MM: "5mm HTD",
     GT2_3MM: "3mm GT2",
+    _5_MM_HTD: "5mm HTD",
+    _3_MM_GT2: "3mm GT2",
+    RT25: "RT25",
     ANSI_25: "#25",
     ANSI_35: "#35"
 };
@@ -27,8 +30,14 @@ const BELT_WIDTHS: Record<string, number> = {
     MM_9: 9,
     MM_15: 15,
     MM_18: 18,
-    IN_5_16: 7.9375
+    IN_5_16: 7.9375,
+    _9_MM: 9,
+    _15_MM: 15,
+    _18_MM: 18,
+    _1_2_IN: 12.7
 };
+/** The only one RT25 belts come in. */
+const RT25_WIDTH = 12.7;
 /** Across a chain's pins, and what a meter of it weighs in kilograms. */
 const CHAINS: Partial<Record<BeltSize, { across: number; mass: number }>> = {
     "#25": { across: 7.9, mass: 0.14 },
@@ -39,28 +48,61 @@ const CHAINS: Partial<Record<BeltSize, { across: number; mass: number }>> = {
 export interface RunPart extends Part {
     run: Run;
     /** The parts it's around, in the file's order. */
-    around: Part[];
+    around: Around[];
     band: Band;
     /** Of its pitch line, in millimeters. */
     length: number;
 }
 
 /** Where a pulley's belt goes, in the assembly's axes. */
-export function middleOfPulley({ model }: Part, at: Frame): Frame {
+export function middleOfPulley(
+    { part: { model }, layer }: Around,
+    at: Frame
+): Frame {
+    const named = layer && model.connectors.get(layer)?.[0];
+    if (named) return within(at, named);
     const main = model.connectors.get("main")?.[0];
     if (main) return within(at, main);
     const [low, high] = model.geometry.bounds;
     return { ...at, origin: pointFrom(at, [0, 0, (low[2] + high[2]) / 2]) };
 }
 
-/** What a pulley, sprocket or roller says of the belt around it. */
-function sizeOf({ model }: Part): BeltSize | undefined {
-    return SIZES[model.choices?.belt ?? model.choices?.chain ?? ""];
+/** A printed pulley's teeth, or those of a hub's layer. */
+function printedPulley({ part: { entry }, layer }: Around) {
+    const { entry: made } = entry;
+    if ("belt" in made) return made;
+    return layersOf(made)
+        .filter((each) => "belt" in each)
+        .find(({ name }) => name === layer);
 }
 
-function radiusOf(part: Part, band: Band, size: BeltSize): number | undefined {
-    const { model, entry } = part;
-    const [, count] = /^T?(\d+)/.exec(model.choices?.teeth ?? "") ?? [];
+/** What a pulley, sprocket or roller says of the belt around it. */
+function sizeOf(around: Around): BeltSize | undefined {
+    const printed = printedPulley(around);
+    if (printed) return printed.belt;
+    const { belt, beltType, chain } = around.part.model.choices ?? {};
+    return SIZES[belt ?? beltType ?? chain ?? ""];
+}
+
+/** The widest belt a pulley takes, in millimeters. */
+function beltWidthOf(around: Around): number {
+    const { model, entry } = around.part;
+    const printed = printedPulley(around);
+    if (printed) {
+        return (printed.beltWidth ?? 0) * MM_IN[entry.units] || RT25_WIDTH;
+    }
+    const wide = model.choices?.beltWidth ?? model.choices?.width;
+    return BELT_WIDTHS[wide ?? ""] ?? 15;
+}
+
+function radiusOf(
+    around: Around,
+    band: Band,
+    size: BeltSize
+): number | undefined {
+    const { model, entry } = around.part;
+    const teeth = printedPulley(around)?.teeth ?? model.choices?.teeth;
+    const [, count] = /^T?(\d+)/.exec(`${teeth ?? ""}`) ?? [];
     if (count) {
         return size.startsWith("#")
             ? band.pitch / 2 / Math.sin(Math.PI / Number(count))
@@ -73,11 +115,11 @@ function radiusOf(part: Part, band: Band, size: BeltSize): number | undefined {
 
 /** Where a run's shape is: in the middle of its first pulley, with X toward its second. */
 export function frameOfRun(
-    around: readonly Part[],
-    frameOf: (part: Part) => Frame
+    around: readonly Around[],
+    frameOf: (around: Around) => Frame
 ): Frame {
-    const [first, second] = around.map((part) =>
-        middleOfPulley(part, frameOf(part))
+    const [first, second] = around.map((each) =>
+        middleOfPulley(each, frameOf(each))
     );
     const { origin, z } = first;
     const away = sub(second.origin, origin);
@@ -103,7 +145,7 @@ export function runParts(
             const { units } = file;
             const id = folder + name;
             const around = run.around.flatMap((each) =>
-                partsNamed(assembly, folder + each)
+                aroundNamed(assembly, folder + each)
             );
             const size = run.size ?? around.map(sizeOf).find(Boolean);
             if (size === undefined || around.length < 2) return [];
@@ -114,11 +156,11 @@ export function runParts(
                 );
             }
             const band = operations.band(size);
-            const at = frameOfRun(around, frameOf);
-            const pulleys = around.flatMap((part): Pulley[] => {
-                const radius = radiusOf(part, band, size);
+            const at = frameOfRun(around, ({ part }) => frameOf(part));
+            const pulleys = around.flatMap((each): Pulley[] => {
+                const radius = radiusOf(each, band, size);
                 if (radius === undefined) return [];
-                const { origin } = middleOfPulley(part, frameOf(part));
+                const { origin } = middleOfPulley(each, frameOf(each.part));
                 const away = sub(origin, at.origin);
                 return [{ center: [dot(away, at.x), dot(away, at.y)], radius }];
             });
@@ -127,12 +169,7 @@ export function runParts(
                 ? CHAINS[size]!.across
                 : run.width
                   ? run.width * MM_IN[units]
-                  : Math.min(
-                        ...around.map(
-                            ({ model }) =>
-                                BELT_WIDTHS[model.choices?.width ?? ""] ?? 15
-                        )
-                    );
+                  : Math.min(...around.map(beltWidthOf));
             const steady = pulleys.map(({ center, radius }) =>
                 [...center, radius].map((value) => Number(value.toFixed(4)))
             );
@@ -185,21 +222,21 @@ export function checkRunFit(assembly: Assembly, findings: Finding[]): void {
     const frames = assembly.placed("start");
     const say = (value: number) => length(value, file.units);
     for (const { id, around, band, run, length: needed } of runs) {
-        const [first, ...others] = around.map((part) =>
-            middleOfPulley(part, frames[parts.indexOf(part)])
+        const [first, ...others] = around.map((each) =>
+            middleOfPulley(each, frames[parts.indexOf(each.part)])
         );
         const off = others.map(({ origin }) =>
             Math.abs(dot(sub(origin, first.origin), first.z))
         );
         const most = Math.max(...off);
-        const ids = [id, ...around.map((part) => part.id)];
+        const ids = [id, ...around.map(({ part }) => part.id)];
         if (most > OUT_OF_LINE) {
             findings.push({
                 check: "run-fit",
                 severity: "error",
                 parts: ids,
                 message: `${labelOf(id)}'s ${run.type === "chain" ? "sprockets" : "pulleys"} don't line up.`,
-                fix: `Slide ${labelOf(around[off.indexOf(most) + 1].id)} ${say(most)} along its shaft.`
+                fix: `Slide ${labelOf(around[off.indexOf(most) + 1].part.id)} ${say(most)} along its shaft.`
             });
         }
         if (run.tensioner || run.type === "chain") continue;

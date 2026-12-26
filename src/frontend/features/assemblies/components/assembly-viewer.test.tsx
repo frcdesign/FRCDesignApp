@@ -14,9 +14,20 @@ import type {
     SceneLimits
 } from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
-import { partsUnder, type Screenshot, type Shape } from "../drawing";
+import {
+    NOT_ZOOMED,
+    panBy,
+    partsUnder,
+    type Screenshot,
+    type Shape,
+    zoomAt
+} from "../drawing";
 import { outlineAround } from "../guides";
-import { dragAction, wheelZoomsInToward } from "../mouse-controls";
+import {
+    DEFAULT_MOUSE_CONTROLS,
+    dragAction,
+    wheelZoomsInToward
+} from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
 import { DrawingEditor } from "./drawing-editor";
 
@@ -356,6 +367,7 @@ it("draws on a screenshot, and takes it back", async () => {
         <DrawingEditor
             screenshot={screenshot}
             shapes={[]}
+            mouse={DEFAULT_MOUSE_CONTROLS}
             onDone={onDone}
             onCancel={vi.fn()}
         />
@@ -378,6 +390,53 @@ it("draws on a screenshot, and takes it back", async () => {
     ]);
 });
 
+it("draws a line where it's seen while zoomed in", async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    HTMLElement.prototype.setPointerCapture = vi.fn();
+    const onDone = vi.fn();
+    renderWithProviders(
+        <DrawingEditor
+            screenshot={screenshot}
+            shapes={[]}
+            mouse={DEFAULT_MOUSE_CONTROLS}
+            onDone={onDone}
+            onCancel={vi.fn()}
+        />
+    );
+    fireEvent.click(await screen.findByText("Line"));
+    const canvas = document.querySelector("canvas")!;
+    const frame = canvas.parentElement!.parentElement!.parentElement!;
+    frame.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    expect(screen.queryByText("Zoom to fit")).toBeNull();
+    // Onshape's wheel zooms in rolled away
+    fireEvent.wheel(frame, { deltaY: -500, clientX: 0, clientY: 0 });
+    expect(screen.getByText("Zoom to fit")).toBeDefined();
+
+    canvas.getBoundingClientRect = () => new DOMRect(0, 0, 400, 400);
+    fireEvent.pointerDown(canvas, { button: 1, clientX: 40, clientY: 40 });
+    fireEvent.pointerMove(canvas, { clientX: 20, clientY: 40 });
+    fireEvent.pointerUp(canvas, { button: 1 });
+    fireEvent.pointerDown(canvas, { button: 0, clientX: 40, clientY: 80 });
+    fireEvent.pointerMove(canvas, { clientX: 200, clientY: 80 });
+    fireEvent.pointerUp(canvas, { button: 0 });
+    fireEvent.click(screen.getByText("Done"));
+    expect(onDone).toHaveBeenCalledWith([
+        expect.objectContaining({ kind: "line", from: [10, 20], to: [50, 20] })
+    ]);
+});
+
+it("zooms a picture in toward the pointer, and never past its edges", () => {
+    const frame: [number, number] = [100, 100];
+    const near = zoomAt(NOT_ZOOMED, 2, [50, 50], frame);
+    expect(near).toEqual({ scale: 2, x: -50, y: -50 });
+    expect(panBy(near, [500, -500], frame)).toEqual({
+        scale: 2,
+        x: 0,
+        y: -100
+    });
+    expect(zoomAt(near, 0.1, [0, 0], frame)).toEqual(NOT_ZOOMED);
+});
+
 it("finds the parts a drawing is about", () => {
     const color = "red";
     const under = (shape: Shape) => partsUnder([shape], screenshot);
@@ -387,6 +446,9 @@ it("finds the parts a drawing is about", () => {
     expect(under({ kind: "box", color, from: [48, 100], to: [0, 0] })).toEqual([
         "Left"
     ]);
+    expect(
+        under({ kind: "line", color, from: [10, 10], to: [90, 10] })
+    ).toEqual(["Left", "Right"]);
     // Mostly within neither, so the most seen
     expect(
         under({ kind: "circle", color, from: [40, 40], to: [80, 80] })

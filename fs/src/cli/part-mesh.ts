@@ -162,6 +162,8 @@ const HIGHLIGHT_COLORS: Record<string, Color> = {
 };
 // Fine enough for a body of any size a part is
 const HIGHLIGHT_DEFLECTION = 5e-5;
+/** In meters, so that a long arc in a large plate looks round. */
+const LARGE_DEFLECTION = 1.2e-5;
 
 /**
  * What a top level feature shows: its error entities, and every debug entity. Undefined with none. Points and mate
@@ -278,7 +280,7 @@ export function meshPart(model: GeometryModel, quality = 1, defaults: readonly C
 /** Meshes solids no feature made, in one color. */
 export function meshSolids(solids: Solids, handles: readonly number[], color: Color, metallic: number): PartMesh {
     const bounds = solids.bounds(handles);
-    const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075;
+    const deflection = Math.min((norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075, LARGE_DEFLECTION);
     const groups = new Primitives();
     for (const handle of handles) for (const face of solids.mesh(handle, deflection, 0.15).values()) groups.add(color, face);
     const edges = handles.flatMap((handle) => drawnEdges({ solids }, handle, deflection, 1));

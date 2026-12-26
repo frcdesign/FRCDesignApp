@@ -1,4 +1,8 @@
-import type { PartMesh, Primitive } from "../../../fs/src/cli/part-mesh.ts";
+import type {
+    Highlights,
+    PartMesh,
+    Primitive
+} from "../../../fs/src/cli/part-mesh.ts";
 import { directionFrom, type Frame, pointFrom, type Vec3 } from "./frames.ts";
 import type { Assembly, Model } from "./load.ts";
 
@@ -15,11 +19,15 @@ function each(
     return moved;
 }
 
-/** Every part of an assembly in one mesh, in meters as `render` takes it. */
+/**
+ * Every part of an assembly in one mesh, in meters as `render` takes it. What's see-through is a highlight, the only thing
+ * `render` blends.
+ */
 export function posedMesh({ parts, placed }: Assembly, pose: string): PartMesh {
     const frames = placed(pose);
     const primitives: Primitive[] = [];
     const edges: Vec3[][] = [];
+    const clear: Highlights = { primitives: [], lines: [], occluded: true };
     const least: Vec3 = [Infinity, Infinity, Infinity];
     const most: Vec3 = [-Infinity, -Infinity, -Infinity];
     parts.forEach(({ model }, i) => {
@@ -31,14 +39,18 @@ export function posedMesh({ parts, placed }: Assembly, pose: string): PartMesh {
         const point = (p: Vec3) => pointFrom(inMeters, p);
         for (const { color, positions, normals, indices } of model.mesh
             .primitives) {
-            primitives.push({
+            const isClear = color[3] < 1;
+            (isClear ? clear.primitives : primitives).push({
                 color,
                 positions: each(positions, point),
                 normals: each(normals, (normal) => directionFrom(at, normal)),
                 indices
             });
         }
-        for (const edge of model.mesh.edges) edges.push(edge.map(point));
+        const drawn = model.mesh.edges.map((edge) => edge.map(point));
+        edges.push(...drawn);
+        const seen = model.mesh.primitives.find(({ color }) => color[3] < 1);
+        if (seen) clear.lines.push({ color: seen.color, edges: drawn });
         const bounds = meshBounds(model, at);
         for (const axis of [0, 1, 2]) {
             least[axis] = Math.min(least[axis], bounds[0][axis] / MM);
@@ -48,6 +60,7 @@ export function posedMesh({ parts, placed }: Assembly, pose: string): PartMesh {
     return {
         primitives,
         edges,
+        highlights: clear.primitives.length ? clear : undefined,
         mateConnectors: [],
         bounds: [least, most],
         metallic: 0

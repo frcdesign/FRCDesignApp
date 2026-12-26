@@ -6,39 +6,45 @@
         "Axle": {
             "shape": "shaft",
             "stock": "WCP-0915",
-            "length": 27.126,
+            "length": 27.626,
             "bore": 0.201,
             "boreDepth": 1,
             "tap": "1/4-20",
-            "at": [-13.563, 0, 0],
+            "at": [-13.813, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "connectors": {
                 "wheels": {
                     "at": [
                         [0, 0, 1.813],
-                        [0, 0, 4.163],
-                        [0, 0, 6.513],
-                        [0, 0, 8.863],
-                        [0, 0, 11.213],
-                        [0, 0, 13.563],
-                        [0, 0, 15.913],
-                        [0, 0, 18.263],
-                        [0, 0, 20.613],
-                        [0, 0, 22.963],
-                        [0, 0, 25.313]
+                        [0, 0, 4.213],
+                        [0, 0, 6.613],
+                        [0, 0, 9.013],
+                        [0, 0, 11.413],
+                        [0, 0, 13.813],
+                        [0, 0, 16.213],
+                        [0, 0, 18.613],
+                        [0, 0, 21.013],
+                        [0, 0, 23.413],
+                        [0, 0, 25.813]
                     ]
                 },
-                "inner": {
+                "before": {
                     "at": [
-                        [0, 0, 16.418],
-                        [0, 0, 10.068]
+                        [0, 0, 9.518],
+                        [0, 0, 16.718]
                     ]
                 },
-                "outer": {
+                "after": {
                     "at": [
-                        [0, 0, 17.3805],
-                        [0, 0, 9.368]
+                        [0, 0, 9.968],
+                        [0, 0, 17.168]
+                    ]
+                },
+                "drums": {
+                    "at": [
+                        [0, 0, 0.363],
+                        [0, 0, 26.863]
                     ]
                 }
             }
@@ -53,7 +59,7 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 1.34,
+            "length": 1.39,
             "material": "polycarbonate",
             "on": [
                 "Axle.wheels#1",
@@ -68,62 +74,52 @@
             "at": [0, 0, 0.505],
             "fixedTo": ["Axle"]
         },
-        "Inner Support Spacers": {
+        "Left Support Spacers": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.64,
+            "length": 0.1275,
             "material": "polycarbonate",
-            "on": "Axle.inner",
+            "on": "Axle.before",
             "fixedTo": ["Axle"]
         },
-        "Outer Support Spacers": {
+        "Right Support Spacers": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.3775,
+            "length": 0.94,
             "material": "polycarbonate",
-            "on": "Axle.outer",
+            "on": "Axle.after",
             "fixedTo": ["Axle"]
         },
-        "Friction Disc": {
-            "shape": "shaft",
-            "category": "plate",
-            "profile": "round",
-            "across": 1.5,
-            "bore": 0.64,
-            "length": 0.125,
-            "material": "acetal",
-            "on": "Axle",
-            "at": [0, 0, 0.315],
+        "Drums": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1,
+                    "length": 0.4
+                }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "on": "Axle.drums",
             "fixedTo": ["Axle"]
-        },
-        "Drag Spring": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.875,
-            "bore": 0.64,
-            "length": 0.08,
-            "material": "steel",
-            "on": "Axle",
-            "at": [0, 0, 0.442],
-            "fixedTo": ["Axle"],
-            "buy": {
-                "name": "Wave Spring Washer, for a 5/8 in Shaft",
-                "vendor": "McMaster-Carr"
-            }
         },
         "Left Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.78,
+            "length": 0.54,
             "material": "polycarbonate",
             "on": "Axle",
-            "at": [0, 0, 0.528],
+            "at": [0, 0, 0.768],
             "fixedTo": ["Axle"]
         },
         "Right Spacer": {
@@ -131,10 +127,10 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.99,
+            "length": 0.54,
             "material": "polycarbonate",
             "on": "Axle",
-            "at": [0, 0, 25.818],
+            "at": [0, 0, 26.318],
             "fixedTo": ["Axle"]
         },
         "End Washers": {
@@ -158,5 +154,13 @@
             },
             "on": "End Washers.top"
         }
-    }
+    },
+    "accept": [
+        {
+            "check": "print-bore",
+            "parts": ["Drums"],
+            "why": "They only take the plungers' light drag",
+            "state": "4f53cda1"
+        }
+    ]
 }

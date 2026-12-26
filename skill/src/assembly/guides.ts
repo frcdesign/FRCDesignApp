@@ -10,8 +10,10 @@ export type GuideId =
     | "arm-drives"
     | "bearings"
     | "electronics"
+    | "motors"
     | "outside-frame"
     | "plates"
+    | "prints"
     | "sensing"
     | "simple"
     | "tubes";
@@ -25,6 +27,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Drive a wide arm on both sides, or by one stiff shaft across. A thin one winds up and bends over a long span.",
             "Put the biggest reduction last, so what's before it carries less. Chain suits it, with a way to take up its slack.",
             "To tighten a chain or belt, slide an idler along slots in both plates. Push it at both ends, each with a screw through a short piece of nut strip on the plate's inside, so it can't tilt.",
+            "Make an idler about twice as wide as its chain, so that the chain stays on when something shifts.",
             "Gear it for the speed it needs. Too much gearing is slow, and harder to push back when it's hit.",
             "Give it solid stops at each end of its travel, on the robot's structure rather than something soft, such as a bumper.",
             "Measure where it is with an absolute encoder, on the arm itself or a shaft that turns less than once as it moves."
@@ -45,10 +48,19 @@ export const GUIDES: Record<GuideId, Guide> = {
         points: [
             "Lay the battery and every board flat, low in the robot. A board on edge is hard to reach, hard to wire and easy to hit.",
             "Short of room? Put one device over another on standoffs. That leaves a way for wires underneath, too.",
+            "Turn each motor so that its wires come out toward the inside of the robot, where nothing hits them.",
             "Leave room for wires to bend wherever they leave a device, most of all the thick ones for power.",
             "Put the main breaker where someone can reach it with the robot on the field, and the signal light where it's seen.",
             "Strap the battery to the robot itself, through slots in what it sits on.",
             "Put the IMU near the middle, away from motors and the battery's wires."
+        ]
+    },
+    motors: {
+        title: "Mounting motors",
+        points: [
+            "Make the hole in a motor's plate bigger than its pinion or pulley, so that the motor comes out with it still on. That's quicker at an event, and easier to put together.",
+            "It matters most with another plate across from it, where nothing reaches in between.",
+            "Where the motor's screws leave no room for that, make the other plate's hole big enough instead."
         ]
     },
     "outside-frame": {
@@ -65,15 +77,36 @@ export const GUIDES: Record<GuideId, Guide> = {
         title: "Drawing a plate",
         points: [
             "Place every hole it needs first: bearings, motors, spacers and what mounts it. Only then draw its outline.",
-            "Draw the outline as a string pulled around those holes, with the same wall around each. Let it dip in where a stretch has no holes.",
+            "Draw the outline as a string pulled around all of those holes, with the same wall around each. Let it dip in only to clear something, or where a whole side has nothing in it.",
+            "Go around the whole of a motor in one circle, and run straight lines from it that just touch the circle. Don't pull the edge around its screws. Do the same for anything else that's round, such as a collar.",
             "Join holes that are far apart with arms, rather than one sheet over everything between them.",
             "Give a plate only what it has to hold. One that reaches over to something else may be better as two, or not there at all.",
             "Then push the holes closer together. Turn the motor, fold the gears back over each other, and share spacers. A smaller plate is lighter, stiffer and easier to fit.",
-            "Where that leaves lumps and dips, run its edges as long arcs from one group of holes to the next.",
+            "Where it has to dip in, do it once, in a long arc. Several small dips look lumpy, and are weaker.",
+            "Round every corner on the edge, and where an arc meets a circle or a straight edge, make them tangent.",
+            "Leave no sharp points or thin hooks, which cut hands. End each in a round nub.",
             "Make two plates that do the same job the same plate, even if one has holes it doesn't use.",
+            "A router leaves inside corners round. Where something square fits into one, such as a notch over a tube, give it a dog ear.",
             "Hook a plate over the tube it's on, or rest it on something, so that its screws don't take all the load.",
-            "Pocket a small plate with ribs from hole to hole. For a big one, pick a pattern, such as triangles or squares on their corners, and give each hole a round tab no bigger than its screw needs.",
+            "Pocket a gearbox's plates, and any others that aren't small.",
+            "Run ribs from hole to hole, or to the middle of an arc on the edge. Where that middle is somewhere odd, end one halfway along the arc, or square to a straight edge. Ribs that meet at a point with nothing there look wrong.",
+            "Keep ribs short. Join what's next to each other, and don't cross a plate with one long rib.",
+            "Go by how the ribs look first, and the load second. Each rib divides two pockets. One too close to a wall or another rib only leaves a solid patch between them, so leave it out. Leave nothing much bigger than the rest.",
+            "Only a big plate needs a pattern, such as squares on their corners for a belly pan, ribs side by side, or arcs around a shooter's pivot. Give each hole a round tab no bigger than its screw needs.",
             "Put screw heads on the outside, where a tool gets to them."
+        ]
+    },
+    prints: {
+        title: "3D printing parts",
+        points: [
+            "Don't print a gearbox's plates. They flex under load, and then the gears move apart and skip. Cut them from 1/4 in aluminum.",
+            "Print pulleys, spacers, sensor mounts and other small parts rather than buying or cutting them. It's cheap, quick and any size you like.",
+            "A hex shaft rounds out a printed bore. Press a metal print adapter into the pulley or gear, and make it big enough to leave a thick wall around that.",
+            "Give a printed pulley a flange on each side. Without them the belt walks off its edge, and wears away.",
+            "Hold a motor off its plate with one printed spacer shaped like a C, open where its belt leaves, rather than a standoff on each screw. It's one part, and can reach out past the motor to steady it.",
+            "Buy the metal one where a pulley is too small for an adapter, such as on a motor.",
+            "Printed gears need big teeth, such as 10 DP, an adapter, and more width than metal ones.",
+            "Printed hubs in the ends of a tube, on bearings, make a roller that turns on a shaft that doesn't."
         ]
     },
     sensing: {
@@ -117,7 +150,18 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     imu: "electronics",
     "outside-frame": "outside-frame",
     "piece-sensor": "sensing",
+    "plate-dips": "plates",
+    "plate-motor": "plates",
+    "plate-pockets": "plates",
+    "plate-joins": "plates",
+    "plate-round": "plates",
     "plate-size": "plates",
+    "motor-bore": "motors",
+    "motor-spacer": "prints",
+    "print-bore": "prints",
+    "print-flange": "prints",
+    "print-gearbox": "prints",
+    "print-teeth": "prints",
     "through-screw": "simple",
     "thin-jackshaft": "arm-drives",
     "tube-crush": "tubes",

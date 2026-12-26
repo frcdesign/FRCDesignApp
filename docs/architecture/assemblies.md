@@ -65,6 +65,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **What makes a robot last is a check, not a line in the skill.** An agent acts on
   a finding about its own parts, and skims advice it read earlier. The skill says
   how the file and the commands work.
+- **A finding is fixed for them only where it has one clear answer**: a corner, a
+  hole's or screw's size, a circle around a hub. Its `changes` say what to set,
+  `assembly fix` checks again after, and it puts back any that didn't settle
+  it or made a new problem. What needs judgment is left to a person.
 - **Guidance is apart from problems.** What's a matter of judgment is a
   consideration, worded "Consider", in a list of its own, so nobody has to find
   what's broken among it. The finding stays a sentence; what to weigh is in its

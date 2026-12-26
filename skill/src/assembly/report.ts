@@ -29,7 +29,18 @@ export type CheckId =
     | "outside-frame"
     | "overlap"
     | "piece-sensor"
+    | "plate-dips"
+    | "plate-motor"
+    | "plate-pockets"
+    | "plate-joins"
+    | "plate-round"
     | "plate-size"
+    | "motor-bore"
+    | "motor-spacer"
+    | "print-bore"
+    | "print-flange"
+    | "print-gearbox"
+    | "print-teeth"
     | "reach"
     | "run-fit"
     | "screw-hold"
@@ -51,6 +62,18 @@ export type CheckId =
     | "wire-room"
     | "wiring";
 
+/** What `assembly fix` changes in a file to settle a finding. */
+export interface Change {
+    /** The assembly inside this one whose file it's in, as `Intake/`, or `""` for this one's own. */
+    folder: string;
+    /** From the top of the file, as `["parts", "Arm", "corner"]`. */
+    at: (string | number)[];
+    /** What to put there, or nothing to take it out. */
+    to?: unknown;
+    /** For a screw's length, how much more it needs, in place of `to`. */
+    longerMm?: number;
+}
+
 export interface Finding {
     check: CheckId;
     /**
@@ -67,6 +90,8 @@ export interface Finding {
     guide?: GuideId;
     /** What to change in the file, by its fields' names: for an agent, and never shown to a person. */
     inFile?: string;
+    /** What settles it, where there's one clear answer. */
+    changes?: Change[];
     /** Where, in millimeters. */
     atMm?: [number, number, number];
     /** What its parts are now. `accept` repeats it, so that changing them asks again. */

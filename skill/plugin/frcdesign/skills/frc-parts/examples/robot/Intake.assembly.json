@@ -7,6 +7,18 @@
             "check": "chain-run",
             "parts": ["Pivot Sprocket"],
             "why": "Its chain comes from the gearbox, so it's in Robot"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Centering/Bottom Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Centering/Top Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
         }
     ],
     "parts": {
@@ -20,19 +32,18 @@
             "connectors": {
                 "half": {
                     "at": [
-                        [0, 0, 14.33],
-                        [0, 0, 13.83],
-                        [0, 0, 13.33],
-                        [0, 0, 14.993],
-                        [0, 0, 15.493]
+                        [0, 0, 14.1045],
+                        [0, 0, 13.6045],
+                        [0, 0, 13.1045],
+                        [0, 0, 14.768],
+                        [0, 0, 15.268]
                     ]
                 },
                 "quarter": {
-                    "at": [
-                        [0, 0, 12.955],
-                        [0, 0, 0.138],
-                        [0, 0, 28.48]
-                    ]
+                    "at": [[0, 0, 12.7295]]
+                },
+                "eighth": {
+                    "at": [[0, 0, 15.5805]]
                 }
             }
         },
@@ -40,29 +51,28 @@
             "shape": "plate",
             "thickness": 0.25,
             "material": "polycarbonate",
-            "at": [-13.5, 0, 0],
+            "at": [-13.75, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "corner": 2,
+            "corner": 2.25,
             "outline": {
                 "wall": 0.3,
                 "links": [
-                    ["pivot", "clamp"],
+                    ["pivot", "clamp", [0, 0, 1.41], "motor"],
+                    ["motor", "tube", "jack", "jackPosts"],
+                    [
+                        "top",
+                        "retention#1",
+                        "retention#2",
+                        "crash",
+                        "jack",
+                        "jackPosts#1"
+                    ],
                     {
-                        "arc": [
-                            "pivot",
-                            [-3.75, 1.15, 0.62],
-                            [-7.1927, -0.0302, 0.85]
-                        ]
+                        "arc": ["top", [-8.2625, -1.089, 0.6], "bottom"]
                     },
-                    {
-                        "arc": ["top", [-8.3301, -1.3602, 1], "bottom"]
-                    },
-                    ["top", "retention#1", "retention#2"],
-                    ["bottom", "retention#3", "retention#4"],
-                    [[-7.1927, -0.0302, 0.85], "tube", "motor", "mounts"],
-                    ["motor", "top"],
-                    ["top", "crash"]
+                    [[-8.2625, -1.089, 0.6], "tube"],
+                    ["bottom", "retention#3", "retention#4", "drag"]
                 ]
             },
             "holes": {
@@ -84,21 +94,21 @@
                     "wall": 0.3
                 },
                 "top": {
-                    "at": [-13.21, -2.45],
+                    "at": [-13.3998, -2.2877],
                     "diameter": 1.125,
-                    "wall": 0.41
+                    "wall": 0.25
                 },
                 "bottom": {
                     "at": [-8.65, -6.35],
                     "diameter": 1.125,
-                    "wall": 0.41
+                    "wall": 0.25
                 },
                 "retention": {
                     "at": [
-                        [-13.0781, -1.7422],
-                        [-12.59, -2.8161],
-                        [-9.1078, -5.7943],
-                        [-7.9712, -6.1099]
+                        [-12.8439, -1.8301],
+                        [-13.5796, -1.5905],
+                        [-8.2841, -5.7299],
+                        [-7.9334, -6.4195]
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32",
@@ -106,30 +116,48 @@
                 },
                 "tube": {
                     "at": [
-                        [-6.8127, -0.3552],
-                        [-7.5727, 0.2948]
+                        [-7.3351, -1.1585],
+                        [-7.0101, -0.7785],
+                        [-8.475, -0.1836],
+                        [-8.15, 0.1964]
                     ],
                     "diameter": 0.201,
                     "wall": 0.4
                 },
-                "motor": {
-                    "at": [-10.0743, 0.2173],
-                    "diameter": 0.5
+                "jack": {
+                    "at": [-11.266, 0.7841],
+                    "diameter": 0.266,
+                    "wall": 0.4
                 },
-                "mounts": {
+                "jackPosts": {
                     "at": [
-                        [-9.4264, -0.5444],
-                        [-9.0907, 0.3975],
-                        [-9.7386, 1.1593],
-                        [-10.7222, 0.979]
+                        [-12.3966, 0.9944],
+                        [-10.5351, -0.1038]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.25
+                },
+                "drag": {
+                    "at": [
+                        [-7.5851, -5.9765],
+                        [-7.8511, -5.5529]
                     ],
                     "diameter": 0.201,
                     "wall": 0.25
                 },
                 "crash": {
-                    "at": [-14.6195, -1.937],
+                    "at": [-14.8093, -1.7747],
                     "diameter": 0.266,
                     "wall": 0.35
+                }
+            },
+            "motors": {
+                "motor": {
+                    "motor": "KRAKEN_X60",
+                    "at": [-5.4036, 2.4362],
+                    "bore": 1,
+                    "screws": [90, 120, 180, -90],
+                    "turn": -164.2611
                 }
             }
         },
@@ -137,29 +165,28 @@
             "shape": "plate",
             "thickness": 0.25,
             "material": "polycarbonate",
-            "at": [13.25, 0, 0],
+            "at": [13.5, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "corner": 2,
+            "corner": 2.25,
             "outline": {
                 "wall": 0.3,
                 "links": [
-                    ["pivot", "clamp"],
+                    ["pivot", "clamp", [0, 0, 1.41], "motor"],
+                    ["motor", "tube", "jack", "jackPosts"],
+                    [
+                        "top",
+                        "retention#1",
+                        "retention#2",
+                        "crash",
+                        "jack",
+                        "jackPosts#1"
+                    ],
                     {
-                        "arc": [
-                            "pivot",
-                            [-3.75, 1.15, 0.62],
-                            [-7.1927, -0.0302, 0.85]
-                        ]
+                        "arc": ["top", [-8.2625, -1.089, 0.6], "bottom"]
                     },
-                    {
-                        "arc": ["top", [-8.3301, -1.3602, 1], "bottom"]
-                    },
-                    ["top", "retention#1", "retention#2"],
-                    ["bottom", "retention#3", "retention#4"],
-                    [[-7.1927, -0.0302, 0.85], "tube", "motor", "mounts"],
-                    ["motor", "top"],
-                    ["top", "crash"]
+                    [[-8.2625, -1.089, 0.6], "tube"],
+                    ["bottom", "retention#3", "retention#4", "drag"]
                 ]
             },
             "holes": {
@@ -181,21 +208,21 @@
                     "wall": 0.3
                 },
                 "top": {
-                    "at": [-13.21, -2.45],
+                    "at": [-13.3998, -2.2877],
                     "diameter": 1.125,
-                    "wall": 0.41
+                    "wall": 0.25
                 },
                 "bottom": {
                     "at": [-8.65, -6.35],
                     "diameter": 1.125,
-                    "wall": 0.41
+                    "wall": 0.25
                 },
                 "retention": {
                     "at": [
-                        [-13.0781, -1.7422],
-                        [-12.59, -2.8161],
-                        [-9.1078, -5.7943],
-                        [-7.9712, -6.1099]
+                        [-12.8439, -1.8301],
+                        [-13.5796, -1.5905],
+                        [-8.2841, -5.7299],
+                        [-7.9334, -6.4195]
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32",
@@ -203,30 +230,48 @@
                 },
                 "tube": {
                     "at": [
-                        [-6.8127, -0.3552],
-                        [-7.5727, 0.2948]
+                        [-7.3351, -1.1585],
+                        [-7.0101, -0.7785],
+                        [-8.475, -0.1836],
+                        [-8.15, 0.1964]
                     ],
                     "diameter": 0.201,
                     "wall": 0.4
                 },
-                "motor": {
-                    "at": [-10.0743, 0.2173],
-                    "diameter": 0.5
+                "jack": {
+                    "at": [-11.266, 0.7841],
+                    "diameter": 0.266,
+                    "wall": 0.4
                 },
-                "mounts": {
+                "jackPosts": {
                     "at": [
-                        [-9.4264, -0.5444],
-                        [-9.0907, 0.3975],
-                        [-9.7386, 1.1593],
-                        [-10.7222, 0.979]
+                        [-12.3966, 0.9944],
+                        [-10.5351, -0.1038]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.25
+                },
+                "drag": {
+                    "at": [
+                        [-7.5851, -5.9765],
+                        [-7.8511, -5.5529]
                     ],
                     "diameter": 0.201,
                     "wall": 0.25
                 },
                 "crash": {
-                    "at": [-14.6195, -1.937],
+                    "at": [-14.8093, -1.7747],
                     "diameter": 0.266,
                     "wall": 0.35
+                }
+            },
+            "motors": {
+                "motor": {
+                    "motor": "KRAKEN_X60",
+                    "at": [-5.4036, 2.4362],
+                    "bore": 1,
+                    "screws": [90, 120, 180, -90],
+                    "turn": -164.2611
                 }
             }
         },
@@ -234,13 +279,13 @@
             "on": "Pivot Shaft",
             "fixedTo": ["Pivot Shaft"],
             "partNumber": "WCP-2208",
-            "at": [0, 0, 1.309]
+            "at": [0, 0, 1.059]
         },
         "Right Arm Collar": {
             "on": "Pivot Shaft",
             "fixedTo": ["Pivot Shaft"],
             "partNumber": "WCP-2208",
-            "at": [0, 0, 27.309]
+            "at": [0, 0, 27.559]
         },
         "Collar Screws": {
             "part": "fasteners/screw",
@@ -263,7 +308,7 @@
                 "bore": "HXL",
                 "teeth": "T36_ALUMINUM"
             },
-            "at": [0, 0, 14.639]
+            "at": [0, 0, 14.414]
         },
         "Half Inch Spacers": {
             "partNumber": "WCP-2190",
@@ -275,31 +320,38 @@
             "on": "Pivot Shaft.quarter",
             "fixedTo": ["Pivot Shaft"]
         },
+        "Eighth Inch Spacers": {
+            "partNumber": "WCP-2188",
+            "on": "Pivot Shaft.eighth",
+            "fixedTo": ["Pivot Shaft"]
+        },
         "Left Pivot Spacer": {
             "on": "Pivot Shaft",
             "fixedTo": ["Pivot Shaft"],
             "shape": "shaft",
+            "category": "print",
             "profile": "round",
             "across": 1.6,
             "bore": 1.32,
-            "length": 0.53,
-            "material": "polycarbonate",
-            "at": [0, 0, 0.2775]
+            "length": 0.273,
+            "material": "PETG",
+            "at": [0, 0, 0.281]
         },
         "Right Pivot Spacer": {
             "on": "Pivot Shaft",
             "fixedTo": ["Pivot Shaft"],
             "shape": "shaft",
+            "category": "print",
             "profile": "round",
             "across": 1.6,
             "bore": 1.32,
-            "length": 0.53,
-            "material": "polycarbonate",
-            "at": [0, 0, 27.8105]
+            "length": 0.273,
+            "material": "PETG",
+            "at": [0, 0, 28.064]
         },
         "Top Roller": {
             "assembly": "Top Roller.assembly.json",
-            "at": [0, -13.21, -2.45]
+            "at": [0, -13.3998, -2.2877]
         },
         "Bottom Roller": {
             "assembly": "Bottom Roller.assembly.json",
@@ -337,18 +389,39 @@
                 "pinionTeeth": "12",
                 "pinionLength": "0.75 in"
             },
-            "at": [12, -10.0743, 0.2173],
+            "at": [11.75, -5.4036, 2.4362],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, -0.7617, -0.6479]
+            "xAxis": [0, 0.9692, -0.2463]
         },
-        "Motor Spacers": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.375,
-            "bore": 0.201,
-            "length": 1.25,
-            "material": "aluminum",
-            "on": "Right Arm.mounts.back"
+        "Motor Spacer": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.75,
+            "at": [11.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.2,
+                "links": [
+                    {
+                        "arc": ["mounts#1", "mounts#3", "mounts#4"]
+                    },
+                    ["mounts#2"]
+                ]
+            },
+            "holes": {
+                "mounts": {
+                    "at": [
+                        [-5.1324, 1.4737],
+                        [-4.6874, 1.7383],
+                        [-4.4411, 2.7075],
+                        [-5.6749, 3.3987]
+                    ],
+                    "diameter": 0.201
+                }
+            }
         },
         "Motor Screws": {
             "part": "fasteners/screw",
@@ -357,9 +430,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_75"
+                "length": "IN_2_25"
             },
-            "on": "Right Arm.mounts"
+            "on": "Right Arm.motorScrews"
         },
         "Motor Pulley": {
             "part": "pulleys/pulley",
@@ -371,19 +444,221 @@
                 "width": "MM_9"
             },
             "on": "Roller Motor",
-            "at": [0, 0, 0.8],
+            "at": [0, 0, 0.6125],
             "fixedTo": ["Roller Motor"]
+        },
+        "Jackshaft Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [11.7, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "jack": {
+                    "at": [-11.266, 0.7841],
+                    "diameter": 0.266,
+                    "wall": 0.4
+                },
+                "posts": {
+                    "at": [
+                        [-12.3966, 0.9944],
+                        [-10.5351, -0.1038]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Jackshaft Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.201,
+            "length": 1.55,
+            "material": "aluminum",
+            "on": "Right Arm.jackPosts.back"
+        },
+        "Jackshaft Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": "Right Arm.jackPosts"
+        },
+        "Jackshaft Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Jackshaft Plate.posts.back"
+        },
+        "Transfer Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "name": "motor",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 24,
+                    "flanges": "small"
+                },
+                {
+                    "name": "roller",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [12.0188, -11.266, 0.7841],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Transfer Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Transfer Hub.start", "Transfer Hub.end"]
+        },
+        "Transfer Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.067,
+            "material": "aluminum",
+            "at": [12.1728, -11.266, 0.7841],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Transfer Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.0268,
+            "material": "aluminum",
+            "at": [11.95, -11.266, 0.7841],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Transfer Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.0642,
+            "material": "aluminum",
+            "at": [13.4358, -11.266, 0.7841],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Transfer Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": "Right Arm.jack"
+        },
+        "Transfer Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Jackshaft Plate.jack.back"
+        },
+        "Left Drag Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-13.25, -7.4521, -6.1883],
+            "xAxis": [0, -0.5321, 0.8472],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Drag Plunger": {
+            "shape": "cylinder",
+            "diameter": 0.19,
+            "length": 0.85,
+            "massLb": 0.01,
+            "at": [-13.25, -8.2264, -6.084],
+            "zAxis": [0, 0.8472, 0.5321],
+            "fixedTo": ["Left Drag Strip"],
+            "buy": {
+                "name": "10-32 Spring Plunger, Delrin Nose, Light",
+                "vendor": "Te-Co",
+                "partNumber": "52302",
+                "url": "https://catalog.te-co.com/item/inch-spring-plungers/standard-spring-plungers---steel-body--delrin-nose/52302"
+            }
+        },
+        "Right Drag Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [13.25, -7.4521, -6.1883],
+            "xAxis": [0, -0.5321, 0.8472],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Drag Plunger": {
+            "shape": "cylinder",
+            "diameter": 0.19,
+            "length": 0.85,
+            "massLb": 0.01,
+            "at": [13.25, -8.2264, -6.084],
+            "zAxis": [0, 0.8472, 0.5321],
+            "fixedTo": ["Right Drag Strip"],
+            "buy": {
+                "name": "10-32 Spring Plunger, Delrin Nose, Light",
+                "vendor": "Te-Co",
+                "partNumber": "52302",
+                "url": "https://catalog.te-co.com/item/inch-spring-plungers/standard-spring-plungers---steel-body--delrin-nose/52302"
+            }
+        },
+        "Drag Strip Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Left Arm.drag.back", "Right Arm.drag"]
         },
         "Crash Bar": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
-            "length": 26.5,
+            "length": 27,
             "bore": 0.201,
             "boreDepth": 1,
             "tap": "1/4-20",
             "material": "aluminum",
-            "at": [-13.25, -14.6195, -1.937],
+            "at": [-13.5, -14.8093, -1.7747],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -398,181 +673,214 @@
             },
             "on": ["Left Arm.crash.back", "Right Arm.crash"]
         },
-        "Cross Tube": {
-            "assembly": "Cross Tube.assembly.json",
-            "at": [0, -7.1927, -0.0302],
+        "Centering": {
+            "assembly": "Centering.assembly.json",
+            "at": [0, -7.2226, 0.1269],
             "zAxis": [0, -0.76, 0.65],
             "xAxis": [1, 0, 0]
         },
-        "Tube Screws": {
+        "End Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_75"
+                "length": "IN_0_5"
             },
             "on": ["Left Arm.tube.back", "Right Arm.tube"]
         },
-        "Left Middle Plate": {
+        "Left Top Support": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "polycarbonate",
-            "at": [-3.75, 0, 0],
+            "at": [-4.1, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "corner": 1,
+            "corner": 1.5,
             "outline": {
-                "wall": 0.3,
+                "wall": 0.25,
                 "links": [
                     {
-                        "arc": ["top", [-8.3301, -1.3602, 0.4], "bottom"]
+                        "arc": ["roller", [-11.6089, -0.9245, 0.35], "strips#1"]
                     },
-                    [
-                        [-8.3301, -1.3602, 0.4],
-                        [-6.7902, -1.0982, 0.3],
-                        [-8.3101, 0.2018, 0.3],
-                        "strip"
-                    ]
+                    ["roller", "drag"],
+                    ["drag#1", "strips#2"],
+                    ["strips", [-9.152, -0.052, 0.1], [-8.5995, 0.594, 0.1]]
                 ]
             },
-            "cutouts": [
-                {
-                    "outline": [
-                        [-6.7555, -1.0884],
-                        [-8.3058, 0.2376],
-                        [-7.3179, 1.3927],
-                        [-5.7676, 0.0668]
-                    ],
-                    "corner": 0.0625
-                }
-            ],
             "holes": {
-                "top": {
-                    "at": [-13.21, -2.45],
-                    "diameter": 1.125,
-                    "wall": 0.3
+                "roller": {
+                    "at": [-13.3998, -2.2877],
+                    "diameter": 1.125
                 },
-                "bottom": {
-                    "at": [-8.65, -6.35],
-                    "diameter": 1.125,
-                    "wall": 0.3
-                },
-                "strip": {
+                "drag": {
                     "at": [
-                        [-7.8702, -0.4377],
-                        [-8.2501, -0.1127]
+                        [-13.196, -1.1777],
+                        [-12.7362, -1.3749]
                     ],
                     "diameter": 0.201,
                     "wall": 0.25
+                },
+                "strips": {
+                    "at": [
+                        [-9.1685, 0.1595],
+                        [-8.8435, 0.5395]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
                 }
             }
         },
-        "Right Middle Plate": {
+        "Right Top Support": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "polycarbonate",
-            "at": [3.5, 0, 0],
+            "at": [3.1, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "corner": 1,
+            "corner": 1.5,
             "outline": {
-                "wall": 0.3,
+                "wall": 0.25,
                 "links": [
                     {
-                        "arc": ["top", [-8.3301, -1.3602, 0.4], "bottom"]
+                        "arc": ["roller", [-11.6089, -0.9245, 0.35], "strips#1"]
                     },
-                    [
-                        [-8.3301, -1.3602, 0.4],
-                        [-6.7902, -1.0982, 0.3],
-                        [-8.3101, 0.2018, 0.3],
-                        "strip"
-                    ]
+                    ["roller", "drag"],
+                    ["drag#1", "strips#2"],
+                    ["strips", [-9.152, -0.052, 0.1], [-8.5995, 0.594, 0.1]]
                 ]
             },
-            "cutouts": [
-                {
-                    "outline": [
-                        [-6.7555, -1.0884],
-                        [-8.3058, 0.2376],
-                        [-7.3179, 1.3927],
-                        [-5.7676, 0.0668]
-                    ],
-                    "corner": 0.0625
-                }
-            ],
             "holes": {
-                "top": {
-                    "at": [-13.21, -2.45],
-                    "diameter": 1.125,
-                    "wall": 0.3
+                "roller": {
+                    "at": [-13.3998, -2.2877],
+                    "diameter": 1.125
                 },
-                "bottom": {
-                    "at": [-8.65, -6.35],
-                    "diameter": 1.125,
-                    "wall": 0.3
-                },
-                "strip": {
+                "drag": {
                     "at": [
-                        [-7.8702, -0.4377],
-                        [-8.2501, -0.1127]
+                        [-13.196, -1.1777],
+                        [-12.7362, -1.3749]
                     ],
                     "diameter": 0.201,
                     "wall": 0.25
+                },
+                "strips": {
+                    "at": [
+                        [-9.1685, 0.1595],
+                        [-8.8435, 0.5395]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                }
+            }
+        },
+        "Left Bottom Support": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [-4.1, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "corner": 1.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    {
+                        "arc": ["roller", [-7.5811, -4.3693, 0.35], "strips#1"]
+                    },
+                    ["roller", "drag"],
+                    ["drag#1", "strips#2"],
+                    ["strips", [-7.1001, -1.8069, 0.1], [-6.5476, -1.1609, 0.1]]
+                ]
+            },
+            "holes": {
+                "roller": {
+                    "at": [-8.65, -6.35],
+                    "diameter": 1.125
+                },
+                "drag": {
+                    "at": [
+                        [-7.5851, -5.9765],
+                        [-7.8511, -5.5529]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.25
+                },
+                "strips": {
+                    "at": [
+                        [-6.8886, -1.7904],
+                        [-6.5636, -1.4104]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                }
+            }
+        },
+        "Right Bottom Support": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [3.1, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "corner": 1.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    {
+                        "arc": ["roller", [-7.5811, -4.3693, 0.35], "strips#1"]
+                    },
+                    ["roller", "drag"],
+                    ["drag#1", "strips#2"],
+                    ["strips", [-7.1001, -1.8069, 0.1], [-6.5476, -1.1609, 0.1]]
+                ]
+            },
+            "holes": {
+                "roller": {
+                    "at": [-8.65, -6.35],
+                    "diameter": 1.125
+                },
+                "drag": {
+                    "at": [
+                        [-7.5851, -5.9765],
+                        [-7.8511, -5.5529]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.25
+                },
+                "strips": {
+                    "at": [
+                        [-6.8886, -1.7904],
+                        [-6.5636, -1.4104]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
                 }
             }
         },
         "Middle Bearings": {
             "partNumber": "WCP-0783",
             "on": [
-                "Left Middle Plate.top.back",
-                "Right Middle Plate.top",
-                "Left Middle Plate.bottom.back",
-                "Right Middle Plate.bottom"
+                "Left Top Support.roller.back",
+                "Right Top Support.roller.back",
+                "Left Bottom Support.roller.back",
+                "Right Bottom Support.roller.back"
             ]
         },
-        "Left Nut Strip": {
-            "shape": "nutStrip",
-            "stock": "WCP-2495",
-            "length": 1.25,
-            "at": [-3.25, -7.4902, -0.7627],
-            "xAxis": [0, -0.76, 0.65],
-            "zAxis": [0, -0.65, -0.76]
-        },
-        "Right Nut Strip": {
-            "shape": "nutStrip",
-            "stock": "WCP-2495",
-            "length": 1.25,
-            "at": [3.25, -7.4902, -0.7627],
-            "xAxis": [0, -0.76, 0.65],
-            "zAxis": [0, -0.65, -0.76]
-        },
-        "Middle Plate Screws": {
+        "Support Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
-            },
-            "on": ["Left Middle Plate.strip.back", "Right Middle Plate.strip"]
-        },
-        "Middle Tube Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1_25"
+                "length": "IN_0_5"
             },
             "on": [
-                "Cross Tube/Tube.left2#20",
-                "Cross Tube/Tube.left3#20",
-                "Cross Tube/Tube.left2#33",
-                "Cross Tube/Tube.left3#33"
+                "Left Top Support.strips.back",
+                "Right Top Support.strips.back",
+                "Left Bottom Support.strips.back",
+                "Right Bottom Support.strips.back"
             ]
         },
         "Coral": {
@@ -583,16 +891,29 @@
             "length": 11.875,
             "material": "pvc",
             "gamePiece": true,
-            "at": [-5.9375, -10.28, -3.64],
+            "at": [-5.9375, -10.3749, -3.5589],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         }
     },
     "runs": {
+        "Motor Belt": {
+            "type": "belt",
+            "around": ["Motor Pulley", "Transfer Hub.motor"],
+            "teeth": 80,
+            "width": 0.354,
+            "buy": {
+                "name": "80t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0621",
+                "url": "https://wcproducts.com/products/wcp-0621"
+            }
+        },
         "Roller Belt": {
             "type": "belt",
-            "around": ["Motor Pulley", "Top Roller/Pulley"],
+            "around": ["Transfer Hub.roller", "Top Roller/Pulley"],
             "teeth": 60,
+            "width": 0.354,
             "buy": {
                 "name": "60t x 9mm Wide Timing Belt (HTD 5mm)",
                 "vendor": "West Coast Products",
@@ -604,18 +925,35 @@
     "folders": {
         "Drive": [
             "Roller Motor",
-            "Motor Spacers",
+            "Motor Spacer",
             "Motor Screws",
-            "Motor Pulley"
+            "Motor Pulley",
+            "Jackshaft Plate",
+            "Jackshaft Spacers",
+            "Jackshaft Plate Screws",
+            "Jackshaft Plate Nuts",
+            "Transfer Hub",
+            "Transfer Bearings",
+            "Transfer Inner Spacer",
+            "Transfer Lower Spacer",
+            "Transfer Upper Spacer",
+            "Transfer Screw",
+            "Transfer Nut"
+        ],
+        "Bottom Roller Drag": [
+            "Left Drag Strip",
+            "Right Drag Strip",
+            "Left Drag Plunger",
+            "Right Drag Plunger",
+            "Drag Strip Screws"
         ],
         "Middle Supports": [
-            "Left Middle Plate",
-            "Right Middle Plate",
-            "Left Nut Strip",
-            "Right Nut Strip",
+            "Left Top Support",
+            "Right Top Support",
+            "Left Bottom Support",
+            "Right Bottom Support",
             "Middle Bearings",
-            "Middle Plate Screws",
-            "Middle Tube Screws"
+            "Support Screws"
         ],
         "Arms": [
             "Left Arm",
@@ -631,6 +969,7 @@
             "Pivot Sprocket",
             "Half Inch Spacers",
             "Quarter Inch Spacers",
+            "Eighth Inch Spacers",
             "Left Pivot Spacer",
             "Right Pivot Spacer"
         ]

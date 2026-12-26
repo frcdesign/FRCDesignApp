@@ -1,7 +1,7 @@
 import type { Units } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
 import { add } from "./frames.ts";
-import { eachFile, partsNamed } from "./names.ts";
+import { aroundNamed, eachFile, partsNamed } from "./names.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
 import { isShaft } from "./shaft-slide.ts";
 import { besideAxis, length, middleOf, type World } from "./world.ts";
@@ -22,9 +22,9 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
     const inRun = new Set<Part>();
     for (const { file, folder } of eachFile(assembly)) {
         for (const [name, run] of Object.entries(file.runs ?? {})) {
-            const around = run.around.flatMap((each) =>
-                partsNamed(assembly, folder + each)
-            );
+            const around = run.around
+                .flatMap((each) => aroundNamed(assembly, folder + each))
+                .map(({ part }) => part);
             around.forEach((part) => inRun.add(part));
             if (run.type !== "chain" || run.tensioner) continue;
             findings.push({
@@ -174,7 +174,7 @@ function widthOf({ part }: World): number {
     return Math.min(...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis]));
 }
 
-/** The library parts of some sets that turn with a shaft, and how far along it each is. */
+/** The parts of some sets that turn with a shaft, and how far along it each is. */
 function turnedBy(
     shaft: World,
     worlds: readonly World[],
@@ -183,7 +183,12 @@ function turnedBy(
     const { origin, z } = shaft.at;
     const long = shaft.part.model.geometry.bounds[1][2];
     return worlds.flatMap((world) => {
-        if (!sets.test(world.part.model.part ?? "")) return [];
+        const {
+            model,
+            entry: { entry }
+        } = world.part;
+        const made = "shape" in entry ? `${entry.shape}s/` : "";
+        if (!sets.test(model.part ?? made)) return [];
         const at = besideAxis(
             {
                 radius: 0,

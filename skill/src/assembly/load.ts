@@ -1,3 +1,5 @@
+import { type MotorFace, withMotors } from "./mounts.ts";
+import { acrossThread } from "./clearance.ts";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { Evaluator } from "../../../fs/src/eval/index.ts";
@@ -37,13 +39,14 @@ import {
 } from "./frames.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
 import { readSettings, type Settings } from "./settings.ts";
-import { eachFile, partsNamed } from "./names.ts";
+import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
 import { frameOfRun, type RunPart, runParts } from "./runs.ts";
 import {
-    gearConnectors,
-    gearIn,
+    isOperation,
     makeShape,
+    operationConnectors,
+    operationShape,
     wholePlate,
     MM_IN,
     blankOf
@@ -161,7 +164,7 @@ const MATERIALS: Record<string, { density: number; color: Color }> = {
     "stainless steel": { density: 8000, color: [0.66, 0.68, 0.7, 1] },
     titanium: { density: 4430, color: [0.6, 0.6, 0.62, 1] },
     brass: { density: 8500, color: [0.79, 0.66, 0.37, 1] },
-    polycarbonate: { density: 1200, color: [0.5, 0.72, 0.88, 1] },
+    polycarbonate: { density: 1200, color: [0.95, 0.96, 0.97, 0.5] },
     acrylic: { density: 1180, color: [0.78, 0.87, 0.92, 1] },
     acetal: { density: 1410, color: [0.92, 0.92, 0.9, 1] },
     hdpe: { density: 950, color: [0.93, 0.93, 0.93, 1] },
@@ -245,7 +248,7 @@ export class Loader {
             return [
                 ...at,
                 ...runs.map(({ around }) =>
-                    frameOfRun(around, (part) => at[indexOf.get(part)!])
+                    frameOfRun(around, ({ part }) => at[indexOf.get(part)!])
                 )
             ];
         };
@@ -285,9 +288,17 @@ export class Loader {
         }
         const file = parseAssembly(readText(path), path);
         if (!paths.includes(path)) paths.push(path);
-        for (const [name, entry] of Object.entries(file.parts)) {
+        for (const [name, written] of Object.entries(file.parts)) {
             const id = folder + name;
             const { units } = file;
+            const entry =
+                "shape" in written && written.shape === "plate"
+                    ? explained(id, () =>
+                          withMotors(written, units, (motor) =>
+                              this.motorFace(id, motor)
+                          )
+                      )
+                    : written;
             const own = ownConnectors(entry, units);
             const made: Entry = { id, folder, entry, units, connectors: own };
             entries.set(id, made);
@@ -339,6 +350,21 @@ export class Loader {
         return own === undefined && !bought
             ? model
             : { ...model, ...bought, massGrams: own ?? model.massGrams };
+    }
+
+    private motorFace(id: string, motor: string): MotorFace {
+        const { taps, geometry } = this.libraryPart(id, {
+            part: "blockMotors/blockMotor",
+            choices: { motor }
+        });
+        const [{ thread }] = taps;
+        // Its power connector sticks out toward +X
+        const [[left]] = geometry.bounds;
+        return {
+            radius: -left,
+            screws: taps.map(({ at: { origin } }) => [origin[0], origin[1]]),
+            screw: acrossThread(thread)
+        };
     }
 
     private kept(key: string, make: () => Model): Model {
@@ -431,18 +457,35 @@ export class Loader {
     ): Model {
         const key = JSON.stringify([units, { ...entry, ...NOWHERE }]);
         return this.kept(key, () => {
-            if (entry.shape === "gear") {
-                const name = shapeName(entry, units);
-                const gear = gearIn(entry, units);
-                return {
-                    ...modelFrom(
-                        key,
-                        entry,
-                        explained(id, () => this.operations.gear(gear)),
-                        id
+            if (isOperation(entry)) {
+                const { operations } = this;
+                const sold =
+                    entry.shape === "printAdapter"
+                        ? explained(id, () =>
+                              operations.adapterSold(entry.adapter)
+                          )
+                        : undefined;
+                const model = modelFrom(
+                    key,
+                    entry,
+                    explained(id, () =>
+                        operationShape(operations, entry, units)
                     ),
-                    name,
-                    connectors: gearConnectors(entry, units)
+                    id
+                );
+                const [low, high] = model.geometry.bounds;
+                return {
+                    ...model,
+                    name: shapeName(entry, units),
+                    vendor: sold?.vendor,
+                    partNumber: sold?.partNumber,
+                    url: sold?.url,
+                    connectors: operationConnectors(
+                        operations,
+                        entry,
+                        [low[2], high[2]],
+                        units
+                    )
                 };
             }
             const blank =
@@ -658,6 +701,12 @@ function shapeName(
             return `${entry.stock} nut strip, ${entry.length} ${units} long`;
         case "gear":
             return `${entry.teeth}t${of} gear, ${entry.pitch} DP`;
+        case "pulley":
+            return `${entry.teeth}t${of} pulley, ${entry.belt}`;
+        case "hub":
+            return `Printed hub`;
+        case "printAdapter":
+            return `3D print adapter, ${entry.adapter}`;
         case "box":
         case "cylinder":
             return `Mockup ${entry.shape}`;
@@ -741,7 +790,7 @@ function checkNames(
             const isAssembly = assembly.assemblies.some(
                 ({ id }) => id === folder + name
             );
-            if (partsNamed(assembly, folder + name).length) continue;
+            if (aroundNamed(assembly, folder + name).length) continue;
             if (isAssembly && what.endsWith("measures")) continue;
             throw new PartsError(
                 `${what} names ${folder}${name}, which isn't a part`

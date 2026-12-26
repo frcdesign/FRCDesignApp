@@ -26,11 +26,14 @@ import { Solids } from "../../../fs/src/eval/solids.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check } from "./checks.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
+import { fix } from "./fix.ts";
 import { type Assembly, Loader } from "./load.ts";
 import type { Finding } from "./report.ts";
+import { posedMesh } from "./posed-mesh.ts";
 import type { SceneUpdate } from "./scene.ts";
 import type { PlacedComment } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
+import { isInside, trussOf, trussPockets } from "./outline.ts";
 import { overlap, overlaps } from "./overlap.ts";
 import { type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
@@ -883,7 +886,7 @@ it("counts what's in an assembly once for each", () => {
         ])
     ).toEqual([
         [11, "WCP-1297"],
-        [1, "WCP-0564"],
+        [1, "WCP-1121"],
         [2, undefined],
         [2, undefined]
     ]);
@@ -985,6 +988,292 @@ describe("considering how it's made and put together", () => {
         expect(messages({ corner: undefined, material: "PLA" })).toEqual([]);
     });
 
+    it("finds sharp points where a notch meets a plate's edge", () => {
+        const notched = (low: number, slant: number) =>
+            found({
+                A: plate({
+                    corner: 0.1,
+                    fixedTo: ["A"],
+                    cutouts: [
+                        {
+                            corner: 0.0625,
+                            outline: [
+                                [1.5, low],
+                                [2.5, low],
+                                [2.5 + slant, 9],
+                                [1.5 + slant, 9]
+                            ]
+                        }
+                    ]
+                })
+            });
+        expect(notched(1.5, 0)).toEqual([]);
+        expect(notched(1.5, 14)).toEqual(["sharp-corner A"]);
+    });
+
+    it("finds where a drawn plate's edge isn't smooth", () => {
+        const holes = {
+            a: { at: [0, 0], diameter: 1 },
+            b: { at: [4, 0], diameter: 0.201 }
+        };
+        const joins = (changes: object) =>
+            found({
+                A: plate({
+                    holes,
+                    corner: undefined,
+                    outline: { wall: 0.25, links: [["a", "b"]] },
+                    fixedTo: ["A"],
+                    ...changes
+                })
+            }).filter((each) => /plate-joins|sharp-corner/.test(each));
+        expect(joins({})).toEqual([]);
+        // An arc is tangent to the circles it joins
+        const arc = { arc: ["a", [2.5, 1, 0.3], "b"] };
+        expect(joins({ outline: { wall: 0.25, links: [arc] } })).toEqual([]);
+        // A bump with short sides, until what's beside it is round enough to meet it
+        const bump = (corner: number) =>
+            joins({
+                corner,
+                holes: { ...holes, c: { at: [2, 0.8], diameter: 0.201 } },
+                outline: {
+                    wall: 0.25,
+                    links: [
+                        ["a", "b"],
+                        ["c", [2, 0, 0.3]]
+                    ]
+                }
+            });
+        expect(bump(0.1)).toEqual(["plate-joins A"]);
+        expect(bump(1)).toEqual([]);
+        const outline = [
+            [1.5, 0.2],
+            [2.5, 0.2],
+            [2.5, 3],
+            [1.5, 3]
+        ];
+        expect(joins({ cutouts: [{ outline, corner: 0.0625 }] })).toEqual([]);
+    });
+
+    it("fixes what has one clear answer, and leaves the rest of the file alone", () => {
+        const text = `{
+    "format": 1, "name": "Test", "units": "in",
+    "parts": {
+        "Base": { "shape": "plate", "material": "aluminum", "thickness": 0.25, "outline": [[0, 0], [4, 0], [4, 2], [0, 2]],
+            "holes": { "m": { "at": [[1, 1], [3, 1]], "diameter": 0.188 } }, "fixedTo": ["Base"] },
+        "Bolts": { "part": "fasteners/screw", "on": "Base.m",
+            "choices": { "vendor": "GENERIC", "size": "NO_10_32", "head": "BUTTON", "finish": "BLACK", "length": "IN_0_375" } },
+        "Nuts": { "part": "fasteners/nut", "on": "Base.m.back", "choices": { "vendor": "GENERIC", "size": "NO_10_32", "type": "NYLOCK" } }
+    },
+    "accept": [{ "check": "overlap", "parts": ["Base", "Nuts"], "why": "Gone" }]
+}
+`;
+        const path = save("fix.assembly.json", text);
+        const { fixed, putBack, findings } = fix(loader, library, path);
+        const fields = fixed.map(({ field, to }) => [field, to]);
+        expect(fields).toContainEqual(["parts.Base.corner", 0.125]);
+        expect(fields).toContainEqual(["parts.Base.holes.m.diameter", 0.201]);
+        expect(fields).toContainEqual(["accept.0", undefined]);
+        expect(putBack).toEqual([]);
+        expect(findings).toEqual([]);
+        const [screws] = fields.filter(([field]) =>
+            String(field).includes("length")
+        );
+        expect(screws).toEqual(["parts.Bolts.choices.length", "IN_0_5"]);
+        const after = readFileSync(path, "utf8");
+        expect(after).toContain('"outline": [[0, 0], [4, 0], [4, 2], [0, 2]],');
+        expect(fix(loader, library, path).fixed).toEqual([]);
+        expect(readFileSync(path, "utf8")).toBe(after);
+    });
+
+    it("puts back a fix that makes a new problem", () => {
+        const pulley = {
+            shape: "pulley",
+            belt: "5mm HTD",
+            beltWidth: 0.354,
+            teeth: 18,
+            material: "PETG",
+            fixedTo: ["Pulley"]
+        };
+        // Right against it, where flanges would go
+        const beside = plate({
+            at: [0, 0, 0.225],
+            holes: { m: { at: [2, 1], diameter: 0.201 } },
+            fixedTo: ["Beside"]
+        });
+        const parts = { Pulley: pulley, Beside: beside };
+        const text = JSON.stringify({
+            format: 1,
+            name: "Test",
+            units: "in",
+            parts
+        });
+        const path = save("fix.assembly.json", text);
+        const { fixed, putBack } = fix(loader, library, path);
+        expect(fixed).toEqual([]);
+        expect(putBack.map(({ field }) => field)).toEqual([
+            "parts.Pulley.flanges"
+        ]);
+        expect(readFileSync(path, "utf8")).toBe(text);
+    });
+
+    it("pockets a thick aluminum plate between its holes", () => {
+        const solid = {
+            shape: "plate",
+            material: "aluminum",
+            thickness: 0.25,
+            outline: { wall: 0.3 },
+            holes: {
+                bearings: {
+                    at: [
+                        [0, 0],
+                        [5, 0],
+                        [2.5, 4]
+                    ],
+                    diameter: 1.125
+                }
+            },
+            fixedTo: ["Plate"]
+        };
+        const parts = { Plate: solid };
+        expect(found(parts)).toContain("plate-pockets Plate");
+        expect(found({ Plate: { ...solid, thickness: 0.125 } })).toEqual([]);
+        const file = { format: 1, name: "Test", units: "in", parts };
+        const path = save("fix.assembly.json", JSON.stringify(file));
+        const before = check(loader.load(path)).massGrams;
+        const { guidance, massGrams } = fix(loader, library, path);
+        expect(guidance).toEqual([]);
+        expect(massGrams).toBeLessThan(before * 0.85);
+        const [pocket] = trussPockets({
+            loops: [
+                [
+                    [-1, -1],
+                    [6, -1],
+                    [6, 5],
+                    [-1, 5]
+                ]
+            ],
+            holes: [
+                { center: [0, 0], radius: 0.5 },
+                { center: [5, 0], radius: 0.5 },
+                { center: [2.5, 4], radius: 0.5 }
+            ],
+            wall: 0.25,
+            tab: 0.2,
+            rib: 0.25,
+            corner: 0.125
+        }).filter((loop) => isInside(loop, [2.5, 1.5]));
+        // The holes, and the ribs between them, are left
+        expect(isInside(pocket, [2.5, 0])).toBe(false);
+        expect(isInside(pocket, [1.25, 2])).toBe(false);
+        expect(isInside(pocket, [0.5, 0.4])).toBe(false);
+    });
+
+    it("only puts a rib where there's room for a pocket on both sides", () => {
+        const sizes = { wall: 0.25, tab: 0.2, rib: 0.25, corner: 0.125 };
+        const long = (apart: number) => {
+            const holes = [0, 5].flatMap((x) =>
+                [0, apart].map((y) => ({
+                    center: [x, y] as [number, number],
+                    radius: 0.1
+                }))
+            );
+            const outline: [number, number][] = [
+                [-1, -2],
+                [6, -2],
+                [6, 3],
+                [-1, 3]
+            ];
+            const { ribs } = trussOf({ loops: [outline], holes, ...sizes });
+            return ribs.filter(([a, b]) => Math.abs(a[0] - b[0]) > 4).length;
+        };
+        expect(long(1)).toBe(2);
+        expect(long(0.7)).toBe(1);
+    });
+
+    it("pockets both ends of a plate with a narrow middle", () => {
+        const pockets = trussPockets({
+            loops: [
+                [
+                    [0, 0],
+                    [7, 0],
+                    [7, 1.8],
+                    [0, 1.8]
+                ]
+            ],
+            // They leave less than a corner's width under the top wall
+            holes: [
+                { center: [3.1, 0.8], radius: 0.4 },
+                { center: [3.9, 0.8], radius: 0.4 }
+            ],
+            wall: 0.25,
+            tab: 0.2,
+            rib: 0.25,
+            corner: 0.1875
+        });
+        for (const x of [1, 6]) {
+            expect(pockets.some((each) => isInside(each, [x, 0.9]))).toBe(true);
+        }
+    });
+
+    it("doesn't take a printed plate for a gearbox", () => {
+        const gear = (x: number, teeth: number) => ({
+            shape: "gear",
+            teeth,
+            pitch: 10,
+            thickness: 0.5,
+            material: "PETG",
+            at: [x, 0, 0.5],
+            fixedTo: ["Plate"]
+        });
+        const parts = (material: string) => ({
+            Plate: {
+                shape: "plate",
+                material,
+                thickness: 0.25,
+                outline: { wall: 0.3 },
+                holes: {
+                    axles: {
+                        at: [
+                            [0, 0],
+                            [2, 0]
+                        ],
+                        diameter: 0.266
+                    }
+                },
+                fixedTo: ["Plate"]
+            },
+            Small: gear(0, 20),
+            Large: gear(2, 20)
+        });
+        expect(found(parts("PETG"))).toContain("print-gearbox Plate");
+        expect(found(parts("aluminum"))).not.toContain("print-gearbox Plate");
+    });
+
+    it("asks for a circle where a plate goes around one in flats", () => {
+        const ring = [15, 45, 75, 195, 225, 255].map((degrees) => {
+            const angle = (degrees * Math.PI) / 180;
+            return [Math.cos(angle), Math.sin(angle)];
+        });
+        const ends = (radius: number) =>
+            found({
+                A: plate({
+                    corner: undefined,
+                    fixedTo: ["A"],
+                    holes: {
+                        pivot: { at: [0, 0], diameter: 1.35 },
+                        clamp: { at: ring, diameter: 0.201 },
+                        far: { at: [-6, 2], diameter: 1 }
+                    },
+                    outline: {
+                        wall: 0.3,
+                        links: [["pivot", "clamp", "far", [0, 0, radius]]]
+                    }
+                })
+            }).filter((each) => each.startsWith("plate-round"));
+        expect(ends(1.3)).toEqual(["plate-round A"]);
+        expect(ends(1.41)).toEqual([]);
+    });
+
     it("asks about a plate much bigger than its holes need", () => {
         const holes = {
             m: {
@@ -1022,7 +1311,13 @@ describe("considering how it's made and put together", () => {
         );
         const sizes = (outline: object) =>
             found({
-                A: plate({ holes, corner: undefined, outline, fixedTo: ["A"] })
+                A: plate({
+                    holes,
+                    corner: undefined,
+                    thickness: 0.125,
+                    outline,
+                    fixedTo: ["A"]
+                })
             });
         const wall = 0.75;
         expect(sizes({ wall })).toEqual(["plate-size A"]);
@@ -1031,6 +1326,261 @@ describe("considering how it's made and put together", () => {
             ["a", "c"]
         ];
         expect(sizes({ wall, links })).toEqual([]);
+    });
+
+    it("asks about a plate drawn with several small dips", () => {
+        const at = [
+            [0, 0],
+            [3, 0],
+            [3, 3],
+            [0, 3]
+        ];
+        const holes = Object.fromEntries(
+            ["a", "b", "c", "d"].map((name, i) => [
+                name,
+                { at: at[i], diameter: 0.5 }
+            ])
+        );
+        const dips = (links: object[], wall = 0.5) =>
+            found({
+                A: plate({
+                    holes,
+                    corner: undefined,
+                    thickness: 0.125,
+                    outline: { wall, links },
+                    fixedTo: ["A"]
+                })
+            });
+        const middle = [1.5, 1.5, 1.6];
+        const lumpy = ["a", "b", "c", "d"].map((name) => [name, middle]);
+        expect(dips(lumpy)).toEqual(["plate-dips A"]);
+        expect(dips([["a", "b", "c", "d"]])).toEqual([]);
+        // One long way in, such as around a game piece
+        const open = [
+            ["a", "b"],
+            ["b", "c"],
+            ["a", "d"]
+        ];
+        expect(dips(open, 0.4)).toEqual([]);
+    });
+
+    it("asks about printed gears and pulleys a hex shaft would wear out", () => {
+        const gear = (more: object) => ({
+            shape: "gear",
+            teeth: 24,
+            pitch: 10,
+            thickness: 0.5,
+            bore: { profile: "hex", across: 0.502 },
+            adapter: "WCP-1121",
+            material: "PETG",
+            ...more
+        });
+        const adapter = {
+            shape: "printAdapter",
+            adapter: "WCP-1121",
+            on: "Gear.adapter",
+            fixedTo: ["Gear"]
+        };
+        const asked = (parts: object) =>
+            found(parts).filter((each) => each.startsWith("print-"));
+        expect(asked({ Gear: gear({}) })).toEqual(["print-bore Gear"]);
+        expect(asked({ Gear: gear({}), Adapter: adapter })).toEqual([]);
+        expect(asked({ Gear: gear({ material: "steel" }) })).toEqual([]);
+        expect(asked({ Gear: gear({ pitch: 20 }), Adapter: adapter })).toEqual([
+            "print-teeth Gear"
+        ]);
+    });
+
+    it("asks for flanges on every printed pulley", () => {
+        const teeth = { belt: "5mm HTD", beltWidth: 0.354, teeth: 22 };
+        const flanged = { ...teeth, flanges: "small" };
+        const asked = (part: object) =>
+            found({ Hub: { material: "PETG", ...part } }).filter(
+                (each) => each === "print-flange Hub"
+            ).length;
+        const hub = (...layers: object[]) => asked({ shape: "hub", layers });
+        expect(asked({ shape: "pulley", ...teeth })).toBe(1);
+        expect(asked({ shape: "pulley", ...flanged })).toBe(0);
+        expect(hub(flanged, teeth)).toBe(1);
+        expect(hub(flanged, flanged)).toBe(0);
+    });
+
+    describe("a motor on a plate", () => {
+        const motor = {
+            part: "blockMotors/blockMotor",
+            choices: { motor: "KRAKEN_X60" },
+            at: [0, 0, 0],
+            fixedTo: ["Plate"]
+        };
+        const pinion = {
+            shape: "gear",
+            teeth: 20,
+            pitch: 20,
+            thickness: 0.4,
+            material: "steel",
+            at: [0, 0, 0.7],
+            fixedTo: ["Motor"]
+        };
+        const bored = (diameter: number, z = 0) => ({
+            shape: "plate",
+            material: "aluminum",
+            thickness: 0.25,
+            corner: 0.25,
+            outline: [
+                [-2, -2],
+                [2, -2],
+                [2, 2],
+                [-2, 2]
+            ],
+            holes: { bore: { at: [0, 0], diameter } },
+            at: [0, 0, z]
+        });
+        const asked = (parts: object) =>
+            allOf(load({ Motor: motor, Pinion: pinion, ...parts }))
+                .filter(({ check }) => check.startsWith("motor-"))
+                .map(({ check, severity, parts }) =>
+                    [check, severity, ...parts].join(" ")
+                );
+
+        it("needs a hole its pinion fits through", () => {
+            const across = bored(0.3, 2);
+            expect(asked({ Plate: bored(0.8) })).toEqual([
+                "motor-bore consideration Motor Pinion Plate"
+            ]);
+            expect(asked({ Plate: bored(0.8), Across: across })).toEqual([
+                "motor-bore warning Motor Pinion Plate"
+            ]);
+            expect(asked({ Plate: bored(1.2), Across: across })).toEqual([]);
+        });
+
+        it("fixes that hole's size", () => {
+            const parts = { Motor: motor, Pinion: pinion, Plate: bored(0.8) };
+            const file = { format: 1, name: "Test", units: "in", parts };
+            const path = save("fix.assembly.json", JSON.stringify(file));
+            const { fixed, guidance } = fix(loader, library, path);
+            expect(fixed.map(({ field }) => field)).toEqual([
+                "parts.Plate.holes.bore.diameter"
+            ]);
+            expect(guidance.map(({ check }) => check)).not.toContain(
+                "motor-bore"
+            );
+        });
+
+        it("draws its own holes and goes all the way around it", () => {
+            const on = (screws: number[]) => ({
+                shape: "plate",
+                material: "aluminum",
+                thickness: 0.125,
+                outline: { wall: 0.25, links: [["drive", "far"]] },
+                holes: { far: { at: [3, 0], diameter: 0.201 } },
+                motors: {
+                    drive: {
+                        motor: "KRAKEN_X44",
+                        at: [0, 0],
+                        bore: 0.95,
+                        screws
+                    }
+                },
+                fixedTo: ["Plate"]
+            });
+            const parts = {
+                Plate: on([90, 210, 330]),
+                Motor: {
+                    ...motor,
+                    choices: { motor: "KRAKEN_X44" },
+                    on: "Plate.drive.back",
+                    flip: true
+                },
+                Screws: screw("IN_0_375", "Plate.driveScrews")
+            };
+            const checks = found(parts).map((each) => each.split(" ")[0]);
+            for (const check of [
+                "hole-size",
+                "thread",
+                "plate-motor",
+                "hole-edge"
+            ]) {
+                expect(checks).not.toContain(check);
+            }
+            // Its far side is the motor's own, 44 mm across
+            const { geometry } = load({ Plate: on([90, 210, 330]) }).parts[0]
+                .model;
+            expect(geometry.bounds[0][0]).toBeCloseTo(-22, 0);
+            expect(() => load({ Plate: on([0, 90]) })).toThrow(
+                /KRAKEN_X44 has no screw hole at 0°/
+            );
+        });
+
+        it("needs a plate that goes all the way around it", () => {
+            const plate = {
+                shape: "plate",
+                material: "aluminum",
+                thickness: 0.125,
+                outline: { wall: 0.2 },
+                holes: {
+                    bore: { at: [0, 0], diameter: 0.95 },
+                    mounts: {
+                        at: [
+                            [0, 0.6875],
+                            [0, -0.6875],
+                            [0.5954, -0.3438]
+                        ],
+                        diameter: 0.201
+                    },
+                    far: { at: [-3, 0], diameter: 0.201 }
+                },
+                fixedTo: ["Plate"]
+            };
+            const parts = {
+                Plate: plate,
+                Motor: { ...motor, choices: { motor: "KRAKEN_X44" } }
+            };
+            const file = { format: 1, name: "Test", units: "in", parts };
+            const path = save("fix.assembly.json", JSON.stringify(file));
+            const { fixed, findings, guidance } = fix(loader, library, path);
+            expect(fixed.map(({ message }) => message)).toContain(
+                "Plate doesn't go all the way around Motor."
+            );
+            for (const { check } of [...findings, ...guidance]) {
+                expect(["plate-motor", "hole-edge"]).not.toContain(check);
+            }
+        });
+
+        it("needs one across from it when its screws leave no room", () => {
+            const large = { ...pinion, teeth: 34 };
+            const parts = { Plate: bored(0.8), Pinion: large };
+            expect(asked(parts)).toEqual([]);
+            expect(asked({ ...parts, Across: bored(0.3, 2) })).toEqual([
+                "motor-bore warning Motor Pinion Across"
+            ]);
+            expect(asked({ ...parts, Across: bored(2, 2) })).toEqual([]);
+        });
+
+        it("suggests one spacer over one on each screw", () => {
+            const spacers = (count: number) =>
+                Object.fromEntries(
+                    [30, 120, 210].slice(0, count).map((angle) => {
+                        const turn = (angle * Math.PI) / 180;
+                        const spacer = {
+                            shape: "shaft",
+                            profile: "round",
+                            across: 0.375,
+                            bore: 0.201,
+                            length: 1,
+                            material: "aluminum",
+                            at: [Math.cos(turn), Math.sin(turn), 0],
+                            fixedTo: ["Motor"]
+                        };
+                        return [`Spacer ${angle}`, spacer];
+                    })
+                );
+            const on = (count: number) =>
+                asked({ Plate: bored(1.2, 1), ...spacers(count) });
+            expect(on(2)).toEqual([]);
+            expect(on(3)).toEqual([
+                "motor-spacer consideration Motor Spacer 30 Spacer 120 Spacer 210"
+            ]);
+        });
     });
 
     it("suggests one screw through a standoff over one in each end", () => {
@@ -1984,6 +2534,14 @@ describe("cutting stock", () => {
         expect(
             found({ ...parts, Plate: plate({ fixedTo: ["Strip"] }) })
         ).toEqual([]);
+        const drilled = { holes: ["top1#1"], diameter: 0.201 };
+        const loose = { ...parts, Strip: { ...parts.Strip, drilled } };
+        expect(found(loose)).toContain("screw-hold Screws");
+        expect(() =>
+            load({
+                Strip: { ...strip, drilled: { ...drilled, holes: ["top1#9"] } }
+            })
+        ).toThrow("Strip has no hole top1#9 to drill");
         expect(() => load({ Strip: { ...strip, length: 4 } })).toThrow(
             /only sold 3 in long/
         );
@@ -2198,9 +2756,50 @@ describe("parts the operations make", () => {
     it("draw a belt around printed pulleys", () => {
         const example = join(EXAMPLES, "robot/Intake.assembly.json");
         expect(loader.load(example).runs.map(({ id }) => id)).toEqual([
+            "Motor Belt",
             "Roller Belt",
-            "Cross Tube/Centering Belt"
+            "Centering/Motor Belt",
+            "Centering/Reduction Belt",
+            "Centering/Left Outer Belt",
+            "Centering/Left Inner Belt",
+            "Centering/Right Inner Belt",
+            "Centering/Right Outer Belt"
         ]);
+    });
+
+    it("go around the pulleys of a printed hub", () => {
+        const teeth = { belt: "5mm HTD", beltWidth: 0.354, teeth: 22 };
+        const hub = {
+            shape: "hub",
+            material: "PETG",
+            layers: [
+                { across: 1.52, length: 0.5 },
+                { name: "low", ...teeth },
+                { across: 1.52, length: 0.125 },
+                { name: "high", ...teeth },
+                { across: 1.52, length: 0.125 }
+            ],
+            bore: { profile: "round", across: 0.44 },
+            seats: { across: 0.625, depth: 0.15 }
+        };
+        const belt = (first: string, second: string) => ({
+            type: "belt",
+            around: [`Hub.${first}`, `Other.${second}`]
+        });
+        const parts = { Hub: hub, Other: { ...hub, at: [5.5, 0, 0] } };
+        const { runs, parts: all } = load(parts, {
+            runs: { Belt: belt("high", "high") }
+        });
+        expect(runs[0].length).toBeCloseTo(2 * 5.5 * 25.4 + 110, 3);
+        const [{ model }] = all;
+        const top = model.connectors.get("end")![0].origin[2] / 25.4;
+        expect(top).toBeCloseTo(0.5 + 2 * 0.4375 + 2 * 0.125, 2);
+        expect(found(parts, { runs: { Belt: belt("low", "high") } })).toContain(
+            "run-fit Belt Hub Other"
+        );
+        expect(() =>
+            load(parts, { runs: { Belt: belt("low", "top") } })
+        ).toThrow("Other.top, which isn't a part");
     });
 
     it("move a belt with its pulleys", () => {
@@ -2247,6 +2846,84 @@ describe("parts the operations make", () => {
         const [, { model }] = load(pair(1.5)).parts;
         // Two teeth over the pitch diameter
         expect(model.geometry.bounds[1][0] * 2).toBeCloseTo(42 * 1.27, 0);
+    });
+
+    it("make a printed pulley, with a pocket its adapter fits in", () => {
+        const pulley = {
+            shape: "pulley",
+            belt: "5mm HTD",
+            beltWidth: 0.354,
+            teeth: 22,
+            flanges: "small",
+            bore: { profile: "hex", across: 0.5 },
+            material: "PETG"
+        };
+        const adapter = {
+            shape: "printAdapter",
+            adapter: "WCP-1121",
+            material: "steel",
+            on: "Pulley.adapter",
+            fixedTo: ["Pulley"]
+        };
+        const pocketed = { ...pulley, adapter: "WCP-1121" };
+        const at = { Pulley: pocketed, Adapter: adapter };
+        expect(found(at)).toEqual([]);
+        // Pressed in, it's allowed to overlap
+        const loose = { ...adapter, fixedTo: undefined };
+        expect(found({ ...at, Adapter: loose })).not.toContain(
+            "overlap Pulley Adapter"
+        );
+        const inside = { ...loose, on: "Pulley", at: [0, 0, 0.09] };
+        expect(found({ Pulley: pulley, Adapter: inside })).toContain(
+            "overlap Pulley Adapter"
+        );
+
+        const [solid] = load({ Pulley: pulley }).parts;
+        const assembly = load(at);
+        const [cut, insert] = assembly.parts;
+        expect(cut.model.massGrams!).toBeLessThan(solid.model.massGrams!);
+        expect(insert.model.partNumber).toBe("WCP-1121");
+        const { cots } = billOfMaterials(assembly);
+        expect(cots.map(({ partNumber }) => partNumber)).toEqual(["WCP-1121"]);
+        expect(() =>
+            load({ Adapter: { ...adapter, adapter: "WCP-1" } })
+        ).toThrow("No 3D print adapter is sold as WCP-1. There are am-5654");
+        expect(() =>
+            load({ Pulley: { ...pulley, beltWidth: undefined } })
+        ).toThrow("needs beltWidth");
+    });
+
+    it("bend a plate through three holes, with true arcs for its sides", () => {
+        const { parts } = load({
+            Plate: {
+                shape: "plate",
+                material: "PETG",
+                thickness: 0.5,
+                outline: { wall: 0.2, links: [{ arc: ["m#1", "m#2", "m#3"] }] },
+                holes: {
+                    m: {
+                        at: [
+                            [2, 0],
+                            [0, 2],
+                            [-2, 0]
+                        ],
+                        diameter: 0.2
+                    }
+                }
+            }
+        });
+        const [{ model }] = parts;
+        // Half a ring from 1.7 to 2.3 in, and a half circle on each end
+        const area = (Math.PI / 2) * (2.3 ** 2 - 1.7 ** 2) + Math.PI * 0.3 ** 2;
+        const holes = 3 * Math.PI * 0.1 ** 2;
+        const volume = (area - holes) * 0.5 * 25.4 ** 3;
+        expect(model.massGrams! / (volume * 0.00127)).toBeCloseTo(1, 2);
+        const { triangles } = model.geometry.mesh;
+        const tops = Array.from(
+            { length: triangles.length / 3 },
+            (_, i) => Math.hypot(triangles[3 * i], triangles[3 * i + 1]) / 25.4
+        );
+        expect(Math.max(...tops)).toBeCloseTo(2.3, 3);
     });
 
     it("draw a plate around its holes, and only those each link has", () => {
@@ -2446,8 +3123,8 @@ describe("parts the operations make", () => {
     });
 
     it("notch a plate where a cutout goes past its edge", () => {
-        const mass = (cutouts: object[]) =>
-            load({ A: plate({ cutouts }) }).parts[0].model.massGrams!;
+        const mass = (cutouts: object[], corner?: number) =>
+            load({ A: plate({ cutouts, corner }) }).parts[0].model.massGrams!;
         const square = (x: number) => ({
             outline: [
                 [x, 0.5],
@@ -2458,6 +3135,37 @@ describe("parts the operations make", () => {
         });
         const lost = (x: number) => mass([]) - mass([square(x)]);
         expect(lost(3.5) / lost(1.5)).toBeCloseTo(0.5, 2);
+        // Its corner rounds where it meets the edge too
+        const cut =
+            mass([square(3.5)]) - mass([{ ...square(3.5), corner: 0.2 }]);
+        const inch = lost(1.5);
+        // Two corners at the edge come off, and two inside are filled in
+        expect(cut / inch).toBeCloseTo(0, 3);
+    });
+
+    it("see through polycarbonate, and nothing else", () => {
+        const seen = (material: string) =>
+            posedMesh(load({ A: plate({ material }) }), "start");
+        expect(seen("aluminum").highlights).toBeUndefined();
+        const { primitives, highlights } = seen("polycarbonate");
+        expect(primitives).toEqual([]);
+        expect(highlights?.primitives.length).toBeGreaterThan(0);
+    });
+
+    it("clear a cutout's corners with dog ears, but for those past its edge", () => {
+        const mass = (cutouts: object[], corner?: number) =>
+            load({ A: plate({ cutouts, corner }) }).parts[0].model.massGrams!;
+        const ears = (x: number) => {
+            const outline = [
+                [x, 0.5],
+                [x + 1, 0.5],
+                [x + 1, 1.5],
+                [x, 1.5]
+            ];
+            return mass([{ outline }]) - mass([{ outline, dogEars: 0.25 }]);
+        };
+        expect(ears(1.5)).toBeGreaterThan(0);
+        expect(ears(3.5) / ears(1.5)).toBeCloseTo(0.5, 2);
     });
 
     it("lighten a plate, keeping its walls", () => {

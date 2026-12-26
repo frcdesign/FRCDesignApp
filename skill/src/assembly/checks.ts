@@ -21,6 +21,8 @@ import {
     perimeter,
     type Point
 } from "./footprint.ts";
+import { longer, resized } from "./changes.ts";
+import { clearanceFor } from "./clearance.ts";
 import { accept } from "./accept.ts";
 import { checkArms, checkJackshafts, checkRuns } from "./drives.ts";
 import { checkElectronics, checkWireRoom } from "./electronics.ts";
@@ -33,7 +35,12 @@ import {
     checkShop,
     checkStandoffs,
     checkTubes,
+    checkPlateDips,
+    checkPlateJoins,
     checkPlateSizes,
+    checkPockets,
+    checkPrintedGearboxes,
+    checkPrints,
     checkTubeEnds
 } from "./made-parts.ts";
 import { checkBalance } from "./balance.ts";
@@ -44,12 +51,15 @@ import { holesOf, outlineOf } from "./outline.ts";
 import { holds, overlap } from "./overlap.ts";
 import {
     type CheckId,
+    type Change,
     type Finding,
     type Joint,
     labelOf,
     listed,
     type Report
 } from "./report.ts";
+import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
 import { checkRunFit } from "./runs.ts";
 import {
@@ -90,6 +100,8 @@ const SAME_AXIS = 0.5;
 const OFF_CENTER = 1.6;
 /** The least between a bearing's hole and a screw's beside it, in millimeters: 0.03 in, as in Robot bearing retention. */
 const BESIDE_BEARING = 0.76;
+/** The least between a motor's screw and the edge, in millimeters: 1/16 in. The plate ends where the motor does, and is clamped to it. */
+const BESIDE_MOTOR = 1.5875;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
 const UNEVEN = 0.8;
 
@@ -132,7 +144,7 @@ export function check(whole: Assembly): Report {
     checkShaftSpans(turning, file.units, findings);
     checkCrushing(worlds, fastened, file.units, findings);
     checkToolAccess(assembly, worlds, fastened, findings);
-    checkParts(assembly, findings);
+    checkParts(assembly, worlds, findings);
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
@@ -147,12 +159,18 @@ export function check(whole: Assembly): Report {
     checkTubes(assembly, findings);
     checkTubeEnds(worlds, fixed(assembly), findings);
     checkPlateSizes(assembly, findings);
+    checkPlateDips(assembly, findings);
+    checkPlateJoins(assembly, findings);
+    checkPrints(assembly, fixed(assembly), findings);
+    checkMotors(assembly, worlds, findings);
+    checkPrintedGearboxes(worlds, findings);
+    checkPockets(assembly, findings);
     checkStandoffs(fastened, turning, findings);
     for (const { id, around, run } of assembly.runs) {
         const [own] = worlds.filter(({ part }) => part.id === id);
         for (const world of worlds) {
             const isOn =
-                around.includes(world.part) ||
+                around.some(({ part }) => part === world.part) ||
                 (run.tensioner !== undefined &&
                     isPartOf(
                         world.part,
@@ -257,7 +275,8 @@ function checkFasteners(
             severity: Finding["severity"],
             others: World[],
             message: string,
-            fix?: string
+            fix?: string,
+            changes?: Change[]
         ) =>
             findings.push({
                 check,
@@ -265,6 +284,7 @@ function checkFasteners(
                 parts: [id, ...others.map(({ part }) => part.id)],
                 message: `${labelOf(id)} ${message}`,
                 fix,
+                changes,
                 atMm: origin
             });
 
@@ -362,7 +382,8 @@ function checkFasteners(
                         "warning",
                         [world],
                         `is only ${mm(engaged)} into the threads in ${labelOf(part.id)}.`,
-                        `Use one that goes ${mm(major)} deep or more.`
+                        `Use one that goes ${mm(major)} deep or more.`,
+                        [longer(screw.part, major - engaged)]
                     );
                 }
                 continue;
@@ -374,7 +395,8 @@ function checkFasteners(
                     "error",
                     [world],
                     `is too big for its hole in ${labelOf(part.id)}.`,
-                    `Make the hole larger than ${mm(widest)}. It's ${mm(across)}.`
+                    `Make the hole larger than ${mm(widest)}. It's ${mm(across)}.`,
+                    resized(world, origin, clearanceFor(widest))
                 );
             } else if (offset > room / 2 + 0.05) {
                 settled.add(screw, world);
@@ -387,6 +409,7 @@ function checkFasteners(
                 );
             } else if (
                 across > widest * LOOSE_HOLE &&
+                !isOnBearings(part) &&
                 part.model.fastener === undefined &&
                 part.model.part === undefined
             ) {
@@ -395,7 +418,8 @@ function checkFasteners(
                     "warning",
                     [world],
                     `is loose in its hole in ${labelOf(part.id)}.`,
-                    `Make the hole closer to ${mm(widest)}. It's ${mm(across)}.`
+                    `Make the hole closer to ${mm(widest)}. It's ${mm(across)}.`,
+                    resized(world, origin, clearanceFor(widest))
                 );
             }
         }
@@ -430,7 +454,8 @@ function checkFasteners(
                     "error",
                     [nut],
                     `is too short to reach through ${labelOf(nut.part.id)}.`,
-                    `Use one ${mm(end - depthOfTip)} longer or more.`
+                    `Use one ${mm(end - depthOfTip)} longer or more.`,
+                    [longer(screw.part, end - depthOfTip)]
                 );
             } else if (depthOfTip > end + Math.max(major * 2, 6)) {
                 report(
@@ -438,7 +463,8 @@ function checkFasteners(
                     "warning",
                     [nut],
                     `sticks out ${mm(depthOfTip - end)} past ${labelOf(nut.part.id)}.`,
-                    "Use a shorter one."
+                    "Use a shorter one.",
+                    [longer(screw.part, end - depthOfTip)]
                 );
             }
         }
@@ -723,7 +749,11 @@ function checkBearings(
 }
 
 /** What's wrong with a part wherever it is. */
-function checkParts({ file, parts }: Assembly, findings: Finding[]): void {
+function checkParts(
+    { file, parts }: Assembly,
+    worlds: readonly World[],
+    findings: Finding[]
+): void {
     const { units } = file;
     const seen = new Set<string>();
     for (const { entry, model } of parts) {
@@ -750,7 +780,7 @@ function checkParts({ file, parts }: Assembly, findings: Finding[]): void {
                 inFile: `Add these to its choices if they're right: ${chose.join(" ")}`
             });
         }
-        checkEdges(entry, units, findings);
+        checkEdges(entry, motorScrewsIn(entry, worlds), units, findings);
     }
 }
 
@@ -836,6 +866,7 @@ function crosses(a: Point, b: Point, c: Point, d: Point): boolean {
 /** Holes too near a plate's edge or each other to be strong. */
 function checkEdges(
     { id, entry, units: own }: Part["entry"],
+    motorScrews: ReadonlySet<string>,
     units: Units,
     findings: Finding[]
 ): void {
@@ -875,7 +906,12 @@ function checkEdges(
                 }
             ];
         });
-        const walls = [{ wall: toEdge - hole.radius, enough }, ...others];
+        const isOnMotor = motorScrews.has(hole.name);
+        const beside = isOnMotor ? Math.min(enough, BESIDE_MOTOR / mm) : enough;
+        const walls = [
+            { wall: toEdge - hole.radius, enough: beside },
+            ...others
+        ];
         const worst = walls.reduce((a, b) =>
             b.wall - b.enough < a.wall - a.enough ? b : a
         );
@@ -906,19 +942,9 @@ function toSegment([x, y]: Point, [ax, ay]: Point, [bx, by]: Point): number {
     return Math.hypot(x - ax - dx * near, y - ay - dy * near);
 }
 
-/** A gear's teeth, those it's spaced as, and its pitch, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
-function gearOf({
-    model,
-    entry: { entry }
-}: Part): { spaced: number; pitch: number } | undefined {
-    if ("shape" in entry && entry.shape === "gear") {
-        return { spaced: entry.teeth, pitch: entry.pitch };
-    }
-    if (model.part !== "gears/gear") return undefined;
-    const [, teeth, pitch] = /^(\d+)t .*\((\d+) DP/.exec(model.name) ?? [];
-    if (!pitch) return undefined;
-    const [, spaced] = /(\d+)t Center Distance/.exec(model.name) ?? [];
-    return { spaced: Number(spaced ?? teeth), pitch: Number(pitch) };
+/** Whether its bearings turn on a screw, so that its own hole is clear of the screw. */
+function isOnBearings({ entry: { entry } }: Part): boolean {
+    return "seats" in entry && entry.seats !== undefined;
 }
 
 /** Whether two parts mesh, so their teeth overlapping means nothing, and what's wrong with how far apart they are. */

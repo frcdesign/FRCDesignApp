@@ -2,12 +2,36 @@ import type { Piece, RegionLoop } from "../../../fs/src/eval/regions.ts";
 import type { Frame as Plane, Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
-import { type Frame, frame, type Vec3, WORLD } from "./frames.ts";
-import { areaOf, isInside, outlineOf, squarePockets } from "./outline.ts";
-import type { Gear, Made, Operations, Point, Stock } from "./operations.ts";
+import { add, type Frame, frame, type Vec3, WORLD, scale } from "./frames.ts";
+import {
+    areaOf,
+    dogEarsOf,
+    edgeOf,
+    isInside,
+    outlineOf,
+    ribbedOf,
+    squarePockets,
+    trussPockets
+} from "./outline.ts";
+import type {
+    Gear,
+    HubLayer,
+    Made,
+    Operations,
+    Point,
+    Stock
+} from "./operations.ts";
 
 type Shape = Extract<PartEntry, { shape: string }>;
 type Shaped<Name> = Extract<Shape, { shape: Name }>;
+
+/** Those that only an operation makes. */
+type OperationShape = "gear" | "pulley" | "hub" | "printAdapter";
+export type OperationEntry = Shaped<OperationShape>;
+
+export function isOperation(entry: Shape): entry is OperationEntry {
+    return ["gear", "pulley", "hub", "printAdapter"].includes(entry.shape);
+}
 
 /** What the kernel works in, from millimeters. */
 const METERS = 1e-3;
@@ -269,7 +293,7 @@ export function blankOf(
 export function makeShape(
     solids: Solids,
     id: string,
-    shape: Exclude<Shape, { shape: "gear" | "plate" }> | WholePlate,
+    shape: Exclude<Shape, { shape: OperationShape | "plate" }> | WholePlate,
     units: Units,
     blank?: Blank
 ): MadeShape {
@@ -279,7 +303,7 @@ export function makeShape(
         case "tube":
             return makeTube(solids, id, shape, units, blank);
         case "nutStrip":
-            return makeNutStrip(shape, units, blank!);
+            return makeNutStrip(solids, id, shape, units, blank!);
         case "shaft": {
             const { profile, bore, boreDepth, tap, grooves = [] } = shape;
             const mm = MM_IN[units];
@@ -415,14 +439,107 @@ function hexagon(across: number): Point[] {
     });
 }
 
+/** A gear, pulley or print adapter, which the caller disposes of. */
+export function operationShape(
+    operations: Operations,
+    entry: OperationEntry,
+    units: Units
+): Made {
+    const mm = MM_IN[units];
+    switch (entry.shape) {
+        case "gear":
+            return operations.gear(gearIn(entry, units));
+        case "pulley":
+            return operations.pulley({
+                ...entry,
+                beltWidthMm: entry.beltWidth && entry.beltWidth * mm,
+                bore: boreIn(entry.bore, mm)
+            });
+        case "hub":
+            return operations.hub({
+                layers: layersIn(entry, mm),
+                bore: boreIn(entry.bore, mm),
+                seats: entry.seats && {
+                    acrossMm: entry.seats.across * mm,
+                    depthMm: entry.seats.depth * mm
+                }
+            });
+        case "printAdapter":
+            return operations.printAdapter(entry.adapter);
+    }
+}
+
+/** Where things mount on one, from its bottom and top along Z, in millimeters. */
+export function operationConnectors(
+    operations: Operations,
+    entry: OperationEntry,
+    [bottom, top]: [number, number],
+    units: Units
+): MadeShape["connectors"] {
+    const mm = MM_IN[units];
+    const connectors: MadeShape["connectors"] = new Map([
+        ["start", facing(WORLD, [[0, 0]], bottom, true)],
+        ["end", facing(WORLD, [[0, 0]], top)]
+    ]);
+    if (entry.shape === "printAdapter") return connectors;
+    if (entry.shape === "hub") {
+        let height = bottom;
+        operations.hubLengths(layersIn(entry, mm)).forEach((length, i) => {
+            const { name } = entry.layers[i];
+            if (name) {
+                const middle = height + length / 2;
+                connectors.set(name, facing(WORLD, [[0, 0]], middle));
+            }
+            height += length;
+        });
+        return connectors;
+    }
+    if (entry.adapter) {
+        const { pocket } = operations.adapterSold(entry.adapter);
+        connectors.set("adapter", facing(WORLD, [[0, 0]], top - pocket));
+    }
+    const holes = entry.shape === "gear" ? entry.holes : undefined;
+    for (const [name, { at }] of Object.entries(holes ?? {})) {
+        const points = centers(at, mm);
+        connectors.set(name, facing(WORLD, points, top));
+        connectors.set(`${name}.back`, facing(WORLD, points, bottom, true));
+    }
+    return connectors;
+}
+
+function layersIn({ layers }: Shaped<"hub">, mm: number): HubLayer[] {
+    return layers.map((layer) => {
+        if ("belt" in layer) {
+            const { beltWidth } = layer;
+            return { ...layer, beltWidthMm: beltWidth && beltWidth * mm };
+        }
+        if ("pitch" in layer) {
+            return {
+                teeth: layer.teeth,
+                pressureAngle: layer.pressureAngle,
+                moduleMm: MM_IN.in / layer.pitch,
+                thicknessMm: layer.thickness * mm
+            };
+        }
+        return { acrossMm: layer.across * mm, lengthMm: layer.length * mm };
+    });
+}
+
+function boreIn(bore: Shaped<"gear">["bore"], mm: number): Gear["bore"] {
+    return (
+        bore && { isHex: bore.profile === "hex", acrossMm: bore.across * mm }
+    );
+}
+
 /** What the gear operation takes, in millimeters. */
-export function gearIn(
+function gearIn(
     {
         teeth,
         pitch,
         pressureAngle,
         thickness,
         bore,
+        adapter,
         holes = {}
     }: Shaped<"gear">,
     units: Units
@@ -433,10 +550,8 @@ export function gearIn(
         teeth,
         pressureAngle,
         thicknessMm: thickness * mm,
-        bore: bore && {
-            isHex: bore.profile === "hex",
-            acrossMm: bore.across * mm
-        },
+        bore: boreIn(bore, mm),
+        adapter,
         holes: Object.values(holes).flatMap(({ at, diameter }) =>
             centers(at, mm).map((center) => ({
                 center,
@@ -444,20 +559,6 @@ export function gearIn(
             }))
         )
     };
-}
-
-export function gearConnectors(
-    { thickness, holes = {} }: Shaped<"gear">,
-    units: Units
-): MadeShape["connectors"] {
-    const mm = MM_IN[units];
-    const connectors = ends(thickness * mm);
-    for (const [name, { at }] of Object.entries(holes)) {
-        const points = centers(at, mm);
-        connectors.set(name, facing(WORLD, points, thickness * mm));
-        connectors.set(`${name}.back`, facing(WORLD, points, 0, true));
-    }
-    return connectors;
 }
 
 /** A plate whose outline is drawn. */
@@ -469,38 +570,27 @@ export function wholePlate(
     plate: Shaped<"plate">,
     units: Units
 ): WholePlate {
-    const { lighten, holes = {} } = plate;
-    const { outline, windows } = outlineOf(plate);
+    const { lighten } = plate;
+    const { windows } = outlineOf(plate);
+    const { outline, isRound, cutouts: inner } = edgeOf(plate);
     const cutouts = [
         ...windows.map((window) => ({ outline: window, corner: undefined })),
-        ...(plate.cutouts ?? [])
+        ...inner
     ];
     // Its corners are already round
-    const corners = Array.isArray(plate.outline) ? plate.corner : undefined;
+    const corners = isRound ? undefined : plate.corner;
     const whole = { ...plate, outline, corner: corners, cutouts };
     if (!lighten) return whole;
     const { corner = ROUTER_CORNER / MM_IN[units] } = lighten;
-    const turned = (loop: Point[], isLeft: boolean) =>
-        areaOf(loop) > 0 === isLeft ? loop : [...loop].reverse();
-    const { pattern, tab = lighten.wall, ...ribs } = lighten;
-    const grid = {
-        ...ribs,
-        corner,
-        loops: [
-            turned(outline, true),
-            ...cutouts.map((cutout) => turned(cutout.outline, false))
-        ],
-        holes: Object.values(holes).flatMap((hole) =>
-            centers(hole.at, 1).map((center) => ({
-                center,
-                radius: Math.max(hole.diameter, hole.countersink ?? 0) / 2
-            }))
-        )
-    };
-    const isSquare = pattern === "squares";
-    const pockets = isSquare
-        ? squarePockets({ ...grid, tab })
-        : operations.pockets(grid);
+    const { pattern, spacing = 0 } = lighten;
+    const grid = ribbedOf(plate, { ...lighten, corner }, cutouts);
+    const isRounded = pattern !== "triangles";
+    const pockets =
+        pattern === "truss"
+            ? trussPockets(grid)
+            : pattern === "squares"
+              ? squarePockets({ ...grid, spacing })
+              : operations.pockets({ ...grid, spacing });
     if (!pockets.length) {
         throw new PartsError(
             "its walls and ribs leave no room for pockets to lighten it"
@@ -510,10 +600,10 @@ export function wholePlate(
         ...whole,
         cutouts: [
             ...cutouts,
-            // Squares' corners are already round
+            // The rest have theirs round already
             ...pockets.map((pocket) => ({
                 outline: pocket,
-                corner: isSquare ? undefined : corner
+                corner: isRounded ? undefined : corner
             }))
         ]
     };
@@ -542,7 +632,7 @@ function makePlate(
     const taps: MadeShape["taps"] = [];
     const sinks: number[] = [];
     const loops: RegionLoop[] = [];
-    /** Those that go past its outline, which are cut from its solid. */
+    /** Those that go past its outline or have dog ears, which are cut from its solid. */
     const notches: RegionLoop[] = [];
     cutouts.forEach((cutout, i) => {
         const loop = polygon(
@@ -550,10 +640,13 @@ function makePlate(
             scaled(cutout.outline),
             cutout.corner && cutout.corner * mm
         );
-        const isWithin = cutout.outline.every((point) =>
-            isInside(outline, point)
+        const ears = dogEarsOf(cutout, outline).map((at) =>
+            circle([at[0] * mm, at[1] * mm], cutout.dogEars! * mm)
         );
-        (isWithin ? loops : notches).push(loop);
+        const isWithin =
+            !ears.length &&
+            cutout.outline.every((point) => isInside(outline, point));
+        (isWithin ? loops : notches).push(loop, ...ears);
     });
     for (const [name, hole] of Object.entries(holes)) {
         const points = centers(hole.at, mm);
@@ -787,7 +880,9 @@ function makeTube(
 
 /** A solid bar of tapped holes: two rows, which cross it both ways. */
 function makeNutStrip(
-    { length }: Shaped<"nutStrip">,
+    solids: Solids,
+    id: string,
+    { length, drilled }: Shaped<"nutStrip">,
     units: Units,
     { handles, stock }: Blank
 ): MadeShape {
@@ -799,10 +894,32 @@ function makeNutStrip(
     ]);
     // It ends as far past its last hole as it starts before its first
     punched(connectors, stock.tube!, run - stock.tube!.firstHole);
-    const taps = ["top1", "left1"].flatMap((name) =>
-        connectors.get(name)!.map((at) => ({ at, thread: stock.thread! }))
+    const holes = ["top1", "left1"].flatMap((name) =>
+        connectors.get(name)!.map((at, i) => ({ name: `${name}#${i + 1}`, at }))
     );
-    return { solid: handles[0], connectors, taps };
+    const isDrilled = (name: string) => !!drilled?.holes.includes(name);
+    const missing = drilled?.holes.find(
+        (each) => !holes.some(({ name }) => name === each)
+    );
+    if (missing) throw new PartsError(`${id} has no hole ${missing} to drill`);
+    const taps = holes
+        .filter(({ name }) => !isDrilled(name))
+        .map(({ at }) => ({ at, thread: stock.thread! }));
+    const drills = holes
+        .filter(({ name }) => isDrilled(name))
+        .map(({ at }) =>
+            extruded(
+                solids,
+                { ...at, origin: add(at.origin, scale(at.z, -run)) },
+                circle([0, 0], drilled!.diameter * MM_IN[units]),
+                [],
+                2 * run
+            )
+        );
+    const solid = drills.length
+        ? solids.cutAll(handles[0], drills).solid
+        : handles[0];
+    return { solid, connectors, taps };
 }
 
 /** Each row of prepunched tube's holes, counted across its face from 1: `top1` along +Z, `bottom1`, `left1` along +Y and `right1`. */

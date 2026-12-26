@@ -13,6 +13,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | Command                                           | Gives                                                                              |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `assembly check <file>`                           | The problems found, screws between each pair of parts, mass, and size in each pose |
+| `assembly fix <file>`                             | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check  |
 | `assembly show <file> [part]`                     | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
 | `assembly bom <file>`                             | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]`                 | A web page showing it in 3D on this computer, which follows each save              |
@@ -118,10 +119,10 @@ Each entry in `parts` is one of:
 - **A shape to make**: `"shape"`, with a `material`, or for a tube, shaft or nut strip, `stock`, the part number of what it's
   cut from. `parts stock 2x1` lists it, prepunched tube included:
     - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
-      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. `links` pulls one around each group
-      instead, and joins them, so that it dips in between: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
+      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. Where it has to dip in, `links` pulls one around each group
+      instead, and joins them: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
       Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
-      through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. `corner` then rounds where links meet, so a large one
+      through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. It's tangent to the circles around all three. `corner` then rounds where links meet, so a large one
       blends them. Where holes don't decide its shape, `outline` is
       its corners, and `corner` their radius. `bosses` are round posts up from its top, for a printed mount, by name as holes
       are: `at`, `across`, `height`, and the `diameter` of the hole all the way through each. They mount as holes do.
@@ -130,9 +131,18 @@ Each entry in `parts` is one of:
     - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
       `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
     - `nutStrip`: `length` with `stock`. A bar of tapped holes along X from 0, two rows that cross through it: `top1` with
-      `bottom1`, and `left1` with `right1` between them.
+      `bottom1`, and `left1` with `right1` between them. `drilled` (`holes` such as `["top1#2"]`, and `diameter`) takes the
+      threads out of some, for a screw that only passes through.
     - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur
       gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say.
+    - `pulley`: a belt pulley to print, which Robot pulley builds. `belt` (`5mm HTD`, `3mm GT2` or `RT25`), `beltWidth` for all
+      but RT25, `teeth`, `flanges` (`small`, `medium` or `large`, or leave them out), and `bore` as a gear's. Its middle is at Z 0.
+    - `hub`: several things on one axis, printed as one part, such as a wheel's hub with its pulleys. `layers` go from Z 0 up:
+      a pulley or a gear, as above, or a plain round's `across` and `length`. `bore` goes through them all, and `seats`
+      (`across` and `depth`) is a pocket for a bearing in each end. Give a layer a `name` to mount something on its middle.
+    - `printAdapter`: a metal insert that keeps a shaft from rounding out a print, by its number as `adapter`, such as `WCP-1121`.
+      Give the pulley or gear the same `adapter`, and Robot print adapter cuts the pocket for it into its `end`. Then put
+      the insert `on` its `adapter` connector, and `fixedTo` it.
     - `shaft`: `length` with `stock`, or `profile` `round` or `hex` and `across`. `bore`, `boreDepth` from each end, `tap`,
       and `grooves` for e-clips, each `at`, `width` and `diameter`. It runs up Z from 0.
 - **A plain shape**, for a mockup, or a bought part the library doesn't have: `box` with `size`, or `cylinder` with
@@ -144,12 +154,19 @@ Each entry in `parts` is one of:
 
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
 
-`"lighten": { "wall": 0.4, "rib": 0.2, "spacing": 2.5, "corner": 0.125 }` pockets a plate all the way through in triangles. It keeps
-`wall` along its edges and around its holes. It isn't a strength check, so say so. For a big plate, such as a belly pan,
-`"pattern": "squares"` stands squares on their corners instead, and `tab` is what's left around each hole.
+`"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
+with short straight ribs from each hole to those near it, and to its edge where a pocket would be too big. A rib too close to a wall or another rib is left out. It keeps `wall` along its
+edges, and `tab` around its holes. It isn't a strength check, so say so. A big plate can have a pattern instead, with a `spacing`
+from rib to rib: `"squares"` on their corners, such as for a belly pan, or `"triangles"`.
+
+`motors` bolts motors to a plate: `{ "drive": { "motor": "KRAKEN_X60", "at": [2, 1], "bore": 0.95, "screws": [90, 210, 330] } }`. It makes
+the holes, `drive` for the shaft and `driveScrews`, and an outline whose links name `drive` goes around the whole motor. `motor` is a
+block motor's choice, `screws` are which of its holes to use, in degrees from X, and `turn` turns them all. Put the motor
+`on` `plate.drive.back` with `"flip": true`, or on `plate.drive` to hang it from the bottom. Make `bore` bigger than its pinion.
 
 `cutouts` are holes of any shape: each an `outline` of corners, and maybe a `corner` radius. One that goes past the plate's edge is
-a notch, such as to hook it over a tube.
+a notch, such as to hook it over a tube, and its `corner` rounds where it meets the edge too. Where something square fits into one, give it `dogEars` instead of `corner`: how wide a bit
+clears each corner, such as `0.1875`.
 
 `holes` names each set: `{ "motor": { "at": [[0, 1], [0, -1]], "diameter": 0.201 } }`. `at` is one hole or a list. A tube's hole
 also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goes through both walls unless `through` is
@@ -208,7 +225,7 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
 - `kind`: `robot`, `drivetrain`, `mechanism` or `bumpers`. Say `robot` in the file of the whole robot, and `bumpers` in
   bumpers', which come off to get a tool to what's behind them. A robot or drivetrain has to have
   its electronics, and so does any file with swerve modules in it that doesn't say.
-- `runs`: each chain or belt, by the sprockets or pulleys it's `around`. `tensioner` is the part that takes up its slack: a
+- `runs`: each chain or belt, by the sprockets or pulleys it's `around`. For a pulley in a `hub`, that's `Hub.name`. `tensioner` is the part that takes up its slack: a
   tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, and a belt on the right spacing doesn't.
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
@@ -270,6 +287,9 @@ them, since they fit together, and use anyone else's where it does the job bette
 Each finding's `message` is the problem as people read it, and `fix` what to do about it, where that isn't plain. `inFile` is
 for you: what to change in the file. When you tell the person about a problem, say it as `message` and `fix` do, without field
 names such as `fixedTo`.
+
+One with `changes` has one clear answer, such as a corner to round or a longer screw. `assembly fix` makes them all in the
+file, checks again, and puts back any that made a new problem. If a script writes your file, make the change there too.
 
 `findings` are what's wrong. `guidance` is apart: what's often a mistake, and has to be decided. How to build a robot that
 lasts is there, not here, and much of it is about choices to make early, such as how an arm is driven or where the battery

@@ -1,4 +1,5 @@
 import {
+    Box,
     Button,
     CheckIcon,
     ColorSwatch,
@@ -15,6 +16,7 @@ import {
     ArrowUpRightIcon,
     CircleIcon,
     type Icon,
+    LineSegmentIcon,
     PencilSimpleIcon,
     SquareIcon,
     TextTIcon
@@ -30,18 +32,23 @@ import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import {
     DRAWING_COLORS,
+    NOT_ZOOMED,
     paintOver,
+    panBy,
     type Point,
     type Screenshot,
     type Shape,
     TEXT_SIZE,
-    type Tool
+    type Tool,
+    zoomAt
 } from "../drawing";
+import { type MouseControls, wheelZoomsInToward } from "../mouse-controls";
 import styles from "./drawing-editor.module.css";
 
-const TOOLS: Tool[] = ["pen", "arrow", "box", "circle", "text"];
+const TOOLS: Tool[] = ["pen", "line", "arrow", "box", "circle", "text"];
 const ICONS: Record<Tool, Icon> = {
     pen: PencilSimpleIcon,
+    line: LineSegmentIcon,
     arrow: ArrowUpRightIcon,
     box: SquareIcon,
     circle: CircleIcon,
@@ -49,18 +56,22 @@ const ICONS: Record<Tool, Icon> = {
 };
 /** Shorter than this and a press was a slip, in pixels. */
 const SLIP = 4;
+/** How much each pixel of the wheel zooms, and of a pinch, which sends far fewer. */
+const WHEEL_ZOOM = 0.002;
+const PINCH_ZOOM = 0.01;
 
 interface DrawingEditorProps {
     screenshot: Screenshot;
     /** What's already on it. */
     shapes: Shape[];
+    mouse: MouseControls;
     onDone: (shapes: Shape[]) => void;
     onCancel: () => void;
 }
 
-/** Draws on a screenshot. */
+/** Draws on a screenshot. The wheel zooms, and any button but the left pans. */
 export function DrawingEditor(props: DrawingEditorProps): ReactNode {
-    const { screenshot, onDone, onCancel } = props;
+    const { screenshot, mouse, onDone, onCancel } = props;
     const [shapes, history, { history: steps, current: step }] =
         useStateHistory(props.shapes);
     const [tool, setTool] = useState<Tool>("pen");
@@ -81,7 +92,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
             centered
         >
             <Stack gap="sm">
-                <Group gap="md">
+                <Group gap="sm" wrap="wrap">
                     <SegmentedControl
                         flex="none"
                         value={tool}
@@ -93,7 +104,9 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                                 label: (
                                     <Group gap="xs" wrap="nowrap">
                                         <ToolIcon size={IconSize.SMALL} />
-                                        {toolName(value)}
+                                        <Box component="span" visibleFrom="md">
+                                            {toolName(value)}
+                                        </Box>
                                     </Group>
                                 )
                             };
@@ -158,6 +171,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                     shapes={shapes}
                     tool={tool}
                     color={color}
+                    mouse={mouse}
                     onDraw={(shape) => history.set([...shapes, shape])}
                 />
             </Stack>
@@ -170,16 +184,24 @@ interface DrawingProps {
     shapes: Shape[];
     tool: Tool;
     color: string;
+    mouse: MouseControls;
     onDraw: (shape: Shape) => void;
 }
 
 function Drawing(props: DrawingProps): ReactNode {
-    const { screenshot, shapes, tool, color, onDraw } = props;
+    const { screenshot, shapes, tool, color, mouse, onDraw } = props;
     /** The one being drawn. */
     const [current, setCurrent] = useState<Shape>();
     /** Where text is being typed. */
     const [typingAt, setTypingAt] = useState<Point>();
+    const [zoom, setZoom] = useState(NOT_ZOOMED);
+    /** Where the pointer last was, while it pans. */
+    const [panFrom, setPanFrom] = useState<Point>();
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const frameRef = useRef<HTMLDivElement>(null);
+    const zoomsInToward = wheelZoomsInToward(mouse);
+    // Between the picture's and the screen's, so that both a detail and the whole can be read
+    const size = 1 / Math.sqrt(zoom.scale);
 
     useEffect(() => {
         paintOver(
@@ -189,6 +211,28 @@ function Drawing(props: DrawingProps): ReactNode {
         );
     }, [screenshot, shapes, current]);
 
+    // React's own wheel listener can't keep the page from scrolling
+    useEffect(() => {
+        const frame = frameRef.current!;
+        const roll = (event: WheelEvent) => {
+            event.preventDefault();
+            const { deltaY, ctrlKey: isPinch, clientX, clientY } = event;
+            const isIn = isPinch ? deltaY < 0 : deltaY > 0 === zoomsInToward;
+            const by = Math.abs(deltaY) * (isPinch ? PINCH_ZOOM : WHEEL_ZOOM);
+            const box = frame.getBoundingClientRect();
+            setZoom((last) =>
+                zoomAt(
+                    last,
+                    Math.exp(isIn ? by : -by),
+                    [clientX - box.left, clientY - box.top],
+                    [box.width, box.height]
+                )
+            );
+        };
+        frame.addEventListener("wheel", roll, { passive: false });
+        return () => frame.removeEventListener("wheel", roll);
+    }, [zoomsInToward]);
+
     const pointOf = (event: PointerEvent): Point => {
         const box = event.currentTarget.getBoundingClientRect();
         return [
@@ -197,7 +241,12 @@ function Drawing(props: DrawingProps): ReactNode {
         ];
     };
     const start = (event: PointerEvent) => {
-        if (event.button !== 0) return;
+        if (event.button !== 0) {
+            event.preventDefault();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            setPanFrom([event.clientX, event.clientY]);
+            return;
+        }
         const at = pointOf(event);
         if (tool === "text") {
             // Or the canvas takes the focus back from the box this opens
@@ -208,11 +257,19 @@ function Drawing(props: DrawingProps): ReactNode {
         event.currentTarget.setPointerCapture(event.pointerId);
         setCurrent(
             tool === "pen"
-                ? { kind: tool, color, points: [at] }
-                : { kind: tool, color, from: at, to: at }
+                ? { kind: tool, color, size, points: [at] }
+                : { kind: tool, color, size, from: at, to: at }
         );
     };
     const move = (event: PointerEvent) => {
+        if (panFrom) {
+            const { clientX, clientY } = event;
+            const { width, height } = frameRef.current!.getBoundingClientRect();
+            const by: Point = [clientX - panFrom[0], clientY - panFrom[1]];
+            setZoom((last) => panBy(last, by, [width, height]));
+            setPanFrom([clientX, clientY]);
+            return;
+        }
         if (!current || current.kind === "text") return;
         const at = pointOf(event);
         setCurrent(
@@ -221,64 +278,91 @@ function Drawing(props: DrawingProps): ReactNode {
                 : { ...current, to: at }
         );
     };
-    const finish = () => {
-        if (current && !isSlip(current)) onDraw(current);
+    const stop = () => {
         setCurrent(undefined);
+        setPanFrom(undefined);
+    };
+    const finish = () => {
+        if (current && !isSlip(current, zoom.scale)) onDraw(current);
+        stop();
     };
     const type = (text: string) => {
         setTypingAt(undefined);
         if (!typingAt || !text.trim()) return;
-        const shape = { kind: "text" as const, color, at: typingAt };
+        const shape = { kind: "text" as const, color, size, at: typingAt };
         onDraw({ ...shape, text: text.trim() });
     };
 
     return (
-        <div className={styles.picture}>
-            <canvas
-                ref={canvasRef}
-                className={styles.canvas}
-                data-tool={tool}
-                onPointerDown={start}
-                onPointerMove={move}
-                onPointerUp={finish}
-                onPointerCancel={() => setCurrent(undefined)}
-            />
-            {typingAt && (
-                <TextInput
-                    key={typingAt.join(" ")}
-                    autoFocus
-                    placeholder={m.assemblyViewerDrawText()}
-                    className={styles.text}
-                    style={{
-                        left: `${(typingAt[0] / screenshot.width) * 100}%`,
-                        top: `${(typingAt[1] / screenshot.height) * 100}%`
-                    }}
-                    styles={{
-                        input: { color, fontSize: TEXT_SIZE * 0.75 }
-                    }}
-                    onBlur={(event) => type(event.currentTarget.value)}
-                    onKeyDown={(event) => {
-                        if (event.key === "Enter") {
-                            type(event.currentTarget.value);
-                        }
-                    }}
-                />
+        <div ref={frameRef} className={styles.frame}>
+            <div
+                className={styles.zoomed}
+                style={{
+                    transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`
+                }}
+            >
+                <div className={styles.picture}>
+                    <canvas
+                        ref={canvasRef}
+                        className={styles.canvas}
+                        data-tool={tool}
+                        data-panning={panFrom !== undefined}
+                        onPointerDown={start}
+                        onPointerMove={move}
+                        onPointerUp={finish}
+                        onPointerCancel={stop}
+                        onContextMenu={(event) => event.preventDefault()}
+                    />
+                    {typingAt && (
+                        <TextInput
+                            key={typingAt.join(" ")}
+                            autoFocus
+                            placeholder={m.assemblyViewerDrawText()}
+                            className={styles.text}
+                            style={{
+                                left: `${(typingAt[0] / screenshot.width) * 100}%`,
+                                top: `${(typingAt[1] / screenshot.height) * 100}%`,
+                                scale: 1 / zoom.scale
+                            }}
+                            styles={{
+                                input: { color, fontSize: TEXT_SIZE * 0.75 }
+                            }}
+                            onBlur={(event) => type(event.currentTarget.value)}
+                            onKeyDown={(event) => {
+                                if (event.key === "Enter") {
+                                    type(event.currentTarget.value);
+                                }
+                            }}
+                        />
+                    )}
+                </div>
+            </div>
+            {zoom.scale > 1 && (
+                <Button
+                    size="compact-sm"
+                    variant="default"
+                    className={styles.fit}
+                    onClick={() => setZoom(NOT_ZOOMED)}
+                >
+                    {m.assemblyViewerFit()}
+                </Button>
             )}
         </div>
     );
 }
 
-function isSlip(shape: Shape): boolean {
+function isSlip(shape: Shape, scale: number): boolean {
     switch (shape.kind) {
         case "pen":
             return shape.points.length < 2;
         case "text":
             return false;
+        case "line":
         case "arrow":
         case "box":
         case "circle": {
             const { from, to } = shape;
-            return Math.hypot(to[0] - from[0], to[1] - from[1]) < SLIP;
+            return Math.hypot(to[0] - from[0], to[1] - from[1]) * scale < SLIP;
         }
     }
 }
@@ -287,6 +371,8 @@ function toolName(tool: Tool): string {
     switch (tool) {
         case "pen":
             return m.assemblyViewerDrawPen();
+        case "line":
+            return m.assemblyViewerDrawLine();
         case "arrow":
             return m.assemblyViewerDrawArrow();
         case "box":

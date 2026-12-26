@@ -32,6 +32,11 @@ export function categoryOf(part: Part): PartCategory {
         case "plate":
         case "gear":
             return "plate";
+        case "pulley":
+        case "hub":
+            return "print";
+        case "printAdapter":
+            return "cots";
         case "box":
         case "cylinder":
             return "mockup";

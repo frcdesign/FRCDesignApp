@@ -3,9 +3,13 @@ import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 export type Point = [number, number];
 
 /** Something drawn on a screenshot, in its pixels as it was on screen. */
-export type Shape = { color: string } & (
+export type Shape = {
+    color: string;
+    /** How big its lines and text are, less where it was drawn zoomed in. 1 without. */
+    size?: number;
+} & (
     | { kind: "pen"; points: Point[] }
-    | { kind: "arrow" | "box" | "circle"; from: Point; to: Point }
+    | { kind: "line" | "arrow" | "box" | "circle"; from: Point; to: Point }
     | { kind: "text"; at: Point; text: string }
 );
 export type Tool = Shape["kind"];
@@ -38,13 +42,19 @@ export function paint(
     context.lineCap = "round";
     context.lineJoin = "round";
     for (const shape of shapes) {
+        const { size = 1 } = shape;
         context.strokeStyle = shape.color;
         context.fillStyle = shape.color;
-        context.lineWidth = LINE_WIDTH;
+        context.lineWidth = LINE_WIDTH * size;
         context.beginPath();
         switch (shape.kind) {
             case "pen":
                 for (const [x, y] of shape.points) context.lineTo(x, y);
+                context.stroke();
+                break;
+            case "line":
+                context.moveTo(...shape.from);
+                context.lineTo(...shape.to);
                 context.stroke();
                 break;
             case "arrow": {
@@ -55,8 +65,8 @@ export function paint(
                 for (const side of [-0.5, 0.5]) {
                     context.moveTo(x, y);
                     context.lineTo(
-                        x - HEAD * Math.cos(angle + side),
-                        y - HEAD * Math.sin(angle + side)
+                        x - HEAD * size * Math.cos(angle + side),
+                        y - HEAD * size * Math.sin(angle + side)
                     );
                 }
                 context.stroke();
@@ -82,7 +92,7 @@ export function paint(
                 break;
             }
             case "text":
-                context.font = `600 ${TEXT_SIZE}px system-ui, sans-serif`;
+                context.font = `600 ${TEXT_SIZE * size}px system-ui, sans-serif`;
                 context.textBaseline = "middle";
                 context.strokeStyle = "white";
                 context.strokeText(shape.text, ...shape.at);
@@ -152,6 +162,8 @@ export function partsUnder(
                             ? within((x, y) => isInside(points, x, y))
                             : at(points.at(-1)!, points[0]);
                     }
+                    case "line":
+                        return [...at(shape.from), ...at(shape.to)];
                     case "arrow":
                         return at(shape.to);
                     case "box": {
@@ -213,4 +225,44 @@ function isInside(points: Point[], x: number, y: number): boolean {
         }
     });
     return isIn;
+}
+
+/** How a picture is zoomed: how much, and where its corner is then, in pixels of the frame it's seen through. */
+export interface Zoom {
+    scale: number;
+    x: number;
+    y: number;
+}
+
+export const NOT_ZOOMED: Zoom = { scale: 1, x: 0, y: 0 };
+const MOST_ZOOM = 16;
+
+/** Zooms by a factor, keeping what's at a point of the frame there. */
+export function zoomAt(
+    { scale, x, y }: Zoom,
+    factor: number,
+    at: Point,
+    frame: Point
+): Zoom {
+    const next = Math.min(MOST_ZOOM, Math.max(1, scale * factor));
+    const by = next / scale;
+    return inFrame(
+        {
+            scale: next,
+            x: at[0] - (at[0] - x) * by,
+            y: at[1] - (at[1] - y) * by
+        },
+        frame
+    );
+}
+
+export function panBy(zoom: Zoom, [dx, dy]: Point, frame: Point): Zoom {
+    return inFrame({ ...zoom, x: zoom.x + dx, y: zoom.y + dy }, frame);
+}
+
+/** Moved as little as it takes to leave no gap beside the picture. */
+function inFrame({ scale, x, y }: Zoom, [width, height]: Point): Zoom {
+    const within = (at: number, size: number) =>
+        Math.min(0, Math.max(size * (1 - scale), at));
+    return { scale, x: within(x, width), y: within(y, height) };
 }

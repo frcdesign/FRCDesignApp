@@ -7,7 +7,7 @@ import {
     Text,
     Textarea
 } from "@mantine/core";
-import { CameraIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
 import type { NewComment } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
@@ -19,6 +19,7 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
+import type { MouseControls } from "../mouse-controls";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
 import { ViewerWindow } from "./viewer-window";
@@ -37,17 +38,19 @@ interface CommentWindowProps {
     names: string[];
     onRemove: (name: string) => void;
     onCapture: () => Screenshot | undefined;
+    mouse: MouseControls;
     onSave: (draft: CommentDraft) => Promise<void>;
     onClose: () => void;
 }
 
 /** Writes a comment, in a window that can be moved off what it's about. */
 export function CommentWindow(props: CommentWindowProps): ReactNode {
-    const { names, onRemove, onCapture, onSave, onClose } = props;
+    const { names, onRemove, onCapture, mouse, onSave, onClose } = props;
     const [text, setText] = useState("");
     const [screenshot, setScreenshot] = useState<Screenshot>();
     const [shapes, setShapes] = useState<Shape[]>([]);
-    const [isDrawing, setIsDrawing] = useState(false);
+    /** What's being drawn on, which only goes with the comment once that's done. */
+    const [drawnOn, setDrawnOn] = useState<Screenshot>();
     const [isSaving, setIsSaving] = useState(false);
     const picture = useMemo(
         () => screenshot && toPng(screenshot, shapes),
@@ -73,7 +76,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
             setIsSaving(false);
         }
     };
-    const removeScreenshot = () => {
+    const removeDrawing = () => {
         setScreenshot(undefined);
         setShapes([]);
     };
@@ -123,7 +126,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         src={picture}
                         radius="sm"
                         className={styles.picture}
-                        onClick={() => setIsDrawing(true)}
+                        onClick={() => setDrawnOn(screenshot)}
                     />
                 )}
                 <Group gap="xs">
@@ -135,27 +138,29 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                                 leftSection={
                                     <PencilSimpleIcon size={IconSize.SMALL} />
                                 }
-                                onClick={() => setIsDrawing(true)}
+                                onClick={() => setDrawnOn(screenshot)}
                             >
-                                {m.assemblyViewerDraw()}
+                                {m.assemblyViewerEditDrawing()}
                             </Button>
                             <Button
                                 size="compact-sm"
                                 variant="subtle"
                                 color={StatusColor.NEUTRAL}
-                                onClick={removeScreenshot}
+                                onClick={removeDrawing}
                             >
-                                {m.assemblyViewerRemoveScreenshot()}
+                                {m.assemblyViewerRemoveDrawing()}
                             </Button>
                         </>
                     ) : (
                         <Button
                             size="compact-sm"
                             variant="default"
-                            leftSection={<CameraIcon size={IconSize.SMALL} />}
-                            onClick={() => setScreenshot(onCapture())}
+                            leftSection={
+                                <PencilSimpleIcon size={IconSize.SMALL} />
+                            }
+                            onClick={() => setDrawnOn(onCapture())}
                         >
-                            {m.assemblyViewerAddScreenshot()}
+                            {m.assemblyViewerAddDrawing()}
                         </Button>
                     )}
                     <Button
@@ -169,15 +174,17 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                     </Button>
                 </Group>
             </Stack>
-            {isDrawing && screenshot && (
+            {drawnOn && (
                 <DrawingEditor
-                    screenshot={screenshot}
+                    screenshot={drawnOn}
                     shapes={shapes}
+                    mouse={mouse}
                     onDone={(drawn) => {
+                        setScreenshot(drawnOn);
                         setShapes(drawn);
-                        setIsDrawing(false);
+                        setDrawnOn(undefined);
                     }}
-                    onCancel={() => setIsDrawing(false)}
+                    onCancel={() => setDrawnOn(undefined)}
                 />
             )}
         </ViewerWindow>

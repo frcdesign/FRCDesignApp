@@ -181,8 +181,35 @@ const plate = z.strictObject({
             })
         )
         .optional(),
+    /**
+     * Motors bolted to it, each a hole by its name for the shaft and `<name>Screws` for its screws. An outline drawn
+     * around it goes around the whole motor.
+     */
+    motors: z
+        .record(
+            word,
+            z.strictObject({
+                /** As a block motor's `motor` choice, such as `KRAKEN_X60`. */
+                motor: z.string(),
+                at: hole.at,
+                /** Across the hole for its shaft: bigger than its pinion, so that they come out together. */
+                bore: positive,
+                /** Which of its screw holes to use, in degrees around from its own X. */
+                screws: z.array(z.number()).min(2),
+                /** How far it's turned on the plate, in degrees. */
+                turn: z.number().optional()
+            })
+        )
+        .optional(),
     cutouts: z
-        .array(z.strictObject({ outline, corner: positive.optional() }))
+        .array(
+            z.strictObject({
+                outline,
+                corner: positive.optional(),
+                /** How wide a bit cuts past its corners, so that something square fits into them. */
+                dogEars: positive.optional()
+            })
+        )
         .optional(),
     /** Round posts up from its top, as a printed mount has, each with a hole all the way through. */
     bosses: z
@@ -214,17 +241,27 @@ const plate = z.strictObject({
     /** Pocketed all the way through, leaving ribs. */
     lighten: z
         .strictObject({
-            /** What's between the ribs. Squares stand on their corners, and each hole gets a round tab. */
-            pattern: z.enum(["triangles", "squares"]).default("triangles"),
+            /**
+             * What's between the ribs. Squares stand on their corners, and each hole gets a round tab. A truss's ribs go
+             * straight from each hole to those next to it.
+             */
+            pattern: z
+                .enum(["triangles", "squares", "truss"])
+                .default("triangles"),
             /** What's left along its edges and around its holes. */
             wall: positive,
             /** Around its holes, where that's not as much as along its edges. */
             tab: positive.optional(),
             rib: positive,
             /** Along each side of a triangle or square, from rib to rib. */
-            spacing: positive,
+            spacing: positive.optional(),
             corner: positive.optional()
         })
+        .refine(
+            ({ pattern, spacing }) =>
+                (pattern === "truss") === (spacing === undefined),
+            "needs spacing, but for a truss, which has none"
+        )
         .optional()
 });
 
@@ -269,7 +306,14 @@ const nutStrip = z.strictObject({
     shape: z.literal("nutStrip"),
     ...made,
     stock: z.string(),
-    length: positive
+    length: positive,
+    /** Holes drilled out of their threads, as `top1#2`, for screws to pass through. */
+    drilled: z
+        .strictObject({
+            holes: z.array(z.string().regex(/^(top|left)1#\d+$/)).min(1),
+            diameter: positive
+        })
+        .optional()
 });
 
 const shaft = z
@@ -306,6 +350,14 @@ const shaft = z
         });
     });
 
+/** What fits around its shaft. */
+const bore = z
+    .strictObject({ profile: z.enum(["round", "hex"]), across: positive })
+    .optional();
+
+/** A metal insert for prints, by its vendor's number, such as WCP-1121: pressed into the pocket cut for it at its `end`. */
+const adapter = z.string().optional();
+
 /** A spur gear the team makes, centered on Z and up from Z 0. */
 const gear = z.strictObject({
     shape: z.literal("gear"),
@@ -315,11 +367,85 @@ const gear = z.strictObject({
     pitch: positive,
     pressureAngle: positive.default(14.5),
     thickness: positive,
-    /** Its middle hole. */
-    bore: z
-        .strictObject({ profile: z.enum(["round", "hex"]), across: positive })
-        .optional(),
+    bore,
+    adapter,
     holes: z.record(word, z.strictObject(hole)).optional()
+});
+
+/** A belt pulley's teeth and flanges. */
+const pulleyTeeth = {
+    belt: z.enum(["5mm HTD", "3mm GT2", "RT25"]),
+    /** An RT25 belt has only one. */
+    beltWidth: positive.optional(),
+    teeth: z.int().min(10),
+    /** Without, it has none, and the belt's other pulley has to keep it on. */
+    flanges: z.enum(["small", "medium", "large"]).optional()
+};
+
+function needsBeltWidth(
+    { belt, beltWidth }: { belt: string; beltWidth?: number },
+    context: z.RefinementCtx
+): void {
+    if ((belt === "RT25") === (beltWidth === undefined)) return;
+    context.addIssue({
+        code: "custom",
+        message:
+            belt === "RT25"
+                ? "RT25 belts have only one width, so leave beltWidth out"
+                : "needs beltWidth"
+    });
+}
+
+/** A belt pulley to print, its axis on Z and its middle at Z 0, as the library's are. */
+const pulley = z
+    .strictObject({
+        shape: z.literal("pulley"),
+        ...made,
+        ...pulleyTeeth,
+        bore,
+        adapter
+    })
+    .superRefine(needsBeltWidth);
+
+/** What a hub's layer is called, for things to mount on it and belts to go around it. */
+const layerName = { name: word.optional() };
+
+/** One print of several things on one axis, such as a wheel's hub with its pulleys, up from Z 0. */
+const hub = z.strictObject({
+    shape: z.literal("hub"),
+    ...made,
+    /** From the bottom up: pulleys, a gear, and plain rounds. */
+    layers: z
+        .array(
+            z.union([
+                z
+                    .strictObject({ ...layerName, ...pulleyTeeth })
+                    .superRefine(needsBeltWidth),
+                z.strictObject({
+                    ...layerName,
+                    teeth: z.int().min(6),
+                    pitch: positive,
+                    pressureAngle: positive.default(14.5),
+                    thickness: positive
+                }),
+                z.strictObject({
+                    ...layerName,
+                    across: positive,
+                    length: positive
+                })
+            ])
+        )
+        .min(1),
+    bore,
+    /** A pocket in each end, for a bearing. */
+    seats: z.strictObject({ across: positive, depth: positive }).optional()
+});
+
+/** The insert itself, centered on Z and up from Z 0. */
+const printAdapter = z.strictObject({
+    shape: z.literal("printAdapter"),
+    ...made,
+    adapter: z.string()
 });
 
 /** Plain shapes, for a mockup, or a bought part the library doesn't have. */
@@ -364,7 +490,7 @@ const entry = z.unknown().transform((value, context) => {
         context.addIssue({
             code: "custom",
             message:
-                "needs one of: part, partNumber, shape (plate, tube, shaft, nutStrip, gear, box or cylinder), step, assembly"
+                "needs one of: part, partNumber, shape (plate, tube, shaft, nutStrip, gear, pulley, hub, printAdapter, box or cylinder), step, assembly"
         });
         return z.NEVER;
     }
@@ -404,6 +530,9 @@ const KINDS = {
     shaft,
     nutStrip,
     gear,
+    pulley,
+    hub,
+    printAdapter,
     box,
     cylinder,
     step,
@@ -423,6 +552,9 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
         "shaft",
         "nutStrip",
         "gear",
+        "pulley",
+        "hub",
+        "printAdapter",
         "box",
         "cylinder"
     ] as const;
@@ -431,6 +563,7 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
 
 const run = z.strictObject({
     type: z.enum(["chain", "belt"]),
+    /** Its pulleys or sprockets: a part, or one of a hub's layers, as `Hub.name`. */
     around: z.array(z.string()).min(2),
     /** The part that takes up its slack. */
     tensioner: z.string().optional(),

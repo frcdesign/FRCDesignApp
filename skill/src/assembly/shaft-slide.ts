@@ -132,7 +132,7 @@ function carriedBy(
             const { part } = each;
             const isRiding = isRun(part)
                 ? part.around.every((one) =>
-                      [...riding].some((world) => world.part === one)
+                      [...riding].some((world) => world.part === one.part)
                   )
                 : [...riding].some((one) => isIn(each, one));
             if (!isRiding) continue;

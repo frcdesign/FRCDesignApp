@@ -1,3 +1,4 @@
+import { isMotor } from "./motors.ts";
 import { categoryOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import {
@@ -176,10 +177,6 @@ function findingFor(
         inFile,
         atMm: each.at.origin
     };
-}
-
-function isMotor({ model }: World["part"]): boolean {
-    return model.part === "blockMotors/blockMotor";
 }
 
 /** How bad what's in the way is: 0 with nothing. */

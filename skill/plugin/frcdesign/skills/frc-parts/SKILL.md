@@ -23,6 +23,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
+| `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
 | `assembly show <file>`             | A picture of it, and where each part is                           |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                       |

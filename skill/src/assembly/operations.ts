@@ -53,6 +53,42 @@ export interface Gear {
     thicknessMm: number;
     bore?: { isHex: boolean; acrossMm: number };
     holes: { center: Point; diameterMm: number }[];
+    adapter?: string;
+}
+
+/** A pulley to print, which Robot pulley builds. */
+export interface PrintedPulley {
+    belt: string;
+    /** In millimeters. An RT25 belt has only one. */
+    beltWidthMm?: number;
+    teeth: number;
+    /** Without, it has none. */
+    flanges?: "small" | "medium" | "large";
+    bore?: { isHex: boolean; acrossMm: number };
+    adapter?: string;
+}
+
+/** One layer of a printed hub: a pulley, a gear or a plain round, all in millimeters. */
+export type HubLayer =
+    | Pick<PrintedPulley, "belt" | "beltWidthMm" | "teeth" | "flanges">
+    | Pick<Gear, "moduleMm" | "teeth" | "pressureAngle" | "thicknessMm">
+    | { acrossMm: number; lengthMm: number };
+
+/** Layers printed as one part, from the bottom up. */
+export interface Hub {
+    layers: HubLayer[];
+    bore?: { isHex: boolean; acrossMm: number };
+    /** For a bearing in each end. */
+    seats?: { acrossMm: number; depthMm: number };
+}
+
+/** A metal insert for prints, which Robot print adapter cuts pockets for. */
+export interface PrintAdapter {
+    vendor: string;
+    partNumber: string;
+    url?: string;
+    /** How far into a print it goes, in millimeters. */
+    pocket: number;
 }
 
 /** Tube, shaft or nut strip sold by the length, which Robot frame, Robot shaft or Robot nut strip builds. */
@@ -253,9 +289,49 @@ export class Operations {
                 `{ "center" : ${vector(center)}, "diameter" : ${mm(diameterMm)} }`
         );
         return this.build(
-            `opRobotGear(context, makeId("gear"), { "plane" : XY_PLANE, "module" : ${mm(gear.moduleMm)}, "teeth" : ${gear.teeth},
-                "pressureAngle" : ${gear.pressureAngle} * degree, "thickness" : ${mm(gear.thicknessMm)},
-                ${bore ? `"boreDiameter" : ${mm(bore.acrossMm)}, "hexBore" : ${bore.isHex},` : ""} "holes" : [${holes.join(", ")}] })`
+            `opRobotGear(context, makeId("gear"), { "plane" : XY_PLANE, ${teethOf(gear)},
+                ${bore ? `"boreDiameter" : ${mm(bore.acrossMm)}, "hexBore" : ${bore.isHex},` : ""} "holes" : [${holes.join(", ")}] })`,
+            ...pocketFor("gear", gear.adapter)
+        );
+    }
+
+    /** A pulley centered on the XY plane. */
+    pulley(pulley: PrintedPulley): Made {
+        const { bore, adapter } = pulley;
+        return this.build(
+            `opRobotPulley(context, makeId("pulley"), { "plane" : XY_PLANE, ${beltOf(pulley)}
+                ${bore ? `, "boreDiameter" : ${mm(bore.acrossMm)}, "hexBore" : ${bore.isHex}` : ""} })`,
+            ...pocketFor("pulley", adapter)
+        );
+    }
+
+    /** A hub up from the XY plane. */
+    hub({ layers, bore, seats }: Hub): Made {
+        return this.build(
+            `opRobotHub(context, makeId("hub"), { "plane" : XY_PLANE, "layers" : ${layersOf(layers)}
+                ${bore ? `, "boreDiameter" : ${mm(bore.acrossMm)}, "hexBore" : ${bore.isHex}` : ""}
+                ${seats ? `, "seatDiameter" : ${mm(seats.acrossMm)}, "seatDepth" : ${mm(seats.depthMm)}` : ""} })`
+        );
+    }
+
+    /** How long each of its layers is, in millimeters. */
+    hubLengths(layers: readonly HubLayer[]): number[] {
+        const lengths = this.eval(`hubLayerLengths(${layersOf(layers)})`);
+        return toPython(lengths, "millimeter") as number[];
+    }
+
+    adapterSold(partNumber: string): PrintAdapter {
+        const info = toPython(
+            this.eval(`printAdapterInfo(${JSON.stringify(partNumber)})`),
+            "millimeter"
+        ) as PrintAdapter;
+        return { ...info, url: info.url ?? undefined };
+    }
+
+    /** A 3D print adapter up from the XY plane. */
+    printAdapter(partNumber: string): Made {
+        return this.build(
+            `opRobotPrintAdapter(context, makeId("printAdapter"), { "plane" : XY_PLANE, "partNumber" : ${JSON.stringify(partNumber)} })`
         );
     }
 
@@ -275,11 +351,11 @@ export class Operations {
         ) as Point[][];
     }
 
-    private build(call: string): Made {
+    private build(...calls: string[]): Made {
         const context = this.evaluator.eval("newContextWithDefaults()");
         const model = geometryModel(context)!;
         try {
-            this.eval(call, { context });
+            for (const call of calls) this.eval(call, { context });
             return {
                 solids: model.solids,
                 handles: model.parts().map((body) => body.shape!.solid!)
@@ -340,6 +416,45 @@ function tubeOf(sold: Sold): TubeStock {
 export interface Made {
     solids: Solids;
     handles: number[];
+}
+
+function layersOf(layers: readonly HubLayer[]): string {
+    const each = layers.map((layer) => {
+        if ("belt" in layer) return `{ ${beltOf(layer)} }`;
+        if ("moduleMm" in layer) return `{ ${teethOf(layer)} }`;
+        return `{ "across" : ${mm(layer.acrossMm)}, "length" : ${mm(layer.lengthMm)} }`;
+    });
+    return `[${each.join(", ")}]`;
+}
+
+function beltOf({
+    belt,
+    beltWidthMm,
+    teeth,
+    flanges
+}: Pick<PrintedPulley, "belt" | "beltWidthMm" | "teeth" | "flanges">): string {
+    return [
+        `"belt" : ${JSON.stringify(belt)}, "teeth" : ${teeth}`,
+        ...(beltWidthMm ? [`"beltWidth" : ${mm(beltWidthMm)}`] : []),
+        ...(flanges
+            ? [`"flangeSize" : FlangeSize.${flanges.toUpperCase()}`]
+            : [])
+    ].join(", ");
+}
+
+function teethOf(
+    gear: Pick<Gear, "moduleMm" | "teeth" | "pressureAngle" | "thicknessMm">
+): string {
+    return `"module" : ${mm(gear.moduleMm)}, "teeth" : ${gear.teeth}, "pressureAngle" : ${gear.pressureAngle} * degree, "thickness" : ${mm(gear.thicknessMm)}`;
+}
+
+/** What cuts an adapter's pocket into the top of what was made as `id`. */
+function pocketFor(id: string, partNumber?: string): string[] {
+    if (!partNumber) return [];
+    return [
+        `opRobotPrintAdapterPocket(context, makeId("pocket"), { "plane" : XY_PLANE, "partNumber" : ${JSON.stringify(partNumber)},
+            "body" : qCreatedBy(makeId(${JSON.stringify(id)}), EntityType.BODY)->qBodyType(BodyType.SOLID) })`
+    ];
 }
 
 const mm = (value: number) => `${value} * millimeter`;

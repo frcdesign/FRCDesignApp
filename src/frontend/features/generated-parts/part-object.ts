@@ -95,7 +95,7 @@ const BEHIND_EDGES = {
     polygonOffsetUnits: 1
 };
 
-/** Drawn after the part, whose materials aren't transparent. */
+/** Drawn after the part, its see-through faces included. */
 const HIGHLIGHT_ORDER = 1;
 
 /**
@@ -165,11 +165,14 @@ function addHighlights(
 export function buildPart(mesh: PageMesh): Group {
     const part = new Group();
     for (const primitive of mesh.primitives) {
-        const [r = 0.7, g = 0.7, b = 0.7] = primitive.color;
+        const [r = 0.7, g = 0.7, b = 0.7, opacity = 1] = primitive.color;
         const material = new MeshStandardMaterial({
             color: new Color().setRGB(r, g, b, SRGBColorSpace),
             metalness: mesh.metallic * 0.8,
             roughness: 0.42,
+            opacity,
+            transparent: opacity < 1,
+            depthWrite: opacity === 1,
             ...BEHIND_EDGES
         });
         if (primitive.thread) {

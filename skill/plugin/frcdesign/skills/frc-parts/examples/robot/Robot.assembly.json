@@ -33,12 +33,14 @@
             "material": "aluminum",
             "corner": 1,
             "outline": {
-                "wall": 0.35,
-                "links": [
-                    ["pivot", "pivotRetention", "rail#1", "rail#2"],
-                    ["rail", "corner"],
-                    ["pivot", "stop", "corner"]
-                ]
+                "wall": 0.35
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.3,
+                "tab": 0.25,
+                "rib": 0.3,
+                "corner": 0.1875
             },
             "holes": {
                 "pivot": {
@@ -74,8 +76,9 @@
                     "countersink": 0.42
                 },
                 "stop": {
-                    "at": [13.45, 7.13],
-                    "diameter": 0.266
+                    "at": [13.7, 6.578],
+                    "diameter": 0.266,
+                    "countersink": 0.53
                 }
             },
             "at": [-14, 0, 0],
@@ -88,12 +91,14 @@
             "material": "aluminum",
             "corner": 1,
             "outline": {
-                "wall": 0.35,
-                "links": [
-                    ["pivot", "pivotRetention", "rail#1", "rail#2"],
-                    ["rail", "corner"],
-                    ["pivot", "stop", "corner"]
-                ]
+                "wall": 0.35
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.3,
+                "tab": 0.25,
+                "rib": 0.3,
+                "corner": 0.1875
             },
             "holes": {
                 "pivot": {
@@ -129,8 +134,9 @@
                     "countersink": 0.42
                 },
                 "stop": {
-                    "at": [-13.45, 7.13],
-                    "diameter": 0.266
+                    "at": [-13.7, 6.578],
+                    "diameter": 0.266,
+                    "countersink": 0.53
                 }
             },
             "at": [14, 0, 0],
@@ -192,7 +198,7 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.266,
-            "length": 0.75,
+            "length": 0.5,
             "material": "nylon",
             "on": ["Left Pivot Plate.stop.back", "Right Pivot Plate.stop.back"]
         },
@@ -201,9 +207,9 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "QUARTER_20",
-                "head": "BUTTON",
+                "head": "FLAT",
                 "finish": "BLACK",
-                "length": "IN_1_375"
+                "length": "IN_1_25"
             },
             "on": ["Left Pivot Plate.stop", "Right Pivot Plate.stop"]
         },
@@ -218,18 +224,18 @@
         },
         "Pivot Gearbox": {
             "assembly": "Pivot Gearbox.assembly.json",
-            "at": [-1.35, 0, 0],
+            "at": [-1.5, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
         "Pivot Encoder": {
             "partNumber": "REV-11-1271",
-            "at": [1.345, -9.9727, 5.4819],
+            "at": [1, -11.9606, 5.2605],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0.866, 0.5],
             "measures": {
                 "part": "Intake",
-                "turns": 2
+                "turns": 2.25
             },
             "connectors": {
                 "ears": {
@@ -363,15 +369,11 @@
         ],
         [
             "Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Cross Tube/Centering Motor"
+            "Intake/Centering/Centering Motor"
         ],
         [
             "Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Cross Tube/Left Coral Sensor"
-        ],
-        [
-            "Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Cross Tube/Right Coral Sensor"
+            "Intake/Centering/Coral Sensor"
         ]
     ],
     "accept": [
@@ -379,19 +381,25 @@
             "check": "outside-frame",
             "parts": ["Left Pivot Plate"],
             "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "75ae8f7a"
+            "state": "9867fe16"
         },
         {
             "check": "outside-frame",
             "parts": ["Right Pivot Plate"],
             "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "7a760ba4"
+            "state": "fbf747da"
         },
         {
-            "check": "outside-frame",
-            "parts": ["Intake/Cross Tube/Tube"],
-            "why": "It keeps the arms square. They're polycarbonate, and give when they're hit",
-            "state": "d2d328d4"
+            "check": "plate-dips",
+            "parts": ["Intake/Centering/Bottom Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Intake/Centering/Top Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
         },
         {
             "check": "tool-access",
@@ -401,7 +409,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "cca2df52"
+            "state": "71e54406"
         },
         {
             "check": "tool-access",
@@ -411,7 +419,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "cca2df52"
+            "state": "71e54406"
         },
         {
             "check": "tool-access",
@@ -421,7 +429,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "cca2df52"
+            "state": "71e54406"
         },
         {
             "check": "tool-access",
@@ -431,7 +439,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "cca2df52"
+            "state": "71e54406"
         },
         {
             "check": "tool-access",
@@ -441,7 +449,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "cca2df52"
+            "state": "71e54406"
         },
         {
             "check": "tool-access",
@@ -451,7 +459,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "cca2df52"
+            "state": "71e54406"
         },
         {
             "check": "tool-access",
@@ -461,7 +469,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "c43e1e1f"
+            "state": "76f69521"
         },
         {
             "check": "tool-access",
@@ -471,7 +479,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "c43e1e1f"
+            "state": "76f69521"
         },
         {
             "check": "tool-access",
@@ -481,7 +489,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "c43e1e1f"
+            "state": "76f69521"
         },
         {
             "check": "tool-access",
@@ -491,7 +499,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "c43e1e1f"
+            "state": "76f69521"
         },
         {
             "check": "tool-access",
@@ -501,7 +509,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "c43e1e1f"
+            "state": "76f69521"
         },
         {
             "check": "tool-access",
@@ -511,7 +519,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "c43e1e1f"
+            "state": "76f69521"
         }
     ]
 }
