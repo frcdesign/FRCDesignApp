@@ -385,7 +385,7 @@ export class Loader {
                         connectors,
                         taps: tappedHoles(model).map((hole) => ({
                             at: frame(
-                                scale(hole.origin, 1000),
+                                hole.origin.map((v) => v * 1000) as Vec3,
                                 hole.axis,
                                 hole.xAxis
                             ),

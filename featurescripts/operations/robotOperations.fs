@@ -81,6 +81,49 @@ export function opRobotShaft(context is Context, id is Id, definition is map)
             });
 }
 
+/** WCP's HXL tube, as it's sold: 1-1/8 in. hex with its corners on a 1.249 in. circle, over a hex `inside` across. */
+export const HXL_TUBES = {
+        "WCP-2022" : { "inside" : 1 * inch, "material" : "Aluminum", "partName" : "HXL Tube (WCP, 1/16 in. wall)" },
+        "WCP-2062" : { "inside" : 1.0625 * inch, "material" : "Aluminum", "partName" : "HXL Tube (WCP, 1/32 in. wall)" },
+        "WCP-2063" : { "inside" : 0.875 * inch, "material" : "Aluminum", "partName" : "HXL Tube (WCP, 1/8 in. wall)" },
+        "WCP-2094" : { "inside" : 1 * inch, "material" : "Polycarbonate", "partName" : "HXL Tube (WCP, polycarbonate, 1/16 in. wall)" },
+        "WCP-2185" : { "inside" : 0.875 * inch, "material" : "Polycarbonate", "partName" : "HXL Tube (WCP, polycarbonate, 1/8 in. wall)" }
+    };
+
+/**
+ * Creates a length of WCP's HXL tube, up along `plane`'s normal.
+ *
+ * @param definition {{
+ *      @field plane {Plane} :
+ *      @field inside {ValueWithUnits} : Across the flats of its inside.
+ *      @field length {ValueWithUnits} :
+ * }}
+ */
+export function opHxlTube(context is Context, id is Id, definition is map)
+{
+    const flat = 1.125 / 2 * inch;
+    const radius = 1.249 / 2 * inch;
+    const half = acos(flat / radius);
+    const center = vector(0, 0) * meter;
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : definition.plane });
+    for (var i = 0; i < 6; i += 1)
+    {
+        const at = angle => vector(cos(i * 60 * degree + angle), sin(i * 60 * degree + angle)) * radius;
+        skLineSegment(sketch, "flat" ~ i, { "start" : at(-half), "end" : at(half) });
+        skArc(sketch, "corner" ~ i, { "start" : at(half), "mid" : at(30 * degree), "end" : at(60 * degree - half) });
+    }
+    // Its first corner is between two flats
+    const corner = vector(cos(30 * degree), sin(30 * degree)) * definition.inside / sqrt(3);
+    skRegularPolygon(sketch, "inside", { "center" : center, "firstVertex" : corner, "sides" : 6 });
+    skSolve(sketch);
+    opExtrude(context, id + "tube", {
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : definition.plane.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : definition.length
+            });
+}
+
 /**
  * Creates a spur gear centered on `plane`, up along its normal: Robot gear's involute teeth.
  *

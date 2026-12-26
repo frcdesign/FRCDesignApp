@@ -16,6 +16,7 @@ import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
+import { readSettings } from "./assembly/settings.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -83,6 +84,7 @@ export async function command(
             return find(library, rest.join(" "), {
                 program,
                 vendor: values.vendor,
+                prefer: readSettings(process.cwd()).prefer,
                 limit
             });
         }

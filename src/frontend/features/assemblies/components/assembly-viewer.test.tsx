@@ -211,6 +211,23 @@ it("hides and shows a part from its row's eye", () => {
     expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("1");
 });
 
+it("hides what's picked from its card, and closes it", () => {
+    show([]);
+    expand("Drivetrain");
+    fireEvent.click(row("Plate"));
+    const card = () =>
+        document.querySelector<HTMLElement>(".mantine-FloatingWindow-root");
+    // It has no comments, so its first button hides
+    fireEvent.click(within(card()!).getAllByRole("button")[0]);
+    expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("0.5");
+    expect(card()).toBeNull();
+
+    fireEvent.click(row("Plate"));
+    fireEvent.click(within(card()!).getAllByRole("button").at(-1)!);
+    expect(card()).toBeNull();
+    expect(isPicked("Plate")).toBe(false);
+});
+
 it("hides everything in a folder from its menu", async () => {
     show([]);
     await choose("Drivetrain", "Hide");

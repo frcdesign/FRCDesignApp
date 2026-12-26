@@ -36,6 +36,19 @@ describe("find", () => {
         );
     });
 
+    it("puts a preferred vendor first, and leaves nobody out", () => {
+        const search = (prefer?: string) =>
+            find(library, "60T 20DP gear", { ...FRC, prefer });
+        for (const [prefer, vendor] of [
+            ["WCP", "West Coast Products"],
+            ["REV", "REV Robotics"]
+        ]) {
+            const { total, results } = search(prefer);
+            expect(results[0].offers[0].vendor).toBe(vendor);
+            expect(total).toBe(search().total);
+        }
+    });
+
     it("reads a thread size whole", () => {
         const { results } = find(library, "10-32 button screw", {
             ...FRC,

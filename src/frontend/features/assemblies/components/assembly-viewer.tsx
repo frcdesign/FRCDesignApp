@@ -2,7 +2,6 @@ import {
     ActionIcon,
     Badge,
     Button,
-    Card,
     Center,
     Group,
     Loader,
@@ -299,20 +298,24 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const fit = () => canvasRef.current?.fit();
     const showAll = () => setHidden(NONE);
     const comment = comments && (() => setIsCommenting(true));
+    const partMenuItems = (assembly?: SceneAssembly) => (
+        <PartMenuItems
+            parts={parts}
+            picked={selected}
+            hidden={hidden}
+            assembly={assembly}
+            onSelect={select}
+            onHide={hide}
+            onIsolate={isolate}
+            onZoom={() => canvasRef.current?.fit(selected)}
+            onOpen={onOpen}
+            onComment={comment}
+        />
+    );
+    const isPickedHidden = picked.every(({ id }) => hidden.has(id));
     const menuItems =
         menuTarget.isOnPart && selected.size > 0 ? (
-            <PartMenuItems
-                parts={parts}
-                picked={selected}
-                hidden={hidden}
-                assembly={menuTarget.assembly}
-                onSelect={select}
-                onHide={hide}
-                onIsolate={isolate}
-                onZoom={() => canvasRef.current?.fit(selected)}
-                onOpen={onOpen}
-                onComment={comment}
-            />
+            partMenuItems(menuTarget.assembly)
         ) : (
             <SpaceMenuItems
                 onShowAll={hidden.size > 0 ? showAll : undefined}
@@ -491,6 +494,24 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             onClose={() => setIsCommenting(false)}
                         />
                     )}
+                    {picked.length > 0 && (
+                        <PartDetails
+                            scene={scene}
+                            picked={picked}
+                            isHidden={isPickedHidden}
+                            onHide={() =>
+                                hide(
+                                    picked.map(({ id }) => id),
+                                    !isPickedHidden
+                                )
+                            }
+                            onComment={comment}
+                            menuItems={partMenuItems(
+                                assemblyAround(picked[0].id)
+                            )}
+                            onClose={() => select([])}
+                        />
+                    )}
                     <div className={styles.controls}>
                         {scene.poses.length > 1 && (
                             <SegmentedControl
@@ -506,17 +527,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             : value
                                 }))}
                             />
-                        )}
-                        {picked.length > 0 && (
-                            <Card
-                                bottom={0}
-                                left={0}
-                                maw="min(24rem, calc(100% - 12rem))"
-                                padding="sm"
-                                shadow="md"
-                            >
-                                <PartDetails scene={scene} picked={picked} />
-                            </Card>
                         )}
                         <Group bottom={0} right={0} gap="xs">
                             {hidden.size > 0 && (

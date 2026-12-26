@@ -1601,6 +1601,31 @@ describe("cutting stock", () => {
         ).toEqual(["custom-tube Rail"]);
     });
 
+    it("cuts HXL tube, which fits what's made for its bore", () => {
+        const { parts } = load({
+            Tube: { shape: "shaft", stock: "WCP-2063", length: 47 }
+        });
+        const [{ model }] = parts;
+        // As WCP weighs one: 1.96 lb
+        expect(model.massGrams! / 453.59237).toBeCloseTo(1.96, 1);
+        expect(
+            fits({
+                Tube: { shape: "shaft", stock: "WCP-2063", length: 4 },
+                Sprocket: {
+                    part: "sprockets/sprocket",
+                    choices: {
+                        vendor: "WCP",
+                        chain: "ANSI_25",
+                        bore: "HXL",
+                        teeth: "T24_ALUMINUM"
+                    },
+                    at: [0, 0, 2],
+                    fixedTo: ["Tube"]
+                }
+            }).filter((each) => each.startsWith("overlap"))
+        ).toEqual([]);
+    });
+
     it("bores and taps each end of a shaft as deep as it says", () => {
         const shaft = {
             shape: "shaft",

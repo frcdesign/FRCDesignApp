@@ -14,6 +14,8 @@ import {
 export interface FindOptions {
     program: LibraryPart["program"];
     vendor?: string;
+    /** Whose parts come first, of those matching as well. */
+    prefer?: string;
     limit: number;
 }
 
@@ -104,7 +106,10 @@ export function find(
         .filter((word) => word && !["in", "x", "a", "for"].includes(word));
     if (!words.length) throw new PartsError("Say what to find");
     const matched = new Set<string>();
-    const found = new Map<string, Found & { score: number }>();
+    const found = new Map<
+        string,
+        Found & { score: number; isPreferred: boolean }
+    >();
     for (const [id, entry] of Object.entries(library.parts)) {
         if (entry.program !== options.program) continue;
         const { studio } = findPart(library, id);
@@ -139,11 +144,16 @@ export function find(
                 part: id,
                 name: record.name,
                 offers: [],
-                score: total
+                score: total,
+                isPreferred: false
             };
+            const isPreferred =
+                options.prefer !== undefined &&
+                isVendor(record, options.prefer);
+            known.isPreferred ||= isPreferred;
             known.score = Math.max(known.score, total);
             if (record.common) known.common = true;
-            known.offers.push({
+            known.offers[isPreferred ? "unshift" : "push"]({
                 vendor: record.vendor,
                 partNumber: record.partNumber,
                 choices: record.values
@@ -169,6 +179,7 @@ export function find(
     const results = [...found.values()].sort(
         (a, b) =>
             b.score - a.score ||
+            Number(b.isPreferred) - Number(a.isPreferred) ||
             Number(b.common ?? false) - Number(a.common ?? false)
     );
     return {
@@ -187,6 +198,7 @@ function isVendor(record: PartRecord, vendor: string | undefined): boolean {
     const sought = vendor.toLowerCase();
     return (
         record.values.vendor?.toLowerCase() === sought ||
+        (record.partNumber?.toLowerCase().startsWith(`${sought}-`) ?? false) ||
         (record.vendor?.toLowerCase().includes(sought) ?? false)
     );
 }

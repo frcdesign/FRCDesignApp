@@ -1,7 +1,5 @@
 import {
     Button,
-    CloseButton,
-    FloatingWindow,
     Group,
     Image,
     Pill,
@@ -23,6 +21,7 @@ import { m } from "../../../paraglide/messages";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
+import { ViewerWindow } from "./viewer-window";
 
 /** What's written, and what goes with its screenshot when it has one. */
 export type CommentDraft = Pick<
@@ -80,24 +79,18 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     };
 
     return (
-        <FloatingWindow
-            w="22rem"
-            withBorder
-            shadow="lg"
-            radius="md"
-            // Under the drawing editor
-            zIndex={150}
+        <ViewerWindow
+            name="comment"
+            width="22rem"
             // Under the view cube
-            initialPosition={{ top: 148, right: 16 }}
-            dragHandleSelector={`.${styles.header}`}
-            excludeDragHandleSelector="button"
-        >
-            <Group className={styles.header} justify="space-between" p="sm">
+            initialPlace={{ top: 148, right: 16 }}
+            title={
                 <Text fw={FontWeight.SEMI_BOLD}>
                     {m.assemblyViewerNewComment()}
                 </Text>
-                <CloseButton onClick={onClose} />
-            </Group>
+            }
+            onClose={onClose}
+        >
             <Stack gap="sm" p="sm" pt={0}>
                 {names.length > 0 ? (
                     <Pill.Group mah="6rem" style={{ overflowY: "auto" }}>
@@ -187,7 +180,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                     onCancel={() => setIsDrawing(false)}
                 />
             )}
-        </FloatingWindow>
+        </ViewerWindow>
     );
 }
 

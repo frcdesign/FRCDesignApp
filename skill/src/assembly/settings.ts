@@ -12,13 +12,16 @@ export type Process = (typeof PROCESSES)[number];
 
 const settings = z.strictObject({
     format: z.literal(1),
-    allow: z.array(z.enum(PROCESSES)).default([])
+    allow: z.array(z.enum(PROCESSES)).default([]),
+    prefer: z.enum(["WCP", "REV"]).optional()
 });
 
 export interface Settings {
     /** The file, if there is one. */
     path?: string;
     allow: Process[];
+    /** Whose parts a team mostly builds with. Searches list theirs first, and leave nobody's out. */
+    prefer?: "WCP" | "REV";
 }
 
 /** The nearest settings above a folder, looking no further than its repository. */
@@ -34,7 +37,10 @@ export function readSettings(folder: string): Settings {
             );
         }
         const parsed = settings.safeParse(json);
-        if (parsed.success) return { path, allow: parsed.data.allow };
+        if (parsed.success) {
+            const { allow, prefer } = parsed.data;
+            return { path, allow, prefer };
+        }
         const issues = parsed.error.issues.map(
             (issue) =>
                 `  ${issue.path.join(".") || "the file"}: ${issue.message}`

@@ -231,7 +231,7 @@ needs power. Each other motor needs a controller of its own.
 `stock` gives the total length of each tube or shaft, with nothing added for the saw or for lengths that don't divide
 evenly, so say that when you tell someone what to order.
 
-### What a team can make
+### What a team can make, and buys
 
 `pocketed`, `billet` and `lathe` parts are errors until the team says it can make them, in `frcdesign.json` in the project's
 top folder:
@@ -241,6 +241,9 @@ top folder:
 ```
 
 Ask the person before you add to it: it says what their shop can do, not what the design needs.
+
+`"prefer": "WCP"` or `"REV"` there says whose parts they mostly build with. `find` then lists that vendor's first. Start from
+them, since they fit together, and use anyone else's where it does the job better.
 
 ## What `check` finds
 

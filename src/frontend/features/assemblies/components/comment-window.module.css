@@ -1,7 +1,3 @@
-.header {
-    cursor: grab;
-}
-
 .picture {
     max-height: 12rem;
     border: 1px solid var(--mantine-color-default-border);
