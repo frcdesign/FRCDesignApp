@@ -9,13 +9,14 @@ where they stand, each in its own color.
 Files:
 
 - `electronics.fs`: the feature.
-- `limelightElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`: a function for each
-  device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
+- `limelightElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`: a
+  function for each device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
 - `electronicTables.ts`: the devices and their properties. It generates `electronicTables.gen.fs` and FRCDesign's
   manifest (`electronics.gen.json`).
 - `vendor/`: the STEP files, drawings and data sheets the dimensions are from. Two of REV's STEP files are too big to
   keep: [REV-11-1850](https://www.revrobotics.com/content/cad/REV-11-1850.STEP) (70 MB) and
   [REV-11-1956](https://www.revrobotics.com/content/cad/REV-11-1956.STEP) (14 MB).
+  The sensors' drawings are linked in [Sensors](#sensors) instead.
 
 Unreleased. It's a part set (`[parts.electronics]`, see docs/featurescripts/parts.md), with no frontend document yet.
 
@@ -34,8 +35,19 @@ messages of its own.
 | Robot Signal Light | Robot Signal Light (RSL) | AndyMark | am-3583 | 49 g | Werma's data sheet |
 | SPARK MAX | SPARK MAX Brushless Motor Controller | REV | REV-11-2158 | 113 g | REV's STEP file |
 | Mini Power Module | Mini Power Module (MPM) | REV | REV-11-1956 | 57 g, estimated | REV's STEP file |
+| CANrange | CANrange Distance Sensor | WCP | WCP-1699 | 17 g, without its enclosure | [CTRE's guide](https://ctre.download/files/user-manual/CANrange%20User's%20Guide.pdf) |
+| LaserCAN | LaserCAN Distance Sensor | Grapple Robotics | lasercan | 1.9 g, estimated | [Grapple's drawing](https://github.com/GrappleRobotics/LaserCAN/blob/master/LaserCAN-Major-Dimensions.pdf) |
+| CAN Lidar Sensor | CAN Lidar Distance Sensor | AndyMark | am-5684 | 9.7 g, estimated | [AndyMark's specifications](https://docs.andymark.com/frc-electronics/can-sensors/can-lidar-am-5684/specifications) |
+| Time-of-Flight Sensor | Time-of-Flight Distance Sensor (SEN-36005) | Playing With Fusion | SEN-36005 | 8.6 g, estimated | [Its drawing](https://www.playingwithfusion.com/files/sen36005_drawing.pdf) |
+| 2m Distance Sensor | 2m Distance Sensor | REV | REV-31-1505 | 6.8 g, estimated | [REV's product page](https://www.revrobotics.com/rev-31-1505/) |
+| Color Sensor V3 | Color Sensor V3 | REV | REV-31-1557 | 7 g, estimated | [REV's specifications](https://docs.revrobotics.com/rev-crossover-products/sensors/color-sensor/specs) |
+| Retroreflective Sensor | Banner Retroreflective Sensor (DQ12AB6LV) | WCP | WCP-2565 | 2.6 g, estimated, without its cable | [Banner's 213155](https://info.bannerengineering.com/cs/groups/public/documents/literature/213155.pdf) |
+| Diffuse Sensor | Banner Diffuse Sensor (Q20ND) | WCP | WCP-2566 | 8.9 g, estimated, without its cable | [Banner's 127816](https://info.bannerengineering.com/cs/groups/public/documents/literature/127816.pdf) |
+| 5mm Break Beam Emitter, 5mm Break Beam Receiver | 5mm IR Break Beam Emitter, 5mm IR Break Beam Receiver | Adafruit | 2168 | 3 g each | [Adafruit's product page](https://www.adafruit.com/product/2168) |
+| 3mm Break Beam Emitter, 3mm Break Beam Receiver | 3mm IR Break Beam Emitter, 3mm IR Break Beam Receiver | Adafruit | 2167 | 3 g each, assumed | [Adafruit's diagram](https://cdn-shop.adafruit.com/product-files/2167/2167diagram.jpg) |
+| Pigeon 2.0 | Pigeon 2.0 IMU | WCP | WCP-1521 | 30 g | [CTRE's guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) |
 
-Names are FRCDesignLib's, and a part's Description is its name, as FRCDesignLib's are. The mass is always an override: a simplified device's volume doesn't give its weight.
+Names are FRCDesignLib's, but for the sensors', and a part's Description is its name, as FRCDesignLib's are. The mass is always an override: a simplified device's volume doesn't give its weight.
 
 ## How it works
 
@@ -52,10 +64,49 @@ FRCDesign's assembly checks.
 1. The device's builder makes its pieces, one for each color, with `buildPiece` in millimeters.
 2. The pieces are united into one part. Each runs into the next rather than only touching it, so the union leaves one
    solid. Two pieces' sides are never flush, as the union would merge them into one face of one color.
+3. A sensor's mounting holes are cut last, from the table's `holes`, and marked with their size as the Hole feature marks
+   them.
 
 What repeats, as levers and fuse slots do, is one sketch and one extrude, to regenerate quickly.
 
+## Sensors
+
+A sensor's mate connector `beam` stands on its window and points the way it looks. The manifest's `beam` says the same in
+the device's own millimeters, with its range, its field of view where that's published, and what has to face it:
+
+| Sensor | Mounting holes | Looks | Range | Field of view | Faces |
+| --- | --- | --- | --- | --- | --- |
+| CANrange | Two for #4, 25.4 mm apart | Up | 3 m | 27° | |
+| LaserCAN | Two for M3, 18 by 18 mm apart | Up | 4 m | 27° | |
+| CAN Lidar Sensor | Two for #10, 38.1 mm apart | Up | 4 m | 25° | |
+| Time-of-Flight Sensor | Two 3.3 mm, 49.19 mm apart | Up | 4 m | 27° | |
+| 2m Distance Sensor | Two for M3, 32 mm apart | Up | 2 m | 25° | |
+| Color Sensor V3 | Two for M3, 32 mm apart | Up | 100 mm | Not published | |
+| Retroreflective Sensor | Two for M3, 15 mm apart | Along +X | 3 m | Not published | A reflector |
+| Diffuse Sensor | Two tapped M3, 25.4 mm apart | Along +X | 250 mm | Not published | |
+| Break beams | One 2.4 mm | Up | 500 mm (5 mm), 250 mm (3 mm) | 10° | Its other half |
+
+The range is the farthest it's sold as sensing, and the field of view the whole angle at its widest setting. Banner's two lie
+on their sides, as their holes go across their beams.
+
+A break beam's emitter and receiver are a studio each, as each is placed by itself. Adafruit sells the two as one part
+number, so a robot's parts list counts it twice for a pair.
+
 ## Issues found
+
+- **Sensors to measure:**
+  - CANrange: how high its wires' connectors stand, and its weight. CTRE's weight leaves out its enclosure.
+  - LaserCAN: it's the bare board, as Grapple sells it. The case The Thrifty Bot adds (TTB-0112) has no published
+    dimensions. Its thickness, 1.6 mm, and its parts' heights are assumed; Grapple's page gives 7.5 mm in all.
+  - CAN Lidar Sensor: its windows are scaled off the IMU's drawing, which AndyMark's lidar page shows. That drawing's
+    housing is 0.48 in tall, where the lidar's page says 0.51 in.
+  - Time-of-Flight Sensor and Color Sensor V3: their holes' diameters are scaled off their drawings.
+  - 2m Distance Sensor: only its size, and its holes' size and spacing, are published. Its windows are from its picture, and the
+    rest is the Color Sensor V3's.
+  - Break beams: how far their lights stand out is assumed.
+  - Pigeon: how high its wires leave is assumed.
+- **Sensors left out:** the Canandcolor, as Redux Robotics is closing, with no new hardware, and gives no part number for it.
+- No sensor has room for its wires in the manifest, since no maker says how far they need to bend.
 
 - Not yet tried in Onshape: none of it has regenerated there.
 - **The main breaker's mounting holes need measuring.** The sheet is for Series 185, whose housing the 285 shares, and

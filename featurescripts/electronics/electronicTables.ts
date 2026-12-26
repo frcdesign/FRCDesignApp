@@ -14,10 +14,10 @@ import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
-const MATERIALS = { ABS: "ABS", POLYCARBONATE: "Polycarbonate" };
+const MATERIALS = { ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
 
 export interface Device {
     /** Its option of the feature's Device. */
@@ -38,11 +38,15 @@ export interface Device {
     /** In kilograms. */
     mass: number;
     /** What it does in a robot, for FRCDesign's assembly checks. */
-    role?: "battery" | "main-breaker" | "power-distribution" | "robot-controller" | "radio" | "signal-light" | "motor-controller";
+    role?: "battery" | "main-breaker" | "power-distribution" | "robot-controller" | "radio" | "signal-light" | "motor-controller" | "sensor" | "imu";
     /** Where its power wires go, each with a mate connector its wire leaves along. */
     terminals?: Terminal[];
     /** The boxes its wires need clear to bend in, from one corner to the other, in its millimeters. */
     wireRoom?: { name: string; from: Point; to: Point }[];
+    /** Its mounting holes, along Z, which the feature cuts and marks. */
+    holes?: Holes;
+    /** Where a sensor looks, with a mate connector named `beam`. */
+    beam?: Beam;
 }
 
 type Point = [number, number, number];
@@ -55,13 +59,68 @@ export interface Terminal {
     out: Point;
 }
 
+interface Holes {
+    /** As core/tappedHole.fs's `setHoleAttributes` takes it. */
+    spec: string;
+    /** Their centers, in (x, y). */
+    at: [number, number][];
+    /** Where their sides start, and how far they go, between any counterbores. */
+    from: number;
+    length: number;
+}
+
+export interface Beam {
+    /** Its window, in the device's millimeters. */
+    from: Point;
+    along: Point;
+    /** The farthest it's sold as sensing. */
+    rangeMm: number;
+    /** The whole angle it sees, side to side, at its widest setting. Absent where its maker doesn't publish one. */
+    spreadDegrees?: number;
+    /** What has to face it. A sensor without one sees whatever is in front of it. */
+    facing?: "emitter" | "receiver" | "reflector";
+}
+
+/** A hole `diameter` millimeters across, for a `size` screw where its maker says. */
+const clearance = (diameter: number, size?: string) =>
+    fsFields({ holeDiameter: `${number(diameter)} * millimeter`, ...(size ? { size: string(size) } : {}) });
+
 /** How far wires need to turn, in millimeters. TODO: assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest. */
 const HEAVY_BEND = 50.8;
 const BEND = 38.1;
 
 const POUND = 0.45359237;
 
-/** Every device, the most used first. */
+/** Adafruit's IR break beam, by its lights' diameter: a studio for each half, since each is placed by itself. */
+function breakBeam(light: 3 | 5, partNumber: string, rangeMm: number, tip: number): Device[] {
+    return (["Emitter", "Receiver"] as const).map((half): Device => {
+        const emits = half === "Emitter";
+        return {
+            id: `BREAK_BEAM_${half.toUpperCase()}_${light}`,
+            studio: `breakBeam${half}${light}`,
+            tab: `${light}mm Break Beam ${half}`,
+            name: `${light}mm IR Break Beam ${half}`,
+            vendor: "ADAFRUIT",
+            partNumber,
+            url: `https://www.adafruit.com/product/${partNumber}`,
+            builder: `buildBreakBeam${half}${light}`,
+            // TODO: assumed
+            material: "ABS",
+            color: "BLACK",
+            // Adafruit's product page. TODO: assumed for the 3 mm one
+            mass: 0.003,
+            role: "sensor",
+            // Its data sheet's wiring
+            terminals: [
+                { id: "wires", name: emits ? "Red 5V and black GND" : "Red 5V, black GND and the signal", at: [-10, 0, 3], out: [-1, 0, 0] }
+            ],
+            holes: { spec: clearance(2.4), at: [[-5, 0]], from: 0, length: 8 },
+            beam: { from: [5, 0, tip], along: [0, 0, 1], rangeMm, spreadDegrees: 10, facing: emits ? "receiver" : "emitter" }
+        };
+    });
+}
+
+/** Every device, the most used of each kind first. */
 export const DEVICES: Device[] = [
     {
         id: "SYSTEM_CORE",
@@ -238,6 +297,188 @@ export const DEVICES: Device[] = [
             { id: "negative", name: "Input -", at: [3.4, -43, 13], out: [0, -1, 0] }
         ],
         wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }]
+    },
+    {
+        id: "CANRANGE",
+        studio: "canRange",
+        tab: "CANrange",
+        name: "CANrange Distance Sensor",
+        vendor: "WCP",
+        partNumber: "WCP-1699",
+        url: "https://wcproducts.com/products/wcp-1699",
+        builder: "buildCanRange",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: CTRE's guide gives this without its enclosure or wires
+        mass: 0.01701,
+        role: "sensor",
+        // CTRE's guide names them, but not their order
+        terminals: [{ id: "wires", name: "CAN L, CAN H, V+ and V-", at: [0, -19.558, 6.5], out: [0, -1, 0] }],
+        holes: { spec: clearance(3.302, "#4"), at: [[-12.7, 0], [12.7, 0]], from: 3.302, length: 11.938 },
+        beam: { from: [0, 0, 18.034], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 }
+    },
+    {
+        id: "LASERCAN",
+        studio: "laserCan",
+        tab: "LaserCAN",
+        name: "LaserCAN Distance Sensor",
+        vendor: "GRAPPLE",
+        partNumber: "lasercan",
+        url: "https://grapplerobotics.au/product/lasercan/",
+        builder: "buildLaserCan",
+        material: "CIRCUIT_BOARD",
+        color: "BLACK",
+        // TODO: weigh one: Grapple's page says 50 g, more than a block of aluminum its size, so this is its volume as FR-4
+        mass: 0.0019,
+        role: "sensor",
+        // Its board labels them, the same at each side
+        terminals: [
+            { id: "wires", name: "V+, GND, CANH and CANL", at: [-12.5, -3.3, 1.6], out: [-1, 0, 0] },
+            { id: "wiresOn", name: "V+, GND, CANH and CANL, on to the next device", at: [12.5, 3.3, 1.6], out: [1, 0, 0] }
+        ],
+        holes: { spec: clearance(3.2, "M3"), at: [[-9, 9], [9, -9]], from: 0, length: 1.6 },
+        // Its spread is from Grapple's announcement of it
+        beam: { from: [0, 0, 3.2], along: [0, 0, 1], rangeMm: 4000, spreadDegrees: 27 }
+    },
+    {
+        id: "ANDYMARK_LIDAR",
+        studio: "andyMarkLidar",
+        tab: "CAN Lidar Sensor",
+        name: "CAN Lidar Distance Sensor",
+        vendor: "ANDYMARK",
+        partNumber: "am-5684",
+        url: "https://andymark.com/products/lidar-distance-sensor-andymark-standard-sensors",
+        builder: "buildAndyMarkLidar",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.0097,
+        role: "sensor",
+        terminals: [{ id: "wires", name: "CAN and power, a 4-pin JST-PA plug", at: [-15.621, 0, 7.75], out: [-1, 0, 0] }],
+        holes: { spec: "CLEARANCE_HOLE_10", at: [[-19.05, 0], [19.05, 0]], from: 0, length: 2.032 },
+        beam: { from: [2.3, 0, 12.954], along: [0, 0, 1], rangeMm: 4000, spreadDegrees: 25 }
+    },
+    {
+        id: "TIME_OF_FLIGHT",
+        studio: "timeOfFlight",
+        tab: "Time-of-Flight Sensor",
+        name: "Time-of-Flight Distance Sensor (SEN-36005)",
+        vendor: "PWF",
+        partNumber: "SEN-36005",
+        url: "https://www.playingwithfusion.com/productview.php?pdid=96",
+        builder: "buildFusionTimeOfFlight",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.0086,
+        role: "sensor",
+        // Its drawing gives them
+        terminals: [{ id: "wires", name: "Red V+, black GND, yellow CANH and green CANL", at: [0, -8.945, 3], out: [0, -1, 0] }],
+        // Scaled off its drawing, which gives only their spacing
+        holes: { spec: clearance(3.3), at: [[-24.595, 0], [24.595, 0]], from: 0, length: 6.35 },
+        beam: { from: [0, 0, 9.91], along: [0, 0, 1], rangeMm: 4000, spreadDegrees: 27 }
+    },
+    {
+        id: "REV_DISTANCE_SENSOR",
+        studio: "revDistanceSensor",
+        tab: "2m Distance Sensor",
+        name: "2m Distance Sensor",
+        vendor: "REV",
+        partNumber: "REV-31-1505",
+        url: "https://www.revrobotics.com/rev-31-1505/",
+        builder: "buildRevDistanceSensor",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.0068,
+        role: "sensor",
+        terminals: [{ id: "wires", name: "I2C, a 4-pin JST PH plug", at: [11.05, 0, 9.5], out: [1, 0, 0] }],
+        // TODO: assumed: their diameter is the Color Sensor V3's
+        holes: { spec: clearance(3.6, "M3"), at: [[-16, 0], [16, 0]], from: 0, length: 3 },
+        beam: { from: [2, 0, 16.5], along: [0, 0, 1], rangeMm: 2000, spreadDegrees: 25 }
+    },
+    {
+        id: "COLOR_SENSOR",
+        studio: "colorSensor",
+        tab: "Color Sensor V3",
+        name: "Color Sensor V3",
+        vendor: "REV",
+        partNumber: "REV-31-1557",
+        url: "https://www.revrobotics.com/rev-31-1557/",
+        builder: "buildColorSensor",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.007,
+        role: "sensor",
+        terminals: [{ id: "wires", name: "I2C, a 4-pin JST PH plug", at: [11.05, 0, 9.5], out: [1, 0, 0] }],
+        // Scaled off its drawing, which gives only their spacing
+        holes: { spec: clearance(3.6, "M3"), at: [[-16, 0], [16, 0]], from: 0, length: 3 },
+        beam: { from: [-2.45, -1.1, 16.8], along: [0, 0, 1], rangeMm: 100 }
+    },
+    {
+        id: "RETROREFLECTIVE_SENSOR",
+        studio: "retroreflectiveSensor",
+        tab: "Retroreflective Sensor",
+        name: "Banner Retroreflective Sensor (DQ12AB6LV)",
+        vendor: "WCP",
+        partNumber: "WCP-2565",
+        url: "https://wcproducts.com/products/wcp-2565",
+        builder: "buildRetroreflectiveSensor",
+        // Banner's data sheet
+        material: "NYLON",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.0026,
+        role: "sensor",
+        terminals: [{ id: "wires", name: "Cable", at: [-1.87, -14.5, 4], out: [0, -1, 0] }],
+        holes: { spec: clearance(3, "M3"), at: [[2.8, -7.6], [2.8, 7.4]], from: 0, length: 8 },
+        beam: { from: [6.2, -2.5, 4], along: [1, 0, 0], rangeMm: 3000, facing: "reflector" }
+    },
+    {
+        id: "DIFFUSE_SENSOR",
+        studio: "diffuseSensor",
+        tab: "Diffuse Sensor",
+        name: "Banner Diffuse Sensor (Q20ND)",
+        vendor: "WCP",
+        partNumber: "WCP-2566",
+        url: "https://wcproducts.com/products/wcp-2566",
+        builder: "buildDiffuseSensor",
+        // Banner's data sheet
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.0089,
+        role: "sensor",
+        terminals: [{ id: "wires", name: "Cable", at: [-7.25, -13.25, 6], out: [-Math.SQRT1_2, -Math.SQRT1_2, 0] }],
+        holes: { spec: "TAPPED_HOLE_M3", at: [[6.7, -12.7], [6.7, 12.7]], from: 0, length: 12 },
+        // Between its emitter and receiver, which its data sheet doesn't tell apart
+        beam: { from: [10, 0.55, 6], along: [1, 0, 0], rangeMm: 250 }
+    },
+    ...breakBeam(5, "2168", 500, 12.5),
+    ...breakBeam(3, "2167", 250, 11.5),
+    {
+        id: "PIGEON",
+        studio: "pigeon",
+        tab: "Pigeon 2.0",
+        name: "Pigeon 2.0 IMU",
+        vendor: "WCP",
+        partNumber: "WCP-1521",
+        url: "https://wcproducts.com/products/wcp-1521",
+        builder: "buildPigeon",
+        // CTRE's product page
+        material: "POLYCARBONATE",
+        color: "BLACK",
+        // CTRE's guide, with its wires
+        mass: 0.03039,
+        role: "imu",
+        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 4.5], out: [0, 1, 0] }],
+        holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 }
     }
 ];
 
@@ -296,7 +537,7 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 const vector = (point: Point) => `vector(${point.map(number).join(", ")})`;
 
-function deviceFields({ builder, name, vendor, partNumber, material, color, mass, terminals = [] }: Device): string {
+function deviceFields({ builder, name, vendor, partNumber, material, color, mass, terminals = [], holes, beam }: Device): string {
     return fsFields({
         builder: string(builder),
         name: string(name),
@@ -307,13 +548,24 @@ function deviceFields({ builder, name, vendor, partNumber, material, color, mass
         mass: `${number(Number(mass.toPrecision(6)))} * kilogram`,
         terminals: `[${terminals
             .map(({ id, at, out }) => fsFields({ id: string(id), at: `${vector(at)} * millimeter`, out: vector(out) }))
-            .join(", ")}]`
+            .join(", ")}]`,
+        ...(holes && {
+            holes: fsFields({
+                spec: holes.spec,
+                at: `[${holes.at.map((center) => `[${center.map(number).join(", ")}]`).join(", ")}]`,
+                from: number(holes.from),
+                length: number(holes.length)
+            })
+        }),
+        ...(beam && { beam: fsFields({ from: `${vector(beam.from)} * millimeter`, along: vector(beam.along) }) })
     });
 }
 
 export const CONTENTS = [
     new Import("core/robotProperties.fs"),
+    new Import("core/tappedHole.fs"),
     ElectronicDevice,
+    new Code('const CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);'),
     new Code(
         "/** What builds each device, and its properties. */\n" +
             `export const ELECTRONIC_DEVICES = ${nested(
@@ -331,14 +583,15 @@ export function manifest(): Record<string, unknown> {
         source: "featurescripts/electronics/electronicTables.ts",
         studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
         vendors: vendorsManifest(ElectronicVendor),
-        electronics: DEVICES.map(({ id, studio, vendor, partNumber, role, terminals, wireRoom }) => ({
+        electronics: DEVICES.map(({ id, studio, vendor, partNumber, role, terminals, wireRoom, beam }) => ({
             device: id,
             studio,
             vendor,
             partNumber,
             role,
             terminals: terminals?.map(({ id, name }) => ({ id, name })),
-            wireRoom
+            wireRoom,
+            beam
         }))
     };
 }

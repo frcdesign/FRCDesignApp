@@ -3,10 +3,13 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 import(path : "electronics/limelightElectronics.fs", version : "");
 import(path : "electronics/powerElectronics.fs", version : "");
 import(path : "electronics/revElectronics.fs", version : "");
+import(path : "electronics/sensorElectronics.fs", version : "");
 import(path : "electronics/signalElectronics.fs", version : "");
+import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enum used as a parameter type
 export import(path : "electronics/electronicTables.gen.fs", version : "");
 
@@ -16,7 +19,8 @@ export import(path : "electronics/electronicTables.gen.fs", version : "");
  *
  * Each device is one part: its housing with its mounting holes, and its connectors, levers and lights where they stand,
  * each in its own color. It sits with its mounting face on the XY plane, centered on the origin and up along +Z, and has
- * a mate connector there, pointing up. Each of its power terminals has one too, pointing the way its wire leaves.
+ * a mate connector there, pointing up. Each of its power terminals has one too, pointing the way its wire leaves, and
+ * so does a sensor's beam, pointing the way it looks.
  */
 annotation { "Feature Type Name" : "Electronic device",
         "Feature Type Description" : "An electronic device." ~ CREDIT }
@@ -32,6 +36,10 @@ export const libraryElectronicDevice = defineFeature(function(context is Context
         BUILDERS[device.builder](context, id + "pieces");
         const body = qCreatedBy(id + "pieces", EntityType.BODY)->qBodyType(BodyType.SOLID);
         opBoolean(context, id + "union", { "tools" : body, "operationType" : BooleanOperationType.UNION });
+        if (device.holes != undefined)
+        {
+            makeMountingHoles(context, id + "holes", body, device);
+        }
 
         opMateConnector(context, id + "mateConnector", {
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
@@ -41,6 +49,11 @@ export const libraryElectronicDevice = defineFeature(function(context is Context
         {
             const across = perpendicularVector(terminal.out);
             opMateConnector(context, id + terminal.id, { "coordSystem" : coordSystem(terminal.at, across, terminal.out), "owner" : body });
+        }
+        if (device.beam != undefined)
+        {
+            const across = perpendicularVector(device.beam.along);
+            opMateConnector(context, id + "beam", { "coordSystem" : coordSystem(device.beam.from, across, device.beam.along), "owner" : body });
         }
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
@@ -55,8 +68,38 @@ const BUILDERS = {
         "buildBattery" : buildBattery,
         "buildMainBreaker" : buildMainBreaker,
         "buildRadio" : buildRadio,
-        "buildSignalLight" : buildSignalLight
+        "buildSignalLight" : buildSignalLight,
+        "buildCanRange" : buildCanRange,
+        "buildLaserCan" : buildLaserCan,
+        "buildAndyMarkLidar" : buildAndyMarkLidar,
+        "buildFusionTimeOfFlight" : buildFusionTimeOfFlight,
+        "buildRevDistanceSensor" : buildRevDistanceSensor,
+        "buildColorSensor" : buildColorSensor,
+        "buildRetroreflectiveSensor" : buildRetroreflectiveSensor,
+        "buildDiffuseSensor" : buildDiffuseSensor,
+        "buildBreakBeamEmitter5" : buildBreakBeamEmitter5,
+        "buildBreakBeamReceiver5" : buildBreakBeamReceiver5,
+        "buildBreakBeamEmitter3" : buildBreakBeamEmitter3,
+        "buildBreakBeamReceiver3" : buildBreakBeamReceiver3,
+        "buildPigeon" : buildPigeon
     };
+
+function makeMountingHoles(context is Context, id is Id, body is Query, device is map)
+{
+    const holes = device.holes;
+    const circles = mapArray(holes.at, center => circle(center, holes.spec.holeDiameter / millimeter));
+    buildPiece(context, id + "tools", device.color, [prism(Z_DIRECTION, holes.from - 1, holes.from + holes.length + 1, circles)], [], millimeter);
+    opBoolean(context, id + "cut", {
+                "tools" : qCreatedBy(id + "tools", EntityType.BODY)->qBodyType(BodyType.SOLID),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+    markHolesAt(context, id, body, mapArray(holes.at, center => {
+                        "start" : vector(center[0], center[1], holes.from) * millimeter,
+                        "direction" : Z_DIRECTION,
+                        "length" : holes.length * millimeter
+                    }), holes.spec);
+}
 
 function setDeviceProperties(context is Context, body is Query, device is map)
 {
