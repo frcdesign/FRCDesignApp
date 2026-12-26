@@ -17,7 +17,8 @@ export type CheckId =
     | "screw-length"
     | "single-screw"
     | "size"
-    | "thread";
+    | "thread"
+    | "uneven-edge";
 
 export interface Finding {
     check: CheckId;

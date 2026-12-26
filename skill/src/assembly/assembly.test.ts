@@ -1,13 +1,16 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { get } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check } from "./checks.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { Loader } from "./load.ts";
+import type { SceneUpdate } from "./scene.ts";
+import { serveViewer } from "./serve.ts";
 import { makeShape } from "./shapes.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -150,6 +153,14 @@ describe("checking a joint", () => {
             "a part held by nothing",
             { spare: { ...plate(), at: [0, 0, 3] } },
             "loose-part spare"
+        ],
+        [
+            "parts held only to each other",
+            {
+                far: { ...plate(), at: [0, 0, 3] },
+                near: { ...plate(), at: [0, 0, 4], fixedTo: ["far"] }
+            },
+            "loose-part far near"
         ]
     ])("finds %s", (_, changes, expected) => {
         expect(found({ ...JOINT, ...changes })).toContain(expected);
@@ -199,6 +210,47 @@ describe("checking what fits", () => {
             b: { ...pair(0).b, size: [0.5, 0.5, 0.5], at: [0, 0, 0.25] }
         };
         expect(found(inside)).toEqual(["overlap a b"]);
+    });
+
+    it("checks that a plate's edge is even around a roller", () => {
+        const arm = (outline: number[][], fixedTo = ["roller"]) => ({
+            arm: {
+                shape: "plate",
+                material: "aluminum",
+                thickness: 0.25,
+                outline,
+                holes: { axle: { at: [0, 0], diameter: 1.125 } },
+                fixedTo
+            },
+            roller: {
+                shape: "cylinder",
+                diameter: 2,
+                length: 5,
+                material: "polycarbonate",
+                on: "arm.axle"
+            }
+        });
+        const end = (top: number, right = 1) => [
+            [-1, -8],
+            [right, -8],
+            [right, top],
+            [-1, top]
+        ];
+        const round = (offset: number) => [
+            [-1, -8],
+            [1, -8],
+            ...Array.from({ length: 13 }, (_, i) => [
+                Math.cos((i * Math.PI) / 12),
+                Math.sin((i * Math.PI) / 12) + offset
+            ])
+        ];
+        expect(found(arm(end(1)))).toEqual([]);
+        expect(found(arm(round(0)))).toEqual([]);
+        expect(found(arm(end(1.25)))).toEqual(["uneven-edge arm roller"]);
+        expect(found(arm(end(1, 1.4)))).toEqual(["uneven-edge arm roller"]);
+        expect(found(arm(round(0.2)))).toEqual(["uneven-edge arm roller"]);
+        // Far from its hole on one side, it's a plate that holds other things too
+        expect(found(arm(end(1, 6)))).toEqual([]);
     });
 
     it("checks a bearing's hole", () => {
@@ -475,9 +527,98 @@ describe("placing", () => {
     });
 });
 
+it("shows a file as it changes, to this computer alone", async () => {
+    const parts = { base: plate() };
+    const file = { format: 1, name: "One", units: "in", parts };
+    const path = save("viewed.assembly.json", JSON.stringify(file));
+    const viewer = await serveViewer(loader, path, "<p>page</p>", 0);
+    const scene = async () =>
+        (await (await fetch(`${viewer.url}scene`)).json()) as {
+            scene?: { name: string };
+            error?: string;
+        };
+    try {
+        expect((await scene()).scene?.name).toBe("One");
+        save("viewed.assembly.json", "{");
+        await vi.waitFor(
+            async () => expect((await scene()).error).toMatch(/isn't JSON/),
+            5000
+        );
+        save("viewed.assembly.json", JSON.stringify({ ...file, name: "Two" }));
+        await vi.waitFor(
+            async () => expect((await scene()).scene?.name).toBe("Two"),
+            5000
+        );
+        const status = await new Promise((done) =>
+            get(
+                `${viewer.url}scene`,
+                { headers: { host: "elsewhere.example" } },
+                (response) => done(response.resume().statusCode)
+            )
+        );
+        expect(status).toBe(403);
+    } finally {
+        viewer.close();
+    }
+});
+
+it("finds an assembly that nothing holds, unless it's fixed to something", () => {
+    save(
+        "pair.assembly.json",
+        JSON.stringify({ format: 1, name: "Pair", units: "in", parts: JOINT })
+    );
+    const pair = { assembly: "pair.assembly.json", at: [0, 0, 5] };
+    expect(found({ ...JOINT, pair })).toEqual(["loose-part pair"]);
+    expect(found({ ...JOINT, pair: { ...pair, fixedTo: ["bottom"] } })).toEqual(
+        []
+    );
+});
+
+it("opens an assembly inside another by itself, and no other file", async () => {
+    const write = (name: string, parts: object) =>
+        save(
+            `${name}.assembly.json`,
+            JSON.stringify({ format: 1, name, units: "in", parts })
+        );
+    write("arm", { base: plate() });
+    write("secret", { base: plate() });
+    const path = write("robot", {
+        base: plate(),
+        left: { assembly: "arm.assembly.json", at: [0, 0, 5] },
+        right: { assembly: "arm.assembly.json", at: [0, 0, 9] }
+    });
+    const viewer = await serveViewer(loader, path, "", 0);
+    const open = async (file: string) => {
+        const response = await fetch(
+            `${viewer.url}scene?file=${encodeURIComponent(file)}`
+        );
+        return (await response.json()) as Extract<
+            SceneUpdate,
+            { file: string }
+        >;
+    };
+    try {
+        const arm = await open("arm.assembly.json");
+        expect(arm.documents.map(({ name }) => name)).toEqual(["robot", "arm"]);
+        expect(arm.scene.parts.map(({ id }) => id)).toEqual(["base"]);
+
+        const robot = await open("secret.assembly.json");
+        expect(robot.file).toBe("robot.assembly.json");
+        expect(robot.scene.assemblies.map(({ id }) => id)).toEqual([
+            "left",
+            "right"
+        ]);
+    } finally {
+        viewer.close();
+    }
+});
+
 it("the example is sound", () => {
     const example = loader.load(
-        join(ROOT, "skill/examples/roller.assembly.json")
+        join(
+            ROOT,
+            "skill/plugin/frcdesign/skills/frc-parts/examples/roller.assembly.json"
+        )
     );
     expect(check(example).findings).toEqual([]);
     expect(

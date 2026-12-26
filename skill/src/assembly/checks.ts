@@ -1,4 +1,4 @@
-import type { Units } from "./file.ts";
+import type { PartEntry, Units } from "./file.ts";
 import {
     add,
     dot,
@@ -40,6 +40,10 @@ const BEARING_LOOSE = 0.15;
 /** How far gears can be from their ideal spacing, in millimeters. FRC adds up to 0.003 in. */
 const GEAR_SPACING = 0.12;
 const LB = 453.59237;
+/** How far apart two axes can be and still be one, in millimeters. */
+const SAME_AXIS = 0.5;
+/** 1/32 in: less of a difference in a plate's edge isn't seen. */
+const UNEVEN = 0.8;
 
 interface World {
     part: Part;
@@ -129,6 +133,7 @@ export function check(assembly: Assembly): Report {
     const joints = checkFasteners(worlds, file.units, settled, findings);
     checkHeld(assembly, joints, findings);
     checkBearings(worlds, file.units, settled, findings);
+    checkRollers(worlds, file.units, findings);
     checkParts(assembly, findings);
     checkOverlaps(assembly, worlds, settled, findings);
     const sizeMm = checkSizes(assembly, findings);
@@ -410,15 +415,94 @@ function checkFasteners(
 
 /** The parts each is fixed to, as the file says. */
 function fixed(assembly: Assembly): [string, string][] {
-    const byEntry = new Map<string, string[]>();
-    for (const { id, entry } of assembly.parts) {
-        byEntry.set(entry.id, [...(byEntry.get(entry.id) ?? []), id]);
-    }
     return assembly.parts.flatMap(({ id, entry }) =>
         (entry.entry.fixedTo ?? [])
-            .flatMap((other) => byEntry.get(entry.folder + other) ?? [])
+            .flatMap((other) => partsOf(assembly, entry.folder + other))
             .map((other): [string, string] => [id, other])
     );
+}
+
+/** The parts of an entry: its copies, or all that's in an assembly. */
+function partsOf(assembly: Assembly, entry: string): string[] {
+    return assembly.parts
+        .filter((part) => isPartOf(part, entry))
+        .map(({ id }) => id);
+}
+
+function isPartOf({ entry }: Part, id: string): boolean {
+    return entry.id === id || entry.id.startsWith(`${id}/`);
+}
+
+/** Parts joined to each other, but to nothing else. */
+function checkGroups(
+    assembly: Assembly,
+    joined: readonly (readonly string[])[],
+    isStructure: (id: string) => boolean,
+    findings: Finding[]
+): void {
+    const { parts, assemblies, file } = assembly;
+    const groupOf = new Map(parts.map(({ id }) => [id, new Set([id])]));
+    const join = (ids: readonly string[]) => {
+        const [first, ...others] = ids.map((id) => groupOf.get(id)!);
+        for (const other of others) {
+            if (other === first) continue;
+            for (const id of other) {
+                first.add(id);
+                groupOf.set(id, first);
+            }
+        }
+    };
+    joined.forEach(join);
+    for (const { id, entry } of parts) {
+        // A bearing or shaft sits in what it's on, but a plate only touches it
+        if (isStructure(id)) continue;
+        for (const on of [entry.entry.on ?? []].flat()) {
+            const [name] = on.split(/[.#]/);
+            const [other] = partsOf(assembly, entry.folder + name);
+            if (other) join([id, other]);
+        }
+    }
+    for (const { id, folder, entry } of assemblies) {
+        const [inside] = partsOf(assembly, id);
+        for (const other of entry.fixedTo ?? []) {
+            const [outside] = partsOf(assembly, folder + other);
+            if (inside && outside) join([inside, outside]);
+        }
+    }
+
+    const groups = [...new Set(groupOf.values())]
+        .filter((group) => group.size > 1 && [...group].some(isStructure))
+        .sort((a, b) => b.size - a.size);
+    const [frame] = file.limits?.frame ?? [];
+    const base =
+        groups.find((group) =>
+            parts.some((part) => isPartOf(part, frame) && group.has(part.id))
+        ) ?? groups[0];
+    for (const group of groups) {
+        if (group === base) continue;
+        const whole = assemblies.find(({ id }) => {
+            const inside = partsOf(assembly, id);
+            return (
+                inside.length === group.size &&
+                inside.every((each) => group.has(each))
+            );
+        });
+        const names = whole
+            ? [whole.id]
+            : parts
+                  .map(({ id }) => id)
+                  .filter((id) => group.has(id) && isStructure(id));
+        const what =
+            names.length > 3
+                ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`
+                : names.join(" and ");
+        findings.push({
+            check: "loose-part",
+            severity: "warning",
+            parts: names,
+            message: `Nothing holds ${what} to the rest. Fasten ${whole ? "it" : "them"}, or list what ${whole ? "it's" : "they're"} welded or glued to in fixedTo`
+        });
+    }
 }
 
 /** The team's own parts, held by nothing, or by one screw they can turn on. */
@@ -450,6 +534,12 @@ function checkHeld(
             });
         }
     }
+    checkGroups(
+        assembly,
+        [...joints.map(({ between }) => between), ...welds],
+        isStructure,
+        findings
+    );
     const links = new Map<string, number>();
     for (const { between, fasteners } of joints) {
         for (const id of between) {
@@ -563,6 +653,98 @@ function checkParts({ file, parts }: Assembly, findings: Finding[]): void {
     }
 }
 
+type Plate = Extract<PartEntry, { shape: "plate" }>;
+
+/** Each hole of a plate, in its own units. */
+function holesIn(plate: Plate): { name: string; at: Point; radius: number }[] {
+    return Object.entries(plate.holes ?? {}).flatMap(([name, hole]) => {
+        const points = (
+            typeof hole.at[0] === "number" ? [hole.at] : hole.at
+        ) as Point[];
+        return points.map((at, i) => ({
+            name: points.length > 1 ? `${name}#${i + 1}` : name,
+            at,
+            radius: hole.diameter / 2
+        }));
+    });
+}
+
+function isRoller({ entry: { entry }, model }: Part): boolean {
+    if (model.part) return model.part === "wheels/wheel";
+    return "shape" in entry && entry.shape === "cylinder";
+}
+
+/** Plates whose edge isn't as far from a roller's hole all the way around its end. */
+function checkRollers(
+    worlds: readonly World[],
+    units: Units,
+    findings: Finding[]
+): void {
+    const rollers = worlds.filter(({ part }) => isRoller(part));
+    for (const { part, at: frame } of worlds) {
+        const { entry, units: own } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        const mm = MM_IN[own];
+        for (const { name, at, radius } of holesIn(entry)) {
+            const start = pointFrom(frame, [at[0] * mm, at[1] * mm, 0]);
+            const end = add(start, scale(frame.z, entry.thickness * mm));
+            const round: Round = { radius: radius * mm, start, end };
+            const roller = rollers.find((each) => {
+                const place = besideAxis(round, each.at.origin, each.at.z);
+                return place !== undefined && place.offset < SAME_AXIS;
+            });
+            if (roller === undefined) continue;
+            // Further than the hole is wide, it's the rest of the plate, not its end
+            const walls = edgesAround(at, entry.outline)
+                .map((away) => (away - radius) * mm)
+                .filter((wall) => wall > 0 && wall <= radius * mm * 2);
+            const [least, most] = [Math.min(...walls), Math.max(...walls)];
+            if (walls.length < 2 || least > radius * mm) continue;
+            if (most - least <= Math.max(UNEVEN, least / 10)) continue;
+            findings.push({
+                check: "uneven-edge",
+                severity: "warning",
+                parts: [part.id, roller.part.id],
+                message: `${part.id} has ${length(least, units)} of material on one side of its hole ${name} for ${roller.part.id}, and ${length(most, units)} on another. Make them the same`,
+                atMm: start
+            });
+        }
+    }
+}
+
+/** How far each edge that faces a point squarely, with no other between, is from it. */
+function edgesAround(from: Point, outline: readonly Point[]): number[] {
+    const edges = outline.map((a, i): [Point, Point] => [
+        a,
+        outline[(i + 1) % outline.length]
+    ]);
+    return edges.flatMap(([a, b], i) => {
+        const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+        const t =
+            ((from[0] - a[0]) * dx + (from[1] - a[1]) * dy) /
+            (dx * dx + dy * dy);
+        if (!(t >= 0 && t <= 1)) return [];
+        const foot: Point = [a[0] + dx * t, a[1] + dy * t];
+        const isHidden = edges.some(
+            ([c, d], k) => k !== i && crosses(from, foot, c, d)
+        );
+        return isHidden
+            ? []
+            : [Math.hypot(foot[0] - from[0], foot[1] - from[1])];
+    });
+}
+
+/** Whether two segments cross, not counting where they only touch. */
+function crosses(a: Point, b: Point, c: Point, d: Point): boolean {
+    const side = (p: Point, q: Point, r: Point) =>
+        (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    const parts = [
+        side(a, b, c) * side(a, b, d),
+        side(c, d, a) * side(c, d, b)
+    ];
+    return parts.every((each) => each < -1e-9);
+}
+
 /** Holes too near a plate's edge or each other to be strong. */
 function checkEdges(
     { id, entry, units: own }: Part["entry"],
@@ -575,16 +757,7 @@ function checkEdges(
         entry.outline,
         ...(entry.cutouts ?? []).map((each) => each.outline)
     ];
-    const holes = Object.entries(entry.holes ?? {}).flatMap(([name, hole]) => {
-        const points = (
-            typeof hole.at[0] === "number" ? [hole.at] : hole.at
-        ) as Point[];
-        return points.map((at, i) => ({
-            name: points.length > 1 ? `${name}#${i + 1}` : name,
-            at,
-            radius: hole.diameter / 2
-        }));
-    });
+    const holes = holesIn(entry);
     holes.forEach((hole, i) => {
         const toEdge = Math.min(
             ...loops.flatMap((loop) =>
