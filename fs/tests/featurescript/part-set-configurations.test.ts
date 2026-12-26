@@ -42,9 +42,8 @@ it("a part set's feature studio previews its studios", async () => {
     expect(views.map((view) => view.label)).toEqual(["Bearings: Bearing", "Bearings: Thrust Bearing", "FTC Bearings: Bearing"]);
 });
 
-// The parts no store page sells, whose links fall back to a search: the Falcon 500, REV's metal sprockets, and a few others
-const REV_SPROCKETS = Array.from({ length: 26 }, (_, i) => `REV-21-${3706 + i}`).filter((sku) => sku !== "REV-21-3717");
-const WITHOUT_PAGES = ["217-6515", ...REV_SPROCKETS, "REV-29-1221-PK100", "REV-29-1237", "REV-41-1660", "WCP-0582", "am-4685", "am-5437"];
+// REV no longer sells these screws, so their links fall back to a search
+const WITHOUT_PAGES = ["REV-29-1221-PK100", "REV-29-1237"];
 
 it("every part a synced store or McMaster-Carr sells links to its page, not a search", () => {
     const searched: string[] = [];

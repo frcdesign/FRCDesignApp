@@ -53,7 +53,8 @@ const WCP = "West Coast Products";
 const REV = "REV Robotics";
 const VEX = "VEXpro";
 const TTB = "The Thrifty Bot";
-const STORE_IDS: Record<string, string> = { [WCP]: "WCP", [REV]: "REV", [TTB]: "TTB" };
+// WCP sells VEXpro's motors
+const STORE_IDS: Record<string, string> = { [WCP]: "WCP", [VEX]: "WCP", [REV]: "REV", [TTB]: "TTB" };
 
 const BOSS = { diameter: 19.05 };
 const FALCON_FLATS = { distance: 29.275, angles: [30, 150, 270] };

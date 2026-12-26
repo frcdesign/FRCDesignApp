@@ -978,7 +978,7 @@ export const GEARS = {
         },
         GearPitch.DP_32 : {
             GearBore.RS550 : {
-                GearTeeth.T12_BRASS : { "name" : "32DP Brass Gear - 550 Motor - 12T", "partNumber" : "REV-41-1660", "url" : "https://www.revrobotics.com/search.php?search_query=REV-41-1660&section=product", "material" : GearMaterial.BRASS, "teeth" : 12, "pressureAngle" : 20 * degree, "tipRadius" : 0.2205 * inch, "rootRadius" : 0.1573 * inch, "flankOffset" : 0.0002 * inch, "toothAngle" : 15 * degree, "faceWidth" : 0.2756 * inch, "bore" : { "diameter" : 0.1181 * inch } }
+                GearTeeth.T12_BRASS : { "name" : "32DP Brass Gear - 550 Motor - 12T", "partNumber" : "REV-41-1660", "url" : "https://www.revrobotics.com/550-motor-pinions/", "material" : GearMaterial.BRASS, "teeth" : 12, "pressureAngle" : 20 * degree, "tipRadius" : 0.2205 * inch, "rootRadius" : 0.1573 * inch, "flankOffset" : 0.0002 * inch, "toothAngle" : 15 * degree, "faceWidth" : 0.2756 * inch, "bore" : { "diameter" : 0.1181 * inch } }
             }
         }
     }

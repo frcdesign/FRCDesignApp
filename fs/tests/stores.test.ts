@@ -169,6 +169,7 @@ describe("fs stores", () => {
                 product("screws", "#10-32 Socket Head Screws", [screw, variant("REV-29-2916-PK50")]),
                 product("nut", "#10-32 Nylock Nuts", [variant("REV-29-1016-PK100")]),
                 product("shaft", "MAXSpline Shaft", [variant("932")], "Fits bearings (REV-21-1915-PK4) and bushings."),
+                product("supports", "MAXTube Internal Supports", [variant("REV-21-3717-PK30")]),
                 product("bearings", "ION Bearings", [variant("871")], "Hex Bearing - 4 Pack (REV-21-1915-PK4)")
             ]
         };
@@ -182,5 +183,7 @@ describe("fs stores", () => {
         expect(page("SDS", "R8ZZ")).toBeUndefined();
         // A page the snapshot can't name the part of
         expect(page("GOBILDA", "2800-0004-0010")).toContain("10mm-length");
+        // A sprocket whose number a pack of something else shares
+        expect(page("REV", "REV-21-3717")).toContain("ION-35-Sprockets");
     });
 });
