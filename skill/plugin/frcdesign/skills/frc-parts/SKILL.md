@@ -1,0 +1,82 @@
+---
+name: frc-parts
+description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes and swerve modules. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
+license: AGPL-3.0-only
+compatibility: Needs Node 22 or later and a shell. Works offline.
+---
+
+# FRC parts
+
+`scripts/parts.mjs`, in this skill's folder, holds the library and builds its parts. It answers in JSON. Run it from the
+person's project, by its full path, since `get` writes to the folder it's run from:
+
+```
+node "<this skill's folder>/scripts/parts.mjs" <command>
+```
+
+| Command                            | Gives                                                             |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| `list`                             | Every kind of part                                                |
+| `find <words>`                     | Parts matching every word, and each vendor's part number for them |
+| `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                   |
+| `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
+| `get <part number>`                | The same, for a vendor's part number                              |
+
+`list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.
+`get` writes to `./parts`, or `--out DIR`. Its picture is from `--view iso`, or `front`, `back`, `left`, `right`, `top`,
+`bottom` or `under`.
+
+Only run the script. Its library file is far too large to read.
+
+## Getting the right part
+
+1. `find` it by size and kind: `find 1/2 hex flanged bearing`, `find 10-32 x 1/2 button`. Results with `common` are what
+   most teams use, so prefer them.
+2. `get` it with an offer's `choices` or its part number. Ask which vendor only if it matters to the person.
+3. Check `defaulted` in the answer. Nobody chose those, so make sure each is right for this design, or choose it.
+
+Custom parts, such as printed pulleys and belts, have typed inputs that `find` can't search. When `find` reports
+`unmatched` words, look in the parts under `without`, and use `options` to set them: `teeth=24`, `width=0.5 in`. Quote a
+choice holding a space.
+
+**Never invent a part.** If the library doesn't have it, say so. Tube and shaft stock, omni and mecanum wheels, and
+most gearboxes and electronics aren't in it yet. Offer a plain stand-in shape, call it a stand-in, and don't give it a part
+number. Don't quote a size, mass or part number from memory for a part the library has: `get` it.
+
+## Block parts
+
+Motors, planetaries and swerve modules (`blockMotors/`, `blockPlanetaries/` and `blockSwerves/`) are simple solid shapes
+of the right size, for laying out a robot. Say so when it matters, and don't take fine details, such as small screw
+holes, from them. Planetaries and swerve modules are listed by kind, not part number: `find` one, then choose its motors
+with `options`.
+
+## Placing parts
+
+Lengths are in millimeters, in the same axes as the STEP file. `connectors` say where a part mates:
+
+- `main` goes on the surface the part is mounted to, centered on its hole or shaft, with Z pointing away from the
+  material. A screw's shank and a flanged bearing's body go into the hole, along -Z. A nut or washer sits on the surface,
+  toward +Z. Pulleys, belts, elevator blocks and tensioners have it at their middle instead.
+- `top` is the face the next part sits on, such as a nut on a washer.
+- `bottom` is the face that sits on another part. Its Z points out of this part, so down.
+
+A part can have only `main`. To stack a part on another's `top`, put its `main` there with both Z axes the same way, or
+its `bottom` there with them opposite. Look at the picture before relying on which way a part faces: it draws each
+connector, with Z blue.
+
+Work positions out from connectors and sizes, not by eye. Then check the design for overlaps and gaps.
+
+## Mass
+
+`massFrom: "vendor"` is the vendor's own figure. `"model"` is the shape's volume at its material's density, which is an
+estimate, and too high for a print with infill. If `massGrams` is missing, as it is for swerve modules, the mass is unknown: list the part as unknown
+in any weight total, never as zero.
+
+## Using a part elsewhere
+
+- **In a 3D design artifact:** import the STEP file, following that artifact's own import instructions. Keep the part's
+  name, part number and connector positions with it, since STEP doesn't hold them.
+- **In a parts list:** use `vendor`, `partNumber` and `url`. A generic part has no vendor to buy it from, so pick an offer
+  that has one.
+- Threads are listed under `threads`, not cut into the shape.
+- Keep `libraryVersion` with the design, since a later library can change a part.

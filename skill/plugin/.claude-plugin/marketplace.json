@@ -1,0 +1,12 @@
+{
+    "name": "frcdesign",
+    "owner": { "name": "FRCDesign.org", "url": "https://frcdesign.org" },
+    "description": "FRCDesign.org's plugins for AI agents.",
+    "plugins": [
+        {
+            "name": "frcdesign",
+            "source": "./frcdesign",
+            "description": "FRCDesignLib and ConfigLib parts for designing robots with an AI agent."
+        }
+    ]
+}

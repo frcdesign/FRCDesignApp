@@ -1,0 +1,9 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "frcdesign",
+    "description": "FRCDesignLib and ConfigLib parts for designing robots with an AI agent.",
+    "author": { "name": "FRCDesign.org", "url": "https://frcdesign.org" },
+    "repository": "https://github.com/frcdesign/FRCDesignApp",
+    "license": "AGPL-3.0-only",
+    "keywords": ["frc", "ftc", "robotics", "cad", "step"]
+}

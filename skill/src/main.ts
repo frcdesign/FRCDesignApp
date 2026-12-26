@@ -1,0 +1,160 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
+import { RenderError } from "../../fs/src/cli/render-part.ts";
+import { byPartNumber, find } from "./find.ts";
+import { getPart } from "./get.ts";
+import {
+    findPart,
+    parseChoices,
+    type PartLibrary,
+    PartsError,
+    rowsOf
+} from "./library.ts";
+import { options } from "./options.ts";
+
+const USAGE = `Usage:
+  parts list [--ftc]
+  parts find <words...> [--vendor NAME] [--ftc] [--limit 10]
+  parts options <part> [INPUT=OPTION...]
+  parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
+  parts get <part number> [--out DIR] [--view iso]`;
+
+export interface Installed {
+    library: PartLibrary;
+    loadKernel: () => Promise<void> | void;
+}
+
+/** What a command answers, as JSON. */
+export async function command(
+    argv: readonly string[],
+    { library, loadKernel }: Installed
+): Promise<unknown> {
+    const { values, positionals } = parse(argv);
+    const [name, ...rest] = positionals;
+    const program = values.ftc ? "FTC" : "FRC";
+    switch (name) {
+        case "list":
+            return {
+                version: library.version,
+                parts: Object.entries(library.parts)
+                    .filter(([, entry]) => entry.program === program)
+                    .map(([id]) => {
+                        const { studio, entry } = findPart(library, id);
+                        return {
+                            part: id,
+                            name: studio.tabName,
+                            set: entry.set,
+                            configurations: rowsOf(findPart(library, id)).length
+                        };
+                    })
+            };
+        case "find": {
+            const limit = Number(values.limit);
+            if (!Number.isInteger(limit) || limit < 1) {
+                throw new PartsError("--limit takes a number from 1");
+            }
+            return find(library, rest.join(" "), {
+                program,
+                vendor: values.vendor,
+                limit
+            });
+        }
+        case "options": {
+            const [id, ...choices] = rest;
+            if (!id) throw new PartsError(USAGE);
+            return options(findPart(library, id), parseChoices(choices));
+        }
+        case "get": {
+            const [target, ...choices] = rest;
+            if (!target) throw new PartsError(USAGE);
+            let id = target;
+            let picked = parseChoices(choices);
+            if (!(target in library.parts)) {
+                if (choices.length) findPart(library, target);
+                const named = byPartNumber(library, target);
+                id = named.part;
+                picked = named.choices;
+            }
+            const part = findPart(library, id);
+            await loadKernel();
+            const built = getPart(library, part, picked, values.view);
+            const folder = resolve(values.out);
+            const files = {
+                step: join(folder, `${built.stem}.step`),
+                png: join(folder, `${built.stem}.png`),
+                json: join(folder, `${built.stem}.json`)
+            };
+            mkdirSync(folder, { recursive: true });
+            writeFileSync(files.step, built.step);
+            writeFileSync(files.png, built.png);
+            const answer = {
+                ...built.info,
+                libraryVersion: library.version,
+                files
+            };
+            writeFileSync(files.json, JSON.stringify(answer, null, 4) + "\n");
+            return answer;
+        }
+        default:
+            throw new PartsError(USAGE);
+    }
+}
+
+function parse(argv: readonly string[]) {
+    try {
+        return parseArgs({
+            args: [...argv],
+            allowPositionals: true,
+            options: {
+                ftc: { type: "boolean", default: false },
+                vendor: { type: "string" },
+                limit: { type: "string", default: "10" },
+                out: { type: "string", default: "parts" },
+                view: { type: "string", default: "iso" }
+            }
+        });
+    } catch (error) {
+        throw new PartsError(`${(error as Error).message}\n\n${USAGE}`);
+    }
+}
+
+const LINE = 160;
+
+/** JSON with whatever fits a line on one, since an agent reads it. */
+export function format(value: unknown, indent = ""): string {
+    const line = JSON.stringify(value);
+    const isOpen = typeof value === "object" && value !== null;
+    if (!isOpen || line.length <= LINE) return line;
+    const inner = `${indent}  `;
+    const isList = Array.isArray(value);
+    const entries = isList
+        ? value.map((each) => format(each, inner))
+        : Object.entries(value)
+              .filter(([, each]) => each !== undefined)
+              .map(
+                  ([key, each]) =>
+                      `${JSON.stringify(key)}: ${format(each, inner)}`
+              );
+    const [open, close] = isList ? "[]" : "{}";
+    return `${open}\n${inner}${entries.join(`,\n${inner}`)}\n${indent}${close}`;
+}
+
+/** Runs a command, printing its answer, and returns the exit code. */
+export async function main(
+    argv: readonly string[],
+    load: () => Installed
+): Promise<number> {
+    try {
+        console.log(format(await command(argv, load())));
+        return 0;
+    } catch (error) {
+        const isTheirs =
+            error instanceof PartsError ||
+            error instanceof RenderError ||
+            error instanceof ConfigureError;
+        console.error(isTheirs ? error.message : error);
+        return 1;
+    }
+}
