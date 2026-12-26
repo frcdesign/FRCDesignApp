@@ -49,7 +49,8 @@ export function buildSdsMk4(context is Context, id is Id, definition is map)
     const plateOutline = [arcStart, vector(0 * meter, PLATE_LENGTH), vector(0 * meter, PLATE_CHAMFER)];
     const stepOutline = [arcStart, vector(-STEP_INSET, PLATE_LENGTH), vector(-STEP_INSET, STEP_CHAMFER)];
     extrudeOutline(context, id + "plate", ORIGIN, symmetricOutline(plateOutline, joints), 0 * meter, SDS_PLATE_THICKNESS);
-    extrudeCylinders(context, id + "holes", ORIGIN, withMirrored(mapArray(HOLES, distance => vector(-HOLE_INSET, distance))), HOLE_RADIUS, 0 * meter, SDS_PLATE_THICKNESS);
+    const frameHoles = withMirrored(mapArray(HOLES, distance => vector(-HOLE_INSET, distance)));
+    extrudeCylinders(context, id + "holes", ORIGIN, frameHoles, HOLE_RADIUS, 0 * meter, SDS_PLATE_THICKNESS);
     subtractSolids(context, id + "cutHoles", solidsOf(id + "plate"), id + "holes");
     extrudeOutline(context, id + "step", ORIGIN, symmetricOutline(stepOutline, joints), -SDS_STEP_DEPTH, 0 * meter);
 
@@ -85,5 +86,8 @@ export function buildSdsMk4(context is Context, id is Id, definition is map)
                 "bump" : vector(-1, 0)
             });
     buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
-    finishSdsModule(context, id, ORIGIN, "MK4 Swerve Module");
+    finishSdsModule(context, id, ORIGIN, "MK4 Swerve Module", [{
+                    "holes" : verticalHoles(ORIGIN, frameHoles, 0 * meter, SDS_PLATE_THICKNESS),
+                    "spec" : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : 2 * HOLE_RADIUS })
+                }]);
 }

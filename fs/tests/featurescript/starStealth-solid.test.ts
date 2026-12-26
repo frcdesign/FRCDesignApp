@@ -12,6 +12,7 @@ import { build, configuration, partSetStudios, type StudioRef } from "../../src/
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { expectHolesMarked } from "./block-modules.ts";
 
 let evaluator: Evaluator;
 let studio: StudioRef;
@@ -25,6 +26,15 @@ beforeAll(async () => {
 
 const models = [STAR, STEALTH, COLSON].flatMap((kind) => kind.models.map((model) => [model, kind] as const));
 
+/** Each model's holes for a team's screws, by thread. */
+const SCREWS: Record<string, Record<string, number>> = {
+    ...Object.fromEntries(["4716", "4717", "4718", "4719", "2647", "3435", "2648", "3665"].map((id) => [`am/am-${id}`, { "#10-24": 6 }])),
+    "ttb/solid-3in": { clearance: 6 },
+    "rev/Grip-Wheel-4in-MAXSpline": { clearance: 6 },
+    "rev/Grip-Wheel-5in-MAXSpline": { clearance: 12 },
+    "rev/Grip-Wheel-6in-MAXSpline": { clearance: 18 }
+};
+
 it.each(models)(
     "%s builds as its vendor's model measures",
     (model, kind) => {
@@ -33,6 +43,7 @@ it.each(models)(
         const built = build(evaluator, studio, configuration(studio.studio, record.values));
         const solids = built.parts().map((body) => body.shape!.solid!);
         expect(solids).toHaveLength(1);
+        expect(Object.fromEntries(expectHolesMarked(built))).toEqual(SCREWS[model] ?? {});
         expect(built.solids.pieces(solids[0]!)).toHaveLength(1);
         const size = kind.sizes![model]!;
         const [lo, hi] = built.solids.bounds(solids);

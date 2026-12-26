@@ -33,7 +33,7 @@ const WHEELS: Record<string, PneumaticWheel> = {
         tire: { width: 35.56, innerDiameter: 101.95, shoulderDiameter: 135.32, shoulderWidth: 26.8 },
         cuts: [
             { shape: "hex", count: 6, angle: 0, floor: 19.88, radius: 23.812, across: 9.7, turn: 30 },
-            { shape: "round", count: 6, angle: 0, radius: 23.812, diameter: 5.08 },
+            { shape: "round", count: 6, angle: 0, radius: 23.812, diameter: 5.08, screw: "clearance" },
             { shape: "window", count: 6, angle: 30, inner: 17.4, outer: 41, spoke: 6.9, innerFillet: 2.5, outerFillet: 2, boss: { radius: 23.812, diameter: 16.4 } }
         ],
         // Its model's 434016.535, and the air in its tire, which is built solid

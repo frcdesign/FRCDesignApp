@@ -57,7 +57,8 @@ export function buildSdsMk4c(context is Context, id is Id, definition is map)
     extrudeOutline(context, id + "plate" + "top", ORIGIN, symmetricOutline(plateOutline, joints), 0 * meter, SDS_PLATE_THICKNESS);
     extrudeOutline(context, id + "plate" + "step", ORIGIN, symmetricOutline(stepOutline, joints), -SDS_STEP_DEPTH, 0 * meter);
     uniteSolids(context, id + "unitePlate", solidsOf(id + "plate"));
-    extrudeCylinders(context, id + "holes", ORIGIN, sdsLegPoints(concatenateArrays([NEAR_HOLES, FAR_HOLES])), SDS_FRAME_HOLE_RADIUS, -SDS_STEP_DEPTH, SDS_PLATE_THICKNESS);
+    const frameHoles = sdsLegPoints(concatenateArrays([NEAR_HOLES, FAR_HOLES]));
+    extrudeCylinders(context, id + "holes", ORIGIN, frameHoles, SDS_FRAME_HOLE_RADIUS, -SDS_STEP_DEPTH, SDS_PLATE_THICKNESS);
     subtractSolids(context, id + "cutHoles", solidsOf(id + "plate"), id + "holes");
 
     // 2. The gearbox, round its motors, with its bearing, gears and encoder
@@ -103,10 +104,10 @@ export function buildSdsMk4c(context is Context, id is Id, definition is map)
                 "bump" : vector(-1, 0)
             });
     buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
-    buildSdsAccessories(context, id + "accessories", {
+    const accessoryHoles = buildSdsAccessories(context, id + "accessories", {
                 "origin" : ORIGIN,
                 "lPlate" : definition.lPlate,
                 "customSpacing" : definition.lPlateSpacing
             });
-    finishSdsModule(context, id, ORIGIN, "MK4c Swerve Module");
+    finishSdsModule(context, id, ORIGIN, "MK4c Swerve Module", append(accessoryHoles, sdsFrameHoles(ORIGIN, frameHoles)));
 }

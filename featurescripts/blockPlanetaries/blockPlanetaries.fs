@@ -4,11 +4,10 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "blockPlanetaries/blockPlanetaryTables.gen.fs", version : "");
 
-// A #10-32 tapped hole's drill
-const HOLE_DIAMETER = 0.159 * inch;
 // Marks the seams between stages and the bores: a cut deep enough to draw an edge
 const MARK = 0.01 * inch;
 const HEX_ACROSS_FLATS = 0.5 * inch;
@@ -158,9 +157,8 @@ export const blockMaxPlanetary = defineFeature(function(context is Context, id i
                 const face = sidePlane(Y_DIRECTION * side, MAX_HALF_WIDTH, outputHeight);
                 const sideId = id + ("gearboxSide" ~ (side == 1 ? "Back" : "Front"));
                 cutHoles(context, sideId + "bore", body, face, [vector(0, 0) * inch], HEX_ACROSS_FLATS, MARK);
-                cutHoles(context, sideId + "holes", body, face, circlePoints(MAX_90.holeRadius, [0, 180, 270]), HOLE_DIAMETER, MAX_90.holeDepth);
-                cutHoles(context, sideId + "upperHole", body, face, circlePoints(MAX_90.holeRadius, [90]), HOLE_DIAMETER,
-                    side == 1 ? MAX_90.upperHoleDepth : MAX_90.holeDepth);
+                tapHoles(context, sideId + "holes", body, face, circlePoints(MAX_90.holeRadius, [0, 180, 270]), MAX_90.holeDepth);
+                tapHoles(context, sideId + "upperHole", body, face, circlePoints(MAX_90.holeRadius, [90]), side == 1 ? MAX_90.upperHoleDepth : MAX_90.holeDepth);
             }
             mount = coordSystem(vector(0 * inch, -MAX_HALF_WIDTH, outputHeight), X_DIRECTION, Y_DIRECTION);
         }
@@ -168,7 +166,7 @@ export const blockMaxPlanetary = defineFeature(function(context is Context, id i
         {
             const face = plane(vector(0 * inch, 0 * inch, housingBottom), Z_DIRECTION, X_DIRECTION);
             cutHoles(context, id + "outputBore", body, face, [vector(0, 0) * inch], HEX_ACROSS_FLATS, MARK);
-            cutHoles(context, id + "faceHoles", body, face, circlePoints(MAX_FACE_HOLE_RADIUS, MAX_FACE_HOLE_ANGLES), HOLE_DIAMETER, MAX_FACE_HOLE_DEPTH);
+            tapHoles(context, id + "faceHoles", body, face, circlePoints(MAX_FACE_HOLE_RADIUS, MAX_FACE_HOLE_ANGLES), MAX_FACE_HOLE_DEPTH);
             cutBothSides(context, id + "outputHoles", body, Y_DIRECTION, MAX_HALF_WIDTH, housingBottom + MAX_OUTPUT_HOLE_HEIGHT, xOffsets, MAX_OUTPUT_HOLE_DEPTH);
             mount = coordSystem(face);
         }
@@ -236,9 +234,9 @@ export const blockPlanetaryX = defineFeature(function(context is Context, id is 
         if (!hasGearbox)
         {
             const y = PX_INPUT_FACE_HOLES.length;
-            cutHoles(context, id + "inputFaceHoles", body, inputFace,
+            tapHoles(context, id + "inputFaceHoles", body, inputFace,
                 [vector(-PX_HOLE_SPACING, -y), vector(PX_HOLE_SPACING, -y), vector(PX_HOLE_SPACING, y), vector(-PX_HOLE_SPACING, y)],
-                HOLE_DIAMETER, PX_INPUT_FACE_HOLES.depth);
+                PX_INPUT_FACE_HOLES.depth);
         }
         if (definition.input == PlanetaryXInput.HEX_FEMALE)
         {
@@ -375,8 +373,7 @@ function cutPxOutput(context is Context, id is Id, body is Query, bottom is Valu
 {
     const face = plane(vector(0 * inch, 0 * inch, bottom), Z_DIRECTION, X_DIRECTION);
     const center = vector(0, 0) * inch;
-    cutHoles(context, id + "faceHoles", body, face, circlePoints(PX_OUTPUT_FACE_HOLES.radius, PX_OUTPUT_FACE_HOLES.angles),
-        HOLE_DIAMETER, PX_OUTPUT_FACE_HOLES.depth);
+    tapHoles(context, id + "faceHoles", body, face, circlePoints(PX_OUTPUT_FACE_HOLES.radius, PX_OUTPUT_FACE_HOLES.angles), PX_OUTPUT_FACE_HOLES.depth);
     cutInto(context, id + "bore", body, face, PX_OUTPUT_BORE.depth, function(sketch)
         {
             skCircle(sketch, "bore", { "center" : center, "radius" : PX_OUTPUT_BORE.diameter / 2 });
@@ -501,13 +498,21 @@ function cutHoles(context is Context, id is Id, body is Query, face is Plane, ce
         });
 }
 
+// Mounting holes, tapped as deep as they go. What's joined to `body` later could lose their marks.
+function tapHoles(context is Context, id is Id, body is Query, face is Plane, centers is array, depth is ValueWithUnits)
+{
+    const spec = TAPPED_HOLE_10_32;
+    cutHoles(context, id, body, face, centers, spec.holeDiameter, depth);
+    markHolesAt(context, id + "mark", body, mapArray(centers, center => { "start" : planeToWorld(face, center), "direction" : face.normal, "length" : depth, "blind" : true }), spec);
+}
+
 // A row of holes in each of the two sides facing along `direction`
 function cutBothSides(context is Context, id is Id, body is Query, direction is Vector, distance is ValueWithUnits, height is ValueWithUnits,
     offsets is array, depth is ValueWithUnits)
 {
     const centers = mapArray(offsets, offset => vector(offset, 0 * inch));
-    cutHoles(context, id + "front", body, sidePlane(-direction, distance, height), centers, HOLE_DIAMETER, depth);
-    cutHoles(context, id + "back", body, sidePlane(direction, distance, height), centers, HOLE_DIAMETER, depth);
+    tapHoles(context, id + "front", body, sidePlane(-direction, distance, height), centers, depth);
+    tapHoles(context, id + "back", body, sidePlane(direction, distance, height), centers, depth);
 }
 
 // Marks a seam round the housing below `height`, whose outline `drawOutline` draws inset

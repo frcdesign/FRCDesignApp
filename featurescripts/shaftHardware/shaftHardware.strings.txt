@@ -1,0 +1,68 @@
+Generated from shaftHardware.fs by `fs gen` -- DO NOT EDIT
+
+Shaft hub
+=========
+A hub or roller sleeve from FRCDesign's library, its flange against the tube's end at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Type: MotionX hub | Roller hub | Roller sleeve
+    Bore: 1/2 in hex | HXL | 0.159 in round | 7/8 in bearing | 1-1/8 in bearing
+    Outside: HXL | 1 in hex | 1-1/2 in round
+    Holes: #10-32 tapped | #10 clearance | None
+
+Messages
+    error:   Selected vendor does not sell this combination, change the highlighted input.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.
+
+Shaft collar
+============
+A shaft collar from FRCDesign's library, centered on the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Bore: HXL
+    Outside: 2 in | 2-1/2 in
+
+Messages
+    error:   Selected vendor does not sell this combination, change the highlighted input.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.
+
+Shaft spacer
+============
+A shaft spacer from FRCDesign's library, centered on the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Bore: HXL
+    Outside: 35 mm | 2-1/2 in
+    Width: 1/32 in | 1/16 in | 1/8 in | 1/4 in | 1/2 in
+
+Messages
+    error:   Selected vendor does not sell this combination, change the highlighted input.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.
+
+Shaft block
+===========
+A block that holds a shaft to box tube from FRCDesign's library, against the tube at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Type: Motion block | Box tube mount
+    Bore: HXL
+
+Messages
+    error:   Selected vendor does not sell this combination, change the highlighted input.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

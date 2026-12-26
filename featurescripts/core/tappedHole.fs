@@ -5,7 +5,7 @@ FeatureScript 2960;
  *
  * This is much cheaper than calling the Hole feature or `opHole`: cut the holes however is convenient (e.g. as circles
  * in the sketch a part is extruded from), then call `setTappedThroughHoles` on their faces. `setHoleAttributes` marks
- * holes of any kind (simple, clearance, or tapped; through or blind).
+ * holes of any kind (simple, clearance, or tapped; through or blind), and `markHolesAt` finds a finished part's holes first.
  */
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "onshape/std/cosmeticThreadUtils.fs", version : "2960.0");
@@ -112,6 +112,59 @@ export function setHoleAttributes(context is Context, id is Id, holes is array, 
         }
         setAttribute(context, { "entities" : hole.faces, "attribute" : holeAttribute });
     }
+}
+
+/** Specs for `setHoleAttributes` and `markHolesAt`: #10-32, #10-24, M3 and M4 tapped holes, and a #10 clearance hole. */
+export const TAPPED_HOLE_10_32 = {
+        "holeDiameter" : 0.159 * inch,
+        "size" : "#10",
+        "thread" : { "size" : "#10", "pitch" : "32 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : 0.159 * inch }
+    };
+export const TAPPED_HOLE_10_24 = {
+        "holeDiameter" : 0.1495 * inch,
+        "size" : "#10",
+        "thread" : { "size" : "#10", "pitch" : "24 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : 0.1495 * inch }
+    };
+export const TAPPED_HOLE_M3 = {
+        "holeDiameter" : 2.5 * millimeter,
+        "size" : "M3",
+        "thread" : { "size" : "M3", "pitch" : "0.5 mm", "majorDiameter" : 3 * millimeter, "tapDrillDiameter" : 2.5 * millimeter }
+    };
+export const TAPPED_HOLE_M4 = {
+        "holeDiameter" : 3.3 * millimeter,
+        "size" : "M4",
+        "thread" : { "size" : "M4", "pitch" : "0.7 mm", "majorDiameter" : 4 * millimeter, "tapDrillDiameter" : 3.3 * millimeter }
+    };
+export const CLEARANCE_HOLE_10 = { "holeDiameter" : 0.201 * inch, "size" : "#10" };
+
+/**
+ * Marks a finished part's holes (see `setHoleAttributes`), each found by where it is: joining a part's pieces can give a
+ * hole's face another's identity.
+ *
+ * @param body {Query} : The part.
+ * @param holes {array} : A map for each hole: {{
+ *      @field start {Vector} : The center of its opening.
+ *      @field direction {Vector} : Which way it goes from there.
+ *      @field length {ValueWithUnits} : How far its sides go.
+ *      @field blind {boolean} : @optional Whether it stops there. Otherwise it goes through.
+ *      @field wallDirection {Vector} : @optional Which way from its center its wall is, where it's open on a side.
+ * }}
+ * @param spec {map} : As for `setHoleAttributes`. `holeDiameter` is the diameter the holes are cut at.
+ */
+export function markHolesAt(context is Context, id is Id, body is Query, holes is array, spec is map)
+{
+    const walls = qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.CYLINDER);
+    setHoleAttributes(context, id, mapArray(holes, function(hole)
+                {
+                    const axis = coordSystem(hole.start, hole.wallDirection ?? perpendicularVector(hole.direction), hole.direction);
+                    const wall = toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, hole.length / 2));
+                    var marked = { "faces" : walls->qContainsPoint(wall), "coordSystem" : axis };
+                    if (hole.blind ?? false)
+                    {
+                        marked.depth = hole.length;
+                    }
+                    return marked;
+                }), spec);
 }
 
 /**

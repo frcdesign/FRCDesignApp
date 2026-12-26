@@ -1,0 +1,319 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
+import { RenderError } from "../../fs/src/cli/render-part.ts";
+import { byPartNumber, find } from "./find.ts";
+import { check } from "./assembly/checks.ts";
+import {
+    addComment,
+    checkParts,
+    commentsIn,
+    picturePath,
+    replyTo
+} from "./assembly/comments.ts";
+import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
+import { Loader } from "./assembly/load.ts";
+import { posedMesh } from "./assembly/posed-mesh.ts";
+import type { Report } from "./assembly/report.ts";
+import { type GuideId, GUIDES } from "./assembly/guides.ts";
+import { readSettings } from "./assembly/settings.ts";
+import { serveViewer } from "./assembly/serve.ts";
+import { checkView, getPart, pictureOf } from "./get.ts";
+import {
+    findPart,
+    parseChoices,
+    type PartLibrary,
+    PartsError,
+    rowsOf
+} from "./library.ts";
+import { options } from "./options.ts";
+
+const USAGE = `Usage:
+  parts list [--ftc]
+  parts find <words...> [--vendor NAME] [--ftc] [--limit 10]
+  parts options <part> [INPUT=OPTION...]
+  parts stock [words...]
+  parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
+  parts get <part number> [--out DIR] [--view iso]
+  parts assembly check <file>
+  parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
+  parts assembly guide [name]
+  parts assembly bom <file>
+  parts assembly view <file> [--port 4310]
+  parts assembly comments <file> [--all]
+  parts assembly comment <file> <text> [--on PART,PART]
+  parts assembly reply <file> <comment> <text> [--resolve]`;
+
+export interface Installed {
+    library: PartLibrary;
+    /** The page that shows an assembly. */
+    viewerPage: () => string;
+    loadKernel: () => Promise<void> | void;
+    /** Checks assemblies in a thread of its own, so that the viewer isn't kept waiting. */
+    checkApart?: () => (path: string) => Promise<Report>;
+}
+
+function guideNamed(name: string | undefined): unknown {
+    if (name === undefined) {
+        return Object.entries(GUIDES).map(([guide, { title }]) => ({
+            guide,
+            title
+        }));
+    }
+    if (!Object.hasOwn(GUIDES, name)) {
+        throw new PartsError(
+            `There's no guide ${name}. There are: ${Object.keys(GUIDES).join(", ")}`
+        );
+    }
+    return GUIDES[name as GuideId];
+}
+
+/** What a command answers, as JSON. */
+export async function command(
+    argv: readonly string[],
+    { library, viewerPage, loadKernel, checkApart }: Installed
+): Promise<unknown> {
+    const { values, positionals } = parse(argv);
+    const [name, ...rest] = positionals;
+    const program = values.ftc ? "FTC" : "FRC";
+    switch (name) {
+        case "list":
+            return {
+                version: library.version,
+                parts: Object.entries(library.parts)
+                    .filter(([, entry]) => entry.program === program)
+                    .map(([id]) => {
+                        const { studio, entry } = findPart(library, id);
+                        return {
+                            part: id,
+                            name: studio.tabName,
+                            set: entry.set,
+                            configurations: rowsOf(findPart(library, id)).length
+                        };
+                    })
+            };
+        case "find": {
+            const limit = Number(values.limit);
+            if (!Number.isInteger(limit) || limit < 1) {
+                throw new PartsError("--limit takes a number from 1");
+            }
+            return find(library, rest.join(" "), {
+                program,
+                vendor: values.vendor,
+                prefer: readSettings(process.cwd()).prefer,
+                limit
+            });
+        }
+        case "options": {
+            const [id, ...choices] = rest;
+            if (!id) throw new PartsError(USAGE);
+            return options(findPart(library, id), parseChoices(choices));
+        }
+        case "stock":
+            await loadKernel();
+            return stockList(
+                new Loader(library).operations.stock(),
+                rest.join(" ")
+            );
+        case "get": {
+            const [target, ...choices] = rest;
+            if (!target) throw new PartsError(USAGE);
+            let id = target;
+            let picked = parseChoices(choices);
+            if (!(target in library.parts)) {
+                if (choices.length) findPart(library, target);
+                const named = byPartNumber(library, target);
+                id = named.part;
+                picked = named.choices;
+            }
+            const part = findPart(library, id);
+            await loadKernel();
+            const built = getPart(library, part, picked, values.view);
+            const folder = resolve(values.out);
+            const files = {
+                step: join(folder, `${built.stem}.step`),
+                png: join(folder, `${built.stem}.png`),
+                json: join(folder, `${built.stem}.json`)
+            };
+            mkdirSync(folder, { recursive: true });
+            writeFileSync(files.step, built.step);
+            writeFileSync(files.png, built.png);
+            const answer = {
+                ...built.info,
+                libraryVersion: library.version,
+                files
+            };
+            writeFileSync(files.json, JSON.stringify(answer, null, 4) + "\n");
+            return answer;
+        }
+        case "assembly": {
+            const [action, path, only, text] = rest;
+            if (action === "guide") return guideNamed(path);
+            if (!path) throw new PartsError(USAGE);
+            checkView(values.view);
+            await loadKernel();
+            const loader = new Loader(library);
+            if (action === "view") {
+                const { url } = await serveViewer(
+                    loader,
+                    path,
+                    viewerPage(),
+                    Number(values.port),
+                    checkApart?.()
+                );
+                return { url, runsUntil: "stopped" };
+            }
+            const assembly = loader.load(path);
+            switch (action) {
+                case "check": {
+                    const comments = commentsIn(assembly, resolve(path));
+                    return {
+                        ...check(assembly),
+                        openComments: comments.filter(
+                            ({ status }) => status === "open"
+                        ).length
+                    };
+                }
+                case "bom":
+                    return billOfMaterials(assembly);
+                case "comments": {
+                    const all = commentsIn(assembly, resolve(path));
+                    const shown = all.filter(
+                        ({ status }) => values.all || status === "open"
+                    );
+                    return {
+                        open: all.filter(({ status }) => status === "open")
+                            .length,
+                        comments: shown.map(
+                            ({
+                                path,
+                                id,
+                                status,
+                                parts,
+                                drawnOn,
+                                pose,
+                                messages
+                            }) => ({
+                                id,
+                                file: path,
+                                status,
+                                parts,
+                                drawnOn,
+                                pose,
+                                picture: picturePath(path, id),
+                                messages
+                            })
+                        )
+                    };
+                }
+                case "comment": {
+                    if (!only) throw new PartsError(USAGE);
+                    const parts = values.on?.split(",") ?? [];
+                    checkParts(assembly, parts);
+                    return addComment(
+                        resolve(path),
+                        { text: only, parts },
+                        "ai"
+                    );
+                }
+                case "reply": {
+                    if (!only || !text) throw new PartsError(USAGE);
+                    // One on an assembly inside this one is kept with that
+                    const on = commentsIn(assembly, resolve(path)).find(
+                        ({ id }) => id === only
+                    );
+                    return replyTo(
+                        on?.path ?? resolve(path),
+                        only,
+                        {
+                            text,
+                            status: values.resolve ? "resolved" : undefined
+                        },
+                        "ai"
+                    );
+                }
+                case "show": {
+                    const shown = describe(assembly, values.pose, only);
+                    const folder = resolve(values.out);
+                    const picture = join(
+                        folder,
+                        `${basename(path, ".assembly.json")}-${values.pose}-${values.view}.png`
+                    );
+                    mkdirSync(folder, { recursive: true });
+                    writeFileSync(
+                        picture,
+                        pictureOf(posedMesh(assembly, values.pose), values.view)
+                    );
+                    return { ...shown, picture };
+                }
+                default:
+                    throw new PartsError(USAGE);
+            }
+        }
+        default:
+            throw new PartsError(USAGE);
+    }
+}
+
+function parse(argv: readonly string[]) {
+    try {
+        return parseArgs({
+            args: [...argv],
+            allowPositionals: true,
+            options: {
+                ftc: { type: "boolean", default: false },
+                vendor: { type: "string" },
+                limit: { type: "string", default: "10" },
+                out: { type: "string", default: "parts" },
+                view: { type: "string", default: "iso" },
+                pose: { type: "string", default: "start" },
+                port: { type: "string", default: "4310" },
+                on: { type: "string" },
+                all: { type: "boolean", default: false },
+                resolve: { type: "boolean", default: false }
+            }
+        });
+    } catch (error) {
+        throw new PartsError(`${(error as Error).message}\n\n${USAGE}`);
+    }
+}
+
+const LINE = 160;
+
+/** JSON with whatever fits a line on one, since an agent reads it. */
+export function format(value: unknown, indent = ""): string {
+    const line = JSON.stringify(value);
+    const isOpen = typeof value === "object" && value !== null;
+    if (!isOpen || line.length <= LINE) return line;
+    const inner = `${indent}  `;
+    const isList = Array.isArray(value);
+    const entries = isList
+        ? value.map((each) => format(each, inner))
+        : Object.entries(value)
+              .filter(([, each]) => each !== undefined)
+              .map(
+                  ([key, each]) =>
+                      `${JSON.stringify(key)}: ${format(each, inner)}`
+              );
+    const [open, close] = isList ? "[]" : "{}";
+    return `${open}\n${inner}${entries.join(`,\n${inner}`)}\n${indent}${close}`;
+}
+
+/** Runs a command, printing its answer, and returns the exit code. */
+export async function main(
+    argv: readonly string[],
+    load: () => Installed
+): Promise<number> {
+    try {
+        console.log(format(await command(argv, load())));
+        return 0;
+    } catch (error) {
+        const isTheirs =
+            error instanceof PartsError ||
+            error instanceof RenderError ||
+            error instanceof ConfigureError;
+        console.error(isTheirs ? error.message : error);
+        return 1;
+    }
+}

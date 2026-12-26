@@ -1,0 +1,514 @@
+{
+    "format": 1,
+    "name": "Cross Tube",
+    "units": "in",
+    "parts": {
+        "Lower Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [0, 0, -1.25],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "left": {
+                    "at": [-1.9685, -1.6],
+                    "diameter": 1.125
+                },
+                "right": {
+                    "at": [1.9685, -1.6],
+                    "diameter": 1.125
+                },
+                "tube": {
+                    "at": [
+                        [-2.75, 0],
+                        [0.25, 0],
+                        [2.75, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "access": {
+                    "at": [
+                        [-0.1731, -1.2563],
+                        [-0.1731, -1.9438],
+                        [-0.7685, -0.9125],
+                        [-0.7685, -2.2875]
+                    ],
+                    "diameter": 0.3
+                }
+            }
+        },
+        "Motor Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [0, 0, 1],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "left": {
+                    "at": [-1.9685, -1.6],
+                    "diameter": 1.125
+                },
+                "right": {
+                    "at": [1.9685, -1.6],
+                    "diameter": 1.125
+                },
+                "tube": {
+                    "at": [
+                        [-2.75, 0],
+                        [0.25, 0],
+                        [2.75, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "motor": {
+                    "at": [-0.7685, -1.6],
+                    "diameter": 0.76
+                },
+                "mounts": {
+                    "at": [
+                        [-0.1731, -1.2563],
+                        [-0.1731, -1.9438],
+                        [-0.7685, -0.9125],
+                        [-0.7685, -2.2875]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Motor Plate.tube"
+        },
+        "Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Lower Plate.tube.back"
+        },
+        "Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Lower Plate.left",
+                "Lower Plate.right",
+                "Motor Plate.left.back",
+                "Motor Plate.right.back"
+            ]
+        },
+        "Left Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.5,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-1.9685, -1.6, -1.25]
+        },
+        "Left Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T15_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Left Shaft",
+            "at": [0, 0, 0.609],
+            "fixedTo": ["Left Shaft"]
+        },
+        "Left Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.07,
+            "material": "polycarbonate",
+            "on": "Left Shaft",
+            "at": [0, 0, 0.895],
+            "fixedTo": ["Left Shaft"]
+        },
+        "Left Wheel": {
+            "partNumber": "am-3462_orange",
+            "on": "Left Shaft",
+            "at": [0, 0, 1.22],
+            "fixedTo": ["Left Shaft"]
+        },
+        "Right Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.5,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [1.9685, -1.6, -1.25]
+        },
+        "Right Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T15_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Right Shaft",
+            "at": [0, 0, 0.609],
+            "fixedTo": ["Right Shaft"]
+        },
+        "Right Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.07,
+            "material": "polycarbonate",
+            "on": "Right Shaft",
+            "at": [0, 0, 0.895],
+            "fixedTo": ["Right Shaft"]
+        },
+        "Right Wheel": {
+            "partNumber": "am-3462_orange",
+            "on": "Right Shaft",
+            "at": [0, 0, 1.22],
+            "fixedTo": ["Right Shaft"]
+        },
+        "Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": [
+                "Left Shaft.start",
+                "Left Shaft.end",
+                "Right Shaft.start",
+                "Right Shaft.end"
+            ]
+        },
+        "Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Shaft Washers.top"
+        },
+        "Wheel Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T34_ALUMINUM"
+            },
+            "on": "Left Shaft",
+            "at": [0, 0, 1.915],
+            "fixedTo": ["Left Shaft"]
+        },
+        "Gear Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.185,
+            "material": "polycarbonate",
+            "on": "Left Shaft",
+            "at": [0, 0, 1.475],
+            "fixedTo": ["Left Shaft"]
+        },
+        "Right Wheel Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.7,
+            "material": "polycarbonate",
+            "on": "Right Shaft",
+            "at": [0, 0, 1.475],
+            "fixedTo": ["Right Shaft"]
+        },
+        "Centering Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X44",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Motor Plate.motor",
+            "flip": true
+        },
+        "Centering Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Motor Plate.mounts.back"
+        },
+        "Motor Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "SPLINE_XS",
+                "teeth": "T14_STEEL"
+            },
+            "on": "Centering Motor",
+            "at": [0, 0, 0.645],
+            "fixedTo": ["Centering Motor"]
+        },
+        "Tube": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 26.5,
+            "at": [-13.25, 0, 0],
+            "firstHole": 0.5
+        },
+        "Tube Plugs": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_8"
+            },
+            "on": ["Tube.start", "Tube.end"],
+            "turn": 90
+        },
+        "Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Tube.left2#1",
+                "Tube.left2#52",
+                "Tube.right2#1",
+                "Tube.right2#52"
+            ]
+        },
+        "Left Sensor Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "thickness": 2.6,
+            "at": [-7.55, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, -1.25],
+                [-0.42, -1.25],
+                [-0.569, -1.6712],
+                [0.069, -3.0288],
+                [-0.293, -3.1989],
+                [-0.931, -1.8414],
+                [-0.85, -1.25]
+            ],
+            "drilled": {
+                "tube": {
+                    "at": [
+                        [0, -1.25, 0.3],
+                        [0, -1.25, 2.3]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.25,
+                    "diameter": 0.201
+                },
+                "sensor": {
+                    "at": [
+                        [-0.25, -2.35, 0.8],
+                        [-0.25, -2.35, 1.8]
+                    ],
+                    "zAxis": [0.905, 0.4254, 0],
+                    "depth": 0.4,
+                    "diameter": 0.129
+                }
+            }
+        },
+        "Left Coral Sensor": {
+            "partNumber": "WCP-1699",
+            "at": [-6.25, 0.25, 2.35],
+            "zAxis": [0, -0.905, -0.4254],
+            "xAxis": [1, 0, 0],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.5, 0, 0.6],
+                        [0.5, 0, 0.6]
+                    ]
+                }
+            }
+        },
+        "Right Sensor Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "thickness": 2.6,
+            "at": [4.95, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, -1.25],
+                [-0.42, -1.25],
+                [-0.569, -1.6712],
+                [0.069, -3.0288],
+                [-0.293, -3.1989],
+                [-0.931, -1.8414],
+                [-0.85, -1.25]
+            ],
+            "drilled": {
+                "tube": {
+                    "at": [
+                        [0, -1.25, 0.3],
+                        [0, -1.25, 2.3]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.25,
+                    "diameter": 0.201
+                },
+                "sensor": {
+                    "at": [
+                        [-0.25, -2.35, 0.8],
+                        [-0.25, -2.35, 1.8]
+                    ],
+                    "zAxis": [0.905, 0.4254, 0],
+                    "depth": 0.4,
+                    "diameter": 0.129
+                }
+            }
+        },
+        "Right Coral Sensor": {
+            "partNumber": "WCP-1699",
+            "at": [6.25, 0.25, 2.35],
+            "zAxis": [0, -0.905, -0.4254],
+            "xAxis": [1, 0, 0],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.5, 0, 0.6],
+                        [0.5, 0, 0.6]
+                    ]
+                }
+            }
+        },
+        "Sensor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": ["Left Coral Sensor.mounts", "Right Coral Sensor.mounts"]
+        },
+        "Sensor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Sensor Mount.sensor.back",
+                "Right Sensor Mount.sensor.back"
+            ]
+        },
+        "Sensor Mount Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": [
+                "Tube.bottom1#12",
+                "Tube.bottom1#16",
+                "Tube.bottom1#37",
+                "Tube.bottom1#41"
+            ]
+        },
+        "Sensor Mount Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Sensor Mount.tube", "Right Sensor Mount.tube"]
+        }
+    },
+    "runs": {
+        "Centering Belt": {
+            "type": "belt",
+            "around": ["Left Pulley", "Right Pulley"],
+            "teeth": 55,
+            "buy": {
+                "name": "55t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0164",
+                "url": "https://wcproducts.com/products/wcp-0164"
+            }
+        }
+    },
+    "folders": {
+        "Sensors": [
+            "Left Coral Sensor",
+            "Right Coral Sensor",
+            "Left Sensor Mount",
+            "Right Sensor Mount"
+        ],
+        "Left Centering Shaft": [
+            "Left Shaft",
+            "Left Pulley",
+            "Left Pulley Spacer",
+            "Left Wheel",
+            "Gear Spacer",
+            "Wheel Gear"
+        ],
+        "Right Centering Shaft": [
+            "Right Shaft",
+            "Right Pulley",
+            "Right Pulley Spacer",
+            "Right Wheel",
+            "Right Wheel Spacer"
+        ]
+    }
+}

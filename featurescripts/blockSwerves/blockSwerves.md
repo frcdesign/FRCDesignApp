@@ -28,6 +28,33 @@ Its labels, descriptions and messages are in [blockSwerves.strings.txt](blockSwe
 Each SDS part is named `<module> Swerve Module`, and its vendor is Swerve Drive
 Specialties.
 
+## Mounting holes
+
+`finishSdsModule` marks the holes a team mounts to as tapped or clearance, with threads (`markHolesAt`): over the frame,
+in the L plate and a corner block, and the spare ones in the MK4n's and MK5s' tops. The module's own screws aren't
+marked.
+
+`finishModule`, in `plateOutline.fs` and `wcpShapes.fs`, does the same for the rest:
+
+| Module | #10-32 tapped | #10 clearance |
+| --- | --- | --- |
+| MAXSwerve | The bracket's two, while it's off | 6 over the frame, in each plate |
+| Thrifty Swerve | 16 in the frame plate, and 12 in the corner block | 6 in the bottom plate |
+| Thrifty Swerve Narrow | 16 in the frame plate, and the holes in every plate's edges | 12 in the bottom plate |
+| X2, X2i, X2t, X2c | 10 in the plate, and the open ones in the housing's top | 6 in the support plate |
+| X2S, X2St | 7 in the top, on its 1 in pitch | 6 over the frame, in each plate |
+
+Places and sizes are the block document's. Some of what's marked, or isn't, is assumed:
+
+- The MAXSwerve bracket's holes are tapped, as they're a #10-32's tap drill.
+- The Thrifty Swerve's three frame plate holes over the corner block's spacers are those spacers' screws, so aren't marked.
+- The holes in the faces of the Thrifty Swerves' top plates aren't marked. Some are spare and some are the housing's
+  screws, and the block document doesn't say which.
+- The X2S's two holes off the 1 in pitch, beside its corner, aren't marked.
+
+The X2's taps under a standing motor's pad are neither cut nor marked, as nothing reaches them. A module's motors have no
+mounting holes, as they're bolted on already.
+
 ## MK4 modules
 
 Each builder places everything from its module's frame corner: the outside corner of its plate, on top of the frame.
@@ -93,11 +120,16 @@ on the frame corner pointing down into the frame (`frameMateConnector`).
 | L plate | Where |
 | --- | --- |
 | Below frame | 2 in. below the frame's top face |
+| Below frame + corner block | 2 in. below too, with SDS's corner block (Kit, Corner Block (MK5)) in place of the standoff |
 | Below frame custom | Custom L plate spacing below it |
 | Above frame | On the housing's top |
 | None | No L plate |
 
 Custom L plate spacing always shows, as typed inputs do, and only sets Below frame custom's.
+
+The corner block takes plates on the frame's outside right to its corner: twelve #10-32 holes, six in each outside face,
+0.5 and 1 in. from the corner and 0.5, 1 and 1.5 in. below the frame's top. Its sizes are from SDS's CAD (MK5 Corner
+Block.x_t), without its pockets.
 
 Some faces are 0.01 in. apart where the real ones are flush: `fs render`'s modeler can't join faces that nearly
 coincide.

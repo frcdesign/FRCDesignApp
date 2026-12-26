@@ -6,17 +6,19 @@ import { Enum } from "../../../fs/src/cli/tables.ts";
 import { BlockMotorType } from "../../blockMotors/blockMotorTables.ts";
 
 /** What goes on the far side of the frame's tubes from the module, or, above the frame, on top of them. */
-export const SdsLPlate = new Enum("SdsLPlate", ["BELOW_FRAME", "TTB_CORNER_BLOCK", "LOWERING_KIT", "ABOVE_FRAME", "CUSTOM", "NONE"], {
+export const SdsLPlate = new Enum("SdsLPlate", ["BELOW_FRAME", "TTB_CORNER_BLOCK", "CORNER_BLOCK", "LOWERING_KIT", "ABOVE_FRAME", "CUSTOM", "NONE"], {
     BELOW_FRAME: "Below frame",
     TTB_CORNER_BLOCK: "Below frame + TTB corner block",
+    CORNER_BLOCK: "Below frame + corner block",
     LOWERING_KIT: "Below frame + lowering kit",
     ABOVE_FRAME: "Above frame",
     CUSTOM: "Below frame custom",
     NONE: "None"
 });
 
-/** The L plate options of a module whose L plate only goes below the frame. */
-export const BELOW_FRAME_L_PLATES = SdsLPlate.values.filter((value) => value !== "ABOVE_FRAME");
+/** An MK4's L plate options, as SDS's own corner block only fits its MK5s, and one's whose L plate only goes below the frame. */
+const MK4_L_PLATES = SdsLPlate.values.filter((value) => value !== "CORNER_BLOCK");
+export const BELOW_FRAME_L_PLATES = MK4_L_PLATES.filter((value) => value !== "ABOVE_FRAME");
 
 /** The motors every MK4 module takes, as `BlockMotorType`s, with the names the reference shows. */
 const MOTORS: Record<string, string> = {
@@ -57,7 +59,7 @@ export function motorInputs(role: "drive" | "steer", options: { default: string;
 }
 
 /** The L plate input, offering `values` of `SdsLPlate`, and its custom spacing. */
-export function lPlateInputs(values: readonly string[] = SdsLPlate.values): Input[] {
+export function lPlateInputs(values: readonly string[] = MK4_L_PLATES): Input[] {
     return [
         new Input({
             id: "lPlate",

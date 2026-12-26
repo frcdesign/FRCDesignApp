@@ -1,0 +1,83 @@
+# Assemblies
+
+## Purpose
+
+Lets a team and its AI agent design a robot from the library's generated parts,
+as a text file in the team's own repository. The parts command
+([agent-plugin.md](./agent-plugin.md)) checks it, draws it, and shows it in a
+viewer. `skill/src/assembly/` holds the file format and checks,
+`src/frontend/features/assemblies/` the viewer, and
+`src/frontend/assembly-viewer/` the page the command serves.
+
+## Invariants
+
+- The file is the whole design: nothing about it is kept anywhere else. The
+  viewer writes comments, in the folder beside it, and never the design.
+- `format` is 1. A file saved today must load, and mean the same, in every later
+  version: add fields, and give a changed meaning a new `format`.
+- A field, name or choice it doesn't know is an error, never ignored.
+- Every length inside is in millimeters. Meters are only in what's drawn, as the
+  generated parts' meshes are.
+- A check that can't tell says nothing, except that a missing mass is always
+  named: a wrong finding sends an agent off to break a good design.
+- A finding's `message` and `fix` are for people, in plain words. What to change
+  in the file is in `inFile`, which only an agent gets, so it names the field.
+- A robot's origin is the middle of its frame, on the floor, with its front toward
+  -Y. The viewer's cube, origin and limits rely on it.
+- Season limits are in the file, never in the code. What a team can make is in
+  its `frcdesign.json`, and anything unusual is refused until it's there.
+- A consideration is only accepted with its `state`, so a reason lasts no longer
+  than the parts it was about.
+- The local viewer listens on this computer alone, and answers only requests made
+  to it by that name, so no website can read a team's design. It saves only what
+  its own page sends.
+- The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
+  asks for nothing itself, so that the app can host it.
+- The viewer hosted in the app (not built yet) requires signing in to Onshape.
+  The local one works without, and may only offer it.
+
+## Decisions
+
+- **Comments are a file each, in the team's repository.** Two people commenting
+  at once don't conflict, and they reach teammates and agents as the design does.
+- **People pick a comment's parts, and a drawing doesn't.** What's under a drawing
+  goes to the agent apart, as `drawnOn`, since a stroke crosses parts nobody
+  meant.
+- **A mockup is an ordinary entry that isn't designed yet.** It keeps its name and
+  connectors when a real part takes over, so what's on it stays put.
+- **Gears, belts and lightening are plain functions** in
+  `featurescripts/operations/`, which a file's fields call. The features people
+  use have dialogs, queries and defaults an agent would have to guess at.
+- **A model is shown before it's checked.** Checking a whole robot takes seconds,
+  so it's a request of its own, and runs in a thread of its own to leave the
+  server free to open another assembly meanwhile.
+- **It looks and moves as CAD does.** It fills the window, with an instance tree
+  on the left at any width, and its mouse controls are Onshape's unless someone
+  picks another program's.
+- **A sub-assembly opens as its own file**, with its own origin, poses, limits
+  and checks, as it would in CAD.
+- **A file, not a program.** An agent and a person both edit it, a diff reads as
+  the change to the robot, and it can be opened without running anyone's code.
+- **Parts are sorted by how a team gets them, not by shape**: bought, cut from
+  stock, plate, print or other. Cut stock is apart since it's both ordered and
+  made. A bought part that's changed stays bought, marked `modified`, so it's
+  still ordered.
+- **What makes a robot last is a check, not a line in the skill.** An agent acts on
+  a finding about its own parts, and skims advice it read earlier. The skill says
+  how the file and the commands work.
+- **Guidance is apart from problems.** What's a matter of judgment is a
+  consideration, worded "Consider", in a list of its own, so nobody has to find
+  what's broken among it. The finding stays a sentence; what to weigh is in its
+  guide (`guides.ts`), which can be longer.
+- **Checks slide and reach, rather than look for known hardware.** A shaft is
+  held if something stops it, and a fastener can be reached if a tool's shape
+  fits, whatever is around them.
+- **A sub-assembly is an order of assembly.** It's built by itself first, so what
+  is outside it can only be in the way of a repair. Bumpers never are: they come
+  off for any work on the robot.
+- **Parts mount on connectors.** Moving a part moves what's on it, and an agent
+  gets far fewer positions wrong.
+- **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails
+  on solids that touch, which bolted parts always do.
+- **Poses are checked where they end**, not on the way, which would take many
+  times as long.

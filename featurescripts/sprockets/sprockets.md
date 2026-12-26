@@ -100,6 +100,10 @@ hexagon, or a window between two spokes (`windowSection`). Every vendor's window
   and windows. The #35 plates whose teeth aren't a multiple of 4 have the pattern turned a quarter turn.
 - AndyMark's plates have holes only. The Thrifty Bot's larger plates have windows too.
 - The Thrifty Bot's billets have nut pockets on each face, windows, and a channel down each spoke.
+
+Every round hole is a #10 screw's clearance, and marked as one (`markCutoutHoles`): the 1.875 in and 2 in circles, the
+rings every half inch or inch, and the bolts' at (±1, ±0.5) in. WCP's bolts' holes run into its ring's as slots, so each
+end of a slot is marked as a hole.
 - REV's billets have channels, nut pockets, and windows down to a thin web, which larger ones cut away inside.
 
 ### The feature

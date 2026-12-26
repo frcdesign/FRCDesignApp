@@ -5,8 +5,8 @@ import(path : "core/tappedHole.fs", version : "");
 
 /**
  * What the elevator blocks are built from: prisms and cylinders along X, Y or Z, united and cut, each piece in one color.
- * Every number is in inches. A point across an axis is in the two directions after it: (y, z) across X, (z, x) across Y
- * and (x, y) across Z.
+ * Every number is in inches, but where `buildPiece` takes a unit. A point across an axis is in the two directions after
+ * it: (y, z) across X, (z, x) across Y and (x, y) across Z.
  *
  * Parts which only touch are drawn into each other instead, so their union doesn't depend on faces that coincide.
  */
@@ -125,7 +125,13 @@ export function blindTappedHole(axis is Vector, center is array, from is number,
  */
 export function buildPiece(context is Context, id is Id, appearance is Color, add is array, cut is array)
 {
-    const added = buildSolids(context, id + "add", add);
+    buildPiece(context, id, appearance, add, cut, inch);
+}
+
+/** `buildPiece`, its numbers in `unit`. */
+export function buildPiece(context is Context, id is Id, appearance is Color, add is array, cut is array, unit is ValueWithUnits)
+{
+    const added = buildSolids(context, id + "add", add, unit);
     if (size(add) > 1)
     {
         opBoolean(context, id + "union", { "tools" : added, "operationType" : BooleanOperationType.UNION });
@@ -133,7 +139,7 @@ export function buildPiece(context is Context, id is Id, appearance is Color, ad
     if (cut != [])
     {
         opBoolean(context, id + "cut", {
-                    "tools" : buildSolids(context, id + "tools", cut),
+                    "tools" : buildSolids(context, id + "tools", cut, unit),
                     "targets" : added,
                     "operationType" : BooleanOperationType.SUBTRACTION
                 });
@@ -154,31 +160,31 @@ export function uniteAndCut(context is Context, id is Id, bodies is Query, cut i
         opBoolean(context, id + "union", { "tools" : pieces, "operationType" : BooleanOperationType.UNION });
     }
     opBoolean(context, id + "cut", {
-                "tools" : buildSolids(context, id + "tools", cut),
+                "tools" : buildSolids(context, id + "tools", cut, inch),
                 "targets" : pieces,
                 "operationType" : BooleanOperationType.SUBTRACTION
             });
 }
 
 // Each solid's own body
-function buildSolids(context is Context, id is Id, solids is array) returns Query
+function buildSolids(context is Context, id is Id, solids is array, unit is ValueWithUnits) returns Query
 {
     var bodies = [];
     for (var i, solid in solids)
     {
         const solidId = id + ("solid" ~ i);
-        const sketchPlane = crossPlane(solid.axis, solid.from);
+        const sketchPlane = crossPlane(solid.axis, solid.from * unit);
         const sketch = newSketchOnPlane(context, solidId + "sketch", { "sketchPlane" : sketchPlane });
         for (var j, loop in solid.loops)
         {
-            sketchLoop(sketch, "loop" ~ j, loop);
+            sketchLoop(sketch, "loop" ~ j, loop, unit);
         }
         skSolve(sketch);
         opExtrude(context, solidId + "extrude", {
                     "entities" : qSketchRegion(solidId + "sketch", true),
                     "direction" : solid.axis,
                     "endBound" : BoundingType.BLIND,
-                    "endDepth" : (solid.to - solid.from) * inch
+                    "endDepth" : (solid.to - solid.from) * unit
                 });
         bodies = append(bodies, qCreatedBy(solidId + "extrude", EntityType.BODY));
     }
@@ -186,26 +192,26 @@ function buildSolids(context is Context, id is Id, solids is array) returns Quer
 }
 
 // The plane across `axis`, X, Y or Z, `offset` along it, its x the direction after it
-function crossPlane(axis is Vector, offset is number) returns Plane
+function crossPlane(axis is Vector, offset is ValueWithUnits) returns Plane
 {
-    return plane(axis * offset * inch, axis, vector(axis[2], axis[0], axis[1]));
+    return plane(axis * offset, axis, vector(axis[2], axis[0], axis[1]));
 }
 
-function sketchLoop(sketch is Sketch, id is string, loop is map)
+function sketchLoop(sketch is Sketch, id is string, loop is map, unit is ValueWithUnits)
 {
-    skCircle(sketch, id, { "center" : vector(loop.center) * inch, "radius" : loop.radius * inch });
+    skCircle(sketch, id, { "center" : vector(loop.center) * unit, "radius" : loop.radius * unit });
 }
 
-function sketchLoop(sketch is Sketch, id is string, loop is array)
+function sketchLoop(sketch is Sketch, id is string, loop is array, unit is ValueWithUnits)
 {
     var from = loop[size(loop) - 1];
     for (var i, to in loop)
     {
-        const start = vector(from[0], from[1]) * inch;
-        const end = vector(to[0], to[1]) * inch;
+        const start = vector(from[0], from[1]) * unit;
+        const end = vector(to[0], to[1]) * unit;
         if (size(to) == 4)
         {
-            skArc(sketch, id ~ "." ~ i, { "start" : start, "mid" : vector(to[2], to[3]) * inch, "end" : end });
+            skArc(sketch, id ~ "." ~ i, { "start" : start, "mid" : vector(to[2], to[3]) * unit, "end" : end });
         }
         else if (!tolerantEquals(start, end))
         {
@@ -221,7 +227,7 @@ export function markTappedHoles(context is Context, id is Id, body is Query, sol
     const tapped = filter(solids, solid => solid.tapped != undefined);
     for (var i, hole in tapped)
     {
-        const across = crossPlane(hole.axis, hole.opening);
+        const across = crossPlane(hole.axis, hole.opening * inch);
         const center = vector(hole.loops[0].center) * inch;
         const into = hole.axis * (hole.opening == hole.from ? 1 : -1);
         const wall = planeToWorld(across, center + vector(TAPPED_10_32 / 2, 0) * inch) + into * (hole.to - hole.from) / 2 * inch;

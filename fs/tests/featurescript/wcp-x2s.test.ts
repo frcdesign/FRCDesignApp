@@ -19,4 +19,12 @@ describe("block Swerve X2S", () => {
         expect(vendor).toBe("West Coast Products");
         expect(mateConnectors).toHaveLength(2);
     }, 60_000);
+
+    it.each([
+        [{ style: "X2S_LEFT" }, 12],
+        [{ style: "X2S_RIGHT", mounting: "LOWER_SUPPORT" }, 18],
+        [{ style: "X2ST_RIGHT" }, 12]
+    ] as [Record<string, string>, number][])("%j marks its holes round the frame and its top's 1 in pitch", (choices, clearance) => {
+        expect(build(choices).holes).toEqual(new Map([["clearance", clearance], ["#10-32", 7]]));
+    }, 60_000);
 });

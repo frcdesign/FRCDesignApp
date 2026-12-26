@@ -46,7 +46,8 @@ export const blockMotor = defineFeature(function(context is Context, id is Id, d
                     "motor" : definition.motor,
                     "powerpoleBoard" : definition.powerpoleBoard,
                     "spacer" : definition.spacer,
-                    "pinion" : pinion
+                    "pinion" : pinion,
+                    "mountingHoles" : true
                 });
         opMateConnector(context, id + "mateConnector", {
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),

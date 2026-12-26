@@ -10,6 +10,8 @@ export enum SdsLPlate
     BELOW_FRAME,
     annotation { "Name" : "Below frame + TTB corner block" }
     TTB_CORNER_BLOCK,
+    annotation { "Name" : "Below frame + corner block" }
+    CORNER_BLOCK,
     annotation { "Name" : "Below frame + lowering kit" }
     LOWERING_KIT,
     annotation { "Name" : "Above frame" }

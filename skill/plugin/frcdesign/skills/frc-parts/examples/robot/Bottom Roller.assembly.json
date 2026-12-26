@@ -1,0 +1,162 @@
+{
+    "format": 1,
+    "name": "Bottom Roller",
+    "units": "in",
+    "parts": {
+        "Axle": {
+            "shape": "shaft",
+            "stock": "WCP-0915",
+            "length": 27.126,
+            "bore": 0.201,
+            "boreDepth": 1,
+            "tap": "1/4-20",
+            "at": [-13.563, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "wheels": {
+                    "at": [
+                        [0, 0, 1.813],
+                        [0, 0, 4.163],
+                        [0, 0, 6.513],
+                        [0, 0, 8.863],
+                        [0, 0, 11.213],
+                        [0, 0, 13.563],
+                        [0, 0, 15.913],
+                        [0, 0, 18.263],
+                        [0, 0, 20.613],
+                        [0, 0, 22.963],
+                        [0, 0, 25.313]
+                    ]
+                },
+                "inner": {
+                    "at": [
+                        [0, 0, 16.418],
+                        [0, 0, 10.068]
+                    ]
+                },
+                "outer": {
+                    "at": [
+                        [0, 0, 17.3805],
+                        [0, 0, 9.368]
+                    ]
+                }
+            }
+        },
+        "Wheels": {
+            "partNumber": "WCP-1297",
+            "on": "Axle.wheels",
+            "fixedTo": ["Axle"]
+        },
+        "Wheel Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.34,
+            "material": "polycarbonate",
+            "on": [
+                "Axle.wheels#1",
+                "Axle.wheels#2",
+                "Axle.wheels#3",
+                "Axle.wheels#5",
+                "Axle.wheels#6",
+                "Axle.wheels#8",
+                "Axle.wheels#9",
+                "Axle.wheels#10"
+            ],
+            "at": [0, 0, 0.505],
+            "fixedTo": ["Axle"]
+        },
+        "Inner Support Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.64,
+            "material": "polycarbonate",
+            "on": "Axle.inner",
+            "fixedTo": ["Axle"]
+        },
+        "Outer Support Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.3775,
+            "material": "polycarbonate",
+            "on": "Axle.outer",
+            "fixedTo": ["Axle"]
+        },
+        "Friction Disc": {
+            "shape": "shaft",
+            "category": "plate",
+            "profile": "round",
+            "across": 1.5,
+            "bore": 0.64,
+            "length": 0.125,
+            "material": "acetal",
+            "on": "Axle",
+            "at": [0, 0, 0.315],
+            "fixedTo": ["Axle"]
+        },
+        "Drag Spring": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.875,
+            "bore": 0.64,
+            "length": 0.08,
+            "material": "steel",
+            "on": "Axle",
+            "at": [0, 0, 0.442],
+            "fixedTo": ["Axle"],
+            "buy": {
+                "name": "Wave Spring Washer, for a 5/8 in Shaft",
+                "vendor": "McMaster-Carr"
+            }
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.78,
+            "material": "polycarbonate",
+            "on": "Axle",
+            "at": [0, 0, 0.528],
+            "fixedTo": ["Axle"]
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.99,
+            "material": "polycarbonate",
+            "on": "Axle",
+            "at": [0, 0, 25.818],
+            "fixedTo": ["Axle"]
+        },
+        "End Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Axle.start", "Axle.end"]
+        },
+        "End Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "End Washers.top"
+        }
+    }
+}

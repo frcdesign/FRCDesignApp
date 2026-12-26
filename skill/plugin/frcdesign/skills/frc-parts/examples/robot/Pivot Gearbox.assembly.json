@@ -1,0 +1,575 @@
+{
+    "format": 1,
+    "name": "Pivot Gearbox",
+    "units": "in",
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Output Sprocket"],
+            "why": "Its chain goes to the intake's shaft, so it's in Robot"
+        }
+    ],
+    "parts": {
+        "Motor Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 1,
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    [
+                        "pivot",
+                        "pivotRetention",
+                        "output",
+                        [-9.6663, 7.5437, 0.433],
+                        [-9.2833, 7.8651, 0.433],
+                        "standoffs#2"
+                    ],
+                    ["output", "middle"],
+                    ["output", "standoffs#3"],
+                    ["pivot", "middle", [-12.65, 3.7, 0.3]],
+                    [
+                        "middle",
+                        "standoffs#1",
+                        [-12.65, 3.7, 0.3],
+                        [-11.9, 1.8, 0.05],
+                        [-12.92, 1.8, 0.05],
+                        [-12.92, 2.3, 0.05]
+                    ],
+                    [
+                        [-12.65, 3.3, 0.05],
+                        [-14.17, 3.3, 0.05],
+                        [-14.17, 4.05, 0.05],
+                        [-12.65, 4.05, 0.05]
+                    ],
+                    [
+                        "jack",
+                        [-9.6663, 7.5437, 0.433],
+                        [-9.2833, 7.8651, 0.433],
+                        "standoffs#2"
+                    ],
+                    ["output", "middle", "motor", "mounts", "standoffs#3"]
+                ]
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [-9.5808, 7.4418],
+                        [-9.6263, 7.4168],
+                        [-9.6779, 7.4112],
+                        [-9.7277, 7.4257],
+                        [-9.7682, 7.4582],
+                        [-9.7932, 7.5037],
+                        [-9.7988, 7.5553],
+                        [-9.7843, 7.6051],
+                        [-9.7518, 7.6456],
+                        [-9.3688, 7.967],
+                        [-9.3233, 7.9919],
+                        [-9.2717, 7.9976],
+                        [-9.2219, 7.9831],
+                        [-9.1814, 7.9506],
+                        [-9.1565, 7.9051],
+                        [-9.1508, 7.8535],
+                        [-9.1653, 7.8037],
+                        [-9.1978, 7.7632]
+                    ]
+                },
+                {
+                    "outline": [
+                        [-14.02, 1.7],
+                        [-12.98, 1.7],
+                        [-12.98, 3.77],
+                        [-14.02, 3.77]
+                    ],
+                    "corner": 0.0625
+                }
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [-11.75, 7.6],
+                    "diameter": 1.8504
+                },
+                "pivotRetention": {
+                    "at": [
+                        [-12.87, 7.6],
+                        [-10.63, 7.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "output": {
+                    "at": [-9.9727, 5.4819],
+                    "diameter": 1.125
+                },
+                "middle": {
+                    "at": [-11.2632, 3.6388],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [-12.58, 2.35],
+                        [-10.2, 8.95],
+                        [-8.3, 3.55]
+                    ],
+                    "diameter": 0.201
+                },
+                "jack": {
+                    "at": [
+                        [-8.5864, 8.1235],
+                        [-8.9078, 8.5065]
+                    ],
+                    "diameter": 0.201
+                },
+                "motor": {
+                    "at": [-9.8288, 3.2002],
+                    "diameter": 0.76
+                },
+                "mounts": {
+                    "at": [
+                        [-8.9628, 3.7002],
+                        [-8.9628, 2.7002],
+                        [-9.8288, 2.2002],
+                        [-10.3288, 2.3342]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Outer Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 1,
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    [
+                        "pivot",
+                        "pivotRetention",
+                        "output",
+                        [-9.6663, 7.5437, 0.433],
+                        [-9.2833, 7.8651, 0.433],
+                        "standoffs#2"
+                    ],
+                    ["output", "middle"],
+                    ["output", "standoffs#3"],
+                    ["pivot", "middle", [-12.65, 3.7, 0.3]],
+                    [
+                        "middle",
+                        "standoffs#1",
+                        [-12.65, 3.7, 0.3],
+                        [-11.9, 1.8, 0.05],
+                        [-12.92, 1.8, 0.05],
+                        [-12.92, 2.3, 0.05]
+                    ],
+                    [
+                        [-12.65, 3.3, 0.05],
+                        [-14.17, 3.3, 0.05],
+                        [-14.17, 4.05, 0.05],
+                        [-12.65, 4.05, 0.05]
+                    ],
+                    [
+                        "jack",
+                        [-9.6663, 7.5437, 0.433],
+                        [-9.2833, 7.8651, 0.433],
+                        "standoffs#2"
+                    ],
+                    ["output", "encoder"]
+                ]
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [-9.5808, 7.4418],
+                        [-9.6263, 7.4168],
+                        [-9.6779, 7.4112],
+                        [-9.7277, 7.4257],
+                        [-9.7682, 7.4582],
+                        [-9.7932, 7.5037],
+                        [-9.7988, 7.5553],
+                        [-9.7843, 7.6051],
+                        [-9.7518, 7.6456],
+                        [-9.3688, 7.967],
+                        [-9.3233, 7.9919],
+                        [-9.2717, 7.9976],
+                        [-9.2219, 7.9831],
+                        [-9.1814, 7.9506],
+                        [-9.1565, 7.9051],
+                        [-9.1508, 7.8535],
+                        [-9.1653, 7.8037],
+                        [-9.1978, 7.7632]
+                    ]
+                },
+                {
+                    "outline": [
+                        [-14.02, 1.7],
+                        [-12.98, 1.7],
+                        [-12.98, 3.77],
+                        [-14.02, 3.77]
+                    ],
+                    "corner": 0.0625
+                }
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [-11.75, 7.6],
+                    "diameter": 1.8504
+                },
+                "pivotRetention": {
+                    "at": [
+                        [-12.87, 7.6],
+                        [-10.63, 7.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "output": {
+                    "at": [-9.9727, 5.4819],
+                    "diameter": 1.125
+                },
+                "middle": {
+                    "at": [-11.2632, 3.6388],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [-12.58, 2.35],
+                        [-10.2, 8.95],
+                        [-8.3, 3.55]
+                    ],
+                    "diameter": 0.201
+                },
+                "jack": {
+                    "at": [
+                        [-8.5864, 8.1235],
+                        [-8.9078, 8.5065]
+                    ],
+                    "diameter": 0.201
+                },
+                "encoder": {
+                    "at": [
+                        [-9.615, 6.4157],
+                        [-10.3304, 4.5481]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "at": [0, 0, 2.445]
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 2.195,
+            "material": "aluminum",
+            "on": "Motor Plate.standoffs"
+        },
+        "Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_3"
+            },
+            "on": "Motor Plate.standoffs.back"
+        },
+        "Standoff Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Outer Plate.standoffs"
+        },
+        "Pivot Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X60",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Motor Plate.motor.back",
+            "flip": true
+        },
+        "Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Motor Plate.mounts"
+        },
+        "Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Motor Plate.middle",
+                "Outer Plate.middle.back",
+                "Motor Plate.output",
+                "Outer Plate.output.back"
+            ]
+        },
+        "Pivot Bearings": {
+            "partNumber": "WCP-1471",
+            "on": ["Motor Plate.pivot.back", "Outer Plate.pivot"]
+        },
+        "Pivot Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": [
+                "Motor Plate.pivotRetention.back",
+                "Outer Plate.pivotRetention"
+            ],
+            "at": [0, 0, 0.0591]
+        },
+        "Middle Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.695,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-11.2632, 3.6388, 0]
+        },
+        "Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.9625,
+            "material": "polycarbonate",
+            "on": "Middle Shaft",
+            "at": [0, 0, 1.41],
+            "fixedTo": ["Middle Shaft"]
+        },
+        "Output Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 3.3,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-9.9727, 5.4819, 0]
+        },
+        "Output Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.56,
+            "material": "polycarbonate",
+            "on": "Output Shaft",
+            "at": [0, 0, 0.3225],
+            "fixedTo": ["Output Shaft"]
+        },
+        "Sprocket Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.49,
+            "material": "polycarbonate",
+            "on": "Output Shaft",
+            "at": [0, 0, 1.875],
+            "fixedTo": ["Output Shaft"]
+        },
+        "Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": [
+                "Middle Shaft.start",
+                "Middle Shaft.end",
+                "Output Shaft.start",
+                "Output Shaft.end"
+            ]
+        },
+        "Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Shaft Washers.top"
+        },
+        "Motor Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "SPLINE_XS",
+                "teeth": "T12_STEEL"
+            },
+            "on": "Pivot Motor",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["Pivot Motor"]
+        },
+        "First Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T48_ALUMINUM"
+            },
+            "on": "Middle Shaft",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["Middle Shaft"]
+        },
+        "Second Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T18_STEEL"
+            },
+            "on": "Middle Shaft",
+            "at": [0, 0, 1.15],
+            "fixedTo": ["Middle Shaft"]
+        },
+        "Second Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T72_ALUMINUM"
+            },
+            "on": "Output Shaft",
+            "at": [0, 0, 1.15],
+            "fixedTo": ["Output Shaft"]
+        },
+        "Output Sprocket": {
+            "partNumber": "WCP-0559",
+            "on": "Output Shaft",
+            "at": [0, 0, 1.68],
+            "fixedTo": ["Output Shaft"]
+        },
+        "Chain Idler": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1,
+            "bore": 0.266,
+            "length": 0.39,
+            "material": "acetal",
+            "at": [-9.5514, 7.6401, 1.5]
+        },
+        "Idler Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.266,
+            "length": 1.24,
+            "material": "aluminum",
+            "at": [-9.5514, 7.6401, 0.255]
+        },
+        "Outer Idler Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.266,
+            "length": 0.545,
+            "material": "aluminum",
+            "at": [-9.5514, 7.6401, 1.895]
+        },
+        "Idler Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_3_25",
+                "fullyThreaded": "false"
+            },
+            "at": [-9.5514, 7.6401, 0],
+            "flip": true
+        },
+        "Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "at": [-9.5514, 7.6401, 2.695]
+        },
+        "Motor Side Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-8.4257, 7.932, 0.5],
+            "xAxis": [-0.6428, 0.766, 0]
+        },
+        "Outer Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-8.4257, 7.932, 2.195],
+            "xAxis": [-0.6428, 0.766, 0]
+        },
+        "Nut Strip Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Motor Plate.jack.back", "Outer Plate.jack"]
+        },
+        "Jack Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": ["Motor Side Nut Strip.right1#1", "Outer Nut Strip.right1#1"]
+        }
+    },
+    "folders": {
+        "Gears": ["Motor Pinion", "First Gear", "Second Pinion", "Second Gear"],
+        "Bearings": ["Shaft Bearings", "Pivot Bearings"],
+        "Tensioner": [
+            "Chain Idler",
+            "Idler Spacer",
+            "Outer Idler Spacer",
+            "Idler Screw",
+            "Idler Nut",
+            "Motor Side Nut Strip",
+            "Outer Nut Strip",
+            "Nut Strip Screws",
+            "Jack Screws"
+        ]
+    }
+}

@@ -26,7 +26,7 @@ const RIM_DIAMETER = 93.98;
 const TREAD_WIDTH = 25.4;
 const DISH = { diameter: 83.82, fillet: 11.43 };
 const CUTS: Cut[] = [
-    { shape: "round", count: 6, angle: 0, radius: 23.812, diameter: 4.04 },
+    { shape: "round", count: 6, angle: 0, radius: 23.812, diameter: 4.04, screw: "10_32" },
     { shape: "window", count: 6, angle: 30, inner: 19.05, outer: 42.23, spoke: 4.76, innerFillet: 3.5, outerFillet: 5, boss: { radius: 23.812, diameter: 8.76 } }
 ];
 

@@ -1,5 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
+import(path : "core/tappedHole.fs", version : "");
 
 /* Generated from blockMotorTables.ts by `fs gen` -- DO NOT EDIT */
 
@@ -43,7 +44,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 4.7625 * millimeter,
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 37.3625 * millimeter
+        "shaftEnd" : 37.3625 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [30 * degree, 60 * degree, 90 * degree, 120 * degree, 150 * degree, 180 * degree, 210 * degree, 240 * degree, 270 * degree, 300 * degree, 330 * degree], "depth" : 6.35 * millimeter }]
     },
     BlockMotorType.KRAKEN_X44 : {
         "name" : "Kraken X44 Brushless Motor",
@@ -59,7 +61,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 4.7625 * millimeter,
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 37.3625 * millimeter
+        "shaftEnd" : 37.3625 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 17.4625 * millimeter, "angles" : [30 * degree, 60 * degree, 90 * degree, 120 * degree, 150 * degree, 180 * degree, 210 * degree, 240 * degree, 270 * degree, 300 * degree, 330 * degree], "depth" : 6.35 * millimeter }]
     },
     BlockMotorType.NEO_VORTEX : {
         "name" : "NEO Vortex Brushless Motor",
@@ -74,7 +77,8 @@ export const BLOCK_MOTORS = {
         "flatDistance" : 25.4 * millimeter,
         "flatAngles" : [90 * degree, 270 * degree],
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 35.4 * millimeter
+        "shaftEnd" : 35.4 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 45 * degree, 135 * degree, 180 * degree, 225 * degree, 315 * degree], "depth" : 6.3 * millimeter }]
     },
     BlockMotorType.NEO_2_0 : {
         "name" : "NEO 2.0 Brushless Motor",
@@ -91,7 +95,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 3.5 * millimeter,
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 35 * millimeter
+        "shaftEnd" : 35 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 45 * degree, 135 * degree, 180 * degree, 225 * degree, 315 * degree], "depth" : 9.5 * millimeter }]
     },
     BlockMotorType.THRIFTY_PULSAR : {
         "name" : "Thrifty Pulsar 775 Brushless Motor",
@@ -106,7 +111,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 3 * millimeter,
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 37.357 * millimeter
+        "shaftEnd" : 37.357 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 17.4625 * millimeter, "angles" : [45 * degree, 135 * degree, 225 * degree, 315 * degree], "depth" : 6.35 * millimeter }, { "spec" : TAPPED_HOLE_M4, "radius" : 14.5 * millimeter, "angles" : [0 * degree, 90 * degree, 180 * degree, 270 * degree], "depth" : 4.5 * millimeter }]
     },
     BlockMotorType.FALCON_500_V1_V2 : {
         "name" : "Falcon 500 Brushless Motor (V1/2)",
@@ -123,7 +129,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 4 * millimeter,
         "shaftDiameter" : 7.444 * millimeter,
-        "shaftEnd" : 34.8 * millimeter
+        "shaftEnd" : 34.8 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 60 * degree, 120 * degree, 180 * degree, 240 * degree, 300 * degree], "depth" : 6.35 * millimeter }]
     },
     BlockMotorType.FALCON_500_V3 : {
         "name" : "Falcon 500 Brushless Motor (V3)",
@@ -140,7 +147,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 4 * millimeter,
         "shaftDiameter" : 7.444 * millimeter,
-        "shaftEnd" : 34.8 * millimeter
+        "shaftEnd" : 34.8 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 60 * degree, 120 * degree, 180 * degree, 240 * degree, 300 * degree], "depth" : 6.35 * millimeter }]
     },
     BlockMotorType.NEO : {
         "name" : "NEO Brushless Motor V1.1",
@@ -152,7 +160,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 3.5 * millimeter,
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 35 * millimeter
+        "shaftEnd" : 35 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 90 * degree, 180 * degree, 270 * degree], "depth" : 5.5 * millimeter }]
     },
     BlockMotorType.NEO_1_0 : {
         "name" : "NEO Brushless Motor V1.0",
@@ -164,7 +173,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 19.05 * millimeter,
         "bossHeight" : 3.5 * millimeter,
         "shaftDiameter" : 8 * millimeter,
-        "shaftEnd" : 35 * millimeter
+        "shaftEnd" : 35 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 90 * degree, 180 * degree, 270 * degree], "depth" : 5.5 * millimeter }]
     },
     BlockMotorType.NEO_550 : {
         "name" : "NEO 550 Brushless Motor",
@@ -179,7 +189,8 @@ export const BLOCK_MOTORS = {
         "bossDiameter" : 13 * millimeter,
         "bossHeight" : 4.5 * millimeter,
         "shaftDiameter" : 3.2 * millimeter,
-        "shaftEnd" : 11.5 * millimeter
+        "shaftEnd" : 11.5 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_M3, "radius" : 12.5 * millimeter, "angles" : [0 * degree, 90 * degree, 180 * degree, 270 * degree], "depth" : 4.75 * millimeter }]
     }
 };
 

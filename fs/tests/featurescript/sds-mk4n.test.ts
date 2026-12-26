@@ -23,3 +23,7 @@ it("adds a powerpole board to either Kraken", () => {
     expect(drive).toBeGreaterThan(plain);
     expect(steer).toBeGreaterThan(plain);
 }, 60_000);
+
+it("marks its holes over the frame and in its top", () => {
+    for (const moduleType of ["A", "B"]) expect(build({ moduleType, lPlate: "NONE" }).holes).toEqual(new Map([["#10-32", 24 + 7]]));
+}, 60_000);

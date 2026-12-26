@@ -9,6 +9,7 @@ import { loadConfig } from "../../fs/src/cli/config.ts";
 import { build, configuration, geometryEvaluator, partSetStudios, type StudioRef } from "../../fs/src/cli/render.ts";
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../fs/src/util/node-files.ts";
+import { expectHolesMarked } from "../../fs/tests/featurescript/block-modules.ts";
 import { COLUMNS, manifest, PULLEYS, STUDIOS } from "./pulleyTables.ts";
 
 /** Each one's size across and along its axis, in mm, its volume, in mm³, and how far off that it may be. */
@@ -48,7 +49,7 @@ describe("pulleys, built", () => {
         expect(made!.properties.get("PART_NUMBER")).toBe(listedPartNumber(spec.vendor, partNumber));
         const solid = made!.shape!.solid!;
         const [lo, hi] = model.solids.bounds([solid]);
-        return { size: [0, 1, 2].map((axis) => (hi[axis]! - lo[axis]!) * 1000), volume: model.solids.volume(solid).volume * 1e9 };
+        return { holes: expectHolesMarked(model), size: [0, 1, 2].map((axis) => (hi[axis]! - lo[axis]!) * 1000), volume: model.solids.volume(solid).volume * 1e9 };
     }
 
     it.each(MODELS)("%s: %s measures its vendor's model", (_what, partNumber, across, width, volume, tolerance) => {
@@ -65,6 +66,16 @@ describe("pulleys, built", () => {
         const { size } = part(partNumber);
         expect(size[0]).toBeCloseTo(across, 2);
         expect(size[2]).toBeCloseTo(width, 2);
+    }, 60_000);
+
+    it.each([
+        ["TTB-0128", 12],
+        ["am-2361a", 6],
+        ["WCP-2044", 16],
+        ["WCP-2041", 12],
+        ["WCP-0564", 0]
+    ])("%s has its #10 screws' holes marked", (partNumber, count) => {
+        expect(part(partNumber).holes.get("clearance") ?? 0).toBe(count);
     }, 60_000);
 
     it("a slice is its teeth's width, with windows cut in it", () => {

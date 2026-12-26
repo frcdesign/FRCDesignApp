@@ -1,0 +1,97 @@
+/** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
+
+import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
+
+/** How a part is got: bought, or how the team makes it. */
+export type PartCategory =
+    | "cots"
+    | "stock"
+    | "plate"
+    /** A plate with pockets part of the way through. */
+    | "pocketed"
+    | "print"
+    | "billet"
+    | "lathe"
+    | "other"
+    /** Holds the place of a part still to be designed. */
+    | "mockup"
+    /** Held by the robot, and not part of it. */
+    | "game-piece";
+
+export interface SceneModel {
+    name: string;
+    vendor?: string;
+    partNumber?: string;
+    url?: string;
+    material?: string;
+    massGrams?: number;
+    mesh: PageMesh;
+}
+
+export interface ScenePart {
+    id: string;
+    /** What the file calls it, which every copy shares. */
+    entry: string;
+    category: PartCategory;
+    /** What's done to it once bought. */
+    modified?: string;
+    /** Its index in `models`. */
+    model: number;
+    /** By pose, its X, Y and Z axes, then its origin in meters. */
+    placed: Record<string, number[]>;
+}
+
+export interface SceneAssembly {
+    id: string;
+    name: string;
+    /** What opens it: its `AssemblyDocument`'s. */
+    file: string;
+}
+
+/** Parts listed together. */
+export interface SceneFolder {
+    /** Its name, after those of the assemblies it's in. */
+    id: string;
+    /** The entries and assemblies in it. */
+    entries: string[];
+}
+
+/** How far a robot may go, in meters. */
+export interface SceneLimits {
+    /** The frame perimeter's corners, seen from above, counterclockwise. */
+    frame: [number, number][];
+    reach: number;
+    height?: number;
+}
+
+/** An assembly that can be shown by itself. */
+export interface AssemblyDocument {
+    /** Its path from the top assembly's folder. */
+    file: string;
+    name: string;
+}
+
+export interface AssemblyScene {
+    name: string;
+    units: "in" | "mm";
+    poses: string[];
+    models: SceneModel[];
+    parts: ScenePart[];
+    /** The assemblies inside it, at any depth. A part's id starts with those it's in. */
+    assemblies: SceneAssembly[];
+    /** At any depth. */
+    folders: SceneFolder[];
+    /** Where the file says how far it may reach. */
+    limits?: SceneLimits;
+}
+
+/** What the local viewer is sent: an assembly as it now is, or what's wrong with its file. */
+export type SceneUpdate =
+    | {
+          scene: AssemblyScene;
+          /** The one in `scene`. */
+          file: string;
+          /** The top assembly, then each inside it. */
+          documents: AssemblyDocument[];
+      }
+    | { error: string };

@@ -25,6 +25,8 @@ interface Slot extends Repeated {
     /** The middles of its ends, before it's turned: the centers of round ones. */
     from: Point;
     to: Point;
+    /** Whether it's two screws' holes run together, one at each end. */
+    holes?: true;
 }
 /** A hexagon, a corner `turn` from pointing out. */
 interface Hex extends Repeated {
@@ -141,7 +143,7 @@ export function wcpPlate({ far = true, last = 1, window, turn = 0 }: { far?: boo
     // Each bolt's hole runs into the ring's beside it
     const bolts = [1, -1].map((side): Slot => {
         const bolt = degreesOf(BOLTS);
-        return { shape: "slot", width: diameter, from: polar(1, side * (30 - bolt)), to: [BOLT_RADIUS, 0], count: 2, angle: side * bolt };
+        return { shape: "slot", width: diameter, from: polar(1, side * (30 - bolt)), to: [BOLT_RADIUS, 0], count: 2, angle: side * bolt, holes: true };
     });
     return {
         cutouts: turned<Shape>(
@@ -201,7 +203,7 @@ const list = (items: readonly string[]): string => `[${items.join(", ")}]`;
 function shapeFields(shape: Shape): string {
     const values = Object.entries(shape).map(([key, value]): [string, string] => {
         if (key === "shape") return [key, string(value as string)];
-        if (key === "count") return [key, String(value)];
+        if (key === "count" || key === "holes") return [key, String(value)];
         if (key === "angle" || key === "turn") return [key, `${number(round(value as number))} * degree`];
         return [key, Array.isArray(value) ? vector(value as Point) : inch(round(value as number))];
     });

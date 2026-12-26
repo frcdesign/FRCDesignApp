@@ -148,7 +148,7 @@ predicate isMetricHexShaft(definition is map)
 }
 
 /**
- * Whether a shaft's ends can be modified: hex shafts, and SplineXS shafts (tapped). Other splines are tubes.
+ * Whether a shaft's ends can be modified: hex shafts, and SplineXS shafts (tapped). Other splines and HXL are tubes.
  */
 predicate canModifyShaftEnds(definition is map)
 {
@@ -482,10 +482,15 @@ export const robotShaft = defineFeature(function(context is Context, id is Id, d
                 {
                     hexShaftPredicate(definition);
                 }
-                else
+                else if (definition.shaftType == ShaftType.SPLINE)
                 {
                     annotation { "Name" : "Spline type", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
                     definition.splineType is SplineType;
+                }
+                else
+                {
+                    annotation { "Name" : "Inside", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"], "Description" : "Across the flats of the hex inside the tube." }
+                    definition.hxlInside is HxlInside;
                 }
             }
         }
@@ -709,8 +714,8 @@ function isFactoryGrooved(definition is map) returns boolean
 
 /**
  * The definition with the unit system its program uses (inches for FRC, millimeters for FTC), and a COTS shaft's
- * profile (`shaftType`, `hexType`, `hexSize`, and `splineType`), so the rest of the feature can treat it as a custom
- * one. A preset length's shaft is extruded that long (Blind, one way, not mirrored), and one with a factory end isn't
+ * profile (`shaftType`, `hexType`, `hexSize`, `splineType`, and `hxlInside`), so the rest of the feature can treat it
+ * as a custom one. A preset length's shaft is extruded that long (Blind, one way, not mirrored), and one with a factory end isn't
  * mirrored.
  * A COTS spline shaft may also have a `predrilledHoleDiameter`: a hole through a solid spline (see `isTubeSpline`).
  */
@@ -720,7 +725,7 @@ function withShaft(definition is map) returns map
     const shaft = getCotsShaft(definition);
     if (shaft != undefined)
     {
-        for (var key in ["shaftType", "hexType", "hexSize", "splineType"])
+        for (var key in ["shaftType", "hexType", "hexSize", "splineType", "hxlInside"])
         {
             if (shaft[key] != undefined)
             {
@@ -754,6 +759,15 @@ function createShaftProfile(context is Context, id is Id, definition is map, sha
         skRegularPolygon(sketch, "hex", {
                     "center" : zeroVector(2) * meter,
                     "firstVertex" : vector(hexWidth, 0 * meter),
+                    "sides" : 6
+                });
+    }
+    else if (definition.shaftType == ShaftType.HXL)
+    {
+        skHxlOutside(sketch, "outside", HXL_WIDTH, HXL_CORNER_DIAMETER);
+        skRegularPolygon(sketch, "inside", {
+                    "center" : zeroVector(2) * meter,
+                    "firstVertex" : vector(getHxlInsideWidth(definition.hxlInside)->getHexCircleRadius(), 0 * meter),
                     "sides" : 6
                 });
     }
@@ -1077,9 +1091,11 @@ function setCotsShaftProperties(context is Context, id is Id, shaft is Query, de
  */
 function setShaftProperties(context is Context, definition is map, shaft is Query)
 {
-    const bare = definition.shaftType == ShaftType.HEX ?
-        definition.hexType == HexType.ULTRA_HEX :
-        definition.splineType != SplineType.SPLINE_XL;
+    const bare = switch (definition.shaftType) {
+                ShaftType.HEX : definition.hexType == HexType.ULTRA_HEX,
+                ShaftType.SPLINE : definition.splineType != SplineType.SPLINE_XL,
+                ShaftType.HXL : false
+            };
     setProperty(context, { "entities" : shaft, "propertyType" : PropertyType.APPEARANCE, "value" : bare ? MEDIUM_GRAY : BLACK });
     setProperty(context, { "entities" : shaft, "propertyType" : PropertyType.MATERIAL, "value" : ALUMINUM });
 }
@@ -1108,16 +1124,20 @@ function setShaftName(context is Context, shaft is Query, definition is map, len
                     HexType.HEX_LITE : "Hex Lite"
                 };
     }
-    else
+    else if (definition.shaftType == ShaftType.SPLINE)
     {
         shaftName = splineName(definition.splineType);
+    }
+    else
+    {
+        shaftName = "HXL";
     }
 
     setProperty(context, {
                 "entities" : shaft,
                 "propertyType" : PropertyType.NAME,
                 // 3 in. Hex Shaft, or 136 mm Hex Shaft: its length as a COTS shaft's is
-                "value" : shaftLengthString(definition, length) ~ " " ~ shaftName ~ " Shaft"
+                "value" : shaftLengthString(definition, length) ~ " " ~ shaftName ~ (definition.shaftType == ShaftType.HXL ? " Tube" : " Shaft")
             });
 }
 

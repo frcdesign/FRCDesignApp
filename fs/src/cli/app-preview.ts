@@ -52,6 +52,11 @@ export async function previewData(config: Config, refs: readonly StudioRef[], op
 
 /** The preview's page, with its script and styles in it. */
 export async function previewPage(root: string): Promise<string> {
+    return (await appPage(root, ENTRY)).page;
+}
+
+/** A page of the app's own code, with its script and styles in it, and the paths of the modules it's made of. */
+export async function appPage(root: string, entry: string): Promise<{ page: string; modules: string[] }> {
     const { build } = await import("vite");
     const { default: react } = await import("@vitejs/plugin-react");
     const { paraglideVitePlugin } = await import("@inlang/paraglide-js");
@@ -82,16 +87,19 @@ export async function previewPage(root: string): Promise<string> {
             assetsInlineLimit: () => true,
             cssCodeSplit: false,
             chunkSizeWarningLimit: Infinity,
-            rolldownOptions: { input: join(root, ENTRY), output: { format: "iife", codeSplitting: false } }
+            rolldownOptions: { input: join(root, entry), output: { format: "iife", codeSplitting: false } }
         }
     });
     let script = "";
     let style = "";
+    const modules: string[] = [];
     for (const file of (Array.isArray(built) ? built : [built]).flatMap((each) => ("output" in each ? each.output : []))) {
-        if (file.type === "chunk") script += file.code;
-        else if (file.fileName.endsWith(".css")) style += String(file.source);
+        if (file.type === "chunk") {
+            script += file.code;
+            modules.push(...file.moduleIds);
+        } else if (file.fileName.endsWith(".css")) style += String(file.source);
     }
-    return `<!doctype html>
+    const page = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -104,4 +112,5 @@ export async function previewPage(root: string): Promise<string> {
 </body>
 </html>
 `;
+    return { page, modules };
 }

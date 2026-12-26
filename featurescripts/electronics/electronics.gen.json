@@ -1,0 +1,1066 @@
+{
+  "source": "featurescripts/electronics/electronicTables.ts",
+  "studios": {
+    "systemCore": {
+      "name": "SystemCore",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "SystemCore",
+          "vendor": "AndyMark",
+          "partNumber": "am-6000",
+          "material": "ABS",
+          "mass": 0.215,
+          "url": "https://andymark.com/products/limelight-systemcore"
+        }
+      ]
+    },
+    "powerDistributionHub": {
+      "name": "Power Distribution Hub",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Power Distribution Hub (PDH)",
+          "vendor": "REV",
+          "partNumber": "REV-11-1850",
+          "material": "ABS",
+          "mass": 0.517,
+          "url": "https://www.revrobotics.com/rev-11-1850/"
+        }
+      ]
+    },
+    "battery": {
+      "name": "Robot Battery",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Robot Battery",
+          "vendor": "MK Battery",
+          "partNumber": "ES17-12",
+          "material": "ABS",
+          "mass": 5.86,
+          "url": "https://andymark.com/products/mk-es17-12-12v-sla-battery-set-of-2"
+        }
+      ]
+    },
+    "mainBreaker": {
+      "name": "120A Main Breaker",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "120A Main Breaker",
+          "vendor": "AndyMark",
+          "partNumber": "am-0282a",
+          "material": "ABS",
+          "mass": 0.1088621688,
+          "url": "https://andymark.com/products/surface-mount-120-amp-breaker-by-eaton-bussmann"
+        }
+      ]
+    },
+    "radio": {
+      "name": "Robot Radio",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Robot Radio (VH-109)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1538",
+          "material": "ABS",
+          "mass": 0.18143694800000001,
+          "url": "https://wcproducts.com/products/frc-radio"
+        }
+      ]
+    },
+    "signalLight": {
+      "name": "Robot Signal Light",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Robot Signal Light (RSL)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3583",
+          "material": "Polycarbonate",
+          "mass": 0.049214772145,
+          "url": "https://andymark.com/products/robot-signal-light"
+        }
+      ]
+    },
+    "sparkMax": {
+      "name": "SPARK MAX",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "SPARK MAX Brushless Motor Controller",
+          "vendor": "REV",
+          "partNumber": "REV-11-2158",
+          "material": "ABS",
+          "mass": 0.1133,
+          "url": "https://www.revrobotics.com/rev-11-2158/"
+        }
+      ]
+    },
+    "miniPowerModule": {
+      "name": "Mini Power Module",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Mini Power Module (MPM)",
+          "vendor": "REV",
+          "partNumber": "REV-11-1956",
+          "material": "ABS",
+          "mass": 0.057,
+          "url": "https://www.revrobotics.com/rev-11-1956/"
+        }
+      ]
+    },
+    "canRange": {
+      "name": "CANrange",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANrange Distance Sensor",
+          "vendor": "WCP",
+          "partNumber": "WCP-1699",
+          "material": "ABS",
+          "mass": 0.01701,
+          "url": "https://wcproducts.com/products/wcp-1699"
+        }
+      ]
+    },
+    "laserCan": {
+      "name": "LaserCAN",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "LaserCAN Distance Sensor",
+          "vendor": "Grapple Robotics",
+          "partNumber": "lasercan",
+          "material": "FR-4",
+          "mass": 0.0019,
+          "url": "https://grapplerobotics.au/product/lasercan/"
+        }
+      ]
+    },
+    "andyMarkLidar": {
+      "name": "CAN Lidar Sensor",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CAN Lidar Distance Sensor",
+          "vendor": "AndyMark",
+          "partNumber": "am-5684",
+          "material": "ABS",
+          "mass": 0.0097,
+          "url": "https://andymark.com/products/lidar-distance-sensor-andymark-standard-sensors"
+        }
+      ]
+    },
+    "timeOfFlight": {
+      "name": "Time-of-Flight Sensor",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Time-of-Flight Distance Sensor (SEN-36005)",
+          "vendor": "Playing With Fusion",
+          "partNumber": "SEN-36005",
+          "material": "ABS",
+          "mass": 0.0086,
+          "url": "https://www.playingwithfusion.com/productview.php?pdid=96"
+        }
+      ]
+    },
+    "revDistanceSensor": {
+      "name": "2m Distance Sensor",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "2m Distance Sensor",
+          "vendor": "REV",
+          "partNumber": "REV-31-1505",
+          "material": "ABS",
+          "mass": 0.0068,
+          "url": "https://www.revrobotics.com/rev-31-1505/"
+        }
+      ]
+    },
+    "colorSensor": {
+      "name": "Color Sensor V3",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Color Sensor V3",
+          "vendor": "REV",
+          "partNumber": "REV-31-1557",
+          "material": "ABS",
+          "mass": 0.007,
+          "url": "https://www.revrobotics.com/rev-31-1557/"
+        }
+      ]
+    },
+    "retroreflectiveSensor": {
+      "name": "Retroreflective Sensor",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Banner Retroreflective Sensor (DQ12AB6LV)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2565",
+          "material": "Nylon 6/6",
+          "mass": 0.0026,
+          "url": "https://wcproducts.com/products/wcp-2565"
+        }
+      ]
+    },
+    "diffuseSensor": {
+      "name": "Diffuse Sensor",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Banner Diffuse Sensor (Q20ND)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2566",
+          "material": "ABS",
+          "mass": 0.0089,
+          "url": "https://wcproducts.com/products/wcp-2566"
+        }
+      ]
+    },
+    "throughBoreEncoder": {
+      "name": "Through Bore Encoder",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Through Bore Encoder",
+          "vendor": "REV",
+          "partNumber": "REV-11-1271",
+          "material": "ABS",
+          "mass": 0.023,
+          "url": "https://www.revrobotics.com/rev-11-1271/"
+        }
+      ]
+    },
+    "breakBeamEmitter5": {
+      "name": "5mm Break Beam Emitter",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "5mm IR Break Beam Emitter",
+          "vendor": "Adafruit",
+          "partNumber": "2168",
+          "material": "ABS",
+          "mass": 0.003,
+          "url": "https://www.adafruit.com/product/2168"
+        }
+      ]
+    },
+    "breakBeamReceiver5": {
+      "name": "5mm Break Beam Receiver",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "5mm IR Break Beam Receiver",
+          "vendor": "Adafruit",
+          "partNumber": "2168",
+          "material": "ABS",
+          "mass": 0.003,
+          "url": "https://www.adafruit.com/product/2168"
+        }
+      ]
+    },
+    "breakBeamEmitter3": {
+      "name": "3mm Break Beam Emitter",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "3mm IR Break Beam Emitter",
+          "vendor": "Adafruit",
+          "partNumber": "2167",
+          "material": "ABS",
+          "mass": 0.003,
+          "url": "https://www.adafruit.com/product/2167"
+        }
+      ]
+    },
+    "breakBeamReceiver3": {
+      "name": "3mm Break Beam Receiver",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "3mm IR Break Beam Receiver",
+          "vendor": "Adafruit",
+          "partNumber": "2167",
+          "material": "ABS",
+          "mass": 0.003,
+          "url": "https://www.adafruit.com/product/2167"
+        }
+      ]
+    },
+    "pigeon": {
+      "name": "Pigeon 2.0",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Pigeon 2.0 IMU",
+          "vendor": "WCP",
+          "partNumber": "WCP-1521",
+          "material": "Polycarbonate",
+          "mass": 0.03039,
+          "url": "https://wcproducts.com/products/wcp-1521"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "MK",
+      "name": "MK Battery"
+    },
+    {
+      "id": "ADAFRUIT",
+      "name": "Adafruit"
+    },
+    {
+      "id": "GRAPPLE",
+      "name": "Grapple Robotics"
+    },
+    {
+      "id": "PWF",
+      "name": "Playing With Fusion"
+    }
+  ],
+  "electronics": [
+    {
+      "device": "SYSTEM_CORE",
+      "studio": "systemCore",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-6000",
+      "role": "robot-controller",
+      "terminals": null,
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "POWER_DISTRIBUTION_HUB",
+      "studio": "powerDistributionHub",
+      "vendor": "REV",
+      "partNumber": "REV-11-1850",
+      "role": "power-distribution",
+      "terminals": [
+        {
+          "id": "batteryPositive",
+          "name": "Battery +, from the main breaker"
+        },
+        {
+          "id": "batteryNegative",
+          "name": "Battery -, from the battery"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            13,
+            -165.8,
+            8
+          ],
+          "to": [
+            40,
+            -115,
+            36
+          ]
+        },
+        {
+          "name": "channels 10 to 23",
+          "from": [
+            -94.1,
+            -87,
+            6
+          ],
+          "to": [
+            -56,
+            100,
+            36
+          ]
+        },
+        {
+          "name": "channels 0 to 9",
+          "from": [
+            56,
+            -55,
+            6
+          ],
+          "to": [
+            94.1,
+            100,
+            36
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "BATTERY",
+      "studio": "battery",
+      "vendor": "MK",
+      "partNumber": "ES17-12",
+      "role": "battery",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "+, to the main breaker"
+        },
+        {
+          "id": "negative",
+          "name": "-, to the power distribution's -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            -90,
+            -38,
+            168
+          ],
+          "to": [
+            90,
+            -10,
+            218.8
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "MAIN_BREAKER",
+      "studio": "mainBreaker",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-0282a",
+      "role": "main-breaker",
+      "terminals": [
+        {
+          "id": "stud1",
+          "name": "Stud, battery or load as the breaker is labeled"
+        },
+        {
+          "id": "stud2",
+          "name": "Stud, battery or load as the breaker is labeled"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            3,
+            37,
+            11
+          ],
+          "to": [
+            24,
+            87.8,
+            24
+          ]
+        },
+        {
+          "name": "battery",
+          "from": [
+            -24,
+            -87.8,
+            11
+          ],
+          "to": [
+            -3,
+            -37,
+            24
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "RADIO",
+      "studio": "radio",
+      "vendor": "WCP",
+      "partNumber": "WCP-1538",
+      "role": "radio",
+      "terminals": [
+        {
+          "id": "power",
+          "name": "Power"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power and Ethernet",
+          "from": [
+            60,
+            -20,
+            5
+          ],
+          "to": [
+            98.1,
+            18,
+            20
+          ]
+        },
+        {
+          "name": "Ethernet",
+          "from": [
+            -96.1,
+            -15,
+            5
+          ],
+          "to": [
+            -58,
+            15,
+            20
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "SIGNAL_LIGHT",
+      "studio": "signalLight",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-3583",
+      "role": "signal-light",
+      "terminals": null,
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "SPARK_MAX",
+      "studio": "sparkMax",
+      "vendor": "REV",
+      "partNumber": "REV-11-2158",
+      "role": "motor-controller",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        },
+        {
+          "id": "motor",
+          "name": "Motor's three wires"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            -79.1,
+            -10,
+            3
+          ],
+          "to": [
+            -41,
+            10,
+            13
+          ]
+        },
+        {
+          "name": "motor",
+          "from": [
+            41,
+            -13,
+            3
+          ],
+          "to": [
+            79.1,
+            13,
+            13
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "MINI_POWER_MODULE",
+      "studio": "miniPowerModule",
+      "vendor": "REV",
+      "partNumber": "REV-11-1956",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Input +"
+        },
+        {
+          "id": "negative",
+          "name": "Input -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "input",
+          "from": [
+            -9,
+            -81.1,
+            6
+          ],
+          "to": [
+            9,
+            -43,
+            26
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "CANRANGE",
+      "studio": "canRange",
+      "vendor": "WCP",
+      "partNumber": "WCP-1699",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "CAN L, CAN H, V+ and V-"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          0,
+          0,
+          18.034
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 3000,
+        "spreadDegrees": 27
+      }
+    },
+    {
+      "device": "LASERCAN",
+      "studio": "laserCan",
+      "vendor": "GRAPPLE",
+      "partNumber": "lasercan",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "V+, GND, CANH and CANL"
+        },
+        {
+          "id": "wiresOn",
+          "name": "V+, GND, CANH and CANL, on to the next device"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          0,
+          0,
+          3.2
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 4000,
+        "spreadDegrees": 27
+      }
+    },
+    {
+      "device": "ANDYMARK_LIDAR",
+      "studio": "andyMarkLidar",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-5684",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "CAN and power, a 4-pin JST-PA plug"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          2.3,
+          0,
+          12.954
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 4000,
+        "spreadDegrees": 25
+      }
+    },
+    {
+      "device": "TIME_OF_FLIGHT",
+      "studio": "timeOfFlight",
+      "vendor": "PWF",
+      "partNumber": "SEN-36005",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Red V+, black GND, yellow CANH and green CANL"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          0,
+          0,
+          9.91
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 4000,
+        "spreadDegrees": 27
+      }
+    },
+    {
+      "device": "REV_DISTANCE_SENSOR",
+      "studio": "revDistanceSensor",
+      "vendor": "REV",
+      "partNumber": "REV-31-1505",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "I2C, a 4-pin JST PH plug"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          2,
+          0,
+          16.5
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 2000,
+        "spreadDegrees": 25
+      }
+    },
+    {
+      "device": "COLOR_SENSOR",
+      "studio": "colorSensor",
+      "vendor": "REV",
+      "partNumber": "REV-31-1557",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "I2C, a 4-pin JST PH plug"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          -2.45,
+          -1.1,
+          16.8
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 100
+      }
+    },
+    {
+      "device": "RETROREFLECTIVE_SENSOR",
+      "studio": "retroreflectiveSensor",
+      "vendor": "WCP",
+      "partNumber": "WCP-2565",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Cable"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          6.2,
+          -2.5,
+          4
+        ],
+        "along": [
+          1,
+          0,
+          0
+        ],
+        "rangeMm": 3000,
+        "facing": "reflector"
+      }
+    },
+    {
+      "device": "DIFFUSE_SENSOR",
+      "studio": "diffuseSensor",
+      "vendor": "WCP",
+      "partNumber": "WCP-2566",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Cable"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          10,
+          0.55,
+          6
+        ],
+        "along": [
+          1,
+          0,
+          0
+        ],
+        "rangeMm": 250
+      }
+    },
+    {
+      "device": "THROUGH_BORE_ENCODER",
+      "studio": "throughBoreEncoder",
+      "vendor": "REV",
+      "partNumber": "REV-11-1271",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "6-pin JST PH plug"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "BREAK_BEAM_EMITTER_5",
+      "studio": "breakBeamEmitter5",
+      "vendor": "ADAFRUIT",
+      "partNumber": "2168",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Red 5V and black GND"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          5,
+          0,
+          12.5
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 500,
+        "spreadDegrees": 10,
+        "facing": "receiver"
+      }
+    },
+    {
+      "device": "BREAK_BEAM_RECEIVER_5",
+      "studio": "breakBeamReceiver5",
+      "vendor": "ADAFRUIT",
+      "partNumber": "2168",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Red 5V, black GND and the signal"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          5,
+          0,
+          12.5
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 500,
+        "spreadDegrees": 10,
+        "facing": "emitter"
+      }
+    },
+    {
+      "device": "BREAK_BEAM_EMITTER_3",
+      "studio": "breakBeamEmitter3",
+      "vendor": "ADAFRUIT",
+      "partNumber": "2167",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Red 5V and black GND"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          5,
+          0,
+          11.5
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 250,
+        "spreadDegrees": 10,
+        "facing": "receiver"
+      }
+    },
+    {
+      "device": "BREAK_BEAM_RECEIVER_3",
+      "studio": "breakBeamReceiver3",
+      "vendor": "ADAFRUIT",
+      "partNumber": "2167",
+      "role": "sensor",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Red 5V, black GND and the signal"
+        }
+      ],
+      "wireRoom": null,
+      "beam": {
+        "from": [
+          5,
+          0,
+          11.5
+        ],
+        "along": [
+          0,
+          0,
+          1
+        ],
+        "rangeMm": 250,
+        "spreadDegrees": 10,
+        "facing": "emitter"
+      }
+    },
+    {
+      "device": "PIGEON",
+      "studio": "pigeon",
+      "vendor": "WCP",
+      "partNumber": "WCP-1521",
+      "role": "imu",
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Power, and CAN in and out"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+    "format": 1,
+    "name": "Drivetrain",
+    "units": "in",
+    "kind": "drivetrain",
+    "limits": {
+        "frame": [
+            "Front Rail",
+            "Back Rail",
+            "Left Rail",
+            "Right Rail",
+            "Front Left Module",
+            "Front Right Module",
+            "Back Left Module",
+            "Back Right Module"
+        ],
+        "perimeter": 120,
+        "massLb": 115
+    },
+    "parts": {
+        "Front Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 19.375,
+            "at": [-9.6875, -13.5, 2.75],
+            "firstHole": 0.1875
+        },
+        "Back Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 19.375,
+            "at": [-9.6875, 13.5, 2.75],
+            "firstHole": 0.1875
+        },
+        "Left Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 19.375,
+            "at": [-13.5, -9.6875, 2.75],
+            "xAxis": [0, 1, 0],
+            "firstHole": 0.1875
+        },
+        "Right Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 19.375,
+            "at": [13.5, -9.6875, 2.75],
+            "xAxis": [0, 1, 0],
+            "firstHole": 0.1875
+        },
+        "Front Left Module": {
+            "part": "blockSwerves/sdsMk5n",
+            "choices": {
+                "moduleType": "A",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false",
+                "lPlate": "CORNER_BLOCK",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [-13.5, -13.5, 3.625],
+            "turn": -90,
+            "connectors": {
+                "rails": {
+                    "at": [
+                        [-4, 0, -1.9975],
+                        [-5.5, 0, -1.9975],
+                        [0, 4, -1.9975],
+                        [0, 5.5, -1.9975]
+                    ],
+                    "zAxis": [0, 0, -1]
+                }
+            }
+        },
+        "Front Right Module": {
+            "part": "blockSwerves/sdsMk5n",
+            "choices": {
+                "moduleType": "B",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false",
+                "lPlate": "CORNER_BLOCK",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [13.5, -13.5, 3.625],
+            "turn": 0,
+            "connectors": {
+                "rails": {
+                    "at": [
+                        [-4, 0, -1.9975],
+                        [-5.5, 0, -1.9975],
+                        [0, 4, -1.9975],
+                        [0, 5.5, -1.9975]
+                    ],
+                    "zAxis": [0, 0, -1]
+                }
+            }
+        },
+        "Back Left Module": {
+            "part": "blockSwerves/sdsMk5n",
+            "choices": {
+                "moduleType": "B",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [-13.5, 13.5, 3.625],
+            "turn": 180,
+            "connectors": {
+                "rails": {
+                    "at": [
+                        [-4, 0, -1.9975],
+                        [-5.5, 0, -1.9975],
+                        [0, 4, -1.9975],
+                        [0, 5.5, -1.9975]
+                    ],
+                    "zAxis": [0, 0, -1]
+                }
+            }
+        },
+        "Back Right Module": {
+            "part": "blockSwerves/sdsMk5n",
+            "choices": {
+                "moduleType": "A",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [13.5, 13.5, 3.625],
+            "turn": 90,
+            "connectors": {
+                "rails": {
+                    "at": [
+                        [-4, 0, -1.9975],
+                        [-5.5, 0, -1.9975],
+                        [0, 4, -1.9975],
+                        [0, 5.5, -1.9975]
+                    ],
+                    "zAxis": [0, 0, -1]
+                }
+            }
+        },
+        "Module Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": [
+                "Front Left Module.rails",
+                "Front Right Module.rails",
+                "Back Left Module.rails",
+                "Back Right Module.rails"
+            ]
+        },
+        "Electronics": {
+            "assembly": "Electronics.assembly.json",
+            "at": [0, 0, 1.66]
+        },
+        "Mount Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_3",
+                "fullyThreaded": "false"
+            },
+            "on": "Electronics/Belly Pan.mounts.back"
+        },
+        "Mount Cones": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.54,
+            "bore": 0.159,
+            "tap": "#10-32",
+            "length": 0.2,
+            "material": "aluminum",
+            "on": [
+                "Front Rail.top1#11",
+                "Front Rail.top1#29",
+                "Back Rail.top1#11",
+                "Back Rail.top1#29",
+                "Left Rail.top1#12",
+                "Left Rail.top1#29",
+                "Right Rail.top1#12",
+                "Right Rail.top1#29"
+            ],
+            "buy": {
+                "name": "Bumper Mount - Cone",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1109",
+                "url": "https://wcproducts.com/products/wcp-1109"
+            }
+        },
+        "Breaker Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [0, 0, 3.75],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-13.5, -0.5],
+                        [-13.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "breaker": {
+                    "at": [
+                        [-12.375, 1.365],
+                        [-11.244, -0.865]
+                    ],
+                    "diameter": 0.266
+                }
+            }
+        },
+        "Breaker Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Breaker Plate.rail"
+        },
+        "Breaker Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Electronics/Belly Pan.breaker.back"
+        },
+        "Main Breaker": {
+            "partNumber": "am-0282a",
+            "at": [-11.85, 0.25, 4],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.525, 1.115, 0.4],
+                        [0.606, -1.115, 0.4]
+                    ]
+                }
+            }
+        },
+        "Breaker Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": "Breaker Plate.breaker.back"
+        },
+        "Breaker Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Main Breaker.mounts"
+        },
+        "Light Bracket": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "thickness": 2.25,
+            "corner": 0.1,
+            "at": [13, 1.375, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.35, 2],
+                [0, 2],
+                [0, 6],
+                [-2.5, 6],
+                [-2.5, 5.65],
+                [-1.6, 5.65],
+                [-0.35, 4.3]
+            ],
+            "drilled": {
+                "rail": {
+                    "at": [
+                        [-0.35, 2.25, 0.375],
+                        [-0.35, 3.25, 0.375],
+                        [-0.35, 2.25, 1.875],
+                        [-0.35, 3.25, 1.875]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.35,
+                    "diameter": 0.201
+                },
+                "light": {
+                    "at": [-1.25, 6, 1.125],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.35,
+                    "diameter": 0.886
+                }
+            }
+        },
+        "Light Bracket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_625"
+            },
+            "on": "Light Bracket.rail"
+        },
+        "Light Bracket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Right Rail.right1#22",
+                "Right Rail.right3#22",
+                "Right Rail.right1#19",
+                "Right Rail.right3#19"
+            ]
+        },
+        "Robot Signal Light": {
+            "partNumber": "am-3583",
+            "on": "Light Bracket.light",
+            "fixedTo": ["Light Bracket"]
+        }
+    },
+    "folders": {
+        "Frame": ["Front Rail", "Back Rail", "Left Rail", "Right Rail"],
+        "Swerve Modules": [
+            "Front Left Module",
+            "Front Right Module",
+            "Back Left Module",
+            "Back Right Module"
+        ]
+    },
+    "wires": [
+        ["Electronics/Power Distribution Hub", "Front Left Module"],
+        ["Electronics/Power Distribution Hub", "Front Right Module"],
+        ["Electronics/Power Distribution Hub", "Back Left Module"],
+        ["Electronics/Power Distribution Hub", "Back Right Module"],
+        ["Electronics/SystemCore", "Robot Signal Light"],
+        [
+            "Electronics/Battery",
+            "Main Breaker",
+            "Electronics/Power Distribution Hub"
+        ]
+    ],
+    "accept": [
+        {
+            "check": "mass",
+            "parts": [
+                "Front Left Module",
+                "Front Right Module",
+                "Back Left Module",
+                "Back Right Module"
+            ],
+            "why": "SDS's page wouldn't open when this was made. Weigh a module before you trust the total"
+        }
+    ]
+}

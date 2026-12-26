@@ -1,0 +1,517 @@
+{
+    "format": 1,
+    "name": "Robot",
+    "units": "in",
+    "kind": "robot",
+    "limits": {
+        "frame": [
+            "Drivetrain/Front Rail",
+            "Drivetrain/Back Rail",
+            "Drivetrain/Left Rail",
+            "Drivetrain/Right Rail",
+            "Drivetrain/Front Left Module",
+            "Drivetrain/Front Right Module",
+            "Drivetrain/Back Left Module",
+            "Drivetrain/Back Right Module"
+        ],
+        "perimeter": 120,
+        "startHeight": 42,
+        "reach": 18,
+        "massLb": 135
+    },
+    "parts": {
+        "Drivetrain": {
+            "assembly": "Drivetrain.assembly.json"
+        },
+        "Bumpers": {
+            "assembly": "Bumpers.assembly.json",
+            "at": [0, 0, 2]
+        },
+        "Left Pivot Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 1,
+            "outline": {
+                "wall": 0.35,
+                "links": [
+                    ["pivot", "pivotRetention", "rail#1", "rail#2"],
+                    ["rail", "corner"],
+                    ["pivot", "stop", "corner"]
+                ]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [11.75, 7.6],
+                    "diameter": 1.8504
+                },
+                "pivotRetention": {
+                    "at": [
+                        [10.63, 7.6],
+                        [12.87, 7.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "rail": {
+                    "at": [
+                        [7.5, 2.25],
+                        [7.5, 3.25],
+                        [9, 2.25],
+                        [9, 3.25]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "corner": {
+                    "at": [
+                        [13, 2.25],
+                        [13.5, 2.25],
+                        [13, 3.25],
+                        [13.5, 3.25]
+                    ],
+                    "diameter": 0.201,
+                    "countersink": 0.42
+                },
+                "stop": {
+                    "at": [13.45, 7.13],
+                    "diameter": 0.266
+                }
+            },
+            "at": [-14, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Right Pivot Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 1,
+            "outline": {
+                "wall": 0.35,
+                "links": [
+                    ["pivot", "pivotRetention", "rail#1", "rail#2"],
+                    ["rail", "corner"],
+                    ["pivot", "stop", "corner"]
+                ]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [-11.75, 7.6],
+                    "diameter": 1.8504
+                },
+                "pivotRetention": {
+                    "at": [
+                        [-12.87, 7.6],
+                        [-10.63, 7.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "rail": {
+                    "at": [
+                        [-7.5, 2.25],
+                        [-7.5, 3.25],
+                        [-9, 2.25],
+                        [-9, 3.25]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "corner": {
+                    "at": [
+                        [-13, 2.25],
+                        [-13.5, 2.25],
+                        [-13, 3.25],
+                        [-13.5, 3.25]
+                    ],
+                    "diameter": 0.201,
+                    "countersink": 0.42
+                },
+                "stop": {
+                    "at": [-13.45, 7.13],
+                    "diameter": 0.266
+                }
+            },
+            "at": [14, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Pivot Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Drivetrain/Right Rail.left1#5",
+                "Drivetrain/Left Rail.right1#5",
+                "Drivetrain/Right Rail.left3#5",
+                "Drivetrain/Left Rail.right3#5",
+                "Drivetrain/Right Rail.left1#2",
+                "Drivetrain/Left Rail.right1#2",
+                "Drivetrain/Right Rail.left3#2",
+                "Drivetrain/Left Rail.right3#2"
+            ]
+        },
+        "Corner Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "FLAT",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Left Pivot Plate.corner", "Right Pivot Plate.corner"]
+        },
+        "Pivot Bearings": {
+            "partNumber": "WCP-1471",
+            "on": ["Left Pivot Plate.pivot", "Right Pivot Plate.pivot"]
+        },
+        "Pivot Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": [
+                "Left Pivot Plate.pivotRetention",
+                "Right Pivot Plate.pivotRetention"
+            ],
+            "at": [0, 0, 0.0591]
+        },
+        "Hardstops": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.266,
+            "length": 0.75,
+            "material": "nylon",
+            "on": ["Left Pivot Plate.stop.back", "Right Pivot Plate.stop.back"]
+        },
+        "Hardstop Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": ["Left Pivot Plate.stop", "Right Pivot Plate.stop"]
+        },
+        "Hardstop Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Hardstops.end"
+        },
+        "Pivot Gearbox": {
+            "assembly": "Pivot Gearbox.assembly.json",
+            "at": [-1.35, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Pivot Encoder": {
+            "partNumber": "REV-11-1271",
+            "at": [1.345, -9.9727, 5.4819],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0.866, 0.5],
+            "measures": {
+                "part": "Intake",
+                "turns": 2
+            },
+            "connectors": {
+                "ears": {
+                    "at": [
+                        [0.7767, 0.6299, 0.1969],
+                        [-0.7767, -0.6299, 0.1969]
+                    ]
+                }
+            }
+        },
+        "Encoder Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Pivot Encoder.ears"
+        },
+        "Left Zip Tie": {
+            "shape": "plate",
+            "material": "nylon",
+            "thickness": 0.18,
+            "at": [0.24, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "corner": 0.15,
+            "outline": [
+                [-14.15, 1.45],
+                [-12.27, 1.45],
+                [-12.27, 3.92],
+                [-14.15, 3.92]
+            ],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-14.1, 1.5],
+                        [-12.32, 1.5],
+                        [-12.32, 3.87],
+                        [-14.1, 3.87]
+                    ],
+                    "corner": 0.1
+                }
+            ],
+            "buy": {
+                "name": "Zip Tie, 0.18 in Wide",
+                "vendor": "Any"
+            },
+            "fixedTo": ["Drivetrain/Front Rail", "Pivot Gearbox/Standoffs"]
+        },
+        "Right Zip Tie": {
+            "shape": "plate",
+            "material": "nylon",
+            "thickness": 0.18,
+            "at": [0.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "corner": 0.15,
+            "outline": [
+                [-14.15, 1.45],
+                [-12.27, 1.45],
+                [-12.27, 3.92],
+                [-14.15, 3.92]
+            ],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-14.1, 1.5],
+                        [-12.32, 1.5],
+                        [-12.32, 3.87],
+                        [-14.1, 3.87]
+                    ],
+                    "corner": 0.1
+                }
+            ],
+            "buy": {
+                "name": "Zip Tie, 0.18 in Wide",
+                "vendor": "Any"
+            },
+            "fixedTo": ["Drivetrain/Front Rail", "Pivot Gearbox/Standoffs"]
+        },
+        "Intake": {
+            "assembly": "Intake.assembly.json",
+            "at": [0, -11.75, 7.6],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.65, -0.76],
+            "moves": {
+                "type": "turn",
+                "axis": "x"
+            }
+        }
+    },
+    "poses": {
+        "Deployed": {
+            "Intake": 139.4608
+        }
+    },
+    "runs": {
+        "Pivot Chain": {
+            "type": "chain",
+            "around": [
+                "Pivot Gearbox/Output Sprocket",
+                "Intake/Pivot Sprocket"
+            ],
+            "tensioner": "Pivot Gearbox/Chain Idler"
+        }
+    },
+    "folders": {
+        "Pivot": [
+            "Left Pivot Plate",
+            "Right Pivot Plate",
+            "Pivot Plate Screws",
+            "Corner Screws",
+            "Pivot Bearings",
+            "Pivot Bearing Screws",
+            "Hardstops",
+            "Hardstop Screws",
+            "Hardstop Nuts"
+        ]
+    },
+    "wires": [
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Pivot Gearbox/Pivot Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Roller Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Cross Tube/Centering Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Cross Tube/Left Coral Sensor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Cross Tube/Right Coral Sensor"
+        ]
+    ],
+    "accept": [
+        {
+            "check": "outside-frame",
+            "parts": ["Left Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "75ae8f7a"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Right Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "7a760ba4"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Intake/Cross Tube/Tube"],
+            "why": "It keeps the arms square. They're polycarbonate, and give when they're hit",
+            "state": "d2d328d4"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#1",
+                "Left Pivot Plate",
+                "Pivot Bearings#1"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "cca2df52"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#2",
+                "Left Pivot Plate",
+                "Pivot Bearings#1"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "cca2df52"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#3",
+                "Left Pivot Plate",
+                "Pivot Bearings#1"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "cca2df52"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#4",
+                "Left Pivot Plate",
+                "Pivot Bearings#1"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "cca2df52"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#5",
+                "Left Pivot Plate",
+                "Pivot Bearings#1"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "cca2df52"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#6",
+                "Left Pivot Plate",
+                "Pivot Bearings#1"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "cca2df52"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#7",
+                "Right Pivot Plate",
+                "Pivot Bearings#2"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "c43e1e1f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#8",
+                "Right Pivot Plate",
+                "Pivot Bearings#2"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "c43e1e1f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#9",
+                "Right Pivot Plate",
+                "Pivot Bearings#2"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "c43e1e1f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#10",
+                "Right Pivot Plate",
+                "Pivot Bearings#2"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "c43e1e1f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#11",
+                "Right Pivot Plate",
+                "Pivot Bearings#2"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "c43e1e1f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws#12",
+                "Right Pivot Plate",
+                "Pivot Bearings#2"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "c43e1e1f"
+        }
+    ]
+}

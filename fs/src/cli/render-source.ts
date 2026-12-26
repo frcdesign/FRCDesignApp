@@ -47,12 +47,22 @@ export async function renderSource(config: Config, partSet: PartSet, release: st
             studio: JSON.parse(JSON.stringify(ref.studio))
         };
     }
+    return { release, ...packed(config, files), studios };
+}
+
+/** A module, from the repo root, and all it imports, to call it anywhere. */
+export async function sourcesOf(config: Config, module: string): Promise<Omit<RenderSource, "release" | "studios">> {
+    await loadGeometryKernel();
+    const files = new RecordingFiles();
+    new Evaluator(files, config.root, { geometry: true }).eval("true", `${config.root}/${module}`);
+    return packed(config, files);
+}
+
+function packed(config: Config, files: RecordingFiles): Omit<RenderSource, "release" | "studios"> {
     const read = [...files.read].map((path) => relativeTo(path, config.root)).sort();
     return {
-        release,
         codeDir: relativeTo(config.codeDir, config.root),
         stdDir: relativeTo(config.stdDir, config.root),
-        files: Object.fromEntries(read.filter((path) => path !== "fs.toml").map((path) => [path, nodeFiles.readText(`${config.root}/${path}`)])),
-        studios
+        files: Object.fromEntries(read.filter((path) => path !== "fs.toml").map((path) => [path, nodeFiles.readText(`${config.root}/${path}`)]))
     };
 }

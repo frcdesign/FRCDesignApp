@@ -15,7 +15,14 @@ const DOC_DIRS = [
     "docs/featurescripts"
 ];
 const ROOT_FILES = ["AGENTS.md", "README.md", "fs/AGENTS.md", "fs/README.md"];
-const CHECKED_ROOTS = ["src/", "docs/", "drizzle/", "scripts/", "fs/"];
+const CHECKED_ROOTS = [
+    "src/",
+    "docs/",
+    "drizzle/",
+    "scripts/",
+    "fs/",
+    "skill/"
+];
 
 function docFiles() {
     const files = [...ROOT_FILES];

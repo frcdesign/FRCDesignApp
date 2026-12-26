@@ -27,6 +27,7 @@
         "test:fs": "vitest run --project fs",
         "fs": "tsx fs/src/cli/main.ts",
         "tips": "tsx scripts/featurescript-tips.ts",
+        "skill:build": "tsx skill/build.ts",
         "fs-lsp": "tsx fs/src/lsp/main.ts --stdio",
         "check:migrations": "node --disable-warning=ExperimentalWarning scripts/check-migrations.js",
         "check:docs": "node scripts/check-docs.js",

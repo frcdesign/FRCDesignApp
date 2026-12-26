@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/bore.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 export import(path : "core/windows.fs", version : "");
 
 /**
@@ -11,6 +12,29 @@ export import(path : "core/windows.fs", version : "");
 
 /** The XZ plane, with the sketch's X along the radius and its Y along the axis. */
 export const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
+
+/**
+ * Marks holes along the axis for what a team screws into them (`screw`, from `lib/common.ts`), their walls between the
+ * heights `bottom` and `top`. Each of `centers` is a point across the axis.
+ */
+export function markScrewHoles(context is Context, id is Id, body is Query, centers is array, screw is map, diameter is ValueWithUnits,
+    bottom is ValueWithUnits, top is ValueWithUnits)
+{
+    markHolesAt(context, id, body, mapArray(centers, function(center)
+            {
+                return { "start" : vector(center[0], center[1], bottom), "direction" : Z_DIRECTION, "length" : top - bottom };
+            }), mergeMaps(screw, { "holeDiameter" : diameter }));
+}
+
+/** `count` points evenly round a circle of `radius`, the first at `angle` from X. */
+export function pointsRound(count is number, radius is ValueWithUnits, angle is ValueWithUnits) returns array
+{
+    return mapArray(range(0, count - 1), function(k)
+        {
+            const turned = angle + k * 360 * degree / count;
+            return vector(cos(turned), sin(turned)) * radius;
+        });
+}
 
 /**
  * A wheel's bore, as `cutBores` cuts it, from the `bore` field `lib/common.ts` writes: a `"hex"` across its flats,

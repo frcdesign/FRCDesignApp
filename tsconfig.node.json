@@ -23,6 +23,7 @@
         "vitest.config.ts",
         "drizzle.config.ts",
         "openapi-ts.config.ts",
-        "scripts/**/*.ts"
+        "scripts/**/*.ts",
+        "skill/**/*.ts"
     ]
 }

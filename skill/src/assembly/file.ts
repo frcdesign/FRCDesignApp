@@ -1,0 +1,517 @@
+import { z } from "zod";
+import { PartsError } from "../library.ts";
+
+/**
+ * An assembly file, `*.assembly.json`, which people and agents write by hand. Every length is in its `units`, and every
+ * angle in degrees. Z is up.
+ */
+export type AssemblyFile = z.infer<typeof assemblyFile>;
+export type PartEntry = AssemblyFile["parts"][string];
+export type Limits = NonNullable<AssemblyFile["limits"]>;
+export type Units = AssemblyFile["units"];
+export type Run = NonNullable<AssemblyFile["runs"]>[string];
+/** A run as a part of its own, which goes where its pulleys are. */
+export type RunEntry = Run & z.infer<z.ZodObject<typeof place>>;
+
+const positive = z.number().positive();
+const point2 = z.tuple([z.number(), z.number()]);
+const point3 = z.tuple([z.number(), z.number(), z.number()]);
+
+// `.` parts a connector from its part, `#` one copy from the rest, and `/` a part from the assembly it's in
+const name = z
+    .string()
+    .regex(
+        /^[A-Z0-9]\w*( [A-Z0-9]\w*)*$/,
+        "names are capitalized words with no hyphens, like Left Rail"
+    );
+/** A hole's or connector's. */
+const word = z
+    .string()
+    .regex(/^\w+$/, "holes and connectors are one word, like motor");
+
+const hole = {
+    /** Each hole's center. More than one makes a pattern. */
+    at: z.union([point2, z.array(point2).min(1)]),
+    diameter: positive,
+    /** The thread it's tapped to, as a screw's is named: `#10-32`. */
+    tap: z.string().optional()
+};
+
+const outline = z.array(point2).min(3);
+
+const connectors = z
+    .record(
+        word,
+        z.strictObject({
+            /** More than one makes a pattern, as holes do. */
+            at: z.union([point3, z.array(point3).min(1)]),
+            zAxis: point3.default([0, 0, 1]),
+            xAxis: point3.optional()
+        })
+    )
+    .optional();
+
+const place = {
+    /** What it's mounted on: a part, or one of its connectors as `part.connector`. The assembly's own origin without. */
+    on: z.union([z.string(), z.array(z.string()).min(1)]).optional(),
+    /** Its own connector to mount it by. */
+    by: z.string().optional(),
+    /** From there, along that connector's axes. */
+    at: point3.optional(),
+    /** Which way its Z and X point, on that connector's axes. */
+    zAxis: point3.optional(),
+    xAxis: point3.optional(),
+    /** Around its Z. */
+    turn: z.number().optional(),
+    /** The other way up. */
+    flip: z.boolean().optional(),
+    /** How it moves in a pose, from where it's mounted, taking what's on it along. */
+    moves: z
+        .strictObject({
+            type: z.enum(["slide", "turn"]),
+            axis: z.enum(["x", "y", "z"]).default("z")
+        })
+        .optional(),
+    /** Parts it's welded, glued or pressed to. */
+    fixedTo: z.array(z.string()).optional(),
+    /** Places to mount on it, besides its own. A real part keeps those of the mockup it takes over from. */
+    connectors,
+    massLb: positive.optional(),
+    massKg: positive.optional()
+};
+
+/** What's done to a part that's bought, such as `Bored to 1/2 in hex`. */
+const modified = z.string().min(1).optional();
+
+/** For an absolute encoder: the part whose `turn` it measures, and how many times it turns as that turns once. */
+const measures = z
+    .strictObject({ part: z.string(), turns: positive.default(1) })
+    .optional();
+
+/** For a part that's bought, but isn't in the library. */
+const buy = z
+    .strictObject({
+        name: z.string(),
+        vendor: z.string(),
+        partNumber: z.string().optional(),
+        url: z.url({ protocol: /^https?$/ }).optional()
+    })
+    .optional();
+
+const made = {
+    ...place,
+    measures,
+    /** Whether it only holds the place of a part still to be designed. A box or cylinder does unless it says how it's got. */
+    mockup: z.boolean().optional(),
+    /** Something the robot picks up, shown where it's held. It isn't part of the robot: only what it hits is checked. */
+    gamePiece: z.boolean().optional(),
+    /** What it does in the robot's electronics. A motor's is known from its choices. */
+    electrical: z
+        .enum([
+            "battery",
+            "main-breaker",
+            "power-distribution",
+            "robot-controller",
+            "radio",
+            "signal-light",
+            "motor-controller",
+            "imu",
+            "sensor"
+        ])
+        .optional(),
+    /** How it's made, where its shape and material don't say. */
+    category: z
+        .enum([
+            "stock",
+            "plate",
+            "pocketed",
+            "print",
+            "billet",
+            "lathe",
+            "other"
+        ])
+        .optional(),
+    buy,
+    modified,
+    material: z.string().optional(),
+    color: z
+        .string()
+        .regex(/^#[0-9a-f]{6}$/i, "a color is #rrggbb")
+        .optional()
+};
+
+const plate = z.strictObject({
+    shape: z.literal("plate"),
+    ...made,
+    /**
+     * Its corners in order, on XY, or what to leave around its holes: then it's a string pulled around them all, or around
+     * those of each link. It's `thickness` tall, up from Z 0.
+     */
+    outline: z.union([
+        outline,
+        z.strictObject({
+            wall: positive,
+            /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
+            links: z
+                .array(
+                    z.union([
+                        z.array(z.union([z.string(), point3])).min(1),
+                        /** A strip bent along the arc through three of them. */
+                        z.strictObject({
+                            arc: z
+                                .array(z.union([z.string(), point3]))
+                                .length(3)
+                        })
+                    ])
+                )
+                .min(1)
+                .optional()
+        })
+    ]),
+    corner: positive.optional(),
+    thickness: positive,
+    holes: z
+        .record(
+            word,
+            z.strictObject({
+                ...hole,
+                countersink: positive.optional(),
+                /** What an outline drawn around it leaves, instead of the outline's own. */
+                wall: z.number().nonnegative().optional()
+            })
+        )
+        .optional(),
+    cutouts: z
+        .array(z.strictObject({ outline, corner: positive.optional() }))
+        .optional(),
+    /** Round posts up from its top, as a printed mount has, each with a hole all the way through. */
+    bosses: z
+        .record(
+            word,
+            z.strictObject({
+                at: hole.at,
+                across: positive,
+                height: positive,
+                diameter: positive
+            })
+        )
+        .optional(),
+    /** Straight holes in any direction, such as in the edges of a printed bracket. */
+    drilled: z
+        .record(
+            word,
+            z.strictObject({
+                /** Their centers, on the faces they go into. */
+                at: z.union([point3, z.array(point3).min(1)]),
+                /** Which way those faces point. */
+                zAxis: point3,
+                depth: positive,
+                diameter: positive,
+                tap: z.string().optional()
+            })
+        )
+        .optional(),
+    /** Pocketed all the way through, leaving ribs. */
+    lighten: z
+        .strictObject({
+            /** What's between the ribs. Squares stand on their corners, and each hole gets a round tab. */
+            pattern: z.enum(["triangles", "squares"]).default("triangles"),
+            /** What's left along its edges and around its holes. */
+            wall: positive,
+            /** Around its holes, where that's not as much as along its edges. */
+            tab: positive.optional(),
+            rib: positive,
+            /** Along each side of a triangle or square, from rib to rib. */
+            spacing: positive,
+            corner: positive.optional()
+        })
+        .optional()
+});
+
+/** What it's cut from, by its vendor's number: `stock` lists them. */
+const stock = z.string().optional();
+
+const tube = z
+    .strictObject({
+        shape: z.literal("tube"),
+        ...made,
+        /** Prepunched, or without, custom tube with only the holes here. */
+        stock,
+        /** Custom tube's, across Y and Z. It's centered on X, which it runs along from 0. */
+        size: point2.optional(),
+        wall: positive.optional(),
+        length: positive,
+        /** From its start to its stock's first hole. As it's sold without. */
+        firstHole: positive.optional(),
+        holes: z
+            .record(
+                word,
+                z.strictObject({
+                    ...hole,
+                    face: z.enum(["+y", "-y", "+z", "-z"]),
+                    /** Through both walls, or only its face's. */
+                    through: z.boolean().default(true)
+                })
+            )
+            .optional()
+    })
+    .superRefine(({ stock, size, wall }, context) => {
+        if (stock ? !size && !wall : size && wall) return;
+        context.addIssue({
+            code: "custom",
+            message:
+                "needs stock, such as WCP-1025, or for custom tube, both size and wall"
+        });
+    });
+
+/** A bar of tapped holes, along X from 0 as tube is, with `top1` and `bottom1` holes and `left1` and `right1` ones between. */
+const nutStrip = z.strictObject({
+    shape: z.literal("nutStrip"),
+    ...made,
+    stock: z.string(),
+    length: positive
+});
+
+const shaft = z
+    .strictObject({
+        shape: z.literal("shaft"),
+        ...made,
+        stock,
+        /** Without stock. */
+        profile: z.enum(["round", "hex"]).optional(),
+        /** Its diameter, or across its flats. */
+        across: positive.optional(),
+        /** Up from Z 0. */
+        length: positive,
+        /** A hole down its middle, and how far into each end; without, all the way. */
+        bore: positive.optional(),
+        boreDepth: positive.optional(),
+        tap: z.string().optional(),
+        /** For e-clips and retaining rings: where each starts from `start`, how wide it is, and across its bottom. */
+        grooves: z
+            .array(
+                z.strictObject({
+                    at: positive,
+                    width: positive,
+                    diameter: positive
+                })
+            )
+            .optional()
+    })
+    .superRefine(({ stock, profile, across }, context) => {
+        if (stock ? !profile && !across : profile && across) return;
+        context.addIssue({
+            code: "custom",
+            message: "needs stock, such as WCP-0914, or both profile and across"
+        });
+    });
+
+/** A spur gear the team makes, centered on Z and up from Z 0. */
+const gear = z.strictObject({
+    shape: z.literal("gear"),
+    ...made,
+    teeth: z.int().min(6),
+    /** Its diametral pitch: teeth for each inch across. */
+    pitch: positive,
+    pressureAngle: positive.default(14.5),
+    thickness: positive,
+    /** Its middle hole. */
+    bore: z
+        .strictObject({ profile: z.enum(["round", "hex"]), across: positive })
+        .optional(),
+    holes: z.record(word, z.strictObject(hole)).optional()
+});
+
+/** Plain shapes, for a mockup, or a bought part the library doesn't have. */
+const box = z.strictObject({
+    shape: z.literal("box"),
+    ...made,
+    /** Centered on X and Y, and up from Z 0. */
+    size: point3
+});
+const cylinder = z.strictObject({
+    shape: z.literal("cylinder"),
+    ...made,
+    diameter: positive,
+    length: positive
+});
+
+const step = z.strictObject({
+    /** A STEP file, from this file's folder. */
+    step: z.string(),
+    ...made
+});
+
+const library = z.strictObject({
+    /** A library part, by its id and choices, or its vendor's number for it. */
+    part: z.string().optional(),
+    partNumber: z.string().optional(),
+    choices: z.record(z.string(), z.string()).optional(),
+    modified,
+    measures,
+    ...place
+});
+
+const assembly = z.strictObject({
+    /** Another assembly file, from this file's folder. */
+    assembly: z.string(),
+    ...place
+});
+
+const entry = z.unknown().transform((value, context) => {
+    const kind = kindOf(value);
+    if (kind === undefined) {
+        context.addIssue({
+            code: "custom",
+            message:
+                "needs one of: part, partNumber, shape (plate, tube, shaft, nutStrip, gear, box or cylinder), step, assembly"
+        });
+        return z.NEVER;
+    }
+    const parsed = KINDS[kind].safeParse(value);
+    if (parsed.success) {
+        const { data } = parsed;
+        if ("shape" in data || "step" in data) {
+            const { buy, category, modified: change } = data;
+            if (buy && category) {
+                context.addIssue({
+                    code: "custom",
+                    message: "has buy, so it can't have a category"
+                });
+            }
+            if (change && !buy) {
+                context.addIssue({
+                    code: "custom",
+                    message: "modified is for a part that's bought: add buy"
+                });
+            }
+        }
+        return data;
+    }
+    for (const issue of parsed.error.issues) {
+        context.addIssue({
+            code: "custom",
+            message: issue.message,
+            path: issue.path
+        });
+    }
+    return z.NEVER;
+});
+
+const KINDS = {
+    plate,
+    tube,
+    shaft,
+    nutStrip,
+    gear,
+    box,
+    cylinder,
+    step,
+    library,
+    assembly
+} as const;
+
+function kindOf(value: unknown): keyof typeof KINDS | undefined {
+    if (typeof value !== "object" || value === null) return undefined;
+    if ("part" in value || "partNumber" in value) return "library";
+    if ("step" in value) return "step";
+    if ("assembly" in value) return "assembly";
+    const shape = "shape" in value ? value.shape : undefined;
+    const shapes = [
+        "plate",
+        "tube",
+        "shaft",
+        "nutStrip",
+        "gear",
+        "box",
+        "cylinder"
+    ] as const;
+    return shapes.find((each) => each === shape);
+}
+
+const run = z.strictObject({
+    type: z.enum(["chain", "belt"]),
+    around: z.array(z.string()).min(2),
+    /** The part that takes up its slack. */
+    tensioner: z.string().optional(),
+    /** What size it is, where its pulleys don't say. */
+    size: z
+        .enum([
+            "2mm GT2",
+            "3mm GT2",
+            "3mm HTD",
+            "5mm HTD",
+            "RT25",
+            "#25",
+            "#35"
+        ])
+        .optional(),
+    /** A belt's. */
+    width: positive.optional(),
+    /** How many teeth or links it's bought with. */
+    teeth: z.int().positive().optional(),
+    buy
+});
+
+const assemblyFile = z.strictObject({
+    format: z.literal(1),
+    name: z.string(),
+    units: z.enum(["in", "mm"]),
+    /** What it's an assembly of. A robot or drivetrain has to have its electronics. */
+    kind: z.enum(["robot", "drivetrain", "mechanism", "bumpers"]).optional(),
+    /** The game's, or the team's own. A robot's origin is the middle of its frame, on the floor, with its front toward -Y. */
+    limits: z
+        .strictObject({
+            /** The parts whose outline is the frame perimeter; all of them without. */
+            frame: z.array(z.string()).optional(),
+            perimeter: positive.optional(),
+            /** The box it starts in: X, Y and Z, turned either way around Z. */
+            startSize: point3.optional(),
+            startHeight: positive.optional(),
+            /** The most it's ever past its frame perimeter, and tall. */
+            reach: positive.optional(),
+            height: positive.optional(),
+            massLb: positive.optional(),
+            massKg: positive.optional()
+        })
+        .optional(),
+    parts: z.record(name, entry),
+    /** Parts listed together, by what to call them. It moves and holds nothing. */
+    folders: z.record(name, z.array(z.string()).min(1)).optional(),
+    /** How far each part that moves has gone, a slide in `units` and a turn in degrees. All 0 in `start`. */
+    poses: z.record(name, z.record(z.string(), z.number())).optional(),
+    /** Each chain or belt, by the sprockets or pulleys it's around. */
+    runs: z.record(name, run).optional(),
+    /** What's wired to what: each list is parts wired one to the next. */
+    wires: z.array(z.array(z.string()).min(2)).optional(),
+    /** Findings to leave out, each with why. */
+    accept: z
+        .array(
+            z.strictObject({
+                check: z.string(),
+                parts: z.array(z.string()),
+                why: z.string(),
+                /** The finding's own, which a consideration has to have. */
+                state: z.string().optional()
+            })
+        )
+        .optional()
+});
+
+export function parseAssembly(text: string, path: string): AssemblyFile {
+    let json: unknown;
+    try {
+        json = JSON.parse(text);
+    } catch (error) {
+        throw new PartsError(`${path} isn't JSON: ${(error as Error).message}`);
+    }
+    const parsed = assemblyFile.safeParse(json);
+    if (parsed.success) return parsed.data;
+    const issues = parsed.error.issues.map(
+        (issue) =>
+            `  ${issue.path.join(".") || "the file"}: ${issue.code === "invalid_key" ? issue.issues[0].message : issue.message}`
+    );
+    throw new PartsError(
+        `${path} isn't a valid assembly:\n${issues.join("\n")}`
+    );
+}

@@ -10,7 +10,7 @@
 
 import { ConfiguredStudio, Input, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
-import { Code } from "../../fs/src/cli/gen.ts";
+import { Code, Import } from "../../fs/src/cli/gen.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
@@ -32,6 +32,16 @@ export interface MotorShape {
     boss?: { diameter: number; height: number };
     /** Its end is measured from the mounting face. */
     shaft: { diameter: number; end: number };
+    mountingHoles: MountingHoles[];
+}
+
+/** Tapped holes in the mounting face, `angles` in degrees from +X, seen from in front of it. */
+interface MountingHoles {
+    thread: "10_32" | "M3" | "M4";
+    circleDiameter: number;
+    angles: number[];
+    /** How deep a screw goes in. */
+    depth: number;
 }
 
 export interface Motor {
@@ -59,11 +69,23 @@ const STORE_IDS: Record<string, string> = { [WCP]: "WCP", [VEX]: "WCP", [REV]: "
 const BOSS = { diameter: 19.05 };
 const FALCON_FLATS = { distance: 29.275, angles: [30, 150, 270] };
 const REV_FLATS = { distance: 25.4, angles: [90, 270] };
+
+// Mounting holes, from each vendor's drawing or documentation
+const INCH = 25.4;
+const everyAngle = (step: number, start = 0): number[] => Array.from({ length: Math.ceil((360 - start) / step) }, (_, i) => start + i * step);
+// WCP's "Mounting Kraken X60" and "Mounting Kraken X44": every 30 degrees, but for where the bump is
+const krakenHoles = (circleDiameter: number): MountingHoles[] => [{ thread: "10_32", circleDiameter, angles: everyAngle(30, 30), depth: 0.25 * INCH }];
+// The hexagon is Robot motor's (motorTables.ts). The depth is assumed: the longest screw said to be safe, as WCP's manuals tell
+const FALCON_HOLES: MountingHoles[] = [{ thread: "10_32", circleDiameter: 2 * INCH, angles: everyAngle(60), depth: 0.25 * INCH }];
+const revHoles = (depth: number): MountingHoles[] => [{ thread: "10_32", circleDiameter: 2 * INCH, angles: [0, 45, 135, 180, 225, 315], depth }];
+
 const NEO: MotorShape = {
     frontDiameter: 60,
     frontLength: 58.25,
     boss: { ...BOSS, height: 3.5 },
-    shaft: { diameter: 8, end: 35 }
+    shaft: { diameter: 8, end: 35 },
+    // REV-21-1650-DR
+    mountingHoles: [{ thread: "10_32", circleDiameter: 2 * INCH, angles: everyAngle(90), depth: 5.5 }]
 };
 
 /** By `BlockMotorType`, in Block Motor's order. Ids are kept once released. */
@@ -82,7 +104,8 @@ export const MOTORS: Record<string, Motor> = {
             bump: 33.3375,
             slant: { start: 7.33, rise: 10.264 },
             boss: { ...BOSS, height: 4.7625 },
-            shaft: { diameter: 8, end: 37.3625 }
+            shaft: { diameter: 8, end: 37.3625 },
+            mountingHoles: krakenHoles(2 * INCH)
         }
     },
     KRAKEN_X44: {
@@ -99,7 +122,8 @@ export const MOTORS: Record<string, Motor> = {
             bump: 25.4,
             slant: { start: 7.33, rise: 10.264 },
             boss: { ...BOSS, height: 4.7625 },
-            shaft: { diameter: 8, end: 37.3625 }
+            shaft: { diameter: 8, end: 37.3625 },
+            mountingHoles: krakenHoles(1.375 * INCH)
         }
     },
     NEO_VORTEX: {
@@ -113,7 +137,9 @@ export const MOTORS: Record<string, Motor> = {
             frontLength: 37.582,
             back: { diameter: 50, length: 42.118 },
             flats: REV_FLATS,
-            shaft: { diameter: 8, end: 35.4 }
+            shaft: { diameter: 8, end: 35.4 },
+            // REV-21-1652's drawing
+            mountingHoles: revHoles(6.3)
         }
     },
     NEO_2_0: {
@@ -128,7 +154,9 @@ export const MOTORS: Record<string, Motor> = {
             back: { diameter: 50, length: 36.15 },
             flats: REV_FLATS,
             boss: { ...BOSS, height: 3.5 },
-            shaft: { diameter: 8, end: 35 }
+            shaft: { diameter: 8, end: 35 },
+            // REV-21-1653-DR
+            mountingHoles: revHoles(9.5)
         }
     },
     THRIFTY_PULSAR: {
@@ -142,7 +170,12 @@ export const MOTORS: Record<string, Motor> = {
             frontLength: 48.365,
             back: { diameter: 11, length: 5.585 },
             boss: { ...BOSS, height: 3 },
-            shaft: { diameter: 8, end: 37.357 }
+            shaft: { diameter: 8, end: 37.357 },
+            // TTB-0350-DR
+            mountingHoles: [
+                { thread: "10_32", circleDiameter: 1.375 * INCH, angles: everyAngle(90, 45), depth: 0.25 * INCH },
+                { thread: "M4", circleDiameter: 29, angles: everyAngle(90), depth: 4.5 }
+            ]
         }
     },
     FALCON_500_V1_V2: {
@@ -158,7 +191,8 @@ export const MOTORS: Record<string, Motor> = {
             back: { diameter: 50, length: 25.6 },
             flats: FALCON_FLATS,
             boss: { ...BOSS, height: 4 },
-            shaft: { diameter: 7.444, end: 34.8 }
+            shaft: { diameter: 7.444, end: 34.8 },
+            mountingHoles: FALCON_HOLES
         }
     },
     FALCON_500_V3: {
@@ -174,7 +208,8 @@ export const MOTORS: Record<string, Motor> = {
             back: { diameter: 50, length: 25.6 },
             flats: FALCON_FLATS,
             boss: { ...BOSS, height: 4 },
-            shaft: { diameter: 7.444, end: 34.8 }
+            shaft: { diameter: 7.444, end: 34.8 },
+            mountingHoles: FALCON_HOLES
         }
     },
     NEO: { label: "NEO V1.1", name: "NEO Brushless Motor V1.1", vendor: REV, partNumber: "REV-21-1650", mass: 0.425, shape: NEO },
@@ -190,7 +225,9 @@ export const MOTORS: Record<string, Motor> = {
             frontLength: 35.95,
             back: { diameter: 35, length: 8.5, endDiameter: 21 },
             boss: { diameter: 13, height: 4.5 },
-            shaft: { diameter: 3.2, end: 11.5 }
+            shaft: { diameter: 3.2, end: 11.5 },
+            // REV-21-1651-DR
+            mountingHoles: [{ thread: "M3", circleDiameter: 25, angles: everyAngle(90), depth: 4.75 }]
         }
     }
 };
@@ -266,6 +303,9 @@ function fields(values: Record<string, string | undefined>, indent: string): str
 
 const storeOf = ({ vendor }: Motor): string => STORE_IDS[vendor] ?? vendor;
 
+const holeFields = ({ thread, circleDiameter, angles, depth }: MountingHoles): string =>
+    `{ "spec" : TAPPED_HOLE_${thread}, "radius" : ${mm(circleDiameter / 2)}, "angles" : [${angles.map((angle) => `${angle} * degree`).join(", ")}], "depth" : ${mm(depth)} }`;
+
 function motorFields(motor: Motor): string {
     const { name, vendor, partNumber, mass, boardMass, shape } = motor;
     const { back, flats, bump, slant, boss, shaft } = shape;
@@ -289,7 +329,8 @@ function motorFields(motor: Motor): string {
             bossDiameter: boss && mm(boss.diameter),
             bossHeight: boss && mm(boss.height),
             shaftDiameter: mm(shaft.diameter),
-            shaftEnd: mm(shaft.end)
+            shaftEnd: mm(shaft.end),
+            mountingHoles: `[${shape.mountingHoles.map(holeFields).join(", ")}]`
         },
         "    "
     );
@@ -300,6 +341,7 @@ const lengthBounds = ({ min, max, default: fallback }: { min: number; max: numbe
     `{ (inch) : [${min}, ${fallback}, ${max}], (millimeter) : ${Math.round(fallback * 25.4)} } as LengthBoundSpec`;
 
 export const CONTENTS = [
+    new Import("core/tappedHole.fs"),
     BlockMotorType,
     new Code(
         "/** Each motor's properties and dimensions: its mounting face's center is the origin, its shaft up. */\n" +
