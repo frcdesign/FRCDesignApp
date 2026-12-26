@@ -62,7 +62,7 @@ export interface Block {
     partNumber?: string;
     /** The function that builds it, and what it takes: inches, and whether it has what's optional. */
     builder: string;
-    fields?: Record<string, number | boolean>;
+    fields?: Record<string, number | boolean | string>;
     material?: "ALUMINUM" | "STEEL";
     /** Its main part's color, as robotProperties.fs names it. */
     color: "LIGHT_GRAY" | "BLACK";
@@ -76,11 +76,10 @@ const modeled = (mass: number) => ({ mass, published: false });
 
 // WCP: weights from its Elevator Components page (wcproducts.ca)
 
-// WCP-1472, a plain idler, and the 15 tooth HTD 5 mm pulley, drawn at its belt's size. That one's 28 mm flange is drawn
-// smaller, as it would just touch the block.
-const PULLEYS: Record<string, { label: string; fields: Record<string, number> }> = {
-    SMOOTH: { label: "Smooth", fields: { pulleyDiameter: 0.732, flangeDiameter: 1.0625 } },
-    TOOTHED: { label: "Toothed", fields: { pulleyDiameter: 0.895, flangeDiameter: 1.09 } },
+// WCP-1472, a plain idler, and WCP-0562, a 15 tooth HTD 5 mm pulley
+const PULLEYS: Record<string, { label: string; fields: Record<string, string> }> = {
+    SMOOTH: { label: "Smooth", fields: { pulley: "SMOOTH" } },
+    TOOTHED: { label: "Toothed", fields: { pulley: "TOOTHED" } },
     NONE_PULLEY: { label: "No", fields: {} }
 };
 const HARDSTOPS: Record<string, { label: string; fields: Record<string, boolean> }> = {
@@ -109,22 +108,22 @@ const WCP_BELT_IN_TUBE = Object.entries(PULLEYS).flatMap(([pulleyType, pulley]) 
     )
 );
 
-// A bigger dowel bearing sets the next tube further off, so WCP's assembly table spaces the side bearings out too. It
-// sells one kit, WCP-0199, with 3/4 in bearings: the others take its block with smaller ones.
+// A bigger dowel bearing sets the next tube further off, so WCP's assembly table spaces the side bearings out too,
+// under their shoulder bolts as well, and fills the dowel bearings' slots with 0.010 in washers. It sells one kit, WCP-0199, with 3/4 in bearings: the others take its block with smaller ones.
 const WCP_INLINE = [
-    { id: "IN_1_2", bearingDiameter: 0.5, bearingWidth: 0.188, spacerLength: 0.125, weight: modeled(0.1342) },
-    { id: "IN_5_8", bearingDiameter: 0.625, bearingWidth: 0.196, spacerLength: 0.1875, weight: modeled(0.1386) },
-    { id: "IN_3_4", bearingDiameter: 0.75, bearingWidth: 0.281, spacerLength: 0.25, weight: published(0.31 * POUND) }
+    { id: "IN_1_2", bearingDiameter: 0.5, bearingWidth: 0.188, spacerLength: 0.125, underSpacer: 0, innerWashers: 5, outerWashers: 5, weight: modeled(0.1342) },
+    { id: "IN_5_8", bearingDiameter: 0.625, bearingWidth: 0.196, spacerLength: 0.1875, underSpacer: 0.0625, innerWashers: 5, outerWashers: 4, weight: modeled(0.1386) },
+    { id: "IN_3_4", bearingDiameter: 0.75, bearingWidth: 0.281, spacerLength: 0.25, underSpacer: 0.125, innerWashers: 1, outerWashers: 1, weight: published(0.31 * POUND) }
 ].map(
-    ({ id, bearingDiameter, bearingWidth, spacerLength, weight }): Block => ({
+    ({ id, weight, ...fields }): Block => ({
         vendor: "WCP",
         type: "INLINE",
         choices: { bearingSize: id },
         name: `Elevator Bearing Block - Inline (${CHOICES.bearingSize!.options[id]!} Bearings)`,
         partNumber: "WCP-0199",
         builder: "buildWcpInline",
-        fields: { bearingDiameter, bearingWidth, spacerLength },
-        color: "LIGHT_GRAY",
+        fields,
+        color: "BLACK",
         ...weight
     })
 );
@@ -164,8 +163,8 @@ const SDS = Object.entries(SPACERS).map(
 // V2 has 1/4-20 screws and nuts, V1 shoulder bolts tapped into its plate. The weight is one block of the kit on The
 // Thrifty Bot's Sliding Elevator Bearing Block Kit page, with its hardware.
 const TTB = [
-    { version: "V2", fields: { nuts: true, headDiameter: 0.4375, headHeight: 0.132 }, weight: published((3 / 16) * POUND) },
-    { version: "V1", fields: { nuts: false, headDiameter: 0.375, headHeight: 0.098 }, weight: modeled(0.0743) }
+    { version: "V2", fields: { nuts: true }, weight: published((3 / 16) * POUND) },
+    { version: "V1", fields: { nuts: false }, weight: modeled(0.0743) }
 ].map(
     ({ version, fields, weight }): Block => ({
         vendor: "THRIFTYBOT",
@@ -226,7 +225,7 @@ export const BLOCKS: Block[] = [
         name: "Elevator Bearing Block - Clamping (WCP)",
         partNumber: "WCP-0323",
         builder: "buildWcpClamping",
-        color: "LIGHT_GRAY",
+        color: "BLACK",
         ...published(0.092 * POUND)
     },
     ...WCP_CORNER,
@@ -337,7 +336,7 @@ export const LOCATIONS = readLocations(FILES, modulePath(import.meta.url));
 function blockFields(block: Block): string {
     return fsFields({
         builder: string(block.builder),
-        ...Object.fromEntries(Object.entries(block.fields ?? {}).map(([id, value]) => [id, typeof value === "number" ? number(value) : String(value)])),
+        ...Object.fromEntries(Object.entries(block.fields ?? {}).map(([id, value]) => [id, typeof value === "boolean" ? String(value) : typeof value === "number" ? number(value) : string(value)])),
         name: string(block.name),
         vendor: string(ElevatorBlockVendor.names![block.vendor]!),
         ...(block.partNumber ? { partNumber: string(block.partNumber) } : {}),
