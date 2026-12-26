@@ -28,9 +28,27 @@ function show(findings: Finding[] = []) {
             { name: "Button Head Screw", partNumber: "WCP-0253", mesh }
         ],
         parts: [
-            { id: "plate", entry: "plate", model: 0, placed },
-            { id: "arm/screws#1", entry: "arm/screws", model: 1, placed },
-            { id: "arm/screws#2", entry: "arm/screws", model: 1, placed }
+            {
+                id: "plate",
+                entry: "plate",
+                category: "plate",
+                model: 0,
+                placed
+            },
+            {
+                id: "arm/screws#1",
+                entry: "arm/screws",
+                category: "cots",
+                model: 1,
+                placed
+            },
+            {
+                id: "arm/screws#2",
+                entry: "arm/screws",
+                category: "cots",
+                model: 1,
+                placed
+            }
         ],
         assemblies: [{ id: "arm", name: "Arm", file: "arm.assembly.json" }],
         report: {
@@ -89,6 +107,14 @@ it("lists an assembly's parts under it, and its copies under them", () => {
     fireEvent.click(row("screws#2"));
     expect(row("screws#2").dataset.selected).toBe("true");
     expect(row("screws").dataset.selected).toBeUndefined();
+});
+
+it("shows only the parts got one way, wherever they are", () => {
+    show();
+    fireEvent.click(screen.getByPlaceholderText("All categories"));
+    fireEvent.click(screen.getByText("COTS (2)"));
+    expect(screen.queryByTitle("plate")).toBeNull();
+    expect(row("screws").dataset.selected).toBe("true");
 });
 
 it("hides a part, and shows it again", () => {

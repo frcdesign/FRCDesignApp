@@ -1,6 +1,9 @@
 import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
-import type { Assembly } from "./load.ts";
+import { categoryOf, modificationOf } from "./category.ts";
+import type { Units } from "./file.ts";
+import type { Assembly, Part } from "./load.ts";
+import type { PartCategory } from "./scene.ts";
 import { PartsError } from "../library.ts";
 
 const round = (value: number, places: number) =>
@@ -68,18 +71,42 @@ interface Line {
     vendor?: string;
     partNumber?: string;
     url?: string;
+    material?: string;
+    modified?: string;
+    /** For cut stock, in its file's units. */
+    length?: number;
     massGramsEach?: number;
     parts: string[];
 }
 
-/** What it takes to build: what to buy, and what to make. */
-export function billOfMaterials({ parts }: Assembly): {
-    buy: Line[];
-    make: Line[];
-} {
-    const lines = new Map<string, { line: Line; isBought: boolean }>();
-    for (const { entry, model } of parts) {
-        const found = lines.get(model.key);
+interface Bill {
+    /** To order. */
+    cots: Line[];
+    /** Those of `cots` to change once they're here. */
+    modify: Line[];
+    /** Each kind of tube or shaft to order, and what to cut from it. */
+    stock: {
+        stock: string;
+        totalLength?: number;
+        units: Units;
+        cuts: Line[];
+    }[];
+    /** By the sheet each is cut from. */
+    plate: { sheet: string; parts: Line[] }[];
+    print: Line[];
+    other: Line[];
+    /** Stand-ins, which can be neither bought nor made. */
+    undecided: Line[];
+}
+
+/** What it takes to build: what to order, and what to make each way. */
+export function billOfMaterials({ parts }: Assembly): Bill {
+    const lines = new Map<string, { line: Line; part: Part }>();
+    for (const part of parts) {
+        const { entry, model } = part;
+        const modified = modificationOf(part);
+        const key = JSON.stringify([model.key, modified]);
+        const found = lines.get(key);
         if (found) {
             found.line.count++;
             if (!found.line.parts.includes(entry.id)) {
@@ -87,22 +114,60 @@ export function billOfMaterials({ parts }: Assembly): {
             }
             continue;
         }
-        lines.set(model.key, {
-            isBought: model.part !== undefined,
+        const { entry: own } = entry;
+        const isLong =
+            "shape" in own && (own.shape === "tube" || own.shape === "shaft");
+        lines.set(key, {
+            part,
             line: {
                 count: 1,
                 name: model.name,
                 vendor: model.vendor,
                 partNumber: model.partNumber,
                 url: model.url,
+                material: model.material,
+                modified,
+                length: isLong ? own.length : undefined,
                 massGramsEach: model.massGrams && round(model.massGrams, 1),
                 parts: [entry.id]
             }
         });
     }
-    const all = [...lines.values()];
+    const all = [...lines.values()].map(({ part, line }) => ({
+        part,
+        line,
+        category: categoryOf(part)
+    }));
+    const of = (category: PartCategory) =>
+        all.filter((each) => each.category === category);
+    const linesOf = (category: PartCategory) =>
+        of(category).map(({ line }) => line);
+
+    const stock = new Map<string, Bill["stock"][number]>();
+    for (const { part, line } of of("stock")) {
+        // Its name but for the length: `1 x 2 x 0.125 in aluminum tube`
+        const name = line.name.replace(/, [^,]* long$/, "");
+        const { units } = part.entry;
+        const group = stock.get(name) ?? { stock: name, units, cuts: [] };
+        stock.set(name, group);
+        group.cuts.push(line);
+        if (line.length !== undefined) {
+            const total = (group.totalLength ?? 0) + line.length * line.count;
+            group.totalLength = round(total, 3);
+        }
+    }
+    const plate = new Map<string, Line[]>();
+    for (const { line } of of("plate")) {
+        const sheet = line.name.replace(/ plate$/, "");
+        plate.set(sheet, [...(plate.get(sheet) ?? []), line]);
+    }
     return {
-        buy: all.filter((each) => each.isBought).map(({ line }) => line),
-        make: all.filter((each) => !each.isBought).map(({ line }) => line)
+        cots: linesOf("cots"),
+        modify: linesOf("cots").filter(({ modified }) => modified),
+        stock: [...stock.values()],
+        plate: [...plate].map(([sheet, lines]) => ({ sheet, parts: lines })),
+        print: linesOf("print"),
+        other: linesOf("other"),
+        undecided: linesOf("undecided")
     };
 }

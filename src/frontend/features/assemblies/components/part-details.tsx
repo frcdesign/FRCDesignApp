@@ -7,6 +7,7 @@ import type {
 import { PartNumber } from "../../../components/part-number";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { categoryName } from "../category-name";
 import { formatMass } from "../format-mass";
 
 /** The most kinds of part named one by one. */
@@ -34,6 +35,8 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
     const [first] = picked;
     const model = scene.models[first.model];
     const facts = [
+        categoryName(first.category),
+        first.modified,
         model.vendor,
         model.material,
         model.massGrams !== undefined &&

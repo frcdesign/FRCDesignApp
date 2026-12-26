@@ -119,6 +119,9 @@ const MATERIALS: Record<string, { density: number; color: Color }> = {
     abs: { density: 1050, color: [0.35, 0.36, 0.39, 1] },
     petg: { density: 1270, color: [0.4, 0.42, 0.46, 1] },
     pla: { density: 1240, color: [0.4, 0.42, 0.46, 1] },
+    asa: { density: 1070, color: [0.4, 0.42, 0.46, 1] },
+    tpu: { density: 1210, color: [0.3, 0.31, 0.34, 1] },
+    onyx: { density: 1200, color: [0.2, 0.2, 0.21, 1] },
     plywood: { density: 680, color: [0.83, 0.71, 0.53, 1] },
     "carbon fiber": { density: 1600, color: [0.2, 0.21, 0.23, 1] },
     rubber: { density: 1150, color: [0.24, 0.25, 0.27, 1] }
@@ -237,7 +240,10 @@ export class Loader {
             entry.massKg !== undefined
                 ? entry.massKg * 1000
                 : entry.massLb && entry.massLb * LB;
-        return own === undefined ? model : { ...model, massGrams: own };
+        const bought = "buy" in entry ? entry.buy : undefined;
+        return own === undefined && !bought
+            ? model
+            : { ...model, ...bought, massGrams: own ?? model.massGrams };
     }
 
     private kept(key: string, make: () => Model): Model {

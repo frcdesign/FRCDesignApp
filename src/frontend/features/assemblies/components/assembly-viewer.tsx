@@ -20,7 +20,8 @@ import { type ReactNode, useMemo, useRef, useState } from "react";
 import type { Finding } from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyDocument,
-    AssemblyScene
+    AssemblyScene,
+    PartCategory
 } from "../../../../../skill/src/assembly/scene.ts";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -56,11 +57,27 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [selected, setSelected] = useState(NONE);
     const [hidden, setHidden] = useState(NONE);
     const [isGhosted, setIsGhosted] = useState(false);
+    const [chosenCategory, setCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useLocalStorage({
         key: "assembly-viewer-mouse",
         defaultValue: DEFAULT_MOUSE_CONTROLS
     });
-    const instances = useMemo(() => instanceTree(scene), [scene]);
+    // A saved file can lose the category's last part
+    const category = scene.parts.some(
+        (part) => part.category === chosenCategory
+    )
+        ? chosenCategory
+        : undefined;
+    const instances = useMemo(
+        () =>
+            instanceTree({
+                ...scene,
+                parts: scene.parts.filter(
+                    (part) => !category || part.category === category
+                )
+            }),
+        [scene, category]
+    );
     const tree = useTree({
         multiple: true,
         selectedState: rowsWithin(instances, selected)
@@ -114,6 +131,20 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         setHiddenParts(ids, false);
         setChosenPose(findingPose ?? scene.poses[0]);
         if (ids.length) canvasRef.current?.fit(new Set(ids));
+    };
+    const showCategory = (value: PartCategory | undefined) => {
+        const ids = parts
+            .filter((part) => part.category === value)
+            .map(({ id }) => id);
+        setCategory(value);
+        select(ids);
+        setIsGhosted(ids.length > 0);
+        // Its parts can be inside assemblies that are closed
+        if (value) {
+            tree.setExpandedState(
+                Object.fromEntries(scene.assemblies.map(({ id }) => [id, true]))
+            );
+        }
     };
     const hide = () => {
         setHiddenParts([...selected], true);
@@ -186,6 +217,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         <Tabs.Panel value="instances" className={styles.list}>
                             <InstanceList
                                 instances={instances}
+                                parts={parts}
+                                category={category}
+                                onCategory={showCategory}
                                 store={tree}
                                 hidden={hidden}
                                 onSelect={select}

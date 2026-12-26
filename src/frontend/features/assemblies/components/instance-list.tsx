@@ -3,6 +3,8 @@ import {
     filterTreeData,
     getTreeExpandedState,
     type RenderTreeNodePayload,
+    Select,
+    Stack,
     Text,
     TextInput,
     Tooltip,
@@ -20,13 +22,23 @@ import {
     StackIcon
 } from "@phosphor-icons/react";
 import { type MouseEvent, type ReactNode, useMemo, useState } from "react";
+import type {
+    PartCategory,
+    ScenePart
+} from "../../../../../skill/src/assembly/scene.ts";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { categoryName, PART_CATEGORIES } from "../category-name";
 import type { Instance } from "../instance-tree";
 import styles from "./instance-list.module.css";
 
 interface InstanceListProps {
+    /** Of only the parts in `category`, when there's one. */
     instances: Instance[];
+    /** Every part, whatever its category. */
+    parts: readonly ScenePart[];
+    category?: PartCategory;
+    onCategory: (category: PartCategory | undefined) => void;
     /** Its selection is each row that's wholly picked. */
     store: TreeStore;
     hidden: ReadonlySet<string>;
@@ -38,9 +50,19 @@ interface InstanceListProps {
 
 /** The assembly's parts and assemblies, as a CAD program lists them. */
 export function InstanceList(props: InstanceListProps): ReactNode {
-    const { instances, store, hidden, onSelect, onHide, onOpen } = props;
+    const { instances, parts, category, onCategory } = props;
+    const { store, hidden, onSelect, onHide, onOpen } = props;
     const [query, setQuery] = useState("");
     const shown = useMemo(() => filter(instances, query), [instances, query]);
+
+    const categories = PART_CATEGORIES.flatMap((value) => {
+        const { length } = parts.filter((part) => part.category === value);
+        const label = m.assemblyViewerCategoryCount({
+            category: categoryName(value),
+            count: length
+        });
+        return length ? [{ value, label }] : [];
+    });
 
     const search = (value: string) => {
         setQuery(value);
@@ -53,13 +75,21 @@ export function InstanceList(props: InstanceListProps): ReactNode {
 
     return (
         <>
-            <TextInput
-                m="sm"
-                placeholder={m.assemblyViewerSearch()}
-                leftSection={<MagnifyingGlassIcon size={IconSize.SMALL} />}
-                value={query}
-                onChange={(event) => search(event.currentTarget.value)}
-            />
+            <Stack gap="xs" m="sm">
+                <TextInput
+                    placeholder={m.assemblyViewerSearch()}
+                    leftSection={<MagnifyingGlassIcon size={IconSize.SMALL} />}
+                    value={query}
+                    onChange={(event) => search(event.currentTarget.value)}
+                />
+                <Select
+                    placeholder={m.assemblyViewerAllCategories()}
+                    value={category ?? null}
+                    onChange={(value) => onCategory(value ?? undefined)}
+                    data={categories}
+                    clearable
+                />
+            </Stack>
             {shown.length === 0 && (
                 <Text c={StatusColor.DIMMED} mx="sm">
                     {m.assemblyViewerNoMatches()}

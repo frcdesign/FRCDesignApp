@@ -39,6 +39,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   and checks, as it would in CAD.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as
   the change to the robot, and it can be opened without running anyone's code.
+- **Parts are sorted by how a team gets them, not by shape**: bought, cut from
+  stock, plate, print or other. Cut stock is apart since it's both ordered and
+  made. A bought part that's changed stays bought, marked `modified`, so it's
+  still ordered.
 - **Parts mount on connectors.** Moving a part moves what's on it, and an agent
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails

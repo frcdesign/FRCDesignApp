@@ -613,6 +613,49 @@ it("opens an assembly inside another by itself, and no other file", async () => 
     }
 });
 
+it("sorts parts by how they're got", () => {
+    const tube = (length: number, y: number) => ({
+        shape: "tube",
+        size: [1, 1],
+        wall: 0.125,
+        length,
+        material: "aluminum",
+        at: [0, y, 0]
+    });
+    const box = { shape: "box", size: [1, 1, 1] };
+    const bill = billOfMaterials(
+        load({
+            short: tube(8, 0),
+            long: tube(20, 3),
+            gusset: plate(),
+            bearing: { partNumber: "WCP-0783" },
+            bored: { partNumber: "WCP-0783", modified: "Bored to 0.51 in" },
+            spacer: { ...plate(), material: "PETG" },
+            mount: { ...box, category: "print" },
+            hub: {
+                ...box,
+                buy: { name: "Power hub", vendor: "REV", partNumber: "REV-1" }
+            },
+            gearbox: box
+        })
+    );
+    const parts = (lines: { parts: string[] }[]) =>
+        lines.flatMap((line) => line.parts);
+    expect(parts(bill.cots)).toEqual(["bearing", "bored", "hub"]);
+    expect(parts(bill.modify)).toEqual(["bored"]);
+    expect(
+        bill.stock.map(({ stock, totalLength, cuts }) => [
+            stock,
+            totalLength,
+            parts(cuts)
+        ])
+    ).toEqual([["1 x 1 x 0.125 in aluminum tube", 28, ["short", "long"]]]);
+    expect(bill.plate.map(({ sheet }) => sheet)).toEqual(["0.25 in aluminum"]);
+    expect(parts(bill.print)).toEqual(["spacer", "mount"]);
+    expect(parts(bill.undecided)).toEqual(["gearbox"]);
+    expect(() => load({ a: { ...box, modified: "Cut" } })).toThrow(/add buy/);
+});
+
 it("the example is sound", () => {
     const example = loader.load(
         join(
@@ -622,7 +665,7 @@ it("the example is sound", () => {
     );
     expect(check(example).findings).toEqual([]);
     expect(
-        billOfMaterials(example).buy.map(({ count, partNumber }) => [
+        billOfMaterials(example).cots.map(({ count, partNumber }) => [
             count,
             partNumber
         ])

@@ -56,8 +56,23 @@ const place = {
     massKg: positive.optional()
 };
 
+/** What's done to a part that's bought, such as `Bored to 1/2 in hex`. */
+const modified = z.string().min(1).optional();
+
 const made = {
     ...place,
+    /** How it's made, where its shape and material don't say. */
+    category: z.enum(["stock", "plate", "print", "other"]).optional(),
+    /** For a part that's bought, but isn't in the library. */
+    buy: z
+        .strictObject({
+            name: z.string(),
+            vendor: z.string(),
+            partNumber: z.string().optional(),
+            url: z.url({ protocol: /^https?$/ }).optional()
+        })
+        .optional(),
+    modified,
     material: z.string().optional(),
     color: z
         .string()
@@ -151,6 +166,7 @@ const library = z.strictObject({
     part: z.string().optional(),
     partNumber: z.string().optional(),
     choices: z.record(z.string(), z.string()).optional(),
+    modified,
     ...place
 });
 
@@ -171,7 +187,25 @@ const entry = z.unknown().transform((value, context) => {
         return z.NEVER;
     }
     const parsed = KINDS[kind].safeParse(value);
-    if (parsed.success) return parsed.data;
+    if (parsed.success) {
+        const { data } = parsed;
+        if ("shape" in data || "step" in data) {
+            const { buy, category, modified: change } = data;
+            if (buy && category) {
+                context.addIssue({
+                    code: "custom",
+                    message: "has buy, so it can't have a category"
+                });
+            }
+            if (change && !buy) {
+                context.addIssue({
+                    code: "custom",
+                    message: "modified is for a part that's bought: add buy"
+                });
+            }
+        }
+        return data;
+    }
     for (const issue of parsed.error.issues) {
         context.addIssue({
             code: "custom",

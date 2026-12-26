@@ -12,7 +12,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | --------------------------------- | ---------------------------------------------------------------------------------- |
 | `assembly check <file>`           | The problems found, screws between each pair of parts, mass, and size in each pose |
 | `assembly show <file> [part]`     | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
-| `assembly bom <file>`             | What to buy and what to make, counted                                              |
+| `assembly bom <file>`             | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]` | A web page showing it in 3D on this computer, which follows each save              |
 
 ## Working on one
@@ -101,6 +101,29 @@ With `by`, two connectors meet face to face: `"on": "washer.top", "by": "bottom"
 
 `moves` makes a part move in poses: `{ "type": "turn" }` or `"slide"`, on its own `axis`, `z` unless you say. What's mounted
 on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
+
+## How each part is got
+
+`bom` and the viewer sort parts by how the team gets them. Most need nothing in the file:
+
+| Category    | Is                                                                                                   |
+| ----------- | ---------------------------------------------------------------------------------------------------- |
+| `cots`      | Bought: library parts, and anything with `buy`                                                       |
+| `stock`     | Cut to length from bought stock: `tube` and `shaft`                                                  |
+| `plate`     | Cut from sheet: `plate`                                                                              |
+| `print`     | 3D printed: a shape in ABS, ASA, Onyx, PETG, PLA or TPU, and the library's printed pulleys and belts |
+| `other`     | Made another way: a STEP file, unless you say                                                        |
+| `undecided` | A stand-in. Choose a real part, or say how it's got, before calling the design done                  |
+
+- `"category": "print"` says how a shape or STEP file is made, where that guess is wrong: a nylon plate that's printed, or
+  a STEP file.
+- `"buy": { "name", "vendor", "partNumber", "url" }` makes a shape or STEP file a bought part the library doesn't have.
+  Take its number from the vendor's page, never from memory.
+- `"modified": "Bored to 1/2 in hex"` says what the team does to a bought part. It's still ordered, and is in `modify` too.
+  The checks still use its shape as bought.
+
+`stock` gives the total length of each tube or shaft, with nothing added for the saw or for lengths that don't divide
+evenly, so say that when you tell someone what to order.
 
 ## What `check` finds
 

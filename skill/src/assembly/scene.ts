@@ -3,6 +3,16 @@
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 import type { Report } from "./report.ts";
 
+/** How a part is got: bought, or how the team makes it. */
+export type PartCategory =
+    | "cots"
+    | "stock"
+    | "plate"
+    | "print"
+    | "other"
+    /** A stand-in, for a part nobody has chosen yet. */
+    | "undecided";
+
 export interface SceneModel {
     name: string;
     vendor?: string;
@@ -17,6 +27,9 @@ export interface ScenePart {
     id: string;
     /** What the file calls it, which every copy shares. */
     entry: string;
+    category: PartCategory;
+    /** What's done to it once bought. */
+    modified?: string;
     /** Its index in `models`. */
     model: number;
     /** By pose, its X, Y and Z axes, then its origin in meters. */

@@ -1,3 +1,4 @@
+import { categoryOf, modificationOf } from "./category.ts";
 import { check } from "./checks.ts";
 import type { Assembly } from "./load.ts";
 import type { AssemblyScene, SceneModel } from "./scene.ts";
@@ -16,7 +17,8 @@ export function toScene(
         units: file.units,
         poses,
         models,
-        parts: parts.map(({ id, entry, model }, i) => {
+        parts: parts.map((part, i) => {
+            const { id, entry, model } = part;
             let index = indices.get(model);
             if (index === undefined) {
                 index = models.length;
@@ -36,6 +38,8 @@ export function toScene(
             return {
                 id,
                 entry: entry.id,
+                category: categoryOf(part),
+                modified: modificationOf(part),
                 model: index,
                 placed: Object.fromEntries(
                     frames.map(({ pose, at }) => {
