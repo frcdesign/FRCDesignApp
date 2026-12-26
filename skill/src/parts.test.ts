@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { loadGeometryKernel } from "../../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../part-library.ts";
 import { byPartNumber, find } from "./find.ts";
@@ -7,6 +7,9 @@ import { chosen, getPart } from "./get.ts";
 import { findPart, type PartLibrary, recordOf } from "./library.ts";
 import { command, format } from "./main.ts";
 import { options } from "./options.ts";
+
+// Building parts takes a CI machine far longer, as in the fs project
+vi.setConfig({ testTimeout: 60_000 });
 
 let library: PartLibrary;
 

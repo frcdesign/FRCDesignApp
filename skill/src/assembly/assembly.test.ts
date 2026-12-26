@@ -35,6 +35,9 @@ import { moved, worldOf } from "./world.ts";
 import { serveViewer } from "./serve.ts";
 import { makeShape } from "./shapes.ts";
 
+// Building parts takes a CI machine far longer, as in the fs project
+vi.setConfig({ testTimeout: 60_000 });
+
 const ROOT = resolve(import.meta.dirname, "../../..");
 let library: PartLibrary;
 let loader: Loader;
