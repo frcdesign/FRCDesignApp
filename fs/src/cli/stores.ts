@@ -102,8 +102,8 @@ export function loadStore(files: Files, codeFolder: string, vendor: string): Sto
 }
 
 // Pages selling parts no snapshot names. goBILDA's sold in several pack sizes have no schema.org Product, REV's MAXLift
-// page sells its kits by their pieces, WCP's Tube Plugs page covers two walls with no page of their own, and Swyft's and
-// Last Anvil's stores aren't synced
+// page sells its kits by their pieces, WCP's Tube Plugs page covers two walls with no page of their own, AndyMark's
+// Stealth and Sushi Wheels page names some only in its description, and Swyft's and Last Anvil's stores aren't synced
 const M4_SOCKET_HEAD_LENGTHS = [6, 7, 8, 9, 10, 11, 12, 14, 16];
 const UNLISTED_PAGES: Record<string, Record<string, string>> = {
     GOBILDA: {
@@ -116,12 +116,22 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
         "2801-0004-0008": "https://www.gobilda.com/2801-series-zinc-plated-steel-washer-4mm-id-x-8mm-od/",
         "2812-0004-0007": "https://www.gobilda.com/m4-x-0-7mm-nylock-nut/"
     },
+    ANDYMARK: Object.fromEntries(
+        ["am-2647", "am-2648", "am-3155", "am-3156", "am-3435", "am-3436", "am-3664", "am-3665"].flatMap((sku) =>
+            ["black", "gray"].map((color) => [`${sku}_${color}`, "https://andymark.com/products/stealth-and-sushi-wheels"])
+        )
+    ),
     WCP: Object.fromEntries(["WCP-2065", "WCP-2068"].map((sku) => [sku, "https://wcproducts.com/products/tube-plugs"])),
     REV: Object.fromEntries(
         ["REV-21-2618", "REV-21-2634"].map((sku) => [sku, "https://www.revrobotics.com/MAXLift-Bearing-Blocks/"])
     ),
     SWYFT: Object.fromEntries([
         ...["BRG-1001", "BRG-1002", "BRG-8mm-14mm-01"].map((sku) => [sku, "https://swyftrobotics.com/motion/bearings"]),
+        ...["1.5", "2.5", "3.5", "4.5"].map((size) => [
+            `SR-INTAKEWHEEL-${size}IN-0.5INHEX-02`,
+            "https://swyftrobotics.com/motion/swyft-intake-wheels"
+        ]),
+        ...["4in", "72mm", "96mm"].map((size) => [`SR-FLYWHEEL-${size}`, "https://swyftrobotics.com/motion/steel-flywheels"]),
         ...["01", "11", "12", "13"].map((size) => [`SR-TUBEBLOCK-${size}`, "https://swyftrobotics.com/structure/swyft-tube-endcaps"])
     ]),
     LAI: Object.fromEntries(

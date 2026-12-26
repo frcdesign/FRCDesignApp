@@ -18,7 +18,7 @@ import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
-import { searchUrl } from "../core/lib/pages.ts";
+import { productPage, searchUrl } from "../core/lib/pages.ts";
 import { andymarkPlate, type Cuts, cutsFields, revBillet, revPlate, ttbBillet, ttbPlate, wcpPlate } from "./lib/shapes.ts";
 import { ANDYMARK_POUNDS, REV_GRAMS } from "./lib/weights.ts";
 
@@ -540,7 +540,8 @@ export class Record_ {
             vendor: VENDOR_NAMES[this.sprocket.vendor],
             partNumber: this.sprocket.sku,
             material: materialOf(this.sprocket).name,
-            mass: publishedMass(this.sprocket)
+            mass: publishedMass(this.sprocket),
+            url: sprocketUrl(this.sprocket)
         });
     }
 }
@@ -577,13 +578,18 @@ function boreFields(spec: BoreSpec): string {
     );
 }
 
+/** Where a sprocket is sold: its page in its store's snapshot, or a search of its vendor's site. */
+function sprocketUrl({ vendor, sku }: CatalogPart): string {
+    return productPage(vendor, sku) ?? searchUrl(vendor, sku);
+}
+
 function sprocketFields(sprocket: CatalogPart): string {
     const { plate, rows, hubs, rimInner, cuts } = sprocket.build;
     return fsFields({
         name: string(sprocket.name),
         vendor: string(VENDOR_NAMES[sprocket.vendor]!),
         partNumber: string(sprocket.sku),
-        url: string(searchUrl(sprocket.vendor, sprocket.sku)),
+        url: string(sprocketUrl(sprocket)),
         material: materialOf(sprocket).constant,
         ...publishedMassField(sprocket),
         chainType: `ChainType.${sprocket.chain}`,

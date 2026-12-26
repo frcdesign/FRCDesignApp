@@ -31,10 +31,11 @@ const VENDOR_NAMES: Record<string, string> = {
     TTB: "The Thrifty Bot"
 };
 export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm" });
-// Each belt's pitch, and how far in from the pitch circle Robot pulley has its teeth's tips and roots, in mm
-const BELTS: Record<string, { pitch: number; land: number; root: number }> = {
-    HTD_5MM: { pitch: 5, land: 0.57, root: 1.16 + 1.49 },
-    GT2_3MM: { pitch: 3, land: 0.38, root: 0.73 + 0.87 }
+// Each belt's pitch, how far in from the pitch circle its pulleys' lands are, and their grooves' bottoms
+// (robotPulleyCommon.fs's `getPulleyGroove`), in mm
+const BELTS: Record<string, { pitch: number; land: number; tipDepth: number; tipSpread: number; tipRadius: number }> = {
+    HTD_5MM: { pitch: 5, land: 0.5715, tipDepth: 0.8097, tipSpread: 0.3302, tipRadius: 1.1938 },
+    GT2_3MM: { pitch: 3, land: 0.381, tipDepth: 0.29, tipSpread: 0, tipRadius: 0.925 }
 };
 export const PulleyBore = boreEnum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"]);
 export const PulleyMaterial = new Enum("PulleyMaterial", ["ALUMINUM", "PLASTIC"], { ALUMINUM: "Aluminum", PLASTIC: "Plastic" });
@@ -452,7 +453,9 @@ export class Pulley {
     }
 
     get rootDiameter(): number {
-        return this.pitchDiameter - 2 * BELTS[this.spec.belt]!.root;
+        const { land, tipDepth, tipSpread, tipRadius } = BELTS[this.spec.belt]!;
+        const tipCenter = Math.sqrt((this.pitchDiameter / 2 - land - tipDepth) ** 2 - tipSpread ** 2);
+        return 2 * (tipCenter - tipRadius);
     }
 
     /** From its middle to its ends. */

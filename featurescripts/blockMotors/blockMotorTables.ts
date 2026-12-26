@@ -14,6 +14,7 @@ import { Code } from "../../fs/src/cli/gen.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { productPage } from "../core/lib/pages.ts";
 
 /** A motor's dimensions, in millimeters: its mounting face's center is the origin, its shaft up (+Z). */
 export interface MotorShape {
@@ -52,6 +53,7 @@ const WCP = "West Coast Products";
 const REV = "REV Robotics";
 const VEX = "VEXpro";
 const TTB = "The Thrifty Bot";
+const STORE_IDS: Record<string, string> = { [WCP]: "WCP", [REV]: "REV", [TTB]: "TTB" };
 
 const BOSS = { diameter: 19.05 };
 const FALCON_FLATS = { distance: 29.275, angles: [30, 150, 270] };
@@ -328,7 +330,8 @@ export function manifest(): Record<string, unknown> {
                         values: { motor: id },
                         name: MOTORS[id]!.name,
                         vendor: MOTORS[id]!.vendor,
-                        partNumber: MOTORS[id]!.partNumber
+                        partNumber: MOTORS[id]!.partNumber,
+                        url: productPage(STORE_IDS[MOTORS[id]!.vendor] ?? MOTORS[id]!.vendor, MOTORS[id]!.partNumber)
                     }))
                 }
             ])

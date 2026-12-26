@@ -15,6 +15,7 @@ import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { productPage } from "../core/lib/pages.ts";
 import { kindOf } from "./lib/kinds.ts";
 import { TREADS } from "./lib/treads.ts";
 import { publishedMass } from "./lib/weights.ts";
@@ -197,12 +198,14 @@ export class Record_ {
     ) {}
 
     manifest(): Record<string, unknown> {
+        const url = productPage(this.wheel.vendor, this.wheel.partNumber);
         return {
             values: this.values,
             name: this.wheel.name,
             vendor: VENDORS[this.wheel.vendor]!.fullName,
             ...(this.wheel.partNumber ? { partNumber: this.wheel.partNumber } : {}),
-            material: MATERIALS[this.wheel.material]!.name
+            material: MATERIALS[this.wheel.material]!.name,
+            ...(url === undefined ? {} : { url })
         };
     }
 }

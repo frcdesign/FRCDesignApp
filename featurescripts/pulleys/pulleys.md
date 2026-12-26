@@ -79,7 +79,8 @@ Each pulley is centered on the origin, along Z, and the same each side of its mi
    - a round bore, with a keyway toward +Y where it has one (`keyedOutline`).
 3. Its `holes` (rings of a bolt circle's clearance holes) and `windows` (sectors of an annulus) are cut, windows
    through or from each side down to `floor`.
-4. Its teeth are Robot pulley's profile for its belt (`sketchPulleyProfile`), as a ring united with the hub. The ring
+4. Its teeth are Robot pulley's grooves for its belt, without the clearance it adds for printing
+   (`sketchPulleyGrooves`), as a ring united with the hub. The ring
    reaches 0.25 mm into the hub and halfway into each flange, so they overlap rather than meet face to face, which
    brepkit can't unite. They go on last, as cutting a part with so many faces is slow offline.
 5. A `mateConnector` is at the origin, Z along the axis. A `topMateConnector` and `bottomMateConnector` are on its ends,
@@ -107,10 +108,10 @@ slice without. Every other pulley has its own entry in `SHAPES`.
   - Last Anvil's reinforced pulleys' screw holes, and the molded pulleys' screw holes, pins and sockets;
   - the cavities inside WCP's 9 mm molded pulleys, so their solids are bigger than WCP's. Their mass is WCP's.
 - A slice's windows are one even ring of 12, where WCP's from 48T up are two uneven rows.
-- The teeth are Robot pulley's profile, not each vendor's own. Most parts are within 5% of their models' volume. The
+- The teeth are Robot pulley's grooves (goBILDA's HTD, Gates' GT2), not each vendor's own. Most parts are within 5% of their models' volume. The
   others are:
   - Last Anvil's reinforced 24T (240328) and AndyMark's 39T (am-2361a), 7% over, as their small holes are left out;
-  - The Thrifty Bot's 11T keyed and Falcon ones (TTB-0061, TTB-0062), 7% under;
+  - The Thrifty Bot's 11T keyed and Falcon ones (TTB-0061, TTB-0062), 10% under;
   - WCP's molded ones, over by more, as their cavities are left out.
 - Robot pulley's GT2 12T teeth's tips are only 0.013 mm wide, which brepkit can't unite, so those pulleys' are cut back
   to 10.6 mm (`tipDiameter`).

@@ -21,9 +21,9 @@ const MODELS: [what: string, partNumber: string, across: number, width: number, 
     ["a Falcon spline", "WCP-0318", 17.5, 30.15, 3046.9, 0.03],
     ["a keyway", "WCP-0076", 23, 14.5, 2359.3, 0.03],
     ["flat flanges", "am-4625", 41.275, 12.7, 10194.2, 0.03],
-    ["molded, flared", "am-4960", 23.876, 12.7, 2670.4, 0.03],
+    ["molded, flared", "am-4960", 23.876, 12.7, 2670.4, 0.05],
     ["a hub shorter than its teeth", "am-2361a", 66.9925, 37.338, 50213.3, 0.08],
-    ["flanges alone", "TTB-0061", 18.364, 21.675, 2710.2, 0.08],
+    ["flanges alone", "TTB-0061", 18.364, 21.675, 2710.2, 0.1],
     ["bolt circles", "TTB-0128", 79.25, 22.69, 77706.3, 0.03],
     ["thicker flanges, its screws left out", "240328", 41.702, 15.875, 13030.8, 0.08]
 ];

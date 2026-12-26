@@ -8,7 +8,7 @@ import(path : "pulleys/pulleyTables.gen.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 
-// Each belt's teeth, as Robot pulley draws them
+// Each belt's teeth, as vendors cut them
 const BELT_TYPES = {
         PulleyBelt.HTD_5MM : BeltType._5_MM_HTD,
         PulleyBelt.GT2_3MM : BeltType._3_MM_GT2
@@ -37,7 +37,8 @@ export function buildPulley(context is Context, id is Id, pulley is map) returns
     }
     subtract(context, id + "cut", hub, qUnion(cuts));
 
-    sketchPulleyProfile(context, id + "profile", XY_PLANE, BELT_TYPES[pulley.belt], pulley.teeth, 0 * meter);
+    // Not `sketchPulleyProfile`, whose grooves are a little big, for printing
+    sketchPulleyGrooves(context, id + "profile", XY_PLANE, BELT_TYPES[pulley.belt], pulley.teeth, 0 * meter, 0 * meter);
     // Halfway into its flanges, so they overlap rather than meet face to face
     const teeth = extrudeBothWays(context, id + "teeth", qCreatedBy(id + "profile", EntityType.FACE), 0 * meter,
         pulley.teethHalfWidth + (pulley.flange == undefined ? 0 * meter : pulley.flange.thickness / 2));

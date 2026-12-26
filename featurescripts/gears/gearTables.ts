@@ -17,7 +17,7 @@ import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
-import { searchUrl } from "../core/lib/pages.ts";
+import { productPage, searchUrl } from "../core/lib/pages.ts";
 import { publishedMass } from "./lib/weights.ts";
 
 export const INCH = 0.0254;
@@ -426,10 +426,12 @@ export const LISTINGS = [
 ];
 
 /**
- * Where a gear is sold: the WCP page its catalog lists it under (see `CATALOG`), or a search of its vendor's site for
- * its part number.
+ * Where a gear is sold: its page in its store's snapshot, the WCP page its catalog lists it under (see `CATALOG`), or a
+ * search of its vendor's site for its part number.
  */
 export function gearUrl(listing: Listing): string {
+    const sold = productPage(listing.vendor, listing.partNumber);
+    if (sold !== undefined) return sold;
     if (listing.vendor !== "WCP") return searchUrl(listing.vendor, listing.partNumber);
     const page = (slug: string): string => `https://wcproducts.com/products/${slug}`;
     if (listing.diametralPitch === 10) return page("10dp-gears");
@@ -567,7 +569,8 @@ export class Record_ {
             name: this.gear.listing.title,
             vendor: VENDOR_NAMES[this.gear.listing.vendor],
             partNumber: this.gear.listing.partNumber,
-            material: this.gear.material
+            material: this.gear.material,
+            url: gearUrl(this.gear.listing)
         };
     }
 }

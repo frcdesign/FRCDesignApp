@@ -53,7 +53,7 @@ export function testEveryPulleyFits()
 }
 
 /**
- * A pulley's teeth's roots are where Robot pulley cuts them, its faces step outward inside its flange, its flange
+ * A pulley's teeth's roots are where its grooves (`getPulleyGroove`) bottom out, its faces step outward inside its flange, its flange
  * reaches past its teeth, and its profile goes no further than its ends.
  */
 function expectPulleyFits(pulley is map)
@@ -61,7 +61,9 @@ function expectPulleyFits(pulley is map)
     const beltType = pulley.belt == PulleyBelt.GT2_3MM ? BeltType._3_MM_GT2 : BeltType._5_MM_HTD;
     const belt = getBeltModelInfo(beltType);
     const pitch = getPulleyRadius(getBeltPitch(beltType), pulley.teeth);
-    expectTrue(abs(pulley.rootDiameter / 2 - (pitch - belt.toothOffset - belt.toothRadius)) < 0.001 * millimeter, "Roots off: " ~ pulley.partNumber);
+    const groove = getPulleyGroove(beltType);
+    const root = sqrt((pitch - belt.insideThickness - groove.tipDepth) ^ 2 - groove.tipSpread ^ 2) - groove.tipRadius;
+    expectTrue(abs(pulley.rootDiameter / 2 - root) < 0.001 * millimeter, "Roots off: " ~ pulley.partNumber);
     if (pulley.flange != undefined)
     {
         expectTrue(pulley.flange.diameter / 2 > pitch - belt.insideThickness, "Flange inside the teeth: " ~ pulley.partNumber);
