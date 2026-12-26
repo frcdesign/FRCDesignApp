@@ -1,8 +1,10 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
+import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type { Finding } from "../../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type { CommentStore } from "../comments";
 import { dragAction, wheelZoomsInToward } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
 
@@ -16,7 +18,7 @@ const tight = (copy: number): Finding => ({
 });
 
 /** A plate, and an arm holding two screws. */
-function show(findings: Finding[] = []) {
+function show(findings: Finding[] = [], comments?: CommentStore) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
     const scene = {
@@ -71,6 +73,7 @@ function show(findings: Finding[] = []) {
                 { file: "arm.assembly.json", name: "Arm" }
             ]}
             onOpen={onOpen}
+            comments={comments}
         />
     );
     return onOpen;
@@ -154,5 +157,62 @@ it("moves the view as each program does", () => {
     );
     expect(wheelZoomsInToward({ program: "inventor", isWheelReversed })).toBe(
         false
+    );
+});
+
+it("comments on what's picked, by the name its copies share", async () => {
+    const add = vi.fn(() => Promise.resolve());
+    show([], { comments: [], add, reply: vi.fn(), pictureUrl: () => "" });
+    expand("arm");
+    fireEvent.click(row("screws"));
+    fireEvent.click(screen.getByText("Comment"));
+    fireEvent.change(screen.getByPlaceholderText("What should change?"), {
+        target: { value: "Use longer ones" }
+    });
+    fireEvent.click(screen.getByText("Comment"));
+    await waitFor(() =>
+        expect(add).toHaveBeenCalledWith(
+            expect.objectContaining({
+                text: "Use longer ones",
+                parts: ["arm/screws"],
+                pose: "start"
+            })
+        )
+    );
+    expect(await screen.findByText("No comments yet")).toBeDefined();
+});
+
+it("shows a comment's parts and replies, and resolves it", async () => {
+    const at = "2026-12-01T12:00:00.000Z";
+    const comment: PlacedComment = {
+        id: "abcdefgh",
+        file: "robot.assembly.json",
+        status: "open",
+        parts: ["arm/screws"],
+        hasPicture: false,
+        messages: [
+            { by: "team", at, text: "Too short" },
+            { by: "ai", at: "2026-12-01T12:01:00.000Z", text: "Which ones?" }
+        ]
+    };
+    const reply = vi.fn(() => Promise.resolve());
+    show([], {
+        comments: [comment],
+        add: vi.fn(),
+        reply,
+        pictureUrl: () => ""
+    });
+    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(screen.getByText("Too short"));
+    expect(screen.getByText("Which ones?")).toBeDefined();
+    expect(screen.getByText("AI")).toBeDefined();
+    expect(screen.getByText("Hide")).toBeDefined();
+
+    fireEvent.click(screen.getByText("Resolve"));
+    await waitFor(() =>
+        expect(reply).toHaveBeenCalledWith(comment, {
+            status: "resolved",
+            text: undefined
+        })
     );
 });

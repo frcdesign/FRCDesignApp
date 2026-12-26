@@ -11,8 +11,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 
 ## Invariants
 
-- The file is the whole design: nothing about it is kept anywhere else, and the
-  viewer only reads it.
+- The file is the whole design: nothing about it is kept anywhere else. The
+  viewer writes comments, in the folder beside it, and never the design.
 - `format` is 1. A file saved today must load, and mean the same, in every later
   version: add fields, and give a changed meaning a new `format`.
 - A field, name or choice it doesn't know is an error, never ignored.
@@ -27,7 +27,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - A consideration is only accepted with its `state`, so a reason lasts no longer
   than the parts it was about.
 - The local viewer listens on this computer alone, and answers only requests made
-  to it by that name, so no website can read a team's design.
+  to it by that name, so no website can read a team's design. It saves only what
+  its own page sends.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
 - The viewer hosted in the app (not built yet) requires signing in to Onshape.
@@ -35,6 +36,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 
 ## Decisions
 
+- **Comments are a file each, in the team's repository.** Two people commenting
+  at once don't conflict, and they reach teammates and agents as the design does.
+- **A drawing also picks out parts.** An agent gets their names along with the
+  picture, since names are what it can edit.
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
   on the left at any width, and its mouse controls are Onshape's unless someone
   picks another program's.

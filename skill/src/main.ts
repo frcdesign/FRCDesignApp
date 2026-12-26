@@ -5,6 +5,13 @@ import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
 import { RenderError } from "../../fs/src/cli/render-part.ts";
 import { byPartNumber, find } from "./find.ts";
 import { check } from "./assembly/checks.ts";
+import {
+    addComment,
+    checkParts,
+    commentsIn,
+    picturePath,
+    replyTo
+} from "./assembly/comments.ts";
 import { billOfMaterials, describe } from "./assembly/describe.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
@@ -28,7 +35,10 @@ const USAGE = `Usage:
   parts assembly check <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly bom <file>
-  parts assembly view <file> [--port 4310]`;
+  parts assembly view <file> [--port 4310]
+  parts assembly comments <file> [--all]
+  parts assembly comment <file> <text> [--on PART,PART]
+  parts assembly reply <file> <comment> <text> [--resolve]`;
 
 export interface Installed {
     library: PartLibrary;
@@ -109,7 +119,7 @@ export async function command(
             return answer;
         }
         case "assembly": {
-            const [action, path, only] = rest;
+            const [action, path, only, text] = rest;
             if (!path) throw new PartsError(USAGE);
             checkView(values.view);
             await loadKernel();
@@ -125,10 +135,64 @@ export async function command(
             }
             const assembly = loader.load(path);
             switch (action) {
-                case "check":
-                    return check(assembly);
+                case "check": {
+                    const comments = commentsIn(assembly, resolve(path));
+                    return {
+                        ...check(assembly),
+                        openComments: comments.filter(
+                            ({ status }) => status === "open"
+                        ).length
+                    };
+                }
                 case "bom":
                     return billOfMaterials(assembly);
+                case "comments": {
+                    const all = commentsIn(assembly, resolve(path));
+                    const shown = all.filter(
+                        ({ status }) => values.all || status === "open"
+                    );
+                    return {
+                        open: all.filter(({ status }) => status === "open")
+                            .length,
+                        comments: shown.map(
+                            ({ path, id, status, parts, pose, messages }) => ({
+                                id,
+                                file: path,
+                                status,
+                                parts,
+                                pose,
+                                picture: picturePath(path, id),
+                                messages
+                            })
+                        )
+                    };
+                }
+                case "comment": {
+                    if (!only) throw new PartsError(USAGE);
+                    const parts = values.on?.split(",") ?? [];
+                    checkParts(assembly, parts);
+                    return addComment(
+                        resolve(path),
+                        { text: only, parts },
+                        "ai"
+                    );
+                }
+                case "reply": {
+                    if (!only || !text) throw new PartsError(USAGE);
+                    // One on an assembly inside this one is kept with that
+                    const on = commentsIn(assembly, resolve(path)).find(
+                        ({ id }) => id === only
+                    );
+                    return replyTo(
+                        on?.path ?? resolve(path),
+                        only,
+                        {
+                            text,
+                            status: values.resolve ? "resolved" : undefined
+                        },
+                        "ai"
+                    );
+                }
                 case "show": {
                     const shown = describe(assembly, values.pose, only);
                     const folder = resolve(values.out);
@@ -164,7 +228,10 @@ function parse(argv: readonly string[]) {
                 out: { type: "string", default: "parts" },
                 view: { type: "string", default: "iso" },
                 pose: { type: "string", default: "start" },
-                port: { type: "string", default: "4310" }
+                port: { type: "string", default: "4310" },
+                on: { type: "string" },
+                all: { type: "boolean", default: false },
+                resolve: { type: "boolean", default: false }
             }
         });
     } catch (error) {

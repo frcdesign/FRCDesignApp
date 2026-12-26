@@ -25,6 +25,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly show <file>`             | A picture of it, and where each part is                           |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                       |
 | `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
+| `assembly comments <file>`         | What people asked for on that page, with their drawings           |
 
 `list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.
 `get` writes to `./parts`, or `--out DIR`. Its picture is from `--view iso`, or `front`, `back`, `left`, `right`, `top`,
@@ -51,7 +52,8 @@ number. Don't quote a size, mass or part number from memory for a part the libra
 
 To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
 change. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
-other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it.
+other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
+`comments` if `check` counts any as open.
 
 ## Block parts
 

@@ -15,8 +15,9 @@ import {
     useTree
 } from "@mantine/core";
 import { useLocalStorage } from "@mantine/hooks";
-import { CornersOutIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, CornersOutIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
+import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type { Finding } from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyDocument,
@@ -26,12 +27,17 @@ import type {
 import { STATUS_COLOR } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import type { Pin } from "../assembly-stage";
+import { type CommentStore, namesOf, partsOf, type Stroke } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
 import { instanceTree, rowsWithin } from "../instance-tree";
 import { DEFAULT_MOUSE_CONTROLS } from "../mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
+import { CommentEditor } from "./comment-editor";
+import { CommentsList } from "./comments-list";
+import { DrawingLayer } from "./drawing-layer";
 import { FindingsList } from "./findings-list";
 import { InstanceList } from "./instance-list";
 import { MouseSettings } from "./mouse-settings";
@@ -45,6 +51,8 @@ interface AssemblyViewerProps {
     /** The top assembly, then each inside it. */
     documents: AssemblyDocument[];
     onOpen: (file: string) => void;
+    /** None where comments can't be kept. */
+    comments?: CommentStore;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -53,13 +61,20 @@ const NONE: ReadonlySet<string> = new Set();
 
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
-    const { scene, file, documents, onOpen, notice } = props;
+    const { scene, file, documents, onOpen, comments, notice } = props;
     const canvasRef = useRef<CanvasHandle>(null);
     const [chosenPose, setChosenPose] = useState(scene.poses[0]);
     const [selected, setSelected] = useState(NONE);
     const [hidden, setHidden] = useState(NONE);
     const [isGhosted, setIsGhosted] = useState(false);
-    const [chosenCategory, setCategory] = useState<PartCategory>();
+    const [tab, setTab] = useState<string | null>("instances");
+    const [activeComment, setActiveComment] = useState<string>();
+    /** What was last clicked, and where on it. */
+    const [touched, setTouched] = useState<Pin>();
+    /** The comment being written, by the lines drawn for it. */
+    const [draft, setDraft] = useState<Stroke[]>();
+    const [isDrawing, setIsDrawing] = useState(false);
+    const [chosenCategory, setChosenCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useLocalStorage({
         key: "assembly-viewer-mouse",
         defaultValue: DEFAULT_MOUSE_CONTROLS
@@ -105,8 +120,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         );
         setIsGhosted(false);
     };
-    const pick = (id: string | undefined, isAdding: boolean) => {
+    const pick = (id: string | undefined, isAdding: boolean, at: Pin["at"]) => {
         if (id) {
+            setTouched({ part: id, at });
             select([id], isAdding);
             tree.scrollTo(id);
         } else if (!isAdding) select([]);
@@ -118,16 +134,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const showFindings = (findings: Finding[]) => {
         const [{ pose: findingPose }] = findings;
         const names = [...new Set(findings.flatMap(({ parts }) => parts))];
-        const ids = parts
-            .filter(({ id, entry }) =>
-                names.some(
-                    (name) =>
-                        name === id ||
-                        name === entry ||
-                        entry.startsWith(`${name}/`)
-                )
-            )
-            .map(({ id }) => id);
+        const ids = partsOf(parts, names).map(({ id }) => id);
         select(ids);
         setIsGhosted(ids.length > 0);
         setHiddenParts(ids, false);
@@ -138,7 +145,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         const ids = parts
             .filter((part) => part.category === value)
             .map(({ id }) => id);
-        setCategory(value);
+        setChosenCategory(value);
         select(ids);
         setIsGhosted(ids.length > 0);
         // Its parts can be inside assemblies that are closed
@@ -147,6 +154,73 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                 Object.fromEntries(scene.assemblies.map(({ id }) => [id, true]))
             );
         }
+    };
+    const pins = useMemo(
+        () =>
+            openOf(comments).flatMap((comment, i) =>
+                comment.parts.length
+                    ? [
+                          {
+                              key: comment.id,
+                              part: comment.parts[0],
+                              at: comment.pin,
+                              content: i + 1,
+                              onClick: () => {
+                                  setTab("comments");
+                                  setActiveComment(comment.id);
+                              }
+                          }
+                      ]
+                    : []
+            ),
+        [comments]
+    );
+    const showComment = (comment: PlacedComment | undefined) => {
+        setActiveComment(comment?.id);
+        if (!comment) return;
+        const ids = partsOf(parts, comment.parts).map(({ id }) => id);
+        select(ids);
+        setHiddenParts(ids, false);
+        // One on an assembly inside this has its own poses and axes
+        if (comment.file !== file) return;
+        if (comment.pose && scene.poses.includes(comment.pose)) {
+            setChosenPose(comment.pose);
+        }
+        if (comment.view) canvasRef.current?.lookFrom(comment.view);
+    };
+    const draw = (stroke: Stroke) => {
+        setDraft([...(draft ?? []), stroke]);
+        const circled = canvasRef.current?.partsUnder(stroke) ?? [];
+        if (circled.length && !selected.has(touched?.part ?? "")) {
+            setTouched({ part: circled[0] });
+        }
+        select([...new Set([...selected, ...circled])]);
+    };
+    const closeDraft = () => {
+        setDraft(undefined);
+        setIsDrawing(false);
+    };
+    const saveComment = async (text: string) => {
+        const names = namesOf(parts, selected);
+        const isPinned = touched && names.includes(touched.part);
+        await comments?.add({
+            text,
+            // Its pin is on the first
+            parts: isPinned
+                ? [
+                      touched.part,
+                      ...names.filter((name) => name !== touched.part)
+                  ]
+                : names,
+            pin: isPinned ? touched.at : undefined,
+            pose,
+            view: canvasRef.current?.view(),
+            picture: draft?.length
+                ? canvasRef.current?.picture(draft)
+                : undefined
+        });
+        closeDraft();
+        setTab("comments");
     };
     const hide = () => {
         setHiddenParts([...selected], true);
@@ -162,7 +236,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     return (
         <Splitter className={styles.viewer}>
             <Splitter.Pane
-                defaultSize="20rem"
+                defaultSize="24rem"
                 min="10rem"
                 max="50%"
                 collapsible
@@ -196,7 +270,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         </Group>
                         {notice}
                     </Stack>
-                    <Tabs defaultValue="instances" className={styles.tabs}>
+                    <Tabs
+                        value={tab}
+                        onChange={setTab}
+                        className={styles.tabs}
+                        classNames={{ tab: styles.tab }}
+                    >
                         <Tabs.List grow>
                             <Tabs.Tab value="instances">
                                 {m.assemblyViewerInstances()}
@@ -222,6 +301,23 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             >
                                 {m.assemblyViewerProblems()}
                             </Tabs.Tab>
+                            {comments && (
+                                <Tabs.Tab
+                                    value="comments"
+                                    rightSection={
+                                        openOf(comments).length > 0 && (
+                                            <Badge
+                                                color={StatusColor.INFO}
+                                                miw="fit-content"
+                                            >
+                                                {openOf(comments).length}
+                                            </Badge>
+                                        )
+                                    }
+                                >
+                                    {m.assemblyViewerComments()}
+                                </Tabs.Tab>
+                            )}
                         </Tabs.List>
                         <Tabs.Panel value="instances" className={styles.list}>
                             <InstanceList
@@ -242,6 +338,18 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 onShow={showFindings}
                             />
                         </Tabs.Panel>
+                        {comments && (
+                            <Tabs.Panel
+                                value="comments"
+                                className={styles.list}
+                            >
+                                <CommentsList
+                                    store={comments}
+                                    active={activeComment}
+                                    onShow={showComment}
+                                />
+                            </Tabs.Panel>
+                        )}
                     </Tabs>
                 </div>
             </Splitter.Pane>
@@ -253,7 +361,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         shown={shown}
                         mouse={mouse}
                         onPick={pick}
+                        pins={pins}
                     />
+                    {(isDrawing || (draft?.length ?? 0) > 0) && (
+                        <DrawingLayer strokes={draft ?? []} onDraw={draw} />
+                    )}
                     <div className={styles.controls}>
                         {scene.poses.length > 1 && (
                             <SegmentedControl
@@ -270,7 +382,37 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 }))}
                             />
                         )}
-                        {picked.length > 0 && (
+                        {draft && (
+                            <Card
+                                bottom={0}
+                                left={0}
+                                w="min(24rem, calc(100% - 7rem))"
+                                padding="sm"
+                                shadow="md"
+                            >
+                                <CommentEditor
+                                    names={namesOf(parts, selected)}
+                                    onRemove={(name) =>
+                                        select(
+                                            partsOf(parts, [name]).map(
+                                                ({ id }) => id
+                                            ),
+                                            true
+                                        )
+                                    }
+                                    isDrawing={isDrawing}
+                                    onDrawing={setIsDrawing}
+                                    onUndo={
+                                        draft.length
+                                            ? () => setDraft(draft.slice(0, -1))
+                                            : undefined
+                                    }
+                                    onSave={saveComment}
+                                    onCancel={closeDraft}
+                                />
+                            </Card>
+                        )}
+                        {picked.length > 0 && !draft && (
                             <Card
                                 bottom={0}
                                 left={0}
@@ -286,6 +428,14 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     <Button size="compact-sm" onClick={hide}>
                                         {m.assemblyViewerHide()}
                                     </Button>
+                                    {comments && (
+                                        <Button
+                                            size="compact-sm"
+                                            onClick={() => setDraft([])}
+                                        >
+                                            {m.assemblyViewerComment()}
+                                        </Button>
+                                    )}
                                 </Group>
                             </Card>
                         )}
@@ -297,6 +447,19 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 >
                                     {m.assemblyViewerShowAll()}
                                 </Button>
+                            )}
+                            {comments && !draft && (
+                                <Tooltip label={m.assemblyViewerComment()}>
+                                    <ActionIcon
+                                        variant="default"
+                                        size="lg"
+                                        onClick={() => setDraft([])}
+                                    >
+                                        <ChatCircleIcon
+                                            size={IconSize.MEDIUM}
+                                        />
+                                    </ActionIcon>
+                                </Tooltip>
                             )}
                             <MouseSettings mouse={mouse} onChange={setMouse} />
                             <Tooltip label={m.assemblyViewerFit()}>
@@ -314,4 +477,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             </Splitter.Pane>
         </Splitter>
     );
+}
+
+function openOf(store: CommentStore | undefined): PlacedComment[] {
+    return (store?.comments ?? []).filter(({ status }) => status === "open");
 }

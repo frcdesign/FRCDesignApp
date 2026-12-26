@@ -1,8 +1,10 @@
 import { Center, Loader } from "@mantine/core";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
+import type { PlacedComment } from "../../../skill/src/assembly/comment.ts";
 import type { SceneUpdate } from "../../../skill/src/assembly/scene.ts";
 import { Callout } from "../components/callout";
 import { AssemblyViewer } from "../features/assemblies/components/assembly-viewer";
+import type { CommentStore } from "../features/assemblies/comments";
 import { Status } from "../lib/status";
 import { m } from "../paraglide/messages";
 import { FileError } from "./file-error";
@@ -18,10 +20,16 @@ export function LocalViewer(): ReactNode {
     const [file, setFile] = useState<string | undefined>(undefined);
     /** How many times it's been told the files changed. */
     const [changes, setChanges] = useState(0);
+    const [commented, setCommented] = useState(0);
+    const [comments, setComments] = useState<PlacedComment[]>([]);
+    const shownFile = shown?.file;
 
     useEffect(() => {
         const source = new EventSource("/changes");
-        source.onmessage = () => setChanges((count) => count + 1);
+        source.onmessage = ({ data }) => {
+            if (data === "comments") setCommented((count) => count + 1);
+            else setChanges((count) => count + 1);
+        };
         // Opened again after a stop, when what it shows may be old
         source.onopen = () => {
             setIsStopped(false);
@@ -54,6 +62,31 @@ export function LocalViewer(): ReactNode {
         return () => abort.abort();
     }, [file, changes]);
 
+    useEffect(() => {
+        if (shownFile === undefined) return;
+        const abort = new AbortController();
+        send(shownFile, "", undefined, abort.signal)
+            .then(setComments)
+            .catch((error: unknown) => {
+                if (!abort.signal.aborted) console.error(error);
+            });
+        return () => abort.abort();
+    }, [shownFile, commented, changes]);
+    const store = useMemo(
+        (): CommentStore => ({
+            comments,
+            add: async (comment) =>
+                setComments(await send(shownFile ?? "", "", comment)),
+            reply: async ({ file, id }, reply) => {
+                await send(file, `/${id}`, reply);
+                setComments(await send(shownFile ?? "", ""));
+            },
+            pictureUrl: ({ file, id }) =>
+                `/pictures/${id}?file=${encodeURIComponent(file)}`
+        }),
+        [comments, shownFile]
+    );
+
     if (shown === undefined) {
         return (
             <Center h="100dvh" p="md">
@@ -72,8 +105,31 @@ export function LocalViewer(): ReactNode {
                 key={shown.file}
                 {...shown}
                 onOpen={setFile}
+                comments={store}
                 notice={notice}
             />
         </div>
     );
+}
+
+/** Asks for an assembly's comments, after saving one or a reply if there's a body. */
+async function send(
+    file: string,
+    path: string,
+    body?: object,
+    signal?: AbortSignal
+): Promise<PlacedComment[]> {
+    const response = await fetch(
+        `/comments${path}?file=${encodeURIComponent(file)}`,
+        {
+            signal,
+            ...(body && {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(body)
+            })
+        }
+    );
+    if (!response.ok) throw new Error(await response.text());
+    return (await response.json()) as PlacedComment[];
 }

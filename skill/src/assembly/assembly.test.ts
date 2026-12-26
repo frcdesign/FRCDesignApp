@@ -1,8 +1,25 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+    existsSync,
+    mkdtempSync,
+    readFileSync,
+    rmSync,
+    writeFileSync
+} from "node:fs";
 import { get } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import {
+    afterAll,
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi
+} from "vitest";
+import type { PartLibrary } from "../library.ts";
+import { command } from "../main.ts";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { partLibrary } from "../../part-library.ts";
@@ -10,16 +27,19 @@ import { check } from "./checks.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { Loader } from "./load.ts";
 import type { SceneUpdate } from "./scene.ts";
+import type { PlacedComment } from "./comment.ts";
+import { commentsFolder } from "./comments.ts";
 import { serveViewer } from "./serve.ts";
 import { makeShape } from "./shapes.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
+let library: PartLibrary;
 let loader: Loader;
 let folder: string;
 
 beforeAll(async () => {
     folder = mkdtempSync(join(tmpdir(), "assembly-"));
-    const [library] = await Promise.all([
+    [library] = await Promise.all([
         partLibrary(ROOT, "test", [
             "bearings",
             "blockMotors",
@@ -1138,5 +1158,120 @@ describe("a robot's electronics", () => {
         expect(shared).toEqual([
             expect.stringMatching(/^max is wired to neo and vortex/)
         ]);
+    });
+});
+
+describe("comments", () => {
+    const PNG = Buffer.from("89504e470d0a1a0a", "hex").toString("base64");
+    const write = (name: string, parts: object) =>
+        save(
+            `${name}.assembly.json`,
+            JSON.stringify({ format: 1, name, units: "in", parts })
+        );
+    const run = (...argv: string[]) =>
+        command(["assembly", ...argv], {
+            library,
+            viewerPage: () => "",
+            loadKernel: () => undefined
+        });
+    let robot: string;
+    let viewer: Awaited<ReturnType<typeof serveViewer>>;
+    const post = (path: string, body: object, origin?: string) => {
+        const { origin: own } = new URL(viewer.url);
+        return fetch(`${viewer.url}${path}`, {
+            method: "POST",
+            headers: { origin: origin ?? own },
+            body: JSON.stringify(body)
+        });
+    };
+    const comments = async () =>
+        (await (
+            await fetch(`${viewer.url}comments`)
+        ).json()) as PlacedComment[];
+
+    beforeEach(async () => {
+        write("grip", { base: plate() });
+        robot = write("bot", {
+            base: plate(),
+            left: { assembly: "grip.assembly.json", at: [0, 0, 5] },
+            right: { assembly: "grip.assembly.json", at: [0, 0, 9] }
+        });
+        viewer = await serveViewer(loader, robot, "", 0);
+    });
+    afterEach(() => {
+        viewer.close();
+        for (const name of ["bot", "grip"]) {
+            rmSync(join(folder, `${name}.comments`), {
+                recursive: true,
+                force: true
+            });
+        }
+    });
+
+    it("go from the team to the AI and back, without changing the design", async () => {
+        const design = readFileSync(robot, "utf-8");
+        await post("comments", {
+            text: "Make this thicker",
+            parts: ["base"],
+            pin: [0, 0, 0.1],
+            picture: PNG
+        });
+        const listed = (await run("comments", robot)) as {
+            comments: { id: string; picture: string; parts: string[] }[];
+        };
+        const [{ id, picture, parts }] = listed.comments;
+        expect(parts).toEqual(["base"]);
+        expect(readFileSync(picture).toString("base64")).toBe(PNG);
+        expect(await run("check", robot)).toMatchObject({ openComments: 1 });
+
+        await run("reply", robot, id, "Now 3/8 in", "--resolve");
+        expect(await run("comments", robot)).toEqual({ open: 0, comments: [] });
+        expect(await comments()).toMatchObject([
+            {
+                status: "resolved",
+                hasPicture: true,
+                messages: [
+                    { by: "team", text: "Make this thicker" },
+                    { by: "ai", text: "Now 3/8 in" }
+                ]
+            }
+        ]);
+        await post(`comments/${id}`, { status: "open" });
+        expect(await run("check", robot)).toMatchObject({ openComments: 1 });
+        expect(readFileSync(robot, "utf-8")).toBe(design);
+    });
+
+    it("on an assembly are seen, and answered, from the one it's in", async () => {
+        const grip = join(folder, "grip.assembly.json");
+        await run("comment", grip, "Is this strong enough?", "--on", "base");
+        const [comment] = await comments();
+        expect(comment).toMatchObject({
+            file: "grip.assembly.json",
+            parts: ["left/base"]
+        });
+        await run("reply", robot, comment.id, "Yes");
+        expect((await comments())[0].messages).toHaveLength(2);
+        expect(existsSync(commentsFolder(robot))).toBe(false);
+        await expect(run("comment", grip, "Hm", "--on", "lid")).rejects.toThrow(
+            "No part lid"
+        );
+    });
+
+    it("are written only by the viewer's own page, and only as comments", async () => {
+        const comment = { text: "Hello", parts: [] };
+        const status = async (response: Promise<Response>) =>
+            (await response).status;
+        expect(
+            await status(post("comments", comment, "http://elsewhere.example"))
+        ).toBe(403);
+        const refused = [
+            post("comments?file=../other.json", comment),
+            post("comments", { ...comment, picture: "bm90IGEgcG5n" }),
+            post("comments", { ...comment, text: " " }),
+            post("comments/abcdefgh", { text: "Hello" })
+        ];
+        for (const each of refused) expect(await status(each)).toBe(400);
+        expect(await status(post("comments/..%2Fbot", comment))).toBe(404);
+        expect(await comments()).toEqual([]);
     });
 });

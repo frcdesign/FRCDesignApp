@@ -23,6 +23,8 @@ import type {
     AssemblyScene,
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
+import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
+import type { Stroke } from "./comments";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
 import {
     DEFAULT_MOUSE_CONTROLS,
@@ -47,6 +49,8 @@ const MOVE_MS = 300;
 /** Further than this and a press is a drag, in pixels. */
 const CLICK_SLOP = 4;
 const MARGIN = 1.15;
+/** How many points across a circle are tried for parts. */
+const SAMPLES = 24;
 
 export interface StageColors extends CubeColors {
     selected: string;
@@ -59,6 +63,14 @@ export interface Shown {
     hidden: ReadonlySet<string>;
     /** Whether the rest is see-through, for what's selected to show behind it. */
     isGhosted: boolean;
+}
+
+/** A comment's marker, which the stage keeps over its part. */
+export interface Pin {
+    /** The part's id, or its entry's. */
+    part: string;
+    /** In the part's own axes. Its middle without. */
+    at?: [number, number, number];
 }
 
 interface PlacedPart {
@@ -100,6 +112,7 @@ export class AssemblyStage {
     private models: Group[] = [];
     private parts: PlacedPart[] = [];
     private shown: Shown | undefined;
+    private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
     private pressedAt: Vector2 | undefined;
     private moving = 0;
@@ -115,7 +128,9 @@ export class AssemblyStage {
         /** `isAdding` when it's to go with what's already picked. */
         private readonly onPick: (
             id: string | undefined,
-            isAdding: boolean
+            isAdding: boolean,
+            /** Where on it, in its own axes. */
+            at: [number, number, number] | undefined
         ) => void
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
@@ -211,6 +226,87 @@ export class AssemblyStage {
         this.queue();
     }
 
+    /** Keeps each element over its pin's part from now on. */
+    setPins(pins: { pin: Pin; element: HTMLElement }[]): void {
+        this.pins = pins;
+        this.queue();
+    }
+
+    view(): CommentView {
+        const { target } = this.controls;
+        return {
+            direction: this.direction().toArray(),
+            target: target.toArray(),
+            height: this.span / this.camera.zoom
+        };
+    }
+
+    lookFrom({ direction, target, height }: CommentView): void {
+        this.look(
+            new Vector3(...direction),
+            new Vector3(...target),
+            this.span / height,
+            true
+        );
+    }
+
+    /** A picture of what's shown, without the cube, to draw on. */
+    picture(background: string): HTMLCanvasElement {
+        const { domElement } = this.renderer;
+        const picture = document.createElement("canvas");
+        picture.width = domElement.width;
+        picture.height = domElement.height;
+        const context = picture.getContext("2d")!;
+        context.fillStyle = background;
+        context.fillRect(0, 0, picture.width, picture.height);
+        // What's drawn is gone once this returns to the browser
+        this.renderer.render(this.scene, this.camera);
+        context.drawImage(domElement, 0, 0);
+        this.queue();
+        return picture;
+    }
+
+    /** The parts a line goes around, the most seen first, or the one it points at if it goes around nothing. */
+    partsUnder(stroke: Stroke): string[] {
+        const xs = stroke.map(([x]) => x);
+        const ys = stroke.map(([, y]) => y);
+        const [left, right] = [Math.min(...xs), Math.max(...xs)];
+        const [top, bottom] = [Math.min(...ys), Math.max(...ys)];
+        const [first, last] = [stroke[0], stroke.at(-1)!];
+        const gap = Math.hypot(first[0] - last[0], first[1] - last[1]);
+        if (gap > Math.hypot(right - left, bottom - top) * 0.4) {
+            const hit = this.hitAt(last[0], last[1]) ?? this.hitAt(...first);
+            return hit ? [hit.id] : [];
+        }
+        const hits = new Map<string, number>();
+        for (let i = 0; i < SAMPLES; i++) {
+            for (let k = 0; k < SAMPLES; k++) {
+                const x = left + ((right - left) * (i + 0.5)) / SAMPLES;
+                const y = top + ((bottom - top) * (k + 0.5)) / SAMPLES;
+                if (!isInside(stroke, x, y)) continue;
+                const hit = this.hitAt(x, y);
+                if (hit) hits.set(hit.id, (hits.get(hit.id) ?? 0) + 1);
+            }
+        }
+        // What's behind the parts someone circles reaches far past the circle
+        const centered = [...hits.keys()]
+            .sort((a, b) => hits.get(b)! - hits.get(a)!)
+            .filter((id) => {
+                const { object } = this.parts.find(
+                    ({ part }) => part.id === id
+                )!;
+                const middle = new Box3()
+                    .setFromObject(object)
+                    .getCenter(new Vector3());
+                return isInside(stroke, ...this.toPixels(middle));
+            });
+        if (centered.length || !hits.size) return centered;
+        const most = Math.max(...hits.values());
+        return [...hits]
+            .filter(([, count]) => count === most)
+            .map(([id]) => id);
+    }
+
     /** Fits what's shown, or some of it, to the canvas, turning to a view if it's given one. */
     fit(isAnimated = true, only?: ReadonlySet<string>, from?: Vector3): void {
         const around = new Box3();
@@ -282,8 +378,33 @@ export class AssemblyStage {
                 this.camera.quaternion
             );
             this.cube.draw(this.renderer, this.direction(), up);
+            this.placePins();
         });
     };
+
+    private placePins(): void {
+        for (const { pin, element } of this.pins) {
+            const on = this.parts.find(
+                ({ part }) => part.id === pin.part || part.entry === pin.part
+            );
+            const isShown = on?.object.visible ?? false;
+            element.style.visibility = isShown ? "visible" : "hidden";
+            if (!on || !isShown) continue;
+            const { object } = on;
+            object.updateWorldMatrix(true, false);
+            const at = pin.at
+                ? object.localToWorld(new Vector3(...pin.at))
+                : new Box3().setFromObject(object).getCenter(new Vector3());
+            const [x, y] = this.toPixels(at);
+            element.style.transform = `translate(${x}px, ${y}px) translateY(-100%)`;
+        }
+    }
+
+    private toPixels(at: Vector3): [number, number] {
+        const { x, y } = at.clone().project(this.camera);
+        const { clientWidth, clientHeight } = this.box;
+        return [((x + 1) / 2) * clientWidth, ((1 - y) / 2) * clientHeight];
+    }
 
     private readonly resize = () => {
         const { clientWidth, clientHeight } = this.box;
@@ -441,12 +562,22 @@ export class AssemblyStage {
             this.fit(true, undefined, view.normalize());
             return;
         }
+        const hit = this.hitAt(at.x, at.y);
+        this.onPick(
+            hit?.id,
+            event.ctrlKey || event.metaKey || event.shiftKey,
+            hit?.at
+        );
+    };
+
+    /** The part at a point of the canvas, and where on it in its own axes. */
+    private hitAt(
+        x: number,
+        y: number
+    ): { id: string; at: [number, number, number] } | undefined {
         const { clientWidth, clientHeight } = this.box;
         this.raycaster.setFromCamera(
-            new Vector2(
-                (at.x / clientWidth) * 2 - 1,
-                1 - (at.y / clientHeight) * 2
-            ),
+            new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),
             this.camera
         );
         // Lines are hit from metres away, so only faces count
@@ -459,11 +590,13 @@ export class AssemblyStage {
                 )
             );
         const [hit] = this.raycaster.intersectObjects(faces, false);
-        this.onPick(
-            hit?.object.userData.part as string | undefined,
-            event.ctrlKey || event.metaKey || event.shiftKey
-        );
-    };
+        if (!hit) return undefined;
+        const { object, point } = hit;
+        return {
+            id: object.userData.part as string,
+            at: object.parent!.worldToLocal(point.clone()).toArray()
+        };
+    }
 }
 
 /** Runs `step` from 0 to 1, easing out. Each frame's id goes to `onFrame`, to cancel it by. */
@@ -478,4 +611,17 @@ function animate(
         if (part < 1) onFrame(requestAnimationFrame(next));
     };
     return requestAnimationFrame(next);
+}
+
+/** Whether a point is within a line, its ends joined. */
+function isInside(stroke: Stroke, x: number, y: number): boolean {
+    let isIn = false;
+    stroke.forEach(([ax, ay], i) => {
+        const [bx, by] = stroke[(i + 1) % stroke.length];
+        const isAcross = ay > y !== by > y;
+        if (isAcross && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) {
+            isIn = !isIn;
+        }
+    });
+    return isIn;
 }
