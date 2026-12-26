@@ -16,6 +16,7 @@ import {
     sourceEvaluator
 } from "../../fs/src/cli/render-part.ts";
 import {
+    type Electrical,
     type Part,
     type PartLibrary,
     PartsError,
@@ -55,6 +56,8 @@ export interface PartInfo {
     centerOfMassMm?: Vec3;
     connectors: Connector[];
     threads?: unknown;
+    /** An electronic device's: its terminals, named for the connectors they're at, and its wires' room. */
+    electrical?: Electrical;
     /** What its feature says of these choices. */
     message?: string;
 }
@@ -200,6 +203,7 @@ export function buildPart(
                 zAxis: direction(connector.zAxis)
             })),
             threads: made.threads,
+            electrical: entry.electrical,
             message: featureStatus(evaluator, model, studio.feature)?.message
         };
         return { info, model, combination };

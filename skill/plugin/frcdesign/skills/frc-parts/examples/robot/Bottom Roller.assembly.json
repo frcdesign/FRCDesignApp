@@ -1,0 +1,117 @@
+{
+    "format": 1,
+    "name": "Bottom Roller",
+    "units": "in",
+    "parts": {
+        "Axle": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 26.81,
+            "bore": 0.201,
+            "boreDepth": 1,
+            "tap": "1/4-20",
+            "at": [13.063, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "wheels": {
+                    "at": [
+                        [0, 0, 2.563],
+                        [0, 0, 6.063],
+                        [0, 0, 9.563],
+                        [0, 0, 13.063],
+                        [0, 0, 16.563],
+                        [0, 0, 20.063],
+                        [0, 0, 23.563]
+                    ]
+                },
+                "gaps": {
+                    "at": [
+                        [0, 0, 3.063],
+                        [0, 0, 6.563],
+                        [0, 0, 10.063],
+                        [0, 0, 13.563],
+                        [0, 0, 17.063],
+                        [0, 0, 20.563]
+                    ]
+                },
+                "sides": {
+                    "at": [
+                        [0, 0, 0.313],
+                        [0, 0, 24.063]
+                    ]
+                }
+            }
+        },
+        "Wheels": {
+            "partNumber": "WCP-1297",
+            "on": "Axle.wheels",
+            "fixedTo": ["Axle"]
+        },
+        "Wheel Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 2.5,
+            "material": "polycarbonate",
+            "on": "Axle.gaps",
+            "fixedTo": ["Axle"]
+        },
+        "Side Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.75,
+            "material": "polycarbonate",
+            "on": "Axle.sides",
+            "fixedTo": ["Axle"]
+        },
+        "Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.122,
+            "material": "polycarbonate",
+            "on": "Axle",
+            "at": [0, 0, 26.126],
+            "fixedTo": ["Axle"]
+        },
+        "Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Axle",
+            "at": [0, 0, 26.529],
+            "fixedTo": ["Axle"]
+        },
+        "End Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Axle.start", "Axle.end"]
+        },
+        "End Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "End Washers.top"
+        }
+    }
+}

@@ -5,9 +5,81 @@ FeatureScript 2960;
  */
 import(path : "onshape/std/common.fs", version : "2960.0");
 
+import(path : "core/cutStock.fs", version : "");
+import(path : "core/linearStock.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
+import(path : "released/frame/robotFrame.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
+import(path : "released/shaft/robotShaft.fs", version : "");
 export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
+export import(path : "released/frame/frameTables.gen.fs", version : "");
+export import(path : "released/shaft/robotShaftTables.gen.fs", version : "");
+
+/**
+ * Creates a length of FRC tube, channel, angle or extrusion as it's sold, holes and all: Robot frame's, cut to length.
+ *
+ * @param definition {{
+ *      @field location {CoordSystem} : The middle of its start, its length along Z and its width along X.
+ *      @field frame {LookupTablePath} : In `frcFrameTable`.
+ *      @field length {ValueWithUnits} :
+ *      @field holeStart {ValueWithUnits} : @optional From its start to its first hole. As it's sold without.
+ * }}
+ */
+export function opRobotFrame(context is Context, id is Id, definition is map)
+{
+    const entry = getLookupTable(frcFrameTable, definition.frame);
+    const shift = (definition.holeStart ?? entry.tieStart) - entry.tieStart;
+    const stock = mergeMaps(entry, {
+                "xRows" : holeRows(entry.xRows, shift),
+                "yRows" : holeRows(entry.yRows, shift),
+                "isFrame" : true,
+                "tieStart" : entry.tieStart + shift
+            }) as Stock;
+    const placement = { "program" : Program.FRC, "tieHoles" : false, "flip" : false };
+    const ends = { "lead" : 0 * meter, "cuts" : [], "parts" : [] };
+    const made = buildCutStock(context, id, placement, stock, definition.location, definition.length, ends);
+    setStockProperties(context, made.body, placement, stock, definition.length);
+}
+
+/**
+ * Creates a length of FRC shaft as it's sold, up along `plane`'s normal: Robot shaft's, its ends plain. `id` has to be a
+ * feature's own, as Robot shaft's does.
+ *
+ * @param definition {{
+ *      @field plane {Plane} :
+ *      @field shaft {LookupTablePath} : In `frcShaftTable`.
+ *      @field length {ValueWithUnits} :
+ * }}
+ */
+export function opRobotShaft(context is Context, id is Id, definition is map)
+{
+    const sketch = newSketchOnPlane(context, id + "location", { "sketchPlane" : definition.plane });
+    skPoint(sketch, "point", { "position" : vector(0, 0) * meter });
+    skSolve(sketch);
+    // Which deletes the sketch, too
+    robotShaft(context, id, {
+                "program" : Program.FRC,
+                "shaftSource" : ShaftSource.COTS,
+                "presetShaft" : false,
+                "factoryGrooved" : false,
+                "factoryEnd" : false,
+                "frcShaft" : definition.shaft,
+                "location" : sketchEntityQuery(id + "location", EntityType.VERTEX, "point"),
+                "endBound" : StockBoundingType.BLIND,
+                "secondDirectionBound" : StockBoundingType.BLIND,
+                "depth" : definition.length,
+                "oppositeDirection" : false,
+                "symmetric" : false,
+                "hasSecondDirection" : false,
+                "startOffset" : false,
+                "mirrorShaft" : false,
+                "modifyFirstEnd" : false,
+                "modifySecondEnd" : false,
+                "symmetricEnds" : false,
+                "firstEndOperation" : EndOperation.TAPPED_HOLE,
+                "firstEndMetricOperation" : MetricEndOperation.TAPPED_HOLE
+            });
+}
 
 /**
  * Creates a spur gear centered on `plane`, up along its normal: Robot gear's involute teeth.
@@ -445,11 +517,16 @@ function cutBack(pocket is array, start is Vector, way is Vector, distance is nu
         const next = pocket[(i + 1) % size(pocket)];
         const depth = dot(point - start, way) - distance;
         const nextDepth = dot(next - start, way) - distance;
-        if (depth >= 0)
+        // A corner right on the cut is one corner, not two
+        if (depth >= -TOLERANCE.zeroLength)
         {
             left = append(left, point);
         }
-        if ((depth > 0 && nextDepth < 0) || (depth < 0 && nextDepth > 0))
+        else if (nextDepth > TOLERANCE.zeroLength)
+        {
+            left = append(left, point + (next - point) * depth / (depth - nextDepth));
+        }
+        if (depth > TOLERANCE.zeroLength && nextDepth < -TOLERANCE.zeroLength)
         {
             left = append(left, point + (next - point) * depth / (depth - nextDepth));
         }

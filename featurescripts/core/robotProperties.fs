@@ -21,6 +21,7 @@ export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
 /** Laser sintered (SLS) parts' nylon. */
 export const NYLON_12 = material("Nylon 12", 1.01 * gram / centimeter ^ 3);
 export const POLYCARBONATE = material("Polycarbonate", 1.2 * gram / centimeter ^ 3);
+export const ABS = material("ABS", 1.05 * gram / centimeter ^ 3);
 export const ACETAL = material("Acetal", 1.41 * gram / centimeter ^ 3);
 /** Laser-sintered plastic, as WCP's printed bushings weigh. */
 export const SLS_PLASTIC = material("Plastic - SLS", 1.01 * gram / centimeter ^ 3);

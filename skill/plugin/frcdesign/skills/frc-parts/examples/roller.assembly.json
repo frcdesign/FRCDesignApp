@@ -11,51 +11,15 @@
     "parts": {
         "Left Rail": {
             "shape": "tube",
-            "size": [1, 2],
-            "wall": 0.125,
+            "stock": "WCP-1025",
             "length": 16,
-            "material": "aluminum",
-            "at": [0, 5, 0],
-            "holes": {
-                "pivot": {
-                    "face": "+y",
-                    "at": [14, 0],
-                    "diameter": 1.125
-                },
-                "pan": {
-                    "face": "-z",
-                    "at": [
-                        [1, 0],
-                        [6, 0],
-                        [11, 0]
-                    ],
-                    "diameter": 0.201
-                }
-            }
+            "at": [0, 5, 0]
         },
         "Right Rail": {
             "shape": "tube",
-            "size": [1, 2],
-            "wall": 0.125,
+            "stock": "WCP-1025",
             "length": 16,
-            "material": "aluminum",
-            "at": [0, -5, 0],
-            "holes": {
-                "pivot": {
-                    "face": "-y",
-                    "at": [14, 0],
-                    "diameter": 1.125
-                },
-                "pan": {
-                    "face": "-z",
-                    "at": [
-                        [1, 0],
-                        [6, 0],
-                        [11, 0]
-                    ],
-                    "diameter": 0.201
-                }
-            }
+            "at": [0, -5, 0]
         },
         "Pan": {
             "shape": "plate",
@@ -96,17 +60,122 @@
         },
         "Pan Nuts": {
             "partNumber": "90631A411",
-            "on": ["Left Rail.pan.back", "Right Rail.pan.back"]
+            "on": [
+                "Left Rail.top1#2",
+                "Left Rail.top1#12",
+                "Left Rail.top1#22",
+                "Right Rail.top1#2",
+                "Right Rail.top1#12",
+                "Right Rail.top1#22"
+            ]
+        },
+        "Left Pivot Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": [
+                [-1.5, -4],
+                [1.5, -4],
+                [1.5, 1.4],
+                [-1.5, 1.4]
+            ],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "rail": {
+                    "at": [
+                        [-1, -3.5],
+                        [-1, -2.5],
+                        [1, -3.5],
+                        [1, -2.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "retention": {
+                    "at": [
+                        [-0.72, 0],
+                        [0.72, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [14, 5.5, 3],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
+        },
+        "Right Pivot Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": [
+                [-1.5, -4],
+                [1.5, -4],
+                [1.5, 1.4],
+                [-1.5, 1.4]
+            ],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "rail": {
+                    "at": [
+                        [-1, -3.5],
+                        [-1, -2.5],
+                        [1, -3.5],
+                        [1, -2.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "retention": {
+                    "at": [
+                        [-0.72, 0],
+                        [0.72, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [14, -5.5, 3],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": ["Left Pivot Plate.rail", "Right Pivot Plate.rail"]
+        },
+        "Plate Nuts": {
+            "partNumber": "90631A411",
+            "on": [
+                "Left Rail.right1#26",
+                "Left Rail.right1#30",
+                "Left Rail.right3#26",
+                "Left Rail.right3#30",
+                "Right Rail.left1#26",
+                "Right Rail.left1#30",
+                "Right Rail.left3#26",
+                "Right Rail.left3#30"
+            ]
         },
         "Pivot Bearings": {
             "partNumber": "WCP-0783",
-            "on": ["Left Rail.pivot", "Right Rail.pivot"]
+            "on": ["Left Pivot Plate.bearing", "Right Pivot Plate.bearing"]
         },
         "Pivot": {
             "shape": "shaft",
             "profile": "hex",
             "across": 0.5,
-            "length": 11.126,
+            "length": 11.626,
             "bore": 0.201,
             "tap": "1/4-20",
             "material": "steel",
@@ -120,13 +189,13 @@
         "Right Arm": {
             "shape": "plate",
             "thickness": 0.25,
-            "material": "aluminum",
-            "corner": 0.5,
+            "material": "polycarbonate",
+            "corner": 1,
             "outline": [
-                [-1, -1],
-                [1, -1],
-                [1, 8],
-                [-1, 8]
+                [-1.25, -1.25],
+                [1.25, -1.25],
+                [1.25, 8.25],
+                [-1.25, 8.25]
             ],
             "holes": {
                 "pivot": {
@@ -136,22 +205,29 @@
                 "axle": {
                     "at": [0, 7],
                     "diameter": 1.125
+                },
+                "retention": {
+                    "at": [
+                        [-0.72, 7],
+                        [0.72, 7]
+                    ],
+                    "diameter": 0.201
                 }
             },
             "fixedTo": ["Pivot"],
             "on": "Pivot",
-            "at": [0, 0, 1.313]
+            "at": [0, 0, 1.563]
         },
         "Left Arm": {
             "shape": "plate",
             "thickness": 0.25,
-            "material": "aluminum",
-            "corner": 0.5,
+            "material": "polycarbonate",
+            "corner": 1,
             "outline": [
-                [-1, -1],
-                [1, -1],
-                [1, 8],
-                [-1, 8]
+                [-1.25, -1.25],
+                [1.25, -1.25],
+                [1.25, 8.25],
+                [-1.25, 8.25]
             ],
             "holes": {
                 "pivot": {
@@ -161,15 +237,48 @@
                 "axle": {
                     "at": [0, 7],
                     "diameter": 1.125
+                },
+                "retention": {
+                    "at": [
+                        [-0.72, 7],
+                        [0.72, 7]
+                    ],
+                    "diameter": 0.201
                 }
             },
             "fixedTo": ["Pivot"],
             "on": "Pivot",
-            "at": [0, 0, 9.563]
+            "at": [0, 0, 9.813]
         },
         "Axle Bearings": {
             "partNumber": "WCP-0783",
             "on": ["Right Arm.axle.back", "Left Arm.axle"]
+        },
+        "Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Right Arm.retention.back",
+                "Left Arm.retention",
+                "Left Pivot Plate.retention",
+                "Right Pivot Plate.retention"
+            ],
+            "at": [0, 0, 0.0625]
+        },
+        "Bearing Nuts": {
+            "partNumber": "90631A411",
+            "on": [
+                "Right Arm.retention",
+                "Left Arm.retention.back",
+                "Left Pivot Plate.retention.back",
+                "Right Pivot Plate.retention.back"
+            ]
         },
         "Axle": {
             "shape": "shaft",

@@ -183,6 +183,13 @@ title = "Tensioners"
 folder = "tensioners"
 definition = "tensionerTables.ts"
 
+# FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, each
+# one simplified part. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.electronics]
+title = "Electronics"
+folder = "electronics"
+definition = "electronicTables.ts"
+
 # Custom pulleys, the Custom vendor's: Robot pulley's teeth, with flanges, a bore and bosses to order
 [parts.customPulleys]
 title = "Custom Pulleys"

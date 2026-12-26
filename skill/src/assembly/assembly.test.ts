@@ -48,10 +48,13 @@ beforeAll(async () => {
     folder = mkdtempSync(join(tmpdir(), "assembly-"));
     [library] = await Promise.all([
         partLibrary(ROOT, "test", [
+            "bearingHats",
             "bearings",
             "blockMotors",
             "blockPlanetaries",
             "blockSwerves",
+            "customPulleys",
+            "electronics",
             "fasteners",
             "gears",
             "pulleys",
@@ -82,6 +85,13 @@ function load(parts: object, rest: object = {}) {
 function found(parts: object, rest: object = {}): string[] {
     return check(load(parts, rest)).findings.map((finding) =>
         [finding.check, ...finding.parts].join(" ")
+    );
+}
+
+/** The same, with nothing asked about what holds bearings in. */
+function fits(parts: object, rest: object = {}): string[] {
+    return found(parts, rest).filter(
+        (each) => !each.startsWith("bearing-retention")
     );
 }
 
@@ -307,9 +317,9 @@ describe("checking what fits", () => {
             }),
             Bearing: { partNumber: "WCP-0783", on: "Plate.b" }
         });
-        expect(found(holding(1.125))).toEqual([]);
-        expect(found(holding(1.1))).toEqual(["bearing-fit Bearing Plate"]);
-        expect(found(holding(1.15))).toEqual(["bearing-fit Bearing Plate"]);
+        expect(fits(holding(1.125))).toEqual([]);
+        expect(fits(holding(1.1))).toEqual(["bearing-fit Bearing Plate"]);
+        expect(fits(holding(1.15))).toEqual(["bearing-fit Bearing Plate"]);
     });
 
     it("lets a hex bearing's race turn to meet its shaft, but not grow", () => {
@@ -330,9 +340,9 @@ describe("checking what fits", () => {
                 fixedTo: ["Plate"]
             }
         });
-        expect(found(shaft(0.5, 0))).toEqual([]);
-        expect(found(shaft(0.5, 17))).toEqual([]);
-        expect(found(shaft(0.625, 17))).toEqual(["overlap Bearing Shaft"]);
+        expect(fits(shaft(0.5, 0))).toEqual([]);
+        expect(fits(shaft(0.5, 17))).toEqual([]);
+        expect(fits(shaft(0.625, 17))).toEqual(["overlap Bearing Shaft"]);
     });
 
     it("threads a screw into a block's own holes", () => {
@@ -801,8 +811,10 @@ it("the example is sound", () => {
         ])
     ).toEqual([
         [6, undefined],
-        [6, "90631A411"],
+        [22, "90631A411"],
+        [8, undefined],
         [4, "WCP-0783"],
+        [8, undefined],
         [4, undefined],
         [4, undefined]
     ]);
@@ -817,8 +829,9 @@ describe("considering how it's made and put together", () => {
         material: "aluminum",
         holes: { m: { face: "+z", at: [3, 0], diameter: 0.201 } }
     });
+    const BOUGHT = { name: "Tube", vendor: "Example" };
     const clamped = (wall: number, more: object = {}) => ({
-        Tube: { ...tube(wall), fixedTo: ["Tube"] },
+        Tube: { ...tube(wall), fixedTo: ["Tube"], buy: BOUGHT },
         Screw: screw("IN_1_25", "Tube.m"),
         Nut: nut("Tube.m.back"),
         ...more
@@ -1010,9 +1023,49 @@ describe("considering how it's made and put together", () => {
             expect(stuck(inward(2))).toEqual(["toward its end"]);
         });
 
+        it("can be stopped by screws that hold its bearings in", () => {
+            const beside = {
+                holes: {
+                    b: { at: [2, 1], diameter: 1.125 },
+                    c: {
+                        at: [
+                            [1.28, 1],
+                            [2.72, 1]
+                        ],
+                        diameter: 0.201
+                    }
+                }
+            };
+            const collar = (at: number) => ({
+                shape: "cylinder",
+                diameter: 0.75,
+                length: 0.2,
+                massLb: 0.1,
+                buy: { name: "Collar", vendor: "Any" },
+                on: "Shaft",
+                at: [0, 0, at],
+                fixedTo: ["Shaft"]
+            });
+            // Its collars push the bearings out, where only the screws are in the way
+            const parts = shaft({ A: collar(0.313), B: collar(3.863) });
+            const held = {
+                ...parts,
+                Left: { ...parts.Left, ...beside },
+                Right: { ...parts.Right, ...beside },
+                Screws: {
+                    ...screw("IN_0_625", "Left.c.back"),
+                    on: ["Left.c.back", "Right.c"],
+                    at: [0, 0, 0.0625]
+                },
+                Nuts: nut(["Left.c", "Right.c.back"])
+            };
+            expect(stuck(parts)).toEqual(["either way"]);
+            expect(stuck(held)).toEqual([]);
+        });
+
         it("with grooves is lathe work", () => {
             const grooves = [{ at: 0.5, width: 0.05, diameter: 0.4 }];
-            expect(found(shaft(ends, { grooves }))).toEqual(["shop Shaft"]);
+            expect(fits(shaft(ends, { grooves }))).toEqual(["shop Shaft"]);
         });
     });
 });
@@ -1190,8 +1243,8 @@ describe("driving an arm", () => {
             poses,
             runs: { Lift: { type: "chain", around: ["Small", "Big"], ...more } }
         });
-        const checks = (rest: object) =>
-            check(load(parts, rest))
+        const checks = (rest: object, more: object = {}) =>
+            check(load({ ...parts, ...more }, rest))
                 .findings.map((each) => each.check)
                 .filter((each) => each !== "overlap");
         expect(checks({ poses })).toEqual([
@@ -1199,11 +1252,132 @@ describe("driving an arm", () => {
             "chain-run",
             "arm-drive"
         ]);
-        expect(checks(runs())).toEqual(["chain-run"]);
-        expect(checks(runs({ tensioner: "Base" }))).toEqual([]);
+        const tensioned = runs({ tensioner: "Base" });
+        // Its sprocket isn't screwed to it
+        expect(checks(runs()).sort()).toEqual(["arm-drive", "chain-run"]);
+        expect(checks(tensioned)).toEqual(["arm-drive"]);
         expect(() => load(parts, runs({ tensioner: "Idler" }))).toThrow(
             /The run Lift names Idler, which isn't a part/
         );
+    });
+});
+
+describe("what's outside the frame", () => {
+    const flat = (size: number, material: string, more: object = {}) => ({
+        shape: "plate",
+        material,
+        thickness: 0.25,
+        corner: 0.25,
+        outline: [
+            [0, 0],
+            [size, 0],
+            [size, 4],
+            [0, 4]
+        ],
+        ...more
+    });
+    const bore = { bearing: { at: [2, 2], diameter: 1.125 } };
+    const frame = {
+        Frame: flat(10, "aluminum", { at: [0, 0, 0] }),
+        Arm: flat(8, "polycarbonate", {
+            at: [9, 0, 0.25],
+            fixedTo: ["Frame"],
+            holes: {
+                ...bore,
+                m: {
+                    at: [
+                        [1.28, 2],
+                        [2.72, 2]
+                    ],
+                    diameter: 0.201
+                }
+            }
+        }),
+        Bearing: { partNumber: "WCP-0783", on: "Arm.bearing" }
+    };
+    const limits = { limits: { frame: ["Frame"] } };
+    const past = (parts: object, rest: object = {}) =>
+        found({ ...frame, ...parts }, { ...limits, ...rest }).filter((each) =>
+            /^(outside-frame|bearing-retention|bumper-gap)/.test(each)
+        );
+
+    it("should bend, but for small plates that stiffen it", () => {
+        expect(past({ Bearing: { ...frame.Frame, at: [0, 0, 5] } })).toEqual(
+            []
+        );
+        const metal = { ...frame.Arm, material: "aluminum" };
+        expect(past({ Arm: metal })).toContain("outside-frame Arm");
+        // Only as far out as a screw's head
+        expect(past({ Arm: { ...metal, at: [2.2, 0, 0.25] } })).not.toContain(
+            "outside-frame Arm"
+        );
+        const stiffener = flat(3, "aluminum", {
+            at: [9.5, 0, 0.5],
+            holes: {
+                m: {
+                    at: [
+                        [0.78, 2],
+                        [2.22, 2]
+                    ],
+                    diameter: 0.201
+                }
+            }
+        });
+        const bolted = {
+            Stiffener: stiffener,
+            Screws: screw("IN_0_875", "Stiffener.m"),
+            Nuts: nut("Arm.m.back")
+        };
+        expect(past(bolted)).not.toContain("outside-frame Stiffener");
+        expect(past({ Stiffener: stiffener })).toContain(
+            "outside-frame Stiffener"
+        );
+    });
+
+    it("needs its bearings held in by more than their fit", () => {
+        expect(past({})).toEqual(["bearing-retention Bearing"]);
+        // Bolted through beside it, their heads over its flange and nuts over its other side
+        const held = {
+            Screws: { ...screw("IN_0_625", "Arm.m"), at: [0, 0, 0.0625] },
+            Nuts: nut("Arm.m.back")
+        };
+        expect(past(held)).toEqual([]);
+        // Only a consideration for one that never leaves the frame
+        const severity = (at: number) =>
+            check(
+                load(
+                    { ...frame, Arm: { ...frame.Arm, at: [at, 0, 0.25] } },
+                    limits
+                )
+            ).findings.find((each) => each.check === "bearing-retention")
+                ?.severity;
+        expect(severity(9)).toBe("warning");
+        expect(severity(1)).toBe("consideration");
+    });
+
+    it("leaves a plate's room inside the bumpers", () => {
+        const board = (y: number) => ({
+            Board: {
+                shape: "plate",
+                material: "plywood",
+                thickness: 0.75,
+                corner: 0.125,
+                outline: [
+                    [-1, 0],
+                    [11, 0],
+                    [11, 5],
+                    [-1, 5]
+                ],
+                at: [0, y, 0],
+                zAxis: [0, 1, 0],
+                xAxis: [-1, 0, 0],
+                fixedTo: ["Frame"]
+            }
+        });
+        const gaps = (y: number) =>
+            past(board(y)).filter((each) => each.startsWith("bumper"));
+        expect(gaps(4)).toEqual(["bumper-gap Board"]);
+        expect(gaps(4.3)).toEqual([]);
     });
 });
 
@@ -1289,6 +1463,202 @@ describe("a robot's electronics", () => {
         const shared = messages([kraken, ["Max", "Neo"], ["Max", "Vortex"]]);
         expect(shared).toEqual([
             expect.stringMatching(/^Max is wired to more than one motor/)
+        ]);
+    });
+});
+
+describe("how electronics are mounted", () => {
+    const names = (parts: object, rest: object = {}) =>
+        found(parts, { kind: "robot", ...rest }).filter((each) =>
+            /^(battery|power-hub|imu|wire-room)/.test(each)
+        );
+    const upright = { zAxis: [0, -1, 0], xAxis: [1, 0, 0] };
+    const sound = {
+        Plate: plate({ at: [-2, -1, 0] }),
+        Battery: {
+            partNumber: "ES17-12",
+            at: [0, 12, 2],
+            ...upright,
+            fixedTo: ["Plate"]
+        },
+        Hub: { partNumber: "REV-11-1850", at: [0, 20, 6], ...upright },
+        Pigeon: {
+            shape: "box",
+            size: [1.77, 1.77, 0.51],
+            massLb: 0.07,
+            electrical: "imu",
+            at: [0, 0, 1]
+        }
+    };
+
+    it("finds a battery on end or loose, a flat hub, and an IMU off to a side", () => {
+        expect(names(sound)).toEqual([]);
+        const { Battery, Hub, Pigeon } = sound;
+        const standing = { zAxis: [0, 0, 1] };
+        expect(
+            names({ ...sound, Battery: { ...Battery, ...standing } })
+        ).toEqual(["battery Battery"]);
+        expect(
+            names({ ...sound, Battery: { ...Battery, fixedTo: [] } })
+        ).toEqual(["battery Battery"]);
+        expect(names({ ...sound, Hub: { ...Hub, ...standing } })).toEqual([
+            "power-hub Hub"
+        ]);
+        expect(
+            names({ ...sound, Pigeon: { ...Pigeon, at: [6, 0, 1] } })
+        ).toEqual(["imu Pigeon"]);
+        const { Plate } = sound;
+        expect(names({ Plate, Battery, Hub })).toEqual(["imu"]);
+    });
+
+    it("keeps clear where the hub's wires leave, on both sides", () => {
+        const box = (x: number) => ({
+            Box: { shape: "box", size: [1, 1, 1], massLb: 1, at: [x, 19, 6] }
+        });
+        for (const x of [-3, 3]) {
+            expect(names({ ...sound, ...box(x) })).toEqual([
+                "wire-room Hub Box"
+            ]);
+        }
+        expect(names({ ...sound, ...box(4.3) })).toEqual([]);
+    });
+
+    it("says where each power wire goes", () => {
+        expect(describeAssembly(load(sound), "start", "Hub")).toMatchObject({
+            parts: [
+                {
+                    terminals: [
+                        { id: "batteryPositive" },
+                        { id: "batteryNegative" }
+                    ]
+                }
+            ]
+        });
+        const wired = {
+            ...sound,
+            Lug: { ...sound.Pigeon, on: "Hub.batteryPositive" }
+        };
+        // At the hub's lower end, with its wire leaving down
+        const lug = load(wired).placed("start").at(-1)!;
+        expect(lug.z[2]).toBeCloseTo(-1);
+    });
+});
+
+describe("cutting stock", () => {
+    const rail = (more: object = {}) => ({
+        shape: "tube",
+        stock: "WCP-1025",
+        length: 10,
+        ...more
+    });
+    const custom = { shape: "tube", material: "aluminum", length: 10 };
+
+    it("gives prepunched tube its holes, and its number in the bill", () => {
+        const parts = {
+            Rail: rail(),
+            Top: plate({ on: "Rail.left2#2", by: "m#1.back" }, 0.201)
+        };
+        const assembly = load(parts);
+        const [made] = assembly.parts;
+        expect(made.model).toMatchObject({
+            vendor: "WCP",
+            partNumber: "WCP-1025"
+        });
+        // One row on its 1 in faces, and three on its 2 in ones, each 0.5 in
+        const count = (name: string) => made.model.connectors.get(name)?.length;
+        expect(["top1", "top2", "left1", "left3", "left4"].map(count)).toEqual([
+            19,
+            undefined,
+            19,
+            19,
+            undefined
+        ]);
+        expect(billOfMaterials(assembly).stock).toMatchObject([
+            { partNumber: "WCP-1025", vendor: "WCP" }
+        ]);
+    });
+
+    it("can start prepunched tube partway to its first hole", () => {
+        const holes = (more: object) => {
+            const [{ model }] = load({ Rail: rail(more) }).parts;
+            const drawn = model.geometry.holes.map(({ start }) => start[0]);
+            const named = model.connectors.get("top1")!;
+            expect(Math.min(...drawn)).toBeCloseTo(named[0].origin[0], 3);
+            return named.map(({ origin }) => origin[0] / 25.4);
+        };
+        expect(holes({})[0]).toBeCloseTo(0.5);
+        const cut = holes({ length: 10.375, firstHole: 0.1875 });
+        expect(cut).toHaveLength(21);
+        expect(cut[0]).toBeCloseTo(0.1875);
+    });
+
+    it("asks about custom tube", () => {
+        const tubes = (parts: object) =>
+            found(parts).filter((each) => each.startsWith("custom-tube"));
+        expect(tubes({ Rail: rail() })).toEqual([]);
+        expect(
+            tubes({ Rail: { ...custom, size: [1, 1], wall: 0.125 } })
+        ).toEqual(["custom-tube Rail"]);
+    });
+
+    it("bores and taps each end of a shaft as deep as it says", () => {
+        const shaft = {
+            shape: "shaft",
+            stock: "WCP-0914",
+            length: 6,
+            bore: 0.201,
+            boreDepth: 1,
+            tap: "1/4-20"
+        };
+        const parts = {
+            Shaft: shaft,
+            Screws: screw("IN_0_5", ["Shaft.start", "Shaft.end"], "QUARTER_20")
+        };
+        expect(found(parts)).toEqual([]);
+        const [made] = load(parts).parts;
+        const { holes } = made.model.geometry;
+        const bored = holes.filter(({ radius }) => radius > 2.5);
+        expect(
+            bored.map(({ start, end }) => [start[2], end[2]].map(Math.round))
+        ).toEqual([
+            [0, 25],
+            [127, 152]
+        ]);
+    });
+
+    it.each([
+        [{ stock: "WCP-9999" }, /no tube is sold as WCP-9999/],
+        [{ length: 60 }, /WCP-1025 is only sold 47 in long/],
+        [{ size: [1, 1] }, /needs stock, such as WCP-1025, or for custom tube/]
+    ])("refuses %o", (changes, message) => {
+        expect(() => load({ Rail: rail(changes) })).toThrow(message);
+    });
+});
+
+describe("a robot that tips", () => {
+    it("is asked about, in the pose it's worst in", () => {
+        const base = {
+            Frame: plate({ at: [-2, -1, 0], holes: undefined }),
+            Mast: {
+                shape: "box",
+                size: [1, 1, 1],
+                massLb: 20,
+                at: [0, 0, 0.25],
+                moves: { type: "slide" }
+            }
+        };
+        const rest = (up: number) => ({
+            kind: "robot",
+            limits: { frame: ["Frame"] },
+            poses: { Raised: { Mast: up } }
+        });
+        const tips = (up: number) =>
+            check(load(base, rest(up))).findings.filter(
+                (each) => each.check === "balance"
+            );
+        expect(tips(0.1)).toEqual([]);
+        expect(tips(5)).toMatchObject([
+            { pose: "Raised", message: "Test can tip over in Raised." }
         ]);
     });
 });
@@ -1414,6 +1784,24 @@ describe("parts the operations make", () => {
         expect(left).toBeLessThan(0.8);
         expect(() => mass({ lighten: { ...lighten, wall: 0.9 } })).toThrow(
             /A: its walls and ribs leave no room/
+        );
+        // One of its walls cuts a pocket right at its corner
+        const pivot = {
+            outline: [
+                [4.9, 2],
+                [4.9, 8.8],
+                [-0.4, 9.4],
+                [-5.4, 11.4],
+                [-8.4, 11.4],
+                [-8.4, 8.4],
+                [-6.6, 2]
+            ],
+            holes: {},
+            corner: 0.5,
+            lighten: { wall: 0.4, rib: 0.25, spacing: 2.5, corner: 0.125 }
+        };
+        expect(mass(pivot)).toBeLessThan(
+            mass({ ...pivot, lighten: undefined }) * 0.8
         );
     });
 });

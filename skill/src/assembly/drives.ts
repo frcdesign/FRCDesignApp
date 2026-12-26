@@ -1,8 +1,8 @@
 import type { Units } from "./file.ts";
-import type { Vec3 } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
-import { type Finding, labelOf } from "./report.ts";
+import { type Finding, type Joint, labelOf, listed } from "./report.ts";
+import { middleOf } from "./world.ts";
 
 /** An arm that takes this much to hold level is a big one, in newton meters: about 45 in lb. */
 const BIG_ARM = 5;
@@ -49,7 +49,11 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
 }
 
 /** Arms heavy enough that how they're driven and measured matters. */
-export function checkArms(assembly: Assembly, findings: Finding[]): void {
+export function checkArms(
+    assembly: Assembly,
+    joints: readonly Joint[],
+    findings: Finding[]
+): void {
     const { file, parts, assemblies } = assembly;
     const measures = eachFile(assembly).flatMap(({ file: each, folder }) =>
         Object.entries(each.parts).flatMap(([id, entry]) =>
@@ -64,16 +68,12 @@ export function checkArms(assembly: Assembly, findings: Finding[]): void {
                 : []
         )
     );
-    const chained = new Set(
-        eachFile(assembly).flatMap(({ file: each, folder }) =>
-            Object.values(each.runs ?? {})
-                .filter(({ type }) => type === "chain")
-                .flatMap(({ around }) =>
-                    around.flatMap((name) =>
-                        partsNamed(assembly, folder + name)
-                    )
-                )
-        )
+    const chains = eachFile(assembly).flatMap(({ file: each, folder }) =>
+        Object.values(each.runs ?? {})
+            .filter(({ type }) => type === "chain")
+            .map(({ around }) =>
+                around.flatMap((name) => partsNamed(assembly, folder + name))
+            )
     );
     const seen = new Set<string>();
     const entries = [...parts.map(({ entry }) => entry), ...assemblies];
@@ -99,6 +99,29 @@ export function checkArms(assembly: Assembly, findings: Finding[]): void {
         }
 
         const { moment, carried } = liftOf(assembly, id);
+        // One wholly on the arm drives something else
+        const driven = chains
+            .filter((around) => around.some((part) => !carried.includes(part)))
+            .flat()
+            .filter((part) => carried.includes(part));
+        const unbolted = driven.filter(
+            (part) =>
+                part.model.part === "sprockets/sprocket" &&
+                !joints.some(
+                    ({ between, fasteners }) =>
+                        between.includes(part.id) && fasteners > 1
+                )
+        );
+        if (unbolted.length) {
+            const own = listed(unbolted.map((part) => part.id));
+            findings.push({
+                check: "arm-drive",
+                severity: "warning",
+                parts: [id, ...unbolted.map((part) => part.id)],
+                message: `${own} isn't bolted to ${labelOf(id)}.`,
+                fix: "Bolt it straight to the arm's plate, on a bearing. A hex shaft between them can bend and twist."
+            });
+        }
         if (moment < BIG_ARM) continue;
         const takes = `Holding it up takes up to ${torque(moment, file.units)}.`;
         if (!encoders.length) {
@@ -111,7 +134,7 @@ export function checkArms(assembly: Assembly, findings: Finding[]): void {
                 inFile: `Add the encoder, with measures naming ${id}`
             });
         }
-        if (!carried.some((part) => chained.has(part))) {
+        if (!driven.length) {
             findings.push({
                 check: "arm-drive",
                 severity: "consideration",
@@ -142,7 +165,7 @@ function liftOf(
     // Its weight goes up and down as a sine of its angle, whose size is weight times how far out it is
     const height = turned.map((frames) =>
         parts.reduce((sum, { model }, i) => {
-            const [x, y, z] = middleOf(model.geometry.mesh.triangles);
+            const [x, y, z] = middleOf(model.geometry.mesh);
             const at = frames[i];
             const up = at.origin[2] + at.x[2] * x + at.y[2] * y + at.z[2] * z;
             return sum + ((model.massGrams ?? 0) / 1000) * (up / 1000);
@@ -150,28 +173,4 @@ function liftOf(
     );
     const size = Math.hypot(height[0] - height[2], height[1] - height[3]) / 2;
     return { moment: size * GRAVITY, carried };
-}
-
-const middles = new WeakMap<Float64Array, Vec3>();
-
-/** A closed mesh's center of volume. */
-function middleOf(t: Float64Array): Vec3 {
-    const known = middles.get(t);
-    if (known) return known;
-    let volume = 0;
-    const sum: Vec3 = [0, 0, 0];
-    for (let i = 0; i < t.length; i += 9) {
-        const size =
-            t[i] * (t[i + 4] * t[i + 8] - t[i + 5] * t[i + 7]) +
-            t[i + 1] * (t[i + 5] * t[i + 6] - t[i + 3] * t[i + 8]) +
-            t[i + 2] * (t[i + 3] * t[i + 7] - t[i + 4] * t[i + 6]);
-        volume += size;
-        for (const axis of [0, 1, 2]) {
-            sum[axis] +=
-                (size * (t[i + axis] + t[i + 3 + axis] + t[i + 6 + axis])) / 4;
-        }
-    }
-    const middle = sum.map((value) => (volume ? value / volume : 0)) as Vec3;
-    middles.set(t, middle);
-    return middle;
 }

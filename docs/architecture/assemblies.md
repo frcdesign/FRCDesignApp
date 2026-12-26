@@ -62,6 +62,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   stock, plate, print or other. Cut stock is apart since it's both ordered and
   made. A bought part that's changed stays bought, marked `modified`, so it's
   still ordered.
+- **What makes a robot last is a check, not a line in the skill.** An agent acts on
+  a finding about its own parts, and skims advice it read earlier. One that's a
+  matter of judgment is a consideration, worded "Consider". The skill says how the
+  file and the commands work.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.

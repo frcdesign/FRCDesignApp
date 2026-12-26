@@ -12,7 +12,7 @@ import {
     picturePath,
     replyTo
 } from "./assembly/comments.ts";
-import { billOfMaterials, describe } from "./assembly/describe.ts";
+import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
@@ -31,6 +31,7 @@ const USAGE = `Usage:
   parts list [--ftc]
   parts find <words...> [--vendor NAME] [--ftc] [--limit 10]
   parts options <part> [INPUT=OPTION...]
+  parts stock [words...]
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
@@ -90,6 +91,12 @@ export async function command(
             if (!id) throw new PartsError(USAGE);
             return options(findPart(library, id), parseChoices(choices));
         }
+        case "stock":
+            await loadKernel();
+            return stockList(
+                new Loader(library).operations.stock(),
+                rest.join(" ")
+            );
         case "get": {
             const [target, ...choices] = rest;
             if (!target) throw new PartsError(USAGE);

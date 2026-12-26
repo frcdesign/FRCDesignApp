@@ -83,6 +83,15 @@ export function outsideBy(outline: readonly Point[], point: Point): number {
     return isOutside ? nearest : 0;
 }
 
+/** How far apart two outlines are, or 0 where they meet. */
+export function apart(a: readonly Point[], b: readonly Point[]): number {
+    // The nearest two points include a corner of one or the other
+    return Math.min(
+        ...a.map((point) => outsideBy(b, point)),
+        ...b.map((point) => outsideBy(a, point))
+    );
+}
+
 /** Whether an outline fits a rectangle, turned any way. It fits one along a side of the outline, if at all. */
 export function fits(outline: readonly Point[], x: number, y: number): boolean {
     const [short, long] = [Math.min(x, y) + 0.05, Math.max(x, y) + 0.05];

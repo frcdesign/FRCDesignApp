@@ -55,6 +55,64 @@ export interface Gear {
     holes: { center: Point; diameterMm: number }[];
 }
 
+/** Tube or shaft sold by the length, which Robot frame or Robot shaft builds. */
+export interface Stock {
+    kind: "tube" | "shaft";
+    name: string;
+    vendor: string;
+    partNumber: string;
+    url: string;
+    /** How long it's sold, in millimeters. */
+    lengthMm: number;
+    material: string;
+    color: string;
+    /** The choices naming it in its feature's table. */
+    path: Record<string, string>;
+    tube?: TubeStock;
+}
+
+/** Tube's own, in millimeters: its size across Y and Z, as an assembly's tubes are. */
+interface TubeStock {
+    size: Point;
+    wall: number;
+    holeDiameter: number;
+    /** From where it's cut to its first hole, as it's sold. */
+    firstHole: number;
+    /** Each row of holes along it, by how far across its face they are. */
+    rows: { face: "y" | "z"; across: number; start: number; pitch: number }[];
+}
+
+/** Those of a feature's lookup table an assembly uses, in millimeters. */
+interface Sold {
+    partName: string;
+    vendor: string;
+    material?: { name: string };
+    appearance: { red: number; green: number; blue: number };
+    stock: { length: number; partNumber: string; url: string }[];
+    factoryHole?: unknown;
+    width: number;
+    height: number;
+    wallX: number;
+    open?: boolean;
+    angle?: boolean;
+    holeDiameter: number;
+    tieStart: number;
+    xRows?: SoldRow[];
+    yRows?: SoldRow[];
+}
+
+interface SoldRow {
+    start: number;
+    pitch: number;
+    shapes: {
+        along: number;
+        offset: number;
+        diameter?: number;
+        slot?: number;
+        maxSpline?: boolean;
+    }[];
+}
+
 /** What cuts a plate, all in millimeters. */
 export interface Lightening {
     /** The outline counterclockwise, then each cutout clockwise. */
@@ -68,7 +126,71 @@ export interface Lightening {
 
 /** What the features build, by plain numbers. */
 export class Operations {
+    private stocks?: Stock[];
+
     constructor(private readonly evaluator: Evaluator) {}
+
+    /** Every tube and shaft that can be cut to length. */
+    stock(): readonly Stock[] {
+        this.stocks ??= [
+            ...this.soldIn("tube", "frcFrameTable"),
+            ...this.soldIn("shaft", "frcShaftTable")
+        ];
+        return this.stocks;
+    }
+
+    /** A length of it: a tube along X from 0, or a shaft up from the XY plane. */
+    cut({ kind, path }: Stock, lengthMm: number, firstHoleMm?: number): Made {
+        const choices = Object.entries(path).map(
+            ([name, value]) =>
+                `${JSON.stringify(name)} : ${JSON.stringify(value)}`
+        );
+        const table = `{ ${choices.join(", ")} } as LookupTablePath`;
+        return this.build(
+            kind === "tube"
+                ? `opRobotFrame(context, makeId("tube"), { "location" : coordSystem(vector(0, 0, 0) * meter, vector(0, 0, 1), vector(1, 0, 0)),
+                    "frame" : ${table}, "length" : ${mm(lengthMm)}${firstHoleMm ? `, "holeStart" : ${mm(firstHoleMm)}` : ""} })`
+                : `opRobotShaft(context, makeId("shaft"), { "plane" : XY_PLANE, "shaft" : ${table}, "length" : ${mm(lengthMm)} })`
+        );
+    }
+
+    private soldIn(kind: Stock["kind"], table: string): Stock[] {
+        const found: Stock[] = [];
+        const walk = (node: unknown, path: Record<string, string>) => {
+            const { name, entries } = node as {
+                name?: string;
+                entries?: Record<string, unknown>;
+            };
+            if (name && entries) {
+                for (const [option, next] of Object.entries(entries)) {
+                    walk(next, { ...path, [name]: option });
+                }
+                return;
+            }
+            const sold = node as Sold;
+            // Bought at its length, with holes the feature needs Onshape for
+            if (sold.factoryHole) return;
+            const { red, green, blue } = sold.appearance;
+            for (const { length, partNumber, url } of sold.stock) {
+                found.push({
+                    kind,
+                    name: sold.partName,
+                    vendor: sold.vendor,
+                    partNumber,
+                    url,
+                    lengthMm: length,
+                    material: (sold.material?.name ?? "Aluminum").split(
+                        " - "
+                    )[0],
+                    color: `#${[red, green, blue].map(hexOf).join("")}`,
+                    path,
+                    tube: kind === "tube" ? tubeOf(sold) : undefined
+                });
+            }
+        };
+        walk(toPython(this.eval(table), "millimeter"), {});
+        return found;
+    }
 
     /** How a belt's or chain's band sits on its pitch line. */
     band(size: BeltSize): Band {
@@ -148,6 +270,42 @@ export class Operations {
             throw error;
         }
     }
+}
+
+function hexOf(part: number): string {
+    return Math.round(part * 255)
+        .toString(16)
+        .padStart(2, "0");
+}
+
+/** The feature's X is up, and its Y is an assembly's -Y. */
+function tubeOf(sold: Sold): TubeStock {
+    const isClosed = !sold.open && !sold.angle;
+    const rows = (face: "y" | "z", from: SoldRow[] = [], sign: 1 | -1) =>
+        from.flatMap(({ start, pitch, shapes }) =>
+            shapes
+                .filter(
+                    ({ diameter, slot, maxSpline }) =>
+                        !diameter && !slot && !maxSpline
+                )
+                .map(({ along, offset }) => ({
+                    face,
+                    across: sign * offset,
+                    start: start + along,
+                    pitch
+                }))
+        );
+    return {
+        size: [sold.height, sold.width],
+        wall: sold.wallX,
+        holeDiameter: sold.holeDiameter,
+        firstHole: sold.tieStart,
+        rows: isClosed
+            ? [...rows("z", sold.xRows, -1), ...rows("y", sold.yRows, 1)].sort(
+                  (a, b) => a.across - b.across
+              )
+            : []
+    };
 }
 
 /** The caller's to dispose of. */

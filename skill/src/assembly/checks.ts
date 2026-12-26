@@ -23,11 +23,19 @@ import {
 } from "./footprint.ts";
 import { accept } from "./accept.ts";
 import { checkArms, checkRuns } from "./drives.ts";
-import { checkElectronics } from "./electronics.ts";
+import { checkElectronics, checkWireRoom } from "./electronics.ts";
 import { isMockup } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import type { Assembly, Part } from "./load.ts";
-import { checkCorners, checkCrushing, checkShop } from "./made-parts.ts";
+import {
+    checkCorners,
+    checkCrushing,
+    checkShop,
+    checkTubes
+} from "./made-parts.ts";
+import { checkBalance } from "./balance.ts";
+import { checkOutside } from "./outside.ts";
+import { checkRetention } from "./retention.ts";
 import { holds, overlap } from "./overlap.ts";
 import {
     type CheckId,
@@ -70,6 +78,8 @@ const LB = 453.59237;
 const SAME_AXIS = 0.5;
 /** How far a robot can be from its origin, in millimeters: 1/16 in. */
 const OFF_CENTER = 1.6;
+/** The least between a bearing's hole and a screw's beside it, in millimeters: 0.03 in, as in Robot bearing retention. */
+const BESIDE_BEARING = 0.76;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
 const UNEVEN = 0.8;
 
@@ -114,9 +124,14 @@ export function check(assembly: Assembly): Report {
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
-    checkArms(assembly, findings);
-    checkElectronics(assembly, findings);
+    checkArms(assembly, joints, findings);
+    checkElectronics(assembly, worlds, joints, findings);
+    checkWireRoom(assembly, worlds, findings);
+    const outside = checkOutside(assembly, worlds, fastened, findings);
+    checkRetention(worlds, outside, fastened, fixed(assembly), findings);
+    checkBalance(assembly, findings);
     checkShop(assembly, findings);
+    checkTubes(assembly, findings);
     for (const { id, around, run } of assembly.runs) {
         const [own] = worlds.filter(({ part }) => part.id === id);
         for (const world of worlds) {
@@ -809,20 +824,32 @@ function checkEdges(
                 )
             )
         );
-        const toHole = Math.min(
-            ...holes
-                .filter((_, k) => k !== i)
-                .map(
-                    ({ at, radius }) =>
-                        Math.hypot(at[0] - hole.at[0], at[1] - hole.at[1]) -
-                        radius
-                )
-        );
-        const wall = Math.min(toEdge, toHole) - hole.radius;
-        // Half a screw hole's diameter, but no more than a bearing hole needs
         const enough = Math.min(hole.radius * mm, 4) / mm;
-        if (wall > enough - 1e-6) return;
-        const what = toEdge < toHole ? "its edge" : "another hole";
+        const others = holes.flatMap((other, k) => {
+            if (k === i) return [];
+            const apart = Math.hypot(
+                other.at[0] - hole.at[0],
+                other.at[1] - hole.at[1]
+            );
+            const [small, big] = [hole.radius, other.radius].sort(
+                (a, b) => a - b
+            );
+            // A screw whose head holds a bearing in has to be right beside it
+            const isBeside = small * 3 < big;
+            return [
+                {
+                    wall: apart - small - big,
+                    enough: isBeside ? BESIDE_BEARING / mm : enough
+                }
+            ];
+        });
+        const walls = [{ wall: toEdge - hole.radius, enough }, ...others];
+        const worst = walls.reduce((a, b) =>
+            b.wall - b.enough < a.wall - a.enough ? b : a
+        );
+        const { wall, enough: least } = worst;
+        if (wall > least - 1e-6) return;
+        const what = worst === walls[0] ? "its edge" : "another hole";
         findings.push({
             check: "hole-edge",
             severity: wall < 0 ? "error" : "warning",
@@ -834,7 +861,7 @@ function checkEdges(
             fix:
                 wall < 0
                     ? undefined
-                    : `Leave ${length(enough * mm, units)} or more between them. There's ${length(wall * mm, units)}.`,
+                    : `Leave ${length(least * mm, units)} or more between them. There's ${length(wall * mm, units)}.`,
             inFile: `Its hole ${hole.name}`
         });
     });

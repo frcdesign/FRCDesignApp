@@ -1,6 +1,6 @@
 ---
 name: frc-parts
-description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes and swerve modules. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
+description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, tube and shaft stock, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes, swerve modules and electronics. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
 license: AGPL-3.0-only
 compatibility: Needs Node 22 or later and a shell. Works offline.
 ---
@@ -19,6 +19,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `list`                             | Every kind of part                                                |
 | `find <words>`                     | Parts matching every word, and each vendor's part number for them |
 | `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                   |
+| `stock [words]`                    | Tube and shaft that's cut to length, by part number               |
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `assembly check <file>`            | Problems in an assembly, such as a screw too big for its hole     |
@@ -44,14 +45,14 @@ Custom parts, such as printed pulleys and belts, have typed inputs that `find` c
 `unmatched` words, look in the parts under `without`, and use `options` to set them: `teeth=24`, `width=0.5 in`. Quote a
 choice holding a space.
 
-**Never invent a part.** If the library doesn't have it, say so. Tube and shaft stock, omni and mecanum wheels, and
-most gearboxes and electronics aren't in it yet. Offer a plain box or cylinder, call it a mockup, and don't give it a part
+**Never invent a part.** If the library doesn't have it, say so. Omni and mecanum wheels, sensors, and most
+gearboxes aren't in it yet. Offer a plain box or cylinder, call it a mockup, and don't give it a part
 number. Don't quote a size, mass or part number from memory for a part the library has: `get` it.
 
 ## Assemblies
 
 To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
-change. A rough idea can start as plain boxes, and turn into real parts one at a time. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
+change. Its checks also give design advice, so don't wait for a finished design to run them. A rough idea can start as plain boxes, and turn into real parts one at a time. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open.
 

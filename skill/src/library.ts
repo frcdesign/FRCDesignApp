@@ -26,6 +26,17 @@ export interface PartRecord {
     topMateConnector?: string;
 }
 
+/** What a device does in a robot's electronics, and where its wires go. */
+export interface Electrical {
+    role?: string;
+    /** By the mate connector each is at. */
+    terminals?: { id: string; name: string }[];
+    /** What its wires need clear, in millimeters in its own axes. */
+    wireRoom?: { name: string; from: Point3; to: Point3 }[];
+}
+
+type Point3 = [number, number, number];
+
 export interface LibraryPart {
     /** Its part set's title. */
     set: string;
@@ -35,6 +46,7 @@ export interface LibraryPart {
     studio: ConfiguredStudioFields;
     /** Whether it's a plain solid block, whose own mass means nothing. */
     isBlock?: boolean;
+    electrical?: Electrical;
     /** What it's listed as; none, for a part listed only by its options. */
     records: PartRecord[];
 }

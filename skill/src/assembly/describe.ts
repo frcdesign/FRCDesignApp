@@ -3,7 +3,9 @@ import type { Vec3 } from "./frames.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import type { Units } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
+import { MM_IN } from "./shapes.ts";
 import type { PartCategory } from "./scene.ts";
+import type { Stock } from "./operations.ts";
 import { PartsError } from "../library.ts";
 
 const round = (value: number, places: number) =>
@@ -43,6 +45,8 @@ export function describe(
             // Every part's would be too much to read at once
             ...(only && {
                 choices: model.choices,
+                // Its terminals are named for the connectors they're at
+                ...model.electrical,
                 connectors: [...model.connectors].map(([name, own]) => ({
                     name,
                     inPartMm: own.map((each) => ({
@@ -87,6 +91,11 @@ interface Bill {
     /** Each kind of tube or shaft to order, and what to cut from it. */
     stock: {
         stock: string;
+        vendor?: string;
+        partNumber?: string;
+        url?: string;
+        /** How long each is as it's sold. */
+        soldLength?: number;
         totalLength?: number;
         units: Units;
         cuts: Line[];
@@ -151,7 +160,16 @@ export function billOfMaterials({ parts }: Assembly): Bill {
         // Its name but for the length: `1 x 2 x 0.125 in aluminum tube`
         const name = line.name.replace(/, [^,]* long$/, "");
         const { units } = part.entry;
-        const group = stock.get(name) ?? { stock: name, units, cuts: [] };
+        const { vendor, partNumber, url, soldLengthMm } = part.model;
+        const group = stock.get(name) ?? {
+            stock: name,
+            vendor,
+            partNumber,
+            url,
+            soldLength: soldLengthMm && round(soldLengthMm / MM_IN[units], 2),
+            units,
+            cuts: []
+        };
         stock.set(name, group);
         group.cuts.push(line);
         if (line.length !== undefined) {
@@ -175,5 +193,31 @@ export function billOfMaterials({ parts }: Assembly): Bill {
         lathe: linesOf("lathe"),
         other: linesOf("other"),
         mockups: linesOf("mockup")
+    };
+}
+
+/** The tube and shaft every word describes, to cut to length. Lengths are in inches, as both are sold. */
+export function stockList(stock: readonly Stock[], words: string): object {
+    const sought = words.toLowerCase().split(/\s+/).filter(Boolean);
+    const found = stock.filter(({ kind, name, partNumber, material }) => {
+        const text = `${kind} ${name} ${partNumber} ${material}`.toLowerCase();
+        return sought.every((word) => text.includes(word));
+    });
+    return {
+        units: "in",
+        stock: found.map(
+            ({ kind, name, partNumber, material, lengthMm, tube }) => ({
+                stock: partNumber,
+                shape: kind,
+                name,
+                material,
+                soldLength: round(lengthMm / MM_IN.in, 2),
+                ...(tube && {
+                    size: tube.size.map((side) => round(side / MM_IN.in, 3)),
+                    wall: round(tube.wall / MM_IN.in, 4),
+                    isPrepunched: tube.rows.length > 0
+                })
+            })
+        )
     };
 }

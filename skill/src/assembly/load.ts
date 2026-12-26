@@ -11,7 +11,12 @@ import {
 } from "../../../fs/src/cli/part-mesh.ts";
 import { byPartNumber } from "../find.ts";
 import { buildPart, partEvaluator } from "../get.ts";
-import { findPart, type PartLibrary, PartsError } from "../library.ts";
+import {
+    type Electrical,
+    findPart,
+    type PartLibrary,
+    PartsError
+} from "../library.ts";
 import {
     type AssemblyFile,
     parseAssembly,
@@ -32,14 +37,15 @@ import {
 import { type Geometry, geometryOf } from "./geometry.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { eachFile, partsNamed } from "./names.ts";
-import { type Made, Operations } from "./operations.ts";
+import { type Made, Operations, type Stock } from "./operations.ts";
 import { frameOfRun, type RunPart, runParts } from "./runs.ts";
 import {
     gearConnectors,
     gearIn,
     lightened,
     makeShape,
-    MM_IN
+    MM_IN,
+    blankOf
 } from "./shapes.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -64,6 +70,11 @@ export interface Model {
     isStandIn: boolean;
     /** A screw's or nut's. */
     thread?: string;
+    electrical?: Electrical;
+    /** How long the stock it's cut from is sold, in millimeters. */
+    soldLengthMm?: number;
+    /** How thick a tube's walls are, in millimeters. */
+    wallMm?: number;
     geometry: Geometry;
     /** Each one's frames: more than one for a pattern of holes. */
     connectors: Map<string, Frame[]>;
@@ -154,7 +165,7 @@ const MAIN = "main";
 export class Loader {
     private readonly models = new Map<string, Model>();
     private readonly evaluator: Evaluator;
-    private readonly operations: Operations;
+    readonly operations: Operations;
 
     constructor(private readonly library: PartLibrary) {
         this.evaluator = partEvaluator(library);
@@ -365,6 +376,7 @@ export class Loader {
                         fastener: fastenerKind(part),
                         isStandIn: found.entry.isBlock ?? false,
                         thread: thread?.size,
+                        electrical: found.entry.electrical,
                         geometry: geometryOf(
                             model.solids,
                             model.parts().map((body) => body.shape!.solid!)
@@ -388,8 +400,8 @@ export class Loader {
     ): Model {
         const key = JSON.stringify([units, { ...entry, ...NOWHERE }]);
         return this.kept(key, () => {
-            const name = shapeName(entry, units);
             if (entry.shape === "gear") {
+                const name = shapeName(entry, units);
                 const gear = gearIn(entry, units);
                 return {
                     ...modelFrom(
@@ -402,7 +414,14 @@ export class Loader {
                     connectors: gearConnectors(entry, units)
                 };
             }
-            const solids = new Solids();
+            const blank =
+                entry.shape === "tube" || entry.shape === "shaft"
+                    ? explained(id, () =>
+                          blankOf(entry, this.operations, units)
+                      )
+                    : undefined;
+            const stock = blank?.stock;
+            const solids = blank?.solids ?? new Solids();
             try {
                 const made = explained(id, () =>
                     makeShape(
@@ -411,15 +430,21 @@ export class Loader {
                         entry.shape === "plate"
                             ? lightened(this.operations, entry, units)
                             : entry,
-                        units
+                        units,
+                        blank
                     )
                 );
                 return {
                     key,
-                    name,
+                    name: shapeName(entry, units, stock),
+                    vendor: stock?.vendor,
+                    partNumber: stock?.partNumber,
+                    url: stock?.url,
+                    soldLengthMm: stock?.lengthMm,
+                    wallMm: made.wall,
                     isStandIn:
                         entry.shape === "box" || entry.shape === "cylinder",
-                    ...madeOf(id, entry, solids, [made.solid]),
+                    ...madeOf(id, { ...stock, ...entry }, solids, [made.solid]),
                     connectors: made.connectors,
                     taps: made.taps
                 };
@@ -581,14 +606,18 @@ function madeOf(
 
 function shapeName(
     entry: Extract<PartEntry, { shape: string }>,
-    units: Units
+    units: Units,
+    stock?: Stock
 ): string {
+    if (stock && "length" in entry) {
+        return `${stock.name}, ${entry.length} ${units} long`;
+    }
     const of = entry.material ? ` ${entry.material}` : "";
     switch (entry.shape) {
         case "plate":
             return `${entry.thickness} ${units}${of} plate`;
         case "tube":
-            return `${entry.size.join(" x ")} x ${entry.wall} ${units}${of} tube, ${entry.length} ${units} long`;
+            return `${entry.size?.join(" x ")} x ${entry.wall} ${units}${of} tube, ${entry.length} ${units} long`;
         case "shaft":
             return `${entry.across} ${units}${of} ${entry.profile} shaft, ${entry.length} ${units} long`;
         case "gear":

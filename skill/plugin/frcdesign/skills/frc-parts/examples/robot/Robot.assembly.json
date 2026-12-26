@@ -5,14 +5,14 @@
     "kind": "robot",
     "limits": {
         "frame": [
-            "Chassis/Drivetrain/Front Rail",
-            "Chassis/Drivetrain/Back Rail",
-            "Chassis/Drivetrain/Left Rail",
-            "Chassis/Drivetrain/Right Rail",
-            "Chassis/Drivetrain/Front Left Module",
-            "Chassis/Drivetrain/Front Right Module",
-            "Chassis/Drivetrain/Back Left Module",
-            "Chassis/Drivetrain/Back Right Module"
+            "Drivetrain/Front Rail",
+            "Drivetrain/Back Rail",
+            "Drivetrain/Left Rail",
+            "Drivetrain/Right Rail",
+            "Drivetrain/Front Left Module",
+            "Drivetrain/Front Right Module",
+            "Drivetrain/Back Left Module",
+            "Drivetrain/Back Right Module"
         ],
         "perimeter": 120,
         "startHeight": 42,
@@ -20,34 +20,174 @@
         "massLb": 135
     },
     "parts": {
-        "Chassis": {
-            "assembly": "Chassis.assembly.json"
+        "Drivetrain": {
+            "assembly": "Drivetrain.assembly.json"
         },
         "Bumpers": {
             "assembly": "Bumpers.assembly.json",
             "at": [0, 0, 2]
         },
-        "Bumper Bolts": {
+        "Bumper Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 0.3125,
+            "material": "aluminum",
+            "on": [
+                "Drivetrain/Front Rail.right2#8",
+                "Drivetrain/Back Rail.left2#8",
+                "Drivetrain/Front Rail.right2#32",
+                "Drivetrain/Back Rail.left2#32",
+                "Drivetrain/Left Rail.left2#10",
+                "Drivetrain/Right Rail.right2#10",
+                "Drivetrain/Left Rail.left2#31",
+                "Drivetrain/Right Rail.right2#31"
+            ]
+        },
+        "Bumper Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "QUARTER_20",
+                "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
                 "length": "IN_1_75"
             },
             "on": [
-                "Chassis/Drivetrain/Front Rail.bumper",
-                "Chassis/Drivetrain/Back Rail.bumper",
-                "Chassis/Drivetrain/Left Rail.bumper",
-                "Chassis/Drivetrain/Right Rail.bumper"
+                "Drivetrain/Front Rail.left2#8",
+                "Drivetrain/Back Rail.right2#8",
+                "Drivetrain/Front Rail.left2#32",
+                "Drivetrain/Back Rail.right2#32",
+                "Drivetrain/Left Rail.right2#10",
+                "Drivetrain/Right Rail.left2#10",
+                "Drivetrain/Left Rail.right2#31",
+                "Drivetrain/Right Rail.left2#31"
             ]
+        },
+        "Pivot Gearbox": {
+            "assembly": "Pivot Gearbox.assembly.json",
+            "at": [14, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Pivot Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": [
+                [1.9, 2],
+                [6.6, 2],
+                [8.4, 8.4],
+                [8.4, 11.4],
+                [5.6, 11.4],
+                [5.6, 8.4]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [7, 10],
+                    "diameter": 0.266,
+                    "countersink": 0.54
+                },
+                "rail": {
+                    "at": [
+                        [3, 2.25],
+                        [3, 3.25],
+                        [6, 2.25],
+                        [6, 3.25]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "bumper": {
+                    "at": [5, 2.75],
+                    "diameter": 0.6
+                }
+            },
+            "lighten": {
+                "wall": 0.4,
+                "rib": 0.25,
+                "spacing": 2.5,
+                "corner": 0.125
+            },
+            "at": [-14, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Pivot Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Drivetrain/Right Rail.left1#28",
+                "Drivetrain/Right Rail.left3#28",
+                "Drivetrain/Right Rail.left1#18",
+                "Drivetrain/Right Rail.left3#18",
+                "Drivetrain/Right Rail.left1#8",
+                "Drivetrain/Right Rail.left3#8",
+                "Drivetrain/Left Rail.right1#14",
+                "Drivetrain/Left Rail.right3#14",
+                "Drivetrain/Left Rail.right1#8",
+                "Drivetrain/Left Rail.right3#8"
+            ]
+        },
+        "Pivot Axle": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 28,
+            "bore": 0.201,
+            "boreDepth": 1,
+            "tap": "1/4-20",
+            "at": [-14, -7, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Pivot Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "FLAT",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": [
+                "Left Pivot Plate.pivot",
+                "Pivot Gearbox/Right Pivot Plate.pivot"
+            ]
+        },
+        "Left Pivot Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1,
+            "material": "polycarbonate",
+            "on": "Pivot Axle",
+            "fixedTo": ["Pivot Axle"]
+        },
+        "Right Pivot Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1,
+            "material": "polycarbonate",
+            "on": "Pivot Axle",
+            "at": [0, 0, 27],
+            "fixedTo": ["Pivot Axle"]
         },
         "Intake": {
             "assembly": "Intake.assembly.json",
-            "at": [0, -11.78, 12.2],
+            "at": [0, -7, 10],
             "xAxis": [1, 0, 0],
-            "zAxis": [0, 0.9957, 0.0924],
+            "zAxis": [0, 0.9659, -0.2588],
             "moves": {
                 "type": "turn",
                 "axis": "x"
@@ -59,9 +199,13 @@
             "massKg": 0.023,
             "color": "#2b2d33",
             "corner": 0.1,
-            "at": [13.0625, -5.25, 9],
+            "at": [11.23, 0, 6.3],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
+            "measures": {
+                "part": "Intake",
+                "turns": 3
+            },
             "outline": [
                 [-0.55, -1.42],
                 [0.55, -1.42],
@@ -82,17 +226,13 @@
                 "partNumber": "REV-11-1271",
                 "url": "https://www.revrobotics.com/rev-11-1271/"
             },
-            "fixedTo": ["Chassis/Intake Mount/Right Upright"],
-            "measures": {
-                "part": "Intake",
-                "turns": 2.25
-            }
+            "fixedTo": ["Pivot Gearbox/Gearbox Plate"]
         },
         "Chain Tensioner": {
             "partNumber": "WCP-2027",
-            "at": [11.65, -6.0049, 10.2372],
+            "at": [13.309, -0.6505, 7.5951],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, -0.8446, 0.5354],
+            "xAxis": [0, -0.7977, 0.6031],
             "moves": {
                 "type": "slide",
                 "axis": "x"
@@ -100,73 +240,95 @@
         }
     },
     "runs": {
-        "Intake Chain": {
+        "Pivot Chain": {
             "type": "chain",
-            "around": [
-                "Chassis/Intake Mount/Pivot Gearbox/Drive Sprocket",
-                "Intake/Pivot Sprocket"
-            ],
+            "around": ["Pivot Gearbox/Drive Sprocket", "Intake/Pivot Sprocket"],
             "tensioner": "Chain Tensioner"
         }
     },
     "poses": {
         "Deployed": {
-            "Intake": 135,
-            "Chain Tensioner": 3.375
+            "Intake": 105,
+            "Chain Tensioner": 3.5
         }
     },
     "wires": [
         [
-            "Chassis/Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Roller Motor"
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Pivot Gearbox/Pivot Motor"
+        ],
+        ["Drivetrain/Electronics/Power Distribution Hub", "Intake/Top Motor"],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Bottom Motor"
         ],
         [
-            "Chassis/Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Centering Belts/Motor Plate/Belt Motors"
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Centering Belt/Belt Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Left Coral Sensor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Intake/Right Coral Sensor"
         ]
     ],
     "accept": [
         {
             "check": "tool-access",
             "parts": [
-                "Chassis/Intake Mount/Crossbar Screws#1",
-                "Bumpers/Left Board"
+                "Intake/Sprocket Screws#1",
+                "Pivot Gearbox/Right Pivot Plate"
             ],
-            "why": "The bumpers come off first",
-            "state": "47822702"
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "f9d0313f"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Chassis/Intake Mount/Crossbar Screws#2",
-                "Bumpers/Right Board"
+                "Intake/Sprocket Screws#3",
+                "Pivot Gearbox/Right Pivot Plate"
             ],
-            "why": "The bumpers come off first",
-            "state": "fa51a653"
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "f9d0313f"
         },
         {
             "check": "tool-access",
-            "parts": ["Chassis/Mount Bolts#1", "Bumpers/Left Foam"],
-            "why": "The bumpers come off first",
-            "state": "aa3cb449"
+            "parts": [
+                "Intake/Sprocket Screws#4",
+                "Pivot Gearbox/Right Pivot Plate"
+            ],
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "f9d0313f"
         },
         {
             "check": "tool-access",
-            "parts": ["Chassis/Mount Bolts#2", "Bumpers/Left Foam"],
-            "why": "The bumpers come off first",
-            "state": "aa3cb449"
+            "parts": [
+                "Intake/Sprocket Screws#5",
+                "Pivot Gearbox/Right Pivot Plate"
+            ],
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "f9d0313f"
         },
         {
             "check": "tool-access",
-            "parts": ["Chassis/Mount Bolts#3", "Bumpers/Right Foam"],
-            "why": "The bumpers come off first",
-            "state": "9130a638"
+            "parts": ["Intake/Stiffener Screws#1", "Left Pivot Plate"],
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "41321356"
         },
         {
             "check": "tool-access",
-            "parts": ["Chassis/Mount Bolts#4", "Bumpers/Right Foam"],
-            "why": "The bumpers come off first",
-            "state": "9130a638"
+            "parts": ["Intake/Stiffener Screws#3", "Left Pivot Plate"],
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "41321356"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Intake/Stiffener Screws#4", "Left Pivot Plate"],
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "41321356"
         }
     ]
 }

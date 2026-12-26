@@ -69,6 +69,23 @@ export function checkShop(
     }
 }
 
+/** Tube with holes of the team's own, which takes longer to make and to change than prepunched. */
+export function checkTubes({ parts }: Assembly, findings: Finding[]): void {
+    for (const { entry } of eachEntry(parts)) {
+        const { entry: made, id } = entry;
+        if (!("shape" in made) || made.shape !== "tube") continue;
+        if (made.stock || made.buy || made.mockup) continue;
+        findings.push({
+            check: "custom-tube",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} is custom tube.`,
+            fix: "Consider prepunched tube, whose holes fit most parts, or a plate if it's short.",
+            inFile: "Give it stock instead of size and wall. parts stock lists them"
+        });
+    }
+}
+
 /** Whether a plate along one of its own axes has a flat face between its top and bottom. */
 function hasPockets({ model }: Part): boolean {
     const { bounds, mesh } = model.geometry;
@@ -167,10 +184,8 @@ export function checkCrushing(
         const { origin } = screw.at;
         const axis = scale(screw.at.z, -1);
         for (const tube of held) {
-            const { entry, units: own } = tube.part.entry;
-            if (!("shape" in entry) || entry.shape !== "tube") continue;
-            const wall = entry.wall * MM_IN[own];
-            if (wall > THIN_WALL) continue;
+            const wall = tube.part.model.wallMm;
+            if (wall === undefined || wall > THIN_WALL) continue;
             // Its hole in each wall, along the screw
             const spans = tube.holes.flatMap((hole) => {
                 const beside = besideAxis(hole, origin, axis);

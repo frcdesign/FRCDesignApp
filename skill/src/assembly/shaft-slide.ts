@@ -55,9 +55,14 @@ export function checkShafts(
                     )
             )
         );
+        // What's bolted to them holds as they do, such as screws beside a bearing
+        const holding = new Set(
+            [...holders].flatMap((each) => [...groups.of(each)])
+        );
         const riding = carriedBy(own, supports, worlds, groups);
         const isGround = (each: World) =>
             holders.has(each) ||
+            holding.has(each) ||
             each.part.model.isStandIn ||
             (each.part.model.part === undefined &&
                 !isShaft(each) &&
@@ -155,7 +160,7 @@ export function shaftsInBearings(worlds: readonly World[]): [World, World][] {
         );
 }
 
-function isShaft({ part }: World): boolean {
+export function isShaft({ part }: World): boolean {
     const { entry } = part.entry;
     return "shape" in entry && entry.shape === "shaft";
 }
@@ -192,7 +197,7 @@ function isAround({ part, at, holes }: World, shaft: World): boolean {
 }
 
 /** Whether a bearing is in one of a part's holes. */
-function isIn(bearing: World, { holes }: World): boolean {
+export function isIn(bearing: World, { holes }: World): boolean {
     const { origin, z } = bearing.at;
     const [low, high] = bearing.part.model.geometry.bounds;
     return holes.some((hole) => {
@@ -207,7 +212,7 @@ function isIn(bearing: World, { holes }: World): boolean {
 }
 
 /** What parts sliding together push ahead of them, or undefined if they run into something that holds. */
-function slid(
+export function slid(
     worlds: readonly World[],
     own: ReadonlySet<World>,
     way: Vec3,

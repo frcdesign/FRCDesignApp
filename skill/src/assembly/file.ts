@@ -112,7 +112,9 @@ const made = {
             "robot-controller",
             "radio",
             "signal-light",
-            "motor-controller"
+            "motor-controller",
+            "imu",
+            "sensor"
         ])
         .optional(),
     /** How it's made, where its shape and material don't say. */
@@ -165,48 +167,75 @@ const plate = z.strictObject({
         .optional()
 });
 
-const tube = z.strictObject({
-    shape: z.literal("tube"),
-    ...made,
-    /** Across Y and Z. It's centered on X, which it runs along from 0. */
-    size: point2,
-    wall: positive,
-    length: positive,
-    holes: z
-        .record(
-            word,
-            z.strictObject({
-                ...hole,
-                face: z.enum(["+y", "-y", "+z", "-z"]),
-                /** Through both walls, or only its face's. */
-                through: z.boolean().default(true)
-            })
-        )
-        .optional()
-});
+/** What it's cut from, by its vendor's number: `stock` lists them. */
+const stock = z.string().optional();
 
-const shaft = z.strictObject({
-    shape: z.literal("shaft"),
-    ...made,
-    profile: z.enum(["round", "hex"]),
-    /** Its diameter, or across its flats. */
-    across: positive,
-    /** Up from Z 0. */
-    length: positive,
-    /** A hole down its middle. */
-    bore: positive.optional(),
-    tap: z.string().optional(),
-    /** For e-clips and retaining rings: where each starts from `start`, how wide it is, and across its bottom. */
-    grooves: z
-        .array(
-            z.strictObject({
-                at: positive,
-                width: positive,
-                diameter: positive
-            })
-        )
-        .optional()
-});
+const tube = z
+    .strictObject({
+        shape: z.literal("tube"),
+        ...made,
+        /** Prepunched, or without, custom tube with only the holes here. */
+        stock,
+        /** Custom tube's, across Y and Z. It's centered on X, which it runs along from 0. */
+        size: point2.optional(),
+        wall: positive.optional(),
+        length: positive,
+        /** From its start to its stock's first hole. As it's sold without. */
+        firstHole: positive.optional(),
+        holes: z
+            .record(
+                word,
+                z.strictObject({
+                    ...hole,
+                    face: z.enum(["+y", "-y", "+z", "-z"]),
+                    /** Through both walls, or only its face's. */
+                    through: z.boolean().default(true)
+                })
+            )
+            .optional()
+    })
+    .superRefine(({ stock, size, wall }, context) => {
+        if (stock ? !size && !wall : size && wall) return;
+        context.addIssue({
+            code: "custom",
+            message:
+                "needs stock, such as WCP-1025, or for custom tube, both size and wall"
+        });
+    });
+
+const shaft = z
+    .strictObject({
+        shape: z.literal("shaft"),
+        ...made,
+        stock,
+        /** Without stock. */
+        profile: z.enum(["round", "hex"]).optional(),
+        /** Its diameter, or across its flats. */
+        across: positive.optional(),
+        /** Up from Z 0. */
+        length: positive,
+        /** A hole down its middle, and how far into each end; without, all the way. */
+        bore: positive.optional(),
+        boreDepth: positive.optional(),
+        tap: z.string().optional(),
+        /** For e-clips and retaining rings: where each starts from `start`, how wide it is, and across its bottom. */
+        grooves: z
+            .array(
+                z.strictObject({
+                    at: positive,
+                    width: positive,
+                    diameter: positive
+                })
+            )
+            .optional()
+    })
+    .superRefine(({ stock, profile, across }, context) => {
+        if (stock ? !profile && !across : profile && across) return;
+        context.addIssue({
+            code: "custom",
+            message: "needs stock, such as WCP-0914, or both profile and across"
+        });
+    });
 
 /** A spur gear the team makes, centered on Z and up from Z 0. */
 const gear = z.strictObject({

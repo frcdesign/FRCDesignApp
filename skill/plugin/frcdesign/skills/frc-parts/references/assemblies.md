@@ -6,7 +6,7 @@ that say what a part is, and one entry for parts that repeat. Names are capitali
 
 - [`examples/roller.assembly.json`](../examples/roller.assembly.json): one swinging roller, in one file.
 - [`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json): a swerve drivetrain with electronics and
-  bumpers, and a full width intake that centers what it picks up. Each part of it that's built on its own is a file.
+  bumpers, and a two roller intake that swings out over them. Each part of it that's built on its own is a file.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -48,8 +48,8 @@ Most robots start as blocks. Work the same way, in one file that gets more exact
 
 A plate or other shape can be a mockup too, with `"mockup": true`.
 
-The checks cover geometry, fit and what's wired to what, not strength, wire sizes, motor sizing or whether the mechanism works. Say so rather than
-calling a design proven.
+The checks cover geometry, fit, what's wired to what, and what usually makes a robot last. They don't cover strength, wire
+sizes, motor sizing or whether the mechanism works. Say so rather than calling a design proven.
 
 ## Comments
 
@@ -115,13 +115,15 @@ the same origin, and it goes in the robot's file with no `at`.
 Each entry in `parts` is one of:
 
 - **A library part**: `"part": "bearings/bearing"` with `choices`, or `"partNumber": "WCP-0783"`. Get both from `find`.
-- **A shape to make**: `"shape"`, with a `material`:
+- **A shape to make**: `"shape"`, with a `material`, or for a tube or shaft, `stock`, the part number of what it's cut from.
+  `parts stock 2x1` lists it, prepunched tube included:
     - `plate`: `outline` (its corners), `corner` (their radius), `thickness`, `holes`, `cutouts`. Its bottom is on Z 0.
-    - `tube`: `size` `[y, z]`, `wall`, `length`, `holes`. It runs along X from 0, centered on it.
+    - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
+      `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
     - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur
       gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say.
-    - `shaft`: `profile` `round` or `hex`, `across`, `length`, `bore`, `tap`, and `grooves` for e-clips, each `at`,
-      `width` and `diameter`. It runs up Z from 0.
+    - `shaft`: `length` with `stock`, or `profile` `round` or `hex` and `across`. `bore`, `boreDepth` from each end, `tap`,
+      and `grooves` for e-clips, each `at`, `width` and `diameter`. It runs up Z from 0.
 - **A plain shape**, for a mockup, or a bought part the library doesn't have: `box` with `size`, or `cylinder` with
   `diameter` and `length`. Both are centered on X and Y, and up from Z 0. Give it `massLb` or `massKg` if you know it.
 - **A STEP file**: `"step": "cad/gearbox.step"`.
@@ -151,6 +153,8 @@ Connectors point out of the material:
 - A hole set `NAME` is on the plate's top or the tube's face, and `NAME.back` is where it comes out: a plate's
   underside, or a tube's far wall. So a screw on `plate.motor` goes in from the top, and its nut on `plate.motor.back`.
 - Plates, tubes, shafts and plain shapes have `start` and `end`.
+- Prepunched tube has a connector for each row of holes, on each face: `top1` and `bottom1` on the narrow faces of 2x1, and
+  `left1` to `left3` and `right1` to `right3`, from the bottom up, on its wide ones. `Rail.left1#4` is the fourth hole along.
 - Library parts have `main`, `top` and `bottom`, as in SKILL.md, and mount by `main` without `by`.
 
 With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"`. Washers have no `bottom`: they sit on what
@@ -191,8 +195,10 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
 - `wires`: each list is parts wired one to the next.
-- `"electrical"` on a part says what it does: `battery`, `main-breaker`, `power-distribution`, `robot-controller`, `radio`,
-  `signal-light` or `motor-controller`. The library has none of these, so use a `box` of the right size with `buy`.
+- The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which
+  `show` lists), and the room their wires need. For one it doesn't have, use a `box` of the right size with `buy`, and
+  `"electrical"`: `battery`, `main-breaker`, `power-distribution`, `robot-controller`, `radio`, `signal-light`,
+  `motor-controller`, `imu` or `sensor`.
 - `"measures": { "part": "Arm Pivot", "turns": 1 }` on an absolute encoder names the part or assembly whose `turn` it measures, and how many
   times it turns as that turns once.
 
@@ -238,46 +244,17 @@ Ask the person before you add to it: it says what their shop can do, not what th
 
 ## What `check` finds
 
-| `check`            | Means                                                                          |
-| ------------------ | ------------------------------------------------------------------------------ |
-| `hole-size`        | A screw is too big for its hole, or loose in it                                |
-| `thread`           | A nut or tapped hole has another thread than its screw                         |
-| `screw-hold`       | A screw is in no nut or tapped hole                                            |
-| `screw-length`     | A screw doesn't come through its nut, or is in too few threads                 |
-| `loose-nut`        | A nut is on no screw                                                           |
-| `loose-part`       | Nothing holds a part, or a group of parts, to the rest                         |
-| `single-screw`     | One screw holds two parts together, so they can turn                           |
-| `bearing-fit`      | A bearing or bushing doesn't fit its hole or shaft                             |
-| `gear-spacing`     | Two gears that mesh are the wrong distance apart, or of different pitches      |
-| `hole-edge`        | A hole is too near an edge or another hole                                     |
-| `uneven-edge`      | A plate has more material on one side of a roller's hole than another          |
-| `overlap`          | Two parts are in the same place, in any pose                                   |
-| `size`             | It's over `startSize`, `startHeight` or `perimeter`                            |
-| `reach`            | It goes too far past the frame or too high, in any pose                        |
-| `shaft-slide`      | A shaft can slide out of its bearings, or push one out                         |
-| `tool-access`      | No tool fits on a screw or nut, or there's no room to put the screw in         |
-| `tube-crush`       | A screw squeezes both walls of a thin tube with nothing inside                 |
-| `sharp-corner`     | A plate has a corner with no radius, or one too small for a router bit         |
-| `shop`             | A part is made a way the team hasn't allowed, or nothing says how              |
-| `run-fit`          | A belt's or chain's pulleys are out of line, or too near or far for its length |
-| `origin`           | A robot or drivetrain isn't centered on the floor at its origin                |
-| `chain-run`        | A chain has nothing to tension it, or a sprocket is in no run                  |
-| `arm-encoder`      | A heavy arm has no absolute encoder, or its encoder turns more than once       |
-| `arm-drive`        | A heavy arm isn't driven by chain                                              |
-| `electronics`      | A robot or drivetrain is missing something it can't run without                |
-| `wiring`           | Something has no power, or battery, breaker and power aren't joined            |
-| `motor-controller` | A motor has no controller, or shares one                                       |
-| `mass`             | It's over the weight limit, or a part's mass is unknown                        |
-| `discontinued`     | A part isn't made any more                                                     |
-| `defaults`         | A library part has choices nobody made                                         |
-| `accept`           | `accept` lists a problem that's gone                                           |
+Each finding's `message` is the problem as people read it, and `fix` what to do about it, where that isn't plain. `inFile` is
+for you: what to change in the file. When you tell the person about a problem, say it as `message` and `fix` do, without field
+names such as `fixedTo`.
 
-`message` is the problem as people read it, and `fix` what to do about it, where that isn't plain. `inFile` is for you: what to
-change in the file. When you tell the person about a problem, say it as `message` and `fix` do, without field names such as
-`fixedTo`.
+How to build a robot that lasts is in the findings, not here. Many say "Consider", and are about choices to make early, such
+as how an arm is driven, what's past the frame or where the battery goes. So `check` a rough layout too, and act on them
+before adding detail.
 
 A sub-assembly is checked by its own file for its own `limits` and `poses`, so `check` each file. The top one checks the
-parts of all of them together, and keeps what each accepts about its own parts.
+parts of all of them together, and keeps what each accepts about its own parts. What goes past the frame is only known where
+`limits` names the `frame`.
 
 ### Answering what `check` finds
 
@@ -308,15 +285,9 @@ An assembly is taken to be built by itself, then put on what it's in. So for `to
   what it holds in an assembly of their own, which says so.
 - What's outside its assembly in the way is a consideration: it goes together, but can't be tightened on the robot.
 
-It tries a straight driver, a ball end leaning 20 degrees, an L key, a socket and a wrench, in every pose. A nut in a printed
-part's pocket needs no tool.
+A nut in a printed part's pocket needs no tool.
 
-### Holding shafts
-
-`shaft-slide` slides each shaft that's in a bearing 1/8 in each way, and looks for something that stops it. Most often that's
-a screw and washer in each end: give the shaft a `bore` and `tap`. An e-clip needs `grooves`, whose sizes are on the clip's page.
-A collar is a `cylinder` with `buy`, `fixedTo` the shaft. `fixedTo` counts as held along the shaft too, so don't use it for a
-hub that's only keyed and can slide.
+### What it can't see
 
 `joints` counts the screws between each pair of parts. Poses are checked where they end, not on the way there: for a move
 that could hit something, add poses partway.

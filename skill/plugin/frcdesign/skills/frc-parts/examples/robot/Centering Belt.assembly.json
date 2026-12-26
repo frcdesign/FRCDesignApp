@@ -1,0 +1,233 @@
+{
+    "format": 1,
+    "name": "Centering Belt",
+    "units": "in",
+    "parts": {
+        "Belt Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "corner": 0.25,
+            "outline": [
+                [-12.73, -0.85],
+                [12.73, -0.85],
+                [12.73, 1.4],
+                [-12.73, 1.4]
+            ],
+            "holes": {
+                "motor": {
+                    "at": [10.3346, 0],
+                    "diameter": 0.76
+                },
+                "mounts": {
+                    "at": [
+                        [10.8208, 0.4861],
+                        [9.8485, 0.4861],
+                        [9.8485, -0.4861],
+                        [10.8208, -0.4861]
+                    ],
+                    "diameter": 0.201
+                },
+                "idler": {
+                    "at": [-10.3346, 0],
+                    "diameter": 0.266
+                },
+                "brackets": {
+                    "at": [
+                        [-12.25, -0.45],
+                        [-12.25, 0.55],
+                        [12.25, -0.45],
+                        [12.25, 0.55]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Bracket": {
+            "shape": "tube",
+            "stock": "WCP-1023",
+            "length": 2.5,
+            "at": [-12.25, -0.95, 0.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Bracket": {
+            "shape": "tube",
+            "stock": "WCP-1023",
+            "length": 2.5,
+            "at": [12.25, -0.95, 0.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Bracket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Belt Plate.brackets.back"
+        },
+        "Bracket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Bracket.top1#1",
+                "Left Bracket.top1#3",
+                "Right Bracket.top1#1",
+                "Right Bracket.top1#3"
+            ]
+        },
+        "Belt Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X44",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Belt Plate.motor",
+            "flip": true
+        },
+        "Belt Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Belt Plate.mounts.back"
+        },
+        "Drive Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "SPLINE_XS",
+                "teeth": "T30_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Belt Motor",
+            "at": [0, 0, 0.82],
+            "fixedTo": ["Belt Motor"]
+        },
+        "Idler Pulley": {
+            "part": "customPulleys/customPulley",
+            "on": "Belt Plate.idler.back",
+            "at": [0, 0, 0.57],
+            "choices": {
+                "beltType": "_5_MM_HTD",
+                "teeth": "30",
+                "beltWidth": "_15_MM",
+                "flanges": "true",
+                "bore": "true",
+                "boreType": "ROUND",
+                "boreDiameter": "0.5 in",
+                "profileOffset": "0 in",
+                "color": "4DD188",
+                "flangeSize": "SMALL",
+                "entranceChamfer": "true",
+                "chamferDistance": "0.015 in",
+                "frontBoss": "false",
+                "backBoss": "false"
+            },
+            "connectors": {
+                "ends": {
+                    "at": [[0, 0, 0.469]]
+                },
+                "starts": {
+                    "at": [[0, 0, -0.469]],
+                    "zAxis": [0, 0, -1]
+                }
+            }
+        },
+        "Idler Bearings": {
+            "partNumber": "WCP-0072",
+            "on": ["Idler Pulley.ends", "Idler Pulley.starts"]
+        },
+        "Idler Shim": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.059,
+            "material": "aluminum",
+            "on": "Belt Plate.idler.back"
+        },
+        "Idler Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.562,
+            "material": "aluminum",
+            "on": "Idler Pulley",
+            "at": [0, 0, -0.281]
+        },
+        "Idler Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": "Belt Plate.idler"
+        },
+        "Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Idler Bearings#1.top"
+        }
+    },
+    "runs": {
+        "Coral Belt": {
+            "type": "belt",
+            "around": ["Drive Pulley", "Idler Pulley"],
+            "teeth": 240,
+            "width": 0.59,
+            "buy": {
+                "name": "240t x 15mm Wide Rubber Coated Timing Belt (HTD 5mm, 45A)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-2314",
+                "url": "https://wcproducts.com/products/wcp-2314"
+            }
+        }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Belt Motor Screws#1", "Drive Pulley"],
+            "why": "The motor goes on its plate before its pulley does"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Belt Motor Screws#2", "Drive Pulley"],
+            "why": "The motor goes on its plate before its pulley does"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Belt Motor Screws#3", "Drive Pulley"],
+            "why": "The motor goes on its plate before its pulley does"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Belt Motor Screws#4", "Drive Pulley"],
+            "why": "The motor goes on its plate before its pulley does"
+        }
+    ]
+}

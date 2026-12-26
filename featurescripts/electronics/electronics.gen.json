@@ -1,0 +1,436 @@
+{
+  "source": "featurescripts/electronics/electronicTables.ts",
+  "studios": {
+    "systemCore": {
+      "name": "SystemCore",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "SystemCore",
+          "vendor": "AndyMark",
+          "partNumber": "am-6000",
+          "material": "ABS",
+          "mass": 0.215,
+          "url": "https://andymark.com/products/limelight-systemcore"
+        }
+      ]
+    },
+    "powerDistributionHub": {
+      "name": "Power Distribution Hub",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Power Distribution Hub (PDH)",
+          "vendor": "REV",
+          "partNumber": "REV-11-1850",
+          "material": "ABS",
+          "mass": 0.517,
+          "url": "https://www.revrobotics.com/rev-11-1850/"
+        }
+      ]
+    },
+    "battery": {
+      "name": "Robot Battery",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Robot Battery",
+          "vendor": "MK Battery",
+          "partNumber": "ES17-12",
+          "material": "ABS",
+          "mass": 5.86,
+          "url": "https://andymark.com/products/mk-es17-12-12v-sla-battery-set-of-2"
+        }
+      ]
+    },
+    "mainBreaker": {
+      "name": "120A Main Breaker",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "120A Main Breaker",
+          "vendor": "AndyMark",
+          "partNumber": "am-0282a",
+          "material": "ABS",
+          "mass": 0.1088621688,
+          "url": "https://andymark.com/products/surface-mount-120-amp-breaker-by-eaton-bussmann"
+        }
+      ]
+    },
+    "radio": {
+      "name": "Robot Radio",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Robot Radio (VH-109)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1538",
+          "material": "ABS",
+          "mass": 0.18143694800000001,
+          "url": "https://wcproducts.com/products/frc-radio"
+        }
+      ]
+    },
+    "signalLight": {
+      "name": "Robot Signal Light",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Robot Signal Light (RSL)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3583",
+          "material": "Polycarbonate",
+          "mass": 0.049214772145,
+          "url": "https://andymark.com/products/robot-signal-light"
+        }
+      ]
+    },
+    "sparkMax": {
+      "name": "SPARK MAX",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "SPARK MAX Brushless Motor Controller",
+          "vendor": "REV",
+          "partNumber": "REV-11-2158",
+          "material": "ABS",
+          "mass": 0.1133,
+          "url": "https://www.revrobotics.com/rev-11-2158/"
+        }
+      ]
+    },
+    "miniPowerModule": {
+      "name": "Mini Power Module",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Mini Power Module (MPM)",
+          "vendor": "REV",
+          "partNumber": "REV-11-1956",
+          "material": "ABS",
+          "mass": 0.057,
+          "url": "https://www.revrobotics.com/rev-11-1956/"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "MK",
+      "name": "MK Battery"
+    }
+  ],
+  "electronics": [
+    {
+      "device": "SYSTEM_CORE",
+      "studio": "systemCore",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-6000",
+      "role": "robot-controller",
+      "terminals": null,
+      "wireRoom": null
+    },
+    {
+      "device": "POWER_DISTRIBUTION_HUB",
+      "studio": "powerDistributionHub",
+      "vendor": "REV",
+      "partNumber": "REV-11-1850",
+      "role": "power-distribution",
+      "terminals": [
+        {
+          "id": "batteryPositive",
+          "name": "Battery +, from the main breaker"
+        },
+        {
+          "id": "batteryNegative",
+          "name": "Battery -, from the battery"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            13,
+            -165.8,
+            8
+          ],
+          "to": [
+            40,
+            -115,
+            36
+          ]
+        },
+        {
+          "name": "channels 10 to 23",
+          "from": [
+            -94.1,
+            -87,
+            6
+          ],
+          "to": [
+            -56,
+            100,
+            36
+          ]
+        },
+        {
+          "name": "channels 0 to 9",
+          "from": [
+            56,
+            -55,
+            6
+          ],
+          "to": [
+            94.1,
+            100,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "device": "BATTERY",
+      "studio": "battery",
+      "vendor": "MK",
+      "partNumber": "ES17-12",
+      "role": "battery",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "+, to the main breaker"
+        },
+        {
+          "id": "negative",
+          "name": "-, to the power distribution's -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            -90,
+            -38,
+            168
+          ],
+          "to": [
+            90,
+            -10,
+            218.8
+          ]
+        }
+      ]
+    },
+    {
+      "device": "MAIN_BREAKER",
+      "studio": "mainBreaker",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-0282a",
+      "role": "main-breaker",
+      "terminals": [
+        {
+          "id": "stud1",
+          "name": "Stud, battery or load as the breaker is labeled"
+        },
+        {
+          "id": "stud2",
+          "name": "Stud, battery or load as the breaker is labeled"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            3,
+            37,
+            11
+          ],
+          "to": [
+            24,
+            87.8,
+            24
+          ]
+        },
+        {
+          "name": "battery",
+          "from": [
+            -24,
+            -87.8,
+            11
+          ],
+          "to": [
+            -3,
+            -37,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "device": "RADIO",
+      "studio": "radio",
+      "vendor": "WCP",
+      "partNumber": "WCP-1538",
+      "role": "radio",
+      "terminals": [
+        {
+          "id": "power",
+          "name": "Power"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power and Ethernet",
+          "from": [
+            60,
+            -20,
+            5
+          ],
+          "to": [
+            98.1,
+            18,
+            20
+          ]
+        },
+        {
+          "name": "Ethernet",
+          "from": [
+            -96.1,
+            -15,
+            5
+          ],
+          "to": [
+            -58,
+            15,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "device": "SIGNAL_LIGHT",
+      "studio": "signalLight",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-3583",
+      "role": "signal-light",
+      "terminals": null,
+      "wireRoom": null
+    },
+    {
+      "device": "SPARK_MAX",
+      "studio": "sparkMax",
+      "vendor": "REV",
+      "partNumber": "REV-11-2158",
+      "role": "motor-controller",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        },
+        {
+          "id": "motor",
+          "name": "Motor's three wires"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            -79.1,
+            -10,
+            3
+          ],
+          "to": [
+            -41,
+            10,
+            13
+          ]
+        },
+        {
+          "name": "motor",
+          "from": [
+            41,
+            -13,
+            3
+          ],
+          "to": [
+            79.1,
+            13,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "device": "MINI_POWER_MODULE",
+      "studio": "miniPowerModule",
+      "vendor": "REV",
+      "partNumber": "REV-11-1956",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Input +"
+        },
+        {
+          "id": "negative",
+          "name": "Input -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "input",
+          "from": [
+            -9,
+            -81.1,
+            6
+          ],
+          "to": [
+            9,
+            -43,
+            26
+          ]
+        }
+      ]
+    }
+  ]
+}

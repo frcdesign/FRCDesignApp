@@ -29,6 +29,7 @@
                         [-5, -13.5],
                         [0, -13.5],
                         [5, -13.5],
+                        [-5, 13.5],
                         [0, 13.5],
                         [5, 13.5],
                         [-13.5, -7],
@@ -40,46 +41,37 @@
                     ],
                     "diameter": 0.201
                 },
-                "shelf": {
-                    "at": [
-                        [-5.6, 13.5],
-                        [-4.6, 13.5]
-                    ],
-                    "diameter": 0.201
-                },
                 "tray": {
                     "at": [
-                        [-2.5, 6.59],
-                        [2.5, 6.59],
-                        [-2.5, 10.21],
-                        [2.5, 10.21]
+                        [-3.93, 6.5],
+                        [3.93, 6.5],
+                        [-3.93, 11.7],
+                        [3.93, 11.7]
                     ],
                     "diameter": 0.201
                 },
                 "breaker": {
                     "at": [
-                        [4.675, 9.715],
-                        [5.806, 7.485]
+                        [-8.725, 2.115],
+                        [-7.594, -0.115]
+                    ],
+                    "diameter": 0.266
+                },
+                "feet": {
+                    "at": [
+                        [-3, -0.5],
+                        [-3, 1.5],
+                        [3, -0.5],
+                        [3, 1.5]
                     ],
                     "diameter": 0.201
                 },
-                "hub": {
+                "imu": {
                     "at": [
-                        [-4.25, 1.4],
-                        [4.25, 1.4],
-                        [-4.25, 5.4],
-                        [4.25, 5.4]
+                        [-0.57, 0.57],
+                        [0.57, -0.57]
                     ],
-                    "diameter": 0.201
-                },
-                "controller": {
-                    "at": [
-                        [-2.52, -5.26],
-                        [2.52, -5.26],
-                        [-2.52, -2.74],
-                        [2.52, -2.74]
-                    ],
-                    "diameter": 0.201
+                    "diameter": 0.125
                 }
             },
             "lighten": {
@@ -94,20 +86,20 @@
             "thickness": 0.75,
             "material": "PETG",
             "corner": 0.25,
-            "at": [0, 8.4, 0.125],
+            "at": [0, 0, 0.125],
             "outline": [
-                [-4.125, -2.06],
-                [4.125, -2.06],
-                [4.125, 2.06],
-                [-4.125, 2.06]
+                [-4.2, 5.25],
+                [4.2, 5.25],
+                [4.2, 12.95],
+                [-4.2, 12.95]
             ],
             "cutouts": [
                 {
                     "outline": [
-                        [-3.625, -1.56],
-                        [3.625, -1.56],
-                        [3.625, 1.56],
-                        [-3.625, 1.56]
+                        [-3.66, 5.79],
+                        [3.66, 5.79],
+                        [3.66, 12.41],
+                        [-3.66, 12.41]
                     ],
                     "corner": 0.125
                 }
@@ -115,10 +107,10 @@
             "holes": {
                 "pan": {
                     "at": [
-                        [-2.5, -1.81],
-                        [2.5, -1.81],
-                        [-2.5, 1.81],
-                        [2.5, 1.81]
+                        [-3.93, 6.5],
+                        [3.93, 6.5],
+                        [-3.93, 11.7],
+                        [3.93, 11.7]
                     ],
                     "diameter": 0.201
                 }
@@ -145,120 +137,292 @@
             "on": "Battery Tray.pan"
         },
         "Battery": {
-            "shape": "box",
-            "size": [7.126, 2.992, 6.575],
-            "color": "#2f3136",
-            "massKg": 5.86,
-            "electrical": "battery",
-            "buy": {
-                "name": "Robot Battery",
-                "vendor": "MK Battery",
-                "partNumber": "ES17-12"
-            },
-            "at": [0, 8.4, 0.185]
+            "partNumber": "ES17-12",
+            "at": [0, 12.4, 1.677],
+            "zAxis": [0, -1, 0],
+            "xAxis": [-1, 0, 0]
         },
         "Battery Strap": {
             "shape": "tube",
-            "size": [3.1, 6.685],
+            "size": [7.25, 3.1],
             "wall": 0.05,
-            "length": 1.5,
+            "length": 1,
             "color": "#d8a13a",
             "massLb": 0.1,
-            "at": [-0.75, 8.4, 3.4725],
+            "at": [0, 8.6, 1.677],
+            "xAxis": [0, 1, 0],
             "buy": {
-                "name": "Vertical Battery Mount Strap",
-                "vendor": "AndyMark",
-                "partNumber": "am-3965a"
+                "name": "1 in Wide Buckle Battery Strap",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0385",
+                "url": "https://wcproducts.com/products/wcp-0385"
             },
             "fixedTo": ["Battery", "Belly Pan"]
         },
         "Main Breaker": {
-            "shape": "box",
-            "size": [1.9, 2.89, 1.63],
-            "color": "#8f2f2a",
-            "massKg": 0.109,
-            "electrical": "main-breaker",
-            "buy": {
-                "name": "120A Main Breaker",
-                "vendor": "AndyMark",
-                "partNumber": "am-0282a"
-            },
-            "at": [5.2, 8.6, 0.125]
+            "partNumber": "am-0282a",
+            "at": [-8.2, 1, 0.125],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.525, 1.115, 0.4],
+                        [0.606, -1.115, 0.4]
+                    ]
+                }
+            }
         },
         "Breaker Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Belly Pan.breaker.back"
+        },
+        "Breaker Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Main Breaker.mounts"
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "WCP-1023",
+            "length": 11.5,
+            "at": [-2, 0.5, 0.125],
+            "zAxis": [0, 1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "WCP-1023",
+            "length": 11.5,
+            "at": [2, 0.5, 0.125],
+            "zAxis": [0, 1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Foot": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 3,
+            "at": [-3, -1, 1.125],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Foot": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 3,
+            "at": [3, -1, 1.125],
+            "xAxis": [0, 1, 0]
+        },
+        "Foot Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_2_25"
             },
-            "on": "Belly Pan.breaker.back"
+            "on": [
+                "Left Upright.left1#2",
+                "Left Upright.left1#3",
+                "Right Upright.right1#2",
+                "Right Upright.right1#3"
+            ]
+        },
+        "Foot Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Foot.left2#3",
+                "Left Foot.left3#3",
+                "Right Foot.right2#3",
+                "Right Foot.right3#3"
+            ]
+        },
+        "Pan Foot Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Belly Pan.feet.back"
+        },
+        "Pan Foot Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Foot.top1#1",
+                "Left Foot.top1#5",
+                "Right Foot.top1#1",
+                "Right Foot.top1#5"
+            ]
         },
         "Power Distribution Hub": {
-            "shape": "box",
-            "size": [4.375, 8.875, 1.563],
-            "color": "#3b3f46",
-            "massKg": 0.517,
-            "electrical": "power-distribution",
-            "buy": {
-                "name": "Power Distribution Hub",
-                "vendor": "REV Robotics",
-                "partNumber": "REV-11-1850"
-            },
-            "at": [0, 3.4, 0.125],
-            "turn": 90
+            "partNumber": "REV-11-1850",
+            "at": [0, 1, 6.875],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-2, -4.25, 0.25],
+                        [2, -4.25, 0.25],
+                        [-2, 4.25, 0.25],
+                        [2, 4.25, 0.25]
+                    ]
+                }
+            }
         },
         "Hub Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "BUTTON",
+                "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_1_75",
+                "fullyThreaded": "false"
             },
-            "on": "Belly Pan.hub.back"
+            "on": "Power Distribution Hub.mounts"
         },
-        "Systemcore": {
-            "shape": "box",
-            "size": [5.335, 2.815, 1.1],
-            "color": "#4a5a78",
-            "massKg": 0.215,
-            "electrical": "robot-controller",
-            "buy": {
-                "name": "Systemcore",
-                "vendor": "AndyMark",
-                "partNumber": "am-6000"
+        "Hub Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
             },
-            "at": [0, -4, 0.125]
+            "on": "Control Panel.hub"
+        },
+        "Control Panel": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.5,
+            "at": [0, 0, 6.875],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-5.7, -4.6],
+                [5.7, -4.6],
+                [5.7, 6.2],
+                [-5.7, 6.2]
+            ],
+            "holes": {
+                "hub": {
+                    "at": [
+                        [-2, -4.25],
+                        [2, -4.25],
+                        [-2, 4.25],
+                        [2, 4.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "controller": {
+                    "at": [
+                        [2.74, -2.52],
+                        [5.26, -2.52],
+                        [2.74, 2.52],
+                        [5.26, 2.52]
+                    ],
+                    "diameter": 0.177
+                },
+                "light": {
+                    "at": [0, 5.45],
+                    "diameter": 0.886
+                }
+            }
+        },
+        "SystemCore": {
+            "partNumber": "am-6000",
+            "on": "Control Panel",
+            "at": [4, 0, 0.125],
+            "turn": 90,
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-2.52, -1.26, 0.913],
+                        [2.52, -1.26, 0.913],
+                        [-2.52, 1.26, 0.913],
+                        [2.52, 1.26, 0.913]
+                    ]
+                }
+            }
         },
         "Controller Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "NO_10_32",
+                "size": "NO_8_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_1_375"
             },
-            "on": "Belly Pan.controller.back"
+            "on": "SystemCore.mounts"
+        },
+        "Controller Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "type": "NYLOCK"
+            },
+            "on": "Control Panel.controller.back"
         },
         "Robot Radio": {
-            "shape": "box",
-            "size": [4.525, 2.126, 1.181],
-            "color": "#565b63",
-            "massKg": 0.181,
-            "electrical": "radio",
-            "buy": {
-                "name": "VH-109 Radio",
-                "vendor": "West Coast Products",
-                "partNumber": "WCP-1538"
-            },
-            "at": [-8, -1.5, 0.125],
+            "partNumber": "WCP-1538",
+            "on": "Control Panel",
+            "at": [-3.7, 0, 0.125],
             "turn": 90,
-            "fixedTo": ["Belly Pan"]
+            "fixedTo": ["Control Panel"]
+        },
+        "Robot Signal Light": {
+            "partNumber": "am-3583",
+            "on": "Control Panel.light",
+            "fixedTo": ["Control Panel"]
+        },
+        "Pigeon": {
+            "shape": "box",
+            "size": [1.77, 1.77, 0.51],
+            "color": "#2b2d33",
+            "massKg": 0.0304,
+            "electrical": "imu",
+            "at": [0, 0, 0.125],
+            "buy": {
+                "name": "Pigeon 2.0",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1521"
+            }
+        },
+        "Pigeon Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Belly Pan.imu.back"
         }
     },
     "folders": {
@@ -269,11 +433,26 @@
             "Main Breaker",
             "Power Distribution Hub"
         ],
-        "Control": ["Systemcore", "Robot Radio"]
+        "Control": [
+            "SystemCore",
+            "Robot Radio",
+            "Robot Signal Light",
+            "Pigeon"
+        ],
+        "Mount": [
+            "Left Upright",
+            "Right Upright",
+            "Left Foot",
+            "Right Foot",
+            "Control Panel"
+        ]
     },
     "wires": [
         ["Battery", "Main Breaker", "Power Distribution Hub"],
-        ["Power Distribution Hub", "Systemcore"],
-        ["Power Distribution Hub", "Robot Radio"]
+        ["Battery", "Power Distribution Hub"],
+        ["Power Distribution Hub", "SystemCore"],
+        ["Power Distribution Hub", "Robot Radio"],
+        ["Power Distribution Hub", "Pigeon"],
+        ["SystemCore", "Robot Signal Light"]
     ]
 }

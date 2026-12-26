@@ -21,7 +21,8 @@ export const VENDORS = {
     CTRE: { id: "CTRE", name: "CTRE", company: "CTR Electronics" },
     VEX: { id: "VEX", name: "VEX", company: "VEX Robotics" },
     GOBILDA: { id: "GOBILDA", name: "goBILDA", company: "goBILDA" },
-    MCMASTER: { id: "MCMASTER", name: "McMaster-Carr", company: "McMaster-Carr" }
+    MCMASTER: { id: "MCMASTER", name: "McMaster-Carr", company: "McMaster-Carr" },
+    MK: { id: "MK", name: "MK Battery", company: "MK Battery" }
 } as const satisfies Record<string, Vendor>;
 
 export type VendorId = keyof typeof VENDORS;

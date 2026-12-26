@@ -9,7 +9,7 @@ import {
     sub,
     type Vec3
 } from "./frames.ts";
-import type { Round } from "./geometry.ts";
+import type { Mesh, Round } from "./geometry.ts";
 import type { Assembly, Part } from "./load.ts";
 import { type Placed, placed, shifted } from "./overlap.ts";
 import { MM_IN } from "./shapes.ts";
@@ -53,6 +53,14 @@ export function boxOf({ root: { box } }: Placed): [Vec3, Vec3] {
         [box[0], box[1], box[2]],
         [box[3], box[4], box[5]]
     ];
+}
+
+export function cornersOf({ whole }: Placed): Vec3[] {
+    const corners: Vec3[] = [];
+    for (let i = 0; i < whole.length; i += 3) {
+        corners.push([whole[i], whole[i + 1], whole[i + 2]]);
+    }
+    return corners;
 }
 
 /** Every part in a pose, but for those that haven't moved since the start. */
@@ -112,4 +120,33 @@ export function besideAxis(round: Round, origin: Vec3, axis: Vec3) {
         from: Math.min(depth, other),
         to: Math.max(depth, other)
     };
+}
+
+const middles = new WeakMap<Float64Array, Vec3>();
+
+/** A closed mesh's center of volume. */
+export function middleOf({ triangles: t }: Mesh): Vec3 {
+    const known = middles.get(t);
+    if (known) return known;
+    let volume = 0;
+    const sum: Vec3 = [0, 0, 0];
+    for (let i = 0; i < t.length; i += 9) {
+        const size =
+            t[i] * (t[i + 4] * t[i + 8] - t[i + 5] * t[i + 7]) +
+            t[i + 1] * (t[i + 5] * t[i + 6] - t[i + 3] * t[i + 8]) +
+            t[i + 2] * (t[i + 3] * t[i + 7] - t[i + 4] * t[i + 6]);
+        volume += size;
+        for (const axis of [0, 1, 2]) {
+            sum[axis] +=
+                (size * (t[i + axis] + t[i + 3 + axis] + t[i + 6 + axis])) / 4;
+        }
+    }
+    const middle = sum.map((value) => (volume ? value / volume : 0)) as Vec3;
+    middles.set(t, middle);
+    return middle;
+}
+
+/** Parts as their entries' copies. */
+export function byEntry(worlds: readonly World[]): World[][] {
+    return [...Map.groupBy(worlds, ({ part }) => part.entry.id).values()];
 }

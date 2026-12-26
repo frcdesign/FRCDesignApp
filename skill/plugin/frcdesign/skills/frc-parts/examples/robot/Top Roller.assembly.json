@@ -1,45 +1,44 @@
 {
     "format": 1,
-    "name": "Roller",
+    "name": "Top Roller",
     "units": "in",
     "parts": {
         "Axle": {
             "shape": "shaft",
-            "profile": "hex",
-            "across": 0.5,
-            "length": 27.5,
+            "stock": "WCP-0914",
+            "length": 26.81,
             "bore": 0.201,
+            "boreDepth": 1,
             "tap": "1/4-20",
-            "material": "aluminum",
-            "at": [-13.75, 0, 0],
+            "at": [-13.063, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "connectors": {
                 "wheels": {
                     "at": [
-                        [0, 0, 3.25],
-                        [0, 0, 6.75],
-                        [0, 0, 10.25],
-                        [0, 0, 13.75],
-                        [0, 0, 17.25],
-                        [0, 0, 20.75],
-                        [0, 0, 24.25]
+                        [0, 0, 2.563],
+                        [0, 0, 6.063],
+                        [0, 0, 9.563],
+                        [0, 0, 13.063],
+                        [0, 0, 16.563],
+                        [0, 0, 20.063],
+                        [0, 0, 23.563]
                     ]
                 },
                 "gaps": {
                     "at": [
-                        [0, 0, 3.75],
-                        [0, 0, 7.25],
-                        [0, 0, 10.75],
-                        [0, 0, 14.25],
-                        [0, 0, 17.75],
-                        [0, 0, 21.25]
+                        [0, 0, 3.063],
+                        [0, 0, 6.563],
+                        [0, 0, 10.063],
+                        [0, 0, 13.563],
+                        [0, 0, 17.063],
+                        [0, 0, 20.563]
                     ]
                 },
                 "sides": {
                     "at": [
-                        [0, 0, 1.3],
-                        [0, 0, 24.75]
+                        [0, 0, 0.313],
+                        [0, 0, 24.063]
                     ]
                 }
             }
@@ -52,7 +51,7 @@
         "Wheel Spacers": {
             "shape": "shaft",
             "profile": "round",
-            "across": 0.875,
+            "across": 0.75,
             "bore": 0.64,
             "length": 2.5,
             "material": "polycarbonate",
@@ -62,11 +61,35 @@
         "Side Spacers": {
             "shape": "shaft",
             "profile": "round",
-            "across": 0.875,
+            "across": 0.75,
             "bore": 0.64,
-            "length": 1.45,
+            "length": 1.75,
             "material": "polycarbonate",
             "on": "Axle.sides",
+            "fixedTo": ["Axle"]
+        },
+        "Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.122,
+            "material": "polycarbonate",
+            "on": "Axle",
+            "at": [0, 0, 26.126],
+            "fixedTo": ["Axle"]
+        },
+        "Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T36_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Axle",
+            "at": [0, 0, 26.529],
             "fixedTo": ["Axle"]
         },
         "End Washers": {

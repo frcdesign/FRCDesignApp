@@ -1,0 +1,17 @@
+Generated from electronics.fs by `fs gen` -- DO NOT EDIT
+
+Electronic device
+=================
+An electronic device.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Device:
+        | SystemCore
+        | Power Distribution Hub (PDH)
+        | Robot Battery
+        | 120A Main Breaker
+        | Robot Radio (VH-109)
+        | Robot Signal Light (RSL)
+        | SPARK MAX Brushless Motor Controller
+        | Mini Power Module (MPM)

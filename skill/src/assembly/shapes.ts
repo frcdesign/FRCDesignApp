@@ -3,7 +3,7 @@ import type { Frame as Plane, Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { type Frame, frame, type Vec3, WORLD } from "./frames.ts";
-import type { Gear, Operations, Point } from "./operations.ts";
+import type { Gear, Made, Operations, Point, Stock } from "./operations.ts";
 
 type Shape = Extract<PartEntry, { shape: string }>;
 type Shaped<Name> = Extract<Shape, { shape: Name }>;
@@ -24,6 +24,8 @@ export interface MadeShape {
     connectors: Map<string, Frame[]>;
     /** Each threaded hole's axis, and its thread. */
     taps: { at: Frame; thread: string }[];
+    /** How thick a tube's walls are, in millimeters. */
+    wall?: number;
 }
 
 function plane({ origin, x, y, z }: Frame): Plane {
@@ -157,37 +159,102 @@ function facing(
     });
 }
 
+/** What a tube or shaft is cut from, already cut to length. */
+export interface Blank extends Made {
+    stock: Stock;
+}
+
+/** The stock a tube or shaft names, cut to length. */
+export function blankOf(
+    entry: Shaped<"tube"> | Shaped<"shaft">,
+    operations: Operations,
+    units: Units
+): Blank | undefined {
+    const { shape, stock: number, length } = entry;
+    if (!number) return undefined;
+    const sold = operations.stock().filter(({ kind }) => kind === shape);
+    const found = sold.find(
+        ({ partNumber }) => partNumber.toLowerCase() === number.toLowerCase()
+    );
+    if (!found) {
+        throw new PartsError(
+            `no ${shape} is sold as ${number}. The stock command lists them`
+        );
+    }
+    if (length * MM_IN[units] > found.lengthMm + 0.03) {
+        const most = Number((found.lengthMm / MM_IN[units]).toFixed(2));
+        throw new PartsError(`${number} is only sold ${most} ${units} long`);
+    }
+    const { tube } = found;
+    const first = entry.shape === "tube" ? entry.firstHole : undefined;
+    const firstMm = first && first * MM_IN[units];
+    const shift = tube && firstMm ? firstMm - tube.firstHole : 0;
+    const rows = tube?.rows.map((row) => ({
+        ...row,
+        start: row.start + shift
+    }));
+    return {
+        stock: { ...found, tube: tube && { ...tube, rows: rows! } },
+        ...operations.cut(found, length * MM_IN[units], firstMm)
+    };
+}
+
 export function makeShape(
     solids: Solids,
     id: string,
     shape: Exclude<Shape, { shape: "gear" }>,
-    units: Units
+    units: Units,
+    blank?: Blank
 ): MadeShape {
     switch (shape.shape) {
         case "plate":
             return makePlate(solids, id, shape, units);
         case "tube":
-            return makeTube(solids, id, shape, units);
+            return makeTube(solids, id, shape, units, blank);
         case "shaft": {
-            const { profile, bore, tap, grooves = [] } = shape;
+            const { profile, bore, boreDepth, tap, grooves = [] } = shape;
             const mm = MM_IN[units];
-            const across = shape.across * mm;
             const length = shape.length * mm;
-            const outer =
-                profile === "round"
-                    ? circle([0, 0], across)
-                    : polygon(id, hexagon(across));
-            const holes = bore ? [circle([0, 0], bore * mm)] : [];
-            const blank = extruded(solids, WORLD, outer, holes, length);
-            const cuts = grooves.map(({ at, width, diameter }) =>
-                ring(solids, at * mm, width * mm, diameter * mm, across)
-            );
+            // Wider than any shaft sold, without its own
+            const across = (shape.across ?? 2) * (shape.across ? mm : MM_IN.in);
+            const whole =
+                blank?.handles[0] ??
+                extruded(
+                    solids,
+                    WORLD,
+                    profile === "round"
+                        ? circle([0, 0], across)
+                        : polygon(id, hexagon(across)),
+                    [],
+                    length
+                );
+            const depth = Math.min((boreDepth ?? Infinity) * mm, length);
+            const drills = bore
+                ? (depth < length / 2 ? [-1, length - depth] : [-1]).map(
+                      (from) =>
+                          extruded(
+                              solids,
+                              { ...WORLD, origin: [0, 0, from] },
+                              circle([0, 0], bore * mm),
+                              [],
+                              depth < length / 2 ? depth + 1 : length + 2
+                          )
+                  )
+                : [];
+            const cuts = [
+                ...drills,
+                ...grooves.map(({ at, width, diameter }) =>
+                    ring(solids, at * mm, width * mm, diameter * mm, across)
+                )
+            ];
             const solid = cuts.length
-                ? solids.cutAll(blank, cuts).solid
-                : blank;
+                ? solids.cutAll(whole, cuts).solid
+                : whole;
             const connectors = ends(length);
             const taps = tap
-                ? connectors.get("end")!.map((at) => ({ at, thread: tap }))
+                ? [...connectors.values()]
+                      .flat()
+                      .map((at) => ({ at, thread: tap }))
                 : [];
             return { solid, connectors, taps };
         }
@@ -461,35 +528,48 @@ function countersink(
 function makeTube(
     solids: Solids,
     id: string,
-    { size, wall, length, holes = {} }: Shaped<"tube">,
-    units: Units
+    { size = [0, 0], wall = 0, length, holes = {} }: Shaped<"tube">,
+    units: Units,
+    blank?: Blank
 ): MadeShape {
     const mm = MM_IN[units];
-    const [width, height] = size.map((side) => side * mm);
-    const thick = wall * mm;
+    const sold = blank?.stock.tube;
+    const [width, height] = sold?.size ?? size.map((side) => side * mm);
+    const thick = sold?.wall ?? wall * mm;
     const run = length * mm;
     if (thick * 2 >= Math.min(width, height)) {
         throw new PartsError(`${id}: its walls leave no room inside`);
     }
     const start = frame([0, 0, 0], [1, 0, 0], [0, 1, 0]);
-    const blank = extruded(
-        solids,
-        start,
-        polygon(id, rectangle(width, height)),
-        [
-            clockwise(
-                polygon(id, rectangle(width - 2 * thick, height - 2 * thick))
-            )
-        ],
-        run
-    );
+    const whole =
+        blank?.handles[0] ??
+        extruded(
+            solids,
+            start,
+            polygon(id, rectangle(width, height)),
+            [
+                clockwise(
+                    polygon(
+                        id,
+                        rectangle(width - 2 * thick, height - 2 * thick)
+                    )
+                )
+            ],
+            run
+        );
     const connectors: MadeShape["connectors"] = new Map([
         ["start", facing(start, [[0, 0]], 0, true)],
         ["end", facing(start, [[0, 0]], run)]
     ]);
+    if (sold) punched(connectors, sold, run);
     const taps: MadeShape["taps"] = [];
     const drills: number[] = [];
     for (const [name, hole] of Object.entries(holes)) {
+        if (connectors.has(name)) {
+            throw new PartsError(
+                `${id}: ${name} is already one of its stock's rows of holes`
+            );
+        }
         const isUp = hole.face.endsWith("z");
         const sign = hole.face.startsWith("+") ? 1 : -1;
         const out: Vec3 = isUp ? [0, 0, sign] : [0, sign, 0];
@@ -528,6 +608,54 @@ function makeTube(
             if (hole.tap) taps.push({ at: each, thread: hole.tap });
         }
     }
-    const solid = drills.length ? solids.cutAll(blank, drills).solid : blank;
-    return { solid, connectors, taps };
+    const solid = drills.length ? solids.cutAll(whole, drills).solid : whole;
+    return { solid, connectors, taps, wall: thick };
+}
+
+/** Each row of prepunched tube's holes, counted across its face from 1: `top1` along +Z, `bottom1`, `left1` along +Y and `right1`. */
+function punched(
+    connectors: MadeShape["connectors"],
+    { size: [width, height], holeDiameter, rows }: NonNullable<Stock["tube"]>,
+    run: number
+): void {
+    for (const { face, across, start, pitch } of rows) {
+        const count = Math.floor(
+            (run - holeDiameter / 2 - start) / pitch + 1 + 1e-6
+        );
+        const along = Array.from(
+            { length: Math.max(count, 0) },
+            (_, i) => start + i * pitch
+        );
+        const order =
+            1 +
+            rows
+                .filter((each) => each.face === face)
+                .findIndex((each) => each.across === across);
+        for (const sign of [1, -1]) {
+            const name =
+                face === "z"
+                    ? sign > 0
+                        ? "top"
+                        : "bottom"
+                    : sign > 0
+                      ? "left"
+                      : "right";
+            connectors.set(
+                `${name}${order}`,
+                along.map((x) =>
+                    face === "z"
+                        ? frame(
+                              [x, across, (sign * height) / 2],
+                              [0, 0, sign],
+                              [1, 0, 0]
+                          )
+                        : frame(
+                              [x, (sign * width) / 2, across],
+                              [0, sign, 0],
+                              [1, 0, 0]
+                          )
+                )
+            );
+        }
+    }
 }
