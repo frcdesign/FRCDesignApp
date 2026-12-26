@@ -33,6 +33,7 @@ Dialog
     L plate:
         | Below frame
         | Below frame + TTB corner block
+        | Below frame + corner block
         | Below frame + lowering kit
         | Above frame
         | Below frame custom
@@ -76,6 +77,7 @@ Dialog
     L plate:
         | Below frame
         | Below frame + TTB corner block
+        | Below frame + corner block
         | Below frame + lowering kit
         | Above frame
         | Below frame custom
@@ -116,6 +118,7 @@ Dialog
     L plate:
         | Below frame
         | Below frame + TTB corner block
+        | Below frame + corner block
         | Below frame + lowering kit
         | Above frame
         | Below frame custom
@@ -168,6 +171,7 @@ Dialog
     L plate:
         | Below frame
         | Below frame + TTB corner block
+        | Below frame + corner block
         | Below frame + lowering kit
         | Above frame
         | Below frame custom
@@ -195,6 +199,7 @@ Dialog
     L plate:
         | Below frame
         | Below frame + TTB corner block
+        | Below frame + corner block
         | Below frame + lowering kit
         | Above frame
         | Below frame custom

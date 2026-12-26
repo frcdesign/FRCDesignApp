@@ -98,6 +98,25 @@ function cosmeticThreads(model: GeometryModel): Map<string, CosmeticThread> {
     return found;
 }
 
+/** A tapped hole: where it starts, in meters, its axis into it, and its thread, as `#10-32`. */
+export interface TappedHole {
+    origin: Vec3;
+    axis: Vec3;
+    xAxis: Vec3;
+    thread: string;
+}
+
+/** The tapped holes marked on a model's faces, as std's Hole feature marks them. */
+export function tappedHoles(model: GeometryModel): TappedHole[] {
+    const threads = cosmeticThreads(model);
+    return model.attributes.flatMap(({ entity, value }) => {
+        const attribute = toPlain(value) as Record<string, unknown> | undefined;
+        const thread = threads.get(entity);
+        if (typeof attribute !== "object" || !attribute?.isTappedHole || !thread) return [];
+        return [{ origin: thread.origin, axis: thread.axis, xAxis: thread.xAxis, thread: String(attribute.tapSize) }];
+    });
+}
+
 const METALS = ["steel", "aluminum", "aluminium", "brass", "bronze", "iron", "titanium", "zinc", "copper", "metal"];
 
 /** Triangles grouped by color and cosmetic thread. */

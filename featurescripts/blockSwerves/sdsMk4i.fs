@@ -52,7 +52,7 @@ const TOP_CORNER_SCREW = vector(-4.9022, 4.9022) * inch;
 export function buildSdsMk4i(context is Context, id is Id, definition is map)
 {
     // 1. The plate on the frame's corner
-    buildSdsFramePlate(context, id + "framePlate", ORIGIN, { "center" : CENTER, "stepLength" : STEP_LENGTH, "cornerHole" : true });
+    const frameHoles = buildSdsFramePlate(context, id + "framePlate", ORIGIN, { "center" : CENTER, "stepLength" : STEP_LENGTH, "cornerHole" : true });
 
     // 2. The housing, its top plate reaching over both motors, with its bearing and encoder
     const insideStart = CENTER + vector(INSIDE_CORNER_RADIUS, 0 * meter);
@@ -93,12 +93,12 @@ export function buildSdsMk4i(context is Context, id is Id, definition is map)
                 "bump" : vector(0, 1)
             });
     buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
-    buildSdsAccessories(context, id + "accessories", {
+    const accessoryHoles = buildSdsAccessories(context, id + "accessories", {
                 "origin" : ORIGIN,
                 "lPlate" : definition.lPlate,
                 "customSpacing" : definition.lPlateSpacing
             });
-    finishSdsModule(context, id, ORIGIN, "MK4i Swerve Module");
+    finishSdsModule(context, id, ORIGIN, "MK4i Swerve Module", concatenateArrays([[frameHoles], accessoryHoles]));
 }
 
 // The housing's outline below the top plate, its side by each motor an arc or straight

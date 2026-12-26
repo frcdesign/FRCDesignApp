@@ -7,7 +7,8 @@ import {
     type Color,
     meshPart,
     meshSolids,
-    type PartMesh
+    type PartMesh,
+    tappedHoles
 } from "../../../fs/src/cli/part-mesh.ts";
 import { byPartNumber } from "../find.ts";
 import { buildPart, partEvaluator } from "../get.ts";
@@ -382,7 +383,14 @@ export class Loader {
                             model.parts().map((body) => body.shape!.solid!)
                         ),
                         connectors,
-                        taps: [],
+                        taps: tappedHoles(model).map((hole) => ({
+                            at: frame(
+                                scale(hole.origin, 1000),
+                                hole.axis,
+                                hole.xAxis
+                            ),
+                            thread: hole.thread
+                        })),
                         mesh,
                         page: pageMesh(mesh)
                     };

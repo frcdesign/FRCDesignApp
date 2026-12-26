@@ -78,6 +78,11 @@ const L_PLATE_COUNTERBORE_DEPTH = 0.19 * inch;
 // The hole and standoff at the plate's corner
 const CORNER_HOLE = vector(-0.5, 0.5) * inch;
 const STANDOFF_RADIUS = 0.1875 * inch;
+// SDS's corner block for the MK5s, from its CAD
+const CORNER_BLOCK_LENGTH = 1.15625 * inch;
+const CORNER_BLOCK_WIDTH = 0.65625 * inch;
+const CORNER_BLOCK_NOTCH = 0.34375 * inch;
+const CORNER_BLOCK_SCREW_DEPTH = 0.35 * inch;
 // How far solids reach into each other, and tools past what they trim, so their faces cross
 const OVERLAP = 0.05 * inch;
 // Between the plate below the frame and the module's: 2 in tube
@@ -131,7 +136,35 @@ export function buildMk5(context is Context, id is Id, module is map, lPlate is 
         }
     }
 
-    finishSdsModule(context, id, origin, module.name);
+    finishSdsModule(context, id, origin, module.name, mountingHoles(module, lPlate, lPlateSpacing));
+}
+
+// Its holes over the frame and in its top, and its L plate's and corner block's
+function mountingHoles(module is map, lPlate is SdsLPlate, spacing is ValueWithUnits) returns array
+{
+    const origin = module.origin;
+    var groups = [
+        { "holes" : verticalHoles(origin, frameHoles(), 0 * inch, PLATE_TOP), "spec" : TAPPED_HOLE_10_32 },
+        { "holes" : mapArray(verticalHoles(origin, module.lidHoles, HOUSING_TOP - module.lidHoleDepth, HOUSING_TOP), hole => mergeMaps(hole, { "blind" : true })), "spec" : TAPPED_HOLE_10_32 }
+    ];
+    if (lPlate != SdsLPlate.NONE)
+    {
+        const sides = lPlateSpan(lPlate, spacing, 0 * inch, L_PLATE_THICKNESS - L_PLATE_COUNTERBORE_DEPTH);
+        groups = append(groups, {
+                    "holes" : verticalHoles(origin, withMirrored(L_PLATE_HOLES), sides[0], sides[1]),
+                    "spec" : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : 2 * L_PLATE_HOLE_RADIUS })
+                });
+    }
+    if (lPlate == SdsLPlate.CORNER_BLOCK)
+    {
+        groups = append(groups, { "holes" : cornerBlockScrews(origin, CORNER_BLOCK_SCREW_DEPTH), "spec" : TAPPED_HOLE_10_32 });
+    }
+    return groups;
+}
+
+function frameHoles() returns array
+{
+    return withMirrored(mapArray(FRAME_HOLES, x => vector(x, 0.5) * inch));
 }
 
 /** The points of the line tangent to each circle a boundary goes round, counterclockwise, and the arcs between them. */
@@ -175,8 +208,7 @@ function extrudePlate(context is Context, id is Id, module is map)
     {
         extrudeOutline(context, id + "tools" + ("rail" ~ i), module.origin, rail, bottom, 0 * inch);
     }
-    const holes = withMirrored(mapArray(FRAME_HOLES, x => vector(x, 0.5) * inch));
-    extrudeCylinders(context, id + "tools" + "holes", module.origin, holes, SCREW_HOLE_RADIUS, bottom, PLATE_TOP + OVERLAP);
+    extrudeCylinders(context, id + "tools" + "holes", module.origin, frameHoles(), SCREW_HOLE_RADIUS, bottom, PLATE_TOP + OVERLAP);
     subtractSolids(context, id + "cut", solidsOf(id + "plate"), id + "tools");
 }
 
@@ -344,20 +376,33 @@ function slopeIn(context is Context, id is Id, origin is Vector, direction is Ve
     subtractSolids(context, id + "cut", body, id + "tool");
 }
 
-// The plate bolted to the frame's other side, and the standoff to it at the frame's corner
+// The L plate's face on the frame
+function lPlateFace(lPlate is SdsLPlate, spacing is ValueWithUnits) returns ValueWithUnits
+{
+    if (lPlate == SdsLPlate.ABOVE_FRAME)
+    {
+        return HOUSING_TOP;
+    }
+    return lPlate == SdsLPlate.CUSTOM ? -spacing : -FRAME_HEIGHT;
+}
+
+// The heights, lowest first, `from` and `to` that far into the L plate from its face on the frame
+function lPlateSpan(lPlate is SdsLPlate, spacing is ValueWithUnits, from is ValueWithUnits, to is ValueWithUnits) returns array
+{
+    const face = lPlateFace(lPlate, spacing);
+    return lPlate == SdsLPlate.ABOVE_FRAME ? [face + from, face + to] : [face - to, face - from];
+}
+
+// The plate bolted to the frame's other side, and the standoff or block to it at the frame's corner
 function extrudeLPlate(context is Context, id is Id, module is map, lPlate is SdsLPlate, spacing is ValueWithUnits)
 {
     const above = lPlate == SdsLPlate.ABOVE_FRAME;
-    // The face on the frame, and which way the plate is from it
-    const face = above ? HOUSING_TOP : (lPlate == SdsLPlate.CUSTOM ? -spacing : -FRAME_HEIGHT);
+    const face = lPlateFace(lPlate, spacing);
+    // Which way the plate is from it
     const away = above ? 1 : -1;
-    const span = function(from is ValueWithUnits, to is ValueWithUnits) returns array
-        {
-            return above ? [face + from, face + to] : [face - to, face - from];
-        };
 
     const inner = vector(-L_PLATE_WIDTH, WHEEL_CENTER[1] + sqrt(L_PLATE_CLEARANCE_RADIUS ^ 2 - (WHEEL_CENTER[0] + L_PLATE_WIDTH) ^ 2));
-    const plateHeights = span(0 * inch, L_PLATE_THICKNESS);
+    const plateHeights = lPlateSpan(lPlate, spacing, 0 * inch, L_PLATE_THICKNESS);
     const outline = symmetricOutline([
                 vector(-L_PLATE_CORNER_RADIUS, 0 * inch),
                 vector(-L_PLATE_LENGTH, 0 * inch),
@@ -382,16 +427,34 @@ function extrudeLPlate(context is Context, id is Id, module is map, lPlate is Sd
             });
 
     const holes = concatenateArrays([withMirrored(L_PLATE_HOLES), module.cornerHole ? [CORNER_HOLE] : []]);
-    const counterbore = span(L_PLATE_THICKNESS - L_PLATE_COUNTERBORE_DEPTH, L_PLATE_THICKNESS);
+    const counterbore = lPlateSpan(lPlate, spacing, L_PLATE_THICKNESS - L_PLATE_COUNTERBORE_DEPTH, L_PLATE_THICKNESS);
     extrudeCylinders(context, id + "tools" + "holes", module.origin, holes, L_PLATE_HOLE_RADIUS, plateHeights[0], plateHeights[1]);
     extrudeCylinders(context, id + "tools" + "counterbores", module.origin, holes, L_PLATE_COUNTERBORE_RADIUS, counterbore[0], counterbore[1]);
     subtractSolids(context, id + "holes", solidsOf(id + "plate"), id + "tools");
 
+    if (lPlate == SdsLPlate.CORNER_BLOCK)
+    {
+        extrudeCornerBlock(context, id + "cornerBlock", module.origin, face);
+        return;
+    }
     const standoff = above ? [PAD_BOTTOM, face] : [face, PAD_BOTTOM];
     if (standoff[1] - standoff[0] > TOLERANCE.zeroLength * meter)
     {
         extrudeCylinders(context, id + "standoff", module.origin, [CORNER_HOLE], STANDOFF_RADIUS, standoff[0], standoff[1]);
     }
+}
+
+// SDS's block filling the frame's corner from `bottom` up, tapped in both sides
+function extrudeCornerBlock(context is Context, id is Id, origin is Vector, bottom is ValueWithUnits)
+{
+    const half = [
+            vector(-CORNER_BLOCK_WIDTH, CORNER_BLOCK_WIDTH),
+            vector(-CORNER_BLOCK_WIDTH, CORNER_BLOCK_LENGTH),
+            vector(0 * inch, CORNER_BLOCK_LENGTH),
+            vector(0 * inch, CORNER_BLOCK_NOTCH)
+        ];
+    extrudeOutline(context, id + "block", origin, symmetricOutline(half, { "join" : { "center" : vector(0, 0) * inch } }), bottom, PAD_BOTTOM);
+    cutCornerBlockScrews(context, id + "screws", solidsOf(id + "block"), origin, CORNER_BLOCK_SCREW_DEPTH);
 }
 
 function placeMotor(context is Context, id is Id, origin is Vector, motor is map)

@@ -95,7 +95,7 @@ export function buildSdsMk4n(context is Context, id is Id, definition is map)
         };
 
     // 1. The plate on the frame's corner, blended into the housing's far side
-    buildSdsFramePlate(context, id + "framePlate", ORIGIN, { "center" : CENTER, "stepLength" : STEP_LENGTH, "cornerHole" : false });
+    const frameHoles = buildSdsFramePlate(context, id + "framePlate", ORIGIN, { "center" : CENTER, "stepLength" : STEP_LENGTH, "cornerHole" : false });
     const blendCenter = vector(FAR_X - LEG_BLEND_RADIUS, SDS_LEG_WIDTH + LEG_BLEND_RADIUS);
     const blend = [
             vector(FAR_X, blendCenter[1]),
@@ -153,10 +153,10 @@ export function buildSdsMk4n(context is Context, id is Id, definition is map)
                 "bump" : placePoint(STEER_MOTOR.bump)
             });
     buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
-    buildSdsAccessories(context, id + "accessories", {
+    const accessoryHoles = buildSdsAccessories(context, id + "accessories", {
                 "origin" : ORIGIN,
                 "lPlate" : definition.lPlate,
                 "customSpacing" : definition.lPlateSpacing
             });
-    finishSdsModule(context, id, ORIGIN, "MK4n Swerve Module");
+    finishSdsModule(context, id, ORIGIN, "MK4n Swerve Module", concatenateArrays([[frameHoles, { "holes" : verticalHoles(ORIGIN, mapArray(TOP_HOLES, placePoint), TOP - TOP_PLATE_THICKNESS, TOP), "spec" : TAPPED_HOLE_10_32 }], accessoryHoles]));
 }

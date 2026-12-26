@@ -28,6 +28,12 @@ Its labels, descriptions and messages are in [blockSwerves.strings.txt](blockSwe
 Each SDS part is named `<module> Swerve Module`, and its vendor is Swerve Drive
 Specialties.
 
+## Mounting holes
+
+`finishSdsModule` marks the holes a team mounts to as tapped or clearance, with threads (`markHolesAt`): over the frame,
+in the L plate and a corner block, and the spare ones in the MK4n's and MK5s' tops. The module's own screws aren't
+marked.
+
 ## MK4 modules
 
 Each builder places everything from its module's frame corner: the outside corner of its plate, on top of the frame.
@@ -93,11 +99,16 @@ on the frame corner pointing down into the frame (`frameMateConnector`).
 | L plate | Where |
 | --- | --- |
 | Below frame | 2 in. below the frame's top face |
+| Below frame + corner block | 2 in. below too, with SDS's corner block (Kit, Corner Block (MK5)) in place of the standoff |
 | Below frame custom | Custom L plate spacing below it |
 | Above frame | On the housing's top |
 | None | No L plate |
 
 Custom L plate spacing always shows, as typed inputs do, and only sets Below frame custom's.
+
+The corner block takes plates on the frame's outside right to its corner: twelve #10-32 holes, six in each outside face,
+0.5 and 1 in. from the corner and 0.5, 1 and 1.5 in. below the frame's top. Its sizes are from SDS's CAD (MK5 Corner
+Block.x_t), without its pockets.
 
 Some faces are 0.01 in. apart where the real ones are flush: `fs render`'s modeler can't join faces that nearly
 coincide.

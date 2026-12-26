@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+export import(path : "core/tappedHole.fs", version : "");
 import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "blockSwerves/sdsShapes.fs", version : "");
 import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
@@ -66,6 +67,9 @@ const CORNER_BLOCK_FLANGE_WIDTH = 0.75 * inch;
 const CORNER_BLOCK_FLANGE_THICKNESS = 0.25 * inch;
 const CORNER_BLOCK_SCREW_RADIUS = 0.0795 * inch;
 const CORNER_BLOCK_SCREW_DEPTH = 0.375 * inch;
+// Along each side from the frame's corner, and down from its top
+const CORNER_BLOCK_SCREWS_ALONG = inches([0.5, 1]);
+const CORNER_BLOCK_SCREWS_DOWN = inches([0.5, 1, 1.5]);
 
 const WHEEL_RADIUS = 1.975 * inch;
 const WHEEL_WIDTH = 1.645 * inch;
@@ -104,20 +108,21 @@ export const SDS_CORNER_ARC = { "center" : vector(-1, 1) * SDS_CORNER_RADIUS };
  *      @field lPlate {SdsLPlate} : Which L plate, and what goes with it.
  *      @field customSpacing {ValueWithUnits} : @requiredif {`lPlate` is `CUSTOM`.} From the module's plate to the L plate.
  * }}
+ * @returns {array} : Its mounting holes, for `finishSdsModule`.
  */
-export function buildSdsAccessories(context is Context, id is Id, definition is map)
+export function buildSdsAccessories(context is Context, id is Id, definition is map) returns array
 {
     const origin = definition.origin;
     if (definition.lPlate == SdsLPlate.NONE)
     {
-        return;
+        return [];
     }
     if (definition.lPlate == SdsLPlate.ABOVE_FRAME)
     {
         const bottom = SDS_PLATE_THICKNESS + TUBE_HEIGHT;
         buildLPlate(context, id + "lPlate", origin, bottom, bottom + L_PLATE_THICKNESS - SCREW_HEAD_DEPTH);
         buildStandoff(context, id + "standoff", origin, SDS_PLATE_THICKNESS, bottom);
-        return;
+        return [lPlateHoles(origin, bottom, bottom + L_PLATE_THICKNESS - SCREW_HEAD_DEPTH)];
     }
 
     var spacing = TUBE_HEIGHT;
@@ -141,6 +146,18 @@ export function buildSdsAccessories(context is Context, id is Id, definition is 
     {
         buildStandoff(context, id + "standoff", origin, -spacing, -SDS_STEP_DEPTH);
     }
+    const holes = [lPlateHoles(origin, bottom + SCREW_HEAD_DEPTH, bottom + L_PLATE_THICKNESS)];
+    return definition.lPlate != SdsLPlate.TTB_CORNER_BLOCK ? holes :
+        append(holes, { "holes" : cornerBlockScrews(origin, CORNER_BLOCK_SCREW_DEPTH), "spec" : TAPPED_HOLE_10_32 });
+}
+
+// The L plate's holes along the frame, past its screws' heads
+function lPlateHoles(origin is Vector, bottom is ValueWithUnits, top is ValueWithUnits) returns map
+{
+    return {
+            "holes" : verticalHoles(origin, sdsLegPoints(L_PLATE_SCREWS), bottom, top),
+            "spec" : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : 2 * L_PLATE_SCREW_RADIUS })
+        };
 }
 
 // The plate on the far side of the frame's tubes, from `bottom` up, its screw heads' counterbores starting at `headBottom`
@@ -198,32 +215,48 @@ function buildCornerBlock(context is Context, id is Id, origin is Vector)
     // Joined before the screws' holes are cut, as they run into it
     buildStandoff(context, id + "block" + "standoff", origin, -TUBE_HEIGHT, flangeTop);
 
-    var screws = [];
-    for (var along in inches([0.5, 1]))
+    uniteSolids(context, id + "unite", solidsOf(id + "block"));
+    cutCornerBlockScrews(context, id + "screws", solidsOf(id + "block"), origin, CORNER_BLOCK_SCREW_DEPTH);
+}
+
+/** Cuts the tapped holes in both sides of a corner block, in the outside faces of the frame's corner. */
+export function cutCornerBlockScrews(context is Context, id is Id, block is Query, origin is Vector, depth is ValueWithUnits)
+{
+    for (var i, hole in cornerBlockScrews(origin, depth))
     {
-        for (var drop in inches([0.5, 1, 1.5]))
-        {
-            screws = append(screws, vector(along, -drop));
-        }
-    }
-    const sides = [
-            plane(origin, -X_DIRECTION, Y_DIRECTION),
-            plane(origin, Y_DIRECTION, -X_DIRECTION)
-        ];
-    for (var i, side in sides)
-    {
-        extrudeOnPlane(context, id + "screws" + ("side" ~ i), side, CORNER_BLOCK_SCREW_DEPTH, function(sketch)
+        extrudeOnPlane(context, id + "tools" + ("screw" ~ i), plane(hole.start, hole.direction), hole.length, function(sketch)
             {
-                for (var j, screw in screws)
-                {
-                    // Up is the sketch's Y on one side, and against it on the other
-                    const up = dot(yAxis(side), Z_DIRECTION);
-                    skCircle(sketch, "screw" ~ j, { "center" : vector(screw[0], screw[1] * up), "radius" : CORNER_BLOCK_SCREW_RADIUS });
-                }
+                skCircle(sketch, "screw", { "center" : vector(0, 0) * meter, "radius" : CORNER_BLOCK_SCREW_RADIUS });
             });
     }
-    uniteSolids(context, id + "unite", solidsOf(id + "block"));
-    subtractSolids(context, id + "cut", solidsOf(id + "block"), id + "screws");
+    subtractSolids(context, id + "cut", block, id + "tools");
+}
+
+/** Where a corner block's tapped holes are, for `markHolesAt`. */
+export function cornerBlockScrews(origin is Vector, depth is ValueWithUnits) returns array
+{
+    var holes = [];
+    for (var along in CORNER_BLOCK_SCREWS_ALONG)
+    {
+        for (var down in CORNER_BLOCK_SCREWS_DOWN)
+        {
+            const hole = { "length" : depth, "blind" : true };
+            holes = concatenateArrays([holes, [
+                            mergeMaps(hole, { "start" : origin + vector(0 * inch, along, -down), "direction" : -X_DIRECTION }),
+                            mergeMaps(hole, { "start" : origin + vector(-along, 0 * inch, -down), "direction" : Y_DIRECTION })
+                        ]]);
+        }
+    }
+    return holes;
+}
+
+/** Vertical through holes at `centers` between two heights, for `markHolesAt`. */
+export function verticalHoles(origin is Vector, centers is array, bottom is ValueWithUnits, top is ValueWithUnits) returns array
+{
+    return mapArray(centers, function(center)
+        {
+            return { "start" : origin + vector(center[0], center[1], top), "direction" : -Z_DIRECTION, "length" : top - bottom };
+        });
 }
 
 /**
@@ -304,8 +337,9 @@ export function buildSdsMotor(context is Context, id is Id, origin is Vector, de
  *      @field stepLength {ValueWithUnits} : How far along each leg its step goes.
  *      @field cornerHole {boolean}
  * }}
+ * @returns {map} : Its holes over the frame, for `finishSdsModule`.
  */
-export function buildSdsFramePlate(context is Context, id is Id, origin is Vector, definition is map)
+export function buildSdsFramePlate(context is Context, id is Id, origin is Vector, definition is map) returns map
 {
     const joints = { "join" : SDS_CORNER_ARC };
     const inside = vector(-1, 1) * SDS_LEG_WIDTH;
@@ -323,6 +357,13 @@ export function buildSdsFramePlate(context is Context, id is Id, origin is Vecto
     }
     extrudeCylinders(context, id + "holes", origin, holes, SDS_FRAME_HOLE_RADIUS, -SDS_STEP_DEPTH, SDS_PLATE_THICKNESS);
     subtractSolids(context, id + "cut", solidsOf(id + "plate"), id + "holes");
+    return sdsFrameHoles(origin, sdsLegPoints(SDS_FRAME_HOLES));
+}
+
+/** The tapped holes in a plate on the frame, for `finishSdsModule`. */
+export function sdsFrameHoles(origin is Vector, centers is array) returns map
+{
+    return { "holes" : verticalHoles(origin, centers, 0 * meter, SDS_PLATE_THICKNESS), "spec" : TAPPED_HOLE_10_32 };
 }
 
 /** The encoder's cover over the middle of the module, standing on `bottom`, and the heads of its screws. */
@@ -353,9 +394,10 @@ export function cutSdsTopScrews(context is Context, id is Id, targets is Query, 
 
 /**
  * Joins everything a module's builder made under `id` into one part, with a mate connector at the world origin and one
- * on its frame corner facing the frame, and names it.
+ * on its frame corner facing the frame, marks its mounting holes, and names it.
+ * @param holeGroups {array} : Each a map of `holes` and the `spec` they're marked with (see `markHolesAt`).
  */
-export function finishSdsModule(context is Context, id is Id, origin is Vector, name is string)
+export function finishSdsModule(context is Context, id is Id, origin is Vector, name is string, holeGroups is array)
 {
     uniteSolids(context, id + "unite", solidsOf(id));
     const body = solidsOf(id);
@@ -368,6 +410,10 @@ export function finishSdsModule(context is Context, id is Id, origin is Vector, 
                 "owner" : body
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    for (var i, group in holeGroups)
+    {
+        markHolesAt(context, id + ("mounting" ~ i), body, group.holes, group.spec);
+    }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "Swerve Drive Specialties" });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : LIGHT_GRAY });
