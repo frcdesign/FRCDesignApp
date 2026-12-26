@@ -176,6 +176,13 @@ title = "Elevator Blocks"
 folder = "elevatorBlocks"
 definition = "blockTables.ts"
 
+# What The Thrifty Bot's elevator kits have besides their bearing blocks: plates, gussets, the chain attachment, cable
+# pulleys and the constant force spring. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.elevatorHardware]
+title = "Elevator hardware"
+folder = "elevatorHardware"
+definition = "elevatorHardwareTables.ts"
+
 # WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles. Not released yet: give it its
 # FRCDesignLib document as its frontend.
 [parts.tensioners]

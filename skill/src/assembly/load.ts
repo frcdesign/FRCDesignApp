@@ -7,6 +7,7 @@ import { Solids } from "../../../fs/src/eval/solids.ts";
 import { type PageMesh, pageMesh } from "../../../fs/src/cli/page-mesh.ts";
 import {
     type Color,
+    markedHoles,
     meshPart,
     meshSolids,
     type PartMesh,
@@ -410,6 +411,9 @@ export class Loader {
                         for (const name of [connector.id, ...connector.roles]) {
                             connectors.set(name, [at]);
                         }
+                    }
+                    for (const [name, frames] of holeConnectors(model)) {
+                        if (!connectors.has(name)) connectors.set(name, frames);
                     }
                     const [thread] = (info.threads ?? []) as { size: string }[];
                     return {
@@ -895,6 +899,27 @@ function placements(
     };
 
     for (const id of entries.keys()) framesOf(id);
+    return found;
+}
+
+/** The sets of holes marked on a library part, each facing out where it opens, and as `NAME.back` where it comes out. */
+function holeConnectors(
+    model: Parameters<typeof markedHoles>[0]
+): Map<string, Frame[]> {
+    const found = new Map<string, Frame[]>();
+    for (const hole of markedHoles(model)) {
+        const { set, origin, axis, xAxis, length, isBlind } = hole;
+        const at = (depth: number) =>
+            origin.map((v, i) => (v + axis[i] * depth) * 1000) as Vec3;
+        const out = axis.map((v) => -v) as Vec3;
+        found.set(set, [...(found.get(set) ?? []), frame(at(0), out, xAxis)]);
+        if (isBlind) continue;
+        const back = `${set}.back`;
+        found.set(back, [
+            ...(found.get(back) ?? []),
+            frame(at(length), axis, xAxis)
+        ]);
+    }
     return found;
 }
 

@@ -148,6 +148,8 @@ export const CLEARANCE_HOLE_10 = { "holeDiameter" : 0.201 * inch, "size" : "#10"
  *      @field length {ValueWithUnits} : How far its sides go.
  *      @field blind {boolean} : @optional Whether it stops there. Otherwise it goes through.
  *      @field wallDirection {Vector} : @optional Which way from its center its wall is, where it's open on a side.
+ *      @field set {string} : @optional What an assembly mounts on it by, with the others of its set. By default `tapped`
+ *              if it is, or `holes`.
  * }}
  * @param spec {map} : As for `setHoleAttributes`. `holeDiameter` is the diameter the holes are cut at.
  */
@@ -157,7 +159,7 @@ export function markHolesAt(context is Context, id is Id, body is Query, holes i
     setHoleAttributes(context, id, mapArray(holes, function(hole)
                 {
                     const axis = coordSystem(hole.start, hole.wallDirection ?? perpendicularVector(hole.direction), hole.direction);
-                    const wall = toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, hole.length / 2));
+                    const wall = toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, hole.length * WALL_AT));
                     var marked = { "faces" : walls->qContainsPoint(wall), "coordSystem" : axis };
                     if (hole.blind ?? false)
                     {
@@ -165,7 +167,26 @@ export function markHolesAt(context is Context, id is Id, body is Query, holes i
                     }
                     return marked;
                 }), spec);
+    for (var hole in holes)
+    {
+        const axis = coordSystem(hole.start, hole.wallDirection ?? perpendicularVector(hole.direction), hole.direction);
+        setAttribute(context, {
+                    "entities" : walls->qContainsPoint(toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, hole.length * WALL_AT))),
+                    "name" : MARKED_HOLE_ATTRIBUTE,
+                    "attribute" : {
+                        "start" : axis,
+                        "length" : hole.length,
+                        "blind" : hole.blind ?? false,
+                        "set" : hole.set ?? (spec.thread == undefined ? "holes" : "tapped")
+                    }
+                });
+    }
 }
+
+/** What `markHolesAt` names its own mark on each hole: where it starts, and the set assemblies mount on it by. */
+export const MARKED_HOLE_ATTRIBUTE = "frcMarkedHole";
+// How far down a hole its wall is looked for: past a countersink
+const WALL_AT = 0.75;
 
 /**
  * Removes the hole attributes and cosmetic threads (see `setHoleAttributes`) from faces, e.g. to mark a hole again.

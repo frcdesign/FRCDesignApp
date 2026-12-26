@@ -117,6 +117,33 @@ export function tappedHoles(model: GeometryModel): TappedHole[] {
     });
 }
 
+/** A hole `markHolesAt` marked, in meters: where it opens, its axis into it, and the set assemblies mount on it by. */
+export interface MarkedHole {
+    set: string;
+    origin: Vec3;
+    axis: Vec3;
+    xAxis: Vec3;
+    length: number;
+    isBlind: boolean;
+}
+
+/** The holes `markHolesAt` (core/tappedHole.fs) marked on a model's faces, each once. */
+export function markedHoles(model: GeometryModel): MarkedHole[] {
+    const found = new Map<string, MarkedHole>();
+    for (const { name, value } of model.attributes) {
+        if (name !== "frcMarkedHole") continue;
+        const { start, length, blind, set } = toPlain(value) as {
+            start: { origin: Vec3; xAxis: Vec3; zAxis: Vec3 };
+            length: number;
+            blind: boolean;
+            set: string;
+        };
+        const hole = { set, origin: start.origin, axis: unit(start.zAxis), xAxis: unit(start.xAxis), length, isBlind: blind };
+        found.set(JSON.stringify(hole), hole);
+    }
+    return [...found.values()];
+}
+
 const METALS = ["steel", "aluminum", "aluminium", "brass", "bronze", "iron", "titanium", "zinc", "copper", "metal"];
 
 /** Triangles grouped by color and cosmetic thread. */

@@ -1879,6 +1879,19 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "25 Chain 22t 1/2\" Hex Sprocket",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-003",
+          "material": "Aluminum - 7075",
+          "url": "https://www.thethriftybot.com/products/qty-2-half-inch-hex-22-tooth-25-sprocket"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
             "bore": "HEX_3_8",
             "teeth": "T9_STEEL"
           },
@@ -3565,6 +3578,16 @@
       "toothCount": 17,
       "outsideDiameter": 0.0377795,
       "partNumber": "TTB-0254"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "ELEV-DRIVE-003"
     },
     {
       "vendor": "TTB",

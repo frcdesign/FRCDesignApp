@@ -71,7 +71,7 @@ describe("sprockets", () => {
 
     it("offers every sprocket, each once, with its vendor's full name", () => {
         const records = MANIFEST.studios.sprocket.records as { partNumber: string; vendor: string }[];
-        expect(new Set(records.map((record) => record.partNumber)).size).toBe(160);
+        expect(new Set(records.map((record) => record.partNumber)).size).toBe(161);
         expect([...new Set(records.map((record) => record.vendor))]).toEqual(["West Coast Products", "AndyMark", "REV Robotics", "The Thrifty Bot"]);
         expect(records.map((record) => record.partNumber.replace(" (Discontinued)", "")).sort()).toEqual(Object.keys(VOLUMES).sort());
     });

@@ -31,7 +31,7 @@ const BUTTON_HEAD_TOP = 1.4;
 const NUT_CHAMFER_ANGLE = 30 * degree;
 const NYLOCK_CHAMFER_ANGLE = 25 * degree;
 // How far a nylock's nylon insert sits below the top of its dome
-const NYLON_RECESS = 0.009 * inch;
+export const NYLON_RECESS = 0.009 * inch;
 // The neck between a shoulder and its thread, in threads
 const SHOULDER_NECK = 1.3;
 

@@ -29,3 +29,10 @@ Dialog
 Messages
     error:   Selected vendor does not make this type of block, change the type.
     error:   Selected vendor does not make this block with these options, change them.
+
+Messages from released/belt/robotPulleyCommon.fs
+    error:   The profile offset is too large for this belt's teeth.
+    error:   A <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley needs more teeth than <teeth>.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

@@ -424,6 +424,7 @@ export const CATALOG: CatalogPart[] = [
     part("TTB", "TTB-0251", 9, "ANSI_25", "KEY_8MM", ST, "9T 8mm Keyed #25 Chain Sprocket", { build: hubbed("TTB_25", 0.5, 0.225) }),
     part("TTB", "TTB-0252", 12, "ANSI_25", "HEX_3_8", ST, '12T 3/8" Hex #25 Chain Sprocket', { build: hubbed("TTB_25", 0.625, 0.225) }),
     part("TTB", "TTB-0253", 14, "ANSI_25", "HEX_1_2", ST, '14T 1/2" Hex #25 Chain Sprocket', { build: hubbed("TTB_25", 0.75, 0.225) }),
+    part("TTB", "ELEV-DRIVE-003", 22, "ANSI_25", "HEX_1_2", AL, '25 Chain 22t 1/2" Hex Sprocket', { build: { plate: "TTB_25", hubs: [{ diameter: 1, bottom: 0, top: 0.3063 }] } }),
     part("TTB", "TTB-0254", 17, "ANSI_25", "HEX_1_2", ST, '17T 1/2" Hex Bore #25 Double Sprocket', { variant: "DOUBLE", build: double("TTB_DOUBLE_25", 0.1725, [hub(0.7875, 0.245)]) }),
     part("TTB", "TTB-0255", 7, "ANSI_35", "HEX_3_8", ST, '7T 3/8" Hex Bore #35 Chain Sprocket', { build: hubbed("TTB_35", 0.5, 0.225) }),
     part("TTB", "TTB-0256", 7, "ANSI_35", "KEY_8MM", ST, "7T 8mm Keyed #35 Chain Sprocket", { build: hubbed("TTB_35", 0.5, 0.225) }),
