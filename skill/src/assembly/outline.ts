@@ -143,10 +143,12 @@ function union(shapes: readonly Point[][]): Point[][] {
                 // An edge both have is the first's
                 const inside = within(side, other, k < i ? -1e-7 : 1e-7);
                 if (!inside) return;
-                kept = kept.flatMap(([from, to]): [number, number][] => [
-                    [from, Math.min(to, inside[0])],
-                    [Math.max(from, inside[1]), to]
-                ]);
+                kept = kept
+                    .flatMap(([from, to]): [number, number][] => [
+                        [from, Math.min(to, inside[0])],
+                        [Math.max(from, inside[1]), to]
+                    ])
+                    .filter(([from, to]) => to > from);
             });
             return kept
                 .map(([from, to]) => [along(side, from), along(side, to)])

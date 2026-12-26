@@ -56,7 +56,7 @@
                 "steerMotor": "KRAKEN_X44",
                 "drivePowerpoleBoard": "false",
                 "steerPowerpoleBoard": "false",
-                "lPlate": "BELOW_FRAME",
+                "lPlate": "CORNER_BLOCK",
                 "lPlateSpacing": "2 in"
             },
             "at": [-13.5, -13.5, 3.625],
@@ -81,7 +81,7 @@
                 "steerMotor": "KRAKEN_X44",
                 "drivePowerpoleBoard": "false",
                 "steerPowerpoleBoard": "false",
-                "lPlate": "BELOW_FRAME",
+                "lPlate": "CORNER_BLOCK",
                 "lPlateSpacing": "2 in"
             },
             "at": [13.5, -13.5, 3.625],
@@ -201,6 +201,56 @@
                 "Right Rail.top1#22",
                 "Right Rail.top1#34"
             ]
+        },
+        "Light Panel": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "at": [0, 13, 2.75],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-1, 0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "light": {
+                    "at": [0, 5.6],
+                    "diameter": 0.886,
+                    "wall": 0.7
+                }
+            }
+        },
+        "Light Panel Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Light Panel.rail"
+        },
+        "Light Panel Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Back Rail.left3#18", "Back Rail.left3#22"]
+        },
+        "Robot Signal Light": {
+            "partNumber": "am-3583",
+            "on": "Light Panel.light.back",
+            "fixedTo": ["Light Panel"]
         }
     },
     "folders": {
@@ -216,9 +266,20 @@
         ["Electronics/Power Distribution Hub", "Front Left Module"],
         ["Electronics/Power Distribution Hub", "Front Right Module"],
         ["Electronics/Power Distribution Hub", "Back Left Module"],
-        ["Electronics/Power Distribution Hub", "Back Right Module"]
+        ["Electronics/Power Distribution Hub", "Back Right Module"],
+        ["Electronics/SystemCore", "Robot Signal Light"]
     ],
     "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Light Panel Screws#1", "Electronics/Battery"],
+            "why": "The light's panel goes on before the battery does"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Light Panel Screws#2", "Electronics/Battery"],
+            "why": "The light's panel goes on before the battery does"
+        },
         {
             "check": "mass",
             "parts": [

@@ -60,7 +60,7 @@ function sizeOf({ model }: Part): BeltSize | undefined {
 
 function radiusOf(part: Part, band: Band, size: BeltSize): number | undefined {
     const { model, entry } = part;
-    const [, count] = /^T(\d+)/.exec(model.choices?.teeth ?? "") ?? [];
+    const [, count] = /^T?(\d+)/.exec(model.choices?.teeth ?? "") ?? [];
     if (count) {
         return size.startsWith("#")
             ? band.pitch / 2 / Math.sin(Math.PI / Number(count))

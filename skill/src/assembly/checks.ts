@@ -304,10 +304,13 @@ function checkFasteners(
             const tap = part.model.taps.find(({ at }) => {
                 const spot = within(world.at, at);
                 const away = sub(spot.origin, origin);
+                const depth = dot(away, axis);
                 return (
+                    // Another in line with it may not be threaded
+                    depth > from - 0.1 &&
+                    depth < to + 0.1 &&
                     Math.abs(dot(spot.z, axis)) > PARALLEL &&
-                    norm(sub(away, scale(axis, dot(away, axis)))) <
-                        offset + 0.05
+                    norm(sub(away, scale(axis, depth))) < offset + 0.05
                 );
             });
             const isThreaded =

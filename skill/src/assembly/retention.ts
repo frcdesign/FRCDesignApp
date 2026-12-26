@@ -36,6 +36,7 @@ export function checkRetention(
             (each) =>
                 !isBearing(each.part) &&
                 !each.part.model.fastener &&
+                !isShaft(each) &&
                 isIn(bearing, each)
         );
         if (!plate) return false;

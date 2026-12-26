@@ -65,55 +65,149 @@
                 "Drivetrain/Right Rail.left2#31"
             ]
         },
-        "Pivot Gearbox": {
-            "assembly": "Pivot Gearbox.assembly.json",
-            "at": [14, 0, 0],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
-        },
         "Left Pivot Plate": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
-            "corner": 0.5,
-            "outline": [
-                [1.9, 2],
-                [6.6, 2],
-                [8.4, 8.4],
-                [8.4, 11.4],
-                [5.6, 11.4],
-                [5.6, 8.4]
-            ],
+            "outline": {
+                "wall": 0.35,
+                "links": [
+                    [
+                        "shaft",
+                        "shaftRetention",
+                        "rail#1",
+                        "rail#2",
+                        "rail#3",
+                        "rail#4",
+                        "bumper"
+                    ],
+                    ["shaft", "pivot"],
+                    ["pivot", "corner"],
+                    ["rail#3", "rail#4", "rail#5", "rail#6", "corner"]
+                ]
+            },
             "holes": {
                 "pivot": {
-                    "at": [7, 10],
+                    "at": [10.5, 10.5],
                     "diameter": 0.266,
-                    "countersink": 0.54
+                    "countersink": 0.54,
+                    "wall": 0.6
+                },
+                "shaft": {
+                    "at": [3.4, 7.4],
+                    "diameter": 1.125,
+                    "wall": 0.4
+                },
+                "shaftRetention": {
+                    "at": [
+                        [2.68, 7.4],
+                        [4.12, 7.4]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
                 },
                 "rail": {
                     "at": [
                         [3, 2.25],
                         [3, 3.25],
                         [6, 2.25],
-                        [6, 3.25]
+                        [6, 3.25],
+                        [9, 2.25],
+                        [9, 3.25]
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32"
+                },
+                "corner": {
+                    "at": [
+                        [13, 2.25],
+                        [13.5, 2.25],
+                        [13, 3.25],
+                        [13.5, 3.25]
+                    ],
+                    "diameter": 0.201,
+                    "countersink": 0.42
                 },
                 "bumper": {
                     "at": [5, 2.75],
                     "diameter": 0.6
                 }
             },
-            "lighten": {
-                "wall": 0.4,
-                "rib": 0.25,
-                "spacing": 2.5,
-                "corner": 0.125
-            },
             "at": [-14, 0, 0],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, -1, 0]
+        },
+        "Right Pivot Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.35,
+                "links": [
+                    [
+                        "shaft",
+                        "shaftRetention",
+                        "rail#1",
+                        "rail#2",
+                        "rail#3",
+                        "rail#4",
+                        "bumper"
+                    ],
+                    ["shaft", "pivot"],
+                    ["pivot", "corner"],
+                    ["rail#3", "rail#4", "rail#5", "rail#6", "corner"]
+                ]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [-10.5, 10.5],
+                    "diameter": 0.266,
+                    "countersink": 0.54,
+                    "wall": 0.6
+                },
+                "shaft": {
+                    "at": [-3.4, 7.4],
+                    "diameter": 1.125,
+                    "wall": 0.4
+                },
+                "shaftRetention": {
+                    "at": [
+                        [-4.12, 7.4],
+                        [-2.68, 7.4]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "rail": {
+                    "at": [
+                        [-3, 2.25],
+                        [-3, 3.25],
+                        [-6, 2.25],
+                        [-6, 3.25],
+                        [-9, 2.25],
+                        [-9, 3.25]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "corner": {
+                    "at": [
+                        [-13, 2.25],
+                        [-13.5, 2.25],
+                        [-13, 3.25],
+                        [-13.5, 3.25]
+                    ],
+                    "diameter": 0.201,
+                    "countersink": 0.42
+                },
+                "bumper": {
+                    "at": [-5, 2.75],
+                    "diameter": 0.6
+                }
+            },
+            "at": [14, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
         },
         "Pivot Plate Screws": {
             "part": "fasteners/screw",
@@ -125,17 +219,30 @@
                 "length": "IN_1_25"
             },
             "on": [
-                "Drivetrain/Right Rail.left1#28",
-                "Drivetrain/Right Rail.left3#28",
-                "Drivetrain/Right Rail.left1#18",
-                "Drivetrain/Right Rail.left3#18",
-                "Drivetrain/Right Rail.left1#8",
-                "Drivetrain/Right Rail.left3#8",
+                "Drivetrain/Right Rail.left1#14",
                 "Drivetrain/Left Rail.right1#14",
+                "Drivetrain/Right Rail.left3#14",
                 "Drivetrain/Left Rail.right3#14",
+                "Drivetrain/Right Rail.left1#8",
                 "Drivetrain/Left Rail.right1#8",
-                "Drivetrain/Left Rail.right3#8"
+                "Drivetrain/Right Rail.left3#8",
+                "Drivetrain/Left Rail.right3#8",
+                "Drivetrain/Right Rail.left1#2",
+                "Drivetrain/Left Rail.right1#2",
+                "Drivetrain/Right Rail.left3#2",
+                "Drivetrain/Left Rail.right3#2"
             ]
+        },
+        "Corner Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "FLAT",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Left Pivot Plate.corner", "Right Pivot Plate.corner"]
         },
         "Pivot Axle": {
             "shape": "shaft",
@@ -144,7 +251,7 @@
             "bore": 0.201,
             "boreDepth": 1,
             "tap": "1/4-20",
-            "at": [-14, -7, 10],
+            "at": [-14, -10.5, 10.5],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -157,10 +264,7 @@
                 "finish": "BLACK",
                 "length": "IN_0_75"
             },
-            "on": [
-                "Left Pivot Plate.pivot",
-                "Pivot Gearbox/Right Pivot Plate.pivot"
-            ]
+            "on": ["Left Pivot Plate.pivot", "Right Pivot Plate.pivot"]
         },
         "Left Pivot Spacer": {
             "shape": "shaft",
@@ -183,13 +287,298 @@
             "at": [0, 0, 27],
             "fixedTo": ["Pivot Axle"]
         },
-        "Intake": {
-            "assembly": "Intake.assembly.json",
-            "at": [0, -7, 10],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, 0.9659, -0.2588],
+        "Drive Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-2022",
+            "length": 27.404,
+            "at": [-13.702, -3.4, 7.4],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "half": {
+                    "at": [
+                        [0, 0, 12.8929],
+                        [0, 0, 13.3929],
+                        [0, 0, 14.3861]
+                    ]
+                },
+                "quarter": {
+                    "at": [
+                        [0, 0, 0.583],
+                        [0, 0, 26.821],
+                        [0, 0, 0.211],
+                        [0, 0, 27.193]
+                    ]
+                },
+                "eighth": {
+                    "at": [
+                        [0, 0, 12.5794],
+                        [0, 0, 14.6996]
+                    ]
+                },
+                "sixteenth": {
+                    "at": [
+                        [0, 0, 14.1048],
+                        [0, 0, 0.053],
+                        [0, 0, 27.351]
+                    ]
+                },
+                "thin": {
+                    "at": [[0, 0, 14.058]]
+                },
+                "stubs": {
+                    "at": [
+                        [0, 0, -0.235],
+                        [0, 0, 27.529]
+                    ]
+                }
+            }
+        },
+        "Shaft Hubs": {
+            "partNumber": "WCP-2097",
+            "on": ["Drive Shaft.start", "Drive Shaft.end"],
+            "turn": 30,
+            "fixedTo": ["Drive Shaft"]
+        },
+        "Left Stub Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 0.986,
+            "bore": 0.201,
+            "tap": "1/4-20",
+            "at": [-14.25, -3.4, 7.4],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Stub Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 0.986,
+            "bore": 0.201,
+            "tap": "1/4-20",
+            "at": [13.264, -3.4, 7.4],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Stub Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": [
+                "Left Stub Shaft.start",
+                "Left Stub Shaft.end",
+                "Right Stub Shaft.start",
+                "Right Stub Shaft.end"
+            ]
+        },
+        "Stub Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Stub Washers.top"
+        },
+        "Drive Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Left Pivot Plate.shaft.back",
+                "Right Pivot Plate.shaft.back"
+            ]
+        },
+        "Drive Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": [
+                "Left Pivot Plate.shaftRetention.back",
+                "Right Pivot Plate.shaftRetention.back"
+            ],
+            "at": [0, 0, 0.0625]
+        },
+        "Left Drive Sprocket": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T24_ALUMINUM"
+            },
+            "at": [0, 0, 0.397]
+        },
+        "Right Drive Sprocket": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T24_ALUMINUM"
+            },
+            "at": [0, 0, 27.007]
+        },
+        "Pivot Gearbox": {
+            "assembly": "Pivot Gearbox.assembly.json",
+            "at": [-1, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Output Gear": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HXL",
+                "teeth": "T72_ALUMINUM"
+            },
+            "at": [0, 0, 13.852]
+        },
+        "Left Gearbox Collar": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "partNumber": "WCP-2207",
+            "at": [0, 0, 12.266]
+        },
+        "Right Gearbox Collar": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "partNumber": "WCP-2207",
+            "at": [0, 0, 15.013]
+        },
+        "Half Inch Spacers": {
+            "partNumber": "WCP-2190",
+            "on": "Drive Shaft.half",
+            "fixedTo": ["Drive Shaft"]
+        },
+        "Quarter Inch Spacers": {
+            "partNumber": "WCP-2189",
+            "on": "Drive Shaft.quarter",
+            "fixedTo": ["Drive Shaft"]
+        },
+        "Eighth Inch Spacers": {
+            "partNumber": "WCP-2188",
+            "on": "Drive Shaft.eighth",
+            "fixedTo": ["Drive Shaft"]
+        },
+        "Sixteenth Inch Spacers": {
+            "partNumber": "WCP-2187",
+            "on": "Drive Shaft.sixteenth",
+            "fixedTo": ["Drive Shaft"]
+        },
+        "Thin Spacer": {
+            "partNumber": "WCP-2186",
+            "on": "Drive Shaft.thin",
+            "fixedTo": ["Drive Shaft"]
+        },
+        "Left Sprocket Collar": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "partNumber": "WCP-2207",
+            "at": [0, 0, 0.959]
+        },
+        "Right Sprocket Collar": {
+            "on": "Drive Shaft",
+            "fixedTo": ["Drive Shaft"],
+            "partNumber": "WCP-2207",
+            "at": [0, 0, 26.445]
+        },
+        "Gearbox Tie": {
+            "shape": "tube",
+            "stock": "WCP-1023",
+            "length": 3,
+            "at": [-1.5, -12.5, 1.8],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0],
+            "firstHole": 0.45
+        },
+        "Tie Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Gearbox Tie.right1#1", "Gearbox Tie.right1#3"]
+        },
+        "Tie Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Drivetrain/Front Rail.right1#17",
+                "Drivetrain/Front Rail.right3#17"
+            ]
+        },
+        "Gearbox Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Pivot Gearbox/Motor Plate.tie"
+        },
+        "Gearbox Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Gearbox Tie.bottom1#5"
+        },
+        "Stub Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.11,
+            "material": "polycarbonate",
+            "on": "Drive Shaft.stubs",
+            "fixedTo": ["Left Stub Shaft"]
+        },
+        "Left Chain Tensioner": {
+            "partNumber": "WCP-2027",
+            "at": [-13.306, -4.2881, 9.0397],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -0.8602, 0.5099],
             "moves": {
-                "type": "turn",
+                "type": "slide",
+                "axis": "x"
+            }
+        },
+        "Right Chain Tensioner": {
+            "partNumber": "WCP-2027",
+            "at": [13.306, -4.2881, 9.0397],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -0.8602, 0.5099],
+            "moves": {
+                "type": "slide",
                 "axis": "x"
             }
         },
@@ -199,12 +588,12 @@
             "massKg": 0.023,
             "color": "#2b2d33",
             "corner": 0.1,
-            "at": [11.23, 0, 6.3],
+            "at": [-12.47, -10.5, 10.5],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "measures": {
                 "part": "Intake",
-                "turns": 3
+                "turns": 1
             },
             "outline": [
                 [-0.55, -1.42],
@@ -226,30 +615,36 @@
                 "partNumber": "REV-11-1271",
                 "url": "https://www.revrobotics.com/rev-11-1271/"
             },
-            "fixedTo": ["Pivot Gearbox/Gearbox Plate"]
+            "fixedTo": ["Intake/Left Arm"]
         },
-        "Chain Tensioner": {
-            "partNumber": "WCP-2027",
-            "at": [13.309, -0.6505, 7.5951],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, -0.7977, 0.6031],
+        "Intake": {
+            "assembly": "Intake.assembly.json",
+            "at": [0, -10.5, 10.5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.8572, -0.515],
             "moves": {
-                "type": "slide",
+                "type": "turn",
                 "axis": "x"
             }
         }
     },
-    "runs": {
-        "Pivot Chain": {
-            "type": "chain",
-            "around": ["Pivot Gearbox/Drive Sprocket", "Intake/Pivot Sprocket"],
-            "tensioner": "Chain Tensioner"
-        }
-    },
     "poses": {
         "Deployed": {
-            "Intake": 105,
-            "Chain Tensioner": 3.5
+            "Intake": 121,
+            "Left Chain Tensioner": 4.0333,
+            "Right Chain Tensioner": 4.0333
+        }
+    },
+    "runs": {
+        "Left Pivot Chain": {
+            "type": "chain",
+            "around": ["Left Drive Sprocket", "Intake/Left Pivot Sprocket"],
+            "tensioner": "Left Chain Tensioner"
+        },
+        "Right Pivot Chain": {
+            "type": "chain",
+            "around": ["Right Drive Sprocket", "Intake/Right Pivot Sprocket"],
+            "tensioner": "Right Chain Tensioner"
         }
     },
     "wires": [
@@ -257,10 +652,9 @@
             "Drivetrain/Electronics/Power Distribution Hub",
             "Pivot Gearbox/Pivot Motor"
         ],
-        ["Drivetrain/Electronics/Power Distribution Hub", "Intake/Top Motor"],
         [
             "Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Bottom Motor"
+            "Intake/Roller Drive/Roller Motor"
         ],
         [
             "Drivetrain/Electronics/Power Distribution Hub",
@@ -268,67 +662,213 @@
         ],
         [
             "Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Left Coral Sensor"
+            "Intake/Centering Belt/Left Coral Sensor"
         ],
         [
             "Drivetrain/Electronics/Power Distribution Hub",
-            "Intake/Right Coral Sensor"
+            "Intake/Centering Belt/Right Coral Sensor"
         ]
     ],
     "accept": [
         {
             "check": "tool-access",
             "parts": [
-                "Intake/Sprocket Screws#1",
-                "Pivot Gearbox/Right Pivot Plate"
+                "Corner Screws#1",
+                "Bumpers/Left Board",
+                "Bumpers/Left Foam"
             ],
-            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "f9d0313f"
+            "why": "The bumpers come off"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Intake/Sprocket Screws#3",
-                "Pivot Gearbox/Right Pivot Plate"
+                "Corner Screws#2",
+                "Bumpers/Left Board",
+                "Bumpers/Left Foam"
             ],
-            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "f9d0313f"
+            "why": "The bumpers come off"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Intake/Sprocket Screws#4",
-                "Pivot Gearbox/Right Pivot Plate"
+                "Corner Screws#3",
+                "Bumpers/Left Board",
+                "Bumpers/Left Foam"
             ],
-            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "f9d0313f"
+            "why": "The bumpers come off"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Intake/Sprocket Screws#5",
-                "Pivot Gearbox/Right Pivot Plate"
+                "Corner Screws#4",
+                "Bumpers/Left Board",
+                "Bumpers/Left Foam"
             ],
-            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "f9d0313f"
+            "why": "The bumpers come off"
         },
         {
             "check": "tool-access",
-            "parts": ["Intake/Stiffener Screws#1", "Left Pivot Plate"],
-            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "41321356"
+            "parts": [
+                "Corner Screws#5",
+                "Bumpers/Right Board",
+                "Bumpers/Right Foam"
+            ],
+            "why": "The bumpers come off"
         },
         {
             "check": "tool-access",
-            "parts": ["Intake/Stiffener Screws#3", "Left Pivot Plate"],
-            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "41321356"
+            "parts": [
+                "Corner Screws#6",
+                "Bumpers/Right Board",
+                "Bumpers/Right Foam"
+            ],
+            "why": "The bumpers come off"
         },
         {
             "check": "tool-access",
-            "parts": ["Intake/Stiffener Screws#4", "Left Pivot Plate"],
+            "parts": [
+                "Corner Screws#7",
+                "Bumpers/Right Board",
+                "Bumpers/Right Foam"
+            ],
+            "why": "The bumpers come off"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Corner Screws#8",
+                "Bumpers/Right Board",
+                "Bumpers/Right Foam"
+            ],
+            "why": "The bumpers come off"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Drive Bearing Screws#1",
+                "Drive Shaft",
+                "Shaft Hubs#1",
+                "Left Drive Sprocket",
+                "Quarter Inch Spacers#3",
+                "Sixteenth Inch Spacers#2",
+                "Left Pivot Chain"
+            ],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Drive Bearing Screws#2",
+                "Drive Shaft",
+                "Shaft Hubs#1",
+                "Left Drive Sprocket",
+                "Quarter Inch Spacers#3",
+                "Sixteenth Inch Spacers#2"
+            ],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Drive Bearing Screws#3",
+                "Drive Shaft",
+                "Shaft Hubs#2",
+                "Right Drive Sprocket",
+                "Quarter Inch Spacers#4",
+                "Sixteenth Inch Spacers#3"
+            ],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Drive Bearing Screws#4",
+                "Drive Shaft",
+                "Shaft Hubs#2",
+                "Right Drive Sprocket",
+                "Quarter Inch Spacers#4",
+                "Sixteenth Inch Spacers#3",
+                "Right Pivot Chain"
+            ],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Left Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "60b22d09"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Right Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "7419d769"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Intake/Centering Belt/Cross Tube"],
+            "why": "It keeps the arms square. They're polycarbonate, and give when they're hit",
+            "state": "cbb56318"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Pivot Gearbox/Output Bearing Screws#1",
+                "Left Gearbox Collar"
+            ],
+            "why": "The bearings are screwed in before the gearbox goes on its shaft",
+            "state": "4eb62e92"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Pivot Gearbox/Output Bearing Screws#2",
+                "Left Gearbox Collar"
+            ],
+            "why": "The bearings are screwed in before the gearbox goes on its shaft",
+            "state": "4eb62e92"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Pivot Gearbox/Output Bearing Screws#3",
+                "Right Gearbox Collar"
+            ],
+            "why": "The bearings are screwed in before the gearbox goes on its shaft",
+            "state": "554ddff5"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Pivot Gearbox/Output Bearing Screws#4",
+                "Right Gearbox Collar"
+            ],
+            "why": "The bearings are screwed in before the gearbox goes on its shaft",
+            "state": "554ddff5"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Intake/Sprocket Screws#1", "Left Pivot Plate"],
             "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
-            "state": "41321356"
+            "state": "6c8d77e8"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Intake/Sprocket Screws#7", "Right Pivot Plate"],
+            "why": "The arms come off with the pivot axle, or turn until each screw is clear of the plate",
+            "state": "f6793450"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Intake/Pivot Bearing Screws#1", "Pivot Encoder"],
+            "why": "The bearings are screwed in before the arms go on the robot",
+            "state": "d0535c66"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Intake/Pivot Bearing Screws#2", "Pivot Encoder"],
+            "why": "The bearings are screwed in before the arms go on the robot",
+            "state": "d0535c66"
         }
     ]
 }

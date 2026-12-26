@@ -57,14 +57,23 @@
                     ],
                     "diameter": 0.266
                 },
-                "feet": {
+                "hub": {
                     "at": [
-                        [-3, -0.5],
-                        [-3, 1.5],
-                        [3, -0.5],
-                        [3, 1.5]
+                        [-2, -5.75],
+                        [2, -5.75],
+                        [-2, 2.75],
+                        [2, 2.75]
                     ],
                     "diameter": 0.201
+                },
+                "controller": {
+                    "at": [
+                        [4.94, -3.52],
+                        [7.46, -3.52],
+                        [4.94, 1.52],
+                        [7.46, 1.52]
+                    ],
+                    "diameter": 0.177
                 },
                 "imu": {
                     "at": [
@@ -90,8 +99,8 @@
             "outline": [
                 [-4.2, 5.25],
                 [4.2, 5.25],
-                [4.2, 12.95],
-                [-4.2, 12.95]
+                [4.2, 12.8],
+                [-4.2, 12.8]
             ],
             "cutouts": [
                 {
@@ -191,96 +200,51 @@
             },
             "on": "Main Breaker.mounts"
         },
-        "Left Upright": {
-            "shape": "tube",
-            "stock": "WCP-1023",
-            "length": 11.5,
-            "at": [-2, 0.5, 0.125],
-            "zAxis": [0, 1, 0],
-            "xAxis": [0, 0, 1]
+        "Pigeon": {
+            "partNumber": "WCP-1521",
+            "at": [0, 0, 0.125],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.57, 0.57, 0.37],
+                        [0.57, -0.57, 0.37]
+                    ]
+                }
+            }
         },
-        "Right Upright": {
-            "shape": "tube",
-            "stock": "WCP-1023",
-            "length": 11.5,
-            "at": [2, 0.5, 0.125],
-            "zAxis": [0, 1, 0],
-            "xAxis": [0, 0, 1]
-        },
-        "Left Foot": {
-            "shape": "tube",
-            "stock": "WCP-1025",
-            "length": 3,
-            "at": [-3, -1, 1.125],
-            "xAxis": [0, 1, 0]
-        },
-        "Right Foot": {
-            "shape": "tube",
-            "stock": "WCP-1025",
-            "length": 3,
-            "at": [3, -1, 1.125],
-            "xAxis": [0, 1, 0]
-        },
-        "Foot Screws": {
+        "Pigeon Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
+                "size": "NO_4_40",
+                "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_2_25"
+                "length": "IN_0_75"
             },
-            "on": [
-                "Left Upright.left1#2",
-                "Left Upright.left1#3",
-                "Right Upright.right1#2",
-                "Right Upright.right1#3"
-            ]
+            "on": "Pigeon.mounts"
         },
-        "Foot Nuts": {
+        "Pigeon Nuts": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "NO_10_32",
+                "size": "NO_4_40",
                 "type": "NYLOCK"
             },
-            "on": [
-                "Left Foot.left2#3",
-                "Left Foot.left3#3",
-                "Right Foot.right2#3",
-                "Right Foot.right3#3"
-            ]
+            "on": "Belly Pan.imu.back"
         },
-        "Pan Foot Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_2_5"
-            },
-            "on": "Belly Pan.feet.back"
-        },
-        "Pan Foot Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": [
-                "Left Foot.top1#1",
-                "Left Foot.top1#5",
-                "Right Foot.top1#1",
-                "Right Foot.top1#5"
-            ]
+        "Hub Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 1,
+            "material": "aluminum",
+            "on": "Belly Pan.hub"
         },
         "Power Distribution Hub": {
             "partNumber": "REV-11-1850",
-            "at": [0, 1, 6.875],
-            "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0],
+            "at": [0, -1.5, 1.125],
+            "turn": 180,
             "connectors": {
                 "mounts": {
                     "at": [
@@ -311,58 +275,18 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Control Panel.hub"
-        },
-        "Control Panel": {
-            "shape": "plate",
-            "thickness": 0.125,
-            "material": "polycarbonate",
-            "corner": 0.5,
-            "at": [0, 0, 6.875],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0],
-            "outline": [
-                [-5.7, -4.6],
-                [5.7, -4.6],
-                [5.7, 6.2],
-                [-5.7, 6.2]
-            ],
-            "holes": {
-                "hub": {
-                    "at": [
-                        [-2, -4.25],
-                        [2, -4.25],
-                        [-2, 4.25],
-                        [2, 4.25]
-                    ],
-                    "diameter": 0.201
-                },
-                "controller": {
-                    "at": [
-                        [2.74, -2.52],
-                        [5.26, -2.52],
-                        [2.74, 2.52],
-                        [5.26, 2.52]
-                    ],
-                    "diameter": 0.177
-                },
-                "light": {
-                    "at": [0, 5.45],
-                    "diameter": 0.886
-                }
-            }
+            "on": "Belly Pan.hub.back"
         },
         "SystemCore": {
             "partNumber": "am-6000",
-            "on": "Control Panel",
-            "at": [4, 0, 0.125],
+            "at": [6.2, -1, 0.125],
             "turn": 90,
             "connectors": {
                 "mounts": {
                     "at": [
                         [-2.52, -1.26, 0.913],
-                        [2.52, -1.26, 0.913],
                         [-2.52, 1.26, 0.913],
+                        [2.52, -1.26, 0.913],
                         [2.52, 1.26, 0.913]
                     ]
                 }
@@ -386,43 +310,12 @@
                 "size": "NO_8_32",
                 "type": "NYLOCK"
             },
-            "on": "Control Panel.controller.back"
+            "on": "Belly Pan.controller.back"
         },
         "Robot Radio": {
             "partNumber": "WCP-1538",
-            "on": "Control Panel",
-            "at": [-3.7, 0, 0.125],
-            "turn": 90,
-            "fixedTo": ["Control Panel"]
-        },
-        "Robot Signal Light": {
-            "partNumber": "am-3583",
-            "on": "Control Panel.light",
-            "fixedTo": ["Control Panel"]
-        },
-        "Pigeon": {
-            "shape": "box",
-            "size": [1.77, 1.77, 0.51],
-            "color": "#2b2d33",
-            "massKg": 0.0304,
-            "electrical": "imu",
-            "at": [0, 0, 0.125],
-            "buy": {
-                "name": "Pigeon 2.0",
-                "vendor": "West Coast Products",
-                "partNumber": "WCP-1521"
-            }
-        },
-        "Pigeon Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_4_40",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_375"
-            },
-            "on": "Belly Pan.imu.back"
+            "at": [-8.4, -4, 0.125],
+            "fixedTo": ["Belly Pan"]
         }
     },
     "folders": {
@@ -431,28 +324,28 @@
             "Battery Tray",
             "Battery Strap",
             "Main Breaker",
-            "Power Distribution Hub"
+            "Power Distribution Hub",
+            "Hub Standoffs"
         ],
-        "Control": [
-            "SystemCore",
-            "Robot Radio",
-            "Robot Signal Light",
-            "Pigeon"
-        ],
-        "Mount": [
-            "Left Upright",
-            "Right Upright",
-            "Left Foot",
-            "Right Foot",
-            "Control Panel"
-        ]
+        "Control": ["SystemCore", "Robot Radio", "Pigeon"]
     },
     "wires": [
         ["Battery", "Main Breaker", "Power Distribution Hub"],
         ["Battery", "Power Distribution Hub"],
         ["Power Distribution Hub", "SystemCore"],
         ["Power Distribution Hub", "Robot Radio"],
-        ["Power Distribution Hub", "Pigeon"],
-        ["SystemCore", "Robot Signal Light"]
+        ["Power Distribution Hub", "Pigeon"]
+    ],
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Pigeon Screws#1", "Power Distribution Hub"],
+            "why": "The IMU goes on the pan before the hub goes over it"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Pigeon Screws#2", "Power Distribution Hub"],
+            "why": "The IMU goes on the pan before the hub goes over it"
+        }
     ]
 }

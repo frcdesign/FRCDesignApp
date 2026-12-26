@@ -6,7 +6,7 @@
         "Axle": {
             "shape": "shaft",
             "stock": "WCP-0914",
-            "length": 26.81,
+            "length": 26.126,
             "bore": 0.201,
             "boreDepth": 1,
             "tap": "1/4-20",
@@ -34,12 +34,6 @@
                         [0, 0, 17.063],
                         [0, 0, 20.563]
                     ]
-                },
-                "sides": {
-                    "at": [
-                        [0, 0, 0.313],
-                        [0, 0, 24.063]
-                    ]
                 }
             }
         },
@@ -58,25 +52,26 @@
             "on": "Axle.gaps",
             "fixedTo": ["Axle"]
         },
-        "Side Spacers": {
+        "Left Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
             "length": 1.75,
             "material": "polycarbonate",
-            "on": "Axle.sides",
+            "on": "Axle",
+            "at": [0, 0, 0.313],
             "fixedTo": ["Axle"]
         },
-        "Pulley Spacer": {
+        "Right Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.122,
+            "length": 1.019,
             "material": "polycarbonate",
             "on": "Axle",
-            "at": [0, 0, 26.126],
+            "at": [0, 0, 24.063],
             "fixedTo": ["Axle"]
         },
         "Pulley": {
@@ -85,11 +80,22 @@
                 "vendor": "WCP",
                 "belt": "HTD_5MM",
                 "bore": "HEX_1_2",
-                "teeth": "T36_ALUMINUM",
+                "teeth": "T24_ALUMINUM",
                 "width": "MM_9"
             },
             "on": "Axle",
-            "at": [0, 0, 26.529],
+            "at": [0, 0, 25.363],
+            "fixedTo": ["Axle"]
+        },
+        "Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.169,
+            "material": "polycarbonate",
+            "on": "Axle",
+            "at": [0, 0, 25.644],
             "fixedTo": ["Axle"]
         },
         "End Washers": {

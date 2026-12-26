@@ -1,0 +1,275 @@
+{
+    "format": 1,
+    "name": "Roller Drive",
+    "units": "in",
+    "parts": {
+        "Motor Mount": {
+            "shape": "plate",
+            "category": "print",
+            "thickness": 0.25,
+            "material": "PETG",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["legs#1", "legs#3", "motor", "mounts"],
+                    [
+                        "motor",
+                        "mounts",
+                        "shafts",
+                        "retention",
+                        "legs#2",
+                        "legs#4"
+                    ]
+                ]
+            },
+            "holes": {
+                "motor": {
+                    "at": [-8.4863, -1.8982],
+                    "diameter": 0.76
+                },
+                "mounts": {
+                    "at": [
+                        [-7.4863, -1.8982],
+                        [-8.4863, -0.8982],
+                        [-9.4863, -1.8982],
+                        [-8.4863, -2.8982]
+                    ],
+                    "diameter": 0.201
+                },
+                "shafts": {
+                    "at": [
+                        [-11.3293, -2.2706],
+                        [-9.4055, -2.8175]
+                    ],
+                    "diameter": 1.125
+                },
+                "retention": {
+                    "at": [
+                        [-11.3293, -2.9906],
+                        [-11.3293, -1.5506],
+                        [-8.8964, -3.3266],
+                        [-9.9146, -2.3084]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "bosses": {
+                "legs": {
+                    "at": [
+                        [-7.1, -1.2],
+                        [-10.4402, -1.0009],
+                        [-6.95, -2.9],
+                        [-12.7008, -1.4465]
+                    ],
+                    "across": 0.6,
+                    "height": 1.4,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Roller Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X60",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Motor Mount.motor.back",
+            "flip": true,
+            "turn": 30
+        },
+        "Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Motor Mount.mounts"
+        },
+        "Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": "Motor Mount.shafts"
+        },
+        "Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Motor Mount.retention",
+            "at": [0, 0, 0.0625]
+        },
+        "Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Motor Mount.retention.back"
+        },
+        "Motor Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "SPLINE_XS",
+                "teeth": "T12_STEEL"
+            },
+            "on": "Roller Motor",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["Roller Motor"]
+        },
+        "Top Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 1.9,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-11.3293, -2.2706, 0]
+        },
+        "Top Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T40_ALUMINUM"
+            },
+            "on": "Top Shaft",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["Top Shaft"]
+        },
+        "Top Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Top Shaft",
+            "at": [0, 0, 1.2],
+            "fixedTo": ["Top Shaft"]
+        },
+        "Top Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.1,
+            "material": "polycarbonate",
+            "on": "Top Shaft",
+            "at": [0, 0, 1.482],
+            "fixedTo": ["Top Shaft"]
+        },
+        "Bottom Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 1.9,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-9.4055, -2.8175, 0]
+        },
+        "Bottom Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T40_ALUMINUM"
+            },
+            "on": "Bottom Shaft",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["Bottom Shaft"]
+        },
+        "Bottom Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Bottom Shaft",
+            "at": [0, 0, 1.2],
+            "fixedTo": ["Bottom Shaft"]
+        },
+        "Bottom Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.1,
+            "material": "polycarbonate",
+            "on": "Bottom Shaft",
+            "at": [0, 0, 1.482],
+            "fixedTo": ["Bottom Shaft"]
+        }
+    },
+    "folders": {
+        "Top Drive": ["Top Shaft", "Top Gear", "Top Pulley", "Top Spacer"],
+        "Bottom Drive": [
+            "Bottom Shaft",
+            "Bottom Gear",
+            "Bottom Pulley",
+            "Bottom Spacer"
+        ]
+    },
+    "accept": [
+        {
+            "check": "shaft-slide",
+            "parts": ["Top Shaft"],
+            "why": "The arm's bearings and the screws in its ends hold it, in Intake"
+        },
+        {
+            "check": "shaft-slide",
+            "parts": ["Bottom Shaft"],
+            "why": "The arm's bearings and the screws in its ends hold it, in Intake"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Motor Screws#3", "Bottom Gear", "Bottom Pulley"],
+            "why": "The motor goes on its plate before the gears go in"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Motor Screws#4", "Bottom Gear", "Bottom Pulley"],
+            "why": "The motor goes on its plate before the gears go in"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Bearing Screws#1", "Top Gear", "Top Pulley"],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Bearing Screws#2", "Top Gear", "Top Pulley"],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Bearing Screws#3", "Bottom Gear", "Bottom Pulley"],
+            "why": "The bearings are screwed in before what is on their shafts"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Bearing Screws#4", "Bottom Gear", "Bottom Pulley"],
+            "why": "The bearings are screwed in before what is on their shafts"
+        }
+    ]
+}

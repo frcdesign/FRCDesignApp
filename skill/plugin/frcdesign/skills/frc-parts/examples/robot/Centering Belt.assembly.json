@@ -3,72 +3,118 @@
     "name": "Centering Belt",
     "units": "in",
     "parts": {
-        "Belt Plate": {
-            "shape": "plate",
-            "thickness": 0.25,
-            "material": "polycarbonate",
-            "corner": 0.25,
-            "outline": [
-                [-12.73, -0.85],
-                [12.73, -0.85],
-                [12.73, 1.4],
-                [-12.73, 1.4]
-            ],
+        "Cross Tube": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 25.5,
+            "at": [-12.75, 0, 0],
+            "firstHole": 0.5,
             "holes": {
-                "motor": {
-                    "at": [10.3346, 0],
-                    "diameter": 0.76
-                },
-                "mounts": {
+                "sensors": {
                     "at": [
-                        [10.8208, 0.4861],
-                        [9.8485, 0.4861],
-                        [9.8485, -0.4861],
-                        [10.8208, -0.4861]
+                        [6.05, -0.25],
+                        [7.05, -0.25],
+                        [18.45, -0.25],
+                        [19.45, -0.25]
                     ],
-                    "diameter": 0.201
-                },
-                "idler": {
-                    "at": [-10.3346, 0],
-                    "diameter": 0.266
-                },
-                "brackets": {
-                    "at": [
-                        [-12.25, -0.45],
-                        [-12.25, 0.55],
-                        [12.25, -0.45],
-                        [12.25, 0.55]
-                    ],
-                    "diameter": 0.201
+                    "diameter": 0.129,
+                    "face": "-y"
                 }
             }
         },
-        "Left Bracket": {
-            "shape": "tube",
-            "stock": "WCP-1023",
-            "length": 2.5,
-            "at": [-12.25, -0.95, 0.75],
-            "xAxis": [0, 1, 0]
+        "Tube Plugs": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_8"
+            },
+            "on": ["Cross Tube.start", "Cross Tube.end"],
+            "turn": 90
         },
-        "Right Bracket": {
-            "shape": "tube",
-            "stock": "WCP-1023",
-            "length": 2.5,
-            "at": [12.25, -0.95, 0.75],
-            "xAxis": [0, 1, 0]
-        },
-        "Bracket Screws": {
+        "Plug Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_5"
+                "length": "IN_0_375"
             },
-            "on": "Belt Plate.brackets.back"
+            "on": [
+                "Cross Tube.left2#1",
+                "Cross Tube.left2#50",
+                "Cross Tube.right2#1",
+                "Cross Tube.right2#50"
+            ]
         },
-        "Bracket Nuts": {
+        "Motor Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [-10.3346, 0, -1.25],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "motor": {
+                    "at": [0, -1.4],
+                    "diameter": 0.76
+                },
+                "mounts": {
+                    "at": [
+                        [0.5954, -1.0562],
+                        [-0.3437, -0.8046],
+                        [-0.5954, -1.7437],
+                        [0.3438, -1.9954]
+                    ],
+                    "diameter": 0.201
+                },
+                "tube": {
+                    "at": [
+                        [-0.9154, 0],
+                        [1.0846, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Idler Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [10.3346, 0, -1.25],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "idler": {
+                    "at": [0, -1.4],
+                    "diameter": 0.266,
+                    "wall": 0.5
+                },
+                "tube": {
+                    "at": [
+                        [-0.5846, 0],
+                        [0.4154, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": ["Motor Plate.tube.back", "Idler Plate.tube.back"]
+        },
+        "Plate Nuts": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
@@ -76,10 +122,10 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Bracket.top1#1",
-                "Left Bracket.top1#3",
-                "Right Bracket.top1#1",
-                "Right Bracket.top1#3"
+                "Cross Tube.top1#3",
+                "Cross Tube.top1#7",
+                "Cross Tube.top1#45",
+                "Cross Tube.top1#47"
             ]
         },
         "Belt Motor": {
@@ -93,8 +139,9 @@
                 "pinionTeeth": "12",
                 "pinionLength": "0.75 in"
             },
-            "on": "Belt Plate.motor",
-            "flip": true
+            "on": "Motor Plate.motor",
+            "flip": true,
+            "turn": -90
         },
         "Belt Motor Screws": {
             "part": "fasteners/screw",
@@ -103,9 +150,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_5"
             },
-            "on": "Belt Plate.mounts.back"
+            "on": "Motor Plate.mounts.back"
         },
         "Drive Pulley": {
             "part": "pulleys/pulley",
@@ -122,7 +169,7 @@
         },
         "Idler Pulley": {
             "part": "customPulleys/customPulley",
-            "on": "Belt Plate.idler.back",
+            "on": "Idler Plate.idler.back",
             "at": [0, 0, 0.57],
             "choices": {
                 "beltType": "_5_MM_HTD",
@@ -161,7 +208,7 @@
             "bore": 0.266,
             "length": 0.059,
             "material": "aluminum",
-            "on": "Belt Plate.idler.back"
+            "on": "Idler Plate.idler.back"
         },
         "Idler Spacer": {
             "shape": "shaft",
@@ -182,7 +229,7 @@
                 "finish": "BLACK",
                 "length": "IN_1_75"
             },
-            "on": "Belt Plate.idler"
+            "on": "Idler Plate.idler"
         },
         "Idler Nut": {
             "part": "fasteners/nut",
@@ -192,7 +239,59 @@
                 "type": "NYLOCK"
             },
             "on": "Idler Bearings#1.top"
+        },
+        "Left Coral Sensor": {
+            "partNumber": "WCP-1699",
+            "at": [-6.2, -0.5, -0.25],
+            "zAxis": [0, -1, 0],
+            "xAxis": [-1, 0, 0],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.5, 0, 0.6],
+                        [0.5, 0, 0.6]
+                    ]
+                }
+            }
+        },
+        "Right Coral Sensor": {
+            "partNumber": "WCP-1699",
+            "at": [6.2, -0.5, -0.25],
+            "zAxis": [0, -1, 0],
+            "xAxis": [-1, 0, 0],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.5, 0, 0.6],
+                        [0.5, 0, 0.6]
+                    ]
+                }
+            }
+        },
+        "Sensor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": ["Left Coral Sensor.mounts", "Right Coral Sensor.mounts"]
+        },
+        "Sensor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "type": "NYLOCK"
+            },
+            "on": "Cross Tube.sensors.back"
         }
+    },
+    "folders": {
+        "Tube": ["Cross Tube", "Tube Plugs", "Plug Screws"],
+        "Sensors": ["Left Coral Sensor", "Right Coral Sensor"]
     },
     "runs": {
         "Coral Belt": {

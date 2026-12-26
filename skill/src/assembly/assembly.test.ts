@@ -59,6 +59,7 @@ beforeAll(async () => {
             "fasteners",
             "gears",
             "pulleys",
+            "shaftHardware",
             "sprockets",
             "tensioners",
             "tubePlugs",
@@ -1844,6 +1845,13 @@ describe("parts the operations make", () => {
         ]);
     });
 
+    it("draw a belt around printed pulleys", () => {
+        const example = join(EXAMPLES, "robot/Centering Belt.assembly.json");
+        expect(loader.load(example).runs.map(({ id }) => id)).toEqual([
+            "Coral Belt"
+        ]);
+    });
+
     it("move a belt with its pulleys", () => {
         const turn = { moves: { type: "turn" } };
         const { parts, placed } = load(
@@ -1965,11 +1973,10 @@ describe("parts the operations make", () => {
             expect.closeTo(1.25 * 25.4, 2)
         ]);
         const screws = {
-            Mount: mount,
+            Mount: { ...mount, fixedTo: ["Mount"] },
             Screws: { ...screw("IN_1_5", "Mount.legs.back"), at: [0, 0, 0] },
             Nuts: nut("Mount.legs")
         };
-        screws.Mount = { ...mount, ...{ fixedTo: ["Mount"] } };
         expect(fits(screws)).toEqual([]);
     });
 

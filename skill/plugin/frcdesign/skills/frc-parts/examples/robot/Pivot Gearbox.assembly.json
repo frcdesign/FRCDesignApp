@@ -3,127 +3,135 @@
     "name": "Pivot Gearbox",
     "units": "in",
     "parts": {
-        "Right Pivot Plate": {
+        "Motor Plate": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
-            "corner": 0.5,
-            "outline": [
-                [4.9, 2],
-                [-6.6, 2],
-                [-8.4, 8.4],
-                [-8.4, 11.4],
-                [-5.4, 11.4],
-                [-0.4, 9.4],
-                [4.9, 8.8]
-            ],
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    [
+                        "output",
+                        "outputRetention",
+                        "shaft",
+                        "shaftRetention",
+                        "standoffs",
+                        "motor",
+                        "mounts"
+                    ],
+                    ["mounts", "standoffs#1", "tie"]
+                ]
+            },
             "holes": {
-                "pivot": {
-                    "at": [-7, 10],
-                    "diameter": 0.266,
-                    "countersink": 0.54
+                "output": {
+                    "at": [-3.4, 7.4],
+                    "diameter": 1.8504
                 },
-                "rail": {
+                "outputRetention": {
                     "at": [
-                        [4, 2.25],
-                        [4, 3.25],
-                        [-1, 2.25],
-                        [-1, 3.25],
-                        [-6, 2.25],
-                        [-6, 3.25]
+                        [-2.9859, 8.4406],
+                        [-3.8141, 6.3594]
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32"
                 },
-                "bumper": {
-                    "at": [-5, 2.75],
-                    "diameter": 0.6
-                },
-                "shafts": {
-                    "at": [
-                        [2.25, 6.3],
-                        [0, 6.3]
-                    ],
+                "shaft": {
+                    "at": [-5.4905, 8.2319],
                     "diameter": 1.125
+                },
+                "shaftRetention": {
+                    "at": [
+                        [-5.9997, 8.741],
+                        [-4.9814, 7.7228]
+                    ],
+                    "diameter": 0.201
                 },
                 "standoffs": {
                     "at": [
-                        [4.4, 5],
-                        [4.1, 8.1],
-                        [0.3, 8.7],
-                        [-1.7, 4.6]
+                        [-7.4729, 7.0896],
+                        [-5.2127, 9.8076],
+                        [-1.2334, 7.018]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
-                }
-            },
-            "lighten": {
-                "wall": 0.4,
-                "rib": 0.25,
-                "spacing": 2.5,
-                "corner": 0.125
-            }
-        },
-        "Gearbox Plate": {
-            "shape": "plate",
-            "thickness": 0.25,
-            "material": "aluminum",
-            "corner": 0.375,
-            "at": [0, 0, -2.25],
-            "outline": [
-                [4.85, 4.2],
-                [-2.1, 4.2],
-                [-2.1, 5.2],
-                [-0.3, 9.7],
-                [4, 9.7],
-                [4.85, 8.4]
-            ],
-            "holes": {
+                    "diameter": 0.201
+                },
                 "motor": {
-                    "at": [2.25, 8.4],
+                    "at": [-6.0449, 6.8378],
                     "diameter": 0.76
                 },
                 "mounts": {
                     "at": [
-                        [2.9571, 9.1071],
-                        [1.5429, 9.1071],
-                        [1.5429, 7.6929],
-                        [2.9571, 7.6929]
+                        [-5.1789, 7.3378],
+                        [-6.5449, 7.7038],
+                        [-6.9109, 6.3378],
+                        [-5.5449, 5.9718]
                     ],
                     "diameter": 0.201
                 },
-                "shafts": {
+                "tie": {
+                    "at": [-12.5, 4.25],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Outer Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    [
+                        "output",
+                        "outputRetention",
+                        "shaft",
+                        "shaftRetention",
+                        "standoffs"
+                    ]
+                ]
+            },
+            "holes": {
+                "output": {
+                    "at": [-3.4, 7.4],
+                    "diameter": 1.8504
+                },
+                "outputRetention": {
                     "at": [
-                        [2.25, 6.3],
-                        [0, 6.3]
+                        [-2.9859, 8.4406],
+                        [-3.8141, 6.3594]
                     ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "shaft": {
+                    "at": [-5.4905, 8.2319],
                     "diameter": 1.125
+                },
+                "shaftRetention": {
+                    "at": [
+                        [-5.9997, 8.741],
+                        [-4.9814, 7.7228]
+                    ],
+                    "diameter": 0.201
                 },
                 "standoffs": {
                     "at": [
-                        [4.4, 5],
-                        [4.1, 8.1],
-                        [0.3, 8.7],
-                        [-1.7, 4.6]
+                        [-7.4729, 7.0896],
+                        [-5.2127, 9.8076],
+                        [-1.2334, 7.018]
                     ],
                     "diameter": 0.201
                 }
             },
-            "lighten": {
-                "wall": 0.3,
-                "rib": 0.2,
-                "spacing": 2,
-                "corner": 0.125
-            }
+            "at": [0, 0, 1.625]
         },
         "Standoffs": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.5,
             "bore": 0.201,
-            "length": 2,
+            "length": 1.375,
             "material": "aluminum",
-            "on": "Gearbox Plate.standoffs"
+            "on": "Motor Plate.standoffs"
         },
         "Standoff Screws": {
             "part": "fasteners/screw",
@@ -132,9 +140,18 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_2_5"
+                "length": "IN_2_25"
             },
-            "on": "Gearbox Plate.standoffs.back"
+            "on": "Motor Plate.standoffs.back"
+        },
+        "Standoff Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Outer Plate.standoffs"
         },
         "Pivot Motor": {
             "part": "blockMotors/blockMotor",
@@ -147,7 +164,7 @@
                 "pinionTeeth": "12",
                 "pinionLength": "0.75 in"
             },
-            "on": "Gearbox Plate.motor.back",
+            "on": "Motor Plate.motor.back",
             "flip": true
         },
         "Motor Screws": {
@@ -157,29 +174,89 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Motor Plate.mounts"
+        },
+        "Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Motor Plate.shaft", "Outer Plate.shaft.back"]
+        },
+        "Shaft Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Gearbox Plate.mounts"
+            "on": [
+                "Motor Plate.shaftRetention",
+                "Outer Plate.shaftRetention.back"
+            ],
+            "at": [0, 0, 0.0625]
         },
-        "Outer Bearings": {
-            "partNumber": "WCP-0783",
-            "on": "Right Pivot Plate.shafts.back"
+        "Shaft Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Motor Plate.shaftRetention.back",
+                "Outer Plate.shaftRetention"
+            ]
         },
-        "Inner Bearings": {
-            "partNumber": "WCP-0783",
-            "on": "Gearbox Plate.shafts"
+        "Output Bearings": {
+            "partNumber": "WCP-1471",
+            "on": ["Motor Plate.output.back", "Outer Plate.output"]
+        },
+        "Output Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": [
+                "Motor Plate.outputRetention.back",
+                "Outer Plate.outputRetention"
+            ],
+            "at": [0, 0, 0.0591]
         },
         "Middle Shaft": {
             "shape": "shaft",
             "stock": "WCP-0914",
-            "length": 2.5,
-            "at": [2.25, 6.3, -2.25]
+            "length": 1.875,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-5.4905, 8.2319, 0]
         },
-        "Output Shaft": {
-            "shape": "shaft",
-            "stock": "WCP-0914",
-            "length": 3.1,
-            "at": [0, 6.3, -2.85]
+        "Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Middle Shaft.start", "Middle Shaft.end"]
+        },
+        "Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Shaft Washers.top"
         },
         "Motor Pinion": {
             "part": "gears/gear",
@@ -190,7 +267,7 @@
                 "teeth": "T12_STEEL"
             },
             "on": "Pivot Motor",
-            "at": [0, 0, 0.58],
+            "at": [0, 0, 0.63],
             "fixedTo": ["Pivot Motor"]
         },
         "First Gear": {
@@ -199,10 +276,10 @@
                 "vendor": "WCP",
                 "pitch": "DP_20",
                 "bore": "HEX_1_2",
-                "teeth": "T72_ALUMINUM"
+                "teeth": "T48_ALUMINUM"
             },
             "on": "Middle Shaft",
-            "at": [0, 0, 0.58],
+            "at": [0, 0, 0.63],
             "fixedTo": ["Middle Shaft"]
         },
         "Second Pinion": {
@@ -214,92 +291,49 @@
                 "teeth": "T18_STEEL"
             },
             "on": "Middle Shaft",
-            "at": [0, 0, 1.1],
+            "at": [0, 0, 1.15],
             "fixedTo": ["Middle Shaft"]
-        },
-        "Second Gear": {
-            "part": "gears/gear",
-            "choices": {
-                "vendor": "WCP",
-                "pitch": "DP_20",
-                "bore": "HEX_1_2",
-                "teeth": "T72_ALUMINUM"
-            },
-            "on": "Output Shaft",
-            "at": [0, 0, 1.7],
-            "fixedTo": ["Output Shaft"]
-        },
-        "Drive Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "WCP",
-                "chain": "ANSI_25",
-                "bore": "HEX_1_2",
-                "teeth": "T16_STEEL"
-            },
-            "on": "Output Shaft",
-            "at": [0, 0, 2.155],
-            "fixedTo": ["Output Shaft"]
-        },
-        "Middle Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.7,
-            "bore": 0.584,
-            "length": 0.836,
-            "material": "polycarbonate",
-            "on": "Middle Shaft",
-            "at": [0, 0, 1.35],
-            "fixedTo": ["Middle Shaft"]
-        },
-        "Inner Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.7,
-            "bore": 0.584,
-            "length": 0.536,
-            "material": "polycarbonate",
-            "on": "Output Shaft",
-            "at": [0, 0, 0.914],
-            "fixedTo": ["Output Shaft"]
-        },
-        "Outer Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.7,
-            "bore": 0.584,
-            "length": 0.44,
-            "material": "polycarbonate",
-            "on": "Output Shaft",
-            "at": [0, 0, 2.347],
-            "fixedTo": ["Output Shaft"]
         }
     },
     "folders": {
-        "Gears": ["Motor Pinion", "First Gear", "Second Pinion", "Second Gear"],
-        "Shafts": [
-            "Middle Shaft",
-            "Output Shaft",
-            "Middle Spacer",
-            "Inner Spacer",
-            "Outer Spacer"
-        ]
+        "Gears": ["Motor Pinion", "First Gear", "Second Pinion"],
+        "Bearings": ["Shaft Bearings", "Output Bearings"]
     },
     "accept": [
         {
-            "check": "chain-run",
-            "parts": ["Drive Sprocket"],
-            "why": "Its chain goes to the intake, so it's in Robot"
-        },
-        {
             "check": "tool-access",
-            "parts": ["Motor Screws#3", "First Gear"],
+            "parts": ["Motor Screws#1", "First Gear"],
             "why": "The motor goes on its plate before the gears go in"
         },
         {
             "check": "tool-access",
-            "parts": ["Motor Screws#4", "First Gear"],
+            "parts": ["Motor Screws#2", "First Gear"],
             "why": "The motor goes on its plate before the gears go in"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Screws#1", "First Gear"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Screws#2", "First Gear"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Nuts#2", "Pivot Motor"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Screws#3", "First Gear"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Shaft Bearing Screws#4", "First Gear"],
+            "why": "The bearings are screwed in before the gears and the motor go on"
         }
     ]
 }
