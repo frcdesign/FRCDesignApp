@@ -1935,6 +1935,44 @@ describe("parts the operations make", () => {
         );
     });
 
+    it("raise bosses from a plate, each with its hole all the way through", () => {
+        const mount = plate({
+            material: "PETG",
+            category: "print",
+            corner: undefined,
+            outline: { wall: 0.25 },
+            holes: { shaft: { at: [0, 0], diameter: 0.5 } },
+            bosses: {
+                legs: {
+                    at: [
+                        [2, 0],
+                        [0, 2]
+                    ],
+                    across: 0.6,
+                    height: 1,
+                    diameter: 0.201
+                }
+            }
+        });
+        const { parts } = load({ Mount: mount });
+        const { holes, bounds } = parts[0].model.geometry;
+        expect(bounds[1][2]).toBeCloseTo(1.25 * 25.4, 2);
+        const legs = holes.filter(({ radius }) => radius < 3);
+        expect(
+            legs.map(({ start, end }) => Math.abs(end[2] - start[2]))
+        ).toEqual([
+            expect.closeTo(1.25 * 25.4, 2),
+            expect.closeTo(1.25 * 25.4, 2)
+        ]);
+        const screws = {
+            Mount: mount,
+            Screws: { ...screw("IN_1_5", "Mount.legs.back"), at: [0, 0, 0] },
+            Nuts: nut("Mount.legs")
+        };
+        screws.Mount = { ...mount, ...{ fixedTo: ["Mount"] } };
+        expect(fits(screws)).toEqual([]);
+    });
+
     it("lighten a plate, keeping its walls", () => {
         const mass = (more: object) =>
             load({ A: plate({ ...more }) }).parts[0].model.massGrams!;

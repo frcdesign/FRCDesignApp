@@ -1,3 +1,4 @@
+import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import {
     apart,
@@ -41,10 +42,7 @@ export function checkOutside(
     const wheels = out.filter(({ part }) =>
         part.model.part?.startsWith("wheels/")
     );
-    const senses = assembly.parts.some(
-        ({ entry: { entry } }) =>
-            "electrical" in entry && entry.electrical === "sensor"
-    );
+    const senses = assembly.parts.some((part) => roleOf(part) === "sensor");
     if (file.kind === "robot" && wheels.length && !senses) {
         findings.push({
             check: "piece-sensor",

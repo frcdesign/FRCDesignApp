@@ -49,6 +49,6 @@ function electricalOf(
     device: Electrical | undefined
 ): Pick<LibraryPart, "electrical"> {
     if (!device) return {};
-    const { role, terminals, wireRoom } = device;
-    return { electrical: { role, terminals, wireRoom } };
+    const { role, terminals, wireRoom, beam } = device;
+    return { electrical: { role, terminals, wireRoom, beam } };
 }

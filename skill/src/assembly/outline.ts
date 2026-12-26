@@ -24,8 +24,8 @@ export interface PlateHole {
     wall?: number;
 }
 
-export function holesOf({ holes = {} }: Pick<Plate, "holes">): PlateHole[] {
-    return Object.entries(holes).flatMap(([name, hole]) => {
+export function holesOf({ holes }: Pick<Plate, "holes">): PlateHole[] {
+    return Object.entries(holes ?? {}).flatMap(([name, hole]) => {
         const points = (
             typeof hole.at[0] === "number" ? [hole.at] : hole.at
         ) as Point[];
@@ -47,11 +47,28 @@ export function outlineOf(plate: Plate): Drawn {
     const known = drawn.get(plate);
     if (known) return known;
     const { wall, links } = outline;
-    const holes = holesOf(plate);
+    // It has all of a boss under it, and little more
+    const holes = holesOf({
+        holes: {
+            ...plate.holes,
+            ...Object.fromEntries(
+                Object.entries(plate.bosses ?? {}).map(
+                    ([name, { at, across }]) => [
+                        name,
+                        { at, diameter: across, wall: across / 20 }
+                    ]
+                )
+            )
+        }
+    });
     const isIn = (name: string, each: PlateHole) =>
         each.name === name || each.name.startsWith(`${name}#`);
     const groups = links?.map((link) =>
-        link.flatMap((name) => {
+        link.flatMap((name): PlateHole[] => {
+            if (typeof name !== "string") {
+                const [x, y, radius] = name;
+                return [{ name: "", at: [x, y], radius, wall: 0 }];
+            }
             const named = holes.filter((each) => isIn(name, each));
             if (named.length) return named;
             throw new PartsError(

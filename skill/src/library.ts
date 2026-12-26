@@ -33,6 +33,16 @@ export interface Electrical {
     terminals?: { id: string; name: string }[];
     /** What its wires need clear, in millimeters in its own axes. */
     wireRoom?: { name: string; from: Point3; to: Point3 }[];
+    /** What a sensor looks along, from its connector `beam`, in millimeters in its own axes. */
+    beam?: {
+        from: Point3;
+        along: Point3;
+        rangeMm: number;
+        /** Its whole angle. */
+        spreadDegrees?: number;
+        /** What has to be across from it. Without, it sees whatever is in front of it. */
+        facing?: "emitter" | "receiver" | "reflector";
+    };
 }
 
 type Point3 = [number, number, number];

@@ -38,7 +38,7 @@ const CONTROLLERS: Record<string, string | undefined> = {
 /** How far an IMU can be from the middle and still count as there, in millimeters: 2 in. Assumed. */
 const MIDDLE = 51;
 
-function roleOf({ entry: { entry }, model }: Part): string | undefined {
+export function roleOf({ entry: { entry }, model }: Part): string | undefined {
     return (
         ("electrical" in entry ? entry.electrical : undefined) ??
         model.electrical?.role

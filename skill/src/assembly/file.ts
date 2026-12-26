@@ -149,7 +149,11 @@ const plate = z.strictObject({
         outline,
         z.strictObject({
             wall: positive,
-            links: z.array(z.array(z.string()).min(1)).min(1).optional()
+            /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
+            links: z
+                .array(z.array(z.union([z.string(), point3])).min(1))
+                .min(1)
+                .optional()
         })
     ]),
     corner: positive.optional(),
@@ -161,12 +165,24 @@ const plate = z.strictObject({
                 ...hole,
                 countersink: positive.optional(),
                 /** What an outline drawn around it leaves, instead of the outline's own. */
-                wall: positive.optional()
+                wall: z.number().nonnegative().optional()
             })
         )
         .optional(),
     cutouts: z
         .array(z.strictObject({ outline, corner: positive.optional() }))
+        .optional(),
+    /** Round posts up from its top, as a printed mount has, each with a hole all the way through. */
+    bosses: z
+        .record(
+            word,
+            z.strictObject({
+                at: hole.at,
+                across: positive,
+                height: positive,
+                diameter: positive
+            })
+        )
         .optional(),
     /** Pocketed all the way through, leaving triangles of ribs. */
     lighten: z

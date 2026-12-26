@@ -511,7 +511,14 @@ export function wholePlate(
 function makePlate(
     solids: Solids,
     id: string,
-    { outline, corner, thickness, holes = {}, cutouts = [] }: WholePlate,
+    {
+        outline,
+        corner,
+        thickness,
+        holes = {},
+        cutouts = [],
+        bosses = {}
+    }: WholePlate,
     units: Units
 ): MadeShape {
     const mm = MM_IN[units];
@@ -553,7 +560,26 @@ function makePlate(
     }
     const outer = polygon(id, scaled(outline), round);
     const blank = extruded(solids, WORLD, outer, loops.map(clockwise), height);
-    const solid = sinks.length ? solids.cutAll(blank, sinks).solid : blank;
+    let solid = sinks.length ? solids.cutAll(blank, sinks).solid : blank;
+    const posts: number[] = [];
+    const bores: number[] = [];
+    for (const [name, boss] of Object.entries(bosses)) {
+        const points = centers(boss.at, mm);
+        const tall = height + boss.height * mm;
+        connectors.set(name, facing(WORLD, points, tall));
+        connectors.set(`${name}.back`, facing(WORLD, points, 0, true));
+        for (const point of points) {
+            const post = circle(point, boss.across * mm);
+            posts.push(extruded(solids, WORLD, post, [], tall));
+            const below: Frame = { ...WORLD, origin: [0, 0, -1] };
+            const bore = circle(point, boss.diameter * mm);
+            bores.push(extruded(solids, below, bore, [], tall + 2));
+        }
+    }
+    if (posts.length) {
+        const joined = solids.uniteAll([solid, ...posts]).solid;
+        solid = solids.cutAll(joined, bores).solid;
+    }
     return { solid, connectors, taps };
 }
 

@@ -120,7 +120,9 @@ Each entry in `parts` is one of:
     - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
       `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. `links` pulls one around each group
       instead, and joins them, so that it dips in between: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
-      Where holes don't decide its shape, `outline` is its corners, and `corner` their radius.
+      Where there's no hole to go around, a link can have `[x, y, radius]`. Where holes don't decide its shape, `outline` is its corners, and `corner` their radius.
+      `bosses` are round posts up from its top, each with a hole all the way through, for a printed mount: `{ "legs": { "at",
+      "across", "height", "diameter" } }`. They mount as holes do.
     - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
       `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
     - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur
