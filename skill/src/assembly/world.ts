@@ -11,7 +11,7 @@ import {
 } from "./frames.ts";
 import type { Round } from "./geometry.ts";
 import type { Assembly, Part } from "./load.ts";
-import { type Placed, placed } from "./overlap.ts";
+import { type Placed, placed, shifted } from "./overlap.ts";
 import { MM_IN } from "./shapes.ts";
 
 /** How parallel axes are, as a cosine, to be one. */
@@ -75,10 +75,18 @@ export function near(a: Pick<World, "box">, b: Pick<World, "box">): boolean {
 }
 
 export function moved(world: World, by: Vec3): World {
-    return worldOf(world.part, {
-        ...world.at,
-        origin: add(world.at.origin, by)
-    });
+    const { part, at } = world;
+    const { holes, shanks } = part.model.geometry;
+    const to = { ...at, origin: add(at.origin, by) };
+    const body = shifted(world.placed, by);
+    return {
+        part,
+        at: to,
+        holes: roundsAt(holes, to),
+        shanks: roundsAt(shanks, to),
+        box: boxOf(body),
+        placed: body
+    };
 }
 
 export function isBearing({ model }: Part): boolean {

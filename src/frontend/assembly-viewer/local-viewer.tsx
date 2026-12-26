@@ -1,6 +1,7 @@
 import { Center, Loader } from "@mantine/core";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import type { PlacedComment } from "../../../skill/src/assembly/comment.ts";
+import type { Report } from "../../../skill/src/assembly/report.ts";
 import type { SceneUpdate } from "../../../skill/src/assembly/scene.ts";
 import { Callout } from "../components/callout";
 import { AssemblyViewer } from "../features/assemblies/components/assembly-viewer";
@@ -11,6 +12,12 @@ import { FileError } from "./file-error";
 
 type Shown = Extract<SceneUpdate, { file: string }>;
 
+/** Something asked for after an assembly was shown, and about it. */
+interface Of<Value> {
+    of: Shown;
+    value: Value;
+}
+
 /** What the server that sent this page is showing, as it changes. */
 export function LocalViewer(): ReactNode {
     const [shown, setShown] = useState<Shown | undefined>(undefined);
@@ -18,11 +25,19 @@ export function LocalViewer(): ReactNode {
     const [isStopped, setIsStopped] = useState(false);
     /** The assembly asked for: the top one without. */
     const [file, setFile] = useState<string | undefined>(undefined);
+    /** The one asked for that was last answered. */
+    const [answered, setAnswered] = useState<string | undefined>(undefined);
     /** How many times it's been told the files changed. */
     const [changes, setChanges] = useState(0);
     const [commented, setCommented] = useState(0);
-    const [comments, setComments] = useState<PlacedComment[]>([]);
+    const [saved, setSaved] = useState<Of<PlacedComment[]>>();
+    const [checked, setChecked] = useState<Of<Report>>();
     const shownFile = shown?.file;
+    // Another assembly's are about other parts
+    const comments = useMemo(
+        () => (saved && saved.of.file === shownFile ? saved.value : []),
+        [saved, shownFile]
+    );
 
     useEffect(() => {
         const source = new EventSource("/changes");
@@ -49,6 +64,7 @@ export function LocalViewer(): ReactNode {
                 signal: abort.signal
             });
             const update = (await response.json()) as SceneUpdate;
+            setAnswered(file);
             if ("error" in update) {
                 setError(update.error);
                 return;
@@ -58,33 +74,58 @@ export function LocalViewer(): ReactNode {
             document.title = update.scene.name;
         };
         // A stopped server is told of by `/changes`
-        read().catch(() => undefined);
+        read().catch(() => {
+            if (!abort.signal.aborted) setAnswered(file);
+        });
         return () => abort.abort();
     }, [file, changes]);
 
     useEffect(() => {
-        if (shownFile === undefined) return;
+        if (shown === undefined) return;
         const abort = new AbortController();
-        send(shownFile, "", undefined, abort.signal)
-            .then(setComments)
+        send(shown.file, "", undefined, abort.signal)
+            .then((value) => setSaved({ of: shown, value }))
             .catch((error: unknown) => {
                 if (!abort.signal.aborted) console.error(error);
             });
         return () => abort.abort();
-    }, [shownFile, commented, changes]);
+    }, [shown, commented]);
+
+    // After its comments, which the server can't send while it's checking
+    useEffect(() => {
+        if (shown === undefined) return;
+        const abort = new AbortController();
+        const read = async () => {
+            const response = await fetch(
+                `/report?file=${encodeURIComponent(shown.file)}`,
+                { signal: abort.signal }
+            );
+            if (!response.ok) throw new Error(await response.text());
+            const value = (await response.json()) as Report;
+            setChecked({ of: shown, value });
+        };
+        read().catch((error: unknown) => {
+            if (!abort.signal.aborted) console.error(error);
+        });
+        return () => abort.abort();
+    }, [shown]);
     const store = useMemo(
         (): CommentStore => ({
             comments,
-            add: async (comment) =>
-                setComments(await send(shownFile ?? "", "", comment)),
+            add: async (comment) => {
+                if (!shown) return;
+                const value = await send(shown.file, "", comment);
+                setSaved({ of: shown, value });
+            },
             reply: async ({ file, id }, reply) => {
+                if (!shown) return;
                 await send(file, `/${id}`, reply);
-                setComments(await send(shownFile ?? "", ""));
+                setSaved({ of: shown, value: await send(shown.file, "") });
             },
             pictureUrl: ({ file, id }) =>
                 `/pictures/${id}?file=${encodeURIComponent(file)}`
         }),
-        [comments, shownFile]
+        [comments, shown]
     );
 
     if (shown === undefined) {
@@ -104,6 +145,11 @@ export function LocalViewer(): ReactNode {
             <AssemblyViewer
                 key={shown.file}
                 {...shown}
+                report={
+                    checked?.of.file === shown.file ? checked.value : undefined
+                }
+                isChecking={checked?.of !== shown && !isStopped}
+                opening={file === answered ? undefined : file}
                 onOpen={setFile}
                 comments={store}
                 notice={notice}

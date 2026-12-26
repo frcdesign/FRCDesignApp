@@ -29,6 +29,9 @@ import { Loader } from "./load.ts";
 import type { SceneUpdate } from "./scene.ts";
 import type { PlacedComment } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
+import { overlap, overlaps } from "./overlap.ts";
+import { type Vec3, WORLD } from "./frames.ts";
+import { moved, worldOf } from "./world.ts";
 import { serveViewer } from "./serve.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -636,6 +639,18 @@ it("opens an assembly inside another by itself, and no other file", async () => 
         expect(arm.documents.map(({ name }) => name)).toEqual(["robot", "arm"]);
         expect(arm.scene.parts.map(({ id }) => id)).toEqual(["base"]);
 
+        const report = await fetch(
+            `${viewer.url}report?file=${encodeURIComponent(arm.file)}`
+        );
+        expect(await report.json()).toMatchObject({ parts: 1, findings: [] });
+
+        // It answers the next after one it can't
+        for (const kind of ["report", "comments"]) {
+            const { status } = await fetch(
+                `${viewer.url}${kind}?file=secret.assembly.json`
+            );
+            expect(status).toBe(400);
+        }
         const robot = await open("secret.assembly.json");
         expect(robot.file).toBe("robot.assembly.json");
         expect(robot.scene.assemblies.map(({ id }) => id)).toEqual([
@@ -645,6 +660,24 @@ it("opens an assembly inside another by itself, and no other file", async () => 
     } finally {
         viewer.close();
     }
+});
+
+it("finds the same overlaps after a part is slid as if placed there", () => {
+    const [bottom, top] = load({
+        bottom: plate(),
+        top: plate({ on: "bottom.m#1", by: "m#1.back" })
+    }).parts;
+    const at = (z: number) => ({ ...WORLD, origin: [0.3, 0.2, z] as Vec3 });
+    const under = worldOf(bottom, WORLD);
+    const start = worldOf(top, at(0));
+    const hits = [-7, -6.2, -3, 0, 3, 6.2, 7].map((z) => {
+        const slid = moved(start, [0, 0, z]).placed;
+        const isIn = overlaps(slid, under.placed);
+        expect(overlap(slid, under.placed) !== undefined).toBe(isIn);
+        expect(overlaps(worldOf(top, at(z)).placed, under.placed)).toBe(isIn);
+        return isIn;
+    });
+    expect(hits).toEqual([false, true, true, true, true, true, false]);
 });
 
 it("sorts parts by how they're got", () => {

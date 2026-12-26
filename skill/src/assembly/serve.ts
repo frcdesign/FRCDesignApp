@@ -7,6 +7,7 @@ import {
 import type { AddressInfo } from "node:net";
 import { dirname, relative, resolve } from "node:path";
 import { PartsError } from "../library.ts";
+import { check } from "./checks.ts";
 import type { PlacedComment } from "./comment.ts";
 import {
     addComment,
@@ -18,6 +19,7 @@ import {
     replyTo
 } from "./comments.ts";
 import type { Loader } from "./load.ts";
+import type { Report } from "./report.ts";
 import type { SceneUpdate } from "./scene.ts";
 import { toScene } from "./to-scene.ts";
 
@@ -39,7 +41,8 @@ export async function serveViewer(
     loader: Loader,
     path: string,
     page: string,
-    port: number
+    port: number,
+    checkAt = (path: string) => Promise.resolve(check(loader.load(path)))
 ): Promise<Viewer> {
     let watched: string[] = [];
     const watchers = new Set<ServerResponse>();
@@ -83,6 +86,7 @@ export async function serveViewer(
     };
     const onChange = () => {
         sent.clear();
+        reports.clear();
         for (const each of watchers) each.write("data: changed\n\n");
     };
     const watch = (paths: string[]) => {
@@ -137,6 +141,14 @@ export async function serveViewer(
         }
         return found;
     };
+    /** What the checks found in each asked for since then, apart from it since they take far longer. */
+    const reports = new Map<string, Promise<Report>>();
+    const report = (file: string | null): Promise<Report> => {
+        const path = pathOf(file);
+        const found = reports.get(path) ?? checkAt(path);
+        reports.set(path, found);
+        return found;
+    };
     update(undefined);
 
     const answer = async (
@@ -162,12 +174,16 @@ export async function serveViewer(
                     .end(page);
                 return;
             case "/scene":
-                response
-                    .writeHead(200, {
-                        "content-type": "application/json",
-                        "cache-control": "no-store"
-                    })
-                    .end(update(searchParams.get("file") ?? undefined));
+                sendJson(
+                    response,
+                    update(searchParams.get("file") ?? undefined)
+                );
+                return;
+            case "/report":
+                sendJson(
+                    response,
+                    JSON.stringify(await report(searchParams.get("file")))
+                );
                 return;
             case "/changes":
                 response.writeHead(200, {
@@ -217,12 +233,7 @@ export async function serveViewer(
                 );
             }
         }
-        response
-            .writeHead(200, {
-                "content-type": "application/json",
-                "cache-control": "no-store"
-            })
-            .end(JSON.stringify(comments(file)));
+        sendJson(response, JSON.stringify(comments(file)));
     };
     const server = createServer((request, response) => {
         answer(request, response).catch((error: Error) => {
@@ -250,6 +261,15 @@ export async function serveViewer(
             server.close();
         }
     };
+}
+
+function sendJson(response: ServerResponse, json: string): void {
+    response
+        .writeHead(200, {
+            "content-type": "application/json",
+            "cache-control": "no-store"
+        })
+        .end(json);
 }
 
 async function bodyOf(request: IncomingMessage): Promise<unknown> {

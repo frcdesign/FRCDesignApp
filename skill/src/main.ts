@@ -15,6 +15,7 @@ import {
 import { billOfMaterials, describe } from "./assembly/describe.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
+import type { Report } from "./assembly/report.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -45,12 +46,14 @@ export interface Installed {
     /** The page that shows an assembly. */
     viewerPage: () => string;
     loadKernel: () => Promise<void> | void;
+    /** Checks assemblies in a thread of its own, so that the viewer isn't kept waiting. */
+    checkApart?: () => (path: string) => Promise<Report>;
 }
 
 /** What a command answers, as JSON. */
 export async function command(
     argv: readonly string[],
-    { library, viewerPage, loadKernel }: Installed
+    { library, viewerPage, loadKernel, checkApart }: Installed
 ): Promise<unknown> {
     const { values, positionals } = parse(argv);
     const [name, ...rest] = positionals;
@@ -129,7 +132,8 @@ export async function command(
                     loader,
                     path,
                     viewerPage(),
-                    Number(values.port)
+                    Number(values.port),
+                    checkApart?.()
                 );
                 return { url, runsUntil: "stopped" };
             }

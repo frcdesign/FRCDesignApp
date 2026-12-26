@@ -1,5 +1,4 @@
 import { categoryOf, modificationOf } from "./category.ts";
-import { check } from "./checks.ts";
 import type { Assembly } from "./load.ts";
 import type { AssemblyScene, SceneModel } from "./scene.ts";
 
@@ -54,7 +53,6 @@ export function toScene(
             id,
             name,
             file: fileOf(path)
-        })),
-        report: check(assembly)
+        }))
     };
 }

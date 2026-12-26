@@ -24,10 +24,20 @@
 .sketch {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    overflow: hidden;
     cursor: crosshair;
     touch-action: none;
+}
+
+/* As wide as it's high, around the middle, so its units are the canvas's height. */
+.lines {
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    aspect-ratio: 1;
+    overflow: visible;
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 /* Its point is where the comment is, at the canvas's own top left until it's placed. */

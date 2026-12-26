@@ -20,7 +20,7 @@ import { m } from "../../../paraglide/messages";
 import { hasWebGL } from "../../generated-parts/part-object";
 import type { MouseControls } from "../mouse-controls";
 import { AssemblyStage, type Pin, type Shown } from "../assembly-stage";
-import type { Stroke } from "../comments";
+import { type Stroke, toPixels } from "../comments";
 import styles from "./assembly-viewer.module.css";
 import { DRAWING_COLOR, DRAWING_WIDTH } from "./drawing-layer";
 
@@ -159,9 +159,10 @@ function drawnOn(
     context.lineWidth = DRAWING_WIDTH;
     context.lineCap = "round";
     context.lineJoin = "round";
+    const size = { width: box.clientWidth, height: box.clientHeight };
     for (const stroke of strokes) {
         context.beginPath();
-        for (const [x, y] of stroke) context.lineTo(x, y);
+        for (const [x, y] of toPixels(stroke, size)) context.lineTo(x, y);
         context.stroke();
     }
     return picture.toDataURL("image/png").split(",")[1];

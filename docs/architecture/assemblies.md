@@ -40,6 +40,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   at once don't conflict, and they reach teammates and agents as the design does.
 - **A drawing also picks out parts.** An agent gets their names along with the
   picture, since names are what it can edit.
+- **A model is shown before it's checked.** Checking a whole robot takes seconds,
+  so it's a request of its own, and runs in a thread of its own to leave the
+  server free to open another assembly meanwhile.
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
   on the left at any width, and its mouse controls are Onshape's unless someone
   picks another program's.

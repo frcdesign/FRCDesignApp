@@ -1,7 +1,7 @@
 import type { Fastened } from "./fastened.ts";
 import { dot, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
-import { overlap } from "./overlap.ts";
+import { overlaps } from "./overlap.ts";
 import type { Finding } from "./report.ts";
 import {
     besideAxis,
@@ -162,9 +162,9 @@ function slid(
                 for (const other of worlds) {
                     if (moving.has(other) || pushed.has(other)) continue;
                     if (!near(now, other)) continue;
-                    if (!overlap(now.placed, other.placed)) continue;
+                    if (!overlaps(now.placed, other.placed)) continue;
                     // Already in it, such as a shaft in a part drawn with a smaller bore
-                    if (overlap(each.placed, other.placed)) continue;
+                    if (overlaps(each.placed, other.placed)) continue;
                     if (isGround(other)) return undefined;
                     pushed.add(other);
                 }

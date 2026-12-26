@@ -8,7 +8,10 @@ import type { CommentStore } from "../comments";
 import { dragAction, wheelZoomsInToward } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
 
-afterEach(() => localStorage.clear());
+afterEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+});
 
 const tight = (copy: number): Finding => ({
     check: "hole-size",
@@ -18,7 +21,7 @@ const tight = (copy: number): Finding => ({
 });
 
 /** A plate, and an arm holding two screws. */
-function show(findings: Finding[] = [], comments?: CommentStore) {
+function show(findings: Finding[] | undefined, comments?: CommentStore) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
     const scene = {
@@ -52,21 +55,24 @@ function show(findings: Finding[] = [], comments?: CommentStore) {
                 placed
             }
         ],
-        assemblies: [{ id: "arm", name: "Arm", file: "arm.assembly.json" }],
-        report: {
-            findings,
-            accepted: [],
-            joints: [],
-            parts: 3,
-            massGrams: 453.59237,
-            massUnknown: ["arm/screws#1", "arm/screws#2"],
-            sizeMm: {}
-        }
+        assemblies: [{ id: "arm", name: "Arm", file: "arm.assembly.json" }]
     } as unknown as AssemblyScene;
     const onOpen = vi.fn();
     renderWithProviders(
         <AssemblyViewer
             scene={scene}
+            report={
+                findings && {
+                    findings,
+                    accepted: [],
+                    joints: [],
+                    parts: 3,
+                    massGrams: 453.59237,
+                    massUnknown: ["arm/screws"],
+                    sizeMm: {}
+                }
+            }
+            isChecking={!findings}
             file="robot.assembly.json"
             documents={[
                 { file: "robot.assembly.json", name: "Robot" },
@@ -99,7 +105,7 @@ it("lists a problem its copies share once, and picks their parts", () => {
 });
 
 it("lists an assembly's parts under it, and its copies under them", () => {
-    show();
+    show([]);
     expect(screen.queryByTitle("screws")).toBeNull();
     expand("arm");
     fireEvent.click(row("screws"));
@@ -113,7 +119,7 @@ it("lists an assembly's parts under it, and its copies under them", () => {
 });
 
 it("shows only the parts got one way, wherever they are", () => {
-    show();
+    show([]);
     fireEvent.click(screen.getByPlaceholderText("All categories"));
     fireEvent.click(screen.getByText("COTS (2)"));
     expect(screen.queryByTitle("plate")).toBeNull();
@@ -121,7 +127,7 @@ it("shows only the parts got one way, wherever they are", () => {
 });
 
 it("hides a part, and shows it again", () => {
-    show();
+    show([]);
     fireEvent.click(row("plate"));
     fireEvent.click(screen.getByText("Hide"));
     fireEvent.click(screen.getByText("Show all"));
@@ -129,7 +135,7 @@ it("hides a part, and shows it again", () => {
 });
 
 it("opens an assembly by itself", () => {
-    const onOpen = show();
+    const onOpen = show([]);
     fireEvent.doubleClick(row("arm"));
     expect(onOpen).toHaveBeenCalledWith("arm.assembly.json");
 });
@@ -215,4 +221,12 @@ it("shows a comment's parts and replies, and resolves it", async () => {
             text: undefined
         })
     );
+});
+
+it("shows an assembly before it's checked", () => {
+    show(undefined);
+    expect(row("plate")).toBeDefined();
+    expect(screen.getByText("At least 1.00 lb")).toBeDefined();
+    fireEvent.click(screen.getByText("Problems"));
+    expect(screen.queryByText("No problems found")).toBeNull();
 });

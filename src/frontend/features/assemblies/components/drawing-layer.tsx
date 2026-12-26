@@ -1,5 +1,5 @@
 import { type PointerEvent, type ReactNode, useState } from "react";
-import type { Stroke } from "../comments";
+import { fromPixels, type Stroke } from "../comments";
 import styles from "./assembly-viewer.module.css";
 
 /** Read against metal and plastic, light or dark. */
@@ -18,7 +18,11 @@ export function DrawingLayer(props: DrawingLayerProps): ReactNode {
 
     const pointOf = (event: PointerEvent): [number, number] => {
         const box = event.currentTarget.getBoundingClientRect();
-        return [event.clientX - box.left, event.clientY - box.top];
+        return fromPixels(
+            event.clientX - box.left,
+            event.clientY - box.top,
+            box
+        );
     };
     const finish = () => {
         if (current.length > 1) onDraw(current);
@@ -26,7 +30,7 @@ export function DrawingLayer(props: DrawingLayerProps): ReactNode {
     };
 
     return (
-        <svg
+        <div
             className={styles.sketch}
             onPointerDown={(event) => {
                 if (event.button !== 0) return;
@@ -39,11 +43,13 @@ export function DrawingLayer(props: DrawingLayerProps): ReactNode {
             onPointerUp={finish}
             onPointerCancel={() => setCurrent([])}
         >
-            {strokes.map((stroke) => (
-                <Line key={stroke.join(" ")} stroke={stroke} />
-            ))}
-            <Line stroke={current} />
-        </svg>
+            <svg className={styles.lines} viewBox="-0.5 -0.5 1 1">
+                {strokes.map((stroke) => (
+                    <Line key={stroke.join(" ")} stroke={stroke} />
+                ))}
+                <Line stroke={current} />
+            </svg>
+        </div>
     );
 }
 
@@ -59,6 +65,7 @@ function Line(props: LineProps): ReactNode {
             fill="none"
             stroke={DRAWING_COLOR}
             strokeWidth={DRAWING_WIDTH}
+            vectorEffect="non-scaling-stroke"
             strokeLinecap="round"
             strokeLinejoin="round"
         />

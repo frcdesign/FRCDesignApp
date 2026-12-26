@@ -12,3 +12,15 @@ export function formatMass(
     const digits = value < 1 ? 3 : value < 10 ? 2 : 1;
     return `${value.toFixed(digits)} ${unit}`;
 }
+
+/** What an assembly weighs, and whether some of its parts' masses aren't known. */
+export function massOf({ parts, models }: AssemblyScene): {
+    grams: number;
+    isPartial: boolean;
+} {
+    const masses = parts.map(({ model }) => models[model].massGrams);
+    return {
+        grams: masses.reduce<number>((sum, mass) => sum + (mass ?? 0), 0),
+        isPartial: masses.includes(undefined)
+    };
+}

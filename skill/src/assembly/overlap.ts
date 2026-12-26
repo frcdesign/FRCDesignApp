@@ -1,10 +1,4 @@
-import {
-    add,
-    directionFrom,
-    type Frame,
-    pointFrom,
-    type Vec3
-} from "./frames.ts";
+import { add, type Frame, type Vec3 } from "./frames.ts";
 import type { Mesh } from "./geometry.ts";
 
 /**
@@ -23,6 +17,8 @@ export interface Placed {
     whole: Float64Array;
     /** Shrunk, each face on its own. */
     triangles: Float64Array;
+    /** Each shrunk triangle's plane: its normal, then how far along that it is. NaN for one with no area. */
+    planes: Float64Array;
     root: Node;
     /** A point of the part's own surface, shrunk. */
     inside: Vec3;
@@ -40,26 +36,58 @@ export function placed(mesh: Mesh, at: Frame): Placed {
     const { triangles, normals } = mesh;
     const whole = new Float64Array(triangles.length);
     const moved = new Float64Array(triangles.length);
+    // Written out, since a robot has millions of these
+    const [ox, oy, oz] = at.origin;
+    const [xx, xy, xz] = at.x;
+    const [yx, yy, yz] = at.y;
+    const [zx, zy, zz] = at.z;
     for (let i = 0; i < triangles.length; i += 3) {
+        const [px, py, pz] = [triangles[i], triangles[i + 1], triangles[i + 2]];
+        whole[i] = ox + xx * px + yx * py + zx * pz;
+        whole[i + 1] = oy + xy * px + yy * py + zy * pz;
+        whole[i + 2] = oz + xz * px + yz * py + zz * pz;
         const normal = Math.floor(i / 9) * 3;
-        const p = pointFrom(at, [
-            triangles[i],
-            triangles[i + 1],
-            triangles[i + 2]
-        ]);
-        const inward = directionFrom(at, [
-            normals[normal] * -SHRINK,
-            normals[normal + 1] * -SHRINK,
-            normals[normal + 2] * -SHRINK
-        ]);
-        whole.set(p, i);
-        moved.set(add(p, inward), i);
+        const nx = normals[normal] * SHRINK;
+        const ny = normals[normal + 1] * SHRINK;
+        const nz = normals[normal + 2] * SHRINK;
+        moved[i] = whole[i] - (xx * nx + yx * ny + zx * nz);
+        moved[i + 1] = whole[i + 1] - (xy * nx + yy * ny + zy * nz);
+        moved[i + 2] = whole[i + 2] - (xz * nx + yz * ny + zz * nz);
     }
     const all = Array.from({ length: moved.length / 9 }, (_, i) => i);
     const inside = [0, 1, 2].map(
         (axis) => (moved[axis] + moved[axis + 3] + moved[axis + 6]) / 3
     ) as Vec3;
-    return { whole, triangles: moved, root: tree(whole, moved, all), inside };
+    return {
+        whole,
+        triangles: moved,
+        planes: planesOf(moved),
+        root: tree(whole, moved, all),
+        inside
+    };
+}
+
+/** A placed part moved without turning, which is far quicker than placing it again. */
+export function shifted(part: Placed, by: Vec3): Placed {
+    const move = (points: Float64Array) =>
+        points.map((value, i) => value + by[i % 3]);
+    const moveNode = ({ box, children, held }: Node): Node => ({
+        box: move(box),
+        children: children && [moveNode(children[0]), moveNode(children[1])],
+        held
+    });
+    const planes = part.planes.slice();
+    for (let i = 0; i < planes.length; i += 4) {
+        planes[i + 3] +=
+            planes[i] * by[0] + planes[i + 1] * by[1] + planes[i + 2] * by[2];
+    }
+    return {
+        whole: move(part.whole),
+        triangles: move(part.triangles),
+        planes,
+        root: moveNode(part.root),
+        inside: add(part.inside, by)
+    };
 }
 
 function tree(
@@ -114,44 +142,53 @@ function meets(a: Float64Array, b: Float64Array): boolean {
 export function overlap(a: Placed, b: Placed): Vec3 | undefined {
     const least = [Infinity, Infinity, Infinity];
     const most = [-Infinity, -Infinity, -Infinity];
-    const segment = new Float64Array(6);
-    const visit = (from: Node, to: Node): void => {
-        if (!meets(from.box, to.box)) return;
-        if (from.children) {
-            for (const child of from.children) visit(child, to);
-            return;
+    someCrossing(a, b, (segment) => {
+        for (let k = 0; k < 6; k++) {
+            least[k % 3] = Math.min(least[k % 3], segment[k]);
+            most[k % 3] = Math.max(most[k % 3], segment[k]);
         }
-        if (to.children) {
-            for (const child of to.children) visit(from, child);
-            return;
-        }
-        for (const one of from.held!) {
-            for (const other of to.held!) {
-                if (
-                    !crossing(
-                        a.triangles,
-                        one * 9,
-                        b.triangles,
-                        other * 9,
-                        segment
-                    )
-                ) {
-                    continue;
-                }
-                for (let k = 0; k < 6; k++) {
-                    least[k % 3] = Math.min(least[k % 3], segment[k]);
-                    most[k % 3] = Math.max(most[k % 3], segment[k]);
-                }
-            }
-        }
-    };
-    visit(a.root, b.root);
+        return false;
+    });
     if (least[0] <= most[0]) {
         return least.map((value, i) => (value + most[i]) / 2) as Vec3;
     }
     if (holds(b, a.inside)) return a.inside;
     if (holds(a, b.inside)) return b.inside;
     return undefined;
+}
+
+/** Whether two parts run into each other: as `overlap`, but done at the first place they do. */
+export function overlaps(a: Placed, b: Placed): boolean {
+    return (
+        someCrossing(a, b, () => true) ||
+        holds(b, a.inside) ||
+        holds(a, b.inside)
+    );
+}
+
+/** Gives each line two parts' triangles cross along to `isEnough`, until it is. */
+function someCrossing(
+    a: Placed,
+    b: Placed,
+    isEnough: (segment: Float64Array) => boolean
+): boolean {
+    const segment = new Float64Array(6);
+    const visit = (from: Node, to: Node): boolean => {
+        if (!meets(from.box, to.box)) return false;
+        if (from.children) {
+            return from.children.some((child) => visit(child, to));
+        }
+        if (to.children) {
+            return to.children.some((child) => visit(from, child));
+        }
+        return from.held!.some((one) =>
+            to.held!.some(
+                (other) =>
+                    crossing(a, one, b, other, segment) && isEnough(segment)
+            )
+        );
+    };
+    return visit(a.root, b.root);
 }
 
 /** Off any axis, so they don't run along a part's own edges. One can still pass between two triangles, so most decide. */
@@ -216,17 +253,18 @@ function rayCrosses(
 
 /** Whether two triangles pass through each other, and the line they do along. Triangles in one plane don't. */
 function crossing(
-    a: Float64Array,
-    i: number,
-    b: Float64Array,
-    j: number,
+    a: Placed,
+    one: number,
+    b: Placed,
+    other: number,
     segment: Float64Array
 ): boolean {
-    const planeA = planeOf(a, i);
-    const planeB = planeOf(b, j);
-    if (planeA === undefined || planeB === undefined) return false;
-    const onB = cut(a, i, planeB);
-    const onA = cut(b, j, planeA);
+    if (isBeside(a.triangles, one * 9, b.planes, other * 4)) return false;
+    if (isBeside(b.triangles, other * 9, a.planes, one * 4)) return false;
+    const planeA = a.planes.subarray(one * 4, one * 4 + 4);
+    const planeB = b.planes.subarray(other * 4, other * 4 + 4);
+    const onB = cut(a.triangles, one * 9, planeB);
+    const onA = cut(b.triangles, other * 9, planeA);
     if (onB === undefined || onA === undefined) return false;
     // Both cuts are on the line the planes share, so they overlap along it or not at all
     const line = [
@@ -248,29 +286,53 @@ function crossing(
     return true;
 }
 
-function planeOf(t: Float64Array, i: number): number[] | undefined {
-    const [ux, uy, uz] = [
-        t[i + 3] - t[i],
-        t[i + 4] - t[i + 1],
-        t[i + 5] - t[i + 2]
-    ];
-    const [vx, vy, vz] = [
-        t[i + 6] - t[i],
-        t[i + 7] - t[i + 1],
-        t[i + 8] - t[i + 2]
-    ];
-    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
-    const size = Math.hypot(n[0], n[1], n[2]);
-    if (size < 1e-9) return undefined;
-    const [x, y, z] = n.map((value) => value / size);
-    return [x, y, z, x * t[i] + y * t[i + 1] + z * t[i + 2]];
+function planesOf(t: Float64Array): Float64Array {
+    const planes = new Float64Array((t.length / 9) * 4);
+    for (let i = 0, at = 0; i < t.length; i += 9, at += 4) {
+        const [ux, uy, uz] = [
+            t[i + 3] - t[i],
+            t[i + 4] - t[i + 1],
+            t[i + 5] - t[i + 2]
+        ];
+        const [vx, vy, vz] = [
+            t[i + 6] - t[i],
+            t[i + 7] - t[i + 1],
+            t[i + 8] - t[i + 2]
+        ];
+        const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+        const size = Math.hypot(n[0], n[1], n[2]);
+        const [x, y, z] = n.map((v) => (size < 1e-9 ? NaN : v / size));
+        planes.set([x, y, z, x * t[i] + y * t[i + 1] + z * t[i + 2]], at);
+    }
+    return planes;
+}
+
+/** Whether a triangle is all on one side of a plane, or the plane is of one with no area. */
+function isBeside(
+    t: Float64Array,
+    i: number,
+    planes: Float64Array,
+    at: number
+): boolean {
+    const x = planes[at];
+    const y = planes[at + 1];
+    const z = planes[at + 2];
+    const offset = planes[at + 3];
+    const p = x * t[i] + y * t[i + 1] + z * t[i + 2] - offset;
+    const q = x * t[i + 3] + y * t[i + 4] + z * t[i + 5] - offset;
+    const r = x * t[i + 6] + y * t[i + 7] + z * t[i + 8] - offset;
+    // Written so that NaN is beside it
+    return !(
+        (p >= SAME || q >= SAME || r >= SAME) &&
+        (p <= -SAME || q <= -SAME || r <= -SAME)
+    );
 }
 
 /** Where a triangle's sides cross a plane, if it's on both sides of it. */
 function cut(
     t: Float64Array,
     i: number,
-    [x, y, z, offset]: number[]
+    [x, y, z, offset]: Float64Array
 ): [number[], number[]] | undefined {
     const side = [0, 3, 6].map(
         (k) => x * t[i + k] + y * t[i + k + 1] + z * t[i + k + 2] - offset

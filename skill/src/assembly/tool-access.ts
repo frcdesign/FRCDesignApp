@@ -14,7 +14,7 @@ import {
     WORLD
 } from "./frames.ts";
 import type { Assembly } from "./load.ts";
-import { overlap, placed, type Placed } from "./overlap.ts";
+import { overlaps, placed, type Placed } from "./overlap.ts";
 import type { Finding } from "./report.ts";
 import { boxOf, near, type World, worldsIn } from "./world.ts";
 
@@ -143,8 +143,7 @@ function leastBlocked(
         for (const other of others) {
             const isBlocking = way.some(
                 (tool) =>
-                    near(tool, other) &&
-                    overlap(tool.placed, other.placed) !== undefined
+                    near(tool, other) && overlaps(tool.placed, other.placed)
             );
             if (!isBlocking) continue;
             const inner = wholeOf(other);

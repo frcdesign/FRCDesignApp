@@ -3,7 +3,10 @@ import {
     Badge,
     Button,
     Card,
+    Center,
     Group,
+    Loader,
+    LoadingOverlay,
     SegmentedControl,
     Select,
     Splitter,
@@ -14,11 +17,18 @@ import {
     Tooltip,
     useTree
 } from "@mantine/core";
-import { useLocalStorage } from "@mantine/hooks";
+import {
+    type SplitterPaneSize,
+    useLocalStorage,
+    useSessionStorage
+} from "@mantine/hooks";
 import { ChatCircleIcon, CornersOutIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
-import type { Finding } from "../../../../../skill/src/assembly/report.ts";
+import type {
+    Finding,
+    Report
+} from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyDocument,
     AssemblyScene,
@@ -30,7 +40,7 @@ import { m } from "../../../paraglide/messages";
 import type { Pin } from "../assembly-stage";
 import { type CommentStore, namesOf, partsOf, type Stroke } from "../comments";
 import { findingStatus } from "../finding-status";
-import { formatMass } from "../format-mass";
+import { formatMass, massOf } from "../format-mass";
 import { instanceTree, rowsWithin } from "../instance-tree";
 import { DEFAULT_MOUSE_CONTROLS } from "../mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
@@ -46,8 +56,14 @@ import { PartDetails } from "./part-details";
 interface AssemblyViewerProps {
     /** Give each assembly shown its own `key`, since what's picked is one's own. */
     scene: AssemblyScene;
+    /** What the checks found, once they have. */
+    report?: Report;
+    /** Whether they're checking it again. */
+    isChecking?: boolean;
     /** The one in `scene`. */
     file: string;
+    /** The one that's on its way instead. */
+    opening?: string;
     /** The top assembly, then each inside it. */
     documents: AssemblyDocument[];
     onOpen: (file: string) => void;
@@ -61,13 +77,24 @@ const NONE: ReadonlySet<string> = new Set();
 
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
-    const { scene, file, documents, onOpen, comments, notice } = props;
+    const { scene, report, isChecking = false, file, opening } = props;
+    const { documents, onOpen, comments, notice } = props;
     const canvasRef = useRef<CanvasHandle>(null);
     const [chosenPose, setChosenPose] = useState(scene.poses[0]);
     const [selected, setSelected] = useState(NONE);
     const [hidden, setHidden] = useState(NONE);
     const [isGhosted, setIsGhosted] = useState(false);
-    const [tab, setTab] = useState<string | null>("instances");
+    // Kept from one assembly to the next
+    const [tab, setTab] = useSessionStorage<string | null>({
+        key: "assembly-viewer-tab",
+        defaultValue: "instances",
+        getInitialValueInEffect: false
+    });
+    const [width, setWidth] = useLocalStorage<SplitterPaneSize>({
+        key: "assembly-viewer-list-width",
+        defaultValue: "24rem",
+        getInitialValueInEffect: false
+    });
     const [activeComment, setActiveComment] = useState<string>();
     /** What was last clicked, and where on it. */
     const [touched, setTouched] = useState<Pin>();
@@ -106,7 +133,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         () => ({ pose, selected, hidden, isGhosted }),
         [pose, selected, hidden, isGhosted]
     );
-    const { report, parts, units } = scene;
+    const { parts, units } = scene;
+    const { grams, isPartial } = massOf(scene);
+    const findings = report?.findings ?? [];
     const picked = parts.filter((part) => selected.has(part.id));
 
     const select = (ids: string[], isAdding = false) => {
@@ -173,7 +202,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                       ]
                     : []
             ),
-        [comments]
+        [comments, setTab]
     );
     const showComment = (comment: PlacedComment | undefined) => {
         setActiveComment(comment?.id);
@@ -232,11 +261,14 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         canvasRef.current?.fit(selected);
     };
 
-    const mass = formatMass(report.massGrams, units);
+    const mass = formatMass(grams, units);
     return (
-        <Splitter className={styles.viewer}>
+        <Splitter
+            className={styles.viewer}
+            onResizeEnd={(_, [listWidth]) => setWidth(listWidth)}
+        >
             <Splitter.Pane
-                defaultSize="24rem"
+                defaultSize={width}
                 min="10rem"
                 max="50%"
                 collapsible
@@ -245,7 +277,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                     <Stack gap="xs" p="sm">
                         {documents.length > 1 ? (
                             <Select
-                                value={file}
+                                value={opening ?? file}
                                 onChange={(value) => value && onOpen(value)}
                                 data={documents.map((each) => ({
                                     value: each.file,
@@ -259,11 +291,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         <Group gap="md">
                             <Text c={StatusColor.DIMMED}>
                                 {m.assemblyViewerPartCount({
-                                    count: report.parts
+                                    count: parts.length
                                 })}
                             </Text>
                             <Text c={StatusColor.DIMMED}>
-                                {report.massUnknown.length
+                                {isPartial
                                     ? m.assemblyViewerMassAtLeast({ mass })
                                     : mass}
                             </Text>
@@ -283,19 +315,24 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             <Tabs.Tab
                                 value="problems"
                                 rightSection={
-                                    report.findings.length > 0 && (
-                                        <Badge
-                                            color={
-                                                STATUS_COLOR[
-                                                    // The worst is first
-                                                    findingStatus(
-                                                        report.findings[0]
-                                                    )
-                                                ]
-                                            }
-                                        >
-                                            {report.findings.length}
-                                        </Badge>
+                                    isChecking ? (
+                                        <Loader size="xs" />
+                                    ) : (
+                                        findings.length > 0 && (
+                                            <Badge
+                                                miw="fit-content"
+                                                color={
+                                                    STATUS_COLOR[
+                                                        // The worst is first
+                                                        findingStatus(
+                                                            findings[0]
+                                                        )
+                                                    ]
+                                                }
+                                            >
+                                                {findings.length}
+                                            </Badge>
+                                        )
                                     )
                                 }
                             >
@@ -333,10 +370,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             />
                         </Tabs.Panel>
                         <Tabs.Panel value="problems" className={styles.list}>
-                            <FindingsList
-                                report={report}
-                                onShow={showFindings}
-                            />
+                            {report ? (
+                                <FindingsList
+                                    report={report}
+                                    onShow={showFindings}
+                                />
+                            ) : (
+                                <Center p="md">
+                                    <Loader />
+                                </Center>
+                            )}
                         </Tabs.Panel>
                         {comments && (
                             <Tabs.Panel
@@ -355,6 +398,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             </Splitter.Pane>
             <Splitter.Pane defaultSize={100}>
                 <div className={styles.canvas}>
+                    <LoadingOverlay
+                        visible={opening !== undefined}
+                        // Most open before anyone would see it
+                        transitionProps={{ enterDelay: 150 }}
+                    />
                     <AssemblyCanvas
                         ref={canvasRef}
                         scene={scene}

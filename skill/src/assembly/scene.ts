@@ -1,7 +1,6 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
-import type { Report } from "./report.ts";
 
 /** How a part is got: bought, or how the team makes it. */
 export type PartCategory =
@@ -62,7 +61,6 @@ export interface AssemblyScene {
     parts: ScenePart[];
     /** The assemblies inside it, at any depth. A part's id starts with those it's in. */
     assemblies: SceneAssembly[];
-    report: Report;
 }
 
 /** What the local viewer is sent: an assembly as it now is, or what's wrong with its file. */

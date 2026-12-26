@@ -24,7 +24,7 @@ import type {
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
-import type { Stroke } from "./comments";
+import { type Stroke, toPixels } from "./comments";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
 import {
     DEFAULT_MOUSE_CONTROLS,
@@ -267,7 +267,12 @@ export class AssemblyStage {
     }
 
     /** The parts a line goes around, the most seen first, or the one it points at if it goes around nothing. */
-    partsUnder(stroke: Stroke): string[] {
+    partsUnder(drawn: Stroke): string[] {
+        const { clientWidth, clientHeight } = this.box;
+        const stroke = toPixels(drawn, {
+            width: clientWidth,
+            height: clientHeight
+        });
         const xs = stroke.map(([x]) => x);
         const ys = stroke.map(([, y]) => y);
         const [left, right] = [Math.min(...xs), Math.max(...xs)];
@@ -371,15 +376,16 @@ export class AssemblyStage {
     }
 
     private readonly queue = () => {
-        this.queued ??= requestAnimationFrame(() => {
-            this.queued = undefined;
-            this.renderer.render(this.scene, this.camera);
-            const up = new Vector3(0, 1, 0).applyQuaternion(
-                this.camera.quaternion
-            );
-            this.cube.draw(this.renderer, this.direction(), up);
-            this.placePins();
-        });
+        this.queued ??= requestAnimationFrame(this.draw);
+    };
+
+    private readonly draw = () => {
+        cancelAnimationFrame(this.queued ?? 0);
+        this.queued = undefined;
+        this.renderer.render(this.scene, this.camera);
+        const up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
+        this.cube.draw(this.renderer, this.direction(), up);
+        this.placePins();
     };
 
     private placePins(): void {
@@ -419,7 +425,8 @@ export class AssemblyStage {
         camera.near = 0.01;
         camera.far = DISTANCE * 2;
         camera.updateProjectionMatrix();
-        this.queue();
+        // A new size clears the canvas, so waiting for the next frame would flicker
+        this.draw();
     };
 
     /** Turns the camera to look at a point from a direction. */
