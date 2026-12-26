@@ -176,7 +176,7 @@ fails.
   draft (from a plane), split by a plane, offset wire, offset face, mate connectors, deleting bodies, polylines, and construction planes and points. A
   boolean's result keeps the identity of what it changed (a union's first tool, a subtraction's targets). An
   intersection's is new. Faces it splits or trims keep their creator, found by the surface they're on, and tracking
-  queries follow them.
+  queries follow them. Each piece of a split face keeps its appearance.
 - **Offset face** (`offset-faces.ts`) moves the faces' surfaces, and every edge and corner to where they then meet. It
   can't remove or add a face, as Onshape can: a face shrinking to nothing, or a rounded edge offset without the sides
   it goes into, is an error. A freeform face has to be a spline extruded straight, and is written as a spline within

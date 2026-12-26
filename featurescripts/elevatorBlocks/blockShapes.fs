@@ -4,12 +4,16 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/tappedHole.fs", version : "");
 
 /**
- * What the elevator blocks are built from: prisms and cylinders along X, Y or Z, united and cut, each piece in one color.
- * Every number is in inches. A point across an axis is in the two directions after it: (y, z) across X, (z, x) across Y
- * and (x, y) across Z.
+ * What the elevator blocks are built from: prisms, and turned profiles, along X, Y or Z, united and cut, each piece in one
+ * color. Every number is in inches. A point across an axis is in the two directions after it: (y, z) across X, (z, x)
+ * across Y and (x, y) across Z.
  *
- * Parts which only touch are drawn into each other instead, so their union doesn't depend on faces that coincide.
+ * Every part of a block is united into one, so a shaft is drawn `JOIN` over its bore, and a spacer `JOIN` into its
+ * neighbor, rather than only touching.
  */
+
+// fs check: ignore small-constant: how far pieces run into each other, not a tolerance
+export const JOIN = 0.001;
 
 /** A #10-32 tapped hole's drill, and a #10 screw's close clearance hole. */
 export const TAPPED_10_32 = 0.159;
@@ -95,6 +99,38 @@ export function slot(from is array, to is array, width is number) returns array
     return hull([append(from, width / 2), append(to, width / 2)]);
 }
 
+/** A hexagon `across` its flats, with corners along its plane's x. */
+export function hexagon(center is array, across is number) returns array
+{
+    return mapArray(range(0, 5), function(i is number) returns array
+        {
+            return [center[0] + across / sqrt(3) * cos(i * 60 * degree), center[1] + across / sqrt(3) * sin(i * 60 * degree)];
+        });
+}
+
+/**
+ * What to cut to round a rectangle's corner: `center` is the round's, and `side` points from it to the corner, each 1
+ * or -1.
+ */
+export function roundingCut(center is array, side is array, radius is number) returns array
+{
+    const past = radius + 0.05;
+    const middle = radius * sqrt(0.5);
+    return [
+            [center[0] + side[0] * past, center[1]],
+            [center[0] + side[0] * past, center[1] + side[1] * past],
+            [center[0], center[1] + side[1] * past],
+            [center[0], center[1] + side[1] * radius],
+            [center[0] + side[0] * radius, center[1], center[0] + side[0] * middle, center[1] + side[1] * middle]
+        ];
+}
+
+/** All of the plane past `loop`, as far as `reach`: what to cut to leave a block its outline. */
+export function outside(loop is array, reach is number) returns array
+{
+    return [rectangle([-reach, -reach], [reach, reach]), loop];
+}
+
 /** Loops extruded along `axis` from `from` to `to`; a loop inside another is a hole. */
 export function prism(axis is Vector, from is number, to is number, loops is array) returns map
 {
@@ -117,46 +153,189 @@ export function blindTappedHole(axis is Vector, center is array, from is number,
     return mergeMaps(tappedHole(axis, center, from, to), { "blind" : true });
 }
 
+/**
+ * A profile turned about `axis` (X, Y or Z, either way) through `base`, [x, y, z]: a loop of points [radius, height],
+ * each height along `axis` from `base`.
+ */
+export function turned(base is array, axis is Vector, profile is array) returns map
+{
+    return { "axis" : axis, "base" : base, "profile" : profile };
+}
+
+export function tube(base is array, axis is Vector, inner is number, outer is number, length is number) returns map
+{
+    return turned(base, axis, [[inner / 2, 0], [outer / 2, 0], [outer / 2, length], [inner / 2, length]]);
+}
+
+/** A hex socket `depth` down from `top`, a height along `axis` from `base` as in `turned`. */
+export function hexSocket(base is array, axis is Vector, across is number, top is number, depth is number) returns map
+{
+    const index = axisIndex(axis);
+    const start = base[index] + axis[index] * top;
+    const end = start - axis[index] * depth;
+    return prism(axis * axis[index], min(start, end), max(start, end), [hexagon([base[(index + 1) % 3], base[(index + 2) % 3]], across)]);
+}
+
+/** Each solid's reflection in the plane through the origin across `axis`. */
+export function mirrored(solids is array, axis is Vector) returns array
+{
+    const index = axisIndex(axis);
+    return mapArray(solids, function(solid is map) returns map
+        {
+            const own = axisIndex(solid.axis);
+            if (solid.profile != undefined)
+            {
+                solid.base[index] = -solid.base[index];
+                solid.axis = own == index ? -solid.axis : solid.axis;
+                return solid;
+            }
+            if (own == index)
+            {
+                const from = solid.from;
+                solid.from = -solid.to;
+                solid.to = -from;
+                solid.opening = solid.opening == undefined ? undefined : -solid.opening;
+                return solid;
+            }
+            const across = (index - own + 3) % 3 - 1;
+            solid.loops = mapArray(solid.loops, function(loop)
+                {
+                    return mirroredLoop(loop, across);
+                });
+            return solid;
+        });
+}
+
+/** The solids, and their reflections across `axis`. */
+export function bothSides(solids is array, axis is Vector) returns array
+{
+    return concatenateArrays([solids, mirrored(solids, axis)]);
+}
+
+/** Each solid's reflection in the plane across `axis` at `at`. */
+export function mirroredAbout(solids is array, axis is Vector, at is number) returns array
+{
+    return moved(mirrored(solids, axis), axis, 2 * at);
+}
+
+/** The solids moved `distance` along `axis`. */
+export function moved(solids is array, axis is Vector, distance is number) returns array
+{
+    const index = axisIndex(axis);
+    return mapArray(solids, function(solid is map) returns map
+        {
+            if (solid.profile != undefined)
+            {
+                solid.base[index] += distance;
+                return solid;
+            }
+            const across = (index - axisIndex(solid.axis) + 3) % 3 - 1;
+            if (across < 0)
+            {
+                solid.from += distance;
+                solid.to += distance;
+                solid.opening = solid.opening == undefined ? undefined : solid.opening + distance;
+                return solid;
+            }
+            solid.loops = mapArray(solid.loops, function(loop)
+                {
+                    if (loop is map)
+                    {
+                        loop.center[across] += distance;
+                        return loop;
+                    }
+                    return mapArray(loop, function(point is array) returns array
+                        {
+                            for (var i = across; i < size(point); i += 2)
+                            {
+                                point[i] += distance;
+                            }
+                            return point;
+                        });
+                });
+            return solid;
+        });
+}
+
+/**
+ * A closed loop from one end's outline, from its corner at the most x to the one at the least: that end at +y, then its
+ * reflection at -y.
+ */
+export function roundTrip(end is array) returns array
+{
+    return concatenateArrays([end, mirroredLoop(turnedBack(end), 1)]);
+}
+
+/** Part of a loop, from its last point back to its first. */
+export function turnedBack(path is array) returns array
+{
+    // Each arc is written on the point it runs to
+    var back = [];
+    for (var i = size(path) - 1; i >= 0; i -= 1)
+    {
+        const next = i + 1 < size(path) ? path[i + 1] : [];
+        back = append(back, size(next) == 4 ? [path[i][0], path[i][1], next[2], next[3]] : [path[i][0], path[i][1]]);
+    }
+    return back;
+}
+
+/** A loop's reflection: `across` is 0 for its first coordinate, 1 for its second. */
+export function mirroredLoop(loop is map, across is number) returns map
+{
+    loop.center[across] = -loop.center[across];
+    return loop;
+}
+
+export function mirroredLoop(loop is array, across is number) returns array
+{
+    return mapArray(loop, function(point is array) returns array
+        {
+            point[across] = -point[across];
+            if (size(point) == 4)
+            {
+                point[across + 2] = -point[across + 2];
+            }
+            return point;
+        });
+}
+
+// Which of X, Y and Z `axis` is along, either way
+function axisIndex(axis is Vector) returns number
+{
+    return abs(axis[0]) > 0.5 ? 0 : (abs(axis[1]) > 0.5 ? 1 : 2);
+}
+
 // Builders
 
 /**
- * Builds one piece of a block, in one color: the solids `add` united, less the solids `cut`. Its faces keep its color
- * once the block's pieces are united.
+ * Builds one piece of a block, in one color, from `stages`: arrays of solids, the first united, the next cut from it, the
+ * next added, and so on. Its faces keep its color once the block's pieces are united.
  */
-export function buildPiece(context is Context, id is Id, appearance is Color, add is array, cut is array)
+export function buildPiece(context is Context, id is Id, appearance is Color, stages is array)
 {
-    const added = buildSolids(context, id + "add", add);
-    if (size(add) > 1)
+    for (var i, solids in stages)
     {
-        opBoolean(context, id + "union", { "tools" : added, "operationType" : BooleanOperationType.UNION });
+        const stageId = id + ("stage" ~ i);
+        const piece = qUnion(evaluateQuery(context, qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID)));
+        const made = buildSolids(context, stageId, solids);
+        if (i % 2 == 1)
+        {
+            opBoolean(context, stageId + "cut", { "tools" : made, "targets" : piece, "operationType" : BooleanOperationType.SUBTRACTION });
+        }
+        else if (i > 0 || size(solids) > 1)
+        {
+            opBoolean(context, stageId + "union", { "tools" : qUnion([piece, made]), "operationType" : BooleanOperationType.UNION });
+        }
     }
-    if (cut != [])
-    {
-        opBoolean(context, id + "cut", {
-                    "tools" : buildSolids(context, id + "tools", cut),
-                    "targets" : added,
-                    "operationType" : BooleanOperationType.SUBTRACTION
-                });
-    }
-    setProperty(context, {
-                "entities" : qOwnedByBody(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), EntityType.FACE),
-                "propertyType" : PropertyType.APPEARANCE,
-                "value" : appearance
-            });
+    colorFaces(context, qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), appearance);
 }
 
-/** Unites a block's pieces, then cuts what goes through more than one of them. */
-export function uniteAndCut(context is Context, id is Id, bodies is Query, cut is array)
+export function colorFaces(context is Context, bodies is Query, appearance is Color)
 {
-    const pieces = qUnion(evaluateQuery(context, bodies));
-    if (evaluateQueryCount(context, pieces) > 1)
-    {
-        opBoolean(context, id + "union", { "tools" : pieces, "operationType" : BooleanOperationType.UNION });
-    }
-    opBoolean(context, id + "cut", {
-                "tools" : buildSolids(context, id + "tools", cut),
-                "targets" : pieces,
-                "operationType" : BooleanOperationType.SUBTRACTION
+    setProperty(context, {
+                "entities" : qOwnedByBody(bodies, EntityType.FACE),
+                "propertyType" : PropertyType.APPEARANCE,
+                "value" : appearance
             });
 }
 
@@ -167,6 +346,11 @@ function buildSolids(context is Context, id is Id, solids is array) returns Quer
     for (var i, solid in solids)
     {
         const solidId = id + ("solid" ~ i);
+        if (solid.profile != undefined)
+        {
+            bodies = append(bodies, turnSolid(context, solidId, solid));
+            continue;
+        }
         const sketchPlane = crossPlane(solid.axis, solid.from);
         const sketch = newSketchOnPlane(context, solidId + "sketch", { "sketchPlane" : sketchPlane });
         for (var j, loop in solid.loops)
@@ -183,6 +367,21 @@ function buildSolids(context is Context, id is Id, solids is array) returns Quer
         bodies = append(bodies, qCreatedBy(solidId + "extrude", EntityType.BODY));
     }
     return qUnion(bodies);
+}
+
+function turnSolid(context is Context, id is Id, solid is map) returns Query
+{
+    const x = vector(solid.axis[1], solid.axis[2], solid.axis[0]);
+    const origin = vector(solid.base) * inch;
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(origin, cross(x, solid.axis), x) });
+    sketchLoop(sketch, "profile", solid.profile);
+    skSolve(sketch);
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "axis" : line(origin, solid.axis),
+                "angleForward" : 2 * PI * radian
+            });
+    return qCreatedBy(id + "revolve", EntityType.BODY);
 }
 
 // The plane across `axis`, X, Y or Z, `offset` along it, its x the direction after it
