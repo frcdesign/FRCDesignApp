@@ -416,6 +416,23 @@ it("draws the extension limits as far out from a corner as from a side", () => {
     expect(Math.max(...outline.map(([x]) => x))).toBeCloseTo(3);
 });
 
+it("says which assembly a part is in, and picks or hides it all", async () => {
+    show([]);
+    expand("Arm");
+    expand("Screws");
+    await choose("Screws <1>", "Hide Arm");
+    const nameOf = (label: string) => within(row(label)).getByText(label);
+    expect(nameOf("Screws <2>").style.opacity).toBe("0.5");
+
+    fireEvent.click(row("Screws <1>"));
+    expect(isPicked("Screws <2>")).toBe(false);
+    const path = document.querySelector<HTMLElement>(
+        ".mantine-Breadcrumbs-root"
+    )!;
+    fireEvent.click(within(path).getByText("Arm"));
+    expect(isPicked("Screws <2>")).toBe(true);
+});
+
 it("shows a comment's parts and replies, and resolves it", async () => {
     const at = "2026-12-01T12:00:00.000Z";
     const comment: PlacedComment = {

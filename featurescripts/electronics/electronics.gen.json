@@ -273,6 +273,23 @@
         }
       ]
     },
+    "throughBoreEncoder": {
+      "name": "Through Bore Encoder",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Through Bore Encoder",
+          "vendor": "REV",
+          "partNumber": "REV-11-1271",
+          "material": "ABS",
+          "mass": 0.023,
+          "url": "https://www.revrobotics.com/rev-11-1271/"
+        }
+      ]
+    },
     "breakBeamEmitter5": {
       "name": "5mm Break Beam Emitter",
       "feature": "libraryElectronicDevice",
@@ -898,6 +915,21 @@
         ],
         "rangeMm": 250
       }
+    },
+    {
+      "device": "THROUGH_BORE_ENCODER",
+      "studio": "throughBoreEncoder",
+      "vendor": "REV",
+      "partNumber": "REV-11-1271",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "6-pin JST PH plug"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
     },
     {
       "device": "BREAK_BEAM_EMITTER_5",

@@ -1,4 +1,13 @@
-import { ActionIcon, Group, Menu, Stack, Text, Tooltip } from "@mantine/core";
+import {
+    ActionIcon,
+    Anchor,
+    Breadcrumbs,
+    Group,
+    Menu,
+    Stack,
+    Text,
+    Tooltip
+} from "@mantine/core";
 import {
     ChatCircleIcon,
     DotsThreeIcon,
@@ -9,6 +18,7 @@ import type { ReactNode } from "react";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyScene,
+    SceneAssembly,
     ScenePart
 } from "../../../../../skill/src/assembly/scene.ts";
 import { PartNumber } from "../../../components/part-number";
@@ -29,6 +39,7 @@ interface PartDetailsProps {
     scene: AssemblyScene;
     /** At least one. */
     picked: ScenePart[];
+    onPickAssembly: (assembly: SceneAssembly) => void;
     isHidden: boolean;
     onHide: () => void;
     /** None where comments can't be kept. */
@@ -41,15 +52,28 @@ interface PartDetailsProps {
 /** What's picked, one kind of part or several, and what can be done with it. */
 export function PartDetails(props: PartDetailsProps): ReactNode {
     const { scene, picked, isHidden, onHide, onComment } = props;
-    const { menuItems, onClose } = props;
+    const { menuItems, onPickAssembly, onClose } = props;
     const names = [...new Set(picked.map(({ entry }) => entry))];
     const [first] = picked;
-    const title =
-        names.length > MOST_NAMES
-            ? m.assemblyViewerPartCount({ count: picked.length })
-            : names.length > 1
-              ? names.map(labelOf).join(", ")
-              : labelOf(picked.length > 1 ? first.entry : first.id);
+    const around = scene.assemblies
+        .filter(({ id }) => picked.every((part) => isInside(part.id, id)))
+        .sort((a, b) => a.id.length - b.id.length);
+    const whole = around.findLast(
+        ({ id }) =>
+            names.length > 1 &&
+            picked.length ===
+                scene.parts.filter((part) => isInside(part.id, id)).length
+    );
+    const path = around.filter(
+        ({ id }) => !whole || id.length < whole.id.length
+    );
+    const title = whole
+        ? labelOf(whole.id)
+        : names.length > MOST_NAMES
+          ? m.assemblyViewerPartCount({ count: picked.length })
+          : names.length > 1
+            ? names.map(labelOf).join(", ")
+            : labelOf(picked.length > 1 ? first.entry : first.id);
     const actions = (
         <>
             {onComment && (
@@ -104,9 +128,26 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             actions={actions}
             onClose={onClose}
         >
+            {path.length > 0 && (
+                <Breadcrumbs px="sm" pb="xs" separatorMargin={4}>
+                    {path.map((assembly) => (
+                        <Anchor
+                            key={assembly.id}
+                            component="button"
+                            onClick={() => onPickAssembly(assembly)}
+                        >
+                            {labelOf(assembly.id)}
+                        </Anchor>
+                    ))}
+                </Breadcrumbs>
+            )}
             {names.length === 1 && <PartFacts scene={scene} part={first} />}
         </ViewerWindow>
     );
+}
+
+function isInside(part: string, assembly: string): boolean {
+    return part.startsWith(`${assembly}/`);
 }
 
 interface PartFactsProps {

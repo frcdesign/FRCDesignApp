@@ -73,7 +73,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.
 - **A sub-assembly is an order of assembly.** It's built by itself first, so what
-  is outside it can only be in the way of a repair.
+  is outside it can only be in the way of a repair. Bumpers never are: they come
+  off for any work on the robot.
 - **Parts mount on connectors.** Moving a part moves what's on it, and an agent
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails

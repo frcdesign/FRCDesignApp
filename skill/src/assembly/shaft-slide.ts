@@ -1,5 +1,6 @@
 import type { Part } from "./load.ts";
 import type { RunPart } from "./runs.ts";
+import type { Units } from "./file.ts";
 import type { Fastened } from "./fastened.ts";
 import { dot, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
@@ -8,6 +9,7 @@ import { type Finding, labelOf, listed } from "./report.ts";
 import {
     besideAxis,
     isBearing,
+    length,
     moved,
     near,
     PARALLEL,
@@ -16,6 +18,8 @@ import {
 
 /** How far a shaft can slide and still count as held, in millimeters: 1/8 in. Steps, so nothing thin is jumped over. */
 const PLAY = [1, 2, 3.2];
+/** How many times its width a shaft can go between bearings before it bends too far: 18 in for a 1/2 in one. Assumed. */
+const SLENDER = 36;
 /** How far off a shaft's axis what it goes through can be, in millimeters. */
 const ON_SHAFT = 1;
 
@@ -158,6 +162,36 @@ export function shaftsInBearings(worlds: readonly World[]): [World, World][] {
                 .filter((shaft) => isAround(bearing, shaft))
                 .map((shaft): [World, World] => [bearing, shaft])
         );
+}
+
+/** Shafts that go a long way between bearings for how thin they are. */
+export function checkShaftSpans(
+    turning: readonly (readonly [World, World])[],
+    units: Units,
+    findings: Finding[]
+): void {
+    for (const shaft of new Set(turning.map(([, each]) => each))) {
+        const { origin, z } = shaft.at;
+        const places = turning
+            .filter(([, each]) => each === shaft)
+            .map(([{ at }]) => dot(sub(at.origin, origin), z))
+            .sort((a, b) => a - b);
+        const span = Math.max(
+            0,
+            ...places.slice(1).map((place, i) => place - places[i])
+        );
+        const [, [, radius]] = shaft.part.model.geometry.bounds;
+        if (span < 2 * radius * SLENDER) continue;
+        const own = labelOf(shaft.part.id);
+        findings.push({
+            check: "long-shaft",
+            severity: "consideration",
+            parts: [shaft.part.id],
+            message: `${own} is thin for the ${length(span, units)} between its bearings.`,
+            fix: "Consider holding it in the middle too, with a bearing in a plate. It bends when something pushes on it.",
+            atMm: origin
+        });
+    }
 }
 
 export function isShaft({ part }: World): boolean {

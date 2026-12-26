@@ -5,40 +5,46 @@
     "parts": {
         "Axle": {
             "shape": "shaft",
-            "stock": "WCP-0914",
-            "length": 26.126,
+            "stock": "WCP-0915",
+            "length": 27.126,
             "bore": 0.201,
             "boreDepth": 1,
             "tap": "1/4-20",
-            "at": [-13.063, 0, 0],
+            "at": [-13.563, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "connectors": {
                 "wheels": {
                     "at": [
-                        [0, 0, 2.563],
-                        [0, 0, 6.063],
-                        [0, 0, 9.563],
-                        [0, 0, 13.063],
-                        [0, 0, 16.563],
-                        [0, 0, 20.063],
-                        [0, 0, 23.563]
+                        [0, 0, 1.813],
+                        [0, 0, 4.163],
+                        [0, 0, 6.513],
+                        [0, 0, 8.863],
+                        [0, 0, 11.213],
+                        [0, 0, 13.563],
+                        [0, 0, 15.913],
+                        [0, 0, 18.263],
+                        [0, 0, 20.613],
+                        [0, 0, 22.963],
+                        [0, 0, 25.313]
                     ]
                 },
-                "gaps": {
+                "inner": {
                     "at": [
-                        [0, 0, 3.063],
-                        [0, 0, 6.563],
-                        [0, 0, 10.063],
-                        [0, 0, 13.563],
-                        [0, 0, 17.063],
-                        [0, 0, 20.563]
+                        [0, 0, 16.418],
+                        [0, 0, 10.068]
+                    ]
+                },
+                "outer": {
+                    "at": [
+                        [0, 0, 17.3805],
+                        [0, 0, 9.368]
                     ]
                 }
             }
         },
         "Wheels": {
-            "partNumber": "WCP-1300",
+            "partNumber": "WCP-1297",
             "on": "Axle.wheels",
             "fixedTo": ["Axle"]
         },
@@ -47,9 +53,39 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 2.5,
+            "length": 1.34,
             "material": "polycarbonate",
-            "on": "Axle.gaps",
+            "on": [
+                "Axle.wheels#1",
+                "Axle.wheels#2",
+                "Axle.wheels#3",
+                "Axle.wheels#5",
+                "Axle.wheels#6",
+                "Axle.wheels#8",
+                "Axle.wheels#9",
+                "Axle.wheels#10"
+            ],
+            "at": [0, 0, 0.505],
+            "fixedTo": ["Axle"]
+        },
+        "Inner Support Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.64,
+            "material": "polycarbonate",
+            "on": "Axle.inner",
+            "fixedTo": ["Axle"]
+        },
+        "Outer Support Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.3775,
+            "material": "polycarbonate",
+            "on": "Axle.outer",
             "fixedTo": ["Axle"]
         },
         "Left Spacer": {
@@ -57,10 +93,10 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 1.75,
+            "length": 0.99,
             "material": "polycarbonate",
             "on": "Axle",
-            "at": [0, 0, 0.313],
+            "at": [0, 0, 0.318],
             "fixedTo": ["Axle"]
         },
         "Right Spacer": {
@@ -68,10 +104,10 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 1.019,
+            "length": 0.259,
             "material": "polycarbonate",
             "on": "Axle",
-            "at": [0, 0, 24.063],
+            "at": [0, 0, 25.818],
             "fixedTo": ["Axle"]
         },
         "Pulley": {
@@ -84,7 +120,7 @@
                 "width": "MM_9"
             },
             "on": "Axle",
-            "at": [0, 0, 25.363],
+            "at": [0, 0, 26.363],
             "fixedTo": ["Axle"]
         },
         "Pulley Spacer": {
@@ -95,7 +131,7 @@
             "length": 0.169,
             "material": "polycarbonate",
             "on": "Axle",
-            "at": [0, 0, 25.644],
+            "at": [0, 0, 26.644],
             "fixedTo": ["Axle"]
         },
         "End Washers": {

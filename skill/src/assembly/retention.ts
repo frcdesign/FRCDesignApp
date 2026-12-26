@@ -1,5 +1,5 @@
 import type { Fastened } from "./fastened.ts";
-import { scale } from "./frames.ts";
+import { dot, norm, scale, sub } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, listed } from "./report.ts";
@@ -8,10 +8,15 @@ import { byEntry, isBearing, moved, near, type World } from "./world.ts";
 
 /** How far a bearing has to come out before it's out, in millimeters. */
 const OUT = 1.5;
+/** How far off one line two bearings can be and still share a shaft, in millimeters. */
+const SAME_SHAFT = 0.5;
+
+/** How far apart a shaft's bearings can be and still have plates too stiff to spread, in millimeters: 6 in. Assumed. */
+const CLOSE = 152.4;
 
 /**
- * Bearings held in only by their fit. Inside the frame, being trapped between plates counts as well. Outside it, a hit
- * bends the plates apart, so each has to be held to its own.
+ * Bearings held in only by their fit. Being trapped between plates counts as well, but not where they're far apart and
+ * outside the frame: a hit spreads the ones at a shaft's ends, so each bearing there has to be held to its own.
  */
 export function checkRetention(
     worlds: readonly World[],
@@ -41,17 +46,27 @@ export function checkRetention(
         );
         if (!plate) return false;
         const holds = groups.of(plate);
-        const isOut = outside.has(bearing.part.id);
+        const along = worlds
+            .filter((other) => other !== bearing && isBearing(other.part))
+            .map((other) => alongShaft(bearing, other))
+            .filter((distance) => distance !== undefined);
+        const isEnd =
+            along.every((distance) => distance > 0) ||
+            along.every((distance) => distance < 0);
+        const isApart =
+            outside.has(bearing.part.id) &&
+            isEnd &&
+            along.every((distance) => Math.abs(distance) >= CLOSE);
         return [-1, 1].some((way) => {
-            const along = scale(bearing.at.z, way);
-            const out = moved(bearing, scale(along, OUT));
+            const push = scale(bearing.at.z, way);
+            const out = moved(bearing, scale(push, OUT));
             const isStopped = [...holds].some(
                 (each) => near(out, each) && overlaps(out.placed, each.placed)
             );
             if (isStopped) return false;
             return (
-                isOut ||
-                slid(worlds, new Set([bearing]), along, (each) =>
+                isApart ||
+                slid(worlds, new Set([bearing]), push, (each) =>
                     holds.has(each)
                 ) !== undefined
             );
@@ -67,9 +82,17 @@ export function checkRetention(
             parts: ids,
             message: `Only a tight fit holds ${listed(ids)} in.`,
             fix: isOut
-                ? `Put screws beside ${it}, with heads and lock nuts that overlap ${it}. Plates outside the frame bend when they're hit, and bearings pop out.`
-                : `Consider screws beside ${it}, with heads and lock nuts that overlap ${it}. Tapped holes or a bearing hat work too.`,
-            inFile: "A #10 screw 0.72 in from the middle of a 1.125 in bearing misses its flange. Tapped holes are next best, then the hats find bearing retention lists, then printed ones"
+                ? `Put screws beside ${it} in tapped holes, with heads that overlap ${it}. Plates outside the frame bend when they're hit, and bearings pop out.`
+                : `Consider screws beside ${it} in tapped holes, with heads that overlap ${it}. Lock nuts or a bearing hat work too.`,
+            inFile: "A #10 screw 0.72 in from the middle of a 1.125 in bearing misses its flange. In thin plate use lock nuts instead, or the hats find bearing retention lists, then printed ones"
         });
     }
+}
+
+/** How far along its shaft another bearing is, if they share one. */
+function alongShaft({ at }: World, other: World): number | undefined {
+    const way = sub(other.at.origin, at.origin);
+    const distance = dot(way, at.z);
+    const off = sub(way, scale(at.z, distance));
+    return norm(off) < SAME_SHAFT ? distance : undefined;
 }

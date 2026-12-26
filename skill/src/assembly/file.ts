@@ -103,6 +103,8 @@ const made = {
     measures,
     /** Whether it only holds the place of a part still to be designed. A box or cylinder does unless it says how it's got. */
     mockup: z.boolean().optional(),
+    /** Something the robot picks up, shown where it's held. It isn't part of the robot: only what it hits is checked. */
+    gamePiece: z.boolean().optional(),
     /** What it does in the robot's electronics. A motor's is known from its choices. */
     electrical: z
         .enum([
@@ -151,7 +153,17 @@ const plate = z.strictObject({
             wall: positive,
             /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
             links: z
-                .array(z.array(z.union([z.string(), point3])).min(1))
+                .array(
+                    z.union([
+                        z.array(z.union([z.string(), point3])).min(1),
+                        /** A strip bent along the arc through three of them. */
+                        z.strictObject({
+                            arc: z
+                                .array(z.union([z.string(), point3]))
+                                .length(3)
+                        })
+                    ])
+                )
                 .min(1)
                 .optional()
         })
@@ -199,13 +211,17 @@ const plate = z.strictObject({
             })
         )
         .optional(),
-    /** Pocketed all the way through, leaving triangles of ribs. */
+    /** Pocketed all the way through, leaving ribs. */
     lighten: z
         .strictObject({
+            /** What's between the ribs. Squares stand on their corners, and each hole gets a round tab. */
+            pattern: z.enum(["triangles", "squares"]).default("triangles"),
             /** What's left along its edges and around its holes. */
             wall: positive,
+            /** Around its holes, where that's not as much as along its edges. */
+            tab: positive.optional(),
             rib: positive,
-            /** Along each side of a triangle, from rib to rib. */
+            /** Along each side of a triangle or square, from rib to rib. */
             spacing: positive,
             corner: positive.optional()
         })
@@ -247,6 +263,14 @@ const tube = z
                 "needs stock, such as WCP-1025, or for custom tube, both size and wall"
         });
     });
+
+/** A bar of tapped holes, along X from 0 as tube is, with `top1` and `bottom1` holes and `left1` and `right1` ones between. */
+const nutStrip = z.strictObject({
+    shape: z.literal("nutStrip"),
+    ...made,
+    stock: z.string(),
+    length: positive
+});
 
 const shaft = z
     .strictObject({
@@ -340,7 +364,7 @@ const entry = z.unknown().transform((value, context) => {
         context.addIssue({
             code: "custom",
             message:
-                "needs one of: part, partNumber, shape (plate, tube, shaft, gear, box or cylinder), step, assembly"
+                "needs one of: part, partNumber, shape (plate, tube, shaft, nutStrip, gear, box or cylinder), step, assembly"
         });
         return z.NEVER;
     }
@@ -378,6 +402,7 @@ const KINDS = {
     plate,
     tube,
     shaft,
+    nutStrip,
     gear,
     box,
     cylinder,
@@ -396,6 +421,7 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
         "plate",
         "tube",
         "shaft",
+        "nutStrip",
         "gear",
         "box",
         "cylinder"
@@ -432,7 +458,7 @@ const assemblyFile = z.strictObject({
     name: z.string(),
     units: z.enum(["in", "mm"]),
     /** What it's an assembly of. A robot or drivetrain has to have its electronics. */
-    kind: z.enum(["robot", "drivetrain", "mechanism"]).optional(),
+    kind: z.enum(["robot", "drivetrain", "mechanism", "bumpers"]).optional(),
     /** The game's, or the team's own. A robot's origin is the middle of its frame, on the floor, with its front toward -Y. */
     limits: z
         .strictObject({

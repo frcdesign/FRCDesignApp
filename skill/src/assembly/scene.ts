@@ -14,7 +14,9 @@ export type PartCategory =
     | "lathe"
     | "other"
     /** Holds the place of a part still to be designed. */
-    | "mockup";
+    | "mockup"
+    /** Held by the robot, and not part of it. */
+    | "game-piece";
 
 export interface SceneModel {
     name: string;

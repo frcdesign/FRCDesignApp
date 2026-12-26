@@ -35,6 +35,9 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
         .filter(({ model }) => models.has(model))
         .map(({ id }) => id);
     const isHidden = ids.every((id) => hidden.has(id));
+    const siblings = parts
+        .filter(({ id }) => assembly && id.startsWith(`${assembly.id}/`))
+        .map(({ id }) => id);
     return (
         <>
             <Menu.Item onClick={() => onHide(ids, !isHidden)}>
@@ -65,9 +68,25 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
             )}
             {(assembly || onComment) && <Menu.Divider />}
             {assembly && (
-                <Menu.Item onClick={() => onOpen(assembly.file)}>
-                    {m.assemblyViewerOpen({ name: labelOf(assembly.id) })}
-                </Menu.Item>
+                <>
+                    {siblings.length > ids.length && (
+                        <>
+                            <Menu.Item onClick={() => onHide(siblings, true)}>
+                                {m.assemblyViewerHideNamed({
+                                    name: labelOf(assembly.id)
+                                })}
+                            </Menu.Item>
+                            <Menu.Item onClick={() => onSelect(siblings)}>
+                                {m.assemblyViewerSelectNamed({
+                                    name: labelOf(assembly.id)
+                                })}
+                            </Menu.Item>
+                        </>
+                    )}
+                    <Menu.Item onClick={() => onOpen(assembly.file)}>
+                        {m.assemblyViewerOpen({ name: labelOf(assembly.id) })}
+                    </Menu.Item>
+                </>
             )}
             {onComment && (
                 <Menu.Item onClick={onComment}>

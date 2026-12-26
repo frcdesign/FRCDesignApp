@@ -22,3 +22,10 @@ export function partsNamed(
 ): Part[] {
     return parts.filter(({ id, entry }) => id === name || entry.id === name);
 }
+
+/** What starts the names of parts in bumpers: nothing, for a file of only bumpers. */
+export function bumperFolders(assembly: Assembly): string[] {
+    return eachFile(assembly)
+        .filter(({ file }) => file.kind === "bumpers")
+        .map(({ folder }) => folder);
+}

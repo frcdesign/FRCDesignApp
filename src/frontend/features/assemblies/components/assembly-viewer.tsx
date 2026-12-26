@@ -156,7 +156,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         [pose, selected, hidden, isGhosted]
     );
     const { parts, units } = scene;
-    const { grams, isPartial } = massOf(scene);
+    const { count, grams, isPartial } = massOf(scene);
     const { findings = [], guidance = [], accepted = [] } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
 
@@ -355,9 +355,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         )}
                         <Group gap="md">
                             <Text c={StatusColor.DIMMED}>
-                                {m.assemblyViewerPartCount({
-                                    count: parts.length
-                                })}
+                                {m.assemblyViewerPartCount({ count })}
                             </Text>
                             <Text c={StatusColor.DIMMED}>
                                 {isPartial
@@ -536,6 +534,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         <PartDetails
                             scene={scene}
                             picked={picked}
+                            onPickAssembly={({ id }) =>
+                                select(
+                                    parts
+                                        .filter((part) =>
+                                            part.id.startsWith(`${id}/`)
+                                        )
+                                        .map((part) => part.id)
+                                )
+                            }
                             isHidden={isPickedHidden}
                             onHide={() =>
                                 hide(

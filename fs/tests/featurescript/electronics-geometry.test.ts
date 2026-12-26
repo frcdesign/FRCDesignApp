@@ -37,6 +37,8 @@ interface Measured {
     holes?: [number, number][];
     /** Where along its holes to look, 2 mm up unless they're counterbored there. */
     height?: number;
+    /** Whether its holes are slots, which open toward its middle. */
+    isSlotted?: boolean;
     /** Where a sensor looks from, and which way. */
     beam?: { from: number[]; along: number[] };
 }
@@ -141,6 +143,14 @@ const MEASURED: Record<string, Measured> = {
     breakBeamReceiver5: breakBeam(12.5),
     breakBeamEmitter3: breakBeam(11.5),
     breakBeamReceiver3: breakBeam(11.5),
+    // REV-11-1271-DR.pdf, its ears' slots 2 in apart
+    throughBoreEncoder: {
+        low: [-24.88, -36.15, 0],
+        high: [24.88, 21.15, 15.3],
+        diameter: 5,
+        holes: [[19.73, 16], [-19.73, -16]],
+        isSlotted: true
+    },
     // CTRE's Pigeon 2.0 guide, with its wires' sleeves
     pigeon: {
         low: [-22.48, -22.48, 0],
@@ -162,7 +172,7 @@ it.each(DEVICES.map((device) => [device.name, device] as const))("%s is one soli
     const solid = parts[0]!.shape!.solid!;
     expect(model.solids.pieces(solid)).toHaveLength(1);
 
-    const { low, high, diameter, holes = [], height = 2 } = MEASURED[device.studio]!;
+    const { low, high, diameter, holes = [], height = 2, isSlotted } = MEASURED[device.studio]!;
     const [lo, hi] = model.solids.bounds([solid]);
     [0, 1, 2].forEach((axis) => {
         expect(lo[axis]! * 1000).toBeCloseTo(low[axis]!, 1);
@@ -174,8 +184,10 @@ it.each(DEVICES.map((device) => [device.name, device] as const))("%s is one soli
         expect(model.solids.holds(solid, at(diameter! / 2 - 0.05), 1e-7), `${x}, ${y}`).toBe(false);
         expect(model.solids.holds(solid, at(0), 1e-7), `${x}, ${y}`).toBe(false);
         expect(model.solids.holds(solid, at(-diameter! / 2 + 0.05), 1e-7), `${x}, ${y}`).toBe(false);
-        expect(model.solids.holds(solid, at(diameter! / 2 + 0.05), 1e-7), `${x}, ${y}`).toBe(true);
-        expect(model.solids.holds(solid, at(-diameter! / 2 - 0.05), 1e-7), `${x}, ${y}`).toBe(true);
+        const past = diameter! / 2 + 0.05;
+        for (const offset of isSlotted ? [Math.sign(x) * past] : [past, -past]) {
+            expect(model.solids.holds(solid, at(offset), 1e-7), `${x}, ${y}`).toBe(true);
+        }
     }
 
     const property = (key: string) => toPlain(parts[0]!.properties.get(key)!);

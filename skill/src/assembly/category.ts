@@ -1,4 +1,4 @@
-import type { Part } from "./load.ts";
+import { isGamePiece, type Part } from "./load.ts";
 import type { PartCategory } from "./scene.ts";
 
 /** What teams only ever print. Nylon and polycarbonate come as sheets too. */
@@ -11,7 +11,12 @@ export function isMockup(part: Part): boolean {
     return categoryOf(part) === "mockup";
 }
 
-export function categoryOf({ entry: { entry }, model }: Part): PartCategory {
+export function categoryOf(part: Part): PartCategory {
+    if (isGamePiece(part)) return "game-piece";
+    const {
+        entry: { entry },
+        model
+    } = part;
     if ("around" in entry) return "cots";
     if ("mockup" in entry && entry.mockup) return "mockup";
     if (model.part) return model.vendor === OWN ? "print" : "cots";
@@ -21,6 +26,7 @@ export function categoryOf({ entry: { entry }, model }: Part): PartCategory {
     if (FILAMENTS.includes(model.material?.toLowerCase() ?? "")) return "print";
     switch ("shape" in entry ? entry.shape : undefined) {
         case "tube":
+        case "nutStrip":
         case "shaft":
             return "stock";
         case "plate":

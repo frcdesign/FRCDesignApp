@@ -3,7 +3,7 @@ import type { Frame as Plane, Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { type Frame, frame, type Vec3, WORLD } from "./frames.ts";
-import { areaOf, outlineOf } from "./outline.ts";
+import { areaOf, isInside, outlineOf, squarePockets } from "./outline.ts";
 import type { Gear, Made, Operations, Point, Stock } from "./operations.ts";
 
 type Shape = Extract<PartEntry, { shape: string }>;
@@ -226,14 +226,14 @@ function facing(
     });
 }
 
-/** What a tube or shaft is cut from, already cut to length. */
+/** What a tube, shaft or nut strip is cut from, already cut to length. */
 export interface Blank extends Made {
     stock: Stock;
 }
 
-/** The stock a tube or shaft names, cut to length. */
+/** The stock a tube, shaft or nut strip names, cut to length. */
 export function blankOf(
-    entry: Shaped<"tube"> | Shaped<"shaft">,
+    entry: Shaped<"tube"> | Shaped<"shaft"> | Shaped<"nutStrip">,
     operations: Operations,
     units: Units
 ): Blank | undefined {
@@ -245,7 +245,7 @@ export function blankOf(
     );
     if (!found) {
         throw new PartsError(
-            `no ${shape} is sold as ${number}. The stock command lists them`
+            `no ${shape === "nutStrip" ? "nut strip" : shape} is sold as ${number}. The stock command lists them`
         );
     }
     if (length * MM_IN[units] > found.lengthMm + 0.03) {
@@ -278,6 +278,8 @@ export function makeShape(
             return makePlate(solids, id, shape, units);
         case "tube":
             return makeTube(solids, id, shape, units, blank);
+        case "nutStrip":
+            return makeNutStrip(shape, units, blank!);
         case "shaft": {
             const { profile, bore, boreDepth, tap, grooves = [] } = shape;
             const mm = MM_IN[units];
@@ -480,8 +482,9 @@ export function wholePlate(
     const { corner = ROUTER_CORNER / MM_IN[units] } = lighten;
     const turned = (loop: Point[], isLeft: boolean) =>
         areaOf(loop) > 0 === isLeft ? loop : [...loop].reverse();
-    const pockets = operations.pockets({
-        ...lighten,
+    const { pattern, tab = lighten.wall, ...ribs } = lighten;
+    const grid = {
+        ...ribs,
         corner,
         loops: [
             turned(outline, true),
@@ -493,7 +496,11 @@ export function wholePlate(
                 radius: Math.max(hole.diameter, hole.countersink ?? 0) / 2
             }))
         )
-    });
+    };
+    const isSquare = pattern === "squares";
+    const pockets = isSquare
+        ? squarePockets({ ...grid, tab })
+        : operations.pockets(grid);
     if (!pockets.length) {
         throw new PartsError(
             "its walls and ribs leave no room for pockets to lighten it"
@@ -503,7 +510,11 @@ export function wholePlate(
         ...whole,
         cutouts: [
             ...cutouts,
-            ...pockets.map((pocket) => ({ outline: pocket, corner }))
+            // Squares' corners are already round
+            ...pockets.map((pocket) => ({
+                outline: pocket,
+                corner: isSquare ? undefined : corner
+            }))
         ]
     };
 }
@@ -530,13 +541,20 @@ function makePlate(
     const connectors: MadeShape["connectors"] = new Map();
     const taps: MadeShape["taps"] = [];
     const sinks: number[] = [];
-    const loops = cutouts.map((cutout, i) =>
-        polygon(
+    const loops: RegionLoop[] = [];
+    /** Those that go past its outline, which are cut from its solid. */
+    const notches: RegionLoop[] = [];
+    cutouts.forEach((cutout, i) => {
+        const loop = polygon(
             `${id}'s cutout ${i + 1}`,
             scaled(cutout.outline),
             cutout.corner && cutout.corner * mm
-        )
-    );
+        );
+        const isWithin = cutout.outline.every((point) =>
+            isInside(outline, point)
+        );
+        (isWithin ? loops : notches).push(loop);
+    });
     for (const [name, hole] of Object.entries(holes)) {
         const points = centers(hole.at, mm);
         const top = facing(WORLD, points, height);
@@ -587,6 +605,12 @@ function makePlate(
         solid = solids.cutAll(joined, [...cuts, ...bores]).solid;
     } else {
         solid = extruded(solids, WORLD, outer, inside, height);
+    }
+    if (notches.length) {
+        const cuts = notches.map((loop) =>
+            extruded(solids, below, loop, [], height + 1.1)
+        );
+        solid = solids.cutAll(solid, cuts).solid;
     }
     if (sinks.length) solid = solids.cutAll(solid, sinks).solid;
     const drills: number[] = [];
@@ -710,7 +734,7 @@ function makeTube(
         ["start", facing(start, [[0, 0]], 0, true)],
         ["end", facing(start, [[0, 0]], run)]
     ]);
-    if (sold) punched(connectors, sold, run);
+    if (sold) punched(connectors, sold, run - sold.holeDiameter / 2);
     const taps: MadeShape["taps"] = [];
     const drills: number[] = [];
     for (const [name, hole] of Object.entries(holes)) {
@@ -761,16 +785,35 @@ function makeTube(
     return { solid, connectors, taps, wall: thick };
 }
 
+/** A solid bar of tapped holes: two rows, which cross it both ways. */
+function makeNutStrip(
+    { length }: Shaped<"nutStrip">,
+    units: Units,
+    { handles, stock }: Blank
+): MadeShape {
+    const run = length * MM_IN[units];
+    const start = frame([0, 0, 0], [1, 0, 0], [0, 1, 0]);
+    const connectors: MadeShape["connectors"] = new Map([
+        ["start", facing(start, [[0, 0]], 0, true)],
+        ["end", facing(start, [[0, 0]], run)]
+    ]);
+    // It ends as far past its last hole as it starts before its first
+    punched(connectors, stock.tube!, run - stock.tube!.firstHole);
+    const taps = ["top1", "left1"].flatMap((name) =>
+        connectors.get(name)!.map((at) => ({ at, thread: stock.thread! }))
+    );
+    return { solid: handles[0], connectors, taps };
+}
+
 /** Each row of prepunched tube's holes, counted across its face from 1: `top1` along +Z, `bottom1`, `left1` along +Y and `right1`. */
 function punched(
     connectors: MadeShape["connectors"],
-    { size: [width, height], holeDiameter, rows }: NonNullable<Stock["tube"]>,
-    run: number
+    { size: [width, height], rows }: NonNullable<Stock["tube"]>,
+    /** How far along it a hole's middle can be. */
+    last: number
 ): void {
     for (const { face, across, start, pitch } of rows) {
-        const count = Math.floor(
-            (run - holeDiameter / 2 - start) / pitch + 1 + 1e-6
-        );
+        const count = Math.floor((last - start) / pitch + 1 + 1e-6);
         const along = Array.from(
             { length: Math.max(count, 0) },
             (_, i) => start + i * pitch

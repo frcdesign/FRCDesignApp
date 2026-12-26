@@ -10,9 +10,11 @@ import(path : "core/linearStock.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/frame/robotFrame.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
+import(path : "released/nutStrip/robotNutStrip.fs", version : "");
 import(path : "released/shaft/robotShaft.fs", version : "");
 export import(path : "released/belt/robotBeltTables.gen.fs", version : "");
 export import(path : "released/frame/frameTables.gen.fs", version : "");
+export import(path : "released/nutStrip/nutStripTables.gen.fs", version : "");
 export import(path : "released/shaft/robotShaftTables.gen.fs", version : "");
 
 /**
@@ -35,6 +37,24 @@ export function opRobotFrame(context is Context, id is Id, definition is map)
                 "isFrame" : true,
                 "tieStart" : entry.tieStart + shift
             }) as Stock;
+    const placement = { "program" : Program.FRC, "tieHoles" : false, "flip" : false };
+    const ends = { "lead" : 0 * meter, "cuts" : [], "parts" : [] };
+    const made = buildCutStock(context, id, placement, stock, definition.location, definition.length, ends);
+    setStockProperties(context, made.body, placement, stock, definition.length);
+}
+
+/**
+ * Creates a length of FRC nut strip as it's sold, tapped holes and all: Robot nut strip's, cut to length.
+ *
+ * @param definition {{
+ *      @field location {CoordSystem} : The middle of its start, its length along Z and its width along X.
+ *      @field nutStrip {LookupTablePath} : In `frcNutStripTable`.
+ *      @field length {ValueWithUnits} :
+ * }}
+ */
+export function opRobotNutStrip(context is Context, id is Id, definition is map)
+{
+    const stock = nutStripStock(getLookupTable(frcNutStripTable, definition.nutStrip));
     const placement = { "program" : Program.FRC, "tieHoles" : false, "flip" : false };
     const ends = { "lead" : 0 * meter, "cuts" : [], "parts" : [] };
     const made = buildCutStock(context, id, placement, stock, definition.location, definition.length, ends);

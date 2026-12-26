@@ -25,10 +25,12 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 1. Agree the limits with the person: frame perimeter, starting size and height, reach past the frame, and weight. Take
    them from this season's game manual, never from memory, since they change every year.
 2. Start `assembly view` in the background, since it runs until stopped, and give the person its `url`.
-3. Add a few parts at a time. After each change run `check`, fix what it finds, then look at a `show` picture. A check
+3. Use the fewest parts and least material that do the job, and keep what's heavy low. Before adding a part, see if one that's
+   there can do its job.
+4. Add a few parts at a time. After each change run `check`, fix what it finds, then look at a `show` picture. A check
    can't tell that a part faces the wrong way.
-4. Choose fastener lengths from what `check` says, not by guessing: it names how far a screw is off.
-5. Before you call it done, `check` must find nothing, or only what's in `accept` with a reason: the person's for an
+5. Choose fastener lengths from what `check` says, not by guessing: it names how far a screw is off.
+6. Before you call it done, `check` must find nothing, or only what's in `accept` with a reason: the person's for an
    error or warning, and yours or theirs for guidance.
 
 ### From a mockup to the real thing
@@ -113,18 +115,22 @@ the same origin, and it goes in the robot's file with no `at`.
 Each entry in `parts` is one of:
 
 - **A library part**: `"part": "bearings/bearing"` with `choices`, or `"partNumber": "WCP-0783"`. Get both from `find`.
-- **A shape to make**: `"shape"`, with a `material`, or for a tube or shaft, `stock`, the part number of what it's cut from.
-  `parts stock 2x1` lists it, prepunched tube included:
+- **A shape to make**: `"shape"`, with a `material`, or for a tube, shaft or nut strip, `stock`, the part number of what it's
+  cut from. `parts stock 2x1` lists it, prepunched tube included:
     - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
       `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. `links` pulls one around each group
       instead, and joins them, so that it dips in between: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
-      Where there's no hole to go around, a link can have `[x, y, radius]`. Where holes don't decide its shape, `outline` is
+      Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
+      through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. `corner` then rounds where links meet, so a large one
+      blends them. Where holes don't decide its shape, `outline` is
       its corners, and `corner` their radius. `bosses` are round posts up from its top, for a printed mount, by name as holes
       are: `at`, `across`, `height`, and the `diameter` of the hole all the way through each. They mount as holes do.
       `drilled` is straight holes in any direction, such as in the edges of a printed bracket whose side is its outline: each
       has `at` `[x, y, z]` on the face it goes into, `zAxis` the way that face points, `depth`, `diameter` and maybe `tap`.
     - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
       `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
+    - `nutStrip`: `length` with `stock`. A bar of tapped holes along X from 0, two rows that cross through it: `top1` with
+      `bottom1`, and `left1` with `right1` between them.
     - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur
       gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say.
     - `shaft`: `length` with `stock`, or `profile` `round` or `hex` and `across`. `bore`, `boreDepth` from each end, `tap`,
@@ -132,12 +138,18 @@ Each entry in `parts` is one of:
 - **A plain shape**, for a mockup, or a bought part the library doesn't have: `box` with `size`, or `cylinder` with
   `diameter` and `length`. Both are centered on X and Y, and up from Z 0. Give it `massLb` or `massKg` if you know it.
 - **A STEP file**: `"step": "cad/gearbox.step"`.
+- **A game piece**: any shape with `"gamePiece": true`, placed where the robot holds it. Add one to anything that picks one up.
+  `check` says what it hits, but for wheels and belts, and leaves it out of the weight, size and parts to buy.
 - **Another assembly**: `"assembly": "Intake.assembly.json"`. Its parts are then `Intake/Roller`.
 
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
 
 `"lighten": { "wall": 0.4, "rib": 0.2, "spacing": 2.5, "corner": 0.125 }` pockets a plate all the way through in triangles. It keeps
-`wall` along its edges and around its holes. It isn't a strength check, so say so.
+`wall` along its edges and around its holes. It isn't a strength check, so say so. For a big plate, such as a belly pan,
+`"pattern": "squares"` stands squares on their corners instead, and `tab` is what's left around each hole.
+
+`cutouts` are holes of any shape: each an `outline` of corners, and maybe a `corner` radius. One that goes past the plate's edge is
+a notch, such as to hook it over a tube.
 
 `holes` names each set: `{ "motor": { "at": [[0, 1], [0, -1]], "diameter": 0.201 } }`. `at` is one hole or a list. A tube's hole
 also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goes through both walls unless `through` is
@@ -193,7 +205,8 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
 }
 ```
 
-- `kind`: `robot`, `drivetrain` or `mechanism`. Say `robot` in the file of the whole robot. A robot or drivetrain has to have
+- `kind`: `robot`, `drivetrain`, `mechanism` or `bumpers`. Say `robot` in the file of the whole robot, and `bumpers` in
+  bumpers', which come off to get a tool to what's behind them. A robot or drivetrain has to have
   its electronics, and so does any file with swerve modules in it that doesn't say.
 - `runs`: each chain or belt, by the sprockets or pulleys it's `around`. `tensioner` is the part that takes up its slack: a
   tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, and a belt on the right spacing doesn't.
@@ -215,17 +228,18 @@ needs power. Each other motor needs a controller of its own.
 
 `bom` and the viewer sort parts by how the team gets them. Most need nothing in the file:
 
-| Category   | Is                                                                                                   |
-| ---------- | ---------------------------------------------------------------------------------------------------- |
-| `cots`     | Bought: library parts, and anything with `buy`                                                       |
-| `stock`    | Cut to length from bought stock: `tube` and `shaft`                                                  |
-| `plate`    | Cut from sheet: `plate`                                                                              |
-| `pocketed` | A plate with pockets part of the way through. Only if you say, or a STEP plate has them              |
-| `print`    | 3D printed: a shape in ABS, ASA, Onyx, PETG, PLA or TPU, and the library's printed pulleys and belts |
-| `billet`   | Milled from solid. Only if you say                                                                   |
-| `lathe`    | Turned: a shaft with `grooves`, or if you say                                                        |
-| `other`    | Made another way: a STEP file, unless you say                                                        |
-| `mockup`   | A box or cylinder that doesn't say how it's got, or anything with `mockup`. Not designed yet         |
+| Category     | Is                                                                                                   |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| `cots`       | Bought: library parts, and anything with `buy`                                                       |
+| `stock`      | Cut to length from bought stock: `tube`, `shaft`, `nutStrip`                                         |
+| `plate`      | Cut from sheet: `plate`                                                                              |
+| `pocketed`   | A plate with pockets part of the way through. Only if you say, or a STEP plate has them              |
+| `print`      | 3D printed: a shape in ABS, ASA, Onyx, PETG, PLA or TPU, and the library's printed pulleys and belts |
+| `billet`     | Milled from solid. Only if you say                                                                   |
+| `lathe`      | Turned: a shaft with `grooves`, or if you say                                                        |
+| `other`      | Made another way: a STEP file, unless you say                                                        |
+| `game-piece` | Held by the robot, and not part of it. Not in `bom`                                                  |
+| `mockup`     | A box or cylinder that doesn't say how it's got, or anything with `mockup`. Not designed yet         |
 
 - `"category": "print"` says how a shape or STEP file is made, where that guess is wrong: a nylon plate that's printed, or
   a STEP file.
@@ -234,7 +248,7 @@ needs power. Each other motor needs a controller of its own.
 - `"modified": "Bored to 1/2 in hex"` says what the team does to a bought part. It's still ordered, and is in `modify` too.
   The checks still use its shape as bought.
 
-`stock` gives the total length of each tube or shaft, with nothing added for the saw or for lengths that don't divide
+`stock` gives the total length of each, with nothing added for the saw or for lengths that don't divide
 evenly, so say that when you tell someone what to order.
 
 ### What a team can make, and buys
@@ -296,6 +310,7 @@ An assembly is taken to be built by itself, then put on what it's in. So for `to
 - Another part of its own assembly in the way is a warning, since order matters. If the screw goes in first, put it and
   what it holds in an assembly of their own, which says so.
 - What's outside its assembly in the way is guidance: it goes together, but can't be tightened on the robot.
+- Room for only the short end of a hex key, such as between two plates, is guidance too.
 
 A nut in a printed part's pocket needs no tool.
 

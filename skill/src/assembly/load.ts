@@ -134,14 +134,34 @@ export interface Assembly {
     placedAt: (amounts: Record<string, number>) => Frame[];
 }
 
+/** An assembly as it's built, without the game pieces shown in it. */
+export function withoutPieces(assembly: Assembly): Assembly {
+    const { parts, placed, placedAt } = assembly;
+    const isKept = parts.map((part) => !isGamePiece(part));
+    if (isKept.every(Boolean)) return assembly;
+    const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
+    return {
+        ...assembly,
+        parts: kept(parts),
+        placed: (pose) => kept(placed(pose)),
+        placedAt: (amounts) => kept(placedAt(amounts))
+    };
+}
+
+export function isGamePiece({
+    entry: { entry }
+}: Pick<Part, "entry">): boolean {
+    return "gamePiece" in entry && entry.gamePiece === true;
+}
+
 /** kg/m³, and what color it's drawn. */
 const MATERIALS: Record<string, { density: number; color: Color }> = {
-    aluminum: { density: 2700, color: [0.76, 0.78, 0.81, 1] },
+    aluminum: { density: 2700, color: [0.68, 0.7, 0.73, 1] },
     steel: { density: 7850, color: [0.55, 0.57, 0.6, 1] },
     "stainless steel": { density: 8000, color: [0.66, 0.68, 0.7, 1] },
     titanium: { density: 4430, color: [0.6, 0.6, 0.62, 1] },
     brass: { density: 8500, color: [0.79, 0.66, 0.37, 1] },
-    polycarbonate: { density: 1200, color: [0.7, 0.83, 0.92, 1] },
+    polycarbonate: { density: 1200, color: [0.5, 0.72, 0.88, 1] },
     acrylic: { density: 1180, color: [0.78, 0.87, 0.92, 1] },
     acetal: { density: 1410, color: [0.92, 0.92, 0.9, 1] },
     hdpe: { density: 950, color: [0.93, 0.93, 0.93, 1] },
@@ -154,7 +174,10 @@ const MATERIALS: Record<string, { density: number; color: Color }> = {
     onyx: { density: 1200, color: [0.2, 0.2, 0.21, 1] },
     plywood: { density: 680, color: [0.83, 0.71, 0.53, 1] },
     "carbon fiber": { density: 1600, color: [0.2, 0.21, 0.23, 1] },
-    rubber: { density: 1150, color: [0.24, 0.25, 0.27, 1] }
+    rubber: { density: 1150, color: [0.24, 0.25, 0.27, 1] },
+    webbing: { density: 700, color: [0.16, 0.16, 0.17, 1] },
+    foam: { density: 45, color: [0.7, 0.14, 0.17, 1] },
+    pvc: { density: 1400, color: [0.96, 0.96, 0.94, 1] }
 };
 const UNKNOWN_COLOR: Color = [0.69, 0.72, 0.78, 1];
 const LB = 453.59237;
@@ -423,7 +446,9 @@ export class Loader {
                 };
             }
             const blank =
-                entry.shape === "tube" || entry.shape === "shaft"
+                entry.shape === "tube" ||
+                entry.shape === "shaft" ||
+                entry.shape === "nutStrip"
                     ? explained(id, () =>
                           blankOf(entry, this.operations, units)
                       )
@@ -550,6 +575,7 @@ const NOWHERE = {
     measures: undefined,
     electrical: undefined,
     mockup: undefined,
+    gamePiece: undefined,
     connectors: undefined,
     massLb: undefined,
     massKg: undefined
@@ -628,6 +654,8 @@ function shapeName(
             return `${entry.size?.join(" x ")} x ${entry.wall} ${units}${of} tube, ${entry.length} ${units} long`;
         case "shaft":
             return `${entry.across} ${units}${of} ${entry.profile} shaft, ${entry.length} ${units} long`;
+        case "nutStrip":
+            return `${entry.stock} nut strip, ${entry.length} ${units} long`;
         case "gear":
             return `${entry.teeth}t${of} gear, ${entry.pitch} DP`;
         case "box":

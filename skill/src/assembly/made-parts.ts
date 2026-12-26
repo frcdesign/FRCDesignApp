@@ -1,15 +1,23 @@
+import { bumperFolders } from "./names.ts";
 import { categoryOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import type { Units } from "./file.ts";
 import { footprint, type Point } from "./footprint.ts";
-import { add, pointFrom, scale } from "./frames.ts";
+import { add, dot, pointFrom, scale } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { holds } from "./overlap.ts";
-import { areaOf, holesOf } from "./outline.ts";
+import { areaOf, holesOf, joinedArea, outlineOf } from "./outline.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import type { Process } from "./settings.ts";
 import { MM_IN } from "./shapes.ts";
-import { besideAxis, length, near, PARALLEL, type World } from "./world.ts";
+import {
+    besideAxis,
+    byEntry,
+    length,
+    near,
+    PARALLEL,
+    type World
+} from "./world.ts";
 
 /** A tube's walls this thin or thinner bend in under a screw through both, in millimeters: 1/16 in. */
 const THIN_WALL = 1.6;
@@ -22,6 +30,10 @@ const SHARP_TURN = 30;
 const HOLE_WALL = 6.35;
 /** How many times what its holes need a plate can cover. */
 const SPARE = 1.4;
+/** Half as wide as a strip of plate between two holes has to be, in millimeters: 3/4 in. Assumed. */
+const STRIP = 19.05;
+/** How many times what joining its holes takes a plate drawn around them can cover. */
+const SPREAD = 1.5;
 
 const MADE_BY: Record<Process, string> = {
     pocketed: "needs pockets milled part of the way through",
@@ -166,19 +178,46 @@ function grown([low, high]: World["box"]): World["box"] {
 }
 
 /** Plates with far more to them than their holes need. */
-export function checkPlateSizes(
-    { parts }: Assembly,
-    findings: Finding[]
-): void {
-    for (const part of eachEntry(parts)) {
+export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
+    const bumpers = bumperFolders(assembly);
+    for (const part of eachEntry(assembly.parts)) {
         const { id, entry, units } = part.entry;
         if (!("shape" in entry) || entry.shape !== "plate") continue;
-        if (categoryOf(part) !== "plate" || !Array.isArray(entry.outline)) {
-            continue;
-        }
+        // Their boards are as long as the robot
+        if (bumpers.some((folder) => id.startsWith(folder))) continue;
+        if (categoryOf(part) !== "plate") continue;
         const holes = holesOf(entry);
         if (holes.length < 3) continue;
         const mm = MM_IN[units];
+        const size = (area: number) =>
+            `${Number(area.toPrecision(3))} sq ${units}`;
+        if (!Array.isArray(entry.outline)) {
+            if (entry.lighten) continue;
+            const { outline, windows } = outlineOf(entry);
+            const covered = [outline, ...windows].reduce(
+                (sum, loop) => sum + areaOf(loop),
+                0
+            );
+            const joining = joinedArea(
+                holes.map(({ at, radius }) => ({
+                    at,
+                    radius: Math.max(
+                        STRIP / mm,
+                        radius + Math.max(radius / 2, HOLE_WALL / mm)
+                    )
+                }))
+            );
+            if (covered < joining * SPREAD) continue;
+            findings.push({
+                check: "plate-size",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} has a lot of plate between its holes.`,
+                fix: `Consider arms from one to the next. It covers ${size(covered)}, and joining them takes about ${size(joining)}.`,
+                inFile: "Give its outline links of only the holes next to each other"
+            });
+            continue;
+        }
         const needed = areaOf(
             footprint(
                 holes.flatMap(({ at: [x, y], radius }) => {
@@ -191,8 +230,6 @@ export function checkPlateSizes(
         );
         const own = Math.abs(areaOf(entry.outline));
         if (own < needed * SPARE) continue;
-        const size = (area: number) =>
-            `${Number(area.toPrecision(3))} sq ${units}`;
         findings.push({
             check: "plate-size",
             severity: "consideration",
@@ -349,4 +386,46 @@ function around(radius: number): Point[] {
         const angle = (i * Math.PI) / 4;
         return [radius * Math.cos(angle), radius * Math.sin(angle)];
     });
+}
+
+/** The longest a standoff is, in millimeters: 4 in. Much longer, and a screw through it is hard to find. */
+const LONGEST_STANDOFF = 102;
+
+/** Standoffs with a screw into each end, where one through them would do. */
+export function checkStandoffs(
+    fastened: readonly Fastened[],
+    turning: readonly (readonly World[])[],
+    findings: Finding[]
+): void {
+    const spinning = new Set(turning.map(([, shaft]) => shaft));
+    const byShaft = new Map<World, World[]>();
+    for (const { screw, nuts, held } of fastened) {
+        if (nuts.length) continue;
+        for (const each of held) {
+            const { entry } = each.part.entry;
+            if (!("shape" in entry) || entry.shape !== "shaft") continue;
+            const long = each.part.model.geometry.bounds[1][2];
+            const isAlong = Math.abs(dot(screw.at.z, each.at.z)) > PARALLEL;
+            if (spinning.has(each) || long > LONGEST_STANDOFF || !isAlong) {
+                continue;
+            }
+            byShaft.set(each, [...(byShaft.get(each) ?? []), screw]);
+        }
+    }
+    const standoffs = [...byShaft].flatMap(([shaft, screws]) => {
+        const ways = new Set(
+            screws.map((screw) => dot(screw.at.z, shaft.at.z) > 0)
+        );
+        return ways.size === 2 ? [shaft] : [];
+    });
+    for (const [{ part }] of byEntry(standoffs)) {
+        const { id } = part.entry;
+        findings.push({
+            check: "through-screw",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} takes a screw in each end.`,
+            fix: "Consider one long screw through it all, with a nut. It's fewer parts, and nothing to tap."
+        });
+    }
 }

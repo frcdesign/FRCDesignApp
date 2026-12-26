@@ -15,7 +15,8 @@ Files:
   manifest (`electronics.gen.json`).
 - `vendor/`: the STEP files, drawings and data sheets the dimensions are from. Two of REV's STEP files are too big to
   keep: [REV-11-1850](https://www.revrobotics.com/content/cad/REV-11-1850.STEP) (70 MB) and
-  [REV-11-1956](https://www.revrobotics.com/content/cad/REV-11-1956.STEP) (14 MB).
+  [REV-11-1956](https://www.revrobotics.com/content/cad/REV-11-1956.STEP) (14 MB), as is
+  [REV-11-1271](https://www.revrobotics.com/content/cad/REV-11-1271.STEP) (10 MB).
   The sensors' drawings are linked in [Sensors](#sensors) instead.
 
 Unreleased. It's a part set (`[parts.electronics]`, see docs/featurescripts/parts.md), with no frontend document yet.
@@ -45,6 +46,7 @@ messages of its own.
 | Diffuse Sensor | Banner Diffuse Sensor (Q20ND) | WCP | WCP-2566 | 8.9 g, estimated, without its cable | [Banner's 127816](https://info.bannerengineering.com/cs/groups/public/documents/literature/127816.pdf) |
 | 5mm Break Beam Emitter, 5mm Break Beam Receiver | 5mm IR Break Beam Emitter, 5mm IR Break Beam Receiver | Adafruit | 2168 | 3 g each | [Adafruit's product page](https://www.adafruit.com/product/2168) |
 | 3mm Break Beam Emitter, 3mm Break Beam Receiver | 3mm IR Break Beam Emitter, 3mm IR Break Beam Receiver | Adafruit | 2167 | 3 g each, assumed | [Adafruit's diagram](https://cdn-shop.adafruit.com/product-files/2167/2167diagram.jpg) |
+| Through Bore Encoder | Through Bore Encoder | REV | REV-11-1271 | 23 g | [REV's drawing](https://www.revrobotics.com/content/docs/REV-11-1271-DR.pdf) and STEP file |
 | Pigeon 2.0 | Pigeon 2.0 IMU | WCP | WCP-1521 | 30 g | [CTRE's guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) |
 
 Names are FRCDesignLib's, but for the sensors', and a part's Description is its name, as FRCDesignLib's are. The mass is always an override: a simplified device's volume doesn't give its weight.

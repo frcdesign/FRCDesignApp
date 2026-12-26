@@ -14,6 +14,7 @@ import {
     WORLD
 } from "./frames.ts";
 import type { Assembly } from "./load.ts";
+import { bumperFolders } from "./names.ts";
 import { overlaps, placed, type Placed } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { boxOf, near, type World, worldsIn } from "./world.ts";
@@ -59,6 +60,11 @@ export function checkToolAccess(
         return worlds;
     };
     const indexOf = new Map(start.map((world, i) => [world, i]));
+    // On their own, they're what's being worked on
+    const bumpers = bumperFolders(assembly).filter(Boolean);
+    /** Bumpers come off for any work on the robot. */
+    const isOff = ({ part }: World) =>
+        bumpers.some((folder) => part.id.startsWith(folder));
 
     for (const { screw, nuts, held } of fastened) {
         for (const each of [screw, ...nuts]) {
@@ -67,17 +73,30 @@ export function checkToolAccess(
             );
             const heldAt = held.map((one) => indexOf.get(one)!);
             let best: Blocked | undefined;
+            // With a driver or a whole key, not only a key's short end
+            let easiest: Blocked | undefined;
             for (const pose of assembly.poses) {
                 const worlds = inPose(pose);
                 const at = (one: World) => worlds[indexOf.get(one)!];
-                const others = worlds.filter((_, i) => !own.has(i));
+                const others = worlds.filter(
+                    (each, i) => !own.has(i) && !isOff(each)
+                );
                 const present = heldAt.map((i) => worlds[i]);
-                const ways =
-                    each === screw
-                        ? waysToDrive(at(screw))
-                        : waysToHold(at(each), scale(at(screw).at.z, -1));
-                best = leastBlocked(ways, at(each), others, present, best);
+                const least = (ways: Iterable<Way>, so?: Blocked) =>
+                    leastBlocked(ways, at(each), others, present, so);
+                if (each === screw) {
+                    easiest = least(waysToDrive(at(screw)), easiest);
+                    best = rank(easiest!)
+                        ? least(waysByShortEnd(at(screw)), best ?? easiest)
+                        : easiest;
+                } else {
+                    const away = scale(at(screw).at.z, -1);
+                    best = least(waysToHold(at(each), away), best);
+                }
                 if (best && !rank(best)) break;
+            }
+            if (easiest && best && isCramped(easiest, best)) {
+                findings.push(crampedFinding(each, easiest));
             }
             if (!best || !rank(best)) continue;
             // A nut's pocket in a print holds it with no tool
@@ -85,12 +104,40 @@ export function checkToolAccess(
                 each !== screw &&
                 best.always.every(({ part }) => categoryOf(part) === "print");
             if (best.always.length && isPocketed) continue;
-            findings.push(findingFor(each, best));
+            const isMotors =
+                each === screw && held.some(({ part }) => isMotor(part));
+            findings.push(findingFor(each, best, isMotors));
         }
     }
 }
 
-function findingFor(each: World, { always, later, outside }: Blocked): Finding {
+/** Whether what's on its own assembly leaves room for only a key's short end. */
+function isCramped(easiest: Blocked, best: Blocked): boolean {
+    const isShut = ({ always, later }: Blocked) =>
+        always.length + later.length > 0;
+    return isShut(easiest) && !isShut(best);
+}
+
+function crampedFinding(each: World, { always, later }: Blocked): Finding {
+    const { id } = each.part;
+    const names = [
+        ...new Set([...always, ...later].map(({ part }) => part.id))
+    ];
+    return {
+        check: "tool-access",
+        severity: "consideration",
+        parts: [id, ...names],
+        message: `Only the short end of a hex key reaches ${labelOf(id)}.`,
+        fix: `Consider turning it around, so its head is outside, or cutting an access hole. ${listed(names)} ${names.length > 1 ? "are" : "is"} in the way.`,
+        atMm: each.at.origin
+    };
+}
+
+function findingFor(
+    each: World,
+    { always, later, outside }: Blocked,
+    isMotors: boolean
+): Finding {
     const { id } = each.part;
     const [blocking, severity] = always.length
         ? [always, "error" as const]
@@ -104,12 +151,14 @@ function findingFor(each: World, { always, later, outside }: Blocked): Finding {
     const { message, fix, inFile } = {
         error: {
             message: `No tool can reach ${own}.`,
-            fix: `Move it, turn it around, or cut an access hole. ${what}`,
+            fix: `${isMotors ? "Use others of the motor's holes" : "Move it, turn it around"}, or cut an access hole. ${what}`,
             inFile: undefined
         },
         warning: {
             message: `No tool can reach ${own} once ${listed(names)} ${isMany ? "are" : "is"} on.`,
-            fix: "Move it, or tighten it first.",
+            fix: isMotors
+                ? "Use others of the motor's holes, or cut an access hole. Motors get changed at events."
+                : "Move it, or tighten it first.",
             inFile: "If it's tightened first, put it and what it holds in an assembly of their own"
         },
         consideration: {
@@ -127,6 +176,10 @@ function findingFor(each: World, { always, later, outside }: Blocked): Finding {
         inFile,
         atMm: each.at.origin
     };
+}
+
+function isMotor({ model }: World["part"]): boolean {
+    return model.part === "blockMotors/blockMotor";
 }
 
 /** How bad what's in the way is: 0 with nothing. */
@@ -170,14 +223,9 @@ function leastBlocked(
     return best;
 }
 
-/** Ways to turn a screw by the socket in its head, each with room to put the screw in. */
+/** Ways to turn a screw with a driver, straight or leaning, each with room to put the screw in. */
 function* waysToDrive({ at, part }: World): Generator<Way> {
-    const { bounds, shanks } = part.model.geometry;
-    const [[, , low], [head, , top]] = bounds;
-    const major = 2 * Math.min(...shanks.map(({ radius }) => radius), head);
-    const key = Math.max(1.2, major * 0.45);
-    const from = top + CLEAR;
-    const entering = rod(at, [0, 0, from], [0, 0, 1], head, top - low);
+    const { key, from, entering } = socketOf({ at, part });
     yield [entering, rod(at, [0, 0, from], [0, 0, 1], key, DRIVER)];
 
     const lean = (LEAN * Math.PI) / 180;
@@ -191,8 +239,11 @@ function* waysToDrive({ at, part }: World): Generator<Way> {
         ];
         yield [entering, rod(at, [0, 0, lifted], way, key, DRIVER)];
     }
+}
 
-    // An L key's short arm, and its long one swinging the 60 degrees between flats
+/** An L key's short arm in the screw, and its long one swinging the 60 degrees between flats. */
+function* waysByShortEnd({ at, part }: World): Generator<Way> {
+    const { major, key, from, entering } = socketOf({ at, part });
     const short = major * 4.5;
     const riser = rod(at, [0, 0, from], [0, 0, 1], key, short);
     const arms = AROUND.map((angle) =>
@@ -208,6 +259,20 @@ function* waysToDrive({ at, part }: World): Generator<Way> {
         const swing = [0, 1, 2].map((k) => arms[(i + k) % arms.length]);
         yield [entering, riser, ...swing];
     }
+}
+
+/** A screw's size, the key for it, how high its head is, and the room to put it in. */
+function socketOf({ at, part }: Pick<World, "at" | "part">) {
+    const { bounds, shanks } = part.model.geometry;
+    const [[, , low], [head, , top]] = bounds;
+    const major = 2 * Math.min(...shanks.map(({ radius }) => radius), head);
+    const from = top + CLEAR;
+    return {
+        major,
+        key: Math.max(1.2, major * 0.45),
+        from,
+        entering: rod(at, [0, 0, from], [0, 0, 1], head, top - low)
+    };
 }
 
 /** Ways to hold a nut: a socket over it from the screw's far end, or a wrench from a side. */

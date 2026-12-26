@@ -2,7 +2,7 @@ import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import type { Units } from "./file.ts";
-import type { Assembly, Part } from "./load.ts";
+import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import { MM_IN } from "./shapes.ts";
 import type { PartCategory } from "./scene.ts";
 import type { Stock } from "./operations.ts";
@@ -112,7 +112,8 @@ interface Bill {
 }
 
 /** What it takes to build: what to order, and what to make each way. */
-export function billOfMaterials({ parts }: Assembly): Bill {
+export function billOfMaterials(assembly: Assembly): Bill {
+    const { parts } = withoutPieces(assembly);
     const lines = new Map<string, { line: Line; part: Part }>();
     for (const part of parts) {
         const { entry, model } = part;
@@ -128,7 +129,10 @@ export function billOfMaterials({ parts }: Assembly): Bill {
         }
         const { entry: own } = entry;
         const isLong =
-            "shape" in own && (own.shape === "tube" || own.shape === "shaft");
+            "shape" in own &&
+            (own.shape === "tube" ||
+                own.shape === "shaft" ||
+                own.shape === "nutStrip");
         lines.set(key, {
             part,
             line: {
@@ -196,7 +200,7 @@ export function billOfMaterials({ parts }: Assembly): Bill {
     };
 }
 
-/** The tube and shaft every word describes, to cut to length. Lengths are in inches, as both are sold. */
+/** The tube, shaft and nut strip every word describes, to cut to length. Lengths are in inches, as they're sold. */
 export function stockList(stock: readonly Stock[], words: string): object {
     const sought = words.toLowerCase().split(/\s+/).filter(Boolean);
     const found = stock.filter(({ kind, name, partNumber, material }) => {
@@ -214,8 +218,10 @@ export function stockList(stock: readonly Stock[], words: string): object {
                 soldLength: round(lengthMm / MM_IN.in, 2),
                 ...(tube && {
                     size: tube.size.map((side) => round(side / MM_IN.in, 3)),
-                    wall: round(tube.wall / MM_IN.in, 4),
-                    isPrepunched: tube.rows.length > 0
+                    ...(tube.wall && {
+                        wall: round(tube.wall / MM_IN.in, 4),
+                        isPrepunched: tube.rows.length > 0
+                    })
                 })
             })
         )

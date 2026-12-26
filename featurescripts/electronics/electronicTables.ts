@@ -460,6 +460,24 @@ export const DEVICES: Device[] = [
         // Between its emitter and receiver, which its data sheet doesn't tell apart
         beam: { from: [10, 0.55, 6], along: [1, 0, 0], rangeMm: 250 }
     },
+    {
+        id: "THROUGH_BORE_ENCODER",
+        studio: "throughBoreEncoder",
+        tab: "Through Bore Encoder",
+        name: "Through Bore Encoder",
+        vendor: "REV",
+        partNumber: "REV-11-1271",
+        url: "https://www.revrobotics.com/rev-11-1271/",
+        builder: "buildThroughBoreEncoder",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // REV's product page
+        mass: 0.023,
+        terminals: [{ id: "wires", name: "6-pin JST PH plug", at: [0, -36.1, 8.5], out: [0, -1, 0] }],
+        // Its ears' slots, at their far ends: 2 in apart, as its drawing gives
+        holes: { spec: clearance(5, "#10"), at: [[19.73, 16], [-19.73, -16]], from: 0, length: 5 }
+    },
     ...breakBeam(5, "2168", 500, 12.5),
     ...breakBeam(3, "2167", 250, 11.5),
     {

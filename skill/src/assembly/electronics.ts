@@ -57,7 +57,7 @@ export function checkElectronics(
         model.part?.startsWith("blockSwerves/")
     );
     const kind = file.kind ?? (isDriven ? "drivetrain" : "mechanism");
-    if (kind === "mechanism") return;
+    if (kind === "mechanism" || kind === "bumpers") return;
     const having = (role: Role) =>
         parts.filter((part) => roleOf(part) === role);
 
@@ -227,7 +227,7 @@ function checkMounting(
                 "upright-electronics",
                 board,
                 "stands upright.",
-                "Consider laying it flat. If there's no room, put it on standoffs over something low, such as the IMU."
+                "Consider laying it flat. If there's no room, put it on standoffs over something low."
             );
         }
     }

@@ -26,11 +26,12 @@ import { checkArms, checkJackshafts, checkRuns } from "./drives.ts";
 import { checkElectronics, checkWireRoom } from "./electronics.ts";
 import { isMockup } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
-import type { Assembly, Part } from "./load.ts";
+import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import {
     checkCorners,
     checkCrushing,
     checkShop,
+    checkStandoffs,
     checkTubes,
     checkPlateSizes,
     checkTubeEnds
@@ -49,8 +50,13 @@ import {
     listed,
     type Report
 } from "./report.ts";
+import { checkPieces } from "./pieces.ts";
 import { checkRunFit } from "./runs.ts";
-import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
+import {
+    checkShafts,
+    checkShaftSpans,
+    shaftsInBearings
+} from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import {
@@ -104,7 +110,8 @@ function pairKey({ part: a }: World, { part: b }: World): string {
     return JSON.stringify([a.id, b.id].sort());
 }
 
-export function check(assembly: Assembly): Report {
+export function check(whole: Assembly): Report {
+    const assembly = withoutPieces(whole);
     const { file, parts, poses } = assembly;
     const findings: Finding[] = [];
     const worlds = parts.map((part, i) =>
@@ -122,6 +129,7 @@ export function check(assembly: Assembly): Report {
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
+    checkShaftSpans(turning, file.units, findings);
     checkCrushing(worlds, fastened, file.units, findings);
     checkToolAccess(assembly, worlds, fastened, findings);
     checkParts(assembly, findings);
@@ -139,6 +147,7 @@ export function check(assembly: Assembly): Report {
     checkTubes(assembly, findings);
     checkTubeEnds(worlds, fixed(assembly), findings);
     checkPlateSizes(assembly, findings);
+    checkStandoffs(fastened, turning, findings);
     for (const { id, around, run } of assembly.runs) {
         const [own] = worlds.filter(({ part }) => part.id === id);
         for (const world of worlds) {
@@ -161,9 +170,10 @@ export function check(assembly: Assembly): Report {
         }
     }
     checkOverlaps(assembly, worlds, settled, findings);
+    checkPieces(whole, assembly, worlds, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
-    const { kept, accepted } = accept(assembly, findings);
+    const { kept, accepted } = accept(whole, findings);
     const rank = { error: 0, warning: 1, consideration: 2 };
     const subject = ({ check }: Finding) => guideFor(check) ?? check;
     return {

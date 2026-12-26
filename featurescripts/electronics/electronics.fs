@@ -81,6 +81,7 @@ const BUILDERS = {
         "buildBreakBeamReceiver5" : buildBreakBeamReceiver5,
         "buildBreakBeamEmitter3" : buildBreakBeamEmitter3,
         "buildBreakBeamReceiver3" : buildBreakBeamReceiver3,
+        "buildThroughBoreEncoder" : buildThroughBoreEncoder,
         "buildPigeon" : buildPigeon
     };
 
@@ -97,6 +98,8 @@ function makeMountingHoles(context is Context, id is Id, body is Query, device i
     markHolesAt(context, id, body, mapArray(holes.at, center => {
                         "start" : vector(center[0], center[1], holes.from) * millimeter,
                         "direction" : Z_DIRECTION,
+                        // A slot opens toward the middle, so its wall is on its far side
+                        "wallDirection" : normalize(vector(center[0], center[1], 0)),
                         "length" : holes.length * millimeter
                     }), holes.spec);
 }

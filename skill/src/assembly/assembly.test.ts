@@ -35,6 +35,7 @@ import { overlap, overlaps } from "./overlap.ts";
 import { type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
 import { serveViewer } from "./serve.ts";
+import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
 // Building parts takes a CI machine far longer, as in the fs project
@@ -862,13 +863,14 @@ it("sorts parts by how they're got", () => {
 
 const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 
-it.each(readdirSync(join(EXAMPLES, "robot")))(
-    "the example robot's %s is sound",
-    (file) => {
-        const example = loader.load(join(EXAMPLES, "robot", file));
-        expect(allOf(example)).toEqual([]);
-    }
-);
+it.each(
+    readdirSync(join(EXAMPLES, "robot")).filter((file) =>
+        file.endsWith(".assembly.json")
+    )
+)("the example robot's %s is sound", (file) => {
+    const example = loader.load(join(EXAMPLES, "robot", file));
+    expect(allOf(example)).toEqual([]);
+});
 
 it("counts what's in an assembly once for each", () => {
     const example = loader.load(
@@ -880,7 +882,7 @@ it("counts what's in an assembly once for each", () => {
             partNumber
         ])
     ).toEqual([
-        [7, "WCP-1300"],
+        [11, "WCP-1297"],
         [1, "WCP-0564"],
         [2, undefined],
         [2, undefined]
@@ -1006,6 +1008,60 @@ describe("considering how it's made and put together", () => {
         expect(sizes({ outline: { wall: 0.25 } })).toEqual([]);
     });
 
+    it("asks about a sheet over holes that arms could join", () => {
+        const corners = [
+            [0, 0],
+            [12, 0],
+            [0, 12]
+        ];
+        const holes = Object.fromEntries(
+            ["a", "b", "c"].map((name, i) => [
+                name,
+                { at: corners[i], diameter: 0.201 }
+            ])
+        );
+        const sizes = (outline: object) =>
+            found({
+                A: plate({ holes, corner: undefined, outline, fixedTo: ["A"] })
+            });
+        const wall = 0.75;
+        expect(sizes({ wall })).toEqual(["plate-size A"]);
+        const links = [
+            ["a", "b"],
+            ["a", "c"]
+        ];
+        expect(sizes({ wall, links })).toEqual([]);
+    });
+
+    it("suggests one screw through a standoff over one in each end", () => {
+        const standoff = (more: object, screws: object) => ({
+            A: plate({ fixedTo: ["A"] }),
+            Standoff: {
+                shape: "shaft",
+                profile: "round",
+                across: 0.5,
+                length: 2,
+                material: "aluminum",
+                bore: 0.159,
+                on: "A.m#1",
+                ...more
+            },
+            ...screws
+        });
+        const asked = (parts: object) =>
+            found(parts).filter((each) => each.startsWith("through-screw"));
+        const Bottom = screw("IN_0_75", "A.m#1.back");
+        const Top = screw("IN_0_5", "Standoff.end");
+        const tap = { tap: "#10-32" };
+        expect(asked(standoff(tap, { Bottom, Top }))).toEqual([
+            "through-screw Standoff"
+        ]);
+        expect(asked(standoff(tap, { Bottom }))).toEqual([]);
+        const Through = screw("IN_2_5", "A.m#1.back");
+        const Nut = nut("Standoff.end");
+        expect(asked(standoff({ bore: 0.201 }, { Through, Nut }))).toEqual([]);
+    });
+
     it("allows only the ways of making parts a team says it has", () => {
         const billet = { shape: "box", size: [1, 1, 1], massLb: 1 };
         const parts = { Hub: { ...billet, category: "billet" } };
@@ -1113,6 +1169,28 @@ describe("considering how it's made and put together", () => {
             expect(stuck(inward(2))).toEqual(["toward its end"]);
         });
 
+        it("shouldn't go too far between bearings for how thin it is", () => {
+            const spans = (places: number[]) => {
+                const at = places.map((z) => [0, 0, z]);
+                const parts = {
+                    Axle: {
+                        shape: "shaft",
+                        stock: "WCP-0914",
+                        length: 24,
+                        connectors: { seats: { at } }
+                    },
+                    Bearings: { partNumber: "WCP-0783", on: "Axle.seats" }
+                };
+                return check(load(parts))
+                    .guidance.filter((each) => each.check === "long-shaft")
+                    .map(({ message }) => message);
+            };
+            expect(spans([1, 23])).toEqual([
+                "Axle is thin for the 22 in between its bearings."
+            ]);
+            expect(spans([1, 12, 23])).toEqual([]);
+        });
+
         it("can be stopped by screws that hold its bearings in", () => {
             const beside = {
                 holes: {
@@ -1177,6 +1255,42 @@ describe("getting a tool to a fastener", () => {
             { check: "tool-access", severity: "warning" }
         ]);
         expect(found({ ...JOINT, Lid: block([2, 1, 6]) })).toEqual([]);
+    });
+
+    it("asks about one only a key's short end reaches", () => {
+        const under = (above: number) =>
+            check(load({ ...JOINT, Lid: block([2, 1, above]) }));
+        const { findings, guidance } = under(2);
+        expect(findings).toEqual([]);
+        expect(guidance).toMatchObject(
+            [1, 2].map((copy) => ({
+                check: "tool-access",
+                parts: [`Screws#${copy}`, "Lid"],
+                message: `Only the short end of a hex key reaches Screws <${copy}>.`
+            }))
+        );
+        expect(under(6).guidance).toEqual([]);
+    });
+
+    it("isn't in the way of bumpers, which come off", () => {
+        const blocked = (kind: string) => {
+            const lid = { ...block([2, 1, 0.8]), fixedTo: ["Lid"] };
+            save(
+                "Lid.assembly.json",
+                JSON.stringify({
+                    format: 1,
+                    name: "Lid",
+                    kind,
+                    units: "in",
+                    parts: { Lid: lid }
+                })
+            );
+            const Lid = { assembly: "Lid.assembly.json", fixedTo: ["Bottom"] };
+            return found({ ...JOINT, Lid }).filter((each) =>
+                each.startsWith("tool-access")
+            ).length;
+        };
+        expect([blocked("mechanism"), blocked("bumpers")]).toEqual([2, 0]);
     });
 
     it("asks about one covered only by another assembly", () => {
@@ -1565,6 +1679,62 @@ describe("what's outside the frame", () => {
         expect(severity(1)).toBe("consideration");
     });
 
+    it("can hold a middle bearing by what's on its shaft", () => {
+        const ends = (middle: object) => {
+            const at = (x: number) => ({ ...frame.Arm, at: [9, 0, x] });
+            const tube = (from: number, length: number) => ({
+                shape: "shaft",
+                profile: "round",
+                across: 0.75,
+                bore: 0.64,
+                length,
+                material: "polycarbonate",
+                on: "Bearing",
+                at: [0, 0, from]
+            });
+            return past({
+                Far: at(20.25),
+                Other: { ...frame.Bearing, on: "Far.bearing.back" },
+                ...middle,
+                Below: tube(0.0675, 9.1775),
+                Above: tube(9.5675, 10.115)
+            });
+        };
+        const middle = {
+            Middle: { ...frame.Arm, at: [9, 0, 9.75] },
+            Between: { ...frame.Bearing, on: "Middle.bearing" }
+        };
+        // Those at its ends still need their own
+        expect(ends(middle)).toEqual([
+            "bearing-retention Bearing",
+            "bearing-retention Other"
+        ]);
+    });
+
+    it("traps bearings between plates near each other", () => {
+        const loose = (apart: number) =>
+            past({
+                Far: { ...frame.Arm, at: [9, 0, 0.25 + apart] },
+                // Both flanges are inside, with a spacer from one to the other
+                Other: { ...frame.Bearing, on: "Far.bearing.back" },
+                Spacer: {
+                    shape: "shaft",
+                    profile: "round",
+                    across: 0.75,
+                    bore: 0.64,
+                    length: apart - 0.385,
+                    material: "polycarbonate",
+                    on: "Bearing",
+                    at: [0, 0, 0.0675]
+                }
+            });
+        expect(loose(3)).toEqual([]);
+        expect(loose(8)).toEqual([
+            "bearing-retention Bearing",
+            "bearing-retention Other"
+        ]);
+    });
+
     it("leaves a plate's room inside the bumpers", () => {
         const board = (y: number) => ({
             Board: {
@@ -1645,6 +1815,7 @@ describe("a robot's electronics", () => {
             )
         ]);
         expect(electrical({ Battery, Radio }, {})).toEqual([]);
+        expect(electrical({ Battery }, { kind: "bumpers" })).toEqual([]);
         expect(electrical(core, { ...robot, wires: [main.slice(1)] })).toEqual([
             expect.stringMatching(/^Battery isn't wired to Main Breaker\.$/),
             expect.stringMatching(
@@ -1785,6 +1956,40 @@ describe("cutting stock", () => {
         expect(billOfMaterials(assembly).stock).toMatchObject([
             { partNumber: "WCP-1025", vendor: "WCP" }
         ]);
+    });
+
+    it("gives nut strip its tapped holes, both ways through it", () => {
+        const strip = { shape: "nutStrip", stock: "WCP-1553", length: 1.25 };
+        const parts = {
+            Plate: plate(),
+            Strip: { ...strip, on: "Plate.m#1.back", by: "top1#1" },
+            Screws: screw("IN_0_625", "Plate.m#1"),
+            Side: screw("IN_0_5", "Strip.left1#2")
+        };
+        const [, made] = load(parts).parts;
+        expect(made.model).toMatchObject({
+            vendor: "WCP",
+            partNumber: "WCP-1553"
+        });
+        const along = (name: string) =>
+            made.model.connectors
+                .get(name)
+                ?.map(({ origin }) => Number((origin[0] / 25.4).toFixed(3)));
+        expect(["top1", "bottom1", "left1", "right1"].map(along)).toEqual([
+            [0.25, 0.75],
+            [0.25, 0.75],
+            [0.5, 1],
+            [0.5, 1]
+        ]);
+        expect(
+            found({ ...parts, Plate: plate({ fixedTo: ["Strip"] }) })
+        ).toEqual([]);
+        expect(() => load({ Strip: { ...strip, length: 4 } })).toThrow(
+            /only sold 3 in long/
+        );
+        expect(() => load({ Strip: { ...strip, stock: "nope" } })).toThrow(
+            /no nut strip is sold as nope/
+        );
     });
 
     it("can start prepunched tube partway to its first hole", () => {
@@ -1991,9 +2196,10 @@ describe("parts the operations make", () => {
     });
 
     it("draw a belt around printed pulleys", () => {
-        const example = join(EXAMPLES, "robot/Centering Belt.assembly.json");
+        const example = join(EXAMPLES, "robot/Intake.assembly.json");
         expect(loader.load(example).runs.map(({ id }) => id)).toEqual([
-            "Coral Belt"
+            "Roller Belt",
+            "Cross Tube/Centering Belt"
         ]);
     });
 
@@ -2209,6 +2415,51 @@ describe("parts the operations make", () => {
         ).toThrow(/two holes named top/);
     });
 
+    it("bend a plate's outline along an arc", () => {
+        const holes = {
+            ends: {
+                at: [
+                    [0, 0],
+                    [6, 0]
+                ],
+                diameter: 0.5
+            }
+        };
+        const strip = (link: unknown) =>
+            load({
+                A: plate({
+                    holes,
+                    corner: 2,
+                    outline: { wall: 0.25, links: [link] }
+                })
+            }).parts[0].model;
+        const bent = strip({ arc: ["ends#1", [3, 2, 0.5], "ends#2"] });
+        const [low, high] = bent.geometry.bounds;
+        expect(low[1] / 25.4).toBeCloseTo(-0.5, 1);
+        expect(high[1] / 25.4).toBeCloseTo(2.5, 1);
+        // As wide all the way along as a straight one
+        const straight = strip(["ends#1", "ends#2"]);
+        const ratio = bent.massGrams! / straight.massGrams!;
+        expect(ratio).toBeGreaterThan(1.15);
+        expect(ratio).toBeLessThan(1.45);
+        expect(() => strip({ arc: ["ends#1", "ends#2"] })).toThrow();
+    });
+
+    it("notch a plate where a cutout goes past its edge", () => {
+        const mass = (cutouts: object[]) =>
+            load({ A: plate({ cutouts }) }).parts[0].model.massGrams!;
+        const square = (x: number) => ({
+            outline: [
+                [x, 0.5],
+                [x + 1, 0.5],
+                [x + 1, 1.5],
+                [x, 1.5]
+            ]
+        });
+        const lost = (x: number) => mass([]) - mass([square(x)]);
+        expect(lost(3.5) / lost(1.5)).toBeCloseTo(0.5, 2);
+    });
+
     it("lighten a plate, keeping its walls", () => {
         const mass = (more: object) =>
             load({ A: plate({ ...more }) }).parts[0].model.massGrams!;
@@ -2219,6 +2470,11 @@ describe("parts the operations make", () => {
         expect(() => mass({ lighten: { ...lighten, wall: 0.9 } })).toThrow(
             /A: its walls and ribs leave no room/
         );
+        // Each hole gets a tab, which reaches over to a rib where none goes under it
+        const squares = { ...lighten, pattern: "squares", tab: 0.1 };
+        const diagonal = mass({ lighten: squares }) / mass({});
+        expect(diagonal).toBeGreaterThan(0.3);
+        expect(diagonal).toBeLessThan(0.8);
         // One of its walls cuts a pocket right at its corner
         const pivot = {
             outline: [
@@ -2432,5 +2688,69 @@ describe("comments", () => {
         for (const each of refused) expect(await status(each)).toBe(400);
         expect(await status(post("comments/..%2Fbot", comment))).toBe(404);
         expect(await comments()).toEqual([]);
+    });
+});
+
+describe("a game piece", () => {
+    const parts = (at: number) => ({
+        Arm: { ...plate({}), moves: { type: "slide" } },
+        Wheel: { partNumber: "WCP-1300", at: [0, 0, 4], fixedTo: ["Arm"] },
+        Ball: {
+            shape: "cylinder",
+            diameter: 4,
+            length: 2,
+            massLb: 1,
+            gamePiece: true,
+            at: [0, 0, at]
+        }
+    });
+
+    it("isn't part of the robot", () => {
+        const assembly = load(parts(3));
+        const report = check(assembly);
+        const without = check(
+            load({ Arm: parts(3).Arm, Wheel: parts(3).Wheel })
+        );
+        expect(report.findings).toEqual(without.findings);
+        expect(report).toMatchObject({
+            parts: 2,
+            massGrams: without.massGrams,
+            sizeMm: without.sizeMm,
+            mockups: []
+        });
+        const { cots, mockups } = billOfMaterials(assembly);
+        expect([cots.length, mockups]).toEqual([1, []]);
+        const { category } = toScene(assembly, (path) => path).parts.at(-1)!;
+        expect(category).toBe("game-piece");
+    });
+
+    it("can press on a bought wheel the library doesn't have", () => {
+        const hits = (name: string) => {
+            const Wheel = {
+                shape: "shaft",
+                profile: "round",
+                across: 2,
+                length: 0.5,
+                material: "nylon",
+                at: [0, 0, 4],
+                buy: { name, vendor: "Any" },
+                fixedTo: ["Arm"]
+            };
+            return check(load({ ...parts(3), Wheel })).findings.filter(
+                (each) => each.check === "game-piece"
+            ).length;
+        };
+        expect(hits("Vectored Wheel")).toBe(0);
+        expect(hits("Knob")).toBe(1);
+    });
+
+    it("can press on wheels, but hit nothing else in any pose", () => {
+        const hits = (at: number, up: number) =>
+            check(load(parts(at), { poses: { Up: { Arm: up } } }))
+                .findings.filter((each) => each.check === "game-piece")
+                .map(({ message }) => message);
+        expect(hits(3, 0.5)).toEqual([]);
+        expect(hits(0, 0.1)).toEqual(["Ball hits Arm."]);
+        expect(hits(3, 4)).toEqual(["Ball hits Arm in Up."]);
     });
 });

@@ -49,7 +49,7 @@ export function checkOutside(
             severity: "consideration",
             parts: [...new Set(wheels.map(({ part }) => part.entry.id))],
             message: "Nothing tells the robot it has a game piece.",
-            fix: "Consider a distance sensor or beam break, looking across it where it's held.",
+            fix: "Consider a sensor that sees it where it's held, such as a distance sensor or beam break.",
             inFile: 'Add the sensor, with electrical: "sensor"'
         });
     }

@@ -140,7 +140,7 @@ export function checkArms(
                 severity: "warning",
                 parts: [id, ...unbolted.map((part) => part.id)],
                 message: `${own} isn't bolted to ${labelOf(id)}.`,
-                fix: "Bolt it straight to the arm's plate, on a bearing, or clamp a large tube shaft such as HXL to both. A hex shaft between them can bend and twist."
+                fix: "Bolt it straight to the arm's plate, or clamp both to one large tube shaft. A thin shaft between them can bend and twist."
             });
         }
         if (moment < BIG_ARM) continue;
@@ -235,7 +235,7 @@ export function checkJackshafts(
             severity: "consideration",
             parts: [shaft.part.id, first.part.id, last.part.id],
             message: `${labelOf(shaft.part.id)} is thin for how far it carries the load.`,
-            fix: `Consider a large tube shaft, such as HXL or MAXSpline. It's ${length(last.at - first.at, units)} between ${listed([first.part.id, last.part.id])}.`
+            fix: `Consider a larger tube shaft, or moving them closer together. It's ${length(last.at - first.at, units)} between ${listed([first.part.id, last.part.id])}.`
         });
     }
 }

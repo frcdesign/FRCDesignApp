@@ -1,6 +1,6 @@
 ---
 name: frc-parts
-description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, tube and shaft stock, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes, swerve modules and electronics. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
+description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, tube, shaft and nut strip stock, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes, swerve modules and electronics. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
 license: AGPL-3.0-only
 compatibility: Needs Node 22 or later and a shell. Works offline.
 ---
@@ -19,7 +19,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `list`                             | Every kind of part                                                |
 | `find <words>`                     | Parts matching every word, and each vendor's part number for them |
 | `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                   |
-| `stock [words]`                    | Tube and shaft that's cut to length, by part number               |
+| `stock [words]`                    | Tube, shaft and nut strip that's cut to length, by part number    |
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |

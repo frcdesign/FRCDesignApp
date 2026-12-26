@@ -23,6 +23,7 @@ Dialog
         | Color Sensor V3
         | Banner Retroreflective Sensor (DQ12AB6LV)
         | Banner Diffuse Sensor (Q20ND)
+        | Through Bore Encoder
         | 5mm IR Break Beam Emitter
         | 5mm IR Break Beam Receiver
         | 3mm IR Break Beam Emitter

@@ -55,9 +55,9 @@ export interface Gear {
     holes: { center: Point; diameterMm: number }[];
 }
 
-/** Tube or shaft sold by the length, which Robot frame or Robot shaft builds. */
+/** Tube, shaft or nut strip sold by the length, which Robot frame, Robot shaft or Robot nut strip builds. */
 export interface Stock {
-    kind: "tube" | "shaft";
+    kind: "tube" | "shaft" | "nutStrip";
     name: string;
     vendor: string;
     partNumber: string;
@@ -69,12 +69,15 @@ export interface Stock {
     /** The choices naming it in its feature's table. */
     path: Record<string, string>;
     tube?: TubeStock;
+    /** What its holes are tapped for: `#10-32`. */
+    thread?: string;
 }
 
-/** Tube's own, in millimeters: its size across Y and Z, as an assembly's tubes are. */
+/** Tube's and nut strip's own, in millimeters: the size across Y and Z, as an assembly's tubes are. */
 interface TubeStock {
     size: Point;
-    wall: number;
+    /** Without, it's solid. */
+    wall?: number;
     holeDiameter: number;
     /** From where it's cut to its first hole, as it's sold. */
     firstHole: number;
@@ -84,6 +87,7 @@ interface TubeStock {
 
 /** Those of a feature's lookup table an assembly uses, in millimeters. */
 interface Sold {
+    threadName?: string;
     partName: string;
     vendor: string;
     material?: { name: string };
@@ -92,7 +96,7 @@ interface Sold {
     factoryHole?: unknown;
     width: number;
     height: number;
-    wallX: number;
+    wallX?: number;
     open?: boolean;
     angle?: boolean;
     holeDiameter: number;
@@ -130,16 +134,17 @@ export class Operations {
 
     constructor(private readonly evaluator: Evaluator) {}
 
-    /** Every tube and shaft that can be cut to length. */
+    /** Every tube, shaft and nut strip that can be cut to length. */
     stock(): readonly Stock[] {
         this.stocks ??= [
             ...this.soldIn("tube", "frcFrameTable"),
-            ...this.soldIn("shaft", "frcShaftTable")
+            ...this.soldIn("shaft", "frcShaftTable"),
+            ...this.soldIn("nutStrip", "frcNutStripTable")
         ];
         return this.stocks;
     }
 
-    /** A length of it: a tube along X from 0, or a shaft up from the XY plane. */
+    /** A length of it: a tube or nut strip along X from 0, or a shaft up from the XY plane. */
     cut(stock: Stock, lengthMm: number, firstHoleMm?: number): Made {
         const { kind, path } = stock;
         const choices = Object.entries(path).map(
@@ -147,12 +152,21 @@ export class Operations {
                 `${JSON.stringify(name)} : ${JSON.stringify(value)}`
         );
         const table = `{ ${choices.join(", ")} } as LookupTablePath`;
-        return this.build(
-            kind === "tube"
-                ? `opRobotFrame(context, makeId("tube"), { "location" : coordSystem(vector(0, 0, 0) * meter, vector(0, 0, 1), vector(1, 0, 0)),
-                    "frame" : ${table}, "length" : ${mm(lengthMm)}${firstHoleMm ? `, "holeStart" : ${mm(firstHoleMm)}` : ""} })`
-                : `opRobotShaft(context, makeId("shaft"), { "plane" : XY_PLANE, "shaft" : ${table}, "length" : ${mm(lengthMm)} })`
-        );
+        const alongX = `"location" : coordSystem(vector(0, 0, 0) * meter, vector(0, 0, 1), vector(1, 0, 0)), "length" : ${mm(lengthMm)}`;
+        switch (kind) {
+            case "tube":
+                return this.build(
+                    `opRobotFrame(context, makeId("tube"), { ${alongX}, "frame" : ${table}${firstHoleMm ? `, "holeStart" : ${mm(firstHoleMm)}` : ""} })`
+                );
+            case "nutStrip":
+                return this.build(
+                    `opRobotNutStrip(context, makeId("nutStrip"), { ${alongX}, "nutStrip" : ${table} })`
+                );
+            case "shaft":
+                return this.build(
+                    `opRobotShaft(context, makeId("shaft"), { "plane" : XY_PLANE, "shaft" : ${table}, "length" : ${mm(lengthMm)} })`
+                );
+        }
     }
 
     private soldIn(kind: Stock["kind"], table: string): Stock[] {
@@ -168,7 +182,16 @@ export class Operations {
                 }
                 return;
             }
-            const sold = node as Sold;
+            const choices = JSON.stringify(path);
+            const sold =
+                kind === "nutStrip"
+                    ? (toPython(
+                          this.eval(
+                              `nutStripStock(getLookupTable(${table}, ${choices} as LookupTablePath))`
+                          ),
+                          "millimeter"
+                      ) as Sold)
+                    : (node as Sold);
             // Bought at its length, with holes the feature needs Onshape for
             if (sold.factoryHole) return;
             const { red, green, blue } = sold.appearance;
@@ -185,7 +208,11 @@ export class Operations {
                     )[0],
                     color: `#${[red, green, blue].map(hexOf).join("")}`,
                     path,
-                    tube: kind === "tube" ? tubeOf(sold) : undefined
+                    tube: kind === "shaft" ? undefined : tubeOf(sold),
+                    thread:
+                        kind === "nutStrip"
+                            ? (node as Sold).threadName
+                            : undefined
                 });
             }
         };

@@ -190,3 +190,25 @@ function chamferedRectangle(x is number, y is number, chamfer is number) returns
             [x - chamfer, y], [chamfer - x, y], [-x, y - chamfer], [-x, chamfer - y]
         ];
 }
+
+/** The Through Bore Encoder, from REV-11-1271.STEP and its drawing: its ears down, its shaft up, and its plug toward -Y. */
+export const buildThroughBoreEncoder = function(context is Context, id is Id)
+    {
+        const side = 13.9;
+        const top = 15.3;
+        // Along its ears, from its shaft
+        const ear = at => [19.73 / 25.4 * at, 16 / 25.4 * at];
+        const ears = mapArray([1, -1], way => hull([append(ear(way * 25.4), 5.15), append(ear(way * 8), 5.15)]));
+        const slots = mapArray([1, -1], way => slot(ear(way * 22.9), ear(way * 25.4), 5));
+        const hex = mapArray(range(0, 5), i => [6.4 / cos(30 * degree) * sin(60 * degree * i), 6.4 / cos(30 * degree) * cos(60 * degree * i)]);
+
+        buildPiece(context, id + "housing", BLACK, [
+                    prism(Z_DIRECTION, 0, 5, ears),
+                    prism(Z_DIRECTION, 2, top, [circle([0, 0], 2 * side)]),
+                    prism(Z_DIRECTION, 2, top, [[[-side, 0], [-side, -30.6], [-8.4, -36.1], [8.4, -36.1], [side, -30.6], [side, 0]]])
+                ], [
+                    prism(Z_DIRECTION, -1, 6, slots),
+                    prism(Z_DIRECTION, -1, top + 1, [hex])
+                ], millimeter);
+        buildPiece(context, id + "plug", WHITE, [prism(Y_DIRECTION, -36.15, -31, [[[6, -7], [11, -7], [11, 7], [6, 7]]])], [], millimeter);
+    };

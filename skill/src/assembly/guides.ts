@@ -13,41 +13,42 @@ export type GuideId =
     | "outside-frame"
     | "plates"
     | "sensing"
+    | "simple"
     | "tubes";
 
 export const GUIDES: Record<GuideId, Guide> = {
     "arm-drives": {
         title: "Driving an arm",
         points: [
-            "Put the pivot as low and as near the bumpers as what's under it allows. Everything on the arm gets closer and lower with it.",
-            "One good way: a large tube shaft, such as WCP's HXL or REV's MAXSpline, is the pivot. Clamp a collar to it at each arm, and bolt the arm's plate to the collar.",
-            "The other: bolt a big sprocket to each arm's plate, and let them turn on bearings around a fixed shaft, with chain to both sides. Pick one, since both together only add parts.",
-            "Don't run 1/2 in hex across the robot. It's strong enough to turn a roller, but winds up and bends between two sides of an arm.",
-            "The gearbox can hang on a large tube shaft, in the middle. Fold it up low behind the frame's front tube, and zip tie it there, just enough to stop it turning.",
-            "Make chain the last stage, about 2:1, such as 18 teeth to 36. Take up its slack with a cam that turns against it and clamps there. A tensioner in the chain needs a much longer run.",
-            "An intake's pivot is usually geared 30:1 to 40:1 in all, with its chain. More is slow, and harder to push back when it's hit.",
-            "Rest the arm on hard stops bolted to the robot's side plates. Bumpers give, so an arm that rests on them is never in the same place twice. Leave room over them.",
-            "Measure where the arm is with an absolute encoder. It can be on the gearbox's last shaft, if that turns less than once as the arm moves."
+            "Keep the pivot low, and as near the frame as what's under it allows. Everything on the arm gets lower and closer with it.",
+            "Take the load from the last gear or sprocket to the arm by the shortest, stiffest way: bolt it to the arm's plate, or clamp both to one large tube shaft.",
+            "Drive a wide arm on both sides, or by one stiff shaft across. A thin one winds up and bends over a long span.",
+            "Put the biggest reduction last, so what's before it carries less. Chain suits it, with a way to take up its slack.",
+            "To tighten a chain or belt, slide an idler along slots in both plates. Push it at both ends, each with a screw through a short piece of nut strip on the plate's inside, so it can't tilt.",
+            "Gear it for the speed it needs. Too much gearing is slow, and harder to push back when it's hit.",
+            "Give it solid stops at each end of its travel, on the robot's structure rather than something soft, such as a bumper.",
+            "Measure where it is with an absolute encoder, on the arm itself or a shaft that turns less than once as it moves."
         ]
     },
     bearings: {
         title: "Holding bearings in",
         points: [
             "A tight hole lets go once the plate bends or the hole wears. Something has to overlap the bearing's edge.",
-            "Best is two or more screws beside it, all the way through, with their heads on one side and lock nuts on the other.",
-            "Next best is screws into tapped holes, where a nut doesn't fit.",
-            "After those come bearing hats you buy, then ones you print.",
-            "Inside the frame, two plates with the bearing trapped between them can be enough. Outside it they get hit and spread apart, so hold each bearing to its own plate."
+            "Two screws beside it in tapped holes, with heads that overlap its flange, hold it with the fewest parts.",
+            "Where the plate's too thin to tap, put lock nuts on them. Bearing hats you buy or print work too.",
+            "A short shaft between two plates bolted together needs nothing more: each plate traps its own bearing.",
+            "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate."
         ]
     },
     electronics: {
         title: "Laying out electronics",
         points: [
             "Lay the battery and every board flat, low in the robot. A board on edge is hard to reach, hard to wire and easy to hit.",
-            "Short of room? Put one device over another on standoffs, such as the power distribution hub over the IMU. That leaves a way for wires underneath, too.",
-            "Leave room along both long sides of the power distribution hub. Its wires leave from both, and need to bend.",
+            "Short of room? Put one device over another on standoffs. That leaves a way for wires underneath, too.",
+            "Leave room for wires to bend wherever they leave a device, most of all the thick ones for power.",
             "Put the main breaker where someone can reach it with the robot on the field, and the signal light where it's seen.",
-            "Put the IMU in the middle, away from motors and the battery's wires."
+            "Strap the battery to the robot itself, through slots in what it sits on.",
+            "Put the IMU near the middle, away from motors and the battery's wires."
         ]
     },
     "outside-frame": {
@@ -56,6 +57,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "What's past the frame gets hit by walls, other robots and the field. It lasts by bending and coming back, not by being stiff.",
             "Polycarbonate, about 1/4 in thick, is the usual choice. Aluminum the same size stays bent.",
             "Small aluminum plates can stiffen it where it's needed, such as around a pivot or bearing.",
+            "A round aluminum bar across, ahead of everything else, takes the hits for what's behind it and holds the plates together.",
             "Keep motors, belts and wires on the inside of the plates, where they aren't what gets hit."
         ]
     },
@@ -64,17 +66,34 @@ export const GUIDES: Record<GuideId, Guide> = {
         points: [
             "Place every hole it needs first: bearings, motors, spacers and what mounts it. Only then draw its outline.",
             "Draw the outline as a string pulled around those holes, with the same wall around each. Let it dip in where a stretch has no holes.",
+            "Join holes that are far apart with arms, rather than one sheet over everything between them.",
+            "Give a plate only what it has to hold. One that reaches over to something else may be better as two, or not there at all.",
             "Then push the holes closer together. Turn the motor, fold the gears back over each other, and share spacers. A smaller plate is lighter, stiffer and easier to fit.",
-            "Pocket what's left only if its weight matters."
+            "Where that leaves lumps and dips, run its edges as long arcs from one group of holes to the next.",
+            "Make two plates that do the same job the same plate, even if one has holes it doesn't use.",
+            "Hook a plate over the tube it's on, or rest it on something, so that its screws don't take all the load.",
+            "Pocket a small plate with ribs from hole to hole. For a big one, pick a pattern, such as triangles or squares on their corners, and give each hole a round tab no bigger than its screw needs.",
+            "Put screw heads on the outside, where a tool gets to them."
         ]
     },
     sensing: {
         title: "Sensing a game piece",
         points: [
-            "Point the sensor at the piece's widest side, where it's always in the way. Look across a pipe, not down its end, which is mostly a hole.",
-            "Two sensors along it, a little further apart than it's long, can center it. While one sees it, move it away from that one. When neither does, it's in the middle.",
+            "Point the sensor at the piece where it's always in the way, and not at a hole or gap in it.",
             "Use a distance sensor where only one side can hold something, and a beam break where both can.",
-            "Mount it where the piece can't hit it, and leave its view clear in every position. A printed bracket can aim it over what's in the way."
+            "Two sensors, one just past each end of where it should be, tell which way it's off. A wheel or belt along it can then center it.",
+            "Mount it where the piece can't hit it, and leave its view clear in every position."
+        ]
+    },
+    simple: {
+        title: "Keeping it simple, light and low",
+        points: [
+            "Before you add a part, see if one that's already there can do its job. Each one left out is one less to make, carry and fix.",
+            "Not every roller needs a motor. The game piece can turn the one across from the driven one. A little drag on it helps keep the piece from only spinning in place.",
+            "Run one long screw through a whole stack, with plain spacers between its plates. It takes the place of two short screws and a tapped standoff, and can hold the stack to what it's on.",
+            "Give each part only the material that what it holds needs.",
+            "Put what's heavy low and near the middle, motors and the battery first. A belt or chain can reach what has to be high or far out.",
+            "Weight that moves costs the most. On an arm or a lift, it needs more motor as well."
         ]
     },
     tubes: {
@@ -91,6 +110,7 @@ export const GUIDES: Record<GuideId, Guide> = {
 const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "arm-drive": "arm-drives",
     "arm-encoder": "arm-drives",
+    balance: "simple",
     battery: "electronics",
     "bearing-retention": "bearings",
     "custom-tube": "tubes",
@@ -98,6 +118,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "outside-frame": "outside-frame",
     "piece-sensor": "sensing",
     "plate-size": "plates",
+    "through-screw": "simple",
     "thin-jackshaft": "arm-drives",
     "tube-crush": "tubes",
     "tube-plug": "tubes",
