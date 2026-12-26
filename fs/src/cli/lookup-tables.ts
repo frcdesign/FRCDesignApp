@@ -6,7 +6,7 @@
  * whether it's generated (`fs gen`) or written by hand, and values computed from expressions are shown worked out.
  * Their options are shown as the dialog shows them (`ui.ts`, which reads them as they're written): in the order
  * they're written, which the evaluator's maps don't keep, with each level's default its `default`, or else its first
- * option.
+ * option in key order.
  */
 
 import type { Project } from "../lsp/project.ts";
@@ -18,7 +18,7 @@ import { comparePaths, relativeTo, stem } from "../util/path.ts";
 import { pyRound, pyRoundHalfEven } from "../util/py-number.ts";
 import { PyMap, pyEquals, pyStr, truthy } from "../util/py-values.ts";
 import { htmlEscape } from "../util/text.ts";
-import { Evaluator as SourceEvaluator, loadDeclarations } from "./ui.ts";
+import { Evaluator as SourceEvaluator, firstKey, loadDeclarations } from "./ui.ts";
 
 /** Leaf values longer than this are cut short in text and Markdown (HTML shows them whole). */
 export const MAX_TEXT_CELL = 48;
@@ -135,7 +135,7 @@ function dictGet(node: unknown, key: string): unknown {
 /**
  * A lookup table's options, as the dialog shows them: from `ui.ts`'s reading of it (a dict, in the order it's
  * written: a PyMap, Map, or plain object), a row per path from its top level to a leaf, with each level's default its
- * `default`, or else its first option, as Onshape picks. Without values (see `withValues`).
+ * `default`, or else its first option in key order, as Onshape picks. Without values (see `withValues`).
  */
 export function options(name: string, module: string, table: unknown): Table {
     const levels: string[][] = [];
@@ -154,7 +154,7 @@ export function options(name: string, module: string, table: unknown): Table {
         while (levels.length <= depth) levels.push([]);
         if (!levels[depth]!.includes(label)) levels[depth]!.push(label);
         let fallback = dictGet(node, "default");
-        if (!entries.some(([key]) => pyEquals(key, fallback))) fallback = entries[0]![0];
+        if (!entries.some(([key]) => pyEquals(key, fallback))) fallback = firstKey(entries.map(([key]) => key));
         for (const [key, child] of entries) {
             visit(child, [...path, pyStr(key)], [...defaults, pyEquals(key, fallback)]);
         }

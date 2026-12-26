@@ -33,11 +33,13 @@ function newContext(): Context {
     return sharedEvaluator().eval("newContext()") as Context;
 }
 
-function pulleyProfile(beltType: string, teeth: number, offsetMm = 0.0): RecordedSketch {
+const PULLEY = "released/belt/robotPulleyCommon.fs";
+
+function pulleyProfile(beltType: string, teeth: number, offsetMm = 0.0, clearance = "GROOVE_CLEARANCE"): RecordedSketch {
     const evaluator = sharedEvaluator();
     const context = newContext();
     evaluator.eval(
-        `sketchPulleyProfile(context, newId() + "profile", XY_PLANE, BeltType.${beltType}, ${teeth}, ${offsetMm} * millimeter)`,
+        `sketchPulleyGrooves(context, newId() + "profile", XY_PLANE, BeltType.${beltType}, ${teeth}, ${offsetMm} * millimeter, ${clearance})`,
         "released/belt/robotPulleyCommon.fs",
         { context }
     );
@@ -50,19 +52,29 @@ function beltModel(beltType: string): Json {
 }
 
 function pitchRadius(beltType: string, teeth: number): number {
-    return toPython(
-        sharedEvaluator().eval(`getPulleyRadius(getBeltPitch(BeltType.${beltType}), ${teeth})`, "released/belt/robotPulleyCommon.fs")
-    ) as number;
+    return toPython(sharedEvaluator().eval(`getPulleyRadius(getBeltPitch(BeltType.${beltType}), ${teeth})`, PULLEY)) as number;
 }
 
-it.each(BELT_TYPES.map((beltType, i) => [beltType, [12, 24, 60, 18, 36][i]!] as const))(
+function groove(beltType: string): Json {
+    return toPython(sharedEvaluator().eval(`getPulleyGroove(BeltType.${beltType})`, PULLEY)) as Json;
+}
+
+/** The lands' radius: where the belt's inside is. */
+function landRadius(beltType: string, teeth: number): number {
+    return pitchRadius(beltType, teeth) - (beltModel(beltType).insideThickness as number);
+}
+
+it.each(BELT_TYPES.map((beltType, i) => [beltType, [16, 24, 60, 18, 36][i]!] as const))(
     "pulley profile is one smooth closed loop (%s, %i teeth)",
     (beltType, teeth) => {
         const sketch = pulleyProfile(beltType, teeth);
         const loop = one(sketch.loops());
         expect(loop.closed).toBe(true);
-        // Per tooth: two fillets, a groove, and a land
-        expect(loop.curves.length).toBe(4 * teeth);
+        // Per tooth: two fillets, the groove's bottom (an arc, or two and a line across), a land, and any flanks or walls
+        const shape = groove(beltType);
+        const bottom = shape.tipSpread > 0 ? 3 : 1;
+        const sides = "flankRadius" in shape || "wallAngle" in shape ? 2 : 0;
+        expect(loop.curves.length).toBe((3 + bottom + sides) * teeth);
         for (const [before, after] of loop.joints()) {
             expectTangent(before, after);
             const out = before.tangent(true);
@@ -74,14 +86,65 @@ it.each(BELT_TYPES.map((beltType, i) => [beltType, [12, 24, 60, 18, 36][i]!] as 
 
 it.each(BELT_TYPES)("pulley profile stays between groove and land (%s)", (beltType) => {
     const teeth = 24;
-    const sketch = pulleyProfile(beltType, teeth);
-    const model = beltModel(beltType);
-    const pitch = pitchRadius(beltType, teeth);
-    const land = pitch - model.insideThickness;
-    const grooveBottom = pitch - model.toothOffset - model.toothRadius;
-    const curves = sketch.loops()[0]!.curves;
+    const curves = pulleyProfile(beltType, teeth).loops()[0]!.curves;
+    // The grooves are the clearance bigger than vendors', and the lands where the belt's inside is
+    const land = landRadius(beltType, teeth);
+    const shape = groove(beltType);
+    const clearance = toPython(sharedEvaluator().eval("GROOVE_CLEARANCE", PULLEY)) as number;
+    const grooveBottom = Math.sqrt((land - shape.tipDepth) ** 2 - shape.tipSpread ** 2) - shape.tipRadius - clearance;
     expectApprox(max(curves.map((curve) => curve.farthest())), land, { abs: 1e-9 });
     expectApprox(min(curves.map((curve) => curve.nearest())), grooveBottom, { abs: 1e-9 });
+    // As custom pulleys read them
+    const profile = toPython(sharedEvaluator().eval(`getPulleyProfile(BeltType.${beltType}, ${teeth}, 0 * meter)`, PULLEY)) as Json;
+    expectApprox(profile.landRadius, land, { abs: 1e-9 });
+    expectApprox(profile.bottomRadius, grooveBottom, { abs: 1e-9 });
+});
+
+// Vendors' pulleys' grooves, measured from their STEP files (vendor/pulley-grooves.md), in mm: each arc's radius, and
+// its center's depth inside the lands' circle and distance across the groove's axis, on the counter clockwise side.
+// Fillets are tangent to the lands, so they're as deep as they're big
+type GrooveArc = [radius: number, depth: number, across: number];
+const VENDOR_GROOVES: Record<string, { teeth: number; tip: GrooveArc; flank?: GrooveArc; wall?: number; fillet: GrooveArc }> = {
+    // goBILDA 3421-0014-0060
+    _2_MM_GT2: { teeth: 60, tip: [0.63, 0.195, 0], flank: [1.075, -0.0041, -0.4001], fillet: [0.15, 0.15, 0.8134] },
+    // goBILDA 3402-0014-0036
+    _3_MM_HTD: { teeth: 36, tip: [0.8636, 0.4572, 0.0305], fillet: [0.2694, 0.2694, 1.1533] },
+    // goBILDA 3411-0014-0024, whose walls are 0.5158 mm long
+    _5_MM_HTD: { teeth: 24, tip: [1.1938, 0.8097, 0.3302], wall: 0.5158, fillet: [0.4699, 0.4699, 2.0574] },
+    // REV-21-2206
+    RT25: { teeth: 16, tip: [1.8017, 0.6113, 0], flank: [3.2199, -0.0025, -1.3028], fillet: [0.5266, 0.5266, 2.3847] }
+};
+
+/** An arc of the first groove (on the x axis): its radius, and its center's depth and distance across, in mm. */
+function arcInGroove(curve: Curve, land: number): GrooveArc {
+    const [x, y] = curve.center!;
+    return [curve.radius! * 1000, (land - Math.hypot(x, y)) * 1000, y * 1000];
+}
+
+it.each(Object.entries(VENDOR_GROOVES))("without clearance, a pulley's grooves are its vendors' (%s)", (beltType, vendor) => {
+    const land = landRadius(beltType, vendor.teeth);
+    const loop = one(pulleyProfile(beltType, vendor.teeth, 0, "0 * meter").loops());
+    const curves = new Map(loop.curves.map((curve) => [curve.id, curve]));
+    // To a hundredth of a millimeter: our lands are at the belt's standard pitch line, and vendors' a few thousandths
+    // off it
+    const expectArc = (curve: Curve | undefined, arc: GrooveArc) => {
+        arcInGroove(curve!, land).forEach((value, i) => expectApprox(value, arc[i]!, { abs: 0.01 }));
+    };
+    expectArc(curves.get("groove0") ?? curves.get("groove0_2"), vendor.tip);
+    if (vendor.flank) expectArc(curves.get("flank0_2"), vendor.flank);
+    if (vendor.wall) {
+        const wall = curves.get("wall0_2")!;
+        expectApprox(dist(wall.start, wall.end) * 1000, vendor.wall, { abs: 0.01 });
+    }
+    expectArc(curves.get("fillet0_2"), vendor.fillet);
+});
+
+it("3mm GT2 grooves are near WCP's", () => {
+    // WCP-0663 (36T): its grooves' bottom is a 0.9703 mm arc 0.1981 mm inside the lands' circle, with straight sides;
+    // ours, Gates' tooth 0.075 mm bigger, are within 0.05 mm as deep
+    const curves = pulleyProfile("_3_MM_GT2", 36, 0, "0 * meter").loops()[0]!.curves;
+    const deepest = landRadius("_3_MM_GT2", 36) - min(curves.map((curve) => curve.nearest()));
+    expectApprox(deepest * 1000, 0.9703 + 0.1981, { abs: 0.05 });
 });
 
 it("profile offset grows the pulley", () => {
@@ -92,7 +155,7 @@ it("profile offset grows the pulley", () => {
 });
 
 it("too few teeth", () => {
-    expectFSError(() => pulleyProfile("_3_MM_GT2", 10), "needs more teeth");
+    expectFSError(() => pulleyProfile("_3_MM_GT2", 5), "needs more teeth");
 });
 
 const CHAIN_TYPES = ["ANSI_25", "ANSI_35", "ISO_05B"];

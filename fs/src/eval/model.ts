@@ -98,6 +98,8 @@ export class GeometryModel {
     /** The entities shown in red for each feature, by its id's key. */
     readonly errorEntities = new Map<string, Shown[]>();
     readonly debugEntities: Shown[] = [];
+    /** The manipulators each feature added, by its id's key, then by name. Onshape shows those of a feature's own id. */
+    readonly manipulators = new Map<string, ReadonlyMap<string, FSMap>>();
     attributes: { entity: string; name: string | undefined; value: Value }[] = [];
     faceProperties = new Map<string, Map<string, Value>>();
     readonly sketches = new Map<string, SketchRegions>();
@@ -242,6 +244,12 @@ export class GeometryModel {
             faceProperties: new Map(this.faceProperties),
             attributes: this.attributes.length
         });
+    }
+
+    /** The feature being run: the innermost started and not yet ended. */
+    activeFeature(): FeatureId {
+        const key = [...this.snapshots.keys()].at(-1);
+        return key === undefined ? [] : (JSON.parse(key) as FeatureId);
     }
 
     end(feature: FeatureId): void {

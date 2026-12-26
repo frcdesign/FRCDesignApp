@@ -116,6 +116,7 @@ describe("suggested FeatureScript", () => {
                         versionId: "v-1",
                         elementId: "e-spacer"
                     },
+                    featureType: "robotSpacer",
                     name: "Robot spacer",
                     description: "Generate spacers.",
                     autoAssembly: false,

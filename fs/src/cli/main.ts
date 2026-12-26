@@ -385,6 +385,8 @@ export function makeParser(): ArgumentParser {
     run.addArgument("--view", { default: "iso", help: "the view to draw from: iso, front, back, right, left, top, bottom, or under" });
     run.addArgument("--size", { type: "int", default: 640, help: "the PNG's width and height, in pixels" });
     run.addArgument("-o", "--output", { help: "output folder (default: .fs-render/<feature>)" });
+    run.addArgument("--live", { action: "store_true", help: "also serve the page on this computer, where dragging a manipulator runs the feature again" });
+    run.addArgument("--port", { type: "int", help: "the port --live serves on (default: any free one)" });
 
     const tabs = command(
         "tabs",
@@ -1510,7 +1512,9 @@ async function release(workspace: Workspace, args: Args): Promise<number> {
     );
     print(`  1. Create version ${plan.versionName} in the backend document`);
     const steps = [`Point ${plan.studio.name} in the ${plan.label} at that version`];
-    if (plan.example === undefined || plan.example === null) {
+    if (plan.exampleFile !== undefined) {
+        steps.push(`Draw its example, ${displayPath(plan.exampleFile)}`);
+    } else if (plan.example === undefined || plan.example === null) {
         steps.push(`Create an empty example Part Studio, ${plan.displayName}, in the ${plan.label}`);
     } else steps.push(`Keep ${plan.example.name} as its example`);
     steps.push(`Delete ${MANIFEST_TAB} and its icon tab there, if it has them`);
@@ -2279,7 +2283,9 @@ async function runFeatureCommand(config: Config, args: Args): Promise<number> {
         step: Boolean(args.step),
         view: args.view as string,
         size: args.size as number,
-        output: (args.output as string | null) ?? undefined
+        output: (args.output as string | null) ?? undefined,
+        live: Boolean(args.live),
+        port: (args.port as number | null) ?? undefined
     });
 }
 

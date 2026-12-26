@@ -7,13 +7,15 @@
  *
  * A tree is found by running the function with nothing chosen: when it reads an enum, boolean, or lookup table
  * parameter which isn't chosen yet, it's run again for each of that parameter's values. So it branches only on what's
- * read, in the order it's read (`isCustomFrame(definition) && ...` reads no frame when the frame isn't custom).
+ * read, in the order it's read (`isCustomFrame(definition) && ...` reads no frame when the frame isn't custom). A
+ * lookup table's path is chosen a level at a time, as the function reads its levels (`path.supplier == "Custom"`
+ * branches on the supplier alone), so a table of hundreds of rows costs only the levels read.
  *
  * The evaluator is reached through a `SetByRuntime` (set-by-eval.ts makes one), so this module imports none of it.
  */
 
 import { PyMap, pyStr } from "../util/py-values.ts";
-import { type DialogBuilder, EnumValue, lookupValue, type Overrides, type Parameter } from "./ui.ts";
+import { type DialogBuilder, EnumValue, type Overrides, type Parameter } from "./ui.ts";
 
 /** How many times a function may run for a tree, before giving up on it */
 export const MAX_RUNS = 5000;
@@ -25,12 +27,34 @@ export class NeedKey extends Error {
     }
 }
 
+/** The function read a level that isn't chosen yet of a lookup table parameter's (`key`) path. */
+export class NeedLevel extends Error {
+    constructor(public key: string) {
+        super(key);
+    }
+}
+
+/** A lookup table parameter's path, chosen a level at a time. */
+class PartialPath {
+    constructor(
+        /** The levels chosen so far: each one's name and choice. */
+        readonly levels: readonly (readonly [string, string])[] = [],
+        /** Whether its last choice is a leaf, so a level it doesn't have is undefined. */
+        readonly whole = false
+    ) {}
+}
+
 /** The evaluator, as SetBy uses it, for one feature's file. */
 export interface SetByRuntime {
     /** FeatureScript's value of an enum's value (`Type.VALUE`). */
     enumValue(type: string, value: string): unknown;
     /** A lookup table's value (each level's name and choice), as a LookupTablePath. */
     lookupPath(levels: PyMap): unknown;
+    /**
+     * The path of the lookup table parameter `key`, as a LookupTablePath of `levels`, throwing `NeedLevel` when a level
+     * in `open` is read.
+     */
+    partialPath(key: string, levels: PyMap, open: ReadonlySet<string>): unknown;
     /**
      * `fn(definition)`'s result for a definition with `chosen`'s values (FeatureScript's), throwing `NeedKey` if it
      * reads a parameter in `open` that isn't chosen.
@@ -93,7 +117,20 @@ export class SetBy {
      * a parameter in `open`.
      */
     run(fn: string, chosen: ReadonlyMap<string, unknown>, open: ReadonlySet<string> = new Set()): unknown {
-        return this.load().run(fn, chosen, open);
+        const values = new Map([...chosen].map(([key, value]) => [key, value instanceof PartialPath ? this.partialPath(key, value) : value]));
+        return this.load().run(fn, values, open);
+    }
+
+    private partialPath(key: string, partial: PartialPath): unknown {
+        const levels = new PyMap();
+        for (const [level, choice] of partial.levels) levels.set(level, choice);
+        const open = new Set(partial.whole ? [] : levelNames(this.lookupTable(key)));
+        for (const [level] of partial.levels) open.delete(level);
+        return this.load().partialPath(key, levels, open);
+    }
+
+    private lookupTable(key: string): unknown {
+        return this.builder.parameters.get(key)!.annotation.get("Lookup Table");
     }
 
     /** A function's result as the parameter's setting (as `fs ui --set` takes it), or null if it isn't one. */
@@ -150,18 +187,14 @@ export class SetBy {
         } else if (parameter.kind === "boolean") {
             yield ["true", true];
             yield ["false", false];
-        } else if (parameter.kind === "lookup") {
-            const table = parameter.annotation.get("Lookup Table");
-            for (const choices of lookupPaths(table)) {
-                yield [choices.join(" > "), this.load().lookupPath(lookupValue(table as PyMap, choices))];
-            }
         }
     }
 
     /**
      * The parameter's setting for every combination of what its function reads: a leaf `{v: setting}` (null where it
      * couldn't be worked out), or a branch `{k: key, b: {setting: tree}}` on a parameter it read, by that parameter's
-     * settings. Null if it takes more than MAX_RUNS runs.
+     * settings, or on a level of a lookup table's, `{k: key, l: level, b: {choice: tree}}`. Null if it takes more than
+     * MAX_RUNS runs.
      */
     tree(key: string): SetByTree | null {
         this.load();
@@ -184,7 +217,11 @@ export class SetBy {
                 const open = new Set([...branchable].filter((name) => !chosen.has(name)));
                 return new Map([["v", this.setting(key, this.run(fn, chosen, open))]]);
             } catch (error) {
+                if (error instanceof NeedLevel) return exploreLevel(chosen, error.key);
                 if (!(error instanceof NeedKey)) return new Map([["v", null]]);
+                if (this.builder.parameters.get(error.key)!.kind === "lookup") {
+                    return explore(new Map([...chosen, [error.key, new PartialPath()]]));
+                }
                 const branches = new Map<string, SetByTree>();
                 for (const [setting, value] of this.choices(this.builder.parameters.get(error.key)!)) {
                     const branch = explore(new Map([...chosen, [error.key, value]]));
@@ -197,16 +234,38 @@ export class SetBy {
                 ]);
             }
         };
+        // Branches on the next level of the path which isn't chosen: the one read, or one above it
+        const exploreLevel = (chosen: Map<string, unknown>, key: string): SetByTree | null => {
+            const partial = chosen.get(key) as PartialPath;
+            let node = this.lookupTable(key) as PyMap;
+            for (const [, choice] of partial.levels) node = (node.get("entries") as PyMap).get(choice) as PyMap;
+            const level = pyStr(node.get("name"));
+            const branches = new Map<string, SetByTree>();
+            for (const [name, entry] of (node.get("entries") as PyMap).items()) {
+                const choice = pyStr(name);
+                const path = new PartialPath([...partial.levels, [level, choice]], !hasEntries(entry));
+                const branch = explore(new Map([...chosen, [key, path]]));
+                if (branch === null) return null;
+                branches.set(choice, branch);
+            }
+            return new Map<string, unknown>([
+                ["k", key],
+                ["l", level],
+                ["b", branches]
+            ]);
+        };
         return explore(new Map());
     }
 }
 
-/** Every whole path through a lookup table, as each level's choice. */
-function* lookupPaths(table: unknown, prefix: string[] = []): Generator<string[]> {
-    const entries = table instanceof PyMap ? table.get("entries") : undefined;
-    if (!(entries instanceof PyMap) || !entries.size) {
-        if (prefix.length) yield [...prefix];
-        return;
-    }
-    for (const [name, entry] of entries.items()) yield* lookupPaths(entry, [...prefix, pyStr(name)]);
+/** Whether a lookup table's node is a level, rather than a leaf. */
+function hasEntries(node: unknown): node is PyMap {
+    return node instanceof PyMap && node.get("entries") instanceof PyMap && (node.get("entries") as PyMap).size > 0;
+}
+
+/** Every level's name in a lookup table. */
+function* levelNames(node: unknown): Generator<string> {
+    if (!hasEntries(node)) return;
+    yield pyStr(node.get("name"));
+    for (const entry of (node.get("entries") as PyMap).values()) yield* levelNames(entry);
 }

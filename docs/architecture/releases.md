@@ -56,7 +56,8 @@ scratch studios, are never loaded: the app knows only the tabs a record names.
 - Each environment holds one record per set or feature and track: the
   newest. A record older than the one stored is refused.
 - Production's records point at frontend versions, and only `fs publish`
-  posts there. Staging's point at backend versions.
+  posts there, once the commit it runs at is deployed: an older app drops the
+  fields it doesn't know. Staging's point at backend versions.
 - Only the Onshape workflow on `staging` and `main` writes the backend. A
   branch writes only its contributor's document.
 - `fs` never merges a workspace, in any document.
@@ -77,9 +78,9 @@ scratch studios, are never loaded: the app knows only the tabs a record names.
 before it touches the frontend. Reading it back from Onshape costs calls in
 every environment, and can only lag `fs`.
 
-**What people make by hand stays in Onshape.** Hand-made parts and examples
-are modeled in Onshape, where people browse them too. `fs` reads an example
-at each release, and posts it in the record. The FeatureScripts tab's
+**What people make by hand stays in Onshape.** Hand-made parts are modeled in
+Onshape, where people browse them too. So are the examples not yet in code:
+`fs` reads one at each release, and posts it in the record. The FeatureScripts tab's
 categories are in source, as Onshape's API can't arrange tabs.
 
 **A FeatureScript's text from its source.** Its description is its

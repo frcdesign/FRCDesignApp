@@ -38,14 +38,16 @@ export class Value {
         public name: string,
         public values: Record<string, string> = {},
         /** The Node to choose from next, or null if this is a leaf. */
-        public next: Node | null = null
+        public next: Node | null = null,
+        /** A flag naming the parameters choosing this shows, like "customBelt" (see `showsFunctions`). */
+        public shows: string | undefined = undefined
     ) {}
 }
 
 export interface NodeOptions {
     /** The name shown to the user; defaults to `name` capitalized. */
     displayName?: string | null;
-    /** The name of the Value chosen by default; defaults to the first. */
+    /** The name of the Value chosen by default; defaults to the first, which is written into the table too. */
     default?: string | null;
 }
 
@@ -80,7 +82,7 @@ export class Node {
             throw new Error(`Node ${this.name} has no entries named ${pyList(unknown.sort(compareStrings))}`);
         }
         const entries = this.entries.map((entry) =>
-            entry.name in byName ? new Value(entry.name, entry.values, byName[entry.name]!) : entry
+            entry.name in byName ? new Value(entry.name, entry.values, byName[entry.name]!, entry.shows) : entry
         );
         return new Node(this.name, entries, { displayName: this.displayName, default: this.default });
     }
@@ -110,9 +112,9 @@ function withoutSingleLeaves(node: Node): Node {
         const only = below.entries[0]!;
         if (below.entries.length === 1 && only.next === null) {
             // Values chosen closer to the root take precedence, as `renderNode` gives them
-            return new Value(entry.name, { ...only.values, ...entry.values }, null);
+            return new Value(entry.name, { ...only.values, ...entry.values }, null, entry.shows ?? only.shows);
         }
-        return new Value(entry.name, entry.values, below);
+        return new Value(entry.name, entry.values, below, entry.shows);
     });
     return new Node(node.name, entries, { displayName: node.displayName, default: node.default });
 }
@@ -186,9 +188,8 @@ function renderNode(node: Node, indent: number, inherited: Record<string, string
     const pad = " ".repeat(indent);
     lines.push(`${pad}${string("name")} : ${string(node.name)},`);
     lines.push(`${pad}${string("displayName")} : ${string(node.displayName)},`);
-    if (node.default !== null && node.default !== node.entries[0]!.name) {
-        lines.push(`${pad}${string("default")} : ${string(node.default)},`);
-    }
+    // Onshape's default without one is the first in key order, not the first written
+    lines.push(`${pad}${string("default")} : ${string(node.default ?? node.entries[0]!.name)},`);
     lines.push(`${pad}${string("entries")} : {`);
     for (const entry of node.entries) {
         // Values chosen closer to the root take precedence
@@ -207,4 +208,36 @@ function renderNode(node: Node, indent: number, inherited: Record<string, string
         }
     }
     lines.push(`${pad}},`);
+}
+
+/**
+ * For each flag options of `tables` show (`Value.shows`), a function of a lookup table path, true when it chooses any
+ * option flagged so: for a hidden parameter's "Set By" function (docs/featurescripts/featurescript-style.md, "Hidden
+ * parameters set by editing logic").
+ */
+export function showsFunctions(tables: readonly Table[]): string[] {
+    const conditions = new Map<string, Set<string>>();
+    for (const table of tables) {
+        for (const node of nodes(table.node)) {
+            for (const entry of node.entries) {
+                if (entry.shows === undefined) continue;
+                const found = conditions.get(entry.shows) ?? new Set();
+                found.add(`path[${string(node.name)}] == ${string(entry.name)}`);
+                conditions.set(entry.shows, found);
+            }
+        }
+    }
+    return [...conditions].map(([flag, choices]) => {
+        const name = "shows" + flag.slice(0, 1).toUpperCase() + flag.slice(1);
+        return (
+            "/**\n" +
+            ` * Whether a lookup table path chooses an option which shows ${flag}'s parameters: one flagged so in its table's\n` +
+            ' * definition. For a hidden parameter\'s "Set By" function.\n' +
+            " */\n" +
+            `export function ${name}(path is LookupTablePath) returns boolean\n` +
+            "{\n" +
+            `    return ${[...choices].join(" || ")};\n` +
+            "}\n"
+        );
+    });
 }

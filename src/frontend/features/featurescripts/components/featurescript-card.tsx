@@ -11,6 +11,7 @@ import { FeatureScriptSaveButton } from "./featurescript-save-button";
 import { FeatureScriptIcon } from "./featurescript-icon";
 import { FeatureScriptMenuItems } from "./featurescript-menu-items";
 import { FeatureScriptStatus } from "./featurescript-status";
+import { ProgramBadges } from "./program-badges";
 
 interface FeatureScriptCardProps {
     feature: FeatureScriptOut;
@@ -33,6 +34,7 @@ export function FeatureScriptCard(props: FeatureScriptCardProps): ReactNode {
                     }
                     badge={
                         <>
+                            <ProgramBadges featureType={feature.featureType} />
                             {feature.autoAssembly && <AutoAssemblyBadge />}
                             <FeatureScriptStatus feature={feature} />
                         </>

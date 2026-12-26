@@ -40,6 +40,8 @@ export interface LibraryPart {
     documentId: string;
     elementId: string;
     elementType: string;
+    /** Who sells it, for a part fetched with its group. */
+    vendors?: string[];
     parameters: LibraryParameter[];
     records?: LibraryRecord[];
 }
@@ -55,13 +57,47 @@ async function getJson(url: string): Promise<any> {
     return response.json();
 }
 
+async function fetchLibrary(): Promise<[version: string, library: any]> {
+    const version = (await getJson(`${LIBRARY_API}/library-version/library/${LIBRARY}`)).version;
+    return [version, await getJson(`${LIBRARY_API}/library-data/library/${LIBRARY}?v=${version}`)];
+}
+
+/** An insertable's document, tab, configuration parameters and records. */
+async function fetchPart(insertableId: string, insertable: any, version: string): Promise<LibraryPart> {
+    const configuration = await getJson(`${LIBRARY_API}/configuration/insertable/${insertableId}?v=${version}`);
+    return {
+        name: insertable.name,
+        documentId: insertable.documentId,
+        elementId: insertable.elementId,
+        elementType: insertable.elementType,
+        parameters: (configuration.parameters || []).map((parameter: any) => ({
+            id: parameter.id,
+            name: parameter.name,
+            type: parameter.type,
+            default: parameter.default ?? null,
+            options: (parameter.options ?? []).map((option: any) => ({ id: option.id, name: option.name }))
+        })),
+        // Each configuration the library indexed, by the options it sets apart from the defaults
+        records: (configuration.records || []).map((record: any) =>
+            Object.fromEntries(
+                ["values", "name", "partNumber"]
+                    .filter((key) => record[key] !== undefined && record[key] !== null)
+                    .map((key) => [key, record[key]])
+            )
+        )
+    };
+}
+
+function snapshotSource(version: string): string {
+    return `${LIBRARY_API}/configuration/insertable/{id}?v=${version} (${LIBRARY})`;
+}
+
 /**
  * The library parts named (exactly, as FRCDesign lists them), as a snapshot: each one's document, tab and
  * configuration parameters. Fails on a name the library doesn't have.
  */
 export async function fetchSnapshot(names: readonly string[]): Promise<Snapshot> {
-    const version = (await getJson(`${LIBRARY_API}/library-version/library/${LIBRARY}`)).version;
-    const library = await getJson(`${LIBRARY_API}/library-data/library/${LIBRARY}?v=${version}`);
+    const [version, library] = await fetchLibrary();
     const byName = new Map<string, [string, any]>();
     for (const [insertableId, insertable] of Object.entries<any>(library.insertables)) {
         byName.set(insertable.name, [insertableId, insertable]);
@@ -70,31 +106,23 @@ export async function fetchSnapshot(names: readonly string[]): Promise<Snapshot>
     if (missing.length) throw new LibraryError(`FRCDesignLib has no ${missing.join(", ")}.`);
     const parts: LibraryPart[] = [];
     for (const name of names) {
-        const [insertableId, insertable] = byName.get(name)!;
-        const configuration = await getJson(`${LIBRARY_API}/configuration/insertable/${insertableId}?v=${version}`);
-        parts.push({
-            name,
-            documentId: insertable.documentId,
-            elementId: insertable.elementId,
-            elementType: insertable.elementType,
-            parameters: (configuration.parameters || []).map((parameter: any) => ({
-                id: parameter.id,
-                name: parameter.name,
-                type: parameter.type,
-                default: parameter.default ?? null,
-                options: (parameter.options ?? []).map((option: any) => ({ id: option.id, name: option.name }))
-            })),
-            // Each configuration the library indexed, by the options it sets apart from the defaults
-            records: (configuration.records || []).map((record: any) =>
-                Object.fromEntries(
-                    ["values", "name", "partNumber"]
-                        .filter((key) => record[key] !== undefined && record[key] !== null)
-                        .map((key) => [key, record[key]])
-                )
-            )
-        });
+        parts.push(await fetchPart(...byName.get(name)!, version));
     }
-    return { source: `${LIBRARY_API}/configuration/insertable/{id}?v=${version} (${LIBRARY})`, parts };
+    return { source: snapshotSource(version), parts };
+}
+
+/** The configurable parts of the library's group named, whose names `keep` takes, in its order, with their vendors. */
+export async function fetchGroupSnapshot(group: string, keep: (name: string) => boolean): Promise<Snapshot> {
+    const [version, library] = await fetchLibrary();
+    const found = Object.values<any>(library.groups).find((each) => each.name === group);
+    if (found === undefined) throw new LibraryError(`FRCDesignLib has no group ${group}.`);
+    const parts: LibraryPart[] = [];
+    for (const insertableId of found.insertableOrder) {
+        const insertable = library.insertables[insertableId];
+        if (!insertable.isConfigurable || !keep(insertable.name)) continue;
+        parts.push({ ...(await fetchPart(insertableId, insertable, version)), vendors: insertable.vendors });
+    }
+    return { source: snapshotSource(version), parts };
 }
 
 /** A snapshot as it's written to its file. */
@@ -102,13 +130,21 @@ export function snapshotText(snapshot: Snapshot): string {
     return dumpJson(snapshot, 1) + "\n";
 }
 
-/** Writes the library parts named to a snapshot at `path` (see `fetchSnapshot`). */
-export async function fetchTo(path: string, names: readonly string[]): Promise<void> {
-    const snapshot = await fetchSnapshot(names);
+async function writeSnapshot(path: string, snapshot: Snapshot): Promise<void> {
     const fs = await import("node:fs");
     fs.mkdirSync(dirname(path), { recursive: true });
     fs.writeFileSync(path, snapshotText(snapshot));
     console.log(`Wrote ${snapshot.parts.length} parts to ${path}.`);
+}
+
+/** Writes the library parts named to a snapshot at `path` (see `fetchSnapshot`). */
+export async function fetchTo(path: string, names: readonly string[]): Promise<void> {
+    await writeSnapshot(path, await fetchSnapshot(names));
+}
+
+/** Writes a group's parts to a snapshot at `path` (see `fetchGroupSnapshot`). */
+export async function fetchGroupTo(path: string, group: string, keep: (name: string) => boolean): Promise<void> {
+    await writeSnapshot(path, await fetchGroupSnapshot(group, keep));
 }
 
 export { fetchTo as fetch };

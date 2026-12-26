@@ -17,6 +17,9 @@ writeup doesn't repeat.
 
 Since v1.2.0 (`fs changes robotFrame`).
 
+- Its lookup tables' levels default to their first options, where Onshape picked the first in sorted order: FRC frames
+  default to WCP's tube with a full pattern (was AndyMark's), FTC frames to goBILDA's U-channel (was AndyMark's), custom
+  ones to tube (was angle), and REV's extrusion to clear anodized (was black). Frames already made keep their choices.
 - Start offset and End offset (along an edge) extend the frame past the edge's ends, and move them in with Opposite
   direction: the other way around from before, so an existing frame with an offset gets longer where it got shorter.
   They're in an Ends group in Position.

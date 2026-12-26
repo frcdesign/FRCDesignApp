@@ -1,0 +1,36 @@
+// The vendors part sets share, spelled as the released sets (bearings, bushings, bearing hats) spell them.
+import { Enum } from "./tables.ts";
+
+export interface Vendor {
+    /** The option id in every part set's vendor enum. */
+    id: string;
+    /** The option's name. */
+    name: string;
+    /** Who the vendor is, spelled out: the part's Vendor property. */
+    company: string;
+}
+
+export const VENDORS = {
+    WCP: { id: "WCP", name: "WCP", company: "West Coast Products" },
+    ANDYMARK: { id: "ANDYMARK", name: "AndyMark", company: "AndyMark" },
+    REV: { id: "REV", name: "REV", company: "REV Robotics" },
+    THRIFTYBOT: { id: "THRIFTYBOT", name: "ThriftyBot", company: "The Thrifty Bot" },
+    SWYFT: { id: "SWYFT", name: "Swyft", company: "SWYFT Robotics" },
+    SDS: { id: "SDS", name: "SDS", company: "Swerve Drive Specialties" },
+    LAI: { id: "LAI", name: "LAI", company: "Last Anvil Innovations" },
+    CTRE: { id: "CTRE", name: "CTRE", company: "CTR Electronics" },
+    VEX: { id: "VEX", name: "VEX", company: "VEX Robotics" },
+    GOBILDA: { id: "GOBILDA", name: "goBILDA", company: "goBILDA" },
+    MCMASTER: { id: "MCMASTER", name: "McMaster-Carr", company: "McMaster-Carr" }
+} as const satisfies Record<string, Vendor>;
+
+export type VendorId = keyof typeof VENDORS;
+
+/** A part set's vendor enum, `enumName`, offering `ids` in that order. */
+export function vendorEnum(enumName: string, ids: readonly VendorId[]): Enum {
+    return new Enum(
+        enumName,
+        [...ids],
+        Object.fromEntries(ids.map((id) => [id, VENDORS[id].name]))
+    );
+}

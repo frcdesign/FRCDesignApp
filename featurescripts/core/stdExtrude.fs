@@ -499,7 +499,8 @@ export function transformDefintionForNewExtrude(definition is map, entities is Q
 export function stdNewExtrudeEditLogic(context is Context, id is Id, oldDefinition is map, definition is map,
     specifiedParameters is map, hiddenBodies is Query) returns map
 {
-    const entities = getEntitiesToUse(context, definition);
+    // Not set until there's a location to sketch the profile at
+    const entities = definition.entities == undefined ? qNothing() : getEntitiesToUse(context, definition);
     const extrudeAxis = isQueryEmpty(context, entities) ? undefined :
         // fs check: ignore unknown-key (std's extrude sets transform for pattern instances; undefined is no transform)
         computeProfilePlaneNormal(context, definition, qNthElement(entities, 0), definition.transform);

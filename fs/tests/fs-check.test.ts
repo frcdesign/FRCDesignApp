@@ -81,7 +81,7 @@ it("check notes wording, and fails on a strings file which is out of date", asyn
     expect(await main(["check"])).toBe(0);
     expect(capsys.readouterr().out).not.toContain("[wording-period]");
     expect(await main(["check", "--wording"])).toBe(0);
-    expect(capsys.readouterr().out).toContain('info: "Select an edge" doesn\'t end with a period. [wording-period]');
+    expect(capsys.readouterr().out).toContain('info: error message "Select an edge" doesn\'t end with a period. [wording-period]');
 
     const ignored = feature("Select an edge").replace("{ throw", "// fs check: ignore wording (why)\n    { throw");
     writeFile(`${repo}/featurescripts/feature.fs`, ignored);

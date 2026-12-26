@@ -3,21 +3,24 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "released/belt/robotBeltTables.gen.fs", version : "");
 
-export predicate beltTablePredicate(definition is map)
-{
-    annotation { "Name" : "Belt table", "Lookup Table" : beltTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-    definition.beltPath is LookupTablePath;
-}
+/**
+ * A custom belt width's bounds: a belt's width, when its table's Belt width is Custom.
+ */
+export const BELT_WIDTH_BOUNDS = { (meter) : [1e-4, 0.015, 500], (inch) : 0.5, (millimeter) : 15 } as LengthBoundSpec;
 
-export predicate doubleBeltTablePredicate(definition is map)
-{
-    annotation { "Name" : "Double belt table", "Lookup Table" : doubleBeltTable, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-    definition.doubleBeltPath is LookupTablePath;
-}
+/**
+ * A belt table's supplier for a belt of the feature's own (its Custom belt parameters), as `robotBeltTables.ts`'s
+ * `CUSTOM_SUPPLIER`.
+ */
+export const CUSTOM_BELT_SUPPLIER = "Custom";
 
+/**
+ * Whether a belt table's path is to a Custom belt, whose type, width, and teeth are the feature's own (its Custom belt
+ * parameters), rather than a supplier's, which are the table's.
+ */
 export function hasCustomTeeth(path is LookupTablePath)
 {
-    return path.supplier == "Custom";
+    return path.supplier == CUSTOM_BELT_SUPPLIER;
 }
 
 /**
@@ -30,8 +33,8 @@ export function getCurrentBeltOptionsArray(tableAndPath is map)
     {
         return undefined;
     }
-    // Follow the path to the teeth node, whose entries are the belts
-    var node = tableAndPath.table;
+    // Follow the path to the teeth node, whose entries are the belts (in the full table, for a size's)
+    var node = tableAndPath.optionsTable ?? tableAndPath.table;
     while (node.name != "teeth")
     {
         node = node.entries[path[node.name]];
@@ -45,24 +48,37 @@ export function getCurrentBeltOptionsArray(tableAndPath is map)
 }
 
 /**
- * Extracts a belt value from a given tableAndPath.
+ * The belt chosen in a table (`tableAndPath`'s `table`, at its `path`), with what the table leaves to the feature from
+ * `tableAndPath`: its `customType`, `customWidth`, and `customTeeth`, for a custom belt (or a custom width).
  */
 export function getBeltValue(tableAndPath is map)
 {
-    return getLookupTable(tableAndPath.table, tableAndPath.path);
+    var value = getLookupTable(tableAndPath.table, tableAndPath.path);
+    value.beltType = value.beltType ?? tableAndPath.customType;
+    value.beltWidth = value.beltWidth ?? tableAndPath.customWidth;
+    value.beltTeeth = value.beltTeeth ?? tableAndPath.customTeeth;
+    return value;
 }
 
 /**
- * Returns the user's currently selected beltType. Used by Robot pulley.
- *
- * @returns {{
- *      @field beltTeeth {number} : The number of teeth of the currently selected belt.
- *              Note this should only be used for editing logic, as that makes definition.beltTeeth the source of truth.
- *      @field beltType {BeltType} :
- *      @field beltWidth {ValueWithUnits} :
- * }}
+ * A custom belt's `BeltType`.
  */
-export function getBeltTypeValue(definition is map) returns map
+export function getCustomBeltType(customBeltType is CustomBeltType) returns BeltType
 {
-    return getLookupTable(beltTypeTable, definition.beltTypePath);
+    return switch (customBeltType) {
+                CustomBeltType._5_MM_HTD : BeltType._5_MM_HTD,
+                CustomBeltType._3_MM_GT2 : BeltType._3_MM_GT2,
+                CustomBeltType._3_MM_HTD : BeltType._3_MM_HTD,
+                CustomBeltType._2_MM_GT2 : BeltType._2_MM_GT2
+            };
+}
+
+/**
+ * A belt of a custom width's Belt width: shown by the feature when its table's width is Custom (`showsCustomBelt`, in a
+ * hidden parameter set by editing logic, as the precondition can't read the table).
+ */
+export predicate customBeltWidthPredicate(definition is map)
+{
+    annotation { "Name" : "Belt width", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+    isLength(definition.customBeltWidth, BELT_WIDTH_BOUNDS);
 }

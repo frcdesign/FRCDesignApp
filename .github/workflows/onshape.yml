@@ -28,6 +28,8 @@ concurrency:
 permissions:
     # To push what releases record
     contents: write
+    # To see main's deploy finish
+    actions: read
 
 jobs:
     release:
@@ -89,6 +91,22 @@ jobs:
                   node-version: 22
                   cache: npm
             - run: npm ci
+            # Records go to the app this commit deploys: the one before it drops the fields it doesn't know
+            - name: Wait for production's deploy
+              timeout-minutes: 40
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  while true; do
+                      run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&head_sha=$GITHUB_SHA" \
+                          --jq '.workflow_runs[0] | if . == null then "none" else "\(.status) \(.conclusion)" end')
+                      echo "Deploy: $run"
+                      case "$run" in
+                          none | "completed success") break ;;
+                          completed*) echo "::error::Production didn't deploy. Deploy it, then run this again."; exit 1 ;;
+                      esac
+                      sleep 20
+                  done
             # Fails, once the rest are published, if an example is still empty; run it again once it's modeled
             # A FeatureScript's record goes to staging again too, with the example modeled since its soft release
             - name: Publish the soft releases, and post them to production

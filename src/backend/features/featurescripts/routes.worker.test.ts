@@ -116,6 +116,7 @@ describe("featurescripts routes", () => {
                 versionId: "v-1",
                 elementId: "e-belt"
             },
+            featureType: "robotBelt",
             name: "Robot belt",
             description: "Add a belt.",
             autoAssembly: false,

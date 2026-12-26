@@ -8,8 +8,9 @@
 import { zlibSync } from "fflate";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import { type CosmeticThread, threadAt, threadStrength } from "./cosmetic-thread.ts";
+import { type Drawing, drawManipulator, type Manipulator } from "./manipulators.ts";
 import { MATE_GLYPH, MATE_GLYPH_REACH } from "./mate-glyph.ts";
-import { type Color, EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
+import { type Color, EDGE_COLOR, type PartMesh, type Primitive } from "./part-mesh.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
 export const VIEWS: Record<string, Vec3> = {
@@ -56,12 +57,32 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 
 /**
  * The part drawn from `view`, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
- * translucent layer over the last, so what's inside the part shows. With `mateScale`, its mate
- * connectors are drawn over it, that many times the size Onshape draws them.
+ * translucent layer over the last, so what's inside the part shows, unless they're `occluded`. With `mateScale`, its mate
+ * connectors are drawn over it, that many times the size Onshape draws them, and so are `manipulators`, over those. It's
+ * fitted to `fitted` instead when that's given, which holds an animation's frames still.
  */
-export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, mateScale = 0): Image {
+export function render(
+    mesh: PartMesh,
+    view = "iso",
+    width = 640,
+    height = width,
+    supersample = 3,
+    mateScale = 0,
+    fitted?: PartMesh,
+    manipulators: readonly Manipulator[] = []
+): Image {
     const { highlights } = mesh;
-    if (highlights === undefined) return draw(mesh, mesh, view, width, height, supersample, mateScale);
+    const placed = (part: PartMesh) => {
+        // Room for a mate connector at the part's very edge
+        const glyphRoom = part.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
+        return projection(part, view, width * supersample, height * supersample, glyphRoom, manipulators, mateScale * supersample);
+    };
+    if (highlights === undefined) {
+        const frame = placed(fitted ?? mesh);
+        const image = draw(mesh, frame, width, height, supersample, mateScale);
+        drawManipulators(image, frame, supersample, mateScale, manipulators);
+        return image;
+    }
     const all: PartMesh = {
         ...mesh,
         primitives: [...mesh.primitives, ...highlights.primitives],
@@ -78,11 +99,13 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         };
         layers.set(key, { color, drawn });
     }
-    const image = draw(mesh, all, view, width, height, supersample, mateScale);
+    const frame = placed(fitted ?? all);
+    const image = draw(mesh, frame, width, height, supersample, mateScale);
     for (const { color, drawn } of layers.values()) {
         const edgeColor = color.map((c) => c * 0.6) as Color;
-        blend(image, draw(drawn, all, view, width, height, supersample, mateScale, edgeColor), color[3]);
+        blend(image, draw(drawn, frame, width, height, supersample, mateScale, edgeColor, highlights.occluded ? mesh.primitives : []), color[3]);
     }
+    drawManipulators(image, frame, supersample, mateScale, manipulators);
     return image;
 }
 
@@ -98,20 +121,22 @@ function blend(image: Image, over: Image, opacity: number): void {
     }
 }
 
-/** `mesh`'s primitives, edges and mate connectors, at the fit of `fitted`'s. */
-function draw(
-    mesh: PartMesh,
+type Projection = ReturnType<typeof projection>;
+
+/**
+ * How `fitted` is placed on an image: the view's axes, its scale, and where a point of the part goes, nearer larger. It
+ * leaves room for `manipulators`, `pixel` samples to each of theirs.
+ */
+export function projection(
     fitted: PartMesh,
     view: string,
-    width: number,
-    height: number,
-    supersample: number,
-    mateScale: number,
-    edgeColor = EDGE_COLOR
-): Image {
+    nx: number,
+    ny: number,
+    glyphRoom = 0,
+    manipulators: readonly Manipulator[] = [],
+    pixel = 0
+) {
     const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
-    const nx = width * supersample;
-    const ny = height * supersample;
     // Fitted to the outline, not the bounding box, whose corners reach past a round part's
     const outline = { minAcross: Infinity, maxAcross: -Infinity, minUp: Infinity, maxUp: -Infinity };
     const extend = (point: Vec3) => {
@@ -127,25 +152,114 @@ function draw(
         for (let i = 0; i < positions.length; i += 3) extend([positions[i]!, positions[i + 1]!, positions[i + 2]!]);
     }
     for (const polyline of fitted.edges) polyline.forEach(extend);
-    const { minAcross, maxAcross, minUp, maxUp } = Number.isFinite(outline.minAcross)
-        ? outline
-        : { minAcross: -1, maxAcross: 1, minUp: -1, maxUp: 1 };
-    // Room for a mate connector at the part's very edge
-    const glyphRoom = fitted.mateConnectors.length ? MATE_GLYPH_REACH * mateScale * supersample : 0;
-    const fit = Math.min(
-        (nx * (1 - 2 * Math.max(MARGIN, glyphRoom / nx))) / Math.max(maxAcross - minAcross, 1e-9),
-        (ny * (1 - 2 * Math.max(MARGIN, glyphRoom / ny))) / Math.max(maxUp - minUp, 1e-9)
-    );
-    const [lo, hi] = mesh.bounds;
+    if (!Number.isFinite(outline.minAcross)) Object.assign(outline, { minAcross: -1, maxAcross: 1, minUp: -1, maxUp: 1 });
+    const fitOf = ({ minAcross, maxAcross, minUp, maxUp }: typeof outline) =>
+        Math.min(
+            (nx * (1 - 2 * Math.max(MARGIN, glyphRoom / nx))) / Math.max(maxAcross - minAcross, 1e-9),
+            (ny * (1 - 2 * Math.max(MARGIN, glyphRoom / ny))) / Math.max(maxUp - minUp, 1e-9)
+        );
+    let fit = fitOf(outline);
+    // A manipulator's size is in pixels, so what it covers of the part changes with the fit
+    const part = { ...outline };
+    for (let pass = 0; manipulators.length > 0 && pass < 6; pass++) {
+        Object.assign(outline, part);
+        for (const { strokes, dots } of manipulatorDrawings(manipulators, toward, pixel / fit)) {
+            for (const { lines } of strokes) for (const [a, b] of lines) [a, b].forEach(extend);
+            for (const { at } of dots) extend(at);
+        }
+        fit = fitOf(outline);
+    }
+    const [lo, hi] = fitted.bounds;
     const center = scale(add(lo, hi), 0.5);
-    const middleAcross = (minAcross + maxAcross) / 2;
-    const middleUp = (minUp + maxUp) / 2;
+    const middleAcross = (outline.minAcross + outline.maxAcross) / 2;
+    const middleUp = (outline.minUp + outline.maxUp) / 2;
     const toScreen = (p: Vec3): Vec3 => [
         (dot(p, right) - middleAcross) * fit + nx / 2,
         ny / 2 - (dot(p, up) - middleUp) * fit,
         // Nearer is larger
         dot(sub(p, center), toward)
     ];
+    return { right, up, toward, fit, toScreen };
+}
+
+function manipulatorDrawings(manipulators: readonly Manipulator[], toward: Vec3, pixel: number): Drawing[] {
+    return manipulators.map((manipulator) => drawManipulator(manipulator, { forward: scale(toward, -1), pixel }));
+}
+
+/** Draws manipulators over a finished image, `mateScale` times the size Onshape draws them. */
+function drawManipulators(image: Image, { toward, fit: sampled, toScreen }: Projection, supersample: number, mateScale: number, manipulators: readonly Manipulator[]): void {
+    if (!manipulators.length || mateScale <= 0) return;
+    const { width, height, pixels, alpha } = image;
+    const fit = sampled / supersample;
+    const place = (p: Vec3): [number, number] => {
+        const [x, y] = toScreen(p);
+        return [x / supersample, y / supersample];
+    };
+    const paint = (index: number, color: readonly number[], coverage: number) => {
+        const above = color[3]! * coverage;
+        const below = alpha[index]! * (1 - above);
+        if (above <= 0) return;
+        for (let k = 0; k < 3; k++) pixels[index * 3 + k] = (color[k]! * above + pixels[index * 3 + k]! * below) / (above + below);
+        alpha[index] = above + below;
+    };
+    // Onshape's lines and points fade over two pixels, one either side of their edge
+    const covers = (inside: number) => {
+        const t = clamp((inside + 1) / 2);
+        return t * t * (3 - 2 * t);
+    };
+    const drawings = manipulatorDrawings(manipulators, toward, mateScale / fit);
+    const shapes = drawings.flatMap(({ strokes, dots }) => [...strokes, ...dots]).sort((a, b) => a.order - b.order);
+    for (const shape of shapes) {
+        if ("at" in shape) {
+            const [x, y] = place(shape.at);
+            const radius = (shape.diameter * mateScale) / 2;
+            for (const [color, reach] of [[shape.ring, radius], [shape.disc, radius / 2]] as const) {
+                eachPixel(width, height, [x - reach - 1, x + reach + 1], [y - reach - 1, y + reach + 1], (index, gx, gy) => {
+                    paint(index, color, covers(reach - Math.hypot(gx - x, gy - y)));
+                });
+            }
+            continue;
+        }
+        // Each pixel once, by the line covering it most, as an outline's lines overlap at their corners
+        const coverage = new Map<number, number>();
+        const half = (shape.width * mateScale) / 2;
+        for (const [a, b] of shape.lines) {
+            const [[ax, ay], [bx, by]] = [place(a), place(b)];
+            const length = Math.hypot(bx - ax, by - ay);
+            if (length < 1e-9) continue;
+            const reach = half + 1;
+            eachPixel(width, height, [Math.min(ax, bx) - reach, Math.max(ax, bx) + reach], [Math.min(ay, by) - reach, Math.max(ay, by) + reach], (index, gx, gy) => {
+                // Square ended, as Onshape draws each line
+                const along = ((gx - ax) * (bx - ax) + (gy - ay) * (by - ay)) / length;
+                const aside = Math.abs((gx - ax) * (by - ay) - (gy - ay) * (bx - ax)) / length;
+                const covered = covers(half - aside) * clamp(Math.min(along, length - along) + 1);
+                if (covered > (coverage.get(index) ?? 0)) coverage.set(index, covered);
+            });
+        }
+        for (const [index, covered] of coverage) paint(index, shape.color, covered);
+    }
+}
+
+/** Calls `visit` with each pixel in a box, and its middle. */
+function eachPixel(width: number, height: number, [left, right]: [number, number], [top, bottom]: [number, number], visit: (index: number, x: number, y: number) => void): void {
+    for (let y = Math.max(Math.floor(top), 0); y <= Math.min(Math.ceil(bottom), height - 1); y++) {
+        for (let x = Math.max(Math.floor(left), 0); x <= Math.min(Math.ceil(right), width - 1); x++) visit(y * width + x, x + 0.5, y + 0.5);
+    }
+}
+
+/** `mesh`'s primitives, edges and mate connectors, but for what `occluders`, not drawn, hide. */
+function draw(
+    mesh: PartMesh,
+    { right, up, toward, fit, toScreen }: Projection,
+    width: number,
+    height: number,
+    supersample: number,
+    mateScale: number,
+    edgeColor = EDGE_COLOR,
+    occluders: readonly Primitive[] = []
+): Image {
+    const nx = width * supersample;
+    const ny = height * supersample;
 
     const image = new Float32Array(nx * ny * 3);
     const covered = new Uint8Array(nx * ny);
@@ -158,7 +272,9 @@ function draw(
     // Depth first, so only each sample's nearest triangle is shaded
     const nearest = new Int32Array(nx * ny).fill(-1);
     const triangles: { a: number; b: number; c: number; surface: Surface }[] = [];
-    for (const { color, positions, normals, indices, thread } of mesh.primitives) {
+    const occluding = new Set(occluders);
+    for (const primitive of [...occluders, ...mesh.primitives]) {
+        const { color, positions, normals, indices, thread } = primitive;
         const count = positions.length / 3;
         const surface: Surface = {
             // Lit in linear light
@@ -171,6 +287,9 @@ function draw(
             // A turn's height on the image, in pixels
             strength: thread ? threadStrength((thread.pitch * fit * Math.hypot(dot(thread.axis, right), dot(thread.axis, up))) / supersample) : 0
         };
+        const occludes = occluding.has(primitive);
+        // Set back a little, so highlighting one of the part's own faces shows
+        const setBack = occludes ? 2 / fit : 0;
         const { x: sx, y: sy } = surface;
         const sz = new Float64Array(count);
         for (let i = 0; i < count; i++) {
@@ -197,11 +316,11 @@ function draw(
                     const w1 = ((cx - gx) * (ay - gy) - (cy - gy) * (ax - gx)) / area;
                     const w2 = 1 - w0 - w1;
                     if (w1 < -1e-6 || w2 < -1e-6) continue;
-                    const depth = w0 * az + w1 * bz + w2 * cz;
+                    const depth = w0 * az + w1 * bz + w2 * cz - setBack;
                     const index = y * nx + x;
                     if (!(depth > depths[index]!)) continue;
                     depths[index] = depth;
-                    nearest[index] = id;
+                    nearest[index] = occludes ? -1 : id;
                 }
             }
         }

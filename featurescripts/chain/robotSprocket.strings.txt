@@ -2,7 +2,7 @@ Generated from robotSprocket.fs by `fs gen` -- DO NOT EDIT
 
 Robot sprocket
 ==============
-Create #25, #35, and 8mm sprockets.
+Create #25, #25H, #35, and 8mm sprockets.
 See also the Robot chain FeatureScript, which works with this feature directly.
 FeatureScript by Alex Kempen.
 
@@ -10,8 +10,16 @@ Dialog
     Unit system: Inch | Metric
     Creation method: Manual | Chain
     Sketch point to place sprocket
+    Curved chain faces or mate connectors
+    Library sprocket
+        "Model a simple body for one of FRCDesignLib's sprockets, which FRCDesign's Auto Assembly swaps for the part."
+    [Library sprocket]
+        Sprocket: Vendor | Bore | Chain type | Teeth
+        Vendor and bore: Vendor | Bore
+        Show preview
+            "Draw the parts FRCDesign's Auto Assembly will insert, while this dialog is open."
     [Sprocket]
-        Chain type: #25 | #35 | 8mm (05B)
+        Chain type: #25 | #25H | #35 | 8mm (05B)
         Teeth
     Starting offset
     [Starting offset]
@@ -20,8 +28,6 @@ Dialog
         Start offset reference
         Reference entity
             "A reference point, planar edge, or plane to measure the offset from."
-    Curved chain faces or mate connectors
-        "A Robot chain's faces around its sprockets, or its mate connectors: a sprocket is made for each."
     Add bore
     [Add bore]
         Bore: Hex | Round | Spline
@@ -40,11 +46,14 @@ Dialog
         Profile offset
         Opposite direction
         Add mate connectors
+        Allow simplification
+            "Build less while the Part Studio's Simplified configuration is on."
 
 Messages
     error:   Select a Robot chain's curved faces or mate connectors.
     error:   Select a curved face or mate connector of a chain made by Robot chain.
     error:   The selection is around one of the chain's idlers, not a sprocket.
+    error:   <vendor name> has no <teeth>T <chain name> sprocket with a <bore> bore: <it has no <chain name> sprockets with that bore.|its <chain name> ones have <value>.>
 
 Messages from chain/chainCommon.fs
     error:   The profile offset is too large for this chain.

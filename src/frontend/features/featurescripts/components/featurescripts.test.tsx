@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen, waitFor, within } from "@testing-library/react";
+import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { onlineManager } from "@tanstack/react-query";
 import {
@@ -16,6 +16,7 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
+import { UtilityTab } from "../../../lib/app-tab";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { updateUiState } from "../../../lib/ui-state";
 import {
@@ -43,6 +44,11 @@ vi.mock("../../../lib/api-client", () => ({
 vi.mock("../../../lib/library", () => ({
     useLibraryId: () => DEFAULT_LIBRARY
 }));
+const navigateToTab = vi.hoisted(() => vi.fn());
+vi.mock("../../../lib/tabs", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../../../lib/tabs")>()),
+    useNavigateToTab: () => navigateToTab
+}));
 // Opened through Mantine's modals, which these renders have no provider for.
 const openFeatureScriptMenu = vi.hoisted(() => vi.fn());
 vi.mock("../open-featurescript-menu", () => ({ openFeatureScriptMenu }));
@@ -59,6 +65,7 @@ const FRAME: FeatureScriptOut = {
     id: "frame",
     elementId: "e-frame",
     addedFrom: { documentId: "frontend", versionId: "v-1", elementId: "e-frame" },
+    featureType: "robotFrame",
     name: "Robot frame",
     description: "Add tube along an edge.\nOr extrude it from a point.",
     autoAssembly: false,
@@ -182,6 +189,40 @@ describe("FeatureScriptMenu", () => {
             "_blank"
         );
     });
+
+    it("gives tips for a feature that has them, showing a parameter they name in its dialog, and none for others", async () => {
+        const user = userEvent.setup();
+        renderMenu(FRAME);
+        await user.hover(screen.getByText("Tie holes to end"));
+        expect(
+            await screen.findByRole("img", { name: "Tie holes to end" })
+        ).toBeTruthy();
+
+        cleanup();
+        renderMenu({ ...FRAME, featureType: "robotSpacer" });
+        expect(screen.queryByText("Tips")).toBeNull();
+    });
+
+    it("explains Auto Assembly where it places a feature's parts, and opens it from an assembly", async () => {
+        const user = userEvent.setup();
+        const notice = "Auto assembly enabled";
+        useOnshapeLaunch.setState(PART_STUDIO);
+        renderMenu(FRAME);
+        expect(screen.queryByText(notice)).toBeNull();
+
+        cleanup();
+        renderMenu({ ...FRAME, autoAssembly: true });
+        expect(screen.getByText(notice)).toBeTruthy();
+        expect(
+            screen.queryByRole("button", { name: "Auto Assembly" })
+        ).toBeNull();
+
+        cleanup();
+        useOnshapeLaunch.setState(ASSEMBLY);
+        renderMenu({ ...FRAME, autoAssembly: true });
+        await user.click(screen.getByRole("button", { name: "Auto Assembly" }));
+        expect(navigateToTab).toHaveBeenCalledWith(UtilityTab.AUTO_ASSEMBLY);
+    });
 });
 
 function feature(
@@ -197,6 +238,7 @@ function feature(
             versionId: "v-1",
             elementId: `e-${id}`
         },
+        featureType: id,
         name,
         description: `${name}.`,
         autoAssembly: false,
@@ -336,6 +378,16 @@ describe("FeatureScriptList", () => {
         expect(
             await screen.findByText("Auto Assembly can place its parts.")
         ).toBeTruthy();
+    });
+
+    it("marks a feature for both programs, and no other", async () => {
+        renderList([], { features: [FRAME, { ...FRAME, id: "rib", featureType: "quickRib", name: "Quick rib" }] });
+
+        const rowOf = (name: string) =>
+            within(screen.getByText(name).closest("tr")!);
+        await screen.findByText("Robot frame");
+        expect(rowOf("Robot frame").getByText("FTC")).toBeTruthy();
+        expect(rowOf("Quick rib").queryByText("FTC")).toBeNull();
     });
 
     it("leaves a hidden feature out for users, and shows it marked to the owner", async () => {

@@ -22,6 +22,10 @@ Since v3.0.0 (`fs changes robotShaft`).
   custom ones.").
 - Shaft asks no question with one answer: a level with one option is gone (as AndyMark's Churro size, Swyft's type
   and size, and FTC's AndyMark's type). Existing documents' shafts still resolve.
+- Its lookup tables' levels default to their first options, where Onshape picked the first in sorted order: FRC shafts
+  default to WCP's rounded hex (was AndyMark's), REV's to rounded hex (was MAXSpline), Swyft's to 7075 (was 6061), and
+  FTC shafts to goBILDA's 8 mm REX (e-clip) in stainless steel (was AndyMark's); M3 and M4 tapped holes to coarse
+  threads (was fine), and clearance holes to a free fit (was close). Shafts already made keep their choices.
 
 ## Strings
 

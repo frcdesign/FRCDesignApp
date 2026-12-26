@@ -16,6 +16,8 @@ which this writeup doesn't repeat.
 
 Since v1.0.0 (`fs changes robotNutStrip`).
 
+- FRC nut strips default to WCP's (was Last Anvil's, the first in sorted order). Nut strips already made keep their
+  choices.
 - Start offset and End offset (along an edge) extend the nut strip past the edge's ends, and move them in with
   Opposite direction: the other way around from before, so an existing nut strip with an offset gets longer where it
   got shorter. Turned on, each is still set to the distance from its end to the closest hole, now with Opposite

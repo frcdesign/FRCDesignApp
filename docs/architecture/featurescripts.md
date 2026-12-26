@@ -6,7 +6,7 @@ A tab of the app, beside the libraries, that lists the released FeatureScripts
 in the public frontend document (`frontend` in `fs.toml`),
 grouped by category, such as Lightening or Parts. It shows each one by its icon and name, lets a
 signed-in person save it, opens it onto
-its example Part Studio's thumbnail as a hero image, adds its feature to the
+its example's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
 GitHub, and takes feedback on it, as a part's **Report an issue** does. A
 library part an admin links to a released feature points at that feature
@@ -28,8 +28,9 @@ tables, metrics or pages.
 It is not:
 
 - **Documentation.** A feature shows its own `"Feature Type Description"`,
-  without its credit line. Documentation in the app is a later project, and
-  `featurescripts.description` is where it would hang from.
+  without its credit line, and a few tips on what people miss. Documentation in
+  the app is a later project, and `featurescripts.description` is where it would
+  hang from.
 - **The custom toolbar.** Onshape refuses every toolbar call from the app's
   token ([ONSHAPE.md](../ONSHAPE.md#custom-toolbar)), so the app adds a feature
   to a Part Studio rather than a tool to someone's toolbar.
@@ -42,7 +43,8 @@ It is not:
   is what was released: its record's `source`.
 - The list is the records not deprecated. The app calls Onshape for none of
   it.
-- An example is a Part Studio in the **frontend**, found by `findExample` alone,
+- An example is in code, and its record brings its pictures alone, or it is a
+  Part Studio in the **frontend**, found by `findExample` alone,
   and named by the feature's record. A `branch` record keeps the example the
   row shows.
 - An icon is stored under its SVG's hash, so its url never changes and one
@@ -51,7 +53,8 @@ It is not:
   description.
 - An icon is only ever shown as an image, never inlined into the page.
 - An example's thumbnail is stored under the example's element and
-  microversion, and is live while a `featurescripts` row names it.
+  microversion, or for one in code the feature's own element and the pictures'
+  hash, and is live while a `featurescripts` row names it.
 - A feature add is never a use: it writes no library rollup, and a use never
   writes a FeatureScripts rollup.
 - A feature add is recorded once, in the background, after Onshape accepted
@@ -82,9 +85,19 @@ It is not:
   reorder tabs ([ONSHAPE.md](../ONSHAPE.md#documents-workspaces-versions-and-microversions)), so folders couldn't be
   kept from code. `categories.ts` is reviewed like any change and needs no
   load: a category is a message, so its name is translated as the rest are.
+- **Tips are in source.** They are the app's own messages, by the feature's type
+  (`tips.ts` in the frontend), so they are reviewed and translated as the rest
+  are, and rewording one needs no release. Each is a line over pictures, which
+  `npm run tips` draws from the features themselves, as it does the dialog a
+  parameter named in one shows on hover. They describe the latest release, so
+  one about a new option waits for it.
 - **The example in the record.** `fs` already reads the frontend to find the
   example, so it renders the thumbnails and posts them. The app calls Onshape
   for nothing, and has no load to run, claim or report.
+- **Examples in code.** A Part Studio per feature is upkeep by hand, and a
+  release waits for it. A scene beside the feature is reviewed with it, tested,
+  and drawn offline by `fs`. The app then has no example to open, which matters
+  less than its picture. The Part Studios stay for features not moved yet.
 - **A thumbnail is never required.** A first release makes its example empty,
   to be modeled before it is hard, so its picture is worth nothing yet. The
   feature is listed without one, and `fs publish` brings the modeled one.

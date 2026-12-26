@@ -150,6 +150,7 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         modelOf(args[0]).abort(idParts(args[1]));
         return undefined;
     });
+    set("getLastActiveId", (_, args) => new FSArray([...modelOf(args[0]).activeFeature()]));
     set("functionGetFeatureStatus", (_, args) => {
         return modelOf(args[0]).statuses.get(keyOfId(idParts(args[1]))) ?? FSMap.of([["statusType", "OK"], ["statusEnum", "NO_ERROR"]]);
     });
@@ -168,7 +169,6 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         "recordQuery",
         "setFeatureHiddenParameters",
         "skipOrderDisambiguation",
-        "addManipulators",
         "addReferenceCSysFrame",
         "setPatternData",
         "setFeaturePatternInstanceData",
@@ -176,6 +176,13 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
     ]) {
         set(name, noop);
     }
+    set("addManipulators", (_, args) => {
+        const { manipulators } = modelOf(args[0]);
+        const key = keyOfId(idParts(args[1]));
+        const added = definitionOf(args).sortedItems().map(([name, manipulator]) => [String(untag(name)), untag(manipulator) as FSMap] as const);
+        manipulators.set(key, new Map([...(manipulators.get(key) ?? []), ...added]));
+        return undefined;
+    });
     set("clearFeatureStatus", (_, args) => {
         const model = modelOf(args[0]);
         const key = keyOfId(idParts(args[1]));

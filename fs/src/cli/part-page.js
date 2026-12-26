@@ -1,7 +1,7 @@
 // The parts viewer's script (part-page.ts), run after three.js and its OrbitControls load
 (function () {
   const $ = (id) => document.getElementById(id);
-  const state = { index: -1, edges: true, mates: true, selected: -1, hovered: -1, data: null, view: "iso" };
+  const state = { index: -1, edges: true, mates: true, manipulators: true, selected: -1, hovered: -1, data: null, view: "iso" };
   const stage = $("stage"), status = $("status");
   const fail = (message) => { status.hidden = false; status.textContent = message; };
   if (!window.THREE || !THREE.OrbitControls) { fail("three.js didn't load."); return; }
@@ -15,6 +15,9 @@
   // The view cube draws over the part, so each frame clears once
   renderer.autoClear = false;
   stage.insertBefore(renderer.domElement, stage.firstChild);
+  const overlay = document.createElement("canvas");
+  overlay.style.pointerEvents = "none";
+  renderer.domElement.after(overlay);
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 100);
   camera.up.set(0, 0, 1);
@@ -39,6 +42,7 @@
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
+    overlay.width = Math.round(w * renderer.getPixelRatio()); overlay.height = Math.round(h * renderer.getPixelRatio());
     const aspect = w / Math.max(h, 1), half = size * 0.6;
     camera.left = -half * aspect; camera.right = half * aspect; camera.top = half; camera.bottom = -half;
     camera.near = -size * 50; camera.far = size * 50;
@@ -124,6 +128,9 @@
     state.selected = -1;
     state.hovered = -1;
     notice(null);
+    held = null;
+    waiting = null;
+    over = { index: -1, point: -1 };
     const entry = entries[index];
     document.querySelectorAll(".item").forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.index) === index)));
     const current = document.querySelector(`.item[data-index="${index}"]`);
@@ -134,6 +141,14 @@
       else if (at.bottom > box.bottom) items.scrollTop += at.bottom - box.bottom;
     }
     $("step").textContent = `${index + 1} / ${entries.length}`;
+    build(entry);
+    controls.target.copy(center);
+    view(state.view, { fit: true });
+    store.set("fs-render-config", entry.key);
+  }
+
+  // Makes an entry's part, without moving the view
+  function build(entry) {
     if (part) { scene.remove(part); part.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
     part = new THREE.Group();
     const mesh = entry.mesh;
@@ -192,11 +207,148 @@
     const lo = new THREE.Vector3(...mesh.bounds[0]), hi = new THREE.Vector3(...mesh.bounds[1]);
     size = hi.clone().sub(lo).length() || 0.01;
     center = lo.clone().add(hi).multiplyScalar(0.5);
-    controls.target.copy(center);
-    view(state.view, { fit: true });
+    $("manipulators").hidden = !(entry.manipulators || []).length;
     sheet(entry);
-    store.set("fs-render-config", entry.key);
   }
+
+  // A feature's manipulators, as Onshape draws them and drags them (MANIPULATORS, from manipulators.ts)
+  let held = null, over = { index: -1, point: -1 }, waiting = null, sending = false;
+  const shown = () => {
+    const entry = state.manipulators && state.data && state.data.parts[state.index];
+    return (entry && entry.manipulators) || [];
+  };
+  const vec = (v) => [v.x, v.y, v.z];
+  const lookFrom = () => ({ forward: vec(camera.getWorldDirection(new THREE.Vector3())), pixel: (camera.top - camera.bottom) / camera.zoom / Math.max(stage.clientHeight, 1) });
+  const place = (p) => { const v = new THREE.Vector3(...p).project(camera); return [((v.x + 1) / 2) * stage.clientWidth, ((1 - v.y) / 2) * stage.clientHeight]; };
+  const darkMode = matchMedia("(prefers-color-scheme: dark)");
+  const theme = () => document.documentElement.dataset.theme || (darkMode.matches ? "dark" : "light");
+  const ink = ([r, g, b, a]) => `rgb(${r * 255} ${g * 255} ${b * 255} / ${a})`;
+
+  function drawManipulators() {
+    const g = overlay.getContext("2d"), ratio = renderer.getPixelRatio();
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, stage.clientWidth, stage.clientHeight);
+    const all = shown();
+    if (!all.length) return;
+    camera.updateMatrixWorld();
+    const look = lookFrom(), shapes = [];
+    const add = (manipulator, manipulatorState, point) => {
+      const { strokes, dots } = MANIPULATORS.drawManipulator(manipulator, look, manipulatorState, theme(), point);
+      shapes.push(...strokes, ...dots);
+    };
+    all.forEach((manipulator, i) => {
+      const rest = i === over.index ? "hovered" : "idle";
+      if (!held || !held.moved || held.key !== manipulator.key) { add(manipulator, rest, i === over.index ? over.point : -1); return; }
+      // Where the part has it, once it's been rebuilt since the drag began
+      if (held.rebuilt && !held.released) add(manipulator, "locked", -1);
+      add(held.drag.manipulator, held.released ? rest : "dragged", -1);
+    });
+    for (const shape of shapes.sort((a, b) => a.order - b.order)) {
+      if (shape.lines) {
+        g.beginPath();
+        for (const [a, b] of shape.lines) { g.moveTo(...place(a)); g.lineTo(...place(b)); }
+        g.strokeStyle = ink(shape.color);
+        g.lineWidth = shape.width;
+        g.stroke();
+        continue;
+      }
+      for (const [color, radius] of [[shape.ring, shape.diameter / 2], [shape.disc, shape.diameter / 4]]) {
+        g.beginPath();
+        g.arc(...place(shape.at), radius, 0, 2 * Math.PI);
+        g.fillStyle = ink(color);
+        g.fill();
+      }
+    }
+  }
+
+  function inside([x, y], corners) {
+    const sides = corners.map(place).map(([ax, ay], i, all) => {
+      const [bx, by] = all[(i + 1) % all.length];
+      return (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+    });
+    return sides.every((side) => side >= 0) || sides.every((side) => side <= 0);
+  }
+
+  // The manipulator, and of one with points, the point, under a place on the canvas
+  function manipulatorAt(at) {
+    const all = shown(), look = lookFrom();
+    for (let index = all.length - 1; index >= 0; index--) {
+      const { grab, dots } = MANIPULATORS.drawManipulator(all[index], look);
+      if (grab && inside(at, grab)) return { index, point: -1 };
+      const dot = dots.find((each) => each.index !== undefined && Math.hypot(...place(each.at).map((c, i) => c - at[i])) <= each.diameter / 2);
+      if (dot) return { index, point: dot.index };
+    }
+    return { index: -1, point: -1 };
+  }
+
+  function mouseRay([x, y]) {
+    ray.setFromCamera({ x: (x / stage.clientWidth) * 2 - 1, y: -(y / stage.clientHeight) * 2 + 1 }, camera);
+    return { origin: vec(ray.ray.origin), direction: vec(ray.ray.direction) };
+  }
+
+  // Asks `fs run --live` for the part a change makes: one change at a time, then only the latest of those since
+  async function change(manipulator) {
+    if (!state.data.live) return;
+    waiting = manipulator;
+    if (sending) return;
+    sending = true;
+    while (waiting) {
+      const body = JSON.stringify(waiting);
+      waiting = null;
+      let answer;
+      try {
+        answer = await (await fetch("change", { method: "POST", headers: { "Content-Type": "application/json" }, body })).json();
+      } catch (e) {
+        answer = { error: "fs run has stopped." };
+      }
+      if (answer.entry) {
+        state.data.parts[state.index] = answer.entry;
+        build(answer.entry);
+        if (held) held.rebuilt = true;
+      }
+      notice(answer.error ? esc(answer.error) : null);
+    }
+    sending = false;
+    if (held && held.released) held = null;
+  }
+
+  // Taken before OrbitControls sees them, so a drag doesn't also turn the view
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target !== renderer.domElement || cubeFaceAt(...at(e)) >= 0) return;
+    const found = manipulatorAt(at(e));
+    if (found.index < 0) return;
+    e.stopPropagation();
+    stage.setPointerCapture(e.pointerId);
+    const manipulator = shown()[found.index];
+    held = { key: manipulator.key, point: found.point, manipulator, drag: MANIPULATORS.startDrag(manipulator, mouseRay(at(e))), x: e.clientX, y: e.clientY, moved: false };
+    over = found;
+  }, true);
+  stage.addEventListener("pointermove", (e) => {
+    if (held && !held.released) {
+      e.stopPropagation();
+      if (!held.drag || (!held.moved && Math.hypot(e.clientX - held.x, e.clientY - held.y) < 3)) return;
+      held.moved = true;
+      const from = JSON.stringify(held.drag.manipulator);
+      held.drag = MANIPULATORS.moveDrag(held.drag, mouseRay(at(e)), lookFrom(), { snap: !e.shiftKey });
+      if (JSON.stringify(held.drag.manipulator) !== from) change(held.drag.manipulator);
+      return;
+    }
+    if (e.buttons) return;
+    over = e.target === renderer.domElement && cubeFaceAt(...at(e)) < 0 ? manipulatorAt(at(e)) : { index: -1, point: -1 };
+  }, true);
+  const release = (e) => {
+    if (!held || held.released) return;
+    e.stopPropagation();
+    if (e.type === "pointerup" && !held.moved) {
+      const clicked = MANIPULATORS.clickManipulator(held.manipulator, held.point);
+      if (clicked) change(clicked);
+    }
+    // It stays where it was dropped until the part catches up
+    if (sending) held.released = true;
+    else held = null;
+  };
+  stage.addEventListener("pointerup", release, true);
+  stage.addEventListener("pointercancel", release, true);
 
   // Where the camera looks from, Z up, as Onshape names its views: Front looks along +Y
   const VIEWS = {
@@ -353,6 +505,7 @@
     $(name).setAttribute("aria-pressed", String(on));
     if (name === "edges" && edges) edges.visible = on;
     if (name === "mates" && mates) mates.visible = on;
+    if (name === "manipulators") { held = null; over = { index: -1, point: -1 }; }
     store.set("fs-render-" + name, on ? "1" : "0");
   }
 
@@ -387,12 +540,12 @@
   function start(data) {
     $("search").addEventListener("input", (e) => list(e.target.value));
     $("items").addEventListener("click", (e) => { const b = e.target.closest(".item"); if (b) show(Number(b.dataset.index)); });
-    for (const name of ["edges", "mates"]) if (store.get("fs-render-" + name) === "0") setToggle(name, false);
+    for (const name of ["edges", "mates", "manipulators"]) if (store.get("fs-render-" + name) === "0") setToggle(name, false);
     load(data);
-    (function loop(now) { swing(now || performance.now()); controls.update(); placeGlyphs(); draw(); requestAnimationFrame(loop); })();
+    (function loop(now) { swing(now || performance.now()); controls.update(); placeGlyphs(); draw(); drawManipulators(); requestAnimationFrame(loop); })();
   }
 
-  for (const name of ["edges", "mates"]) $(name).addEventListener("click", () => setToggle(name, !state[name]));
+  for (const name of ["edges", "mates", "manipulators"]) $(name).addEventListener("click", () => setToggle(name, !state[name]));
   $("home").addEventListener("click", () => { controls.target.copy(center); view("iso", { fit: true }); });
   $("prev").addEventListener("click", () => { if (state.data && state.data.parts.length) show(state.index - 1); });
   $("next").addEventListener("click", () => { if (state.data && state.data.parts.length) show(state.index + 1); });
@@ -415,13 +568,13 @@
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (e.buttons) return;
     const face = cubeFaceAt(...at(e));
-    const i = face >= 0 ? -1 : glyphAt(...at(e));
+    const i = face >= 0 || over.index >= 0 ? -1 : glyphAt(...at(e));
     if (face !== cubeHover) { cubeHover = face; paintCube(); }
     if (i !== state.hovered) { state.hovered = i; paintGlyphs(); }
-    renderer.domElement.style.cursor = face >= 0 || i >= 0 ? "pointer" : "";
+    renderer.domElement.style.cursor = face >= 0 || i >= 0 || over.index >= 0 ? "pointer" : "";
   });
   renderer.domElement.addEventListener("pointerleave", () => {
-    cubeHover = -1; state.hovered = -1; paintCube(); paintGlyphs();
+    cubeHover = -1; state.hovered = -1; if (!held) over = { index: -1, point: -1 }; paintCube(); paintGlyphs();
   });
   new ResizeObserver(resize).observe(stage);
 

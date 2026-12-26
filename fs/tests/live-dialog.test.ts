@@ -3,10 +3,12 @@
  * renders it, byte for byte.
  */
 
+import { mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { splitPage } from "../src/cli/audit.ts";
 import { loadConfig } from "../src/cli/config.ts";
@@ -14,6 +16,7 @@ import { dialogData, pageScript } from "../src/cli/live-dialog.ts";
 import { renderFeature } from "../src/cli/ui.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { basename } from "../src/util/path.ts";
+import { writeFile } from "./cli-helpers.ts";
 
 /** What clicking a control sets */
 const SETTING = /data-set='([^']*)' data-value='([^']*)'/g;
@@ -164,4 +167,87 @@ describe("live dialog", () => {
             expect(page).toContain("Distance between holes");
         }
     });
+
+    it("set by follows a lookup table a level at a time", () => {
+        // Its function reads only the belt's supplier, so only that's branched on, however many belts there are
+        repo = realpathSync.native(mkdtempSync(`${tmpdir()}/fs-dialog-`)).replace(/\\/g, "/");
+        writeFile(`${repo}/fs.toml`, `documents.backend = { role = "backend", url = "https://cad.onshape.com/documents/d/w/w" }\nstd = "${config.stdDir}"\n`);
+        writeFile(`${repo}/featurescripts/belt.fs`, CUSTOM_BELT_FEATURE);
+        const other = loadConfig(nodeFiles, repo);
+        const files = other.project(nodeFiles);
+        const path = `${repo}/featurescripts/belt.fs`;
+        const cases: Settings[] = [{}, { belt: "Custom" }, { belt: "WCP > 15 mm > 200T" }];
+        const [data, conditions] = dialogData(files, other.stdDir, path, null);
+        const leaf = (setting: string) => new Map([["v", setting]]);
+        expect(data.parameters.get("isCustomBelt")!.setBy).toEqual(
+            new Map<string, unknown>([
+                ["k", "belt"],
+                ["l", "supplier"],
+                ["b", new Map([["Custom", leaf("true")], ["WCP", leaf("false")]])]
+            ])
+        );
+        const drawn = runScript(pageScript(data, conditions), cases);
+        const rendered = cases.map((settings) => splitPage(renderFeature(files, other.stdDir, path, null, new Map(Object.entries(settings)))[0])[1]);
+        expect(drawn.map((result) => same(result.html))).toEqual(rendered.map(same));
+        expect(rendered.map((page) => page.includes("Belt teeth"))).toEqual([false, true, false]);
+    });
 });
+
+let repo: string | undefined;
+
+afterEach(() => {
+    if (repo) rmSync(repo, { recursive: true, force: true });
+    repo = undefined;
+});
+
+const CUSTOM_BELT_FEATURE = `FeatureScript 2960;
+import(path : "onshape/std/common.fs", version : "2960.0");
+
+export const beltTable = {
+        "name" : "supplier",
+        "displayName" : "Supplier",
+        "default" : "WCP",
+        "entries" : {
+            "Custom" : {},
+            "WCP" : {
+                "name" : "width",
+                "displayName" : "Width",
+                "default" : "9 mm",
+                "entries" : {
+                    "9 mm" : { "name" : "teeth", "displayName" : "Teeth", "default" : "100T", "entries" : { "100T" : {}, "200T" : {} } },
+                    "15 mm" : { "name" : "teeth", "displayName" : "Teeth", "default" : "100T", "entries" : { "100T" : {}, "200T" : {} } }
+                }
+            }
+        }
+    };
+
+export function isCustomBeltChosen(definition is map) returns boolean
+{
+    return definition.belt.supplier == "Custom";
+}
+
+annotation { "Feature Type Name" : "Widget", "Editing Logic Function" : "widgetEditLogic" }
+export const widget = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Belt", "Lookup Table" : beltTable }
+        definition.belt is LookupTablePath;
+
+        annotation { "Name" : "Custom belt", "UIHint" : ["ALWAYS_HIDDEN"], "Set By" : "isCustomBeltChosen" }
+        definition.isCustomBelt is boolean;
+
+        if (definition.isCustomBelt)
+        {
+            annotation { "Name" : "Belt teeth" }
+            isInteger(definition.beltTeeth, POSITIVE_COUNT_BOUNDS);
+        }
+    }
+    {
+    });
+
+export function widgetEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean) returns map
+{
+    definition.isCustomBelt = isCustomBeltChosen(definition);
+    return definition;
+}
+`;
