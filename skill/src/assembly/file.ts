@@ -59,8 +59,26 @@ const place = {
 /** What's done to a part that's bought, such as `Bored to 1/2 in hex`. */
 const modified = z.string().min(1).optional();
 
+/** For an absolute encoder: the part whose `turn` it measures, and how many times it turns as that turns once. */
+const measures = z
+    .strictObject({ part: z.string(), turns: positive.default(1) })
+    .optional();
+
 const made = {
     ...place,
+    measures,
+    /** What it does in the robot's electronics. A motor's is known from its choices. */
+    electrical: z
+        .enum([
+            "battery",
+            "main-breaker",
+            "power-distribution",
+            "robot-controller",
+            "radio",
+            "signal-light",
+            "motor-controller"
+        ])
+        .optional(),
     /** How it's made, where its shape and material don't say. */
     category: z
         .enum([
@@ -187,6 +205,7 @@ const library = z.strictObject({
     partNumber: z.string().optional(),
     choices: z.record(z.string(), z.string()).optional(),
     modified,
+    measures,
     ...place
 });
 
@@ -261,6 +280,8 @@ const assemblyFile = z.strictObject({
     format: z.literal(1),
     name: z.string(),
     units: z.enum(["in", "mm"]),
+    /** What it's an assembly of. A robot or drivetrain has to have its electronics. */
+    kind: z.enum(["robot", "drivetrain", "mechanism"]).optional(),
     /** The game's, or the team's own. */
     limits: z
         .strictObject({
@@ -280,6 +301,20 @@ const assemblyFile = z.strictObject({
     parts: z.record(name, entry),
     /** How far each part that moves has gone, a slide in `units` and a turn in degrees. All 0 in `start`. */
     poses: z.record(name, z.record(z.string(), z.number())).optional(),
+    /** Each chain or belt, by the sprockets or pulleys it's around. */
+    runs: z
+        .record(
+            name,
+            z.strictObject({
+                type: z.enum(["chain", "belt"]),
+                around: z.array(z.string()).min(2),
+                /** The part that takes up its slack. */
+                tensioner: z.string().optional()
+            })
+        )
+        .optional(),
+    /** What's wired to what: each list is parts wired one to the next. */
+    wires: z.array(z.array(z.string()).min(2)).optional(),
     /** Findings to leave out, each with why. */
     accept: z
         .array(

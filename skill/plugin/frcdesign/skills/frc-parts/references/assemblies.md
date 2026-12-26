@@ -105,6 +105,38 @@ With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"
 `moves` makes a part move in poses: `{ "type": "turn" }` or `"slide"`, on its own `axis`, `z` unless you say. What's mounted
 on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
 
+## Chains, encoders and wiring
+
+```json
+{
+    "kind": "robot",
+    "runs": {
+        "arm-chain": {
+            "type": "chain",
+            "around": ["arm-pinion", "arm-sprocket"],
+            "tensioner": "arm-tensioner"
+        }
+    },
+    "wires": [
+        ["battery", "breaker", "power-hub"],
+        ["power-hub", "arm-controller", "arm-motor"]
+    ]
+}
+```
+
+- `kind`: `robot`, `drivetrain` or `mechanism`. Say `robot` in the file of the whole robot. A robot or drivetrain has to have
+  its electronics, and so does any file with swerve modules in it that doesn't say.
+- `runs`: each chain or belt, by the sprockets or pulleys it's `around`. `tensioner` is the part that takes up its slack: a
+  tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, and a belt on the right spacing doesn't.
+- `wires`: each list is parts wired one to the next.
+- `"electrical"` on a part says what it does: `battery`, `main-breaker`, `power-distribution`, `robot-controller`, `radio`,
+  `signal-light` or `motor-controller`. The library has none of these, so use a `box` of the right size with `buy`.
+- `"measures": { "part": "arm-pivot", "turns": 1 }` on an absolute encoder names the part whose `turn` it measures, and how many
+  times it turns as that turns once.
+
+Motors are known from the library's parts, even inside a swerve module. A Kraken or Falcon has its own controller, so it only
+needs power. Each other motor needs a controller of its own.
+
 ## How each part is got
 
 `bom` and the viewer sort parts by how the team gets them. Most need nothing in the file:
@@ -144,31 +176,37 @@ Ask the person before you add to it: it says what their shop can do, not what th
 
 ## What `check` finds
 
-| `check`        | Means                                                                     |
-| -------------- | ------------------------------------------------------------------------- |
-| `hole-size`    | A screw is too big for its hole, or loose in it                           |
-| `thread`       | A nut or tapped hole has another thread than its screw                    |
-| `screw-hold`   | A screw is in no nut or tapped hole                                       |
-| `screw-length` | A screw doesn't come through its nut, or is in too few threads            |
-| `loose-nut`    | A nut is on no screw                                                      |
-| `loose-part`   | Nothing holds a part, or a group of parts, to the rest                    |
-| `single-screw` | One screw holds two parts together, so they can turn                      |
-| `bearing-fit`  | A bearing or bushing doesn't fit its hole or shaft                        |
-| `gear-spacing` | Two gears that mesh are the wrong distance apart, or of different pitches |
-| `hole-edge`    | A hole is too near an edge or another hole                                |
-| `uneven-edge`  | A plate has more material on one side of a roller's hole than another     |
-| `overlap`      | Two parts are in the same place, in any pose                              |
-| `size`         | It's over `startSize`, `startHeight` or `perimeter`                       |
-| `reach`        | It goes too far past the frame or too high, in any pose                   |
-| `shaft-slide`  | A shaft can slide out of its bearings, or push one out                    |
-| `tool-access`  | No tool fits on a screw or nut, or there's no room to put the screw in    |
-| `tube-crush`   | A screw squeezes both walls of a thin tube with nothing inside            |
-| `sharp-corner` | A plate has a corner with no radius, or one too small for a router bit    |
-| `shop`         | A part is made a way the team hasn't allowed, or nothing says how         |
-| `mass`         | It's over the weight limit, or a part's mass is unknown                   |
-| `discontinued` | A part isn't made any more                                                |
-| `defaults`     | A library part has choices nobody made                                    |
-| `accept`       | `accept` lists a problem that's gone                                      |
+| `check`            | Means                                                                     |
+| ------------------ | ------------------------------------------------------------------------- |
+| `hole-size`        | A screw is too big for its hole, or loose in it                           |
+| `thread`           | A nut or tapped hole has another thread than its screw                    |
+| `screw-hold`       | A screw is in no nut or tapped hole                                       |
+| `screw-length`     | A screw doesn't come through its nut, or is in too few threads            |
+| `loose-nut`        | A nut is on no screw                                                      |
+| `loose-part`       | Nothing holds a part, or a group of parts, to the rest                    |
+| `single-screw`     | One screw holds two parts together, so they can turn                      |
+| `bearing-fit`      | A bearing or bushing doesn't fit its hole or shaft                        |
+| `gear-spacing`     | Two gears that mesh are the wrong distance apart, or of different pitches |
+| `hole-edge`        | A hole is too near an edge or another hole                                |
+| `uneven-edge`      | A plate has more material on one side of a roller's hole than another     |
+| `overlap`          | Two parts are in the same place, in any pose                              |
+| `size`             | It's over `startSize`, `startHeight` or `perimeter`                       |
+| `reach`            | It goes too far past the frame or too high, in any pose                   |
+| `shaft-slide`      | A shaft can slide out of its bearings, or push one out                    |
+| `tool-access`      | No tool fits on a screw or nut, or there's no room to put the screw in    |
+| `tube-crush`       | A screw squeezes both walls of a thin tube with nothing inside            |
+| `sharp-corner`     | A plate has a corner with no radius, or one too small for a router bit    |
+| `shop`             | A part is made a way the team hasn't allowed, or nothing says how         |
+| `chain-run`        | A chain has nothing to tension it, or a sprocket is in no run             |
+| `arm-encoder`      | A heavy arm has no absolute encoder, or its encoder turns more than once  |
+| `arm-drive`        | A heavy arm isn't driven by chain                                         |
+| `electronics`      | A robot or drivetrain is missing something it can't run without           |
+| `wiring`           | Something has no power, or battery, breaker and power aren't joined       |
+| `motor-controller` | A motor has no controller, or shares one                                  |
+| `mass`             | It's over the weight limit, or a part's mass is unknown                   |
+| `discontinued`     | A part isn't made any more                                                |
+| `defaults`         | A library part has choices nobody made                                    |
+| `accept`           | `accept` lists a problem that's gone                                      |
 
 A sub-assembly is checked by its own file for its own `limits` and `poses`, so `check` each file. The top one checks the
 parts of all of them together, and keeps what each accepts about its own parts.

@@ -20,6 +20,8 @@ import {
     type Point
 } from "./footprint.ts";
 import { accept } from "./accept.ts";
+import { checkArms, checkRuns } from "./drives.ts";
+import { checkElectronics } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import type { Assembly, Part } from "./load.ts";
 import { checkCorners, checkCrushing, checkShop } from "./made-parts.ts";
@@ -96,6 +98,9 @@ export function check(assembly: Assembly): Report {
     checkToolAccess(assembly, worlds, fastened, findings);
     checkParts(assembly, findings);
     checkCorners(assembly, findings);
+    checkRuns(assembly, findings);
+    checkArms(assembly, findings);
+    checkElectronics(assembly, findings);
     checkShop(assembly, findings);
     checkOverlaps(assembly, worlds, settled, findings);
     const sizeMm = checkSizes(assembly, findings);

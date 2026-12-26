@@ -30,6 +30,7 @@ import {
 } from "./frames.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
 import { readSettings, type Settings } from "./settings.ts";
+import { eachFile, partsNamed } from "./names.ts";
 import { makeShape, MM_IN } from "./shapes.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -72,7 +73,7 @@ interface Entry {
     /** None for an assembly, which is only a place. */
     model?: Model;
     /** The file it names, if it's an assembly. */
-    assembly?: Pick<SubAssembly, "name" | "path" | "accept">;
+    assembly?: Pick<SubAssembly, "name" | "path" | "file">;
 }
 
 /** An assembly inside another, by its entry's id. */
@@ -82,8 +83,7 @@ export interface SubAssembly {
     entry: PartEntry;
     name: string;
     path: string;
-    /** What its own file accepts. */
-    accept: AssemblyFile["accept"];
+    file: AssemblyFile;
 }
 
 /** One part, placed: an entry on several connectors is a part on each. */
@@ -106,6 +106,8 @@ export interface Assembly {
     poses: string[];
     /** Where each of `parts` is in a pose. */
     placed: (pose: string) => Frame[];
+    /** Where they are with entries moved this far, and nothing else. */
+    placedAt: (amounts: Record<string, number>) => Frame[];
 }
 
 /** kg/m³, and what color it's drawn. */
@@ -157,7 +159,7 @@ export class Loader {
         ];
         checkPoses(file, entries);
         const parts: Part[] = [];
-        const frames = placements(file, entries, "start");
+        const frames = placements(entries, {});
         for (const entry of entries.values()) {
             if (entry.model === undefined) continue;
             const { model } = entry;
@@ -168,18 +170,21 @@ export class Loader {
         }
         checkFixed(entries);
         const known = new Map<string, Frame[]>();
+        const placedAt = (amounts: Record<string, number>) => {
+            const at = placements(entries, amounts);
+            return [...entries.values()].flatMap((entry) =>
+                entry.model ? at.get(entry.id)! : []
+            );
+        };
         const placed = (pose: string): Frame[] => {
             let found = known.get(pose);
             if (found === undefined) {
-                const at = placements(file, entries, pose);
-                found = [...entries.values()].flatMap((entry) =>
-                    entry.model ? at.get(entry.id)! : []
-                );
+                found = placedAt(file.poses?.[pose] ?? {});
                 known.set(pose, found);
             }
             return found;
         };
-        return {
+        const assembly: Assembly = {
             file,
             settings,
             paths,
@@ -190,8 +195,11 @@ export class Loader {
                     assembly ? [{ id, folder, entry, ...assembly }] : []
             ),
             poses,
-            placed
+            placed,
+            placedAt
         };
+        checkNames(assembly);
+        return assembly;
     }
 
     private read(
@@ -214,15 +222,16 @@ export class Loader {
             const made: Entry = { id, folder, entry, units };
             entries.set(id, made);
             if ("assembly" in entry) {
-                const inner = resolve(dirname(path), entry.assembly);
-                const { name, accept } = this.read(
-                    inner,
-                    `${id}/`,
-                    entries,
-                    paths,
-                    [...inside, path]
-                );
-                made.assembly = { name, path: inner, accept };
+                const innerPath = resolve(dirname(path), entry.assembly);
+                const inner = this.read(innerPath, `${id}/`, entries, paths, [
+                    ...inside,
+                    path
+                ]);
+                made.assembly = {
+                    name: inner.name,
+                    path: innerPath,
+                    file: inner
+                };
             } else {
                 made.model = this.model(id, entry, units, dirname(path));
                 if ("step" in entry) {
@@ -414,6 +423,8 @@ const NOWHERE = {
     flip: undefined,
     moves: undefined,
     fixedTo: undefined,
+    measures: undefined,
+    electrical: undefined,
     massLb: undefined,
     massKg: undefined
 };
@@ -527,6 +538,34 @@ function checkPoses(file: AssemblyFile, entries: Map<string, Entry>): void {
     }
 }
 
+/** Each part that runs, wires and encoders name. */
+function checkNames(assembly: Assembly): void {
+    for (const { file, folder } of eachFile(assembly)) {
+        const named = [
+            ...Object.entries(file.runs ?? {}).flatMap(
+                ([run, { around, tensioner }]) =>
+                    [...around, ...(tensioner ? [tensioner] : [])].map(
+                        (name) => ({ what: `The run ${run}`, name })
+                    )
+            ),
+            ...(file.wires ?? [])
+                .flat()
+                .map((name) => ({ what: "A wire", name })),
+            ...Object.entries(file.parts).flatMap(([id, entry]) =>
+                "measures" in entry && entry.measures
+                    ? [{ what: `${id}'s measures`, name: entry.measures.part }]
+                    : []
+            )
+        ];
+        for (const { what, name } of named) {
+            if (partsNamed(assembly, folder + name).length) continue;
+            throw new PartsError(
+                `${what} names ${folder}${name}, which isn't a part`
+            );
+        }
+    }
+}
+
 function checkFixed(entries: Map<string, Entry>): void {
     for (const { id, folder, entry } of entries.values()) {
         for (const other of entry.fixedTo ?? []) {
@@ -539,13 +578,11 @@ function checkFixed(entries: Map<string, Entry>): void {
     }
 }
 
-/** Where each entry's parts are in a pose. */
+/** Where each entry's parts are, with some moved. */
 function placements(
-    file: AssemblyFile,
     entries: Map<string, Entry>,
-    pose: string
+    amounts: Record<string, number>
 ): Map<string, Frame[]> {
-    const amounts = file.poses?.[pose] ?? {};
     const found = new Map<string, Frame[]>();
     const finding: string[] = [];
 

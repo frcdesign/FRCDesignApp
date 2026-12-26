@@ -2,15 +2,20 @@
 
 export type CheckId =
     | "accept"
+    | "arm-drive"
+    | "arm-encoder"
     | "bearing-fit"
+    | "chain-run"
     | "defaults"
     | "discontinued"
+    | "electronics"
     | "gear-spacing"
     | "hole-edge"
     | "hole-size"
     | "loose-nut"
     | "loose-part"
     | "mass"
+    | "motor-controller"
     | "overlap"
     | "reach"
     | "screw-hold"
@@ -23,7 +28,8 @@ export type CheckId =
     | "thread"
     | "tool-access"
     | "tube-crush"
-    | "uneven-edge";
+    | "uneven-edge"
+    | "wiring";
 
 export interface Finding {
     check: CheckId;

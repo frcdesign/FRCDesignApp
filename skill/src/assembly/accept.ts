@@ -17,7 +17,7 @@ export function accept(
     const { file, parts, assemblies } = assembly;
     const entryOf = new Map(parts.map(({ id, entry }) => [id, entry.id]));
     const own = (file.accept ?? []).map((each) => ({ each, folder: "" }));
-    const inner = assemblies.flatMap(({ id, accept }) =>
+    const inner = assemblies.flatMap(({ id, file: { accept } }) =>
         (accept ?? []).map((each) => ({ each, folder: `${id}/` }))
     );
     const isFor = (

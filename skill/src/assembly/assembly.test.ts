@@ -20,7 +20,13 @@ let folder: string;
 beforeAll(async () => {
     folder = mkdtempSync(join(tmpdir(), "assembly-"));
     const [library] = await Promise.all([
-        partLibrary(ROOT, "test", ["bearings", "fasteners", "gears"]),
+        partLibrary(ROOT, "test", [
+            "bearings",
+            "blockMotors",
+            "fasteners",
+            "gears",
+            "sprockets"
+        ]),
         loadGeometryKernel()
     ]);
     loader = new Loader(library);
@@ -958,5 +964,179 @@ describe("getting a tool to a fastener", () => {
                 parts: [`screws#${copy}`, "inner/lid"]
             }))
         );
+    });
+});
+
+describe("driving an arm", () => {
+    const box = { shape: "box", size: [1, 1, 1], massLb: 1 };
+    const arm = (length: number, changes: object = {}) => ({
+        base: { ...box, at: [0, 0, -5] },
+        arm: {
+            ...box,
+            size: [1, length, 1],
+            massLb: 10,
+            at: [0, length / 2 + 1, 0],
+            fixedTo: ["pivot"],
+            on: "pivot"
+        },
+        pivot: {
+            ...box,
+            size: [0.5, 0.5, 0.5],
+            massLb: 0.1,
+            fixedTo: ["base"],
+            moves: { type: "turn", axis: "x" }
+        },
+        ...changes
+    });
+    const encoder = (turns: number) => ({
+        ...box,
+        size: [0.2, 0.2, 0.2],
+        at: [0, -3, 0],
+        fixedTo: ["base"],
+        category: "print",
+        measures: { part: "pivot", turns }
+    });
+    const poses = { up: { pivot: 100 } };
+
+    it("asks about how a big one is driven and measured", () => {
+        const { findings } = check(load(arm(18), { poses }));
+        expect(findings).toMatchObject([
+            { check: "arm-encoder", severity: "consideration" },
+            { check: "arm-drive", severity: "consideration" }
+        ]);
+        // 10 lb, 10 in out
+        expect(findings[0].message).toMatch(/takes up to 100 in lb/);
+        expect(found(arm(3), { poses })).toEqual([]);
+        // One that turns flat lifts nothing
+        const flat = arm(18, {
+            pivot: { ...arm(18).pivot, moves: { type: "turn", axis: "z" } }
+        });
+        expect(found(flat, { poses })).toEqual([]);
+    });
+
+    it("needs its encoder to turn less than once", () => {
+        const encoders = (turns: number) =>
+            found(arm(18, { encoder: encoder(turns) }), { poses }).filter(
+                (each) => each.startsWith("arm-encoder")
+            );
+        expect(encoders(1)).toEqual([]);
+        expect(encoders(3.5)).toEqual([]);
+        expect(encoders(4)).toEqual(["arm-encoder encoder pivot"]);
+    });
+
+    it("needs its chain tensioned", () => {
+        const sprocket = {
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "WCP",
+                chain: "ANSI_25",
+                bore: "HEX_1_2",
+                teeth: "T22_ALUMINUM"
+            }
+        };
+        const parts = arm(18, {
+            encoder: encoder(1),
+            big: {
+                ...sprocket,
+                on: "pivot",
+                at: [0, 0, 2],
+                fixedTo: ["pivot"]
+            },
+            small: { ...sprocket, at: [0, 5, -4], fixedTo: ["base"] }
+        });
+        const runs = (more: object = {}) => ({
+            poses,
+            runs: { lift: { type: "chain", around: ["small", "big"], ...more } }
+        });
+        const checks = (rest: object) =>
+            check(load(parts, rest)).findings.map((each) => each.check);
+        expect(checks({ poses })).toEqual([
+            "chain-run",
+            "chain-run",
+            "arm-drive"
+        ]);
+        expect(checks(runs())).toEqual(["chain-run"]);
+        expect(checks(runs({ tensioner: "base" }))).toEqual([]);
+        expect(() => load(parts, runs({ tensioner: "idler" }))).toThrow(
+            /The run lift names idler, which isn't a part/
+        );
+    });
+});
+
+describe("a robot's electronics", () => {
+    const roles = [
+        "battery",
+        "main-breaker",
+        "power-distribution",
+        "robot-controller",
+        "radio",
+        "signal-light"
+    ];
+    const box = (electrical: string, i: number) => ({
+        shape: "box",
+        size: [1, 1, 1],
+        massLb: 1,
+        at: [i * 3, 0, 0],
+        fixedTo: ["battery"],
+        electrical
+    });
+    const core = Object.fromEntries(
+        roles.map((role, i) => [role, box(role, i)])
+    );
+    const motor = (kind: string, i: number) => ({
+        part: "blockMotors/blockMotor",
+        choices: { motor: kind },
+        at: [i * 5, 20, 0]
+    });
+    const main = ["battery", "main-breaker", "power-distribution"];
+    const wires = [
+        main,
+        ["power-distribution", "robot-controller", "signal-light"],
+        ["power-distribution", "radio"]
+    ];
+    const electrical = (parts: object, rest: object) =>
+        check(load(parts, rest))
+            .findings.filter(({ check }) =>
+                ["electronics", "wiring", "motor-controller"].includes(check)
+            )
+            .map(({ message }) => message);
+    const robot = { kind: "robot" };
+
+    it("has to be there and have power, on a whole robot", () => {
+        expect(electrical(core, { ...robot, wires })).toEqual([]);
+        const { battery, radio } = core;
+        expect(electrical({ battery, radio }, robot)).toEqual([
+            expect.stringMatching(
+                /The robot has no main breaker, no power distribution, no robot controller, .* no robot signal light/
+            )
+        ]);
+        expect(electrical({ battery, radio }, {})).toEqual([]);
+        expect(electrical(core, { ...robot, wires: [main.slice(1)] })).toEqual([
+            expect.stringMatching(/^battery isn't wired to main-breaker/),
+            expect.stringMatching(/^robot-controller and radio have no power/)
+        ]);
+    });
+
+    it("has a controller for each motor without its own", () => {
+        const parts = {
+            ...core,
+            kraken: motor("KRAKEN_X60", 0),
+            neo: motor("NEO", 1),
+            vortex: motor("NEO_VORTEX", 2),
+            max: box("motor-controller", 10)
+        };
+        const powered = [...wires, ["power-distribution", "max"]];
+        const messages = (more: string[][]) =>
+            electrical(parts, { ...robot, wires: [...powered, ...more] });
+        expect(messages([])).toEqual([
+            expect.stringMatching(/^kraken has no power/),
+            "neo needs a SPARK MAX, and is wired to none",
+            "vortex needs a SPARK Flex, and is wired to none"
+        ]);
+        const kraken = ["power-distribution", "kraken"];
+        const shared = messages([kraken, ["max", "neo"], ["max", "vortex"]]);
+        expect(shared).toEqual([
+            expect.stringMatching(/^max is wired to neo and vortex/)
+        ]);
     });
 });
