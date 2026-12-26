@@ -21,6 +21,7 @@ import { configuredStudios, type Combination, type ConfiguredStudio } from "./co
 import { loadDefinition } from "./definitions.ts";
 import { highlightsOf, meshPart, metadata, type PartMesh } from "./part-mesh.ts";
 import { partFacts, partName } from "./part-facts.ts";
+import type { Manipulator } from "./manipulators.ts";
 import { pageMesh } from "./page-mesh.ts";
 import { type PageEntry, partPage } from "./part-page.ts";
 import { stepFile } from "./part-step.ts";
@@ -183,15 +184,15 @@ function highlightedMesh(model: GeometryModel, ref: StudioRef, status: FeatureSt
 
 /**
  * Writes a built configuration's files into `output` as `stem` and `.json` (its metadata), the PNGs (with
- * `thumbnails`, each `stem.WxH.png`, of the first view; else one `stem.png`, with its mate connectors), and with
- * `step`, `.step`. Returns its
+ * `thumbnails`, each `stem.WxH.png`, of the first view; else one `stem.png`, with its mate connectors and
+ * `manipulators`), and with `step`, `.step`. Returns its
  * files by kind (`WxH`, `png`, `step`, `json`) and its metadata.
  */
 export function writeConfiguration(
     model: GeometryModel,
     output: string,
     stem: string,
-    options: { view: string; size: number; step: boolean; thumbnails?: readonly [number, number][] },
+    options: { view: string; size: number; step: boolean; thumbnails?: readonly [number, number][]; manipulators?: readonly Manipulator[] },
     mesh: PartMesh = meshPart(model)
 ): { files: Record<string, string>; info: Record<string, unknown>; mesh: PartMesh } {
     const info = metadata(model);
@@ -200,7 +201,7 @@ export function writeConfiguration(
     for (const [width, height] of options.thumbnails ?? [[options.size, options.size] as const]) {
         const kind = options.thumbnails ? `${width}x${height}` : "png";
         const file = options.thumbnails ? `${stem}.${kind}.png` : `${stem}.png`;
-        writeBytes(join(output, file), png(render(mesh, options.view, width, height, undefined, options.thumbnails ? 0 : options.size / 640)));
+        writeBytes(join(output, file), png(render(mesh, options.view, width, height, undefined, options.thumbnails ? 0 : options.size / 640, undefined, options.manipulators)));
         files[kind] = file;
     }
     if (options.step) {

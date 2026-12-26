@@ -63,6 +63,40 @@ Parts the feature gives no appearance are each drawn in a color of their own.
 A scene is a `.fs` file for what the feature is added to. It exports `scene(context, id)`, which builds sketches or
 parts and returns a map of selections, and any other values, by parameter. Without one, every selection is empty.
 
+The picture and the page show the feature's manipulators, as Onshape does while it's open. On the page they can be
+dragged and clicked. To see what that makes, add `--live`:
+
+```
+npm run fs -- run featurescripts/released/frame/robotFrame.fs --scene fs/tests/featurescript/scenes/edge.fs --live
+```
+
+It serves the page on this computer (`fs/src/cli/run-live.ts`) and prints its address. Each change goes through the
+feature's manipulator change function, then its editing logic, then the feature (`FeatureRunner.change`), and the page
+shows the part it makes and the parameters it changed. A change that makes the feature fail shows its error, and isn't
+kept. It runs the FeatureScript as it was when it started: run it again after editing. Without `--live`, a manipulator
+goes back where it was when it's let go.
+
+### Manipulators
+
+`fs/src/cli/manipulators.ts` holds how Onshape draws and drags them, for the picture and the page alike
+(`gen-assets.ts` compiles it into the page). Its sizes, colors, fades and snapping were read from Onshape's web client in
+December 2026 (its design tokens were v1.0.54). Flip and linear arrows and points were then checked against Robot frame
+open in Onshape, in the dark theme. Angular handles, toggled points, the other styles and the light theme weren't.
+
+- **Drawing.** Sizes are in pixels, the same at any zoom, and drawn over the part. A linear manipulator turns about its
+  direction to face the viewer, points backwards at a negative offset, and fades out seen end on. An angular one is
+  drawn at its own radius, but never within 75 pixels of its axis unless `disableMinimumOffset` is set. Points shrink as
+  the nearest two get closer on the screen, and are drawn over arrows.
+- **Dragging.** The one dragged follows the mouse, and once the feature has been rebuilt, a faint copy shows where that has
+  it. One change runs at a time, then the latest since. Lengths snap to a step of the document's units that suits the zoom (inches,
+  here), and angles to 5, 1 or 0.1 degrees, finer the farther out the mouse is. Shift turns snapping off.
+- **Clicking.** A flip manipulator flips, a linear or angular one turns to its opposite if its limits allow, and a point
+  is chosen or toggled.
+- **Whose.** Only those added with the feature's own id show, not those of a feature it calls with an id of its own.
+
+Triads (`triadManipulator` and `fullTriadManipulator`) aren't drawn: `fs run` names those a feature adds. No feature here
+uses them.
+
 ## The 3D page
 
 `index.html` (`fs/src/cli/part-page.ts`) shows the configurations rendered in 3D, drawn with three.js from jsDelivr:
@@ -70,6 +104,7 @@ parts and returns a map of selections, and any other values, by parameter. Witho
 - the part, turned, zoomed and panned by mouse or touch, with its edges, in Onshape's graphics area: lit from the
   viewer, on a gradient, with a view cube whose faces turn to that view, and Home for the isometric one;
 - its mate connectors, drawn as Onshape draws them, axes and all: orange under the pointer, and the selected one blue;
+- in `fs run`'s page, the feature's manipulators (see [Manipulators](#manipulators));
 - a list of the configurations, to step through;
 - its spec sheet: name, vendor, part number, material, appearance, mass, size, volume and threads.
 
@@ -154,7 +189,8 @@ fails.
   entities, which are kept when it fails, as the rest of what it made is rolled back (`featureStatus` in
   `fs/src/eval/build-part.ts`, `highlightsOf` in `fs/src/cli/part-mesh.ts`). Highlighted points and mate connectors
   aren't drawn.
-- **What only Onshape shows** does nothing: manipulators, and a pattern's instance data.
+- **Manipulators**: those each feature adds, by its id, which `fs run` draws.
+- **A pattern's instance data**, which only Onshape shows, does nothing.
 
 What it doesn't model is an error naming the built-in or query (`@opShell isn't available in the evaluator`), so a
 FeatureScript using something new fails loudly. The largest gaps:
@@ -189,7 +225,7 @@ Six things about brepkit shape how it's used:
 
 `fs/tests/geometry.test.ts` tests the operations, queries, evaluations, rollback and errors on FeatureScript of its
 own, against sizes worked out by hand. `fs/tests/featurescript/run-features.test.ts` runs Robot frame, Robot belt and
-Robot spline profile.
+Robot spline profile, and drags the manipulators of a feature with one of each (`scenes/manipulators.fs`).
 Neither compares a feature with what Onshape makes of it.
 
 ## Rendering for FRCDesignApp

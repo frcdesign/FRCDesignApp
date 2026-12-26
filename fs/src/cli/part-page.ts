@@ -9,8 +9,9 @@
  */
 
 import { htmlEscape } from "../util/text.ts";
-import { PART_PAGE_SCRIPT, PART_PAGE_STYLE } from "./assets.ts";
+import { MANIPULATORS_SCRIPT, PART_PAGE_SCRIPT, PART_PAGE_STYLE } from "./assets.ts";
 import { THREAD_SHADER } from "./cosmetic-thread.ts";
+import type { Manipulator } from "./manipulators.ts";
 import { MATE_GLYPH } from "./mate-glyph.ts";
 import type { PageMesh } from "./page-mesh.ts";
 
@@ -37,6 +38,8 @@ export interface PageEntry {
     choices: [string, string][];
     metadata: Record<string, unknown>;
     mesh: PageMesh;
+    /** Those a feature shows while it's open, in `fs run`'s page */
+    manipulators?: Manipulator[];
 }
 
 export interface PartPage {
@@ -50,9 +53,11 @@ export interface PartPage {
  *
  * A host (VS Code's preview) can post it `{fsParts: {parts, show}}` to show other parts (`show` the key of the one to
  * show), and `{fsStatus: text}` for a note (empty clears it).
+ *
+ * With `live`, it posts each change to a manipulator to `/change`, and shows the entry it's answered with (run-live.ts).
  */
-export function partPage(title: string, entries: readonly PageEntry[], options: { artifact?: boolean; status?: string } = {}): PartPage {
-    const data = JSON.stringify({ parts: entries, ...(options.status ? { status: options.status } : {}) });
+export function partPage(title: string, entries: readonly PageEntry[], options: { artifact?: boolean; status?: string; live?: boolean } = {}): PartPage {
+    const data = JSON.stringify({ parts: entries, ...(options.live ? { live: true } : {}), ...(options.status ? { status: options.status } : {}) });
     const body = `<div class="app" id="app">
   <aside class="panel list">
     <div class="list-head">
@@ -68,6 +73,7 @@ export function partPage(title: string, entries: readonly PageEntry[], options: 
       <div class="card toggles">
         <button class="switch" id="edges" type="button" aria-pressed="true"><span class="track"></span>Edges</button>
         <button class="switch" id="mates" type="button" aria-pressed="true"><span class="track"></span>Mate connectors</button>
+        <button class="switch" id="manipulators" type="button" aria-pressed="true" hidden><span class="track"></span>Manipulators</button>
       </div>
     </div>
     <button class="card icon-btn home" id="home" type="button" title="Home">${ICONS.home}</button>
@@ -80,7 +86,7 @@ export function partPage(title: string, entries: readonly PageEntry[], options: 
   <section class="panel sheet" id="sheet"></section>
 </div>`;
     const inline = options.artifact ? "" : `<script type="application/json" id="parts-data">${safe(data)}</script>`;
-    const scripts = `<script src="${THREE}"></script>\n<script src="${ORBIT}"></script>\n${inline}\n<script>const THREAD_SHADER = ${JSON.stringify(THREAD_SHADER)};\nconst MATE_GLYPH = ${JSON.stringify(MATE_GLYPH)};\n${safe(PART_PAGE_SCRIPT)}</script>`;
+    const scripts = `<script src="${THREE}"></script>\n<script src="${ORBIT}"></script>\n${inline}\n<script>const THREAD_SHADER = ${JSON.stringify(THREAD_SHADER)};\nconst MATE_GLYPH = ${JSON.stringify(MATE_GLYPH)};\nconst MANIPULATORS = ${safe(MANIPULATORS_SCRIPT)};\n${safe(PART_PAGE_SCRIPT)}</script>`;
     const head =
         `<title>${htmlEscape(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n` +
         `<style>${PART_PAGE_STYLE}</style>`;

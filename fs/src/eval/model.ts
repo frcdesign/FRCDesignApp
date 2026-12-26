@@ -98,6 +98,8 @@ export class GeometryModel {
     /** The entities shown in red for each feature, by its id's key. */
     readonly errorEntities = new Map<string, Shown[]>();
     readonly debugEntities: Shown[] = [];
+    /** The manipulators each feature added, by its id's key, then by name. Onshape shows those of a feature's own id. */
+    readonly manipulators = new Map<string, ReadonlyMap<string, FSMap>>();
     attributes: { entity: string; name: string | undefined; value: Value }[] = [];
     faceProperties = new Map<string, Map<string, Value>>();
     readonly sketches = new Map<string, SketchRegions>();

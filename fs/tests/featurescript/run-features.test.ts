@@ -8,8 +8,12 @@ import { TABLES as TENSIONERS } from "../../../featurescripts/chain/tensionerPro
 import * as tables from "../../../featurescripts/released/bearing/robotBearingTables.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { drawExample, EXAMPLE_SUFFIX, runExample } from "../../src/cli/examples.ts";
-import { meshRun } from "../../src/cli/part-mesh.ts";
-import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
+import { clickManipulator, drawManipulator, moveDrag, startDrag, type Drawing, type LinearManipulator, type Manipulator } from "../../src/cli/manipulators.ts";
+import { meshPart, meshRun } from "../../src/cli/part-mesh.ts";
+import { partPage } from "../../src/cli/part-page.ts";
+import { render } from "../../src/cli/raster.ts";
+import { FeatureRunner, runFeature, shownManipulators, type FeatureRun } from "../../src/cli/run-feature.ts";
+import { servePage } from "../../src/cli/run-live.ts";
 import type { Node } from "../../src/cli/tables.ts";
 import { featureStatus } from "../../src/eval/build-part.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -365,3 +369,141 @@ it("declares each inline tensioner where it draws it: its part, on the connector
         }
     }
 }, 60_000);
+
+// A feature with a manipulator of each type and style, and what's done to them
+const EVERY = "fs/tests/featurescript/scenes/manipulators.fs";
+
+function every(choices: Record<string, string> = {}) {
+    const runner = new FeatureRunner(config.project(nodeFiles), evaluator, resolve(EVERY), { choices: new Map(Object.entries(choices)) });
+    const made = runner.run();
+    return { runner, made, ...shown(runner, made) };
+}
+
+function shown(runner: FeatureRunner, made: FeatureRun) {
+    const { manipulators, undrawn } = shownManipulators(made.model, runner.name);
+    return { undrawn, of: Object.fromEntries(manipulators.map((each) => [each.key, each])) as Record<string, Manipulator> };
+}
+
+/** Looking along +Y, a pixel a millimeter. */
+const FRONT = { forward: [0, 1, 0] as [number, number, number], pixel: 0.001 };
+const mouse = (x: number, z: number) => ({ origin: [x, -1, z] as [number, number, number], direction: [0, 1, 0] as [number, number, number] });
+
+/** How far a drawing reaches across the screen and up it, in pixels. */
+function reach({ strokes }: Drawing): [number, number] {
+    const points = strokes.flatMap(({ lines }) => lines.flat());
+    const spread = (axis: 0 | 2) => (Math.max(...points.map((p) => p[axis])) - Math.min(...points.map((p) => p[axis]))) / FRONT.pixel;
+    return [spread(0), spread(2)];
+}
+
+it("records a feature's manipulators, but for triads", () => {
+    const { of, undrawn } = every({ height: "2 in" });
+    expect(Object.keys(of).sort()).toEqual(["corner", "down", "height", "secondary", "skipped", "tangential", "turn"]);
+    expect(undrawn).toEqual([]);
+    expect(of.height).toMatchObject({ type: "LINEAR_1D", style: "DEFAULT", direction: [0, 0, 1], maxValue: 500 });
+    expect((of.height as LinearManipulator).offset / INCH).toBeCloseTo(2, 9);
+    expect(of.tangential).toMatchObject({ style: "TANGENTIAL" });
+    expect(of.skipped).toMatchObject({ selectedIndices: [1], suppressedIndices: [2] });
+});
+
+it("draws manipulators at Onshape's sizes, at any zoom", () => {
+    const { of } = every();
+    const sized = (key: string) => reach(drawManipulator(of[key]!, FRONT)).map((size) => Math.round(size));
+    expect(sized("height")).toEqual([20, 60]);
+    expect(sized("secondary")).toEqual([45, 20]);
+    expect(reach(drawManipulator(of.height!, { ...FRONT, pixel: 0.002 })).map((size) => Math.round(size / 2))).toEqual([20, 60]);
+    // A point covers an arrow that starts at it, but not one that's highlighted
+    const [point] = drawManipulator(of.corner!, FRONT).dots.slice(1);
+    const line = (state: "idle" | "hovered") => Math.max(...drawManipulator(of.down!, FRONT, state).strokes.map(({ order }) => order));
+    expect(point!.order).toBeGreaterThan(line("idle"));
+    expect(point!.order).toBeLessThan(line("hovered"));
+    // Seen end on, there's nothing to draw
+    expect(drawManipulator(of.tangential!, FRONT).strokes).toEqual([]);
+    // Two of the points are together from here, but as far apart as ever in the part
+    const { dots } = drawManipulator(of.corner!, FRONT);
+    expect(dots.map(({ diameter }) => Math.round(diameter * 10) / 10)).toEqual([12.1, 12.1, 12.1, 12.1]);
+    expect(drawManipulator(of.skipped!, FRONT).dots.map(({ index }) => index)).toEqual([0, 1, undefined, 3]);
+});
+
+it("drags a manipulator as Onshape does: from where it's grabbed, snapped but for Shift, and within its limits", () => {
+    const { of } = every({ height: "2 in" });
+    const drag = startDrag(of.height!, mouse(2 * INCH, 2 * INCH + 0.01))!;
+    const to = (z: number, snap = true) => (moveDrag(drag, mouse(0, z), FRONT, { snap }).manipulator as LinearManipulator).offset;
+    // 100 pixels are 3.9 in., so it snaps to 0.1 in.
+    expect(to(3.26 * INCH + 0.01) / INCH).toBeCloseTo(3.3, 5);
+    expect(to(3.26 * INCH + 0.01, false) / INCH).toBeCloseTo(3.26, 5);
+    expect(to(-1) / INCH).toBeCloseTo(0.5, 5);
+
+    const turning = startDrag(of.turn!, mouse(3 * INCH, 0))!;
+    const degrees = (angle: number, snap = true) => {
+        const radians = (angle * Math.PI) / 180;
+        const moved = moveDrag(turning, mouse(2 * INCH + 0.1 * Math.cos(radians), 0.1 * Math.sin(radians)), FRONT, { snap });
+        return ((moved.manipulator as { angle: number }).angle * 180) / Math.PI;
+    };
+    expect(degrees(31)).toBeCloseTo(30, 5);
+    expect(degrees(31, false)).toBeCloseTo(31, 5);
+    expect(startDrag(of.down!, mouse(0, 0))).toBeUndefined();
+});
+
+it("clicks a manipulator as Onshape does", () => {
+    const { of } = every();
+    // Its least is 0.5 in., so it can't turn around
+    expect(clickManipulator(of.height!)).toBeUndefined();
+    expect(clickManipulator({ ...(of.height as LinearManipulator), minValue: -1 })).toMatchObject({ offset: expect.closeTo(-INCH, 9) as number });
+    expect(clickManipulator(of.down!)).toMatchObject({ flipped: true });
+    expect(clickManipulator(of.corner!, 3)).toMatchObject({ index: 3 });
+    expect(clickManipulator(of.corner!, 0)).toBeUndefined();
+    expect(clickManipulator(of.skipped!, 3)).toMatchObject({ selectedIndices: [1, 3] });
+    expect(clickManipulator(of.skipped!, 1)).toMatchObject({ selectedIndices: [] });
+    expect(clickManipulator(of.skipped!, 2)).toBeUndefined();
+});
+
+it("runs a feature again with what its manipulator change function and editing logic make of a change", () => {
+    const { runner, made, of } = every();
+    const taller = runner.change(made, { ...(of.height as LinearManipulator), offset: 3 * INCH });
+    expect(sizes(taller)).toEqual([3, 4, 4].map((size) => expect.closeTo(size, 6) as number));
+    expect(shown(runner, taller).of.height).toMatchObject({ offset: expect.closeTo(3 * INCH, 9) as number });
+    const double = taller.definition.getStr("double");
+    expect(evaluator.eval("double / inch", undefined, { double })).toBeCloseTo(6, 9);
+    // Each builds on the last
+    const flipped = runner.change(taller, clickManipulator(shown(runner, taller).of.down!)!);
+    expect(flipped.model.solids.bounds(flipped.model.parts().map((body) => body.shape!.solid!))[0][2] / INCH).toBeCloseTo(-3, 6);
+    const toggled = runner.change(flipped, clickManipulator(of.skipped!, 3)!);
+    expect(toggled.definition.getStr("skipped")).toBe("1,3");
+    expect(() => runner.change(made, { ...of.height!, key: "missing" })).toThrow("no manipulator missing");
+});
+
+it("draws manipulators over a picture that otherwise stays as it was", () => {
+    const { made, of } = every();
+    const mesh = meshPart(made.model);
+    const plain = render(mesh, "front", 200, 200, 3, 1);
+    expect(render(mesh, "front", 200, 200, 3, 1, undefined, []).pixels).toEqual(plain.pixels);
+    const drawn = render(mesh, "front", 200, 200, 3, 1, undefined, [of.down!]);
+    expect(drawn.pixels).not.toEqual(plain.pixels);
+    // The arrow reaches past the part, which shrinks to fit it
+    const covered = ({ alpha }: typeof drawn) => alpha.reduce((sum, each) => sum + each, 0);
+    expect(covered(drawn)).toBeLessThan(covered(plain));
+});
+
+it("serves a live page only to this computer's own pages", async () => {
+    const { of } = every();
+    const change = (changed: Manipulator) => ({ key: changed.key }) as never;
+    const { server, url } = await servePage({ page: () => partPage("Every", [], { live: true }).page, change });
+    try {
+        const page = await (await fetch(url)).text();
+        expect(page).toContain('"live":true');
+        const post = (type: string) => fetch(`${url}change`, { method: "POST", headers: { "Content-Type": type }, body: JSON.stringify(of.down) });
+        expect(await (await post("application/json")).json()).toEqual({ entry: { key: "down" } });
+        expect((await post("text/plain")).status).toBe(415);
+        expect((await fetch(url.replace("127.0.0.1", "localhost")).catch(() => ({ status: 403 }))).status).toBe(403);
+    } finally {
+        server.closeAllConnections();
+        server.close();
+    }
+});
+
+it("embeds the manipulators' code in the page as it runs here", async () => {
+    const { MANIPULATORS_SCRIPT } = await import("../../src/cli/assets.ts");
+    const page = new Function(`return ${MANIPULATORS_SCRIPT}`)() as { drawManipulator: typeof drawManipulator };
+    const { of } = every();
+    for (const manipulator of Object.values(of)) expect(page.drawManipulator(manipulator, FRONT)).toEqual(drawManipulator(manipulator, FRONT));
+});
