@@ -296,6 +296,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     };
 
     const fit = () => canvasRef.current?.fit();
+    const zoom = () => canvasRef.current?.fit(selected);
     const showAll = () => setHidden(NONE);
     const comment = comments && (() => setIsCommenting(true));
     const partMenuItems = (assembly?: SceneAssembly) => (
@@ -307,7 +308,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             onSelect={select}
             onHide={hide}
             onIsolate={isolate}
-            onZoom={() => canvasRef.current?.fit(selected)}
+            onZoom={zoom}
             onOpen={onOpen}
             onComment={comment}
         />
