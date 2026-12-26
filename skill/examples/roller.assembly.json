@@ -1,0 +1,197 @@
+{
+    "format": 1,
+    "name": "Swinging roller",
+    "units": "in",
+    "limits": {
+        "frame": ["left-rail", "right-rail", "pan"],
+        "startSize": [18, 14, 14],
+        "reach": 9,
+        "massLb": 15
+    },
+    "parts": {
+        "left-rail": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 16,
+            "material": "aluminum",
+            "at": [0, 5, 0],
+            "holes": {
+                "pivot": {
+                    "face": "+y",
+                    "at": [14, 0],
+                    "diameter": 1.125
+                },
+                "pan": {
+                    "face": "-z",
+                    "at": [
+                        [1, 0],
+                        [6, 0],
+                        [11, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "right-rail": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 16,
+            "material": "aluminum",
+            "at": [0, -5, 0],
+            "holes": {
+                "pivot": {
+                    "face": "-y",
+                    "at": [14, 0],
+                    "diameter": 1.125
+                },
+                "pan": {
+                    "face": "-z",
+                    "at": [
+                        [1, 0],
+                        [6, 0],
+                        [11, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "pan": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [0, 0, -1.125],
+            "outline": [
+                [0, -5.5],
+                [12, -5.5],
+                [12, 5.5],
+                [0, 5.5]
+            ],
+            "holes": {
+                "rails": {
+                    "at": [
+                        [1, 5],
+                        [6, 5],
+                        [11, 5],
+                        [1, -5],
+                        [6, -5],
+                        [11, -5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "pan-screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "pan.rails.back"
+        },
+        "pan-nuts": {
+            "partNumber": "90631A411",
+            "on": ["left-rail.pan.back", "right-rail.pan.back"]
+        },
+        "pivot-bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["left-rail.pivot", "right-rail.pivot"]
+        },
+        "pivot": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 12,
+            "material": "steel",
+            "on": "right-rail.pivot",
+            "at": [0, 0, 0.5],
+            "flip": true,
+            "moves": {
+                "type": "turn"
+            },
+            "turn": 180
+        },
+        "right-arm": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": [
+                [-1, -1],
+                [1, -1],
+                [1, 8],
+                [-1, 8]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.58
+                },
+                "axle": {
+                    "at": [0, 7],
+                    "diameter": 1.125
+                }
+            },
+            "fixedTo": ["pivot"],
+            "on": "pivot",
+            "at": [0, 0, 1.75]
+        },
+        "left-arm": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": [
+                [-1, -1],
+                [1, -1],
+                [1, 8],
+                [-1, 8]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.58
+                },
+                "axle": {
+                    "at": [0, 7],
+                    "diameter": 1.125
+                }
+            },
+            "fixedTo": ["pivot"],
+            "on": "pivot",
+            "at": [0, 0, 10]
+        },
+        "axle-bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["right-arm.axle.back", "left-arm.axle"]
+        },
+        "axle": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 9,
+            "material": "aluminum",
+            "on": "right-arm.axle.back",
+            "at": [0, 0, 0.25],
+            "flip": true
+        },
+        "roller": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 7,
+            "material": "polycarbonate",
+            "on": "axle",
+            "at": [0, 0, 1],
+            "fixedTo": ["axle"]
+        }
+    },
+    "poses": {
+        "deployed": {
+            "pivot": -90
+        }
+    }
+}

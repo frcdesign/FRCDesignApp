@@ -1,7 +1,13 @@
 import { createHash } from "node:crypto";
 import { featureStatus } from "../../fs/src/eval/build-part.ts";
+import type { GeometryModel } from "../../fs/src/eval/geometry.ts";
+import type { Evaluator } from "../../fs/src/eval/index.ts";
 import type { Vec3 } from "../../fs/src/eval/vectors.ts";
-import { meshPart, metadata } from "../../fs/src/cli/part-mesh.ts";
+import {
+    meshPart,
+    metadata,
+    type PartMesh
+} from "../../fs/src/cli/part-mesh.ts";
 import { stepFile } from "../../fs/src/cli/part-step.ts";
 import { png, render, VIEWS } from "../../fs/src/cli/raster.ts";
 import {
@@ -121,22 +127,21 @@ export function chosen(
     };
 }
 
-/** Builds a part. brepkit has to be loaded first. */
-export function getPart(
-    library: PartLibrary,
+export interface Built {
+    info: PartInfo;
+    model: GeometryModel;
+    combination: Row;
+}
+
+/** Builds a part, and says what it is. The model is the caller's to dispose of. brepkit has to be loaded first. */
+export function buildPart(
+    evaluator: Evaluator,
     part: Part,
-    choices: Row,
-    view = "iso"
-): BuiltPart {
-    if (VIEWS[view] === undefined) {
-        throw new PartsError(
-            `No view ${view}. There are: ${Object.keys(VIEWS).join(", ")}`
-        );
-    }
+    choices: Row
+): Built {
     const { studio, entry, id } = part;
     const { combination, defaulted } = chosen(part, choices);
     const record = recordOf(entry.records, combination);
-    const evaluator = sourceEvaluator({ ...library, release: "", studios: {} });
     const model = buildStudio(
         evaluator,
         `/${entry.featureModule}`,
@@ -197,20 +202,55 @@ export function getPart(
             threads: made.threads,
             message: featureStatus(evaluator, model, studio.feature)?.message
         };
+        return { info, model, combination };
+    } catch (error) {
+        model.solids.dispose();
+        throw error;
+    }
+}
+
+/** What builds a library's parts. */
+export function partEvaluator(library: PartLibrary): Evaluator {
+    return sourceEvaluator({ ...library, release: "", studios: {} });
+}
+
+export function checkView(view: string): void {
+    if (VIEWS[view] === undefined) {
+        throw new PartsError(
+            `No view ${view}. There are: ${Object.keys(VIEWS).join(", ")}`
+        );
+    }
+}
+
+export function pictureOf(
+    mesh: PartMesh,
+    view: string,
+    mateScale = 0
+): Uint8Array {
+    return png(
+        render(mesh, view, PICTURE_SIZE, PICTURE_SIZE, undefined, mateScale)
+    );
+}
+
+/** A part's facts and files. brepkit has to be loaded first. */
+export function getPart(
+    library: PartLibrary,
+    part: Part,
+    choices: Row,
+    view = "iso"
+): BuiltPart {
+    checkView(view);
+    const { info, model, combination } = buildPart(
+        partEvaluator(library),
+        part,
+        choices
+    );
+    try {
         return {
             info,
-            stem: stemOf(id, partNumber ?? name, combination),
+            stem: stemOf(part.id, info.partNumber ?? info.name, combination),
             step: new TextDecoder().decode(stepFile(model)),
-            png: png(
-                render(
-                    meshPart(model),
-                    view,
-                    PICTURE_SIZE,
-                    PICTURE_SIZE,
-                    undefined,
-                    1
-                )
-            )
+            png: pictureOf(meshPart(model), view, 1)
         };
     } finally {
         // Its WebAssembly memory, which isn't collected promptly

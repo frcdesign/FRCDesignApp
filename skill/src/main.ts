@@ -1,10 +1,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
 import { RenderError } from "../../fs/src/cli/render-part.ts";
 import { byPartNumber, find } from "./find.ts";
-import { getPart } from "./get.ts";
+import { check } from "./assembly/checks.ts";
+import { billOfMaterials, describe } from "./assembly/describe.ts";
+import { Loader } from "./assembly/load.ts";
+import { posedMesh } from "./assembly/posed-mesh.ts";
+import { checkView, getPart, pictureOf } from "./get.ts";
 import {
     findPart,
     parseChoices,
@@ -19,7 +23,10 @@ const USAGE = `Usage:
   parts find <words...> [--vendor NAME] [--ftc] [--limit 10]
   parts options <part> [INPUT=OPTION...]
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
-  parts get <part number> [--out DIR] [--view iso]`;
+  parts get <part number> [--out DIR] [--view iso]
+  parts assembly check <file>
+  parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
+  parts assembly bom <file>`;
 
 export interface Installed {
     library: PartLibrary;
@@ -97,6 +104,35 @@ export async function command(
             writeFileSync(files.json, JSON.stringify(answer, null, 4) + "\n");
             return answer;
         }
+        case "assembly": {
+            const [action, path, only] = rest;
+            if (!path) throw new PartsError(USAGE);
+            checkView(values.view);
+            await loadKernel();
+            const assembly = new Loader(library).load(path);
+            switch (action) {
+                case "check":
+                    return check(assembly);
+                case "bom":
+                    return billOfMaterials(assembly);
+                case "show": {
+                    const shown = describe(assembly, values.pose, only);
+                    const folder = resolve(values.out);
+                    const picture = join(
+                        folder,
+                        `${basename(path, ".assembly.json")}-${values.pose}-${values.view}.png`
+                    );
+                    mkdirSync(folder, { recursive: true });
+                    writeFileSync(
+                        picture,
+                        pictureOf(posedMesh(assembly, values.pose), values.view)
+                    );
+                    return { ...shown, picture };
+                }
+                default:
+                    throw new PartsError(USAGE);
+            }
+        }
         default:
             throw new PartsError(USAGE);
     }
@@ -112,7 +148,8 @@ function parse(argv: readonly string[]) {
                 vendor: { type: "string" },
                 limit: { type: "string", default: "10" },
                 out: { type: "string", default: "parts" },
-                view: { type: "string", default: "iso" }
+                view: { type: "string", default: "iso" },
+                pose: { type: "string", default: "start" }
             }
         });
     } catch (error) {

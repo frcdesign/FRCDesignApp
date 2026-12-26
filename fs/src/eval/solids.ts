@@ -913,6 +913,11 @@ export class Solids {
         }
     }
 
+    /** The solids in a STEP file. */
+    fromStep(text: string): number[] {
+        return [...this.kernel.importStep(new TextEncoder().encode(text))];
+    }
+
     /** A solid as a STEP file's text, in millimeters, its faces in `shapeOf`'s order. */
     step(solid: number): string {
         return new TextDecoder().decode(this.kernel.exportStep(solid));
