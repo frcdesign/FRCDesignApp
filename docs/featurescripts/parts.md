@@ -60,6 +60,9 @@ The folder holds:
   tab's name, its feature, and its configuration's inputs. Its `EXPORTS` write what reads the set outside Onshape
   (FRCDesignApp's manifest, `fasteners.gen.json`), including where each Part Studio was last released.
 
+Its configuration offers only what's made, so it needs no errors written for users: one error for a choice that isn't
+made is enough, and `fs check` and the strings file leave out its messages.
+
 `fs audit` on the set's Feature Studio shows its parts as people will meet them: in FRCDesignApp's insert menu, which
 builds whatever is chosen in it, and as Onshape's configuration panels, rather than the feature's own dialog (see
 [fs-cli.md](fs-cli.md)'s `fs audit`). VS Code's feature preview shows the panels. Neither makes API calls, so it's the first place to

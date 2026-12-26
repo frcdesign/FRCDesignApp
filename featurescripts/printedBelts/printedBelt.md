@@ -19,7 +19,7 @@ with. Robot belt's files are imported, not changed.
 
 ## Strings
 
-Its labels, descriptions and messages are in [printedBelt.strings.txt](printedBelt.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [printedBelt.strings.txt](printedBelt.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |

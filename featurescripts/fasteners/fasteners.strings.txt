@@ -95,10 +95,6 @@ Dialog
         | 110 mm
     Fully threaded
 
-Messages
-    error:   Selected vendor does not make this screw, change the length.
-    error:   Selected vendor does not make this screw in this finish, change the finish.
-
 Washer
 ======
 A washer from FRCDesign's library, from the origin up.
@@ -132,10 +128,6 @@ Dialog
         | 10.9 mm OD x 1.5 mm
     Finish: Black | Zinc plated | Stainless steel
 
-Messages
-    error:   Selected vendor does not make this washer in this finish, change the finish.
-    error:   Selected vendor does not make this washer, change the type.
-
 Nut
 ===
 A nut from FRCDesign's library, seated at the origin.
@@ -147,10 +139,6 @@ Dialog
     Type: Nylock | Thin nylock | Hex | Thin hex | Square
     Finish: Zinc plated | Stainless steel | Black
 
-Messages
-    error:   Selected vendor does not make this nut in this finish, change the finish.
-    error:   Selected vendor does not make this nut, change the type.
-
 Retention ring
 ==============
 An e-clip or retaining ring from FRCDesign's library, from the origin up.
@@ -160,9 +148,6 @@ Dialog
     Vendor: Generic | McMaster-Carr | goBILDA | WCP | AndyMark
     Type: E-clip | Retaining ring
     Shaft size: 2 mm | 3/16 in | 3/8 in | 1/2 in | 8 mm | 12 mm
-
-Messages
-    error:   Selected vendor does not make this retention ring for this shaft, change the shaft size.
 
 Rivet
 =====
@@ -210,9 +195,6 @@ Dialog
         | 1.001 to 1.125 in
         | 1-1/8 to 1-1/4 in
         | 1.126 to 1.250 in
-
-Messages
-    error:   Selected vendor does not make this rivet, change the grip.
 
 Shoulder screw
 ==============
@@ -268,6 +250,3 @@ Dialog
         | 6 in
         | 6-1/2 in
         | 7 in
-
-Messages
-    error:   Selected vendor does not make this shoulder screw, change the shoulder length.

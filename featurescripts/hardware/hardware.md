@@ -17,22 +17,9 @@ Insert (WCP and TTB), Rivet Nut (WCP), Tube Connecting Nut (REV and WCP), Ball J
 
 ## Strings
 
-Its labels, descriptions and messages are in [hardware.strings.txt](hardware.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [hardware.strings.txt](hardware.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this type of screw, change the type. | The vendor makes no shaft end screw of this type | Type | none |
-| Selected vendor does not make this screw in this length, change the length. | The vendor makes none of this type in this length | Length | none |
-| Selected vendor does not make this type of insert, change the type. | The vendor makes no insert of this type | Type | none |
-| Selected vendor does not make this insert with this thread, change the thread. | The vendor makes none of this type with this thread | Thread | none |
-| Selected vendor does not make tube nuts with this thread, change the thread. | The vendor makes no tube nut with this thread | Thread | none |
-| Selected vendor does not make this tube nut for this tube, change the tube ID. | The vendor makes none with this thread for this tube | Tube ID | none |
-| Selected vendor does not make this tube nut in this direction, change the thread direction. | The vendor makes this one threaded the other way alone | Thread direction | none |
-| Selected vendor does not make rod ends with this thread, change the thread. | The vendor makes no rod end with this thread | Thread | none |
-| Selected vendor does not make this rod end in this direction, change the thread direction. | The vendor makes this one threaded the other way alone | Thread direction | none |
-| Selected vendor does not make cam followers with this thread, change the thread. | The vendor makes no cam follower with this thread | Thread | none |
-
-The configuration only offers what's made, so these show only in the features' own dialogs.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name |
 | --- | --- |

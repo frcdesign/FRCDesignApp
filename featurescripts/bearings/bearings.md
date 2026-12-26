@@ -31,17 +31,9 @@ FRC's is released into FRCDesignLib's bearings and bushings document, FTC's into
 
 ## Strings
 
-Its labels, descriptions and messages are in [bearings.strings.txt](bearings.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [bearings.strings.txt](bearings.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this type of bearing, change the type. | The vendor makes no bearing of this type | Type | none |
-| Selected vendor does not make this bearing with this bore, change the bore. | The vendor makes none of this type with this bore | Bore | none |
-| Selected vendor does not make this bearing in this size, change the size. | The vendor makes none of this type and bore in this size | Size | none |
-| Selected vendor does not make this bearing, change the dimensions. | The vendor makes none of these dimensions in this type, bore, and size | Dimensions | none |
-| Selected vendor does not make this bearing with this seal, change the seal. | The vendor makes these dimensions with another seal alone | Seal | none |
-
-The configuration only offers what's made, so these show only in the feature's own dialog.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name |
 | --- | --- |

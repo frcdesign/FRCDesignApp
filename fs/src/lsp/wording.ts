@@ -73,6 +73,7 @@ export function wordingProblems(project: Project, module: Module): Problem[] {
             }
         }
     }
+    if (project.isPart(module.path)) return problems;
     for (const { token, kind, pieces, std } of new FeatureReader(project).messagesIn([[module, EVERYTHING]])) {
         if (std) continue;
         const found = (code: string, message: string): void => report(token, kind, pieces, code, message);

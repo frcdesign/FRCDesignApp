@@ -39,16 +39,7 @@ export const hardwareShaftEndScrew = defineFeature(function(context is Context, 
         definition.length is ShaftEndScrewLength;
     }
     {
-        const choices = resolveChoices(SHAFT_END_SCREWS, definition, ["vendor", "screwType", "length"]);
-        if (choices.unmade == "length")
-        {
-            throw regenError("Selected vendor does not make this screw in this length, change the length.", ["length"]);
-        }
-        if (choices.unmade != undefined)
-        {
-            throw regenError("Selected vendor does not make this type of screw, change the type.", ["screwType"]);
-        }
-        buildHardware(context, id, choices.made);
+        buildHardware(context, id, madePart(SHAFT_END_SCREWS, definition, ["vendor", "screwType", "length"]));
     });
 
 annotation { "Feature Type Name" : "Threaded insert",
@@ -66,16 +57,7 @@ export const hardwareInsert = defineFeature(function(context is Context, id is I
         definition.thread is HardwareThread;
     }
     {
-        const choices = resolveChoices(INSERTS, definition, ["vendor", "insertType", "thread"]);
-        if (choices.unmade == "thread")
-        {
-            throw regenError("Selected vendor does not make this insert with this thread, change the thread.", ["thread"]);
-        }
-        if (choices.unmade != undefined)
-        {
-            throw regenError("Selected vendor does not make this type of insert, change the type.", ["insertType"]);
-        }
-        buildHardware(context, id, choices.made);
+        buildHardware(context, id, madePart(INSERTS, definition, ["vendor", "insertType", "thread"]));
     });
 
 annotation { "Feature Type Name" : "Tube nut",
@@ -96,20 +78,7 @@ export const hardwareTubeNut = defineFeature(function(context is Context, id is 
         definition.threadDirection is ThreadDirection;
     }
     {
-        const choices = resolveChoices(TUBE_NUTS, definition, ["vendor", "thread", "tubeDiameter", "threadDirection"]);
-        if (choices.unmade == "tubeDiameter")
-        {
-            throw regenError("Selected vendor does not make this tube nut for this tube, change the tube ID.", ["tubeDiameter"]);
-        }
-        if (choices.unmade == "threadDirection")
-        {
-            throw regenError("Selected vendor does not make this tube nut in this direction, change the thread direction.", ["threadDirection"]);
-        }
-        if (choices.unmade != undefined)
-        {
-            throw regenError("Selected vendor does not make tube nuts with this thread, change the thread.", ["thread"]);
-        }
-        buildHardware(context, id, choices.made);
+        buildHardware(context, id, madePart(TUBE_NUTS, definition, ["vendor", "thread", "tubeDiameter", "threadDirection"]));
     });
 
 annotation { "Feature Type Name" : "Rod end",
@@ -127,16 +96,7 @@ export const hardwareRodEnd = defineFeature(function(context is Context, id is I
         definition.threadDirection is ThreadDirection;
     }
     {
-        const choices = resolveChoices(ROD_ENDS, definition, ["vendor", "thread", "threadDirection"]);
-        if (choices.unmade == "threadDirection")
-        {
-            throw regenError("Selected vendor does not make this rod end in this direction, change the thread direction.", ["threadDirection"]);
-        }
-        if (choices.unmade != undefined)
-        {
-            throw regenError("Selected vendor does not make rod ends with this thread, change the thread.", ["thread"]);
-        }
-        buildHardware(context, id, choices.made);
+        buildHardware(context, id, madePart(ROD_ENDS, definition, ["vendor", "thread", "threadDirection"]));
     });
 
 annotation { "Feature Type Name" : "Cam follower",
@@ -151,13 +111,21 @@ export const hardwareCamFollower = defineFeature(function(context is Context, id
         definition.thread is HardwareThread;
     }
     {
-        const choices = resolveChoices(CAM_FOLLOWERS, definition, ["vendor", "thread"]);
-        if (choices.unmade != undefined)
-        {
-            throw regenError("Selected vendor does not make cam followers with this thread, change the thread.", ["thread"]);
-        }
-        buildHardware(context, id, choices.made);
+        buildHardware(context, id, madePart(CAM_FOLLOWERS, definition, ["vendor", "thread"]));
     });
+
+/**
+ * What `definition` chooses from `entries`, a level for each of `parameters`. The configuration offers only what's made.
+ */
+function madePart(entries is map, definition is map, parameters is array) returns map
+{
+    const choices = resolveChoices(entries, definition, parameters);
+    if (choices.unmade != undefined)
+    {
+        throw regenError("Selected vendor does not make this part.", [choices.unmade]);
+    }
+    return choices.made;
+}
 
 /**
  * Makes a part from its table entry (see hardwareTables.ts's `Shape`): its outlines revolved into one body, whatever cuts

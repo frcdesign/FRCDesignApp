@@ -25,7 +25,3 @@ Dialog
     Tube plug: Yes | No | None
     Version: V2 | V1 | None
     Mounting hardware: No | Yes | None
-
-Messages
-    error:   Selected vendor does not make this type of block, change the type.
-    error:   Selected vendor does not make this block with these options, change them.

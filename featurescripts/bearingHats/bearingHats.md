@@ -20,16 +20,9 @@ them (`featurescripts/released/bearing/`).
 
 ## Strings
 
-Its labels, descriptions and messages are in [bearingHats.strings.txt](bearingHats.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [bearingHats.strings.txt](bearingHats.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this type of plate, change the type. | The vendor makes none of this type | Type | none |
-| Selected vendor does not make this style of hat, change the style. | The vendor makes none of this type in this style | Style | none |
-| Selected vendor does not make this hat in this size, change the size. | The vendor makes none of this style for this bearing | Bearing size | none |
-| Selected vendor does not make this hat with these centers, change the centers. | The vendor makes none of this size at these centers | Center to center | none |
-
-The configuration only offers what's made, so these show only in the feature's own dialog.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Vendor | Names |
 | --- | --- |

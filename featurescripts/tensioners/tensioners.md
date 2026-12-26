@@ -11,13 +11,9 @@ Unreleased. It's a part set (`[parts.tensioners]`, see docs/featurescripts/parts
 
 ## Strings
 
-Its labels, descriptions and messages are in [tensioners.strings.txt](tensioners.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [tensioners.strings.txt](tensioners.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not sell this tensioner, change the tensioner. | The vendor sells none of this type | Tensioner | none |
-
-The configuration only offers what's sold, so this shows only in the feature's own dialog.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name | Part number | Published weight |
 | --- | --- | --- | --- |

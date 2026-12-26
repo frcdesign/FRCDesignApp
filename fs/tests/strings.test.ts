@@ -86,9 +86,9 @@ export function unused()
 }
 `;
 
-function projectOf(files: Record<string, string>): { files: MemoryFiles; project: Project } {
+function projectOf(files: Record<string, string>, partDirs: string[] = []): { files: MemoryFiles; project: Project } {
     const memory = new MemoryFiles(Object.fromEntries(Object.entries(files).map(([path, text]) => [`/code/${path}`, text])), "/");
-    return { files: memory, project: new Project(memory, "/", "/code", "/fs-studios.json") };
+    return { files: memory, project: new Project(memory, "/", "/code", "/fs-studios.json", null, [], partDirs) };
 }
 
 it("a feature's strings file lists what it shows, and only that", () => {
@@ -151,6 +151,23 @@ it("a writeup's messages are ones its feature shows", () => {
     expect(unknownWriteupMessages(project, project.modules())).toEqual([
         { path: "/code/widget.md", line: 8, message: "Select an edge." }
     ]);
+});
+
+it("a part set's messages aren't listed or checked, but its labels are", () => {
+    const { project } = projectOf(
+        {
+            "parts/widget.fs": FEATURE.replace('"Depth"', '"Depth Of Hole"').replace('"Select edges."', '"Select edges"'),
+            "shared.fs": SHARED,
+            "parts/widget.md": "# Widget\n\n| Message | When |\n| --- | --- |\n| Select an edge. | reworded |\n"
+        },
+        ["/code/parts"]
+    );
+    const [strings] = stringsFiles(project, project.modules());
+    expect(strings!.text).toContain("Placement: Edge | Up to face");
+    expect(strings!.text).not.toContain("Messages");
+    expect(unknownWriteupMessages(project, project.modules())).toEqual([]);
+    const module = project.modules().find((each) => each.path === "/code/parts/widget.fs")!;
+    expect(wordingProblems(project, module).map((problem) => problem.code)).toEqual(["wording-case"]);
 });
 
 function codes(body: string, precondition = ""): string[] {

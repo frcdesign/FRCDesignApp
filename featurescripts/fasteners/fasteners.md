@@ -34,21 +34,9 @@ releases them into its frontend, FRCDesignLib's Fasteners document, recording wh
 
 ## Strings
 
-Its labels, descriptions and messages are in [fasteners.strings.txt](fasteners.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [fasteners.strings.txt](fasteners.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this screw in this finish, change the finish. | The vendor makes no screw of this size and head in this finish | Finish | none |
-| Selected vendor does not make this screw, change the length. | The vendor makes no screw of this size, head, finish, and length | Length | none |
-| Selected vendor does not make this washer, change the type. | The vendor makes no washer of this size and type | Type | none |
-| Selected vendor does not make this washer in this finish, change the finish. | The type is made in other finishes, but not this one | Finish | none |
-| Selected vendor does not make this nut, change the type. | The vendor makes no nut of this size and type | Type | none |
-| Selected vendor does not make this nut in this finish, change the finish. | The type is made in other finishes, but not this one | Finish | none |
-| Selected vendor does not make this retention ring for this shaft, change the shaft size. | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
-| Selected vendor does not make this rivet, change the grip. | The vendor makes no rivet of this size and grip | Grip | none |
-| Selected vendor does not make this shoulder screw, change the shoulder length. | The vendor makes no shoulder screw of this diameter, head, thread, and length | Shoulder length | none |
-
-The configurations only offer what's made, so these show only in the features' own dialogs.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name |
 | --- | --- |

@@ -25,14 +25,9 @@ It holds the blocks in the Elevator Blocks folder of FRCDesignLib's Linear Mecha
 
 ## Strings
 
-Its labels, descriptions and messages are in [elevatorBlocks.strings.txt](elevatorBlocks.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [elevatorBlocks.strings.txt](elevatorBlocks.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this type of block, change the type. | The vendor makes no block of this type | Type | none |
-| Selected vendor does not make this block with these options, change them. | No block of this type has the option chosen | The first input not made | none |
-
-The configuration only offers what's made, so these show only in the feature's own dialog.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name |
 | --- | --- |

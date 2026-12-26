@@ -181,10 +181,3 @@ Dialog
         | 136 mm OD x 8 mm
     Seal: Shielded | Sealed | Open
     Catalog: FRC | FRC thrust | FTC
-
-Messages
-    error:   Selected vendor does not make this type of bearing, change the type.
-    error:   Selected vendor does not make this bearing with this bore, change the bore.
-    error:   Selected vendor does not make this bearing in this size, change the size.
-    error:   Selected vendor does not make this bearing, change the dimensions.
-    error:   Selected vendor does not make this bearing with this seal, change the seal.

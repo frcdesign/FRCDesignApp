@@ -12,7 +12,3 @@ Dialog
     Back thickness: Thin | Standard | Thick
     Color
     Catalog: FRC | FTC
-
-Messages
-    error:   Unknown color, enter a hex code like 4DD188.
-    error:   Too few teeth for this belt type, add teeth.

@@ -156,10 +156,3 @@ Dialog
         | 18 mm OD x 2 mm
         | 24 mm OD x 2 mm
         | 24 mm OD x 3 mm
-
-Messages
-    error:   Selected vendor does not make this type of bushing, change the type.
-    error:   Selected vendor does not make this bushing with this bore, change the bore.
-    error:   Selected vendor does not make this bushing in this size, change the size.
-    error:   Selected vendor does not make this bushing in this material, change the material.
-    error:   Selected vendor does not make this bushing, change the dimensions.
