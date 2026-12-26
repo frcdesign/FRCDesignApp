@@ -301,6 +301,35 @@ export function chamferedEdge(context is Context, id is Id)
     return mm3(context, body);
 }
 
+/** A box's top edges, found as its end cap's, chamfered. */
+export function chamferedCap(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    const edges = qCapEntity(id + "box", CapType.END, EntityType.EDGE);
+    const count = size(evaluateQuery(context, qCapEntity(id + "box", CapType.EITHER, EntityType.EDGE)));
+    opChamfer(context, id + "chamfer", { "entities" : edges, "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
+    return [count, mm3(context, body)];
+}
+
+/** A 20 by 10 mm block 10 mm high, its sides leaned in by 5 degrees from its bottom: its volume, its top's size, and that its walls are still found. */
+export function drafted(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(20, 10, 10));
+    const ends = qOwnedByBody(body, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, true);
+    const walls = qSubtraction(qOwnedByBody(body, EntityType.FACE), ends);
+    const wall = evaluateQuery(context, walls)[0];
+    setAttribute(context, { "entities" : wall, "name" : "wall", "attribute" : 7 });
+    opDraft(context, id + "draft", {
+                "draftType" : DraftType.REFERENCE_SURFACE,
+                "draftFaces" : walls,
+                "referenceSurface" : XY_PLANE,
+                "pullVec" : Z_DIRECTION,
+                "angle" : 5 * degree
+            });
+    const top = evBox3d(context, { "topology" : qOwnedByBody(body, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, false), "tight" : true });
+    return [mm3(context, body), (top.maxCorner[0] - top.minCorner[0]) / millimeter, getAttribute(context, { "entity" : wall, "name" : "wall" })];
+}
+
 /** With an outside edge too, which is chamfered with the hexagon's top. */
 export function chamferedHexagon(context is Context, id is Id)
 {
@@ -664,10 +693,15 @@ const roundedDisk = (radius: number, height: number, round: number) => {
     return Math.PI * radius ** 2 * height - 2 * Math.PI * corner * (radius - round + round / (6 * (1 - Math.PI / 4)));
 };
 
+/** How far a wall leaned by 5 degrees goes in, over its height. */
+const LEAN = Math.tan((5 * Math.PI) / 180);
+
 it.each<[string, number | number[]]>([
     ["wallsFacingIn", [6, 6]],
     ["filletedEdge", 1000 - (4 - Math.PI) * 10],
     ["chamferedEdge", 1000 - 5],
+    ["chamferedCap", [8, 900 + frustum(100, 64)]],
+    ["drafted", [2000 - 3000 * LEAN + (4000 * LEAN ** 2) / 3, 20 - 20 * LEAN, 7]],
     ["chamferedHexagon", frustum(hexagon(4), hexagon(4 + 2 / Math.sqrt(3))) - hexagon(4) + 2.5],
     ["patterned", [3, 18, 11]],
     ["mirrored", [-1, 0, 6]],

@@ -44,6 +44,15 @@ function lazy<T>(find: () => T): () => T {
     return () => (found ??= { value: find() }).value;
 }
 
+/** What `make` makes, or undefined where brepkit can't. */
+function attempt<T>(make: () => T): T | undefined {
+    try {
+        return make();
+    } catch {
+        return undefined;
+    }
+}
+
 function faces(model: GeometryModel, tids: readonly string[]): Entity[] {
     const found = tids.flatMap((tid) => {
         const entity = model.entities.get(tid);
@@ -67,8 +76,11 @@ function newSolids(model: GeometryModel, op: FeatureId, made: readonly number[],
     const role = (face: number) => (["start", "end"] as const).find((each) => caps[each].some((cap) => model.solids.isOnPlane(face, ...cap)));
     const edges = lazy(() => edgesOf(model, profile).map((edge) => ({ tid: edge.tid, middle: halfway(model.solids.along(edge.handle, 0.5).point) })));
     for (const solid of made) {
+        const around = lazy(() => model.solids.edgeFaces(solid));
         model.addBody("SOLID", model.solids.shapeOf(solid), op, {
             lineage: (kind, handle) => {
+                // An edge around a cap is a cap's too
+                if (kind === "EDGE") return { role: (around().get(handle) ?? []).map(role).find((cap) => cap !== undefined) };
                 if (kind !== "FACE") return undefined;
                 const cap = role(handle);
                 if (cap !== undefined) return { role: cap };
@@ -289,7 +301,8 @@ function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: 
     const solids = group.map((body) => body.shape!.solid!);
     // Each step of a boolean costs as much as what's made so far has faces, so many are done at once
     const together = kind === "UNION" && solids.length >= MANY;
-    const solid = together ? history.together(solids) : solids.reduce((made, each) => history.boolean(kind, made, each));
+    const inTurn = () => solids.reduce((made, each) => history.boolean(kind, made, each));
+    const solid = together ? attempt(() => history.together(solids)) ?? inTurn() : inTurn();
     const pieces = model.solids.pieces(solid);
     // A subtraction's tools are the caller's to remove, once every target is cut
     replace(model, op, pieces, history, keep, kind === "SUBTRACTION" ? [] : group);
@@ -468,6 +481,30 @@ export function offsetFace(model: GeometryModel, tids: readonly string[], distan
                 const entity = from.get(`${kind}${origins[kind].get(handle)!}`)!;
                 // What cut a face that's moved would no longer cut it again where it's patterned
                 return { tid: entity.tid, from: moving.includes(entity) ? { ...entity, cutter: undefined } : entity };
+            }
+        });
+    }
+}
+
+/** Leans faces in by `angle` along `pull`, turned about where the plane through `neutral` across it meets them. */
+export function draft(model: GeometryModel, tids: readonly string[], pull: Vec3, neutral: Vec3, angle: number): void {
+    const faces = [...new Set(tids)].map((tid) => model.entity(tid));
+    if (!faces.length || faces.some((face) => face.kind !== "FACE")) throw new OperationError("Select faces to draft");
+    for (const [tid, leaning] of Map.groupBy(faces, (face) => face.body)) {
+        const body = model.bodies.get(tid)!;
+        if (body.shape?.solid === undefined) throw new OperationError("Only a solid's faces can be drafted");
+        const shape = model.solids.drafted(body.shape.solid, leaning.map((face) => face.handle), pull, neutral, angle);
+        for (const kind of ["faces", "edges", "vertices"] as const) {
+            if (shape[kind].length !== body[kind].length) throw new OperationError("Drafting which removes or adds faces isn't supported");
+        }
+        const from = counterparts(model, body, { shape });
+        const { tid: _, bodyType, createdBy, shape: __, faces: ___, edges: ____, vertices: _____, ...fields } = body;
+        model.addBody(bodyType, shape, createdBy, {
+            ...fields,
+            tid,
+            lineage: (kind, handle) => {
+                const entity = from.get(`${kind}${handle}`)!;
+                return { tid: entity.tid, from: leaning.includes(entity) ? { ...entity, cutter: undefined } : entity };
             }
         });
     }

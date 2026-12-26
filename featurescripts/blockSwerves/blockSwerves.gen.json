@@ -1,0 +1,71 @@
+{
+  "source": "featurescripts/blockSwerves/blockSwerveTables.ts",
+  "studios": {
+    "sdsMk4i": {
+      "name": "Block MK4i",
+      "feature": "sdsMk4iBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk4n": {
+      "name": "Block MK4n",
+      "feature": "sdsMk4nBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk4c": {
+      "name": "Block MK4c",
+      "feature": "sdsMk4cBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk4": {
+      "name": "Block MK4",
+      "feature": "sdsMk4Block",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk5i": {
+      "name": "Block MK5i",
+      "feature": "sdsMk5iBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "sdsMk5n": {
+      "name": "Block MK5n",
+      "feature": "sdsMk5nBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "revMaxSwerve": {
+      "name": "REV MAXSwerve",
+      "feature": "revMaxSwerveBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "thriftySwerve": {
+      "name": "Thrifty Swerve",
+      "feature": "thriftySwerveBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "thriftySwerveNarrow": {
+      "name": "Thrifty Swerve Narrow",
+      "feature": "thriftySwerveNarrowBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "wcpX2": {
+      "name": "Block Swerve X2",
+      "feature": "wcpX2Block",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "wcpX2s": {
+      "name": "Block Swerve X2S",
+      "feature": "wcpX2sBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    }
+  }
+}
