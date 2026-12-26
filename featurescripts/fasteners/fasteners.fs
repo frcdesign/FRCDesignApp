@@ -36,7 +36,7 @@ const NYLON_RECESS = 0.009 * inch;
 const SHOULDER_NECK = 1.3;
 
 annotation { "Feature Type Name" : "Screw",
-        "Feature Type Description" : "A standard screw from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A standard screw." ~ CREDIT }
 export const fastenerScrew = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -212,7 +212,7 @@ export function hexHeadProfile(head is map) returns array
  * A washer, from its bottom face at the origin up.
  */
 annotation { "Feature Type Name" : "Washer",
-        "Feature Type Description" : "A washer from FRCDesign's library, from the origin up." ~ CREDIT }
+        "Feature Type Description" : "A washer." ~ CREDIT }
 export const fastenerWasher = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -270,7 +270,7 @@ export const fastenerWasher = defineFeature(function(context is Context, id is I
  * A nut, from its bearing face at the origin up.
  */
 annotation { "Feature Type Name" : "Nut",
-        "Feature Type Description" : "A nut from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A nut." ~ CREDIT }
 export const fastenerNut = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -364,7 +364,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
  * A retainer, an e-clip or a retaining ring, from its bottom face at the origin up, opening along X.
  */
 annotation { "Feature Type Name" : "Retention ring",
-        "Feature Type Description" : "An e-clip or retaining ring from FRCDesign's library, from the origin up." ~ CREDIT }
+        "Feature Type Description" : "An e-clip or retaining ring." ~ CREDIT }
 export const fastenerRetainer = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -435,7 +435,7 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
  * that's pulled up to set it, from under a dome head or from a countersunk head's top.
  */
 annotation { "Feature Type Name" : "Rivet",
-        "Feature Type Description" : "A blind rivet from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A blind rivet." ~ CREDIT }
 export const fastenerRivet = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -494,7 +494,7 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
  * A shoulder screw, its head above the origin and its shoulder below, then its thread past a neck.
  */
 annotation { "Feature Type Name" : "Shoulder screw",
-        "Feature Type Description" : "A shoulder screw from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A shoulder screw." ~ CREDIT }
 export const fastenerShoulderScrew = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

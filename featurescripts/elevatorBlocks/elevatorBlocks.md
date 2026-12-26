@@ -38,7 +38,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | The block | FRCDesignLib's assembly name, with what the configuration changes: `Elevator Bearing Block - Inline (3/4 in Bearings)` |
 
-It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot) and the kit's part number. Its color and
+Its Description is its name, as FRCDesignLib's are. It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot) and the kit's part number. Its color and
 material are its main body's. Its bearings, bolts and pulley keep their own colors on their faces.
 
 Its mass is always an override, since a simplified block's volume doesn't give its weight:

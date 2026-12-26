@@ -22,7 +22,7 @@ export import(path : "tubePlugs/tubePlugTables.gen.fs", version : "");
  * and one on the block's bottom points down into it.
  */
 annotation { "Feature Type Name" : "Tube plug",
-        "Feature Type Description" : "A tube plug from FRCDesign's library, flush with the tube's end at the origin." ~ CREDIT }
+        "Feature Type Description" : "A tube plug." ~ CREDIT }
 export const libraryTubePlug = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -245,6 +245,7 @@ predicate isHoleSurface(cylinder is Cylinder, axis is CoordSystem, diameter is V
 function setTubePlugProperties(context is Context, body is Query, plug is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : plug.name });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : plug.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : plug.vendor });
     if (plug.partNumber != undefined)
     {

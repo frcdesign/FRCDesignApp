@@ -180,6 +180,10 @@ does to the model say enough. Robot gear's have none, not even a rack's Measured
 optional selection (Stop reference). Don't describe a parameter just to restate its name, give its units, say it's
 optional, or explain a standard term (Module, Diametral pitch, Helix angle, Center to center adjustment).
 
+A library part's feature is described by what it makes alone ("A bushing."): not that it's from the library, nor where
+its origin or mate connector is. The part's own Description is its product page, or else its name, as most of
+FRCDesignLib's are.
+
 ## Vendor goes first
 
 Where a part is chosen by its vendor, the vendor is the first thing asked: the first level of its lookup table, the

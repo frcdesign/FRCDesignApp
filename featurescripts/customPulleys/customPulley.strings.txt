@@ -2,7 +2,7 @@ Generated from customPulley.fs by `fs gen` -- DO NOT EDIT
 
 Custom pulley
 =============
-A 3D printed timing pulley, centered on the origin.
+A 3D printed timing pulley.
 FeatureScript by Alex Kempen.
 
 Dialog

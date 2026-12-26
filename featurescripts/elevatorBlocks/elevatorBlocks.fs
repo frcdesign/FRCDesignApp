@@ -22,7 +22,7 @@ export import(path : "elevatorBlocks/blockTables.gen.fs", version : "");
  * origin, out of it along +Z, and has a mate connector there, pointing up.
  */
 annotation { "Feature Type Name" : "Elevator block",
-        "Feature Type Description" : "An elevator block from FRCDesign's library, on the face of its tube at the origin." ~ CREDIT }
+        "Feature Type Description" : "An elevator block." ~ CREDIT }
 export const libraryElevatorBlock = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -78,6 +78,7 @@ const BUILDERS = {
 function setBlockProperties(context is Context, body is Query, block is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : block.name });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : block.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : block.vendor });
     if (block.partNumber != undefined)
     {

@@ -26,7 +26,7 @@ const WIDTH_BOUNDS = { (meter) : [1e-3, 0.009, 1], (inch) : 0.375, (millimeter) 
 const TEETH_BOUNDS = { (unitless) : [10, 60, 500] } as IntegerBoundSpec;
 
 annotation { "Feature Type Name" : "Printed belt",
-        "Feature Type Description" : "A 3D printed timing belt, its teeth inward, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A 3D printed timing belt." ~ CREDIT }
 export const printedBelt = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -87,11 +87,9 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
                 });
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setProperty(context, {
-                    "entities" : body,
-                    "propertyType" : PropertyType.NAME,
-                    "value" : printedBeltName(beltType, width, definition.teeth, backThickness)
-                });
+        const name = printedBeltName(beltType, width, definition.teeth, backThickness);
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : name });
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : name });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : PRINTED_BELT_VENDOR });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : TPU });
         setProperty(context, {

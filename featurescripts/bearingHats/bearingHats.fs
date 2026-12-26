@@ -20,7 +20,7 @@ import(path : "bearings/bearings.fs", version : "");
  * connector at the origin pointing up, out of the face it sits on, with X toward a mounting hole, and one on its top.
  */
 annotation { "Feature Type Name" : "Bearing hat",
-        "Feature Type Description" : "A bearing hat from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A bearing hat." ~ CREDIT }
 export const libraryBearingHat = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

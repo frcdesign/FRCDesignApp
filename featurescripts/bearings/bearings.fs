@@ -39,7 +39,7 @@ const CAGE_RECESS = 0.1;
 const NEEDLE_RIM_FRACTION = 0.15;
 
 annotation { "Feature Type Name" : "Bearing",
-        "Feature Type Description" : "A bearing from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A bearing." ~ CREDIT }
 export const libraryBearing = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
