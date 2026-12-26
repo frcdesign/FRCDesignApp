@@ -98,7 +98,8 @@ The feature looks its gear up in `GEARS` (`resolveChoices`, from core/choices.fs
    flank is one arc through its involute's middle and tip. The involute is Robot gear's (`libraryGearForm`).
 2. `buildCenter` revolves the hubs, and the web between the pockets, from one section through the axis (`centerSide`).
 3. The bore (`gearBore`) and the holes are cut through.
-4. The teeth and the center are joined.
+4. The teeth and the center are joined, and the holes marked as a #10 screw's clearance, which all are (`markWebHoles`):
+   a slot is two holes run together, so each of its ends is marked.
 5. Mate connectors go at the origin, pointing up, and on each end, pointing out; then its properties are set.
 
 A pocketed gear's teeth are a rim in to its pockets' outer wall, and the web reaches 0.03 in. into it. So is a large

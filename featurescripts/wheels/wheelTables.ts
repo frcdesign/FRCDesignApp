@@ -10,7 +10,7 @@
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
-import { Code } from "../../fs/src/cli/gen.ts";
+import { Code, Import } from "../../fs/src/cli/gen.ts";
 import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
@@ -283,7 +283,7 @@ function wheelFields(wheel: CatalogWheel): string {
 }
 
 export const CONTENTS = [
-
+    new Import("core/tappedHole.fs"),
     WheelVendor,
     WheelType,
     WheelBore,

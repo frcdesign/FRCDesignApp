@@ -24,8 +24,10 @@ const ENCODER_TOP = 4.9375 * inch;
 
 const TURNTABLE_DIAMETER = 3.7 * inch;
 const ENCODER_DIAMETER = 1 * inch;
-const TAPPED_HOLE_DIAMETER = 0.159 * inch;
+const TAPPED_HOLE_DIAMETER = TAPPED_HOLE_10_32.holeDiameter;
 const FRAME_HOLE_DIAMETER = 0.196 * inch;
+/** The holes under the frame in the Thrifty Swerves' bottom plates. */
+export const THRIFTY_CLEARANCE_HOLE = mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : FRAME_HOLE_DIAMETER });
 const COUNTERBORE_DIAMETER = 0.328 * inch;
 const COUNTERBORE_DEPTH = 0.19 * inch;
 const CORNER_SPACER_DIAMETER = 0.3125 * inch;
@@ -66,10 +68,12 @@ const MOTORS = {
  */
 export function buildThriftySwerve(context is Context, id is Id, definition is map) returns Query
 {
+    var holeGroups = [];
+
     // 1. What's under the frame plate
     if (definition.bottomPlate)
     {
-        buildBottomPlate(context, id + "bottomPlate");
+        holeGroups = buildBottomPlate(context, id + "bottomPlate");
     }
     if (definition.cornerBlock)
     {
@@ -77,12 +81,11 @@ export function buildThriftySwerve(context is Context, id is Id, definition is m
     }
     else if (definition.bottomPlate)
     {
-        extrudeCylinders(context, id + "cornerSpacers", undefined, append(withMirrored(CORNER, [at(-0.2928, 1.4803)]), at(-0.2928, 0.2928)),
-            CORNER_SPACER_DIAMETER, BOTTOM_PLATE_TOP, FRAME_PLATE_BOTTOM);
+        extrudeCylinders(context, id + "cornerSpacers", undefined, cornerScrews(), CORNER_SPACER_DIAMETER, BOTTOM_PLATE_TOP, FRAME_PLATE_BOTTOM);
     }
 
     // 2. The plates and the housing between them
-    buildFramePlate(context, id + "framePlate");
+    holeGroups = append(holeGroups, buildFramePlate(context, id + "framePlate"));
     extrudeCylinders(context, id + "turntable", undefined, [WHEEL_CENTER], TURNTABLE_DIAMETER, FRAME_PLATE_TOP, TURNTABLE_TOP);
     extrudeOutline(context, id + "housing", undefined, housingOutline(), FRAME_PLATE_TOP, TOP_PLATE_BOTTOM);
     if (definition.steerMotor == ThriftySwerveMotor.KRAKEN_X60)
@@ -102,7 +105,8 @@ export function buildThriftySwerve(context is Context, id is Id, definition is m
     const module = finishModule(context, id, {
                 "name" : "Thrifty Swerve Module",
                 "vendor" : "The Thrifty Bot",
-                "frameCorner" : vector(0 * inch, 0 * inch, FRAME_PLATE_BOTTOM)
+                "frameCorner" : vector(0 * inch, 0 * inch, FRAME_PLATE_BOTTOM),
+                "holeGroups" : holeGroups
             });
     if (definition.cornerBlock)
     {
@@ -152,7 +156,8 @@ export function hangThriftyMotor(context is Context, id is Id, side, motor is Th
             });
 }
 
-function buildBottomPlate(context is Context, id is Id)
+// Returns its holes under the frame, as `finishModule` takes them
+function buildBottomPlate(context is Context, id is Id) returns array
 {
     // Just clear of the wheel's corners
     const cutout = 2.1875 * inch;
@@ -165,6 +170,13 @@ function buildBottomPlate(context is Context, id is Id)
     extrudeCylinders(context, id + "holes" + "tools" + "through", undefined, holes, FRAME_HOLE_DIAMETER, 0 * inch, BOTTOM_PLATE_TOP);
     extrudeCylinders(context, id + "holes" + "tools" + "counterbore", undefined, holes, COUNTERBORE_DIAMETER, 0 * inch, COUNTERBORE_DEPTH);
     cutTools(context, id + "holes", solidsOf(id + "plate"));
+    return [{ "holes" : holesThrough(undefined, holes, COUNTERBORE_DEPTH, BOTTOM_PLATE_TOP), "spec" : THRIFTY_CLEARANCE_HOLE }];
+}
+
+// What screws the frame plate to the corner block or its spacers
+function cornerScrews() returns array
+{
+    return append(withMirrored(CORNER, [at(-0.2928, 1.4803)]), at(-0.2928, 0.2928));
 }
 
 function buildCornerBlock(context is Context, id is Id)
@@ -181,15 +193,21 @@ function drillCornerBlock(context is Context, id is Id, module is Query)
 {
     const starts = [at(0.0197, 0.7303), at(0.0197, 1.2303)];
     const depth = 0.6 * inch;
+    var holes = [];
     for (var i, z in [0.8125 * inch, 1.3125 * inch, 1.8125 * inch])
     {
-        extrudeEdgeHoles(context, id + "tools" + ("x" ~ i), undefined, starts, z, vector(-1, 0), TAPPED_HOLE_DIAMETER, depth);
-        extrudeEdgeHoles(context, id + "tools" + ("y" ~ i), mirroredAbout(CORNER), starts, z, vector(-1, 0), TAPPED_HOLE_DIAMETER, depth);
+        holes = concatenateArrays([
+                    holes,
+                    extrudeEdgeHoles(context, id + "tools" + ("x" ~ i), undefined, starts, z, vector(-1, 0), TAPPED_HOLE_DIAMETER, depth),
+                    extrudeEdgeHoles(context, id + "tools" + ("y" ~ i), mirroredAbout(CORNER), starts, z, vector(-1, 0), TAPPED_HOLE_DIAMETER, depth)
+                ]);
     }
     cutTools(context, id, module);
+    markHolesAt(context, id + "mark", module, holes, TAPPED_HOLE_10_32);
 }
 
-function buildFramePlate(context is Context, id is Id)
+// Returns its mounting holes, as `finishModule` takes them
+function buildFramePlate(context is Context, id is Id) returns map
 {
     const recessCenter = at(-3.1564, 4.5212);
     const recessRadius = 0.3616 * inch;
@@ -207,13 +225,15 @@ function buildFramePlate(context is Context, id is Id)
                     arcAbout(recessEnd, recessEndPoint, at(-3.3293, 4.8586))
                 ], [arcAbout(BACK_CORNER, back, onSide(back, mirroredAbout(CORNER)))]), FRAME_PLATE_BOTTOM, FRAME_PLATE_TOP);
     var holes = [at(-0.4803, 4.2303), at(-0.4803, 5.2303), at(-0.4803, 6.2303)];
-    for (var i = 0; i < 6; i += 1)
+    for (var y in [0.9803, 1.9803, 2.4803, 2.9803, 3.4803])
     {
-        holes = append(holes, at(-0.2928, 0.9803 + 0.5 * i));
+        holes = append(holes, at(-0.2928, y));
     }
-    extrudeCylinders(context, id + "holes" + "tools", undefined, append(withMirrored(CORNER, holes), at(-0.2928, 0.2928)),
+    holes = withMirrored(CORNER, holes);
+    extrudeCylinders(context, id + "holes" + "tools", undefined, concatenateArrays([holes, cornerScrews()]),
         TAPPED_HOLE_DIAMETER, FRAME_PLATE_BOTTOM, FRAME_PLATE_TOP);
     cutTools(context, id + "holes", solidsOf(id + "plate"));
+    return { "holes" : holesThrough(undefined, holes, FRAME_PLATE_BOTTOM, FRAME_PLATE_TOP), "spec" : TAPPED_HOLE_10_32 };
 }
 
 function housingOutline() returns array

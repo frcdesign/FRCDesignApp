@@ -82,12 +82,12 @@ const TAPS = [
         vector(1.5, 1.5) * inch,
         vector(1.5, 0.5) * inch,
         vector(1.5, -0.5) * inch,
-        vector(1.6414, -1.029) * inch,
-        vector(1.029, -1.6414) * inch,
         vector(-1.5, -1.5) * inch,
         vector(-0.5, -1.5) * inch,
         vector(0.5, -1.5) * inch
     ];
+// Not on the taps' 1 in pitch, so not for a team's own parts
+const CORNER_TAPS = [vector(1.6414, -1.029) * inch, vector(1.029, -1.6414) * inch];
 const TAP_DEPTH = 0.625 * inch;
 
 // The lower support's plate, on a spacer
@@ -145,13 +145,18 @@ export function buildWcpX2s(context is Context, id is Id, definition is map)
     }
     uniteAll(context, id, "uniteTop");
     cutHoles(context, id + "legHoles", frame, body, LEG_HOLES, WCP_CLEARANCE_DIAMETER, BOTTOM, TOP);
-    cutHoles(context, id + "taps", frame, body, TAPS, WCP_TAP_DIAMETER, TOP - TAP_DEPTH, TOP);
+    cutHoles(context, id + "taps", frame, body, concatenateArrays([TAPS, CORNER_TAPS]), WCP_TAP_DIAMETER, TOP - TAP_DEPTH, TOP);
     if (isX2st)
     {
         cutX2stDetails(context, id + "details", frame, body);
     }
+    var frameHoles = concatenateArrays([
+            holesThrough(frame, LEG_HOLES, BOTTOM, FRAME_BOTTOM),
+            holesThrough(frame, LEG_HOLES, FRAME_TOP, isX2st ? TOP - X2ST_NUT_DEPTH : TOP)
+        ]);
     if (definition.mounting == WcpX2sMounting.LOWER_SUPPORT)
     {
+        frameHoles = concatenateArrays([frameHoles, holesThrough(frame, LEG_HOLES, SUPPORT_BOTTOM, SUPPORT_TOP)]);
         buildSupport(context, id + "support", frame);
     }
 
@@ -179,7 +184,11 @@ export function buildWcpX2s(context is Context, id is Id, definition is map)
                             WcpX2sStyle.X2S_RIGHT : "Swerve X2S Right Module",
                             WcpX2sStyle.X2ST_LEFT : "Swerve X2St Left Module",
                             WcpX2sStyle.X2ST_RIGHT : "Swerve X2St Right Module" }[definition.style],
-                "mount" : { "point" : LEG_HOLES[1], "height" : FRAME_BOTTOM, "normal" : Z_DIRECTION }
+                "mount" : { "point" : LEG_HOLES[1], "height" : FRAME_BOTTOM, "normal" : Z_DIRECTION },
+                "holeGroups" : [
+                        { "holes" : frameHoles, "spec" : WCP_CLEARANCE_HOLE },
+                        { "holes" : holesDownFrom(frame, TAPS, TOP, TAP_DEPTH), "spec" : TAPPED_HOLE_10_32 }
+                    ]
             });
 }
 

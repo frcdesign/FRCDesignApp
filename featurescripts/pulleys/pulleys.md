@@ -83,7 +83,8 @@ Each pulley is centered on the origin, along Z, and the same each side of its mi
    (`sketchPulleyGrooves`), as a ring united with the hub. The ring
    reaches 0.25 mm into the hub and halfway into each flange, so they overlap rather than meet face to face, which
    brepkit can't unite. They go on last, as cutting a part with so many faces is slow offline.
-5. A `mateConnector` is at the origin, Z along the axis. A `topMateConnector` and `bottomMateConnector` are on its ends,
+5. Its `holes` are marked as a #10 screw's clearance, which all are.
+6. A `mateConnector` is at the origin, Z along the axis. A `topMateConnector` and `bottomMateConnector` are on its ends,
    pointing out of it.
 
 WCP's aluminum HTD pulleys share a shape per tooth count (`HTD_SHAPES`), at both widths and bores. A hex one has a

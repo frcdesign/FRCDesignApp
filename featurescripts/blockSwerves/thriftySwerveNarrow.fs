@@ -23,8 +23,7 @@ const COVER_FLANGE_TOP = 2.1708 * inch;
 const COVER_TOP = 2.6333 * inch;
 
 const TURNTABLE_DIAMETER = 3.6 * inch;
-const TAPPED_HOLE_DIAMETER = 0.159 * inch;
-const FRAME_HOLE_DIAMETER = 0.196 * inch;
+const TAPPED_HOLE_DIAMETER = TAPPED_HOLE_10_32.holeDiameter;
 const COUNTERBORE_DIAMETER = 0.375 * inch;
 const COUNTERBORE_DEPTH = 0.1875 * inch;
 const CORNER_SPACER_DIAMETER = 0.3125 * inch;
@@ -52,16 +51,18 @@ export function buildThriftySwerveNarrow(context is Context, id is Id, definitio
 {
     const side = definition.moduleSide == ThriftySwerveNarrowSide.B ? mirroredAbout(CORNER) : undefined;
 
+    var holeGroups = [];
+
     // 1. The plates and the housing between them
     if (definition.bottomPlate)
     {
-        buildBottomPlate(context, id + "bottomPlate", side);
+        holeGroups = buildBottomPlate(context, id + "bottomPlate", side);
         extrudeCylinders(context, id + "cornerSpacer", side, [CORNER + at(-0.5, 0.5)], CORNER_SPACER_DIAMETER, BOTTOM_PLATE_TOP, FRAME_PLATE_BOTTOM);
     }
-    buildFramePlate(context, id + "framePlate", side);
+    holeGroups = append(holeGroups, buildFramePlate(context, id + "framePlate", side));
     extrudeCylinders(context, id + "turntable", side, [WHEEL_CENTER], TURNTABLE_DIAMETER, FRAME_PLATE_TOP, TURNTABLE_TOP);
     extrudeOutline(context, id + "housing", side, housingOutline(), FRAME_PLATE_TOP, TOP_PLATE_BOTTOM);
-    buildTopPlate(context, id + "topPlate", side);
+    holeGroups = append(holeGroups, buildTopPlate(context, id + "topPlate", side));
     if (definition.encoderCover)
     {
         extrudeOutline(context, id + "coverFlange", side, coverFlange(), TOP_PLATE_TOP, COVER_FLANGE_TOP);
@@ -77,7 +78,8 @@ export function buildThriftySwerveNarrow(context is Context, id is Id, definitio
     return finishModule(context, id, {
                 "name" : "Thrifty Swerve Narrow Module",
                 "vendor" : "The Thrifty Bot",
-                "frameCorner" : vector(CORNER[0], CORNER[1], FRAME_PLATE_BOTTOM)
+                "frameCorner" : vector(CORNER[0], CORNER[1], FRAME_PLATE_BOTTOM),
+                "holeGroups" : holeGroups
             });
 }
 
@@ -87,7 +89,8 @@ function armHoles() returns array
     return mapArray([4.25, 4.5, 5.25, 5.5, 6.25, 6.5], distance => CORNER + at(-0.5, distance));
 }
 
-function buildBottomPlate(context is Context, id is Id, side)
+// The plates return their mounting holes, as `finishModule` takes them
+function buildBottomPlate(context is Context, id is Id, side) returns array
 {
     const cutout = 2.15875 * inch;
     extrudeOutline(context, id + "plate", side, [
@@ -105,7 +108,7 @@ function buildBottomPlate(context is Context, id is Id, side)
                 at(-8.1517, -5.9895)
             ], BOTTOM_PLATE_BOTTOM, BOTTOM_PLATE_TOP);
     const holes = armHoles();
-    extrudeCylinders(context, id + "holes" + "tools" + "through", side, withMirrored(CORNER, holes), FRAME_HOLE_DIAMETER, BOTTOM_PLATE_BOTTOM, BOTTOM_PLATE_TOP);
+    extrudeCylinders(context, id + "holes" + "tools" + "through", side, withMirrored(CORNER, holes), THRIFTY_CLEARANCE_HOLE.holeDiameter, BOTTOM_PLATE_BOTTOM, BOTTOM_PLATE_TOP);
     for (var i = 0; i < size(holes); i += 2)
     {
         const pair = counterborePair(holes[i], holes[i + 1]);
@@ -114,8 +117,12 @@ function buildBottomPlate(context is Context, id is Id, side)
             BOTTOM_PLATE_BOTTOM, BOTTOM_PLATE_BOTTOM + COUNTERBORE_DEPTH);
     }
     // Its wheel cutout leaves no room for the hole beside the wheel
-    drillFrameEdges(context, id + "holes" + "tools" + "edges", side, [0.5, 1.5, 3.5, 4.5, 5.5, 6.5], BOTTOM_PLATE_BOTTOM + COUNTERBORE_DEPTH);
+    const edgeHoles = drillFrameEdges(context, id + "holes" + "tools" + "edges", side, [0.5, 1.5, 3.5, 4.5, 5.5, 6.5], BOTTOM_PLATE_BOTTOM + COUNTERBORE_DEPTH);
     cutTools(context, id + "holes", solidsOf(id + "plate"));
+    return [
+            { "holes" : holesThrough(side, withMirrored(CORNER, holes), BOTTOM_PLATE_BOTTOM + COUNTERBORE_DEPTH, BOTTOM_PLATE_TOP), "spec" : THRIFTY_CLEARANCE_HOLE },
+            { "holes" : edgeHoles, "spec" : TAPPED_HOLE_10_32 }
+        ];
 }
 
 // Round two counterbores which overlap, one above the other
@@ -127,7 +134,7 @@ function counterborePair(lower is Vector, upper is Vector) returns array
     return [longArcAbout(upper, middle + offset, middle - offset), longArcAbout(lower, middle - offset, middle + offset)];
 }
 
-function buildFramePlate(context is Context, id is Id, side)
+function buildFramePlate(context is Context, id is Id, side) returns map
 {
     // The arcs joining the motors' clearances to the edges between them
     const radius = 0.125 * inch;
@@ -158,18 +165,26 @@ function buildFramePlate(context is Context, id is Id, side)
     const mirroredHoles = [CORNER + at(-0.3125, 1), CORNER + at(-0.3125, 1.5)];
     // The arm along X has one hole fewer, as in Block Swerves
     const xArmHoles = mapArray([4.25, 5.25, 5.5, 6.25, 6.5], distance => CORNER + at(-distance, 0.5));
-    extrudeCylinders(context, id + "holes" + "tools" + "faces", side,
-        concatenateArrays([armHoles(), xArmHoles, withMirrored(CORNER, mirroredHoles), [CORNER + at(-0.3125, 0.3125)]]),
-        TAPPED_HOLE_DIAMETER, FRAME_PLATE_BOTTOM, FRAME_PLATE_TOP);
-    drillFrameEdges(context, id + "holes" + "tools" + "edges", side, [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5], (FRAME_PLATE_BOTTOM + FRAME_PLATE_TOP) / 2);
+    const holes = concatenateArrays([armHoles(), xArmHoles, withMirrored(CORNER, mirroredHoles), [CORNER + at(-0.3125, 0.3125)]]);
+    extrudeCylinders(context, id + "holes" + "tools" + "faces", side, holes, TAPPED_HOLE_DIAMETER, FRAME_PLATE_BOTTOM, FRAME_PLATE_TOP);
+    const edgeHeight = (FRAME_PLATE_BOTTOM + FRAME_PLATE_TOP) / 2;
+    const edgeHoles = drillFrameEdges(context, id + "holes" + "tools" + "edges", side, [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5], edgeHeight);
     cutTools(context, id + "holes", solidsOf(id + "plate"));
+    // Short of the edges' holes, which cut into some of these
+    const wallTop = edgeHeight - TAPPED_HOLE_DIAMETER / 2;
+    return {
+            "holes" : concatenateArrays([holesThrough(side, holes, FRAME_PLATE_BOTTOM, wallTop), edgeHoles]),
+            "spec" : TAPPED_HOLE_10_32
+        };
 }
 
 // Holes into both of a plate's frame edges, each of `distances` (in inches) from the corner
-function drillFrameEdges(context is Context, id is Id, side, distances is array, z is ValueWithUnits)
+function drillFrameEdges(context is Context, id is Id, side, distances is array, z is ValueWithUnits) returns array
 {
-    extrudeEdgeHoles(context, id + "y", side, mapArray(distances, distance => CORNER + at(0, distance)), z, vector(-1, 0), TAPPED_HOLE_DIAMETER, FRAME_EDGE_HOLE_DEPTH);
-    extrudeEdgeHoles(context, id + "x", side, mapArray(distances, distance => CORNER + at(-distance, 0)), z, vector(0, 1), TAPPED_HOLE_DIAMETER, FRAME_EDGE_HOLE_DEPTH);
+    return concatenateArrays([
+                extrudeEdgeHoles(context, id + "y", side, mapArray(distances, distance => CORNER + at(0, distance)), z, vector(-1, 0), TAPPED_HOLE_DIAMETER, FRAME_EDGE_HOLE_DEPTH),
+                extrudeEdgeHoles(context, id + "x", side, mapArray(distances, distance => CORNER + at(-distance, 0)), z, vector(0, 1), TAPPED_HOLE_DIAMETER, FRAME_EDGE_HOLE_DEPTH)
+            ]);
 }
 
 function housingOutline() returns array
@@ -197,7 +212,7 @@ function housingOutline() returns array
         ];
 }
 
-function buildTopPlate(context is Context, id is Id, side)
+function buildTopPlate(context is Context, id is Id, side) returns map
 {
     extrudeOutline(context, id + "plate", side, [
                 arcAbout(at(-2.3966, -4.9946), at(-2.3966, -5.2133), at(-2.1779, -4.9946)),
@@ -223,13 +238,16 @@ function buildTopPlate(context is Context, id is Id, side)
                     ], coverScrews()]), TAPPED_HOLE_DIAMETER, TOP_PLATE_BOTTOM, TOP_PLATE_TOP);
     const z = (TOP_PLATE_BOTTOM + TOP_PLATE_TOP) / 2;
     const edges = id + "holes" + "tools" + "edges";
-    extrudeEdgeHoles(context, edges + "right", side, [at(-2.1779, -2.4895), at(-2.1779, -3.4895), at(-2.1779, -4.4895)],
-        z, vector(-1, 0), TAPPED_HOLE_DIAMETER, TOP_EDGE_HOLE_DEPTH);
-    extrudeEdgeHoles(context, edges + "left", side, [at(-6.4017, -1.4895), at(-6.4017, -2.4895)],
-        z, vector(1, 0), TAPPED_HOLE_DIAMETER, TOP_EDGE_HOLE_DEPTH);
-    extrudeEdgeHoles(context, edges + "front", side, [at(-2.9017, -5.2133), at(-3.9017, -5.2133), at(-4.9017, -5.2133)],
-        z, vector(0, 1), TAPPED_HOLE_DIAMETER, TOP_EDGE_HOLE_DEPTH);
+    const edgeHoles = concatenateArrays([
+                extrudeEdgeHoles(context, edges + "right", side, [at(-2.1779, -2.4895), at(-2.1779, -3.4895), at(-2.1779, -4.4895)],
+                    z, vector(-1, 0), TAPPED_HOLE_DIAMETER, TOP_EDGE_HOLE_DEPTH),
+                extrudeEdgeHoles(context, edges + "left", side, [at(-6.4017, -1.4895), at(-6.4017, -2.4895)],
+                    z, vector(1, 0), TAPPED_HOLE_DIAMETER, TOP_EDGE_HOLE_DEPTH),
+                extrudeEdgeHoles(context, edges + "front", side, [at(-2.9017, -5.2133), at(-3.9017, -5.2133), at(-4.9017, -5.2133)],
+                    z, vector(0, 1), TAPPED_HOLE_DIAMETER, TOP_EDGE_HOLE_DEPTH)
+            ]);
     cutTools(context, id + "holes", solidsOf(id + "plate"));
+    return { "holes" : edgeHoles, "spec" : TAPPED_HOLE_10_32 };
 }
 
 function coverScrews() returns array

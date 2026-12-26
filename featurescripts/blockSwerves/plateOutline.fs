@@ -2,6 +2,8 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotProperties.fs", version : "");
+// Also exports the specs a module marks its holes with
+export import(path : "core/tappedHole.fs", version : "");
 
 /**
  * The outlines REV's and The Thrifty Bot's block swerves are extruded from, and the shapes they share.
@@ -137,10 +139,21 @@ export function extrudeCylinders(context is Context, id is Id, side, centers is 
     }
 }
 
-/** Drills a hole into an edge from each of `starts`, `direction` its way in. */
-export function extrudeEdgeHoles(context is Context, id is Id, side, starts is array, z is ValueWithUnits, direction is Vector, diameter is ValueWithUnits, depth is ValueWithUnits)
+/** The holes at `centers` up from `bottom` to `top`, for `finishModule` to mark. */
+export function holesThrough(side, centers is array, bottom is ValueWithUnits, top is ValueWithUnits) returns array
+{
+    return mapArray(centers, function(center)
+        {
+            const place = onSide(center, side);
+            return { "start" : vector(place[0], place[1], bottom), "direction" : Z_DIRECTION, "length" : top - bottom };
+        });
+}
+
+/** Drills a hole into an edge from each of `starts`, `direction` its way in. Returns them, for `finishModule` to mark. */
+export function extrudeEdgeHoles(context is Context, id is Id, side, starts is array, z is ValueWithUnits, direction is Vector, diameter is ValueWithUnits, depth is ValueWithUnits) returns array
 {
     const inward = onSide(direction, side);
+    var holes = [];
     for (var i, start in starts)
     {
         const place = onSide(start, side);
@@ -149,7 +162,9 @@ export function extrudeEdgeHoles(context is Context, id is Id, side, starts is a
             {
                 skCircle(sketch, "circle", { "center" : at(0, 0), "radius" : diameter / 2 });
             });
+        holes = append(holes, { "start" : face.origin, "direction" : face.normal, "length" : depth, "blind" : true });
     }
+    return holes;
 }
 
 /**
@@ -246,6 +261,7 @@ function deleteSketches(context is Context, id is Id)
  *      @field name {string}
  *      @field vendor {string}
  *      @field frameCorner {Vector} : The frame corner, on top of the frame, in 3D.
+ *      @field holeGroups {array} : The holes a team mounts to: maps of `holes` and their `spec`, as `markHolesAt` takes them.
  * }}
  */
 export function finishModule(context is Context, id is Id, definition is map) returns Query
@@ -261,6 +277,10 @@ export function finishModule(context is Context, id is Id, definition is map) re
                 "coordSystem" : coordSystem(definition.frameCorner, X_DIRECTION, -Z_DIRECTION),
                 "owner" : body
             });
+    for (var i, group in definition.holeGroups)
+    {
+        markHolesAt(context, id + ("mountingHoles" ~ i), body, group.holes, group.spec);
+    }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : definition.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : definition.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });

@@ -37,7 +37,20 @@ export function buildMoldedWheel(context is Context, id is Id, model is map) ret
         {
             moldedBody(context, errorId, model);
         });
+    markCutScrews(context, id + "screws", body, model.cuts, -model.halfWidth, model.halfWidth);
     return body;
+}
+
+/** Marks those of a wheel's `cuts` that are screws' holes, their walls between the heights `bottom` and `top`. */
+export function markCutScrews(context is Context, id is Id, body is Query, cuts is array, bottom is ValueWithUnits, top is ValueWithUnits)
+{
+    for (var i, cut in cuts)
+    {
+        if (cut.screw != undefined)
+        {
+            markScrewHoles(context, id + ("cut" ~ i), body, pointsRound(cut.count, cut.radius, cut.angle), cut.screw, cut.diameter, bottom, top);
+        }
+    }
 }
 
 function moldedBody(context is Context, id is Id, model is map) returns Query

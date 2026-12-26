@@ -20,6 +20,7 @@ export function buildPerformanceWheel(context is Context, id is Id, model is map
         {
             performanceBody(context, errorId, model);
         });
+    markCutScrews(context, id + "screws", body, model.cuts, model.web, model.top);
     return body;
 }
 

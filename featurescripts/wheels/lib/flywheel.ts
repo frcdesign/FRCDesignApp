@@ -8,6 +8,7 @@ import { fsFields } from "../../../fs/src/cli/part-sets.ts";
 import { mm, number, string } from "../../../fs/src/cli/tables.ts";
 import { pyRound } from "../../../fs/src/util/pyformat.ts";
 import { sectionEntity, type SectionEntity } from "../../core/lib/sections.ts";
+import { screwField, type Screw } from "./common.ts";
 import type { ModelSize, WheelKind } from "./kind.ts";
 
 /** `count` holes evenly round a circle of `radius`, the first `angle` degrees from X. */
@@ -16,6 +17,7 @@ interface Holes {
     radius: number;
     diameter: number;
     angle: number;
+    screw?: Screw;
 }
 
 /** An annulus cut from the face at height `face` to its floor: its walls' radii at the face, drafted and filleted at the floor. */
@@ -60,7 +62,7 @@ interface Flywheel extends ModelSize {
     pockets?: NutPockets;
 }
 
-const STEALTH = { width: 9.525, bore: { shape: "round", across: 25.4 }, holes: [{ count: 6, radius: 23.812, diameter: 5.106, angle: 0 }], color: "#C6C6C6" } as const;
+const STEALTH = { width: 9.525, bore: { shape: "round", across: 25.4 }, holes: [{ count: 6, radius: 23.812, diameter: 5.106, angle: 0, screw: "clearance" }], color: "#C6C6C6" } as const;
 const SWYFT_METRIC = { width: 6.2, bore: { shape: "round", across: 14 }, holes: [{ count: 4, radius: 11.314, diameter: 4, angle: 45 }], color: "#B3B3B3" } as const;
 const WCP_RECESS = { outer: 38.681, outerDraft: 0.0928, inner: 10.09, innerDraft: 0.1144, fillet: 3 };
 
@@ -82,7 +84,7 @@ const FLYWHEELS: Record<string, Flywheel> = {
         diameter: 60.262,
         width: 6.35,
         bore: { shape: "round", across: 33.02 },
-        holes: [{ count: 6, radius: 23.813, diameter: 4.978, angle: 0 }],
+        holes: [{ count: 6, radius: 23.813, diameter: 4.978, angle: 0, screw: "clearance" }],
         pockets: { count: 3, angle: 0, radius: 23.813, across: 10.542, top: 1.575 },
         volume: 10881.662,
         color: "#373737"
@@ -95,8 +97,8 @@ const FLYWHEELS: Record<string, Flywheel> = {
         bore: { shape: "hex", across: 12.827 },
         // Eight holes, on the corners of 12.7 x 25.4 mm rectangles
         holes: [
-            { count: 4, radius: 14.199, diameter: 5.206, angle: 26.57 },
-            { count: 4, radius: 14.199, diameter: 5.206, angle: 63.43 }
+            { count: 4, radius: 14.199, diameter: 5.206, angle: 26.57, screw: "clearance" },
+            { count: 4, radius: 14.199, diameter: 5.206, angle: 63.43, screw: "clearance" }
         ],
         windows: { count: 6, angle: 30, inner: 19.05, outer: 38.1, spoke: 6.35, fillet: 5.08 },
         volume: 33254.507,
@@ -145,8 +147,8 @@ export const FLYWHEEL: WheelKind = {
             topChamfer: mm(wheel.topChamfer ?? 0),
             bore: bore.shape === "triangle" ? triangleBore(bore.across) : fsFields({ shape: string(bore.shape), across: mm(bore.across) }),
             holes: list(
-                (wheel.holes ?? []).map(({ count, radius, diameter, angle }) =>
-                    fsFields({ count: number(count), radius: mm(radius), diameter: mm(diameter), angle: degrees(angle) })
+                (wheel.holes ?? []).map(({ count, radius, diameter, angle, screw }) =>
+                    fsFields({ count: number(count), radius: mm(radius), diameter: mm(diameter), angle: degrees(angle), ...screwField(screw) })
                 )
             ),
             recesses: list(

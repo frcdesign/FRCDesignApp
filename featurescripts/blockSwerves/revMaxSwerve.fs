@@ -22,7 +22,6 @@ const TOP_PLATE_BOTTOM = 2.1687 * inch;
 const TOP_PLATE_TOP = 2.3129 * inch;
 
 const ARM_HOLE_DIAMETER = 0.1969 * inch;
-const BRACKET_HOLE_DIAMETER = 0.159 * inch;
 
 const DRIVE_CENTER = at(-1.75, 1.75);
 const DRIVE_RECESS_DIAMETER = 2.5 * inch;
@@ -132,10 +131,10 @@ export function buildRevMaxSwerve(context is Context, id is Id, definition is ma
     {
         buildBracket(context, id + "bracket", side);
     }
-    extrudeCylinders(context, id + "holes" + "tools" + "arms", side, withMirrored(CORNER, [at(-0.5, 4), at(-0.5, 4.5), at(-0.5, 5)]),
-        ARM_HOLE_DIAMETER, -SHEET, TOP_PLATE_TOP + SHEET);
-    extrudeCylinders(context, id + "holes" + "tools" + "bracket", side, withMirrored(CORNER, [at(-0.9001, 3.375)]),
-        BRACKET_HOLE_DIAMETER, -SHEET, TOP_PLATE_TOP + SHEET);
+    const armHoles = withMirrored(CORNER, [at(-0.5, 4), at(-0.5, 4.5), at(-0.5, 5)]);
+    extrudeCylinders(context, id + "holes" + "tools" + "arms", side, armHoles, ARM_HOLE_DIAMETER, -SHEET, TOP_PLATE_TOP + SHEET);
+    const bracketHoles = withMirrored(CORNER, [at(-0.9001, 3.375)]);
+    extrudeCylinders(context, id + "holes" + "tools" + "bracket", side, bracketHoles, TAPPED_HOLE_10_32.holeDiameter, -SHEET, TOP_PLATE_TOP + SHEET);
     extrudeCylinders(context, id + "holes" + "tools" + "blind", side, [at(-0.375, 0.375), at(-0.375, 3.125), at(-3.125, 0.375)],
         ARM_HOLE_DIAMETER, 0 * inch, BOTTOM_PLATE_TOP);
     cutTools(context, id + "holes", solidsOf(id));
@@ -154,10 +153,20 @@ export function buildRevMaxSwerve(context is Context, id is Id, definition is ma
     // 4. The wheel
     buildWheel(context, id + "wheel", side, WHEEL);
 
+    var holeGroups = [{
+            "holes" : concatenateArrays([holesThrough(side, armHoles, 0 * inch, BOTTOM_PLATE_TOP), holesThrough(side, armHoles, TOP_PLATE_BOTTOM, TOP_PLATE_TOP)]),
+            "spec" : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : ARM_HOLE_DIAMETER })
+        }];
+    // The bracket's own screws are in them
+    if (!definition.motorControllerBracket)
+    {
+        holeGroups = append(holeGroups, { "holes" : holesThrough(side, bracketHoles, 0 * inch, TOP_PLATE_TOP), "spec" : TAPPED_HOLE_10_32 });
+    }
     return finishModule(context, id, {
                 "name" : "MAXSwerve Module",
                 "vendor" : "REV Robotics",
-                "frameCorner" : vector(0 * inch, 0 * inch, TOP_PLATE_BOTTOM)
+                "frameCorner" : vector(0 * inch, 0 * inch, TOP_PLATE_BOTTOM),
+                "holeGroups" : holeGroups
             });
 }
 

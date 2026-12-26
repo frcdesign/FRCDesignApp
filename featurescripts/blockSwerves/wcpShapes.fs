@@ -3,6 +3,8 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+// Also exports the specs a module marks its holes with
+export import(path : "core/tappedHole.fs", version : "");
 import(path : "blockMotors/blockMotor.fs", version : "");
 
 /**
@@ -12,10 +14,11 @@ import(path : "blockMotors/blockMotor.fs", version : "");
  * order, each a 2D point or an arc to one (`arcTo`), and closes itself.
  */
 
-export const WCP_TAP_DIAMETER = 0.159 * inch;
+export const WCP_TAP_DIAMETER = TAPPED_HOLE_10_32.holeDiameter;
 // Past any motor's shaft
 const SHAFT_CUT_SIZE = 1 * inch;
 export const WCP_CLEARANCE_DIAMETER = 0.196 * inch;
+export const WCP_CLEARANCE_HOLE = mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : WCP_CLEARANCE_DIAMETER });
 
 /**
  * Where a module's coordinates are in its Part Studio.
@@ -125,6 +128,18 @@ export function cutHoles(context is Context, id is Id, frame is map, body is Que
     subtract(context, id + "cut", body, extrudeCylinders(context, id, frame, centers, diameter, bottom, top));
 }
 
+/** The holes at `centers` up from `bottom` to `top`, for `finishModule` to mark. */
+export function holesThrough(frame is map, centers is array, bottom is ValueWithUnits, top is ValueWithUnits) returns array
+{
+    return mapArray(centers, center => { "start" : at(placed(frame, center), bottom), "direction" : Z_DIRECTION, "length" : top - bottom });
+}
+
+/** The holes at `centers` down from `top`, `depth` deep, for `finishModule` to mark. */
+export function holesDownFrom(frame is map, centers is array, top is ValueWithUnits, depth is ValueWithUnits) returns array
+{
+    return mapArray(centers, center => { "start" : at(placed(frame, center), top), "direction" : -Z_DIRECTION, "length" : depth, "blind" : true });
+}
+
 /**
  * The plane across an axle through `axis` pointing along `direction`, `distance` along it: its X is horizontal, and its
  * Y is up.
@@ -199,11 +214,12 @@ export function solidsOf(id is Id) returns Query
 }
 
 /**
- * Adds a module's mate connectors and properties.
+ * Adds a module's mate connectors and properties, and marks its mounting holes.
  * @param definition {{
  *      @field name {string}
  *      @field mount {map} : Where the frame's tube sits on it: its `point` {Vector}, `height` {ValueWithUnits}, and
  *          `normal` {Vector}, out of the module. Its X is along the tube.
+ *      @field holeGroups {array} : The holes a team mounts to: maps of `holes` and their `spec`, as `markHolesAt` takes them.
  * }}
  */
 export function finishModule(context is Context, id is Id, frame is map, definition is map)
@@ -219,6 +235,10 @@ export function finishModule(context is Context, id is Id, frame is map, definit
                 "owner" : body
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    for (var i, group in definition.holeGroups)
+    {
+        markHolesAt(context, id + ("mountingHoles" ~ i), body, group.holes, group.spec);
+    }
 
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : definition.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "West Coast Products" });

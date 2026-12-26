@@ -34,6 +34,27 @@ Specialties.
 in the L plate and a corner block, and the spare ones in the MK4n's and MK5s' tops. The module's own screws aren't
 marked.
 
+`finishModule`, in `plateOutline.fs` and `wcpShapes.fs`, does the same for the rest:
+
+| Module | #10-32 tapped | #10 clearance |
+| --- | --- | --- |
+| MAXSwerve | The bracket's two, while it's off | 6 over the frame, in each plate |
+| Thrifty Swerve | 16 in the frame plate, and 12 in the corner block | 6 in the bottom plate |
+| Thrifty Swerve Narrow | 16 in the frame plate, and the holes in every plate's edges | 12 in the bottom plate |
+| X2, X2i, X2t, X2c | 10 in the plate, and the open ones in the housing's top | 6 in the support plate |
+| X2S, X2St | 7 in the top, on its 1 in pitch | 6 over the frame, in each plate |
+
+Places and sizes are the block document's. Some of what's marked, or isn't, is assumed:
+
+- The MAXSwerve bracket's holes are tapped, as they're a #10-32's tap drill.
+- The Thrifty Swerve's three frame plate holes over the corner block's spacers are those spacers' screws, so aren't marked.
+- The holes in the faces of the Thrifty Swerves' top plates aren't marked. Some are spare and some are the housing's
+  screws, and the block document doesn't say which.
+- The X2S's two holes off the 1 in pitch, beside its corner, aren't marked.
+
+The X2's taps under a standing motor's pad are neither cut nor marked, as nothing reaches them. A module's motors have no
+mounting holes, as they're bolted on already.
+
 ## MK4 modules
 
 Each builder places everything from its module's frame corner: the outside corner of its plate, on top of the frame.

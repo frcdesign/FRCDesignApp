@@ -192,8 +192,10 @@ export function buildWcpX2(context is Context, id is Id, definition is map)
     }
     uniteAll(context, id, "uniteHousing");
     const body = qCreatedBy(id + "plate", EntityType.BODY);
-    cutHoles(context, id + "plateHoles", frame, body, withMirrorImages(onTube ? TUBE_PLATE_HOLES : PLATE_HOLES), WCP_TAP_DIAMETER, 0 * inch, PLATE_THICKNESS);
-    cutHoles(context, id + "taps", frame, body, layout.taps, WCP_TAP_DIAMETER, HOUSING_TOP - TAP_DEPTH, HOUSING_TOP);
+    const plateHoles = withMirrorImages(onTube ? TUBE_PLATE_HOLES : PLATE_HOLES);
+    cutHoles(context, id + "plateHoles", frame, body, plateHoles, WCP_TAP_DIAMETER, 0 * inch, PLATE_THICKNESS);
+    const taps = openTaps(layout);
+    cutHoles(context, id + "taps", frame, body, taps, WCP_TAP_DIAMETER, HOUSING_TOP - TAP_DEPTH, HOUSING_TOP);
 
     // 2. What's on the housing and under the plate
     extrudeCylinders(context, id + "screws", frame, layout.screws, SCREW_HEAD_DIAMETER, HOUSING_TOP, HOUSING_TOP + SCREW_HEAD_HEIGHT);
@@ -204,9 +206,13 @@ export function buildWcpX2(context is Context, id is Id, definition is map)
         extrudeCylinders(context, id + "gussetPost", frame, [GUSSET_SCREWS[0]], CORNER_DIAMETER, 0 * inch, DECK_BOTTOM);
         cutHoles(context, id + "gussetHoles", frame, gusset, GUSSET_SCREWS, WCP_TAP_DIAMETER, -GUSSET_THICKNESS, 0 * inch);
     }
+    var holeGroups = [{
+            "holes" : concatenateArrays([holesThrough(frame, plateHoles, 0 * inch, PLATE_THICKNESS), holesDownFrom(frame, taps, HOUSING_TOP, TAP_DEPTH)]),
+            "spec" : TAPPED_HOLE_10_32
+        }];
     if (supported)
     {
-        buildSupport(context, id + "support", frame, definition.plateOffset);
+        holeGroups = append(holeGroups, { "holes" : buildSupport(context, id + "support", frame, definition.plateOffset), "spec" : WCP_CLEARANCE_HOLE });
     }
 
     // 3. Its swerve and motors
@@ -224,8 +230,30 @@ export function buildWcpX2(context is Context, id is Id, definition is map)
 
     finishModule(context, id, frame, {
                 "name" : layout.name,
-                "mount" : { "point" : onTube ? vector(0.5, 2.5) * inch : vector(-0.5, 5.5) * inch, "height" : 0 * inch, "normal" : -Z_DIRECTION }
+                "mount" : { "point" : onTube ? vector(0.5, 2.5) * inch : vector(-0.5, 5.5) * inch, "height" : 0 * inch, "normal" : -Z_DIRECTION },
+                "holeGroups" : holeGroups
             });
+}
+
+// The taps in the housing's top, but for those under a standing motor's pad
+function openTaps(layout is map) returns array
+{
+    if (layout.hanging)
+    {
+        return layout.taps;
+    }
+    return filter(layout.taps, function(tap)
+        {
+            for (var motor in [layout.drive, layout.steer])
+            {
+                const offset = tap - motor.center;
+                if (max(abs(offset[0]), abs(offset[1])) < PAD_HALF_WIDTH + WCP_TAP_DIAMETER / 2)
+                {
+                    return false;
+                }
+            }
+            return true;
+        });
 }
 
 /**
@@ -499,7 +527,8 @@ function buildEncoder(context is Context, id is Id, frame is map, layout is map,
     extrudeOutline(context, id + "board", frame, turned(ENCODER_BOARD, angle), top, top + ENCODER_HEIGHT);
 }
 
-function buildSupport(context is Context, id is Id, frame is map, offset is ValueWithUnits)
+// Returns its holes under the frame, past their screws' heads
+function buildSupport(context is Context, id is Id, frame is map, offset is ValueWithUnits) returns array
 {
     const top = -max(offset, SUPPORT_CLEARANCE);
     const bottom = top - SUPPORT_THICKNESS;
@@ -512,6 +541,7 @@ function buildSupport(context is Context, id is Id, frame is map, offset is Valu
     const hexagon = onCircle(FRAME_CORNER_SCREW, HEX_SPACER_WIDTH / sqrt(3), [0, 60, 120, 180, 240, 300]);
     extrudeOutline(context, id + "hexSpacer", frame, hexagon, top, 0 * inch);
     extrudeCylinders(context, id + "roundSpacer", frame, [CORNER], ROUND_SPACER_DIAMETER, top, 0 * inch);
+    return holesThrough(frame, screws, bottom + SUPPORT_HEAD_DEPTH, top);
 }
 
 function buildSwerve(context is Context, id is Id, frame is map)

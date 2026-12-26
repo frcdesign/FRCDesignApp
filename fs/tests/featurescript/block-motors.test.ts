@@ -12,6 +12,7 @@ import { build, configuration, partSetStudios, type StudioRef } from "../../src/
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { expectHolesMarked } from "./block-modules.ts";
 
 let evaluator: Evaluator;
 let studio: StudioRef;
@@ -30,8 +31,14 @@ function measure(choices: Record<string, string>) {
     expect(parts).toHaveLength(1);
     const solid = parts[0]!.shape!.solid!;
     const [lo, hi] = model.solids.bounds([solid]);
-    return { volume: model.solids.volume(solid).volume * 1e9, lo: lo.map((x) => x * 1000), hi: hi.map((x) => x * 1000) };
+    return { volume: model.solids.volume(solid).volume * 1e9, lo: lo.map((x) => x * 1000), hi: hi.map((x) => x * 1000), holes: expectHolesMarked(model) };
 }
+
+const TAP_DRILLS = { "10_32": 0.159 * 25.4, M3: 2.5, M4: 3.3 };
+
+/** What a motor's mounting holes cut out, which Block Motor doesn't have, in mm³. */
+const holesVolume = (motor: string): number =>
+    MOTORS[motor]!.shape.mountingHoles.reduce((sum, { thread, angles, depth }) => sum + angles.length * Math.PI * (TAP_DRILLS[thread] / 2) ** 2 * depth, 0);
 
 const BARE = { spacer: "false", hasPinion: "false" };
 
@@ -66,9 +73,9 @@ describe("each motor", () => {
         ["NEO", 169795.237],
         ["NEO_1_0", 169795.237],
         ["NEO_550", 41536.661]
-    ])("%s, with its spacer, has Block Motor's volume", (motor, volume) => {
+    ])("%s, with its spacer, has Block Motor's volume, but for its mounting holes", (motor, volume) => {
         const measured = measure({ motor, hasPinion: "false" });
-        expect(Math.abs(measured.volume / volume - 1)).toBeLessThan(1e-4);
+        expect(Math.abs((measured.volume + holesVolume(motor)) / volume - 1)).toBeLessThan(1e-4);
         const { shape } = MOTORS[motor]!;
         expect(measured.hi[2]).toBeCloseTo(shape.shaft.end + 2.54, 3);
         expect(measured.lo[2]).toBeCloseTo(-shape.frontLength - (shape.back?.length ?? 0), 3);
@@ -77,9 +84,9 @@ describe("each motor", () => {
     it.each([
         ["KRAKEN_X60", 230569.086],
         ["KRAKEN_X44", 133098.691]
-    ])("%s with its powerpole board, spacer and pinion has Block Motor's volume", (motor, volume) => {
+    ])("%s with its powerpole board, spacer and pinion has Block Motor's volume, but for its mounting holes", (motor, volume) => {
         const measured = measure({ motor, powerpoleBoard: "true" });
-        expect(Math.abs(measured.volume / volume - 1)).toBeLessThan(1e-4);
+        expect(Math.abs((measured.volume + holesVolume(motor)) / volume - 1)).toBeLessThan(1e-4);
         // The powerpole's end is 0.45 in past the bump's
         expect(measured.hi[0]).toBeCloseTo(MOTORS[motor]!.shape.bump! + 11.43, 3);
     });
@@ -93,6 +100,25 @@ describe("each motor", () => {
 
     it("ends at its shaft without a spacer", () => {
         expect(measure({ motor: "NEO", ...BARE }).hi[2]).toBeCloseTo(35, 3);
+    });
+});
+
+describe("the mounting holes", () => {
+    it.each([
+        ["KRAKEN_X60", { "#10-32": 11 }],
+        ["KRAKEN_X44", { "#10-32": 11 }],
+        ["NEO_VORTEX", { "#10-32": 6 }],
+        ["NEO_2_0", { "#10-32": 6 }],
+        ["THRIFTY_PULSAR", { "#10-32": 4, "M4x0.7": 4 }],
+        ["FALCON_500_V3", { "#10-32": 6 }],
+        ["NEO", { "#10-32": 4 }],
+        ["NEO_550", { "M3x0.5": 4 }]
+    ])("of a %s are tapped", (motor, holes) => {
+        expect(Object.fromEntries(measure({ motor }).holes)).toEqual(holes);
+    });
+
+    it("leave out a Kraken's bump", () => {
+        for (const motor of ["KRAKEN_X60", "KRAKEN_X44"]) expect(MOTORS[motor]!.shape.mountingHoles[0]!.angles).not.toContain(0);
     });
 });
 

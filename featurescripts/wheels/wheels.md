@@ -171,7 +171,21 @@ and `lib/molded.ts`: each was measured once off its model, whose size and volume
 - `buildMoldedWheel` revolves a wheel's profile and cuts it. Both faces are alike, so each cut is listed once: through
   the wheel, or down to its `floor` in each face. A window can leave a `boss` round a screw on each spoke.
 
-`lib/common.ts` writes a wheel's bore:
+A hole for a team's screws has a `screw`, and `markScrewHoles` marks it as one:
+
+- A #10 screw's clearance: the holes in the Stealth and The Thrifty Bot's flywheels, Swyft's 4 in, REV's grip wheels, The
+  Thrifty Bot's 3 in solid wheel, the pneumatic wheel, and the Plaction wheels' 1.875 in circle.
+- #10-24 tapped: AndyMark's Stealth, HiGrip and SmoothGrip wheels, 1.875 in circle. They're smooth, for #10-24
+  thread-forming screws.
+- #10-32 tapped: AndyMark's Performance wheels, 1.875 in circle.
+
+AndyMark's sizes are from search results' summaries of its product pages, which refused to load. The rest isn't marked:
+
+- The outer ring in the 6 and 8 in Plaction wheels, assumed to hold the screws that join their halves.
+- The 3.5 mm holes round an 8 mm nub, which are the nub's own.
+- The 4 mm holes in Swyft's 72 and 96 mm flywheels, which are neither a clearance nor a tap drill size.
+
+`lib/common.ts` writes a wheel's bore, and a hole's `screw`:
 
 - `hexBore`, `roundBore`, `maxSplineBore` and `nubBore`: a bore from its dimensions, for a kind that writes them out.
   `nubBore` is AndyMark's 8 mm nub, with the nub's holes.
