@@ -32,12 +32,7 @@ jobs:
                   ssh-key: ${{ secrets.AGENT_PLUGIN_DEPLOY_KEY }}
                   path: .agent-plugin
 
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 22
-                  cache: npm
-
-            - run: npm ci
+            - uses: ./.github/actions/setup
 
             - run: npm run skill:build
 

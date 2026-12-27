@@ -87,11 +87,7 @@ export default defineConfig({
                 test: {
                     name: "node",
                     environment: "node",
-                    include: [
-                        "src/**/*.test.ts",
-                        "scripts/**/*.test.ts",
-                        "skill/**/*.test.ts"
-                    ],
+                    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
                     exclude: [WORKER_TESTS]
                 }
             },
@@ -115,6 +111,17 @@ export default defineConfig({
                         "fs/tests/**/*.test.ts",
                         "featurescripts/**/*.test.ts"
                     ],
+                    testTimeout: 60000
+                }
+            },
+            {
+                // The agents' plugin, whose tests build parts as the FeatureScripts' do. Vitest
+                // runs projects by name, and this has the longest file, so it goes first.
+                resolve: { alias },
+                test: {
+                    name: "agent-plugin",
+                    environment: "node",
+                    include: ["skill/**/*.test.ts"],
                     testTimeout: 60000
                 }
             },

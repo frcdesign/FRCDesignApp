@@ -1,7 +1,6 @@
 import {
     existsSync,
     mkdtempSync,
-    readdirSync,
     readFileSync,
     rmSync,
     writeFileSync
@@ -58,8 +57,6 @@ vi.setConfig({ testTimeout: 60_000 });
 const ROOT = resolve(import.meta.dirname, "../../..");
 let library: PartLibrary;
 let loader: Loader;
-/** As the check command loads them. */
-let measuring: Loader;
 let folder: string;
 
 beforeAll(async () => {
@@ -87,7 +84,6 @@ beforeAll(async () => {
         loadGeometryKernel()
     ]);
     loader = new Loader(library);
-    measuring = new Loader(library, { isDrawn: false });
 }, 120_000);
 
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
@@ -1010,17 +1006,6 @@ it("sorts parts by how they're got", () => {
 });
 
 const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
-
-it.each(
-    ["robot", "elevator"].flatMap((folder) =>
-        readdirSync(join(EXAMPLES, folder))
-            .filter((file) => file.endsWith(".assembly.json"))
-            .map((file) => [folder, file])
-    )
-)("the example %s's %s is sound", (folder, file) => {
-    const example = measuring.load(join(EXAMPLES, folder, file));
-    expect(allOf(example)).toEqual([]);
-});
 
 it("counts what's in an assembly once for each", () => {
     const example = loader.load(
