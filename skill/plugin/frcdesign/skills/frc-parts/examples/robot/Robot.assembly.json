@@ -362,7 +362,7 @@
                 "Drivetrain/Right Rail.right1#23"
             ]
         },
-        "Left Brace Mount": {
+        "Left Foot Plug": {
             "part": "tubePlugs/tubePlug",
             "choices": {
                 "vendor": "WCP",
@@ -373,25 +373,211 @@
             "zAxis": [0, 1, 0],
             "xAxis": [0, 0, 1]
         },
-        "Left Brace": {
-            "shape": "tube",
-            "stock": "am-5177",
-            "length": 26.0,
-            "firstHole": 0.5,
-            "at": [-6.5, 12.45, 4.0],
-            "xAxis": [0, -0.380769, 0.92467],
-            "zAxis": [1, 0, 0]
-        },
-        "Left Brace Plugs": {
+        "Left Upper Plug": {
             "part": "tubePlugs/tubePlug",
             "choices": {
                 "vendor": "WCP",
-                "dimensions": "TUBE_1X1",
+                "dimensions": "TUBE_2X1",
                 "wall": "WALL_1_16"
             },
-            "on": ["Left Brace.start", "Left Brace.end"]
+            "at": [-6.5, 2, 33.75],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
         },
-        "Left Inner Foot Gusset": {
+        "Left Foot Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [-6.5, 12.255, 2.75],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Upper Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [-6.5, 2.745, 33.75],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 30.0,
+            "firstHole": 0.5,
+            "at": [-6.5, 12.4499, 4.0903],
+            "xAxis": [0, -0.329994, 0.943983],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Brace Lower End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [0.05, -0.4325],
+                [1.95, -0.4325],
+                [1.95, 0.4325],
+                [0.05, 0.4325]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-6.9325, 12.4499, 4.0903],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -0.329994, 0.943983]
+        },
+        "Left Brace Upper End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [0.05, -0.4325],
+                [1.95, -0.4325],
+                [1.95, 0.4325],
+                [0.05, 0.4325]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-6.9325, 2.5501, 32.4097],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0.329994, -0.943983]
+        },
+        "Left Brace Left Foot Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-7.125, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace Left Upper Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-7.125, 15, 36.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace Right Foot Gusset": {
             "shape": "plate",
             "thickness": 0.125,
             "material": "aluminum",
@@ -402,86 +588,50 @@
                 "wall": 0.25
             },
             "holes": {
-                "plugs": {
+                "plug": {
                     "at": [
                         [12.5, 2.25],
-                        [12.5, 3.25],
-                        [12.2596, 4.4623]
+                        [12.5, 3.25]
                     ],
                     "diameter": 0.201
                 },
-                "rivets": {
+                "brace": {
                     "at": [
-                        [11.8788, 5.387],
-                        [11.4981, 6.3117]
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
                     ],
-                    "diameter": 0.19
+                    "diameter": 0.201
                 }
             }
         },
-        "Left Outer Foot Gusset": {
+        "Left Brace Right Upper Gusset": {
             "shape": "plate",
             "thickness": 0.125,
             "material": "aluminum",
-            "at": [-7.0, 0, 0],
-            "zAxis": [-1, 0, 0],
+            "at": [-6.0, 15, 36.5],
+            "zAxis": [1, 0, 0],
             "xAxis": [0, -1, 0],
             "outline": {
                 "wall": 0.25
             },
             "holes": {
-                "plugs": {
+                "plug": {
                     "at": [
-                        [-12.5, 2.25],
-                        [-12.5, 3.25],
-                        [-12.2596, 4.4623]
+                        [12.5, 2.25],
+                        [12.5, 3.25]
                     ],
                     "diameter": 0.201
-                },
-                "rivets": {
-                    "at": [
-                        [-11.8788, 5.387],
-                        [-11.4981, 6.3117]
-                    ],
-                    "diameter": 0.19
-                }
-            }
-        },
-        "Left Upper Gusset": {
-            "shape": "plate",
-            "thickness": 0.1875,
-            "material": "aluminum",
-            "at": [-7.0, 0, 0],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, -1, 0],
-            "outline": {
-                "wall": 0.25
-            },
-            "holes": {
-                "upright": {
-                    "at": [
-                        [-1.5, 26.75],
-                        [-1.5, 27.75],
-                        [-1.5, 28.75],
-                        [-0.5, 27.75],
-                        [-0.5, 28.75]
-                    ],
-                    "diameter": 0.19
                 },
                 "brace": {
-                    "at": [-2.7404, 27.5791],
-                    "diameter": 0.201
-                },
-                "rivets": {
                     "at": [
-                        [-3.1212, 26.6544],
-                        [-3.5019, 25.7297]
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
                     ],
-                    "diameter": 0.19
+                    "diameter": 0.201
                 }
             }
         },
-        "Right Brace Mount": {
+        "Right Foot Plug": {
             "part": "tubePlugs/tubePlug",
             "choices": {
                 "vendor": "WCP",
@@ -492,53 +642,211 @@
             "zAxis": [0, 1, 0],
             "xAxis": [0, 0, 1]
         },
-        "Right Brace": {
-            "shape": "tube",
-            "stock": "am-5177",
-            "length": 26.0,
-            "firstHole": 0.5,
-            "at": [6.5, 12.45, 4.0],
-            "xAxis": [0, -0.380769, 0.92467],
-            "zAxis": [1, 0, 0]
-        },
-        "Right Brace Plugs": {
+        "Right Upper Plug": {
             "part": "tubePlugs/tubePlug",
             "choices": {
                 "vendor": "WCP",
-                "dimensions": "TUBE_1X1",
+                "dimensions": "TUBE_2X1",
                 "wall": "WALL_1_16"
             },
-            "on": ["Right Brace.start", "Right Brace.end"]
+            "at": [6.5, 2, 33.75],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
         },
-        "Right Inner Foot Gusset": {
+        "Right Foot Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [6.5, 12.255, 2.75],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Upper Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [6.5, 2.745, 33.75],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 30.0,
+            "firstHole": 0.5,
+            "at": [6.5, 12.4499, 4.0903],
+            "xAxis": [0, -0.329994, 0.943983],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Brace Lower End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [0.05, -0.4325],
+                [1.95, -0.4325],
+                [1.95, 0.4325],
+                [0.05, 0.4325]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.0675, 12.4499, 4.0903],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -0.329994, 0.943983]
+        },
+        "Right Brace Upper End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [0.05, -0.4325],
+                [1.95, -0.4325],
+                [1.95, 0.4325],
+                [0.05, 0.4325]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.0675, 2.5501, 32.4097],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0.329994, -0.943983]
+        },
+        "Right Brace Left Foot Gusset": {
             "shape": "plate",
             "thickness": 0.125,
             "material": "aluminum",
-            "at": [6.0, 0, 0],
-            "zAxis": [-1, 0, 0],
+            "at": [5.875, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace Left Upper Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [5.875, 15, 36.5],
+            "zAxis": [1, 0, 0],
             "xAxis": [0, -1, 0],
             "outline": {
                 "wall": 0.25
             },
             "holes": {
-                "plugs": {
+                "plug": {
                     "at": [
-                        [-12.5, 2.25],
-                        [-12.5, 3.25],
-                        [-12.2596, 4.4623]
+                        [12.5, 2.25],
+                        [12.5, 3.25]
                     ],
                     "diameter": 0.201
                 },
-                "rivets": {
+                "brace": {
                     "at": [
-                        [-11.8788, 5.387],
-                        [-11.4981, 6.3117]
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
                     ],
-                    "diameter": 0.19
+                    "diameter": 0.201
                 }
             }
         },
-        "Right Outer Foot Gusset": {
+        "Right Brace Right Foot Gusset": {
             "shape": "plate",
             "thickness": 0.125,
             "material": "aluminum",
@@ -549,58 +857,50 @@
                 "wall": 0.25
             },
             "holes": {
-                "plugs": {
+                "plug": {
                     "at": [
                         [12.5, 2.25],
-                        [12.5, 3.25],
-                        [12.2596, 4.4623]
+                        [12.5, 3.25]
                     ],
                     "diameter": 0.201
                 },
-                "rivets": {
+                "brace": {
                     "at": [
-                        [11.8788, 5.387],
-                        [11.4981, 6.3117]
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
                     ],
-                    "diameter": 0.19
+                    "diameter": 0.201
                 }
             }
         },
-        "Right Upper Gusset": {
+        "Right Brace Right Upper Gusset": {
             "shape": "plate",
-            "thickness": 0.1875,
+            "thickness": 0.125,
             "material": "aluminum",
-            "at": [7.0, 0, 0],
+            "at": [7.0, 15, 36.5],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
+            "xAxis": [0, -1, 0],
             "outline": {
                 "wall": 0.25
             },
             "holes": {
-                "upright": {
+                "plug": {
                     "at": [
-                        [1.5, 26.75],
-                        [1.5, 27.75],
-                        [1.5, 28.75],
-                        [0.5, 27.75],
-                        [0.5, 28.75]
+                        [12.5, 2.25],
+                        [12.5, 3.25]
                     ],
-                    "diameter": 0.19
-                },
-                "brace": {
-                    "at": [2.7404, 27.5791],
                     "diameter": 0.201
                 },
-                "rivets": {
+                "brace": {
                     "at": [
-                        [3.1212, 26.6544],
-                        [3.5019, 25.7297]
+                        [12.2849, 4.5622],
+                        [11.9549, 5.5062]
                     ],
-                    "diameter": 0.19
+                    "diameter": 0.201
                 }
             }
         },
-        "Brace Mount Screws": {
+        "Foot Plug Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -616,95 +916,55 @@
                 "Drivetrain/Back Rail.left3#33"
             ]
         },
-        "Left Inner Lower Washer": {
-            "part": "fasteners/washer",
+        "Left Upper Plug Lower Screw": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
             },
-            "at": [-6.062, 12.5, 2.25],
-            "zAxis": [1, 0, 0]
+            "at": [-6.5, 1.9375, 33.25],
+            "zAxis": [0, -1, 0]
         },
-        "Left Inner Upper Washer": {
-            "part": "fasteners/washer",
+        "Left Upper Plug Upper Screw": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
             },
-            "at": [-6.062, 12.5, 3.25],
-            "zAxis": [1, 0, 0]
+            "at": [-6.5, 1.9375, 34.25],
+            "zAxis": [0, -1, 0]
         },
-        "Left Outer Lower Washer": {
-            "part": "fasteners/washer",
+        "Right Upper Plug Lower Screw": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
             },
-            "at": [-7.0, 12.5, 2.25],
-            "zAxis": [1, 0, 0]
+            "at": [6.5, 1.9375, 33.25],
+            "zAxis": [0, -1, 0]
         },
-        "Left Outer Upper Washer": {
-            "part": "fasteners/washer",
+        "Right Upper Plug Upper Screw": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
             },
-            "at": [-7.0, 12.5, 3.25],
-            "zAxis": [1, 0, 0]
+            "at": [6.5, 1.9375, 34.25],
+            "zAxis": [0, -1, 0]
         },
-        "Right Inner Lower Washer": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
-            },
-            "at": [6.0, 12.5, 2.25],
-            "zAxis": [1, 0, 0]
-        },
-        "Right Inner Upper Washer": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
-            },
-            "at": [6.0, 12.5, 3.25],
-            "zAxis": [1, 0, 0]
-        },
-        "Right Outer Lower Washer": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
-            },
-            "at": [6.938, 12.5, 2.25],
-            "zAxis": [1, 0, 0]
-        },
-        "Right Outer Upper Washer": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "OD_3_4_X_0_062",
-                "finish": "BLACK"
-            },
-            "at": [6.938, 12.5, 3.25],
-            "zAxis": [1, 0, 0]
-        },
-        "Foot Gusset Screws": {
+        "Gusset Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -714,53 +974,44 @@
                 "length": "IN_0_5"
             },
             "on": [
-                "Left Inner Foot Gusset.plugs",
-                "Left Outer Foot Gusset.plugs",
-                "Right Inner Foot Gusset.plugs",
-                "Right Outer Foot Gusset.plugs"
+                "Left Brace Left Foot Gusset.plug.back",
+                "Left Brace Right Foot Gusset.plug",
+                "Left Brace Left Upper Gusset.plug.back",
+                "Left Brace Right Upper Gusset.plug",
+                "Right Brace Left Foot Gusset.plug.back",
+                "Right Brace Right Foot Gusset.plug",
+                "Right Brace Left Upper Gusset.plug.back",
+                "Right Brace Right Upper Gusset.plug"
             ]
         },
-        "Foot Gusset Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Left Inner Foot Gusset.rivets",
-                "Left Outer Foot Gusset.rivets",
-                "Right Inner Foot Gusset.rivets",
-                "Right Outer Foot Gusset.rivets"
-            ]
-        },
-        "Upper Gusset Screws": {
+        "Brace Bolts": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
-            },
-            "on": ["Left Upper Gusset.brace", "Right Upper Gusset.brace"]
-        },
-        "Upper Gusset Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
+                "length": "IN_1_5"
             },
             "on": [
-                "Left Upper Gusset.upright",
-                "Left Upper Gusset.rivets",
-                "Right Upper Gusset.upright",
-                "Right Upper Gusset.rivets"
+                "Left Brace Right Foot Gusset.brace",
+                "Left Brace Left Upper Gusset.brace.back",
+                "Right Brace Left Foot Gusset.brace.back",
+                "Right Brace Right Upper Gusset.brace"
+            ]
+        },
+        "Brace Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Brace Left Foot Gusset.brace.back",
+                "Left Brace Right Upper Gusset.brace",
+                "Right Brace Right Foot Gusset.brace",
+                "Right Brace Left Upper Gusset.brace.back"
             ]
         },
         "Intake": {
@@ -777,7 +1028,7 @@
             "assembly": "Arm Gearbox.assembly.json",
             "on": "Elevator/Carriage/Bottom Rail.bottom1#6",
             "turn": 180,
-            "at": [0.25, 0, 0]
+            "at": [0, 0, 0]
         },
         "Arm": {
             "assembly": "Arm.assembly.json",
@@ -807,9 +1058,7 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Elevator/Carriage/Top Rail.top1#6",
-                "Elevator/Carriage/Top Rail.top1#7",
-                "Elevator/Carriage/Bottom Rail.top1#6",
+                "Elevator/Carriage/Bottom Rail.top1#5",
                 "Elevator/Carriage/Bottom Rail.top1#7"
             ]
         },
@@ -818,11 +1067,37 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": "Arm Gearbox/Back Plate.uprights"
+        },
+        "Gearbox Upright Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Elevator/Carriage/Left Upright.top1#3",
+                "Elevator/Carriage/Left Upright.top1#14",
+                "Elevator/Carriage/Right Upright.bottom1#3",
+                "Elevator/Carriage/Right Upright.bottom1#14"
+            ]
+        },
+        "Gearbox Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Arm Gearbox/Back Plate.uprights"
+            "on": "Arm Gearbox/Back Plate.plugs"
         },
         "Reef": {
             "assembly": "Reef.assembly.json",
@@ -943,35 +1218,42 @@
             "Gearbox Screws",
             "Gearbox Nuts",
             "Gearbox Upright Screws",
+            "Gearbox Upright Nuts",
+            "Gearbox Plug Screws",
             "Arm Encoder",
             "Arm Encoder Screws"
         ],
         "Braces": [
-            "Left Brace Mount",
+            "Left Foot Plug",
+            "Left Upper Plug",
+            "Left Foot Sleeve",
+            "Left Upper Sleeve",
             "Left Brace",
-            "Left Brace Plugs",
-            "Left Inner Foot Gusset",
-            "Left Outer Foot Gusset",
-            "Left Upper Gusset",
-            "Right Brace Mount",
+            "Left Brace Lower End Block",
+            "Left Brace Upper End Block",
+            "Left Brace Left Foot Gusset",
+            "Left Brace Left Upper Gusset",
+            "Left Brace Right Foot Gusset",
+            "Left Brace Right Upper Gusset",
+            "Right Foot Plug",
+            "Right Upper Plug",
+            "Right Foot Sleeve",
+            "Right Upper Sleeve",
             "Right Brace",
-            "Right Brace Plugs",
-            "Right Inner Foot Gusset",
-            "Right Outer Foot Gusset",
-            "Right Upper Gusset",
-            "Brace Mount Screws",
-            "Left Inner Lower Washer",
-            "Left Inner Upper Washer",
-            "Left Outer Lower Washer",
-            "Left Outer Upper Washer",
-            "Right Inner Lower Washer",
-            "Right Inner Upper Washer",
-            "Right Outer Lower Washer",
-            "Right Outer Upper Washer",
-            "Foot Gusset Screws",
-            "Foot Gusset Rivets",
-            "Upper Gusset Screws",
-            "Upper Gusset Rivets"
+            "Right Brace Lower End Block",
+            "Right Brace Upper End Block",
+            "Right Brace Left Foot Gusset",
+            "Right Brace Left Upper Gusset",
+            "Right Brace Right Foot Gusset",
+            "Right Brace Right Upper Gusset",
+            "Foot Plug Screws",
+            "Left Upper Plug Lower Screw",
+            "Left Upper Plug Upper Screw",
+            "Right Upper Plug Lower Screw",
+            "Right Upper Plug Upper Screw",
+            "Gusset Screws",
+            "Brace Bolts",
+            "Brace Nuts"
         ]
     },
     "wires": [
@@ -1015,13 +1297,16 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Gearbox Screws#1", "Arm/Back Plate", "Arm/Arm Sprocket"],
-            "why": "The gearbox goes on before the arm"
+            "parts": ["Elevator/Carriage/Spring Nut", "Arm Gearbox/Back Plate"],
+            "why": "It goes on before the gearbox, whose plate has a hole for it"
         },
         {
-            "check": "tool-access",
-            "parts": ["Gearbox Screws#2", "Arm/Back Plate", "Arm/Arm Sprocket"],
-            "why": "The gearbox goes on before the arm"
+            "check": "hole-size",
+            "parts": [
+                "Elevator/Carriage/Spring Screw",
+                "Arm Gearbox/Back Plate"
+            ],
+            "why": "It goes on before the gearbox, whose plate has a hole for it"
         },
         {
             "check": "arm-encoder",
@@ -1035,8 +1320,8 @@
                 "Elevator/Carriage/Left Bottom Cable Cam",
                 "Elevator/Carriage/Right Bottom Cable Cam",
                 "Elevator/Left Cable",
-                "Elevator/Second Stage/Left Bottom Pulley Bracket",
-                "Elevator/Second Stage/Left Bottom Pulley"
+                "Elevator/Second Stage/Bottom Pulleys/Left Pulley Bracket",
+                "Elevator/Second Stage/Bottom Pulleys/Left Pulley"
             ],
             "why": "Those wires turn up behind the carriage"
         },
@@ -1061,17 +1346,17 @@
         {
             "check": "tool-access",
             "parts": [
-                "Drivetrain/Breaker Screws#1",
+                "Drivetrain/Breaker Screws",
                 "Elevator/Base Stage/Bottom Rail",
                 "Elevator/Base Stage/Right Rail Plug"
             ],
             "why": "The breaker goes on before the elevator",
-            "state": "b8da0d08"
+            "state": "4348eb74"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Bumpers/Bracket Screws#5",
+                "Bumpers/Bracket Screws",
                 "Drivetrain/Electronics/Battery"
             ],
             "why": "The brackets go on before what's beside them, and stay on",
@@ -1079,105 +1364,50 @@
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Bumpers/Bracket Screws#8",
-                "Drivetrain/Electronics/Battery"
-            ],
-            "why": "The brackets go on before what's beside them, and stay on",
-            "state": "7d75d5b9"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Bumpers/Bracket Screws#13", "Drivetrain/Light Bracket"],
+            "parts": ["Bumpers/Bracket Screws", "Drivetrain/Light Bracket"],
             "why": "The brackets go on before what's beside them, and stay on",
             "state": "3acf308f"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Elevator/Carriage/Left Top Cable Cam Screw",
+                "Elevator/Carriage/Cable Cam Screws",
                 "Arm/Arm Sprocket",
                 "Arm Chain"
             ],
             "why": "They go in before the arm goes on",
-            "state": "b4468fec"
+            "state": "e845ffae"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Gusset Screws", "Drivetrain/Back Left Module"],
+            "why": "A hex key's short end is enough to tighten them",
+            "state": "e44b5d85"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Gusset Screws", "Drivetrain/Back Rail"],
+            "why": "A hex key's short end is enough to tighten them",
+            "state": "3892adee"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Gusset Screws", "Drivetrain/Back Right Module"],
+            "why": "A hex key's short end is enough to tighten them",
+            "state": "4e0488e8"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Brace Bolts", "Drivetrain/Electronics/Battery"],
+            "why": "A hex key's short end is enough to tighten them",
+            "state": "59b5d4ae"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Elevator/Carriage/Right Top Cable Cam Screw",
-                "Arm/Arm Sprocket",
-                "Arm Chain"
-            ],
-            "why": "They go in before the arm goes on",
-            "state": "95cc0005"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#1", "Drivetrain/Back Rail"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "66be1770"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#2", "Drivetrain/Back Rail"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "66be1770"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#3", "Drivetrain/Electronics/Battery"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "e81f8974"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#5", "Drivetrain/Back Left Module"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "81d859d1"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#6", "Drivetrain/Back Left Module"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "81d859d1"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#7", "Drivetrain/Back Rail"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "66be1770"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#8", "Drivetrain/Electronics/Battery"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "e81f8974"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#9", "Drivetrain/Electronics/Battery"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "e81f8974"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#11", "Drivetrain/Back Right Module"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "19b309c4"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Foot Gusset Screws#12", "Drivetrain/Back Right Module"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "19b309c4"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#1",
+                "Intake/Collar Screws",
                 "Left Pivot Plate",
-                "Pivot Bearings#1"
+                "Pivot Bearings"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
             "state": "62a50e1b"
@@ -1185,59 +1415,9 @@
         {
             "check": "tool-access",
             "parts": [
-                "Intake/Collar Screws#2",
-                "Left Pivot Plate",
-                "Pivot Bearings#1"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "62a50e1b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#3",
-                "Left Pivot Plate",
-                "Pivot Bearings#1"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "62a50e1b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#4",
-                "Left Pivot Plate",
-                "Pivot Bearings#1"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "62a50e1b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#5",
-                "Left Pivot Plate",
-                "Pivot Bearings#1"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "62a50e1b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#6",
-                "Left Pivot Plate",
-                "Pivot Bearings#1"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "62a50e1b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#7",
+                "Intake/Collar Screws",
                 "Right Pivot Plate",
-                "Pivot Bearings#2"
+                "Pivot Bearings"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
             "state": "e97ce8d3"
@@ -1245,57 +1425,7 @@
         {
             "check": "tool-access",
             "parts": [
-                "Intake/Collar Screws#8",
-                "Right Pivot Plate",
-                "Pivot Bearings#2"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "e97ce8d3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#9",
-                "Right Pivot Plate",
-                "Pivot Bearings#2"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "e97ce8d3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#10",
-                "Right Pivot Plate",
-                "Pivot Bearings#2"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "e97ce8d3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#11",
-                "Right Pivot Plate",
-                "Pivot Bearings#2"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "e97ce8d3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws#12",
-                "Right Pivot Plate",
-                "Pivot Bearings#2"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "e97ce8d3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Arm Gearbox/Standoff Screws#1",
+                "Arm Gearbox/Standoff Screws",
                 "Arm/Back Plate",
                 "Arm/Arm Sprocket"
             ],
@@ -1305,18 +1435,18 @@
         {
             "check": "tool-access",
             "parts": [
-                "Arm Gearbox/Standoff Screws#2",
+                "Arm Gearbox/Standoff Screws",
                 "Arm/Back Plate",
                 "Arm/Arm Sprocket",
-                "Arm/Sprocket Spacers#1",
-                "Arm/Sprocket Screws#1"
+                "Arm/Sprocket Spacers",
+                "Arm/Sprocket Screws"
             ],
             "why": "The gearbox goes together before the arm goes on",
             "state": "435777c3"
         },
         {
             "check": "tool-access",
-            "parts": ["Arm/Sprocket Screws#1", "Arm Gearbox/Second Gear"],
+            "parts": ["Arm/Sprocket Screws", "Arm Gearbox/Second Gear"],
             "why": "They go in before the arm goes on",
             "state": "b03b62e7"
         }

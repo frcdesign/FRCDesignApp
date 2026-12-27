@@ -36,7 +36,7 @@ export const ElevatorHardwareType = new Enum("ElevatorHardwareType", Object.keys
 
 export type Material = "ALUMINUM" | "STEEL" | "PRINTED";
 /** As its vendor's photos show it. */
-export type Finish = "BLACK" | "BARE_ALUMINUM" | "BARE_STEEL";
+export type Finish = "BLACK" | "BARE_ALUMINUM" | "BARE_STEEL" | "GOLD";
 /** `core/robotProperties.fs`'s names. */
 const MATERIAL_NAMES: Record<Material, string> = { ALUMINUM: "Aluminum - 6061", STEEL: "Steel", PRINTED: "Onyx" };
 
@@ -78,7 +78,7 @@ export const PARTS = new KeyMap<Key, Part>(keyOf, [
     part("TENSIONING_CAM", "ELEV-PULLEY-003", "Dyneema Tensioning CAM", "ALUMINUM", "BLACK", PULLEYS),
     part("CLAMP_BASE", "ELEV-PULLEY-004", "Cable Clamp Base Plate", "ALUMINUM", "BLACK", PULLEYS),
     part("CLAMP_TOP", "ELEV-PULLEY-005", "Cable Clamp Top Plate", "ALUMINUM", "BLACK", PULLEYS),
-    part("SPRING", "ELEV-SPRING-002", 'Constant Force Spring 50" Travel 16.5 lbs', "STEEL", "BARE_STEEL", SPRING),
+    part("SPRING", "ELEV-SPRING-002", 'Constant Force Spring 50" Travel 16.5 lbs', "STEEL", "GOLD", SPRING),
     part("SPRING_BRACKET", "ELEV-SPRING-001", "Constant Force Spring Holder", "ALUMINUM", "BLACK", SPRING),
     part("SPRING_SPOOL", "ELEV-SPRING-003", "Constant Force Spring Spool", "PRINTED", "BLACK", SPRING),
     part("SPRING_RETAINER", "ELEV-SPRING-004", "Constant Force Spring Retainer", "PRINTED", "BLACK", SPRING)

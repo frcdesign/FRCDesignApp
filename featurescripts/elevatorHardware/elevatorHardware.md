@@ -49,7 +49,7 @@ Sizes are in inches, from The Thrifty Bot's 2024 elevator CAD, which each kit's 
 | ELEV-SPRING-004 | Spring retainer | 1.925 round, 0.15 thick | none |
 
 Colors are what the kits' photos show, since the CAD is gray all over: black, but for the bare aluminum gussets and
-spacers, and the bare steel chain attachment and spring.
+spacers, the bare steel chain attachment, and the gold spring.
 
 ## How it works
 

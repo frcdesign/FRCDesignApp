@@ -1,5 +1,7 @@
 import type { Run } from "./file.ts";
 import {
+    add,
+    cross,
     dot,
     type Frame,
     frame,
@@ -47,7 +49,14 @@ const CHAINS: Partial<Record<BeltSize, { across: number; mass: number }>> = {
 /** What a cable's rope weighs in grams per cubic millimeter: Dyneema, its strands filling about 3/4 of it. */
 const ROPE_DENSITY = 0.00073;
 
-/** A belt, chain or cable, and how it goes around what it's on. */
+/**
+ * How thick a constant force spring's strip is drawn, in millimeters, and how far it goes past what it's on. It's thicker
+ * than it is, to cover the start of it that's drawn with its coil.
+ */
+const STRIP_THICKNESS = 0.9;
+const STRIP_END = 6.35;
+
+/** A belt, chain, cable or spring's strip, and how it goes around what it's on. */
 export interface RunPart extends Part {
     run: Run;
     /** The parts it's around, in the file's order. */
@@ -55,6 +64,8 @@ export interface RunPart extends Part {
     band: Band;
     /** Of its pitch line, in millimeters. */
     length: number;
+    /** Where it is with its parts at these frames. */
+    frameWith: (frameOf: (part: Part) => Frame) => Frame;
 }
 
 /** Where a pulley's belt goes, in the assembly's axes. */
@@ -129,6 +140,39 @@ export function frameOfRun(
     return frame(origin, z, sub(away, scale(z, dot(away, z))));
 }
 
+/** How long a spring's strip is, and where: along X, off its coil's +X side to what its end is on. */
+function stripOf(
+    [coil, end]: readonly Around[],
+    frameOf: (part: Part) => Frame
+): { at: Frame; length: number } {
+    const middle = middleOfPulley(coil, frameOf(coil.part));
+    const { origin, x, z } = middle;
+    const radius = coil.part.model.geometry.bounds[1][0] - STRIP_THICKNESS / 3;
+    const away = sub(frameOf(end.part).origin, origin);
+    const flat = sub(away, scale(z, dot(away, z)));
+    const distance = Math.hypot(...flat);
+    if (distance <= radius) {
+        throw new PartsError(
+            `${end.part.id} is inside ${coil.part.id}, so its strip can't reach it`
+        );
+    }
+    const straight = Math.sqrt(distance ** 2 - radius ** 2);
+    // The two ways a line from the end can touch the coil
+    const [touch] = [1, -1]
+        .map((side) =>
+            add(
+                scale(flat, (radius / distance) ** 2),
+                scale(
+                    cross(z, flat),
+                    (side * radius * straight) / distance ** 2
+                )
+            )
+        )
+        .sort((a, b) => dot(b, x) - dot(a, x));
+    const at = frame(add(origin, touch), z, sub(flat, touch));
+    return { at, length: straight + STRIP_END };
+}
+
 /** What a belt's or chain's shape makes of it, kept by its key. */
 type Build = (
     key: string,
@@ -150,6 +194,15 @@ export function runParts(
             const around = run.around.flatMap((each) =>
                 aroundNamed(assembly, folder + each)
             );
+            if (run.type === "spring") {
+                return springPart(
+                    { id, folder, run, units },
+                    around,
+                    frameOf,
+                    operations,
+                    build
+                );
+            }
             if (run.type === "cable") {
                 return cablePart(
                     { id, folder, run, units },
@@ -211,7 +264,20 @@ export function runParts(
                 model,
                 connectors: model.connectors
             };
-            return [{ id, entry, model, run, around, band, length: needed }];
+            const frameWith = (frameNow: (part: Part) => Frame) =>
+                frameOfRun(around, ({ part }) => frameNow(part));
+            return [
+                {
+                    id,
+                    entry,
+                    model,
+                    run,
+                    around,
+                    band,
+                    length: needed,
+                    frameWith
+                }
+            ];
         })
     );
 }
@@ -269,7 +335,7 @@ function cablePart(
         );
     }
     const key = JSON.stringify(["cable", diameter, steady(pulleys)]);
-    const made = build(key, { color: "#d9483b" }, () =>
+    const made = build(key, { color: "#f2f2ee" }, () =>
         operations.cable(pulleys, diameter)
     );
     const needed = operations.beltLength(pulleys);
@@ -295,7 +361,60 @@ function cablePart(
         model,
         connectors: model.connectors
     };
-    return [{ id, entry, model, run, around, band, length: needed }];
+    const frameWith = (frameNow: (part: Part) => Frame) =>
+        frameOfRun(around, ({ part }) => frameNow(part));
+    return [{ id, entry, model, run, around, band, length: needed, frameWith }];
+}
+
+/** The strip of a constant force spring, as long as where its end is makes it. Its coil is a part, and has its weight. */
+function springPart(
+    {
+        id,
+        folder,
+        run,
+        units
+    }: Pick<Entry, "id" | "folder" | "units"> & { run: Run },
+    around: Around[],
+    frameOf: (part: Part) => Frame,
+    operations: Operations,
+    build: Build
+): RunPart[] {
+    if (around.length !== 2) {
+        throw new PartsError(
+            `${id} is a spring, so it's around its coil and what its end is on`
+        );
+    }
+    const [low, high] = around[0].part.model.geometry.bounds;
+    const width = high[2] - low[2];
+    const { length: drawn } = stripOf(around, frameOf);
+    const key = JSON.stringify(["strip", drawn, width]);
+    const made = build(key, { color: "#d7a01e" }, () =>
+        operations.strip(drawn, width, STRIP_THICKNESS)
+    );
+    const model: Model = {
+        ...made,
+        key,
+        name: `Strip of ${labelOf(around[0].part.id)}`,
+        isStandIn: false,
+        connectors: new Map(),
+        taps: [],
+        massGrams: 0
+    };
+    const entry: Entry = {
+        id,
+        folder,
+        entry: run,
+        units,
+        model,
+        connectors: model.connectors
+    };
+    const band: Band = { pitch: 1, inside: 0, outside: 0 };
+    // Longer along X the further its end goes, as one shape is drawn in every pose
+    const frameWith = (frameNow: (part: Part) => Frame) => {
+        const { at, length: now } = stripOf(around, frameNow);
+        return { ...at, x: scale(at.x, now / drawn) };
+    };
+    return [{ id, entry, model, run, around, band, length: drawn, frameWith }];
 }
 
 /** How far a belt can be from its pulleys' spacing, along its length, in millimeters: what a press on it takes up. */
@@ -309,9 +428,10 @@ export function checkRunFit(assembly: Assembly, findings: Finding[]): void {
     const frames = assembly.placed("start");
     const say = (value: number) => length(value, file.units);
     for (const { id, around, band, run, length: needed } of runs) {
-        const [first, ...others] = around.map((each) =>
-            middleOfPulley(each, frames[parts.indexOf(each.part)])
-        );
+        const [first, ...others] = around.map((each, i) => {
+            const at = frames[parts.indexOf(each.part)];
+            return run.type === "spring" && i ? at : middleOfPulley(each, at);
+        });
         const off = others.map(({ origin }) =>
             Math.abs(dot(sub(origin, first.origin), first.z))
         );
@@ -322,8 +442,14 @@ export function checkRunFit(assembly: Assembly, findings: Finding[]): void {
                 check: "run-fit",
                 severity: "error",
                 parts: ids,
-                message: `${labelOf(id)}'s ${run.type === "chain" ? "sprockets" : "pulleys"} don't line up.`,
-                fix: `Slide ${labelOf(around[off.indexOf(most) + 1].part.id)} ${say(most)} along its shaft.`
+                message:
+                    run.type === "spring"
+                        ? `${labelOf(id)} doesn't pull straight.`
+                        : `${labelOf(id)}'s ${run.type === "chain" ? "sprockets" : "pulleys"} don't line up.`,
+                fix:
+                    run.type === "spring"
+                        ? `Move ${labelOf(around[1].part.id)} ${say(most)} to line up with the coil.`
+                        : `Slide ${labelOf(around[off.indexOf(most) + 1].part.id)} ${say(most)} along its shaft.`
             });
         }
         if (run.tensioner || run.type !== "belt") continue;

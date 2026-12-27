@@ -269,6 +269,9 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
 - A `cable` is a rope around pulleys, such as an elevator's: `{ "type": "cable", "around": ["Stage/Low Pulley", "Stage/High Pulley"],
 "diameter": 0.16, "radius": 0.477 }`. `radius` is from a pulley's axis to the rope's middle, and isn't needed for a `cylinder`.
+- A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
+  coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
+  the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil.
 - `fixedTo` on a run lists what it's clamped, tied or hooked to, such as the block that a chain pulls a stage by. A run is only
   drawn around its pulleys, so it goes straight through these.
 - `wires`: each list is parts wired one to the next.
@@ -348,14 +351,14 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 - An **error** won't go together or breaks a limit. Fix it.
 - A **warning** is probably wrong. Fix it, or `accept` it if the person agrees.
 - **Guidance** is often a mistake, but depends on something the check can't see. Think about this one, then change the
-  design or `accept` it. The `why` has to be about these parts, such as "Only holds a sensor, so it's snugged by hand",
+  design or `accept` it. The `why` has to be about these parts, such as "It holds the shaft's bearing, so it has to be there",
   since the person reads it in the viewer. Ask them when you don't know.
 
 ```json
 {
-    "check": "tube-crush",
-    "parts": ["Sensor Screw", "Left Rail"],
-    "why": "Only holds a sensor, so it's snugged by hand",
+    "check": "crush-block",
+    "parts": ["Bearing Block", "Left Rail"],
+    "why": "It holds the shaft's bearing, so it has to be there",
     "state": "1f0c9a2e"
 }
 ```

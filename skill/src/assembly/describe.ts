@@ -1,6 +1,6 @@
 import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
-import { categoryOf, modificationOf } from "./category.ts";
+import { categoryOf, isSpringStrip, modificationOf } from "./category.ts";
 import type { Units } from "./file.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import { MM_IN } from "./shapes.ts";
@@ -118,6 +118,7 @@ export function billOfMaterials(assembly: Assembly): Bill {
     const { parts } = withoutPieces(assembly);
     const lines = new Map<string, { line: Line; part: Part }>();
     for (const part of parts) {
+        if (isSpringStrip(part)) continue;
         const { entry, model } = part;
         const modified = modificationOf(part);
         const key = JSON.stringify([model.key, modified]);

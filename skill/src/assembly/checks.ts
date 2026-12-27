@@ -28,12 +28,12 @@ import { clearanceFor } from "./clearance.ts";
 import { accept } from "./accept.ts";
 import { checkArms, checkJackshafts, checkRuns } from "./drives.ts";
 import { checkElectronics, checkWireRoom } from "./electronics.ts";
-import { isMockup } from "./category.ts";
+import { isMockup, isSpringStrip } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import {
     checkCorners,
-    checkCrushing,
+    checkCrushBlocks,
     checkShop,
     checkStandoffs,
     checkTubes,
@@ -146,7 +146,7 @@ export function check(whole: Assembly): Report {
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
     checkShaftSpans(turning, file.units, findings);
-    checkCrushing(worlds, fastened, file.units, findings);
+    checkCrushBlocks(fastened, findings);
     checkToolAccess(assembly, worlds, fastened, findings);
     checkParts(assembly, worlds, findings);
     checkCorners(assembly, findings);
@@ -181,7 +181,12 @@ export function check(whole: Assembly): Report {
                         each !== undefined &&
                         isPartOf(world.part, own.part.entry.folder + each)
                 );
-            if (isOn) settled.add(own, world);
+            if (!isOn) continue;
+            settled.add(own, world);
+            // The coil is drawn with some of its strip, in one place
+            if (run.type !== "spring") continue;
+            const [coil] = worlds.filter(({ part }) => part === around[0].part);
+            settled.add(coil, world);
         }
     }
     // Its race turns to meet a hex shaft's flats, so only its size matters
@@ -1299,7 +1304,10 @@ function checkMass(
         });
     }
     const unsaid = parts
-        .filter((part) => !part.model.massGrams && !isMockup(part))
+        .filter(
+            (part) =>
+                !part.model.massGrams && !isMockup(part) && !isSpringStrip(part)
+        )
         .map(({ entry }) => entry.id);
     if (unsaid.length) {
         findings.push({

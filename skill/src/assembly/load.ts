@@ -42,7 +42,7 @@ import { type Geometry, geometryOf } from "./geometry.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
-import { frameOfRun, type RunPart, runParts } from "./runs.ts";
+import { type RunPart, runParts } from "./runs.ts";
 import {
     isOperation,
     makeShape,
@@ -276,8 +276,8 @@ export class Loader {
             const at = partFrames(amounts);
             return [
                 ...at,
-                ...runs.map(({ around }) =>
-                    frameOfRun(around, ({ part }) => at[indexOf.get(part)!])
+                ...runs.map(({ frameWith }) =>
+                    frameWith((part) => at[indexOf.get(part)!])
                 )
             ];
         };

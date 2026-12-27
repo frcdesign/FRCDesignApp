@@ -292,6 +292,14 @@ export class Operations {
         );
     }
 
+    /** A flat strip along X from the origin, half its width either side of the XY plane. */
+    strip(lengthMm: number, widthMm: number, thicknessMm: number): Made {
+        return this.build(
+            `fCuboid(context, makeId("strip"), { "corner1" : vector(0, ${-thicknessMm / 2}, ${-widthMm / 2}) * millimeter,
+                "corner2" : vector(${lengthMm}, ${thicknessMm / 2}, ${widthMm / 2}) * millimeter })`
+        );
+    }
+
     /** A gear up from the XY plane. */
     gear(gear: Gear): Made {
         const { bore } = gear;

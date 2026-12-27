@@ -2,8 +2,8 @@ import { bumperFolders, gearOf, layersOf } from "./names.ts";
 import { categoryOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import type { PartEntry, Units } from "./file.ts";
-import { footprint, type Point } from "./footprint.ts";
-import { add, dot, inverse, pointFrom, scale, within } from "./frames.ts";
+import { footprint, type Point, spanAt } from "./footprint.ts";
+import { dot, inverse, pointFrom, within } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { holds } from "./overlap.ts";
 import {
@@ -25,20 +25,14 @@ import { changeTo } from "./changes.ts";
 import { type Change, type Finding, labelOf, listed } from "./report.ts";
 import type { Process } from "./settings.ts";
 import { MM_IN } from "./shapes.ts";
-import {
-    besideAxis,
-    byEntry,
-    length,
-    middleOf,
-    near,
-    PARALLEL,
-    type World
-} from "./world.ts";
+import { byEntry, middleOf, near, PARALLEL, type World } from "./world.ts";
 
 type Plate = Extract<PartEntry, { shape: "plate" }>;
 
-/** A tube's walls this thin or thinner bend in under a screw through both, in millimeters: 1/16 in. */
-const THIN_WALL = 1.6;
+/** The longest a printed block in a tube has to be, in millimeters: 2 in, for two pairs of screws. Assumed. */
+const LONGEST_BLOCK = 51;
+/** How far into a tube a block is still easy to put, in millimeters: 1/2 in. Assumed. */
+const DEEPEST_BLOCK = 13;
 /** The radius a 1/8 in router bit leaves, in millimeters. */
 const BIT_RADIUS = 1.58;
 /** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
@@ -214,7 +208,7 @@ export function checkTubeEnds(
     }
 }
 
-/** Plugs that don't hold their tube to anything. */
+/** Plugs that aren't screwed both to their tube and to what it ends at. */
 export function checkPlugs(
     worlds: readonly World[],
     fastened: readonly Fastened[],
@@ -237,12 +231,9 @@ export function checkPlugs(
         if (!tube) continue;
         const into = fastened.filter(({ held }) => held.includes(plug));
         const isInTube = into.some(({ held }) => held.includes(tube));
-        const [low, high] = tube.part.model.geometry.bounds;
-        // Its head is off the tube, so something is between them
-        const isOnOther = into.some(({ screw }) =>
-            pointFrom(inverse(tube.at), screw.at.origin).some(
-                (value, i) => value < low[i] - 0.5 || value > high[i] + 0.5
-            )
+        // Not through the tube, so in by its end
+        const isOnOther = into.some(
+            ({ held }) => held.length > 1 && !held.includes(tube)
         );
         if (isInTube && isOnOther) continue;
         const own = labelOf(id);
@@ -252,12 +243,12 @@ export function checkPlugs(
             severity: "warning",
             parts: [id, tube.part.id],
             message: isInTube
-                ? `${own} holds ${rail} to nothing.`
+                ? `${own} is only screwed to ${rail}.`
                 : into.length
                   ? `No screw holds ${rail} to ${own}.`
                   : `${own} has no screws.`,
             fix: isInTube
-                ? "Screw what the tube meets to it, or leave it out."
+                ? "Screw what the tube ends at to it. If it ends at nothing, use a short 3D printed block, with screws through it into nuts."
                 : "Screw through the tube's side into it."
         });
     }
@@ -852,55 +843,48 @@ function loopOf(
     return { inside, outside };
 }
 
-/** Screws clamping both walls of a thin tube, with nothing in it to press against. */
-export function checkCrushing(
-    worlds: readonly World[],
+/** Printed blocks in a tube that are longer than its screws need, or too far in to put there. */
+export function checkCrushBlocks(
     fastened: readonly Fastened[],
-    units: Units,
     findings: Finding[]
 ): void {
-    for (const { screw, held, tip, radius } of fastened) {
-        const { origin } = screw.at;
-        const axis = scale(screw.at.z, -1);
+    const seen = new Set<World>();
+    for (const { held } of fastened) {
         for (const tube of held) {
-            const wall = tube.part.model.wallMm;
-            if (wall === undefined || wall > THIN_WALL) continue;
-            // Its hole in each wall, along the screw
-            const spans = tube.holes.flatMap((hole) => {
-                const beside = besideAxis(hole, origin, axis);
-                return beside && beside.offset < hole.radius ? [beside] : [];
-            });
-            const from = Math.min(...spans.map((span) => span.from));
-            const to = Math.max(...spans.map((span) => span.to));
-            if (to - from < wall * 3 || from < -0.5 || tip < to - 0.1) continue;
-            const inside = [0.1, 0.5, 0.9].map(
-                (part) => from + wall + (to - from - wall * 2) * part
-            );
-            const isFilled = worlds.some(
-                (each) =>
-                    each !== tube &&
-                    each !== screw &&
-                    inside.every((depth) =>
-                        around(radius + 1).some(([x, y]) =>
-                            holds(
-                                each.placed,
-                                add(
-                                    pointFrom(screw.at, [x, y, 0]),
-                                    scale(axis, depth)
-                                )
-                            )
-                        )
-                    )
-            );
-            if (isFilled) continue;
-            findings.push({
-                check: "tube-crush",
-                severity: "consideration",
-                parts: [screw.part.id, tube.part.id],
-                message: `${labelOf(screw.part.id)} can crush ${labelOf(tube.part.id)}.`,
-                fix: `Put a block or spacer inside the tube, or fasten to one wall. Its walls are ${length(wall, units)} thick.`,
-                atMm: origin
-            });
+            const { entry } = tube.part.entry;
+            if (!("shape" in entry) || entry.shape !== "tube") continue;
+            const [low, high] = tube.part.model.geometry.bounds;
+            for (const block of held) {
+                if (seen.has(block) || categoryOf(block.part) !== "print") {
+                    continue;
+                }
+                const [from, to] = spanAt(
+                    block.part.model.geometry.mesh,
+                    within(inverse(tube.at), block.at)
+                );
+                const isInside = [1, 2].every(
+                    (axis) => from[axis] > low[axis] && to[axis] < high[axis]
+                );
+                if (!isInside) continue;
+                const isLong = to[0] - from[0] > LONGEST_BLOCK;
+                const isDeep =
+                    Math.min(from[0] - low[0], high[0] - to[0]) > DEEPEST_BLOCK;
+                if (!isLong && !isDeep) continue;
+                seen.add(block);
+                const own = labelOf(block.part.id);
+                const rail = labelOf(tube.part.id);
+                findings.push({
+                    check: "crush-block",
+                    severity: "consideration",
+                    parts: [block.part.id, tube.part.id],
+                    message: isDeep
+                        ? `${own} is in the middle of ${rail}, where it's hard to put.`
+                        : `${own} is longer than it needs to be.`,
+                    fix: isDeep
+                        ? "Consider leaving it out. A screw straight through is fine, or its head can go through a bigger hole in the near wall to clamp the far one."
+                        : "Consider a short one, only around the screws at the tube's end."
+                });
+            }
         }
     }
 }

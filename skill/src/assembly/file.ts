@@ -564,8 +564,11 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
 }
 
 const run = z.strictObject({
-    type: z.enum(["chain", "belt", "cable"]),
-    /** Its pulleys or sprockets: a part, or one of a hub's layers, as `Hub.name`. */
+    type: z.enum(["chain", "belt", "cable", "spring"]),
+    /**
+     * Its pulleys or sprockets: a part, or one of a hub's layers, as `Hub.name`. For a constant force spring, its coil,
+     * then what its end is on.
+     */
     around: z.array(z.string()).min(2),
     /** The part that takes up its slack. */
     tensioner: z.string().optional(),

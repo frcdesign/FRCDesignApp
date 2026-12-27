@@ -571,19 +571,22 @@ export class AssemblyStage {
             if (to === undefined) return [];
             const position = new Vector3();
             const quaternion = new Quaternion();
-            to.decompose(position, quaternion, new Vector3());
+            const scale = new Vector3();
+            to.decompose(position, quaternion, scale);
             if (part.placed[before] === undefined) {
                 object.position.copy(position);
                 object.quaternion.copy(quaternion);
+                object.scale.copy(scale);
                 return [];
             }
             return {
                 object,
                 from: {
                     position: object.position.clone(),
-                    quaternion: object.quaternion.clone()
+                    quaternion: object.quaternion.clone(),
+                    scale: object.scale.clone()
                 },
-                to: { position, quaternion }
+                to: { position, quaternion, scale }
             };
         });
         this.moving = animate(
@@ -599,6 +602,7 @@ export class AssemblyStage {
                         to.quaternion,
                         part
                     );
+                    object.scale.lerpVectors(from.scale, to.scale, part);
                 }
                 this.queue();
             },
