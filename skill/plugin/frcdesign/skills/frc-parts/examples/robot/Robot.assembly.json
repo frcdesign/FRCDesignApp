@@ -71,13 +71,11 @@
                         [13, 3.25],
                         [13.5, 3.25]
                     ],
-                    "diameter": 0.201,
-                    "countersink": 0.42
+                    "diameter": 0.201
                 },
                 "stop": {
                     "at": [13.7, 6.578],
-                    "diameter": 0.266,
-                    "countersink": 0.53
+                    "diameter": 0.201
                 }
             },
             "at": [-14, 0, 0],
@@ -128,13 +126,11 @@
                         [-13, 3.25],
                         [-13.5, 3.25]
                     ],
-                    "diameter": 0.201,
-                    "countersink": 0.42
+                    "diameter": 0.201
                 },
                 "stop": {
                     "at": [-13.7, 6.578],
-                    "diameter": 0.266,
-                    "countersink": 0.53
+                    "diameter": 0.201
                 }
             },
             "at": [14, 0, 0],
@@ -175,7 +171,7 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "FLAT",
+                "head": "BUTTON",
                 "finish": "BLACK",
                 "length": "IN_0_5"
             },
@@ -204,7 +200,7 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.75,
-            "bore": 0.266,
+            "bore": 0.201,
             "length": 0.5,
             "material": "nylon",
             "on": ["Left Pivot Plate.stop.back", "Right Pivot Plate.stop.back"]
@@ -213,8 +209,8 @@
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "QUARTER_20",
-                "head": "FLAT",
+                "size": "NO_10_32",
+                "head": "BUTTON",
                 "finish": "BLACK",
                 "length": "IN_1_25"
             },
@@ -224,7 +220,7 @@
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "QUARTER_20",
+                "size": "NO_10_32",
                 "type": "NYLOCK"
             },
             "on": "Hardstops.end"
@@ -1472,38 +1468,6 @@
             "state": "4e0488e8"
         },
         {
-            "check": "outside-frame",
-            "parts": ["Left Pivot Plate"],
-            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "a0c191ad"
-        },
-        {
-            "check": "outside-frame",
-            "parts": ["Right Pivot Plate"],
-            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "bb9f5986"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws",
-                "Left Pivot Plate",
-                "Pivot Bearings"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "28167732"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Intake/Collar Screws",
-                "Right Pivot Plate",
-                "Pivot Bearings"
-            ],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "3a5db5d7"
-        },
-        {
             "check": "tool-access",
             "parts": ["Brace Bolts", "Drivetrain/Back Left Module"],
             "why": "A hex key's short end is enough to tighten them",
@@ -1541,6 +1505,38 @@
                 "Elevator/Second Stage/Bottom Pulleys/Left Pulley"
             ],
             "why": "Those wires turn up behind the carriage"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Left Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "603de84e"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Right Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "e1286660"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws",
+                "Left Pivot Plate",
+                "Pivot Bearings"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "737b176f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Intake/Collar Screws",
+                "Right Pivot Plate",
+                "Pivot Bearings"
+            ],
+            "why": "The arms go on their shaft before its plates go on the frame",
+            "state": "12133737"
         }
     ]
 }

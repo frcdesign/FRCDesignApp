@@ -66,6 +66,7 @@ export const GUIDES: Record<GuideId, Guide> = {
         points: [
             "Put a lock nut on a screw wherever one fits, rather than tapping a plate. It doesn't shake loose, and there's nothing to tap or strip.",
             "Put heads on the outside and nuts on the inside. A driver gets to a screw more easily than a wrench does.",
+            "Use button heads behind the bumpers too, rather than countersinking a plate for flat ones. Leave the bumpers a small gap for them.",
             "Run a screw all the way through what it holds. It clamps everything together, which one into a plug or a countersink doesn't.",
             "Put two or three screws in each tube at a joint. Rivet only where a nut would hit something, such as an elevator's rollers at the end of a bracket, or where no tool reaches.",
             "Put a plate on both sides of a joint. The two make it stiff on their own, and then it needs no plug or block.",
