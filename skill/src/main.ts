@@ -157,7 +157,8 @@ export async function command(
             if (!path) throw new PartsError(USAGE);
             checkView(values.view);
             await loadKernel();
-            const loader = new Loader(library);
+            const isDrawn = action === "view" || action === "show";
+            const loader = new Loader(library, { isDrawn });
             if (action === "view") {
                 const { url } = await serveViewer(
                     loader,

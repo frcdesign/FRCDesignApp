@@ -213,6 +213,8 @@ function leastBlocked(
                 now.always.push(other);
             } else if (other.part.id.startsWith(folder)) now.later.push(other);
             else now.outside.push(other);
+            // More in the way only makes it worse
+            if (best && rank(now) >= rank(best)) break;
         }
         if (!best || rank(now) < rank(best)) best = now;
         if (!rank(best)) return best;

@@ -200,7 +200,8 @@ export function isShaft({ part }: World): boolean {
 }
 
 /** Whether a shaft goes through a part: a bearing's bore can be hex, so its own axis tells. */
-function isAround({ part, at, holes }: World, shaft: World): boolean {
+function isAround(world: World, shaft: World): boolean {
+    const { part, at, holes } = world;
     const { origin, z } = shaft.at;
     const [, [radius, , end]] = shaft.part.model.geometry.bounds;
     const isWithin = (from: number, to: number) =>
@@ -219,27 +220,37 @@ function isAround({ part, at, holes }: World, shaft: World): boolean {
             isWithin(Math.min(low, high), Math.max(low, high))
         );
     }
+    if (!isNearby(world, shaft)) return false;
     return holes.some((hole) => {
+        if (hole.radius <= radius * 0.8) return false;
         const beside = besideAxis(hole, origin, z);
         return (
             beside !== undefined &&
             beside.offset < ON_SHAFT &&
-            hole.radius > radius * 0.8 &&
             isWithin(beside.from, beside.to)
         );
     });
 }
 
+/** Whether two parts are near enough for one's axis to be on the other's. */
+function isNearby({ box: [least, most] }: World, { box }: World): boolean {
+    return least.every(
+        (value, i) =>
+            value <= box[1][i] + ON_SHAFT && box[0][i] <= most[i] + ON_SHAFT
+    );
+}
+
 /** Whether a bearing is in one of a part's holes. */
-export function isIn(bearing: World, { holes }: World): boolean {
+export function isIn(bearing: World, world: World): boolean {
+    if (!isNearby(bearing, world)) return false;
     const { origin, z } = bearing.at;
     const [low, high] = bearing.part.model.geometry.bounds;
-    return holes.some((hole) => {
+    return world.holes.some((hole) => {
+        if (hole.radius >= high[0] * 1.2) return false;
         const beside = besideAxis(hole, origin, z);
         return (
             beside !== undefined &&
             beside.offset < ON_SHAFT &&
-            hole.radius < high[0] * 1.2 &&
             Math.min(beside.to, high[2]) - Math.max(beside.from, low[2]) > 0.1
         );
     });

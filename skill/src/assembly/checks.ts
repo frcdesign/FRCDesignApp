@@ -19,6 +19,7 @@ import {
     footprint,
     frameOutline,
     outsideBy,
+    spanAt,
     perimeter,
     type Point
 } from "./footprint.ts";
@@ -1098,14 +1099,16 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
     const say = (value: number) => length(value, units);
     const atStart = placedIn("start");
     const start = parts.map(({ model }, i) =>
-        cornersAt(model.geometry.mesh, atStart[i])
+        spanAt(model.geometry.mesh, atStart[i])
     );
-    const cornersIn = (pose: string) =>
+    const boxesIn = (pose: string) =>
         placedIn(pose).map((at, i) =>
             isSame(at, atStart[i])
                 ? start[i]
-                : cornersAt(parts[i].model.geometry.mesh, at)
+                : spanAt(parts[i].model.geometry.mesh, at)
         );
+    const footprintOf = (i: number, pose: string) =>
+        footprint(cornersAt(parts[i].model.geometry.mesh, placedIn(pose)[i]));
     const over = (is: number, most: number) =>
         `It's ${say(is)}, and the most allowed is ${say(most)}.`;
     const add = (
@@ -1138,7 +1141,15 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
         });
     }
     const hull = frameOutline(assembly);
-    checkOrigin(file, hull, spanOf(start.flat(), 2)[0], findings);
+    /** No part is further past the frame than its box is. */
+    const boxPast = ([[x0, y0], [x1, y1]]: [Vec3, Vec3]) =>
+        Math.max(
+            ...[x0, x1].flatMap((x) =>
+                [y0, y1].map((y) => outsideBy(hull, [x, y]))
+            )
+        );
+    const [floor] = spanOf(start.flat(), 2);
+    checkOrigin(file, hull, floor, findings);
     const around = perimeter(hull);
     if (limits.perimeter && around > limits.perimeter * mm + 0.05) {
         add(
@@ -1148,14 +1159,13 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
             "start"
         );
     }
-    const [floor] = spanOf(start.flat(), 2);
     return poses.map((pose) => {
-        const corners = pose === "start" ? start : cornersIn(pose);
+        const boxes = pose === "start" ? start : boxesIn(pose);
         const where = pose === "start" ? "" : ` in ${pose}`;
-        const tops = corners.map((each) => spanOf(each, 2)[1]);
+        const tops = boxes.map(([, most]) => most[2]);
         const height = Math.max(...tops) - floor;
         const tallest = parts[tops.indexOf(Math.max(...tops))].id;
-        const all = corners.flat();
+        const all = boxes.flat();
         const size = [0, 1, 2].map((axis) => {
             const values = spanOf(all, axis);
             return values[1] - values[0];
@@ -1178,7 +1188,15 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
         }
         if (pose === "start" && limits.startSize) {
             const [x, y, z] = limits.startSize.map((side) => side * mm);
-            if (!fits(footprint(all), x, y) || size[2] > z + 0.05) {
+            const around = footprint(
+                [
+                    hull,
+                    ...boxes.flatMap((box, i) =>
+                        boxPast(box) > 0 ? [footprintOf(i, pose)] : []
+                    )
+                ].flatMap((each) => each.map(([x, y]): Vec3 => [x, y, 0]))
+            );
+            if (!fits(around, x, y) || size[2] > z + 0.05) {
                 add(
                     "size",
                     `${file.name} doesn't fit in its starting size.`,
@@ -1189,10 +1207,14 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
         }
         if (limits.reach) {
             const most = limits.reach * mm;
-            const past = corners.map((each) =>
-                Math.max(
-                    ...footprint(each).map((point) => outsideBy(hull, point))
-                )
+            const past = boxes.map((box, i) =>
+                boxPast(box) > most + 0.05
+                    ? Math.max(
+                          ...footprintOf(i, pose).map((point) =>
+                              outsideBy(hull, point)
+                          )
+                      )
+                    : 0
             );
             const furthest = Math.max(...past);
             if (furthest > most + 0.05) {

@@ -134,7 +134,7 @@ type Build = (
     key: string,
     looks: { material?: string; color: string },
     make: () => Made
-) => Pick<Model, "geometry" | "mesh" | "page" | "massGrams">;
+) => Pick<Model, "geometry" | "drawn" | "massGrams">;
 
 /** Every run whose pulleys say how big they are, as a part. */
 export function runParts(

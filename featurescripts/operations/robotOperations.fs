@@ -272,6 +272,11 @@ export function opRobotHub(context is Context, id is Id, definition is map)
         round(id + "cutter" + "topSeat", definition.seatDiameter, height - definition.seatDepth, height);
     }
     const cutters = qCreatedBy(id + "cutter", EntityType.BODY)->qBodyType(BodyType.SOLID);
+    if (definition.boreDiameter != undefined && definition.seatDiameter != undefined)
+    {
+        // Each cut takes as long as the hub has faces, so they're one
+        opBoolean(context, id + "uniteCutters", { "tools" : cutters, "operationType" : BooleanOperationType.UNION });
+    }
     if (!isQueryEmpty(context, cutters))
     {
         opBoolean(context, id + "cut", { "targets" : hub, "tools" : cutters, "operationType" : BooleanOperationType.SUBTRACTION });

@@ -55,24 +55,31 @@ export function checkMotors(
             ? Math.min(...holes) - BESIDE_SCREW
             : Infinity;
 
+        const swept = new Map<World, Sweep>();
+        const along = (world: World) => {
+            const known = swept.get(world) ?? sweep(world, origin, z);
+            swept.set(world, known);
+            return known;
+        };
         const inFront = worlds.filter(
             (world) =>
                 world !== motor &&
                 isDrive(world.part) &&
                 isOnAxis(world, origin, z) &&
-                sweep(world, origin, z).from < SHAFT &&
-                sweep(world, origin, z).to > 0
+                along(world).from < SHAFT &&
+                along(world).to > 0
         );
         for (const pinion of inFront) {
-            const own = sweep(pinion, origin, z);
+            const own = along(pinion);
             const needed = own.most + SLIDE;
             const tight = plates.filter((plate) => {
-                const { least, most } = sweep(plate, origin, z);
-                return least < needed && most > needed && isAcross(plate, z);
+                if (!isAcross(plate, z)) return false;
+                const { least, most } = along(plate);
+                return least < needed && most > needed;
             });
             const [behind, past] = [true, false].map((isBehind) =>
                 tight.filter((plate) => {
-                    const { from, to } = sweep(plate, origin, z);
+                    const { from, to } = along(plate);
                     const middle = (from + to) / 2;
                     const isFirst = middle < (own.from + own.to) / 2;
                     return (
@@ -156,7 +163,7 @@ export function motorScrewsIn(
 /** Whether a plate is against a motor's face, or a spacer away. */
 function isOnMotor(plate: World, { at }: World): boolean {
     if (!isAcross(plate, at.z)) return false;
-    const { from, to } = sweep(plate, at.origin, at.z);
+    const [from, to] = spanAlong(plate, at.origin, at.z);
     return to >= 0 && from <= ON_MOTOR;
 }
 
@@ -304,6 +311,26 @@ function sweep({ placed: { whole } }: World, origin: Vec3, axis: Vec3): Sweep {
         if (isAroundCenter(corners, axis)) least = 0;
     }
     return { least, most, from, to };
+}
+
+/** How far along an axis a part starts and ends. */
+function spanAlong(
+    { placed: { whole } }: World,
+    origin: Vec3,
+    axis: Vec3
+): [number, number] {
+    const start = dot(origin, axis);
+    let [from, to] = [Infinity, -Infinity];
+    for (let i = 0; i < whole.length; i += 3) {
+        const along =
+            whole[i] * axis[0] +
+            whole[i + 1] * axis[1] +
+            whole[i + 2] * axis[2] -
+            start;
+        from = Math.min(from, along);
+        to = Math.max(to, along);
+    }
+    return [from, to];
 }
 
 /** How close a line between two points comes to 0. */

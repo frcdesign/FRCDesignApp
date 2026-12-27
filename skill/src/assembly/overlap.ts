@@ -24,6 +24,12 @@ export interface Placed {
     inside: Vec3;
 }
 
+/** A mesh's triangles by where they are, which is the same wherever the part is placed. */
+interface Group {
+    children?: [Group, Group];
+    held?: Uint32Array;
+}
+
 interface Node {
     /** The least of each axis, then the most. */
     box: Float64Array;
@@ -54,13 +60,6 @@ export function placed(mesh: Mesh, at: Frame): Placed {
         moved[i + 1] = whole[i + 1] - (xy * nx + yy * ny + zy * nz);
         moved[i + 2] = whole[i + 2] - (xz * nx + yz * ny + zz * nz);
     }
-    const count = moved.length / 9;
-    const middles = new Float64Array(count * 3);
-    for (let i = 0; i < middles.length; i++) {
-        const at = Math.floor(i / 3) * 9 + (i % 3);
-        middles[i] = moved[at] + moved[at + 3] + moved[at + 6];
-    }
-    const all = Uint32Array.from({ length: count }, (_, i) => i);
     const inside = [0, 1, 2].map(
         (axis) => (moved[axis] + moved[axis + 3] + moved[axis + 6]) / 3
     ) as Vec3;
@@ -68,15 +67,22 @@ export function placed(mesh: Mesh, at: Frame): Placed {
         whole,
         triangles: moved,
         planes: planesOf(moved),
-        root: tree(whole, moved, middles, all, 0, count),
+        root: fitted(groupsOf(mesh), whole, moved),
         inside
     };
 }
 
 /** A placed part moved without turning, which is far quicker than placing it again. */
 export function shifted(part: Placed, by: Vec3): Placed {
-    const move = (points: Float64Array) =>
-        points.map((value, i) => value + by[i % 3]);
+    const move = (points: Float64Array) => {
+        const found = new Float64Array(points.length);
+        for (let i = 0; i < points.length; i += 3) {
+            found[i] = points[i] + by[0];
+            found[i + 1] = points[i + 1] + by[1];
+            found[i + 2] = points[i + 2] + by[2];
+        }
+        return found;
+    };
     const moveNode = ({ box, children, held }: Node): Node => ({
         box: move(box),
         children: children && [moveNode(children[0]), moveNode(children[1])],
@@ -96,19 +102,69 @@ export function shifted(part: Placed, by: Vec3): Placed {
     };
 }
 
-/** The tree of `held[from]` up to `held[to]`, which it reorders. */
-function tree(
+const groups = new WeakMap<Mesh, Group>();
+
+function groupsOf(mesh: Mesh): Group {
+    const known = groups.get(mesh);
+    if (known) return known;
+    const { triangles } = mesh;
+    const middles = new Float64Array(triangles.length / 3);
+    for (let i = 0; i < triangles.length; i += 9) {
+        for (let k = 0; k < 3; k++) {
+            middles[i / 3 + k] =
+                triangles[i + k] + triangles[i + k + 3] + triangles[i + k + 6];
+        }
+    }
+    const all = Uint32Array.from({ length: middles.length / 3 }, (_, i) => i);
+    const found = grouped(middles, all);
+    groups.set(mesh, found);
+    return found;
+}
+
+/** Halves `held` until few are together, reordering it. */
+function grouped(middles: Float64Array, held: Uint32Array): Group {
+    if (held.length <= LEAF) return { held };
+    const least = [Infinity, Infinity, Infinity];
+    const most = [-Infinity, -Infinity, -Infinity];
+    for (const each of held) {
+        for (let k = 0; k < 3; k++) {
+            least[k] = Math.min(least[k], middles[each * 3 + k]);
+            most[k] = Math.max(most[k], middles[each * 3 + k]);
+        }
+    }
+    const sizes = most.map((value, k) => value - least[k]);
+    const axis = sizes.indexOf(Math.max(...sizes));
+    held.sort((a, b) => middles[a * 3 + axis] - middles[b * 3 + axis]);
+    const half = held.length >> 1;
+    return {
+        children: [
+            grouped(middles, held.subarray(0, half)),
+            grouped(middles, held.subarray(half))
+        ]
+    };
+}
+
+/** Groups with the box around each, for a part where it's placed. */
+function fitted(
+    { children, held }: Group,
     whole: Float64Array,
-    triangles: Float64Array,
-    middles: Float64Array,
-    held: Uint32Array,
-    from: number,
-    to: number
+    triangles: Float64Array
 ): Node {
+    if (children) {
+        const first = fitted(children[0], whole, triangles);
+        const second = fitted(children[1], whole, triangles);
+        const [a, b] = [first.box, second.box];
+        const box = new Float64Array(6);
+        for (let k = 0; k < 3; k++) {
+            box[k] = Math.min(a[k], b[k]);
+            box[k + 3] = Math.max(a[k + 3], b[k + 3]);
+        }
+        return { box, children: [first, second] };
+    }
     let [ax, ay, az] = [Infinity, Infinity, Infinity];
     let [bx, by, bz] = [-Infinity, -Infinity, -Infinity];
-    for (let i = from; i < to; i++) {
-        const start = held[i] * 9;
+    for (const each of held!) {
+        const start = each * 9;
         for (let k = start; k < start + 9; k += 3) {
             ax = Math.min(ax, whole[k], triangles[k]);
             ay = Math.min(ay, whole[k + 1], triangles[k + 1]);
@@ -118,20 +174,11 @@ function tree(
             bz = Math.max(bz, whole[k + 2], triangles[k + 2]);
         }
     }
-    const box = Float64Array.of(ax, ay, az, bx, by, bz);
-    const list = held.subarray(from, to);
-    if (list.length <= LEAF) return { box, held: list };
-    const sizes = [bx - ax, by - ay, bz - az];
-    const axis = sizes.indexOf(Math.max(...sizes));
-    list.sort((a, b) => middles[a * 3 + axis] - middles[b * 3 + axis]);
-    const half = from + (list.length >> 1);
-    return {
-        box,
-        children: [
-            tree(whole, triangles, middles, held, from, half),
-            tree(whole, triangles, middles, held, half, to)
-        ]
-    };
+    return { box: Float64Array.of(ax, ay, az, bx, by, bz), held };
+}
+
+function sizeOf({ box }: Node): number {
+    return box[3] - box[0] + box[4] - box[1] + box[5] - box[2];
 }
 
 function meets(a: Float64Array, b: Float64Array): boolean {
@@ -193,11 +240,16 @@ function someCrossing(
     const segment = new Float64Array(6);
     const visit = (from: Node, to: Node): boolean => {
         if (!meets(from.box, to.box)) return false;
-        if (from.children) {
-            return from.children.some((child) => visit(child, to));
+        // The larger first, which leaves the most out
+        const isFirst =
+            !to.children || (from.children && sizeOf(from) > sizeOf(to));
+        if (isFirst && from.children) {
+            const [one, other] = from.children;
+            return visit(one, to) || visit(other, to);
         }
         if (to.children) {
-            return to.children.some((child) => visit(from, child));
+            const [one, other] = to.children;
+            return visit(from, one) || visit(from, other);
         }
         for (const one of from.held!) {
             if (!reaches(a.triangles, one * 9, to.box)) continue;
@@ -315,20 +367,21 @@ function crossing(
 function planesOf(t: Float64Array): Float64Array {
     const planes = new Float64Array((t.length / 9) * 4);
     for (let i = 0, at = 0; i < t.length; i += 9, at += 4) {
-        const [ux, uy, uz] = [
-            t[i + 3] - t[i],
-            t[i + 4] - t[i + 1],
-            t[i + 5] - t[i + 2]
-        ];
-        const [vx, vy, vz] = [
-            t[i + 6] - t[i],
-            t[i + 7] - t[i + 1],
-            t[i + 8] - t[i + 2]
-        ];
-        const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
-        const size = Math.hypot(n[0], n[1], n[2]);
-        const [x, y, z] = n.map((v) => (size < 1e-9 ? NaN : v / size));
-        planes.set([x, y, z, x * t[i] + y * t[i + 1] + z * t[i + 2]], at);
+        const ux = t[i + 3] - t[i];
+        const uy = t[i + 4] - t[i + 1];
+        const uz = t[i + 5] - t[i + 2];
+        const vx = t[i + 6] - t[i];
+        const vy = t[i + 7] - t[i + 1];
+        const vz = t[i + 8] - t[i + 2];
+        const nx = uy * vz - uz * vy;
+        const ny = uz * vx - ux * vz;
+        const nz = ux * vy - uy * vx;
+        const size = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        const by = size < 1e-9 ? NaN : size;
+        planes[at] = nx / by;
+        planes[at + 1] = ny / by;
+        planes[at + 2] = nz / by;
+        planes[at + 3] = (nx * t[i] + ny * t[i + 1] + nz * t[i + 2]) / by;
     }
     return planes;
 }

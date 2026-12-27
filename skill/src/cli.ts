@@ -30,5 +30,5 @@ const install = () => ({
 
 if (parentPort) {
     loadKernel();
-    answerChecks(new Loader(library()), parentPort);
+    answerChecks(new Loader(library(), { isDrawn: false }), parentPort);
 } else process.exitCode = await main(process.argv.slice(2), install);

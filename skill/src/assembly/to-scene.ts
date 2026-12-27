@@ -1,7 +1,7 @@
 import { dirname, relative, resolve } from "node:path";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
-import type { Assembly } from "./load.ts";
+import { type Assembly, drawnOf } from "./load.ts";
 import { eachFile } from "./names.ts";
 import type {
     AssemblyDocument,
@@ -57,7 +57,8 @@ export function toScene(
                 index = models.length;
                 indices.set(key, index);
                 const { name, vendor, partNumber, url, material } = model;
-                const { massGrams, page: mesh } = model;
+                const { massGrams } = model;
+                const { page: mesh } = drawnOf(model);
                 models.push({
                     name,
                     vendor,

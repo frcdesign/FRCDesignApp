@@ -28,22 +28,55 @@ export function footprint(points: readonly Vec3[]): Point[] {
     return outline.length ? outline : sorted.slice(0, 1);
 }
 
-const cornersOf = new WeakMap<Mesh, Vec3[]>();
+const known = new WeakMap<Mesh, Float64Array>();
 
-/** A mesh's corners where it's placed, each once. */
-export function cornersAt(mesh: Mesh, at: Frame): Vec3[] {
-    let corners = cornersOf.get(mesh);
+/** A mesh's corners, each once: three numbers each, since a robot has millions. */
+function cornersOf(mesh: Mesh): Float64Array {
+    let corners = known.get(mesh);
     if (!corners) {
         const { triangles } = mesh;
-        const found = new Map<string, Vec3>();
+        const seen = new Set<string>();
+        const found: number[] = [];
         for (let i = 0; i < triangles.length; i += 3) {
             const [x, y, z] = triangles.subarray(i, i + 3);
-            found.set(`${x},${y},${z}`, [x, y, z]);
+            const key = `${x},${y},${z}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            found.push(x, y, z);
         }
-        corners = [...found.values()];
-        cornersOf.set(mesh, corners);
+        corners = Float64Array.from(found);
+        known.set(mesh, corners);
     }
-    return corners.map((corner) => pointFrom(at, corner));
+    return corners;
+}
+
+/** The same, where it's placed. */
+export function cornersAt(mesh: Mesh, at: Frame): Vec3[] {
+    const corners = cornersOf(mesh);
+    return Array.from({ length: corners.length / 3 }, (_, i) =>
+        pointFrom(at, [corners[3 * i], corners[3 * i + 1], corners[3 * i + 2]])
+    );
+}
+
+/** The box around a mesh where it's placed. */
+export function spanAt(mesh: Mesh, { origin, x, y, z }: Frame): [Vec3, Vec3] {
+    const least: Vec3 = [Infinity, Infinity, Infinity];
+    const most: Vec3 = [-Infinity, -Infinity, -Infinity];
+    const corners = cornersOf(mesh);
+    for (let k = 0; k < 3; k++) {
+        const [o, a, b, c] = [origin[k], x[k], y[k], z[k]];
+        let [from, to] = [Infinity, -Infinity];
+        for (let i = 0; i < corners.length; i += 3) {
+            const value =
+                o +
+                (a * corners[i] + (b * corners[i + 1] + c * corners[i + 2]));
+            if (value < from) from = value;
+            if (value > to) to = value;
+        }
+        least[k] = from;
+        most[k] = to;
+    }
+    return [least, most];
 }
 
 /** The outline of the parts a file says are its frame, or of them all, at the start. */

@@ -84,8 +84,23 @@ export interface Model {
     /** Each one's frames: more than one for a pattern of holes. */
     connectors: Map<string, Frame[]>;
     taps: { at: Frame; thread: string }[];
+    /** Without, its loader only measures. */
+    drawn?: Drawn;
+}
+
+/** How a part looks, which takes longer to make than what a check needs. */
+interface Drawn {
     mesh: PartMesh;
     page: PageMesh;
+}
+
+export function drawnOf({ key, drawn }: Pick<Model, "key" | "drawn">): Drawn {
+    if (!drawn) throw new Error(`${key} was only loaded to measure`);
+    return drawn;
+}
+
+function drawnAs(mesh: PartMesh): Drawn {
+    return { mesh, page: pageMesh(mesh) };
 }
 
 /** One entry of the file, or of an assembly in it, by the path of names to it. */
@@ -191,13 +206,24 @@ const LB = 453.59237;
 /** What a library part's connectors are for, by which it can be mounted. */
 const MAIN = "main";
 
+interface LoaderOptions {
+    /** Off, its parts can be checked but not shown, and load faster. */
+    isDrawn?: boolean;
+}
+
 /** Loads assemblies, keeping each part built for the next time one is read. */
 export class Loader {
     private readonly models = new Map<string, Model>();
     private readonly evaluator: Evaluator;
     readonly operations: Operations;
 
-    constructor(private readonly library: PartLibrary) {
+    private readonly isDrawn: boolean;
+
+    constructor(
+        private readonly library: PartLibrary,
+        { isDrawn = true }: LoaderOptions = {}
+    ) {
+        this.isDrawn = isDrawn;
         this.evaluator = partEvaluator(library);
         this.operations = new Operations(this.evaluator);
     }
@@ -242,7 +268,7 @@ export class Loader {
             (part) => atStart[indexOf.get(part)!],
             this.operations,
             (key, looks, make) =>
-                this.kept(key, () => modelFrom(key, looks, make()))
+                this.kept(key, () => this.modelFrom(key, looks, make()))
         );
         const parts = [...made, ...runs];
         const known = new Map<string, Frame[]>();
@@ -406,7 +432,6 @@ export class Loader {
                     choices
                 );
                 try {
-                    const mesh = meshPart(model);
                     const connectors = new Map<string, Frame[]>();
                     for (const connector of info.connectors) {
                         const at = frame(
@@ -450,8 +475,9 @@ export class Loader {
                             ),
                             thread: hole.thread
                         })),
-                        mesh,
-                        page: pageMesh(mesh)
+                        drawn: this.isDrawn
+                            ? drawnAs(meshPart(model))
+                            : undefined
                     };
                 } finally {
                     model.solids.dispose();
@@ -475,7 +501,7 @@ export class Loader {
                               operations.adapterSold(entry.adapter)
                           )
                         : undefined;
-                const model = modelFrom(
+                const model = this.modelFrom(
                     key,
                     entry,
                     explained(id, () =>
@@ -530,7 +556,9 @@ export class Loader {
                     wallMm: made.wall,
                     isStandIn:
                         entry.shape === "box" || entry.shape === "cylinder",
-                    ...madeOf(id, { ...stock, ...entry }, solids, [made.solid]),
+                    ...this.madeOf(id, { ...stock, ...entry }, solids, [
+                        made.solid
+                    ]),
                     connectors: made.connectors,
                     taps: made.taps
                 };
@@ -567,7 +595,7 @@ export class Loader {
                     key,
                     name: entry.step.split("/").at(-1)!,
                     isStandIn: false,
-                    ...madeOf(id, entry, solids, handles),
+                    ...this.madeOf(id, entry, solids, handles),
                     connectors: new Map(),
                     taps: []
                 };
@@ -576,26 +604,62 @@ export class Loader {
             }
         });
     }
-}
 
-/** A model of a solid made by one of the operations, which it's done with after. */
-function modelFrom(
-    key: string,
-    looks: { material?: string; color?: string },
-    { solids, handles }: Made,
-    id = key
-): Model {
-    try {
+    /** A model of a solid made by one of the operations, which it's done with after. */
+    private modelFrom(
+        key: string,
+        looks: { material?: string; color?: string },
+        { solids, handles }: Made,
+        id = key
+    ): Model {
+        try {
+            return {
+                key,
+                name: key,
+                isStandIn: false,
+                ...this.madeOf(id, looks, solids, handles),
+                connectors: new Map(),
+                taps: []
+            };
+        } finally {
+            solids.dispose();
+        }
+    }
+
+    private madeOf(
+        id: string,
+        { material, color }: { material?: string; color?: string },
+        solids: Solids,
+        handles: readonly number[]
+    ) {
+        const known = material && MATERIALS[material.toLowerCase()];
+        if (material && !known) {
+            throw new PartsError(
+                `${id}: no density for ${material}. There are: ${Object.keys(MATERIALS).join(", ")}. For another, leave material out and give massLb or massKg`
+            );
+        }
+        const volume = handles.reduce(
+            (sum, handle) => sum + solids.volume(handle).volume,
+            0
+        );
+        const looks: Color = color
+            ? ([1, 3, 5]
+                  .map((at) => parseInt(color.slice(at, at + 2), 16) / 255)
+                  .concat(1) as Color)
+            : known
+              ? known.color
+              : UNKNOWN_COLOR;
+        const isMetal = known && known.density > 2500;
         return {
-            key,
-            name: key,
-            isStandIn: false,
-            ...madeOf(id, looks, solids, handles),
-            connectors: new Map(),
-            taps: []
+            material,
+            massGrams: known ? volume * known.density * 1000 : undefined,
+            geometry: geometryOf(solids, handles),
+            drawn: this.isDrawn
+                ? drawnAs(
+                      meshSolids(solids, handles, looks, isMetal ? 0.55 : 0)
+                  )
+                : undefined
         };
-    } finally {
-        solids.dispose();
     }
 }
 
@@ -655,40 +719,6 @@ function explained<T>(id: string, make: () => T): T {
         if (message.startsWith(id)) throw error;
         throw new PartsError(`${id}: ${message}`);
     }
-}
-
-function madeOf(
-    id: string,
-    { material, color }: { material?: string; color?: string },
-    solids: Solids,
-    handles: readonly number[]
-) {
-    const known = material && MATERIALS[material.toLowerCase()];
-    if (material && !known) {
-        throw new PartsError(
-            `${id}: no density for ${material}. There are: ${Object.keys(MATERIALS).join(", ")}. For another, leave material out and give massLb or massKg`
-        );
-    }
-    const volume = handles.reduce(
-        (sum, handle) => sum + solids.volume(handle).volume,
-        0
-    );
-    const drawn: Color = color
-        ? ([1, 3, 5]
-              .map((at) => parseInt(color.slice(at, at + 2), 16) / 255)
-              .concat(1) as Color)
-        : known
-          ? known.color
-          : UNKNOWN_COLOR;
-    const isMetal = known && known.density > 2500;
-    const mesh = meshSolids(solids, handles, drawn, isMetal ? 0.55 : 0);
-    return {
-        material,
-        massGrams: known ? volume * known.density * 1000 : undefined,
-        geometry: geometryOf(solids, handles),
-        mesh,
-        page: pageMesh(mesh)
-    };
 }
 
 function shapeName(
