@@ -175,7 +175,8 @@ export class Config {
     }
 
     project(files: Files): Project {
-        return new Project(files, this.root, this.codeDir, this.studiosPath, this.stdDir, this.scriptDirs);
+        const partDirs = [...new Set(this.parts.map((partSet) => join(this.codeDir, partSet.folder)))];
+        return new Project(files, this.root, this.codeDir, this.studiosPath, this.stdDir, this.scriptDirs, partDirs);
     }
 }
 

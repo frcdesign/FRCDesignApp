@@ -1,0 +1,475 @@
+/** How an assembly moves. A leaf: the viewer moves it as the checks do. */
+import {
+    add,
+    cross,
+    dot,
+    type Frame,
+    frame,
+    norm,
+    pointFrom,
+    scale,
+    sub,
+    unit,
+    type Vec3,
+    within,
+    WORLD
+} from "./frames.ts";
+import { rotated } from "../../../fs/src/eval/vectors.ts";
+
+/** An entry that moves. How far it has gone is its amount: in its file's units for a slide, and degrees for a turn. */
+export interface Mover {
+    id: string;
+    type: "slide" | "turn";
+    units: "in" | "mm";
+    /** How far it can go. Any distance without. */
+    range?: [number, number];
+    /** The mover it goes along with, by index, and how far it goes for each of that one's. */
+    follows?: { mover: number; ratio: number };
+}
+
+/** One place a mover is at, since an entry can be on several connectors. In millimeters, as everything is at the start. */
+export interface MotionJoint {
+    mover: number;
+    /** What it's on, which comes before it. */
+    parent?: number;
+    origin: Vec3;
+    axis: Vec3;
+}
+
+/** A place at the start, and the joint it goes along with. */
+export interface Held {
+    joint?: number;
+    at: Frame;
+}
+
+/** Two connectors that stay on one axis, by two movers being wherever that takes. */
+export interface Linkage {
+    id: string;
+    joins: [Held, Held];
+    solves: [number, number];
+}
+
+export interface Motion {
+    movers: Mover[];
+    joints: MotionJoint[];
+    linkages: Linkage[];
+}
+
+/** How an energy chain is laid out, in millimeters. */
+export interface ChainPath {
+    links: number;
+    pitch: number;
+    /** From the middle of its bend to the middle of its links. */
+    bend: number;
+    /** How much of its pitch each link takes up. */
+    link: number;
+}
+
+/** How a constant force spring's strip comes off its coil, in millimeters. */
+export interface StripPath {
+    /** From the coil's middle to the strip's. */
+    radius: number;
+    /** How long its shape is drawn, which stretches to how far out it is. */
+    drawn: number;
+    /** How far it goes past what its end is on. */
+    past: number;
+}
+
+/**
+ * Where a part goes: along with a joint, as a run around its first two pulleys, as a spring's strip from its coil to its
+ * end, or as each link of an energy chain.
+ */
+export type Place =
+    | Held
+    | { run: [Held, Held] }
+    | { strip: [Held, Held]; path: StripPath }
+    | { chain: [Held, Held]; path: ChainPath };
+
+/** Where an assembly has been moved to. */
+export interface Position {
+    /** Every mover's. */
+    amounts: readonly number[];
+    /** What has moved each joint's parts from where they start. */
+    joints: readonly Frame[];
+}
+
+/** What moves a part when someone does, by index. */
+export interface Driver {
+    mover: number;
+    joint: number;
+}
+
+/** How far a mover goes between solving its linkages again, in millimeters or radians. */
+const STEP = { slide: 2, turn: Math.PI / 90 };
+/** Further than this in one step isn't the same way of being put together. */
+const JUMP = { slide: 40, turn: 0.5 };
+/** To see which way a linkage's ends go. */
+const NUDGE = 1e-4;
+const CLOSED = 1e-5;
+const MOST_TRIES = 25;
+/** How far a linkage's ends can be from one axis at the start, in millimeters: what rounding a file's numbers makes. */
+export const LINKAGE_GAP = 0.25;
+
+const MM = { in: 25.4, mm: 1 };
+
+/** Millimeters or radians for each of a mover's amount. */
+export function sizeOfAmount({
+    type,
+    units
+}: Pick<Mover, "type" | "units">): number {
+    return type === "slide" ? MM[units] : Math.PI / 180;
+}
+
+/** Moves an assembly, and says where that puts its parts. */
+export class Mechanism {
+    readonly start: Position;
+    /** Every mover, after the one it follows. */
+    private readonly inOrder: number[] = [];
+    private readonly solved: ReadonlySet<number>;
+    /** How far apart each linkage's ends are at the start, which they stay. */
+    private readonly gaps: [number, number][];
+
+    constructor(private readonly motion: Motion) {
+        const { movers, linkages } = motion;
+        this.solved = new Set(linkages.flatMap(({ solves }) => solves));
+        const add = (index: number) => {
+            if (this.inOrder.includes(index)) return;
+            const { follows } = movers[index];
+            if (follows) add(follows.mover);
+            this.inOrder.push(index);
+        };
+        movers.forEach((_, index) => add(index));
+        this.start = this.positionAt(movers.map(() => 0));
+        this.gaps = linkages.map((linkage) =>
+            gapOf(linkage, this.start.joints)
+        );
+    }
+
+    /** Whether someone says how far it goes, and nothing else does. */
+    isDriver(mover: number): boolean {
+        return !this.motion.movers[mover].follows && !this.solved.has(mover);
+    }
+
+    /** The linkages whose ends aren't together at the start, and how far apart they are. */
+    apart(): { id: string; gap: number }[] {
+        return this.motion.linkages.flatMap(({ id }, i) => {
+            const gap = Math.hypot(...this.gaps[i]);
+            return gap > LINKAGE_GAP ? [{ id, gap }] : [];
+        });
+    }
+
+    /**
+     * Moves drivers to these amounts by their ids, the rest to 0, on the way there from `from`. Where a linkage can't
+     * follow, it stops there and `isThere` is false.
+     */
+    moveTo(
+        drivers: Readonly<Record<string, number>>,
+        from: Position = this.start
+    ): { position: Position; isThere: boolean } {
+        const { movers, linkages } = this.motion;
+        const to = movers.map(({ id }, i) =>
+            this.isDriver(i) ? (drivers[id] ?? 0) : from.amounts[i]
+        );
+        const steps = linkages.length
+            ? Math.max(
+                  1,
+                  ...movers.map((mover, i) =>
+                      Math.ceil(
+                          (Math.abs(to[i] - from.amounts[i]) *
+                              sizeOfAmount(mover)) /
+                              STEP[mover.type]
+                      )
+                  )
+              )
+            : 1;
+        let position = from;
+        for (let step = 1; step <= steps; step++) {
+            const amounts = position.amounts.map((amount, i) =>
+                this.isDriver(i)
+                    ? step === steps
+                        ? to[i]
+                        : from.amounts[i] +
+                          ((to[i] - from.amounts[i]) * step) / steps
+                    : amount
+            );
+            const next = this.closed(amounts);
+            if (next === undefined) return { position, isThere: false };
+            position = next;
+        }
+        return { position, isThere: true };
+    }
+
+    /** Where movers of these amounts put everything, with nothing following or solved. */
+    positionAt(amounts: readonly number[]): Position {
+        const { movers, joints } = this.motion;
+        const moved: Frame[] = [];
+        for (const { mover, parent, origin, axis } of joints) {
+            const own = movedBy(movers[mover], origin, axis, amounts[mover]);
+            const under = parent === undefined ? WORLD : moved[parent];
+            moved.push(
+                own === WORLD
+                    ? under
+                    : under === WORLD
+                      ? own
+                      : within(under, own)
+            );
+        }
+        return { amounts, joints: moved };
+    }
+
+    /** The drivers that move a place, the nearest first, each with the joint it moves it by. */
+    driversOf(place: Place): Driver[] {
+        const { movers, joints, linkages } = this.motion;
+        const found: Driver[] = [];
+        const seen = new Set<number>();
+        const addMover = (mover: number, joint: number) => {
+            if (seen.has(mover)) return;
+            seen.add(mover);
+            const { follows } = movers[mover];
+            if (follows) addMover(follows.mover, joint);
+            else if (this.solved.has(mover)) {
+                const { joins } = linkages.find(({ solves }) =>
+                    solves.includes(mover)
+                )!;
+                joins.forEach((end) => addHeld(end, joint));
+            } else found.push({ mover, joint });
+        };
+        const addHeld = ({ joint }: Held, by?: number) => {
+            let at = joint;
+            while (at !== undefined) {
+                addMover(joints[at].mover, by ?? at);
+                at = joints[at].parent;
+            }
+        };
+        heldIn(place).forEach((held) => addHeld(held));
+        return found;
+    }
+
+    /** How far each driver has gone, by its id. */
+    drivenIn({ amounts }: Position): Record<string, number> {
+        return Object.fromEntries(
+            this.motion.movers.flatMap(({ id }, i) =>
+                this.isDriver(i) ? [[id, amounts[i]]] : []
+            )
+        );
+    }
+
+    private withFollowers(amounts: readonly number[]): number[] {
+        const all = [...amounts];
+        for (const index of this.inOrder) {
+            const { follows } = this.motion.movers[index];
+            if (follows) all[index] = all[follows.mover] * follows.ratio;
+        }
+        return all;
+    }
+
+    /** With each linkage's ends back together, or undefined where nothing near does that. */
+    private closed(amounts: readonly number[]): Position | undefined {
+        let position = this.positionAt(this.withFollowers(amounts));
+        for (const [i, linkage] of this.motion.linkages.entries()) {
+            const solved = this.solve(linkage, this.gaps[i], position);
+            if (solved === undefined) return undefined;
+            position = solved;
+        }
+        return position;
+    }
+
+    private solve(
+        linkage: Linkage,
+        gap: readonly [number, number],
+        from: Position
+    ): Position | undefined {
+        const { movers } = this.motion;
+        const [a, b] = linkage.solves;
+        const sizes = linkage.solves.map((each) => sizeOfAmount(movers[each]));
+        const moved = [0, 0];
+        const at = (byA: number, byB: number) => {
+            const amounts = [...from.amounts];
+            amounts[a] += byA / sizes[0];
+            amounts[b] += byB / sizes[1];
+            const position = this.positionAt(this.withFollowers(amounts));
+            const [x, y] = gapOf(linkage, position.joints);
+            return { position, off: [x - gap[0], y - gap[1]] };
+        };
+        for (let tries = 0; tries < MOST_TRIES; tries++) {
+            const { position, off } = at(moved[0], moved[1]);
+            if (Math.hypot(...off) < CLOSED) return position;
+            const byA = at(moved[0] + NUDGE, moved[1]).off;
+            const byB = at(moved[0], moved[1] + NUDGE).off;
+            const [ax, ay] = byA.map((value, i) => (value - off[i]) / NUDGE);
+            const [bx, by] = byB.map((value, i) => (value - off[i]) / NUDGE);
+            const turn = ax * by - bx * ay;
+            // Lined up, where it could go either way
+            if (
+                Math.abs(turn) <
+                1e-3 * Math.hypot(ax, ay) * Math.hypot(bx, by) + 1e-12
+            ) {
+                return undefined;
+            }
+            moved[0] -= (off[0] * by - bx * off[1]) / turn;
+            moved[1] -= (ax * off[1] - off[0] * ay) / turn;
+            const isFar = linkage.solves.some(
+                (each, i) => Math.abs(moved[i]) > JUMP[movers[each].type]
+            );
+            if (isFar) return undefined;
+        }
+        return undefined;
+    }
+}
+
+/** What a place goes along with, the end that moves most first. */
+function heldIn(place: Place): Held[] {
+    if ("chain" in place) return [place.chain[1], place.chain[0]];
+    if ("strip" in place) return [place.strip[1], place.strip[0]];
+    return "run" in place ? place.run : [place];
+}
+
+/** Where a place is once an assembly has moved: one frame, or an energy chain's links'. */
+export function framesOf(place: Place, { joints }: Position): Frame[] {
+    const heldAt = ({ joint, at }: Held) =>
+        joint === undefined || joints[joint] === WORLD
+            ? at
+            : within(joints[joint], at);
+    if ("chain" in place) {
+        const [from, to] = place.chain.map(heldAt);
+        return linksAlong(from, to, place.path);
+    }
+    if ("strip" in place) {
+        const { radius, drawn, past } = place.path;
+        const [coil, end] = place.strip.map(heldAt);
+        const { at, length } = stripAlong(coil, end, radius);
+        return [{ ...at, x: scale(at.x, (length + past) / drawn) }];
+    }
+    if ("run" in place) return [runFrame(place.run.map(heldAt))];
+    return [heldAt(place)];
+}
+
+/** A run's own frame: in the middle of its first pulley, with X toward its second. */
+export function runFrame([first, second]: readonly Frame[]): Frame {
+    const { origin, z } = first;
+    const away = sub(second.origin, origin);
+    return frame(origin, z, sub(away, scale(z, dot(away, z))));
+}
+
+/** A spring's strip: along X, straight off its coil's +X side to its end. */
+export function stripAlong(coil: Frame, end: Frame, radius: number) {
+    const { origin, x, z } = coil;
+    const away = sub(end.origin, origin);
+    const flat = sub(away, scale(z, dot(away, z)));
+    const distance = norm(flat);
+    const length = Math.sqrt(Math.max(distance ** 2 - radius ** 2, 0));
+    // The two ways a line from its end can touch the coil
+    const [touch] = [1, -1]
+        .map((side) =>
+            add(
+                scale(flat, (radius / distance) ** 2),
+                scale(cross(z, flat), (side * radius * length) / distance ** 2)
+            )
+        )
+        .sort((a, b) => dot(b, x) - dot(a, x));
+    const at = frame(add(origin, touch), z, sub(flat, touch));
+    return { at, length, distance };
+}
+
+/** How an energy chain lies between its ends. */
+export function lanesOf(from: Frame, to: Frame) {
+    const away = sub(to.origin, from.origin);
+    /** How much further along the way the chain leaves its other end is. */
+    const ahead = dot(away, from.z);
+    const side = sub(away, scale(from.z, ahead));
+    return { ahead, side, apart: norm(side) };
+}
+
+/** What's left for a chain's straight parts once it's around its bend. */
+export function straightOf({ links, pitch, bend }: ChainPath): number {
+    return links * pitch - Math.PI * bend;
+}
+
+/**
+ * Where each link starts, X along the chain and Z out of its bend. It leaves both ends along the first one's Z, and turns
+ * back halfway between how far each lets it reach.
+ */
+export function linksAlong(from: Frame, to: Frame, path: ChainPath): Frame[] {
+    const { links, link } = path;
+    const { ahead, side, apart } = lanesOf(from, to);
+    const out = from.z;
+    const across = apart > 1e-6 ? unit(side) : from.x;
+    const radius = apart / 2;
+    const reach = Math.max((ahead + straightOf(path)) / 2, ahead, 0);
+    const around = Math.PI * radius;
+    const total = reach + around + (reach - ahead);
+    const middle: Vec3 = pointFrom(
+        { origin: from.origin, x: across, y: out, z: cross(across, out) },
+        [radius, reach, 0]
+    );
+    const middles = Array.from({ length: links }, (_, i) => {
+        // Drawn from end to end, even where it's a little too long or short
+        const along = ((i + 0.5) / links) * total;
+        if (along < reach) {
+            const origin = pointFrom({ ...from, x: across, y: out }, [
+                0,
+                along,
+                0
+            ]);
+            return frame(origin, scale(across, -1), out);
+        }
+        const past = along - reach - around;
+        if (past > 0) {
+            const origin = pointFrom({ ...from, x: across, y: out }, [
+                apart,
+                reach - past,
+                0
+            ]);
+            return frame(origin, across, scale(out, -1));
+        }
+        const angle = (along - reach) / radius;
+        const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+        const outward = pointFrom({ ...WORLD, x: across, y: out }, [
+            -cos,
+            sin,
+            0
+        ]);
+        const forward = pointFrom({ ...WORLD, x: across, y: out }, [
+            sin,
+            cos,
+            0
+        ]);
+        const origin = pointFrom(
+            { origin: middle, x: outward, y: forward, z: WORLD.z },
+            [radius, 0, 0]
+        );
+        return frame(origin, outward, forward);
+    });
+    return middles.map((at) => ({
+        ...at,
+        origin: pointFrom(at, [-link / 2, 0, 0])
+    }));
+}
+
+function movedBy(
+    mover: Mover,
+    origin: Vec3,
+    axis: Vec3,
+    amount: number
+): Frame {
+    if (amount === 0) return WORLD;
+    const by = amount * sizeOfAmount(mover);
+    if (mover.type === "slide") return { ...WORLD, origin: scale(axis, by) };
+    const turned = (direction: Vec3) =>
+        rotated(direction, [[0, 0, 0], axis], by);
+    return {
+        origin: rotated([0, 0, 0], [origin, axis], by),
+        x: turned(WORLD.x),
+        y: turned(WORLD.y),
+        z: turned(WORLD.z)
+    };
+}
+
+/** From a linkage's first end to its other, across the first's axis. */
+function gapOf({ joins }: Linkage, joints: readonly Frame[]): [number, number] {
+    const [a, b] = joins.map(({ joint, at }) =>
+        joint === undefined ? at : within(joints[joint], at)
+    );
+    const away = sub(b.origin, a.origin);
+    return [dot(away, a.x), dot(away, a.y)];
+}

@@ -1719,6 +1719,132 @@
         {
           "values": {
             "vendor": "GOBILDA",
+            "type": "V_GROOVE",
+            "dimensions": "MM_10_5_X_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "MM_4",
+            "seal": "SHIELDED"
+          },
+          "name": "4 mm Round V-Groove Bearing (10.5 mm OD x 6 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1609-0610-0004",
+          "url": "https://www.gobilda.com/1609-series-v-groove-bearing-4mm-id-x-10-5mm-od-6mm-thickness-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "V_GROOVE",
+            "dimensions": "MM_13_X_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "size": "MM_4",
+            "seal": "SHIELDED"
+          },
+          "name": "4 mm Round V-Groove Bearing (13 mm OD x 6 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1609-0613-0004",
+          "url": "https://www.gobilda.com/1609-series-v-groove-bearing-4mm-id-x-13mm-od-6mm-thickness-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "LINEAR",
+            "size": "MM_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_12_X_35",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Linear Bearing (12 mm OD x 35 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1612-0612-0035",
+          "url": "https://www.gobilda.com/6mm-id-linear-ball-bearing-12mm-od-35mm-length-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "LINEAR",
+            "size": "MM_8",
+            "dimensions": "MM_15_X_24"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Linear Bearing (15 mm OD x 24 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1612-0815-0024",
+          "url": "https://www.gobilda.com/8mm-id-linear-ball-bearing-15mm-od-24mm-length-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "LINEAR",
+            "size": "MM_8",
+            "dimensions": "MM_15_X_45"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Linear Bearing (15 mm OD x 45 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1612-0815-0045",
+          "url": "https://www.gobilda.com/8mm-id-linear-ball-bearing-15mm-od-45mm-length-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "LINEAR",
+            "size": "MM_12",
+            "dimensions": "MM_21_X_30"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "12 mm Round Linear Bearing (21 mm OD x 30 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1612-1221-0030",
+          "url": "https://www.gobilda.com/12mm-id-linear-ball-bearing-21mm-od-30mm-length-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "type": "LINEAR",
+            "size": "MM_12",
+            "dimensions": "MM_21_X_57"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "OPEN"
+          },
+          "name": "12 mm Round Linear Bearing (21 mm OD x 57 mm)",
+          "vendor": "goBILDA",
+          "partNumber": "1612-1221-0057",
+          "url": "https://www.gobilda.com/12mm-id-linear-ball-bearing-21mm-od-57mm-length-2-pack/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
             "type": "THRUST_BALL",
             "size": "MM_6"
           },
@@ -3107,6 +3233,97 @@
       "seal": "SHIELDED",
       "partNumber": "1600-0001-0120",
       "url": "https://www.gobilda.com/120mm-non-flanged-ball-bearing-136mm-od-8mm-thickness/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "V_GROOVE",
+      "bore": "ROUND",
+      "size": "MM_4",
+      "boreSize": 0.004,
+      "dimensions": "MM_10_5_X_6",
+      "outerDiameter": 0.0105,
+      "width": 0.006,
+      "seal": "SHIELDED",
+      "partNumber": "1609-0610-0004",
+      "url": "https://www.gobilda.com/1609-series-v-groove-bearing-4mm-id-x-10-5mm-od-6mm-thickness-2-pack/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "V_GROOVE",
+      "bore": "ROUND",
+      "size": "MM_4",
+      "boreSize": 0.004,
+      "dimensions": "MM_13_X_6",
+      "outerDiameter": 0.013,
+      "width": 0.006,
+      "seal": "SHIELDED",
+      "partNumber": "1609-0613-0004",
+      "url": "https://www.gobilda.com/1609-series-v-groove-bearing-4mm-id-x-13mm-od-6mm-thickness-2-pack/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "MM_6",
+      "boreSize": 0.006,
+      "dimensions": "MM_12_X_35",
+      "outerDiameter": 0.012,
+      "width": 0.035,
+      "seal": "OPEN",
+      "partNumber": "1612-0612-0035",
+      "url": "https://www.gobilda.com/6mm-id-linear-ball-bearing-12mm-od-35mm-length-2-pack/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "MM_8",
+      "boreSize": 0.008,
+      "dimensions": "MM_15_X_24",
+      "outerDiameter": 0.015,
+      "width": 0.024,
+      "seal": "OPEN",
+      "partNumber": "1612-0815-0024",
+      "url": "https://www.gobilda.com/8mm-id-linear-ball-bearing-15mm-od-24mm-length-2-pack/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "MM_8",
+      "boreSize": 0.008,
+      "dimensions": "MM_15_X_45",
+      "outerDiameter": 0.015,
+      "width": 0.045,
+      "seal": "OPEN",
+      "partNumber": "1612-0815-0045",
+      "url": "https://www.gobilda.com/8mm-id-linear-ball-bearing-15mm-od-45mm-length-2-pack/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "MM_12",
+      "boreSize": 0.012,
+      "dimensions": "MM_21_X_30",
+      "outerDiameter": 0.021,
+      "width": 0.03,
+      "seal": "OPEN",
+      "partNumber": "1612-1221-0030",
+      "url": "https://www.gobilda.com/12mm-id-linear-ball-bearing-21mm-od-30mm-length-2-pack/"
+    },
+    {
+      "vendor": "GOBILDA",
+      "type": "LINEAR",
+      "bore": "ROUND",
+      "size": "MM_12",
+      "boreSize": 0.012,
+      "dimensions": "MM_21_X_57",
+      "outerDiameter": 0.021,
+      "width": 0.057,
+      "seal": "OPEN",
+      "partNumber": "1612-1221-0057",
+      "url": "https://www.gobilda.com/12mm-id-linear-ball-bearing-21mm-od-57mm-length-2-pack/"
     },
     {
       "vendor": "GOBILDA",

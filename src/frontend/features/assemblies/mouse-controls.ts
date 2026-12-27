@@ -20,7 +20,7 @@ type Press = Pick<MouseEvent, "button" | "ctrlKey" | "metaKey" | "shiftKey">;
 const MIDDLE = 1;
 const RIGHT = 2;
 
-/** What dragging does in a program. The left button only ever picks. */
+/** What dragging does in a program. The left button picks parts and moves them. */
 export function dragAction(
     program: MouseProgram,
     press: Press

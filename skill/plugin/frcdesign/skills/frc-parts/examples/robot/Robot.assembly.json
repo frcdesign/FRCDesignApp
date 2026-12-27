@@ -1148,7 +1148,6 @@
         "Handoff": {
             "Intake": -17,
             "Elevator/Second Stage": 15.3605,
-            "Elevator/Carriage": 30.721,
             "Arm": -180,
             "Reef": false,
             "Intake/Coral": false
@@ -1156,28 +1155,24 @@
         "Score L1": {
             "Intake": 122.4608,
             "Elevator/Second Stage": 2.2605,
-            "Elevator/Carriage": 4.521,
             "Arm": -60,
             "Intake/Coral": false
         },
         "Score L2": {
             "Intake": 0,
             "Elevator/Second Stage": 9.0605,
-            "Elevator/Carriage": 18.121,
             "Arm": -70,
             "Intake/Coral": false
         },
         "Score L3": {
             "Intake": 0,
             "Elevator/Second Stage": 16.9355,
-            "Elevator/Carriage": 33.871,
             "Arm": -70,
             "Intake/Coral": false
         },
         "Score L4": {
             "Intake": 0,
             "Elevator/Second Stage": 26.3105,
-            "Elevator/Carriage": 52.621,
             "Arm": -55,
             "Intake/Coral": false
         }

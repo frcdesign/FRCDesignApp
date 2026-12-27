@@ -91,14 +91,3 @@ Dialog
         | 84T Aluminum
         | 84T Aluminum (Plate)
         | 84T Aluminum (Billet)
-
-Messages
-    error:   Selected vendor does not make this sprocket for this chain, change the chain.
-    error:   Selected vendor does not make this sprocket with this bore, change the bore.
-    error:   Selected vendor does not make this sprocket with these teeth, change the teeth.
-
-Messages from released/splineProfile/splineProfileCommon.fs
-    error:   <spline name> shafts are solid, so have no inside profile.
-
-Messages from sprockets/sprocketCutouts.fs
-    error:   Window is too narrow for its fillets.

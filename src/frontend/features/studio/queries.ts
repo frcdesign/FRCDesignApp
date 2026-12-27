@@ -14,7 +14,11 @@ import type {
     StudioOut,
     StudioSettingsIn,
     StudiosOut,
-    UploadKeyOut
+    StudioVersionOut,
+    StudioVersionsOut,
+    NewVersionIn,
+    UploadKeyOut,
+    VersionNameIn
 } from "@backend/features/studio/contract";
 import {
     type PackedMesh,
@@ -26,7 +30,8 @@ import {
     apiDelete,
     apiGet,
     apiGetGzipped,
-    apiPost
+    apiPost,
+    apiPut
 } from "../../lib/api-client";
 import { showReportableErrorToast } from "../../lib/errors";
 import { takeTurns } from "../../lib/take-turns";
@@ -268,6 +273,77 @@ export function useDeleteStudioMutation(studioId: string) {
             queryClient.invalidateQueries({
                 queryKey: studiosQueryKey,
                 exact: true
+            })
+    });
+}
+
+function versionsQueryKey(studioId: string) {
+    return [STUDIOS_KEY, studioId, "versions"];
+}
+
+function toVersionsPath(studioId: string): string {
+    return `${toStudioPath(studioId)}/versions`;
+}
+
+/** For the robot's team alone. */
+export function useVersionsQuery(studioId: string) {
+    return useQuery({
+        queryKey: versionsQueryKey(studioId),
+        queryFn: () => apiGet<StudioVersionsOut>(toVersionsPath(studioId))
+    });
+}
+
+/** One version, for the robot's team alone. */
+export function useVersionQuery(studioId: string, number: number) {
+    return useQuery({
+        queryKey: [...versionsQueryKey(studioId), number],
+        queryFn: () =>
+            apiGet<StudioVersionOut>(`${toVersionsPath(studioId)}/${number}`)
+    });
+}
+
+export function useNameVersionMutation(studioId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({ number, name }: { number: number } & VersionNameIn) =>
+            apiPut<StudioVersionsOut>(`${toVersionsPath(studioId)}/${number}`, {
+                body: { name } satisfies VersionNameIn
+            }),
+        onError: (error) =>
+            showReportableErrorToast(m.studioVersionRenameFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({
+                queryKey: versionsQueryKey(studioId)
+            })
+    });
+}
+
+/** Makes an earlier version the robot's newest again, under the same name. */
+export function useRestoreVersionMutation(studioId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (number: number) =>
+            apiPost<StudioVersionsOut>(toVersionsPath(studioId), {
+                body: { from: number } satisfies NewVersionIn
+            }),
+        onError: (error) =>
+            showReportableErrorToast(m.studioVersionRestoreFailed(), error),
+        // The robot itself, its versions, and the list's picture of it
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: studiosQueryKey })
+    });
+}
+
+export function useDeleteVersionMutation(studioId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (number: number) =>
+            apiDelete(`${toVersionsPath(studioId)}/${number}`),
+        onError: (error) =>
+            showReportableErrorToast(m.studioVersionDeleteFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({
+                queryKey: versionsQueryKey(studioId)
             })
     });
 }

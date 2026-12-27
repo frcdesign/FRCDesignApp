@@ -39,28 +39,3 @@ Dialog
         "Around the bore."
     Back boss height
     Color
-
-Messages
-    error:   Unknown color, enter a hex code like 4DD188.
-    error:   Too few teeth for this belt type, add teeth.
-    error:   Profile offset is too large for this belt type's teeth.
-    error:   Clearance is too large for this spline.
-    error:   Bore cuts into the teeth, shrink it or add teeth.
-    error:   Bore is bigger than the pulley, shrink it or add teeth.
-    error:   Bore chamfer is too big for the pulley.
-    warning: Bore leaves a thin wall under the teeth.
-
-Messages from core/bore.fs
-    error:   Failed to cut bore.
-    error:   The bore is bigger than the part.
-    error:   Failed to chamfer bore.
-
-Messages from released/belt/pulleyFlange.fs
-    error:   Flanges are too narrow for their angle, widen them or reduce it.
-
-Messages from released/belt/robotPulleyCommon.fs
-    error:   The profile offset is too large for this belt's teeth.
-    error:   A <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley needs more teeth than <teeth>.
-
-Messages from released/splineProfile/splineProfileCommon.fs
-    error:   <spline name> shafts are solid, so have no inside profile.

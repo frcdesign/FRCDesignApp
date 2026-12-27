@@ -331,6 +331,52 @@
                 "type": "THIN_NYLOCK"
             },
             "on": "Top Rail.bottom1#6"
+        },
+        "Chain Mount": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": [
+                [-1.25, -0.25],
+                [1.25, -0.25],
+                [1.25, 0.75],
+                [0.6, 0.75],
+                [0.6, 2.05],
+                [-0.6, 2.05],
+                [-0.6, 0.75],
+                [-1.25, 0.75]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-1, 0],
+                        [1, 0],
+                        [-1, 0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.19
+                }
+            },
+            "connectors": {
+                "chain": {
+                    "at": [-0.1, 1.7156, 0.125]
+                }
+            },
+            "at": [0, 0, 9.579],
+            "zAxis": [0, 0, -1],
+            "xAxis": [1, 0, 0]
+        },
+        "Chain Mount Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_8"
+            },
+            "on": "Chain Mount.rail"
         }
     }
 }

@@ -35,7 +35,9 @@ export enum EventType {
     /** A robot published by the command, for whoever made its key. Not a use. */
     STUDIO_PUBLISH = "studio_publish",
     /** A comment or a reply on a hosted robot, by a person or their AI agent. Not a use. */
-    STUDIO_COMMENT = "studio_comment"
+    STUDIO_COMMENT = "studio_comment",
+    /** A hosted robot's version saved, restored or named. Not a use. */
+    STUDIO_VERSION = "studio_version"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */

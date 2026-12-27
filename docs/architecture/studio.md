@@ -3,7 +3,7 @@
 ## Purpose
 
 Robots designed as assembly files ([assemblies.md](./assemblies.md)), hosted for
-teams at `/studio`: a page each, private to the team until it's made public or
+teams at `/studio`: a page each, with the files it's designed in and its versions, private to the team until it's made public or
 given a view-only link. `src/backend/features/studio/` and
 `src/frontend/features/studio/` hold it, `skill/src/assembly/publish.ts` the
 command that publishes to it, and each side's `features/agents/` and
@@ -13,7 +13,7 @@ command that publishes to it, and each side's `features/agents/` and
 
 - The server never builds, draws or checks an assembly, or opens a published
   file. The command does all of it on the computer it runs on, and sends the
-  finished scenes, reports and picture.
+  finished scenes, reports and picture, with the files they were made from.
 - Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
   team's. Its creator, while on the team, and the team's admins change it.
 - The example robots come with the app: `npm run build` makes them from the
@@ -27,15 +27,28 @@ command that publishes to it, and each side's `features/agents/` and
   `requireViewerMiddleware` alone.
 - An upload key publishes to its one robot and does nothing else: it reads
   nothing back, and changes neither name nor sharing. Only its hash is kept.
+- Each publish makes a version, numbered from 1 and never again. A version's
+  design never changes, only its name. The newest is the one shown, and the only
+  one that can't be deleted. Restoring one makes a new version of it.
+- Nothing deletes a version but someone who can change the robot, asking for that
+  one. A robot with too many, or too much in them, is refused a new one.
+- A publish by an agent names the version its files came from, and is refused if a
+  newer one was made from other files, so nobody's work is replaced unseen.
+- A robot's versions, and the files it's designed in, are its team's alone, however
+  the robot is shared. Only what's drawn is public, and only the newest.
+- A design file's path stays inside the folder it's pulled to. Both the server and
+  the command check it.
 - A file is stored under the SHA-256 of its bytes, which R2 checks, so its url
-  never changes meaning. A manifest is saved only once all its files are there,
-  and only its files are served.
+  never changes meaning. Versions share the ones that are the same, and one is
+  deleted once no version needs it. A version is saved only once all its files are
+  there, and only its files are served.
 - A published file is its sender's word: it's served as JSON, PNG or plain bytes with
   `nosniff`, and its links are dropped unless they're to a website.
-- An assembly's own file isn't published, and neither are the comments kept beside
-  it. A hosted robot's comments are its own, written there.
+- The comments kept beside an assembly's file aren't published. A hosted robot's
+  comments are its own, written there.
 - A robot's comments are read and written by its team alone, and by their agents,
-  even while it's public or opened by its link.
+  even while it's public or opened by its link. An example's are the owner's and the
+  main library's admins', since it has no team, and each environment has its own.
 - Publishing never changes or deletes a comment. One on an assembly or a part
   that's gone is still listed. Their pictures are in R2 apart from the robot's
   files, since publishing clears those.
@@ -44,7 +57,7 @@ command that publishes to it, and each side's `features/agents/` and
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/studio-upload`, and nowhere else. There it does what whoever connected it
   could, asked again each time, so leaving the team ends it. It never reaches
-  Onshape, and has no access to a library.
+  Onshape, and reaches no library's routes.
 - The key is made on the agent's computer. The app is sent only its hash until a
   signed-in person connects it, and keeps only that. One unused for
   `AGENT_KEY_DAYS` stops working.
@@ -63,9 +76,15 @@ command that publishes to it, and each side's `features/agents/` and
   code and ends, rather than waiting, since an agent only sees what a command
   says once it's done. The url holds the key's hash, so nothing is stored for an
   agent nobody connects.
-- **Only the last version is kept.** The repository has the rest. What a new one
-  replaces is deleted at the next publish an hour later, so one under way keeps
-  what it has sent.
+- **Studio keeps the design, so a team needs no repository.** Few teams have one, and
+  an agent on any teammate's computer can pull the robot and carry on.
+- **Every publish is a version, and naming one is separate.** Nobody has to remember
+  to save. Refusing a new version when the space is used, rather than deleting the
+  oldest, is so that no design goes without someone deciding it.
+- **A late publish is refused, not merged.** Two changes to one mechanism can each
+  be right and not fit together, which only building it again finds.
+- **A file no version needs is kept for an hour**, so a publish under way keeps what
+  it has sent.
 - **One file to each assembly inside, not one for the robot.** Opening one reads
   it alone, and publishing sends only those that changed.
 - **Meshes are apart from the assemblies, in packs.** They're nearly all of a robot's

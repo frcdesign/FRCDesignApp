@@ -1,0 +1,18 @@
+{
+  "documentId": "77461d97ef7c9d816f0c7351",
+  "elements": {
+    "shaftEndScrew": "ea708cab694754315d24baa3",
+    "insert": "7c2f62e9bf53d47d50ca2b33",
+    "tubeNut": "10d041336ef29df2b43b327f",
+    "rodEnd": "5571777cdcddf745f4803a6b"
+  },
+  "backend": {
+    "documentId": "00dd11dabe44da2db458f898",
+    "elements": {
+      "shaftEndScrew": "7141db427a43de73eb95a3da",
+      "insert": "deeffc4e3be4d767c765f82e",
+      "tubeNut": "b2bdc65d9b649d7b86c33b3a",
+      "rodEnd": "b11972a7f55b6b45be69b8aa"
+    }
+  }
+}

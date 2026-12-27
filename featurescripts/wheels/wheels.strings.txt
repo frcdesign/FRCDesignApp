@@ -94,29 +94,3 @@ Dialog
         | 8 in x 1.625 in, no tread
         | 8 in x 1.625 in, Wedgetop tread
     Durometer: None | 30A | 35A | 40A | 45A | 50A | 60A | 80A
-
-Messages
-    error:   Selected vendor does not make this type of wheel, change the type.
-    error:   Selected vendor does not make this wheel with this bore, change the bore.
-    error:   Selected vendor does not make this wheel in this size, change the size.
-    error:   Selected vendor does not make this wheel in this durometer, change the durometer.
-    error:   Wheel has no builder.
-
-Messages from core/bore.fs
-    error:   Failed to cut bore.
-    error:   The bore is bigger than the part.
-    error:   Failed to chamfer bore.
-
-Messages from core/windows.fs
-    error:   Window is too narrow for its fillets.
-    error:   Window is too narrow for its bosses.
-
-Messages from released/splineProfile/splineProfileCommon.fs
-    error:   <spline name> shafts are solid, so have no inside profile.
-
-Messages from wheels/flexWheel.fs
-    error:   A window's sides don't meet.
-
-Messages from wheels/moldedWheel.fs
-    error:   Slot is too narrow for its fillets.
-    error:   Slot is too short for its fillets.

@@ -3,7 +3,8 @@
 ## Purpose
 
 Lets a team and its AI agent design a robot from the library's generated parts,
-as a text file in the team's own repository. The parts command
+as a text file on their own computer, in a repository or hosted in Studio
+([studio.md](./studio.md)). The parts command
 ([agent-plugin.md](./agent-plugin.md)) checks it, draws it, and shows it in a
 viewer. `skill/src/assembly/` holds the file format and checks,
 `src/frontend/features/assemblies/` the viewer, and
@@ -31,6 +32,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - The local viewer listens on this computer alone, and answers only requests made
   to it by that name, so no website can read a team's design. It saves only what
   its own page sends.
+- One module, `motion.ts`, says where everything goes as it moves. The checks and the
+  viewer both use it, so a part is dragged to where its pose would be checked.
+- Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
 - The viewer hosted in the app ([studio.md](./studio.md)) requires signing in to
@@ -38,7 +42,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 
 ## Decisions
 
-- **Comments are a file each, in the team's repository.** Two people commenting
+- **Comments are a file each, beside the design.** Two people commenting
   at once don't conflict, and they reach teammates and agents as the design does.
 - **People pick a comment's parts, and a drawing doesn't.** What's under a drawing
   goes to the agent apart, as `drawnOn`, since a stroke crosses parts nobody
@@ -83,5 +87,15 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails
   on solids that touch, which bolted parts always do.
+- **Parts move one joint at a time, not by a mate solver.** Every part that moves
+  says so, on what it's mounted on, so where it goes is worked out directly, and
+  a drag can't pull anything apart. A drag moves the nearest joint, and a picked
+  part has a handle for each.
+- **A loop is one linkage, with two parts solved for.** That's enough for a four
+  bar or a slider crank. It's followed from the start in small steps and stops
+  where it lines up, since past there it could go either way.
+- **An energy chain is laid out, not simulated**: straight, half a turn, and
+  straight, between ends that slide past each other. One that twists or goes to
+  an arm isn't drawn.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long.

@@ -1,19 +1,30 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import {
     MAX_FILE_BYTES,
     MAX_STUDIO_BYTES,
+    type MissingFilesIn,
     type MissingFilesOut,
+    type PublishIn,
     type PublishOut,
     type StudioManifest
 } from "../../../src/backend/features/studio/contract.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 import { originOf, type Send, senderTo } from "../app/client.ts";
 import { agentSender } from "../app/session.ts";
+import { robotUrl } from "../app/versions.ts";
+import {
+    rememberVersion,
+    type SourceFiles,
+    sourceOf,
+    versionHere
+} from "../app/working-copy.ts";
 import { pictureOf } from "../get.ts";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
-import type { Loader } from "./load.ts";
+import type { Assembly, Loader } from "./load.ts";
 import { packMeshes } from "./mesh-pack.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { AssemblyScene } from "./scene.ts";
@@ -26,6 +37,7 @@ const PACK_LENGTH = 4_000_000;
 /** What a published robot's page says of it, for whoever ran the command. */
 interface Published {
     url: string;
+    version: number;
     problems: number;
     uploaded: number;
 }
@@ -36,27 +48,50 @@ interface PublishTo {
     robot?: string;
     /** The robot's own upload key, which needs nobody signed in. */
     key?: string;
+    /** The version's. */
+    name?: string;
+    /** Whether to publish over a version newer than these files. */
+    isForced?: boolean;
 }
 
 /**
- * Shows an assembly, and each inside it, on its robot's page in Studio. Everything is built and checked here, so the
- * app only stores what it's sent. Neither the assemblies' own files nor their comments are.
+ * Makes an assembly, and each inside it, its robot's newest version in Studio. Everything is built and checked here, so
+ * the app only stores what it's sent. The files it's read from are too, for the team alone, but not their comments.
  */
 export async function publish(
     loader: Loader,
     path: string,
-    { app, robot, key }: PublishTo
+    { app, robot, key, name, isForced = false }: PublishTo
 ): Promise<Published> {
     const api = apiOf({ app, robot, key });
-    // A key that doesn't work is found before the minutes of building
-    await api.missing([]);
+    const here = robot && robotUrl(app, robot);
+    const base =
+        here && !isForced ? versionHere(here, resolve(path)) : undefined;
+    // A key that doesn't work, or files that are out of date, are found before the minutes of building
+    await api.missing({ files: [], base });
 
-    const { files, manifest, problems } = buildRobot(loader, path);
-    const missing = await api.missing([...files.keys()]);
+    const { files, manifest, problems, source } = buildRobot(loader, path);
+    const sourceFiles = Object.fromEntries(
+        [...source.files].map(([each, bytes]) => {
+            const zipped = new Uint8Array(gzipSync(bytes));
+            const hash = hashOf(zipped);
+            files.set(hash, zipped);
+            return [each, hash];
+        })
+    );
+    if (sizeOf(files) > MAX_STUDIO_BYTES) throw tooLarge();
+    const missing = await api.missing({ files: [...files.keys()], base });
     for (const hash of missing) await api.upload(hash, files.get(hash)!);
-    const { url } = await api.publish(manifest);
+    const { url, version } = await api.publish({
+        ...manifest,
+        source: { top: source.top, files: sourceFiles },
+        name,
+        base
+    });
+    if (here) rememberVersion(here, version, source);
     return {
         url,
+        version,
         problems,
         uploaded: missing.length
     };
@@ -67,13 +102,14 @@ interface BuiltRobot {
     manifest: StudioManifest;
     files: Map<string, Uint8Array<ArrayBuffer>>;
     problems: number;
+    source: SourceFiles;
 }
 
 /** Builds and checks an assembly, and each inside it. */
 export function buildRobot(loader: Loader, path: string): BuiltRobot {
     const files = new Map<string, Uint8Array<ArrayBuffer>>();
     const add = (bytes: Uint8Array): string => {
-        const hash = createHash("sha256").update(bytes).digest("hex");
+        const hash = hashOf(bytes);
         if (bytes.length > MAX_FILE_BYTES) throw tooLarge();
         files.set(hash, new Uint8Array(bytes));
         return hash;
@@ -82,9 +118,20 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
 
     const whole = loader.load(path);
     const fileOf = fileNamer(path);
+    // Read now, since checking takes long enough for someone to change one
+    const read = new Map<string, Uint8Array<ArrayBuffer>>();
+    const keep = ({ paths }: Assembly) => {
+        for (const each of paths) {
+            if (!read.has(each)) {
+                read.set(each, new Uint8Array(readFileSync(each)));
+            }
+        }
+    };
+    keep(whole);
     const documents = documentsOf(whole, path).map(
         ({ file, name, path }, i) => {
             const assembly = i === 0 ? whole : loader.load(path);
+            keep(assembly);
             return {
                 file,
                 name,
@@ -121,12 +168,21 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
         isMassPartial: isPartial,
         units: scene.units
     };
-    const total = [...files.values()].reduce(
-        (sum, { length }) => sum + length,
-        0
-    );
-    if (total > MAX_STUDIO_BYTES) throw tooLarge();
-    return { manifest, files, problems: report.findings.length };
+    if (sizeOf(files) > MAX_STUDIO_BYTES) throw tooLarge();
+    return {
+        manifest,
+        files,
+        problems: report.findings.length,
+        source: sourceOf(path, read)
+    };
+}
+
+function hashOf(bytes: Uint8Array): string {
+    return createHash("sha256").update(bytes).digest("hex");
+}
+
+function sizeOf(files: Map<string, Uint8Array>): number {
+    return [...files.values()].reduce((sum, { length }) => sum + length, 0);
 }
 
 interface Pack {
@@ -149,7 +205,9 @@ function packsOf(scenes: AssemblyScene[]): Pack[] {
     }
     const packs: Pack[] = [];
     const filling = new Map<string, { pack: Pack; length: number }>();
-    const largestFirst = [...drawnIn].sort(([a], [b]) => sizeOf(b) - sizeOf(a));
+    const largestFirst = [...drawnIn].sort(
+        ([a], [b]) => lengthAcross(b) - lengthAcross(a)
+    );
     for (const [mesh, drawing] of largestFirst) {
         const key = [...drawing].map((scene) => scenes.indexOf(scene)).join();
         const length = JSON.stringify(mesh).length;
@@ -166,7 +224,7 @@ function packsOf(scenes: AssemblyScene[]): Pack[] {
     return packs;
 }
 
-function sizeOf({ bounds: [low, high] }: PageMesh): number {
+function lengthAcross({ bounds: [low, high] }: PageMesh): number {
     return Math.hypot(...high.map((value, i) => value - low[i]));
 }
 
@@ -214,11 +272,11 @@ function apiOf({ app, robot, key }: PublishTo) {
         return (await response.json()) as T;
     };
     return {
-        missing: async (files: string[]) =>
-            (await sendJson<MissingFilesOut>("missing", { files })).missing,
+        missing: async (asked: MissingFilesIn) =>
+            (await sendJson<MissingFilesOut>("missing", asked)).missing,
         upload: (hash: string, bytes: Uint8Array<ArrayBuffer>) =>
             send("PUT", `files/${hash}`, bytes, "application/octet-stream"),
-        publish: (manifest: StudioManifest) =>
-            sendJson<PublishOut>("publish", manifest)
+        publish: (version: PublishIn) =>
+            sendJson<PublishOut>("publish", version)
     };
 }

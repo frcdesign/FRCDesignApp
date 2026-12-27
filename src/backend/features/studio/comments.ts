@@ -1,4 +1,4 @@
-/** What a team says about its hosted robots: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
+/** What's said about hosted robots and the examples: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
 import { asc, count, eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type {
@@ -11,13 +11,21 @@ import { handledError } from "../../lib/api-error";
 import {
     MAX_COMMENT_MESSAGES,
     MAX_STUDIO_COMMENTS,
-    type NewStudioComment
+    type NewStudioComment,
+    type StudioManifest
 } from "./contract";
 import { deleteObjects } from "./files";
 import { studioCommentMessages, studioComments } from "./schema";
-import type { StudioRow } from "./store";
 
 type CommentRow = typeof studioComments.$inferSelect;
+
+/** What comments are on. */
+export interface Commented {
+    id: string;
+    /** Absent for an example. */
+    teamId?: string;
+    manifest: StudioManifest | null;
+}
 
 /** Who writes, and for whom. */
 export interface Writer {
@@ -34,7 +42,7 @@ function picturePrefix(studioId: string): string {
 /** Every comment on a robot, the oldest first. */
 export async function listComments(
     db: Db,
-    studio: StudioRow
+    studio: Commented
 ): Promise<PlacedComment[]> {
     const rows = await db
         .select({ comment: studioComments, message: studioCommentMessages })
@@ -68,7 +76,7 @@ export async function listComments(
 
 export async function getComment(
     db: Db,
-    studio: StudioRow,
+    studio: Commented,
     id: string
 ): Promise<CommentRow> {
     const comment = await db
@@ -85,7 +93,7 @@ export async function getComment(
 export async function addComment(
     db: Db,
     bucket: R2Bucket,
-    studio: StudioRow,
+    studio: Commented,
     { file, text, picture, ...about }: NewStudioComment,
     { by, userId }: Writer
 ): Promise<void> {

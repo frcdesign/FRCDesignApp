@@ -17,6 +17,8 @@ export const STAINLESS_STEEL = material("Stainless Steel", 0.289 * pound / inch 
 export const PLASTIC = material("Onyx", 1.18 * gram / centimeter ^ 3);
 /** Oil-impregnated sintered bronze, SAE 841: flanged bronze bushings. */
 export const BRONZE = material("Bronze - SAE 841", 6.4 * gram / centimeter ^ 3);
+/** Free-machining brass, C36000: threaded inserts and gears. */
+export const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
 export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
 /** Laser sintered (SLS) parts' nylon. */
 export const NYLON_12 = material("Nylon 12", 1.01 * gram / centimeter ^ 3);

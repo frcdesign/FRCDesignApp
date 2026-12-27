@@ -1117,6 +1117,49 @@
             },
             "at": [6.5, 0.5, 0.9375],
             "zAxis": [0, 0, -1]
+        },
+        "Chain Mount": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": [
+                [-1.25, -0.95],
+                [1.25, -0.95],
+                [1.25, 0.95],
+                [-1.25, 0.95]
+            ],
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-1, -0.5],
+                        [1, -0.5],
+                        [-1, 0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.19
+                }
+            },
+            "connectors": {
+                "chain": {
+                    "at": [-0.1, 0, 0.5453],
+                    "zAxis": [0, -1, 0]
+                }
+            },
+            "at": [0, -3.375, 34.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Chain Mount Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_8"
+            },
+            "on": "Chain Mount.rail"
         }
     },
     "accept": [

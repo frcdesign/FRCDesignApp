@@ -27,7 +27,8 @@ own; a set without one can be built, but not released. Two sets can
 share a folder, its Feature Studio and its tables, each configuring its own Part Studios for its own frontend: FRC's
 fasteners and FTC's (`ftcFasteners`, released into ConfigLib's fasteners document) build the same features, each
 offering its own sizes. A set can also take some of a folder's studios: the retainers (`retainers` and
-`ftcRetainers`) are the fasteners' Retention ring studio alone, released into the shafts documents. Each then names its
+`ftcRetainers`) are the fasteners' Retention ring studio alone, released into the shafts documents, and `camFollowers` the hardware's Cam
+follower studio alone, released into the bearings document. Each then names its
 definition, since a set otherwise takes every definition in its folder:
 
 ```toml
@@ -58,6 +59,9 @@ The folder holds:
   holds a `ConfiguredStudio` per Part Studio (see [Configured Part Studios](fs-cli.md#configured-part-studios)): its
   tab's name, its feature, and its configuration's inputs. Its `EXPORTS` write what reads the set outside Onshape
   (FRCDesignApp's manifest, `fasteners.gen.json`), including where each Part Studio was last released.
+
+Its configuration offers only what's made, so it needs no errors written for users: one error for a choice that isn't
+made is enough, and `fs check` and the strings file leave out its messages.
 
 `fs audit` on the set's Feature Studio shows its parts as people will meet them: in FRCDesignApp's insert menu, which
 builds whatever is chosen in it, and as Onshape's configuration panels, rather than the feature's own dialog (see

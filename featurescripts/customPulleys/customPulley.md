@@ -22,7 +22,7 @@ wrong in red. FRCDesignApp shows all three in its insert menu.
 
 ## Strings
 
-Its labels, descriptions and messages are in [customPulley.strings.txt](customPulley.strings.txt), which `fs gen`
+Its labels and descriptions are in [customPulley.strings.txt](customPulley.strings.txt), which `fs gen`
 writes.
 
 | Message | When | Highlights | Closest std error |

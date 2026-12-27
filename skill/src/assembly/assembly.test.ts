@@ -1,5 +1,6 @@
 import {
     existsSync,
+    mkdirSync,
     mkdtempSync,
     readFileSync,
     rmSync,
@@ -19,6 +20,8 @@ import {
     it,
     vi
 } from "vitest";
+import { agentSender, login } from "../app/session.ts";
+import { pull } from "../app/versions.ts";
 import type { PartLibrary } from "../library.ts";
 import { command } from "../main.ts";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
@@ -47,7 +50,7 @@ import { moved, worldOf } from "./world.ts";
 import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
-import type { StudioManifest } from "../../../src/backend/features/studio/contract.ts";
+import type { PublishIn } from "../../../src/backend/features/studio/contract.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -755,15 +758,34 @@ it("shows a file as it changes, to this computer alone", async () => {
 describe("publishing", () => {
     const APP = "http://localhost:1";
     const sent = new Map<string, Uint8Array>();
-    let manifest: StudioManifest | undefined;
+    let manifest: PublishIn | undefined;
+    let versions: PublishIn[] = [];
     let auth: (string | null)[] = [];
 
     beforeEach(() => {
         sent.clear();
         auth = [];
         manifest = undefined;
-        vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+        versions = [];
+        vi.stubGlobal("fetch", async (sentTo: string, init: RequestInit) => {
             auth.push(new Headers(init.headers).get("authorization"));
+            const url = sentTo.replace("?robot=one", "");
+            const [, part, last] =
+                /agent\/robots\/one\/(versions|files)\/?(\w*)$/.exec(url) ?? [];
+            if (part === "files") {
+                return new Response(
+                    new Uint8Array(gunzipSync(sent.get(last)!))
+                );
+            }
+            if (part === "versions") {
+                const all = versions.map((each, i) => ({
+                    ...each,
+                    number: i + 1
+                }));
+                return Response.json(
+                    last ? all[Number(last) - 1] : { versions: all.reverse() }
+                );
+            }
             const [, action, hash] =
                 /studio-upload\/(\w+)\/?(\w*)$/.exec(url) ?? [];
             const body = await new Response(init.body).arrayBuffer();
@@ -772,17 +794,28 @@ describe("publishing", () => {
                 return new Response(null, { status: 204 });
             }
             const json = JSON.parse(Buffer.from(body).toString()) as object;
+            const { base } = json as PublishIn;
+            if (base !== undefined && base !== versions.length) {
+                return Response.json({ message: "Newer" }, { status: 409 });
+            }
             if (action === "missing") {
                 const { files } = json as { files: string[] };
                 return Response.json({
                     missing: files.filter((each) => !sent.has(each))
                 });
             }
-            manifest = json as StudioManifest;
-            return Response.json({ url: `${APP}/studio/one` });
+            manifest = json as PublishIn;
+            versions.push(manifest);
+            return Response.json({
+                url: `${APP}/studio/one`,
+                version: versions.length
+            });
         });
     });
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
+    });
 
     const write = (name: string, parts: object) =>
         save(
@@ -869,6 +902,81 @@ describe("publishing", () => {
         expect(
             (await publish(loader, path, { app: APP, key: "key" })).uploaded
         ).toBe(0);
+    });
+
+    it("pulls a robot's files elsewhere, and publishes them from there", async () => {
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
+        await login(APP).catch(() => undefined);
+        const send = agentSender(APP);
+        const design = (name: string, z: number) =>
+            JSON.stringify({
+                format: 1,
+                name,
+                units: "in",
+                parts: {
+                    Arm: {
+                        assembly: "../arms/Arm.assembly.json",
+                        at: [0, 0, z]
+                    }
+                }
+            });
+        for (const each of ["bots", "arms"]) {
+            mkdirSync(join(folder, "team", each), { recursive: true });
+        }
+        const arm = JSON.stringify({
+            format: 1,
+            name: "Arm",
+            units: "in",
+            parts: { Base: plate() }
+        });
+        save("team/arms/Arm.assembly.json", arm);
+        const mine = save("team/bots/Robot.assembly.json", design("One", 1));
+        const to = { app: APP, robot: "one" };
+        expect((await publish(loader, mine, to)).version).toBe(1);
+        expect(versions[0].source.top).toBe("bots/Robot.assembly.json");
+
+        const out = join(folder, "theirs");
+        const options = { app: APP, out, version: undefined, isForced: false };
+        const pulled = (await pull(send, "one", options)) as { file: string };
+        const theirs = pulled.file;
+        expect(readFileSync(theirs, "utf8")).toBe(design("One", 1));
+        writeFileSync(theirs, design("Two", 2));
+        expect((await publish(loader, theirs, to)).version).toBe(2);
+
+        // Mine are out of date now, and changed too
+        writeFileSync(mine, design("Mine", 3));
+        await expect(publish(loader, mine, to)).rejects.toThrow("Newer");
+        const back = { ...options, out: join(folder, "team") };
+        await expect(pull(send, "one", back)).rejects.toThrow(
+            /bots\/Robot\.assembly\.json.*--force/
+        );
+        expect(readFileSync(mine, "utf8")).toBe(design("Mine", 3));
+        await pull(send, "one", { ...back, isForced: true });
+        expect(readFileSync(mine, "utf8")).toBe(design("Two", 2));
+        // What was only pulled is replaced without asking
+        writeFileSync(theirs, design("Three", 4));
+        await publish(loader, theirs, to);
+        await pull(send, "one", back);
+        expect(readFileSync(mine, "utf8")).toBe(design("Three", 4));
+    });
+
+    it("won't pull a file to anywhere outside the folder", async () => {
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
+        await login(APP).catch(() => undefined);
+        const path = robot();
+        await publish(loader, path, { app: APP, key: "key" });
+        const [hash] = Object.values(versions[0].source.files);
+        versions[0].source = { top: "a", files: { a: hash, "../b": hash } };
+        const out = join(folder, "inside", "it");
+        await expect(
+            pull(agentSender(APP), "one", {
+                app: APP,
+                out,
+                version: 1,
+                isForced: true
+            })
+        ).rejects.toThrow(/outside/);
+        expect(existsSync(join(folder, "inside"))).toBe(false);
     });
 
     it("never sends the key where it could be read", async () => {
@@ -3704,13 +3812,21 @@ describe("comments", () => {
             text: "Make this thicker",
             parts: ["Base"],
             pin: [0, 0, 0.1],
+            pose: "start",
+            moved: { Arm: 40 },
             picture: PNG
         });
         const listed = (await run("comments", robot)) as {
-            comments: { id: string; picture: string; parts: string[] }[];
+            comments: {
+                id: string;
+                picture: string;
+                parts: string[];
+                moved: object;
+            }[];
         };
-        const [{ id, picture, parts }] = listed.comments;
+        const [{ id, picture, parts, moved }] = listed.comments;
         expect(parts).toEqual(["Base"]);
+        expect(moved).toEqual({ Arm: 40 });
         expect(readFileSync(picture).toString("base64")).toBe(PNG);
         expect(await run("check", robot)).toMatchObject({ openComments: 1 });
 
@@ -3763,6 +3879,171 @@ describe("comments", () => {
         for (const each of refused) expect(await status(each)).toBe(400);
         expect(await status(post("comments/..%2Fbot", comment))).toBe(404);
         expect(await comments()).toEqual([]);
+    });
+});
+
+describe("moving", () => {
+    const box = { shape: "box", size: [1, 1, 1] };
+    const slide = (rest: object = {}) => ({
+        ...box,
+        moves: { type: "slide", axis: "z", ...rest }
+    });
+    const turn = { type: "turn", axis: "z" };
+    /** Where a part is in the `Out` pose, in inches. */
+    const outAt = (assembly: Assembly, id: string) => {
+        const i = assembly.parts.findIndex((part) => part.id === id);
+        const { origin } = assembly.placed("Out")[i];
+        return origin.map((value) => Number((value / 25.4).toFixed(3)));
+    };
+
+    it("takes a follower along by its ratio", () => {
+        const parts = {
+            Stage: slide({ range: [0, 10] }),
+            Carriage: slide({ follows: { part: "Stage", ratio: 2 } })
+        };
+        const assembly = load(parts, { poses: { Out: { Stage: 4 } } });
+        expect(outAt(assembly, "Carriage")).toEqual([0, 0, 8]);
+        expect(() => load(parts, { poses: { Out: { Carriage: 4 } } })).toThrow(
+            "which follows Stage"
+        );
+        expect(() => load(parts, { poses: { Out: { Stage: 11 } } })).toThrow(
+            "its range is 0 to 10"
+        );
+        const circle = {
+            A: slide({ follows: { part: "B", ratio: 1 } }),
+            B: slide({ follows: { part: "A", ratio: 1 } })
+        };
+        expect(() => load(circle)).toThrow("in a circle");
+    });
+
+    it("goes as far as the poses take it, unless it has a range", () => {
+        const poses = { Out: { A: 4 }, In: { A: -2 } };
+        const parts = { A: slide(), B: slide(), C: slide({ range: [-1, 1] }) };
+        const { movers } = load(parts, { poses }).motion;
+        expect(movers.map(({ range }) => range)).toEqual([
+            [-2, 4],
+            undefined,
+            [-1, 1]
+        ]);
+    });
+
+    it("keeps a four bar together, and says where it can't go", () => {
+        const bars = (end: number[], tip: number[]) => ({
+            Crank: { ...box, moves: turn },
+            Coupler: {
+                ...box,
+                on: "Crank",
+                at: [0, 3, 0],
+                moves: turn,
+                connectors: { end: { at: end } }
+            },
+            Rocker: {
+                ...box,
+                at: [4, 0, 0],
+                moves: turn,
+                connectors: { tip: { at: tip } }
+            }
+        });
+        const linkages = {
+            Bar: {
+                joins: ["Coupler.end", "Rocker.tip"],
+                solves: ["Coupler", "Rocker"]
+            }
+        };
+        const poses = { Out: { Crank: 60 } };
+        const level = load(bars([4, 0, 0], [0, 3, 0]), { linkages, poses });
+        const i = level.parts.findIndex(({ id }) => id === "Coupler");
+        expect(outAt(level, "Coupler")).toEqual([-2.598, 1.5, 0]);
+        expect(level.placed("Out")[i].x[0]).toBeCloseTo(1, 6);
+
+        const short = bars([4, -2, 0], [0, 1, 0]);
+        expect(() => load(short, { linkages, poses })).toThrow(
+            "Pose Out goes further than its linkages can"
+        );
+        expect(() => load(bars([5, 0, 0], [0, 3, 0]), { linkages })).toThrow(
+            "Bar's connectors are 1 in apart at the start"
+        );
+    });
+
+    describe("an energy chain", () => {
+        const chained = (apart: number, travel: number) =>
+            load(
+                {
+                    Base: { ...box, connectors: { top: { at: [0, 0, 1] } } },
+                    Mast: {
+                        ...slide(),
+                        at: [apart, 0, 0],
+                        connectors: { top: { at: [0, 0, 1] } }
+                    }
+                },
+                {
+                    poses: { Out: { Mast: travel } },
+                    energyChains: {
+                        Chain: {
+                            from: "Base.top",
+                            to: "Mast.top",
+                            links: 20,
+                            pitch: 1,
+                            bend: 2,
+                            size: [1, 0.5],
+                            massLb: 2
+                        }
+                    }
+                }
+            );
+        const problems = (assembly: Assembly) =>
+            allOf(assembly).filter(({ check }) => check === "energy-chain");
+
+        it("rolls around its bend, one length however far it goes", () => {
+            const assembly = chained(4, 8);
+            expect(problems(assembly)).toEqual([]);
+            for (const pose of ["start", "Out"]) {
+                const middles = assembly
+                    .placed(pose)
+                    .slice(2)
+                    .map(({ origin, x }) =>
+                        origin.map((value, i) => value / 25.4 + x[i] * 0.47)
+                    );
+                expect(middles).toHaveLength(20);
+                const gaps = middles
+                    .slice(1)
+                    .map((at, i) =>
+                        Math.hypot(...at.map((each, k) => each - middles[i][k]))
+                    );
+                expect(Math.max(...gaps)).toBeCloseTo(1, 1);
+                expect(Math.min(...gaps)).toBeGreaterThan(0.95);
+                const [first, last] = [middles[0], middles[19]];
+                expect(first[2]).toBeCloseTo(1.5, 1);
+                expect(last[0]).toBeCloseTo(4, 3);
+                expect(last[2]).toBeCloseTo(pose === "Out" ? 9.5 : 1.5, 1);
+            }
+        });
+
+        it("is one part to buy and to look at", () => {
+            const assembly = chained(4, 8);
+            const scene = toScene(assembly, (path) => path);
+            expect(scene.parts.map(({ id }) => id)).toEqual([
+                "Base",
+                "Mast",
+                "Chain"
+            ]);
+            expect(check(assembly).parts).toBe(3);
+            const model = scene.models[scene.parts[2].model];
+            expect(model.massGrams).toBeCloseTo(907.18, 1);
+        });
+
+        it("has to be long enough, and as far across as it bends", () => {
+            expect(problems(chained(4, 15))).toMatchObject([
+                {
+                    parts: ["Chain", "Base", "Mast"],
+                    message: "Chain is too short in Out.",
+                    fix: "Add 2 links, or start it nearer the middle of the travel."
+                }
+            ]);
+            expect(problems(chained(5, 8))).toMatchObject([
+                { message: "Chain's ends are too far apart for how it bends." }
+            ]);
+        });
     });
 });
 

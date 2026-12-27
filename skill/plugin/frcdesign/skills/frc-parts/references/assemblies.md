@@ -19,7 +19,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly show <file> [part]`                     | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
 | `assembly bom <file>`                             | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]`                 | A web page showing it in 3D on this computer, which follows each save              |
-| `assembly publish <file> --robot ID`              | Shows it on its page in FRCDesignApp Studio, for its team or the public            |
+| `assembly publish <file> --robot ID`              | Makes it the newest version of a robot in FRCDesignApp Studio                      |
 | `assembly comments <file> [--all]`                | What people asked for in `view`: words, parts, and any screenshots                 |
 | `assembly reply <file> <id> <text> [--resolve]`   | Your answer to a comment                                                           |
 | `assembly comment <file> <text> [--on PART,PART]` | A comment of your own                                                              |
@@ -69,7 +69,32 @@ https://app.frcdesign.org/studio. Building and checking happen on this computer 
 Where nobody can sign in, such as in CI, set `FRCDESIGN_STUDIO_KEY` to the robot's upload key from **Share**, and leave out
 `--robot`.
 
-Its parts, checks and one picture are sent. The files themselves and the comments aren't. Publishing again replaces it.
+Its parts, checks and one picture are sent, and the files it's read from, which only the team can get. The comments in
+`NAME.comments/` aren't.
+
+### Versions
+
+Studio keeps a robot's files, so a team needs no repository. Each publish makes a version, and every one is kept until
+someone deletes it. To work on a robot that's there:
+
+1. `robot pull <robot> --out <folder>` writes its files, and answers which `file` is the robot. Pull again before each new piece
+   of work, since a teammate may have published.
+2. Change and `check` it as usual, then `assembly publish <file> --robot <id>`. `--name "Week 1"` names the version.
+3. If it answers that a version is newer than your files, someone published meanwhile. Pull into another folder, make your
+   change there and publish that. Use `--force` only when the person says to publish over theirs.
+
+`.frcdesign-robots.json` in the folder says which version the files are from. Leave it there, and don't edit it.
+
+| Command                                        | Does                                                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `robot pull <robot> [--out DIR] [--version N]` | Writes the newest version's files, or an earlier one's                      |
+| `robot versions <robot>`                       | Lists them, the newest first                                                |
+| `robot save <robot> <name>`                    | Saves the robot as it is now as a version with a name, such as for an event |
+| `robot restore <robot> <N>`                    | Makes an earlier version the newest again, as a new version                 |
+| `robot rename <robot> <N> <name>`              | Names one                                                                   |
+| `robot delete-version <robot> <N>`             | Deletes one for good. Only when the person asks                             |
+
+`pull` refuses to replace a file with changes that aren't published. Ask the person before you use its `--force`.
 
 ## Comments
 
@@ -82,6 +107,8 @@ person says they've left some, and before you call a design done:
 3. Change the design, `check` it, then answer: `assembly reply <file> <id> "<what you changed>" --resolve`. Say what changed
    and by how much.
 4. If you can't tell what they want, or you'd advise against it, reply without `--resolve`, and tell the person.
+
+`pose` and `moved` are how it was posed: `moved` is there when they dragged parts, as how far each had gone.
 
 To ask or point something out yourself, use `assembly comment <file> "<text>" --on <part>,<part>`. It's pinned to the first.
 
@@ -233,7 +260,25 @@ With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"
 `on` names without `by`.
 
 `moves` makes a part move in poses: `{ "type": "turn" }` or `"slide"`, on its own `axis`, `z` unless you say. What's mounted
-on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
+on it goes along. People drag these parts in `view`, so give each one its real limits:
+
+- `"range": [0, 27.5]`: how far it goes each way from the start. Without it, it's dragged only as far as the poses take it.
+- `"follows": { "part": "Second Stage", "ratio": 2 }`: it goes along with another part, as a cascade elevator's carriage
+  does. Poses then move only the one it follows.
+
+A loop of parts, such as a four bar, needs one more thing: which connectors its last pivot joins.
+
+```json
+"linkages": {
+    "Four Bar": { "joins": ["Coupler.end", "Rocker.tip"], "solves": ["Coupler", "Rocker"] }
+}
+```
+
+- Mount each bar on the one before with `moves`: the crank and the rocker on the frame, and the coupler on the crank.
+- `joins`: the two connectors that share the last pivot's axis. They have to be together at the start.
+- `solves`: the two parts that go wherever keeps them together. Poses, `range` and `follows` move only the others, here the crank.
+
+`fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
 
 ## Chains, encoders and wiring
 
@@ -274,6 +319,12 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil.
 - `fixedTo` on a run lists what it's clamped, tied or hooked to, such as the block that a chain pulls a stage by. A run is only
   drawn around its pulleys, so it goes straight through these.
+- `energyChains`: each energy chain (cable carrier, e-chain) that holds wires to a part that slides:
+  `{ "from": "Base/Mount.chain", "to": "Carriage/Mount.chain", "links": 46, "pitch": 0.787, "bend": 1.102, "size": [1.043, 0.591],
+"massKg": 0.165, "buy": {...} }`. It leaves both connectors along their Z, so both point the way its loop hangs. `pitch` is from link
+  to link, `bend` is its bend radius to the middle of its links, and `size` is a link's width and height outside. Take them from
+  the vendor's page. The connectors have to be twice `bend` apart, across it. Put the fixed end near the middle of the travel, and
+  it needs about half the travel, plus 3.14 times `bend`, plus two links.
 - `wires`: each list is parts wired one to the next.
 - The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which
   `show` lists), and the room their wires need. For one it doesn't have, use a `box` of the right size with `buy`, and

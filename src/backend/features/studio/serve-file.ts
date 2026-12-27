@@ -1,4 +1,5 @@
 import { HttpStatus } from "http-status-ts";
+import { getDb } from "../../db/client";
 import { internalError } from "../../lib/api-error";
 import { CachePolicy, immutableCacheControl } from "../../lib/cache";
 import type { AppContext } from "../../lib/context";
@@ -6,8 +7,9 @@ import { getRequiredParam } from "../teams/guards";
 import { namedExample, openExampleFile } from "./examples";
 import { filesOf, studioFileKey } from "./files";
 import { requireStudio } from "./guards";
+import { isUsed } from "./versions";
 
-/** Only what's published now, and never read here: the bytes are whoever published it's. */
+/** What's published now, or for its team any version's. Never read here: the bytes are whoever published it's. */
 export async function serveFile(
     c: AppContext,
     headers: Record<string, string>
@@ -27,7 +29,7 @@ export async function serveFile(
     });
 }
 
-/** A scene or a report. */
+/** A scene, a report, or a file it's designed in. */
 export function serveJson(c: AppContext): Promise<Response> {
     return serveFile(c, {
         "Content-Type": "application/json",
@@ -41,7 +43,10 @@ async function openFile(
 ): Promise<ReadableStream | undefined> {
     const example = await namedExample(c);
     if (example) return openExampleFile(c, example, hash);
-    const { studio } = await requireStudio(c);
-    if (!filesOf(studio.manifest).has(hash)) return undefined;
+    const { studio, access } = await requireStudio(c);
+    const isServed =
+        filesOf(studio.manifest).has(hash) ||
+        (access.isMember && (await isUsed(getDb(c.env.DB), studio.id, hash)));
+    if (!isServed) return undefined;
     return (await c.env.BLOB.get(studioFileKey(studio.id, hash)))?.body;
 }

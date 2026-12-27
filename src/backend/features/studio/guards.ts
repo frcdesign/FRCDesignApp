@@ -8,6 +8,8 @@ import {
 import type { AppContext } from "../../lib/context";
 import { requireSignInMiddleware } from "../auth/guards";
 import { getRequiredParam } from "../teams/guards";
+import type { Commented } from "./comments";
+import { canCommentOnExamples, namedExample } from "./examples";
 import {
     getStudio,
     getStudioAccess,
@@ -63,13 +65,27 @@ export async function requireManagedStudio(c: AppContext): Promise<StudioRow> {
     return studio;
 }
 
-/** The robot a route names, for whoever may read its comments and write them. */
+/** The robot or example a route names, for whoever may read its comments and write them. */
 export async function requireCommentedStudio(
     c: AppContext
-): Promise<StudioRow> {
+): Promise<Commented> {
+    const example = await namedExample(c);
+    if (example) {
+        if (await canCommentOnExamples(c)) return example;
+        throw forbiddenError("Only admins can comment on an example.");
+    }
     const { studio, access } = await requireStudio(c);
-    if (!access.canComment) {
+    if (!access.isMember) {
         throw forbiddenError("Only the robot's team can comment on it.");
+    }
+    return studio;
+}
+
+/** The robot a route names, for its team, who alone see its versions and the files it's designed in. */
+export async function requireTeamStudio(c: AppContext): Promise<StudioRow> {
+    const { studio, access } = await requireStudio(c);
+    if (!access.isMember) {
+        throw forbiddenError("Only the robot's team can see its versions.");
     }
     return studio;
 }

@@ -39,6 +39,17 @@ export function senderTo(origin: string, key: string): Send {
     };
 }
 
+/** For what's answered in JSON. */
+export async function ask<T>(
+    send: Send,
+    method: string,
+    path: string,
+    body?: object
+): Promise<T> {
+    const response = await send(method, path, body && JSON.stringify(body));
+    return (await response.json()) as T;
+}
+
 export class AppRefusal extends PartsError {
     readonly status: number;
     constructor(message: string, status: number) {

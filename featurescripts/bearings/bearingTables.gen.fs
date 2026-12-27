@@ -32,6 +32,14 @@ export enum BearingType
     FLANGED,
     annotation { "Name" : "Radial" }
     RADIAL,
+    annotation { "Name" : "X-contact" }
+    X_CONTACT,
+    annotation { "Name" : "Needle roller" }
+    NEEDLE_ROLLER,
+    annotation { "Name" : "V-groove" }
+    V_GROOVE,
+    annotation { "Name" : "Linear" }
+    LINEAR,
     annotation { "Name" : "Thrust ball" }
     THRUST_BALL,
     annotation { "Name" : "Thrust needle roller" }
@@ -76,6 +84,36 @@ export enum BearingSize
     IN_1_1_4,
     annotation { "Name" : "1 1/2 in" }
     IN_1_1_2,
+    annotation { "Name" : "1 3/4 in" }
+    IN_1_3_4,
+    annotation { "Name" : "2 in" }
+    IN_2,
+    annotation { "Name" : "2 1/2 in" }
+    IN_2_1_2,
+    annotation { "Name" : "3 in" }
+    IN_3,
+    annotation { "Name" : "3 1/2 in" }
+    IN_3_1_2,
+    annotation { "Name" : "4 in" }
+    IN_4,
+    annotation { "Name" : "4 1/2 in" }
+    IN_4_1_2,
+    annotation { "Name" : "5 in" }
+    IN_5,
+    annotation { "Name" : "5 1/2 in" }
+    IN_5_1_2,
+    annotation { "Name" : "6 in" }
+    IN_6,
+    annotation { "Name" : "7 in" }
+    IN_7,
+    annotation { "Name" : "7 1/2 in" }
+    IN_7_1_2,
+    annotation { "Name" : "8 in" }
+    IN_8,
+    annotation { "Name" : "9 in" }
+    IN_9,
+    annotation { "Name" : "10 in" }
+    IN_10,
     annotation { "Name" : "4 mm" }
     MM_4,
     annotation { "Name" : "5 mm" }
@@ -126,12 +164,16 @@ export enum BearingDimensions
     OD_0_5_X_0_193,
     annotation { "Name" : "0.5 in OD x 0.196 in" }
     OD_0_5_X_0_196,
+    annotation { "Name" : "0.5 in OD x 0.438 in" }
+    OD_0_5_X_0_438,
     annotation { "Name" : "0.5625 in OD x 0.193 in" }
     OD_0_5625_X_0_193,
     annotation { "Name" : "0.625 in OD x 0.193 in" }
     OD_0_625_X_0_193,
     annotation { "Name" : "0.625 in OD x 0.196 in" }
     OD_0_625_X_0_196,
+    annotation { "Name" : "0.625 in OD x 0.875 in" }
+    OD_0_625_X_0_875,
     annotation { "Name" : "0.6875 in OD x 0.078 in" }
     OD_0_6875_X_0_078,
     annotation { "Name" : "0.75 in OD x 0.078 in" }
@@ -146,12 +188,18 @@ export enum BearingDimensions
     OD_0_875_X_0_219,
     annotation { "Name" : "0.875 in OD x 0.281 in" }
     OD_0_875_X_0_281,
+    annotation { "Name" : "0.875 in OD x 1.25 in" }
+    OD_0_875_X_1_25,
     annotation { "Name" : "0.9375 in OD x 0.078 in" }
     OD_0_9375_X_0_078,
     annotation { "Name" : "0.9375 in OD x 0.249 in" }
     OD_0_9375_X_0_249,
     annotation { "Name" : "1 in OD x 0.281 in" }
     OD_1_X_0_281,
+    annotation { "Name" : "1 in OD x 0.375 in" }
+    OD_1_X_0_375,
+    annotation { "Name" : "1 in OD x 0.5 in" }
+    OD_1_X_0_5,
     annotation { "Name" : "1.125 in OD x 0.078 in" }
     OD_1_125_X_0_078,
     annotation { "Name" : "1.125 in OD x 0.25 in" }
@@ -162,10 +210,18 @@ export enum BearingDimensions
     OD_1_125_X_0_342,
     annotation { "Name" : "1.125 in OD x 0.375 in" }
     OD_1_125_X_0_375,
+    annotation { "Name" : "1.125 in OD x 0.5 in" }
+    OD_1_125_X_0_5,
+    annotation { "Name" : "1.21 in OD x 0.437 in" }
+    OD_1_21_X_0_437,
     annotation { "Name" : "1.25 in OD x 0.078 in" }
     OD_1_25_X_0_078,
     annotation { "Name" : "1.25 in OD x 0.342 in" }
     OD_1_25_X_0_342,
+    annotation { "Name" : "1.25 in OD x 1.625 in" }
+    OD_1_25_X_1_625,
+    annotation { "Name" : "1.375 in OD x 0.188 in" }
+    OD_1_375_X_0_188,
     annotation { "Name" : "1.375 in OD x 0.342 in" }
     OD_1_375_X_0_342,
     annotation { "Name" : "1.375 in OD x 0.438 in" }
@@ -174,14 +230,50 @@ export enum BearingDimensions
     OD_1_4375_X_0_078,
     annotation { "Name" : "1.5625 in OD x 0.078 in" }
     OD_1_5625_X_0_078,
+    annotation { "Name" : "1.5625 in OD x 2.25 in" }
+    OD_1_5625_X_2_25,
     annotation { "Name" : "1.625 in OD x 0.437 in" }
     OD_1_625_X_0_437,
+    annotation { "Name" : "1.875 in OD x 0.188 in" }
+    OD_1_875_X_0_188,
     annotation { "Name" : "1.875 in OD x 0.437 in" }
     OD_1_875_X_0_437,
     annotation { "Name" : "1.9375 in OD x 0.078 in" }
     OD_1_9375_X_0_078,
+    annotation { "Name" : "2.125 in OD x 0.188 in" }
+    OD_2_125_X_0_188,
     annotation { "Name" : "2.125 in OD x 0.437 in" }
     OD_2_125_X_0_437,
+    annotation { "Name" : "2.5 in OD x 0.25 in" }
+    OD_2_5_X_0_25,
+    annotation { "Name" : "3 in OD x 0.25 in" }
+    OD_3_X_0_25,
+    annotation { "Name" : "3.125 in OD x 0.313 in" }
+    OD_3_125_X_0_313,
+    annotation { "Name" : "3.5 in OD x 0.25 in" }
+    OD_3_5_X_0_25,
+    annotation { "Name" : "4 in OD x 0.25 in" }
+    OD_4_X_0_25,
+    annotation { "Name" : "4.5 in OD x 0.25 in" }
+    OD_4_5_X_0_25,
+    annotation { "Name" : "5 in OD x 0.25 in" }
+    OD_5_X_0_25,
+    annotation { "Name" : "5.5 in OD x 0.25 in" }
+    OD_5_5_X_0_25,
+    annotation { "Name" : "6 in OD x 0.25 in" }
+    OD_6_X_0_25,
+    annotation { "Name" : "6.5 in OD x 0.25 in" }
+    OD_6_5_X_0_25,
+    annotation { "Name" : "7.5 in OD x 0.25 in" }
+    OD_7_5_X_0_25,
+    annotation { "Name" : "8 in OD x 0.25 in" }
+    OD_8_X_0_25,
+    annotation { "Name" : "8.5 in OD x 0.25 in" }
+    OD_8_5_X_0_25,
+    annotation { "Name" : "9.5 in OD x 0.25 in" }
+    OD_9_5_X_0_25,
+    annotation { "Name" : "10.5 in OD x 0.25 in" }
+    OD_10_5_X_0_25,
     annotation { "Name" : "8 mm OD x 2 mm" }
     MM_8_X_2,
     annotation { "Name" : "8 mm OD x 2.5 mm" }
@@ -198,6 +290,8 @@ export enum BearingDimensions
     MM_10_X_3,
     annotation { "Name" : "10 mm OD x 4 mm" }
     MM_10_X_4,
+    annotation { "Name" : "10.5 mm OD x 6 mm" }
+    MM_10_5_X_6,
     annotation { "Name" : "11 mm OD x 3 mm" }
     MM_11_X_3,
     annotation { "Name" : "11 mm OD x 4 mm" }
@@ -212,12 +306,16 @@ export enum BearingDimensions
     MM_12_X_4_5,
     annotation { "Name" : "12 mm OD x 4.92 mm" }
     MM_12_X_4_92,
+    annotation { "Name" : "12 mm OD x 35 mm" }
+    MM_12_X_35,
     annotation { "Name" : "13 mm OD x 3.5 mm" }
     MM_13_X_3_5,
     annotation { "Name" : "13 mm OD x 4 mm" }
     MM_13_X_4,
     annotation { "Name" : "13 mm OD x 5 mm" }
     MM_13_X_5,
+    annotation { "Name" : "13 mm OD x 6 mm" }
+    MM_13_X_6,
     annotation { "Name" : "14 mm OD x 4 mm" }
     MM_14_X_4,
     annotation { "Name" : "14 mm OD x 4.92 mm" }
@@ -228,6 +326,10 @@ export enum BearingDimensions
     MM_15_X_2,
     annotation { "Name" : "15 mm OD x 5 mm" }
     MM_15_X_5,
+    annotation { "Name" : "15 mm OD x 24 mm" }
+    MM_15_X_24,
+    annotation { "Name" : "15 mm OD x 45 mm" }
+    MM_15_X_45,
     annotation { "Name" : "15.5 mm OD x 5 mm" }
     MM_15_5_X_5,
     annotation { "Name" : "16 mm OD x 4 mm" }
@@ -254,6 +356,10 @@ export enum BearingDimensions
     MM_21_X_5,
     annotation { "Name" : "21 mm OD x 6.35 mm" }
     MM_21_X_6_35,
+    annotation { "Name" : "21 mm OD x 30 mm" }
+    MM_21_X_30,
+    annotation { "Name" : "21 mm OD x 57 mm" }
+    MM_21_X_57,
     annotation { "Name" : "22 mm OD x 7 mm" }
     MM_22_X_7,
     annotation { "Name" : "23 mm OD x 4 mm" }
@@ -339,6 +445,21 @@ export const BEARING_BORES = {
         BearingSize.IN_1 : { "diameter" : 1 * inch },
         BearingSize.IN_1_1_4 : { "diameter" : 1.25 * inch },
         BearingSize.IN_1_1_2 : { "diameter" : 1.5 * inch },
+        BearingSize.IN_1_3_4 : { "diameter" : 1.75 * inch },
+        BearingSize.IN_2 : { "diameter" : 2 * inch },
+        BearingSize.IN_2_1_2 : { "diameter" : 2.5 * inch },
+        BearingSize.IN_3 : { "diameter" : 3 * inch },
+        BearingSize.IN_3_1_2 : { "diameter" : 3.5 * inch },
+        BearingSize.IN_4 : { "diameter" : 4 * inch },
+        BearingSize.IN_4_1_2 : { "diameter" : 4.5 * inch },
+        BearingSize.IN_5 : { "diameter" : 5 * inch },
+        BearingSize.IN_5_1_2 : { "diameter" : 5.5 * inch },
+        BearingSize.IN_6 : { "diameter" : 6 * inch },
+        BearingSize.IN_7 : { "diameter" : 7 * inch },
+        BearingSize.IN_7_1_2 : { "diameter" : 7.5 * inch },
+        BearingSize.IN_8 : { "diameter" : 8 * inch },
+        BearingSize.IN_9 : { "diameter" : 9 * inch },
+        BearingSize.IN_10 : { "diameter" : 10 * inch },
         BearingSize.MM_4 : { "diameter" : 4 * millimeter },
         BearingSize.MM_5 : { "diameter" : 5 * millimeter },
         BearingSize.MM_6 : { "diameter" : 6 * millimeter },
@@ -362,7 +483,7 @@ export const BEARING_BORES = {
     }
 };
 
-/** What each vendor makes, by vendor, type, bore, size, dimensions, and seal: each bearing's dimensions, a flanged one's flange, its properties, and the catalogs (studios) making it. */
+/** What each vendor makes, by vendor, type, bore, size, dimensions, and seal: each bearing's dimensions, a flanged one's flange, the `section` of one that isn't two plain races, its properties, and the catalogs (studios) making it. */
 export const BEARINGS = {
     BearingVendor.GENERIC : {
         BearingType.FLANGED : {
@@ -755,6 +876,156 @@ export const BEARINGS = {
                 }
             }
         },
+        BearingType.X_CONTACT : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_375_X_0_188 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.375 * inch, "width" : 0.188 * inch, "name" : "1 in Round X-Contact Bearing (1.375 in OD x 0.188 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_1_1_2 : {
+                    BearingDimensions.OD_1_875_X_0_188 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.875 * inch, "width" : 0.188 * inch, "name" : "1 1/2 in Round X-Contact Bearing (1.875 in OD x 0.188 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_1_3_4 : {
+                    BearingDimensions.OD_2_125_X_0_188 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 2.125 * inch, "width" : 0.188 * inch, "name" : "1 3/4 in Round X-Contact Bearing (2.125 in OD x 0.188 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_2 : {
+                    BearingDimensions.OD_2_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 2.5 * inch, "width" : 0.25 * inch, "name" : "2 in Round X-Contact Bearing (2.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_2_1_2 : {
+                    BearingDimensions.OD_3_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3 * inch, "width" : 0.25 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 3 * inch, "width" : 0.25 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in, Sealed)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    },
+                    BearingDimensions.OD_3_125_X_0_313 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3.125 * inch, "width" : 0.313 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3.125 in OD x 0.313 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3 : {
+                    BearingDimensions.OD_3_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3.5 * inch, "width" : 0.25 * inch, "name" : "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 3.5 * inch, "width" : 0.25 * inch, "name" : "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in, Sealed)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_1_2 : {
+                    BearingDimensions.OD_4_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_4 : {
+                    BearingDimensions.OD_4_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4.5 * inch, "width" : 0.25 * inch, "name" : "4 in Round X-Contact Bearing (4.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_4_1_2 : {
+                    BearingDimensions.OD_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 5 * inch, "width" : 0.25 * inch, "name" : "4 1/2 in Round X-Contact Bearing (5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_5 : {
+                    BearingDimensions.OD_5_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 5.5 * inch, "width" : 0.25 * inch, "name" : "5 in Round X-Contact Bearing (5.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_5_1_2 : {
+                    BearingDimensions.OD_6_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 6 * inch, "width" : 0.25 * inch, "name" : "5 1/2 in Round X-Contact Bearing (6 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_6 : {
+                    BearingDimensions.OD_6_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 6.5 * inch, "width" : 0.25 * inch, "name" : "6 in Round X-Contact Bearing (6.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7 : {
+                    BearingDimensions.OD_7_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 7.5 * inch, "width" : 0.25 * inch, "name" : "7 in Round X-Contact Bearing (7.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7_1_2 : {
+                    BearingDimensions.OD_8_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 8 * inch, "width" : 0.25 * inch, "name" : "7 1/2 in Round X-Contact Bearing (8 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_8 : {
+                    BearingDimensions.OD_8_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 8.5 * inch, "width" : 0.25 * inch, "name" : "8 in Round X-Contact Bearing (8.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_9 : {
+                    BearingDimensions.OD_9_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 9.5 * inch, "width" : 0.25 * inch, "name" : "9 in Round X-Contact Bearing (9.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_10 : {
+                    BearingDimensions.OD_10_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 10.5 * inch, "width" : 0.25 * inch, "name" : "10 in Round X-Contact Bearing (10.5 in OD x 0.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.NEEDLE_ROLLER : {
+            BearingBore.ROUND : {
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_5_X_0_438 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.5 * inch, "width" : 0.438 * inch, "section" : [[0.3125 * inch, 0.0417 * inch], [0.3438 * inch, 0.0417 * inch], [0.3438 * inch, 0 * inch], [0.48 * inch, 0 * inch], [0.5 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "5/16 in Round Needle Roller Bearing (0.5 in OD x 0.438 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_X_0_375 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1 * inch, "width" : 0.375 * inch, "section" : [[0.75 * inch, 0.0417 * inch], [0.7917 * inch, 0.0417 * inch], [0.7917 * inch, 0 * inch], [0.98 * inch, 0 * inch], [1 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    },
+                    BearingDimensions.OD_1_X_0_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1 * inch, "width" : 0.5 * inch, "section" : [[0.75 * inch, 0.0417 * inch], [0.7917 * inch, 0.0417 * inch], [0.7917 * inch, 0 * inch], [0.98 * inch, 0 * inch], [1 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "3/4 in Round Needle Roller Bearing (1 in OD x 0.5 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7_8 : {
+                    BearingDimensions.OD_1_125_X_0_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.125 * inch, "width" : 0.5 * inch, "section" : [[0.875 * inch, 0.0417 * inch], [0.9167 * inch, 0.0417 * inch], [0.9167 * inch, 0 * inch], [1.105 * inch, 0 * inch], [1.125 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "7/8 in Round Needle Roller Bearing (1.125 in OD x 0.5 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.V_GROOVE : {
+            BearingBore.ROUND : {
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_1_21_X_0_437 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.21 * inch, "width" : 0.437 * inch, "section" : [[0.375 * inch, 0 * inch], [0.5 * inch, 0 * inch], [0.5 * inch, 0.01 * inch], [0.9 * inch, 0.01 * inch], [0.9 * inch, 0 * inch], [0.9992 * inch, 0 * inch], [1.21 * inch, 0.1053 * inch], [0.9835 * inch, 0.2185 * inch]], "sectionRecess" : 2, "name" : "3/8 in Round V-Groove Bearing (1.21 in OD x 0.437 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.LINEAR : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1_2 : {
+                    BearingDimensions.OD_0_875_X_1_25 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.875 * inch, "width" : 1.25 * inch, "section" : [[0.5 * inch, 0 * inch], [0.629 * inch, 0 * inch], [0.629 * inch, 0.037 * inch], [0.729 * inch, 0.037 * inch], [0.729 * inch, 0 * inch], [0.875 * inch, 0 * inch], [0.875 * inch, 0.1465 * inch], [0.838 * inch, 0.1465 * inch], [0.838 * inch, 0.1925 * inch], [0.875 * inch, 0.1925 * inch]], "sectionRecess" : 2, "name" : "1/2 in Round Linear Bearing (0.875 in OD x 1.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_0_625_X_0_875 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.625 * inch, "width" : 0.875 * inch, "section" : [[0.375 * inch, 0 * inch], [0.47 * inch, 0 * inch], [0.47 * inch, 0.025 * inch], [0.52 * inch, 0.025 * inch], [0.52 * inch, 0 * inch], [0.625 * inch, 0 * inch], [0.625 * inch, 0.12 * inch], [0.588 * inch, 0.12 * inch], [0.588 * inch, 0.16 * inch], [0.625 * inch, 0.16 * inch]], "sectionRecess" : 2, "name" : "3/8 in Round Linear Bearing (0.625 in OD x 0.875 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_25_X_1_625 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.25 * inch, "width" : 1.625 * inch, "section" : [[0.75 * inch, 0 * inch], [0.8125 * inch, 0 * inch], [0.8125 * inch, 0.0394 * inch], [1.0937 * inch, 0.0394 * inch], [1.0937 * inch, 0 * inch], [1.25 * inch, 0 * inch], [1.25 * inch, 0.2409 * inch], [1.176 * inch, 0.2409 * inch], [1.176 * inch, 0.2969 * inch], [1.25 * inch, 0.2969 * inch]], "sectionRecess" : 2, "name" : "3/4 in Round Linear Bearing (1.25 in OD x 1.625 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_5625_X_2_25 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.5625 * inch, "width" : 2.25 * inch, "section" : [[1 * inch, 0 * inch], [1.242 * inch, 0 * inch], [1.242 * inch, 0.067 * inch], [1.302 * inch, 0.067 * inch], [1.302 * inch, 0 * inch], [1.5625 * inch, 0 * inch], [1.5625 * inch, 0.248 * inch], [1.469 * inch, 0.248 * inch], [1.469 * inch, 0.316 * inch], [1.5625 * inch, 0.316 * inch]], "sectionRecess" : 2, "name" : "1 in Round Linear Bearing (1.5625 in OD x 2.25 in)", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
         BearingType.THRUST_BALL : {
             BearingBore.ROUND : {
                 BearingSize.IN_1_2 : {
@@ -1095,6 +1366,128 @@ export const BEARINGS = {
                 }
             }
         },
+        BearingType.X_CONTACT : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_375_X_0_188 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.375 * inch, "width" : 0.188 * inch, "name" : "1 in Round X-Contact Bearing (1.375 in OD x 0.188 in)", "vendor" : "WCP", "partNumber" : "WCP-1868", "url" : "https://wcproducts.com/products/wcp-1868", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_1_1_2 : {
+                    BearingDimensions.OD_1_875_X_0_188 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.875 * inch, "width" : 0.188 * inch, "name" : "1 1/2 in Round X-Contact Bearing (1.875 in OD x 0.188 in)", "vendor" : "WCP", "partNumber" : "WCP-1869", "url" : "https://wcproducts.com/products/wcp-1869", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_1_3_4 : {
+                    BearingDimensions.OD_2_125_X_0_188 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 2.125 * inch, "width" : 0.188 * inch, "name" : "1 3/4 in Round X-Contact Bearing (2.125 in OD x 0.188 in)", "vendor" : "WCP", "partNumber" : "WCP-1870", "url" : "https://wcproducts.com/products/wcp-1870", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_2 : {
+                    BearingDimensions.OD_2_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 2.5 * inch, "width" : 0.25 * inch, "name" : "2 in Round X-Contact Bearing (2.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-1871", "url" : "https://wcproducts.com/products/wcp-1871", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_2_1_2 : {
+                    BearingDimensions.OD_3_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3 * inch, "width" : 0.25 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-1503", "url" : "https://wcproducts.com/products/wcp-1503", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    },
+                    BearingDimensions.OD_3_125_X_0_313 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3.125 * inch, "width" : 0.313 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3.125 in OD x 0.313 in)", "vendor" : "WCP", "partNumber" : "WCP-1111", "url" : "https://wcproducts.com/products/wcp-1111", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3 : {
+                    BearingDimensions.OD_3_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3.5 * inch, "width" : 0.25 * inch, "name" : "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0357", "url" : "https://wcproducts.com/products/wcp-0357", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 3.5 * inch, "width" : 0.25 * inch, "name" : "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in, Sealed)", "vendor" : "WCP", "partNumber" : "WCP-0887", "url" : "https://wcproducts.com/products/wcp-0887", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_1_2 : {
+                    BearingDimensions.OD_4_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0037", "url" : "https://wcproducts.com/products/wcp-0037", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)", "vendor" : "WCP", "partNumber" : "WCP-0896", "url" : "https://wcproducts.com/products/wcp-0896", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_4 : {
+                    BearingDimensions.OD_4_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4.5 * inch, "width" : 0.25 * inch, "name" : "4 in Round X-Contact Bearing (4.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0216", "url" : "https://wcproducts.com/products/wcp-0216", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_4_1_2 : {
+                    BearingDimensions.OD_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 5 * inch, "width" : 0.25 * inch, "name" : "4 1/2 in Round X-Contact Bearing (5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-1557", "url" : "https://wcproducts.com/products/wcp-1557", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_5 : {
+                    BearingDimensions.OD_5_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 5.5 * inch, "width" : 0.25 * inch, "name" : "5 in Round X-Contact Bearing (5.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-2499", "url" : "https://wcproducts.com/products/wcp-2499", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_6 : {
+                    BearingDimensions.OD_6_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 6.5 * inch, "width" : 0.25 * inch, "name" : "6 in Round X-Contact Bearing (6.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0302", "url" : "https://wcproducts.com/products/wcp-0302", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7 : {
+                    BearingDimensions.OD_7_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 7.5 * inch, "width" : 0.25 * inch, "name" : "7 in Round X-Contact Bearing (7.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-2500", "url" : "https://wcproducts.com/products/wcp-2500", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_8 : {
+                    BearingDimensions.OD_8_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 8.5 * inch, "width" : 0.25 * inch, "name" : "8 in Round X-Contact Bearing (8.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0337", "url" : "https://wcproducts.com/products/wcp-0337", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_9 : {
+                    BearingDimensions.OD_9_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 9.5 * inch, "width" : 0.25 * inch, "name" : "9 in Round X-Contact Bearing (9.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-2501", "url" : "https://wcproducts.com/products/wcp-2501", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_10 : {
+                    BearingDimensions.OD_10_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 10.5 * inch, "width" : 0.25 * inch, "name" : "10 in Round X-Contact Bearing (10.5 in OD x 0.25 in)", "vendor" : "WCP", "partNumber" : "WCP-1045", "url" : "https://wcproducts.com/products/wcp-1045", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.NEEDLE_ROLLER : {
+            BearingBore.ROUND : {
+                BearingSize.IN_5_16 : {
+                    BearingDimensions.OD_0_5_X_0_438 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.5 * inch, "width" : 0.438 * inch, "section" : [[0.3125 * inch, 0.0417 * inch], [0.3438 * inch, 0.0417 * inch], [0.3438 * inch, 0 * inch], [0.48 * inch, 0 * inch], [0.5 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "5/16 in Round Needle Roller Bearing (0.5 in OD x 0.438 in)", "vendor" : "WCP", "partNumber" : "WCP-2114", "url" : "https://wcproducts.com/products/wcp-2114", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_X_0_375 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1 * inch, "width" : 0.375 * inch, "section" : [[0.75 * inch, 0.0417 * inch], [0.7917 * inch, 0.0417 * inch], [0.7917 * inch, 0 * inch], [0.98 * inch, 0 * inch], [1 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)", "vendor" : "WCP", "partNumber" : "WCP-0906", "url" : "https://wcproducts.com/products/wcp-0906", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.LINEAR : {
+            BearingBore.ROUND : {
+                BearingSize.IN_1_2 : {
+                    BearingDimensions.OD_0_875_X_1_25 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.875 * inch, "width" : 1.25 * inch, "section" : [[0.5 * inch, 0 * inch], [0.629 * inch, 0 * inch], [0.629 * inch, 0.037 * inch], [0.729 * inch, 0.037 * inch], [0.729 * inch, 0 * inch], [0.875 * inch, 0 * inch], [0.875 * inch, 0.1465 * inch], [0.838 * inch, 0.1465 * inch], [0.838 * inch, 0.1925 * inch], [0.875 * inch, 0.1925 * inch]], "sectionRecess" : 2, "name" : "1/2 in Round Linear Bearing (0.875 in OD x 1.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0245", "url" : "https://wcproducts.com/products/wcp-0245", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_0_625_X_0_875 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 0.625 * inch, "width" : 0.875 * inch, "section" : [[0.375 * inch, 0 * inch], [0.47 * inch, 0 * inch], [0.47 * inch, 0.025 * inch], [0.52 * inch, 0.025 * inch], [0.52 * inch, 0 * inch], [0.625 * inch, 0 * inch], [0.625 * inch, 0.12 * inch], [0.588 * inch, 0.12 * inch], [0.588 * inch, 0.16 * inch], [0.625 * inch, 0.16 * inch]], "sectionRecess" : 2, "name" : "3/8 in Round Linear Bearing (0.625 in OD x 0.875 in)", "vendor" : "WCP", "partNumber" : "WCP-0244", "url" : "https://wcproducts.com/products/wcp-0244", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_25_X_1_625 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.25 * inch, "width" : 1.625 * inch, "section" : [[0.75 * inch, 0 * inch], [0.8125 * inch, 0 * inch], [0.8125 * inch, 0.0394 * inch], [1.0937 * inch, 0.0394 * inch], [1.0937 * inch, 0 * inch], [1.25 * inch, 0 * inch], [1.25 * inch, 0.2409 * inch], [1.176 * inch, 0.2409 * inch], [1.176 * inch, 0.2969 * inch], [1.25 * inch, 0.2969 * inch]], "sectionRecess" : 2, "name" : "3/4 in Round Linear Bearing (1.25 in OD x 1.625 in)", "vendor" : "WCP", "partNumber" : "WCP-1910", "url" : "https://wcproducts.com/products/wcp-1910", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_1 : {
+                    BearingDimensions.OD_1_5625_X_2_25 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.5625 * inch, "width" : 2.25 * inch, "section" : [[1 * inch, 0 * inch], [1.242 * inch, 0 * inch], [1.242 * inch, 0.067 * inch], [1.302 * inch, 0.067 * inch], [1.302 * inch, 0 * inch], [1.5625 * inch, 0 * inch], [1.5625 * inch, 0.248 * inch], [1.469 * inch, 0.248 * inch], [1.469 * inch, 0.316 * inch], [1.5625 * inch, 0.316 * inch]], "sectionRecess" : 2, "name" : "1 in Round Linear Bearing (1.5625 in OD x 2.25 in)", "vendor" : "WCP", "partNumber" : "WCP-0246", "url" : "https://wcproducts.com/products/wcp-0246", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
         BearingType.THRUST_BALL : {
             BearingBore.ROUND : {
                 BearingSize.MM_8 : {
@@ -1225,6 +1618,15 @@ export const BEARINGS = {
                 }
             }
         },
+        BearingType.X_CONTACT : {
+            BearingBore.ROUND : {
+                BearingSize.IN_3_1_2 : {
+                    BearingDimensions.OD_4_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)", "vendor" : "AndyMark", "partNumber" : "am-5231", "url" : "https://andymark.com/products/sds-3-5-in-id-4-in-od-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
         BearingType.THRUST_NEEDLE : {
             BearingBore.ROUND : {
                 BearingSize.IN_5_16 : {
@@ -1277,6 +1679,24 @@ export const BEARINGS = {
                 BearingSize.MM_35 : {
                     BearingDimensions.MM_47_X_7 : {
                         BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "name" : "35 mm Round Radial Bearing (47 mm OD x 7 mm)", "vendor" : "REV", "partNumber" : "REV-29-3296", "url" : "https://www.revrobotics.com/maxspline-shaft-bearing-blocks/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.NEEDLE_ROLLER : {
+            BearingBore.ROUND : {
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_X_0_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1 * inch, "width" : 0.5 * inch, "section" : [[0.75 * inch, 0.0417 * inch], [0.7917 * inch, 0.0417 * inch], [0.7917 * inch, 0 * inch], [0.98 * inch, 0 * inch], [1 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "3/4 in Round Needle Roller Bearing (1 in OD x 0.5 in)", "vendor" : "REV", "partNumber" : "REV-21-2386", "url" : "https://www.revrobotics.com/ION-Bearings/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.V_GROOVE : {
+            BearingBore.ROUND : {
+                BearingSize.IN_3_8 : {
+                    BearingDimensions.OD_1_21_X_0_437 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 1.21 * inch, "width" : 0.437 * inch, "section" : [[0.375 * inch, 0 * inch], [0.5 * inch, 0 * inch], [0.5 * inch, 0.01 * inch], [0.9 * inch, 0.01 * inch], [0.9 * inch, 0 * inch], [0.9992 * inch, 0 * inch], [1.21 * inch, 0.1053 * inch], [0.9835 * inch, 0.2185 * inch]], "sectionRecess" : 2, "name" : "3/8 in Round V-Groove Bearing (1.21 in OD x 0.437 in)", "vendor" : "REV", "partNumber" : "REV-29-1014", "url" : "https://www.revrobotics.com/ION-Bearings/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }
@@ -1355,6 +1775,82 @@ export const BEARINGS = {
                 BearingSize.MM_35 : {
                     BearingDimensions.MM_47_X_7 : {
                         BearingSeal.SHIELDED : { "outerDiameter" : 47 * millimeter, "width" : 7 * millimeter, "name" : "35 mm Round Radial Bearing (47 mm OD x 7 mm)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0064", "url" : "https://www.thethriftybot.com/products/qty-2-radial-35mm-x-47mm-ball-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.X_CONTACT : {
+            BearingBore.ROUND : {
+                BearingSize.IN_2_1_2 : {
+                    BearingDimensions.OD_3_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3 * inch, "width" : 0.25 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0039", "url" : "https://www.thethriftybot.com/products/3-od-x-2-5-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 3 * inch, "width" : 0.25 * inch, "name" : "2 1/2 in Round X-Contact Bearing (3 in OD x 0.25 in, Sealed)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0115", "url" : "https://www.thethriftybot.com/products/sealed-3-od-x-2-5-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3 : {
+                    BearingDimensions.OD_3_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 3.5 * inch, "width" : 0.25 * inch, "name" : "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0026", "url" : "https://www.thethriftybot.com/products/3-5-od-x-3-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 3.5 * inch, "width" : 0.25 * inch, "name" : "3 in Round X-Contact Bearing (3.5 in OD x 0.25 in, Sealed)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0114", "url" : "https://www.thethriftybot.com/products/sealed-3-5-od-x-3-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_3_1_2 : {
+                    BearingDimensions.OD_4_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0003", "url" : "https://www.thethriftybot.com/products/4-od-x-3-5-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] },
+                        BearingSeal.SEALED : { "outerDiameter" : 4 * inch, "width" : 0.25 * inch, "name" : "3 1/2 in Round X-Contact Bearing (4 in OD x 0.25 in, Sealed)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0050", "url" : "https://www.thethriftybot.com/products/sealed-4-od-x-3-5-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_4 : {
+                    BearingDimensions.OD_4_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 4.5 * inch, "width" : 0.25 * inch, "name" : "4 in Round X-Contact Bearing (4.5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0091", "url" : "https://www.thethriftybot.com/products/4-5-od-x-4-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_4_1_2 : {
+                    BearingDimensions.OD_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 5 * inch, "width" : 0.25 * inch, "name" : "4 1/2 in Round X-Contact Bearing (5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0467", "url" : "https://www.thethriftybot.com/products/5-od-x-4-5-id-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_5 : {
+                    BearingDimensions.OD_5_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 5.5 * inch, "width" : 0.25 * inch, "name" : "5 in Round X-Contact Bearing (5.5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0468", "url" : "https://www.thethriftybot.com/products/5-5-od-x-5-0-id-x-25-x-contact-bearing-copy", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_5_1_2 : {
+                    BearingDimensions.OD_6_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 6 * inch, "width" : 0.25 * inch, "name" : "5 1/2 in Round X-Contact Bearing (6 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0329", "url" : "https://www.thethriftybot.com/products/6-x-5-5-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_6 : {
+                    BearingDimensions.OD_6_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 6.5 * inch, "width" : 0.25 * inch, "name" : "6 in Round X-Contact Bearing (6.5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0328", "url" : "https://www.thethriftybot.com/products/6-5-x-6-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7 : {
+                    BearingDimensions.OD_7_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 7.5 * inch, "width" : 0.25 * inch, "name" : "7 in Round X-Contact Bearing (7.5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0327", "url" : "https://www.thethriftybot.com/products/7-5-x-7-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7_1_2 : {
+                    BearingDimensions.OD_8_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 8 * inch, "width" : 0.25 * inch, "name" : "7 1/2 in Round X-Contact Bearing (8 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0362", "url" : "https://www.thethriftybot.com/products/8-x-7-5-x-25-x-contact", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_8 : {
+                    BearingDimensions.OD_8_5_X_0_25 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 8.5 * inch, "width" : 0.25 * inch, "name" : "8 in Round X-Contact Bearing (8.5 in OD x 0.25 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0363", "url" : "https://www.thethriftybot.com/products/8-5-x-8-x-25-x-contact-bearing", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                }
+            }
+        },
+        BearingType.NEEDLE_ROLLER : {
+            BearingBore.ROUND : {
+                BearingSize.IN_3_4 : {
+                    BearingDimensions.OD_1_X_0_375 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1 * inch, "width" : 0.375 * inch, "section" : [[0.75 * inch, 0.0417 * inch], [0.7917 * inch, 0.0417 * inch], [0.7917 * inch, 0 * inch], [0.98 * inch, 0 * inch], [1 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "3/4 in Round Needle Roller Bearing (1 in OD x 0.375 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0099", "url" : "https://www.thethriftybot.com/products/qty-10-75-id-x-1-od-x-375-wd-needle-roller-bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
+                    }
+                },
+                BearingSize.IN_7_8 : {
+                    BearingDimensions.OD_1_125_X_0_5 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 1.125 * inch, "width" : 0.5 * inch, "section" : [[0.875 * inch, 0.0417 * inch], [0.9167 * inch, 0.0417 * inch], [0.9167 * inch, 0 * inch], [1.105 * inch, 0 * inch], [1.125 * inch, 0.01 * inch]], "sectionRecess" : 0, "name" : "7/8 in Round Needle Roller Bearing (1.125 in OD x 0.5 in)", "vendor" : "ThriftyBot", "partNumber" : "TTB-0081", "url" : "https://www.thethriftybot.com/products/qty-10-75-id-x-1-125-od-x-5-wd-needle-roller-bearings", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FRC] }
                     }
                 }
             }
@@ -1912,6 +2408,43 @@ export const BEARINGS = {
                 BearingSize.MM_120 : {
                     BearingDimensions.MM_136_X_8 : {
                         BearingSeal.SHIELDED : { "outerDiameter" : 136 * millimeter, "width" : 8 * millimeter, "name" : "120 mm Round Radial Bearing (136 mm OD x 8 mm)", "vendor" : "goBILDA", "partNumber" : "1600-0001-0120", "url" : "https://www.gobilda.com/120mm-non-flanged-ball-bearing-136mm-od-8mm-thickness/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                }
+            }
+        },
+        BearingType.V_GROOVE : {
+            BearingBore.ROUND : {
+                BearingSize.MM_4 : {
+                    BearingDimensions.MM_10_5_X_6 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 10.5 * millimeter, "width" : 6 * millimeter, "section" : [[4 * millimeter, 0 * millimeter], [5.2 * millimeter, 0 * millimeter], [5.2 * millimeter, 0.29 * millimeter], [8.17 * millimeter, 0.29 * millimeter], [8.17 * millimeter, 0 * millimeter], [10.5 * millimeter, 0 * millimeter], [10.5 * millimeter, 0.7 * millimeter], [8.68 * millimeter, 2.81 * millimeter]], "sectionRecess" : 2, "name" : "4 mm Round V-Groove Bearing (10.5 mm OD x 6 mm)", "vendor" : "goBILDA", "partNumber" : "1609-0610-0004", "url" : "https://www.gobilda.com/1609-series-v-groove-bearing-4mm-id-x-10-5mm-od-6mm-thickness-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_13_X_6 : {
+                        BearingSeal.SHIELDED : { "outerDiameter" : 13 * millimeter, "width" : 6 * millimeter, "section" : [[4 * millimeter, 0 * millimeter], [5.2 * millimeter, 0 * millimeter], [5.2 * millimeter, 0.29 * millimeter], [8.17 * millimeter, 0.29 * millimeter], [8.17 * millimeter, 0 * millimeter], [13 * millimeter, 0 * millimeter], [13 * millimeter, 0.8 * millimeter], [8.6 * millimeter, 3 * millimeter]], "sectionRecess" : 2, "name" : "4 mm Round V-Groove Bearing (13 mm OD x 6 mm)", "vendor" : "goBILDA", "partNumber" : "1609-0613-0004", "url" : "https://www.gobilda.com/1609-series-v-groove-bearing-4mm-id-x-13mm-od-6mm-thickness-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                }
+            }
+        },
+        BearingType.LINEAR : {
+            BearingBore.ROUND : {
+                BearingSize.MM_6 : {
+                    BearingDimensions.MM_12_X_35 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 12 * millimeter, "width" : 35 * millimeter, "section" : [[6 * millimeter, 0 * millimeter], [12 * millimeter, 0 * millimeter]], "name" : "6 mm Round Linear Bearing (12 mm OD x 35 mm)", "vendor" : "goBILDA", "partNumber" : "1612-0612-0035", "url" : "https://www.gobilda.com/6mm-id-linear-ball-bearing-12mm-od-35mm-length-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_8 : {
+                    BearingDimensions.MM_15_X_24 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 15 * millimeter, "width" : 24 * millimeter, "section" : [[8 * millimeter, 0 * millimeter], [15 * millimeter, 0 * millimeter]], "name" : "8 mm Round Linear Bearing (15 mm OD x 24 mm)", "vendor" : "goBILDA", "partNumber" : "1612-0815-0024", "url" : "https://www.gobilda.com/8mm-id-linear-ball-bearing-15mm-od-24mm-length-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_15_X_45 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 15 * millimeter, "width" : 45 * millimeter, "section" : [[8 * millimeter, 0 * millimeter], [15 * millimeter, 0 * millimeter]], "name" : "8 mm Round Linear Bearing (15 mm OD x 45 mm)", "vendor" : "goBILDA", "partNumber" : "1612-0815-0045", "url" : "https://www.gobilda.com/8mm-id-linear-ball-bearing-15mm-od-45mm-length-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    }
+                },
+                BearingSize.MM_12 : {
+                    BearingDimensions.MM_21_X_30 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 30 * millimeter, "section" : [[12 * millimeter, 0 * millimeter], [21 * millimeter, 0 * millimeter]], "name" : "12 mm Round Linear Bearing (21 mm OD x 30 mm)", "vendor" : "goBILDA", "partNumber" : "1612-1221-0030", "url" : "https://www.gobilda.com/12mm-id-linear-ball-bearing-21mm-od-30mm-length-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
+                    },
+                    BearingDimensions.MM_21_X_57 : {
+                        BearingSeal.OPEN : { "outerDiameter" : 21 * millimeter, "width" : 57 * millimeter, "section" : [[12 * millimeter, 0 * millimeter], [21 * millimeter, 0 * millimeter]], "name" : "12 mm Round Linear Bearing (21 mm OD x 57 mm)", "vendor" : "goBILDA", "partNumber" : "1612-1221-0057", "url" : "https://www.gobilda.com/12mm-id-linear-ball-bearing-21mm-od-57mm-length-2-pack/", "material" : STEEL, "appearance" : STEEL_GRAY, "catalogs" : [BearingCatalog.FTC] }
                     }
                 }
             }

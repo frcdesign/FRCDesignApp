@@ -28,6 +28,7 @@ import { withSafeLinks } from "../safe-links";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
+    apiPut: vi.fn(),
     apiGet: vi.fn<(path: string) => Promise<unknown>>(
         () => new Promise(() => undefined)
     ),
@@ -40,6 +41,7 @@ vi.mock("../../../lib/api-client", () => ({
     apiGet: mocks.apiGet,
     apiGetGzipped: mocks.apiGetGzipped,
     apiPost: mocks.apiPost,
+    apiPut: mocks.apiPut,
     apiDelete: vi.fn()
 }));
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
@@ -63,6 +65,7 @@ const { StudioList } = await import("./studio-list");
 const { NewRobotForm } = await import("./new-robot-form");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
+const { VersionList } = await import("./version-list");
 const { ConnectAgent } = await import("../../agents/components/connect-agent");
 
 afterEach(() => {
@@ -321,6 +324,97 @@ it("replies to a comment on a hosted robot, for its team alone", async () => {
         body: { text: "Done", status: "resolved" }
     });
     await screen.findByText("Resolved");
+});
+
+describe("versions", () => {
+    const versions = [
+        { number: 3, at: "2026-03-01T00:00:00Z" },
+        { number: 2, name: "Week 1", at: "2026-02-01T00:00:00Z" }
+    ];
+    const renderVersions = (canManage: boolean) => {
+        mocks.apiGet.mockResolvedValue({ versions });
+        renderWithProviders(
+            <VersionList studioId="one" canManage={canManage} />,
+            client()
+        );
+    };
+    const openMenu = async (row: number) =>
+        userEvent.click(screen.getAllByTitle("View options")[row]);
+
+    it("brings an earlier one back, and offers neither that nor deleting for the current", async () => {
+        renderVersions(true);
+        await screen.findByText("Week 1");
+        await openMenu(0);
+        await screen.findByText("Rename");
+        expect(screen.queryByText("Restore")).toBeNull();
+        expect(screen.queryByText("Delete version")).toBeNull();
+        await userEvent.keyboard("{Escape}");
+        mocks.apiPost.mockResolvedValue({ versions });
+        await openMenu(1);
+        await userEvent.click(await screen.findByText("Restore"));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/studios/one/versions", {
+            body: { from: 2 }
+        });
+    });
+
+    it("are renamed in the list", async () => {
+        renderVersions(true);
+        await screen.findByText("Week 1");
+        await openMenu(1);
+        await userEvent.click(await screen.findByText("Rename"));
+        // Longer than the menu takes to give its focus back
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await userEvent.keyboard("{Control>}a{/Control}Week one{Enter}");
+        expect(mocks.apiPut).toHaveBeenCalledWith("/studios/one/versions/2", {
+            body: { name: "Week one" }
+        });
+    });
+
+    it("are only opened by somebody who can't change them", async () => {
+        renderVersions(false);
+        await screen.findByText("Version 3");
+        await openMenu(1);
+        await screen.findByText("Open");
+        expect(screen.queryByText("Rename")).toBeNull();
+        expect(screen.queryByText("Restore")).toBeNull();
+    });
+
+    it("show an earlier robot without its comments, and the way back", async () => {
+        mocks.apiGet.mockResolvedValueOnce({
+            ...versions[1],
+            documents: [
+                { file: "a.json", name: "Robot", scene: "old", report: "r" }
+            ]
+        });
+        mocks.apiGet.mockImplementation((path) =>
+            path.endsWith("/files/old")
+                ? Promise.resolve({
+                      name: "Robot",
+                      units: "in",
+                      poses: ["start"],
+                      models: [],
+                      parts: [],
+                      assemblies: [],
+                      folders: [],
+                      packs: []
+                  })
+                : new Promise(() => undefined)
+        );
+        const studio = { ...robot("one"), documents: [], canComment: true };
+        renderWithProviders(
+            <HostedRobot studio={studio} link={undefined} version={2} />,
+            client()
+        );
+        await screen.findByText("You're viewing Week 1.");
+        expect(screen.queryByText("Comments")).toBeNull();
+        await userEvent.click(
+            screen.getByRole("button", { name: "Back to current" })
+        );
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: "/studio/$studioId",
+            params: { studioId: "one" }
+        });
+    });
 });
 
 it("connects an agent only once someone chooses to", async () => {

@@ -1,5 +1,9 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
-import { ShareNetworkIcon } from "@phosphor-icons/react";
+import {
+    ClockCounterClockwiseIcon,
+    type Icon,
+    ShareNetworkIcon
+} from "@phosphor-icons/react";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { teamLabel } from "@backend/features/teams/contract";
@@ -12,7 +16,7 @@ import {
 } from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
 import { m } from "../../../paraglide/messages";
-import { openShare } from "../open-modals";
+import { openShare, openVersions } from "../open-modals";
 import { useStudioQuery } from "../queries";
 
 /** The brand, then where in Studio this is, and the robot's sharing for whoever can change it. */
@@ -33,6 +37,7 @@ export function StudioNavbar(): ReactNode {
                 {studioId && <RobotName studioId={studioId} />}
             </Group>
             <Group gap="xs" ml="auto" className={styles.noShrink}>
+                {studioId && <VersionsButton studioId={studioId} />}
                 {studioId && <ShareButton studioId={studioId} />}
                 <SettingsControls />
             </Group>
@@ -59,22 +64,54 @@ function RobotName(props: RobotProps): ReactNode {
     );
 }
 
+/** For the robot's team, once it has one. */
+function VersionsButton(props: RobotProps): ReactNode {
+    const { studioId } = props;
+    const { link } = useSearch({ strict: false });
+    const { data: studio } = useStudioQuery(studioId, link);
+    if (!studio?.team || !studio.canComment || !studio.published) return null;
+    return (
+        <NavbarButton
+            label={m.studioVersions()}
+            icon={ClockCounterClockwiseIcon}
+            onClick={() => openVersions(studioId, studio.manage !== undefined)}
+        />
+    );
+}
+
 function ShareButton(props: RobotProps): ReactNode {
     const { studioId } = props;
     const { link } = useSearch({ strict: false });
     const { data: studio } = useStudioQuery(studioId, link);
-    const isNarrow = useIsNarrow();
     if (!studio?.manage) return null;
-    // Its words would leave no room for the robot's name
+    return (
+        <NavbarButton
+            label={m.studioShare()}
+            icon={ShareNetworkIcon}
+            onClick={() => openShare(studioId, link)}
+        />
+    );
+}
+
+interface NavbarButtonProps {
+    label: string;
+    icon: Icon;
+    onClick: () => void;
+}
+
+/** An icon alone on a phone, where words would leave no room for the robot's name. */
+function NavbarButton(props: NavbarButtonProps): ReactNode {
+    const { label, icon: ButtonIcon, onClick } = props;
+    const isNarrow = useIsNarrow();
     if (isNarrow) {
         return (
             <ActionIcon
-                title={m.studioShare()}
+                title={label}
                 my="auto"
                 size="input-sm"
-                onClick={() => openShare(studioId, link)}
+                onClick={onClick}
             >
-                <ShareNetworkIcon size={IconSize.CONTROL} />
+                <ButtonIcon size={IconSize.CONTROL} />
             </ActionIcon>
         );
     }
@@ -82,10 +119,10 @@ function ShareButton(props: RobotProps): ReactNode {
         <Button
             my="auto"
             size="compact-sm"
-            leftSection={<ShareNetworkIcon />}
-            onClick={() => openShare(studioId, link)}
+            leftSection={<ButtonIcon />}
+            onClick={onClick}
         >
-            {m.studioShare()}
+            {label}
         </Button>
     );
 }

@@ -21,7 +21,7 @@ it.
    - errors, warnings, and info messages: the message, when it's shown, what it highlights, and the closest std error
      (a "Closest std error" column: see the style guide's "Model errors on std's"). `fs check` reports a message here
      which the feature doesn't show, so write each out in full, several in a row separated by ` / `, with values in
-     angle brackets: `The <name> has no length.`;
+     angle brackets: `The <name> has no length.`. A part set's writeup needn't list its messages;
    - part names and other properties it sets.
 4. **How it works**: enough to audit its data flow and execution order without reading every line:
    - the order things run in when the feature regenerates (editing logic, body, manipulator change function), and

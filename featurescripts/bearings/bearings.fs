@@ -8,17 +8,18 @@ import(path : "core/robotProperties.fs", version : "");
 export import(path : "bearings/bearingTables.gen.fs", version : "");
 
 /**
- * FRCDesign's library bearings, generated for FRCDesignApp: flanged, radial, and thrust bearings. They're made in a Part
+ * FRCDesign's library bearings, generated for FRCDesignApp: flanged, radial, X-contact, needle roller, V-groove, linear,
+ * and thrust bearings. They're made in a Part
  * Studio whose configuration sets every parameter and offers only what's made (see bearingTables.ts), so this dialog is
  * rarely seen: a flat list of enums, with no conditions, which the configuration filters. Each Part Studio fixes the
  * Catalog to its own, and the feature looks the bearing up in that catalog's alone, so an input its configuration hides
  * resolves to the one bearing that studio makes there.
  *
  * Each bearing is built along the Z axis, with a mate connector at the origin pointing out of the hole it sits in: a
- * flanged bearing's flange is above the origin, and the rest of it below; a radial bearing is below, its
+ * flanged bearing's flange is above the origin, and the rest of it below; any other but a thrust bearing is below, its
  * top face at the origin. Each points out of the part it's on, as do the ones on its top and bottom faces, where what's
- * stacked on its shaft sits against it: a flange's top points up, and any bearing's bottom down. A radial bearing's top
- * is where it seats, so it has no other. A thrust bearing lies on a face, not in a hole: it's above the origin, its
+ * stacked on its shaft sits against it: a flange's top points up, and any bearing's bottom down. An unflanged bearing's
+ * top is where it seats, so it has no other. A thrust bearing lies on a face, not in a hole: it's above the origin, its
  * bottom face there.
  *
  * Every ball bearing's colors are the same, as WCP's models color them, whatever its vendor's: steel grey races, and
@@ -90,13 +91,15 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
         const bearing = choices.made;
         const boreShape = BEARING_BORES[definition.bore][definition.size];
         const isThrust = isThrustBearing(definition.bearingType);
+        const hasSection = bearing.section != undefined;
 
         // 1. Revolve its races, from the axis out, with the shields or seals between them recessed; or a thrust bearing's
-        // washers and cage, around its bore
+        // washers and cage, or another's own section, around its bore
         const sketchId = id + "profile";
         const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
-        const points = isThrust ? thrustProfile(bearing, boreRadius(boreShape), definition.bearingType) :
-            bearingProfile(bearing, boreRadius(boreShape), definition.bearingType);
+        const points = hasSection ? sectionProfile(bearing) :
+            (isThrust ? thrustProfile(bearing, boreRadius(boreShape), definition.bearingType) :
+                bearingProfile(bearing, boreRadius(boreShape), definition.bearingType));
         skPolyline(sketch, "profile", { "points" : points });
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
@@ -107,8 +110,9 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
         const body = qCreatedBy(id + "revolve", EntityType.BODY);
 
         // 2. Cut its bore through
-        const bottom = isThrust ? 0 * meter : points[0][1];
-        if (!isThrust)
+        const isFlanged = definition.bearingType == BearingType.FLANGED;
+        const bottom = isThrust ? 0 * meter : ((isFlanged ? bearing.flangeThickness : 0 * meter) - bearing.width);
+        if (!isThrust && !hasSection)
         {
             cutBore(context, id + "bore", body, boreShape, bottom, bearing.width);
         }
@@ -118,7 +122,7 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
-        if (definition.bearingType != BearingType.RADIAL)
+        if (isThrust || isFlanged)
         {
             opMateConnector(context, id + "topMateConnector", {
                         "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, bottom + bearing.width), X_DIRECTION, Z_DIRECTION),
@@ -140,6 +144,17 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
                     return qOwnedByBody(body, EntityType.FACE)->qContainsPoint(vector(point[0], 0 * meter, point[1]));
                 });
             setProperty(context, { "entities" : qUnion(cage), "propertyType" : PropertyType.APPEARANCE, "value" : BEARING_RECESS });
+        }
+        else if (hasSection)
+        {
+            if (bearing.sectionRecess != undefined)
+            {
+                // Its shields, seals, or rollers, at each end: a profile's points run from its top to its bottom
+                const index = bearing.sectionRecess;
+                const faces = qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.PLANE);
+                const recesses = qUnion([faces->qContainsPoint(sealPoint(points, index + 1)), faces->qContainsPoint(sealPoint(points, size(points) - 2 - index))]);
+                setProperty(context, { "entities" : recesses, "propertyType" : PropertyType.APPEARANCE, "value" : BEARING_RECESS });
+            }
         }
         else if (definition.seal == BearingSeal.SHIELDED || definition.seal == BearingSeal.SEALED)
         {
@@ -262,6 +277,28 @@ export function bearingProfile(bearing is map, boreRadius is ValueWithUnits, bea
                 [vector(outer, outerTop), vector(outer, outerTop - recess), vector(inner, outerTop - recess),
                     vector(inner, top), vector(zero, top), vector(zero, bottom)]
             ]);
+}
+
+/**
+ * The section of a bearing whose table gives it (`section`: diameters, each with how far in from its face it is, from its
+ * bore out and then in to its middle), revolved about the axis, below the origin: its points from its top at its bore,
+ * around to its bottom there, and closed.
+ */
+export function sectionProfile(bearing is map) returns array
+{
+    var upper = [];
+    var lower = [];
+    for (var point in bearing.section)
+    {
+        const radius = point[0] / 2;
+        upper = append(upper, vector(radius, -point[1]));
+        // Its middle's is in both halves
+        if (!tolerantEquals(point[1], bearing.width / 2))
+        {
+            lower = append(lower, vector(radius, point[1] - bearing.width));
+        }
+    }
+    return concatenateArrays([upper, reverse(lower), [upper[0]]]);
 }
 
 /** Whether a bearing takes a load along its shaft, lying on a face. */

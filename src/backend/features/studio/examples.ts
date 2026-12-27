@@ -1,5 +1,7 @@
 /** The example robots, which `scripts/studio-examples.ts` puts among the app's static files. */
 import type { AppContext } from "../../lib/context";
+import { AccessLevel, isWithinAccessLevel } from "../auth/access-level";
+import { DEFAULT_LIBRARY } from "../library/library-id";
 import { getRequiredParam } from "../teams/guards";
 import {
     exampleFilePath,
@@ -39,11 +41,20 @@ export function toExampleSummary(example: StudioExample): StudioSummary {
     return { id, name, isPublic: true, published: publishedOf(manifest) };
 }
 
-export function toExampleOut(example: StudioExample): StudioOut {
+/** The owner and the main library's admins, since an example has no team. */
+export async function canCommentOnExamples(c: AppContext): Promise<boolean> {
+    const level = await c.var.getAccessLevel(DEFAULT_LIBRARY);
+    return isWithinAccessLevel(AccessLevel.ADMIN, level);
+}
+
+export async function toExampleOut(
+    c: AppContext,
+    example: StudioExample
+): Promise<StudioOut> {
     return {
         ...toExampleSummary(example),
         documents: example.manifest.documents,
-        canComment: false
+        canComment: await canCommentOnExamples(c)
     };
 }
 

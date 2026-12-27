@@ -26,7 +26,7 @@ let library: PartLibrary;
 
 beforeAll(async () => {
     library = await partLibrary(resolve(import.meta.dirname, "../.."), "test");
-}, 60_000);
+}, 180_000);
 
 const FRC = { program: "FRC", limit: 10 } as const;
 

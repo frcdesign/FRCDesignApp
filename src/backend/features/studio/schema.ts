@@ -1,6 +1,7 @@
 import {
     index,
     integer,
+    primaryKey,
     sqliteTable,
     text,
     uniqueIndex
@@ -11,7 +12,7 @@ import type {
     NewComment
 } from "../../../../skill/src/assembly/comment.ts";
 import { teams } from "../../db/schema";
-import type { StudioManifest } from "./contract";
+import type { StudioManifest, StudioSource } from "./contract";
 
 /** A robot hosted for a team. Its files are in R2, under its id; see `files.ts`. */
 export const studios = sqliteTable(
@@ -36,6 +37,7 @@ export const studios = sqliteTable(
         uploadKeyHash: text("upload_key_hash").notNull(),
         // Who made that key, whom a publish is counted for.
         uploadKeyBy: text("upload_key_by").notNull(),
+        // Its newest version's.
         manifest: text("manifest", { mode: "json" }).$type<StudioManifest>(),
         publishedAt: integer("published_at", { mode: "timestamp_ms" })
     },
@@ -46,14 +48,36 @@ export const studios = sqliteTable(
     ]
 );
 
+/** A robot as it was published once, or copied from an earlier one. Only its name ever changes. */
+export const studioVersions = sqliteTable(
+    "studio_versions",
+    {
+        studioId: text("studio_id")
+            .notNull()
+            .references(() => studios.id, { onDelete: "cascade" }),
+        // From 1, and never used again.
+        number: integer("number").notNull(),
+        name: text("name"),
+        createdBy: text("created_by").notNull(),
+        createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+        manifest: text("manifest", { mode: "json" })
+            .$type<StudioManifest>()
+            .notNull(),
+        // Null for one published before these were kept.
+        source: text("source", { mode: "json" }).$type<StudioSource>(),
+        // Every stored file it needs, by hash, its source's included.
+        files: text("files", { mode: "json" }).$type<string[]>().notNull()
+    },
+    (t) => [primaryKey({ columns: [t.studioId, t.number] })]
+);
+
 /** A comment on one of a robot's assemblies. Its picture is in R2; see `comments.ts`. */
 export const studioComments = sqliteTable(
     "studio_comments",
     {
         id: text("id").primaryKey(),
-        studioId: text("studio_id")
-            .notNull()
-            .references(() => studios.id, { onDelete: "cascade" }),
+        // No reference, since it can be an example's id, which has no row.
+        studioId: text("studio_id").notNull(),
         // The assembly it's on, as the manifest names it.
         file: text("file").notNull(),
         status: text("status").$type<Comment["status"]>().notNull(),

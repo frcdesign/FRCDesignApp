@@ -45,6 +45,7 @@ import { studioAgentRoutes } from "./features/studio/agent-routes";
 import { studioCommentRoutes } from "./features/studio/comment-routes";
 import { studioRoutes } from "./features/studio/routes";
 import { studioUploadRoutes } from "./features/studio/upload-routes";
+import { studioVersionRoutes } from "./features/studio/version-routes";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -96,6 +97,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["studio", studioRoutes],
     ["studio", studioUploadRoutes],
     ["studio", studioCommentRoutes],
+    ["studio", studioVersionRoutes],
     ["studio", studioAgentRoutes],
     ["studio", agentRoutes]
 ];

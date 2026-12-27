@@ -112,6 +112,12 @@ export function testSocketsStayInsideTheirHeads()
     {
         for (var headType, head in SCREW_HEADS[sizeId])
         {
+            if (headType == ScrewHead.ULTRA_LOW)
+            {
+                // Into its shank, which it's narrower than
+                expectTrue(head.socketSize / sqrt(3) < spec.majorDiameter / 2, "Socket wider than its shank");
+                continue;
+            }
             const height = headType == ScrewHead.FLAT ? flatHeadDepth(spec, head) : head.headHeight;
             expectTrue(socketDepth(spec, head, headType) < height, "Socket deeper than its head");
         }

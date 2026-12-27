@@ -12,6 +12,9 @@ export type Units = AssemblyFile["units"];
 export type Run = NonNullable<AssemblyFile["runs"]>[string];
 /** A run as a part of its own, which goes where its pulleys are. */
 export type RunEntry = Run & z.infer<z.ZodObject<typeof place>>;
+export type EnergyChain = NonNullable<AssemblyFile["energyChains"]>[string];
+/** An energy chain as a part of its own, which goes where its ends are. */
+export type EnergyChainEntry = EnergyChain & z.infer<z.ZodObject<typeof place>>;
 
 const positive = z.number().positive();
 const point2 = z.tuple([z.number(), z.number()]);
@@ -71,8 +74,24 @@ const place = {
     moves: z
         .strictObject({
             type: z.enum(["slide", "turn"]),
-            axis: z.enum(["x", "y", "z"]).default("z")
+            axis: z.enum(["x", "y", "z"]).default("z"),
+            /** How far it can go each way, as in a pose. As far as the poses take it without. */
+            range: z
+                .tuple([z.number(), z.number()])
+                .refine(
+                    ([from, to]) => from <= 0 && to >= 0 && from < to,
+                    "a range goes from 0 or less to 0 or more"
+                )
+                .optional(),
+            /** The part that takes it along, and how far it goes for each of that one's. */
+            follows: z
+                .strictObject({ part: z.string(), ratio: z.number() })
+                .optional()
         })
+        .refine(
+            ({ range, follows }) => !range || !follows,
+            "what it follows has the range"
+        )
         .optional(),
     /** Parts it's welded, glued or pressed to. */
     fixedTo: z.array(z.string()).optional(),
@@ -597,6 +616,30 @@ const run = z.strictObject({
     buy
 });
 
+const energyChain = z.strictObject({
+    /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
+    from: z.string(),
+    to: z.string(),
+    links: z.int().min(4),
+    /** From one link to the next. */
+    pitch: positive,
+    /** Its bend radius, to the middle of its links. */
+    bend: positive,
+    /** Across a link, then its height, from outside. */
+    size: z.tuple([positive, positive]),
+    /** The whole chain's. */
+    massLb: positive.optional(),
+    massKg: positive.optional(),
+    buy
+});
+
+const linkage = z.strictObject({
+    /** Two connectors that share an axis, such as those of a four bar's last pivot. */
+    joins: z.tuple([z.string(), z.string()]),
+    /** The two parts whose `moves` go wherever keeps them together. */
+    solves: z.tuple([z.string(), z.string()])
+});
+
 const assemblyFile = z.strictObject({
     format: z.literal(1),
     name: z.string(),
@@ -634,6 +677,10 @@ const assemblyFile = z.strictObject({
         .optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
+    /** Each chain that holds wires between two parts as one slides past the other. */
+    energyChains: z.record(name, energyChain).optional(),
+    /** Each loop of parts, such as a four bar's. */
+    linkages: z.record(name, linkage).optional(),
     /** What's wired to what: each list is parts wired one to the next. */
     wires: z.array(z.array(z.string()).min(2)).optional(),
     /** Findings to leave out, each with why. */

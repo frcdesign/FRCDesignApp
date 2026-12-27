@@ -34,21 +34,9 @@ releases them into its frontend, FRCDesignLib's Fasteners document, recording wh
 
 ## Strings
 
-Its labels, descriptions and messages are in [fasteners.strings.txt](fasteners.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [fasteners.strings.txt](fasteners.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this screw in this finish, change the finish. | The vendor makes no screw of this size and head in this finish | Finish | none |
-| Selected vendor does not make this screw, change the length. | The vendor makes no screw of this size, head, finish, and length | Length | none |
-| Selected vendor does not make this washer, change the type. | The vendor makes no washer of this size and type | Type | none |
-| Selected vendor does not make this washer in this finish, change the finish. | The type is made in other finishes, but not this one | Finish | none |
-| Selected vendor does not make this nut, change the type. | The vendor makes no nut of this size and type | Type | none |
-| Selected vendor does not make this nut in this finish, change the finish. | The type is made in other finishes, but not this one | Finish | none |
-| Selected vendor does not make this retention ring for this shaft, change the shaft size. | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
-| Selected vendor does not make this rivet, change the grip. | The vendor makes no rivet of this size and grip | Grip | none |
-| Selected vendor does not make this shoulder screw, change the shoulder length. | The vendor makes no shoulder screw of this diameter, head, thread, and length | Shoulder length | none |
-
-The configurations only offer what's made, so these show only in the features' own dialogs.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name |
 | --- | --- |
@@ -104,6 +92,9 @@ Studios"), with no part numbers: a screw in every length and every finish any ve
 black and stainless, and fully threaded where one is sold both ways; every nut; and every washer, in the finishes it's
 sold in, besides black for FRC and SAE's or ISO 7089's own.
 
+Auto Assembly's catalog and Robot bearing retention leave out ultra low profile screws (`SPECIALTY_HEADS`), whose shallow
+sockets take little torque: they're only picked by hand.
+
 FRC's default screw is McMaster-Carr's black #10-32 x 1/2 in button head. Its black screws make nearly every size, head
 and length, each with a part number, so the default holds when one changes. Half an inch takes a 1/8 in plate on a 1/8 in
 tube wall with a nylock. The library's analytics favor whatever was already the default, so they don't decide it. The
@@ -131,7 +122,8 @@ and where it's sold both ways needs several.
    chamfer around its top, a flat head a short band above its cone (`flatHeadDepth`), and a button head a short side
    below its dome, an arc (`buttonDome`) up to a flat top 1.4 times its socket's size across.
 2. Cuts a hex socket from the top of the head (`addSocket`, `socketDepth`: half a socket head's height, 0.45 of a
-   button head's, 0.46 of a flat head's cone). A hex head has none.
+   button head's, 0.46 of a flat head's cone). An ultra low profile head's (WCP-0034, built as a socket head) gives its
+   own depth, on into the shank. A hex head has none.
 3. Threads the shank as std's External thread does: a hole attribute on the shank and the edge above the tip
    chamfer, and on the chamfer as its chamfer face, and a cosmetic thread up the shank from that edge, at the size's
    pitch, `threadLength` long. That's up to the head, except on a standard socket head, threaded 2D plus its size's

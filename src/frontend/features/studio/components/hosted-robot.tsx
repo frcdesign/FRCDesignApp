@@ -1,5 +1,10 @@
 import { Button } from "@mantine/core";
-import { ArrowClockwiseIcon, RobotIcon } from "@phosphor-icons/react";
+import {
+    ArrowClockwiseIcon,
+    ArrowRightIcon,
+    RobotIcon
+} from "@phosphor-icons/react";
+import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import type { StudioOut } from "@backend/features/studio/contract";
 import {
@@ -12,19 +17,31 @@ import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
+import { STUDIO_URL } from "../navigation";
 import { openShare } from "../open-modals";
-import { usePackQueries, useReportQuery, useSceneQuery } from "../queries";
+import {
+    usePackQueries,
+    useReportQuery,
+    useSceneQuery,
+    useVersionQuery
+} from "../queries";
 import { useHostedComments } from "../use-hosted-comments";
+import { versionLabel } from "../version-label";
 
 interface HostedRobotProps {
     studio: StudioOut;
     /** The view-only link's token it was opened with. */
     link: string | undefined;
+    /** An earlier version to show in place of the newest. */
+    version?: number;
 }
 
-/** A robot as it was last published, or how to publish it. */
+/** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
-    const { studio, link } = props;
+    const { studio, link, version } = props;
+    if (version !== undefined) {
+        return <EarlierVersion studio={studio} number={version} />;
+    }
     if (studio.documents.length > 0) {
         return <PublishedRobot studio={studio} link={link} />;
     }
@@ -44,8 +61,64 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
     );
 }
 
-function PublishedRobot(props: HostedRobotProps): ReactNode {
-    const { studio, link } = props;
+interface EarlierVersionProps {
+    studio: StudioOut;
+    number: number;
+}
+
+function EarlierVersion(props: EarlierVersionProps): ReactNode {
+    const { studio, number } = props;
+    const versionQuery = useVersionQuery(studio.id, number);
+    const navigate = useNavigate();
+    if (versionQuery.isPending) {
+        return <PageLoading title={m.studioRobotLoading()} />;
+    }
+    if (versionQuery.isError) {
+        return (
+            <PageError
+                title={m.studioRobotFailed()}
+                error={versionQuery.error}
+            />
+        );
+    }
+    const { documents, ...version } = versionQuery.data;
+    return (
+        <PublishedRobot
+            // Comments are about the robot as it is now
+            studio={{ ...studio, documents, canComment: false }}
+            link={undefined}
+            notice={
+                <Callout
+                    text={m.studioVersionViewing({
+                        name: versionLabel(version)
+                    })}
+                    action={
+                        <CalloutButton
+                            icon={<ArrowRightIcon />}
+                            onClick={() =>
+                                void navigate({
+                                    to: `${STUDIO_URL}/$studioId`,
+                                    params: { studioId: studio.id }
+                                })
+                            }
+                        >
+                            {m.studioVersionBack()}
+                        </CalloutButton>
+                    }
+                />
+            }
+        />
+    );
+}
+
+interface PublishedRobotProps {
+    studio: StudioOut;
+    link: string | undefined;
+    notice?: ReactNode;
+}
+
+function PublishedRobot(props: PublishedRobotProps): ReactNode {
+    const { studio, link, notice } = props;
     const { id, documents } = studio;
     const [file, setFile] = useState(documents[0].file);
     const asked =
@@ -75,7 +148,7 @@ function PublishedRobot(props: HostedRobotProps): ReactNode {
             onOpen={setFile}
             comments={comments}
             notice={
-                isError && (
+                isError ? (
                     <Callout
                         status={Status.ERROR}
                         text={m.studioPartsFailed()}
@@ -89,6 +162,8 @@ function PublishedRobot(props: HostedRobotProps): ReactNode {
                             </CalloutButton>
                         }
                     />
+                ) : (
+                    notice
                 )
             }
         />

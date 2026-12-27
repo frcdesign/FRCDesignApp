@@ -11,6 +11,13 @@ import {
     robotComments
 } from "./app/robots.ts";
 import { agentSender, login, logout } from "./app/session.ts";
+import {
+    deleteVersion,
+    listVersions,
+    pull,
+    renameVersion,
+    saveVersion
+} from "./app/versions.ts";
 import { check } from "./assembly/checks.ts";
 import {
     addComment,
@@ -51,16 +58,25 @@ const USAGE = `Usage:
   parts assembly guide [name]
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
-  parts assembly publish <file> --robot ID
+  parts assembly publish <file> --robot ID [--name NAME] [--force]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--resolve]
   parts login
   parts logout
   parts robots
+  parts robot pull <robot> [--out DIR] [--version N] [--force]
+  parts robot versions <robot>
+  parts robot save <robot> <name>
+  parts robot restore <robot> <version>
+  parts robot rename <robot> <version> <name>
+  parts robot delete-version <robot> <version>
   parts robot comments <robot> [--all] [--out DIR]
   parts robot comment <robot> <text> [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--resolve]`;
+
+/** Where files are put, unless a command says. */
+const PARTS_FOLDER = "parts";
 
 export interface Installed {
     library: PartLibrary;
@@ -69,6 +85,14 @@ export interface Installed {
     loadKernel: () => Promise<void> | void;
     /** Checks assemblies in a thread of its own, so that the viewer isn't kept waiting. */
     checkApart?: () => (path: string) => Promise<Report>;
+}
+
+function versionNumber(text: string | undefined): number {
+    const number = Number(text);
+    if (Number.isInteger(number) && number > 0) return number;
+    throw new PartsError(
+        `A version is a number, from robot versions\n\n${USAGE}`
+    );
 }
 
 function guideNamed(name: string | undefined): unknown {
@@ -150,7 +174,7 @@ export async function command(
             const part = findPart(library, id);
             await loadKernel();
             const built = getPart(library, part, picked, values.view);
-            const folder = resolve(values.out);
+            const folder = resolve(values.out ?? PARTS_FOLDER);
             const files = {
                 step: join(folder, `${built.stem}.step`),
                 png: join(folder, `${built.stem}.png`),
@@ -178,8 +202,40 @@ export async function command(
             if (!robot) throw new PartsError(USAGE);
             const send = agentSender(values.app);
             switch (action) {
+                case "pull":
+                    return pull(send, robot, {
+                        app: values.app,
+                        out: values.out ?? ".",
+                        version:
+                            values.version === undefined
+                                ? undefined
+                                : versionNumber(values.version),
+                        isForced: values.force
+                    });
+                case "versions":
+                    return listVersions(send, robot);
+                case "save":
+                    if (!first) throw new PartsError(USAGE);
+                    return saveVersion(send, robot, { name: first });
+                case "restore":
+                    return saveVersion(send, robot, {
+                        from: versionNumber(first)
+                    });
+                case "rename":
+                    if (!second) throw new PartsError(USAGE);
+                    return renameVersion(
+                        send,
+                        robot,
+                        versionNumber(first),
+                        second
+                    );
+                case "delete-version":
+                    return deleteVersion(send, robot, versionNumber(first));
                 case "comments":
-                    return robotComments(send, robot, values);
+                    return robotComments(send, robot, {
+                        all: values.all,
+                        out: values.out ?? PARTS_FOLDER
+                    });
                 case "comment":
                     if (!first) throw new PartsError(USAGE);
                     return commentOnRobot(send, robot, {
@@ -219,7 +275,9 @@ export async function command(
                 return publish(loader, path, {
                     app: values.app,
                     robot: values.robot,
-                    key: process.env.FRCDESIGN_STUDIO_KEY
+                    key: process.env.FRCDESIGN_STUDIO_KEY,
+                    name: values.name,
+                    isForced: values.force
                 });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
@@ -252,6 +310,7 @@ export async function command(
                                 parts,
                                 drawnOn,
                                 pose,
+                                moved,
                                 messages
                             }) => ({
                                 id,
@@ -260,6 +319,7 @@ export async function command(
                                 parts,
                                 drawnOn,
                                 pose,
+                                moved,
                                 picture: picturePath(path, id),
                                 messages
                             })
@@ -294,7 +354,7 @@ export async function command(
                 }
                 case "show": {
                     const shown = describe(assembly, values.pose, only);
-                    const folder = resolve(values.out);
+                    const folder = resolve(values.out ?? PARTS_FOLDER);
                     const picture = join(
                         folder,
                         `${basename(path, ".assembly.json")}-${values.pose}-${values.view}.png`
@@ -324,7 +384,7 @@ function parse(argv: readonly string[]) {
                 ftc: { type: "boolean", default: false },
                 vendor: { type: "string" },
                 limit: { type: "string", default: "10" },
-                out: { type: "string", default: "parts" },
+                out: { type: "string" },
                 view: { type: "string", default: "iso" },
                 pose: { type: "string", default: "start" },
                 port: { type: "string", default: "4310" },
@@ -332,6 +392,9 @@ function parse(argv: readonly string[]) {
                 robot: { type: "string" },
                 file: { type: "string" },
                 on: { type: "string" },
+                name: { type: "string" },
+                version: { type: "string" },
+                force: { type: "boolean", default: false },
                 all: { type: "boolean", default: false },
                 resolve: { type: "boolean", default: false }
             }

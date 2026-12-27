@@ -524,6 +524,9 @@ and the messages in the code it reaches, under the file they're in. A message sh
 no length.`), a choice as `<long|short>`, and text only there sometimes in brackets. `message:` is one whose kind isn't
 plain from the code. `fs check` reports a strings file which is out of date.
 
+A part set's messages are left out, of its strings file, the wording notes, and the check of its writeup: its
+configuration is meant to offer only what builds, so that nobody sees one. Everything else is checked as usual.
+
 Some wording is worth a second look: `wording-...` notes, whose rules are in the style guide's "What `fs check`
 enforces". They're for the user to review, and never fail `fs check`, which only counts them. `fs check --wording` lists
 them, each saying whether its string is an error, warning, info message, label or description, and `fs audit` lists a file's under **Wording to review**. Many are fine as they are:

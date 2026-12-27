@@ -1,5 +1,6 @@
 import {
     ActionIcon,
+    Badge,
     Center,
     Text,
     useComputedColorScheme,
@@ -53,17 +54,18 @@ interface AssemblyCanvasProps extends StageActions {
 /** The assembly in 3D, with its view cube. */
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
-    const { onPick, onMenu, pins, ref } = props;
+    const { onPick, onMenu, onMove, pins, ref } = props;
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
-    const actionsRef = useRef<StageActions>({ onPick, onMenu });
+    const actionsRef = useRef<StageActions>({ onPick, onMenu, onMove });
     const stageRef = useRef<AssemblyStage | undefined>(undefined);
+    const readoutRef = useRef<HTMLDivElement>(null);
     const pinsRef = useRef(new Map<string, HTMLElement>());
     const [isDrawable] = useState(hasWebGL);
 
     useEffect(() => {
-        actionsRef.current = { onPick, onMenu };
+        actionsRef.current = { onPick, onMenu, onMove };
     });
 
     useEffect(() => {
@@ -86,6 +88,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 text: isDark ? colors.dark[0] : colors.gray[8],
                 hover: colors.blue[5],
                 selected: colors.blue[5],
+                handle: colors.yellow[6],
                 x: colors.red[6],
                 y: colors.green[6],
                 z: colors.blue[6],
@@ -93,9 +96,11 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             },
             {
                 onPick: (id, at) => actionsRef.current.onPick(id, at),
-                onMenu: (id) => actionsRef.current.onMenu(id)
+                onMenu: (id) => actionsRef.current.onMenu(id),
+                onMove: (moved) => actionsRef.current.onMove(moved)
             }
         );
+        stage.setReadout(readoutRef.current ?? undefined);
         stageRef.current = stage;
         return () => {
             stageRef.current = undefined;
@@ -159,6 +164,13 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     {content}
                 </ActionIcon>
             ))}
+            {/* The stage fills it in, so that a drag doesn't render everything again */}
+            <Badge
+                ref={readoutRef}
+                size="lg"
+                tt="none"
+                className={styles.readout}
+            />
         </div>
     );
 }

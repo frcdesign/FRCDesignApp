@@ -40,9 +40,6 @@ Dialog
         | None
     Custom L plate spacing
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
 Block MK4n
 ==========
 A low-detail MK4n swerve module.
@@ -84,9 +81,6 @@ Dialog
         | None
     Custom L plate spacing
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
 Block MK4c
 ==========
 A low-detail MK4c swerve module.
@@ -125,9 +119,6 @@ Dialog
         | None
     Custom L plate spacing
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
 Block MK4
 =========
 A low-detail MK4 swerve module.
@@ -157,9 +148,6 @@ Dialog
         | NEO V1.0
         | NEO 550
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
 Block MK5i
 ==========
 A low-detail MK5i swerve module.
@@ -177,13 +165,6 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
-
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
-Messages from core/boundary.fs
-    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
-    error:   The path can't go around a pulley, sprocket, or circle inside another.
 
 Block MK5n
 ==========
@@ -206,13 +187,6 @@ Dialog
         | None
     Custom L plate spacing
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
-Messages from core/boundary.fs
-    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
-    error:   The path can't go around a pulley, sprocket, or circle inside another.
-
 Block MAXSwerve
 ===============
 A low-detail MAXSwerve module.
@@ -222,9 +196,6 @@ Dialog
     Drive motor: NEO Vortex | NEO | Kraken X60 | Falcon 500 V1/V2
     Assembly direction: Left | Right
     Motor controller bracket
-
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
 
 Block Thrifty Swerve
 ====================
@@ -237,9 +208,6 @@ Dialog
     Corner block
     Bottom plate
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
 Block Thrifty Swerve Narrow
 ===========================
 A low-detail Thrifty Swerve Narrow module.
@@ -251,9 +219,6 @@ Dialog
     Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
     Bottom plate
     Encoder cover
-
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
 
 Block Swerve X2
 ===============
@@ -289,9 +254,6 @@ Dialog
         | NEO 550
     Encoder orientation: Straight | Diagonal
 
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.
-
 Block Swerve X2S
 ================
 A low-detail Swerve X2S or X2St module.
@@ -322,6 +284,3 @@ Dialog
         | NEO V1.0
         | NEO 550
     Mounting: Standard | Lower Support
-
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.

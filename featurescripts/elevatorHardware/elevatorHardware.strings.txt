@@ -24,6 +24,3 @@ Dialog
         | Spring bracket
         | Spring spool
         | Spring retainer
-
-Messages
-    error:   Selected vendor does not sell this part, change the type.

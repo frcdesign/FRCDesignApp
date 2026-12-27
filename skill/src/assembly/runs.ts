@@ -1,16 +1,7 @@
 import type { Run } from "./file.ts";
-import {
-    add,
-    cross,
-    dot,
-    type Frame,
-    frame,
-    pointFrom,
-    scale,
-    sub,
-    within
-} from "./frames.ts";
+import { dot, type Frame, pointFrom, sub, within } from "./frames.ts";
 import type { Assembly, Entry, Model, Part } from "./load.ts";
+import { runFrame, stripAlong, type StripPath } from "./motion.ts";
 import { type Around, aroundNamed, eachFile, layersOf } from "./names.ts";
 import type { Band, BeltSize, Made, Operations, Pulley } from "./operations.ts";
 import { PartsError } from "../library.ts";
@@ -64,8 +55,8 @@ export interface RunPart extends Part {
     band: Band;
     /** Of its pitch line, in millimeters. */
     length: number;
-    /** Where it is with its parts at these frames. */
-    frameWith: (frameOf: (part: Part) => Frame) => Frame;
+    /** Only a constant force spring's. */
+    strip?: StripPath;
 }
 
 /** Where a pulley's belt goes, in the assembly's axes. */
@@ -132,45 +123,7 @@ export function frameOfRun(
     around: readonly Around[],
     frameOf: (around: Around) => Frame
 ): Frame {
-    const [first, second] = around.map((each) =>
-        middleOfPulley(each, frameOf(each))
-    );
-    const { origin, z } = first;
-    const away = sub(second.origin, origin);
-    return frame(origin, z, sub(away, scale(z, dot(away, z))));
-}
-
-/** How long a spring's strip is, and where: along X, off its coil's +X side to what its end is on. */
-function stripOf(
-    [coil, end]: readonly Around[],
-    frameOf: (part: Part) => Frame
-): { at: Frame; length: number } {
-    const middle = middleOfPulley(coil, frameOf(coil.part));
-    const { origin, x, z } = middle;
-    const radius = coil.part.model.geometry.bounds[1][0] - STRIP_THICKNESS / 3;
-    const away = sub(frameOf(end.part).origin, origin);
-    const flat = sub(away, scale(z, dot(away, z)));
-    const distance = Math.hypot(...flat);
-    if (distance <= radius) {
-        throw new PartsError(
-            `${end.part.id} is inside ${coil.part.id}, so its strip can't reach it`
-        );
-    }
-    const straight = Math.sqrt(distance ** 2 - radius ** 2);
-    // The two ways a line from the end can touch the coil
-    const [touch] = [1, -1]
-        .map((side) =>
-            add(
-                scale(flat, (radius / distance) ** 2),
-                scale(
-                    cross(z, flat),
-                    (side * radius * straight) / distance ** 2
-                )
-            )
-        )
-        .sort((a, b) => dot(b, x) - dot(a, x));
-    const at = frame(add(origin, touch), z, sub(flat, touch));
-    return { at, length: straight + STRIP_END };
+    return runFrame(around.map((each) => middleOfPulley(each, frameOf(each))));
 }
 
 /** What a belt's or chain's shape makes of it, kept by its key. */
@@ -264,8 +217,6 @@ export function runParts(
                 model,
                 connectors: model.connectors
             };
-            const frameWith = (frameNow: (part: Part) => Frame) =>
-                frameOfRun(around, ({ part }) => frameNow(part));
             return [
                 {
                     id,
@@ -274,8 +225,7 @@ export function runParts(
                     run,
                     around,
                     band,
-                    length: needed,
-                    frameWith
+                    length: needed
                 }
             ];
         })
@@ -361,9 +311,7 @@ function cablePart(
         model,
         connectors: model.connectors
     };
-    const frameWith = (frameNow: (part: Part) => Frame) =>
-        frameOfRun(around, ({ part }) => frameNow(part));
-    return [{ id, entry, model, run, around, band, length: needed, frameWith }];
+    return [{ id, entry, model, run, around, band, length: needed }];
 }
 
 /** The strip of a constant force spring, as long as where its end is makes it. Its coil is a part, and has its weight. */
@@ -386,7 +334,19 @@ function springPart(
     }
     const [low, high] = around[0].part.model.geometry.bounds;
     const width = high[2] - low[2];
-    const { length: drawn } = stripOf(around, frameOf);
+    const radius = high[0] - STRIP_THICKNESS / 3;
+    const { distance, length: needed } = stripAlong(
+        frameOf(around[0].part),
+        frameOf(around[1].part),
+        radius
+    );
+    if (distance <= radius) {
+        throw new PartsError(
+            `${around[1].part.id} is inside ${around[0].part.id}, so its strip can't reach it`
+        );
+    }
+    const drawn = needed + STRIP_END;
+    const strip = { radius, drawn, past: STRIP_END };
     const key = JSON.stringify(["strip", drawn, width]);
     const made = build(key, { color: "#d7a01e" }, () =>
         operations.strip(drawn, width, STRIP_THICKNESS)
@@ -409,12 +369,7 @@ function springPart(
         connectors: model.connectors
     };
     const band: Band = { pitch: 1, inside: 0, outside: 0 };
-    // Longer along X the further its end goes, as one shape is drawn in every pose
-    const frameWith = (frameNow: (part: Part) => Frame) => {
-        const { at, length: now } = stripOf(around, frameNow);
-        return { ...at, x: scale(at.x, now / drawn) };
-    };
-    return [{ id, entry, model, run, around, band, length: drawn, frameWith }];
+    return [{ id, entry, model, run, around, band, length: drawn, strip }];
 }
 
 /** How far a belt can be from its pulleys' spacing, along its length, in millimeters: what a press on it takes up. */

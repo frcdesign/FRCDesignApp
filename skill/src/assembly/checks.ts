@@ -27,6 +27,12 @@ import { longer, resized } from "./changes.ts";
 import { clearanceFor } from "./clearance.ts";
 import { accept } from "./accept.ts";
 import { checkArms, checkJackshafts, checkRuns } from "./drives.ts";
+import {
+    checkEnergyChains,
+    isLaterLink,
+    isLink,
+    type LinkPart
+} from "./energy-chains.ts";
 import { checkElectronics, checkWireRoom } from "./electronics.ts";
 import { isMockup, isSpringStrip } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
@@ -152,6 +158,7 @@ export function check(whole: Assembly): Report {
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
+    checkEnergyChains(assembly, findings);
     checkArms(assembly, worlds, joints, findings);
     checkJackshafts(assembly, worlds, file.units, findings);
     checkElectronics(assembly, worlds, joints, findings);
@@ -189,6 +196,7 @@ export function check(whole: Assembly): Report {
             settled.add(coil, world);
         }
     }
+    settleLinks(worlds, settled);
     // Its race turns to meet a hex shaft's flats, so only its size matters
     for (const [bearing, shaft] of turning) {
         const { origin, z } = bearing.at;
@@ -216,7 +224,7 @@ export function check(whole: Assembly): Report {
             .map(tidy),
         accepted: accepted.map(tidy),
         joints,
-        parts: parts.length,
+        parts: parts.filter((part) => !isLaterLink(part)).length,
         massGrams: rounded(massGrams),
         massUnknown,
         mockups: [
@@ -226,6 +234,23 @@ export function check(whole: Assembly): Report {
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
     };
+}
+
+/** An energy chain's links go into each other as they bend, and its ends into what they're on. */
+function settleLinks(worlds: readonly World[], settled: Pairs): void {
+    const chains = Map.groupBy(
+        worlds.filter(({ part }) => isLink(part)),
+        ({ part }) => (part as LinkPart).chain
+    );
+    for (const [{ from, to }, links] of chains) {
+        links.forEach((one, i) =>
+            links.slice(i + 1).forEach((other) => settled.add(one, other))
+        );
+        for (const world of worlds) {
+            if (isPartOf(world.part, from)) settled.add(links[0], world);
+            if (isPartOf(world.part, to)) settled.add(links.at(-1)!, world);
+        }
+    }
 }
 
 function rounded(value: number): number {
@@ -647,7 +672,7 @@ function checkHeld(
         const part = byId.get(id)!;
         const { entry: made } = part.entry;
         const isShaft = "shape" in made && made.shape === "shaft";
-        const isRun = "around" in made;
+        const isRun = "around" in made || "links" in made;
         return !part.model.part && !isShaft && !isRun && !isMockup(part);
     };
     if (assembly.parts.length > 1) {
@@ -1043,7 +1068,15 @@ function checkOverlaps(
                 const at = overlap(a.placed, b.placed);
                 if (at === undefined) continue;
                 reported.add(key);
-                const names = [a.part.id, b.part.id];
+                const names = [a, b].map(({ part }) =>
+                    isLink(part) ? part.entry.id : part.id
+                );
+                // Once for all of an energy chain's links
+                const both = JSON.stringify([...names].sort());
+                if (names.some((name, n) => name !== [a, b][n].part.id)) {
+                    if (reported.has(both)) continue;
+                    reported.add(both);
+                }
                 findings.push({
                     check: "overlap",
                     severity: "error",

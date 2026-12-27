@@ -139,6 +139,19 @@ function seed(db, dump) {
             `INSERT OR IGNORE INTO configurations ("${key}") VALUES ('i${i}')`
         );
     }
+    // A robot published before versions, which has to become one.
+    if (tables(db).includes("studios")) {
+        const manifest = JSON.stringify({
+            documents: [{ name: "Robot", scene: "a".repeat(64) }],
+            picture: "b".repeat(64)
+        });
+        db.exec(`
+            INSERT OR IGNORE INTO teams (id, program, number, registered_by, registered_at)
+                VALUES ('t1', 'frc', 1, 'u1', 1757000000000);
+            INSERT OR IGNORE INTO studios (id, team_id, name, created_by, created_at, upload_key_hash, upload_key_by, manifest, published_at)
+                VALUES ('r1', 't1', 'Robot', 'u1', 1757000000000, 'k1', 'u1', '${manifest}', 1757000000000);
+        `);
+    }
     // Until 0016 drops it: the event log is in R2 from then on.
     if (tables(db).includes("events")) {
         db.exec(
@@ -191,6 +204,16 @@ function run(dump, populated) {
                 failures.push(
                     `users.tab_id holds ${tabs.slice(0, 3).join(", ")}, not the seeded tab`
                 );
+            }
+        }
+        // A robot published before versions is its first.
+        if (populated && !dump && tables(db).includes("studio_versions")) {
+            const row = db
+                .prepare("SELECT files FROM studio_versions WHERE number = 1")
+                .get();
+            const files = JSON.parse(row?.files ?? "[]").map((hash) => hash[0]);
+            if (files.join() !== "a,b") {
+                failures.push(`studio_versions keeps ${files.join()}, not a,b`);
             }
         }
         // A favorite becomes a saved part named for its part.
