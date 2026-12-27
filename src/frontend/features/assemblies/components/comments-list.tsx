@@ -11,12 +11,13 @@ import {
     Text,
     Textarea
 } from "@mantine/core";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type {
     CommentMessage,
     PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
+import { useIsPhone } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
 import {
     CATEGORY_COLOR,
@@ -41,6 +42,14 @@ interface CommentsListProps {
 
 export function CommentsList(props: CommentsListProps): ReactNode {
     const { store, active, onShow, onShowParts, versions } = props;
+    const isPhone = useIsPhone();
+    const activeRef = useRef<HTMLDivElement>(null);
+    // What opens under a comment, or one opened from its pin, can be past the list's end
+    useEffect(() => {
+        void activeRef.current?.scrollIntoView({
+            block: isPhone ? "start" : "nearest"
+        });
+    }, [active, isPhone]);
     const open = store.comments.filter(({ status }) => status === "open");
     const resolved = store.comments.filter(
         ({ status }) => status === "resolved"
@@ -49,7 +58,7 @@ export function CommentsList(props: CommentsListProps): ReactNode {
     const rowOf = (comment: PlacedComment, number?: number) => {
         const isActive = comment.id === active;
         return (
-            <div key={comment.id}>
+            <div key={comment.id} ref={isActive ? activeRef : undefined}>
                 <NavLink
                     active={isActive}
                     label={

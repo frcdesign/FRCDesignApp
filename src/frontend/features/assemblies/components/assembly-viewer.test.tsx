@@ -294,9 +294,57 @@ it("offers the extension limits only where the assembly has them", async () => {
     expect(JSON.parse(localStorage.getItem("assembly-viewer-guides")!)).toEqual(
         {
             hasOrigin: true,
-            hasLimits: true
+            hasLimits: true,
+            hasComments: true
         }
     );
+});
+
+it("opens a comment from its mark on a part, until marks are turned off", async () => {
+    // As it was saved before comments could be turned off
+    localStorage.setItem(
+        "assembly-viewer-guides",
+        JSON.stringify({ hasOrigin: false, hasLimits: false })
+    );
+    const comment = {
+        id: "one",
+        file: "robot.assembly.json",
+        status: "open",
+        type: "change",
+        parts: ["Plate"],
+        hasPicture: false,
+        messages: [{ by: "team", at: "2026-01-01T00:00:00Z", text: "Thicker" }]
+    } as PlacedComment;
+    show([], {
+        comments: [comment],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl: () => ""
+    });
+    const scroll = vi
+        .spyOn(Element.prototype, "scrollIntoView")
+        .mockImplementation(() => undefined);
+    fireEvent.click(screen.getByRole("button", { name: "1" }));
+    expect(scroll).toHaveBeenCalled();
+    screen.getByPlaceholderText("Reply");
+    openViewOptions();
+    fireEvent.click(await screen.findByLabelText("Comments"));
+    expect(screen.queryByRole("button", { name: "1" })).toBeNull();
+});
+
+it("expands and collapses one row or all of them from the menu", async () => {
+    show([]);
+    await choose("Arm", "Expand");
+    screen.getByTitle("Screws");
+    expect(screen.queryByTitle("Plate")).toBeNull();
+    await choose("Arm", "Collapse");
+    expect(screen.queryByTitle("Screws")).toBeNull();
+    await choose("Arm", "Expand all");
+    screen.getByTitle("Plate");
+    screen.getByTitle("Screws <1>");
+    await choose("Plate", "Collapse all");
+    expect(screen.queryByTitle("Plate")).toBeNull();
+    expect(screen.queryByTitle("Screws")).toBeNull();
 });
 
 it("moves the view as each program does", () => {

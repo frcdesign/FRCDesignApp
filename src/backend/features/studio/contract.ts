@@ -147,7 +147,6 @@ export interface StudioExample {
 /** Lists every {@link StudioExample}, among the app's static files. */
 export const EXAMPLES_PATH = "/studio-examples.json";
 
-/** Beside the build's own chunks, so an open page still finds the last release's. */
 export function exampleFilePath(hash: string): string {
     return `/assets/studio/${hash}.bin`;
 }

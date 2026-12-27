@@ -5,6 +5,7 @@ import {
     type AccessData,
     AccessLevel
 } from "@backend/features/auth/access-level";
+import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
 import type {
     StudioOut,
@@ -43,6 +44,7 @@ const mocks = vi.hoisted(() => ({
     >(() => new Promise(() => undefined)),
     apiGetGzipped: vi.fn(),
     navigate: vi.fn(),
+    back: vi.fn(),
     openUploadKey: vi.fn()
 }));
 
@@ -56,7 +58,10 @@ vi.mock("../../../lib/api-client", () => ({
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
     ...(await importOriginal<object>()),
     Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
-    useNavigate: () => mocks.navigate
+    useNavigate: () => mocks.navigate,
+    useCanGoBack: () => true,
+    useRouter: () => ({ history: { back: mocks.back } }),
+    useSearch: () => ({})
 }));
 vi.mock("../open-upload-key", () => ({
     MODAL_SIZE: 460,
@@ -228,7 +233,7 @@ it("shows a robot before its meshes come, and asks again for one that didn't", a
             ? Promise.resolve(scene)
             : new Promise(() => undefined)
     );
-    mocks.apiGetGzipped.mockRejectedValueOnce(new Error("Dropped"));
+    mocks.apiGetGzipped.mockRejectedValue(new Error("Dropped"));
     const studio: StudioOut = {
         ...robot("one"),
         documents: [
@@ -236,16 +241,67 @@ it("shows a robot before its meshes come, and asks again for one that didn't", a
         ],
         canComment: false
     };
+    const queryClient = client();
+    queryClient.setDefaultOptions({ queries: { retryDelay: 0 } });
     renderWithProviders(
         <HostedRobot studio={studio} link={undefined} />,
-        client()
+        queryClient
     );
     await screen.findByTitle("Rail");
     await screen.findByText("Some parts failed to load.");
 
+    mocks.apiGetGzipped.mockClear();
     mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(mocks.apiGetGzipped).toHaveBeenCalledTimes(2);
+    expect(mocks.apiGetGzipped).toHaveBeenCalledOnce();
+});
+
+it("reads a robot again when a file it names is gone, and keeps what's shown", async () => {
+    const { AppError } = await import("../../../lib/errors");
+    const scenes: Record<string, AssemblyScene> = {
+        robot: platesAt({ Rail: ["a", 0] }),
+        arm2: platesAt({ Tube: ["b", 0] })
+    };
+    mocks.apiGet.mockImplementation((path) => {
+        const hash = path.split("/").at(-1)!;
+        if (hash in scenes) return Promise.resolve(scenes[hash]);
+        if (!path.endsWith("/arm1")) return new Promise(() => undefined);
+        return Promise.reject(
+            new AppError(
+                { kind: ApiErrorKind.INTERNAL, message: "No such file" },
+                { method: "GET", path, status: 404 }
+            )
+        );
+    });
+    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    const published = (arm: string): StudioOut => ({
+        ...robot("one"),
+        documents: [
+            { file: "a.json", name: "Robot", scene: "robot", report: "r1" },
+            { file: "arm.json", name: "Arm", scene: arm, report: "r2" }
+        ],
+        canComment: false
+    });
+    const show = (studio: StudioOut, assembly?: string) => (
+        <HostedRobot studio={studio} link={undefined} assembly={assembly} />
+    );
+    const queryClient = client();
+    const key = studioQueryKey("one", undefined);
+    queryClient.setQueryData(key, published("arm1"));
+    const { rerender } = renderWithProviders(
+        show(published("arm1")),
+        queryClient
+    );
+    await screen.findByTitle("Rail");
+
+    rerender(show(published("arm1"), "arm.json"));
+    await screen.findByText("Failed to open Arm.");
+    screen.getByTitle("Rail");
+    expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+
+    rerender(show(published("arm2"), "arm.json"));
+    await screen.findByTitle("Tube");
+    expect(screen.queryByText("Failed to open Arm.")).toBeNull();
 });
 
 const comment = (over: Partial<PlacedComment>): PlacedComment => ({
@@ -609,6 +665,8 @@ it("compares a robot with how it was when a comment was written", async () => {
     expect(screen.queryByText("Middle")).toBeNull();
     screen.getByText("Moved 1.000 in");
     screen.getByText("1.00 lb");
+    await userEvent.click(screen.getAllByRole("button")[0]);
+    expect(mocks.back).toHaveBeenCalledOnce();
 });
 
 it("connects an agent only once someone chooses to", async () => {

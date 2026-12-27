@@ -7,7 +7,7 @@ import {
     Tooltip
 } from "@mantine/core";
 import { MouseIcon } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import {
@@ -30,10 +30,16 @@ interface MouseSettingsProps {
 /** Whose mouse controls the drawing uses. */
 export function MouseSettings(props: MouseSettingsProps): ReactNode {
     const { mouse, onChange } = props;
+    const [isOpen, setIsOpen] = useState(false);
     return (
-        <Popover position="top-end" shadow="md" width="20rem">
+        <Popover
+            position="top-end"
+            shadow="md"
+            width="20rem"
+            onChange={setIsOpen}
+        >
             <Popover.Target>
-                <Tooltip label={m.assemblyViewerMouse()}>
+                <Tooltip label={m.assemblyViewerMouse()} disabled={isOpen}>
                     <ActionIcon variant="default" size="lg">
                         <MouseIcon size={IconSize.MEDIUM} />
                     </ActionIcon>

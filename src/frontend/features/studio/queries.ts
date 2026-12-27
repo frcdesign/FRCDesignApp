@@ -1,5 +1,7 @@
 import {
     keepPreviousData,
+    type QueryClient,
+    type QueryFunctionContext,
     skipToken,
     useMutation,
     useQueries,
@@ -7,6 +9,7 @@ import {
     useQueryClient,
     type UseQueryResult
 } from "@tanstack/react-query";
+import { HttpStatus } from "http-status-ts";
 import type {
     ComparedVersionsOut,
     CreateStudioIn,
@@ -35,7 +38,8 @@ import {
     apiPost,
     apiPut
 } from "../../lib/api-client";
-import { showReportableErrorToast } from "../../lib/errors";
+import { AppError, showReportableErrorToast } from "../../lib/errors";
+import { retryUnexpected } from "../../lib/query-client";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
 import type { CommentReply } from "../assemblies/comments";
@@ -72,7 +76,7 @@ export function useStudiosQuery() {
     });
 }
 
-/** Read once a visit, since each read is counted as an opening. */
+/** Read once a visit, unless a file it names is gone, since each read is counted as an opening. */
 export function useStudioQuery(studioId: string, link: string | undefined) {
     const isSignedIn = useIsSignedIn();
     return useQuery({
@@ -85,6 +89,40 @@ export function useStudioQuery(studioId: string, link: string | undefined) {
         staleTime: Infinity
     });
 }
+
+function isGone(error: unknown): boolean {
+    return (
+        error instanceof AppError &&
+        error.request?.status === HttpStatus.NOT_FOUND
+    );
+}
+
+/** Reads one of a robot's files. One that's gone was replaced while the page was open, so the robot is read again. */
+async function readFile<Value>(
+    client: QueryClient,
+    studioId: string,
+    link: string | undefined,
+    read: () => Promise<Value>
+): Promise<Value> {
+    try {
+        return await read();
+    } catch (error) {
+        if (isGone(error)) {
+            await client.invalidateQueries(
+                { queryKey: studioQueryKey(studioId, link) },
+                { cancelRefetch: false }
+            );
+        }
+        throw error;
+    }
+}
+
+/** What every file's query shares: a url names its bytes, so they never change. */
+const FILE_QUERY = {
+    staleTime: Infinity,
+    retry: (count: number, error: Error) =>
+        !isGone(error) && retryUnexpected(2)(count, error)
+};
 
 export interface ShownDocument {
     document: StudioDocument;
@@ -107,28 +145,44 @@ export function useSceneQuery(
             document?.scene
         ],
         queryFn: document
-            ? async ({ signal }): Promise<ShownDocument> => {
-                  const scene = await apiGet<AssemblyScene>(
-                      `${toStudioPath(studioId)}/files/${document.scene}`,
-                      {
-                          query: linkQuery(link),
-                          cacheId: document.scene,
-                          signal
-                      }
+            ? async ({ signal, client }): Promise<ShownDocument> => {
+                  const scene = await readFile(client, studioId, link, () =>
+                      apiGet<AssemblyScene>(
+                          `${toStudioPath(studioId)}/files/${document.scene}`,
+                          {
+                              query: linkQuery(link),
+                              cacheId: document.scene,
+                              signal
+                          }
+                      )
                   );
                   return { document, scene: withSafeLinks(scene) };
               }
             : skipToken,
         placeholderData: keepPreviousData,
-        staleTime: Infinity,
-        // Large, and the browser keeps the file
-        gcTime: 0,
+        ...FILE_QUERY,
         structuralSharing: false
     });
 }
 
 /** So that the largest parts, which come first, aren't slowed by the rest. */
 const inTurn = takeTurns(6);
+
+/** How often packs that came are drawn. Each time draws the whole robot again, which takes longer than reading one. */
+const BATCH_MS = 150;
+
+let batch: Promise<void> | undefined;
+
+/** Waits for the next time that packs are drawn. */
+function nextBatch(): Promise<void> {
+    batch ??= new Promise((draw) =>
+        setTimeout(() => {
+            batch = undefined;
+            draw();
+        }, BATCH_MS)
+    );
+    return batch;
+}
 
 /** The scene's packs, as each one comes. */
 export function usePackQueries(
@@ -139,18 +193,21 @@ export function usePackQueries(
     return useQueries({
         queries: (scene?.packs ?? []).map((pack) => ({
             queryKey: [STUDIOS_KEY, studioId, "pack", pack],
-            queryFn: ({ signal }: { signal: AbortSignal }) =>
-                inTurn(async () =>
+            queryFn: async ({ signal, client }: QueryFunctionContext) => {
+                const meshes = await inTurn(async () =>
                     unpackMeshes(
-                        await apiGetGzipped(
-                            `${toStudioPath(studioId)}/packs/${pack}`,
-                            { query: linkQuery(link), signal }
+                        await readFile(client, studioId, link, () =>
+                            apiGetGzipped(
+                                `${toStudioPath(studioId)}/packs/${pack}`,
+                                { query: linkQuery(link), signal }
+                            )
                         )
                     )
-                ),
-            staleTime: Infinity,
-            // Large, and the browser keeps the file
-            gcTime: 0,
+                );
+                await nextBatch();
+                return meshes;
+            },
+            ...FILE_QUERY,
             structuralSharing: false as const
         })),
         combine: combinePacks
@@ -176,12 +233,14 @@ export function useReportQuery(
 ) {
     return useQuery({
         queryKey: [STUDIOS_KEY, studioId, "report", document.report],
-        queryFn: ({ signal }) =>
-            apiGet<Report>(
-                `${toStudioPath(studioId)}/files/${document.report}`,
-                { query: linkQuery(link), cacheId: document.report, signal }
+        queryFn: ({ signal, client }) =>
+            readFile(client, studioId, link, () =>
+                apiGet<Report>(
+                    `${toStudioPath(studioId)}/files/${document.report}`,
+                    { query: linkQuery(link), cacheId: document.report, signal }
+                )
             ),
-        staleTime: Infinity
+        ...FILE_QUERY
     });
 }
 

@@ -4,7 +4,7 @@ import {
     ArrowRightIcon,
     RobotIcon
 } from "@phosphor-icons/react";
-import { useNavigate } from "@tanstack/react-router";
+import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import type { StudioOut } from "@backend/features/studio/contract";
 import {
@@ -21,6 +21,7 @@ import { STUDIO_URL } from "../navigation";
 import { CompareVersions } from "./compare-versions";
 import { openShare } from "../open-modals";
 import {
+    type ShownDocument,
     usePackQueries,
     useReportQuery,
     useSceneQuery,
@@ -37,37 +38,52 @@ interface HostedRobotProps {
     version?: number;
     /** The version to show what's changed since. */
     compare?: number;
+    /** The file of the assembly inside it to show in place of the whole robot. */
+    assembly?: string;
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
-    const { studio, link, version, compare } = props;
+    const { studio, link, version, compare, assembly } = props;
     const navigate = useNavigate();
-    const showCompared = (from?: number) =>
+    const router = useRouter();
+    const canGoBack = useCanGoBack();
+    const show = (search: Omit<HostedRobotProps, "studio" | "link">) =>
         void navigate({
             to: `${STUDIO_URL}/$studioId`,
             params: { studioId: studio.id },
-            search: { link, compare: from }
+            search: { link, ...search }
         });
+    const closeCompared = () => (canGoBack ? router.history.back() : show({}));
+    const open = (file: string) => show({ version, assembly: file });
     if (compare !== undefined) {
         return (
             <CompareVersions
                 studioId={studio.id}
                 link={link}
                 from={compare}
-                onClose={() => showCompared()}
+                onClose={closeCompared}
             />
         );
     }
     if (version !== undefined) {
-        return <EarlierVersion studio={studio} number={version} />;
+        return (
+            <EarlierVersion
+                studio={studio}
+                number={version}
+                assembly={assembly}
+                onOpen={open}
+            />
+        );
     }
     if (studio.documents.length > 0) {
         return (
             <PublishedRobot
                 studio={studio}
                 link={link}
-                onCompare={showCompared}
+                assembly={assembly}
+                onOpen={open}
+                onCompare={(from) => show({ compare: from })}
             />
         );
     }
@@ -87,13 +103,15 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
     );
 }
 
-interface EarlierVersionProps {
-    studio: StudioOut;
+interface EarlierVersionProps extends Pick<
+    PublishedRobotProps,
+    "studio" | "assembly" | "onOpen"
+> {
     number: number;
 }
 
 function EarlierVersion(props: EarlierVersionProps): ReactNode {
-    const { studio, number } = props;
+    const { studio, number, assembly, onOpen } = props;
     const versionQuery = useVersionQuery(studio.id, number);
     const navigate = useNavigate();
     if (versionQuery.isPending) {
@@ -113,6 +131,8 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
             // Comments are about the robot as it is now
             studio={{ ...studio, documents, canComment: false }}
             link={undefined}
+            assembly={assembly}
+            onOpen={onOpen}
             notice={
                 <Callout
                     text={m.studioVersionViewing({
@@ -140,20 +160,30 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
 interface PublishedRobotProps {
     studio: StudioOut;
     link: string | undefined;
+    /** The file of the one to show: the whole robot without. */
+    assembly: string | undefined;
+    onOpen: (file: string) => void;
     notice?: ReactNode;
     /** Shows what changed since a version; absent where there's no other to compare with. */
     onCompare?: (from: number) => void;
 }
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
-    const { studio, link, notice, onCompare } = props;
+    const { studio, link, assembly, onOpen, notice, onCompare } = props;
     const { id, documents, version } = studio;
-    const [file, setFile] = useState(documents[0].file);
     const asked =
-        documents.find((document) => document.file === file) ?? documents[0];
+        documents.find((document) => document.file === assembly) ??
+        documents[0];
     const sceneQuery = useSceneQuery(id, link, asked);
-    const shown = sceneQuery.data;
-    const { packs, isError, retry } = usePackQueries(id, link, shown?.scene);
+    // One that fails to open leaves the last one shown
+    const [last, setLast] = useState<ShownDocument>();
+    if (sceneQuery.data && sceneQuery.data !== last) setLast(sceneQuery.data);
+    const shown = sceneQuery.data ?? last;
+    const {
+        packs,
+        isError: isMissingParts,
+        retry
+    } = usePackQueries(id, link, shown?.scene);
     const reportQuery = useReportQuery(id, link, shown?.document ?? asked);
     const comments = useHostedComments(studio, shown);
 
@@ -164,6 +194,15 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             <PageLoading title={m.studioRobotLoading()} />
         );
     }
+    const { isFetching } = sceneQuery;
+    const failed = sceneQuery.isError
+        ? {
+              text: m.studioAssemblyFailed({ name: asked.name }),
+              retry: () => void sceneQuery.refetch()
+          }
+        : isMissingParts
+          ? { text: m.studioPartsFailed(), retry }
+          : undefined;
     return (
         <AssemblyViewer
             key={shown.document.file}
@@ -172,8 +211,8 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             file={shown.document.file}
             report={reportQuery.data}
             documents={documents}
-            opening={sceneQuery.isPlaceholderData ? asked.file : undefined}
-            onOpen={setFile}
+            opening={isFetching ? asked.file : undefined}
+            onOpen={onOpen}
             comments={comments}
             versions={
                 onCompare && version !== undefined && version > 1
@@ -181,15 +220,15 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
                     : undefined
             }
             notice={
-                isError ? (
+                failed && !isFetching ? (
                     <Callout
                         status={Status.ERROR}
-                        text={m.studioPartsFailed()}
+                        text={failed.text}
                         action={
                             <CalloutButton
                                 status={Status.ERROR}
                                 icon={<ArrowClockwiseIcon />}
-                                onClick={retry}
+                                onClick={failed.retry}
                             >
                                 {m.studioRetry()}
                             </CalloutButton>

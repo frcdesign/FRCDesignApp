@@ -1,6 +1,7 @@
 import { Box, Button, Stack } from "@mantine/core";
 import { SignInIcon, UsersThreeIcon } from "@phosphor-icons/react";
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { useModals } from "@mantine/modals";
+import { createFileRoute, Outlet, useBlocker } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { PageNotice } from "../../components/app-notice";
 import { useNeedsSignIn } from "../../features/auth/access-level";
@@ -16,6 +17,17 @@ export const Route = createFileRoute("/studio")({
 /** A sibling of `/app`, for a whole window rather than the panel. */
 function StudioLayout(): ReactNode {
     const needsSignIn = useNeedsSignIn();
+    const { modals, closeModal } = useModals();
+    // Going back closes what's over the page before it leaves the page
+    useBlocker({
+        shouldBlockFn: ({ action }) => {
+            const top = modals.at(-1);
+            if (action !== "BACK" || !top) return false;
+            closeModal(top.id);
+            return true;
+        },
+        enableBeforeUnload: false
+    });
     return (
         <Stack gap={0} h="100dvh">
             <StudioNavbar />

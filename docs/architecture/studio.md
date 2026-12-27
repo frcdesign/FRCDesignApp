@@ -42,6 +42,11 @@ command that publishes to it, and each side's `features/agents/` and
   never changes meaning. Versions share the ones that are the same, and one is
   deleted once no version needs it. A version is saved only once all its files are
   there, and only its files are served.
+- A file can go while a page that names it is open, as a publish or a deploy replaces
+  it. The page then reads the robot again, and what's shown stays until the next is
+  there to show.
+- The robot, version and assembly shown are in the url, so going back, a reload and a
+  copied link all show the same.
 - A published file is its sender's word: it's served as JSON, PNG or plain bytes with
   `nosniff`, and its links are dropped unless they're to a website.
 - The comments kept beside an assembly's file aren't published. A hosted robot's

@@ -2,6 +2,7 @@ import {
     ActionIcon,
     filterTreeData,
     getTreeExpandedState,
+    Menu,
     type RenderTreeNodePayload,
     Select,
     Stack,
@@ -59,6 +60,7 @@ export function InstanceList(props: InstanceListProps): ReactNode {
     const { store, hidden, onToggle, onHide, onMenu, onOpen } = props;
     const { menuItems } = props;
     const [query, setQuery] = useState("");
+    const [menuRow, setMenuRow] = useState<Instance>();
     const shown = useMemo(() => filter(instances, query), [instances, query]);
 
     const categories = PART_CATEGORIES.flatMap((value) => {
@@ -77,6 +79,11 @@ export function InstanceList(props: InstanceListProps): ReactNode {
                 ? getTreeExpandedState(filter(instances, value), "*")
                 : {}
         );
+    };
+
+    const openMenu = (row: Instance | undefined) => {
+        setMenuRow(row);
+        onMenu(row);
     };
 
     return (
@@ -102,9 +109,18 @@ export function InstanceList(props: InstanceListProps): ReactNode {
                 </Text>
             )}
             <ViewerMenu
-                items={menuItems}
+                items={
+                    <>
+                        {menuItems}
+                        <ExpandMenuItems
+                            instances={shown}
+                            row={menuRow}
+                            store={store}
+                        />
+                    </>
+                }
                 className={styles.rows}
-                onContextMenuCapture={() => onMenu(undefined)}
+                onContextMenuCapture={() => openMenu(undefined)}
             >
                 <Tree
                     data={shown}
@@ -118,7 +134,7 @@ export function InstanceList(props: InstanceListProps): ReactNode {
                             hidden={hidden}
                             onToggle={onToggle}
                             onHide={onHide}
-                            onMenu={onMenu}
+                            onMenu={openMenu}
                             onOpen={onOpen}
                         />
                     )}
@@ -136,6 +152,55 @@ function filter(instances: Instance[], query: string): Instance[] {
         const text = `${label} ${detail}`.toLowerCase();
         return words.every((word) => text.includes(word));
     }) as Instance[];
+}
+
+interface ExpandMenuItemsProps {
+    instances: Instance[];
+    /** The one the menu is for, if it's for one. */
+    row: Instance | undefined;
+    store: TreeStore;
+}
+
+function ExpandMenuItems(props: ExpandMenuItemsProps): ReactNode {
+    const { instances, row, store } = props;
+    const { expandedState } = store;
+    const branches = branchesOf(instances);
+    if (branches.length === 0) return null;
+    const expandAll = () =>
+        store.setExpandedState(
+            Object.fromEntries(branches.map((value) => [value, true]))
+        );
+    return (
+        <>
+            <Menu.Divider />
+            {row?.children && (
+                <Menu.Item onClick={() => store.toggleExpanded(row.value)}>
+                    {expandedState[row.value]
+                        ? m.assemblyViewerCollapse()
+                        : m.assemblyViewerExpand()}
+                </Menu.Item>
+            )}
+            <Menu.Item
+                disabled={branches.every((value) => expandedState[value])}
+                onClick={expandAll}
+            >
+                {m.assemblyViewerExpandAll()}
+            </Menu.Item>
+            <Menu.Item
+                disabled={!branches.some((value) => expandedState[value])}
+                onClick={() => store.setExpandedState({})}
+            >
+                {m.assemblyViewerCollapseAll()}
+            </Menu.Item>
+        </>
+    );
+}
+
+/** Each row that has others inside it. */
+function branchesOf(instances: Instance[]): string[] {
+    return instances.flatMap(({ value, children }) =>
+        children ? [value, ...branchesOf(children)] : []
+    );
 }
 
 type InstanceRowProps = RenderTreeNodePayload &

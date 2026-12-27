@@ -1,4 +1,5 @@
 import { Center, Loader } from "@mantine/core";
+import { useHash } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import type { PlacedComment } from "../../../skill/src/assembly/comment.ts";
 import type { Report } from "../../../skill/src/assembly/report.ts";
@@ -23,8 +24,9 @@ export function LocalViewer(): ReactNode {
     const [shown, setShown] = useState<Shown | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
     const [isStopped, setIsStopped] = useState(false);
+    const [hash, setHash] = useHash({ getInitialValueInEffect: false });
     /** The assembly asked for: the top one without. */
-    const [file, setFile] = useState<string | undefined>(undefined);
+    const file = new URLSearchParams(hash.slice(1)).get("file") ?? undefined;
     /** The one asked for that was last answered. */
     const [answered, setAnswered] = useState<string | undefined>(undefined);
     /** How many times it's been told the files changed. */
@@ -150,7 +152,9 @@ export function LocalViewer(): ReactNode {
                 }
                 isChecking={checked?.of !== shown && !isStopped}
                 opening={file === answered ? undefined : file}
-                onOpen={setFile}
+                onOpen={(next) =>
+                    setHash(new URLSearchParams({ file: next }).toString())
+                }
                 comments={store}
                 notice={notice}
             />

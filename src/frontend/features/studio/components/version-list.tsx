@@ -7,7 +7,7 @@ import {
     PencilSimpleIcon,
     TrashIcon
 } from "@phosphor-icons/react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import {
     MAX_VERSION_NAME_LENGTH,
@@ -81,6 +81,7 @@ function VersionRow(props: VersionRowProps): ReactNode {
     const deleteMutation = useDeleteVersionMutation(studioId);
     const [isRenaming, setIsRenaming] = useState(false);
     const navigate = useNavigate();
+    const { compare: compared } = useSearch({ strict: false });
     const modal = useAppModal();
     const label = versionLabel(version);
     const when = formatTimeAgo(Date.parse(at));
@@ -90,7 +91,9 @@ function VersionRow(props: VersionRowProps): ReactNode {
         void navigate({
             to: `${STUDIO_URL}/$studioId`,
             params: { studioId },
-            search
+            search,
+            // Closing a comparison goes back, which is never to another one
+            replace: compared !== undefined && search.compare !== undefined
         });
     };
     const open = (shown: number | undefined) => show({ version: shown });

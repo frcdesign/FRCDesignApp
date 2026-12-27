@@ -46,7 +46,6 @@ import type { Moved, Packs, Pin } from "../assembly-stage";
 import { type CommentStore, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
-import type { GuidesShown } from "../guides";
 import {
     folderValue,
     type Instance,
@@ -64,7 +63,7 @@ import { PartMenuItems, SpaceMenuItems } from "./menu-items";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
-import { ViewOptions } from "./view-options";
+import { ViewOptions, type ViewShown } from "./view-options";
 import { ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
 
@@ -100,7 +99,11 @@ export interface VersionsShown {
 }
 
 const NONE: ReadonlySet<string> = new Set();
-const DEFAULT_GUIDES: GuidesShown = { hasOrigin: true, hasLimits: false };
+const DEFAULT_VIEW: ViewShown = {
+    hasOrigin: true,
+    hasLimits: false,
+    hasComments: true
+};
 
 /** What the menu is open for: some parts, or none. */
 interface MenuTarget {
@@ -136,11 +139,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     });
     const [chosenCategory, setChosenCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useMouseControls();
-    const [guides, setGuides] = useLocalStorage({
+    const [savedView, setView] = useLocalStorage<Partial<ViewShown>>({
         key: "assembly-viewer-guides",
-        defaultValue: DEFAULT_GUIDES,
+        defaultValue: DEFAULT_VIEW,
         getInitialValueInEffect: false
     });
+    // One saved before an option was added lacks it
+    const view = useMemo(
+        () => ({ ...DEFAULT_VIEW, ...savedView }),
+        [savedView]
+    );
     // A saved file can lose the category's last part
     const category = scene.parts.some(
         (part) => part.category === chosenCategory
@@ -256,7 +264,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const pins = useMemo(
         () =>
             openOf(comments).flatMap((comment, i) =>
-                comment.parts.length
+                view.hasComments && comment.parts.length
                     ? [
                           {
                               key: comment.id,
@@ -271,7 +279,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                       ]
                     : []
             ),
-        [comments, setTab]
+        [comments, setTab, view.hasComments]
     );
     const showComment = (comment: PlacedComment | undefined) => {
         setActiveComment(comment?.id);
@@ -556,7 +564,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             packs={packs}
                             shown={shown}
                             mouse={mouse}
-                            guides={guides}
+                            guides={view}
                             onPick={pick}
                             onMenu={openPartMenu}
                             onMove={setDraggedTo}
@@ -616,11 +624,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         </Tooltip>
                                     )}
                                     <ViewOptions
-                                        guides={guides}
-                                        onChange={setGuides}
+                                        view={view}
+                                        onChange={setView}
                                         canShowLimits={
                                             scene.limits !== undefined
                                         }
+                                        canShowComments={comments !== undefined}
                                     />
                                     {!isTouchscreen && (
                                         <MouseSettings
