@@ -10,61 +10,47 @@
             "length": 4.02,
             "at": [0, 0, 0.03]
         },
-        "Pivot Gear": {
-            "part": "gears/gear",
-            "choices": {
-                "vendor": "WCP",
-                "pitch": "DP_20",
-                "bore": "HXL",
-                "teeth": "T72_ALUMINUM"
-            },
-            "on": "Pivot Shaft",
-            "at": [0, 0, 1.64],
-            "fixedTo": ["Pivot Shaft"]
-        },
         "Shaft Collar": {
             "part": "shaftHardware/collar",
             "choices": {
                 "outside": "OD_2"
             },
             "on": "Pivot Shaft",
-            "at": [0, 0, 0.53],
+            "at": [0, 0, 0.532],
             "fixedTo": ["Pivot Shaft"]
         },
-        "Gear Spacer": {
+        "Front Shaft Collar": {
+            "part": "shaftHardware/collar",
+            "choices": {
+                "outside": "OD_2"
+            },
+            "on": "Pivot Shaft",
+            "at": [0, 0, 1.1179],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Back Arm Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 1.6,
             "bore": 1.4,
-            "length": 0.608,
             "material": "PETG",
             "category": "print",
             "on": "Pivot Shaft",
-            "at": [0, 0, 0.781],
-            "fixedTo": ["Pivot Shaft"]
+            "fixedTo": ["Pivot Shaft"],
+            "length": 0.218,
+            "at": [0, 0, 1.682]
         },
-        "Front Gear Spacer": {
+        "Front Arm Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 1.6,
             "bore": 1.4,
-            "length": 0.02,
-            "material": "aluminum",
-            "on": "Pivot Shaft",
-            "at": [0, 0, 1.8905],
-            "fixedTo": ["Pivot Shaft"]
-        },
-        "Arm Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 1.6,
-            "bore": 1.4,
-            "length": 0.328,
             "material": "PETG",
             "category": "print",
             "on": "Pivot Shaft",
-            "at": [0, 0, 2.189],
-            "fixedTo": ["Pivot Shaft"]
+            "fixedTo": ["Pivot Shaft"],
+            "length": 0.496,
+            "at": [0, 0, 2.022]
         },
         "Back Plate": {
             "shape": "plate",
@@ -72,7 +58,9 @@
             "material": "aluminum",
             "outline": {
                 "wall": 0.3,
-                "links": [["pivot", "clamp", [0, 0, 1.4], "tube"]]
+                "links": [
+                    ["pivot", "clamp", "sprocket", [0, 0, 2], "tube", "bolts"]
+                ]
             },
             "holes": {
                 "pivot": {
@@ -93,7 +81,22 @@
                 "tube": {
                     "at": [
                         [-0.5, 1.9],
-                        [0.5, 1.9],
+                        [0.5, 1.9]
+                    ],
+                    "diameter": 0.201
+                },
+                "sprocket": {
+                    "at": [
+                        [2.0, 0.0],
+                        [-2.0, 0.0],
+                        [-1.0, -1.7321],
+                        [1.0, -1.7321]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                },
+                "bolts": {
+                    "at": [
                         [-0.5, 4.4],
                         [0.5, 4.4]
                     ],
@@ -109,13 +112,44 @@
             },
             "at": [0, 0, 2.55]
         },
+        "Arm Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T60_ALUMINUM"
+            },
+            "at": [0, 0, 1.991]
+        },
+        "Sprocket Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.201,
+            "length": 0.5,
+            "material": "aluminum",
+            "on": "Back Plate.sprocket.back"
+        },
+        "Sprocket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Back Plate.sprocket.back",
+            "at": [0, 0, 0.618]
+        },
         "Front Plate": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
             "outline": {
                 "wall": 0.3,
-                "links": [["pivot", "clamp", [0, 0, 1.4], "tube"]]
+                "links": [["pivot", "clamp", [0, 0, 1.4], "tube", "bolts"]]
             },
             "holes": {
                 "pivot": {
@@ -136,7 +170,12 @@
                 "tube": {
                     "at": [
                         [-0.5, 1.9],
-                        [0.5, 1.9],
+                        [0.5, 1.9]
+                    ],
+                    "diameter": 0.201
+                },
+                "bolts": {
+                    "at": [
                         [-0.5, 4.4],
                         [0.5, 4.4]
                     ],
@@ -178,12 +217,69 @@
         },
         "Tube": {
             "shape": "tube",
-            "stock": "WCP-1025",
+            "stock": "WCP-0895",
             "length": 12.5,
             "firstHole": 0.5,
             "at": [0, 1.4, 3.3],
             "xAxis": [0, 1, 0],
             "zAxis": [1, 0, 0]
+        },
+        "Tube Plugs": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "on": ["Tube.start", "Tube.end"],
+            "turn": 90
+        },
+        "Tube Crush Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "corner": 0.05,
+            "thickness": 0.865,
+            "outline": [
+                [-0.9325, -0.5],
+                [0.9325, -0.5],
+                [0.9325, 0.5],
+                [-0.9325, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-0.5, 0],
+                        [0.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 4.4, 2.8675]
+        },
+        "Claw Crush Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "corner": 0.05,
+            "thickness": 1.865,
+            "outline": [
+                [-0.5, -0.4325],
+                [0.5, -0.4325],
+                [0.5, 0.4325],
+                [-0.5, 0.4325]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [0, 0],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-0.9325, 11.4, 3.3],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
         },
         "Tube Screws": {
             "part": "fasteners/screw",
@@ -194,7 +290,7 @@
                 "finish": "BLACK",
                 "length": "IN_1_75"
             },
-            "on": "Back Plate.tube.back"
+            "on": "Back Plate.bolts.back"
         },
         "Tube Nuts": {
             "part": "fasteners/nut",
@@ -203,7 +299,18 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Front Plate.tube"
+            "on": "Front Plate.bolts"
+        },
+        "Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": ["Back Plate.tube.back", "Front Plate.tube"]
         },
         "Claw": {
             "assembly": "Claw.assembly.json"
@@ -226,7 +333,7 @@
                 "finish": "BLACK",
                 "length": "IN_3"
             },
-            "on": "Claw/Right Plate.tube"
+            "on": "Claw/Right Plate.tube#1"
         },
         "Claw Nuts": {
             "part": "fasteners/nut",
@@ -235,49 +342,65 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Claw/Left Plate.tube.back"
+            "on": "Claw/Left Plate.tube.back#1"
+        },
+        "Claw Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": ["Claw/Right Plate.tube#2", "Claw/Left Plate.tube.back#2"]
         }
     },
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#1", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Collar Screws#1", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#2", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Collar Screws#2", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#3", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Collar Screws#3", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#4", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Collar Screws#4", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#5", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Collar Screws#5", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#6", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Collar Screws#6", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Tube Screws#1", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Plug Screws#1", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Tube Screws#2", "Pivot Gear"],
-            "why": "The arm goes together before its shaft goes through the gearbox"
+            "parts": ["Plug Screws#2", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
+        },
+        {
+            "check": "chain-run",
+            "parts": ["Arm Sprocket"],
+            "why": "Its chain comes from the gearbox, so it's in Robot"
         }
     ]
 }

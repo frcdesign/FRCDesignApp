@@ -237,8 +237,12 @@ export function checkPlugs(
         if (!tube) continue;
         const into = fastened.filter(({ held }) => held.includes(plug));
         const isInTube = into.some(({ held }) => held.includes(tube));
-        const isOnOther = into.some(({ held }) =>
-            held.some((each) => each !== plug && each !== tube)
+        const [low, high] = tube.part.model.geometry.bounds;
+        // Its head is off the tube, so something is between them
+        const isOnOther = into.some(({ screw }) =>
+            pointFrom(inverse(tube.at), screw.at.origin).some(
+                (value, i) => value < low[i] - 0.5 || value > high[i] + 0.5
+            )
         );
         if (isInTube && isOnOther) continue;
         const own = labelOf(id);

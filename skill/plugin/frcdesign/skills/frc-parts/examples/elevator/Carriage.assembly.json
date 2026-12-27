@@ -4,154 +4,24 @@
     "units": "in",
     "kind": "mechanism",
     "parts": {
-        "Bottom Rail": {
-            "shape": "tube",
-            "stock": "TTB-0094",
-            "length": 8.99,
-            "at": [-4.495, 0, 2.579],
-            "zAxis": [0, -1, 0],
-            "firstHole": 0.495
-        },
-        "Top Rail": {
-            "shape": "tube",
-            "stock": "TTB-0094",
-            "length": 8.99,
-            "at": [-4.495, 0, 10.079],
-            "zAxis": [0, -1, 0],
-            "firstHole": 0.495
-        },
         "Left Upright": {
             "shape": "tube",
-            "stock": "TTB-0094",
+            "stock": "WCP-0895",
             "length": 8.5,
-            "at": [-4.995, 0, 2.079],
+            "at": [-3.49, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
-            "holes": {
-                "block": {
-                    "face": "+y",
-                    "at": [
-                        [1.15, -0.273],
-                        [1.15, 0.273],
-                        [7.35, -0.273],
-                        [7.35, 0.273]
-                    ],
-                    "diameter": 0.201,
-                    "through": false
-                }
-            }
+            "firstHole": 0.5
         },
-        "Left Bottom Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
+        "Left Upright Plug": {
+            "part": "tubePlugs/tubePlug",
             "choices": {
-                "hardwareType": "GUSSET"
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
             },
-            "at": [-4.995, -1, 2.579],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, -1, 0]
-        },
-        "Left Bottom Front Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Left Bottom Front Gusset.holes#1",
-                "Left Bottom Front Gusset.holes#3",
-                "Left Bottom Front Gusset.holes#4",
-                "Left Bottom Front Gusset.holes#6",
-                "Left Bottom Front Gusset.holes#7",
-                "Left Bottom Front Gusset.holes#8",
-                "Left Bottom Front Gusset.holes#9"
-            ]
-        },
-        "Left Bottom Back Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "GUSSET"
-            },
-            "at": [-4.995, 1.0984, 2.579],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, -1, 0]
-        },
-        "Left Bottom Back Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Left Bottom Back Gusset.holes.back#1",
-                "Left Bottom Back Gusset.holes.back#3",
-                "Left Bottom Back Gusset.holes.back#4",
-                "Left Bottom Back Gusset.holes.back#6",
-                "Left Bottom Back Gusset.holes.back#7",
-                "Left Bottom Back Gusset.holes.back#8",
-                "Left Bottom Back Gusset.holes.back#9"
-            ]
-        },
-        "Left Top Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "GUSSET"
-            },
-            "at": [-4.995, -1.0984, 10.079],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, 1, 0]
-        },
-        "Left Top Front Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Left Top Front Gusset.holes.back#1",
-                "Left Top Front Gusset.holes.back#3",
-                "Left Top Front Gusset.holes.back#4",
-                "Left Top Front Gusset.holes.back#6",
-                "Left Top Front Gusset.holes.back#7",
-                "Left Top Front Gusset.holes.back#8",
-                "Left Top Front Gusset.holes.back#9"
-            ]
-        },
-        "Left Top Back Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "GUSSET"
-            },
-            "at": [-4.995, 1, 10.079],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, 1, 0]
-        },
-        "Left Top Back Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Left Top Back Gusset.holes#1",
-                "Left Top Back Gusset.holes#3",
-                "Left Top Back Gusset.holes#4",
-                "Left Top Back Gusset.holes#6",
-                "Left Top Back Gusset.holes#7",
-                "Left Top Back Gusset.holes#8",
-                "Left Top Back Gusset.holes#9"
-            ]
+            "on": ["Left Upright.start", "Left Upright.end"],
+            "turn": 90
         },
         "Left Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -159,7 +29,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-6.0, 0, 2.904],
+            "at": [-4.495, 0, 2.904],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -172,17 +42,10 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Left Bottom Bearing Block.holes"
-        },
-        "Left Bottom Bearing Block Nut": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "THIN_NYLOCK"
-            },
-            "on": "Left Bottom Bearing Block.holes.back",
-            "at": [0, 0, 0.125]
+            "on": [
+                "Left Bottom Bearing Block.holes#1",
+                "Left Bottom Bearing Block.holes#3"
+            ]
         },
         "Left Top Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -190,7 +53,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-6.0, 0, 9.754],
+            "at": [-4.495, 0, 9.754],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -203,256 +66,29 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Left Top Bearing Block.holes"
-        },
-        "Left Top Bearing Block Nut": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "THIN_NYLOCK"
-            },
-            "on": "Left Top Bearing Block.holes.back",
-            "at": [0, 0, 0.125]
-        },
-        "Left Bottom Cable Cam": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "on": "Bottom Rail.top1#6"
-        },
-        "Left Bottom Cable Cam Screw": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_2_5",
-                "fullyThreaded": "false"
-            },
-            "on": "Bottom Rail.bottom1#6"
-        },
-        "Left Bottom Cable Post": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_3",
-                "fullyThreaded": "false"
-            },
-            "on": "Bottom Rail.top1#3",
-            "at": [0.005, 0, 0.45]
-        },
-        "Left Bottom Cable Post Washer": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "OD_1_2_X_0_04",
-                "finish": "BLACK"
-            },
-            "on": "Bottom Rail.top1#3",
-            "at": [0.005, 0, 0.41]
-        },
-        "Left Bottom Cable Post Nut": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "THIN_NYLOCK"
-            },
-            "on": "Bottom Rail.bottom1#3",
-            "at": [0.005, 0, 0.0984]
-        },
-        "Left Top Cable Cam": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "on": "Top Rail.top1#6"
-        },
-        "Left Top Cable Cam Screw": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_2_5",
-                "fullyThreaded": "false"
-            },
-            "on": "Top Rail.bottom1#6"
-        },
-        "Left Top Cable Post": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_3",
-                "fullyThreaded": "false"
-            },
-            "on": "Top Rail.top1#3",
-            "at": [0.005, 0, 0.45]
-        },
-        "Left Top Cable Post Washer": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "OD_1_2_X_0_04",
-                "finish": "BLACK"
-            },
-            "on": "Top Rail.top1#3",
-            "at": [0.005, 0, 0.41]
-        },
-        "Left Top Cable Post Nut": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "THIN_NYLOCK"
-            },
-            "on": "Top Rail.bottom1#3",
-            "at": [0.005, 0, 0.0984]
+            "on": [
+                "Left Top Bearing Block.holes#1",
+                "Left Top Bearing Block.holes#3"
+            ]
         },
         "Right Upright": {
             "shape": "tube",
-            "stock": "TTB-0094",
+            "stock": "WCP-0895",
             "length": 8.5,
-            "at": [4.995, 0, 2.079],
+            "at": [3.49, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
-            "holes": {
-                "block": {
-                    "face": "+y",
-                    "at": [
-                        [1.15, -0.273],
-                        [1.15, 0.273],
-                        [7.35, -0.273],
-                        [7.35, 0.273]
-                    ],
-                    "diameter": 0.201,
-                    "through": false
-                }
-            }
+            "firstHole": 0.5
         },
-        "Right Bottom Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
+        "Right Upright Plug": {
+            "part": "tubePlugs/tubePlug",
             "choices": {
-                "hardwareType": "GUSSET"
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
             },
-            "at": [4.995, -1.0984, 2.579],
-            "xAxis": [-1, 0, 0],
-            "zAxis": [0, 1, 0]
-        },
-        "Right Bottom Front Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Right Bottom Front Gusset.holes.back#1",
-                "Right Bottom Front Gusset.holes.back#3",
-                "Right Bottom Front Gusset.holes.back#4",
-                "Right Bottom Front Gusset.holes.back#6",
-                "Right Bottom Front Gusset.holes.back#7",
-                "Right Bottom Front Gusset.holes.back#8",
-                "Right Bottom Front Gusset.holes.back#9"
-            ]
-        },
-        "Right Bottom Back Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "GUSSET"
-            },
-            "at": [4.995, 1, 2.579],
-            "xAxis": [-1, 0, 0],
-            "zAxis": [0, 1, 0]
-        },
-        "Right Bottom Back Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Right Bottom Back Gusset.holes#1",
-                "Right Bottom Back Gusset.holes#3",
-                "Right Bottom Back Gusset.holes#4",
-                "Right Bottom Back Gusset.holes#6",
-                "Right Bottom Back Gusset.holes#7",
-                "Right Bottom Back Gusset.holes#8",
-                "Right Bottom Back Gusset.holes#9"
-            ]
-        },
-        "Right Top Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "GUSSET"
-            },
-            "at": [4.995, -1, 10.079],
-            "xAxis": [-1, 0, 0],
-            "zAxis": [0, -1, 0]
-        },
-        "Right Top Front Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Right Top Front Gusset.holes#1",
-                "Right Top Front Gusset.holes#3",
-                "Right Top Front Gusset.holes#4",
-                "Right Top Front Gusset.holes#6",
-                "Right Top Front Gusset.holes#7",
-                "Right Top Front Gusset.holes#8",
-                "Right Top Front Gusset.holes#9"
-            ]
-        },
-        "Right Top Back Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "GUSSET"
-            },
-            "at": [4.995, 1.0984, 10.079],
-            "xAxis": [-1, 0, 0],
-            "zAxis": [0, -1, 0]
-        },
-        "Right Top Back Gusset Rivet": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Right Top Back Gusset.holes.back#1",
-                "Right Top Back Gusset.holes.back#3",
-                "Right Top Back Gusset.holes.back#4",
-                "Right Top Back Gusset.holes.back#6",
-                "Right Top Back Gusset.holes.back#7",
-                "Right Top Back Gusset.holes.back#8",
-                "Right Top Back Gusset.holes.back#9"
-            ]
+            "on": ["Right Upright.start", "Right Upright.end"],
+            "turn": 90
         },
         "Right Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -460,7 +96,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [6.0, 0, 2.904],
+            "at": [4.495, 0, 2.904],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -473,17 +109,10 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Right Bottom Bearing Block.holes"
-        },
-        "Right Bottom Bearing Block Nut": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "THIN_NYLOCK"
-            },
-            "on": "Right Bottom Bearing Block.holes.back",
-            "at": [0, 0, 0.125]
+            "on": [
+                "Right Bottom Bearing Block.holes#1",
+                "Right Bottom Bearing Block.holes#3"
+            ]
         },
         "Right Top Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -491,7 +120,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [6.0, 0, 9.754],
+            "at": [4.495, 0, 9.754],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -504,24 +133,279 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Right Top Bearing Block.holes"
+            "on": [
+                "Right Top Bearing Block.holes#1",
+                "Right Top Bearing Block.holes#3"
+            ]
         },
-        "Right Top Bearing Block Nut": {
+        "Bottom Rail": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 5.98,
+            "at": [-2.99, 0, 2.579],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.24
+        },
+        "Left Bottom Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["plug", "post", "rivets"],
+                    ["plug", "legs"]
+                ]
+            },
+            "holes": {
+                "plug": {
+                    "at": [0, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "legs": {
+                    "at": [
+                        [0, 0.5],
+                        [0, 1.0],
+                        [0, 1.5]
+                    ],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                },
+                "post": {
+                    "at": [0.74, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "rivets": {
+                    "at": [[1.24, 0]],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                }
+            },
+            "at": [-3.49, -1, 2.579],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "corner": 0.4
+        },
+        "Left Bottom Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Bottom Back Gusset.legs",
+                "Left Bottom Back Gusset.rivets"
+            ]
+        },
+        "Left Bottom Back Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Bottom Back Gusset.plug"
+        },
+        "Right Bottom Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["plug", "post", "rivets"],
+                    ["plug", "legs"]
+                ]
+            },
+            "holes": {
+                "plug": {
+                    "at": [0, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "legs": {
+                    "at": [
+                        [0, 0.5],
+                        [0, 1.0],
+                        [0, 1.5]
+                    ],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                },
+                "post": {
+                    "at": [-0.74, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "rivets": {
+                    "at": [[-1.24, 0]],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                }
+            },
+            "at": [3.49, -1, 2.579],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "corner": 0.4
+        },
+        "Right Bottom Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Bottom Back Gusset.legs",
+                "Right Bottom Back Gusset.rivets"
+            ]
+        },
+        "Right Bottom Back Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Bottom Back Gusset.plug"
+        },
+        "Bottom Crush Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.865,
+            "outline": [
+                [-2.985, -0.4325],
+                [2.985, -0.4325],
+                [2.985, 0.4325],
+                [-2.985, 0.4325]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-2.75, 0],
+                        [-1.25, 0],
+                        [-0.25, 0],
+                        [0.25, 0],
+                        [1.25, 0],
+                        [2.75, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0.9325, 2.579],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-2.5, -0.28],
+                        [-1.5, -0.28],
+                        [-1.5, 0.28],
+                        [-2.5, 0.28]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [-1.0, -0.28],
+                        [-0.5, -0.28],
+                        [-0.5, 0.28],
+                        [-1.0, 0.28]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [0.5, -0.28],
+                        [1.0, -0.28],
+                        [1.0, 0.28],
+                        [0.5, 0.28]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [1.5, -0.28],
+                        [2.5, -0.28],
+                        [2.5, 0.28],
+                        [1.5, 0.28]
+                    ],
+                    "corner": 0.1
+                }
+            ]
+        },
+        "Left Bottom Cable Cam": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
+            "on": "Bottom Rail.top1#4"
+        },
+        "Left Bottom Cable Cam Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": "Bottom Rail.bottom1#4"
+        },
+        "Left Bottom Cable Post": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_3",
+                "fullyThreaded": "false"
+            },
+            "on": "Bottom Rail.top1#1",
+            "at": [0, 0, 0.45]
+        },
+        "Left Bottom Cable Post Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_04",
+                "finish": "BLACK"
+            },
+            "on": "Bottom Rail.top1#1",
+            "at": [0, 0, 0.41]
+        },
+        "Left Bottom Cable Post Nut": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "type": "THIN_NYLOCK"
             },
-            "on": "Right Top Bearing Block.holes.back",
-            "at": [0, 0, 0.125]
+            "on": "Bottom Rail.bottom1#1"
         },
         "Right Bottom Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Bottom Rail.top1#12"
+            "on": "Bottom Rail.top1#9"
         },
         "Right Bottom Cable Cam Screw": {
             "part": "fasteners/screw",
@@ -530,10 +414,10 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_2_5",
+                "length": "IN_2_25",
                 "fullyThreaded": "false"
             },
-            "on": "Bottom Rail.bottom1#12"
+            "on": "Bottom Rail.bottom1#9"
         },
         "Right Bottom Cable Post": {
             "part": "fasteners/screw",
@@ -545,8 +429,8 @@
                 "length": "IN_3",
                 "fullyThreaded": "false"
             },
-            "on": "Bottom Rail.top1#15",
-            "at": [-0.005, 0, 0.45]
+            "on": "Bottom Rail.top1#12",
+            "at": [0, 0, 0.45]
         },
         "Right Bottom Cable Post Washer": {
             "part": "fasteners/washer",
@@ -556,8 +440,8 @@
                 "type": "OD_1_2_X_0_04",
                 "finish": "BLACK"
             },
-            "on": "Bottom Rail.top1#15",
-            "at": [-0.005, 0, 0.41]
+            "on": "Bottom Rail.top1#12",
+            "at": [0, 0, 0.41]
         },
         "Right Bottom Cable Post Nut": {
             "part": "fasteners/nut",
@@ -566,15 +450,270 @@
                 "size": "NO_10_32",
                 "type": "THIN_NYLOCK"
             },
-            "on": "Bottom Rail.bottom1#15",
-            "at": [-0.005, 0, 0.0984]
+            "on": "Bottom Rail.bottom1#12"
+        },
+        "Top Rail": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 5.98,
+            "at": [-2.99, 0, 10.079],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.24
+        },
+        "Left Top Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["plug", "post", "rivets"],
+                    ["plug", "legs"]
+                ]
+            },
+            "holes": {
+                "plug": {
+                    "at": [0, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "legs": {
+                    "at": [
+                        [0, 0.5],
+                        [0, 1.0],
+                        [0, 1.5]
+                    ],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                },
+                "post": {
+                    "at": [-0.74, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "rivets": {
+                    "at": [[-1.24, 0]],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                }
+            },
+            "at": [-3.49, -1, 10.079],
+            "zAxis": [0, -1, 0],
+            "xAxis": [-1, 0, 0],
+            "corner": 0.4
+        },
+        "Left Top Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": ["Left Top Back Gusset.legs", "Left Top Back Gusset.rivets"]
+        },
+        "Left Top Back Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Top Back Gusset.plug"
+        },
+        "Right Top Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["plug", "post", "rivets"],
+                    ["plug", "legs"]
+                ]
+            },
+            "holes": {
+                "plug": {
+                    "at": [0, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "legs": {
+                    "at": [
+                        [0, 0.5],
+                        [0, 1.0],
+                        [0, 1.5]
+                    ],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                },
+                "post": {
+                    "at": [0.74, 0],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "rivets": {
+                    "at": [[1.24, 0]],
+                    "diameter": 0.19,
+                    "wall": 0.2
+                }
+            },
+            "at": [3.49, -1, 10.079],
+            "zAxis": [0, -1, 0],
+            "xAxis": [-1, 0, 0],
+            "corner": 0.4
+        },
+        "Right Top Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": ["Right Top Back Gusset.legs", "Right Top Back Gusset.rivets"]
+        },
+        "Right Top Back Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Top Back Gusset.plug"
+        },
+        "Top Crush Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.865,
+            "outline": [
+                [-2.985, -0.4325],
+                [2.985, -0.4325],
+                [2.985, 0.4325],
+                [-2.985, 0.4325]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-2.75, 0],
+                        [-1.25, 0],
+                        [-0.25, 0],
+                        [0.25, 0],
+                        [1.25, 0],
+                        [2.75, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0.9325, 10.079],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-2.5, -0.28],
+                        [-1.5, -0.28],
+                        [-1.5, 0.28],
+                        [-2.5, 0.28]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [-1.0, -0.28],
+                        [-0.5, -0.28],
+                        [-0.5, 0.28],
+                        [-1.0, 0.28]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [0.5, -0.28],
+                        [1.0, -0.28],
+                        [1.0, 0.28],
+                        [0.5, 0.28]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [1.5, -0.28],
+                        [2.5, -0.28],
+                        [2.5, 0.28],
+                        [1.5, 0.28]
+                    ],
+                    "corner": 0.1
+                }
+            ]
+        },
+        "Left Top Cable Cam": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
+            "on": "Top Rail.top1#4"
+        },
+        "Left Top Cable Cam Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": "Top Rail.bottom1#4"
+        },
+        "Left Top Cable Post": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_3",
+                "fullyThreaded": "false"
+            },
+            "on": "Top Rail.top1#1",
+            "at": [0, 0, 0.45]
+        },
+        "Left Top Cable Post Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_04",
+                "finish": "BLACK"
+            },
+            "on": "Top Rail.top1#1",
+            "at": [0, 0, 0.41]
+        },
+        "Left Top Cable Post Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Top Rail.bottom1#1"
         },
         "Right Top Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Top Rail.top1#12"
+            "on": "Top Rail.top1#9"
         },
         "Right Top Cable Cam Screw": {
             "part": "fasteners/screw",
@@ -583,10 +722,10 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_2_5",
+                "length": "IN_2_25",
                 "fullyThreaded": "false"
             },
-            "on": "Top Rail.bottom1#12"
+            "on": "Top Rail.bottom1#9"
         },
         "Right Top Cable Post": {
             "part": "fasteners/screw",
@@ -598,8 +737,8 @@
                 "length": "IN_3",
                 "fullyThreaded": "false"
             },
-            "on": "Top Rail.top1#15",
-            "at": [-0.005, 0, 0.45]
+            "on": "Top Rail.top1#12",
+            "at": [0, 0, 0.45]
         },
         "Right Top Cable Post Washer": {
             "part": "fasteners/washer",
@@ -609,8 +748,8 @@
                 "type": "OD_1_2_X_0_04",
                 "finish": "BLACK"
             },
-            "on": "Top Rail.top1#15",
-            "at": [-0.005, 0, 0.41]
+            "on": "Top Rail.top1#12",
+            "at": [0, 0, 0.41]
         },
         "Right Top Cable Post Nut": {
             "part": "fasteners/nut",
@@ -619,102 +758,7 @@
                 "size": "NO_10_32",
                 "type": "THIN_NYLOCK"
             },
-            "on": "Top Rail.bottom1#15",
-            "at": [-0.005, 0, 0.0984]
+            "on": "Top Rail.bottom1#12"
         }
-    },
-    "accept": [
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Bottom Bearing Block Nut#2",
-                "Left Bottom Bearing Block Screw#1",
-                "Left Bottom Bearing Block Nut#1",
-                "Left Bottom Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Bottom Bearing Block Nut#4",
-                "Left Bottom Bearing Block Screw#3",
-                "Left Bottom Bearing Block Nut#1",
-                "Left Bottom Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Top Bearing Block Nut#2",
-                "Left Top Bearing Block Screw#1",
-                "Left Top Bearing Block Nut#1",
-                "Left Top Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Top Bearing Block Nut#4",
-                "Left Top Bearing Block Screw#3",
-                "Left Top Bearing Block Nut#1",
-                "Left Top Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Bottom Bearing Block Nut#2",
-                "Right Bottom Bearing Block Screw#1",
-                "Right Bottom Bearing Block Nut#1",
-                "Right Bottom Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Bottom Bearing Block Nut#4",
-                "Right Bottom Bearing Block Screw#3",
-                "Right Bottom Bearing Block Nut#1",
-                "Right Bottom Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Top Bearing Block Nut#2",
-                "Right Top Bearing Block Screw#1",
-                "Right Top Bearing Block Nut#1",
-                "Right Top Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Top Bearing Block Nut#4",
-                "Right Top Bearing Block Screw#3",
-                "Right Top Bearing Block Nut#1",
-                "Right Top Bearing Block Nut#3"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart"
-        },
-        {
-            "check": "tube-plug",
-            "parts": ["Bottom Rail", "Left Upright", "Right Upright"],
-            "why": "The kit's gussets join them on both sides",
-            "state": "9e82c286"
-        },
-        {
-            "check": "tube-plug",
-            "parts": ["Top Rail", "Left Upright", "Right Upright"],
-            "why": "The kit's gussets join them on both sides",
-            "state": "fac73cce"
-        }
-    ]
+    }
 }
