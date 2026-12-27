@@ -27,6 +27,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   -Y. The viewer's cube, origin and limits rely on it.
 - Season limits are in the file, never in the code. What a team can make is in
   its `frcdesign.json`, and anything unusual is refused until it's there.
+- What a file accepts for when it's `alone` still counts in every assembly
+  it's in: a screw that threads into nothing there is a real one.
 - A consideration is only accepted with its `state`, so a reason lasts no longer
   than the parts it was about.
 - The local viewer listens on this computer alone, and answers only requests made

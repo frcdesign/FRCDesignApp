@@ -1376,32 +1376,38 @@
         {
             "check": "chain-run",
             "parts": ["Left Bottom Sprocket"],
-            "why": "Its chain pulls the second stage, so it's in Elevator"
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
         },
         {
             "check": "chain-run",
             "parts": ["Right Bottom Sprocket"],
-            "why": "Its chain pulls the second stage, so it's in Elevator"
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
         },
         {
             "check": "chain-run",
             "parts": ["Left Top Sprocket"],
-            "why": "Its chain pulls the second stage, so it's in Elevator"
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
         },
         {
             "check": "chain-run",
             "parts": ["Right Top Sprocket"],
-            "why": "Its chain pulls the second stage, so it's in Elevator"
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
         },
         {
             "check": "loose-plug",
             "parts": ["Left Rail Plug", "Bottom Rail"],
-            "why": "Its screws go through the frame and belly pan, so they're in the robot"
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
         },
         {
             "check": "loose-plug",
             "parts": ["Right Rail Plug", "Bottom Rail"],
-            "why": "Its screws go through the frame and belly pan, so they're in the robot"
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
         },
         {
             "check": "bearing-retention",

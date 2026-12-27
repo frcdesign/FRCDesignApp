@@ -174,7 +174,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         if ("view" in look) canvasRef.current?.lookFrom(look.view, covered);
         else canvasRef.current?.fit(look.parts, look.from, covered);
         // Turning a phone isn't a reason to look again
-        // eslint-disable-next-line react-x/exhaustive-deps
+        // eslint-disable-next-line react-x/exhaustive-deps, react-hooks/exhaustive-deps
     }, [look]);
     // A saved file can lose the category's last part
     const category = scene.parts.some(

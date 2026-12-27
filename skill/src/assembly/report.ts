@@ -26,6 +26,7 @@ export type CheckId =
     | "loose-nut"
     | "loose-part"
     | "loose-plug"
+    | "no-mechanism"
     | "mass"
     | "motor-controller"
     | "nut-side"

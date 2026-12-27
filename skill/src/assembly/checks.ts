@@ -172,6 +172,7 @@ export function check(whole: Assembly): Report {
     const outside = checkOutside(assembly, worlds, fastened, findings);
     checkRetention(worlds, outside, fastened, fixed(assembly), findings);
     checkBalance(assembly, findings);
+    checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
     checkTubes(assembly, findings);
     checkTubeEnds(worlds, fixed(assembly), findings);
@@ -664,6 +665,26 @@ function checkGroups(
             inFile: "Fasten it, or list what it's welded or glued to in fixedTo"
         });
     }
+}
+
+/** That everything on a robot is in one of its mechanisms. */
+function checkMechanisms({ file, parts }: Assembly, findings: Finding[]): void {
+    if (file.kind !== "robot") return;
+    const own = parts.filter(
+        (part) => !part.entry.folder && !isMockup(part) && !isLaterLink(part)
+    );
+    if (!own.length) return;
+    findings.push({
+        check: "no-mechanism",
+        severity: "consideration",
+        parts: own.map(({ id }) => id),
+        message:
+            own.length > 1
+                ? `${own.length} parts aren't in a mechanism.`
+                : `${labelOf(own[0].id)} isn't in a mechanism.`,
+        fix: "Put each with what it's part of, such as the drivetrain, intake or arm.",
+        inFile: "Move it to that mechanism's assembly file"
+    });
 }
 
 /** The team's own parts, held by nothing, or by one screw they can turn on. */

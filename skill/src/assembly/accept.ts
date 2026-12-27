@@ -7,8 +7,8 @@ import type { Finding, Report } from "./report.ts";
 type Acceptance = NonNullable<AssemblyFile["accept"]>[number];
 
 /**
- * Takes out what the file accepts, and what each assembly in it accepts of its own, and reports what the file accepts
- * that's no longer found or has changed since.
+ * Takes out what the file accepts, and what each assembly in it accepts of its own, but for when it's alone. Reports what
+ * the file accepts that's no longer found or has changed since.
  */
 export function accept(
     assembly: Assembly,
@@ -18,7 +18,9 @@ export function accept(
     const entryOf = new Map(parts.map(({ id, entry }) => [id, entry.id]));
     const own = (file.accept ?? []).map((each) => ({ each, folder: "" }));
     const inner = assemblies.flatMap(({ id, file: { accept } }) =>
-        (accept ?? []).map((each) => ({ each, folder: `${id}/` }))
+        (accept ?? [])
+            .filter(({ alone }) => !alone)
+            .map((each) => ({ each, folder: `${id}/` }))
     );
     const isFor = (
         finding: Finding,

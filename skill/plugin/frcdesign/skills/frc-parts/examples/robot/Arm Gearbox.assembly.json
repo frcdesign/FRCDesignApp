@@ -379,6 +379,75 @@
             },
             "at": [2.7247, 3.2846, 1.17],
             "flip": true
+        },
+        "Pivot Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.5,
+            "bore": 1.375,
+            "length": 5.95,
+            "material": "aluminum",
+            "buy": {
+                "name": "1.5 in OD x 1.375 in ID Aluminum Round Tube",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1272",
+                "url": "https://wcproducts.com/products/wcp-1272"
+            },
+            "at": [0, 0, -2.17],
+            "on": "Back Plate.pivot",
+            "moves": {
+                "type": "turn"
+            }
+        },
+        "Arm Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T60_ALUMINUM"
+            },
+            "modified": "Bored to 1.5 in",
+            "at": [0, 0, 3.911],
+            "on": "Pivot Pipe"
+        },
+        "Arm Encoder": {
+            "partNumber": "REV-11-1271",
+            "on": "Back Plate.second.back",
+            "xAxis": [0.866025, 0.5, 0],
+            "zAxis": [0, 0, 1],
+            "measures": {
+                "part": "Pivot Pipe",
+                "turns": 3.75
+            },
+            "connectors": {
+                "ears": {
+                    "at": [
+                        [0.7767, 0.6299, 0.1969],
+                        [-0.7767, -0.6299, 0.1969]
+                    ]
+                }
+            }
+        },
+        "Arm Encoder Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Arm Encoder.ears"
+        },
+        "Arm Encoder Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.encoder"
         }
     },
     "folders": {
@@ -396,19 +465,24 @@
             "Idler Spacer",
             "Idler Screw",
             "Idler Washer",
-            "Idler Nut"
-        ]
+            "Idler Nut",
+            "Arm Sprocket"
+        ],
+        "Encoder": ["Arm Encoder", "Arm Encoder Screws", "Arm Encoder Nuts"]
+    },
+    "runs": {
+        "Arm Chain": {
+            "type": "chain",
+            "around": ["Output Sprocket", "Arm Sprocket"],
+            "tensioner": "Chain Idler"
+        }
     },
     "accept": [
         {
-            "check": "chain-run",
-            "parts": ["Output Sprocket"],
-            "why": "Its chain drives the arm, so it's in Robot"
-        },
-        {
             "check": "loose-part",
             "parts": ["Front Plate"],
-            "why": "The carriage's sides hold it, in Robot"
+            "why": "The carriage's sides hold it, in Robot",
+            "alone": true
         },
         {
             "check": "bearing-retention",
@@ -428,15 +502,28 @@
             "state": "f8c2b9c2"
         },
         {
-            "check": "tapped-plate",
-            "parts": [
-                "Pivot Bearing Screws#1",
-                "Pivot Bearing Screws#2",
-                "Pivot Bearing Screws#3",
-                "Front Plate"
-            ],
-            "why": "The arm's sprocket turns right in front of them, so nuts don't fit",
-            "state": "2a8309ef"
+            "check": "overlap",
+            "parts": ["Pivot Pipe", "Arm Sprocket"],
+            "why": "That's bored out for the pipe",
+            "state": "e0e77591"
+        },
+        {
+            "check": "shaft-slide",
+            "parts": ["Pivot Pipe"],
+            "why": "The arm's caps hold it, in Arm",
+            "alone": true
+        },
+        {
+            "check": "arm-drive",
+            "parts": ["Pivot Pipe", "Arm Sprocket"],
+            "why": "It's bolted to the arm's plate, in Arm",
+            "alone": true
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Pivot Bearing Screws#1", "Back Plate"],
+            "why": "A hex key's short end is enough to tighten it",
+            "state": "e84847d2"
         }
     ]
 }

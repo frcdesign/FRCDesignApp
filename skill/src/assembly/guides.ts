@@ -11,6 +11,7 @@ export type GuideId =
     | "bearings"
     | "electronics"
     | "fastening"
+    | "mechanisms"
     | "motors"
     | "outside-frame"
     | "plates"
@@ -71,6 +72,17 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Put two or three screws in each tube at a joint. Rivet only where a nut would hit something, such as an elevator's rollers at the end of a bracket, or where no tool reaches.",
             "Put a plate on both sides of a joint. The two make it stiff on their own, and then it needs no plug or block.",
             "Drill a hole for a driver in whatever slides in front of a screw. Then there's a position where you can reach it."
+        ]
+    },
+    mechanisms: {
+        title: "Dividing up a robot",
+        points: [
+            "Start with what the team already calls things: drivetrain, bumpers, intake, elevator, arm, climber. Make each an assembly, and put everything on the robot in one of them.",
+            "Inside those, make an assembly of each unit you'd build, or take to a bench, by itself: a gearbox, an elevator's outer and inner stages, a roller, a claw.",
+            "Give a gearbox everything from the motor to what it turns: its gears, the last chain or belt with both sprockets, the shaft or pivot, and the encoder.",
+            "Keep what mounts a mechanism with it, such as its screws, plates and braces. Then it's clear what comes off with it, and who's making what.",
+            "Group by what works together, not by kind. All of the robot's bearings aren't a unit.",
+            "Stop where it stops helping. A few spacers on a shaft are only a folder."
         ]
     },
     motors: {
@@ -184,6 +196,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "plate-flimsy": "plates",
     "plate-rib": "plates",
     "nut-side": "fastening",
+    "no-mechanism": "mechanisms",
     "paired-collars": "simple",
     "tapped-plate": "fastening",
     "tensioner-place": "arm-drives",

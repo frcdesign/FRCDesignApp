@@ -1,0 +1,73 @@
+{
+    "format": 1,
+    "name": "Signal Light",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.5,
+            "corner": 0.1,
+            "at": [0, 1.75, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [7, 32.4],
+                [7.2, 32.4],
+                [7.2, 34.1],
+                [8.3, 34.2],
+                [9.6, 34.2],
+                [9.6, 35.6],
+                [7, 35.6]
+            ],
+            "drilled": {
+                "rail": {
+                    "at": [
+                        [7.2, 32.75, 0.25],
+                        [7.2, 33.75, 0.25],
+                        [7.2, 32.75, 1.25],
+                        [7.2, 33.75, 1.25]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.2,
+                    "diameter": 0.201
+                },
+                "light": {
+                    "at": [8.9, 35.6, 0.75],
+                    "zAxis": [0, 1, 0],
+                    "depth": 1.38,
+                    "diameter": 0.886
+                }
+            }
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Mount.rail"
+        },
+        "Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Mount.rail.back",
+            "at": [0, 0, 1]
+        },
+        "Robot Signal Light": {
+            "partNumber": "am-3583",
+            "on": "Mount.light",
+            "fixedTo": ["Mount"]
+        }
+    }
+}

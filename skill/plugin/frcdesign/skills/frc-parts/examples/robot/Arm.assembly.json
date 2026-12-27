@@ -4,20 +4,8 @@
     "units": "in",
     "kind": "mechanism",
     "parts": {
-        "Pivot Pipe": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 1.5,
-            "bore": 1.375,
-            "length": 5.95,
-            "material": "aluminum",
-            "buy": {
-                "name": "1.5 in OD x 1.375 in ID Aluminum Round Tube",
-                "vendor": "West Coast Products",
-                "partNumber": "WCP-1272",
-                "url": "https://wcproducts.com/products/wcp-1272"
-            },
-            "at": [0, 0, -1.92]
+        "Arm Gearbox": {
+            "assembly": "Arm Gearbox.assembly.json"
         },
         "Pivot Sleeve": {
             "shape": "shaft",
@@ -27,8 +15,8 @@
             "length": 3.21,
             "material": "PETG",
             "category": "print",
-            "on": "Pivot Pipe",
-            "fixedTo": ["Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
             "at": [0, 0, 0.17]
         },
         "Gearbox Spacer": {
@@ -39,8 +27,8 @@
             "length": 0.284,
             "material": "PETG",
             "category": "print",
-            "on": "Pivot Pipe",
-            "fixedTo": ["Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
             "at": [0, 0, 3.568]
         },
         "Back Arm Spacer": {
@@ -51,8 +39,8 @@
             "length": 0.5,
             "material": "PETG",
             "category": "print",
-            "on": "Pivot Pipe",
-            "fixedTo": ["Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
             "at": [0, 0, 3.97]
         },
         "Arm Spacer": {
@@ -63,27 +51,43 @@
             "length": 1.0,
             "material": "PETG",
             "category": "print",
-            "on": "Pivot Pipe",
-            "fixedTo": ["Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
             "at": [0, 0, 4.72]
         },
         "Pivot Back Cap": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
-            "outline": { "wall": 0.697 },
-            "holes": { "bolt": { "at": [0, 0], "diameter": 0.266 } },
-            "at": [0, 0, -2.188],
-            "fixedTo": ["Pivot Pipe"]
+            "outline": {
+                "wall": 0.697
+            },
+            "holes": {
+                "bolt": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                }
+            },
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 0, -0.268]
         },
         "Pivot Front Cap": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
-            "outline": { "wall": 0.697 },
-            "holes": { "bolt": { "at": [0, 0], "diameter": 0.266 } },
-            "at": [0, 0, 4.05],
-            "fixedTo": ["Pivot Pipe"]
+            "outline": {
+                "wall": 0.697
+            },
+            "holes": {
+                "bolt": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                }
+            },
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 0, 5.97]
         },
         "Pivot Bolt": {
             "part": "fasteners/screw",
@@ -149,19 +153,9 @@
                 "rib": 0.25,
                 "corner": 0.1875
             },
-            "at": [0, 0, 2.55],
-            "fixedTo": ["Pivot Pipe"]
-        },
-        "Arm Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "WCP",
-                "chain": "ANSI_25",
-                "bore": "HXL",
-                "teeth": "T60_ALUMINUM"
-            },
-            "modified": "Bored to 1.5 in",
-            "at": [0, 0, 1.991]
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 0, 4.47]
         },
         "Sprocket Spacers": {
             "shape": "shaft",
@@ -233,17 +227,19 @@
                     ["tube#2", "pivot"]
                 ]
             },
-            "at": [0, 0, 3.8],
-            "fixedTo": ["Pivot Pipe"]
+            "fixedTo": ["Arm Gearbox/Pivot Pipe"],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 0, 5.72]
         },
         "Tube": {
             "shape": "tube",
             "stock": "WCP-0895",
             "length": 12.5,
             "firstHole": 0.5,
-            "at": [0, 1.4, 3.3],
             "xAxis": [0, 1, 0],
-            "zAxis": [1, 0, 0]
+            "zAxis": [1, 0, 0],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 1.4, 5.22]
         },
         "Arm End Block": {
             "shape": "plate",
@@ -270,9 +266,10 @@
                     "diameter": 0.201
                 }
             },
-            "at": [0, 1.4, 2.8675],
             "zAxis": [0, 0, 1],
-            "xAxis": [0, 1, 0]
+            "xAxis": [0, 1, 0],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 1.4, 4.7875]
         },
         "Claw End Block": {
             "shape": "plate",
@@ -296,9 +293,10 @@
                     "diameter": 0.201
                 }
             },
-            "at": [-0.9325, 13.9, 3.3],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, -1, 0]
+            "xAxis": [0, -1, 0],
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [-0.9325, 13.9, 5.22]
         },
         "Tube Screws": {
             "part": "fasteners/screw",
@@ -321,7 +319,9 @@
             "on": ["Front Plate.tube", "Front Plate.bolts"]
         },
         "Claw": {
-            "assembly": "Claw.assembly.json"
+            "assembly": "Claw.assembly.json",
+            "on": "Arm Gearbox/Pivot Pipe",
+            "at": [0, 0, 1.92]
         },
         "Claw Spacers": {
             "shape": "shaft",
@@ -351,23 +351,127 @@
                 "type": "NYLOCK"
             },
             "on": "Claw/Left Plate.tube.back"
+        },
+        "Back Gearbox Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Arm Gearbox/Back Plate.uprights"
+        },
+        "Front Gearbox Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Arm Gearbox/Front Plate.uprights"
+        },
+        "Back Pivot Bearing": {
+            "partNumber": "WCP-1869",
+            "on": "Arm Gearbox/Back Plate.pivot",
+            "at": [0, 0, -2]
+        },
+        "Back Pivot Bearing Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_04",
+                "finish": "BLACK"
+            },
+            "on": "Arm Gearbox/Front Plate.pivotRetention",
+            "at": [0, 0, -3.46]
+        },
+        "Back Pivot Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Back Pivot Bearing Washers.top"
+        },
+        "Back Pivot Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Arm Gearbox/Front Plate.pivotRetention.back",
+            "at": [0, 0, 3.46]
+        }
+    },
+    "folders": {
+        "Pivot": [
+            "Pivot Sleeve",
+            "Gearbox Spacer",
+            "Back Arm Spacer",
+            "Arm Spacer",
+            "Pivot Back Cap",
+            "Pivot Front Cap",
+            "Pivot Bolt",
+            "Pivot Nut"
+        ],
+        "Tube": [
+            "Back Plate",
+            "Sprocket Spacers",
+            "Sprocket Screws",
+            "Sprocket Nuts",
+            "Front Plate",
+            "Tube",
+            "Arm End Block",
+            "Claw End Block",
+            "Tube Screws",
+            "Tube Nuts"
+        ],
+        "Claw Mount": ["Claw Spacers", "Claw Screws", "Claw Nuts"],
+        "Carriage Mount": [
+            "Back Gearbox Screws",
+            "Front Gearbox Screws",
+            "Back Pivot Bearing",
+            "Back Pivot Bearing Washers",
+            "Back Pivot Bearing Screws",
+            "Back Pivot Bearing Nuts"
+        ]
+    },
+    "poses": {
+        "start": {
+            "Claw/Coral": false
+        },
+        "Handoff": {
+            "Arm Gearbox/Pivot Pipe": -180
+        },
+        "Score L1": {
+            "Arm Gearbox/Pivot Pipe": -60
+        },
+        "Score L2": {
+            "Arm Gearbox/Pivot Pipe": -70
+        },
+        "Score L4": {
+            "Arm Gearbox/Pivot Pipe": -55
         }
     },
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Tube Screws#1", "Arm Sprocket"],
+            "parts": ["Tube Screws#1", "Arm Gearbox/Arm Sprocket"],
             "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Tube Screws#2", "Arm Sprocket"],
+            "parts": ["Tube Screws#2", "Arm Gearbox/Arm Sprocket"],
             "why": "They go in before the sprocket"
-        },
-        {
-            "check": "chain-run",
-            "parts": ["Arm Sprocket"],
-            "why": "Its chain comes from the gearbox, so it's in Robot"
         },
         {
             "check": "single-screw",
@@ -375,10 +479,45 @@
             "why": "It's round, and turns with the pivot anyway"
         },
         {
-            "check": "overlap",
-            "parts": ["Pivot Pipe", "Arm Sprocket"],
-            "why": "That's bored out for the pipe",
-            "state": "e0e77591"
+            "check": "arm-encoder",
+            "parts": ["Arm Gearbox/Arm Encoder", "Arm Gearbox/Pivot Pipe"],
+            "why": "The arm starts straight up, which says which of the two it is"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Sprocket Screws", "Arm Gearbox/Front Plate"],
+            "why": "They go in before the arm goes on",
+            "state": "466b96c4"
+        },
+        {
+            "check": "screw-hold",
+            "parts": ["Back Gearbox Screws"],
+            "why": "They thread into the carriage's sides, in Robot",
+            "alone": true
+        },
+        {
+            "check": "screw-hold",
+            "parts": ["Front Gearbox Screws"],
+            "why": "They thread into the carriage's sides, in Robot",
+            "alone": true
+        },
+        {
+            "check": "loose-part",
+            "parts": ["Arm Gearbox/Front Plate"],
+            "why": "The carriage's sides hold it, in Robot",
+            "alone": true
+        },
+        {
+            "check": "shaft-slide",
+            "parts": ["Arm Gearbox/Pivot Pipe"],
+            "why": "The carriage holds its back bearing, in Robot",
+            "alone": true
+        },
+        {
+            "check": "shaft-slide",
+            "parts": ["Pivot Sleeve"],
+            "why": "The carriage holds its back bearing, in Robot",
+            "alone": true
         }
     ]
 }

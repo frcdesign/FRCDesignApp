@@ -554,6 +554,82 @@
             },
             "on": ["Motor Side Nut Strip.right1#1", "Outer Nut Strip.right1#1"],
             "at": [0, 0, 0.2]
+        },
+        "Pivot Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-2022",
+            "length": 28.618,
+            "connectors": {
+                "half": {
+                    "at": [
+                        [0, 0, 14.1045],
+                        [0, 0, 13.6045],
+                        [0, 0, 13.1045],
+                        [0, 0, 14.768],
+                        [0, 0, 15.268]
+                    ]
+                },
+                "quarter": {
+                    "at": [[0, 0, 12.7295]]
+                },
+                "eighth": {
+                    "at": [[0, 0, 15.5805]]
+                }
+            },
+            "at": [-11.75, 7.6, -12.809],
+            "xAxis": [0.2171, -0.9761, 0],
+            "moves": {
+                "type": "turn"
+            }
+        },
+        "Pivot Sprocket": {
+            "on": "Pivot Shaft",
+            "fixedTo": ["Pivot Shaft"],
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T36_ALUMINUM"
+            },
+            "at": [0, 0, 14.414]
+        },
+        "Pivot Encoder": {
+            "partNumber": "REV-11-1271",
+            "at": [-11.9606, 5.2605, 2.5],
+            "xAxis": [0.866, 0.5, 0],
+            "measures": {
+                "part": "Pivot Shaft",
+                "turns": 2.25
+            },
+            "connectors": {
+                "ears": {
+                    "at": [
+                        [0.7767, 0.6299, 0.1969],
+                        [-0.7767, -0.6299, 0.1969]
+                    ]
+                }
+            }
+        },
+        "Encoder Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Pivot Encoder.ears"
+        },
+        "Encoder Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Outer Plate.encoder.back"
         }
     },
     "folders": {
@@ -569,13 +645,28 @@
             "Outer Nut Strip",
             "Nut Strip Screws",
             "Jack Screws"
-        ]
+        ],
+        "Encoder": ["Pivot Encoder", "Encoder Screws", "Encoder Nuts"]
+    },
+    "runs": {
+        "Pivot Chain": {
+            "type": "chain",
+            "around": ["Output Sprocket", "Pivot Sprocket"],
+            "tensioner": "Chain Idler"
+        }
     },
     "accept": [
         {
-            "check": "chain-run",
-            "parts": ["Output Sprocket"],
-            "why": "Its chain goes to the intake's shaft, so it's in Robot"
+            "check": "shaft-slide",
+            "parts": ["Pivot Shaft"],
+            "why": "The collars on it hold it, in Intake",
+            "alone": true
+        },
+        {
+            "check": "arm-drive",
+            "parts": ["Pivot Shaft", "Pivot Sprocket"],
+            "why": "The shaft is clamped to the intake's arms, in Intake",
+            "alone": true
         }
     ]
 }

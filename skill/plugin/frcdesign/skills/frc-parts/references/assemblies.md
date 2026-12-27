@@ -3,8 +3,8 @@
 An assembly is one `NAME.assembly.json` in the person's project. You and the person both edit it, so keep it tidy: names
 that say what a part is, and one entry for parts that repeat. Names are capitalized words with no hyphens, such as
 `Left Rail` or `Pivot Bearings`. A whole example has no problems, so copy its shape:
-[`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json) is a swerve drivetrain with electronics and
-bumpers, and an intake that swings out over them. Each part of it that's built on its own is a file. For stages that slide,
+[`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json) is a whole robot: a drivetrain, bumpers, an
+intake that swings out over them, an elevator and an arm, each a file made of smaller ones. For stages that slide,
 [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
 elevator kit, with its chains and cables.
 
@@ -58,6 +58,27 @@ A plate or other shape can be a mockup too, with `"mockup": true`.
 
 The checks cover geometry, fit, what's wired to what, and what usually makes a robot last. They don't cover strength, wire
 sizes, motor sizing or whether the mechanism works. Say so rather than calling a design proven.
+
+### Dividing up a robot
+
+Divide it the way teams do, so that everyone finds things where they expect them. Use the team's own names if they have them.
+
+1. **Mechanisms first.** The robot's file holds only those: a drivetrain, bumpers, an intake, an elevator, an arm, a climber.
+   Everything on the robot is in one of them. Electronics on the belly pan go in the drivetrain, and a light on top of the
+   elevator goes in the elevator.
+2. **Then units.** Inside a mechanism, make an assembly of each thing that's built by itself: a gearbox, an elevator's outer and
+   inner stages, a roller, a claw. Three levels are plenty.
+
+Each holds all that's part of it:
+
+- **A gearbox** goes from the motor to what it turns: gears, the last chain or belt with both sprockets, the shaft or pivot, and
+  the encoder. Give that shaft the `moves`, and mount what it swings on it: `"on": "Pivot Gearbox/Pivot Shaft"`.
+- **What mounts a mechanism** is in it: its screws, plates and braces, placed on its own parts, not on what they go into. Then
+  screws that thread into another mechanism have nothing to thread into when `check` sees that file alone, so
+  [`accept` that](#answering-what-check-finds) with `"alone": true`.
+- **Only what joins two mechanisms**, such as wires, is in the robot's file.
+
+Settle this with the person while the robot is still blocks. It's how the work gets shared out, too.
 
 ## Publishing
 
@@ -262,8 +283,8 @@ always in millimeters and grams.
 - `limits`: `frame` (the parts whose outline is the frame perimeter), `perimeter`, `startSize` `[x, y, z]`,
   `startHeight`, `reach` (past the frame, in any pose), `height` (in any pose), `massLb` or `massKg`. Leave out any that
   don't apply.
-- `folders`: parts listed together, only to keep a long list tidy. What's built on its own, such as a gearbox or a roller, is
-  an assembly instead.
+- `folders`: parts listed together, only to keep a long list tidy, such as a shaft's spacers. What's built on its own is an
+  assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
   piece, or an assembly of them, such as `"start": { "Intake/Coral": false }`.
 - `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
@@ -523,6 +544,10 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 
 `state` is the finding's own. It changes when those parts do, and then the finding is back with the old reason beside it:
 think again, and copy the new `state` only if the reason still holds.
+
+`"alone": true` accepts one only when that file is checked by itself, for what the assembly it's in settles: a mechanism's
+screws that thread into the frame, or a shaft that another mechanism's bearing holds. On the robot it's found again if
+nothing does.
 
 ### Getting to fasteners
 

@@ -49,7 +49,9 @@
         "Halfway": {
             "Second Stage": 13.75
         },
-        "Service": { "Second Stage": 18.97 },
+        "Service": {
+            "Second Stage": 18.97
+        },
         "Up": {
             "Second Stage": 27.5
         }
@@ -278,6 +280,18 @@
             "parts": ["Carriage/Right Top Cable Screw", "Right Cable"],
             "why": "The cable pushes aside for a hex key",
             "state": "c5c427ea"
+        },
+        {
+            "check": "loose-plug",
+            "parts": ["Base Stage/Left Rail Plug", "Base Stage/Bottom Rail"],
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
+        },
+        {
+            "check": "loose-plug",
+            "parts": ["Base Stage/Right Rail Plug", "Base Stage/Bottom Rail"],
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
         }
     ]
 }

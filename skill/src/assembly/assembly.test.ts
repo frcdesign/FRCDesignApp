@@ -632,6 +632,35 @@ describe("accepting a finding", () => {
         );
         expect(found(JOINT, { accept })).toEqual(["accept"]);
     });
+
+    it("leaves it out only where the file is checked by itself, if it says so", () => {
+        const accept = [
+            {
+                check: "screw-hold",
+                parts: ["Screw"],
+                why: "It threads into the frame",
+                alone: true
+            }
+        ];
+        const mechanism = {
+            Plate: plate({ holes: { m: { at: [1, 1], diameter: 0.201 } } }),
+            Screw: screw("IN_0_75", "Plate.m")
+        };
+        const about = (assembly: Assembly) =>
+            allOf(assembly)
+                .filter(({ check }) => check === "screw-hold")
+                .map(({ parts }) => parts);
+        expect(about(load(mechanism))).toEqual([["Screw"]]);
+        expect(about(load(mechanism, { accept }))).toEqual([]);
+        const inner = { format: 1, name: "In", units: "in", accept };
+        save(
+            "Inner.assembly.json",
+            JSON.stringify({ ...inner, parts: mechanism })
+        );
+        expect(
+            about(load({ Inner: { assembly: "Inner.assembly.json" } }))
+        ).toEqual([["Inner/Screw"]]);
+    });
 });
 
 describe("placing", () => {
@@ -2976,6 +3005,25 @@ describe("a robot's electronics", () => {
         ]);
     });
 
+    it("has everything designed so far in a mechanism", () => {
+        const Motor = motor("NEO", 0);
+        const Block = { shape: "box", size: [1, 1, 1], at: [9, 0, 0] };
+        const loose = (parts: object, rest: object = robot) =>
+            found(parts, rest).filter((each) =>
+                each.startsWith("no-mechanism")
+            );
+        expect(loose({ Motor, Block })).toEqual(["no-mechanism Motor"]);
+        expect(loose({ Motor, Block }, {})).toEqual([]);
+        const intake = { format: 1, name: "Intake", units: "in" };
+        save(
+            "Intake.assembly.json",
+            JSON.stringify({ ...intake, parts: { Motor } })
+        );
+        expect(loose({ Intake: { assembly: "Intake.assembly.json" } })).toEqual(
+            []
+        );
+    });
+
     it("leaves its battery out of its weight, and out of a tool's way", () => {
         const { massGrams } = check(load(core));
         expect(massGrams / 453.592).toBeCloseTo(roles.length - 1, 3);
@@ -3660,7 +3708,7 @@ describe("parts the operations make", () => {
     });
 
     it("draw a belt around printed pulleys", () => {
-        const example = join(EXAMPLES, "robot/Intake.assembly.json");
+        const example = join(EXAMPLES, "robot/Roller Frame.assembly.json");
         expect(loader.load(example).runs.map(({ id }) => id)).toEqual([
             "Motor Belt",
             "Roller Belt",

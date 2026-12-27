@@ -707,7 +707,9 @@ const assemblyFile = z.strictObject({
                 parts: z.array(z.string()),
                 why: z.string(),
                 /** The finding's own, which a consideration has to have. */
-                state: z.string().optional()
+                state: z.string().optional(),
+                /** Only where this file is checked by itself, since what it's in settles it. */
+                alone: z.boolean().optional()
             })
         )
         .optional()
