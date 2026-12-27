@@ -5,7 +5,10 @@
       "name": "Cam Follower",
       "feature": "hardwareCamFollower",
       "mateConnector": "mateConnector",
-      "location": null,
+      "location": {
+        "documentId": "836cd26e60025118646fa104",
+        "elementId": "18feb49e4a6662676a78b634"
+      },
       "records": [
         {
           "values": {
