@@ -44,7 +44,8 @@ import { MenuSection } from "./app-menu";
 import { openSettingsMenu } from "../features/settings/open-settings-menu";
 import { TeamButton } from "../features/teams/components/team-button";
 import { VendorMenu } from "../features/settings/components/vendor-filters";
-import { getUiState, Theme, updateUiState, useUiState } from "../lib/ui-state";
+import { useThemeToggle } from "../lib/theme-toggle";
+import { getUiState, updateUiState, useUiState } from "../lib/ui-state";
 import { getLibraryName, useLibraryId } from "../lib/library";
 import { useNeedsSignIn } from "../features/auth/access-level";
 import { startSignIn } from "../features/auth/sign-in";
@@ -85,9 +86,14 @@ import { useRefreshVersionManagerMutation } from "../features/version-manager/qu
 import { RefreshButton } from "./refresh-button";
 import { EnvironmentMenu } from "../features/environments/components/environment-menu";
 
+interface NavbarRowProps extends PropsWithChildren {
+    /** The app's, linking out to FRCDesign.org, without. */
+    brand?: ReactNode;
+}
+
 /** Stretched so a full-height child's underline lands on the row's border. */
-export function NavbarRow(props: PropsWithChildren): ReactNode {
-    const { children } = props;
+export function NavbarRow(props: NavbarRowProps): ReactNode {
+    const { brand = <AppBrand />, children } = props;
     return (
         <Group
             gap="sm"
@@ -96,7 +102,7 @@ export function NavbarRow(props: PropsWithChildren): ReactNode {
             align="stretch"
             className={`${styles.frame} ${styles.dividerBottom}`}
         >
-            <AppBrand />
+            {brand}
             {children && (
                 // Mantine's own divider all but vanishes on gray.
                 <Divider
@@ -407,17 +413,9 @@ function VersionManagerRefreshButton(
 }
 
 function ThemeToggle(): ReactNode {
-    const theme = useUiState((state) => state.theme);
-    const isDark = theme === Theme.DARK;
+    const { isDark, label, onClick } = useThemeToggle();
     return (
-        <ActionIcon
-            title={isDark ? "Light mode" : "Dark mode"}
-            my="auto"
-            size="input-sm"
-            onClick={() =>
-                updateUiState({ theme: isDark ? Theme.LIGHT : Theme.DARK })
-            }
-        >
+        <ActionIcon title={label} my="auto" size="input-sm" onClick={onClick}>
             {isDark ? (
                 <SunIcon size={IconSize.CONTROL} />
             ) : (
@@ -430,7 +428,7 @@ function ThemeToggle(): ReactNode {
 function SettingsButton() {
     return (
         <ActionIcon
-            title="Settings"
+            title={m.navbarSettings()}
             my="auto"
             // Matches the filter button.
             size="input-sm"

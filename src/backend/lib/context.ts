@@ -86,6 +86,7 @@ interface AppVariables {
     /** Injected by {@link bindAuth}; see {@link RequestAuth}. */
     getOnshapeApi: () => Promise<OAuthApi>;
     getUserId: () => Promise<string>;
+    getUserName: () => Promise<string | undefined>;
     getAccessLevel: (libraryId: LibraryId) => Promise<AccessLevel>;
     isAuthenticated: () => Promise<boolean>;
 }
@@ -101,6 +102,8 @@ export type AppContext = Context<AppContextEnv>;
 interface RequestAuth {
     getOnshapeApi: () => Promise<OAuthApi>;
     getUserId: () => Promise<string>;
+    /** Their full name in Onshape, or undefined where it can't be had. */
+    getUserName: () => Promise<string | undefined>;
     /** The caller's access to one library; the owner's is the same in all. */
     getAccessLevel: (libraryId: LibraryId) => Promise<AccessLevel>;
     isAuthenticated: () => Promise<boolean>;
@@ -117,6 +120,7 @@ export function bindAuth(
         const auth = resolveAuth(c);
         c.set("getOnshapeApi", auth.getOnshapeApi);
         c.set("getUserId", auth.getUserId);
+        c.set("getUserName", auth.getUserName);
         c.set("getAccessLevel", auth.getAccessLevel);
         c.set("isAuthenticated", auth.isAuthenticated);
         await next();

@@ -32,10 +32,15 @@ import type { GuidesShown } from "../guides";
 import styles from "./assembly-viewer.module.css";
 
 export interface CanvasHandle {
-    /** Fits everything shown, or only some parts. */
-    fit: (only?: ReadonlySet<string>) => void;
+    /** Fits everything shown, or only some parts, turned to look from a direction if there's one. */
+    fit: (
+        only?: ReadonlySet<string>,
+        from?: CommentView["direction"],
+        covered?: number
+    ) => void;
     view: () => CommentView | undefined;
-    lookFrom: (view: CommentView) => void;
+    /** `covered` is how many pixels at the bottom are under something. */
+    lookFrom: (view: CommentView, covered?: number) => void;
     capture: () => Screenshot | undefined;
 }
 
@@ -47,14 +52,17 @@ interface AssemblyCanvasProps extends StageActions {
     mouse: MouseControls;
     guides: GuidesShown;
     /** What to keep over parts, by a key. */
-    pins: (Pin & { key: string; content: ReactNode; onClick: () => void })[];
+    pins: (Pin & { key: string; content: ReactNode })[];
+    onPin?: (key: string) => void;
+    /** Before the menu opens for one. */
+    onPinMenu?: (key: string) => void;
     ref: Ref<CanvasHandle>;
 }
 
 /** The assembly in 3D, with its view cube. */
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
-    const { onPick, onMenu, onMove, pins, ref } = props;
+    const { onPick, onMenu, onMove, pins, onPin, onPinMenu, ref } = props;
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
@@ -131,9 +139,10 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         );
     }, [pins, scene, colors, isDark]);
     useImperativeHandle(ref, () => ({
-        fit: (only) => stageRef.current?.fit(true, only),
+        fit: (only, from, covered) =>
+            stageRef.current?.fit(true, { only, from, covered }),
         view: () => stageRef.current?.view(),
-        lookFrom: (view) => stageRef.current?.lookFrom(view),
+        lookFrom: (view, covered) => stageRef.current?.lookFrom(view, covered),
         capture: () =>
             stageRef.current?.capture(isDark ? colors.dark[7] : "white")
     }));
@@ -147,7 +156,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     </Text>
                 </Center>
             )}
-            {pins.map(({ key, content, onClick }) => (
+            {pins.map(({ key, content }) => (
                 <ActionIcon
                     key={key}
                     ref={(element) => {
@@ -159,7 +168,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     variant="filled"
                     color={StatusColor.INFO}
                     className={styles.pin}
-                    onClick={onClick}
+                    onClick={() => onPin?.(key)}
+                    onContextMenu={() => onPinMenu?.(key)}
                 >
                     {content}
                 </ActionIcon>

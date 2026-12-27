@@ -7,6 +7,7 @@ import {
     Group,
     Loader,
     LoadingOverlay,
+    Menu,
     Progress,
     Select,
     Tabs,
@@ -25,8 +26,11 @@ import {
     ClockCounterClockwiseIcon,
     CornersOutIcon
 } from "@phosphor-icons/react";
-import { type ReactNode, useMemo, useRef, useState } from "react";
-import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type {
+    CommentView,
+    PlacedComment
+} from "../../../../../skill/src/assembly/comment.ts";
 import type {
     Finding,
     Report
@@ -39,10 +43,12 @@ import type {
     SceneAssembly
 } from "../../../../../skill/src/assembly/scene.ts";
 import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
+import { showErrorToast } from "../../../lib/notifications";
 import { STATUS_COLOR } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Moved, Packs, Pin } from "../assembly-stage";
+import { assembliesAround, partsInside } from "../assemblies-around";
 import { type CommentStore, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
@@ -59,7 +65,7 @@ import { type CommentDraft, CommentWindow } from "./comment-window";
 import { CommentsList } from "./comments-list";
 import { FindingsList } from "./findings-list";
 import { InstanceList } from "./instance-list";
-import { PartMenuItems, SpaceMenuItems } from "./menu-items";
+import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
@@ -105,11 +111,18 @@ const DEFAULT_VIEW: ViewShown = {
     hasComments: true
 };
 
-/** What the menu is open for: some parts, or none. */
+/** What the menu is open for: some parts, a comment and any parts of its, or nothing. */
 interface MenuTarget {
     isOnPart: boolean;
-    assembly?: SceneAssembly;
+    /** Those around it, the closest first. */
+    assemblies: SceneAssembly[];
+    comment?: PlacedComment;
 }
+
+/** Where to look next. */
+type Look =
+    | { view: CommentView }
+    | { parts: ReadonlySet<string>; from?: CommentView["direction"] };
 
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
@@ -119,6 +132,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
+    const dockRef = useRef<HTMLDivElement>(null);
     const [chosenPose, setChosenPose] = useState(scene.poses[0]);
     const [draggedTo, setDraggedTo] = useState<Moved>();
     const [selected, setSelected] = useState(NONE);
@@ -135,8 +149,10 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [touched, setTouched] = useState<Pin>();
     const [isCommenting, setIsCommenting] = useState(false);
     const [menuTarget, setMenuTarget] = useState<MenuTarget>({
-        isOnPart: false
+        isOnPart: false,
+        assemblies: []
     });
+    const [look, setLook] = useState<Look>();
     const [chosenCategory, setChosenCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useMouseControls();
     const [savedView, setView] = useLocalStorage<Partial<ViewShown>>({
@@ -149,6 +165,17 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         () => ({ ...DEFAULT_VIEW, ...savedView }),
         [savedView]
     );
+    // Once what it looks at is shown, and where its pose has it
+    useEffect(() => {
+        if (!look) return;
+        // A phone's card is over the bottom of the drawing
+        const card = isPhone && dockRef.current?.lastElementChild;
+        const covered = card ? card.clientHeight : 0;
+        if ("view" in look) canvasRef.current?.lookFrom(look.view, covered);
+        else canvasRef.current?.fit(look.parts, look.from, covered);
+        // Turning a phone isn't a reason to look again
+        // eslint-disable-next-line react-x/exhaustive-deps
+    }, [look]);
     // A saved file can lose the category's last part
     const category = scene.parts.some(
         (part) => part.category === chosenCategory
@@ -205,22 +232,23 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         tree.scrollTo(id);
     };
     /** Gets the menu ready for some parts, which it's then for along with any picked with them. */
-    const openMenu = (ids: string[], assembly?: SceneAssembly) => {
-        setMenuTarget({ isOnPart: ids.length > 0, assembly });
+    const openMenu = (ids: string[], assemblies: SceneAssembly[]) => {
+        setMenuTarget({ isOnPart: ids.length > 0, assemblies });
         if (!ids.every((id) => selected.has(id))) select(ids);
     };
-    /** The closest assembly around a part or folder. */
-    const assemblyAround = (id: string) =>
-        scene.assemblies
-            .filter((each) => id.startsWith(`${each.id}/`))
-            .sort((a, b) => b.id.length - a.id.length)
-            .at(0);
     const openPartMenu = (id: string | undefined) =>
-        openMenu(id ? [id] : [], id ? assemblyAround(id) : undefined);
+        id
+            ? openMenu([id], assembliesAround(scene.assemblies, [id]))
+            : openMenu([], []);
     const openRowMenu = (row: Instance | undefined) =>
         openMenu(
             row?.parts ?? [],
-            row && (row.assembly ?? assemblyAround(row.value))
+            row
+                ? [
+                      ...(row.assembly ? [row.assembly] : []),
+                      ...assembliesAround(scene.assemblies, [row.value])
+                  ]
+                : []
         );
     useWindowEvent("keydown", (event) => {
         if (event.key !== " " || hasOwnSpace(event.target)) return;
@@ -231,12 +259,17 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         const others = [...hidden].filter((id) => !ids.includes(id));
         setHidden(new Set(isHidden ? [...others, ...ids] : others));
     };
-    const showParts = (names: string[]) => {
+    /** Picks some parts, with the rest see-through so that nothing is in front of them. */
+    const pointOut = (names: string[]): ReadonlySet<string> => {
         const ids = partsOf(parts, names).map(({ id }) => id);
         select(ids);
         setIsGhosted(ids.length > 0);
         setHiddenParts(ids, false);
-        if (ids.length) canvasRef.current?.fit(new Set(ids));
+        return new Set(ids);
+    };
+    const showParts = (names: string[]) => {
+        const shown = pointOut(names);
+        if (shown.size) setLook({ parts: shown });
     };
     const showFindings = (findings: Finding[]) => {
         const [{ pose: findingPose }] = findings;
@@ -270,30 +303,66 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                               key: comment.id,
                               part: comment.parts[0],
                               at: comment.pin,
-                              content: i + 1,
-                              onClick: () => {
-                                  setTab("comments");
-                                  setActiveComment(comment.id);
-                              }
+                              content: i + 1
                           }
                       ]
                     : []
             ),
-        [comments, setTab, view.hasComments]
+        [comments, view.hasComments]
     );
     const showComment = (comment: PlacedComment | undefined) => {
         setActiveComment(comment?.id);
-        if (!comment) return;
-        const ids = partsOf(parts, comment.parts).map(({ id }) => id);
-        select(ids);
-        setHiddenParts(ids, false);
+        if (!comment) {
+            select([]);
+            return;
+        }
+        const shown = pointOut(comment.parts);
         // One on an assembly inside this has its own poses and axes
-        if (comment.file !== file) return;
-        if (comment.pose && scene.poses.includes(comment.pose)) {
+        const isHere = comment.file === file;
+        if (isHere && comment.pose && scene.poses.includes(comment.pose)) {
             setChosenPose(comment.pose);
             setDraggedTo(comment.moved);
         }
-        if (comment.view) canvasRef.current?.lookFrom(comment.view);
+        const view = isHere ? comment.view : undefined;
+        // What's drawn on a picture is only where it was from there
+        if (shown.size && !comment.hasPicture) {
+            setLook({ parts: shown, from: view?.direction });
+        } else if (view) {
+            setLook({ view });
+        }
+    };
+    const commentOf = (id: string) =>
+        comments?.comments.find((comment) => comment.id === id);
+    const openPin = (id: string) => {
+        const comment = commentOf(id);
+        if (!comment) return;
+        setTab("comments");
+        setActiveComment(id);
+        // It's already in view
+        pointOut(comment.parts);
+    };
+    const openCommentMenu = (comment: PlacedComment | undefined) => {
+        if (!comment) return;
+        const ids = partsOf(parts, comment.parts).map(({ id }) => id);
+        setMenuTarget({
+            isOnPart: ids.length > 0,
+            assemblies: ids.length
+                ? assembliesAround(scene.assemblies, ids)
+                : [],
+            comment
+        });
+        select(ids);
+    };
+    const setStatus = async (
+        comment: PlacedComment,
+        status: PlacedComment["status"]
+    ) => {
+        try {
+            await comments?.reply(comment, { status });
+        } catch (error) {
+            console.error(error);
+            showErrorToast(m.assemblyViewerCommentFailed());
+        }
     };
     const saveComment = async (draft: CommentDraft) => {
         const names = namesOf(parts, selected);
@@ -319,34 +388,55 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         setHiddenParts(ids, isHidden);
         if (isHidden) select([]);
     };
-    const isolate = () => {
-        const others = parts.filter(({ id }) => !selected.has(id));
+    const isolate = (ids: string[]) => {
+        const kept = new Set(ids);
+        const others = parts.filter(({ id }) => !kept.has(id));
         setHidden(new Set(others.map(({ id }) => id)));
-        canvasRef.current?.fit(selected);
+        setIsGhosted(false);
+        setLook({ parts: kept });
     };
 
     const fit = () => canvasRef.current?.fit();
-    const zoom = () => canvasRef.current?.fit(selected);
+    const zoom = () => setLook({ parts: selected });
     const showAll = () => setHidden(NONE);
     const comment = comments && (() => setIsCommenting(true));
-    const partMenuItems = (assembly?: SceneAssembly) => (
+    const partMenuItems = (
+        assemblies: SceneAssembly[],
+        onComment: (() => void) | undefined
+    ) => (
         <PartMenuItems
             parts={parts}
             picked={selected}
             hidden={hidden}
-            assembly={assembly}
+            assemblies={assemblies}
             onSelect={select}
             onHide={hide}
             onIsolate={isolate}
             onZoom={zoom}
-            onOpen={onOpen}
-            onComment={comment}
+            onComment={onComment}
         />
     );
     const isPickedHidden = picked.every(({ id }) => hidden.has(id));
+    const { comment: menuComment } = menuTarget;
+    const isForParts = menuTarget.isOnPart && selected.size > 0;
     const menuItems =
-        menuTarget.isOnPart && selected.size > 0 ? (
-            partMenuItems(menuTarget.assembly)
+        isForParts || menuComment ? (
+            <>
+                {menuComment && (
+                    <StatusMenuItem
+                        comment={menuComment}
+                        onStatus={(status) =>
+                            void setStatus(menuComment, status)
+                        }
+                    />
+                )}
+                {menuComment && isForParts && <Menu.Divider />}
+                {isForParts &&
+                    partMenuItems(
+                        menuTarget.assemblies,
+                        menuComment ? undefined : comment
+                    )}
+            </>
         ) : (
             <SpaceMenuItems
                 onShowAll={hidden.size > 0 ? showAll : undefined}
@@ -488,7 +578,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 onHide={hide}
                                 onMenu={openRowMenu}
                                 menuItems={menuItems}
-                                onOpen={onOpen}
+                                onIsolate={isolate}
                             />
                         </Tabs.Panel>
                         <Tabs.Panel value="problems" className={styles.list}>
@@ -535,6 +625,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     active={activeComment}
                                     onShow={showComment}
                                     onShowParts={showParts}
+                                    onMenu={openCommentMenu}
+                                    menuItems={menuItems}
                                     versions={versions}
                                 />
                             </Tabs.Panel>
@@ -569,6 +661,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             onMenu={openPartMenu}
                             onMove={setDraggedTo}
                             pins={pins}
+                            onPin={openPin}
+                            onPinMenu={(id) => openCommentMenu(commentOf(id))}
                         />
                     </ViewerMenu>
                     <div className={styles.controls}>
@@ -577,7 +671,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             pose={moved ? undefined : pose}
                             onChange={showPose}
                         />
-                        <div className={styles.dock}>
+                        <div className={styles.dock} ref={dockRef}>
                             {/* A phone has no room for both */}
                             {!(isPhone && isCommenting) && (
                                 <Group gap="xs">
@@ -674,16 +768,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     <PartDetails
                                         scene={scene}
                                         picked={picked}
-                                        onPickAssembly={({ id }) =>
-                                            select(
-                                                parts
-                                                    .filter((part) =>
-                                                        part.id.startsWith(
-                                                            `${id}/`
-                                                        )
-                                                    )
-                                                    .map((part) => part.id)
-                                            )
+                                        onPickAssembly={(assembly) =>
+                                            select(partsInside(parts, assembly))
                                         }
                                         isHidden={isPickedHidden}
                                         onHide={() =>
@@ -694,7 +780,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         }
                                         onComment={comment}
                                         menuItems={partMenuItems(
-                                            assemblyAround(picked[0].id)
+                                            assembliesAround(
+                                                scene.assemblies,
+                                                picked.map(({ id }) => id)
+                                            ),
+                                            comment
                                         )}
                                         onClose={() => select([])}
                                     />

@@ -14,6 +14,7 @@ import * as Users from "../../lib/onshape/endpoints/users";
 import * as Documents from "../../lib/onshape/endpoints/documents";
 import { OnshapePermission } from "../../lib/onshape/endpoints/permissions";
 import { EMULATION_HEADER } from "../../lib/onshape/emulated/ids";
+import { bindAuth, getApp } from "../../lib/context";
 
 const app = createApp(productionAuth);
 
@@ -263,5 +264,50 @@ describe("an emulated launch signed out of Onshape", () => {
         expect(await signedIn({ [EMULATION_HEADER]: "1" }, "production")).toBe(
             false
         );
+    });
+});
+
+describe("the caller's name", () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    const probe = getApp();
+    probe.use(bindAuth(productionAuth));
+    probe.get("/", async (c) => c.text((await c.var.getUserName()) ?? "none"));
+
+    const nameFor = async (sessionId: string) => {
+        const headers = {
+            Cookie: `__Host-frc-design-app-session=${sessionId}`
+        };
+        return (await probe.request("/", { headers }, env)).text();
+    };
+    const signIn = async () => {
+        const sessionId = crypto.randomUUID();
+        await saveSession(env.KV, sessionId, {
+            accessToken: "token",
+            refreshToken: "refresh",
+            expiresAt: Date.now() + 60_000
+        });
+        return sessionId;
+    };
+
+    it.each([["Sam Lee"], [undefined]])(
+        "is asked for once a session (%s)",
+        async (name) => {
+            const asked = vi
+                .spyOn(Users, "getSessionInfo")
+                .mockResolvedValue({ id: "sam", name });
+            const sessionId = await signIn();
+            expect(await nameFor(sessionId)).toBe(name ?? "none");
+            expect(await nameFor(sessionId)).toBe(name ?? "none");
+            expect(asked).toHaveBeenCalledTimes(1);
+        }
+    );
+
+    it("is none, rather than an error, when Onshape doesn't answer", async () => {
+        vi.spyOn(console, "warn").mockImplementation(() => undefined);
+        vi.spyOn(Users, "getSessionInfo").mockRejectedValue(new Error("Down"));
+        expect(await nameFor(await signIn())).toBe("none");
     });
 });

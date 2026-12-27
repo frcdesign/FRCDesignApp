@@ -125,7 +125,7 @@ export const studioCommentMessages = sqliteTable(
             .notNull()
             .references(() => studioComments.id, { onDelete: "cascade" }),
         by: text("by").$type<Author>().notNull(),
-        // Whose it is, or whose agent's. Never shown: a team has no member list.
+        // Whose it is, or whose agent's. The robot's team is shown their name.
         userId: text("user_id").notNull(),
         at: integer("at", { mode: "timestamp_ms" }).notNull(),
         text: text("text").notNull(),
@@ -135,3 +135,9 @@ export const studioCommentMessages = sqliteTable(
     },
     (t) => [index("studio_comment_messages_comment_idx").on(t.commentId)]
 );
+
+/** The full name in Onshape of each person who has opened a robot's comments, which theirs are shown under. */
+export const studioCommenters = sqliteTable("studio_commenters", {
+    userId: text("user_id").primaryKey(),
+    name: text("name").notNull()
+});

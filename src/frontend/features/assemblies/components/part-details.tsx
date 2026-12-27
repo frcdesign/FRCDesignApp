@@ -9,6 +9,7 @@ import {
     Tooltip
 } from "@mantine/core";
 import {
+    CaretRightIcon,
     ChatCircleIcon,
     DotsThreeIcon,
     EyeIcon,
@@ -28,6 +29,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { assembliesAround, partsInside } from "../assemblies-around";
 import { categoryName } from "../category-name";
 import { formatMass } from "../format-mass";
 import { ViewerWindow } from "./viewer-window";
@@ -55,14 +57,14 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
     const { menuItems, onPickAssembly, onClose } = props;
     const names = [...new Set(picked.map(({ entry }) => entry))];
     const [first] = picked;
-    const around = scene.assemblies
-        .filter(({ id }) => picked.every((part) => isInside(part.id, id)))
-        .sort((a, b) => a.id.length - b.id.length);
+    const around = assembliesAround(
+        scene.assemblies,
+        picked.map(({ id }) => id)
+    ).reverse();
     const whole = around.findLast(
-        ({ id }) =>
+        (assembly) =>
             names.length > 1 &&
-            picked.length ===
-                scene.parts.filter((part) => isInside(part.id, id)).length
+            picked.length === partsInside(scene.parts, assembly).length
     );
     const path = around.filter(
         ({ id }) => !whole || id.length < whole.id.length
@@ -121,33 +123,37 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             // Above the buttons in the corner
             initialPlace={{ bottom: 72, right: 16 }}
             title={
-                <Text fw={FontWeight.SEMI_BOLD} lineClamp={3}>
-                    {title}
-                </Text>
+                <div>
+                    {path.length > 0 && (
+                        <Breadcrumbs
+                            separator={<CaretRightIcon size={IconSize.TINY} />}
+                            separatorMargin={4}
+                            mb={4}
+                            fz="xs"
+                        >
+                            {path.map((assembly) => (
+                                <Anchor
+                                    key={assembly.id}
+                                    component="button"
+                                    inherit
+                                    onClick={() => onPickAssembly(assembly)}
+                                >
+                                    {labelOf(assembly.id)}
+                                </Anchor>
+                            ))}
+                        </Breadcrumbs>
+                    )}
+                    <Text fw={FontWeight.SEMI_BOLD} lineClamp={3}>
+                        {title}
+                    </Text>
+                </div>
             }
             actions={actions}
             onClose={onClose}
         >
-            {path.length > 0 && (
-                <Breadcrumbs px="sm" pb="xs" separatorMargin={4}>
-                    {path.map((assembly) => (
-                        <Anchor
-                            key={assembly.id}
-                            component="button"
-                            onClick={() => onPickAssembly(assembly)}
-                        >
-                            {labelOf(assembly.id)}
-                        </Anchor>
-                    ))}
-                </Breadcrumbs>
-            )}
             {names.length === 1 && <PartFacts scene={scene} part={first} />}
         </ViewerWindow>
     );
-}
-
-function isInside(part: string, assembly: string): boolean {
-    return part.startsWith(`${assembly}/`);
 }
 
 interface PartFactsProps {
@@ -169,7 +175,7 @@ function PartFacts(props: PartFactsProps): ReactNode {
     return (
         <Stack gap={2} px="sm" pb="sm">
             <Text>{model.name}</Text>
-            <Group gap="sm" c={StatusColor.DIMMED}>
+            <Group gap="sm" c={StatusColor.DIMMED} fz="sm">
                 {model.partNumber && (
                     <PartNumber partNumber={model.partNumber} url={model.url} />
                 )}

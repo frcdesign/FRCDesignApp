@@ -124,6 +124,15 @@ export interface Pin {
     at?: [number, number, number];
 }
 
+/** What to fit to the canvas: everything shown, without. */
+interface Fit {
+    /** Only these parts. */
+    only?: ReadonlySet<string>;
+    from?: CommentView["direction"];
+    /** How many pixels at the bottom are under something. */
+    covered?: number;
+}
+
 /** What someone does with the part under the pointer, or with none. */
 export interface StageActions {
     /** `at` is where on it, in its own axes. */
@@ -513,13 +522,26 @@ export class AssemblyStage {
         };
     }
 
-    lookFrom({ direction, target, height }: CommentView): void {
+    lookFrom({ direction, target, height }: CommentView, covered = 0): void {
+        const from = new Vector3(...direction);
         this.look(
-            new Vector3(...direction),
-            new Vector3(...target),
+            from,
+            this.above(new Vector3(...target), from, height, covered),
             this.span / height,
             true
         );
+    }
+
+    /** What to look at for a point to be in the middle of what isn't covered. */
+    private above(
+        at: Vector3,
+        direction: Vector3,
+        height: number,
+        covered: number
+    ): Vector3 {
+        const { up } = axesOf(direction);
+        const pixels = covered / 2 / this.box.clientHeight;
+        return at.addScaledVector(up, -pixels * height);
     }
 
     /** A picture of what's shown, without the cube, to draw on. */
@@ -599,7 +621,7 @@ export class AssemblyStage {
     }
 
     /** Fits what's shown, or some of it, to the canvas, turning to a view if it's given one. */
-    fit(isAnimated = true, only?: ReadonlySet<string>, from?: Vector3): void {
+    fit(isAnimated = true, { only, from, covered = 0 }: Fit = {}): void {
         const around = new Box3();
         for (const placed of this.parts) {
             const { part, object, bodies } = placed;
@@ -618,20 +640,24 @@ export class AssemblyStage {
         if (around.isEmpty()) return;
         if (!only) around.union(this.guides.bounds());
         const target = around.getCenter(new Vector3());
-        const direction = from ?? this.direction();
-        const right = new Vector3().crossVectors(UP, direction);
-        if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
-        right.normalize();
-        const up = new Vector3().crossVectors(direction, right);
+        const direction = from ? new Vector3(...from) : this.direction();
+        const { right, up } = axesOf(direction);
         const size = around.getSize(new Vector3());
         const reach = (axis: Vector3) =>
             Math.abs(axis.x) * size.x +
             Math.abs(axis.y) * size.y +
             Math.abs(axis.z) * size.z;
         const { clientWidth, clientHeight } = this.box;
-        const aspect = clientWidth / Math.max(clientHeight, 1);
-        const height = Math.max(reach(up), reach(right) / aspect, 1e-3);
-        this.look(direction, target, this.span / (height * MARGIN), isAnimated);
+        const free = Math.max(clientHeight - covered, clientHeight / 4, 1);
+        const aspect = clientWidth / free;
+        const fitted = Math.max(reach(up), reach(right) / aspect, 1e-3);
+        const height = (fitted * MARGIN * clientHeight) / free;
+        this.look(
+            direction,
+            this.above(target, direction, height, clientHeight - free),
+            this.span / height,
+            isAnimated
+        );
     }
 
     dispose(): void {
@@ -1015,7 +1041,7 @@ export class AssemblyStage {
         const view = this.cubeView(event);
         if (view) {
             this.cube.highlight(undefined);
-            this.fit(true, undefined, view.clone().normalize());
+            this.fit(true, { from: view.toArray() });
             return;
         }
         const hit = this.hitAt(event.offsetX, event.offsetY);
@@ -1033,8 +1059,8 @@ export class AssemblyStage {
 
     /** Waits for the button to be let go, since a Mac sends this as it's pressed, before it can be a drag. */
     private readonly steerMenu = (event: MouseEvent) => {
-        // The one `openMenu` sends
-        if (event.target === this.box) return;
+        // The one `openMenu` sends, or one on a pin, which has a menu of its own
+        if (event.target !== this.renderer.domElement) return;
         event.preventDefault();
         event.stopPropagation();
         // A held finger, or Ctrl and a click on a Mac, which are no drag
@@ -1085,6 +1111,15 @@ export class AssemblyStage {
         const at = object.parent!.worldToLocal(point.clone()).toArray();
         return { id, at: isLink ? undefined : at, point };
     }
+}
+
+/** Which ways are right and up, seen from a direction. */
+function axesOf(direction: Vector3): { right: Vector3; up: Vector3 } {
+    const from = direction.clone().normalize();
+    const right = new Vector3().crossVectors(UP, from);
+    if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+    right.normalize();
+    return { right, up: new Vector3().crossVectors(from, right) };
 }
 
 /** Runs `step` from 0 to 1, easing out. Each frame's id goes to `onFrame`, to cancel it by. */

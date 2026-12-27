@@ -29,6 +29,7 @@ import { m } from "../../../paraglide/messages";
 import { commentTypeName } from "../comment-type-name";
 import type { CommentReply, CommentStore } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
+import { ViewerMenu } from "./viewer-menu";
 
 interface CommentsListProps {
     store: CommentStore;
@@ -36,13 +37,17 @@ interface CommentsListProps {
     active?: string;
     /** Shows a comment and its parts, or none. */
     onShow: (comment: PlacedComment | undefined) => void;
-    /** Shows the parts a reply is about. */
+    /** Shows the parts a comment or a reply is about. */
     onShowParts: (names: string[]) => void;
+    /** Before the menu opens for a comment. */
+    onMenu: (comment: PlacedComment) => void;
+    menuItems: ReactNode;
     versions?: VersionsShown;
 }
 
 export function CommentsList(props: CommentsListProps): ReactNode {
     const { store, active, onShow, onShowParts, versions } = props;
+    const { onMenu, menuItems } = props;
     const isPhone = useIsPhone();
     const activeRef = useRef<HTMLDivElement>(null);
     // What opens under a comment, or one opened from its pin, can be past the list's end
@@ -60,40 +65,47 @@ export function CommentsList(props: CommentsListProps): ReactNode {
         const isActive = comment.id === active;
         return (
             <div key={comment.id} ref={isActive ? activeRef : undefined}>
-                <NavLink
-                    active={isActive}
-                    label={
-                        <Text truncate={!isActive}>
-                            {comment.messages[0].text}
-                        </Text>
-                    }
-                    description={
-                        comment.parts.length > 0 &&
-                        comment.parts.map(labelOf).join(", ")
-                    }
-                    leftSection={
-                        number !== undefined && (
-                            <Badge circle color={StatusColor.INFO}>
-                                {number}
-                            </Badge>
-                        )
-                    }
-                    rightSection={
-                        comment.type !== "change" && (
-                            <Badge variant="light" color={CATEGORY_COLOR}>
-                                {commentTypeName(comment.type)}
-                            </Badge>
-                        )
-                    }
-                    styles={{
-                        description: {
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            whiteSpace: isActive ? undefined : "nowrap"
+                <ViewerMenu
+                    items={menuItems}
+                    onContextMenuCapture={() => onMenu(comment)}
+                >
+                    <NavLink
+                        active={isActive}
+                        label={
+                            <Text truncate={!isActive}>
+                                {comment.messages[0].text}
+                            </Text>
                         }
-                    }}
-                    onClick={() => onShow(isActive ? undefined : comment)}
-                />
+                        description={
+                            // Its thread links to them
+                            !isActive &&
+                            comment.parts.length > 0 &&
+                            comment.parts.map(labelOf).join(", ")
+                        }
+                        leftSection={
+                            number !== undefined && (
+                                <Badge circle color={StatusColor.INFO}>
+                                    {number}
+                                </Badge>
+                            )
+                        }
+                        rightSection={
+                            comment.type !== "change" && (
+                                <Badge variant="light" color={CATEGORY_COLOR}>
+                                    {commentTypeName(comment.type)}
+                                </Badge>
+                            )
+                        }
+                        styles={{
+                            description: {
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap"
+                            }
+                        }}
+                        onClick={() => onShow(isActive ? undefined : comment)}
+                    />
+                </ViewerMenu>
                 {isActive && (
                     <Thread
                         store={store}
@@ -174,7 +186,9 @@ function Thread(props: ThreadProps): ReactNode {
             {comment.messages.map((message, i) => (
                 <Message
                     key={message.at}
-                    message={message}
+                    message={
+                        i === 0 ? { ...message, parts: comment.parts } : message
+                    }
                     isFirst={i === 0}
                     onShowParts={onShowParts}
                     // Only the last can still be answered
@@ -250,14 +264,12 @@ interface MessageProps {
 
 function Message(props: MessageProps): ReactNode {
     const { message, isFirst, onShowParts, onChoose } = props;
-    const { by, at, text, parts = [], options = [] } = message;
+    const { at, text, parts = [], options = [] } = message;
     return (
         <div>
             <Group gap="xs">
                 <Text size="sm" fw={FontWeight.SEMI_BOLD}>
-                    {by === "ai"
-                        ? m.assemblyViewerByAi()
-                        : m.assemblyViewerByTeam()}
+                    {authorName(message)}
                 </Text>
                 <Text size="xs" c={StatusColor.DIMMED}>
                     {new Date(at).toLocaleString(undefined, {
@@ -305,4 +317,10 @@ function Message(props: MessageProps): ReactNode {
             )}
         </div>
     );
+}
+
+/** Who wrote it, where that's known. */
+function authorName({ by, name }: CommentMessage): string {
+    if (by === "team") return name ?? m.assemblyViewerByTeam();
+    return name ? m.assemblyViewerByAiFor({ name }) : m.assemblyViewerByAi();
 }

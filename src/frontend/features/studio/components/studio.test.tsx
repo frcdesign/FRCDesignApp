@@ -63,6 +63,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     useNavigate: () => mocks.navigate,
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
+    useParams: () => ({ studioId: "one" }),
     useSearch: () => ({})
 }));
 vi.mock("../open-upload-key", () => ({
@@ -79,6 +80,7 @@ const { teamContextQueryKey } = await import("../../teams/queries");
 const { studioQueryKey, studiosQueryKey } = await import("../queries");
 const { StudioList } = await import("./studio-list");
 const { NewRobotForm } = await import("./new-robot-form");
+const { StudioNavbar } = await import("./studio-navbar");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
 const { VersionList } = await import("./version-list");
@@ -156,6 +158,40 @@ describe("the robots listed", () => {
         expect(screen.getAllByText("Public")).toHaveLength(1);
         screen.getByText("New robot");
     });
+});
+
+it("keeps to the robot's name and a menu in the navbar on a phone", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+        (query) =>
+            ({
+                matches: query.includes("max-width"),
+                addEventListener: () => undefined,
+                removeEventListener: () => undefined
+            }) as unknown as MediaQueryList
+    );
+    const queryClient = client();
+    queryClient.setQueryData<StudioOut>(studioQueryKey("one", undefined), {
+        ...robot("one"),
+        documents: [],
+        canComment: true,
+        published: { version: 1 } as unknown as StudioOut["published"],
+        manage: {}
+    });
+    renderWithProviders(<StudioNavbar />, queryClient);
+    screen.getByText("Robot one");
+    expect(screen.queryByText("Studio")).toBeNull();
+    expect(screen.queryByText("Versions")).toBeNull();
+    await userEvent.click(screen.getByTitle("Menu"));
+    const items = await screen.findAllByRole("menuitem");
+    expect(items.map(({ textContent }) => textContent)).toEqual([
+        "Proposals",
+        "Versions",
+        "Share",
+        expect.stringMatching(/^(Light|Dark) mode$/),
+        "Team",
+        "Settings"
+    ]);
+    vi.mocked(window.matchMedia).mockRestore();
 });
 
 it("makes a robot, then shows its key and page", async () => {

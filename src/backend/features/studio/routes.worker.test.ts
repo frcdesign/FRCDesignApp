@@ -32,6 +32,7 @@ import {
     type StudioVersionsOut,
     type UploadKeyOut
 } from "./contract";
+import { listComments } from "./comments";
 import { filesOf, listFiles } from "./files";
 import { studioCommentMessages, studios } from "./schema";
 
@@ -732,7 +733,6 @@ describe("comments", () => {
             },
             { status: "open", hasPicture: false, messages: [{}] }
         ]);
-        // Nobody is shown a team's members
         expect(JSON.stringify(comments)).not.toContain("member");
         const picture = await as("member").request(
             `/api${path}/${first}/picture`,
@@ -740,6 +740,27 @@ describe("comments", () => {
             env
         );
         expect(btoa(String.fromCharCode(...(await picture.bytes())))).toBe(PNG);
+    });
+
+    it("are under the name of whoever wrote them, even before it was known, but not to an agent", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const path = `/studios/${id}/comments`;
+        const names = async () =>
+            (await commentsFor("maker", id))[0].messages.map(
+                ({ name }) => name
+            );
+        await post("member", path, comment);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        await post("maker", `${path}/${commentId}`, { text: "Done" });
+        expect(await names()).toEqual([undefined, undefined]);
+        for (const userName of ["Sam Lee", "Sam Li"]) {
+            const app = createTestApp({ userId: "member", userName });
+            await app.request(`/api${path}`, {}, env);
+            expect(await names()).toEqual([userName, undefined]);
+        }
+        const asAgent = await listComments(db, { id, manifest: null }, "ai");
+        expect(asAgent[0].messages[0].name).toBeUndefined();
     });
 
     it("are refused on what isn't there, and one robot's aren't another's", async () => {

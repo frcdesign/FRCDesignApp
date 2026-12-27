@@ -34,6 +34,8 @@ export interface AuthTokens {
 export interface Session extends AuthTokens {
     /** Resolved on first use, since signing in never needs to ask. */
     userId?: string;
+    /** Their full name in Onshape, resolved on first use; empty when Onshape has none. */
+    userName?: string;
     /** A Preview's: what staging gives it fresh access tokens for. Its `refreshToken` is empty. */
     stagingHandle?: string;
     /** A Preview's: the user's FeatureScript document, from staging. */

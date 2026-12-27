@@ -22,7 +22,8 @@ import {
     getComment,
     listComments,
     openPicture,
-    replyTo
+    replyTo,
+    saveUserName
 } from "./comments";
 import {
     MAX_COMMENT_BYTES,
@@ -56,8 +57,14 @@ export function commentRoutes(
     const routes = getApp();
     const list = async (c: AppContext, studio: Commented) =>
         c.json({
-            comments: await listComments(getDb(c.env.DB), studio)
+            comments: await listComments(getDb(c.env.DB), studio, by)
         } satisfies StudioCommentsOut);
+    /** So that what they've already written is under their name too. */
+    const rememberName = async (c: AppContext) => {
+        const name = await c.var.getUserName();
+        if (name === undefined) return;
+        await saveUserName(getDb(c.env.DB), await c.var.getUserId(), name);
+    };
     const track = async (c: AppContext, studio: Commented) =>
         trackStudio(
             c,
@@ -66,9 +73,11 @@ export function commentRoutes(
             studio.teamId
         );
 
-    routes.get(`${base}/comments`, guard, async (c) =>
-        list(c, await requireCommentedStudio(c))
-    );
+    routes.get(`${base}/comments`, guard, async (c) => {
+        const studio = await requireCommentedStudio(c);
+        await rememberName(c);
+        return list(c, studio);
+    });
 
     routes.post(
         `${base}/comments`,
@@ -93,6 +102,7 @@ export function commentRoutes(
                 c.req.valid("json"),
                 { by, userId }
             );
+            await rememberName(c);
             await track(c, studio);
             return list(c, studio);
         }
@@ -112,6 +122,7 @@ export function commentRoutes(
                 c.req.valid("json"),
                 { by, userId }
             );
+            await rememberName(c);
             await track(c, studio);
             return list(c, studio);
         }

@@ -1,5 +1,5 @@
 /** What's said about hosted robots and the examples: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
-import { asc, count, eq } from "drizzle-orm";
+import { asc, count, eq, ne } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import {
     type Author,
@@ -18,7 +18,11 @@ import {
     type StudioManifest
 } from "./contract";
 import { deleteObjects } from "./files";
-import { studioCommentMessages, studioComments } from "./schema";
+import {
+    studioCommenters,
+    studioCommentMessages,
+    studioComments
+} from "./schema";
 import { newestNumber } from "./versions";
 
 type CommentRow = typeof studioComments.$inferSelect;
@@ -43,22 +47,47 @@ function picturePrefix(studioId: string): string {
     return `studio-comments/${studioId}/`;
 }
 
-/** Every comment on a robot, the oldest first. */
+/** Keeps the name someone's comments are shown under, for when they aren't here to ask. */
+export async function saveUserName(
+    db: Db,
+    userId: string,
+    name: string
+): Promise<void> {
+    await db
+        .insert(studioCommenters)
+        .values({ userId, name })
+        .onConflictDoUpdate({
+            target: studioCommenters.userId,
+            set: { name },
+            setWhere: ne(studioCommenters.name, name)
+        });
+}
+
+/** Every comment on a robot, the oldest first. Whose each is goes only to people, not to their agents. */
 export async function listComments(
     db: Db,
-    studio: Commented
+    studio: Commented,
+    reader: Author
 ): Promise<PlacedComment[]> {
     const rows = await db
-        .select({ comment: studioComments, message: studioCommentMessages })
+        .select({
+            comment: studioComments,
+            message: studioCommentMessages,
+            name: studioCommenters.name
+        })
         .from(studioComments)
         .innerJoin(
             studioCommentMessages,
             eq(studioCommentMessages.commentId, studioComments.id)
         )
+        .leftJoin(
+            studioCommenters,
+            eq(studioCommenters.userId, studioCommentMessages.userId)
+        )
         .where(eq(studioComments.studioId, studio.id))
         .orderBy(asc(studioCommentMessages.id));
     const comments = new Map<string, PlacedComment>();
-    for (const { comment, message } of rows) {
+    for (const { comment, message, name } of rows) {
         const { id, file, status, type, about, hasPicture } = comment;
         const found = comments.get(id) ?? {
             ...about,
@@ -71,6 +100,7 @@ export async function listComments(
         };
         found.messages.push({
             by: message.by,
+            name: reader === "team" ? (name ?? undefined) : undefined,
             at: message.at.toISOString(),
             text: message.text,
             ...message.extras,

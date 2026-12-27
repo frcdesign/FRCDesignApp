@@ -25,6 +25,8 @@ export interface ReplyExtras {
 
 export interface CommentMessage extends ReplyExtras {
     by: Author;
+    /** Who wrote it, or whose AI did, where that's known. */
+    name?: string;
     /** When, as an ISO time. */
     at: string;
     text: string;

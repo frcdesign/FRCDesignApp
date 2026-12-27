@@ -67,8 +67,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
   on the left, or under the drawing on a phone held upright, and its mouse controls
   are Onshape's unless someone picks another program's.
-- **A sub-assembly opens as its own file**, with its own origin, poses, limits
-  and checks, as it would in CAD.
+- **A sub-assembly is isolated in place**, so it's seen where it is on the robot.
+  Only the list of files opens one by itself, for its own origin, poses, limits
+  and checks.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as
   the change to the robot, and it can be opened without running anyone's code.
 - **Parts are sorted by how a team gets them, not by shape**: bought, cut from

@@ -54,6 +54,7 @@ export const requireAgentMiddleware: MiddlewareHandler<AppContextEnv> = async (
     const userId = key && (await agentUserId(getDb(c.env.DB), key));
     if (!userId) throw agentSignInError();
     c.set("getUserId", () => Promise.resolve(userId));
+    c.set("getUserName", () => Promise.resolve(undefined));
     c.set("getOnshapeApi", () =>
         Promise.reject(new Error("An agent has no Onshape session"))
     );

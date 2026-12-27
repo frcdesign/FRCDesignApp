@@ -54,6 +54,24 @@
     }
 }
 
+/* The handle between the drawing and the list, as a button that opens the list. */
+.closed {
+    padding: 0.25rem;
+    color: var(--mantine-color-text);
+    cursor: pointer;
+
+    &[data-orientation="vertical"] {
+        width: 5rem;
+        height: 1.75rem;
+    }
+
+    &[data-orientation="horizontal"] {
+        left: 0;
+        width: 1.75rem;
+        height: 5rem;
+    }
+}
+
 .progress {
     position: absolute;
     inset: 0 0 auto;

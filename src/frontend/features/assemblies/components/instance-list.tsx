@@ -13,7 +13,11 @@ import {
     type TreeStore
 } from "@mantine/core";
 import {
+    ArrowsInLineVerticalIcon,
+    ArrowsOutLineVerticalIcon,
+    CaretDownIcon,
     CaretRightIcon,
+    CaretUpIcon,
     CubeIcon,
     EyeIcon,
     EyeSlashIcon,
@@ -50,14 +54,13 @@ interface InstanceListProps {
     /** Before the menu opens for a row, or for none. */
     onMenu: (instance: Instance | undefined) => void;
     menuItems: ReactNode;
-    /** Shows an assembly by itself. */
-    onOpen: (file: string) => void;
+    onIsolate: (parts: string[]) => void;
 }
 
 /** The assembly's parts and assemblies, as a CAD program lists them. */
 export function InstanceList(props: InstanceListProps): ReactNode {
     const { instances, parts, category, onCategory } = props;
-    const { store, hidden, onToggle, onHide, onMenu, onOpen } = props;
+    const { store, hidden, onToggle, onHide, onMenu, onIsolate } = props;
     const { menuItems } = props;
     const [query, setQuery] = useState("");
     const [menuRow, setMenuRow] = useState<Instance>();
@@ -135,7 +138,7 @@ export function InstanceList(props: InstanceListProps): ReactNode {
                             onToggle={onToggle}
                             onHide={onHide}
                             onMenu={openMenu}
-                            onOpen={onOpen}
+                            onIsolate={onIsolate}
                         />
                     )}
                 />
@@ -166,6 +169,8 @@ function ExpandMenuItems(props: ExpandMenuItemsProps): ReactNode {
     const { expandedState } = store;
     const branches = branchesOf(instances);
     if (branches.length === 0) return null;
+    const isRowOpen = row && expandedState[row.value];
+    const RowIcon = isRowOpen ? CaretUpIcon : CaretDownIcon;
     const expandAll = () =>
         store.setExpandedState(
             Object.fromEntries(branches.map((value) => [value, true]))
@@ -174,24 +179,35 @@ function ExpandMenuItems(props: ExpandMenuItemsProps): ReactNode {
         <>
             <Menu.Divider />
             {row?.children && (
-                <Menu.Item onClick={() => store.toggleExpanded(row.value)}>
-                    {expandedState[row.value]
+                <Menu.Item
+                    leftSection={<RowIcon size={IconSize.SMALL} />}
+                    onClick={() => store.toggleExpanded(row.value)}
+                >
+                    {isRowOpen
                         ? m.assemblyViewerCollapse()
                         : m.assemblyViewerExpand()}
                 </Menu.Item>
             )}
-            <Menu.Item
-                disabled={branches.every((value) => expandedState[value])}
-                onClick={expandAll}
-            >
-                {m.assemblyViewerExpandAll()}
-            </Menu.Item>
-            <Menu.Item
-                disabled={!branches.some((value) => expandedState[value])}
-                onClick={() => store.setExpandedState({})}
-            >
-                {m.assemblyViewerCollapseAll()}
-            </Menu.Item>
+            {!branches.every((value) => expandedState[value]) && (
+                <Menu.Item
+                    leftSection={
+                        <ArrowsOutLineVerticalIcon size={IconSize.SMALL} />
+                    }
+                    onClick={expandAll}
+                >
+                    {m.assemblyViewerExpandAll()}
+                </Menu.Item>
+            )}
+            {branches.some((value) => expandedState[value]) && (
+                <Menu.Item
+                    leftSection={
+                        <ArrowsInLineVerticalIcon size={IconSize.SMALL} />
+                    }
+                    onClick={() => store.setExpandedState({})}
+                >
+                    {m.assemblyViewerCollapseAll()}
+                </Menu.Item>
+            )}
         </>
     );
 }
@@ -206,12 +222,12 @@ function branchesOf(instances: Instance[]): string[] {
 type InstanceRowProps = RenderTreeNodePayload &
     Pick<
         InstanceListProps,
-        "hidden" | "onToggle" | "onHide" | "onMenu" | "onOpen"
+        "hidden" | "onToggle" | "onHide" | "onMenu" | "onIsolate"
     >;
 
 function InstanceRow(props: InstanceRowProps): ReactNode {
     const { node, expanded, hasChildren, elementProps, store } = props;
-    const { hidden, onToggle, onHide, onMenu, onOpen } = props;
+    const { hidden, onToggle, onHide, onMenu, onIsolate } = props;
     const instance = node as Instance;
     const { value, label, detail, parts, assembly, isFolder } = instance;
     const isHidden = parts.every((id) => hidden.has(id));
@@ -235,7 +251,7 @@ function InstanceRow(props: InstanceRowProps): ReactNode {
             className={`${elementProps.className} ${styles.row}`}
             onClick={() => onToggle(parts)}
             onContextMenu={() => onMenu(instance)}
-            onDoubleClick={() => assembly && onOpen(assembly.file)}
+            onDoubleClick={() => assembly && onIsolate(parts)}
         >
             <ActionIcon
                 size="xs"

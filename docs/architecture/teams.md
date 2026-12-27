@@ -31,7 +31,8 @@ It is not:
   admins, unless the team names an Onshape team as its admin team. Nobody
   edits them here.
 - **A member list.** The app knows a member only by Onshape user id, and shows
-  nobody a team's members.
+  nobody a team's members. A robot's comments name whoever wrote them, to its
+  team alone.
 
 ## Invariants
 

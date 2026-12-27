@@ -5,6 +5,7 @@ import { OAuthApi } from "../../lib/onshape/client";
 import { tokenFromStaging } from "../preview-auth/staging-token";
 import { getSessionInfo, getUserId } from "../../lib/onshape/endpoints/users";
 import { type AppContext, type AuthResolver } from "../../lib/context";
+import { describeError } from "../../lib/error-text";
 import type { LibraryId } from "../library/library-id";
 import { getAdminTeam } from "../admin-team/store";
 import { AccessLevel, hasEditorAccess } from "./access-level";
@@ -134,6 +135,29 @@ async function getUserIdFromSessionId(
     );
     await saveSession(kv, sessionId, { ...session, userId });
     return userId;
+}
+
+/** Resolved once and kept on the session. A name is never worth failing a request over. */
+async function getCachedUserName(c: AppContext): Promise<string | undefined> {
+    try {
+        const sessionId = getSessionId(c);
+        const { userName } = await getSession(c.env.KV, sessionId);
+        if (userName !== undefined) return userName || undefined;
+        const { id, name = "" } = await getSessionInfo(
+            await c.var.getOnshapeApi()
+        );
+        // Read again, since the call can have refreshed its tokens
+        const session = await getSession(c.env.KV, sessionId);
+        await saveSession(c.env.KV, sessionId, {
+            ...session,
+            userId: id,
+            userName: name
+        });
+        return name || undefined;
+    } catch (error) {
+        console.warn(`Failed to read a user's name: ${describeError(error)}`);
+        return undefined;
+    }
 }
 
 /** Returns the caller's Onshape user id, resolved once and kept on the session. */
@@ -301,6 +325,8 @@ export const productionAuth: AuthResolver = (c) => {
             (await isSessionlessOnce())
                 ? SESSIONLESS_USER_ID
                 : getCachedUserId(c),
+        getUserName: async () =>
+            (await isSessionlessOnce()) ? undefined : getCachedUserName(c),
         getAccessLevel: async (libraryId) => {
             const override = getAccessLevelOverride(c);
             if (override) {

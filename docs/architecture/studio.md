@@ -58,8 +58,9 @@ command that publishes to it, and each side's `features/agents/` and
 - Publishing never changes or deletes a comment. One on an assembly or a part
   that's gone is still listed. Their pictures are in R2 apart from the robot's
   files, since publishing clears those.
-- A comment says only whether a person on the team or an AI wrote it. Whose it is
-  is kept, and never sent: a team has no member list.
+- A comment is under the name of whoever wrote it, or whose agent did, as Onshape
+  last gave it when they opened the robot's comments. Only its team is sent
+  names: an agent is told only whether a person or an AI wrote it.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/studio-upload`, and nowhere else. There it does what whoever connected it
   could, asked again each time, so leaving the team ends it. It never reaches

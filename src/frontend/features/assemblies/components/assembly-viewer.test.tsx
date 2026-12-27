@@ -137,6 +137,12 @@ const choose = async (label: string, item: string) => {
     fireEvent.click(await screen.findByRole("menuitem", { name: item }));
 };
 
+const chooseIn = async (label: string, assembly: string, item: string) => {
+    await choose(label, assembly);
+    const items = await screen.findAllByRole("menuitem", { name: item });
+    fireEvent.click(items.at(-1)!);
+};
+
 /** Its corner's buttons have only icons: view options, the mouse, then fit. */
 const openViewOptions = () =>
     fireEvent.click(screen.getAllByRole("button").at(-3)!);
@@ -222,11 +228,11 @@ it("shows only the parts got one way, wherever they are", () => {
     expect(isPicked("Screws")).toBe(true);
 });
 
-it("hides a part's every instance from its menu, and shows them again", async () => {
+it("hides the assembly around a part from its menu, and shows it again", async () => {
     show([]);
     expand("Arm");
     expand("Screws");
-    await choose("Screws <1>", "Hide all instances");
+    await chooseIn("Screws <1>", "Arm", "Hide");
     // Its row, its copies', and the assembly of nothing else
     const hidden = ["Arm", "Screws", "Screws <1>", "Screws <2>"];
     for (const label of hidden) {
@@ -271,12 +277,30 @@ it("hides everything in a folder from its menu", async () => {
     expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("0.5");
 });
 
-it("opens an assembly by itself", async () => {
-    const onOpen = show([]);
+it("isolates a part, or the whole assembly around it", async () => {
+    show([]);
+    expand("Drivetrain");
+    expand("Arm");
+    expand("Screws");
+    const isHidden = (label: string) =>
+        within(row(label)).getByText(label).style.opacity === "0.5";
+    await chooseIn("Screws <1>", "Arm", "Isolate");
+    expect(isHidden("Plate")).toBe(true);
+    expect(isHidden("Screws <2>")).toBe(false);
+    await choose("Screws <1>", "Isolate");
+    expect(isHidden("Screws <2>")).toBe(true);
+    fireEvent.click(screen.getByText("Show all"));
     fireEvent.doubleClick(row("Arm"));
-    expect(onOpen).toHaveBeenCalledWith("arm.assembly.json");
-    await choose("Arm", "Open Arm");
-    expect(onOpen).toHaveBeenCalledTimes(2);
+    expect(isHidden("Plate")).toBe(true);
+    expect(isHidden("Arm")).toBe(false);
+});
+
+it("leaves out of its menu what there's nothing to do with", async () => {
+    show([]);
+    expand("Drivetrain");
+    fireEvent.contextMenu(row("Plate"));
+    await screen.findByRole("menuitem", { name: "Collapse all" });
+    expect(screen.queryByRole("menuitem", { name: "Expand" })).toBeNull();
 });
 
 it("offers the extension limits only where the assembly has them", async () => {
@@ -331,6 +355,8 @@ it("opens a comment from its mark on a part, until marks are turned off", async 
     fireEvent.click(screen.getByRole("button", { name: "1" }));
     expect(scroll).toHaveBeenCalled();
     screen.getByPlaceholderText("Reply");
+    // The part it's about is picked, and its card's last button closes it
+    fireEvent.click(screen.getAllByRole("button").at(-1)!);
     openViewOptions();
     fireEvent.click(await screen.findByLabelText("Comments"));
     expect(screen.queryByRole("button", { name: "1" })).toBeNull();
@@ -539,14 +565,10 @@ it("draws the extension limits as far out from a corner as from a side", () => {
     expect(Math.max(...outline.map(([x]) => x))).toBeCloseTo(3);
 });
 
-it("says which assembly a part is in, and picks or hides it all", async () => {
+it("says which assembly a part is in, and picks it all", () => {
     show([]);
     expand("Arm");
     expand("Screws");
-    await choose("Screws <1>", "Hide Arm");
-    const nameOf = (label: string) => within(row(label)).getByText(label);
-    expect(nameOf("Screws <2>").style.opacity).toBe("0.5");
-
     fireEvent.click(row("Screws <1>"));
     expect(isPicked("Screws <2>")).toBe(false);
     const path = document.querySelector<HTMLElement>(
@@ -566,8 +588,14 @@ it("shows a comment's parts and replies, and resolves it", async () => {
         parts: ["Arm/Screws"],
         hasPicture: false,
         messages: [
-            { by: "team", at, text: "Too short" },
-            { by: "ai", at: "2026-12-01T12:01:00.000Z", text: "Which ones?" }
+            { by: "team", at, text: "Too short", name: "Ada" },
+            {
+                by: "ai",
+                at: "2026-12-01T12:01:00.000Z",
+                text: "Which ones?",
+                name: "Ada"
+            },
+            { by: "ai", at: "2026-12-01T12:02:00.000Z", text: "These?" }
         ]
     };
     const reply = vi.fn(() => Promise.resolve());
@@ -581,6 +609,8 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     fireEvent.click(screen.getByText("Comments"));
     fireEvent.click(screen.getByText("Too short"));
     expect(screen.getByText("Which ones?")).toBeDefined();
+    expect(screen.getByText("Ada")).toBeDefined();
+    expect(screen.getByText("Ada's AI")).toBeDefined();
     expect(screen.getByText("AI")).toBeDefined();
     expect(screen.getByText("WCP-0253")).toBeDefined();
 
@@ -591,6 +621,50 @@ it("shows a comment's parts and replies, and resolves it", async () => {
             text: undefined
         })
     );
+});
+
+it("isolates what a comment is about, or resolves it, from its menu", async () => {
+    const comment: PlacedComment = {
+        id: "abcdefgh",
+        file: "robot.assembly.json",
+        status: "open",
+        type: "question",
+        parts: ["Arm/Screws"],
+        hasPicture: false,
+        messages: [
+            { by: "team", at: "2026-12-01T12:00:00.000Z", text: "Too short" }
+        ]
+    };
+    const reply = vi.fn(() => Promise.resolve());
+    show([], {
+        comments: [comment],
+        add: vi.fn(),
+        reply,
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    expand("Drivetrain");
+    fireEvent.click(screen.getByText("Comments"));
+    const pick = async (name: string) => {
+        fireEvent.contextMenu(screen.getByText("Too short"));
+        fireEvent.click(await screen.findByRole("menuitem", { name }));
+    };
+    await pick("Isolate");
+    expect(within(row("Plate")).getByText("Plate").style.opacity).toBe("0.5");
+    await pick("Resolve");
+    await waitFor(() =>
+        expect(reply).toHaveBeenCalledWith(comment, { status: "resolved" })
+    );
+});
+
+it("opens the list again with a click once it's closed", () => {
+    localStorage.setItem("assembly-viewer-list-width", JSON.stringify(0));
+    show([]);
+    const handle = document.querySelector(".mantine-Splitter-handle")!;
+    fireEvent.click(handle);
+    expect(
+        JSON.parse(localStorage.getItem("assembly-viewer-list-width")!)
+    ).toBe("24rem");
 });
 
 it("starts a reply with the option picked, for a person to say why", async () => {

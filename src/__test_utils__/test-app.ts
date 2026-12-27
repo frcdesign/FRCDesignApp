@@ -6,6 +6,8 @@ import { MOCK_ONSHAPE_API, MockOnshapeApi } from "./mock-onshape-api";
 export interface TestAppOptions {
     /** Current user id, returned by `c.var.getUserId()` (default `"test-user"`). */
     userId?: string;
+    /** Their name in Onshape (default none). */
+    userName?: string;
     /** Default `ADMIN`; a function sets it per library. */
     accessLevel?: AccessLevel | ((libraryId: LibraryId) => AccessLevel);
     /** Onshape mock returned by `c.var.getOnshapeApi()` (default a fresh mock). */
@@ -25,6 +27,7 @@ export function createTestApp(options: TestAppOptions = {}) {
                 ? Promise.resolve(options.onshapeApi ?? MOCK_ONSHAPE_API)
                 : Promise.reject(new Error("Not signed in")),
         getUserId: () => Promise.resolve(options.userId ?? "test-user"),
+        getUserName: () => Promise.resolve(options.userName),
         getAccessLevel: (libraryId) => {
             const level = options.accessLevel ?? AccessLevel.ADMIN;
             return Promise.resolve(
