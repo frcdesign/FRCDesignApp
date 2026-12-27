@@ -28,6 +28,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly show <file>`             | A picture of it, and where each part is                           |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                       |
 | `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
+| `assembly publish <file>`          | Shows it on the team's page in FRCDesignApp Studio               |
 | `assembly comments <file>`         | What people asked for on that page, with any screenshots          |
 
 `list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.

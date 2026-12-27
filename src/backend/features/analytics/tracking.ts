@@ -38,6 +38,7 @@ import {
 import { canonicalValues } from "../configurations/selection";
 import { toDayKey } from "./day";
 import { creditedTeamId } from "../teams/context";
+import { getRole } from "../teams/store";
 import type {
     AssemblyCheckSummary,
     AssemblyRunSummary
@@ -513,6 +514,31 @@ export function trackFrcShaperClick(c: AppContext): Promise<void> {
                     userId,
                     await creditedTeamId(c.env, userId, undefined)
                 ),
+                ...NO_ELEMENT,
+                ...NOT_A_USE,
+                ...NOT_A_VERSION_RUN,
+                ...NOT_A_REPORT,
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
+            },
+            []
+        );
+    });
+}
+
+/** A hosted robot opened or published. Its team is credited only for its members, since anyone can open a public one. */
+export function trackStudio(
+    c: AppContext,
+    type: EventType.STUDIO_OPEN | EventType.STUDIO_PUBLISH,
+    userId: string,
+    teamId: string
+): Promise<void> {
+    return runInBackground(c, "record a hosted robot's use", async () => {
+        const role = await getRole(getDb(c.env.DB), teamId, userId);
+        await record(
+            c.env,
+            {
+                ...eventCore(type, null, userId, role ? teamId : null),
                 ...NO_ELEMENT,
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,

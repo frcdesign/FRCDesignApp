@@ -33,8 +33,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   its own page sends.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
-- The viewer hosted in the app (not built yet) requires signing in to Onshape.
-  The local one works without, and may only offer it.
+- The viewer hosted in the app ([studio.md](./studio.md)) requires signing in to
+  Onshape. The local one works without, and may only offer it.
 
 ## Decisions
 

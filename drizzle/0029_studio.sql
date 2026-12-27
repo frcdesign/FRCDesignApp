@@ -97,3 +97,22 @@ CREATE TABLE `daily_team_users` (
 	`user_id` text NOT NULL,
 	PRIMARY KEY(`team_id`, `day`, `user_id`)
 );
+--> statement-breakpoint
+CREATE TABLE `studios` (
+	`id` text PRIMARY KEY NOT NULL,
+	`team_id` text NOT NULL,
+	`name` text NOT NULL,
+	`created_by` text NOT NULL,
+	`created_at` integer NOT NULL,
+	`is_public` integer DEFAULT false NOT NULL,
+	`link_token` text,
+	`upload_key_hash` text NOT NULL,
+	`upload_key_by` text NOT NULL,
+	`manifest` text,
+	`published_at` integer,
+	FOREIGN KEY (`team_id`) REFERENCES `teams`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+CREATE INDEX `studios_team_idx` ON `studios` (`team_id`);--> statement-breakpoint
+CREATE INDEX `studios_public_idx` ON `studios` (`is_public`,`published_at`);--> statement-breakpoint
+CREATE UNIQUE INDEX `studios_upload_key_idx` ON `studios` (`upload_key_hash`);

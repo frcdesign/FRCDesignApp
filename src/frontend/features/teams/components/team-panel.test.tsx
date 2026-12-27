@@ -159,6 +159,25 @@ describe("the Team panel", () => {
         });
         screen.getByText("Poof High");
     });
+
+    it.each([
+        [Program.FRC, "Swerve Drive Specialties", "goBILDA"],
+        [Program.FTC, "goBILDA", "Swerve Drive Specialties"]
+    ])(
+        "offers an %s team its own program's vendors",
+        async (program, own, other) => {
+            const admin = team(TeamRole.ADMIN);
+            renderPanel({
+                teams: [{ ...admin, first: { ...admin.first, program } }],
+                current: { teamId: "team-1", source: TeamContextSource.CHOSEN }
+            });
+            await userEvent.click(
+                screen.getByRole("combobox", { name: "Preferred vendors" })
+            );
+            await screen.findByText(own);
+            expect(screen.queryByText(other)).toBeNull();
+        }
+    );
 });
 
 describe("registering an organization", () => {

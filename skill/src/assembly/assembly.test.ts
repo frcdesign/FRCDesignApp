@@ -9,6 +9,7 @@ import {
 import { get } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
 import {
     afterAll,
     afterEach,
@@ -37,7 +38,9 @@ import { isInside, trussOf, trussPockets } from "./outline.ts";
 import { overlap, overlaps } from "./overlap.ts";
 import { type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
+import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
+import type { StudioManifest } from "../../../src/backend/features/studio/contract.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -740,6 +743,106 @@ it("shows a file as it changes, to this computer alone", async () => {
     } finally {
         viewer.close();
     }
+});
+
+describe("publishing", () => {
+    const APP = "http://localhost:1";
+    const sent = new Map<string, Uint8Array>();
+    let manifest: StudioManifest | undefined;
+    let auth: (string | null)[] = [];
+
+    beforeEach(() => {
+        sent.clear();
+        auth = [];
+        manifest = undefined;
+        vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+            auth.push(new Headers(init.headers).get("authorization"));
+            const [, action, hash] =
+                /studio-upload\/(\w+)\/?(\w*)$/.exec(url) ?? [];
+            const body = await new Response(init.body).arrayBuffer();
+            if (action === "files") {
+                sent.set(hash, new Uint8Array(body));
+                return new Response(null, { status: 204 });
+            }
+            const json = JSON.parse(Buffer.from(body).toString()) as object;
+            if (action === "missing") {
+                const { files } = json as { files: string[] };
+                return Response.json({
+                    missing: files.filter((each) => !sent.has(each))
+                });
+            }
+            manifest = json as StudioManifest;
+            return Response.json({ url: `${APP}/studio/one` });
+        });
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    const write = (name: string, parts: object) =>
+        save(
+            `${name}.assembly.json`,
+            JSON.stringify({ format: 1, name, units: "in", parts })
+        );
+    const robot = () => {
+        write("PublishedArm", { Base: plate() });
+        return write("PublishedRobot", {
+            Base: plate(),
+            Arm: { assembly: "PublishedArm.assembly.json", at: [0, 0, 5] }
+        });
+    };
+    const read = (hash: string) =>
+        JSON.parse(gunzipSync(sent.get(hash)!).toString()) as object;
+
+    it("sends each assembly built and checked, and nothing of this computer", async () => {
+        const path = robot();
+        const { url } = await publish(loader, path, "key", APP);
+        expect(url).toBe(`${APP}/studio/one`);
+        expect(new Set(auth)).toEqual(new Set(["Bearer key"]));
+        expect(manifest).toMatchObject({ parts: 2, units: "in" });
+        expect(
+            manifest?.documents.map(({ file, name, scene, report }) => [
+                file,
+                name,
+                read(scene),
+                read(report)
+            ])
+        ).toEqual([
+            [
+                "PublishedRobot.assembly.json",
+                "PublishedRobot",
+                expect.objectContaining({ name: "PublishedRobot" }),
+                expect.objectContaining({ findings: expect.any(Array) })
+            ],
+            [
+                "PublishedArm.assembly.json",
+                "PublishedArm",
+                expect.objectContaining({ name: "PublishedArm" }),
+                expect.objectContaining({ findings: expect.any(Array) })
+            ]
+        ]);
+        for (const { scene, report } of manifest!.documents) {
+            for (const hash of [scene, report]) {
+                expect(JSON.stringify(read(hash))).not.toContain(folder);
+            }
+        }
+    });
+
+    it("sends only what changed the next time", async () => {
+        const path = robot();
+        const first = await publish(loader, path, "key", APP);
+        expect(first.uploaded).toBeGreaterThan(3);
+        expect((await publish(loader, path, "key", APP)).uploaded).toBe(0);
+    });
+
+    it("never sends the key where it could be read", async () => {
+        const path = robot();
+        await expect(
+            publish(loader, path, "key", "http://app.example")
+        ).rejects.toThrow(/https/);
+        await expect(publish(loader, path, undefined, APP)).rejects.toThrow(
+            /FRCDESIGN_STUDIO_KEY/
+        );
+        expect(auth).toEqual([]);
+    });
 });
 
 it("finds an assembly that nothing holds, unless it's fixed to something", () => {

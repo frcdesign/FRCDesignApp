@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestbenchRouteImport } from './routes/testbench'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as StudioRouteRouteImport } from './routes/studio/route'
 import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as StudioStudioIdRouteImport } from './routes/studio/$studioId'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
@@ -49,6 +52,11 @@ const FeedbackRoute = FeedbackRouteImport.update({
   path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRouteRoute = StudioRouteRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRouteRoute = DashboardRouteRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -64,10 +72,20 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioIndexRoute = StudioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudioRouteRoute,
+} as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
+} as any)
+const StudioStudioIdRoute = StudioStudioIdRouteImport.update({
+  id: '/$studioId',
+  path: '/$studioId',
+  getParentRoute: () => StudioRouteRoute,
 } as any)
 const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
   id: '/auto-assembly',
@@ -195,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/studio': typeof StudioRouteRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
@@ -212,7 +231,9 @@ export interface FileRoutesByFullPath {
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
+  '/studio/$studioId': typeof StudioStudioIdRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/studio/': typeof StudioIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
@@ -241,7 +262,9 @@ export interface FileRoutesByTo {
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
+  '/studio/$studioId': typeof StudioStudioIdRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/studio': typeof StudioIndexRoute
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
   '/app/featurescripts': typeof AppFeaturescriptsIndexRoute
   '/dashboard/library/$libraryId/part': typeof DashboardLibraryLibraryIdPartRoute
@@ -254,6 +277,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/studio': typeof StudioRouteRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
@@ -271,7 +295,9 @@ export interface FileRoutesById {
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
+  '/studio/$studioId': typeof StudioStudioIdRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/studio/': typeof StudioIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
@@ -287,6 +313,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/dashboard'
+    | '/studio'
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
@@ -304,7 +331,9 @@ export interface FileRouteTypes {
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
+    | '/studio/$studioId'
     | '/dashboard/'
+    | '/studio/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/dashboard/teams/$teamId'
@@ -333,7 +362,9 @@ export interface FileRouteTypes {
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
+    | '/studio/$studioId'
     | '/dashboard'
+    | '/studio'
     | '/dashboard/teams/$teamId'
     | '/app/featurescripts'
     | '/dashboard/library/$libraryId/part'
@@ -345,6 +376,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/dashboard'
+    | '/studio'
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
@@ -362,7 +394,9 @@ export interface FileRouteTypes {
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
+    | '/studio/$studioId'
     | '/dashboard/'
+    | '/studio/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/dashboard/teams/$teamId'
@@ -377,6 +411,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
   DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
+  StudioRouteRoute: typeof StudioRouteRouteWithChildren
   FeedbackRoute: typeof FeedbackRoute
   TestbenchRoute: typeof TestbenchRoute
   PagesBetaCompleteRoute: typeof PagesBetaCompleteRoute
@@ -406,6 +441,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -427,12 +469,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio/': {
+      id: '/studio/'
+      path: '/'
+      fullPath: '/studio/'
+      preLoaderRoute: typeof StudioIndexRouteImport
+      parentRoute: typeof StudioRouteRoute
+    }
     '/dashboard/': {
       id: '/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
+    }
+    '/studio/$studioId': {
+      id: '/studio/$studioId'
+      path: '/$studioId'
+      fullPath: '/studio/$studioId'
+      preLoaderRoute: typeof StudioStudioIdRouteImport
+      parentRoute: typeof StudioRouteRoute
     }
     '/dashboard/auto-assembly': {
       id: '/dashboard/auto-assembly'
@@ -686,10 +742,25 @@ const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
   DashboardRouteRouteChildren,
 )
 
+interface StudioRouteRouteChildren {
+  StudioStudioIdRoute: typeof StudioStudioIdRoute
+  StudioIndexRoute: typeof StudioIndexRoute
+}
+
+const StudioRouteRouteChildren: StudioRouteRouteChildren = {
+  StudioStudioIdRoute: StudioStudioIdRoute,
+  StudioIndexRoute: StudioIndexRoute,
+}
+
+const StudioRouteRouteWithChildren = StudioRouteRoute._addFileChildren(
+  StudioRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
   DashboardRouteRoute: DashboardRouteRouteWithChildren,
+  StudioRouteRoute: StudioRouteRouteWithChildren,
   FeedbackRoute: FeedbackRoute,
   TestbenchRoute: TestbenchRoute,
   PagesBetaCompleteRoute: PagesBetaCompleteRoute,

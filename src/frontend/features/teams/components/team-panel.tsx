@@ -30,7 +30,10 @@ import {
     type AdminTeamOut,
     type MyTeam
 } from "@backend/features/teams/contract";
-import { getVendorName, Vendor } from "@backend/features/library/vendors";
+import {
+    getProgramVendors,
+    getVendorName
+} from "@backend/features/library/vendors";
 import { AppSection, AppSections } from "../../../components/app-section";
 import { InputRow } from "../../../components/input-row";
 import { OpenUrlButton } from "../../../components/open-url-button";
@@ -233,10 +236,12 @@ function TeamAdminForm(props: TeamAdminFormProps): ReactNode {
                     />
                     <MultiSelect
                         label={m.teamPreferredVendors()}
-                        data={Object.values(Vendor).map((vendor) => ({
-                            value: vendor,
-                            label: getVendorName(vendor)
-                        }))}
+                        data={getProgramVendors(team.first.program).map(
+                            (vendor) => ({
+                                value: vendor,
+                                label: getVendorName(vendor)
+                            })
+                        )}
                         value={settings.vendorRanking}
                         searchable
                         onChange={(value) =>

@@ -1,0 +1,56 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { type ReactNode } from "react";
+import { LockIcon } from "@phosphor-icons/react";
+import { ApiErrorKind } from "@backend/lib/api-error";
+import * as z from "zod";
+import {
+    PageError,
+    PageLoading,
+    PageNotice
+} from "../../components/app-notice";
+import { HostedRobot } from "../../features/studio/components/hosted-robot";
+import { useStudioQuery } from "../../features/studio/queries";
+import { AppError } from "../../lib/errors";
+import { IconSize } from "../../lib/style-constants";
+import { parseSearch } from "../../lib/search-params";
+import { m } from "../../paraglide/messages";
+
+const RobotSearchType = z.object({
+    /** A view-only link's token. */
+    link: z.string().optional().catch(undefined)
+});
+
+type RobotSearch = z.infer<typeof RobotSearchType>;
+
+export const Route = createFileRoute("/studio/$studioId")({
+    component: RobotPage,
+    validateSearch: (search: Record<string, unknown>): RobotSearch =>
+        parseSearch(RobotSearchType, search)
+});
+
+function RobotPage(): ReactNode {
+    const { studioId } = Route.useParams();
+    const { link } = Route.useSearch();
+    const studioQuery = useStudioQuery(studioId, link);
+    if (studioQuery.isPending) {
+        return <PageLoading title={m.studioRobotLoading()} />;
+    }
+    const { error } = studioQuery;
+    if (error instanceof AppError && error.body.kind === ApiErrorKind.HANDLED) {
+        return (
+            <PageNotice
+                icon={<LockIcon size={IconSize.SECTION} />}
+                title={error.body.message}
+            />
+        );
+    }
+    if (studioQuery.isError) {
+        return (
+            <PageError
+                title={m.studioRobotFailed()}
+                error={studioQuery.error}
+            />
+        );
+    }
+    return <HostedRobot key={studioId} studio={studioQuery.data} link={link} />;
+}

@@ -12,8 +12,9 @@ part modeled by hand needs Onshape to export it, so it isn't there.
 
 ## Invariants
 
-- The plugin runs offline: it calls neither Onshape nor the app, and needs
-  nothing installed but Node.
+- The plugin runs offline, but for `assembly publish`, which sends a robot to the
+  app ([studio.md](./studio.md)) when someone asks for it. It never calls Onshape,
+  and needs nothing installed but Node.
 - What `parts.mjs` takes and answers is public: people's designs and scripts
   hold its part ids, input and option ids, and JSON fields. Add to them, but
   never rename or remove one. Assembly files are public too

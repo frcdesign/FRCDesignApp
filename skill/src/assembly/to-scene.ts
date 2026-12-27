@@ -1,9 +1,38 @@
+import { dirname, relative, resolve } from "node:path";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
 import type { Assembly } from "./load.ts";
 import { eachFile } from "./names.ts";
-import type { AssemblyScene, SceneLimits, SceneModel } from "./scene.ts";
+import type {
+    AssemblyDocument,
+    AssemblyScene,
+    SceneLimits,
+    SceneModel
+} from "./scene.ts";
 import { MM_IN } from "./shapes.ts";
+
+/** Names files by their path from the top assembly's folder. */
+export function fileNamer(top: string): (path: string) => string {
+    const folder = dirname(resolve(top));
+    return (path) => relative(folder, path).replaceAll("\\", "/");
+}
+
+/** The top assembly, then each inside it, once. */
+export function documentsOf(
+    assembly: Assembly,
+    top: string
+): (AssemblyDocument & { path: string })[] {
+    const fileOf = fileNamer(top);
+    return [
+        { name: assembly.file.name, path: resolve(top) },
+        ...assembly.assemblies
+    ]
+        .map(({ name, path }) => ({ file: fileOf(path), name, path }))
+        .filter(
+            (each, i, all) =>
+                all.findIndex(({ file }) => file === each.file) === i
+        );
+}
 
 /** `fileOf` names the file at a path, as its `AssemblyDocument` does. */
 export function toScene(

@@ -1,5 +1,6 @@
 import { and, eq, isNotNull } from "drizzle-orm";
 import { vendorPreferencesFor } from "../teams/context";
+import { NO_PREFERENCES } from "../teams/contract";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb, type Db } from "../../db/client";
@@ -82,17 +83,19 @@ downloadRoutes.post(
         }
 
         const body = c.req.valid("json");
+        const signedIn = await isSignedIn(c);
         const { selection, parameters } = await readSelection(
             db,
             insertableId,
             body.selection,
-            await vendorPreferencesFor(
-                c.env,
-                await c.var.getUserId(),
-                undefined
-            )
+            signedIn
+                ? await vendorPreferencesFor(
+                      c.env,
+                      await c.var.getUserId(),
+                      undefined
+                  )
+                : NO_PREFERENCES
         );
-        const signedIn = await isSignedIn(c);
         const track = async () =>
             trackDownload(
                 c,

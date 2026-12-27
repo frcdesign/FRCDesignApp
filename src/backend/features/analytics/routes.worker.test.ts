@@ -1653,7 +1653,10 @@ describe("analytics routes", () => {
             await stats("user-a", LibraryId.FRC_DESIGN_LIB, 3);
             await stats("user-a", LibraryId.CONFIG_LIB, 4);
             await stats("user-b", LibraryId.FRC_DESIGN_LIB, 1);
-            await db.insert(users).values({ id: "user-a" }).onConflictDoNothing();
+            await db
+                .insert(users)
+                .values({ id: "user-a" })
+                .onConflictDoNothing();
             await db.insert(savedParts).values({
                 userId: "user-a",
                 libraryId: TEST_LIBRARY_ID,

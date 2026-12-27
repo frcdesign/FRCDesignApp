@@ -29,7 +29,11 @@ export enum EventType {
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
-    ASSEMBLY_CHECK = "assembly_check"
+    ASSEMBLY_CHECK = "assembly_check",
+    /** A hosted robot opened; see `features/studio`. Not a use. */
+    STUDIO_OPEN = "studio_open",
+    /** A robot published by the command, for whoever made its key. Not a use. */
+    STUDIO_PUBLISH = "studio_publish"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -108,5 +112,7 @@ export enum AppFeature {
     /** A use started from the current team's favorites. */
     TEAM_FAVORITES = "team_favorites",
     /** A use started from what the team inserted lately. */
-    TEAM_RECENTS = "team_recents"
+    TEAM_RECENTS = "team_recents",
+    /** A hosted robot opened or published. */
+    STUDIO = "studio"
 }

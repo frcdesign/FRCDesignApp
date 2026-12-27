@@ -5,7 +5,7 @@ import {
     type ServerResponse
 } from "node:http";
 import type { AddressInfo } from "node:net";
-import { dirname, relative, resolve } from "node:path";
+import { resolve } from "node:path";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
 import type { PlacedComment } from "./comment.ts";
@@ -21,7 +21,7 @@ import {
 import type { Loader } from "./load.ts";
 import type { Report } from "./report.ts";
 import type { SceneUpdate } from "./scene.ts";
-import { toScene } from "./to-scene.ts";
+import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
 
 const HOST = "127.0.0.1";
 const POLL_MS = 300;
@@ -48,24 +48,17 @@ export async function serveViewer(
     const watchers = new Set<ServerResponse>();
 
     const top = resolve(path);
-    const fileOf = (each: string) =>
-        relative(dirname(top), each).replaceAll("\\", "/");
+    const fileOf = fileNamer(top);
 
     const read = (file: string | undefined): SceneUpdate => {
         try {
             const whole = loader.load(top);
             watch(whole.paths);
             watchComments([top, ...whole.assemblies.map(({ path }) => path)]);
-            const documents = [
-                { file: fileOf(top), name: whole.file.name },
-                ...whole.assemblies.map(({ name, path }) => ({
-                    file: fileOf(path),
-                    name
-                }))
-            ].filter(
-                (each, i, all) =>
-                    all.findIndex(({ file }) => file === each.file) === i
-            );
+            const documents = documentsOf(whole, top).map(({ file, name }) => ({
+                file,
+                name
+            }));
             // Only what's in the assembly can be asked for, not any path
             const inner = whole.assemblies.find(
                 (each) => fileOf(each.path) === file

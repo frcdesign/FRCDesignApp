@@ -29,6 +29,7 @@ import type {
     Finding,
     Report
 } from "../../../../../skill/src/assembly/report.ts";
+import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type {
     AssemblyDocument,
     AssemblyScene,
@@ -41,7 +42,7 @@ import { m } from "../../../paraglide/messages";
 import type { Pin } from "../assembly-stage";
 import { type CommentStore, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
-import { formatMass, massOf } from "../format-mass";
+import { formatMass } from "../format-mass";
 import type { GuidesShown } from "../guides";
 import {
     folderValue,

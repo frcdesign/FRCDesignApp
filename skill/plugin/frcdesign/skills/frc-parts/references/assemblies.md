@@ -19,6 +19,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly show <file> [part]`                     | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
 | `assembly bom <file>`                             | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]`                 | A web page showing it in 3D on this computer, which follows each save              |
+| `assembly publish <file>`                         | Shows it on its page in FRCDesignApp Studio, for its team or the public            |
 | `assembly comments <file> [--all]`                | What people asked for on that page: words, parts, and any screenshots              |
 | `assembly reply <file> <id> <text> [--resolve]`   | Your answer to a comment                                                           |
 | `assembly comment <file> <text> [--on PART,PART]` | A comment of your own                                                              |
@@ -53,6 +54,18 @@ A plate or other shape can be a mockup too, with `"mockup": true`.
 
 The checks cover geometry, fit, what's wired to what, and what usually makes a robot last. They don't cover strength, wire
 sizes, motor sizing or whether the mechanism works. Say so rather than calling a design proven.
+
+## Publishing
+
+`assembly publish <file>` puts the assembly, and each inside it, on a robot's page in Studio, at
+https://app.frcdesign.org/studio. Building and checking happen on this computer first, which takes minutes for a whole robot.
+
+1. Publish only when the person asks. It leaves their computer, and a public robot is seen by everyone.
+2. It needs the robot's upload key in `FRCDESIGN_STUDIO_KEY`. Someone on the team makes the robot in Studio, which shows its
+   key once. Have the person set the variable themselves, so the key isn't in a chat, a command or the repository.
+3. Give them the `url` it answers. Who can see it is set on that page, under **Share**.
+
+Its parts, checks and one picture are sent. The files themselves and the comments aren't. Publishing again replaces it.
 
 ## Comments
 

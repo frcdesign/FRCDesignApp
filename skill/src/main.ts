@@ -19,6 +19,7 @@ import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
 import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { readSettings } from "./assembly/settings.ts";
+import { publish } from "./assembly/publish.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -43,6 +44,7 @@ const USAGE = `Usage:
   parts assembly guide [name]
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
+  parts assembly publish <file> [--app URL]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--resolve]`;
@@ -166,6 +168,14 @@ export async function command(
                 );
                 return { url, runsUntil: "stopped" };
             }
+            if (action === "publish") {
+                return publish(
+                    loader,
+                    path,
+                    process.env.FRCDESIGN_STUDIO_KEY,
+                    values.app
+                );
+            }
             if (action === "fix") return fix(loader, library, resolve(path));
             const assembly = loader.load(path);
             switch (action) {
@@ -272,6 +282,7 @@ function parse(argv: readonly string[]) {
                 view: { type: "string", default: "iso" },
                 pose: { type: "string", default: "start" },
                 port: { type: "string", default: "4310" },
+                app: { type: "string", default: "https://app.frcdesign.org" },
                 on: { type: "string" },
                 all: { type: "boolean", default: false },
                 resolve: { type: "boolean", default: false }

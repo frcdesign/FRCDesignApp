@@ -1,0 +1,97 @@
+/** What the frontend and the command share with hosted robots: a leaf, so it lands in either bundle alone. */
+import type { FirstTeam } from "../teams/contract";
+
+export const MAX_STUDIO_NAME_LENGTH = 80;
+export const MAX_TEAM_STUDIOS = 50;
+export const MAX_STUDIO_DOCUMENTS = 200;
+/** One file as it's sent, which is compressed. */
+export const MAX_FILE_BYTES = 60_000_000;
+/** All a published robot's files. */
+export const MAX_STUDIO_BYTES = 150_000_000;
+
+/** A stored file: the SHA-256 of its bytes. */
+export const FILE_HASH = /^[0-9a-f]{64}$/;
+
+/** One assembly of a robot, and where its files are. */
+export interface StudioDocument {
+    /** Its path beside the top assembly's, which others name it by. */
+    file: string;
+    name: string;
+    /** Its `AssemblyScene`, as gzipped JSON. */
+    scene: string;
+    /** Its checks' `Report`, as gzipped JSON. */
+    report: string;
+}
+
+/** What the command publishes, built and checked on the computer it ran on. */
+export interface StudioManifest {
+    /** The top assembly first. */
+    documents: StudioDocument[];
+    /** A PNG. */
+    picture: string;
+    parts: number;
+    massGrams: number;
+    /** Whether some parts have no mass. */
+    isMassPartial: boolean;
+    units: "in" | "mm";
+}
+
+/** A robot in a list. */
+export interface StudioSummary {
+    id: string;
+    name: string;
+    team: FirstTeam;
+    isPublic: boolean;
+    /** Absent until it's first published. */
+    published?: { at: string } & Omit<StudioManifest, "documents">;
+}
+
+/** `GET /api/studios`. */
+export interface StudiosOut {
+    /** The caller's teams', the last changed first. */
+    mine: StudioSummary[];
+    /** Every other team's public ones. */
+    shared: StudioSummary[];
+}
+
+/** `GET /api/studios/:studioId`. */
+export interface StudioOut extends StudioSummary {
+    documents: StudioDocument[];
+    /** What its managers can change; absent for everybody else. */
+    manage?: {
+        /** What opens it for whoever has the link; absent while there's none. */
+        linkToken?: string;
+    };
+}
+
+export interface CreateStudioIn {
+    teamId: string;
+    name: string;
+}
+
+export interface UploadKeyOut {
+    id: string;
+    /** Shown once: only its hash is kept. */
+    uploadKey: string;
+}
+
+export interface StudioSettingsIn {
+    name?: string;
+    isPublic?: boolean;
+    /** `new` replaces the link, so the last one stops working. */
+    link?: "new" | "none";
+}
+
+/** `POST /api/studio-upload/missing`: which files the robot doesn't have yet. */
+export interface MissingFilesIn {
+    files: string[];
+}
+
+export interface MissingFilesOut {
+    missing: string[];
+}
+
+export interface PublishOut {
+    /** Where it's shown. */
+    url: string;
+}

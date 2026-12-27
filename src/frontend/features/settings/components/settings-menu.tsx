@@ -8,6 +8,7 @@ import {
     SignOutIcon
 } from "@phosphor-icons/react";
 import { useIsDashboard } from "../../dashboard/dashboard-nav";
+import { STUDIO_URL, useIsStudio } from "../../studio/navigation";
 import { StatusColor } from "../../../lib/style-constants";
 import { ReactNode, useState } from "react";
 import {
@@ -100,6 +101,7 @@ function UserSettings(): ReactNode {
     const libraryId = useLibraryId();
     const isConnected = useIsConnectedToOnshape();
     const isDashboard = useIsDashboard();
+    const isStudio = useIsStudio();
     const modal = useAppModal();
 
     return (
@@ -135,6 +137,14 @@ function UserSettings(): ReactNode {
                     <OpenUrlButton
                         text={m.settingsOpenDashboard()}
                         url={DASHBOARD_URL}
+                    />
+                </InputRow>
+            )}
+            {!isStudio && (
+                <InputRow label={m.studioTitle()}>
+                    <OpenUrlButton
+                        text={m.settingsOpenStudio()}
+                        url={STUDIO_URL}
                     />
                 </InputRow>
             )}
