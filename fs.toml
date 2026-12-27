@@ -154,6 +154,12 @@ folder = "bearingHats"
 definition = "hatTables.ts"
 frontend = "frcdesignlib-shafts"
 
+# Simplified MAXPlanetary and PlanetaryX, modeled after FRCDesignLib's block document. Not released yet, so no frontend.
+[parts.blockPlanetaries]
+title = "Block Planetaries"
+folder = "blockPlanetaries"
+definition = "blockPlanetaryTables.ts"
+
 # 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
 # the pulleys they go on
 [parts.printedBelts]
@@ -184,12 +190,34 @@ title = "Elevator Blocks"
 folder = "elevatorBlocks"
 definition = "blockTables.ts"
 
+# What The Thrifty Bot's elevator kits have besides their bearing blocks: plates, gussets, the chain attachment, cable
+# pulleys and the constant force spring. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.elevatorHardware]
+title = "Elevator hardware"
+folder = "elevatorHardware"
+definition = "elevatorHardwareTables.ts"
+
 # WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles. Not released yet: give it its
 # FRCDesignLib document as its frontend.
 [parts.tensioners]
 title = "Tensioners"
 folder = "tensioners"
 definition = "tensionerTables.ts"
+
+# The hubs, shaft collars, spacers and blocks that go on or in a shaft: so far, WCP's for its HXL tube. Not released yet:
+# give it its FRCDesignLib document as its frontend.
+[parts.shaftHardware]
+title = "Shaft hardware"
+folder = "shaftHardware"
+definition = "shaftHardwareTables.ts"
+
+# FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, and
+# its sensors: distance sensors, beam breaks and the Pigeon. Each is one simplified part. Not released yet: give it its
+# FRCDesignLib document as its frontend.
+[parts.electronics]
+title = "Electronics"
+folder = "electronics"
+definition = "electronicTables.ts"
 
 # Custom pulleys, the Custom vendor's: Robot pulley's teeth, with flanges, a bore and bosses to order
 [parts.customPulleys]
@@ -205,3 +233,42 @@ title = "FTC Custom Pulleys"
 folder = "customPulleys"
 definition = "ftcCustomPulleyTables.ts"
 frontend = "configlib-pulleys"
+
+# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.gears]
+title = "Gears"
+folder = "gears"
+definition = "gearTables.ts"
+
+# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys
+[parts.pulleys]
+title = "Pulleys"
+folder = "pulleys"
+definition = "pulleyTables.ts"
+frontend = "frcdesignlib-pulleys"
+
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.sprockets]
+title = "Sprockets"
+folder = "sprockets"
+definition = "sprocketTables.ts"
+
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot, SDS and Swyft. Not released yet: give it its FRCDesignLib document as
+# its frontend.
+[parts.wheels]
+title = "Wheels"
+folder = "wheels"
+definition = "wheelTables.ts"
+
+# FRC's motors as low-detail blocks, for block CAD: the block planetaries and swerves build theirs from the same function
+[parts.blockMotors]
+title = "Block Motors"
+folder = "blockMotors"
+definition = "blockMotorTables.ts"
+
+# Vendors' swerve modules as low-detail blocks, for block CAD, their motors built by the block motors' function
+[parts.blockSwerves]
+title = "Block Swerves"
+folder = "blockSwerves"
+definition = "blockSwerveTables.ts"

@@ -30,6 +30,8 @@ import { useLibraryQuery } from "../../library/queries";
 import { useVendorFilters } from "../../settings/vendor-filters";
 import { useSavedPartsQuery, useSetSavedPartOrderMutation } from "../queries";
 import { useSavedPartsEditing } from "../editing";
+import { TeamFavoriteCards } from "../../teams/components/team-favorites";
+import { useTeamFavoriteInsertableIds } from "../../teams/queries";
 import { SavedPartCard, SavedPartTitle } from "./saved-part-card";
 
 /** One saved part and the element it saves, with what a query matched in it. */
@@ -55,6 +57,7 @@ export function SavedPartsList(): ReactNode {
     const savedPartsQuery = useSavedPartsQuery();
     const libraryQuery = useLibraryQuery();
     const setOrderMutation = useSetSavedPartOrderMutation();
+    const hasTeamFavorites = useTeamFavoriteInsertableIds().size > 0;
 
     // A search or a filter shows part of the list, which can't be put in order.
     const canReorder = !searchQuery && vendorFilters === undefined;
@@ -125,7 +128,12 @@ export function SavedPartsList(): ReactNode {
         ? searchRows(rows, searchQuery, library, vendorFilters)
         : filterRows(rows, vendorFilters);
 
+    const teamCards = (
+        <TeamFavoriteCards library={library} query={searchQuery} />
+    );
     if (shown.rows.length === 0) {
+        // The team's show, so an empty list of the user's own says nothing
+        if (hasTeamFavorites) return teamCards;
         return (
             <NoSearchResultError
                 objectLabel="saved part"
@@ -145,6 +153,7 @@ export function SavedPartsList(): ReactNode {
 
     return (
         <>
+            {teamCards}
             <SearchCallout objectLabel="saved part" filtered={shown.filtered} />
             <ItemTable>
                 {shown.rows.map((row) => (

@@ -17,12 +17,13 @@ export const STAINLESS_STEEL = material("Stainless Steel", 0.289 * pound / inch 
 export const PLASTIC = material("Onyx", 1.18 * gram / centimeter ^ 3);
 /** Oil-impregnated sintered bronze, SAE 841: flanged bronze bushings. */
 export const BRONZE = material("Bronze - SAE 841", 6.4 * gram / centimeter ^ 3);
-/** Free-machining brass, C36000: threaded inserts. */
+/** Free-machining brass, C36000: threaded inserts and gears. */
 export const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
 export const NYLON = material("Nylon 6/6", 1.14 * gram / centimeter ^ 3);
 /** Laser sintered (SLS) parts' nylon. */
 export const NYLON_12 = material("Nylon 12", 1.01 * gram / centimeter ^ 3);
 export const POLYCARBONATE = material("Polycarbonate", 1.2 * gram / centimeter ^ 3);
+export const ABS = material("ABS", 1.05 * gram / centimeter ^ 3);
 export const ACETAL = material("Acetal", 1.41 * gram / centimeter ^ 3);
 /** Laser-sintered plastic, as WCP's printed bushings weigh. */
 export const SLS_PLASTIC = material("Plastic - SLS", 1.01 * gram / centimeter ^ 3);
@@ -68,3 +69,9 @@ export const COPPER = STANDARD_COLORS[StandardColor.COPPER];
 export const BEARING_RECESS = STANDARD_COLORS[StandardColor.BEARING_RECESS];
 /** Light blue: what a feature highlights on a part, like Linear stock's tied holes. */
 export const HIGHLIGHT_BLUE = STANDARD_COLORS[StandardColor.LIGHT_BLUE];
+
+/** Sets a library part's Description, as FRCDesignLib's have it: the page selling it (`url`), or else its `name`. */
+export function setDescription(context is Context, body is Query, part is map)
+{
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : part.url ?? part.name });
+}

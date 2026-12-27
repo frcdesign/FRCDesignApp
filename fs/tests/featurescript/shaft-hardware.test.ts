@@ -1,0 +1,120 @@
+/**
+ * What shaftHardwareTables.ts offers, and each part built offline as `fs render` builds it: one solid, the size WCP's
+ * drawing gives, bored for its shaft, with every hole marked.
+ */
+
+import { beforeAll, describe, expect, it } from "vitest";
+import * as DEFINITION from "../../../featurescripts/shaftHardware/shaftHardwareTables.ts";
+import { loadConfig } from "../../src/cli/config.ts";
+import { inputShows, shows } from "../../src/cli/configured-studios.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
+import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
+import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
+import { toPlain } from "../../src/eval/geometry.ts";
+import { Evaluator } from "../../src/eval/index.ts";
+import { nodeFiles } from "../../src/util/node-files.ts";
+
+const INCH = 0.0254;
+const HXL = 1.1245;
+/** How far a split collar goes along X: its gap, 0.063 in, takes the widest of its circle. */
+const splitWidth = (outside: number): number => Math.sqrt(outside ** 2 - 0.063 ** 2);
+
+/**
+ * Each part's size along X, Y and Z, and its bore's width across flats or diameter, in inches, and how many holes it
+ * has tapped and for clearance: from WCP's drawings (WCP-2186 to WCP-2195: its titles).
+ */
+const DRAWN: Record<string, [size: [number, number, number], bore: number, tapped: number, clearance: number]> = {
+    "WCP-2011": [[2.5, 2.5, 0.625], 0.159, 0, 8],
+    "WCP-2012": [[2.5, 2.5, 0.625], 0.5, 0, 8],
+    "WCP-2013": [[2.5, 2.5, 0.75], 0.5, 8, 0],
+    "WCP-2014": [[2.5, 2.5, 0.75], 0.5, 8, 0],
+    "WCP-2015": [[2.5, 2.5, 0.75], HXL, 8, 0],
+    "WCP-2095": [[1.377, 1.377, 0.563], 0.502, 2, 4],
+    "WCP-2097": [[1.249, 1.249, 0.563], 0.502, 0, 0],
+    "WCP-2099": [[1.377, 1.377, 0.688], 0.635, 2, 0],
+    "WCP-2100": [[1.377, 1.377, 0.813], 0.635, 2, 0],
+    "WCP-2207": [[splitWidth(2), 2, 0.5], HXL, 2, 0],
+    "WCP-2208": [[splitWidth(2.5), 2.5, 0.5], HXL, 6, 0],
+    ...Object.fromEntries([1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2].map((width, i) => [`WCP-${2186 + i}`, [[35 / 25.4, 35 / 25.4, width], HXL, 0, 0]])),
+    ...Object.fromEntries([1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2].map((width, i) => [`WCP-${2191 + i}`, [[2.5, 2.5, width], HXL, 0, 6]])),
+    "WCP-2023": [[2, 2.75, 0.375], HXL, 6, 4],
+    "WCP-2392": [[2, 1, 3.25], HXL, 16, 0]
+};
+
+/** How far along Z each studio's parts are bored through and nothing else, in inches. */
+const BORED_AT: Record<string, number> = { hub: -0.25, collar: 0, spacer: 0, block: 0.2 };
+
+const PARTS = Object.entries(DEFINITION.RECORDS).flatMap(([studio, records]) =>
+    records.values().map((record) => [record.part.partNumber, studio, record] as const)
+);
+
+function shown(studio: string, inputId: string, selection: Record<string, string>): string[] {
+    const input = DEFINITION.STUDIOS[studio]!.inputs.find((each) => each.id === inputId)!;
+    if (input.fixed || !inputShows(input, selection)) return [];
+    return input.options.filter((option) => shows(option, selection)).map((option) => option.id);
+}
+
+describe("shaft hardware configuration", () => {
+    it("asks vendor first", () => {
+        for (const studio of Object.values(DEFINITION.STUDIOS)) expect(studio.inputs[0]!.id).toBe("vendor");
+    });
+
+    it("offers only what's sold", () => {
+        expect(shown("hub", "bore", { hubType: "ROLLER_SLEEVE" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
+        expect(shown("hub", "outside", { hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
+        // Only the 1/2 in hex to HXL hub comes both ways
+        expect(shown("hub", "holes", { hubType: "MOTIONX", bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
+        expect(shown("hub", "holes", { hubType: "MOTIONX", bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
+        expect(shown("spacer", "width", { outside: "OD_35MM" })).toHaveLength(5);
+    });
+
+    it("has every part drawn", () => {
+        expect(PARTS.map(([partNumber]) => partNumber).sort()).toEqual(Object.keys(DRAWN).sort());
+    });
+});
+
+describe("shaft hardware", () => {
+    let evaluator: Evaluator;
+    let studios: Map<string, StudioRef>;
+
+    beforeAll(async () => {
+        const config = loadConfig(nodeFiles, process.cwd());
+        await loadGeometryKernel();
+        evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
+        studios = new Map((await partSetStudios(config, "shaftHardware")).map((ref) => [ref.studio.name, ref]));
+    }, 60_000);
+
+    it.each(PARTS)("%s (%s) is one solid as WCP draws it, its holes marked", (partNumber, name, record) => {
+        const studio = studios.get(name)!;
+        const model = build(evaluator, studio, configuration(studio.studio, record.values));
+        const bodies = model.parts();
+        expect(bodies).toHaveLength(1);
+        const solid = bodies[0]!.shape!.solid!;
+        expect(model.solids.pieces(solid)).toHaveLength(1);
+
+        const [size, bore, tapped, clearance] = DRAWN[partNumber]!;
+        const [lo, hi] = model.solids.bounds([solid]);
+        size.forEach((length, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(length, 3));
+
+        // Empty just inside its bore's side, and solid just outside: across an HXL's flats is along Y, but the tube mount's
+        const beside = (distance: number): boolean => {
+            const across = bore / 2 + distance;
+            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL ? [0, across, BORED_AT[name]!] : [across, 0, BORED_AT[name]!];
+            return model.solids.holds(solid, at.map((each) => each * INCH) as [number, number, number], 1e-7);
+        };
+        expect([beside(-0.001), beside(0.001)]).toEqual([false, true]);
+
+        const { parts } = metadata(model) as { parts: Record<string, any>[] };
+        const { name: title, vendor, material } = record.manifest();
+        expect(parts[0]).toMatchObject({ name: title, vendor, material, partNumber });
+
+        const holes = new Map(
+            model.attributes
+                .map(({ value }) => toPlain(value) as Record<string, unknown> | undefined)
+                .filter((attribute) => attribute?.attributeId !== undefined)
+                .map((attribute) => [JSON.stringify(attribute!.attributeId), attribute!.isTappedHole])
+        );
+        expect([...holes.values()].filter(Boolean)).toHaveLength(tapped);
+        expect([...holes.values()].filter((each) => !each)).toHaveLength(clearance);
+    });
+});

@@ -157,6 +157,21 @@ export const painted = defineFeature(function(context is Context, id is Id, defi
         setProperty(context, { "entities" : qCreatedBy(id + 1 + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Plain" });
     });
 
+/** A block with a white top, slotted across it. */
+annotation { "Feature Type Name" : "Slotted" }
+export const slotted = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        fCuboid(context, id + "block", { "corner1" : vector(0, 0, 0) * millimeter, "corner2" : vector(10, 10, 5) * millimeter });
+        setProperty(context, { "entities" : qCreatedBy(id + "block", EntityType.FACE)->qParallelPlanes(XY_PLANE)->qFarthestAlong(Z_DIRECTION),
+                    "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 1, 1) });
+        fCuboid(context, id + "slot", { "corner1" : vector(4, -1, 3) * millimeter, "corner2" : vector(6, 11, 6) * millimeter });
+        opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "slot", EntityType.BODY), "targets" : qCreatedBy(id + "block", EntityType.BODY),
+                    "operationType" : BooleanOperationType.SUBTRACTION });
+    });
+
 /** A cog of many edges sitting on a disc, bored through both: \`teeth\` fits the disc, or hangs past it. */
 annotation { "Feature Type Name" : "Cog" }
 export const cog = defineFeature(function(context is Context, id is Id, definition is map)
@@ -299,6 +314,35 @@ export function chamferedEdge(context is Context, id is Id)
     const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
     opChamfer(context, id + "chamfer", { "entities" : edgeAt(body, vector(0, 0, 5)), "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
     return mm3(context, body);
+}
+
+/** A box's top edges, found as its end cap's, chamfered. */
+export function chamferedCap(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    const edges = qCapEntity(id + "box", CapType.END, EntityType.EDGE);
+    const count = size(evaluateQuery(context, qCapEntity(id + "box", CapType.EITHER, EntityType.EDGE)));
+    opChamfer(context, id + "chamfer", { "entities" : edges, "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
+    return [count, mm3(context, body)];
+}
+
+/** A 20 by 10 mm block 10 mm high, its sides leaned in by 5 degrees from its bottom: its volume, its top's size, and that its walls are still found. */
+export function drafted(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(20, 10, 10));
+    const ends = qOwnedByBody(body, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, true);
+    const walls = qSubtraction(qOwnedByBody(body, EntityType.FACE), ends);
+    const wall = evaluateQuery(context, walls)[0];
+    setAttribute(context, { "entities" : wall, "name" : "wall", "attribute" : 7 });
+    opDraft(context, id + "draft", {
+                "draftType" : DraftType.REFERENCE_SURFACE,
+                "draftFaces" : walls,
+                "referenceSurface" : XY_PLANE,
+                "pullVec" : Z_DIRECTION,
+                "angle" : 5 * degree
+            });
+    const top = evBox3d(context, { "topology" : qOwnedByBody(body, EntityType.FACE)->qParallelPlanes(Z_DIRECTION, false), "tight" : true });
+    return [mm3(context, body), (top.maxCorner[0] - top.minCorner[0]) / millimeter, getAttribute(context, { "entity" : wall, "name" : "wall" })];
 }
 
 /** With an outside edge too, which is chamfered with the hexagon's top. */
@@ -664,10 +708,15 @@ const roundedDisk = (radius: number, height: number, round: number) => {
     return Math.PI * radius ** 2 * height - 2 * Math.PI * corner * (radius - round + round / (6 * (1 - Math.PI / 4)));
 };
 
+/** How far a wall leaned by 5 degrees goes in, over its height. */
+const LEAN = Math.tan((5 * Math.PI) / 180);
+
 it.each<[string, number | number[]]>([
     ["wallsFacingIn", [6, 6]],
     ["filletedEdge", 1000 - (4 - Math.PI) * 10],
     ["chamferedEdge", 1000 - 5],
+    ["chamferedCap", [8, 900 + frustum(100, 64)]],
+    ["drafted", [2000 - 3000 * LEAN + (4000 * LEAN ** 2) / 3, 20 - 20 * LEAN, 7]],
     ["chamferedHexagon", frustum(hexagon(4), hexagon(4 + 2 / Math.sqrt(3))) - hexagon(4) + 2.5],
     ["patterned", [3, 18, 11]],
     ["mirrored", [-1, 0, 6]],
@@ -710,6 +759,11 @@ it("names and colors a STEP file's parts, and the faces with a color of their ow
         { name: "Bob's 1/4\" \\ Ø5 \u6750", color: "#204060", faceColors: ["#ffffff"] },
         { name: "Plain", color: undefined, faceColors: [] }
     ]);
+}, 60_000);
+
+it("keeps a face's color on each piece it's split into", async () => {
+    const [part] = await readStepParts(stepFile(buildFeature(evaluator, "parts.fs", "slotted", {})));
+    expect(part!.faceColors).toEqual(["#ffffff", "#ffffff"]);
 }, 60_000);
 
 it("draws a part's thumbnails at the size asked, the part fitted in them", () => {

@@ -101,10 +101,10 @@ export function loadStore(files: Files, codeFolder: string, vendor: string): Sto
     return files.stat(path)?.isFile ? (JSON.parse(files.readText(path)) as StoreSnapshot) : undefined;
 }
 
-// Pages selling parts no snapshot names. goBILDA's sold in several pack sizes have no schema.org Product, REV's MAXLift
-// page sells its kits by their pieces, WCP's Tube Plugs page covers two walls with no page of their own, and Swyft's and
-// Last Anvil's stores aren't synced
+// Pages selling parts the snapshots don't name, or name wrongly, as where a pack of tube supports shares a sprocket's
+// number, REV-21-3717. They win over a snapshot's
 const M4_SOCKET_HEAD_LENGTHS = [6, 7, 8, 9, 10, 11, 12, 14, 16];
+const REV_35_SPROCKETS = Array.from({ length: 26 }, (_, index) => `REV-21-${3706 + index}`);
 const UNLISTED_PAGES: Record<string, Record<string, string>> = {
     GOBILDA: {
         ...Object.fromEntries(
@@ -116,12 +116,29 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
         "2801-0004-0008": "https://www.gobilda.com/2801-series-zinc-plated-steel-washer-4mm-id-x-8mm-od/",
         "2812-0004-0007": "https://www.gobilda.com/m4-x-0-7mm-nylock-nut/"
     },
-    WCP: Object.fromEntries(["WCP-2065", "WCP-2068"].map((sku) => [sku, "https://wcproducts.com/products/tube-plugs"])),
-    REV: Object.fromEntries(
-        ["REV-21-2618", "REV-21-2634"].map((sku) => [sku, "https://www.revrobotics.com/MAXLift-Bearing-Blocks/"])
-    ),
+    ANDYMARK: Object.fromEntries([
+        ...["am-2647", "am-2648", "am-3155", "am-3156", "am-3435", "am-3436", "am-3664", "am-3665"].flatMap((sku) =>
+            ["black", "gray"].map((color) => [`${sku}_${color}`, "https://andymark.com/products/stealth-and-sushi-wheels"])
+        ),
+        ...["am-4685", "am-5437"].map((sku) => [sku, "https://andymark.com/products/flywheels-for-stealth-wheel"])
+    ]),
+    WCP: {
+        ...Object.fromEntries(["WCP-2065", "WCP-2068"].map((sku) => [sku, "https://wcproducts.com/products/tube-plugs"])),
+        "WCP-0582": "https://wcproducts.com/products/discontinued-gears-pulleys-sprockets",
+        "217-6515": "https://wcproducts.com/products/brushless-motors"
+    },
+    REV: Object.fromEntries([
+        ...["REV-21-2618", "REV-21-2634"].map((sku) => [sku, "https://www.revrobotics.com/MAXLift-Bearing-Blocks/"]),
+        ...REV_35_SPROCKETS.map((sku) => [sku, "https://www.revrobotics.com/ION-35-Sprockets/"]),
+        ["REV-41-1660", "https://www.revrobotics.com/550-motor-pinions/"]
+    ]),
     SWYFT: Object.fromEntries([
         ...["BRG-1001", "BRG-1002", "BRG-8mm-14mm-01"].map((sku) => [sku, "https://swyftrobotics.com/motion/bearings"]),
+        ...["1.5", "2.5", "3.5", "4.5"].map((size) => [
+            `SR-INTAKEWHEEL-${size}IN-0.5INHEX-02`,
+            "https://swyftrobotics.com/motion/swyft-intake-wheels"
+        ]),
+        ...["4in", "72mm", "96mm"].map((size) => [`SR-FLYWHEEL-${size}`, "https://swyftrobotics.com/motion/steel-flywheels"]),
         ...["01", "11", "12", "13"].map((size) => [`SR-TUBEBLOCK-${size}`, "https://swyftrobotics.com/structure/swyft-tube-endcaps"])
     ]),
     LAI: Object.fromEntries(
@@ -153,7 +170,7 @@ function pagesByPart(vendor: string, products: StoreProduct[]): Map<string, stri
         const part = barePart(partNumber);
         if (part && rank > (best.get(part)?.rank ?? -Infinity)) best.set(part, { url, rank });
     };
-    for (const [sku, url] of Object.entries(UNLISTED_PAGES[vendor] ?? {})) add(sku, url, -2);
+    for (const [sku, url] of Object.entries(UNLISTED_PAGES[vendor] ?? {})) add(sku, url, Infinity);
     for (const { url, title, variants, description } of products) {
         for (const variant of variants) {
             add(variant.sku, url, variants.length === 1 ? Infinity : sharedWords(title, variant.title));
@@ -182,6 +199,29 @@ export function productPages(
             stores.set(vendor, pages);
         }
         return pages.get(barePart(partNumber));
+    };
+}
+
+/** By vendor, the parts whose stores say they're discontinued only in tables their pages load, so transcribed by hand. */
+const DISCONTINUED_FILE = "discontinued.json";
+
+/** Finds whether a vendor has discontinued a part: its store tags or describes it so, or `discontinued.json` lists it. */
+export function discontinuedParts(files: Files, codeFolder: string): (vendor: string, partNumber: string) => boolean {
+    const path = join(codeFolder, STORES_FOLDER, DISCONTINUED_FILE);
+    const listed: Record<string, string[]> = files.stat(path)?.isFile ? JSON.parse(files.readText(path)) : {};
+    const stores = new Map<string, Set<string>>();
+    return (vendor, partNumber) => {
+        let parts = stores.get(vendor);
+        if (!parts) {
+            const products = (loadStore(files, codeFolder, vendor)?.products ?? []).filter(
+                ({ tags, description }) =>
+                    tags.includes("Discontinued") || description.includes("This product has been discontinued")
+            );
+            const skus = products.flatMap(({ variants }) => variants.map(({ sku }) => sku));
+            parts = new Set([...skus, ...(listed[vendor] ?? [])].map(barePart));
+            stores.set(vendor, parts);
+        }
+        return parts.has(barePart(partNumber));
     };
 }
 

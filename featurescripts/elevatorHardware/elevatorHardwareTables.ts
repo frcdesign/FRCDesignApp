@@ -1,0 +1,184 @@
+/**
+ * What an elevator kit has besides its bearing blocks, generated for FRCDesignApp: The Thrifty Bot's plates, gussets, chain
+ * attachment, cable pulleys and constant force spring (see elevatorHardware.md). Their shapes are in elevatorHardware.fs.
+ */
+
+import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
+import { Code } from "../../fs/src/cli/gen.ts";
+import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
+import { Enum, string } from "../../fs/src/cli/tables.ts";
+import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
+import { KeyMap } from "../../fs/src/util/pyformat.ts";
+import { jsonDumps } from "../../fs/src/util/text.ts";
+
+export const ElevatorHardwareVendor = vendorEnum("ElevatorHardwareVendor", ["THRIFTYBOT"]);
+
+const TYPES = {
+    TOP_BEARING_PLATE: "Top bearing plate",
+    PLANETARY_PLATE: "Planetary mount plate",
+    PLANETARY_SPACER: "Planetary mount spacer",
+    CROSSBAR_SPACER: "Crossbar spacer",
+    CHAIN_ATTACHMENT: "#25 chain attachment",
+    GUSSET: "Gusset",
+    THIN_GUSSET: "Thin gusset",
+    PULLEY: "Cable pulley",
+    PULLEY_BRACKET: "Cable pulley bracket",
+    TENSIONING_CAM: "Cable tensioning cam",
+    CLAMP_BASE: "Cable clamp base",
+    CLAMP_TOP: "Cable clamp top",
+    SPRING: "Constant force spring",
+    SPRING_BRACKET: "Spring bracket",
+    SPRING_SPOOL: "Spring spool",
+    SPRING_RETAINER: "Spring retainer"
+};
+export const ElevatorHardwareType = new Enum("ElevatorHardwareType", Object.keys(TYPES), TYPES);
+
+export type Material = "ALUMINUM" | "STEEL" | "PRINTED";
+/** As its vendor's photos show it. */
+export type Finish = "BLACK" | "BARE_ALUMINUM" | "BARE_STEEL";
+/** `core/robotProperties.fs`'s names. */
+const MATERIAL_NAMES: Record<Material, string> = { ALUMINUM: "Aluminum - 6061", STEEL: "Steel", PRINTED: "Onyx" };
+
+export interface Part {
+    partNumber: string;
+    name: string;
+    material: Material;
+    finish: Finish;
+    /** The kit it's sold in, as its product page is named. */
+    kit: string;
+}
+
+/** (vendor, type) */
+export type Key = readonly string[];
+const keyOf = (key: Key): string => key.join("\u0000");
+
+const DRIVE = "elevator-25h-chain-drive-kit";
+const PULLEYS = "elevator-dyneema-pulley-kit";
+const SPRING = "constant-force-spring-kit";
+const GUSSETS = "elevator-gusset-kit";
+
+const part = (type: keyof typeof TYPES, partNumber: string, name: string, material: Material, finish: Finish, kit: string): [Key, Part] => [
+    ["THRIFTYBOT", type],
+    { partNumber, name, material, finish, kit }
+];
+
+// The Thrifty Bot names only the chain attachment's steel and the spring bracket's aluminum. The rest are as they look in
+// its photos, where the spool and retainers show a printer's layers.
+export const PARTS = new KeyMap<Key, Part>(keyOf, [
+    part("TOP_BEARING_PLATE", "ELEV-DRIVE-002", "Top Elevator Bearing Plate", "ALUMINUM", "BLACK", DRIVE),
+    part("PLANETARY_PLATE", "ELEV-DRIVE-004", "Thrifty Planetary Mount Plate", "ALUMINUM", "BLACK", DRIVE),
+    part("PLANETARY_SPACER", "ELEV-DRIVE-005", "Planetary Mount Spacer", "ALUMINUM", "BARE_ALUMINUM", DRIVE),
+    part("CROSSBAR_SPACER", "ELEV-DRIVE-008", '1.375" Long Aluminum Spacer for Crossbar', "ALUMINUM", "BARE_ALUMINUM", DRIVE),
+    part("CHAIN_ATTACHMENT", "ELEV-DRIVE-001", "25 Chain Attachment Part", "STEEL", "BARE_STEEL", DRIVE),
+    part("GUSSET", "ELEV-GUSSETS-001", "Regular 90 Degree Elevator Gusset", "ALUMINUM", "BARE_ALUMINUM", GUSSETS),
+    part("THIN_GUSSET", "ELEV-GUSSETS-002", "2nd Stage Elevator Gusset", "ALUMINUM", "BARE_ALUMINUM", GUSSETS),
+    part("PULLEY", "ELEV-PULLEY-002", "4mm Dyneema Cable Pulley Assembly", "ALUMINUM", "BLACK", PULLEYS),
+    part("PULLEY_BRACKET", "ELEV-PULLEY-001", "4mm Dyneema Cable Pulley Bracket", "ALUMINUM", "BLACK", PULLEYS),
+    part("TENSIONING_CAM", "ELEV-PULLEY-003", "Dyneema Tensioning CAM", "ALUMINUM", "BLACK", PULLEYS),
+    part("CLAMP_BASE", "ELEV-PULLEY-004", "Cable Clamp Base Plate", "ALUMINUM", "BLACK", PULLEYS),
+    part("CLAMP_TOP", "ELEV-PULLEY-005", "Cable Clamp Top Plate", "ALUMINUM", "BLACK", PULLEYS),
+    part("SPRING", "ELEV-SPRING-002", 'Constant Force Spring 50" Travel 16.5 lbs', "STEEL", "BARE_STEEL", SPRING),
+    part("SPRING_BRACKET", "ELEV-SPRING-001", "Constant Force Spring Holder", "ALUMINUM", "BLACK", SPRING),
+    part("SPRING_SPOOL", "ELEV-SPRING-003", "Constant Force Spring Spool", "PRINTED", "BLACK", SPRING),
+    part("SPRING_RETAINER", "ELEV-SPRING-004", "Constant Force Spring Retainer", "PRINTED", "BLACK", SPRING)
+]);
+
+export const productUrl = ({ kit }: Part): string => `https://www.thethriftybot.com/products/${kit}`;
+
+const COLUMNS = ["vendor", "hardwareType"];
+const TABLE = new LookupTable(COLUMNS, PARTS.keys());
+
+export const STUDIOS = {
+    elevatorHardware: new ConfiguredStudio({
+        name: "elevatorHardware",
+        feature: "libraryElevatorHardware",
+        tab: "Elevator hardware",
+        inputs: [
+            TABLE.input(listInput({ id: "vendor", name: "Vendor", enumeration: ElevatorHardwareVendor, default: "THRIFTYBOT" })),
+            TABLE.input(listInput({ id: "hardwareType", name: "Type", enumeration: ElevatorHardwareType, default: "GUSSET" }))
+        ],
+        mateConnector: "mateConnector"
+    })
+};
+
+/** One configuration of the studio: its inputs' options, and the part it makes. */
+export class Record_ {
+    constructor(
+        readonly values: Record<string, string>,
+        readonly key: Key,
+        readonly part: Part
+    ) {}
+
+    get name(): string {
+        return this.part.name;
+    }
+
+    manifest(): Record<string, unknown> {
+        return partManifest(this.values, {
+            name: this.name,
+            vendor: VENDORS[this.key[0] as keyof typeof VENDORS].company,
+            partNumber: this.part.partNumber,
+            material: MATERIAL_NAMES[this.part.material],
+            url: productUrl(this.part)
+        });
+    }
+}
+export { Record_ as Record };
+
+export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
+    elevatorHardware: new KeyMap(
+        keyOf,
+        PARTS.items().map(([key, each]): [Key, Record_] => [key, new Record_(TABLE.shown(key), key, each)])
+    )
+};
+
+// Where the studio was last released: `fs release elevatorHardware` records it beside this file
+export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
+
+// FeatureScript
+
+/** `CHAIN_ATTACHMENT` as `buildChainAttachment`. */
+const builderOf = (type: string): string =>
+    `build${type
+        .split("_")
+        .map((word) => word[0] + word.slice(1).toLowerCase())
+        .join("")}`;
+
+const fields = ([vendor, type]: Key, each: Part): string =>
+    fsFields({
+        builder: string(builderOf(type!)),
+        material: string(each.material),
+        finish: string(each.finish),
+        url: string(productUrl(each)),
+        name: string(each.name),
+        vendor: string(VENDORS[vendor as keyof typeof VENDORS].company),
+        partNumber: string(each.partNumber)
+    });
+
+export const CONTENTS = [
+    ElevatorHardwareVendor,
+    ElevatorHardwareType,
+    new Code(
+        "/** What each vendor sells, by vendor and type: what builds it (elevatorHardware.fs) and its properties. */\n" +
+            "export const ELEVATOR_HARDWARE = " +
+            nested(
+                PARTS.items().map(([key, each]): [Key, string] => [key, fields(key, each)]),
+                [ElevatorHardwareVendor, ElevatorHardwareType]
+            ) +
+            ";"
+    )
+];
+
+// FRCDesign's manifest
+
+/** The part set's manifest, for FRCDesign: its studio and records. */
+export function manifest(): Record<string, unknown> {
+    return {
+        source: "featurescripts/elevatorHardware/elevatorHardwareTables.ts",
+        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        vendors: vendorsManifest(ElevatorHardwareVendor)
+    };
+}
+
+export const EXPORTS = { "elevatorHardware.gen.json": jsonDumps(manifest(), 2) + "\n" };

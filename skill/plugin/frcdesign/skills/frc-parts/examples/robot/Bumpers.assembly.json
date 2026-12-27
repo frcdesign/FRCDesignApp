@@ -1,0 +1,368 @@
+{
+    "format": 1,
+    "name": "Bumpers",
+    "units": "in",
+    "kind": "bumpers",
+    "parts": {
+        "Front Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-15.125, -2.5],
+                [15.125, -2.5],
+                [15.125, 2.5],
+                [-15.125, 2.5]
+            ],
+            "at": [0, -14.375, 2.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [-6.5, 0.024],
+                        [-2.5, 0.024],
+                        [2.5, 0.024],
+                        [6.5, 0.024]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "connectors": {
+                "brackets": {
+                    "at": [
+                        [-1.5, -0.75, -0.375],
+                        [7.5, -0.75, -0.375]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Back Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-15.125, -2.5],
+                [15.125, -2.5],
+                [15.125, 2.5],
+                [-15.125, 2.5]
+            ],
+            "at": [0, 14.375, 2.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [-6.5, 0.024],
+                        [-2.5, 0.024],
+                        [2.5, 0.024],
+                        [6.5, 0.024]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "connectors": {
+                "brackets": {
+                    "at": [
+                        [-1.5, -0.75, -0.375],
+                        [7.5, -0.75, -0.375]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Left Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14.375, -2.5],
+                [14.375, -2.5],
+                [14.375, 2.5],
+                [-14.375, 2.5]
+            ],
+            "at": [-14.375, 0, 2.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [2, 0.024],
+                        [6, 0.024],
+                        [-6.5, 0.024],
+                        [-2.5, 0.024]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "connectors": {
+                "brackets": {
+                    "at": [
+                        [7, -0.75, -0.375],
+                        [-1.5, -0.75, -0.375]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Right Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14.375, -2.5],
+                [14.375, -2.5],
+                [14.375, 2.5],
+                [-14.375, 2.5]
+            ],
+            "at": [14.375, 0, 2.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "frame": {
+                    "at": [
+                        [-6, 0.024],
+                        [-2, 0.024],
+                        [2.5, 0.024],
+                        [6.5, 0.024]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "connectors": {
+                "brackets": {
+                    "at": [
+                        [-1, -0.75, -0.375],
+                        [7.5, -0.75, -0.375]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Mount Brackets": {
+            "shape": "plate",
+            "thickness": 6,
+            "material": "aluminum",
+            "outline": [
+                [-0.993, 0],
+                [0.125, 0],
+                [0.125, 1.28],
+                [0.027, 1.28],
+                [0.027, 0.098],
+                [-0.993, 0.098]
+            ],
+            "drilled": {
+                "middle": {
+                    "at": [-0.5, 0.098, 3],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.098,
+                    "diameter": 0.56
+                },
+                "ends": {
+                    "at": [
+                        [-0.5, 0.098, 1],
+                        [-0.5, 0.098, 5]
+                    ],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.098,
+                    "diameter": 0.56
+                },
+                "board": {
+                    "at": [
+                        [0.027, 0.774, 1],
+                        [0.027, 0.774, 5]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.098,
+                    "diameter": 0.201
+                },
+                "others": {
+                    "at": [
+                        [0.027, 0.774, 0.5],
+                        [0.027, 0.774, 1.5],
+                        [0.027, 0.774, 2],
+                        [0.027, 0.774, 2.5],
+                        [0.027, 0.774, 3],
+                        [0.027, 0.774, 3.5],
+                        [0.027, 0.774, 4],
+                        [0.027, 0.774, 4.5],
+                        [0.027, 0.774, 5.5]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.098,
+                    "diameter": 0.201
+                }
+            },
+            "on": [
+                "Front Board.brackets",
+                "Back Board.brackets",
+                "Left Board.brackets",
+                "Right Board.brackets"
+            ],
+            "buy": {
+                "name": "Cone Bumper Mount Bracket",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1576",
+                "url": "https://wcproducts.com/products/wcp-1576"
+            }
+        },
+        "Bracket Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 0.25,
+            "material": "aluminum",
+            "on": [
+                "Front Board.frame.back",
+                "Back Board.frame.back",
+                "Left Board.frame.back",
+                "Right Board.frame.back"
+            ]
+        },
+        "Bracket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Mount Brackets.board"
+        },
+        "Mount Knobs": {
+            "shape": "plate",
+            "thickness": 0.8,
+            "material": "aluminum",
+            "outline": [
+                [0.4, 0],
+                [0.3864, 0.1035],
+                [0.3464, 0.2],
+                [0.2828, 0.2828],
+                [0.2, 0.3464],
+                [0.1035, 0.3864],
+                [0, 0.4],
+                [-0.1035, 0.3864],
+                [-0.2, 0.3464],
+                [-0.2828, 0.2828],
+                [-0.3464, 0.2],
+                [-0.3864, 0.1035],
+                [-0.4, 0],
+                [-0.3864, -0.1035],
+                [-0.3464, -0.2],
+                [-0.2828, -0.2828],
+                [-0.2, -0.3464],
+                [-0.1035, -0.3864],
+                [0, -0.4],
+                [0.1035, -0.3864],
+                [0.2, -0.3464],
+                [0.2828, -0.2828],
+                [0.3464, -0.2],
+                [0.3864, -0.1035]
+            ],
+            "holes": {
+                "screw": {
+                    "at": [0, 0],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "drilled": {
+                "cone": {
+                    "at": [0, 0, 0],
+                    "zAxis": [0, 0, -1],
+                    "depth": 0.103,
+                    "diameter": 0.56
+                }
+            },
+            "on": "Mount Brackets.middle",
+            "fixedTo": ["Mount Brackets"],
+            "buy": {
+                "name": "Bumper Mount - Knob",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1109",
+                "url": "https://wcproducts.com/products/wcp-1109"
+            }
+        },
+        "Front Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-17.625, -17.625],
+                [17.625, -17.625],
+                [15.125, -15.125],
+                [-15.125, -15.125]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Front Board", "Left Foam", "Right Foam"]
+        },
+        "Back Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-15.125, 15.125],
+                [15.125, 15.125],
+                [17.625, 17.625],
+                [-17.625, 17.625]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Back Board", "Left Foam", "Right Foam"]
+        },
+        "Left Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-17.625, -17.625],
+                [-15.125, -15.125],
+                [-15.125, 15.125],
+                [-17.625, 17.625]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Left Board"]
+        },
+        "Right Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [15.125, -15.125],
+                [17.625, -17.625],
+                [17.625, 17.625],
+                [15.125, 15.125]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Right Board"]
+        }
+    },
+    "folders": {
+        "Backing": ["Front Board", "Back Board", "Left Board", "Right Board"],
+        "Padding": ["Front Foam", "Back Foam", "Left Foam", "Right Foam"],
+        "Mounts": [
+            "Mount Brackets",
+            "Bracket Spacers",
+            "Bracket Screws",
+            "Mount Knobs"
+        ]
+    }
+}

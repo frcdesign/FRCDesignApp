@@ -1,0 +1,123 @@
+.viewer {
+    height: 100%;
+    background-color: var(--mantine-color-body);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.canvas {
+    position: relative;
+    height: 100%;
+}
+
+.drawing {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Its point is where the comment is, at the canvas's own top left until it's placed. */
+.pin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 2px solid var(--mantine-color-body);
+    border-bottom-left-radius: 0;
+    box-shadow: var(--mantine-shadow-sm);
+}
+
+.heading {
+    flex-direction: column;
+    align-items: stretch;
+
+    &[data-narrow] {
+        flex-direction: row;
+        align-items: center;
+        padding-top: 0;
+
+        > :first-child {
+            flex: 1;
+        }
+    }
+}
+
+.progress {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+}
+
+/* Over the drawing, which still turns between them. */
+.controls {
+    position: absolute;
+    inset: var(--mantine-spacing-sm);
+    pointer-events: none;
+}
+
+.controls > * {
+    position: absolute;
+    pointer-events: auto;
+}
+
+/* Under each other, so that a phone's cards push the buttons up. */
+.controls > .dock {
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: var(--mantine-spacing-xs);
+    max-height: 100%;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+}
+
+/* Safari on a phone zooms into a field with smaller text. */
+@media (pointer: coarse) {
+    .viewer :is(input, textarea) {
+        font-size: 16px;
+    }
+}
+
+.tabs {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.tab {
+    padding-inline: var(--mantine-spacing-xs);
+}
+
+.tabSection {
+    flex: none;
+}
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+    .tab {
+        gap: 0.25rem;
+        padding-inline: 0.25rem;
+        font-size: var(--mantine-font-size-xs);
+    }
+
+    .tabSection {
+        margin: 0;
+    }
+}
+
+.list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+}

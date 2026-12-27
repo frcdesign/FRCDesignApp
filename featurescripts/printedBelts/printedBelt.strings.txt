@@ -2,7 +2,7 @@ Generated from printedBelt.fs by `fs gen` -- DO NOT EDIT
 
 Printed belt
 ============
-A 3D printed timing belt, its teeth inward, centered on the origin.
+A 3D printed timing belt.
 FeatureScript by Alex Kempen.
 
 Dialog

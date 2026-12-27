@@ -2,7 +2,7 @@ Generated from hardware.fs by `fs gen` -- DO NOT EDIT
 
 Shaft end screw
 ===============
-A shaft end screw from FRCDesign's library, seated at the origin.
+A shaft end screw.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -12,7 +12,7 @@ Dialog
 
 Threaded insert
 ===============
-A threaded insert or rivet nut from FRCDesign's library, seated at the origin.
+A threaded insert or rivet nut.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -22,7 +22,7 @@ Dialog
 
 Tube nut
 ========
-A nut from FRCDesign's library which presses into a tube, its end at the origin.
+A nut which presses into a tube.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -33,7 +33,7 @@ Dialog
 
 Rod end
 =======
-A ball joint rod end from FRCDesign's library, seated at the origin.
+A ball joint rod end.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -43,7 +43,7 @@ Dialog
 
 Cam follower
 ============
-A cam follower from FRCDesign's library, its stud's shoulder at the origin.
+A cam follower.
 FeatureScript by Alex Kempen.
 
 Dialog

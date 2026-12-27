@@ -16,6 +16,7 @@ import { render as draw } from "../../src/cli/raster.ts";
 import { build, configuration, featureParts, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
+import { toPlain } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import type { Vec3 } from "../../src/eval/vectors.ts";
@@ -31,7 +32,8 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+    const refs = [...(await partSetStudios(config, "bearings")), ...(await partSetStudios(config, "fasteners"))];
+    studios = new Map(refs.map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
 }, 60_000);
 
 /** Its diameter (the largest size, twice) and its width, smallest. */
@@ -54,21 +56,21 @@ it.each([
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
 
+// Each vendor's STEP file's length and head diameter in millimeters. Their modeled threads take seconds each to measure
 it.each([
-    ["IN_1_4", "STANDARD", "NO_10_24", "IN_1", "91259A542"],
-    ["IN_1_4", "STANDARD", "NO_10_32", "IN_0_375", "94361A112"],
-    ["IN_1_4", "LOW", "NO_10_24", "IN_0_25", "94328A911"],
-    ["IN_1_4", "ULTRA_LOW", "NO_10_24", "IN_0_25", "90969A110"],
-    ["IN_3_8", "STANDARD", "IN_5_16_18", "IN_1", "91259A624"],
-    ["IN_3_8", "LOW", "IN_5_16_18", "IN_0_375", "94328A962"],
-    ["IN_3_8", "ULTRA_LOW", "IN_5_16_18", "IN_0_25", "90969A280"],
-    ["IN_1_4", "STANDARD", "QUARTER_20", "IN_0_375", "REV-29-1237"]
-])("a shoulder screw measures its vendor's model (%s %s %s %s, %s)", async (diameter, head, thread, length, partNumber) => {
-    const ref = (await partSetStudios(config, "fasteners")).find(({ studio }) => studio.name === "shoulderScrew")!;
+    ["IN_1_4", "STANDARD", "NO_10_24", "IN_1", "91259A542", 39.6875, 9.525],
+    ["IN_1_4", "STANDARD", "NO_10_32", "IN_0_375", "94361A112", 18.2626, 9.525],
+    ["IN_1_4", "LOW", "NO_10_24", "IN_0_25", "94328A911", 19.05, 9.525],
+    ["IN_1_4", "ULTRA_LOW", "NO_10_24", "IN_0_25", "90969A110", 17.4625, 9.525],
+    ["IN_3_8", "STANDARD", "IN_5_16_18", "IN_1", "91259A624", 44.45, 14.2875],
+    ["IN_3_8", "LOW", "IN_5_16_18", "IN_0_375", "94328A962", 26.5906, 14.2875],
+    ["IN_3_8", "ULTRA_LOW", "IN_5_16_18", "IN_0_25", "90969A280", 21.0344, 14.2875],
+    ["IN_1_4", "STANDARD", "QUARTER_20", "IN_0_375", "REV-29-1237", 23.8125, 9.525]
+])("a shoulder screw measures its vendor's model (%s %s %s %s, %s)", (diameter, head, thread, length, partNumber, overall, headDiameter) => {
+    const ref = studios.get("fasteners/shoulderScrew")!;
     const vendor = partNumber.startsWith("REV") ? "REV" : "MCMASTER";
     const model = build(evaluator, ref, configuration(ref.studio, { vendor, diameter, head, thread, length }));
     const [lo, hi] = model.solids.bounds(model.parts().map((body) => body.shape!.solid!));
-    const [overall, headDiameter] = diameterAndWidth((await readStep(fs.readFileSync(join(config.codeDir, "fasteners", "vendor", `${partNumber}.STEP`)))).bounds);
     expect(Math.abs(hi[2] - lo[2] - overall / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[0] - lo[0] - headDiameter / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
@@ -76,56 +78,55 @@ it.each([
 /** Its size along each axis, smallest first. */
 const sortedSizes = ([lo, hi]: [Vec3, Vec3]): number[] => [0, 1, 2].map((i) => hi[i]! - lo[i]!).sort((a, b) => a - b);
 
+// Each vendor's STEP file's size, in millimeters, smallest first
 it.each([
-    ["hardware/shaftEndScrew", { vendor: "REV", type: "V2", length: "IN_0_5" }, "REV-21-2805.STEP"],
-    ["hardware/shaftEndScrew", { vendor: "REV", type: "V2", length: "IN_3_75" }, "REV-21-3741.STEP"],
-    ["hardware/shaftEndScrew", { vendor: "REV", type: "V1" }, "REV-21-2056.STEP"],
-    ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "NO_10_32" }, "WCP-0305.step"],
-    ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "QUARTER_20" }, "WCP-0306.step"],
-    ["hardware/tubeNut", { vendor: "REV", direction: "LEFT" }, "REV-21-2383.STEP"],
-    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_625" }, "WCP-0428.step"],
-    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_75" }, "WCP-0429.step"],
-    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_875" }, "WCP-0430.step"],
-    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_1_125" }, "WCP-0431.step"],
-    ["hardware/rodEnd", { vendor: "REV", direction: "RIGHT" }, "REV-21-2596.STEP"],
-    ["hardware/rodEnd", { vendor: "WCP", thread: "NO_10_32" }, "WCP-0019.step"],
-    ["hardware/rodEnd", { vendor: "WCP", thread: "QUARTER_28" }, "WCP-0020.step"],
-    ["camFollowers/camFollower", { vendor: "WCP" }, "WCP-2073.STEP"],
-    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_1" }, "WCP-1868.step"],
-    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_2_1_2", dimensions: "OD_3_125_X_0_313" }, "WCP-1111.step"],
-    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_3_1_2", seal: "SHIELDED" }, "WCP-0037.step"],
-    ["bearings/bearing", { vendor: "WCP", type: "NEEDLE_ROLLER", size: "IN_5_16" }, "WCP-2114.STEP"],
-    ["bearings/bearing", { vendor: "WCP", type: "NEEDLE_ROLLER", size: "IN_3_4" }, "WCP-0906.step"],
-    ["bearings/bearing", { vendor: "REV", type: "NEEDLE_ROLLER" }, "REV-21-2386.STEP"],
-    ["bearings/bearing", { vendor: "THRIFTYBOT", type: "NEEDLE_ROLLER", size: "IN_7_8" }, "TTB-0081.step"],
-    ["bearings/bearing", { vendor: "REV", type: "V_GROOVE" }, "REV-29-1014.STEP"],
-    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_3_8" }, "WCP-0244.step"],
-    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_1_2" }, "WCP-0245.step"],
-    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_3_4" }, "WCP-1910.step"],
-    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_1" }, "WCP-0246.step"],
-    ["ftcBearings/bearing", { vendor: "GOBILDA", type: "V_GROOVE", dimensions: "MM_10_5_X_6" }, "1609-0610-0004.STEP"],
-    ["ftcBearings/bearing", { vendor: "GOBILDA", type: "V_GROOVE", dimensions: "MM_13_X_6" }, "1609-0613-0004.STEP"],
-    ["bushings/bushing", { vendor: "WCP", type: "DRILL", size: "IN_0_159" }, "WCP-0320.step"],
-    ["bushings/bushing", { vendor: "THRIFTYBOT", type: "DRILL", size: "IN_0_191" }, "TTB-0016-3-16.step"],
-    ["bushings/bushing", { vendor: "REV", type: "CONCENTRIC" }, "REV-21-1030.STEP"],
-    ["bushings/bushing", { vendor: "REV", type: "ECCENTRIC" }, "REV-21-1029.STEP"]
-])("%s %j measures its vendor's model", async (label, choices, step) => {
+    ["hardware/shaftEndScrew", { vendor: "REV", type: "V2", length: "IN_0_5" }, "REV-21-2805", [16.51, 17, 17]],
+    ["hardware/shaftEndScrew", { vendor: "REV", type: "V2", length: "IN_3_75" }, "REV-21-3741", [17, 17, 99.06]],
+    ["hardware/shaftEndScrew", { vendor: "REV", type: "V1" }, "REV-21-2056", [15.265, 15.875, 15.875]],
+    ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "NO_10_32" }, "WCP-0305", [10.541, 10.541, 15.494]],
+    ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "QUARTER_20" }, "WCP-0306", [12.7, 12.7, 15.494]],
+    ["hardware/tubeNut", { vendor: "REV", direction: "LEFT" }, "REV-21-2383", [15.381, 18.794, 19.05]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_625" }, "WCP-0428", [10.84, 16.301, 16.5]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_75" }, "WCP-0429", [10.34, 20.636, 20.828]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_875" }, "WCP-0430", [10.34, 22.651, 22.86]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_1_125" }, "WCP-0431", [10.821, 29.737, 29.972]],
+    ["hardware/rodEnd", { vendor: "REV", direction: "RIGHT" }, "REV-21-2596", [7.938, 15.875, 39.688]],
+    ["hardware/rodEnd", { vendor: "WCP", thread: "NO_10_32" }, "WCP-0019", [7.938, 15.875, 34.925]],
+    ["hardware/rodEnd", { vendor: "WCP", thread: "QUARTER_28" }, "WCP-0020", [9.525, 19.05, 42.863]],
+    ["camFollowers/camFollower", { vendor: "WCP" }, "WCP-2073", [15.875, 15.875, 29.369]],
+    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_1" }, "WCP-1868", [4.762, 34.925, 34.925]],
+    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_2_1_2", dimensions: "OD_3_125_X_0_313" }, "WCP-1111", [7.938, 79.375, 79.375]],
+    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_3_1_2", seal: "SHIELDED" }, "WCP-0037", [6.35, 101.6, 101.6]],
+    ["bearings/bearing", { vendor: "WCP", type: "NEEDLE_ROLLER", size: "IN_5_16" }, "WCP-2114", [11.113, 12.7, 12.7]],
+    ["bearings/bearing", { vendor: "WCP", type: "NEEDLE_ROLLER", size: "IN_3_4" }, "WCP-0906", [9.525, 25.4, 25.4]],
+    ["bearings/bearing", { vendor: "REV", type: "NEEDLE_ROLLER" }, "REV-21-2386", [12.7, 25.4, 25.4]],
+    ["bearings/bearing", { vendor: "THRIFTYBOT", type: "NEEDLE_ROLLER", size: "IN_7_8" }, "TTB-0081", [12.7, 28.575, 28.575]],
+    ["bearings/bearing", { vendor: "REV", type: "V_GROOVE" }, "REV-29-1014", [11.1, 30.73, 30.73]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_3_8" }, "WCP-0244", [15.875, 15.875, 22.225]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_1_2" }, "WCP-0245", [22.225, 22.225, 31.75]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_3_4" }, "WCP-1910", [31.75, 31.75, 41.275]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_1" }, "WCP-0246", [39.688, 39.688, 57.15]],
+    ["ftcBearings/bearing", { vendor: "GOBILDA", type: "V_GROOVE", dimensions: "MM_10_5_X_6" }, "1609-0610-0004", [6, 10.5, 10.5]],
+    ["ftcBearings/bearing", { vendor: "GOBILDA", type: "V_GROOVE", dimensions: "MM_13_X_6" }, "1609-0613-0004", [6, 13, 13]],
+    ["bushings/bushing", { vendor: "WCP", type: "DRILL", size: "IN_0_159" }, "WCP-0320", [11.049, 12, 12]],
+    ["bushings/bushing", { vendor: "THRIFTYBOT", type: "DRILL", size: "IN_0_191" }, "TTB-0016-3-16", [10.716, 10.716, 12.7]],
+    ["bushings/bushing", { vendor: "REV", type: "CONCENTRIC" }, "REV-21-1030", [12.675, 14.635, 20.625]],
+    ["bushings/bushing", { vendor: "REV", type: "ECCENTRIC" }, "REV-21-1029", [12.675, 14.635, 20.625]]
+])("%s %j measures its vendor's model, %s", async (label, choices, _partNumber, sold) => {
     const [set, studio] = label.split("/") as [string, string];
     const ref = (await partSetStudios(config, set)).find((each) => each.studio.name === studio)!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));
     const parts = model.parts();
     expect(parts).toHaveLength(1);
     const made = sortedSizes(model.solids.bounds(parts.map((body) => body.shape!.solid!)));
-    const sold = sortedSizes((await readStep(fs.readFileSync(join(config.codeDir, ref.partSet.folder, "vendor", step)))).bounds);
     // The slots of the tube nuts' models round out at the rim
     const tolerance = studio === "tubeNut" ? 0.17e-3 : 0.05e-3;
     sold.forEach((size, index) => expect(Math.abs(made[index]! - size / 1000)).toBeLessThan(tolerance));
 }, 60_000);
 
-it("draws a screw's cosmetic thread as far up its shank as it's threaded, and a nut's in its bore", async () => {
-    const fasteners = await partSetStudios(config, "fasteners");
+it("draws a screw's cosmetic thread as far up its shank as it's threaded, and a nut's in its bore", () => {
     const mesh = (name: string, choices: Record<string, string>) => {
-        const ref = fasteners.find((each) => each.studio.name === name)!;
+        const ref = studios.get(`fasteners/${name}`)!;
         return meshPart(build(evaluator, ref, configuration(ref.studio, { size: "NO_10_32", ...choices })));
     };
     const screw = mesh("screw", { head: "SOCKET", length: "IN_3" });
@@ -271,3 +272,24 @@ it("a release's render source renders alone what the repo renders", async () => 
     expect(Object.keys(source.files).some((file) => file.startsWith("fs/std/"))).toBe(true);
     expect(new TextEncoder().encode(JSON.stringify(source)).length).toBeLessThan(8 * 1024 * 1024);
 }, 120_000);
+
+it("a part's Description is its product page, or else its name", async () => {
+    const wrong: string[] = [];
+    for (const { name, folder } of config.parts) {
+        const manifest = JSON.parse(nodeFiles.readText(join(config.codeDir, folder, `${name}.gen.json`)));
+        for (const ref of await partSetStudios(config, name)) {
+            const records: { url?: string; values: Record<string, string> }[] = manifest.studios[ref.studio.name].records ?? [];
+            // A studio without records makes one product, whatever its options
+            const samples = records.length ? [records.find(({ url }) => url), records.find(({ url }) => !url)] : [{ values: {} }];
+            for (const sample of samples) {
+                if (!sample) continue;
+                const [part] = build(evaluator, ref, configuration(ref.studio, sample.values)).parts();
+                const property = (key: string) => String(toPlain(part!.properties.get(key)!));
+                const description = property("DESCRIPTION");
+                const right = records.length ? description === (sample.url ?? property("NAME")) : description.startsWith("https://");
+                if (!right) wrong.push(`${name}/${ref.studio.name}: ${description}`);
+            }
+        }
+    }
+    expect(wrong).toEqual([]);
+}, 240_000);

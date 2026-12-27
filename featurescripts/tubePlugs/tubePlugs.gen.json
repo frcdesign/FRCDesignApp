@@ -467,7 +467,8 @@
           },
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
           "vendor": "Swerve Drive Specialties",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://www.swervedrivespecialties.com/products/tube-plug"
         },
         {
           "values": {
@@ -476,7 +477,8 @@
           },
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
           "vendor": "Swerve Drive Specialties",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "url": "https://www.swervedrivespecialties.com/products/tube-plug"
         },
         {
           "values": {

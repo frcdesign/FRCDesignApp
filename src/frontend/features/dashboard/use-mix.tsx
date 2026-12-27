@@ -25,6 +25,10 @@ function sourceLabel(source: ListedUseSource): string {
             return m.dashboardSourceSaved();
         case UseSource.RECENTS:
             return m.dashboardSourceRecents();
+        case UseSource.TEAM_FAVORITES:
+            return m.dashboardSourceTeamFavorites();
+        case UseSource.TEAM_RECENTS:
+            return m.dashboardSourceTeamRecents();
         case UseSource.AUTO_ASSEMBLY:
             return m.dashboardAutoAssembly();
         case UseSource.UNKNOWN:

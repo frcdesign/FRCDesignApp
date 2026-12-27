@@ -14,7 +14,7 @@ on:
             - releases/**
             - fs.toml
             - fs-studios.json
-            - .github/workflows/featurescripts.yml
+            - .github/workflows/ci.yml
             - .github/workflows/onshape.yml
     # For the first deploy of a branch, or one again; only staging and main deploy.
     workflow_dispatch:
@@ -24,29 +24,21 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
-    # The same check as ci.yml, before any deploy.
-    ci:
+    # A merge's files usually passed in its pull request, and production's on staging, so this only finds that run.
+    checks:
         if: github.ref_name == 'staging' || github.ref_name == 'main'
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
-
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 22
-                  cache: npm
-
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Check
-              run: npm run check
+        permissions:
+            contents: read
+            actions: read
+        uses: ./.github/workflows/checks.yml
 
     # One job for both targets, so staging deploys exactly as production does.
     # `environment` can't read `env`, so it repeats the choice. Production's
     # GitHub Environment can require a reviewer.
     deploy:
-        needs: ci
+        needs: checks
+        # Explicit, since a job skipped inside `checks` isn't a failure
+        if: ${{ !cancelled() && needs.checks.result == 'success' }}
         runs-on: ubuntu-latest
         environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         env:
@@ -54,18 +46,14 @@ jobs:
         steps:
             - uses: actions/checkout@v4
 
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 22
-                  cache: npm
+            - uses: ./.github/actions/setup
 
-            - name: Install dependencies
-              run: npm ci
+            - uses: ./.github/actions/studio-examples
 
             # The @cloudflare/vite-plugin picks the Worker at build time from
             # CLOUDFLARE_ENV, and writes the config `wrangler deploy` reads.
             - name: Build
-              run: npm run build
+              run: npm run build:app
               env:
                   CLOUDFLARE_ENV: ${{ env.TARGET }}
 

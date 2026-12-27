@@ -1,0 +1,13 @@
+.header {
+    cursor: grab;
+}
+
+.docked {
+    width: 100%;
+    max-width: 26rem;
+    overflow-y: auto;
+
+    .header {
+        cursor: default;
+    }
+}

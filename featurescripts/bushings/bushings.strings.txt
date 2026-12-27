@@ -2,7 +2,7 @@ Generated from bushings.fs by `fs gen` -- DO NOT EDIT
 
 Bushing
 =======
-A bushing from FRCDesign's library, seated at the origin.
+A bushing.
 FeatureScript by Alex Kempen.
 
 Dialog

@@ -1,0 +1,44 @@
+Generated from shaftHardware.fs by `fs gen` -- DO NOT EDIT
+
+Shaft hub
+=========
+A shaft hub or roller sleeve.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Type: MotionX hub | Roller hub | Roller sleeve
+    Bore: 1/2 in hex | HXL | 0.159 in round | 7/8 in bearing | 1-1/8 in bearing
+    Outside: HXL | 1 in hex | 1-1/2 in round
+    Holes: #10-32 tapped | #10 clearance | None
+
+Shaft collar
+============
+A shaft collar.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Bore: HXL
+    Outside: 2 in | 2-1/2 in
+
+Shaft spacer
+============
+A shaft spacer.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Bore: HXL
+    Outside: 35 mm | 2-1/2 in
+    Width: 1/32 in | 1/16 in | 1/8 in | 1/4 in | 1/2 in
+
+Shaft block
+===========
+A block that holds a shaft to box tube.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Type: Motion block | Box tube mount
+    Bore: HXL

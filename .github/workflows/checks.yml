@@ -1,0 +1,82 @@
+name: Checks
+
+# Everything a change must pass, for whichever workflow calls it. `npm run check` runs the same on one machine.
+# A tree that passes leaves an artifact named for it, so the push that merges or ships the same files doesn't check
+# them again.
+on:
+    workflow_call:
+
+permissions:
+    contents: read
+    # To find a tree that passed
+    actions: read
+
+# Deploy and Onshape start together, and the second finds what the first left
+concurrency:
+    group: checks-${{ github.ref }}-${{ github.sha }}
+    cancel-in-progress: false
+
+jobs:
+    find:
+        runs-on: ubuntu-latest
+        outputs:
+            tree: ${{ steps.find.outputs.tree }}
+            passed: ${{ steps.find.outputs.passed }}
+        steps:
+            - name: Look for a run that passed with these files
+              id: find
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq .tree.sha)
+                  passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=checked-$tree" \
+                      --jq '[.artifacts[] | select(.expired | not) | .workflow_run.id][0] // empty')
+                  echo "tree=$tree" >> "$GITHUB_OUTPUT"
+                  echo "passed=$passed" >> "$GITHUB_OUTPUT"
+                  if [ -n "$passed" ]; then
+                      echo "Passed in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$passed" >> "$GITHUB_STEP_SUMMARY"
+                  fi
+
+    code:
+        needs: find
+        if: needs.find.outputs.passed == ''
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./.github/actions/setup
+            - run: npm run check:code
+
+    app:
+        needs: find
+        if: needs.find.outputs.passed == ''
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./.github/actions/setup
+            - run: npm run test:app
+
+    # The FeatureScripts' and the agents' plugin's tests, which build parts: most of the time all the tests take
+    parts:
+        needs: find
+        if: needs.find.outputs.passed == ''
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: [1, 2, 3]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./.github/actions/setup
+            - run: npm run test:parts -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+
+    record:
+        needs: [find, code, app, parts]
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "$GITHUB_SHA" > checked
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: checked-${{ needs.find.outputs.tree }}
+                  path: checked
+                  retention-days: 90
+                  overwrite: true

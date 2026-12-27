@@ -1,0 +1,77 @@
+import type { AssemblyFile } from "./file.ts";
+import type { Assembly, Part } from "./load.ts";
+
+/** An assembly's file, then each inside it, with what its names start with here. */
+export function eachFile({
+    file,
+    assemblies
+}: Pick<Assembly, "file" | "assemblies">): {
+    file: AssemblyFile;
+    folder: string;
+}[] {
+    return [
+        { file, folder: "" },
+        ...assemblies.map(({ id, file }) => ({ file, folder: `${id}/` }))
+    ];
+}
+
+/** An entry's parts, or the one copy named with `#`. */
+export function partsNamed(
+    { parts }: Pick<Assembly, "parts">,
+    name: string
+): Part[] {
+    return parts.filter(({ id, entry }) => id === name || entry.id === name);
+}
+
+/** What a belt or chain goes around: a part, or one layer of a printed hub. */
+export interface Around {
+    part: Part;
+    layer?: string;
+}
+
+/** What a run names: a part, or `Hub.name` for one of a hub's layers. */
+export function aroundNamed(
+    assembly: Pick<Assembly, "parts">,
+    name: string
+): Around[] {
+    const whole = partsNamed(assembly, name);
+    if (whole.length) return whole.map((part) => ({ part }));
+    const [, hub, layer] = /^(.+)\.([^.]+)$/.exec(name) ?? [];
+    if (!hub) return [];
+    return partsNamed(assembly, hub)
+        .filter(({ entry }) =>
+            layersOf(entry.entry).some((each) => each.name === layer)
+        )
+        .map((part) => ({ part, layer }));
+}
+
+/** The layers of a printed hub; none for anything else. */
+export function layersOf(entry: Part["entry"]["entry"]) {
+    return "layers" in entry ? entry.layers : [];
+}
+
+/** What starts the names of parts in bumpers: nothing, for a file of only bumpers. */
+export function bumperFolders(assembly: Assembly): string[] {
+    return eachFile(assembly)
+        .filter(({ file }) => file.kind === "bumpers")
+        .map(({ folder }) => folder);
+}
+
+/** A gear's teeth, those it's spaced as, and its pitch, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
+export function gearOf({
+    model,
+    entry: { entry }
+}: Part): { spaced: number; pitch: number } | undefined {
+    if ("shape" in entry && entry.shape === "gear") {
+        return { spaced: entry.teeth, pitch: entry.pitch };
+    }
+    for (const layer of layersOf(entry)) {
+        if (!("pitch" in layer)) continue;
+        return { spaced: layer.teeth, pitch: layer.pitch };
+    }
+    if (model.part !== "gears/gear") return undefined;
+    const [, teeth, pitch] = /^(\d+)t .*\((\d+) DP/.exec(model.name) ?? [];
+    if (!pitch) return undefined;
+    const [, spaced] = /(\d+)t Center Distance/.exec(model.name) ?? [];
+    return { spaced: Number(spaced ?? teeth), pitch: Number(pitch) };
+}

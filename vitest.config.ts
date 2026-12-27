@@ -115,6 +115,17 @@ export default defineConfig({
                 }
             },
             {
+                // The agents' plugin, whose tests build parts as the FeatureScripts' do. Vitest
+                // runs projects by name, and this has the longest file, so it goes first.
+                resolve: { alias },
+                test: {
+                    name: "agent-plugin",
+                    environment: "node",
+                    include: ["skill/**/*.test.ts"],
+                    testTimeout: 60000
+                }
+            },
+            {
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [

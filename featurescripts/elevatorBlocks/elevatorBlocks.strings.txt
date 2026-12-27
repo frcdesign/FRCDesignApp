@@ -2,7 +2,7 @@ Generated from elevatorBlocks.fs by `fs gen` -- DO NOT EDIT
 
 Elevator block
 ==============
-An elevator block from FRCDesign's library, on the face of its tube at the origin.
+An elevator block.
 FeatureScript by Alex Kempen.
 
 Dialog

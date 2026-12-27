@@ -366,10 +366,10 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 
 ### The Onshape workflow
 
-`.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
+`.github/workflows/checks.yml` runs the tests, `fs check`, and `fs releases` on every pull request, with the app's checks.
 `.github/workflows/onshape.yml` runs one run at a time, on each push that changes the FeatureScripts or their tooling:
 
-- On `staging`: the same checks, then `fs push --force --yes` to the backend's main workspace, then
+- On `staging`: the same checks, unless these files already passed them, then `fs push --force --yes` to the backend's main workspace, then
   `fs releases --run`, and a push of what they committed to `staging`. The push pairs a tab Push FeatureScripts made in
   a Preview with its file by name, commits its element id to `fs-studios.json`, and deletes the tabs of deleted files
   (see [environments.md](../architecture/environments.md)). A run whose commit isn't origin's `staging` any more (another push came after it) fails its
@@ -625,7 +625,8 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
 
 - An input shows where more than one of its options is made with the choices shown before it, offering those, and is
-  hidden where only one is. An input never shown is fixed, as the FTC retainers' Type is (all are e-clips).
+  hidden where only one is. An input never shown is fixed, as the FTC retainers' Type is (all are e-clips). One whose
+  other options were `dropped` still shows, with one.
 - A condition names an input only where it shows: where it's hidden, Onshape and FRCDesign read its value
   differently, so the options after it show by the choices before it alone. The studio checks this.
 - The feature resolves a hidden input to the one option made there, whatever value its parameter holds, and builds

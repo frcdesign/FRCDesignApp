@@ -11,12 +11,33 @@ export function useHasRoom(minWidth: number): boolean {
     });
 }
 
+/** Whether the window is a phone held upright, for a page made for a whole window. */
+export function useIsNarrow(): boolean {
+    return useMediaQuery("(max-width: 700px)", false, {
+        getInitialValueInEffect: false
+    });
+}
+
+/** Whether the window is a phone, held either way. */
+export function useIsPhone(): boolean {
+    // One query, or turning it would briefly match neither
+    return useMediaQuery(
+        "(max-width: 700px), (max-height: 500px) and (pointer: coarse)",
+        false,
+        { getInitialValueInEffect: false }
+    );
+}
+
+export function useIsTouchscreen(): boolean {
+    return useMediaQuery("(pointer: coarse)", false, {
+        getInitialValueInEffect: false
+    });
+}
+
 /**
  * Whether a short list should search as it's typed in. On a touchscreen a
  * search field opens the keyboard, which moves the field out from under its list.
  */
 export function useSearchesSelects(): boolean {
-    return !useMediaQuery("(pointer: coarse)", false, {
-        getInitialValueInEffect: false
-    });
+    return !useIsTouchscreen();
 }

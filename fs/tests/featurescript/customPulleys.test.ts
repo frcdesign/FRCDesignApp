@@ -203,8 +203,14 @@ const DESIGNS: Record<string, Combination> = {
     bare: { flanges: "false", bore: "false" }
 };
 
-describe.each(["FRC", "FTC"])("%s's inputs' extremes", (catalog) => {
-    it.each(Object.entries(DESIGNS))("each builds, or says why and shows it (%s)", (_, design) => {
+describe("inputs' extremes", () => {
+    it.each([
+        ...Object.keys(DESIGNS).map((name) => ["FRC", name] as const),
+        // One feature makes both, so FTC's need only the designs showing its own belts, bores and units
+        ["FTC", "default"] as const,
+        ["FTC", "custom"] as const
+    ])("%s's each build, or say why and show it (%s)", (catalog, name) => {
+        const design = DESIGNS[name]!;
         const ref = studios[catalog]!;
         const shown = configuration(ref.studio, design);
         for (const input of ref.studio.configuredInputs()) {

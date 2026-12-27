@@ -40,7 +40,7 @@ const CAGE_RECESS = 0.1;
 const NEEDLE_RIM_FRACTION = 0.15;
 
 annotation { "Feature Type Name" : "Bearing",
-        "Feature Type Description" : "A bearing from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A bearing." ~ CREDIT }
 export const libraryBearing = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -393,7 +393,7 @@ export function cutBore(context is Context, id is Id, body is Query, boreShape i
 
 /**
  * Sets a part's properties from its table entry (see bearingTables.ts's `Record`): its name, its vendor and part
- * number, a link to buy it where it has them, and its material and appearance.
+ * number where it has them, its Description (see `setDescription`), and its material and appearance.
  */
 export function setBearingProperties(context is Context, body is Query, entry is map)
 {
@@ -406,10 +406,7 @@ export function setBearingProperties(context is Context, body is Query, entry is
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : entry.partNumber });
     }
-    if (entry.url != undefined)
-    {
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : entry.url });
-    }
+    setDescription(context, body, entry);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : entry.material });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : entry.appearance });
 }

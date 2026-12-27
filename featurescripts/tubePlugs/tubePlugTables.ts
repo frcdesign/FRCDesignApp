@@ -267,6 +267,11 @@ export function plugName([, tube, wall]: Key, plug: Plug): string {
 }
 
 /** The plug's Vendor property. */
+// SDS gives its plugs no part numbers
+function plugPage([vendor]: Key, plug: Plug): string | undefined {
+    return vendor === "SDS" ? "https://www.swervedrivespecialties.com/products/tube-plug" : productPage(vendor, plug.partNumber);
+}
+
 function company([vendor]: Key): string {
     return VENDORS[vendor as VendorId].company;
 }
@@ -318,7 +323,7 @@ export class Record_ {
             partNumber: this.plug.partNumber || undefined,
             material: this.plug.sleeve ? SLEEVED_MATERIAL : "Aluminum - 6061",
             mass: publishedMass(this.plug),
-            url: productPage(this.key[0], this.plug.partNumber)
+            url: plugPage(this.key, this.plug)
         });
     }
 }
@@ -349,6 +354,7 @@ function plugFields(key: Key, plug: Plug): string {
         name: string(plugName(key, plug)),
         vendor: string(company(key)),
         ...(plug.partNumber ? { partNumber: string(plug.partNumber) } : {}),
+        ...(plugPage(key, plug) ? { url: string(plugPage(key, plug)!) } : {}),
         ...(plug.core ? { core: list(plug.core.map(inch)) } : {}),
         ...(publishedMass(plug) === undefined ? {} : { mass: `${number(publishedMass(plug)!)} * kilogram` }),
         appearance: string(plug.appearance)

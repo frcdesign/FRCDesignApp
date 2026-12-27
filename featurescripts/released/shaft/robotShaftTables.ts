@@ -3,14 +3,14 @@
  *
  * The shaft tables list the shafts teams buy, picked by how often they're used in FRCDesign's FRC and FTC libraries
  * (see docs/featurescripts/cots-research.md). Each is a vendor's shaft, described by its profile in robotShaftCommon.fs's
- * terms (`shaftType`, and `hexType` and `hexSize` or `splineType`), with its `partName` (after its length, e.g. "3 in.
+ * terms (`shaftType`, and `hexType` and `hexSize`, `splineType` or `hxlInside`), with its `partName` (after its length, e.g. "3 in.
  * Rounded Hex Shaft (WCP 1/2 in.)"), `material`, `appearance`, and `stock`: the lengths it's sold in, shortest first
  * (see nutStripTables.ts). Most shafts are cut from stock, but some are only sold in set lengths, with machined ends
  * (like goBILDA's REX shafts, with e-clip grooves): those are chosen by their Length, and built as they're sold, or
  * Custom, cut from them (see `presets`).
  */
 
-import { Import } from "../../../fs/src/cli/gen.ts";
+import { Code, Import } from "../../../fs/src/cli/gen.ts";
 import { Node, Table, Value, inch, mm, string } from "../../../fs/src/cli/tables.ts";
 import { pyFormatG, pyRoundInt } from "../../../fs/src/util/pyformat.ts";
 
@@ -271,6 +271,10 @@ export function shaft(
     };
 }
 
+export function hxl(inside: string): Record<string, string> {
+    return { shaftType: "ShaftType.HXL", hxlInside: `HxlInside.${inside}` };
+}
+
 export function hex(hexType: string, size: string): Record<string, string> {
     return { shaftType: "ShaftType.HEX", hexType: `HexType.${hexType}`, hexSize: size };
 }
@@ -345,6 +349,9 @@ export const TAP_10_32 = inch(0.159);
 // SplineXS stub shafts are tapped #10-32 1/2 in. deep at each end, "for a 3/8 in. long bolt" (ThriftyBot's page)
 export const SPLINE_XS_STUB_FACTORY = factory(tapped10_32(inch(0.5)), []);
 
+// Lists VEX's too, whose own pages are gone
+const DISCONTINUED_STOCK = "https://wcproducts.com/products/discontinued-systems-and-structure";
+
 export function wcp(partNumber: string): string {
     return `https://wcproducts.com/products/${partNumber.toLowerCase()}`;
 }
@@ -359,6 +366,14 @@ export function wcpShaft(
     return shaft(shaftType, size, null, partName, profile, "ALUMINUM", "BLACK", one(inch(36), partNumber, wcp(partNumber)));
 }
 
+/** HXL tube, chosen by its inside, then its material. */
+function hxlTube(size: string, inside: string, wall: string, plastic: boolean, partNumber: string): Shaft {
+    return shaft("HXL", `${size} inside, ${wall} wall`, plastic ? "Polycarbonate" : "Aluminum",
+        `HXL Tube (WCP, ${wall} wall${plastic ? ", polycarbonate" : ""})`, hxl(inside),
+        plastic ? "POLYCARBONATE" : "ALUMINUM_7005",
+        plastic ? "STANDARD_COLORS[StandardColor.CLEAR_POLYCARBONATE]" : "BLACK", one(inch(47), partNumber, wcp(partNumber)));
+}
+
 // FRCDesign "Hex Shaft (WCP)" and "Spline - SplineXL (WCP)"; 1/2 in. rounded hex is most of their use. Its SplineXS
 // shafts aren't in FRCDesign (they're from WCP's store)
 export const WCP = vendor("WCP", [
@@ -368,7 +383,12 @@ export const WCP = vendor("WCP", [
     wcpShaft("Hex", "3/8 in.", "Hex Shaft (WCP 3/8 in.)", hex("STOCK", THREE_EIGHTHS), "WCP-0912"),
     wcpShaft("Hex Lite", "1/2 in.", "Hex Lite Shaft (WCP 1/2 in.)", hex("HEX_LITE", HALF_INCH), "WCP-0917"),
     wcpShaft("Hex Lite", "3/8 in.", "Hex Lite Shaft (WCP 3/8 in.)", hex("HEX_LITE", THREE_EIGHTHS), "WCP-1418"),
-    shaft("SplineXL", null, null, "SplineXL Shaft (WCP)", spline("SPLINE_XL"), "ALUMINUM", "BLACK", one(inch(47), "WCP-0918", wcp("WCP-0918"))),
+    hxlTube("1 in.", "_1_IN", "1/16 in.", false, "WCP-2022"),
+    hxlTube("1 in.", "_1_IN", "1/16 in.", true, "WCP-2094"),
+    hxlTube("7/8 in.", "_7_8_IN", "1/8 in.", false, "WCP-2063"),
+    hxlTube("7/8 in.", "_7_8_IN", "1/8 in.", true, "WCP-2185"),
+    hxlTube("1-1/16 in.", "_1_1_16_IN", "1/32 in.", false, "WCP-2062"),
+    shaft("SplineXL", null, null, "SplineXL Shaft (WCP)", spline("SPLINE_XL"), "ALUMINUM", "BLACK", one(inch(47), "WCP-0918 (Discontinued)", DISCONTINUED_STOCK)),
     // Its page has no drawing yet; assumed to have a through hole to tap #10-32, like ThriftyBot's 7075 stock. The
     // stub's ends look tapped, which the shaft's ends can draw
     shaft("SplineXS", null, "Aluminum", "SplineXS Shaft (WCP, aluminum)", spline("SPLINE_XS"), "ALUMINUM", "BLACK",
@@ -433,20 +453,16 @@ export const SWYFT = vendor("Swyft", [
         "ALUMINUM", "BLACK", one(inch(36), "SR-AXLE-HEXtoSPLINE-0.5in-36in-AL6061", SWYFT_URL))
 ]);
 
-export function vex(partNumber: string): string {
-    return `https://www.vexrobotics.com/${partNumber}.html`;
-}
-
 // FRCDesign "Hex Shaft (VEX)": ThunderHex is VEX's rounded hex
 export const VEX = vendor("VEX", [
     shaft("ThunderHex", "1/2 in.", null, "ThunderHex Shaft (VEX 1/2 in.)", hex("ROUNDED_HEX", HALF_INCH), "ALUMINUM", "BLACK",
-        one(inch(36), "217-8631", vex("217-8631"))),
+        one(inch(36), "217-8631 (Discontinued)", DISCONTINUED_STOCK)),
     shaft("ThunderHex", "3/8 in.", null, "ThunderHex Shaft (VEX 3/8 in.)", hex("ROUNDED_HEX", THREE_EIGHTHS), "ALUMINUM", "BLACK",
-        one(inch(36), "217-5837", vex("217-5837"))),
+        one(inch(36), "217-5837 (Discontinued)", DISCONTINUED_STOCK)),
     shaft("Hex", "1/2 in.", null, "Hex Shaft (VEX 1/2 in.)", hex("STOCK", HALF_INCH), "ALUMINUM", "MEDIUM_GRAY",
-        one(inch(36), "217-2753", vex("217-2753"))),
+        one(inch(36), "217-2753 (Discontinued)", DISCONTINUED_STOCK)),
     shaft("Hex", "3/8 in.", null, "Hex Shaft (VEX 3/8 in.)", hex("STOCK", THREE_EIGHTHS), "ALUMINUM", "MEDIUM_GRAY",
-        one(inch(36), "217-2754", vex("217-2754")))
+        one(inch(36), "217-2754 (Discontinued)", ""))
 ]);
 
 export function ttb(handle: string): string {
@@ -553,9 +569,14 @@ export const ROBITS = vendor("AndyMark", [
             factory(tapped10_32(inch(0.7)), [])) })
 ]);
 
+/** WCP's HXL tube is 7005-T5. */
+const ALUMINUM_7005 = 'const ALUMINUM_7005 = material("Aluminum - 7005", 2.78 * gram / centimeter ^ 3);';
+
 export const CONTENTS = [
     new Import("released/shaft/robotShaftCommon.fs"),
     new Import("core/robotProperties.fs"),
+    new Import("color/colorTables.gen.fs"),
+    new Code(ALUMINUM_7005),
     new Table("tappedHoleTable", tappedHole),
     new Table("clearanceHoleTable", clearanceHole),
     new Table("frcShaftTable", new Node("vendor", [WCP, REV, ANDYMARK, SWYFT, VEX, TTB])),

@@ -204,6 +204,20 @@
             "when": 1798077503468,
             "tag": "0028_featurescript-auto-assembly",
             "breakpoints": true
+        },
+        {
+            "idx": 29,
+            "version": "6",
+            "when": 1798338218483,
+            "tag": "0029_studio",
+            "breakpoints": true
+        },
+        {
+            "idx": 30,
+            "version": "6",
+            "when": 1798352399850,
+            "tag": "0030_studio-comments",
+            "breakpoints": true
         }
     ]
 }

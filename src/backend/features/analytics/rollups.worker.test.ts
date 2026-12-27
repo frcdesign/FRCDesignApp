@@ -84,6 +84,7 @@ function fakeContext(userId = TEST_USER_ID): AppContext {
 
 function insertEvent(overrides: Partial<InsertEvent> = {}): InsertEvent {
     return {
+        targetDocumentId: "doc-target",
         libraryId: TEST_LIBRARY_ID,
         path: TEST_PART_STUDIO_PATH,
         insertableId: TEST_PART_STUDIO_ID,
@@ -127,7 +128,7 @@ describe("rollupWrites", () => {
         const clock = vi.spyOn(Date, "now");
 
         clock.mockReturnValue(start);
-        await trackAppOpen(fakeContext());
+        await trackAppOpen(fakeContext(), undefined);
         await trackInsert(
             fakeContext(),
             insertEvent({
@@ -152,6 +153,7 @@ describe("rollupWrites", () => {
         await trackInsert(fakeContext("someone-2"), insertEvent());
         await trackVersionRun(env, {
             userId: TEST_USER_ID,
+            documentId: "doc-target",
             kind: VersionJobKind.PUSH,
             scope: PushScopeKind.CHILDREN,
             status: {
@@ -226,13 +228,15 @@ describe("rollupWrites", () => {
             await trackFrcShaperClick(fakeContext("shopper"));
             await trackVersionRun(env, {
                 userId: "pusher",
+                documentId: "doc-target",
                 kind: VersionJobKind.PUSH,
                 scope: PushScopeKind.CHILDREN,
                 status: pushed
             });
             await trackFeatureAdd(fakeContext("scripter"), {
                 featureType: "robotFrame",
-                path: TEST_PART_STUDIO_PATH
+                path: TEST_PART_STUDIO_PATH,
+                targetDocumentId: "doc-target"
             });
             for (const userId of ["reporter", undefined]) {
                 await trackReport(fakeContext(), {
@@ -337,7 +341,7 @@ describe("rollupWrites", () => {
             const opened = Date.parse("2026-03-01T15:00:00Z");
             const clock = vi.spyOn(Date, "now");
             clock.mockReturnValue(opened);
-            await trackAppOpen(fakeContext("regular"));
+            await trackAppOpen(fakeContext("regular"), undefined);
             clock.mockReturnValue(opened + 24 * 3600 * 1000);
             await trackInsert(fakeContext("regular"), insertEvent());
             clock.mockRestore();
@@ -360,7 +364,7 @@ describe("rollupWrites", () => {
         });
 
         it("is dated from the rollups by the migration that added the column", async () => {
-            await trackAppOpen(fakeContext("opener"));
+            await trackAppOpen(fakeContext("opener"), undefined);
             await trackEveryFeature();
             const firstDays = async () =>
                 (await db.select().from(users).all())

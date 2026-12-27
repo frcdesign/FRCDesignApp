@@ -6,32 +6,17 @@ import {
     useState
 } from "react";
 import {
-    BufferAttribute,
-    BufferGeometry,
-    Color,
-    DirectionalLight,
-    DoubleSide,
-    Group,
-    HemisphereLight,
-    LineBasicMaterial,
-    LineSegments,
-    type Material,
+    type BufferGeometry,
+    type Group,
     Mesh,
-    MeshBasicMaterial,
-    MeshStandardMaterial,
-    type Object3D,
     OrthographicCamera,
     Scene,
-    SRGBColorSpace,
     Vector3,
     WebGLRenderer
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import {
-    type CosmeticThread,
-    THREAD_SHADER
-} from "../../../../../fs/src/cli/cosmetic-thread.ts";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
+import { addLights, buildPart, dispose, hasWebGL } from "../part-object";
 
 /** How a model has been turned and zoomed, from how it opens. */
 export interface PartView {
@@ -57,182 +42,6 @@ export interface PartViewerProps {
 const VIEW_FROM = new Vector3(1, -1, 1).normalize();
 /** `MARGIN` in `raster.ts`. */
 const MARGIN = 0.04;
-const EDGE_COLOR = 0x14181d;
-
-function bytes(base64: string): ArrayBuffer {
-    const binary = atob(base64);
-    const out = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-        out[i] = binary.charCodeAt(i);
-    }
-    return out.buffer;
-}
-
-function insertAfterIncludes(
-    source: string,
-    parts: Record<string, string>
-): string {
-    return Object.entries(parts).reduce(
-        (code, [name, part]) =>
-            code.replace(`#include <${name}>`, (line) => `${line}\n${part}`),
-        source
-    );
-}
-
-/** Draws a cosmetic thread on its face, as the thumbnail does. */
-function addThread(material: Material, thread: CosmeticThread): void {
-    material.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, {
-            threadOrigin: { value: new Vector3(...thread.origin) },
-            threadAxis: { value: new Vector3(...thread.axis) },
-            threadXAxis: { value: new Vector3(...thread.xAxis) },
-            threadPitch: { value: thread.pitch },
-            threadDepth: { value: thread.depth }
-        });
-        shader.vertexShader = insertAfterIncludes(
-            shader.vertexShader,
-            THREAD_SHADER.vertex
-        );
-        shader.fragmentShader = insertAfterIncludes(
-            shader.fragmentShader,
-            THREAD_SHADER.fragment
-        );
-    };
-}
-
-function lineGeometry(edges: string): BufferGeometry {
-    const geometry = new BufferGeometry();
-    geometry.setAttribute(
-        "position",
-        new BufferAttribute(new Float32Array(bytes(edges)), 3)
-    );
-    return geometry;
-}
-
-function faceGeometry(primitive: PageMesh["primitives"][number]) {
-    const geometry = lineGeometry(primitive.positions);
-    geometry.setAttribute(
-        "normal",
-        new BufferAttribute(new Float32Array(bytes(primitive.normals)), 3)
-    );
-    geometry.setIndex(
-        new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
-    );
-    return geometry;
-}
-
-/** Keeps the edges drawn over the faces they bound. */
-const BEHIND_EDGES = {
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1
-};
-
-/** Drawn after the part, whose materials aren't transparent. */
-const HIGHLIGHT_ORDER = 1;
-
-/**
- * Drawn over the part, in their own order. Each color's faces are measured on
- * their own first, so only its nearest surface is blended and hides its own
- * edges, as `raster.ts` does, and what's under it still shows.
- */
-function addHighlights(
-    part: Group,
-    { primitives, lines }: NonNullable<PageMesh["highlights"]>
-): void {
-    const colorOf = ([r, g, b]: number[]) =>
-        new Color().setRGB(r, g, b, SRGBColorSpace);
-    primitives.forEach((primitive, index) => {
-        const geometry = faceGeometry(primitive);
-        const depth = new Mesh(
-            geometry,
-            new MeshBasicMaterial({
-                colorWrite: false,
-                transparent: true,
-                side: DoubleSide,
-                ...BEHIND_EDGES
-            })
-        );
-        depth.renderOrder = HIGHLIGHT_ORDER + index;
-        depth.onBeforeRender = (renderer) => {
-            // WebGL clears no depth while writing it is off, as the last faces left it.
-            renderer.state.buffers.depth.setMask(true);
-            renderer.clearDepth();
-        };
-        const faces = new Mesh(
-            geometry,
-            new MeshStandardMaterial({
-                color: colorOf(primitive.color),
-                opacity: primitive.color[3],
-                transparent: true,
-                depthWrite: false,
-                roughness: 0.42,
-                side: DoubleSide,
-                ...BEHIND_EDGES
-            })
-        );
-        faces.renderOrder = HIGHLIGHT_ORDER + index + 0.5;
-        part.add(depth, faces);
-    });
-    for (const { color, edges } of lines) {
-        const bounding = primitives.findIndex(
-            (primitive) => primitive.color.join() === color.join()
-        );
-        const drawn = new LineSegments(
-            lineGeometry(edges),
-            new LineBasicMaterial({
-                color: colorOf(color),
-                transparent: true,
-                depthTest: bounding >= 0,
-                depthWrite: false
-            })
-        );
-        drawn.renderOrder =
-            HIGHLIGHT_ORDER +
-            (bounding >= 0 ? bounding + 0.75 : primitives.length);
-        part.add(drawn);
-    }
-}
-
-function buildPart(mesh: PageMesh): Group {
-    const part = new Group();
-    for (const primitive of mesh.primitives) {
-        const [r = 0.7, g = 0.7, b = 0.7] = primitive.color;
-        const material = new MeshStandardMaterial({
-            color: new Color().setRGB(r, g, b, SRGBColorSpace),
-            metalness: mesh.metallic * 0.8,
-            roughness: 0.42,
-            ...BEHIND_EDGES
-        });
-        if (primitive.thread) {
-            addThread(material, primitive.thread);
-        }
-        part.add(new Mesh(faceGeometry(primitive), material));
-    }
-    if (mesh.edges) {
-        part.add(
-            new LineSegments(
-                lineGeometry(mesh.edges),
-                new LineBasicMaterial({ color: EDGE_COLOR })
-            )
-        );
-    }
-    if (mesh.highlights) {
-        addHighlights(part, mesh.highlights);
-    }
-    return part;
-}
-
-function dispose(object: Object3D): void {
-    object.traverse((child) => {
-        if (child instanceof Mesh || child instanceof LineSegments) {
-            const drawn = child as Mesh<BufferGeometry, Material>;
-            drawn.geometry.dispose();
-            drawn.material.dispose();
-        }
-    });
-}
-
 interface Framing {
     target: Vector3;
     halfHeight: number;
@@ -310,13 +119,7 @@ function createStage(): Stage | undefined {
     const scene = new Scene();
     const camera = new OrthographicCamera();
     camera.up.set(0, 0, 1);
-    // Lit as the parts viewer `fs render` writes is; three's lights are in physical units.
-    scene.add(new HemisphereLight(0xffffff, 0x7d8794, 0.8 * Math.PI));
-    const key = new DirectionalLight(0xffffff, 0.8 * Math.PI);
-    key.position.set(0.5, 1, 1.2);
-    const fill = new DirectionalLight(0xffffff, 0.3 * Math.PI);
-    fill.position.set(-1, -0.3, 0.6);
-    camera.add(key, fill);
+    addLights(scene, camera);
     scene.add(camera);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false;
@@ -358,14 +161,6 @@ function resize(stage: Stage, box: HTMLElement, scale: number): void {
     camera.bottom = (-height / 2) * scale;
     camera.updateProjectionMatrix();
     stage.draw();
-}
-
-let canDraw: boolean | undefined;
-
-/** Probed once a page: three.js draws with WebGL 2. */
-function hasWebGL(): boolean {
-    canDraw ??= document.createElement("canvas").getContext("webgl2") !== null;
-    return canDraw;
 }
 
 /** A generated part's model, turned by dragging and zoomed by scrolling. Drawn only when it moves. */

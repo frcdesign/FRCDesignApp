@@ -19,7 +19,7 @@ export import(path : "tensioners/tensionerTables.gen.fs", version : "");
  * the chain. A mate connector at the origin points up.
  */
 annotation { "Feature Type Name" : "Chain tensioner",
-        "Feature Type Description" : "A chain tensioner from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A chain tensioner." ~ CREDIT }
 export const libraryTensioner = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

@@ -2,7 +2,7 @@ Generated from bearingHats.fs by `fs gen` -- DO NOT EDIT
 
 Bearing hat
 ===========
-A bearing hat from FRCDesign's library, seated at the origin.
+A bearing hat.
 FeatureScript by Alex Kempen.
 
 Dialog

@@ -4,7 +4,7 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 6;
+export const EVENT_SCHEMA_VERSION = 7;
 
 /** Rows imported from the legacy app's log; see analytics.md, "Imported history". */
 export const LEGACY_SCHEMA_VERSION = 0;
@@ -29,7 +29,13 @@ export enum EventType {
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
-    ASSEMBLY_CHECK = "assembly_check"
+    ASSEMBLY_CHECK = "assembly_check",
+    /** A hosted robot opened; see `features/studio`. Not a use. */
+    STUDIO_OPEN = "studio_open",
+    /** A robot published by the command, for whoever made its key. Not a use. */
+    STUDIO_PUBLISH = "studio_publish",
+    /** A comment or a reply on a hosted robot, by a person or their AI agent. Not a use. */
+    STUDIO_COMMENT = "studio_comment"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -56,6 +62,10 @@ export enum UseSource {
     /** The Saved list. */
     SAVED = "favorites",
     RECENTS = "recents",
+    /** The current team's favorites; see `features/teams`. */
+    TEAM_FAVORITES = "team_favorites",
+    /** What the current team's members inserted lately. */
+    TEAM_RECENTS = "team_recents",
     /** An Auto Assembly run, which inserts a part per fastener it places. */
     AUTO_ASSEMBLY = "auto_assembly",
     /** An Auto Assembly run placing the parts FeatureScripts declared. */
@@ -72,7 +82,9 @@ export const CLIENT_USE_SOURCES = [
     UseSource.GROUP_SEARCH,
     UseSource.BROWSE,
     UseSource.SAVED,
-    UseSource.RECENTS
+    UseSource.RECENTS,
+    UseSource.TEAM_FAVORITES,
+    UseSource.TEAM_RECENTS
 ] as const;
 
 /**
@@ -98,5 +110,11 @@ export enum AppFeature {
     MASS_ANALYSIS = "mass_analysis",
     /** FRCShaper's store buttons, clicked. */
     FRCSHAPER = "frcshaper",
-    REPORT = "report"
+    REPORT = "report",
+    /** A use started from the current team's favorites. */
+    TEAM_FAVORITES = "team_favorites",
+    /** A use started from what the team inserted lately. */
+    TEAM_RECENTS = "team_recents",
+    /** A hosted robot opened, published or commented on. */
+    STUDIO = "studio"
 }

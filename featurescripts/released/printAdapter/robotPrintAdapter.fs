@@ -221,7 +221,10 @@ function boreAcross(definition is map) returns ValueWithUnits
     return bore.hexSize ?? bore.diameter;
 }
 
-function sketchBoreProfile(context is Context, id is Id, definition is map, plane is Plane) returns Query
+/**
+ * Sketches the bore the chosen adapter fits its shaft with.
+ */
+export function sketchBoreProfile(context is Context, id is Id, definition is map, plane is Plane) returns Query
 {
     const sketch = newSketchOnPlane(context, id, { "sketchPlane" : plane });
     const bore = getPrintAdapter(definition).bore;
@@ -273,7 +276,7 @@ export function robotPrintAdapterEditLogic(context is Context, id is Id, oldDefi
 /**
  * The depth of the pocket for the adapter: all of it, or all but its boss.
  */
-function getPocketDepth(definition is map) returns ValueWithUnits
+export function getPocketDepth(definition is map) returns ValueWithUnits
 {
     const adapter = getPrintAdapter(definition);
     if (printAdapterHasBoss(definition) && definition.useBoss)

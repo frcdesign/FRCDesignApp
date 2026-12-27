@@ -1,0 +1,31 @@
+Generated from electronics.fs by `fs gen` -- DO NOT EDIT
+
+Electronic device
+=================
+An electronic device.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Device:
+        | SystemCore
+        | Power Distribution Hub (PDH)
+        | Robot Battery
+        | 120A Main Breaker
+        | Robot Radio (VH-109)
+        | Robot Signal Light (RSL)
+        | SPARK MAX Brushless Motor Controller
+        | Mini Power Module (MPM)
+        | CANrange Distance Sensor
+        | LaserCAN Distance Sensor
+        | CAN Lidar Distance Sensor
+        | Time-of-Flight Distance Sensor (SEN-36005)
+        | 2m Distance Sensor
+        | Color Sensor V3
+        | Banner Retroreflective Sensor (DQ12AB6LV)
+        | Banner Diffuse Sensor (Q20ND)
+        | Through Bore Encoder
+        | 5mm IR Break Beam Emitter
+        | 5mm IR Break Beam Receiver
+        | 3mm IR Break Beam Emitter
+        | 3mm IR Break Beam Receiver
+        | Pigeon 2.0 IMU

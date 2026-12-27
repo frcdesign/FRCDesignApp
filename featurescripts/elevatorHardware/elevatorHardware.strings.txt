@@ -1,0 +1,26 @@
+Generated from elevatorHardware.fs by `fs gen` -- DO NOT EDIT
+
+Elevator hardware
+=================
+A plate, bracket, pulley or spring for an elevator.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: ThriftyBot
+    Type:
+        | Top bearing plate
+        | Planetary mount plate
+        | Planetary mount spacer
+        | Crossbar spacer
+        | #25 chain attachment
+        | Gusset
+        | Thin gusset
+        | Cable pulley
+        | Cable pulley bracket
+        | Cable tensioning cam
+        | Cable clamp base
+        | Cable clamp top
+        | Constant force spring
+        | Spring bracket
+        | Spring spool
+        | Spring retainer

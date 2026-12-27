@@ -2,10 +2,11 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/choices.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "hardware/hardwareTables.gen.fs", version : "");
-// The fasteners' choices, sockets, threads, and properties, which these share
+// The fasteners' sockets, threads, and properties, which these share
 import(path : "fasteners/fasteners.fs", version : "");
 
 /**
@@ -25,7 +26,7 @@ const OUTLINE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 const EYE_PLANE = plane(WORLD_ORIGIN, X_DIRECTION, Y_DIRECTION);
 
 annotation { "Feature Type Name" : "Shaft end screw",
-        "Feature Type Description" : "A shaft end screw from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A shaft end screw." ~ CREDIT }
 export const hardwareShaftEndScrew = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -43,7 +44,7 @@ export const hardwareShaftEndScrew = defineFeature(function(context is Context, 
     });
 
 annotation { "Feature Type Name" : "Threaded insert",
-        "Feature Type Description" : "A threaded insert or rivet nut from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A threaded insert or rivet nut." ~ CREDIT }
 export const hardwareInsert = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -61,7 +62,7 @@ export const hardwareInsert = defineFeature(function(context is Context, id is I
     });
 
 annotation { "Feature Type Name" : "Tube nut",
-        "Feature Type Description" : "A nut from FRCDesign's library which presses into a tube, its end at the origin." ~ CREDIT }
+        "Feature Type Description" : "A nut which presses into a tube." ~ CREDIT }
 export const hardwareTubeNut = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -82,7 +83,7 @@ export const hardwareTubeNut = defineFeature(function(context is Context, id is 
     });
 
 annotation { "Feature Type Name" : "Rod end",
-        "Feature Type Description" : "A ball joint rod end from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A ball joint rod end." ~ CREDIT }
 export const hardwareRodEnd = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -100,7 +101,7 @@ export const hardwareRodEnd = defineFeature(function(context is Context, id is I
     });
 
 annotation { "Feature Type Name" : "Cam follower",
-        "Feature Type Description" : "A cam follower from FRCDesign's library, its stud's shoulder at the origin." ~ CREDIT }
+        "Feature Type Description" : "A cam follower." ~ CREDIT }
 export const hardwareCamFollower = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

@@ -135,6 +135,8 @@ owns, `lib/` for cross-cutting plumbing, and a small set of files at the root.
     - `generated-parts/` — library parts FeatureScript generates, whose records `fs release` writes and loads index; see [architecture/generated-parts.md](./architecture/generated-parts.md)
     - `feedback/` — reports posted to the FRCDesign Discord; see [architecture/feedback.md](./architecture/feedback.md)
     - `download/` — STEP downloads for the standalone app, exported by Onshape as the signed-in caller; see [architecture/download.md](./architecture/download.md)
+    - `teams/` — FIRST teams registered through Onshape organizations, the team a use is credited to, and each team's favorites, recents, settings and standing; see [architecture/teams.md](./architecture/teams.md)
+    - `studio/` — teams' robots hosted at `/studio`, and what `assembly publish` uploads; see [architecture/studio.md](./architecture/studio.md)
     - `saved-parts/`, `recents/`, `search/`, `analytics/`, `insert-location/`
 
 ### `src/frontend/`

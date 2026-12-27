@@ -2,7 +2,7 @@ Generated from tensioners.fs by `fs gen` -- DO NOT EDIT
 
 Chain tensioner
 ===============
-A chain tensioner from FRCDesign's library, centered on the origin.
+A chain tensioner.
 FeatureScript by Alex Kempen.
 
 Dialog

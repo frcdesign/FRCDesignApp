@@ -38,13 +38,7 @@ jobs:
               with:
                   persist-credentials: false
 
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 22
-                  cache: npm
-
-            - name: Install dependencies
-              run: npm ci
+            - uses: ./.github/actions/setup
 
             - uses: actions/download-artifact@v4
               with:
@@ -82,13 +76,7 @@ jobs:
               with:
                   persist-credentials: false
 
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 22
-                  cache: npm
-
-            - name: Install dependencies
-              run: npm ci
+            - uses: ./.github/actions/setup
 
             # Outside the checkout, so nothing in it can stand in for our files.
             - uses: actions/download-artifact@v4

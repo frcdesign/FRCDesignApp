@@ -974,6 +974,21 @@ describe("configured studios", () => {
         });
     });
 
+    it("a choice still shows with one option where the others were dropped", () => {
+        const ids = ["vendor", "size"];
+        const table = new LookupTable(ids, [["A", "S1"], ["B", "S1"], ["B", "S2"]], [["A", "S2"]]);
+        expect([table.shown(["A", "S1"]), table.locked(["A", "S1"])]).toEqual([{ vendor: "A", size: "S1" }, {}]);
+        const studio = S([table.input(enumInput("vendor", "A B")), table.input(enumInput("size", "S1 S2"))]);
+        expect([studio.problems(), studio.combinations()]).toEqual([
+            [],
+            [
+                { vendor: "A", size: "S1" },
+                { vendor: "B", size: "S1" },
+                { vendor: "B", size: "S2" }
+            ]
+        ]);
+    });
+
     it("problems name a condition Onshape refuses", () => {
         const options = { size: ["A", "B"] };
         expect(conditionProblems(logical("AND", logical("OR", equal("size", "A"))), new Set(["size"]), options)).toEqual([]);

@@ -62,7 +62,7 @@ const BORE_SIZES = { PulleyBore.ROUND : "boreDiameter", PulleyBore.HEX_CUSTOM : 
 const THIN_WALL = 1 * millimeter;
 
 annotation { "Feature Type Name" : "Custom pulley",
-        "Feature Type Description" : "A 3D printed timing pulley, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A 3D printed timing pulley." ~ CREDIT }
 export const customPulley = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -174,11 +174,9 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
             addDebugEntities(context, pulley, DebugColor.BLUE);
             throw regenError("Unknown color, enter a hex code like 4DD188.", ["color"]);
         }
-        setProperty(context, {
-                    "entities" : pulley,
-                    "propertyType" : PropertyType.NAME,
-                    "value" : pulleyName(beltType, definition.teeth, definition.bore ? definition.boreType : undefined)
-                });
+        const name = pulleyName(beltType, definition.teeth, definition.bore ? definition.boreType : undefined);
+        setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.NAME, "value" : name });
+        setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.DESCRIPTION, "value" : name });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.VENDOR, "value" : CUSTOM_PULLEY_VENDOR });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.MATERIAL, "value" : PLASTIC });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.APPEARANCE, "value" : appearance });

@@ -1,0 +1,113 @@
+import { dirname, relative, resolve } from "node:path";
+import { categoryOf, modificationOf } from "./category.ts";
+import { frameOutline } from "./footprint.ts";
+import { type Assembly, drawnOf } from "./load.ts";
+import { eachFile } from "./names.ts";
+import type {
+    AssemblyDocument,
+    AssemblyScene,
+    SceneLimits,
+    SceneModel
+} from "./scene.ts";
+import { MM_IN } from "./shapes.ts";
+
+/** Names files by their path from the top assembly's folder. */
+export function fileNamer(top: string): (path: string) => string {
+    const folder = dirname(resolve(top));
+    return (path) => relative(folder, path).replaceAll("\\", "/");
+}
+
+/** The top assembly, then each inside it, once. */
+export function documentsOf(
+    assembly: Assembly,
+    top: string
+): (AssemblyDocument & { path: string })[] {
+    const fileOf = fileNamer(top);
+    return [
+        { name: assembly.file.name, path: resolve(top) },
+        ...assembly.assemblies
+    ]
+        .map(({ name, path }) => ({ file: fileOf(path), name, path }))
+        .filter(
+            (each, i, all) =>
+                all.findIndex(({ file }) => file === each.file) === i
+        );
+}
+
+/** `fileOf` names the file at a path, as its `AssemblyDocument` does. */
+export function toScene(
+    assembly: Assembly,
+    fileOf: (path: string) => string
+): AssemblyScene {
+    const { file, parts, poses, placed, isLeftOut } = assembly;
+    const models: SceneModel[] = [];
+    const indices = new Map<string, number>();
+    const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
+    return {
+        name: file.name,
+        units: file.units,
+        poses,
+        models,
+        parts: parts.map((part, i) => {
+            const { id, entry, model } = part;
+            // Copies with connectors or a weight of their own are still one shape
+            const key = JSON.stringify([model.key, model.massGrams]);
+            let index = indices.get(key);
+            if (index === undefined) {
+                index = models.length;
+                indices.set(key, index);
+                const { name, vendor, partNumber, url, material } = model;
+                const { massGrams } = model;
+                const { page: mesh } = drawnOf(model);
+                models.push({
+                    name,
+                    vendor,
+                    partNumber,
+                    url,
+                    material,
+                    massGrams,
+                    bounds: mesh.bounds,
+                    mesh
+                });
+            }
+            return {
+                id,
+                entry: entry.id,
+                category: categoryOf(part),
+                modified: modificationOf(part),
+                model: index,
+                placed: Object.fromEntries(
+                    frames.flatMap(({ pose, at }) => {
+                        if (isLeftOut(part, pose)) return [];
+                        const { x, y, z, origin } = at[i];
+                        const meters = origin.map((value) => value / 1000);
+                        return [[pose, [...x, ...y, ...z, ...meters]]];
+                    })
+                )
+            };
+        }),
+        folders: eachFile(assembly).flatMap(({ file: each, folder }) =>
+            Object.entries(each.folders ?? {}).map(([name, inside]) => ({
+                id: folder + name,
+                entries: inside.map((entry) => folder + entry)
+            }))
+        ),
+        limits: limitsOf(assembly),
+        assemblies: assembly.assemblies.map(({ id, name, path }) => ({
+            id,
+            name,
+            file: fileOf(path)
+        }))
+    };
+}
+
+function limitsOf(assembly: Assembly): SceneLimits | undefined {
+    const { limits, units } = assembly.file;
+    if (!limits?.reach) return undefined;
+    const meters = MM_IN[units] / 1000;
+    return {
+        frame: frameOutline(assembly).map(([x, y]) => [x / 1000, y / 1000]),
+        reach: limits.reach * meters,
+        height: limits.height && limits.height * meters
+    };
+}

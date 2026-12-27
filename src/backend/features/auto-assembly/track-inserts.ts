@@ -14,8 +14,9 @@ import { type FastenerSet } from "./studios";
 
 /** Each part with an occurrence is an insert; a part is fastened once its mate is in. */
 export async function recordRunInserts(
-    env: Pick<AppBindings, "DB" | "EVENT_LOG">,
+    env: Pick<AppBindings, "DB" | "EVENT_LOG" | "KV">,
     userId: string,
+    assemblyDocumentId: string,
     set: FastenerSet,
     parts: PartPlacement[],
     paths: (string[] | null)[],
@@ -61,6 +62,7 @@ export async function recordRunInserts(
                 fromList: false,
                 isQuickInsert: false,
                 source: UseSource.AUTO_ASSEMBLY,
+                targetDocumentId: assemblyDocumentId,
                 fasten: mated.has(index),
                 fastenable: true,
                 preselected: false,
@@ -73,8 +75,9 @@ export async function recordRunInserts(
 
 /** Each declared part or nut inserted is a use of its product, fastened once its mate is in. */
 export async function recordDeclaredInserts(
-    env: Pick<AppBindings, "DB" | "EVENT_LOG">,
+    env: Pick<AppBindings, "DB" | "EVENT_LOG" | "KV">,
     userId: string,
+    assemblyDocumentId: string,
     inserts: DeclaredInsert[],
     paths: (string[] | null)[],
     mated: Set<number>
@@ -97,6 +100,7 @@ export async function recordDeclaredInserts(
                           fromList: false,
                           isQuickInsert: false,
                           source: UseSource.FEATURESCRIPT_PARTS,
+                          targetDocumentId: assemblyDocumentId,
                           fasten: mated.has(index),
                           fastenable: true,
                           preselected: false,

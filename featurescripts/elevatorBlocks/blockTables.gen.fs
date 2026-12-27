@@ -159,7 +159,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulleyDiameter" : 0.732, "flangeDiameter" : 1.0625, "hardstops" : true, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Smooth Pulley, WCP Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1322 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulley" : "SMOOTH", "hardstops" : true, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Smooth Pulley, WCP Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1322 * kilogram }
                                 }
                             }
                         }
@@ -170,7 +170,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulleyDiameter" : 0.732, "flangeDiameter" : 1.0625, "hardstops" : false, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Smooth Pulley, Custom Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1145 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulley" : "SMOOTH", "hardstops" : false, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Smooth Pulley, Custom Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1145 * kilogram }
                                 }
                             }
                         }
@@ -181,7 +181,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulleyDiameter" : 0.732, "flangeDiameter" : 1.0625, "hardstops" : false, "fasteners" : false, "name" : "Elevator Belt-in-Tube Block (Smooth Pulley, No Hardstops or Fasteners)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1014 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulley" : "SMOOTH", "hardstops" : false, "fasteners" : false, "name" : "Elevator Belt-in-Tube Block (Smooth Pulley, No Hardstops or Fasteners)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1014 * kilogram }
                                 }
                             }
                         }
@@ -194,7 +194,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulleyDiameter" : 0.895, "flangeDiameter" : 1.09, "hardstops" : true, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Toothed Pulley, WCP Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.134 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulley" : "TOOTHED", "hardstops" : true, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Toothed Pulley, WCP Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.134 * kilogram }
                                 }
                             }
                         }
@@ -205,7 +205,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulleyDiameter" : 0.895, "flangeDiameter" : 1.09, "hardstops" : false, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Toothed Pulley, Custom Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1163 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulley" : "TOOTHED", "hardstops" : false, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (Toothed Pulley, Custom Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1163 * kilogram }
                                 }
                             }
                         }
@@ -216,7 +216,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulleyDiameter" : 0.895, "flangeDiameter" : 1.09, "hardstops" : false, "fasteners" : false, "name" : "Elevator Belt-in-Tube Block (Toothed Pulley, No Hardstops or Fasteners)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1032 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "pulley" : "TOOTHED", "hardstops" : false, "fasteners" : false, "name" : "Elevator Belt-in-Tube Block (Toothed Pulley, No Hardstops or Fasteners)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1032 * kilogram }
                                 }
                             }
                         }
@@ -229,7 +229,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "hardstops" : true, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (No Pulley, WCP Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.104 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "hardstops" : true, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (No Pulley, WCP Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.104 * kilogram }
                                 }
                             }
                         }
@@ -240,7 +240,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "hardstops" : false, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.112491 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "hardstops" : false, "fasteners" : true, "name" : "Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.112491 * kilogram }
                                 }
                             }
                         }
@@ -251,7 +251,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "hardstops" : false, "fasteners" : false, "name" : "Elevator Belt-in-Tube Block (No Pulley, No Hardstops or Fasteners)", "vendor" : "WCP", "partNumber" : "WCP-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.0732 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpBeltInTube", "hardstops" : false, "fasteners" : false, "name" : "Elevator Belt-in-Tube Block (No Pulley, No Hardstops or Fasteners)", "vendor" : "WCP", "partNumber" : "WCP-2113", "url" : "https://wcproducts.com/products/wcp-2113", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.0732 * kilogram }
                                 }
                             }
                         }
@@ -266,7 +266,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpAlignmentPin", "name" : "#10-32 x .156\" L Alignment Pin (Steel, Black Oxide)", "vendor" : "WCP", "partNumber" : "WCP-2115", "material" : "STEEL", "color" : "BLACK", "mass" : 0.000907185 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpAlignmentPin", "name" : "#10-32 x .156\" L Alignment Pin (Steel, Black Oxide)", "vendor" : "WCP", "partNumber" : "WCP-2115", "url" : "https://wcproducts.com/products/wcp-2115", "material" : "STEEL", "color" : "BLACK", "mass" : 0.000907185 * kilogram }
                                 }
                             }
                         }
@@ -281,7 +281,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpPlate", "name" : "Plate Bearing Block", "vendor" : "WCP", "partNumber" : "WCP-1458", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.0617 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpPlate", "name" : "Plate Bearing Block", "vendor" : "WCP", "partNumber" : "WCP-1458", "url" : "https://wcproducts.com/products/wcp-1458", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.0617 * kilogram }
                                 }
                             }
                         }
@@ -296,7 +296,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInline", "bearingDiameter" : 0.5, "bearingWidth" : 0.188, "spacerLength" : 0.125, "name" : "Elevator Bearing Block - Inline (1/2 in Bearings)", "vendor" : "WCP", "partNumber" : "WCP-0199", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1342 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInline", "bearingDiameter" : 0.5, "bearingWidth" : 0.188, "spacerLength" : 0.125, "underSpacer" : 0, "innerWashers" : 5, "outerWashers" : 5, "name" : "Elevator Bearing Block - Inline (1/2 in Bearings)", "vendor" : "WCP", "partNumber" : "WCP-0199", "url" : "https://wcproducts.com/products/wcp-0199", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.1342 * kilogram }
                                 }
                             }
                         }
@@ -305,7 +305,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInline", "bearingDiameter" : 0.625, "bearingWidth" : 0.196, "spacerLength" : 0.1875, "name" : "Elevator Bearing Block - Inline (5/8 in Bearings)", "vendor" : "WCP", "partNumber" : "WCP-0199", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.1386 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInline", "bearingDiameter" : 0.625, "bearingWidth" : 0.196, "spacerLength" : 0.1875, "underSpacer" : 0.0625, "innerWashers" : 5, "outerWashers" : 4, "name" : "Elevator Bearing Block - Inline (5/8 in Bearings)", "vendor" : "WCP", "partNumber" : "WCP-0199", "url" : "https://wcproducts.com/products/wcp-0199", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.1386 * kilogram }
                                 }
                             }
                         }
@@ -314,7 +314,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInline", "bearingDiameter" : 0.75, "bearingWidth" : 0.281, "spacerLength" : 0.25, "name" : "Elevator Bearing Block - Inline (3/4 in Bearings)", "vendor" : "WCP", "partNumber" : "WCP-0199", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.140614 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInline", "bearingDiameter" : 0.75, "bearingWidth" : 0.281, "spacerLength" : 0.25, "underSpacer" : 0.125, "innerWashers" : 1, "outerWashers" : 1, "name" : "Elevator Bearing Block - Inline (3/4 in Bearings)", "vendor" : "WCP", "partNumber" : "WCP-0199", "url" : "https://wcproducts.com/products/wcp-0199", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.140614 * kilogram }
                                 }
                             }
                         }
@@ -329,7 +329,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInlineClamping", "name" : "Elevator Bearing Block - Inline Clamping (WCP)", "vendor" : "WCP", "partNumber" : "WCP-0897", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.088 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpInlineClamping", "name" : "Elevator Bearing Block - Inline Clamping (WCP)", "vendor" : "WCP", "partNumber" : "WCP-0897", "url" : "https://wcproducts.com/products/wcp-0897", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.088 * kilogram }
                                 }
                             }
                         }
@@ -344,7 +344,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpClamping", "name" : "Elevator Bearing Block - Clamping (WCP)", "vendor" : "WCP", "partNumber" : "WCP-0323", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.0417305 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpClamping", "name" : "Elevator Bearing Block - Clamping (WCP)", "vendor" : "WCP", "partNumber" : "WCP-0323", "url" : "https://wcproducts.com/products/wcp-0323", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0417305 * kilogram }
                                 }
                             }
                         }
@@ -359,24 +359,24 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.LONG : {
                             ElevatorBlockTubePlug.YES : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.21875, "tubePlug" : true, "name" : "Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)", "vendor" : "WCP", "partNumber" : "WCP-1810", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.123831 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.21875, "tubePlug" : true, "name" : "Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)", "vendor" : "WCP", "partNumber" : "WCP-1810", "url" : "https://wcproducts.com/products/wcp-1810", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.123831 * kilogram }
                                 }
                             },
                             ElevatorBlockTubePlug.NO : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.21875, "tubePlug" : false, "name" : "Elevator Corner Bearing Block (Long Spacers)", "vendor" : "WCP", "partNumber" : "WCP-2072", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.107501 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.21875, "tubePlug" : false, "name" : "Elevator Corner Bearing Block (Long Spacers)", "vendor" : "WCP", "partNumber" : "WCP-2072", "url" : "https://wcproducts.com/products/wcp-2072", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.107501 * kilogram }
                                 }
                             }
                         },
                         ElevatorBlockSpacerLength.SHORT : {
                             ElevatorBlockTubePlug.YES : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.0625, "tubePlug" : true, "name" : "Elevator Corner Bearing Block (Built-in Tube Plug, Short Spacers)", "vendor" : "WCP", "partNumber" : "WCP-1810", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.123831 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.0625, "tubePlug" : true, "name" : "Elevator Corner Bearing Block (Built-in Tube Plug, Short Spacers)", "vendor" : "WCP", "partNumber" : "WCP-1810", "url" : "https://wcproducts.com/products/wcp-1810", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.123831 * kilogram }
                                 }
                             },
                             ElevatorBlockTubePlug.NO : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.0625, "tubePlug" : false, "name" : "Elevator Corner Bearing Block (Short Spacers)", "vendor" : "WCP", "partNumber" : "WCP-2072", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.107501 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildWcpCorner", "spacerLength" : 0.0625, "tubePlug" : false, "name" : "Elevator Corner Bearing Block (Short Spacers)", "vendor" : "WCP", "partNumber" : "WCP-2072", "url" : "https://wcproducts.com/products/wcp-2072", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.107501 * kilogram }
                                 }
                             }
                         }
@@ -393,14 +393,14 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.LONG : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildSdsBearingBlock", "spacerLength" : 0.21875, "name" : "Elevator Bearing Block (Long Spacers)", "vendor" : "SDS", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.117934 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildSdsBearingBlock", "spacerLength" : 0.21875, "name" : "Elevator Bearing Block (Long Spacers)", "vendor" : "SDS", "url" : "https://www.swervedrivespecialties.com/products/billet-elevator-bearing-block", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.117934 * kilogram }
                                 }
                             }
                         },
                         ElevatorBlockSpacerLength.SHORT : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildSdsBearingBlock", "spacerLength" : 0.0625, "name" : "Elevator Bearing Block (Short Spacers)", "vendor" : "SDS", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.113398 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildSdsBearingBlock", "spacerLength" : 0.0625, "name" : "Elevator Bearing Block (Short Spacers)", "vendor" : "SDS", "url" : "https://www.swervedrivespecialties.com/products/billet-elevator-bearing-block", "material" : "ALUMINUM", "color" : "LIGHT_GRAY", "mass" : 0.113398 * kilogram }
                                 }
                             }
                         }
@@ -417,10 +417,10 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.V2 : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildTtbBearingBlock", "nuts" : true, "headDiameter" : 0.4375, "headHeight" : 0.132, "name" : "Sliding Elevator Bearing Block V2", "vendor" : "ThriftyBot", "partNumber" : "TTB-ELEV-SLIDE", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0850486 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildTtbBearingBlock", "nuts" : true, "name" : "Sliding Elevator Bearing Block V2", "vendor" : "ThriftyBot", "partNumber" : "TTB-ELEV-SLIDE", "url" : "https://www.thethriftybot.com/products/sliding-elevator-bearing-block-kit", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0850486 * kilogram }
                                 },
                                 ElevatorBlockVersion.V1 : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildTtbBearingBlock", "nuts" : false, "headDiameter" : 0.375, "headHeight" : 0.098, "name" : "Sliding Elevator Bearing Block V1", "vendor" : "ThriftyBot", "partNumber" : "TTB-ELEV-SLIDE", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0743 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildTtbBearingBlock", "nuts" : false, "name" : "Sliding Elevator Bearing Block V1", "vendor" : "ThriftyBot", "partNumber" : "TTB-ELEV-SLIDE", "url" : "https://www.thethriftybot.com/products/sliding-elevator-bearing-block-kit", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0743 * kilogram }
                                 }
                             }
                         }
@@ -437,7 +437,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildRevBearingBlock", "name" : "Elevator Bearing Block (REV)", "vendor" : "REV", "partNumber" : "REV-20-2051", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.026 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildRevBearingBlock", "name" : "Elevator Bearing Block (REV)", "vendor" : "REV", "partNumber" : "REV-20-2051", "url" : "https://www.revrobotics.com/rev-20-2051-pk2/", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.026 * kilogram }
                                 }
                             }
                         }
@@ -452,7 +452,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildRevClamping", "name" : "Elevator Bearing Block - Clamping (REV)", "vendor" : "REV", "partNumber" : "REV-21-2636", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.033 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildRevClamping", "name" : "Elevator Bearing Block - Clamping (REV)", "vendor" : "REV", "partNumber" : "REV-21-2636", "url" : "https://www.revrobotics.com/Elevator-Bearing-Blocks/", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.033 * kilogram }
                                 }
                             }
                         }
@@ -467,8 +467,8 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NO : { "builder" : "buildRevMaxLiftFace", "mountingHardware" : false, "name" : "Elevator Bearing Block - MAXLift Face-Mount (REV)", "vendor" : "REV", "partNumber" : "REV-21-2634", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.086 * kilogram },
-                                    ElevatorBlockMountingHardware.YES : { "builder" : "buildRevMaxLiftFace", "mountingHardware" : true, "name" : "Elevator Bearing Block - MAXLift Face-Mount with Mounting Hardware (REV)", "vendor" : "REV", "partNumber" : "REV-21-2634", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0988 * kilogram }
+                                    ElevatorBlockMountingHardware.NO : { "builder" : "buildRevMaxLiftFace", "mountingHardware" : false, "name" : "Elevator Bearing Block - MAXLift Face-Mount (REV)", "vendor" : "REV", "partNumber" : "REV-21-2634", "url" : "https://www.revrobotics.com/MAXLift-Bearing-Blocks/", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.086 * kilogram },
+                                    ElevatorBlockMountingHardware.YES : { "builder" : "buildRevMaxLiftFace", "mountingHardware" : true, "name" : "Elevator Bearing Block - MAXLift Face-Mount with Mounting Hardware (REV)", "vendor" : "REV", "partNumber" : "REV-21-2634", "url" : "https://www.revrobotics.com/MAXLift-Bearing-Blocks/", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.0988 * kilogram }
                                 }
                             }
                         }
@@ -483,7 +483,7 @@ export const ELEVATOR_BLOCKS = {
                         ElevatorBlockSpacerLength.NONE : {
                             ElevatorBlockTubePlug.NONE : {
                                 ElevatorBlockVersion.NONE : {
-                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildRevMaxLiftEnd", "name" : "Elevator Bearing Block - MAXLift End-Mount (REV)", "vendor" : "REV", "partNumber" : "REV-21-2618", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.1 * kilogram }
+                                    ElevatorBlockMountingHardware.NONE : { "builder" : "buildRevMaxLiftEnd", "name" : "Elevator Bearing Block - MAXLift End-Mount (REV)", "vendor" : "REV", "partNumber" : "REV-21-2618", "url" : "https://www.revrobotics.com/MAXLift-Bearing-Blocks/", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 0.1 * kilogram }
                                 }
                             }
                         }

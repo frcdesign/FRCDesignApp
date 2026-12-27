@@ -1,8 +1,9 @@
 import { eq, sql } from "drizzle-orm";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { insertables, users } from "../../db/schema";
+import { insertables, savedParts, users } from "../../db/schema";
 import {
+    userStats,
     dailyAppOpens,
     dailyConfigurationMetrics,
     dailyFeatureUsers,
@@ -49,7 +50,8 @@ import {
     type InsertableReportOut,
     type LibraryHealthCounts,
     type PartUsageOut,
-    type AutoAssemblyUsageOut
+    type AutoAssemblyUsageOut,
+    type DistributionsOut
 } from "./contract";
 import { trackAssemblyCheck, trackAssemblyRun } from "./tracking";
 import * as FastenerSets from "../auto-assembly/fastener-set";
@@ -1502,15 +1504,15 @@ describe("analytics routes", () => {
             vi.spyOn(FastenerSets, "getFastenerSet").mockResolvedValue(
                 FASTENER_SET
             );
-            await trackAssemblyRun(env, TEST_USER_ID, run);
-            await trackAssemblyRun(env, TEST_USER_ID, {
+            await trackAssemblyRun(env, TEST_USER_ID, "assembly-doc", run);
+            await trackAssemblyRun(env, TEST_USER_ID, "assembly-doc", {
                 ...run,
                 pickMethod: PickMethod.EXISTING_SCREWS,
                 end: RunEnd.PARTIAL,
                 maxThreadDepth: 0.25,
                 replaced: 1
             });
-            await trackAssemblyRun(env, TEST_USER_ID, {
+            await trackAssemblyRun(env, TEST_USER_ID, "assembly-doc", {
                 ...run,
                 end: RunEnd.NOTHING_TO_FASTEN,
                 holes: { [HoleResult.NO_FIT]: 2 },
@@ -1554,20 +1556,28 @@ describe("analytics routes", () => {
                 kind: ProblemKind.NO_FIT,
                 severity: ProblemSeverity.ERROR
             });
-            await trackAssemblyCheck(authedContext(TEST_USER_ID), {
-                problems: [
-                    pick(1),
-                    pick(2),
-                    {
-                        pick: "assembly|pick-3",
-                        kind: ProblemKind.ALREADY_FASTENED,
-                        severity: ProblemSeverity.WARNING
-                    }
-                ]
-            });
-            await trackAssemblyCheck(authedContext("someone-else"), {
-                problems: [pick(1)]
-            });
+            await trackAssemblyCheck(
+                authedContext(TEST_USER_ID),
+                "assembly-doc",
+                {
+                    problems: [
+                        pick(1),
+                        pick(2),
+                        {
+                            pick: "assembly|pick-3",
+                            kind: ProblemKind.ALREADY_FASTENED,
+                            severity: ProblemSeverity.WARNING
+                        }
+                    ]
+                }
+            );
+            await trackAssemblyCheck(
+                authedContext("someone-else"),
+                "assembly-doc",
+                {
+                    problems: [pick(1)]
+                }
+            );
 
             const body = await get();
             expect(body.checkProblems).toMatchObject({
@@ -1623,6 +1633,52 @@ describe("analytics routes", () => {
                 errorCount: 1,
                 healthyItems: 1
             });
+        });
+
+        it("spreads uses and favorites across everybody who used a part", async () => {
+            await seedPartStudio(db);
+            const seen = new Date();
+            const stats = (
+                userId: string,
+                libraryId: LibraryId,
+                useCount: number
+            ) =>
+                db.insert(userStats).values({
+                    userId,
+                    libraryId,
+                    useCount,
+                    firstSeenAt: seen,
+                    lastSeenAt: seen
+                });
+            await stats("user-a", LibraryId.FRC_DESIGN_LIB, 3);
+            await stats("user-a", LibraryId.CONFIG_LIB, 4);
+            await stats("user-b", LibraryId.FRC_DESIGN_LIB, 1);
+            await db
+                .insert(users)
+                .values({ id: "user-a" })
+                .onConflictDoNothing();
+            await db.insert(savedParts).values({
+                userId: "user-a",
+                libraryId: TEST_LIBRARY_ID,
+                insertableId: TEST_PART_STUDIO_ID,
+                name: "Part"
+            });
+
+            const res = await anonymousGet(
+                "/api/analytics/overview/distributions"
+            );
+            const body: DistributionsOut = await res.json();
+
+            expect(body.users).toBe(2);
+            // user-a's 7 uses across both libraries, user-b's 1
+            expect(body.usesPerUser.bins).toEqual([
+                { from: 1, to: 2, count: 1 },
+                { from: 2, to: 5, count: 0 },
+                { from: 5, to: 10, count: 1 }
+            ]);
+            expect(body.savedPerUser.bins.map((bin) => bin.count)).toEqual([
+                1, 1
+            ]);
         });
 
         it("counts the visible parts by kind on the overview", async () => {

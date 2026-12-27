@@ -1,0 +1,56 @@
+/* As wide as the window, so that there's room to zoom a narrow picture. */
+.frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--mantine-color-default-border);
+}
+
+.zoomed {
+    transform-origin: 0 0;
+}
+
+/* As big as the canvas in it, for the text box to be placed on. */
+.picture {
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.canvas {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 13rem);
+    cursor: crosshair;
+    touch-action: none;
+
+    &[data-tool="text"] {
+        cursor: text;
+    }
+
+    &[data-panning="true"] {
+        cursor: grabbing;
+    }
+}
+
+@media (max-height: 500px) and (pointer: coarse) {
+    .canvas {
+        max-height: calc(100dvh - 8.5rem);
+    }
+}
+
+.fit {
+    position: absolute;
+    right: var(--mantine-spacing-xs);
+    bottom: var(--mantine-spacing-xs);
+}
+
+.text {
+    position: absolute;
+    width: 14rem;
+    transform: translateY(-50%);
+    transform-origin: 0 0;
+}
+
+.swatch {
+    cursor: pointer;
+}
