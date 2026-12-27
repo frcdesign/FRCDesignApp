@@ -71,7 +71,7 @@ command that publishes to it, and each side's `features/agents/` and
 ## Decisions
 
 - **Examples are built, not committed or uploaded.** They always match the
-  parts and checks they ship with, for about a minute of each build. Each file has
+  parts and checks they ship with, for a few minutes of a build that changes one. Each file has
   to stay under the 25 MiB Cloudflare allows a static asset.
 - **Published by a command.** What builds an assembly is the plugin that wrote it.
   An agent someone connected publishes as them. An upload key needs nobody signed
