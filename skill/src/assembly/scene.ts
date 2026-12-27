@@ -21,6 +21,8 @@ export type PartCategory =
 
 export interface SceneModel {
     name: string;
+    /** The same in every version for the same thing. Absent where an older command published it. */
+    shape?: string;
     vendor?: string;
     partNumber?: string;
     url?: string;

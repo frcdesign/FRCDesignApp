@@ -17,6 +17,7 @@ export const MAX_STUDIO_BYTES = 150_000_000;
 export const MAX_STORED_BYTES = 2_000_000_000;
 export const MAX_STUDIO_VERSIONS = 1000;
 export const MAX_VERSION_NAME_LENGTH = 80;
+export const MAX_VERSION_NOTE_LENGTH = 1000;
 export const MAX_SOURCE_FILES = 500;
 
 export const MAX_STUDIO_COMMENTS = 1000;
@@ -84,6 +85,8 @@ export interface PublishIn extends StudioManifest, PublishBase {
     source: StudioSource;
     /** The version's. */
     name?: string;
+    /** What changed since the last version, and why. */
+    note?: string;
 }
 
 /** One of a robot's versions. */
@@ -93,6 +96,8 @@ export interface StudioVersion {
     name?: string;
     /** When it was made, in ISO 8601. */
     at: string;
+    /** What changed in it and why, in the words of whoever published it. */
+    note?: string;
 }
 
 /** `GET /api/studios/:studioId/versions`, and what each change to them answers. */
@@ -106,6 +111,17 @@ export interface StudioVersionOut extends StudioVersion {
     documents: StudioDocument[];
     /** Absent for one published before these were kept. */
     source?: StudioSource;
+}
+
+/** `GET /api/studios/:studioId/compare?from=1&to=2`. */
+export interface ComparedVersionsOut {
+    from: ComparedVersion;
+    to: ComparedVersion;
+}
+
+export interface ComparedVersion extends StudioVersion {
+    /** The top assembly, which has every part. */
+    document: StudioDocument;
 }
 
 /** `POST /api/studios/:studioId/versions`: a new version, the same as an earlier one. */
@@ -162,6 +178,8 @@ export interface StudioOut extends StudioSummary {
     documents: StudioDocument[];
     /** Whether the caller is on its team, or an admin if it's an example, who alone read its comments and write them. */
     canComment: boolean;
+    /** The number of the one that's shown, for its team alone. */
+    version?: number;
     /** What its managers can change; absent for everybody else. */
     manage?: {
         /** What opens it for whoever has the link; absent while there's none. */
@@ -227,5 +245,7 @@ export interface AgentRobot {
     team?: FirstTeam;
     isPublished: boolean;
     openComments: number;
+    /** When the team last wrote something no AI has answered, in ISO 8601. */
+    askedAt?: string;
     url: string;
 }

@@ -2,6 +2,7 @@ import { Badge, Menu, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import {
     ArrowCounterClockwiseIcon,
+    ClockCounterClockwiseIcon,
     CubeIcon,
     PencilSimpleIcon,
     TrashIcon
@@ -84,14 +85,15 @@ function VersionRow(props: VersionRowProps): ReactNode {
     const label = versionLabel(version);
     const when = formatTimeAgo(Date.parse(at));
 
-    const open = (shown: number | undefined) => {
+    const show = (search: { version?: number; compare?: number }) => {
         modal.close();
         void navigate({
             to: `${STUDIO_URL}/$studioId`,
             params: { studioId },
-            search: { version: shown }
+            search
         });
     };
+    const open = (shown: number | undefined) => show({ version: shown });
     const confirmDelete = () =>
         modals.openConfirmModal({
             title: m.studioVersionDelete(),
@@ -146,6 +148,14 @@ function VersionRow(props: VersionRowProps): ReactNode {
                     >
                         {m.studioVersionOpen()}
                     </Menu.Item>
+                    {!isCurrent && (
+                        <Menu.Item
+                            leftSection={<ClockCounterClockwiseIcon />}
+                            onClick={() => show({ compare: number })}
+                        >
+                            {m.studioVersionCompare()}
+                        </Menu.Item>
+                    )}
                     {canManage && (
                         <Menu.Item
                             leftSection={<PencilSimpleIcon />}

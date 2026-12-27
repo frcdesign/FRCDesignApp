@@ -86,6 +86,13 @@ const NUDGE = 1e-2;
 /** How many pixels across each point of a screenshot that knows its part is. */
 const SEEN_STEP = 2;
 
+/** How a part is told apart from the rest. */
+export interface Tint {
+    color: string;
+    /** Whether it's see-through, for what's in its place now to show. */
+    isFaint: boolean;
+}
+
 export interface StageColors extends CubeColors, GuideColors {
     selected: string;
     handle: string;
@@ -100,6 +107,10 @@ export interface Shown {
     hidden: ReadonlySet<string>;
     /** Whether the rest is see-through, for what's selected to show behind it. */
     isGhosted: boolean;
+    /** Whether nothing can be dragged. */
+    isFixed?: boolean;
+    /** Those drawn in one color, unless they're selected. */
+    tints?: ReadonlyMap<string, Tint>;
 }
 
 export type Moved = Readonly<Record<string, number>>;
@@ -199,6 +210,11 @@ export class AssemblyStage {
         transparent: true,
         opacity: 0.35
     });
+    /** By their tint, each made once. */
+    private readonly tinted = new Map<
+        string,
+        [MeshStandardMaterial, LineBasicMaterial]
+    >();
     private readonly raycaster = new Raycaster();
     private models: Group[] = [];
     /** The models still held by a placeholder, by index, and where their meshes will be. */
@@ -357,12 +373,15 @@ export class AssemblyStage {
                 !shown.hidden.has(part.id) &&
                 part.placed[shown.pose] !== undefined;
             const isSelected = shown.selected.has(part.id);
+            const tint = shown.tints?.get(part.id);
             for (const [child, material] of own) {
                 const [face, edge] = isSelected
                     ? [this.selectedFace, this.selectedEdge]
-                    : shown.isGhosted
-                      ? [this.ghostFace, this.ghostEdge]
-                      : [material, material];
+                    : tint
+                      ? this.tintedAs(tint)
+                      : shown.isGhosted
+                        ? [this.ghostFace, this.ghostEdge]
+                        : [material, material];
                 (child as Mesh).material =
                     child instanceof LineSegments ? edge : face;
             }
@@ -371,6 +390,31 @@ export class AssemblyStage {
         if (!this.drag?.isMoving) this.goTo(this.goalOf(shown), !before);
         this.handles.show(this.handlesOn(shown));
         this.queue();
+    }
+
+    private tintedAs({ color, isFaint }: Tint) {
+        const key = `${color} ${isFaint}`;
+        const found = this.tinted.get(key);
+        if (found) return found;
+        const look = {
+            color: threeColor(color),
+            transparent: isFaint,
+            depthWrite: !isFaint
+        };
+        const made: [MeshStandardMaterial, LineBasicMaterial] = [
+            new MeshStandardMaterial({
+                ...look,
+                opacity: isFaint ? 0.3 : 1,
+                roughness: 0.5,
+                polygonOffset: true,
+                polygonOffsetFactor: 1,
+                polygonOffsetUnits: 1
+            }),
+            new LineBasicMaterial({ ...look, opacity: isFaint ? 0.6 : 1 })
+        ];
+        made[1].color.multiplyScalar(0.5);
+        this.tinted.set(key, made);
+        return made;
     }
 
     private goalOf({ pose, moved }: Shown): Position {
@@ -390,12 +434,12 @@ export class AssemblyStage {
     }
 
     /** A handle for each way that everything picked moves together. */
-    private handlesOn({ selected }: Shown): Handle[] {
+    private handlesOn({ selected, isFixed }: Shown): Handle[] {
         const { motion, mechanism, position } = this;
         const picked = this.parts.filter(
             ({ part, object }) => object.visible && selected.has(part.id)
         );
-        if (!motion || picked.length === 0) return [];
+        if (!motion || isFixed || picked.length === 0) return [];
         const [first, ...others] = picked.map(({ part }) =>
             part.place ? mechanism.driversOf(part.place) : []
         );
@@ -604,6 +648,9 @@ export class AssemblyStage {
         this.selectedEdge.dispose();
         this.ghostFace.dispose();
         this.ghostEdge.dispose();
+        for (const materials of this.tinted.values()) {
+            materials.forEach((material) => material.dispose());
+        }
         this.renderer.dispose();
         this.renderer.forceContextLoss();
         this.renderer.domElement.remove();
@@ -835,7 +882,8 @@ export class AssemblyStage {
     }
 
     private takePart(event: PointerEvent): void {
-        if (!this.motion || this.cubeView(event)) return;
+        if (!this.motion || this.shown?.isFixed) return;
+        if (this.cubeView(event)) return;
         const hit = this.hitAt(event.offsetX, event.offsetY);
         const place = this.parts.find(({ part }) => part.id === hit?.id)?.part
             .place;

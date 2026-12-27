@@ -8,7 +8,6 @@ import {
     Loader,
     LoadingOverlay,
     Progress,
-    SegmentedControl,
     Select,
     Tabs,
     Text,
@@ -21,7 +20,11 @@ import {
     useSessionStorage,
     useWindowEvent
 } from "@mantine/hooks";
-import { ChatCircleIcon, CornersOutIcon } from "@phosphor-icons/react";
+import {
+    ChatCircleIcon,
+    ClockCounterClockwiseIcon,
+    CornersOutIcon
+} from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type {
@@ -50,7 +53,7 @@ import {
     instanceTree,
     rowsWithin
 } from "../instance-tree";
-import { DEFAULT_MOUSE_CONTROLS } from "../mouse-controls";
+import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
 import { type CommentDraft, CommentWindow } from "./comment-window";
@@ -60,6 +63,7 @@ import { InstanceList } from "./instance-list";
 import { PartMenuItems, SpaceMenuItems } from "./menu-items";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
+import { PosePicker } from "./pose-picker";
 import { ViewOptions } from "./view-options";
 import { ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
@@ -82,8 +86,17 @@ interface AssemblyViewerProps {
     onOpen: (file: string) => void;
     /** None where comments can't be kept. */
     comments?: CommentStore;
+    /** None where there's nothing to compare it with. */
+    versions?: VersionsShown;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
+}
+
+/** Which version is shown, and how to compare it with one before. */
+export interface VersionsShown {
+    version: number;
+    /** With the last one before, unless another is named. */
+    onCompare: (from: number) => void;
 }
 
 const NONE: ReadonlySet<string> = new Set();
@@ -98,7 +111,7 @@ interface MenuTarget {
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
-    const { packs, documents, onOpen, comments, notice } = props;
+    const { packs, documents, onOpen, comments, versions, notice } = props;
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
@@ -122,10 +135,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         isOnPart: false
     });
     const [chosenCategory, setChosenCategory] = useState<PartCategory>();
-    const [mouse, setMouse] = useLocalStorage({
-        key: "assembly-viewer-mouse",
-        defaultValue: DEFAULT_MOUSE_CONTROLS
-    });
+    const [mouse, setMouse] = useMouseControls();
     const [guides, setGuides] = useLocalStorage({
         key: "assembly-viewer-guides",
         defaultValue: DEFAULT_GUIDES,
@@ -213,15 +223,17 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         const others = [...hidden].filter((id) => !ids.includes(id));
         setHidden(new Set(isHidden ? [...others, ...ids] : others));
     };
-    const showFindings = (findings: Finding[]) => {
-        const [{ pose: findingPose }] = findings;
-        const names = [...new Set(findings.flatMap(({ parts }) => parts))];
+    const showParts = (names: string[]) => {
         const ids = partsOf(parts, names).map(({ id }) => id);
         select(ids);
         setIsGhosted(ids.length > 0);
         setHiddenParts(ids, false);
-        showPose(findingPose ?? scene.poses[0]);
         if (ids.length) canvasRef.current?.fit(new Set(ids));
+    };
+    const showFindings = (findings: Finding[]) => {
+        const [{ pose: findingPose }] = findings;
+        showPose(findingPose ?? scene.poses[0]);
+        showParts([...new Set(findings.flatMap(({ parts }) => parts))]);
     };
     const showCategory = (value: PartCategory | undefined) => {
         const ids = parts
@@ -338,10 +350,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
 
     const mass = formatMass(grams, units);
     const come = packs?.filter((pack) => pack !== undefined).length ?? 0;
-    const poses = scene.poses.map((value) => ({
-        value,
-        label: value === "start" ? m.assemblyViewerPoseStart() : value
-    }));
     return (
         <ViewerLayout
             list={
@@ -518,6 +526,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     store={comments}
                                     active={activeComment}
                                     onShow={showComment}
+                                    onShowParts={showParts}
+                                    versions={versions}
                                 />
                             </Tabs.Panel>
                         )}
@@ -554,29 +564,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         />
                     </ViewerMenu>
                     <div className={styles.controls}>
-                        {(scene.poses.length > 1 || moved) &&
-                            (isPhone ? (
-                                <Select
-                                    top={0}
-                                    left={0}
-                                    w="9rem"
-                                    value={moved ? null : pose}
-                                    placeholder={m.assemblyViewerMoved()}
-                                    onChange={(value) =>
-                                        value && showPose(value)
-                                    }
-                                    data={poses}
-                                    allowDeselect={false}
-                                />
-                            ) : (
-                                <SegmentedControl
-                                    top={0}
-                                    left={0}
-                                    value={moved ? "" : pose}
-                                    onChange={showPose}
-                                    data={poses}
-                                />
-                            ))}
+                        <PosePicker
+                            poses={scene.poses}
+                            pose={moved ? undefined : pose}
+                            onChange={showPose}
+                        />
                         <div className={styles.dock}>
                             {/* A phone has no room for both */}
                             {!(isPhone && isCommenting) && (
@@ -599,6 +591,25 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 onClick={comment}
                                             >
                                                 <ChatCircleIcon
+                                                    size={IconSize.MEDIUM}
+                                                />
+                                            </ActionIcon>
+                                        </Tooltip>
+                                    )}
+                                    {versions && (
+                                        <Tooltip
+                                            label={m.assemblyViewerCompare()}
+                                        >
+                                            <ActionIcon
+                                                variant="default"
+                                                size="lg"
+                                                onClick={() =>
+                                                    versions.onCompare(
+                                                        versions.version - 1
+                                                    )
+                                                }
+                                            >
+                                                <ClockCounterClockwiseIcon
                                                     size={IconSize.MEDIUM}
                                                 />
                                             </ActionIcon>

@@ -18,6 +18,7 @@ import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
 import { STUDIO_URL } from "../navigation";
+import { CompareVersions } from "./compare-versions";
 import { openShare } from "../open-modals";
 import {
     usePackQueries,
@@ -34,16 +35,41 @@ interface HostedRobotProps {
     link: string | undefined;
     /** An earlier version to show in place of the newest. */
     version?: number;
+    /** The version to show what's changed since. */
+    compare?: number;
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
-    const { studio, link, version } = props;
+    const { studio, link, version, compare } = props;
+    const navigate = useNavigate();
+    const showCompared = (from?: number) =>
+        void navigate({
+            to: `${STUDIO_URL}/$studioId`,
+            params: { studioId: studio.id },
+            search: { link, compare: from }
+        });
+    if (compare !== undefined) {
+        return (
+            <CompareVersions
+                studioId={studio.id}
+                link={link}
+                from={compare}
+                onClose={() => showCompared()}
+            />
+        );
+    }
     if (version !== undefined) {
         return <EarlierVersion studio={studio} number={version} />;
     }
     if (studio.documents.length > 0) {
-        return <PublishedRobot studio={studio} link={link} />;
+        return (
+            <PublishedRobot
+                studio={studio}
+                link={link}
+                onCompare={showCompared}
+            />
+        );
     }
     return (
         <PageNotice
@@ -115,11 +141,13 @@ interface PublishedRobotProps {
     studio: StudioOut;
     link: string | undefined;
     notice?: ReactNode;
+    /** Shows what changed since a version; absent where there's no other to compare with. */
+    onCompare?: (from: number) => void;
 }
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
-    const { studio, link, notice } = props;
-    const { id, documents } = studio;
+    const { studio, link, notice, onCompare } = props;
+    const { id, documents, version } = studio;
     const [file, setFile] = useState(documents[0].file);
     const asked =
         documents.find((document) => document.file === file) ?? documents[0];
@@ -147,6 +175,11 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             opening={sceneQuery.isPlaceholderData ? asked.file : undefined}
             onOpen={setFile}
             comments={comments}
+            versions={
+                onCompare && version !== undefined && version > 1
+                    ? { version, onCompare }
+                    : undefined
+            }
             notice={
                 isError ? (
                     <Callout

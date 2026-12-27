@@ -10,6 +10,7 @@ import { EventType } from "../analytics/usage";
 import { getRequiredParam } from "../teams/guards";
 import {
     MAX_VERSION_NAME_LENGTH,
+    type ComparedVersionsOut,
     type NewVersionIn,
     type StudioVersionsOut,
     type VersionNameIn
@@ -28,6 +29,7 @@ import {
     getVersion,
     listVersions,
     nameVersion,
+    toComparedVersion,
     toVersionOut
 } from "./versions";
 
@@ -44,6 +46,11 @@ const newVersion: z.ZodType<NewVersionIn> = z.object({
 
 const versionNameIn: z.ZodType<VersionNameIn> = z.object({
     name: versionName
+});
+
+const comparedVersions = z.object({
+    from: z.coerce.number().int().positive(),
+    to: z.coerce.number().int().positive()
 });
 
 /** The same routes for people and their agents. */
@@ -65,6 +72,27 @@ export function versionRoutes(
 
     routes.get(`${base}/versions/:number`, guard, async (c) =>
         c.json(toVersionOut(await named(c, await requireTeamStudio(c))))
+    );
+
+    routes.get(
+        `${base}/compare`,
+        guard,
+        validate("query", comparedVersions),
+        async (c) => {
+            const { id, teamId } = await requireTeamStudio(c);
+            const { from, to } = c.req.valid("query");
+            const db = getDb(c.env.DB);
+            const [older, newer] = await Promise.all([
+                getVersion(db, id, from),
+                getVersion(db, id, to)
+            ]);
+            const userId = await c.var.getUserId();
+            await trackStudio(c, EventType.STUDIO_COMPARE, userId, teamId);
+            return c.json({
+                from: toComparedVersion(older),
+                to: toComparedVersion(newer)
+            } satisfies ComparedVersionsOut);
+        }
     );
 
     routes.post(

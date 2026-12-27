@@ -85,6 +85,12 @@ command that publishes to it, and each side's `features/agents/` and
   be right and not fit together, which only building it again finds.
 - **A file no version needs is kept for an hour**, so a publish under way keeps what
   it has sent.
+- **Versions are compared where they're shown**, by the browser or the command,
+  from the two scenes. A part is the same if what made it is, not its mesh, so a
+  new release of the plugin doesn't change every part.
+- **Agents ask, and aren't told.** Each asks for its robots every so often while
+  it listens. Its computer can't be reached from outside, and the answer is one small
+  query.
 - **One file to each assembly inside, not one for the robot.** Opening one reads
   it alone, and publishing sends only those that changed.
 - **Meshes are apart from the assemblies, in packs.** They're nearly all of a robot's

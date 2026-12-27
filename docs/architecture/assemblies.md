@@ -32,6 +32,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - The local viewer listens on this computer alone, and answers only requests made
   to it by that name, so no website can read a team's design. It saves only what
   its own page sends.
+- An agent never resolves a question or an idea that a person wrote, wherever
+  it's kept. Whoever asked decides if they understand, or what to do.
 - One module, `motion.ts`, says where everything goes as it moves. The checks and the
   viewer both use it, so a part is dragged to where its pose would be checked.
 - Dragging never changes the file. What was dragged goes only into comments.
@@ -44,6 +46,13 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 
 - **Comments are a file each, beside the design.** Two people commenting
   at once don't conflict, and they reach teammates and agents as the design does.
+- **How to answer a comment is said with the comment**, by its type, since an
+  agent reads the skill long before.
+- **Picking an option only starts a reply.** Whoever picks it says why, which is
+  where they learn something.
+- **Listening is a command that ends.** An agent only sees what a command says
+  once it's done, and most are woken by one ending. What waits for an agent is any
+  open comment the team wrote on last, so nothing is lost while none listens.
 - **People pick a comment's parts, and a drawing doesn't.** What's under a drawing
   goes to the agent apart, as `drawnOn`, since a stroke crosses parts nobody
   meant.

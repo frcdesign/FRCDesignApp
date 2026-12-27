@@ -120,6 +120,7 @@ export async function serveViewer(
         const path = pathOf(file);
         return commentsIn(loader.load(path), path).map(({ path, ...each }) => ({
             ...each,
+            folder: undefined,
             file: fileOf(path)
         }));
     };

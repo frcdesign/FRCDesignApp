@@ -1,5 +1,6 @@
 /** What a new comment and a reply may hold, wherever they're kept. A leaf: the app's server reads it too. */
 import { z } from "zod";
+import { COMMENT_TYPES } from "./comment.ts";
 
 const point = z.tuple([z.number(), z.number(), z.number()]);
 
@@ -17,16 +18,35 @@ export const about = {
         })
         .optional()
 };
+export const commentType = z.enum(COMMENT_TYPES);
+
+/** Two at least, since one is a proposal, which its words can say. */
+export const extras = {
+    parts: z.array(z.string()).max(100).optional(),
+    options: z
+        .array(z.string().trim().min(1).max(1000))
+        .min(2)
+        .max(4)
+        .optional()
+};
 const text = z.string().trim().min(1).max(10_000);
 
 export const newComment = z.strictObject({
     ...about,
     text,
+    type: commentType.optional(),
     /** A PNG, in base 64. */
     picture: z.string().optional()
 });
 
-export const reply = z.strictObject({
-    text: text.optional(),
-    status: z.enum(["open", "resolved"]).optional()
-});
+export const reply = z
+    .strictObject({
+        text: text.optional(),
+        status: z.enum(["open", "resolved"]).optional(),
+        ...extras
+    })
+    .refine(
+        ({ text, parts, options }) => text || !(parts || options),
+        "Parts and options go with a reply's words"
+    );
+export type Reply = z.infer<typeof reply>;

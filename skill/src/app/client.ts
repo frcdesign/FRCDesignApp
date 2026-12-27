@@ -28,7 +28,7 @@ export function senderTo(origin: string, key: string): Send {
                 ...(body !== undefined && { "content-type": type })
             }
         }).catch((error: Error) => {
-            throw new PartsError(
+            throw new Unreachable(
                 `${origin} can't be reached: ${error.message}`
             );
         });
@@ -49,6 +49,8 @@ export async function ask<T>(
     const response = await send(method, path, body && JSON.stringify(body));
     return (await response.json()) as T;
 }
+
+export class Unreachable extends PartsError {}
 
 export class AppRefusal extends PartsError {
     readonly status: number;

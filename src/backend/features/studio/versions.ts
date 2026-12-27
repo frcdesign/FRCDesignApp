@@ -1,9 +1,10 @@
 /** A hosted robot's versions. Its row in `studios` always shows the newest. */
-import { and, count, desc, eq, sql } from "drizzle-orm";
+import { and, count, desc, eq, type SQL, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { Db } from "../../db/client";
 import { type ApiError, handledError } from "../../lib/api-error";
 import {
+    type ComparedVersion,
     MAX_STUDIO_VERSIONS,
     type StudioManifest,
     type StudioSource,
@@ -12,6 +13,11 @@ import {
 } from "./contract";
 import { studios, studioVersions } from "./schema";
 
+/** Null before a robot's first, read as it's written. */
+export function newestNumber(studioId: string): SQL<number | null> {
+    return sql`(select max(${studioVersions.number}) from ${studioVersions} where ${studioVersions.studioId} = ${studioId})`;
+}
+
 type VersionRow = typeof studioVersions.$inferSelect;
 
 /** The newest first. */
@@ -19,9 +25,9 @@ export async function listVersions(
     db: Db,
     studioId: string
 ): Promise<StudioVersion[]> {
-    const { number, name, createdAt } = studioVersions;
+    const { number, name, note, createdAt } = studioVersions;
     const rows = await db
-        .select({ number, name, createdAt })
+        .select({ number, name, note, createdAt })
         .from(studioVersions)
         .where(eq(studioVersions.studioId, studioId))
         .orderBy(desc(number));
@@ -31,9 +37,15 @@ export async function listVersions(
 function toVersion({
     number,
     name,
+    note,
     createdAt
-}: Pick<VersionRow, "number" | "name" | "createdAt">): StudioVersion {
-    return { number, name: name ?? undefined, at: createdAt.toISOString() };
+}: Pick<VersionRow, "number" | "name" | "note" | "createdAt">): StudioVersion {
+    return {
+        number,
+        name: name ?? undefined,
+        at: createdAt.toISOString(),
+        note: note ?? undefined
+    };
 }
 
 export function toVersionOut(version: VersionRow): StudioVersionOut {
@@ -44,8 +56,12 @@ export function toVersionOut(version: VersionRow): StudioVersionOut {
     };
 }
 
+export function toComparedVersion(version: VersionRow): ComparedVersion {
+    return { ...toVersion(version), document: version.manifest.documents[0] };
+}
+
 /** The newest without a number. */
-async function findVersion(
+export async function findVersion(
     db: Db,
     studioId: string,
     number?: number
@@ -111,6 +127,7 @@ interface NewVersion {
     source: StudioSource | null;
     files: string[];
     name: string | undefined;
+    note?: string;
     userId: string;
 }
 
@@ -118,7 +135,7 @@ interface NewVersion {
 export async function addVersion(
     db: Db,
     studioId: string,
-    { manifest, source, files, name, userId }: NewVersion
+    { manifest, source, files, name, note, userId }: NewVersion
 ): Promise<number> {
     const kept = await db
         .select({ value: count() })
@@ -142,6 +159,7 @@ export async function addVersion(
                 studioId,
                 number,
                 name,
+                note,
                 createdBy: userId,
                 createdAt,
                 manifest,

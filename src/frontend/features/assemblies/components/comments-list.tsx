@@ -1,6 +1,8 @@
 import {
+    Anchor,
     Badge,
     Button,
+    Card,
     Divider,
     Group,
     Image,
@@ -9,16 +11,22 @@ import {
     Text,
     Textarea
 } from "@mantine/core";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import type {
     CommentMessage,
     PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { showErrorToast } from "../../../lib/notifications";
-import { FontWeight, StatusColor } from "../../../lib/style-constants";
+import {
+    CATEGORY_COLOR,
+    FontWeight,
+    StatusColor
+} from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { commentTypeName } from "../comment-type-name";
 import type { CommentReply, CommentStore } from "../comments";
+import type { VersionsShown } from "./assembly-viewer";
 
 interface CommentsListProps {
     store: CommentStore;
@@ -26,10 +34,13 @@ interface CommentsListProps {
     active?: string;
     /** Shows a comment and its parts, or none. */
     onShow: (comment: PlacedComment | undefined) => void;
+    /** Shows the parts a reply is about. */
+    onShowParts: (names: string[]) => void;
+    versions?: VersionsShown;
 }
 
 export function CommentsList(props: CommentsListProps): ReactNode {
-    const { store, active, onShow } = props;
+    const { store, active, onShow, onShowParts, versions } = props;
     const open = store.comments.filter(({ status }) => status === "open");
     const resolved = store.comments.filter(
         ({ status }) => status === "resolved"
@@ -57,6 +68,13 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                             </Badge>
                         )
                     }
+                    rightSection={
+                        comment.type !== "change" && (
+                            <Badge variant="light" color={CATEGORY_COLOR}>
+                                {commentTypeName(comment.type)}
+                            </Badge>
+                        )
+                    }
                     styles={{
                         description: {
                             overflow: "hidden",
@@ -66,7 +84,14 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                     }}
                     onClick={() => onShow(isActive ? undefined : comment)}
                 />
-                {isActive && <Thread store={store} comment={comment} />}
+                {isActive && (
+                    <Thread
+                        store={store}
+                        comment={comment}
+                        onShowParts={onShowParts}
+                        versions={versions}
+                    />
+                )}
             </div>
         );
     };
@@ -92,18 +117,29 @@ export function CommentsList(props: CommentsListProps): ReactNode {
     );
 }
 
-interface ThreadProps {
-    store: CommentStore;
+interface ThreadProps extends Pick<
+    CommentsListProps,
+    "store" | "onShowParts" | "versions"
+> {
     comment: PlacedComment;
 }
 
 /** A comment's picture and replies, and a box for another. */
 function Thread(props: ThreadProps): ReactNode {
-    const { store, comment } = props;
+    const { store, comment, onShowParts, versions } = props;
     const [text, setText] = useState("");
     const [isSending, setIsSending] = useState(false);
+    const inputRef = useRef<HTMLTextAreaElement>(null);
     const isOpen = comment.status === "open";
+    const [{ version }] = comment.messages;
+    const isOlder =
+        versions && version !== undefined && version < versions.version;
 
+    /** Starts the reply, for whoever picks it to say why. */
+    const choose = (option: number) => {
+        setText(m.assemblyViewerChosen({ option }));
+        inputRef.current?.focus();
+    };
     const send = async (reply: CommentReply) => {
         setIsSending(true);
         try {
@@ -126,9 +162,21 @@ function Thread(props: ThreadProps): ReactNode {
                 <Image radius="sm" src={store.pictureUrl(comment)} />
             )}
             {comment.messages.map((message, i) => (
-                <Message key={message.at} message={message} isFirst={i === 0} />
+                <Message
+                    key={message.at}
+                    message={message}
+                    isFirst={i === 0}
+                    onShowParts={onShowParts}
+                    // Only the last can still be answered
+                    onChoose={
+                        isOpen && i === comment.messages.length - 1
+                            ? choose
+                            : undefined
+                    }
+                />
             ))}
             <Textarea
+                ref={inputRef}
                 autosize
                 maxRows={6}
                 placeholder={m.assemblyViewerReply()}
@@ -155,6 +203,16 @@ function Thread(props: ThreadProps): ReactNode {
                         ? m.assemblyViewerResolve()
                         : m.assemblyViewerReopen()}
                 </Button>
+                {isOlder && (
+                    <Button
+                        ml="auto"
+                        size="compact-sm"
+                        variant="subtle"
+                        onClick={() => versions.onCompare(version)}
+                    >
+                        {m.assemblyViewerSeeChanges()}
+                    </Button>
+                )}
             </Group>
         </Stack>
     );
@@ -164,11 +222,14 @@ interface MessageProps {
     message: CommentMessage;
     /** The comment itself, whose words are already in the row above. */
     isFirst: boolean;
+    onShowParts: (names: string[]) => void;
+    /** Answers with one of its options, by its number; none where it's too late to. */
+    onChoose?: (option: number) => void;
 }
 
 function Message(props: MessageProps): ReactNode {
-    const { message, isFirst } = props;
-    const { by, at, text } = message;
+    const { message, isFirst, onShowParts, onChoose } = props;
+    const { by, at, text, parts = [], options = [] } = message;
     return (
         <div>
             <Group gap="xs">
@@ -188,6 +249,38 @@ function Message(props: MessageProps): ReactNode {
                 <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
                     {text}
                 </Text>
+            )}
+            {options.length > 0 && (
+                <Stack gap="xs" mt="xs">
+                    {options.map((option, i) => (
+                        <Card key={option} withBorder p="xs">
+                            <Group gap="xs" wrap="nowrap" align="start">
+                                <Text size="sm" flex={1}>
+                                    {`${i + 1}. ${option}`}
+                                </Text>
+                                {onChoose && (
+                                    <Button
+                                        size="compact-xs"
+                                        variant="light"
+                                        onClick={() => onChoose(i + 1)}
+                                    >
+                                        {m.assemblyViewerChoose()}
+                                    </Button>
+                                )}
+                            </Group>
+                        </Card>
+                    ))}
+                </Stack>
+            )}
+            {parts.length > 0 && (
+                <Anchor
+                    component="button"
+                    size="sm"
+                    ta="start"
+                    onClick={() => onShowParts(parts)}
+                >
+                    {parts.map(labelOf).join(", ")}
+                </Anchor>
             )}
         </div>
     );

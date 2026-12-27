@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { dirname, relative, resolve } from "node:path";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
@@ -76,6 +77,10 @@ export function toScene(
                 const { page: mesh } = drawnOf(model);
                 models.push({
                     name,
+                    shape: createHash("sha256")
+                        .update(key)
+                        .digest("hex")
+                        .slice(0, 16),
                     vendor,
                     partNumber,
                     url,

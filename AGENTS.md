@@ -1,6 +1,13 @@
 FRCDesignApp is a Cloudflare Worker (`src/backend/`) and a React SPA
 (`src/frontend/`) that runs in Onshape's narrow right-hand panel.
 
+**FIRST is for students to learn, and robots are how.** Whatever we build, above
+all for AI agents, helps students understand a design and make its decisions,
+and never only hands them a finished one. Prefer what explains why, shows the
+trade-offs and leaves the choice to them. The plugin's skill
+(`skill/plugin/frcdesign/skills/frc-parts/SKILL.md`) holds agents to it: keep
+that at its top.
+
 **Before touching `featurescripts/`, `fs/` or `docs/featurescripts/`, read
 `fs/AGENTS.md`.**
 

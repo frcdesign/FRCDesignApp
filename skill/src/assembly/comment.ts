@@ -2,11 +2,25 @@
 
 export type Author = "team" | "ai";
 
-export interface CommentMessage {
+/** What a comment is after: a change to the design, an answer, or a decision nobody has made yet. */
+export const COMMENT_TYPES = ["change", "question", "idea"] as const;
+export type CommentType = (typeof COMMENT_TYPES)[number];
+
+/** What a reply holds beside its words. */
+export interface ReplyExtras {
+    /** The ids of the parts it's about, as the comment's own are named. */
+    parts?: string[];
+    /** Ways to go, for the team to pick from. */
+    options?: string[];
+}
+
+export interface CommentMessage extends ReplyExtras {
     by: Author;
     /** When, as an ISO time. */
     at: string;
     text: string;
+    /** The hosted robot's version it was written on. */
+    version?: number;
 }
 
 /** Where the viewer looked from, in meters. */
@@ -20,6 +34,8 @@ export interface CommentView {
 
 export interface NewComment {
     text: string;
+    /** A change without. */
+    type?: CommentType;
     /** The ids of the parts it's about. */
     parts: string[];
     /** Those behind what's drawn on its picture, which someone may not have meant: for an AI to go by. */
@@ -34,6 +50,7 @@ export interface NewComment {
 
 export interface Comment extends Omit<NewComment, "text"> {
     id: string;
+    type: CommentType;
     status: "open" | "resolved";
     /** Whether it has a screenshot, drawn on or not. */
     hasPicture: boolean;
@@ -46,3 +63,19 @@ export interface PlacedComment extends Comment {
     /** The assembly it's on, as `AssemblyDocument` has it. */
     file: string;
 }
+
+/** Whether it's the AI's turn: the team wrote last, and it's still open. */
+export function needsReply({
+    status,
+    messages
+}: Pick<Comment, "status" | "messages">): boolean {
+    return status === "open" && messages.at(-1)?.by === "team";
+}
+
+/** Whether only the team can resolve it, since whoever asked decides if they understand, or what to do. */
+export function isTeamsToResolve(type: CommentType, askedBy: Author): boolean {
+    return type !== "change" && askedBy === "team";
+}
+
+export const TEAMS_TO_RESOLVE =
+    "Only the team resolves its own questions and ideas. Reply, and leave it open.";

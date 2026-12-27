@@ -36,6 +36,7 @@ import { posedMesh } from "./posed-mesh.ts";
 import type { AssemblyScene, SceneUpdate } from "./scene.ts";
 import type { PlacedComment } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
+import { diffScenes, groupChanges, groupMove } from "./diff.ts";
 import {
     areaOf,
     isInside,
@@ -3831,7 +3832,10 @@ describe("comments", () => {
         expect(await run("check", robot)).toMatchObject({ openComments: 1 });
 
         await run("reply", robot, id, "Now 3/8 in", "--resolve");
-        expect(await run("comments", robot)).toEqual({ open: 0, comments: [] });
+        expect(await run("comments", robot)).toMatchObject({
+            open: 0,
+            comments: []
+        });
         expect(await comments()).toMatchObject([
             {
                 status: "resolved",
@@ -3845,6 +3849,80 @@ describe("comments", () => {
         await post(`comments/${id}`, { status: "open" });
         expect(await run("check", robot)).toMatchObject({ openComments: 1 });
         expect(readFileSync(robot, "utf-8")).toBe(design);
+    });
+
+    it("tell an agent what waits for it, and leave a question to whoever asked", async () => {
+        const text = "Why two screws?";
+        await post("comments", {
+            text,
+            parts: ["Left/Base"],
+            type: "question"
+        });
+        interface Listed {
+            needReply: number;
+            howToAnswer?: object;
+            comments: { id: string; type: string; needsReply?: boolean }[];
+        }
+        const listed = async () => (await run("comments", robot)) as Listed;
+        const asked = await listed();
+        const [{ id }] = asked.comments;
+        expect(asked).toMatchObject({
+            needReply: 1,
+            howToAnswer: { question: expect.stringContaining("Explain why") },
+            comments: [{ type: "question", needsReply: true }]
+        });
+        expect(Object.keys(asked.howToAnswer!)).toEqual(["question"]);
+        await expect(
+            run("reply", robot, id, "So it can't turn", "--resolve")
+        ).rejects.toThrow("Only the team resolves");
+        const only = ["--option", "Three"];
+        await expect(run("reply", robot, id, "Or", ...only)).rejects.toThrow(
+            "2 to 4"
+        );
+        await expect(
+            run("reply", robot, id, "This", "--on", "Lid")
+        ).rejects.toThrow("No part Lid");
+        const options = ["--option", "Two", ...only, "--on", "Base"];
+        await run("reply", robot, id, "One lets it turn", ...options);
+        expect((await comments())[0]).toMatchObject({
+            status: "open",
+            messages: [{}, { parts: ["Base"], options: ["Two", "Three"] }]
+        });
+        const answered = await listed();
+        expect(answered.needReply).toBe(0);
+        expect(answered.howToAnswer).toBeUndefined();
+    });
+
+    it("saved before they had types are changes to make", async () => {
+        const messages = [
+            { by: "team", at: new Date().toISOString(), text: "A" }
+        ];
+        const saved = { format: 1, status: "open", parts: [], messages };
+        mkdirSync(commentsFolder(robot));
+        const file = join(commentsFolder(robot), "abcdefgh.json");
+        writeFileSync(file, JSON.stringify(saved));
+        expect((await comments())[0].type).toBe("change");
+        await run("reply", robot, "abcdefgh", "Done", "--resolve");
+        expect((await comments())[0].status).toBe("resolved");
+    });
+
+    it("wake an agent that's listening, once each", async () => {
+        const listening = run("listen", robot) as Promise<{
+            comments: { file: string; parts: string[] }[];
+            next: string;
+        }>;
+        const grip = "comments?file=grip.assembly.json";
+        await post(grip, { text: "Wider", parts: ["Base"] });
+        const { comments, next } = await listening;
+        expect(comments).toMatchObject([{ parts: ["Left/Base"] }]);
+        const [, after] = /--after (\S+)/.exec(next)!;
+        const again = ["--after", after, "--minutes", "0.01"];
+        expect(await run("listen", robot, ...again)).toMatchObject({
+            comments: []
+        });
+        await expect(run("listen", robot, "--after", "then")).rejects.toThrow(
+            "--after"
+        );
     });
 
     it("on an assembly are seen, and answered, from the one it's in", async () => {
@@ -3879,6 +3957,79 @@ describe("comments", () => {
         for (const each of refused) expect(await status(each)).toBe(400);
         expect(await status(post("comments/..%2Fbot", comment))).toBe(404);
         expect(await comments()).toEqual([]);
+    });
+});
+
+describe("what changed between two versions", () => {
+    const sceneOf = (parts: object, rest: object = {}) =>
+        toScene(load(parts, rest), (path) => path);
+    const changed = (before: object, after: object, rest: object = {}) => {
+        const scenes = [sceneOf(before, rest), sceneOf(after, rest)] as const;
+        return groupChanges(diffScenes(...scenes), ...scenes);
+    };
+    const kinds = (groups: ReturnType<typeof changed>) =>
+        groups.map(({ kind, id, changes }) => [kind, id, changes.length]);
+    const at = (x: number) => ({ ...plate(), at: [x, 0, 0] });
+
+    it("says what's new, gone, different and elsewhere, and nothing else", () => {
+        const same = plate();
+        const groups = changed(
+            { Same: same, Gone: at(20), Hole: at(40), Far: at(60) },
+            {
+                Same: same,
+                New: at(80),
+                Hole: { ...at(40), ...plate({}, 0.25) },
+                Far: at(62)
+            }
+        );
+        expect(kinds(groups)).toEqual([
+            ["added", "New", 1],
+            ["removed", "Gone", 1],
+            ["changed", "Hole", 1],
+            ["moved", "Far", 1]
+        ]);
+        expect(groupMove(groups[3])!.meters).toBeCloseTo(0.0508);
+    });
+
+    it("isn't fooled by copies counted again, or a new name", () => {
+        const { parts, ...scene } = sceneOf({ A: at(0) });
+        const copies = (...along: number[]) => ({
+            ...scene,
+            parts: along.map((x, i) => ({
+                ...parts[0],
+                id: `A#${i + 1}`,
+                placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, x, 0, 0] }
+            }))
+        });
+        const [gone, ...rest] = diffScenes(copies(0, 1, 2), copies(1, 2));
+        expect(rest).toEqual([]);
+        expect(gone).toMatchObject({
+            kind: "removed",
+            before: { id: "A#1" }
+        });
+        expect(changed({ A: at(0) }, { B: at(0) })).toEqual([]);
+    });
+
+    it("says a whole assembly moved, rather than each of its parts", () => {
+        save(
+            "moving.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Moving",
+                units: "in",
+                parts: { A: at(0), B: at(20) }
+            })
+        );
+        const arm = (z: number) => ({
+            Arm: { assembly: "moving.assembly.json", at: [0, 0, z] }
+        });
+        const [group, ...rest] = changed(arm(5), arm(6));
+        expect(rest).toEqual([]);
+        expect(group).toMatchObject({ kind: "moved", id: "Arm" });
+        expect(group.changes).toHaveLength(2);
+        expect(kinds(changed({ C: at(90) }, { C: at(90), ...arm(5) }))).toEqual(
+            [["added", "Arm", 2]]
+        );
     });
 });
 
