@@ -268,6 +268,8 @@ function Drawing(props: DrawingProps): ReactNode {
     const start = (event: PointerEvent) => {
         if (event.pointerType === "touch") {
             const fingers = fingersRef.current;
+            // Safari on an iPhone can miss saying that one was lifted
+            if (event.isPrimary) fingers.clear();
             if (fingers.size === 0) isPinchRef.current = false;
             fingers.set(event.pointerId, [event.clientX, event.clientY]);
             if (fingers.size > 1) {
