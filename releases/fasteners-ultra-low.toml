@@ -1,0 +1,3 @@
+name = "fasteners"
+bump = "minor"
+description = "Adds WCP's ultra low profile screw, and drops the screws AndyMark has discontinued"
