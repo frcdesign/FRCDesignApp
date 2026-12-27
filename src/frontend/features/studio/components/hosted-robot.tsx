@@ -14,6 +14,7 @@ import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
 import { openShare } from "../open-modals";
 import { usePackQueries, useReportQuery, useSceneQuery } from "../queries";
+import { useHostedComments } from "../use-hosted-comments";
 
 interface HostedRobotProps {
     studio: StudioOut;
@@ -31,7 +32,7 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
         <PageNotice
             icon={<RobotIcon size={IconSize.SECTION} />}
             title={m.studioNotPublished()}
-            description={studio.manage && m.studioUploadKeyUse()}
+            description={studio.manage && m.studioNotPublishedHelp()}
             action={
                 studio.manage && (
                     <Button onClick={() => openShare(studio.id, link)}>
@@ -53,6 +54,7 @@ function PublishedRobot(props: HostedRobotProps): ReactNode {
     const shown = sceneQuery.data;
     const { packs, isError, retry } = usePackQueries(id, link, shown?.scene);
     const reportQuery = useReportQuery(id, link, shown?.document ?? asked);
+    const comments = useHostedComments(studio, shown);
 
     if (shown === undefined) {
         return sceneQuery.isError ? (
@@ -71,6 +73,7 @@ function PublishedRobot(props: HostedRobotProps): ReactNode {
             documents={documents}
             opening={sceneQuery.isPlaceholderData ? asked.file : undefined}
             onOpen={setFile}
+            comments={comments}
             notice={
                 isError && (
                     <Callout

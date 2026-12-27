@@ -2,7 +2,7 @@
 name: frc-parts
 description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, tube, shaft and nut strip stock, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes, swerve modules and electronics. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
 license: AGPL-3.0-only
-compatibility: Needs Node 22 or later and a shell. Works offline.
+compatibility: Needs Node 22 or later and a shell. Works offline, but for robots hosted in FRCDesignApp Studio.
 ---
 
 # FRC parts
@@ -28,8 +28,11 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly show <file>`             | A picture of it, and where each part is                           |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                       |
 | `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
-| `assembly publish <file>`          | Shows it on the team's page in FRCDesignApp Studio               |
-| `assembly comments <file>`         | What people asked for on that page, with any screenshots          |
+| `assembly publish <file>`          | Shows it on the team's page in FRCDesignApp Studio                |
+| `assembly comments <file>`         | What people asked for in `view`, with any screenshots             |
+| `login`                            | Signs in to FRCDesignApp, for the team's robots in Studio         |
+| `robots`                           | Those robots, and how many comments are open on each              |
+| `robot comments <robot>`           | What the team asked for on one, with any screenshots              |
 
 `list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.
 `get` writes to `./parts`, or `--out DIR`. Its picture is from `--view iso`, or `front`, `back`, `left`, `right`, `top`,

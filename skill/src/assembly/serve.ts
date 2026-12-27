@@ -13,11 +13,10 @@ import {
     addComment,
     commentsFolder,
     commentsIn,
-    newComment,
     picturePath,
-    reply,
     replyTo
 } from "./comments.ts";
+import { newComment, reply } from "./comment-schema.ts";
 import type { Loader } from "./load.ts";
 import type { Report } from "./report.ts";
 import type { SceneUpdate } from "./scene.ts";

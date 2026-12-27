@@ -8,6 +8,8 @@ import {
     type StudioManifest
 } from "../../../src/backend/features/studio/contract.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
+import { originOf, type Send, senderTo } from "../app/client.ts";
+import { agentSender } from "../app/session.ts";
 import { pictureOf } from "../get.ts";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
@@ -28,6 +30,14 @@ interface Published {
     uploaded: number;
 }
 
+interface PublishTo {
+    app: string;
+    /** The robot's id, for an agent that's signed in. */
+    robot?: string;
+    /** The robot's own upload key, which needs nobody signed in. */
+    key?: string;
+}
+
 /**
  * Shows an assembly, and each inside it, on its robot's page in Studio. Everything is built and checked here, so the
  * app only stores what it's sent. Neither the assemblies' own files nor their comments are.
@@ -35,15 +45,9 @@ interface Published {
 export async function publish(
     loader: Loader,
     path: string,
-    key: string | undefined,
-    app: string
+    { app, robot, key }: PublishTo
 ): Promise<Published> {
-    if (!key) {
-        throw new PartsError(
-            "Set FRCDESIGN_STUDIO_KEY to the robot's upload key, from its Share menu in Studio"
-        );
-    }
-    const api = apiOf(app, key);
+    const api = apiOf({ app, robot, key });
     // A key that doesn't work is found before the minutes of building
     await api.missing([]);
 
@@ -195,33 +199,18 @@ function tooLarge(): PartsError {
     );
 }
 
-function apiOf(app: string, key: string) {
-    const { protocol, hostname, origin } = new URL(app);
-    // The key would be readable on the way
-    if (protocol !== "https:" && hostname !== "localhost") {
-        throw new PartsError("--app has to start with https://");
+function apiOf({ app, robot, key }: PublishTo) {
+    const query = robot ? `?robot=${encodeURIComponent(robot)}` : "";
+    if (!robot && !key) {
+        throw new PartsError(
+            "Say which robot with --robot, by its id from `robots`"
+        );
     }
-    const send = async (
-        method: string,
-        path: string,
-        body: string | Uint8Array<ArrayBuffer>,
-        type: string
-    ): Promise<Response> => {
-        const response = await fetch(`${origin}/api/studio-upload/${path}`, {
-            method,
-            body,
-            headers: { authorization: `Bearer ${key}`, "content-type": type }
-        }).catch((error: Error) => {
-            throw new PartsError(
-                `${origin} can't be reached: ${error.message}`
-            );
-        });
-        if (!response.ok) throw new PartsError(await problemOf(response));
-        return response;
-    };
+    const sendAs = robot ? agentSender(app) : senderTo(originOf(app), key!);
+    const send: Send = (method, path, body, type) =>
+        sendAs(method, `studio-upload/${path}${query}`, body, type);
     const sendJson = async <T>(path: string, body: unknown): Promise<T> => {
-        const text = JSON.stringify(body);
-        const response = await send("POST", path, text, "application/json");
+        const response = await send("POST", path, JSON.stringify(body));
         return (await response.json()) as T;
     };
     return {
@@ -232,15 +221,4 @@ function apiOf(app: string, key: string) {
         publish: (manifest: StudioManifest) =>
             sendJson<PublishOut>("publish", manifest)
     };
-}
-
-async function problemOf(response: Response): Promise<string> {
-    const text = await response.text();
-    try {
-        const { message } = JSON.parse(text) as { message?: string };
-        if (message) return message;
-    } catch {
-        // Not the app's own answer
-    }
-    return `The app answered ${response.status}`;
 }

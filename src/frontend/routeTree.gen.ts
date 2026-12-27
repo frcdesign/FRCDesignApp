@@ -17,6 +17,7 @@ import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as StudioConnectRouteImport } from './routes/studio/connect'
 import { Route as StudioStudioIdRouteImport } from './routes/studio/$studioId'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
@@ -81,6 +82,11 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
+} as any)
+const StudioConnectRoute = StudioConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
+  getParentRoute: () => StudioRouteRoute,
 } as any)
 const StudioStudioIdRoute = StudioStudioIdRouteImport.update({
   id: '/$studioId',
@@ -232,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/studio/$studioId': typeof StudioStudioIdRoute
+  '/studio/connect': typeof StudioConnectRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/studio/': typeof StudioIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
@@ -263,6 +270,7 @@ export interface FileRoutesByTo {
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/studio/$studioId': typeof StudioStudioIdRoute
+  '/studio/connect': typeof StudioConnectRoute
   '/dashboard': typeof DashboardIndexRoute
   '/studio': typeof StudioIndexRoute
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/studio/$studioId': typeof StudioStudioIdRoute
+  '/studio/connect': typeof StudioConnectRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/studio/': typeof StudioIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
     | '/studio/$studioId'
+    | '/studio/connect'
     | '/dashboard/'
     | '/studio/'
     | '/app/library/$libraryId'
@@ -363,6 +373,7 @@ export interface FileRouteTypes {
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
     | '/studio/$studioId'
+    | '/studio/connect'
     | '/dashboard'
     | '/studio'
     | '/dashboard/teams/$teamId'
@@ -395,6 +406,7 @@ export interface FileRouteTypes {
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
     | '/studio/$studioId'
+    | '/studio/connect'
     | '/dashboard/'
     | '/studio/'
     | '/app/library/$libraryId'
@@ -482,6 +494,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
+    }
+    '/studio/connect': {
+      id: '/studio/connect'
+      path: '/connect'
+      fullPath: '/studio/connect'
+      preLoaderRoute: typeof StudioConnectRouteImport
+      parentRoute: typeof StudioRouteRoute
     }
     '/studio/$studioId': {
       id: '/studio/$studioId'
@@ -744,11 +763,13 @@ const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
 
 interface StudioRouteRouteChildren {
   StudioStudioIdRoute: typeof StudioStudioIdRoute
+  StudioConnectRoute: typeof StudioConnectRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
 
 const StudioRouteRouteChildren: StudioRouteRouteChildren = {
   StudioStudioIdRoute: StudioStudioIdRoute,
+  StudioConnectRoute: StudioConnectRoute,
   StudioIndexRoute: StudioIndexRoute,
 }
 

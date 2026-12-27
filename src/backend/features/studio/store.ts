@@ -5,7 +5,8 @@ import {
     eq,
     inArray,
     isNotNull,
-    notInArray
+    notInArray,
+    sql
 } from "drizzle-orm";
 import type { Db } from "../../db/client";
 import { TeamRole } from "../teams/contract";
@@ -16,7 +17,7 @@ import type {
     StudiosOut,
     StudioSummary
 } from "./contract";
-import { studios } from "./schema";
+import { studioComments, studios } from "./schema";
 
 export type StudioRow = typeof studios.$inferSelect;
 
@@ -32,6 +33,8 @@ export async function getStudio(
 /** What a caller may do with a robot. */
 export interface StudioAccess {
     canView: boolean;
+    /** On its team, who alone read its comments and write them. */
+    canComment: boolean;
     /** Its creator, while on its team, and the team's admins. */
     canManage: boolean;
 }
@@ -46,6 +49,7 @@ export async function getStudioAccess(
     const hasLink = studio.linkToken !== null && studio.linkToken === linkToken;
     return {
         canView: role !== undefined || studio.isPublic || hasLink,
+        canComment: role !== undefined,
         canManage:
             role === TeamRole.ADMIN ||
             (role !== undefined && studio.createdBy === userId)
@@ -99,16 +103,36 @@ export async function listStudios(
     return { mine: summaries(mine), shared: summaries(shared) };
 }
 
+/** How many comments are open on each robot that has any. */
+export async function countOpenComments(
+    db: Db,
+    studioIds: string[]
+): Promise<Map<string, number>> {
+    const rows = await db
+        .select({ id: studioComments.studioId, value: count() })
+        .from(studioComments)
+        .where(
+            and(
+                // One parameter, since a statement takes at most 100
+                sql`${studioComments.studioId} in (select value from json_each(${JSON.stringify(studioIds)}))`,
+                eq(studioComments.status, "open")
+            )
+        )
+        .groupBy(studioComments.studioId);
+    return new Map(rows.map(({ id, value }) => [id, value]));
+}
+
 export async function toStudioOut(
     db: Db,
     studio: StudioRow,
-    canManage: boolean
+    { canComment, canManage }: Omit<StudioAccess, "canView">
 ): Promise<StudioOut> {
     const team = (await getTeamsById(db, [studio.teamId])).get(studio.teamId);
     if (!team) throw new Error(`Studio ${studio.id} has no team`);
     return {
         ...toSummary(studio, team.first),
         documents: studio.manifest?.documents ?? [],
+        canComment,
         manage: canManage
             ? { linkToken: studio.linkToken ?? undefined }
             : undefined
@@ -139,15 +163,4 @@ export function randomToken(): string {
         .replaceAll("+", "-")
         .replaceAll("/", "_")
         .replaceAll("=", "");
-}
-
-/** The key alone finds its robot, so it is as long as a token and only its hash is kept. */
-export async function hashKey(key: string): Promise<string> {
-    const digest = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(key)
-    );
-    return [...new Uint8Array(digest)]
-        .map((byte) => byte.toString(16).padStart(2, "0"))
-        .join("");
 }

@@ -78,7 +78,10 @@ export async function deleteAllFiles(
 /** R2 deletes at most this many at a time. */
 const MAX_DELETES = 1000;
 
-async function deleteObjects(bucket: R2Bucket, keys: string[]): Promise<void> {
+export async function deleteObjects(
+    bucket: R2Bucket,
+    keys: string[]
+): Promise<void> {
     for (let i = 0; i < keys.length; i += MAX_DELETES) {
         await bucket.delete(keys.slice(i, i + MAX_DELETES));
     }

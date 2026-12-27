@@ -22,6 +22,8 @@ import {
     renderWithProviders
 } from "../../../../__test_utils__/render";
 import { accessDataQueryKey } from "../../../lib/query-keys";
+import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
+import { placeComments } from "../place-comments";
 import { withSafeLinks } from "../safe-links";
 
 const mocks = vi.hoisted(() => ({
@@ -61,8 +63,12 @@ const { StudioList } = await import("./studio-list");
 const { NewRobotForm } = await import("./new-robot-form");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
+const { ConnectAgent } = await import("../../agents/components/connect-agent");
 
-afterEach(() => vi.clearAllMocks());
+afterEach(() => {
+    vi.clearAllMocks();
+    sessionStorage.clear();
+});
 
 const FIRST = { program: Program.FRC, number: 254, name: "Poofs" };
 const TEAM = {
@@ -102,6 +108,7 @@ function renderShare(manage: StudioOut["manage"], isPublic = false) {
     const studio: StudioOut = {
         ...robot("one", { isPublic }),
         documents: [],
+        canComment: true,
         manage
     };
     queryClient.setQueryData(studioQueryKey("one", undefined), studio);
@@ -214,7 +221,8 @@ it("shows a robot before its meshes come, and asks again for one that didn't", a
         ...robot("one"),
         documents: [
             { file: "a.json", name: "Robot", scene: "scene", report: "report" }
-        ]
+        ],
+        canComment: false
     };
     renderWithProviders(
         <HostedRobot studio={studio} link={undefined} />,
@@ -226,6 +234,104 @@ it("shows a robot before its meshes come, and asks again for one that didn't", a
     mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(mocks.apiGetGzipped).toHaveBeenCalledTimes(2);
+});
+
+const comment = (over: Partial<PlacedComment>): PlacedComment => ({
+    id: "one",
+    file: "arm.json",
+    status: "open",
+    parts: ["Plate"],
+    hasPicture: false,
+    messages: [{ by: "team", at: "2026-01-01T00:00:00Z", text: "Thicker" }],
+    ...over
+});
+
+it("names a comment's parts as the shown assembly does, and loses none", () => {
+    const robot = { top: "bot.json", files: new Set(["bot.json", "arm.json"]) };
+    const comments = [
+        comment({ id: "inside", drawnOn: ["Bolt#1"] }),
+        comment({ id: "own", file: "bot.json" }),
+        comment({ id: "lost", file: "gone.json" })
+    ];
+    const arms = ["Left", "Right"].map((id) => ({
+        id,
+        name: "Arm",
+        file: "arm.json"
+    }));
+    const top = placeComments(comments, "bot.json", arms, robot);
+    expect(top.map(({ id, parts }) => [id, ...parts])).toEqual([
+        ["inside", "Left/Plate"],
+        ["own", "Plate"],
+        ["lost", "Plate"]
+    ]);
+    expect(top[0].drawnOn).toEqual(["Left/Bolt#1"]);
+    expect(placeComments(comments, "arm.json", [], robot)).toEqual([
+        comments[0]
+    ]);
+});
+
+it("replies to a comment on a hosted robot, for its team alone", async () => {
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [],
+        parts: [],
+        assemblies: [],
+        folders: [],
+        packs: []
+    };
+    const comments = [comment({ file: "a.json", parts: [] })];
+    mocks.apiGet.mockImplementation((path) =>
+        path.endsWith("/scene")
+            ? Promise.resolve(scene)
+            : path.endsWith("/comments")
+              ? Promise.resolve({ comments })
+              : new Promise(() => undefined)
+    );
+    const studio = (canComment: boolean): StudioOut => ({
+        ...robot("one"),
+        documents: [
+            { file: "a.json", name: "Robot", scene: "scene", report: "report" }
+        ],
+        canComment
+    });
+    const { unmount } = renderWithProviders(
+        <HostedRobot studio={studio(false)} link={undefined} />,
+        client()
+    );
+    await screen.findByText("Instances");
+    expect(screen.queryByText("Comments")).toBeNull();
+    expect(mocks.apiGet.mock.calls.flat()).not.toContain(
+        "/studios/one/comments"
+    );
+    unmount();
+
+    renderWithProviders(
+        <HostedRobot studio={studio(true)} link={undefined} />,
+        client()
+    );
+    await userEvent.click(await screen.findByText("Comments"));
+    await userEvent.click(await screen.findByText("Thicker"));
+    await userEvent.type(screen.getByPlaceholderText("Reply"), "Done");
+    const resolved = [{ ...comments[0], status: "resolved" }];
+    mocks.apiPost.mockResolvedValue({ comments: resolved });
+    await userEvent.click(screen.getByRole("button", { name: "Resolve" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/studios/one/comments/one", {
+        body: { text: "Done", status: "resolved" }
+    });
+    await screen.findByText("Resolved");
+});
+
+it("connects an agent only once someone chooses to", async () => {
+    mocks.apiPost.mockResolvedValue(undefined);
+    const agent = { keyHash: `7f3a99c1${"0".repeat(56)}`, name: "Laptop" };
+    renderWithProviders(<ConnectAgent agent={agent} />, client());
+    screen.getByText("7F3A-99C1");
+    expect(mocks.apiPost).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Connect" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", { body: agent });
+    await screen.findByText("Agent connected.");
 });
 
 it("keeps only a published part's links to websites", () => {

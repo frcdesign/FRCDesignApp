@@ -8,6 +8,8 @@ import {
 } from "@tanstack/react-query";
 import type {
     CreateStudioIn,
+    NewStudioComment,
+    StudioCommentsOut,
     StudioDocument,
     StudioOut,
     StudioSettingsIn,
@@ -29,6 +31,7 @@ import {
 import { showReportableErrorToast } from "../../lib/errors";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
+import type { CommentReply } from "../assemblies/comments";
 import { useIsSignedIn } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
 
@@ -167,6 +170,50 @@ export function useReportQuery(
         staleTime: Infinity
     });
 }
+
+/** How often a page left open looks for what teammates and agents wrote. */
+const COMMENTS_REFRESH_MS = 60_000;
+
+function commentsQueryKey(studioId: string) {
+    return [STUDIOS_KEY, studioId, "comments"];
+}
+
+export function commentPictureUrl(studioId: string, commentId: string): string {
+    return `/api${toStudioPath(studioId)}/comments/${commentId}/picture`;
+}
+
+/** For the robot's team alone. */
+export function useCommentsQuery(studioId: string, isEnabled: boolean) {
+    return useQuery({
+        queryKey: commentsQueryKey(studioId),
+        queryFn: () =>
+            apiGet<StudioCommentsOut>(`${toStudioPath(studioId)}/comments`),
+        enabled: isEnabled,
+        refetchInterval: COMMENTS_REFRESH_MS
+    });
+}
+
+/** Adds a comment, or a reply to the one named. Whoever sends it says that it failed. */
+export function useSendCommentMutation(studioId: string) {
+    const queryClient = useQueryClient();
+    const queryKey = commentsQueryKey(studioId);
+    return useMutation({
+        mutationFn: ({ to, body }: SentComment) =>
+            apiPost<StudioCommentsOut>(
+                `${toStudioPath(studioId)}/comments${to ? `/${to}` : ""}`,
+                { body }
+            ),
+        onSuccess: async (comments) => {
+            // One asked for before it was saved would hide it again
+            await queryClient.cancelQueries({ queryKey });
+            queryClient.setQueryData(queryKey, comments);
+        }
+    });
+}
+
+type SentComment =
+    | { to?: undefined; body: NewStudioComment }
+    | { to: string; body: CommentReply };
 
 export function useCreateStudioMutation() {
     const queryClient = useQueryClient();

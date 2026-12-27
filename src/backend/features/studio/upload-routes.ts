@@ -1,6 +1,7 @@
 /**
  * What `parts assembly publish` calls, with a robot's upload key, which names
- * the robot and grants nothing else. The files are never opened here.
+ * the robot and grants nothing else, or as an agent, naming a robot whoever
+ * connected it manages. The files are never opened here.
  */
 import { eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
@@ -9,7 +10,9 @@ import { getDb } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import { runInBackground } from "../../lib/background";
 import { type AppContext, getApp } from "../../lib/context";
+import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
+import { agentSignInError, agentUserId, bearerOf } from "../agents/guards";
 import { trackStudio } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { getRequiredParam } from "../teams/guards";
@@ -30,8 +33,9 @@ import {
     sizeOf,
     studioFileKey
 } from "./files";
+import { noStudioError, notManagedError } from "./guards";
 import { studios } from "./schema";
-import { hashKey, type StudioRow } from "./store";
+import { getStudio, getStudioAccess, type StudioRow } from "./store";
 
 export const studioUploadRoutes = getApp();
 
@@ -51,7 +55,7 @@ studioUploadRoutes.post(
     "/studio-upload/missing",
     validate("json", missingType),
     async (c) => {
-        const studio = await requireUploadKey(c);
+        const { studio } = await requirePublisher(c);
         const stored = await deleteStaleFiles(
             c.env.BLOB,
             studio.id,
@@ -64,7 +68,7 @@ studioUploadRoutes.post(
 );
 
 studioUploadRoutes.put("/studio-upload/files/:hash", async (c) => {
-    const studio = await requireUploadKey(c);
+    const { studio } = await requirePublisher(c);
     const hash = getRequiredParam(c, "hash");
     const size = Number(c.req.header("Content-Length"));
     if (!FILE_HASH.test(hash) || !c.req.raw.body || !(size > 0)) {
@@ -108,7 +112,7 @@ studioUploadRoutes.post(
     "/studio-upload/publish",
     validate("json", manifestType),
     async (c) => {
-        const studio = await requireUploadKey(c);
+        const { studio, userId } = await requirePublisher(c);
         const manifest = c.req.valid("json");
         const stored = await listFiles(c.env.BLOB, studio.id);
         const files = [...filesOf(manifest)].map((hash) => stored.get(hash));
@@ -131,12 +135,7 @@ studioUploadRoutes.post(
         await runInBackground(c, "delete a robot's old files", async () => {
             await deleteStaleFiles(c.env.BLOB, studio.id, manifest);
         });
-        await trackStudio(
-            c,
-            EventType.STUDIO_PUBLISH,
-            studio.uploadKeyBy,
-            studio.teamId
-        );
+        await trackStudio(c, EventType.STUDIO_PUBLISH, userId, studio.teamId);
         return c.json({
             url: `${c.env.APP_URL}/studio/${studio.id}`
         } satisfies PublishOut);
@@ -150,15 +149,22 @@ function tooLarge() {
     );
 }
 
-async function requireUploadKey(c: AppContext): Promise<StudioRow> {
-    const [, key] =
-        /^Bearer (\S+)$/.exec(c.req.header("Authorization") ?? "") ?? [];
+interface Publisher {
+    studio: StudioRow;
+    /** Whom it's counted for. */
+    userId: string;
+}
+
+async function requirePublisher(c: AppContext): Promise<Publisher> {
+    const key = bearerOf(c);
+    const robot = c.req.query("robot");
+    if (key && robot !== undefined) return requireAgentPublisher(c, key, robot);
     const studio =
         key &&
         (await getDb(c.env.DB)
             .select()
             .from(studios)
-            .where(eq(studios.uploadKeyHash, await hashKey(key)))
+            .where(eq(studios.uploadKeyHash, await sha256Hex(key)))
             .get());
     if (!studio) {
         throw handledError(
@@ -166,5 +172,21 @@ async function requireUploadKey(c: AppContext): Promise<StudioRow> {
             HttpStatus.UNAUTHORIZED
         );
     }
-    return studio;
+    return { studio, userId: studio.uploadKeyBy };
+}
+
+async function requireAgentPublisher(
+    c: AppContext,
+    key: string,
+    robot: string
+): Promise<Publisher> {
+    const db = getDb(c.env.DB);
+    const userId = await agentUserId(db, key);
+    if (!userId) throw agentSignInError();
+    const studio = await getStudio(db, robot);
+    const access =
+        studio && (await getStudioAccess(db, studio, userId, undefined));
+    if (!studio || !access?.canView) throw noStudioError();
+    if (!access.canManage) throw notManagedError();
+    return { studio, userId };
 }

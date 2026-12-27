@@ -4,6 +4,13 @@ import { parseArgs } from "node:util";
 import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
 import { RenderError } from "../../fs/src/cli/render-part.ts";
 import { byPartNumber, find } from "./find.ts";
+import {
+    commentOnRobot,
+    listRobots,
+    replyOnRobot,
+    robotComments
+} from "./app/robots.ts";
+import { agentSender, login, logout } from "./app/session.ts";
 import { check } from "./assembly/checks.ts";
 import {
     addComment,
@@ -44,10 +51,16 @@ const USAGE = `Usage:
   parts assembly guide [name]
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
-  parts assembly publish <file> [--app URL]
+  parts assembly publish <file> --robot ID
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--on PART,PART]
-  parts assembly reply <file> <comment> <text> [--resolve]`;
+  parts assembly reply <file> <comment> <text> [--resolve]
+  parts login
+  parts logout
+  parts robots
+  parts robot comments <robot> [--all] [--out DIR]
+  parts robot comment <robot> <text> [--file FILE] [--on PART,PART]
+  parts robot reply <robot> <comment> <text> [--resolve]`;
 
 export interface Installed {
     library: PartLibrary;
@@ -154,6 +167,36 @@ export async function command(
             writeFileSync(files.json, JSON.stringify(answer, null, 4) + "\n");
             return answer;
         }
+        case "login":
+            return login(values.app);
+        case "logout":
+            return logout(values.app);
+        case "robots":
+            return listRobots(agentSender(values.app));
+        case "robot": {
+            const [action, robot, first, second] = rest;
+            if (!robot) throw new PartsError(USAGE);
+            const send = agentSender(values.app);
+            switch (action) {
+                case "comments":
+                    return robotComments(send, robot, values);
+                case "comment":
+                    if (!first) throw new PartsError(USAGE);
+                    return commentOnRobot(send, robot, {
+                        text: first,
+                        file: values.file,
+                        parts: values.on?.split(",") ?? []
+                    });
+                case "reply":
+                    if (!first || !second) throw new PartsError(USAGE);
+                    return replyOnRobot(send, robot, first, {
+                        text: second,
+                        isResolved: values.resolve
+                    });
+                default:
+                    throw new PartsError(USAGE);
+            }
+        }
         case "assembly": {
             const [action, path, only, text] = rest;
             if (action === "guide") return guideNamed(path);
@@ -173,12 +216,11 @@ export async function command(
                 return { url, runsUntil: "stopped" };
             }
             if (action === "publish") {
-                return publish(
-                    loader,
-                    path,
-                    process.env.FRCDESIGN_STUDIO_KEY,
-                    values.app
-                );
+                return publish(loader, path, {
+                    app: values.app,
+                    robot: values.robot,
+                    key: process.env.FRCDESIGN_STUDIO_KEY
+                });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
             const assembly = loader.load(path);
@@ -287,6 +329,8 @@ function parse(argv: readonly string[]) {
                 pose: { type: "string", default: "start" },
                 port: { type: "string", default: "4310" },
                 app: { type: "string", default: "https://app.frcdesign.org" },
+                robot: { type: "string" },
+                file: { type: "string" },
                 on: { type: "string" },
                 all: { type: "boolean", default: false },
                 resolve: { type: "boolean", default: false }

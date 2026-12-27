@@ -33,7 +33,9 @@ export enum EventType {
     /** A hosted robot opened; see `features/studio`. Not a use. */
     STUDIO_OPEN = "studio_open",
     /** A robot published by the command, for whoever made its key. Not a use. */
-    STUDIO_PUBLISH = "studio_publish"
+    STUDIO_PUBLISH = "studio_publish",
+    /** A comment or a reply on a hosted robot, by a person or their AI agent. Not a use. */
+    STUDIO_COMMENT = "studio_comment"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -113,6 +115,6 @@ export enum AppFeature {
     TEAM_FAVORITES = "team_favorites",
     /** A use started from what the team inserted lately. */
     TEAM_RECENTS = "team_recents",
-    /** A hosted robot opened or published. */
+    /** A hosted robot opened, published or commented on. */
     STUDIO = "studio"
 }

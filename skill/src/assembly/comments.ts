@@ -11,38 +11,12 @@ import { basename, join } from "node:path";
 import { z } from "zod";
 import { PartsError } from "../library.ts";
 import type { Author, Comment, NewComment } from "./comment.ts";
+import { about, type reply } from "./comment-schema.ts";
 import type { Assembly } from "./load.ts";
 import { partsNamed } from "./names.ts";
 
 const ID = /^[a-z0-9]{8}$/;
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-
-const point = z.tuple([z.number(), z.number(), z.number()]);
-const about = {
-    parts: z.array(z.string()),
-    drawnOn: z.array(z.string()).optional(),
-    pin: point.optional(),
-    pose: z.string().optional(),
-    view: z
-        .strictObject({
-            direction: point,
-            target: point,
-            height: z.number().positive()
-        })
-        .optional()
-};
-const text = z.string().trim().min(1).max(10_000);
-
-export const newComment = z.strictObject({
-    ...about,
-    text,
-    /** A PNG, in base 64. */
-    picture: z.string().optional()
-});
-export const reply = z.strictObject({
-    text: text.optional(),
-    status: z.enum(["open", "resolved"]).optional()
-});
 
 const saved = z.strictObject({
     format: z.literal(1),

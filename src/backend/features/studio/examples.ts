@@ -1,5 +1,6 @@
 /** The example robots, which `scripts/studio-examples.ts` puts among the app's static files. */
 import type { AppContext } from "../../lib/context";
+import { getRequiredParam } from "../teams/guards";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
@@ -19,11 +20,18 @@ export async function getExamples(c: AppContext): Promise<StudioExample[]> {
     return found.ok && isJson ? found.json() : [];
 }
 
-export async function getExample(
+async function getExample(
     c: AppContext,
     id: string
 ): Promise<StudioExample | undefined> {
     return (await getExamples(c)).find((example) => example.id === id);
+}
+
+/** The one a route names, if it names one. */
+export function namedExample(
+    c: AppContext
+): Promise<StudioExample | undefined> {
+    return getExample(c, getRequiredParam(c, "studioId"));
 }
 
 export function toExampleSummary(example: StudioExample): StudioSummary {
@@ -34,7 +42,8 @@ export function toExampleSummary(example: StudioExample): StudioSummary {
 export function toExampleOut(example: StudioExample): StudioOut {
     return {
         ...toExampleSummary(example),
-        documents: example.manifest.documents
+        documents: example.manifest.documents,
+        canComment: false
     };
 }
 

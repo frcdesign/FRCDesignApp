@@ -1,5 +1,16 @@
-import { resolve } from "node:path";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import {
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi
+} from "vitest";
 import { loadGeometryKernel } from "../../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../part-library.ts";
 import { byPartNumber, find } from "./find.ts";
@@ -210,4 +221,131 @@ it("prints JSON that reads back the same", () => {
     const value = { a: [1, 2, 3], b: { c: "x".repeat(200), d: [{ e: null }] } };
     expect(JSON.parse(format(value))).toEqual(value);
     expect(format(value)).toContain('"a": [1,2,3]');
+});
+
+describe("a hosted robot", () => {
+    const APP = "http://localhost:1";
+    let config: string;
+    /** What the app takes: a key it has, by its hash. */
+    let connected: Set<string>;
+    let asked: [string, string, unknown][];
+
+    beforeEach(() => {
+        config = mkdtempSync(join(tmpdir(), "frcdesign-"));
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", config);
+        connected = new Set();
+        asked = [];
+        const comments = [
+            {
+                id: "one",
+                file: "Robot.assembly.json",
+                status: "open",
+                parts: ["Arm/Plate"],
+                hasPicture: true,
+                messages: [{ by: "team", at: "2026-01-01", text: "Thicker" }]
+            }
+        ];
+        vi.stubGlobal("fetch", (url: string, init: RequestInit) => {
+            const key = new Headers(init.headers)
+                .get("authorization")!
+                .replace("Bearer ", "");
+            const hash = createHash("sha256").update(key).digest("hex");
+            const path = url.replace(`${APP}/api/`, "");
+            if (!connected.has(hash)) {
+                return Promise.resolve(
+                    Response.json({ message: "No" }, { status: 401 })
+                );
+            }
+            asked.push([
+                init.method!,
+                path,
+                init.body && JSON.parse(init.body as string)
+            ]);
+            return Promise.resolve(
+                path.endsWith("/picture")
+                    ? new Response("png")
+                    : path.includes("/files/")
+                      ? Response.json({
+                            parts: [{ id: "Plate#1", entry: "Plate" }]
+                        })
+                      : path.includes("/comments")
+                        ? Response.json({ comments })
+                        : Response.json({
+                              robots: [],
+                              documents: [
+                                  { file: "Robot.assembly.json", scene: "abc" }
+                              ]
+                          })
+            );
+        });
+    });
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
+        rmSync(config, { recursive: true });
+    });
+
+    const run = (...argv: string[]) =>
+        command([...argv, "--app", APP], {
+            library,
+            viewerPage: () => "",
+            loadKernel: () => undefined
+        }) as Promise<Record<string, unknown>>;
+
+    it("is reached once a person connects this computer's key, which never leaves it otherwise", async () => {
+        await expect(run("robots")).rejects.toThrow(/login/);
+        const first = await run("login");
+        expect(first.signedIn).toBe(false);
+        const url = new URL(first.url as string);
+        const hash = url.searchParams.get("key")!;
+        const saved = readFileSync(join(config, "keys.json"), "utf-8");
+        const key = (JSON.parse(saved) as Record<string, string>)[APP];
+        expect(JSON.stringify(first)).not.toContain(key);
+        expect(
+            hash.toUpperCase().startsWith((first.code as string).slice(0, 4))
+        ).toBe(true);
+        // Asked for again before then, it's the same one
+        expect((await run("login")).url).toBe(first.url);
+
+        connected.add(hash);
+        expect(await run("login")).toEqual({ signedIn: true });
+        await run("logout");
+        expect(asked.at(-1)).toEqual(["DELETE", "agent/key", undefined]);
+        await expect(run("robots")).rejects.toThrow(/login/);
+    });
+
+    it("gives its comments with their pictures, and takes answers", async () => {
+        const { url } = await run("login");
+        connected.add(new URL(url as string).searchParams.get("key")!);
+        const { open, comments } = await run(
+            "robot",
+            "comments",
+            "bot",
+            "--out",
+            config
+        );
+        expect(open).toBe(1);
+        const [{ picture, parts }] = comments as {
+            picture: string;
+            parts: string[];
+        }[];
+        expect(parts).toEqual(["Arm/Plate"]);
+        expect(readFileSync(picture, "utf-8")).toBe("png");
+
+        await run("robot", "reply", "bot", "one", "1/4 in now", "--resolve");
+        expect(asked.at(-1)).toEqual([
+            "POST",
+            "agent/robots/bot/comments/one",
+            { text: "1/4 in now", status: "resolved" }
+        ]);
+        await expect(
+            run("robot", "comment", "bot", "Is this bent?", "--on", "Plat")
+        ).rejects.toThrow("No part Plat");
+        await run("robot", "comment", "bot", "Is this bent?", "--on", "Plate");
+        expect(asked.at(-1)?.[2]).toEqual({
+            file: "Robot.assembly.json",
+            text: "Is this bent?",
+            parts: ["Plate"]
+        });
+    });
 });

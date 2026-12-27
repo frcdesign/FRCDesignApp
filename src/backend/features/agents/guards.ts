@@ -1,0 +1,63 @@
+/** An AI agent's key, which stands for whoever connected it on the routes that ask for one, and on no others. */
+import { eq } from "drizzle-orm";
+import type { MiddlewareHandler } from "hono";
+import { HttpStatus } from "http-status-ts";
+import { type Db, getDb } from "../../db/client";
+import { type ApiError, handledError } from "../../lib/api-error";
+import type { AppContext, AppContextEnv } from "../../lib/context";
+import { sha256Hex } from "../../lib/sha256";
+import { AccessLevel } from "../auth/access-level";
+import { AGENT_KEY_DAYS } from "./contract";
+import { agentKeys } from "./schema";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function bearerOf(c: AppContext): string | undefined {
+    return /^Bearer (\S+)$/.exec(c.req.header("Authorization") ?? "")?.[1];
+}
+
+/** Whom an agent's key acts for. */
+export async function agentUserId(
+    db: Db,
+    key: string
+): Promise<string | undefined> {
+    const agent = await db
+        .select()
+        .from(agentKeys)
+        .where(eq(agentKeys.keyHash, await sha256Hex(key)))
+        .get();
+    if (!agent) return undefined;
+    const unusedMs = Date.now() - agent.lastUsedAt.getTime();
+    if (unusedMs > AGENT_KEY_DAYS * DAY_MS) return undefined;
+    if (unusedMs > DAY_MS) {
+        await db
+            .update(agentKeys)
+            .set({ lastUsedAt: new Date() })
+            .where(eq(agentKeys.id, agent.id));
+    }
+    return agent.userId;
+}
+
+export function agentSignInError(): ApiError {
+    return handledError(
+        "This agent isn't signed in. Run login.",
+        HttpStatus.UNAUTHORIZED
+    );
+}
+
+/** Makes the caller whoever connected the agent, without an Onshape session or any library access. */
+export const requireAgentMiddleware: MiddlewareHandler<AppContextEnv> = async (
+    c,
+    next
+) => {
+    const key = bearerOf(c);
+    const userId = key && (await agentUserId(getDb(c.env.DB), key));
+    if (!userId) throw agentSignInError();
+    c.set("getUserId", () => Promise.resolve(userId));
+    c.set("getOnshapeApi", () =>
+        Promise.reject(new Error("An agent has no Onshape session"))
+    );
+    c.set("getAccessLevel", () => Promise.resolve(AccessLevel.USER));
+    c.set("isAuthenticated", () => Promise.resolve(false));
+    await next();
+};

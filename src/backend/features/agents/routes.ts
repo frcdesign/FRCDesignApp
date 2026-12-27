@@ -1,0 +1,112 @@
+/** Connecting AI agents to an account, and disconnecting them; see docs/architecture/studio.md. */
+import { and, count, desc, eq, lt } from "drizzle-orm";
+import { HttpStatus } from "http-status-ts";
+import z from "zod";
+import { getDb } from "../../db/client";
+import { handledError } from "../../lib/api-error";
+import { getApp } from "../../lib/context";
+import { sha256Hex } from "../../lib/sha256";
+import { validate } from "../../lib/validate";
+import { requireViewerMiddleware } from "../studio/guards";
+import { getRequiredParam } from "../teams/guards";
+import {
+    AGENT_KEY_DAYS,
+    AGENT_KEY_HASH,
+    type AgentsOut,
+    type ConnectAgentIn,
+    MAX_AGENT_NAME_LENGTH,
+    MAX_AGENTS
+} from "./contract";
+import { bearerOf, requireAgentMiddleware } from "./guards";
+import { agentKeys } from "./schema";
+
+export const agentRoutes = getApp();
+
+agentRoutes.get("/agents", requireViewerMiddleware, async (c) => {
+    const rows = await getDb(c.env.DB)
+        .select()
+        .from(agentKeys)
+        .where(eq(agentKeys.userId, await c.var.getUserId()))
+        .orderBy(desc(agentKeys.lastUsedAt));
+    return c.json({
+        agents: rows.map(({ id, name, lastUsedAt }) => ({
+            id,
+            name,
+            lastUsedAt: lastUsedAt.getTime()
+        }))
+    } satisfies AgentsOut);
+});
+
+const connectType: z.ZodType<ConnectAgentIn> = z.object({
+    keyHash: z.string().regex(AGENT_KEY_HASH),
+    name: z.string().trim().min(1).max(MAX_AGENT_NAME_LENGTH)
+});
+
+agentRoutes.post(
+    "/agents",
+    requireViewerMiddleware,
+    validate("json", connectType),
+    async (c) => {
+        const { keyHash, name } = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        const userId = await c.var.getUserId();
+        const now = new Date();
+        const oldest = new Date(now);
+        oldest.setUTCDate(oldest.getUTCDate() - AGENT_KEY_DAYS);
+        await db
+            .delete(agentKeys)
+            .where(
+                and(
+                    eq(agentKeys.userId, userId),
+                    lt(agentKeys.lastUsedAt, oldest)
+                )
+            );
+        const connected = await db
+            .select({ value: count() })
+            .from(agentKeys)
+            .where(eq(agentKeys.userId, userId))
+            .get();
+        if ((connected?.value ?? 0) >= MAX_AGENTS) {
+            throw handledError(
+                `You can connect ${MAX_AGENTS} agents. Disconnect one first.`,
+                HttpStatus.CONFLICT
+            );
+        }
+        await db
+            .insert(agentKeys)
+            .values({ userId, keyHash, name, lastUsedAt: now })
+            .onConflictDoNothing();
+        const agent = await db
+            .select({ userId: agentKeys.userId })
+            .from(agentKeys)
+            .where(eq(agentKeys.keyHash, keyHash))
+            .get();
+        if (agent?.userId !== userId) {
+            throw handledError(
+                "This agent is connected to another account.",
+                HttpStatus.CONFLICT
+            );
+        }
+        return c.body(null, 204);
+    }
+);
+
+agentRoutes.delete("/agents/:agentId", requireViewerMiddleware, async (c) => {
+    await getDb(c.env.DB)
+        .delete(agentKeys)
+        .where(
+            and(
+                eq(agentKeys.id, getRequiredParam(c, "agentId")),
+                eq(agentKeys.userId, await c.var.getUserId())
+            )
+        );
+    return c.body(null, 204);
+});
+
+/** The agent signing itself out. */
+agentRoutes.delete("/agent/key", requireAgentMiddleware, async (c) => {
+    await getDb(c.env.DB)
+        .delete(agentKeys)
+        .where(eq(agentKeys.keyHash, await sha256Hex(bearerOf(c)!)));
+    return c.body(null, 204);
+});

@@ -526,10 +526,13 @@ export function trackFrcShaperClick(c: AppContext): Promise<void> {
     });
 }
 
-/** A hosted robot opened or published. Its team is credited only for its members, since anyone can open a public one. */
+/** A hosted robot opened, published or commented on. Its team is credited only for its members, since anyone can open a public one. */
 export function trackStudio(
     c: AppContext,
-    type: EventType.STUDIO_OPEN | EventType.STUDIO_PUBLISH,
+    type:
+        | EventType.STUDIO_OPEN
+        | EventType.STUDIO_PUBLISH
+        | EventType.STUDIO_COMMENT,
     userId: string,
     /** Absent for an example. */
     teamId: string | undefined

@@ -1,4 +1,5 @@
 import {
+    ActionIcon,
     Badge,
     Button,
     Card,
@@ -9,7 +10,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { PlusIcon, RobotIcon } from "@phosphor-icons/react";
+import { PlusIcon, RobotIcon, SparkleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { StudioSummary } from "@backend/features/studio/contract";
@@ -19,6 +20,7 @@ import {
     PageLoading,
     SectionNotice
 } from "../../../components/app-notice";
+import { useIsNarrow } from "../../../lib/layout";
 import {
     FontWeight,
     IconSize,
@@ -60,7 +62,12 @@ export function StudioList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.studioYours()}</Title>
-                    {mine.length > 0 && teams.length > 0 && newRobot}
+                    {teams.length > 0 && (
+                        <Group gap="xs">
+                            <AgentsButton />
+                            {mine.length > 0 && newRobot}
+                        </Group>
+                    )}
                 </Group>
                 {teams.length === 0 ? (
                     <SectionNotice
@@ -91,6 +98,34 @@ export function StudioList(): ReactNode {
                 </Stack>
             )}
         </Stack>
+    );
+}
+
+function AgentsButton(): ReactNode {
+    const isNarrow = useIsNarrow();
+    // Its words would wrap the title beside it
+    if (isNarrow) {
+        return (
+            <ActionIcon
+                title={m.studioAgents()}
+                variant="default"
+                size="input-sm"
+                renderRoot={(others) => (
+                    <Link to="/studio/connect" {...others} />
+                )}
+            >
+                <SparkleIcon size={IconSize.CONTROL} />
+            </ActionIcon>
+        );
+    }
+    return (
+        <Button
+            variant="default"
+            leftSection={<SparkleIcon />}
+            renderRoot={(others) => <Link to="/studio/connect" {...others} />}
+        >
+            {m.studioAgents()}
+        </Button>
     );
 }
 

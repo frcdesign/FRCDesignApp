@@ -801,7 +801,7 @@ describe("publishing", () => {
 
     it("sends each assembly built and checked, and nothing of this computer", async () => {
         const path = robot();
-        const { url } = await publish(loader, path, "key", APP);
+        const { url } = await publish(loader, path, { app: APP, key: "key" });
         expect(url).toBe(`${APP}/studio/one`);
         expect(new Set(auth)).toEqual(new Set(["Bearer key"]));
         expect(manifest).toMatchObject({ parts: 2, units: "in" });
@@ -835,7 +835,7 @@ describe("publishing", () => {
 
     it("sends each mesh once, apart from what draws it and just as it was", async () => {
         const path = robot();
-        await publish(loader, path, "key", APP);
+        await publish(loader, path, { app: APP, key: "key" });
         // Both assemblies' only part is the same plate
         expect(manifest?.packs).toHaveLength(1);
         const [mesh] = unpackMeshes(
@@ -864,18 +864,23 @@ describe("publishing", () => {
 
     it("sends only what changed the next time", async () => {
         const path = robot();
-        const first = await publish(loader, path, "key", APP);
+        const first = await publish(loader, path, { app: APP, key: "key" });
         expect(first.uploaded).toBeGreaterThan(3);
-        expect((await publish(loader, path, "key", APP)).uploaded).toBe(0);
+        expect(
+            (await publish(loader, path, { app: APP, key: "key" })).uploaded
+        ).toBe(0);
     });
 
     it("never sends the key where it could be read", async () => {
         const path = robot();
         await expect(
-            publish(loader, path, "key", "http://app.example")
+            publish(loader, path, {
+                app: "http://app.example",
+                key: "key"
+            })
         ).rejects.toThrow(/https/);
-        await expect(publish(loader, path, undefined, APP)).rejects.toThrow(
-            /FRCDESIGN_STUDIO_KEY/
+        await expect(publish(loader, path, { app: APP })).rejects.toThrow(
+            /--robot/
         );
         expect(auth).toEqual([]);
     });

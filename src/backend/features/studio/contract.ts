@@ -1,4 +1,8 @@
 /** What the frontend and the command share with hosted robots: a leaf, so it lands in either bundle alone. */
+import type {
+    NewComment,
+    PlacedComment
+} from "../../../../skill/src/assembly/comment.ts";
 import type { FirstTeam } from "../teams/contract";
 
 export const MAX_STUDIO_NAME_LENGTH = 80;
@@ -9,6 +13,11 @@ export const MAX_STUDIO_PACKS = 1000;
 export const MAX_FILE_BYTES = 60_000_000;
 /** All a published robot's files. */
 export const MAX_STUDIO_BYTES = 150_000_000;
+
+export const MAX_STUDIO_COMMENTS = 1000;
+export const MAX_COMMENT_MESSAGES = 200;
+/** A comment as it's sent, with its picture in base 64. */
+export const MAX_COMMENT_BYTES = 15_000_000;
 
 /** A stored file: the SHA-256 of its bytes. */
 export const FILE_HASH = /^[0-9a-f]{64}$/;
@@ -79,6 +88,8 @@ export interface StudiosOut {
 /** `GET /api/studios/:studioId`. */
 export interface StudioOut extends StudioSummary {
     documents: StudioDocument[];
+    /** Whether the caller is on its team, who alone read its comments and write them. */
+    canComment: boolean;
     /** What its managers can change; absent for everybody else. */
     manage?: {
         /** What opens it for whoever has the link; absent while there's none. */
@@ -115,5 +126,32 @@ export interface MissingFilesOut {
 
 export interface PublishOut {
     /** Where it's shown. */
+    url: string;
+}
+
+/** `POST /api/studios/:studioId/comments`. */
+export interface NewStudioComment extends NewComment {
+    /** The assembly it's on. */
+    file: string;
+    /** A PNG, in base 64. */
+    picture?: string;
+}
+
+/** Every comment on a robot, the oldest first; parts are named as in each one's own file. */
+export interface StudioCommentsOut {
+    comments: PlacedComment[];
+}
+
+/** `GET /api/agent/robots`: the teams' of whoever the agent acts for. */
+export interface AgentRobotsOut {
+    robots: AgentRobot[];
+}
+
+export interface AgentRobot {
+    id: string;
+    name: string;
+    team?: FirstTeam;
+    isPublished: boolean;
+    openComments: number;
     url: string;
 }

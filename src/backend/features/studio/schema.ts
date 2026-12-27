@@ -5,6 +5,11 @@ import {
     text,
     uniqueIndex
 } from "drizzle-orm/sqlite-core";
+import type {
+    Author,
+    Comment,
+    NewComment
+} from "../../../../skill/src/assembly/comment.ts";
 import { teams } from "../../db/schema";
 import type { StudioManifest } from "./contract";
 
@@ -39,4 +44,41 @@ export const studios = sqliteTable(
         index("studios_public_idx").on(t.isPublic, t.publishedAt),
         uniqueIndex("studios_upload_key_idx").on(t.uploadKeyHash)
     ]
+);
+
+/** A comment on one of a robot's assemblies. Its picture is in R2; see `comments.ts`. */
+export const studioComments = sqliteTable(
+    "studio_comments",
+    {
+        id: text("id").primaryKey(),
+        studioId: text("studio_id")
+            .notNull()
+            .references(() => studios.id, { onDelete: "cascade" }),
+        // The assembly it's on, as the manifest names it.
+        file: text("file").notNull(),
+        status: text("status").$type<Comment["status"]>().notNull(),
+        about: text("about", { mode: "json" })
+            .$type<Omit<NewComment, "text">>()
+            .notNull(),
+        hasPicture: integer("has_picture", { mode: "boolean" }).notNull()
+    },
+    (t) => [index("studio_comments_studio_idx").on(t.studioId)]
+);
+
+/** What's said in a comment, which is its first, and the replies. */
+export const studioCommentMessages = sqliteTable(
+    "studio_comment_messages",
+    {
+        // In the order they were written.
+        id: integer("id").primaryKey({ autoIncrement: true }),
+        commentId: text("comment_id")
+            .notNull()
+            .references(() => studioComments.id, { onDelete: "cascade" }),
+        by: text("by").$type<Author>().notNull(),
+        // Whose it is, or whose agent's. Never shown: a team has no member list.
+        userId: text("user_id").notNull(),
+        at: integer("at", { mode: "timestamp_ms" }).notNull(),
+        text: text("text").notNull()
+    },
+    (t) => [index("studio_comment_messages_comment_idx").on(t.commentId)]
 );

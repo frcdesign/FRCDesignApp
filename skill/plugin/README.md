@@ -3,6 +3,7 @@
 FRCDesignLib and ConfigLib parts for designing robots with an AI agent: find a part, and get its STEP file, part number,
 mass and mate connectors. Then put parts together in an assembly file, which it checks for problems, such as screws that
 don't fit, and shows in 3D in your browser. It runs on your computer, with no Onshape account.
+You only sign in to show a robot to your team in FRCDesignApp Studio, and answer their comments there.
 
 ## Install
 

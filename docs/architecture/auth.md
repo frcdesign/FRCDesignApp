@@ -58,6 +58,8 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
   still requires a session, real or sessionless, to pass a guard.
 - Production has no sessionless caller: `EMULATION_HEADER` is ignored there,
   and `NODE_ENV` turns `FORCE_SIGNED_IN` off.
+- An AI agent's key is no session: it stands for a person only on the routes
+  [studio.md](./studio.md) names, with no Onshape access and no library access.
 - The access level is a D1 read; no request calls Onshape to decide access.
 
 ## Decisions

@@ -10,17 +10,21 @@ import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
 import { EventType } from "../analytics/usage";
 import { Program, TeamRole } from "../teams/contract";
+import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
+import { agentKeys } from "../agents/schema";
 import {
+    type AgentRobotsOut,
     exampleFilePath,
     EXAMPLES_PATH,
     type MissingFilesOut,
+    type StudioCommentsOut,
     type StudioManifest,
     type StudioOut,
     type StudiosOut,
     type UploadKeyOut
 } from "./contract";
 import { listFiles } from "./files";
-import { studios } from "./schema";
+import { studioCommentMessages, studios } from "./schema";
 
 /** The app's static files, by path; any other is answered with `index.html`. */
 const assets: Record<string, Response> = {};
@@ -398,6 +402,243 @@ describe("publishing", () => {
         expect(response.status).toBe(204);
         expect((await listFiles(env.BLOB, id)).size).toBe(0);
         expect((await listFiles(env.BLOB, other.id)).size).toBe(4);
+    });
+});
+
+const PNG = btoa("\x89PNG\r\n\x1a\nrest");
+
+const post = (userId: string, path: string, body: object) =>
+    as(userId).request(`/api${path}`, jsonRequest("POST", body), env);
+
+async function commentsFor(userId: string, id: string) {
+    const response = await as(userId).request(
+        `/api/studios/${id}/comments`,
+        {},
+        env
+    );
+    const { comments }: StudioCommentsOut = await response.json();
+    return comments;
+}
+
+describe("comments", () => {
+    const comment = { file: "Robot.yaml", text: "Move it", parts: ["Plate"] };
+
+    it("are read and written by the robot's team alone, however it's shared", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const path = `/studios/${id}/comments`;
+        const added = await post("member", path, { ...comment, picture: PNG });
+        expect(added.status).toBe(200);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const paths = [path, `${path}/${commentId}/picture`];
+        for (const each of paths) {
+            expect(await status("maker", each)).toBe(200);
+            expect(await status("outsider", each)).toBe(404);
+        }
+        await settings("maker", id, { isPublic: true });
+        for (const each of paths) {
+            expect(await status("outsider", each)).toBe(403);
+        }
+        for (const [each, body] of [
+            [path, comment],
+            [`${path}/${commentId}`, { text: "No" }]
+        ] as const) {
+            expect((await post("outsider", each, body)).status).toBe(403);
+        }
+        const seen = async (userId: string): Promise<StudioOut> =>
+            (await as(userId).request(`/api/studios/${id}`, {}, env)).json();
+        expect((await seen("member")).canComment).toBe(true);
+        expect((await seen("outsider")).canComment).toBe(false);
+    });
+
+    it("keep their replies, and a robot's stay with it as it's published again", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const path = `/studios/${id}/comments`;
+        const about = { drawnOn: ["Arm"], pin: [1, 2, 3], pose: "up" };
+        await post("member", path, { ...comment, ...about, picture: PNG });
+        await post("member", path, { ...comment, text: "Second" });
+        const [{ id: first }] = await commentsFor("member", id);
+        await post("maker", `${path}/${first}`, { text: "Done" });
+        await post("maker", `${path}/${first}`, { status: "resolved" });
+        await publish(uploadKey, "changed");
+        const comments = await commentsFor("member", id);
+        expect(comments).toMatchObject([
+            {
+                ...about,
+                file: "Robot.yaml",
+                parts: ["Plate"],
+                status: "resolved",
+                hasPicture: true,
+                messages: [
+                    { by: "team", text: "Move it" },
+                    { by: "team", text: "Done" }
+                ]
+            },
+            { status: "open", hasPicture: false, messages: [{}] }
+        ]);
+        // Nobody is shown a team's members
+        expect(JSON.stringify(comments)).not.toContain("member");
+        const picture = await as("member").request(
+            `/api${path}/${first}/picture`,
+            {},
+            env
+        );
+        expect(btoa(String.fromCharCode(...(await picture.bytes())))).toBe(PNG);
+    });
+
+    it("are refused on what isn't there, and one robot's aren't another's", async () => {
+        const { id, uploadKey } = await create();
+        const other = await create();
+        await publish(uploadKey);
+        await publish(other.uploadKey);
+        const path = `/studios/${id}/comments`;
+        await post("member", path, comment);
+        const [{ id: commentId }] = await commentsFor("member", id);
+        for (const [to, body, answer] of [
+            [path, { ...comment, file: "Other.yaml" }, 409],
+            [path, { ...comment, text: " " }, 400],
+            [path, { ...comment, picture: btoa("<svg>") }, 400],
+            [path, { ...comment, parts: ["x".repeat(200_000)] }, 400],
+            [`/studios/${other.id}/comments/${commentId}`, { text: "a" }, 404]
+        ] as const) {
+            expect((await post("member", to, body)).status).toBe(answer);
+        }
+        expect(await commentsFor("member", id)).toHaveLength(1);
+        expect(await commentsFor("member", other.id)).toEqual([]);
+    });
+
+    it("go with a deleted robot, and leave another's", async () => {
+        const robots = [await create(), await create()];
+        for (const { id, uploadKey } of robots) {
+            await publish(uploadKey);
+            const path = `/studios/${id}/comments`;
+            await post("member", path, { ...comment, picture: PNG });
+        }
+        await as("maker").request(
+            `/api/studios/${robots[0].id}`,
+            { method: "DELETE" },
+            env
+        );
+        const { objects } = await env.BLOB.list({ prefix: "studio-comments/" });
+        expect(objects).toHaveLength(1);
+        expect(objects[0].key).toContain(robots[1].id);
+        expect(await db.select().from(studioCommentMessages)).toHaveLength(1);
+    });
+});
+
+describe("an AI agent", () => {
+    const connect = async (userId: string, key: string) =>
+        (
+            await post(userId, "/agents", {
+                keyHash: await hashOf(bytesOf(key)),
+                name: "Laptop"
+            })
+        ).status;
+    /** With no session behind it, as from a command. */
+    const ask = (key: string, path: string, init: RequestInit = {}) =>
+        createTestApp({ signedIn: false, userId: "nobody" }).request(
+            `/api/${path}`,
+            {
+                ...init,
+                headers: { ...init.headers, Authorization: `Bearer ${key}` }
+            },
+            env
+        );
+    const robotsOf = async (key: string): Promise<AgentRobotsOut> =>
+        (await ask(key, "agent/robots")).json();
+
+    it("acts for whoever connected it, until they disconnect it", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        expect((await ask("key", "agent/robots")).status).toBe(401);
+        expect(await connect("member", "key")).toBe(204);
+        await connect("outsider", "theirs");
+        await post("maker", `/studios/${id}/comments`, {
+            file: "Robot.yaml",
+            text: "Why?",
+            parts: []
+        });
+        expect((await robotsOf("key")).robots).toMatchObject([
+            { id, isPublished: true, openComments: 1 }
+        ]);
+        expect((await robotsOf("theirs")).robots).toEqual([]);
+        expect(
+            (await ask("theirs", `agent/robots/${id}/comments`)).status
+        ).toBe(404);
+
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const reply = jsonRequest("POST", { text: "So", status: "resolved" });
+        await ask("key", `agent/robots/${id}/comments/${commentId}`, reply);
+        const [{ status: now, messages }] = await commentsFor("maker", id);
+        expect(now).toBe("resolved");
+        expect(messages.map(({ by }) => by)).toEqual(["team", "ai"]);
+
+        const agentsOf = async (userId: string): Promise<AgentsOut> =>
+            (await as(userId).request("/api/agents", {}, env)).json();
+        const [agent] = (await agentsOf("member")).agents;
+        const disconnect = (userId: string) =>
+            as(userId).request(
+                `/api/agents/${agent.id}`,
+                { method: "DELETE" },
+                env
+            );
+        await disconnect("outsider");
+        expect((await ask("key", "agent/robots")).status).toBe(200);
+        await disconnect("member");
+        expect((await ask("key", "agent/robots")).status).toBe(401);
+    });
+
+    it("reaches nothing but its own routes", async () => {
+        const { id } = await create();
+        await connect("admin", "key");
+        for (const [method, path] of [
+            ["GET", "studios"],
+            ["GET", `studios/${id}/comments`],
+            ["DELETE", `studios/${id}`],
+            ["GET", "agents"]
+        ]) {
+            expect((await ask("key", path, { method })).status).toBe(401);
+        }
+    });
+
+    it("publishes only a robot its person can change", async () => {
+        const { id, uploadKey } = await create();
+        const other = await create("admin");
+        const manifest = await publish(uploadKey);
+        await connect("maker", "key");
+        const send = (robot: string) =>
+            ask(
+                "key",
+                `studio-upload/publish?robot=${robot}`,
+                jsonRequest("POST", { ...manifest, parts: 4 })
+            );
+        expect((await send(id)).status).toBe(200);
+        expect((await send(other.id)).status).toBe(403);
+        const [row] = await db.select().from(studios).where(eq(studios.id, id));
+        expect(row.manifest?.parts).toBe(4);
+        // A robot's own key can't name another
+        const named = await upload(
+            uploadKey,
+            "POST",
+            `publish?robot=${other.id}`,
+            JSON.stringify(manifest)
+        );
+        expect(named.status).toBe(401);
+    });
+
+    it("stops working once it's long unused, and can be connected again", async () => {
+        await connect("member", "key");
+        const old = new Date(Date.now() - (AGENT_KEY_DAYS + 1) * 86_400_000);
+        await db.update(agentKeys).set({ lastUsedAt: old });
+        expect((await ask("key", "agent/robots")).status).toBe(401);
+        expect(await connect("member", "key")).toBe(204);
+        expect((await ask("key", "agent/robots")).status).toBe(200);
+        expect(await connect("outsider", "key")).toBe(409);
+        expect(
+            (await ask("key", "agent/key", { method: "DELETE" })).status
+        ).toBe(204);
+        expect(await db.select().from(agentKeys)).toEqual([]);
     });
 });
 
