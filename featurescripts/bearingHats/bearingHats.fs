@@ -20,7 +20,7 @@ import(path : "bearings/bearings.fs", version : "");
  * connector at the origin pointing up, out of the face it sits on, with X toward a mounting hole, and one on its top.
  */
 annotation { "Feature Type Name" : "Bearing hat",
-        "Feature Type Description" : "A bearing hat from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A bearing hat." ~ CREDIT }
 export const libraryBearingHat = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -218,7 +218,7 @@ function setHatProperties(context is Context, body is Query, hat is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : hat.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : hat.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : hat.partNumber });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : hat.url });
+    setDescription(context, body, hat);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : hat.material == "NYLON" ? NYLON : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : hat.appearance == "BLACK" ? BLACK : LIGHT_GRAY });
 }

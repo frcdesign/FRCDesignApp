@@ -49,7 +49,8 @@ messages of its own.
 | Through Bore Encoder | Through Bore Encoder | REV | REV-11-1271 | 23 g | [REV's drawing](https://www.revrobotics.com/content/docs/REV-11-1271-DR.pdf) and STEP file |
 | Pigeon 2.0 | Pigeon 2.0 IMU | WCP | WCP-1521 | 30 g | [CTRE's guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) |
 
-Names are FRCDesignLib's, but for the sensors', and a part's Description is its name, as FRCDesignLib's are. The mass is always an override: a simplified device's volume doesn't give its weight.
+Names are FRCDesignLib's, but for the sensors', and each Description is its product page. The mass is always an override: a
+simplified device's volume doesn't give its weight.
 
 ## How it works
 

@@ -217,6 +217,7 @@ export function solidsOf(id is Id) returns Query
  * Adds a module's mate connectors and properties, and marks its mounting holes.
  * @param definition {{
  *      @field name {string}
+ *      @field url {string} : The page selling it.
  *      @field mount {map} : Where the frame's tube sits on it: its `point` {Vector}, `height` {ValueWithUnits}, and
  *          `normal` {Vector}, out of the module. Its X is along the tube.
  *      @field holeGroups {array} : The holes a team mounts to: maps of `holes` and their `spec`, as `markHolesAt` takes them.
@@ -241,6 +242,7 @@ export function finishModule(context is Context, id is Id, frame is map, definit
     }
 
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : definition.name });
+    setDescription(context, body, definition);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "West Coast Products" });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });

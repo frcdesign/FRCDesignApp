@@ -2,7 +2,7 @@ Generated from blockPlanetaries.fs by `fs gen` -- DO NOT EDIT
 
 Block MAXPlanetary
 ==================
-A simplified MAXPlanetary from FRCDesign's library.
+A simplified MAXPlanetary.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -12,7 +12,7 @@ Dialog
 
 Block PlanetaryX
 ================
-A simplified PlanetaryX from FRCDesign's library.
+A simplified PlanetaryX.
 FeatureScript by Alex Kempen.
 
 Dialog

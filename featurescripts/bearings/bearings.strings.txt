@@ -2,7 +2,7 @@ Generated from bearings.fs by `fs gen` -- DO NOT EDIT
 
 Bearing
 =======
-A bearing from FRCDesign's library, seated at the origin.
+A bearing.
 FeatureScript by Alex Kempen.
 
 Dialog

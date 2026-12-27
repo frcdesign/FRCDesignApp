@@ -328,13 +328,8 @@ export function buildPiece(context is Context, id is Id, appearance is Color, st
     buildPiece(context, id, appearance, stages, inch);
 }
 
-/** `buildPiece` with one stage of each, its numbers in `unit`. */
-export function buildPiece(context is Context, id is Id, appearance is Color, add is array, cut is array, unit is ValueWithUnits)
-{
-    buildPiece(context, id, appearance, cut == [] ? [add] : [add, cut], unit);
-}
-
-function buildPiece(context is Context, id is Id, appearance is Color, stages is array, unit is ValueWithUnits)
+/** `buildPiece`, its numbers in `unit`. */
+export function buildPiece(context is Context, id is Id, appearance is Color, stages is array, unit is ValueWithUnits)
 {
     for (var i, solids in stages)
     {

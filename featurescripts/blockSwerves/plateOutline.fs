@@ -260,6 +260,7 @@ function deleteSketches(context is Context, id is Id)
  * @param definition {{
  *      @field name {string}
  *      @field vendor {string}
+ *      @field url {string} : The page selling it.
  *      @field frameCorner {Vector} : The frame corner, on top of the frame, in 3D.
  *      @field holeGroups {array} : The holes a team mounts to: maps of `holes` and their `spec`, as `markHolesAt` takes them.
  * }}
@@ -282,6 +283,7 @@ export function finishModule(context is Context, id is Id, definition is map) re
         markHolesAt(context, id + ("mountingHoles" ~ i), body, group.holes, group.spec);
     }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : definition.name });
+    setDescription(context, body, definition);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : definition.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });
     return body;

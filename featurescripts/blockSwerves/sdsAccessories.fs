@@ -394,10 +394,10 @@ export function cutSdsTopScrews(context is Context, id is Id, targets is Query, 
 
 /**
  * Joins everything a module's builder made under `id` into one part, with a mate connector at the world origin and one
- * on its frame corner facing the frame, marks its mounting holes, and names it.
+ * on its frame corner facing the frame, marks its mounting holes, and sets its `module`'s `name` and `url`.
  * @param holeGroups {array} : Each a map of `holes` and the `spec` they're marked with (see `markHolesAt`).
  */
-export function finishSdsModule(context is Context, id is Id, origin is Vector, name is string, holeGroups is array)
+export function finishSdsModule(context is Context, id is Id, origin is Vector, module is map, holeGroups is array)
 {
     uniteSolids(context, id + "unite", solidsOf(id));
     const body = solidsOf(id);
@@ -414,7 +414,8 @@ export function finishSdsModule(context is Context, id is Id, origin is Vector, 
     {
         markHolesAt(context, id + ("mounting" ~ i), body, group.holes, group.spec);
     }
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : name });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : module.name });
+    setDescription(context, body, module);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : "Swerve Drive Specialties" });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : LIGHT_GRAY });
 }

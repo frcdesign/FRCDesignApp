@@ -36,7 +36,7 @@ export const NYLON_RECESS = 0.009 * inch;
 const SHOULDER_NECK = 1.3;
 
 annotation { "Feature Type Name" : "Screw",
-        "Feature Type Description" : "A standard screw from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A standard screw." ~ CREDIT }
 export const fastenerScrew = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -212,7 +212,7 @@ export function hexHeadProfile(head is map) returns array
  * A washer, from its bottom face at the origin up.
  */
 annotation { "Feature Type Name" : "Washer",
-        "Feature Type Description" : "A washer from FRCDesign's library, from the origin up." ~ CREDIT }
+        "Feature Type Description" : "A washer." ~ CREDIT }
 export const fastenerWasher = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -270,7 +270,7 @@ export const fastenerWasher = defineFeature(function(context is Context, id is I
  * A nut, from its bearing face at the origin up.
  */
 annotation { "Feature Type Name" : "Nut",
-        "Feature Type Description" : "A nut from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A nut." ~ CREDIT }
 export const fastenerNut = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -364,7 +364,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
  * A retainer, an e-clip or a retaining ring, from its bottom face at the origin up, opening along X.
  */
 annotation { "Feature Type Name" : "Retention ring",
-        "Feature Type Description" : "An e-clip or retaining ring from FRCDesign's library, from the origin up." ~ CREDIT }
+        "Feature Type Description" : "An e-clip or retaining ring." ~ CREDIT }
 export const fastenerRetainer = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -435,7 +435,7 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
  * that's pulled up to set it, from under a dome head or from a countersunk head's top.
  */
 annotation { "Feature Type Name" : "Rivet",
-        "Feature Type Description" : "A blind rivet from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A blind rivet." ~ CREDIT }
 export const fastenerRivet = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -494,7 +494,7 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
  * A shoulder screw, its head above the origin and its shoulder below, then its thread past a neck.
  */
 annotation { "Feature Type Name" : "Shoulder screw",
-        "Feature Type Description" : "A shoulder screw from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A shoulder screw." ~ CREDIT }
 export const fastenerShoulderScrew = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -1163,8 +1163,8 @@ export function rivetDome(size is map) returns map
 
 /**
  * Sets a part's properties from its table entry (see fastenerTables.ts's `Record`): its name, its vendor and part
- * number, and a link to buy it where it has them, and its material and its finish's appearance. FRCDesignApp indexes
- * the same records, so these are the only properties set.
+ * number where it has them, its Description (see `setDescription`), and its material and its finish's appearance.
+ * FRCDesignApp indexes the same records, so these are the only properties set.
  */
 function setFastenerProperties(context is Context, body is Query, entry is map)
 {
@@ -1177,10 +1177,7 @@ function setFastenerProperties(context is Context, body is Query, entry is map)
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : entry.partNumber });
     }
-    if (entry.url != undefined)
-    {
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : entry.url });
-    }
+    setDescription(context, body, entry);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : entry.material });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : entry.appearance });
 }

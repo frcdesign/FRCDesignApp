@@ -98,7 +98,7 @@ export function buildSdsMk4i(context is Context, id is Id, definition is map)
                 "lPlate" : definition.lPlate,
                 "customSpacing" : definition.lPlateSpacing
             });
-    finishSdsModule(context, id, ORIGIN, "MK4i Swerve Module", concatenateArrays([[frameHoles], accessoryHoles]));
+    finishSdsModule(context, id, ORIGIN, { "name" : "MK4i Swerve Module", "url" : "https://www.swervedrivespecialties.com/products/mk4i-swerve-module" }, concatenateArrays([[frameHoles], accessoryHoles]));
 }
 
 // The housing's outline below the top plate, its side by each motor an arc or straight

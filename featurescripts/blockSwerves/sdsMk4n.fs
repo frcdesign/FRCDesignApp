@@ -158,5 +158,5 @@ export function buildSdsMk4n(context is Context, id is Id, definition is map)
                 "lPlate" : definition.lPlate,
                 "customSpacing" : definition.lPlateSpacing
             });
-    finishSdsModule(context, id, ORIGIN, "MK4n Swerve Module", concatenateArrays([[frameHoles, { "holes" : verticalHoles(ORIGIN, mapArray(TOP_HOLES, placePoint), TOP - TOP_PLATE_THICKNESS, TOP), "spec" : TAPPED_HOLE_10_32 }], accessoryHoles]));
+    finishSdsModule(context, id, ORIGIN, { "name" : "MK4n Swerve Module", "url" : "https://www.swervedrivespecialties.com/products/mk4n-swerve-module" }, concatenateArrays([[frameHoles, { "holes" : verticalHoles(ORIGIN, mapArray(TOP_HOLES, placePoint), TOP - TOP_PLATE_THICKNESS, TOP), "spec" : TAPPED_HOLE_10_32 }], accessoryHoles]));
 }

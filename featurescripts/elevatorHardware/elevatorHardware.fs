@@ -19,7 +19,7 @@ export import(path : "elevatorHardware/elevatorHardwareTables.gen.fs", version :
  * +Z; what turns or slides on a bolt has its axis on Z.
  */
 annotation { "Feature Type Name" : "Elevator hardware",
-        "Feature Type Description" : "A plate, bracket, pulley or spring from an elevator kit in FRCDesign's library, on the face of its tube at the origin." ~ CREDIT }
+        "Feature Type Description" : "A plate, bracket, pulley or spring for an elevator." ~ CREDIT }
 export const libraryElevatorHardware = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

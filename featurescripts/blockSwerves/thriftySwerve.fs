@@ -105,6 +105,7 @@ export function buildThriftySwerve(context is Context, id is Id, definition is m
     const module = finishModule(context, id, {
                 "name" : "Thrifty Swerve Module",
                 "vendor" : "The Thrifty Bot",
+                "url" : "https://www.thethriftybot.com/products/thrifty-swerve",
                 "frameCorner" : vector(0 * inch, 0 * inch, FRAME_PLATE_BOTTOM),
                 "holeGroups" : holeGroups
             });

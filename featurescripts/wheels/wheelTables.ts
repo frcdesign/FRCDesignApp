@@ -269,12 +269,14 @@ function wheelFields(wheel: CatalogWheel): string {
     const modelColor = kindOf(wheel.model)?.sizes[wheel.model]?.color;
     const color = wheel.color ?? (modelColor === undefined ? "#373737" : (STANDARD_COLORS[modelColor.toUpperCase()] ?? modelColor));
     const mass = wheel.partNumber === undefined ? undefined : publishedMass(wheel.partNumber);
+    const url = productPage(wheel.vendor, wheel.partNumber);
     const hubColor = TREADS[wheel.model]?.hubColor ?? wheel.hubColor;
     return fields({
         model: string(wheel.model),
         name: string(wheel.name),
         vendor: string(VENDORS[wheel.vendor]!.fullName),
         ...(wheel.partNumber ? { partNumber: string(listedPartNumber(wheel.vendor, wheel.partNumber)) } : {}),
+        ...(url === undefined ? {} : { url: string(url) }),
         material: `WHEEL_MATERIALS[${string(wheel.material)}]`,
         appearance: hexColor(color),
         ...(hubColor === undefined ? {} : { hubAppearance: hexColor(hubColor) }),

@@ -165,6 +165,7 @@ export function buildRevMaxSwerve(context is Context, id is Id, definition is ma
     return finishModule(context, id, {
                 "name" : "MAXSwerve Module",
                 "vendor" : "REV Robotics",
+                "url" : "https://www.revrobotics.com/rev-21-3005/",
                 "frameCorner" : vector(0 * inch, 0 * inch, TOP_PLATE_BOTTOM),
                 "holeGroups" : holeGroups
             });

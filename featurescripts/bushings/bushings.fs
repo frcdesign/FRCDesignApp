@@ -23,7 +23,7 @@ import(path : "bearings/bearings.fs", version : "");
 const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 
 annotation { "Feature Type Name" : "Bushing",
-        "Feature Type Description" : "A bushing from FRCDesign's library, seated at the origin." ~ CREDIT }
+        "Feature Type Description" : "A bushing." ~ CREDIT }
 export const libraryBushing = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

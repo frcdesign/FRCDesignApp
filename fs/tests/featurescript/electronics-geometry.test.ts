@@ -192,7 +192,6 @@ it.each(DEVICES.map((device) => [device.name, device] as const))("%s is one soli
 
     const property = (key: string) => toPlain(parts[0]!.properties.get(key)!);
     expect(property("NAME")).toBe(device.name);
-    expect(property("DESCRIPTION")).toBe(device.name);
     expect(property("PART_NUMBER")).toBe(device.partNumber);
     expect(property("MASS_OVERRIDE")).toBeCloseTo(device.mass, 6);
 });

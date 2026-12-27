@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 import(path : "electronics/limelightElectronics.fs", version : "");
 import(path : "electronics/powerElectronics.fs", version : "");
@@ -89,7 +90,7 @@ function makeMountingHoles(context is Context, id is Id, body is Query, device i
 {
     const holes = device.holes;
     const circles = mapArray(holes.at, center => circle(center, holes.spec.holeDiameter / millimeter));
-    buildPiece(context, id + "tools", device.color, [prism(Z_DIRECTION, holes.from - 1, holes.from + holes.length + 1, circles)], [], millimeter);
+    buildPiece(context, id + "tools", device.color, [[prism(Z_DIRECTION, holes.from - 1, holes.from + holes.length + 1, circles)]], millimeter);
     opBoolean(context, id + "cut", {
                 "tools" : qCreatedBy(id + "tools", EntityType.BODY)->qBodyType(BodyType.SOLID),
                 "targets" : body,
@@ -107,7 +108,7 @@ function makeMountingHoles(context is Context, id is Id, body is Query, device i
 function setDeviceProperties(context is Context, body is Query, device is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : device.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : device.name });
+    setDescription(context, body, device);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : device.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : device.partNumber });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : device.material });

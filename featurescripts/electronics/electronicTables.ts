@@ -555,12 +555,13 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 const vector = (point: Point) => `vector(${point.map(number).join(", ")})`;
 
-function deviceFields({ builder, name, vendor, partNumber, material, color, mass, terminals = [], holes, beam }: Device): string {
+function deviceFields({ builder, name, vendor, partNumber, url, material, color, mass, terminals = [], holes, beam }: Device): string {
     return fsFields({
         builder: string(builder),
         name: string(name),
         vendor: string(ElectronicVendor.names![vendor]!),
         partNumber: string(partNumber),
+        url: string(url),
         material,
         color,
         mass: `${number(Number(mass.toPrecision(6)))} * kilogram`,

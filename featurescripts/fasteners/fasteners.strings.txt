@@ -2,7 +2,7 @@ Generated from fasteners.fs by `fs gen` -- DO NOT EDIT
 
 Screw
 =====
-A standard screw from FRCDesign's library, seated at the origin.
+A standard screw.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -102,7 +102,7 @@ Messages
 
 Washer
 ======
-A washer from FRCDesign's library, from the origin up.
+A washer.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -140,7 +140,7 @@ Messages
 
 Nut
 ===
-A nut from FRCDesign's library, seated at the origin.
+A nut.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -156,7 +156,7 @@ Messages
 
 Retention ring
 ==============
-An e-clip or retaining ring from FRCDesign's library, from the origin up.
+An e-clip or retaining ring.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -170,7 +170,7 @@ Messages
 
 Rivet
 =====
-A blind rivet from FRCDesign's library, seated at the origin.
+A blind rivet.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -221,7 +221,7 @@ Messages
 
 Shoulder screw
 ==============
-A shoulder screw from FRCDesign's library, seated at the origin.
+A shoulder screw.
 FeatureScript by Alex Kempen.
 
 Dialog

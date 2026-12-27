@@ -90,7 +90,7 @@ const PX_180 = {
  * output, pointing into the part, and one on its motor face, pointing out.
  */
 annotation { "Feature Type Name" : "Block MAXPlanetary",
-        "Feature Type Description" : "A simplified MAXPlanetary from FRCDesign's library." ~ CREDIT }
+        "Feature Type Description" : "A simplified MAXPlanetary." ~ CREDIT }
 export const blockMaxPlanetary = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -174,6 +174,7 @@ export const blockMaxPlanetary = defineFeature(function(context is Context, id i
         finish(context, id, body, {
                     "name" : "MAXPlanetary (Block)",
                     "vendor" : "REV Robotics",
+                    "url" : "https://www.revrobotics.com/maxplanetary-system-kit/",
                     "mount" : mount,
                     "input" : coordSystem(vector(0 * inch, 0 * inch, inputTop), X_DIRECTION, Z_DIRECTION)
                 });
@@ -187,7 +188,7 @@ export const blockMaxPlanetary = defineFeature(function(context is Context, id i
  * pointing into the part, and one on its input face, or the 180 Degree Gearbox's motor face, pointing out.
  */
 annotation { "Feature Type Name" : "Block PlanetaryX",
-        "Feature Type Description" : "A simplified PlanetaryX from FRCDesign's library." ~ CREDIT }
+        "Feature Type Description" : "A simplified PlanetaryX." ~ CREDIT }
 export const blockPlanetaryX = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -251,6 +252,7 @@ export const blockPlanetaryX = defineFeature(function(context is Context, id is 
         finish(context, id, body, {
                     "name" : "PlanetaryX (Block)",
                     "vendor" : "West Coast Products",
+                    "url" : "https://wcproducts.com/products/wcp-planetaryx",
                     "mount" : coordSystem(vector(0 * inch, 0 * inch, bottom), X_DIRECTION, Z_DIRECTION),
                     // The gearbox's motor hangs below its plate
                     "input" : hasGearbox ? coordSystem(vector(-PX_180.motorDistance, 0 * inch, 0 * inch), X_DIRECTION, -Z_DIRECTION) :
@@ -532,6 +534,7 @@ function finish(context is Context, id is Id, body is Query, planetary is map)
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : planetary.name });
+    setDescription(context, body, planetary);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : planetary.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });

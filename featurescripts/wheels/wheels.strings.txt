@@ -2,7 +2,7 @@ Generated from wheels.fs by `fs gen` -- DO NOT EDIT
 
 Wheel
 =====
-A wheel from FRCDesign's library, centered on the origin.
+A wheel.
 FeatureScript by Alex Kempen.
 
 Dialog

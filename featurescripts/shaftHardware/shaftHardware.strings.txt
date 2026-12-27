@@ -2,7 +2,7 @@ Generated from shaftHardware.fs by `fs gen` -- DO NOT EDIT
 
 Shaft hub
 =========
-A hub or roller sleeve from FRCDesign's library, its flange against the tube's end at the origin.
+A shaft hub or roller sleeve.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -20,7 +20,7 @@ Messages from released/splineProfile/splineProfileCommon.fs
 
 Shaft collar
 ============
-A shaft collar from FRCDesign's library, centered on the origin.
+A shaft collar.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -36,7 +36,7 @@ Messages from released/splineProfile/splineProfileCommon.fs
 
 Shaft spacer
 ============
-A shaft spacer from FRCDesign's library, centered on the origin.
+A shaft spacer.
 FeatureScript by Alex Kempen.
 
 Dialog
@@ -53,7 +53,7 @@ Messages from released/splineProfile/splineProfileCommon.fs
 
 Shaft block
 ===========
-A block that holds a shaft to box tube from FRCDesign's library, against the tube at the origin.
+A block that holds a shaft to box tube.
 FeatureScript by Alex Kempen.
 
 Dialog

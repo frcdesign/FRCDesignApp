@@ -136,7 +136,7 @@ export function buildMk5(context is Context, id is Id, module is map, lPlate is 
         }
     }
 
-    finishSdsModule(context, id, origin, module.name, mountingHoles(module, lPlate, lPlateSpacing));
+    finishSdsModule(context, id, origin, module, mountingHoles(module, lPlate, lPlateSpacing));
 }
 
 // Its holes over the frame and in its top, and its L plate's and corner block's

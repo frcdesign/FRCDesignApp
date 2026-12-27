@@ -24,7 +24,7 @@ import(path : "core/choices.fs", version : "");
  * connector at the origin pointing up, and one on each end, pointing out.
  */
 annotation { "Feature Type Name" : "Gear",
-        "Feature Type Description" : "A gear from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A gear." ~ CREDIT }
 export const libraryGear = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

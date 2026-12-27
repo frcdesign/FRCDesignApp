@@ -20,7 +20,7 @@ export import(path : "shaftHardware/shaftHardwareTables.gen.fs", version : "");
  * through a box tube mount (see `buildTubeMount`).
  */
 annotation { "Feature Type Name" : "Shaft hub",
-        "Feature Type Description" : "A hub or roller sleeve from FRCDesign's library, its flange against the tube's end at the origin." ~ CREDIT }
+        "Feature Type Description" : "A shaft hub or roller sleeve." ~ CREDIT }
 export const libraryShaftHub = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -48,7 +48,7 @@ export const libraryShaftHub = defineFeature(function(context is Context, id is 
     });
 
 annotation { "Feature Type Name" : "Shaft collar",
-        "Feature Type Description" : "A shaft collar from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A shaft collar." ~ CREDIT }
 export const libraryShaftCollar = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -69,7 +69,7 @@ export const libraryShaftCollar = defineFeature(function(context is Context, id 
     });
 
 annotation { "Feature Type Name" : "Shaft spacer",
-        "Feature Type Description" : "A shaft spacer from FRCDesign's library, centered on the origin." ~ CREDIT }
+        "Feature Type Description" : "A shaft spacer." ~ CREDIT }
 export const libraryShaftSpacer = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -97,7 +97,7 @@ export const libraryShaftSpacer = defineFeature(function(context is Context, id 
     });
 
 annotation { "Feature Type Name" : "Shaft block",
-        "Feature Type Description" : "A block that holds a shaft to box tube from FRCDesign's library, against the tube at the origin." ~ CREDIT }
+        "Feature Type Description" : "A block that holds a shaft to box tube." ~ CREDIT }
 export const libraryShaftBlock = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

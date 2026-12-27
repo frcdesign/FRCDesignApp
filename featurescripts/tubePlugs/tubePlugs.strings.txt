@@ -2,7 +2,7 @@ Generated from tubePlugs.fs by `fs gen` -- DO NOT EDIT
 
 Tube plug
 =========
-A tube plug from FRCDesign's library, flush with the tube's end at the origin.
+A tube plug.
 FeatureScript by Alex Kempen.
 
 Dialog

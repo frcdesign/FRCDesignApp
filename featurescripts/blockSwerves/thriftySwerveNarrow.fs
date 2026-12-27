@@ -78,6 +78,7 @@ export function buildThriftySwerveNarrow(context is Context, id is Id, definitio
     return finishModule(context, id, {
                 "name" : "Thrifty Swerve Narrow Module",
                 "vendor" : "The Thrifty Bot",
+                "url" : "https://www.thethriftybot.com/products/thrifty-swerve-narrow-module",
                 "frameCorner" : vector(CORNER[0], CORNER[1], FRAME_PLATE_BOTTOM),
                 "holeGroups" : holeGroups
             });
