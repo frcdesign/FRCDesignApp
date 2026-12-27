@@ -1,0 +1,523 @@
+{
+  "source": "featurescripts/hardware/hardwareTables.ts",
+  "studios": {
+    "shaftEndScrew": {
+      "name": "Shaft End Screw",
+      "feature": "hardwareShaftEndScrew",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V2",
+            "length": "IN_0_5"
+          },
+          "common": true,
+          "name": "#10-32 x 1/2 in Shaft End Screw (V2)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2805",
+          "url": "https://www.revrobotics.com/10-32-Shaft-End-Screws/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V2",
+            "length": "IN_1_25"
+          },
+          "name": "#10-32 x 1-1/4 in Shaft End Screw (V2)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3738",
+          "url": "https://www.revrobotics.com/10-32-Shaft-End-Screws/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V2",
+            "length": "IN_1_75"
+          },
+          "name": "#10-32 x 1-3/4 in Shaft End Screw (V2)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3739",
+          "url": "https://www.revrobotics.com/10-32-Shaft-End-Screws/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V2",
+            "length": "IN_2_75"
+          },
+          "name": "#10-32 x 2-3/4 in Shaft End Screw (V2)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3740",
+          "url": "https://www.revrobotics.com/10-32-Shaft-End-Screws/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V2",
+            "length": "IN_3_75"
+          },
+          "name": "#10-32 x 3-3/4 in Shaft End Screw (V2)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3741",
+          "url": "https://www.revrobotics.com/10-32-Shaft-End-Screws/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "type": "V1"
+          },
+          "locked": {
+            "length": "IN_0_5"
+          },
+          "name": "#10-32 x 1/2 in Shaft End Screw (V1)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2056",
+          "url": "https://www.revrobotics.com/rev-21-2056/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_0_25"
+          },
+          "common": true,
+          "name": "#10-32 x 1/4 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2397",
+          "url": "https://wcproducts.com/products/wcp-2397",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_0_5"
+          },
+          "name": "#10-32 x 1/2 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2398",
+          "url": "https://wcproducts.com/products/wcp-2398",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_1"
+          },
+          "name": "#10-32 x 1 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2399",
+          "url": "https://wcproducts.com/products/wcp-2399",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_1_5"
+          },
+          "name": "#10-32 x 1-1/2 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2400",
+          "url": "https://wcproducts.com/products/wcp-2400",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_2"
+          },
+          "name": "#10-32 x 2 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2401",
+          "url": "https://wcproducts.com/products/wcp-2401",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_3"
+          },
+          "name": "#10-32 x 3 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2402",
+          "url": "https://wcproducts.com/products/wcp-2402",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_4"
+          },
+          "name": "#10-32 x 4 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2403",
+          "url": "https://wcproducts.com/products/wcp-2403",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAVY_DUTY",
+            "length": "IN_5"
+          },
+          "name": "#10-32 x 5 in Shaft End Screw (Heavy duty)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2404",
+          "url": "https://wcproducts.com/products/wcp-2404",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "STANDARD",
+            "length": "IN_0_25"
+          },
+          "name": "#10-32 x 1/4 in Shaft End Screw (Standard)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1740",
+          "url": "https://wcproducts.com/products/wcp-1740",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "STANDARD",
+            "length": "IN_0_5"
+          },
+          "name": "#10-32 x 1/2 in Shaft End Screw (Standard)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0571",
+          "url": "https://wcproducts.com/products/wcp-0571",
+          "material": "Steel"
+        }
+      ]
+    },
+    "insert": {
+      "name": "Threaded Insert",
+      "feature": "hardwareInsert",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "HEAT_SET"
+          },
+          "locked": {
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 x 3/8 in Heat Set Insert",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0297",
+          "url": "https://wcproducts.com/products/wcp-0297",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "EXPAND_FRONT"
+          },
+          "locked": {
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 x 3/8 in Front Side Screw to Expand Insert",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0470",
+          "url": "https://wcproducts.com/products/wcp-0470",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "EXPAND_BACK"
+          },
+          "locked": {
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 x 3/8 in Back Side Screw to Expand Insert",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0469",
+          "url": "https://wcproducts.com/products/wcp-0469",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RIVET_NUT",
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 Rivet Nut (0.020 to 0.165 in grip)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0305",
+          "url": "https://wcproducts.com/products/wcp-0305",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RIVET_NUT",
+            "thread": "QUARTER_20"
+          },
+          "name": "1/4-20 Rivet Nut (0.020 to 0.165 in grip)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0306",
+          "url": "https://wcproducts.com/products/wcp-0306",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT"
+          },
+          "locked": {
+            "type": "EXPAND_FRONT",
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 x 3/8 in Front Side Screw to Expand Insert",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0074",
+          "url": "https://www.thethriftybot.com/products/qty-25-10-32-brass-flanged-screw-to-expand-inserts-for-plastic",
+          "material": "Brass"
+        }
+      ]
+    },
+    "tubeNut": {
+      "name": "Tube Nut",
+      "feature": "hardwareTubeNut",
+      "mateConnector": "mateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "REV",
+            "direction": "RIGHT"
+          },
+          "locked": {
+            "thread": "NO_10_32",
+            "tube": "IN_0_625"
+          },
+          "name": "#10-32 Tube Nut (5/8 in ID tube)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2382",
+          "url": "https://www.revrobotics.com/Tube-Nuts-for-3/4in-Dead-Axle-Tube/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "direction": "LEFT"
+          },
+          "locked": {
+            "thread": "NO_10_32",
+            "tube": "IN_0_625"
+          },
+          "name": "#10-32 Tube Nut (5/8 in ID tube, left-hand)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2383",
+          "url": "https://www.revrobotics.com/Tube-Nuts-for-3/4in-Dead-Axle-Tube/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "NO_10_32",
+            "tube": "IN_0_625"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "#10-32 Tube Nut (5/8 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1187",
+          "url": "https://wcproducts.com/products/wcp-1187",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "NO_10_32",
+            "tube": "IN_0_75"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "#10-32 Tube Nut (3/4 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1188",
+          "url": "https://wcproducts.com/products/wcp-1188",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "NO_10_32",
+            "tube": "IN_0_875"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "#10-32 Tube Nut (7/8 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1189",
+          "url": "https://wcproducts.com/products/wcp-1189",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "NO_10_32",
+            "tube": "IN_1_125"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "#10-32 Tube Nut (1-1/8 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1190",
+          "url": "https://wcproducts.com/products/wcp-1190",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "QUARTER_20",
+            "tube": "IN_0_625"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "1/4-20 Tube Nut (5/8 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0428",
+          "url": "https://wcproducts.com/products/wcp-0428",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "QUARTER_20",
+            "tube": "IN_0_75"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "1/4-20 Tube Nut (3/4 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0429",
+          "url": "https://wcproducts.com/products/wcp-0429",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "QUARTER_20",
+            "tube": "IN_0_875"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "1/4-20 Tube Nut (7/8 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0430",
+          "url": "https://wcproducts.com/products/wcp-0430",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "QUARTER_20",
+            "tube": "IN_1_125"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "1/4-20 Tube Nut (1-1/8 in ID tube)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0431",
+          "url": "https://wcproducts.com/products/wcp-0431",
+          "material": "Steel"
+        }
+      ]
+    },
+    "rodEnd": {
+      "name": "Rod End",
+      "feature": "hardwareRodEnd",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "REV",
+            "direction": "RIGHT"
+          },
+          "locked": {
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 Male Rod End (Right-hand)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2596",
+          "url": "https://www.revrobotics.com/10-32-Ball-Joint-Rod-Ends/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "direction": "LEFT"
+          },
+          "locked": {
+            "thread": "NO_10_32"
+          },
+          "name": "#10-32 Male Rod End (Left-hand)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2597",
+          "url": "https://www.revrobotics.com/10-32-Ball-Joint-Rod-Ends/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "NO_10_32"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "#10-32 Female Rod End",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0019",
+          "url": "https://wcproducts.com/products/wcp-0019",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "thread": "QUARTER_28"
+          },
+          "locked": {
+            "direction": "RIGHT"
+          },
+          "name": "1/4-28 Female Rod End",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0020",
+          "url": "https://wcproducts.com/products/wcp-0020",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  }
+}

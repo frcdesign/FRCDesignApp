@@ -23,6 +23,3 @@ Dialog
     Pinion offset
     Pinion effective teeth
     Pinion length
-
-Messages from blockMotors/blockMotor.fs
-    error:   Pinion is past the end of the shaft, reduce its offset.

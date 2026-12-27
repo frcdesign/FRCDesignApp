@@ -27,7 +27,13 @@ export enum BushingType
     annotation { "Name" : "Sleeve" }
     SLEEVE,
     annotation { "Name" : "Thrust" }
-    THRUST
+    THRUST,
+    annotation { "Name" : "Drill" }
+    DRILL,
+    annotation { "Name" : "Concentric (for V-groove bearings)" }
+    CONCENTRIC,
+    annotation { "Name" : "Eccentric (for V-groove bearings)" }
+    ECCENTRIC
 }
 
 export enum BushingMaterial
@@ -43,7 +49,9 @@ export enum BushingMaterial
     annotation { "Name" : "Iron-copper" }
     IRON_COPPER,
     annotation { "Name" : "Steel" }
-    STEEL
+    STEEL,
+    annotation { "Name" : "Aluminum" }
+    ALUMINUM
 }
 
 export enum BushingBore
@@ -60,10 +68,18 @@ export enum BushingSize
     IN_1_2,
     annotation { "Name" : "3/8 in" }
     IN_3_8,
+    annotation { "Name" : "0.159 in" }
+    IN_0_159,
     annotation { "Name" : "3/16 in" }
     IN_3_16,
+    annotation { "Name" : "0.191 in" }
+    IN_0_191,
+    annotation { "Name" : "0.196 in" }
+    IN_0_196,
     annotation { "Name" : "1/4 in" }
     IN_1_4,
+    annotation { "Name" : "0.257 in (1/4 in clearance)" }
+    IN_0_257,
     annotation { "Name" : "5/16 in" }
     IN_5_16,
     annotation { "Name" : "0.425 in (3/8 in hex)" }
@@ -126,12 +142,16 @@ export enum BushingDimensions
     OD_0_375_X_0_3125,
     annotation { "Name" : "0.375 in OD x 0.375 in" }
     OD_0_375_X_0_375,
+    annotation { "Name" : "0.375 in OD x 0.435 in" }
+    OD_0_375_X_0_435,
     annotation { "Name" : "0.375 in OD x 0.5 in" }
     OD_0_375_X_0_5,
     annotation { "Name" : "0.375 in OD x 0.625 in" }
     OD_0_375_X_0_625,
     annotation { "Name" : "0.375 in OD x 0.75 in" }
     OD_0_375_X_0_75,
+    annotation { "Name" : "0.375 in OD x 0.812 in" }
+    OD_0_375_X_0_812,
     annotation { "Name" : "0.375 in OD x 1 in" }
     OD_0_375_X_1,
     annotation { "Name" : "0.4375 in OD x 0.0625 in" }
@@ -347,8 +367,12 @@ export const BUSHING_BORES = {
     BushingBore.ROUND : {
         BushingSize.IN_1_2 : { "diameter" : 0.5 * inch },
         BushingSize.IN_3_8 : { "diameter" : 0.375 * inch },
+        BushingSize.IN_0_159 : { "diameter" : 0.159 * inch },
         BushingSize.IN_3_16 : { "diameter" : 0.1875 * inch },
+        BushingSize.IN_0_191 : { "diameter" : 0.191 * inch },
+        BushingSize.IN_0_196 : { "diameter" : 0.196 * inch },
         BushingSize.IN_1_4 : { "diameter" : 0.25 * inch },
+        BushingSize.IN_0_257 : { "diameter" : 0.257 * inch },
         BushingSize.IN_5_16 : { "diameter" : 0.3125 * inch },
         BushingSize.IN_0_425 : { "diameter" : 0.425 * inch },
         BushingSize.IN_3_4 : { "diameter" : 0.75 * inch },
@@ -368,7 +392,7 @@ export const BUSHING_BORES = {
     }
 };
 
-/** What each vendor makes, by vendor, type, bore, size, material, and dimensions: each bushing's sizes, any flange or step, and its properties. An `outerDiameter` is across the flats where `hexOutside`. */
+/** What each vendor makes, by vendor, type, bore, size, material, and dimensions: each bushing's sizes, any flange or step, and its properties. An `outerDiameter` is across the flats where `hexOutside`, a `flangeDiameter` where `hexFlange`. */
 export const BUSHINGS = {
     BushingVendor.GENERIC : {
         BushingType.FLANGED : {
@@ -813,6 +837,54 @@ export const BUSHINGS = {
                     }
                 }
             }
+        },
+        BushingType.DRILL : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_159 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_3125_X_0_5 : { "outerDiameter" : 0.3125 * inch, "width" : 0.5 * inch, "flangeDiameter" : 0.4219 * inch, "flangeThickness" : 0.125 * inch, "name" : "0.159 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)", "material" : STEEL, "appearance" : STEEL_GRAY },
+                        BushingDimensions.OD_0_375_X_0_435 : { "outerDiameter" : 0.375 * inch, "width" : 0.435 * inch, "flangeDiameter" : 0.4724 * inch, "flangeThickness" : 0.06 * inch, "chamfer" : 0.02 * inch, "name" : "0.159 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.IN_0_191 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_3125_X_0_5 : { "outerDiameter" : 0.3125 * inch, "width" : 0.5 * inch, "flangeDiameter" : 0.4219 * inch, "flangeThickness" : 0.125 * inch, "name" : "0.191 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.IN_0_196 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_375_X_0_435 : { "outerDiameter" : 0.375 * inch, "width" : 0.435 * inch, "flangeDiameter" : 0.4724 * inch, "flangeThickness" : 0.06 * inch, "chamfer" : 0.02 * inch, "name" : "0.196 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.IN_1_4 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_375_X_0_435 : { "outerDiameter" : 0.375 * inch, "width" : 0.435 * inch, "flangeDiameter" : 0.4724 * inch, "flangeThickness" : 0.06 * inch, "chamfer" : 0.02 * inch, "name" : "1/4 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.MM_5 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_3125_X_0_5 : { "outerDiameter" : 0.3125 * inch, "width" : 0.5 * inch, "flangeDiameter" : 0.4219 * inch, "flangeThickness" : 0.125 * inch, "name" : "5 mm Round Steel Drill Bushing (0.3125 in OD x 0.5 in)", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                }
+            }
+        },
+        BushingType.CONCENTRIC : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_257 : {
+                    BushingMaterial.ALUMINUM : {
+                        BushingDimensions.OD_0_375_X_0_812 : { "outerDiameter" : 0.375 * inch, "width" : 0.812 * inch, "flangeDiameter" : 0.499 * inch, "flangeThickness" : 0.375 * inch, "hexFlange" : true, "name" : "0.257 in Round Aluminum Concentric Bushing (0.375 in OD x 0.812 in)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                    }
+                }
+            }
+        },
+        BushingType.ECCENTRIC : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_257 : {
+                    BushingMaterial.ALUMINUM : {
+                        BushingDimensions.OD_0_375_X_0_812 : { "outerDiameter" : 0.375 * inch, "width" : 0.812 * inch, "flangeDiameter" : 0.499 * inch, "flangeThickness" : 0.375 * inch, "hexFlange" : true, "eccentricity" : 0.04 * inch, "name" : "0.257 in Round Aluminum Eccentric Bushing (0.375 in OD x 0.812 in)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                    }
+                }
+            }
         }
     },
     BushingVendor.WCP : {
@@ -915,6 +987,25 @@ export const BUSHINGS = {
                     }
                 }
             }
+        },
+        BushingType.DRILL : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_159 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_375_X_0_435 : { "outerDiameter" : 0.375 * inch, "width" : 0.435 * inch, "flangeDiameter" : 0.4724 * inch, "flangeThickness" : 0.06 * inch, "chamfer" : 0.02 * inch, "name" : "0.159 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0320", "url" : "https://wcproducts.com/products/wcp-0320", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.IN_0_196 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_375_X_0_435 : { "outerDiameter" : 0.375 * inch, "width" : 0.435 * inch, "flangeDiameter" : 0.4724 * inch, "flangeThickness" : 0.06 * inch, "chamfer" : 0.02 * inch, "name" : "0.196 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0321", "url" : "https://wcproducts.com/products/wcp-0321", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.IN_1_4 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_375_X_0_435 : { "outerDiameter" : 0.375 * inch, "width" : 0.435 * inch, "flangeDiameter" : 0.4724 * inch, "flangeThickness" : 0.06 * inch, "chamfer" : 0.02 * inch, "name" : "1/4 in Round Steel Drill Bushing (0.375 in OD x 0.435 in)", "vendor" : "West Coast Products", "partNumber" : "WCP-0322", "url" : "https://wcproducts.com/products/wcp-0322", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                }
+            }
         }
     },
     BushingVendor.THRIFTYBOT : {
@@ -951,6 +1042,25 @@ export const BUSHINGS = {
                     }
                 }
             }
+        },
+        BushingType.DRILL : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_159 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_3125_X_0_5 : { "outerDiameter" : 0.3125 * inch, "width" : 0.5 * inch, "flangeDiameter" : 0.4219 * inch, "flangeThickness" : 0.125 * inch, "name" : "0.159 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0016-5/32", "url" : "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.IN_0_191 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_3125_X_0_5 : { "outerDiameter" : 0.3125 * inch, "width" : 0.5 * inch, "flangeDiameter" : 0.4219 * inch, "flangeThickness" : 0.125 * inch, "name" : "0.191 in Round Steel Drill Bushing (0.3125 in OD x 0.5 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0016-3/16", "url" : "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                },
+                BushingSize.MM_5 : {
+                    BushingMaterial.STEEL : {
+                        BushingDimensions.OD_0_3125_X_0_5 : { "outerDiameter" : 0.3125 * inch, "width" : 0.5 * inch, "flangeDiameter" : 0.4219 * inch, "flangeThickness" : 0.125 * inch, "name" : "5 mm Round Steel Drill Bushing (0.3125 in OD x 0.5 in)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0016-No.10", "url" : "https://www.thethriftybot.com/products/thrifty-press-fit-drill-bushings", "material" : STEEL, "appearance" : STEEL_GRAY }
+                    }
+                }
+            }
         }
     },
     BushingVendor.ANDYMARK : {
@@ -984,6 +1094,24 @@ export const BUSHINGS = {
                 BushingSize.IN_3_4 : {
                     BushingMaterial.BRONZE : {
                         BushingDimensions.OD_1_X_0_563_STEPPED : { "outerDiameter" : 1 * inch, "width" : 0.563 * inch, "stepDiameter" : 1.125 * inch, "stepThickness" : 0.125 * inch, "flangeDiameter" : 1.225 * inch, "flangeThickness" : 0.0625 * inch, "name" : "3/4 in Round Flanged Bronze Bushing (1 in OD x 0.563 in (1.125 in OD step))", "vendor" : "REV Robotics", "partNumber" : "REV-21-2396", "url" : "https://www.revrobotics.com/rev-21-2396/", "material" : BRONZE, "appearance" : BRASS_YELLOW }
+                    }
+                }
+            }
+        },
+        BushingType.CONCENTRIC : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_257 : {
+                    BushingMaterial.ALUMINUM : {
+                        BushingDimensions.OD_0_375_X_0_812 : { "outerDiameter" : 0.375 * inch, "width" : 0.812 * inch, "flangeDiameter" : 0.499 * inch, "flangeThickness" : 0.375 * inch, "hexFlange" : true, "name" : "0.257 in Round Aluminum Concentric Bushing (0.375 in OD x 0.812 in)", "vendor" : "REV Robotics", "partNumber" : "REV-21-1030", "url" : "https://www.revrobotics.com/rev-21-1030/", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                    }
+                }
+            }
+        },
+        BushingType.ECCENTRIC : {
+            BushingBore.ROUND : {
+                BushingSize.IN_0_257 : {
+                    BushingMaterial.ALUMINUM : {
+                        BushingDimensions.OD_0_375_X_0_812 : { "outerDiameter" : 0.375 * inch, "width" : 0.812 * inch, "flangeDiameter" : 0.499 * inch, "flangeThickness" : 0.375 * inch, "hexFlange" : true, "eccentricity" : 0.04 * inch, "name" : "0.257 in Round Aluminum Eccentric Bushing (0.375 in OD x 0.812 in)", "vendor" : "REV Robotics", "partNumber" : "REV-21-1029", "url" : "https://www.revrobotics.com/rev-21-1029/", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
                     }
                 }
             }

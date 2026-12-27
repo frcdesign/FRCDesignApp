@@ -469,8 +469,6 @@ export function centerSide(gear is map, side is string) returns array
         return entities;
     }
 
-    const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
-
     /**
      * A gear's material and color: WCP's aluminum is 7075-T6, and AndyMark doesn't say, so its is 6061; steel is 4140,
      * black but for AndyMark's, which is zinc plated.

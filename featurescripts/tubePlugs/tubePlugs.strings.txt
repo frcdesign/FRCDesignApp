@@ -19,7 +19,3 @@ Dialog
         | VersaTube 0.1 in
         | 1/8 in
         | 3/16 in
-
-Messages
-    error:   Selected vendor does not make this tube plug in these dimensions, change the dimensions.
-    error:   Selected vendor does not make this tube plug for this wall, change the wall.

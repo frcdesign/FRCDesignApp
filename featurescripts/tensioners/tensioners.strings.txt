@@ -8,6 +8,3 @@ FeatureScript by Alex Kempen.
 Dialog
     Vendor: WCP | REV | ThriftyBot
     Tensioner: #25 Spartan | #35 Spartan | #25 Turnbuckle | #25 Mini Turnbuckle | #35 Turnbuckle
-
-Messages
-    error:   Selected vendor does not sell this tensioner, change the tensioner.

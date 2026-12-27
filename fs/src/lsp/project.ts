@@ -199,7 +199,9 @@ export class Project {
         /** A copy of the std library's source (see `fs pull-std`), if there is one */
         public stdDir: string | null = null,
         /** The folders holding scripts Onshape evaluates (see `Module.script`) */
-        public scriptDirs: string[] = []
+        public scriptDirs: string[] = [],
+        /** The folders holding part sets' FeatureScript (see `isPart`) */
+        public partDirs: string[] = []
     ) {}
 
     /** Whether path is in the project's copy of std. */
@@ -242,6 +244,15 @@ export class Project {
         const codeDir = this.resolvePath(this.codeDir);
         const resolved = this.resolvePath(path);
         return resolved === codeDir || isInside(codeDir, resolved);
+    }
+
+    /**
+     * Whether path is a part set's, whose messages aren't checked or listed: its configuration is meant to offer only
+     * what builds, so that nobody sees one.
+     */
+    isPart(path: string): boolean {
+        const resolved = this.resolvePath(path);
+        return this.partDirs.some((folder) => isInside(this.resolvePath(folder), resolved));
     }
 
     /** Whether path is a script Onshape evaluates: a `.fs` file in a scripts folder. */

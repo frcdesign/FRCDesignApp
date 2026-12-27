@@ -1,6 +1,6 @@
 /**
  * Each FeatureScript's strings file (`robotShaft.strings.txt`, beside `robotShaft.fs`): every string its features show,
- * to review their wording as a diff. `fs gen` writes them, and `fs check` reports one which is out of date.
+ * to review their wording as a diff, but for part sets' messages (`Project.isPart`). `fs gen` writes them, and `fs check` reports one which is out of date.
  */
 
 import { featureAnnotation, featurePrecondition, type Project } from "../lsp/project.ts";
@@ -33,7 +33,7 @@ export function stringsFiles(project: Project, modules: Module[]): StringsFile[]
             });
             if (!read.length) return [];
             const path = module.path.slice(0, -".fs".length) + SUFFIX;
-            const text = stringsText(module, read);
+            const text = stringsText(module, project.isPart(module.path) ? read.map((each) => ({ ...each, messages: [] })) : read);
             const old = project.files.stat(path)?.isFile ? project.files.readText(path).replace(/\r\n?/g, "\n") : null;
             return [{ module, path, text, changed: text !== old }];
         });
@@ -49,7 +49,7 @@ export function unknownWriteupMessages(project: Project, modules: Module[]): { p
         const reader = new FeatureReader(project, stdMessages(project));
         return modules.flatMap((module) => {
             const path = module.path.slice(0, -".fs".length) + ".md";
-            if (!project.files.stat(path)?.isFile) return [];
+            if (project.isPart(module.path) || !project.files.stat(path)?.isFile) return [];
             const writeup = project.files.readText(path);
             const listed = writeupMessages(writeup);
             if (!listed.length) return [];

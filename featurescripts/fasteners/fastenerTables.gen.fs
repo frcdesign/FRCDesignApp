@@ -47,7 +47,9 @@ export enum ScrewHead
     annotation { "Name" : "Flat head" }
     FLAT,
     annotation { "Name" : "Hex head" }
-    HEX
+    HEX,
+    annotation { "Name" : "Ultra low profile head" }
+    ULTRA_LOW
 }
 
 export enum ScrewLength
@@ -633,7 +635,8 @@ export const SCREW_HEADS = {
             FastenerSize.NO_10_32 : {
                 ScrewHead.SOCKET : { "headDiameter" : 0.312 * inch, "headHeight" : 0.19 * inch, "socketSize" : 0.15625 * inch },
                 ScrewHead.BUTTON : { "headDiameter" : 0.375 * inch, "headHeight" : 0.102 * inch, "socketSize" : 0.125 * inch },
-                ScrewHead.FLAT : { "headDiameter" : 0.411 * inch, "headHeight" : 0.132 * inch, "socketSize" : 0.125 * inch, "countersinkAngle" : 82 * degree }
+                ScrewHead.FLAT : { "headDiameter" : 0.411 * inch, "headHeight" : 0.132 * inch, "socketSize" : 0.125 * inch, "countersinkAngle" : 82 * degree },
+                ScrewHead.ULTRA_LOW : { "headDiameter" : 0.333 * inch, "headHeight" : 0.0625 * inch, "socketSize" : 0.09375 * inch, "socketDepth" : 0.07 * inch }
             },
             FastenerSize.QUARTER_20 : {
                 ScrewHead.SOCKET : { "headDiameter" : 0.375 * inch, "headHeight" : 0.25 * inch, "socketSize" : 0.1875 * inch },
@@ -1730,6 +1733,14 @@ export const SCREWS = {
                         ScrewLength.IN_3 : { "standard" : { "name" : "#10-32 x 3 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Flat Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
+                    }
+                },
+                ScrewHead.ULTRA_LOW : {
+                    ScrewFinish.BLACK : {
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Ultra Low Profile Head Screw", "material" : STEEL, "appearance" : BLACK } }
+                    },
+                    ScrewFinish.STAINLESS : {
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Ultra Low Profile Head Screw (Stainless steel)", "material" : STAINLESS_STEEL, "appearance" : STEEL_GRAY } }
                     }
                 }
             },
@@ -3736,6 +3747,11 @@ export const SCREWS = {
                         ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw (Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-2110", "url" : "https://wcproducts.com/products/wcp-2110", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw (Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-2111", "url" : "https://wcproducts.com/products/wcp-2111", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } },
                         ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw (Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-2112", "url" : "https://wcproducts.com/products/wcp-2112", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY } }
+                    }
+                },
+                ScrewHead.ULTRA_LOW : {
+                    ScrewFinish.BLACK : {
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Ultra Low Profile Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0034", "url" : "https://wcproducts.com/products/wcp-0034", "material" : STEEL, "appearance" : BLACK } }
                     }
                 }
             }

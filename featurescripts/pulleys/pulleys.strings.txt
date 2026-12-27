@@ -45,16 +45,3 @@ Dialog
         | 60T Plastic
         | 72T Plastic
     Width: 9 mm | 15 mm | 18 mm | 18.5 mm | 2x 15 mm | 5/16 in
-
-Messages
-    error:   Selected vendor does not make this pulley for this belt, change the belt.
-    error:   Selected vendor does not make this pulley with this bore, change the bore.
-    error:   Selected vendor does not make this pulley with these teeth, change the teeth.
-    error:   Selected vendor does not make this pulley in this width, change the width.
-
-Messages from released/belt/robotPulleyCommon.fs
-    error:   The profile offset is too large for this belt's teeth.
-    error:   A <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley needs more teeth than <teeth>.
-
-Messages from released/splineProfile/splineProfileCommon.fs
-    error:   <spline name> shafts are solid, so have no inside profile.

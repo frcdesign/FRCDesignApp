@@ -75,6 +75,55 @@ it.each([
     expect(Math.abs(hi[0] - lo[0] - headDiameter / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
 
+/** Its size along each axis, smallest first. */
+const sortedSizes = ([lo, hi]: [Vec3, Vec3]): number[] => [0, 1, 2].map((i) => hi[i]! - lo[i]!).sort((a, b) => a - b);
+
+// Each vendor's STEP file's size, in millimeters, smallest first
+it.each([
+    ["hardware/shaftEndScrew", { vendor: "REV", type: "V2", length: "IN_0_5" }, "REV-21-2805", [16.51, 17, 17]],
+    ["hardware/shaftEndScrew", { vendor: "REV", type: "V2", length: "IN_3_75" }, "REV-21-3741", [17, 17, 99.06]],
+    ["hardware/shaftEndScrew", { vendor: "REV", type: "V1" }, "REV-21-2056", [15.265, 15.875, 15.875]],
+    ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "NO_10_32" }, "WCP-0305", [10.541, 10.541, 15.494]],
+    ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "QUARTER_20" }, "WCP-0306", [12.7, 12.7, 15.494]],
+    ["hardware/tubeNut", { vendor: "REV", direction: "LEFT" }, "REV-21-2383", [15.381, 18.794, 19.05]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_625" }, "WCP-0428", [10.84, 16.301, 16.5]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_75" }, "WCP-0429", [10.34, 20.636, 20.828]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_875" }, "WCP-0430", [10.34, 22.651, 22.86]],
+    ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_1_125" }, "WCP-0431", [10.821, 29.737, 29.972]],
+    ["hardware/rodEnd", { vendor: "REV", direction: "RIGHT" }, "REV-21-2596", [7.938, 15.875, 39.688]],
+    ["hardware/rodEnd", { vendor: "WCP", thread: "NO_10_32" }, "WCP-0019", [7.938, 15.875, 34.925]],
+    ["hardware/rodEnd", { vendor: "WCP", thread: "QUARTER_28" }, "WCP-0020", [9.525, 19.05, 42.863]],
+    ["camFollowers/camFollower", { vendor: "WCP" }, "WCP-2073", [15.875, 15.875, 29.369]],
+    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_1" }, "WCP-1868", [4.762, 34.925, 34.925]],
+    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_2_1_2", dimensions: "OD_3_125_X_0_313" }, "WCP-1111", [7.938, 79.375, 79.375]],
+    ["bearings/bearing", { vendor: "WCP", type: "X_CONTACT", size: "IN_3_1_2", seal: "SHIELDED" }, "WCP-0037", [6.35, 101.6, 101.6]],
+    ["bearings/bearing", { vendor: "WCP", type: "NEEDLE_ROLLER", size: "IN_5_16" }, "WCP-2114", [11.113, 12.7, 12.7]],
+    ["bearings/bearing", { vendor: "WCP", type: "NEEDLE_ROLLER", size: "IN_3_4" }, "WCP-0906", [9.525, 25.4, 25.4]],
+    ["bearings/bearing", { vendor: "REV", type: "NEEDLE_ROLLER" }, "REV-21-2386", [12.7, 25.4, 25.4]],
+    ["bearings/bearing", { vendor: "THRIFTYBOT", type: "NEEDLE_ROLLER", size: "IN_7_8" }, "TTB-0081", [12.7, 28.575, 28.575]],
+    ["bearings/bearing", { vendor: "REV", type: "V_GROOVE" }, "REV-29-1014", [11.1, 30.73, 30.73]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_3_8" }, "WCP-0244", [15.875, 15.875, 22.225]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_1_2" }, "WCP-0245", [22.225, 22.225, 31.75]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_3_4" }, "WCP-1910", [31.75, 31.75, 41.275]],
+    ["bearings/bearing", { vendor: "WCP", type: "LINEAR", size: "IN_1" }, "WCP-0246", [39.688, 39.688, 57.15]],
+    ["ftcBearings/bearing", { vendor: "GOBILDA", type: "V_GROOVE", dimensions: "MM_10_5_X_6" }, "1609-0610-0004", [6, 10.5, 10.5]],
+    ["ftcBearings/bearing", { vendor: "GOBILDA", type: "V_GROOVE", dimensions: "MM_13_X_6" }, "1609-0613-0004", [6, 13, 13]],
+    ["bushings/bushing", { vendor: "WCP", type: "DRILL", size: "IN_0_159" }, "WCP-0320", [11.049, 12, 12]],
+    ["bushings/bushing", { vendor: "THRIFTYBOT", type: "DRILL", size: "IN_0_191" }, "TTB-0016-3-16", [10.716, 10.716, 12.7]],
+    ["bushings/bushing", { vendor: "REV", type: "CONCENTRIC" }, "REV-21-1030", [12.675, 14.635, 20.625]],
+    ["bushings/bushing", { vendor: "REV", type: "ECCENTRIC" }, "REV-21-1029", [12.675, 14.635, 20.625]]
+])("%s %j measures its vendor's model, %s", async (label, choices, _partNumber, sold) => {
+    const [set, studio] = label.split("/") as [string, string];
+    const ref = (await partSetStudios(config, set)).find((each) => each.studio.name === studio)!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const parts = model.parts();
+    expect(parts).toHaveLength(1);
+    const made = sortedSizes(model.solids.bounds(parts.map((body) => body.shape!.solid!)));
+    // The slots of the tube nuts' models round out at the rim
+    const tolerance = studio === "tubeNut" ? 0.17e-3 : 0.05e-3;
+    sold.forEach((size, index) => expect(Math.abs(made[index]! - size / 1000)).toBeLessThan(tolerance));
+}, 60_000);
+
 it("draws a screw's cosmetic thread as far up its shank as it's threaded, and a nut's in its bore", () => {
     const mesh = (name: string, choices: Record<string, string>) => {
         const ref = studios.get(`fasteners/${name}`)!;

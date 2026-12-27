@@ -1,0 +1,3 @@
+name = "hardware"
+bump = "minor"
+description = "Adds shaft end screws, threaded inserts and rivet nuts, tube nuts, and rod ends"

@@ -12,14 +12,9 @@ from its definition's `STUDIOS`, never by hand.
 
 ## Strings
 
-Its labels, descriptions and messages are in [tubePlugs.strings.txt](tubePlugs.strings.txt), which `fs gen` writes.
+Its labels and descriptions are in [tubePlugs.strings.txt](tubePlugs.strings.txt), which `fs gen` writes.
 
-| Message | When | Highlights | Closest std error |
-| --- | --- | --- | --- |
-| Selected vendor does not make this tube plug in these dimensions, change the dimensions. | The vendor makes no plug for this tube | Dimensions | none |
-| Selected vendor does not make this tube plug for this wall, change the wall. | The vendor makes no plug for this tube's wall | Wall | none |
-
-The configuration only offers what's made, so these show only in the feature's own dialog.
+Its configuration only offers what's made, so its errors shouldn't show.
 
 | Part | Name |
 | --- | --- |

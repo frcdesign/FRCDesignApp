@@ -1,0 +1,42 @@
+{
+  "source": "featurescripts/hardware/camFollowerTables.ts",
+  "studios": {
+    "camFollower": {
+      "name": "Cam Follower",
+      "feature": "hardwareCamFollower",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "thread": "NO_10_32"
+          },
+          "name": "5/8 in OD Cam Follower (#10-32 x 11/16 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "thread": "QUARTER_28"
+          },
+          "name": "5/8 in OD Cam Follower (1/4-28 x 3/4 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP"
+          },
+          "locked": {
+            "thread": "NO_10_32"
+          },
+          "name": "5/8 in OD Cam Follower (#10-32 x 11/16 in)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2073",
+          "url": "https://wcproducts.com/products/wcp-2073",
+          "material": "Steel"
+        }
+      ]
+    }
+  }
+}

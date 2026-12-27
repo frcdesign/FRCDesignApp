@@ -1,0 +1,3 @@
+name = "bearings"
+bump = "minor"
+description = "Adds X-contact, needle roller, V-groove and linear bearings"
