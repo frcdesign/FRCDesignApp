@@ -100,6 +100,10 @@ hexagon, or a window between two spokes (`windowSection`). Every vendor's window
   and windows. The #35 plates whose teeth aren't a multiple of 4 have the pattern turned a quarter turn.
 - AndyMark's plates have holes only. The Thrifty Bot's larger plates have windows too.
 - The Thrifty Bot's billets have nut pockets on each face, windows, and a channel down each spoke.
+
+Every round hole is a #10 screw's clearance, and marked as one (`markCutoutHoles`): the 1.875 in and 2 in circles, the
+rings every half inch or inch, and the bolts' at (±1, ±0.5) in. WCP's bolts' holes run into its ring's as slots, so each
+end of a slot is marked as a hole.
 - REV's billets have channels, nut pockets, and windows down to a thin web, which larger ones cut away inside.
 
 ### The feature
@@ -132,8 +136,8 @@ There are no `try`s.
   on REV's billets are left solid.
 - AndyMark's other sprockets, The Thrifty Bot's and WCP-0582 have no published weight, so they weigh what their
   material does. AndyMark's and The Thrifty Bot's stores list shipping weights only.
-- The Thrifty Bot's 22 tooth aluminum 1/2 in hex hub sprocket (ELEV-DRIVE-003), in FRCDesignLib, isn't made: The
-  Thrifty Bot publishes no STEP file for it.
+- The Thrifty Bot's 22 tooth 1/2 in hex hub sprocket (ELEV-DRIVE-003) is sized from the 2024 elevator CAD its
+  elevator kit's page links, which doesn't name its alloy.
 - FRCDesignLib's legacy AndyMark plates (32, 38 and 66 tooth #25; 22 and 24 tooth #35) and its 40 tooth #35 black
   AndyMark plate aren't made.
 - WCP-1019's and WCP-1020's SplineXS bores are none of std's fits. The close fit is the nearest.

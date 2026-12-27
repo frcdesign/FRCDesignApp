@@ -50,6 +50,12 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
     }
+    if (
+        event.type === EventType.STUDIO_OPEN ||
+        event.type === EventType.STUDIO_PUBLISH
+    ) {
+        return [AppFeature.STUDIO];
+    }
     if (event.type === EventType.FRCSHAPER_CLICK) {
         return [AppFeature.FRCSHAPER];
     }
@@ -83,6 +89,10 @@ function sourceFeature(source: UseSource): AppFeature | undefined {
             return AppFeature.SAVED;
         case UseSource.RECENTS:
             return AppFeature.RECENTS;
+        case UseSource.TEAM_FAVORITES:
+            return AppFeature.TEAM_FAVORITES;
+        case UseSource.TEAM_RECENTS:
+            return AppFeature.TEAM_RECENTS;
         case UseSource.BROWSE:
         case UseSource.AUTO_ASSEMBLY:
         case UseSource.FEATURESCRIPT_PARTS:

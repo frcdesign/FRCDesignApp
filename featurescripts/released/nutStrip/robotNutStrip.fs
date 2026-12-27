@@ -44,15 +44,20 @@ export const robotNutStrip = defineFeature(function(context is Context, id is Id
         placeStock(context, id, definition, getNutStrip(definition), "nut strip", buildCutStock);
     });
 
-/**
- * The selected nut strip (see nutStripTables.ts), as stock: a solid bar with its X and Y rows of tapped holes, and its
- * center hole if it has one.
- */
 function getNutStrip(definition is map) returns Stock
 {
-    const nutStrip = isFrc(definition) ?
-        getLookupTable(frcNutStripTable, definition.frcNutStrip) :
-        getLookupTable(ftcNutStripTable, definition.ftcNutStrip);
+    return nutStripStock(isFrc(definition) ?
+            getLookupTable(frcNutStripTable, definition.frcNutStrip) :
+            getLookupTable(ftcNutStripTable, definition.ftcNutStrip));
+}
+
+/**
+ * @internal
+ * A nut strip in a table (see nutStripTables.ts), as stock: a solid bar with its X and Y rows of tapped holes, and its
+ * center hole if it has one.
+ */
+export function nutStripStock(nutStrip is map) returns Stock
+{
     return {
             // e.g. Nut Strip (WCP 1/2 in., #10-32)
             "partName" : "Nut Strip (" ~ nutStrip.vendor ~ " " ~ nutStrip.sizeName ~ ", " ~ nutStrip.threadName ~ ")",

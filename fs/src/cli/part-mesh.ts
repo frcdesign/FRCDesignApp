@@ -7,7 +7,7 @@
 
 import type { Value } from "../eval/values.ts";
 import { toPlain, type Body, type GeometryModel, type Shown } from "../eval/geometry.ts";
-import type { FaceMesh } from "../eval/solids.ts";
+import type { FaceMesh, Solids } from "../eval/solids.ts";
 import { norm, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import type { CosmeticThread } from "./cosmetic-thread.ts";
 
@@ -98,6 +98,52 @@ function cosmeticThreads(model: GeometryModel): Map<string, CosmeticThread> {
     return found;
 }
 
+/** A tapped hole: where it starts, in meters, its axis into it, and its thread, as `#10-32`. */
+export interface TappedHole {
+    origin: Vec3;
+    axis: Vec3;
+    xAxis: Vec3;
+    thread: string;
+}
+
+/** The tapped holes marked on a model's faces, as std's Hole feature marks them. */
+export function tappedHoles(model: GeometryModel): TappedHole[] {
+    const threads = cosmeticThreads(model);
+    return model.attributes.flatMap(({ entity, value }) => {
+        const attribute = toPlain(value) as Record<string, unknown> | undefined;
+        const thread = threads.get(entity);
+        if (typeof attribute !== "object" || !attribute?.isTappedHole || !thread) return [];
+        return [{ origin: thread.origin, axis: thread.axis, xAxis: thread.xAxis, thread: String(attribute.tapSize) }];
+    });
+}
+
+/** A hole `markHolesAt` marked, in meters: where it opens, its axis into it, and the set assemblies mount on it by. */
+export interface MarkedHole {
+    set: string;
+    origin: Vec3;
+    axis: Vec3;
+    xAxis: Vec3;
+    length: number;
+    isBlind: boolean;
+}
+
+/** The holes `markHolesAt` (core/tappedHole.fs) marked on a model's faces, each once. */
+export function markedHoles(model: GeometryModel): MarkedHole[] {
+    const found = new Map<string, MarkedHole>();
+    for (const { name, value } of model.attributes) {
+        if (name !== "frcMarkedHole") continue;
+        const { start, length, blind, set } = toPlain(value) as {
+            start: { origin: Vec3; xAxis: Vec3; zAxis: Vec3 };
+            length: number;
+            blind: boolean;
+            set: string;
+        };
+        const hole = { set, origin: start.origin, axis: unit(start.zAxis), xAxis: unit(start.xAxis), length, isBlind: blind };
+        found.set(JSON.stringify(hole), hole);
+    }
+    return [...found.values()];
+}
+
 const METALS = ["steel", "aluminum", "aluminium", "brass", "bronze", "iron", "titanium", "zinc", "copper", "metal"];
 
 /** Triangles grouped by color and cosmetic thread. */
@@ -122,7 +168,7 @@ class Primitives {
 }
 
 /** A solid's edges, but seams and smooth edges between faces, which a drawing of the part doesn't show. */
-function drawnEdges(model: GeometryModel, solid: number, deflection: number, quality: number): Vec3[][] {
+function drawnEdges(model: Pick<GeometryModel, "solids">, solid: number, deflection: number, quality: number): Vec3[][] {
     return [...model.solids.edgeFaces(solid)].flatMap(([edge, [a, b]]) => {
         if (a === undefined || b === undefined || a === b || model.solids.isSmooth(edge, a, b)) return [];
         const polyline = model.solids.polyline(edge, deflection, 0.1 / quality);
@@ -143,6 +189,8 @@ const HIGHLIGHT_COLORS: Record<string, Color> = {
 };
 // Fine enough for a body of any size a part is
 const HIGHLIGHT_DEFLECTION = 5e-5;
+/** In meters, so that a long arc in a large plate looks round. */
+const LARGE_DEFLECTION = 1.2e-5;
 
 /**
  * What a top level feature shows: its error entities, and every debug entity. Undefined with none. Points and mate
@@ -254,6 +302,16 @@ export function meshPart(model: GeometryModel, quality = 1, defaults: readonly C
         bounds,
         metallic: METALS.some((metal) => name.includes(metal)) ? 0.55 : 0
     };
+}
+
+/** Meshes solids no feature made, in one color. */
+export function meshSolids(solids: Solids, handles: readonly number[], color: Color, metallic: number): PartMesh {
+    const bounds = solids.bounds(handles);
+    const deflection = Math.min((norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075, LARGE_DEFLECTION);
+    const groups = new Primitives();
+    for (const handle of handles) for (const face of solids.mesh(handle, deflection, 0.15).values()) groups.add(color, face);
+    const edges = handles.flatMap((handle) => drawnEdges({ solids }, handle, deflection, 1));
+    return { primitives: groups.all(), edges, mateConnectors: [], bounds, metallic };
 }
 
 /** A feature that ran: its parts, and what it draws while its dialog is open, like Show preview's parts, in place among them. */

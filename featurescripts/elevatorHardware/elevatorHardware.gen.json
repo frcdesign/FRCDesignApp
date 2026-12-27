@@ -1,0 +1,179 @@
+{
+  "source": "featurescripts/elevatorHardware/elevatorHardwareTables.ts",
+  "studios": {
+    "elevatorHardware": {
+      "name": "Elevator hardware",
+      "feature": "libraryElevatorHardware",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "hardwareType": "TOP_BEARING_PLATE"
+          },
+          "name": "Top Elevator Bearing Plate",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-002",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "PLANETARY_PLATE"
+          },
+          "name": "Thrifty Planetary Mount Plate",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-004",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "PLANETARY_SPACER"
+          },
+          "name": "Planetary Mount Spacer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-005",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "CROSSBAR_SPACER"
+          },
+          "name": "1.375\" Long Aluminum Spacer for Crossbar",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-008",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "CHAIN_ATTACHMENT"
+          },
+          "name": "25 Chain Attachment Part",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-001",
+          "material": "Steel",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "GUSSET"
+          },
+          "name": "Regular 90 Degree Elevator Gusset",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-GUSSETS-001",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-gusset-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "THIN_GUSSET"
+          },
+          "name": "2nd Stage Elevator Gusset",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-GUSSETS-002",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-gusset-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "PULLEY"
+          },
+          "name": "4mm Dyneema Cable Pulley Assembly",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-PULLEY-002",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "PULLEY_BRACKET"
+          },
+          "name": "4mm Dyneema Cable Pulley Bracket",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-PULLEY-001",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "TENSIONING_CAM"
+          },
+          "name": "Dyneema Tensioning CAM",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-PULLEY-003",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "CLAMP_BASE"
+          },
+          "name": "Cable Clamp Base Plate",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-PULLEY-004",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "CLAMP_TOP"
+          },
+          "name": "Cable Clamp Top Plate",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-PULLEY-005",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "SPRING"
+          },
+          "name": "Constant Force Spring 50\" Travel 16.5 lbs",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-SPRING-002",
+          "material": "Steel",
+          "url": "https://www.thethriftybot.com/products/constant-force-spring-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "SPRING_BRACKET"
+          },
+          "name": "Constant Force Spring Holder",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-SPRING-001",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/constant-force-spring-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "SPRING_SPOOL"
+          },
+          "name": "Constant Force Spring Spool",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-SPRING-003",
+          "material": "Onyx",
+          "url": "https://www.thethriftybot.com/products/constant-force-spring-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "SPRING_RETAINER"
+          },
+          "name": "Constant Force Spring Retainer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-SPRING-004",
+          "material": "Onyx",
+          "url": "https://www.thethriftybot.com/products/constant-force-spring-kit"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    }
+  ]
+}

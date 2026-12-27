@@ -46,6 +46,9 @@ FRCDesignApp is a Cloudflare Worker (`src/backend/`) and a React SPA
   branch's migration, or one already applied to staging or production.
 - KV is for what may be lost, always through a `kvStore` (`lib/kv-store.ts`).
   What must last goes in D1.
+- `skill/` is the plugin for AI agents: the library's generated parts, built offline by
+  `npm run skill:build`. Its command's ids and JSON are public
+  (`docs/architecture/agent-plugin.md`).
 - `docs/architecture/` holds each area's invariants and decisions. Read an
   area's before changing it. Update it only when you break or add an invariant,
   or reverse a decision, and say so in the commit message. Don't describe flows,

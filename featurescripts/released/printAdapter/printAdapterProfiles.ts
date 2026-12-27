@@ -150,6 +150,7 @@ export const SPLINE_XS_BORE = `{ ${string("diameter")} : ${mm(8.5)}, ${string("s
  * - bore: The bore cut through the print for its shaft (hexBore, circleBore, or SPLINE_XS_BORE).
  * - depth: Its thickness, in inches.
  * - boss: How tall the boss on one side of it is, in inches, if it has one.
+ * - url: Its page in its vendor's store, if it has one.
  */
 export class Adapter {
     constructor(
@@ -159,35 +160,45 @@ export class Adapter {
         readonly profile: string,
         readonly bore: string,
         readonly depth = 0.25,
-        readonly boss: number | null = null
+        readonly boss: number | null = null,
+        readonly url?: string
     ) {}
+
+    /** Its name ends with it: `1/2" Hex Adapter (WCP-1121)`. */
+    get partNumber(): string {
+        return /\(([^()]+)\)$/.exec(this.name)![1]!;
+    }
 
     get splines(): boolean {
         return this.bore === SPLINE_XS_BORE;
     }
 }
 
+const ANDYMARK_URL = "https://andymark.com/products/bore-inserts-for-3d-printed-parts";
+const TTB_URL = "https://www.thethriftybot.com/products";
+const WCP_URL = "https://wcproducts.com/products";
+
 // Every adapter, sorted by vendor and then part number
 export const ADAPTERS = [
     // AndyMark's inserts have a 0.03" boss (see vendor/am-5654), so the toothed part is 0.22" thick
-    new Adapter("AndyMark", "HEX_INSERT", '1/2" Hex Insert (am-5654)', "ANDYMARK_HEX_INSERT_PROFILE", hexBore(0.5), 0.25, 0.03),
-    new Adapter("AndyMark", "HEX_3_8_INSERT", '3/8" Hex Insert (am-5655)', "ANDYMARK_SMALL_INSERT_PROFILE", hexBore(0.375), 0.25, 0.03),
+    new Adapter("AndyMark", "HEX_INSERT", '1/2" Hex Insert (am-5654)', "ANDYMARK_HEX_INSERT_PROFILE", hexBore(0.5), 0.25, 0.03, ANDYMARK_URL),
+    new Adapter("AndyMark", "HEX_3_8_INSERT", '3/8" Hex Insert (am-5655)', "ANDYMARK_SMALL_INSERT_PROFILE", hexBore(0.375), 0.25, 0.03, ANDYMARK_URL),
     // The bore clears the key, which reaches 4.9mm from the center
-    new Adapter("AndyMark", "KEYED_8MM_INSERT", "8mm Keyed Insert (am-5656)", "ANDYMARK_SMALL_INSERT_PROFILE", circleBore(10), 0.25, 0.03),
-    new Adapter("AndyMark", "KRAKEN_INSERT", "Kraken Spline Insert (am-5657)", "ANDYMARK_SMALL_INSERT_PROFILE", SPLINE_XS_BORE, 0.25, 0.03),
+    new Adapter("AndyMark", "KEYED_8MM_INSERT", "8mm Keyed Insert (am-5656)", "ANDYMARK_SMALL_INSERT_PROFILE", circleBore(10), 0.25, 0.03, ANDYMARK_URL),
+    new Adapter("AndyMark", "KRAKEN_INSERT", "Kraken Spline Insert (am-5657)", "ANDYMARK_SMALL_INSERT_PROFILE", SPLINE_XS_BORE, 0.25, 0.03, ANDYMARK_URL),
     // Its store has the part numbers the other way around from FRCDesign: 260161 is 1/2", and 260160 3/8"
     new Adapter("Last Anvil", "HEX_3_8_INSERT", '3/8" Hex Insert (260160)', "LAST_ANVIL_HEX_3_8_INSERT_PROFILE", hexBore(0.375)),
     new Adapter("Last Anvil", "HEX_INSERT", '1/2" Hex Insert (260161)', "LAST_ANVIL_HEX_INSERT_PROFILE", hexBore(0.5)),
     new Adapter("Swyft", "HEX_ADAPTER", '1/2" Hex Adapter (SR-HEXto3DPRINT-01)', "SWYFT_HEX_ADAPTER_PROFILE", hexBore(0.5)),
-    new Adapter("TTB", "HEX_INSERT", '1/2" Hex Insert (TTB-0034)', "TTB_HEX_INSERT_PROFILE", hexBore(0.5)),
+    new Adapter("TTB", "HEX_INSERT", '1/2" Hex Insert (TTB-0034)', "TTB_HEX_INSERT_PROFILE", hexBore(0.5), 0.25, null, `${TTB_URL}/qty-5-aluminum-insert-for-3d-printed-parts`),
     // The same shape as WCP's SplineXS adapter
-    new Adapter("TTB", "SPLINE_INSERT", "SplineXS Insert (TTB-0356)", "WCP_SPLINE_ADAPTER_PROFILE", SPLINE_XS_BORE),
+    new Adapter("TTB", "SPLINE_INSERT", "SplineXS Insert (TTB-0356)", "WCP_SPLINE_ADAPTER_PROFILE", SPLINE_XS_BORE, 0.25, null, `${TTB_URL}/spline-xs-3d-print-insert`),
     // For goBILDA's 7mm (and 8mm rounded) hex. Its drawing (vendor/TTB-0437) is TTB-0356 with a hex bore
-    new Adapter("TTB", "HEX_7MM_INSERT", "7mm Hex Insert (TTB-0437)", "TTB_HEX_7MM_INSERT_PROFILE", hexBore(7 / 25.4)),
+    new Adapter("TTB", "HEX_7MM_INSERT", "7mm Hex Insert (TTB-0437)", "TTB_HEX_7MM_INSERT_PROFILE", hexBore(7 / 25.4), 0.25, null, `${TTB_URL}/7mm-hex-3d-print-insert`),
     // Its drawing (vendor/TTB-0438) doesn't show its thickness
-    new Adapter("TTB", "HEX_3_8_INSERT", '3/8" Hex Insert (TTB-0438)', "TTB_HEX_3_8_INSERT_PROFILE", hexBore(0.375)),
-    new Adapter("WCP", "SPLINE_ADAPTER", "SplineXS Adapter (WCP-1021)", "WCP_SPLINE_ADAPTER_PROFILE", SPLINE_XS_BORE),
-    new Adapter("WCP", "HEX_ADAPTER", '1/2" Hex Adapter (WCP-1121)', "WCP_HEX_ADAPTER_PROFILE", hexBore(0.5))
+    new Adapter("TTB", "HEX_3_8_INSERT", '3/8" Hex Insert (TTB-0438)', "TTB_HEX_3_8_INSERT_PROFILE", hexBore(0.375), 0.25, null, `${TTB_URL}/3-8-hex-3d-print-insert`),
+    new Adapter("WCP", "SPLINE_ADAPTER", "SplineXS Adapter (WCP-1021)", "WCP_SPLINE_ADAPTER_PROFILE", SPLINE_XS_BORE, 0.25, null, `${WCP_URL}/wcp-1021`),
+    new Adapter("WCP", "HEX_ADAPTER", '1/2" Hex Adapter (WCP-1121)', "WCP_HEX_ADAPTER_PROFILE", hexBore(0.5), 0.25, null, `${WCP_URL}/wcp-1121`)
 ];
 export const DEFAULT_VENDOR = "TTB";
 
@@ -274,11 +285,14 @@ export predicate printAdapterSelectionPredicate(definition is map)
 
 export function adapterData(adapter: Adapter): string {
     const entries: [string, string][] = [
+        [string("vendor"), string(adapter.vendor)],
+        [string("partNumber"), string(adapter.partNumber)],
         [string("profile"), adapter.profile],
         [string("depth"), inch(adapter.depth)],
         [string("bore"), adapter.bore]
     ];
     if (adapter.boss !== null) entries.push([string("boss"), inch(adapter.boss)]);
+    if (adapter.url) entries.push([string("url"), string(adapter.url)]);
     return "{ " + entries.map(([key, value]) => `${key} : ${value}`).join(", ") + " }";
 }
 
@@ -297,6 +311,9 @@ export const printAdapterType = `/**
  * A 3D print adapter (see printAdapterProfiles.ts).
  *
  * @type {{
+ *      @field vendor {string} :
+ *      @field partNumber {string} : Its vendor's.
+ *      @field url {string} : @optional Its page in its vendor's store.
  *      @field profile {SketchDataArray} : Its outline.
  *      @field depth {ValueWithUnits} : Its thickness.
  *      @field boss {ValueWithUnits} : @optional How tall the boss on one side of it is, if it has one.
@@ -310,6 +327,8 @@ export type PrintAdapter typecheck canBePrintAdapter;
 export predicate canBePrintAdapter(value)
 {
     value is map;
+    value.vendor is string;
+    value.partNumber is string;
     value.profile is SketchDataArray;
     isLength(value.depth);
     value.boss == undefined || isLength(value.boss);

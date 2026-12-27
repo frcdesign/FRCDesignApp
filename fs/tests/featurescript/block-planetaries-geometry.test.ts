@@ -10,6 +10,7 @@ import { build, configuration, partSetStudios, type StudioRef } from "../../src/
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { expectHolesMarked } from "./block-modules.ts";
 
 const INCH = 0.0254;
 
@@ -34,24 +35,24 @@ const pxBounds = (bottom: number, top: number, left = -1) => [
 
 describe("block planetaries", () => {
     it.each([
-        ["maxPlanetary", { inputKit: "STANDARD", stages: "STAGES_3", output: "HEX_BORE" }, 11.9795, kitBounds(-2.25, 0.75)],
-        ["maxPlanetary", { inputKit: "VORTEX", stages: "STAGES_2", output: "HEX_BORE" }, 8.1214, kitBounds(-1.75, 0.2756)],
-        ["maxPlanetary", { inputKit: "X44_MINION", stages: "STAGES_1", output: "HEX_BORE" }, 9.4291, kitBounds(-1.25, 1.125)],
-        ["maxPlanetary", { inputKit: "MOTOR_775_550", stages: "STAGES_4", output: "HEX_BORE" }, 14.2827, kitBounds(-2.75, 0.8681)],
+        ["maxPlanetary", { inputKit: "STANDARD", stages: "STAGES_3", output: "HEX_BORE" }, 11.9795, 16, kitBounds(-2.25, 0.75)],
+        ["maxPlanetary", { inputKit: "VORTEX", stages: "STAGES_2", output: "HEX_BORE" }, 8.1214, 10, kitBounds(-1.75, 0.2756)],
+        ["maxPlanetary", { inputKit: "X44_MINION", stages: "STAGES_1", output: "HEX_BORE" }, 9.4291, 16, kitBounds(-1.25, 1.125)],
+        ["maxPlanetary", { inputKit: "MOTOR_775_550", stages: "STAGES_4", output: "HEX_BORE" }, 14.2827, 16, kitBounds(-2.75, 0.8681)],
         [
             "maxPlanetary",
             { inputKit: "STANDARD", stages: "STAGES_1", output: "MAX_90_DEGREE_GEARBOX" },
-            16.9309,
+            16.9309, 14,
             [
                 [-1.25, -1, -3],
                 [1.25, 1, 0.75]
             ]
         ],
-        ["planetaryX", { input: "MOTOR", stages: "STAGES_1" }, 10.7827, pxBounds(-2.25, 0)],
-        ["planetaryX", { input: "HEX_MALE", stages: "STAGES_2" }, 14.8409, pxBounds(-3, 1.4961)],
-        ["planetaryX", { input: "HEX_FEMALE", stages: "STAGES_3" }, 18.1422, pxBounds(-3.75, 0)],
-        ["planetaryX", { input: "GEARBOX_180_DEGREE", stages: "STAGES_1" }, 13.8325, pxBounds(-2.25, 1.4961, -3.802)]
-    ] as const)("%s %j measures the block document's", (name, choices, volume, bounds) => {
+        ["planetaryX", { input: "MOTOR", stages: "STAGES_1" }, 10.7827, 30, pxBounds(-2.25, 0)],
+        ["planetaryX", { input: "HEX_MALE", stages: "STAGES_2" }, 14.8409, 30, pxBounds(-3, 1.4961)],
+        ["planetaryX", { input: "HEX_FEMALE", stages: "STAGES_3" }, 18.1422, 30, pxBounds(-3.75, 0)],
+        ["planetaryX", { input: "GEARBOX_180_DEGREE", stages: "STAGES_1" }, 13.8325, 26, pxBounds(-2.25, 1.4961, -3.802)]
+    ] as const)("%s %j measures the block document's", (name, choices, volume, holes, bounds) => {
         const ref = studios.get(name)!;
         const model = build(evaluator, ref, configuration(ref.studio, choices));
         const parts = model.parts();
@@ -65,6 +66,7 @@ describe("block planetaries", () => {
             expect(hi[axis]! / INCH).toBeCloseTo(bounds[1]![axis]!, 3);
         }
         expect([...model.bodies.values()].filter((body) => body.bodyType === "MATE_CONNECTOR")).toHaveLength(2);
+        expect(expectHolesMarked(model)).toEqual(new Map([["#10-32", holes]]));
     }, 60_000);
 
     it("offers each planetary's inputs, stages and outputs", () => {

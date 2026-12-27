@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 // Also exports BlockMotorType, which definition.motor is
 export import(path : "blockMotors/blockMotorTables.gen.fs", version : "");
 
@@ -46,6 +47,8 @@ const MOLEX_HEIGHT = 0.46 * inch;
  *      @field spacer {boolean} : Whether a spacer covers the shaft, from its boss to its end, with a screw's head on it.
  *      @field pinion {map} : `undefined` for none. Its `offset` {ValueWithUnits} from the mounting face, its effective
  *          `teeth` {number} (20 DP: it's as wide as their addendum circle), and its `length` {ValueWithUnits}.
+ *      @field mountingHoles {boolean} : @optional Whether to cut and mark the tapped holes in its mounting face. Leave
+ *          them out of a motor that's bolted on already.
  * }}
  */
 export function buildBlockMotor(context is Context, id is Id, definition is map) returns Query
@@ -62,6 +65,11 @@ export function buildBlockMotor(context is Context, id is Id, definition is map)
     if (motor.slantRise != undefined)
     {
         cutSlant(context, id + "slant", body, motor);
+    }
+    const mountingHoles = definition.mountingHoles ?? false ? motor.mountingHoles : [];
+    if (mountingHoles != [])
+    {
+        cutMountingHoles(context, id + "mountingHoles", body, mountingHoles);
     }
 
     // 2. What's turned behind and in front of it
@@ -101,7 +109,17 @@ export function buildBlockMotor(context is Context, id is Id, definition is map)
                 "operationType" : BooleanOperationType.UNION
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-    return qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
+    const united = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
+    for (var i, group in mountingHoles)
+    {
+        const holes = mapArray(group.angles, function(angle)
+                {
+                    const center = onCircle(group.radius, angle);
+                    return { "start" : vector(center[0], center[1], 0 * meter), "direction" : -Z_DIRECTION, "length" : group.depth, "blind" : true };
+                });
+        markHolesAt(context, id + ("markMountingHoles" ~ i), united, holes, group.spec);
+    }
+    return united;
 }
 
 /**
@@ -175,6 +193,26 @@ function sketchFront(sketch is Sketch, motor is map)
         }
         skArc(sketch, "arc" ~ i, { "start" : start, "mid" : onCircle(radius, startAngle + sweep / 2), "end" : end });
     }
+}
+
+function cutMountingHoles(context is Context, id is Id, body is Query, groups is array)
+{
+    for (var i, group in groups)
+    {
+        // From above the face, so the cut shares none with it
+        extrudeUp(context, id + ("tools" ~ i), -group.depth, 2 * group.depth, function(sketch)
+            {
+                for (var j, angle in group.angles)
+                {
+                    skCircle(sketch, "hole" ~ j, { "center" : onCircle(group.radius, angle), "radius" : group.spec.holeDiameter / 2 });
+                }
+            });
+    }
+    opBoolean(context, id + "cut", {
+                "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
 }
 
 // Cuts a Kraken's back on a slant, forward from `slantStart` on -X to the body's edge

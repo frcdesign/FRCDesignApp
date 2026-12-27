@@ -1,0 +1,399 @@
+{
+    "format": 1,
+    "name": "Electronics",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Belly Pan": {
+            "shape": "plate",
+            "thickness": 0.09,
+            "material": "aluminum",
+            "corner": 0.25,
+            "outline": [
+                [14, 7.166],
+                [11.694, 5.777],
+                [8.915, 7.025],
+                [8.575, 7.84],
+                [7.25, 12.936],
+                [7.25, 14],
+                [-7.25, 14],
+                [-7.25, 12.936],
+                [-8.575, 7.84],
+                [-8.915, 7.025],
+                [-11.694, 5.777],
+                [-14, 7.166],
+                [-14, -7.25],
+                [-12.936, -7.25],
+                [-7.84, -8.575],
+                [-7.025, -8.915],
+                [-5.777, -11.694],
+                [-7.166, -14],
+                [7.166, -14],
+                [5.777, -11.694],
+                [7.025, -8.915],
+                [7.84, -8.575],
+                [12.936, -7.25],
+                [14, -7.25]
+            ],
+            "holes": {
+                "mounts": {
+                    "at": [
+                        [-4.5, -13.5],
+                        [4.5, -13.5],
+                        [-4.5, 13.5],
+                        [4.5, 13.5],
+                        [-13.5, -4],
+                        [-13.5, 4.5],
+                        [13.5, -4],
+                        [13.5, 4.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "breaker": {
+                    "at": [
+                        [-13.5, -0.5],
+                        [-13.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "tray": {
+                    "at": [
+                        [-3.93, 10.3],
+                        [3.93, 10.3],
+                        [-3.93, 12.4],
+                        [3.93, 12.4]
+                    ],
+                    "diameter": 0.201
+                },
+                "hub": {
+                    "at": [
+                        [-4.25, 4.35],
+                        [4.25, 4.35],
+                        [-4.25, 8.35],
+                        [4.25, 8.35]
+                    ],
+                    "diameter": 0.201
+                },
+                "controller": {
+                    "at": [
+                        [4.34, -7.119999999999999],
+                        [6.859999999999999, -7.119999999999999],
+                        [4.34, -2.0799999999999996],
+                        [6.859999999999999, -2.0799999999999996]
+                    ],
+                    "diameter": 0.177
+                },
+                "imu": {
+                    "at": [
+                        [-0.57, -0.43000000000000005],
+                        [0.57, -1.5699999999999998]
+                    ],
+                    "diameter": 0.125
+                },
+                "elevator": {
+                    "at": [
+                        [-12.5, 0.5],
+                        [-12.5, 1.5],
+                        [12.5, 0.5],
+                        [12.5, 1.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "elevatorRivets": {
+                    "at": [
+                        [-10, 0.5],
+                        [-10, 1.5],
+                        [-5, 0.5],
+                        [-5, 1.5],
+                        [0, 0.5],
+                        [0, 1.5],
+                        [5, 0.5],
+                        [5, 1.5],
+                        [10, 0.5],
+                        [10, 1.5]
+                    ],
+                    "diameter": 0.19
+                }
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [0.15, -12.45],
+                        [0.8, -12.45],
+                        [0.8, -12.15],
+                        [0.15, -12.15]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [-3.71, 11.42],
+                        [-3.49, 11.42],
+                        [-3.49, 12.58],
+                        [-3.71, 12.58]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [3.49, 11.42],
+                        [3.71, 11.42],
+                        [3.71, 12.58],
+                        [3.49, 12.58]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [-9.285, -0.12],
+                        [-6.205, -0.12],
+                        [-6.205, 4.62],
+                        [-9.285, 4.62]
+                    ],
+                    "corner": 0.125
+                },
+                {
+                    "outline": [
+                        [6.205, -0.12],
+                        [9.285, -0.12],
+                        [9.285, 4.62],
+                        [6.205, 4.62]
+                    ],
+                    "corner": 0.125
+                }
+            ],
+            "lighten": {
+                "pattern": "squares",
+                "wall": 0.4,
+                "tab": 0.2,
+                "rib": 0.4,
+                "spacing": 2.25,
+                "corner": 0.125
+            }
+        },
+        "Battery Tray": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "PETG",
+            "corner": 0.25,
+            "at": [0, 0, 0.09],
+            "outline": [
+                [-4.2, 9.6],
+                [4.2, 9.6],
+                [4.2, 12.97],
+                [3.66, 12.97],
+                [3.66, 9.94],
+                [-3.66, 9.94],
+                [-3.66, 12.97],
+                [-4.2, 12.97]
+            ],
+            "holes": {
+                "pan": {
+                    "at": [
+                        [-3.93, 10.3],
+                        [3.93, 10.3],
+                        [-3.93, 12.4],
+                        [3.93, 12.4]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Tray Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Belly Pan.tray.back"
+        },
+        "Tray Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Battery Tray.pan"
+        },
+        "Battery": {
+            "partNumber": "ES17-12",
+            "at": [0, 11.5, 0.1]
+        },
+        "Battery Strap": {
+            "shape": "tube",
+            "size": [7.25, 6.785],
+            "wall": 0.05,
+            "length": 1,
+            "material": "webbing",
+            "massLb": 0.1,
+            "at": [0, 11.5, 3.3225],
+            "xAxis": [0, 1, 0],
+            "buy": {
+                "name": "1 in Wide Buckle Battery Strap",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0385",
+                "url": "https://wcproducts.com/products/wcp-0385"
+            },
+            "fixedTo": ["Battery", "Belly Pan"]
+        },
+        "Pigeon": {
+            "partNumber": "WCP-1521",
+            "at": [0, -1, 0.09],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.57, 0.57, 0.37],
+                        [0.57, -0.57, 0.37]
+                    ]
+                }
+            }
+        },
+        "Pigeon Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Pigeon.mounts"
+        },
+        "Pigeon Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "type": "NYLOCK"
+            },
+            "on": "Belly Pan.imu.back"
+        },
+        "Hub Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.201,
+            "length": 2,
+            "material": "aluminum",
+            "on": "Belly Pan.hub"
+        },
+        "Power Distribution Hub": {
+            "partNumber": "REV-11-1850",
+            "at": [0, 6.35, 2.09],
+            "turn": -90,
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-2, -4.25, 0.25],
+                        [2, -4.25, 0.25],
+                        [-2, 4.25, 0.25],
+                        [2, 4.25, 0.25]
+                    ]
+                }
+            }
+        },
+        "Hub Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Power Distribution Hub.mounts"
+        },
+        "Hub Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Belly Pan.hub.back"
+        },
+        "SystemCore": {
+            "partNumber": "am-6000",
+            "at": [5.6, -4.6, 0.09],
+            "turn": 90,
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-2.52, -1.26, 0.913],
+                        [-2.52, 1.26, 0.913],
+                        [2.52, -1.26, 0.913],
+                        [2.52, 1.26, 0.913]
+                    ]
+                }
+            }
+        },
+        "Controller Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "SystemCore.mounts"
+        },
+        "Controller Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "type": "NYLOCK"
+            },
+            "on": "Belly Pan.controller.back"
+        },
+        "Robot Radio": {
+            "partNumber": "WCP-1538",
+            "at": [-8.4, -4, 0.09],
+            "fixedTo": ["Belly Pan"]
+        },
+        "Left Elevator Controller": {
+            "partNumber": "REV-11-2158",
+            "at": [-6.3, 6.4, 0.09],
+            "turn": 180,
+            "fixedTo": ["Belly Pan"]
+        },
+        "Right Elevator Controller": {
+            "partNumber": "REV-11-2158",
+            "at": [6.3, 6.4, 0.09],
+            "fixedTo": ["Belly Pan"]
+        }
+    },
+    "folders": {
+        "Power": [
+            "Battery",
+            "Battery Tray",
+            "Battery Strap",
+            "Power Distribution Hub",
+            "Hub Standoffs",
+            "Left Elevator Controller",
+            "Right Elevator Controller"
+        ],
+        "Control": ["SystemCore", "Robot Radio", "Pigeon"]
+    },
+    "wires": [
+        ["Battery", "Power Distribution Hub"],
+        ["Power Distribution Hub", "SystemCore"],
+        ["Power Distribution Hub", "Robot Radio"],
+        ["Power Distribution Hub", "Pigeon"],
+        ["Power Distribution Hub", "Left Elevator Controller"],
+        ["Power Distribution Hub", "Right Elevator Controller"]
+    ],
+    "accept": [
+        {
+            "check": "wire-room",
+            "parts": ["Power Distribution Hub", "Battery"],
+            "why": "Its wires on that side turn up in front of the battery"
+        }
+    ]
+}

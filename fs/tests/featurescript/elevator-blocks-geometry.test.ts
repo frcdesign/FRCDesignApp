@@ -7,7 +7,7 @@ import { beforeAll, expect, it } from "vitest";
 import { BLOCKS, RECORDS, type Block } from "../../../featurescripts/elevatorBlocks/blockTables.ts";
 import { STANDARD_COLORS } from "../../../featurescripts/color/colorTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
-import { colorOf } from "../../src/cli/part-mesh.ts";
+import { colorOf, markedHoles } from "../../src/cli/part-mesh.ts";
 import { build, partSetStudios } from "../../src/cli/render.ts";
 import { toPlain, type Body, type GeometryModel } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -102,7 +102,7 @@ function faceColors(name: string): string[] {
 it.each([
     ["Elevator Bearing Block - Inline (3/4 in Bearings)", ["Bearing recess", "General black", "General white", "Light grey", "Steel & neodymium grey"]],
     ["Elevator Bearing Block (Long Spacers)", ["Bearing recess", "General black", "Light grey", "Steel & neodymium grey"]],
-    ["Sliding Elevator Bearing Block V2", ["Bearing recess", "General black", "General white", "Light grey", "Steel & neodymium grey", "Zinc-coated steel (nuts)"]]
+    ["Sliding Elevator Bearing Block V2", ["Bearing recess", "General black", "General white", "Steel & neodymium grey", "Zinc-coated steel (nuts)"]]
 ])("colors every face of %s by FRCDesignLib's standards", (name, colors) => {
     expect(faceColors(name)).toEqual(colors);
 });
@@ -133,4 +133,29 @@ it.each([
     expect(holes).toHaveLength(count);
     for (const hole of holes) expect(hole.majorDiameter).toBeCloseTo(0.19 * INCH, 6);
     expect(holes.filter((hole) => hole.endType === "BLIND")).toHaveLength(blind);
+});
+
+/** The holes a block's screws hold it on by, by set: how far each opens from its tube's face at the origin, in inches. */
+function mountingHoles(name: string): Record<string, number[]> {
+    const sets: Record<string, number[]> = {};
+    for (const { set, origin } of markedHoles(built(name).model)) {
+        if (set !== "tapped") (sets[set] ??= []).push(Math.round((origin[2] / INCH) * 1e4) / 1e4);
+    }
+    return sets;
+}
+
+it.each([
+    ["Sliding Elevator Bearing Block V2", { holes: [0.255, 0.255, 0.255, 0.255] }],
+    ["Sliding Elevator Bearing Block V1", { holes: [0.255, 0.255, 0.255, 0.255] }],
+    ["Elevator Bearing Block (Long Spacers)", { holes: [1.125, 1.125, 1.125], sideHoles: [0.75, 0.75, 0.75] }],
+    ["Elevator Bearing Block - Clamping (REV)", { holes: [0.1875] }],
+    ["Elevator Corner Bearing Block (Long Spacers)", { holes: [1.15, 1.15, 1.15] }],
+    ["Plate Bearing Block", {}]
+])("%s has its mounting holes marked", (name, holes) => {
+    expect(mountingHoles(name)).toEqual(holes);
+});
+
+it("has mounting holes, or tapped ones, on every block but a pin or one with its own screws", () => {
+    const bare = BLOCKS.filter(({ name }) => markedHoles(built(name).model).length === 0).map(({ name }) => name);
+    expect(bare.every((name) => /Pin|Hardware|Fasteners/i.test(name)), bare.join(", ")).toBe(true);
 });

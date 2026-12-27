@@ -1,0 +1,203 @@
+FeatureScript 2960;
+import(path : "onshape/std/common.fs", version : "2960.0");
+
+/* Generated from shaftHardwareTables.ts by `fs gen` -- DO NOT EDIT */
+
+export enum ShaftHardwareVendor
+{
+    annotation { "Name" : "WCP" }
+    WCP
+}
+
+export enum HubType
+{
+    annotation { "Name" : "MotionX hub" }
+    MOTIONX,
+    annotation { "Name" : "Roller hub" }
+    ROLLER,
+    annotation { "Name" : "Roller sleeve" }
+    ROLLER_SLEEVE
+}
+
+export enum HubBore
+{
+    annotation { "Name" : "1/2 in hex" }
+    HEX_1_2,
+    annotation { "Name" : "HXL" }
+    HXL,
+    annotation { "Name" : "0.159 in round" }
+    ROUND_0_159,
+    annotation { "Name" : "7/8 in bearing" }
+    ROUND_7_8,
+    annotation { "Name" : "1-1/8 in bearing" }
+    ROUND_1_1_8
+}
+
+export enum HubOutside
+{
+    annotation { "Name" : "HXL" }
+    HXL,
+    annotation { "Name" : "1 in hex" }
+    HEX_1,
+    annotation { "Name" : "1-1/2 in round" }
+    ROUND_1_1_2
+}
+
+export enum HubHoles
+{
+    annotation { "Name" : "#10-32 tapped" }
+    TAPPED,
+    annotation { "Name" : "#10 clearance" }
+    CLEARANCE,
+    annotation { "Name" : "None" }
+    NONE
+}
+
+export enum CollarBore
+{
+    annotation { "Name" : "HXL" }
+    HXL
+}
+
+export enum CollarOutside
+{
+    annotation { "Name" : "2 in" }
+    OD_2,
+    annotation { "Name" : "2-1/2 in" }
+    OD_2_1_2
+}
+
+export enum SpacerBore
+{
+    annotation { "Name" : "HXL" }
+    HXL
+}
+
+export enum SpacerOutside
+{
+    annotation { "Name" : "35 mm" }
+    OD_35MM,
+    annotation { "Name" : "2-1/2 in" }
+    OD_2_1_2
+}
+
+export enum SpacerWidth
+{
+    annotation { "Name" : "1/32 in" }
+    IN_1_32,
+    annotation { "Name" : "1/16 in" }
+    IN_1_16,
+    annotation { "Name" : "1/8 in" }
+    IN_1_8,
+    annotation { "Name" : "1/4 in" }
+    IN_1_4,
+    annotation { "Name" : "1/2 in" }
+    IN_1_2
+}
+
+export enum ShaftBlockType
+{
+    annotation { "Name" : "Motion block" }
+    MOTION_BLOCK,
+    annotation { "Name" : "Box tube mount" }
+    TUBE_MOUNT
+}
+
+export enum ShaftBlockBore
+{
+    annotation { "Name" : "HXL" }
+    HXL
+}
+
+/** The hubs each vendor sells, by the hub feature's parameters in order. */
+export const SHAFT_HUBS = {
+    ShaftHardwareVendor.WCP : {
+        HubType.MOTIONX : {
+            HubBore.ROUND_0_159 : {
+                HubOutside.HXL : {
+                    HubHoles.CLEARANCE : { "bore" : 0.159 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2011", "name" : ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2011" }
+                }
+            },
+            HubBore.HEX_1_2 : {
+                HubOutside.HXL : {
+                    HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2012", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2012" },
+                    HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2013", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2013" }
+                },
+                HubOutside.HEX_1 : {
+                    HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2014", "name" : "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2014" }
+                }
+            },
+            HubBore.HXL : {
+                HubOutside.ROUND_1_1_2 : {
+                    HubHoles.TAPPED : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2015", "name" : "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2015" }
+                }
+            }
+        },
+        HubType.ROLLER : {
+            HubBore.HEX_1_2 : {
+                HubOutside.HXL : {
+                    HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "bore" : 0.502 * inch, "flangeWidth" : 0.062 * inch, "length" : 0.438 * inch, "ringInside" : 0.63 * inch, "ringOutside" : 0.75 * inch, "ringHeight" : 0.063 * inch, "counterboreDiameter" : 0.316 * inch, "counterboreDepth" : 0.19 * inch, "holes" : [{ "circle" : 0.875 * inch, "angles" : [0, 180], "tapped" : true }, { "circle" : 0.875 * inch, "angles" : [60, 120, 240, 300], "tapped" : false }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2095", "name" : "1/2\" Hex ID x HXL OD Aluminum Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2095" }
+                },
+                HubOutside.HEX_1 : {
+                    HubHoles.NONE : { "flangeDiameter" : 1.249 * inch, "bore" : 0.502 * inch, "flangeWidth" : 0.062 * inch, "length" : 0.438 * inch, "ringInside" : 0.63 * inch, "ringOutside" : 0.75 * inch, "ringHeight" : 0.063 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2097", "name" : "1/2\" Hex ID x 1\" Hex OD Aluminum Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2097" }
+                }
+            }
+        },
+        HubType.ROLLER_SLEEVE : {
+            HubBore.ROUND_7_8 : {
+                HubOutside.HEX_1 : {
+                    HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.01 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 0.875 * inch, "seatDepth" : 0.219 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2099", "name" : "7/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2099" }
+                }
+            },
+            HubBore.ROUND_1_1_8 : {
+                HubOutside.HEX_1 : {
+                    HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.375 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.25 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 1.125 * inch, "seatDepth" : 0.25 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2100", "name" : "1-1/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2100" }
+                }
+            }
+        }
+    }
+};
+
+/** The shaft collars each vendor sells, by the collar feature's parameters in order. */
+export const SHAFT_COLLARS = {
+    ShaftHardwareVendor.WCP : {
+        CollarBore.HXL : {
+            CollarOutside.OD_2 : { "outside" : 2 * inch, "width" : 0.5 * inch, "gap" : 0.063 * inch, "screwSpacing" : 1.5 * inch, "screwDiameter" : 0.19 * inch, "counterboreDiameter" : 0.196 * inch, "counterboreDepth" : 0.063 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [90, 270], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2207", "name" : "HXL Bore x 2\" OD Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-2207" },
+            CollarOutside.OD_2_1_2 : { "outside" : 2.5 * inch, "width" : 0.5 * inch, "gap" : 0.063 * inch, "screwSpacing" : 2 * inch, "screwDiameter" : 0.19 * inch, "counterboreDiameter" : 0.196 * inch, "counterboreDepth" : 0.063 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2208", "name" : "HXL Bore x 2-1/2\" OD Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-2208" }
+        }
+    }
+};
+
+/** The shaft spacers each vendor sells, by the spacer feature's parameters in order. */
+export const SHAFT_SPACERS = {
+    ShaftHardwareVendor.WCP : {
+        SpacerBore.HXL : {
+            SpacerOutside.OD_35MM : {
+                SpacerWidth.IN_1_32 : { "outside" : 35 * millimeter, "width" : 0.03125 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2186", "name" : "1/32\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2186" },
+                SpacerWidth.IN_1_16 : { "outside" : 35 * millimeter, "width" : 0.0625 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2187", "name" : "1/16\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2187" },
+                SpacerWidth.IN_1_8 : { "outside" : 35 * millimeter, "width" : 0.125 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2188", "name" : "1/8\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2188" },
+                SpacerWidth.IN_1_4 : { "outside" : 35 * millimeter, "width" : 0.25 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2189", "name" : "1/4\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2189" },
+                SpacerWidth.IN_1_2 : { "outside" : 35 * millimeter, "width" : 0.5 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2190", "name" : "1/2\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2190" }
+            },
+            SpacerOutside.OD_2_1_2 : {
+                SpacerWidth.IN_1_32 : { "outside" : 2.5 * inch, "width" : 0.03125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2191", "name" : "1/32\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2191" },
+                SpacerWidth.IN_1_16 : { "outside" : 2.5 * inch, "width" : 0.0625 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2192", "name" : "1/16\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2192" },
+                SpacerWidth.IN_1_8 : { "outside" : 2.5 * inch, "width" : 0.125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2193", "name" : "1/8\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2193" },
+                SpacerWidth.IN_1_4 : { "outside" : 2.5 * inch, "width" : 0.25 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2194", "name" : "1/4\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2194" },
+                SpacerWidth.IN_1_2 : { "outside" : 2.5 * inch, "width" : 0.5 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2195", "name" : "1/2\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2195" }
+            }
+        }
+    }
+};
+
+/** The shaft blocks each vendor sells, by the block feature's parameters in order. */
+export const SHAFT_BLOCKS = {
+    ShaftHardwareVendor.WCP : {
+        ShaftBlockType.MOTION_BLOCK : {
+            ShaftBlockBore.HXL : { "width" : 2 * inch, "height" : 2.75 * inch, "thickness" : 0.25 * inch, "padHeight" : 0.125 * inch, "tubeHeight" : 2.005 * inch, "padGap" : 1.005 * inch, "recessDiameter" : 1.38 * inch, "recessDepth" : 0.0625 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2023", "name" : "2\" HXL Bore Motion Block (Centered)", "vendor" : "West Coast Products", "partNumber" : "WCP-2023" }
+        },
+        ShaftBlockType.TUBE_MOUNT : {
+            ShaftBlockBore.HXL : { "width" : 2 * inch, "thickness" : 1 * inch, "boreHeight" : 1 * inch, "plugWidth" : 1.74 * inch, "plugThickness" : 0.74 * inch, "plugLength" : 1.25 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2392", "name" : "HXL Bore to 2\" x 1\" x 0.125\" Box Tube (#10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2392" }
+        }
+    }
+};

@@ -346,6 +346,7 @@ async function placeStudio(
                 isOpenComposite: false,
                 buildIssues: checkInsertable({
                     vendors: placed.vendors,
+                    parameters: placed.configuration.parameters,
                     thumbnailUrls
                 }),
                 partMetadata: placed.partMetadata,

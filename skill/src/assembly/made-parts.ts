@@ -1,0 +1,955 @@
+import { bumperFolders, gearOf, layersOf } from "./names.ts";
+import { categoryOf } from "./category.ts";
+import type { Fastened } from "./fastened.ts";
+import type { PartEntry, Units } from "./file.ts";
+import { footprint, type Point } from "./footprint.ts";
+import { add, dot, inverse, pointFrom, scale, within } from "./frames.ts";
+import type { Assembly, Part } from "./load.ts";
+import { holds } from "./overlap.ts";
+import {
+    areaOf,
+    cornersOf,
+    flatsAround,
+    ribbedOf,
+    trussPockets,
+    NEARLY_ROUND,
+    rounded,
+    edgeOf,
+    holesOf,
+    isInside,
+    joinedArea,
+    outlineOf,
+    shortJoins
+} from "./outline.ts";
+import { changeTo } from "./changes.ts";
+import { type Change, type Finding, labelOf, listed } from "./report.ts";
+import type { Process } from "./settings.ts";
+import { MM_IN } from "./shapes.ts";
+import {
+    besideAxis,
+    byEntry,
+    length,
+    middleOf,
+    near,
+    PARALLEL,
+    type World
+} from "./world.ts";
+
+type Plate = Extract<PartEntry, { shape: "plate" }>;
+
+/** A tube's walls this thin or thinner bend in under a screw through both, in millimeters: 1/16 in. */
+const THIN_WALL = 1.6;
+/** The radius a 1/8 in router bit leaves, in millimeters. */
+const BIT_RADIUS = 1.58;
+/** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
+const SHARP_TURN = 30;
+/** How far from a plate its gears can be, in millimeters: 3 in. */
+const BESIDE_PLATE = 76;
+/** Metal this thick or more is worth pocketing, in millimeters. */
+const THICK_PLATE = 4.7;
+/** How much of a plate pockets have to take out to be worth it, and how many grams. */
+const WORTH_POCKETS = 0.15;
+const WORTH_GRAMS = 40;
+/** Grams in a cubic millimeter. */
+const ALUMINUM = 0.0027;
+/** What pockets usually leave, in millimeters: 1/4 in walls and ribs, 0.2 in around holes, and 3/16 in corners. */
+const POCKETED = { wall: 6.35, tab: 5.08, rib: 6.35, corner: 4.7625 };
+/** Printed gear teeth finer than this, in teeth for each inch across, break off. */
+const PRINTED_PITCH = 10;
+/** How many times its corner to try to blend a plate's links with, and how much of its size that can add. */
+const BLENDS = [1.5, 2, 3, 4, 6];
+const BLEND_ADDS = 0.05;
+/** Holes bigger than this, in millimeters, are for a shaft, bearing or motor, which a plate goes around: 1/2 in. */
+const ROUND_HOLE = 12.7;
+/** Corners to round a plate to, in millimeters: 1/8 in, or as much as a 1/8 in router bit leaves. */
+const CORNERS = [3.175, 1.5875];
+/** Straight pieces between two curves shorter than this, in millimeters, look like a mistake: 1/4 in. */
+const SHORT_JOIN = 6.35;
+/** Points of plate narrower than this, in degrees, cut hands. */
+const SHARP_POINT = 60;
+
+/** What a plate leaves around a small hole, in millimeters: 1/4 in. */
+const HOLE_WALL = 6.35;
+/** How many times what its holes need a plate can cover. */
+const SPARE = 1.4;
+/** Half as wide as a strip of plate between two holes has to be, in millimeters: 3/4 in. Assumed. */
+const STRIP = 19.05;
+/** How many times what joining its holes takes a plate drawn around them can cover. */
+const SPREAD = 1.5;
+/** How far a plate's edge comes in from straight to be a dip, in millimeters: 1/8 in. */
+const DIP = 3.2;
+/** A dip that takes out more of a plate than this is there for a reason. */
+const SMALL_DIP = 0.1;
+
+const MADE_BY: Record<Process, string> = {
+    pocketed: "needs pockets milled part of the way through",
+    billet: "has to be milled from billet",
+    lathe: "has to be made on a lathe"
+};
+
+/** Parts made a way the team hasn't said it can, or that nobody has said how to make. */
+export function checkShop(
+    { parts, settings }: Assembly,
+    findings: Finding[]
+): void {
+    for (const part of eachEntry(parts)) {
+        const { id, entry } = part.entry;
+        const category = categoryOf(part);
+        const isPocketed =
+            category === "pocketed" ||
+            (category === "plate" && "step" in entry && hasPockets(part));
+        const process = isPocketed ? "pocketed" : category;
+        if (
+            process === "pocketed" ||
+            process === "billet" ||
+            process === "lathe"
+        ) {
+            if (settings.allow.includes(process)) continue;
+            findings.push({
+                check: "shop",
+                severity: "error",
+                parts: [id],
+                message: `${labelOf(id)} ${MADE_BY[process]}.`,
+                fix: "Make it another way, unless your team can do that.",
+                inFile: `Only if the person says they can, add "${process}" to allow in frcdesign.json`
+            });
+        } else if (process === "other") {
+            const isUnsaid = !("category" in entry && entry.category);
+            findings.push({
+                check: "shop",
+                severity: isUnsaid ? "warning" : "consideration",
+                parts: [id],
+                ...(isUnsaid
+                    ? {
+                          message: `Nothing says how ${labelOf(id)} is made.`,
+                          inFile: "Give it a category, or buy if it's bought"
+                      }
+                    : {
+                          message: `${labelOf(id)} may be hard to make.`,
+                          fix: "Check that your team can. It isn't cut stock, a plate or a print."
+                      })
+            });
+        }
+    }
+}
+
+/** Tube with holes of the team's own, which takes longer to make and to change than prepunched. */
+export function checkTubes({ parts }: Assembly, findings: Finding[]): void {
+    for (const { entry } of eachEntry(parts)) {
+        const { entry: made, id } = entry;
+        if (!("shape" in made) || made.shape !== "tube") continue;
+        if (made.stock || made.buy || made.mockup) continue;
+        findings.push({
+            check: "custom-tube",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} is custom tube.`,
+            fix: "Consider prepunched tube, whose holes fit most parts, or a plate if it's short.",
+            inFile: "Give it stock instead of size and wall. parts stock lists them"
+        });
+    }
+}
+
+/** Tubes that end at something, with nothing in them to screw it to. */
+export function checkTubeEnds(
+    worlds: readonly World[],
+    welds: readonly (readonly string[])[],
+    findings: Finding[]
+): void {
+    for (const tube of worlds) {
+        const { part, at } = tube;
+        const { entry } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "tube" || entry.mockup) {
+            continue;
+        }
+        if (welds.some((pair) => pair.includes(part.id))) continue;
+        const { bounds } = part.model.geometry;
+        const [long, y, z] = bounds[1];
+        const wall = part.model.wallMm ?? 0;
+        const others = worlds.filter(
+            (each) => each !== tube && !each.part.model.fastener
+        );
+        const holding = (points: Point3[], most: number) =>
+            others.find(
+                (each) =>
+                    near(tube, { box: grown(each.box) }) &&
+                    points.filter((point) =>
+                        holds(each.placed, pointFrom(at, point))
+                    ).length >= most
+            );
+        const against = [0, long].flatMap((end) => {
+            const out = end ? 1 : -1;
+            const [sideY, sideZ] = [y - wall / 2, z - wall / 2];
+            const past = end + out * 0.5;
+            const met = holding(
+                [
+                    [past, sideY, 0.3],
+                    [past, -sideY, 0.3],
+                    [past, 0.3, sideZ],
+                    [past, 0.3, -sideZ]
+                ],
+                3
+            );
+            if (!met) return [];
+            const inside = end - out * 4;
+            const isFilled = holding(
+                [0.35, 0.6, 0.8].flatMap((part): Point3[] => [
+                    [inside, y * part, z * part],
+                    [inside, -y * part, z * part],
+                    [inside, y * part, -z * part],
+                    [inside, -y * part, -z * part]
+                ]),
+                2
+            );
+            return isFilled ? [] : [met.part.id];
+        });
+        if (!against.length) continue;
+        findings.push({
+            check: "tube-plug",
+            severity: "consideration",
+            parts: [part.id, ...new Set(against)],
+            message: `${labelOf(part.id)} has no plug where it meets ${listed(against)}.`,
+            fix: "Consider a tube plug in its end, with screws into it."
+        });
+    }
+}
+
+/** Plugs that don't hold their tube to anything. */
+export function checkPlugs(
+    worlds: readonly World[],
+    fastened: readonly Fastened[],
+    welds: readonly (readonly string[])[],
+    findings: Finding[]
+): void {
+    for (const plug of worlds) {
+        const { id, model } = plug.part;
+        if (!model.part?.startsWith("tubePlugs/")) continue;
+        if (welds.some((pair) => pair.includes(id))) continue;
+        const middle = pointFrom(plug.at, middleOf(model.geometry.mesh));
+        const tube = worlds.find(({ part, at }) => {
+            const { entry } = part.entry;
+            if (!("shape" in entry) || entry.shape !== "tube") return false;
+            const [low, high] = part.model.geometry.bounds;
+            return pointFrom(inverse(at), middle).every(
+                (value, i) => value > low[i] && value < high[i]
+            );
+        });
+        if (!tube) continue;
+        const into = fastened.filter(({ held }) => held.includes(plug));
+        const isInTube = into.some(({ held }) => held.includes(tube));
+        const [low, high] = tube.part.model.geometry.bounds;
+        // Its head is off the tube, so something is between them
+        const isOnOther = into.some(({ screw }) =>
+            pointFrom(inverse(tube.at), screw.at.origin).some(
+                (value, i) => value < low[i] - 0.5 || value > high[i] + 0.5
+            )
+        );
+        if (isInTube && isOnOther) continue;
+        const own = labelOf(id);
+        const rail = labelOf(tube.part.id);
+        findings.push({
+            check: "loose-plug",
+            severity: "warning",
+            parts: [id, tube.part.id],
+            message: isInTube
+                ? `${own} holds ${rail} to nothing.`
+                : into.length
+                  ? `No screw holds ${rail} to ${own}.`
+                  : `${own} has no screws.`,
+            fix: isInTube
+                ? "Screw what the tube meets to it, or leave it out."
+                : "Screw through the tube's side into it."
+        });
+    }
+}
+
+type Point3 = [number, number, number];
+
+function grown([low, high]: World["box"]): World["box"] {
+    return [
+        low.map((value) => value - 1) as Point3,
+        high.map((value) => value + 1) as Point3
+    ];
+}
+
+/** Plates with far more to them than their holes need. */
+export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
+    const bumpers = bumperFolders(assembly);
+    for (const part of eachEntry(assembly.parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        // Their boards are as long as the robot
+        if (bumpers.some((folder) => id.startsWith(folder))) continue;
+        if (categoryOf(part) !== "plate") continue;
+        const holes = holesOf(entry);
+        if (holes.length < 3) continue;
+        const mm = MM_IN[units];
+        const size = (area: number) =>
+            `${Number(area.toPrecision(3))} sq ${units}`;
+        if (!Array.isArray(entry.outline)) {
+            if (entry.lighten) continue;
+            const { outline, windows } = outlineOf(entry);
+            const covered = [outline, ...windows].reduce(
+                (sum, loop) => sum + areaOf(loop),
+                0
+            );
+            const joining = joinedArea(
+                holes.map(({ at, radius }) => ({
+                    at,
+                    radius: Math.max(
+                        STRIP / mm,
+                        radius + Math.max(radius / 2, HOLE_WALL / mm)
+                    )
+                }))
+            );
+            if (covered < joining * SPREAD) continue;
+            findings.push({
+                check: "plate-size",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} has a lot of plate between its holes.`,
+                fix: `Consider arms from one to the next. It covers ${size(covered)}, and joining them takes about ${size(joining)}.`,
+                inFile: "Give its outline links of only the holes next to each other"
+            });
+            continue;
+        }
+        const needed = areaOf(
+            footprint(
+                holes.flatMap(({ at: [x, y], radius }) => {
+                    const reach = radius + Math.max(radius, HOLE_WALL / mm);
+                    return around(reach).map(
+                        ([dx, dy]): Point3 => [x + dx, y + dy, 0]
+                    );
+                })
+            )
+        );
+        const own = Math.abs(areaOf(entry.outline));
+        if (own < needed * SPARE) continue;
+        findings.push({
+            check: "plate-size",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} reaches well past its holes.`,
+            fix: `Consider drawing its outline around them. It covers ${size(own)}, and they need about ${size(needed)}.`,
+            inFile: 'Give its outline as { "wall": 0.25 }, with links for the holes to join'
+        });
+    }
+}
+
+/** Printed parts that a hex or spline turns with nothing metal between them, and printed gears with small teeth. */
+export function checkPrints(
+    { parts }: Assembly,
+    pressed: readonly (readonly [string, string])[],
+    findings: Finding[]
+): void {
+    const metal = new Set(
+        parts.filter((part) => categoryOf(part) !== "print").map(({ id }) => id)
+    );
+    for (const part of eachEntry(parts)) {
+        const { id, entry } = part.entry;
+        if (categoryOf(part) !== "print") continue;
+        const pitches = [entry, ...layersOf(entry)].flatMap((each) =>
+            "pitch" in each ? [each.pitch] : []
+        );
+        const pitch = Math.max(...pitches);
+        const bore =
+            "bore" in entry && typeof entry.bore === "object"
+                ? entry.bore.profile
+                : part.model.choices?.boreType;
+        const isDriven = /^hex|spline/i.test(bore ?? "");
+        const hasAdapter = pressed.some(
+            ([each, into]) => into === part.id && metal.has(each)
+        );
+        if (isDriven && !hasAdapter) {
+            findings.push({
+                check: "print-bore",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} is printed, and its shaft can round out its bore.`,
+                fix: "Consider a metal print adapter pressed into it.",
+                inFile: "Name an adapter on it, and add a printAdapter that's fixedTo it"
+            });
+        }
+        const isBare = (each: object) =>
+            "belt" in each && !("flanges" in each && each.flanges);
+        const bare: (string | number)[][] = [
+            ...(isBare(entry) ? [[]] : []),
+            ...layersOf(entry).flatMap((each, i) =>
+                isBare(each) ? [["layers", i]] : []
+            )
+        ];
+        if (bare.length) {
+            findings.push({
+                check: "print-flange",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} has a printed pulley with no flanges.`,
+                fix: "Consider flanges, so its belt can't walk off and wear away.",
+                changes: bare.map((at) =>
+                    changeTo(part, [...at, "flanges"], "small")
+                )
+            });
+        }
+        if (pitch > PRINTED_PITCH) {
+            findings.push({
+                check: "print-teeth",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} has small teeth for a printed gear.`,
+                fix: `Consider ${PRINTED_PITCH} DP or larger teeth. These are ${pitch} DP.`
+            });
+        }
+    }
+}
+
+/** Printed plates that hold two gears that mesh, which move apart when it flexes. */
+export function checkPrintedGearboxes(
+    worlds: readonly World[],
+    findings: Finding[]
+): void {
+    const gears = worlds.flatMap((world) => {
+        const gear = gearOf(world.part);
+        return gear ? [{ ...gear, world }] : [];
+    });
+    const printed = worlds.filter(
+        ({ part }) => categoryOf(part) === "print" && plateOf(part)
+    );
+    for (const { part, at } of printed) {
+        const { thickness } = plateOf(part)!;
+        const mm = MM_IN[part.entry.units];
+        const { outline } = edgeOf(plateOf(part)!);
+        const held = gears.flatMap(({ world, spaced, pitch }) => {
+            const own = within(inverse(at), world.at);
+            const [x, y, z] = own.origin;
+            const isHeld =
+                Math.abs(own.z[2]) > PARALLEL &&
+                z > -BESIDE_PLATE &&
+                z < thickness * mm + BESIDE_PLATE &&
+                isInside(outline, [x / mm, y / mm]);
+            return isHeld ? [{ at: [x, y], z, spaced, pitch }] : [];
+        });
+        const isMeshed = held.some((a, i) =>
+            held.slice(i + 1).some((b) => {
+                const apart = Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]);
+                const ideal = ((a.spaced + b.spaced) / 2 / a.pitch) * MM_IN.in;
+                return a.pitch === b.pitch && Math.abs(apart - ideal) < 1;
+            })
+        );
+        if (!isMeshed) continue;
+        findings.push({
+            check: "print-gearbox",
+            severity: "warning",
+            parts: [part.id],
+            message: `${labelOf(part.id)} is printed, and holds a gearbox together.`,
+            fix: "Make it from 1/4 in aluminum. A print flexes under load, and then the gears skip."
+        });
+    }
+}
+
+/** Thick aluminum plates with nothing cut out between their holes. */
+export function checkPockets(assembly: Assembly, findings: Finding[]): void {
+    for (const part of eachEntry(assembly.parts)) {
+        const { id, units } = part.entry;
+        const plate = plateOf(part);
+        if (!plate || plate.lighten || categoryOf(part) !== "plate") continue;
+        const mm = MM_IN[units];
+        const isMetal = /alum/i.test(part.model.material ?? "");
+        if (!isMetal || plate.thickness * mm < THICK_PLATE) continue;
+        // Ribs between fewer make no triangle
+        if (holesOf(plate).length < 3) continue;
+        // Its outline comes first
+        const isMisshapen = findings.some(
+            ({ check, parts }) =>
+                ["plate-size", "plate-dips"].includes(check) &&
+                parts.includes(id)
+        );
+        if (isMisshapen) continue;
+        const { outline, cutouts } = edgeOf(plate);
+        const inUnits = (size: number) => Number((size / mm).toFixed(3));
+        const lighten = {
+            pattern: "truss",
+            wall: inUnits(POCKETED.wall),
+            tab: inUnits(POCKETED.tab),
+            rib: inUnits(POCKETED.rib),
+            corner: inUnits(POCKETED.corner)
+        };
+        const whole = Math.abs(areaOf(outline));
+        const saved =
+            trussPockets(ribbedOf(plate, lighten, cutouts)).reduce(
+                (sum, pocket) => sum + Math.abs(areaOf(pocket)),
+                0
+            ) / whole;
+        const grams = whole * saved * plate.thickness * mm ** 3 * ALUMINUM;
+        if (saved < WORTH_POCKETS || grams < WORTH_GRAMS) continue;
+        findings.push({
+            check: "plate-pockets",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} has no pockets.`,
+            fix: `Consider ribs from hole to hole, with pockets between. It'd be ${Math.round(saved * 100)}% lighter.`,
+            changes: [changeTo(part, ["lighten"], lighten)]
+        });
+    }
+}
+
+function plateOf({ entry: { entry } }: Part): Plate | undefined {
+    return "shape" in entry && entry.shape === "plate" ? entry : undefined;
+}
+
+/** Plates whose edges go in and out where they could be straight, but for those with too much to them already. */
+export function checkPlateDips(assembly: Assembly, findings: Finding[]): void {
+    for (const part of eachEntry(assembly.parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        if (categoryOf(part) !== "plate" || Array.isArray(entry.outline)) {
+            continue;
+        }
+        if (
+            findings.some(
+                ({ check, parts }) =>
+                    check === "plate-size" && parts.includes(id)
+            )
+        ) {
+            continue;
+        }
+        const { outline } = outlineOf(entry);
+        const whole = Math.abs(areaOf(outline));
+        const small = dipsOf(outline).filter(
+            ({ area, depth }) =>
+                depth * MM_IN[units] > DIP && area < whole * SMALL_DIP
+        );
+        if (small.length < 2) continue;
+        const added = small.reduce((sum, { area }) => sum + area, 0) / whole;
+        findings.push({
+            check: "plate-dips",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)}'s edge dips in ${small.length} times.`,
+            fix: `Consider straight edges there, but where something's in the way. They'd add ${Math.ceil(added * 100)}% to it.`,
+            inFile: "Put the holes on both sides of a dip in one link"
+        });
+    }
+}
+
+/** Where an outline comes in from a string pulled around it. */
+function dipsOf(outline: readonly Point[]): { area: number; depth: number }[] {
+    const taut = new Set(
+        footprint(outline.map(([x, y]): Point3 => [x, y, 0])).map(String)
+    );
+    const start = outline.findIndex((point) => taut.has(String(point)));
+    const around = [...outline.slice(start), ...outline.slice(0, start + 1)];
+    const dips: { area: number; depth: number }[] = [];
+    let dip = [around[0]];
+    for (const point of around.slice(1)) {
+        dip.push(point);
+        if (!taut.has(String(point))) continue;
+        const [[ax, ay], [bx, by]] = [dip[0], point];
+        const size = Math.hypot(bx - ax, by - ay);
+        const depth = Math.max(
+            ...dip.map(
+                ([x, y]) =>
+                    Math.abs((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / size
+            )
+        );
+        dips.push({ area: Math.abs(areaOf(dip)), depth });
+        dip = [point];
+    }
+    return dips;
+}
+
+/** Whether a plate along one of its own axes has a flat face between its top and bottom. */
+function hasPockets({ model }: Part): boolean {
+    const { bounds, mesh } = model.geometry;
+    const sizes = [0, 1, 2].map((axis) => bounds[1][axis] - bounds[0][axis]);
+    const axis = sizes.indexOf(Math.min(...sizes));
+    const { triangles, normals } = mesh;
+    for (let i = 0; i < normals.length; i += 3) {
+        if (Math.abs(normals[i + axis]) < PARALLEL) continue;
+        const at = triangles[i * 3 + axis];
+        if (at > bounds[0][axis] + 0.05 && at < bounds[1][axis] - 0.05) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** The biggest usual corner that fits a loop, in the file's units. */
+function cornerFor(loop: readonly Point[], units: Units): number | undefined {
+    return CORNERS.map((corner) => corner / MM_IN[units]).find((corner) =>
+        rounded(loop, corner)
+    );
+}
+
+function eachEntry(parts: readonly Part[]): Part[] {
+    const seen = new Set<string>();
+    return parts.filter(({ entry }) => {
+        if (seen.has(entry.id)) return false;
+        seen.add(entry.id);
+        return true;
+    });
+}
+
+/** Plates with corners a router can't cut, or that are sharp to touch, and points where a notch meets their edge. */
+export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
+    for (const part of eachEntry(parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        if (categoryOf(part) !== "plate") continue;
+        const loops = [
+            {
+                name: "outline",
+                at: [] as (string | number)[],
+                loop: entry.outline as Point[],
+                hasEars: false,
+                ...(Array.isArray(entry.outline)
+                    ? loopOf(
+                          { outline: entry.outline, corner: entry.corner },
+                          units,
+                          false
+                      )
+                    : { inside: 0, outside: 0 })
+            },
+            ...(entry.cutouts ?? []).map((cutout, i) => ({
+                name: `cutout ${i + 1}`,
+                at: ["cutouts", i],
+                loop: cutout.outline,
+                hasEars: cutout.dogEars !== undefined,
+                ...loopOf(cutout, units, true)
+            }))
+        ].filter(({ inside, outside }) => inside + outside > 0);
+        const { outline } = outlineOf(entry);
+        const cutsPoint = (entry.cutouts ?? []).findIndex((cutout) =>
+            hasPoint(outline, cutout.outline)
+        );
+        if (cutsPoint >= 0) {
+            findings.push({
+                check: "sharp-corner",
+                severity: "warning",
+                parts: [id],
+                message: `${labelOf(id)} has a sharp point someone could cut themselves on.`,
+                fix: "End it in a short, round nub, or cut it off.",
+                inFile: `Where its cutout ${cutsPoint + 1} meets its outline`
+            });
+        }
+        if (!loops.length) continue;
+        const names = loops.map(({ name }) => name).join(" and ");
+        const isUncut = loops.some(({ inside }) => inside);
+        findings.push({
+            check: "sharp-corner",
+            severity: "warning",
+            parts: [id],
+            message: `${labelOf(id)} has unfilleted corners.`,
+            inFile: `Give its ${names} a corner${isUncut ? ", of 0.0625 in or more inside, which is what a 1/8 in router bit leaves. If something square fits in there, give it dogEars instead" : ""}`,
+            changes: loops.flatMap(({ at, loop, hasEars }) => {
+                const corner = cornerFor(loop, units);
+                return corner && !hasEars
+                    ? [changeTo(part, [...at, "corner"], corner)]
+                    : [];
+            })
+        });
+    }
+}
+
+/** Plates whose curves don't meet smoothly, or that have corners where something else in the file doesn't say to round them. */
+export function checkPlateJoins(assembly: Assembly, findings: Finding[]): void {
+    for (const part of eachEntry(assembly.parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "plate") continue;
+        if (categoryOf(part) !== "plate") continue;
+        const edge = edgeOf(entry);
+        const isFlagged = findings.some(
+            ({ check, parts }) => check === "sharp-corner" && parts[0] === id
+        );
+        if (!edge.isRound || isFlagged) continue;
+        const near = (points: readonly Point[]) =>
+            listed(
+                points
+                    .slice(0, 3)
+                    .map((at) => `[${at.map((v) => +v.toFixed(2)).join(", ")}]`)
+            );
+        const corners = cornersOf(edge);
+        const sharp = corners.filter(({ turn }) => Math.abs(turn) > SHARP_TURN);
+        if (sharp.length) {
+            findings.push({
+                check: "sharp-corner",
+                severity: "warning",
+                parts: [id],
+                message: `${labelOf(id)} has unfilleted corners.`,
+                inFile: `Near ${near(sharp.map(({ at }) => at))}. A cutout's corner also rounds where it meets the edge, and the plate's corner rounds where links meet`
+            });
+        }
+        const holes = holesOf(entry);
+        const round = holes.filter(
+            ({ at, radius }) =>
+                radius * 2 * MM_IN[units] > ROUND_HOLE &&
+                flatsAround(edge.outline, at, radius)
+        );
+        if (round.length) {
+            const names = listed(round.map(({ name }) => name));
+            findings.push({
+                check: "plate-round",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)}'s edge is nearly a circle, but in flats.`,
+                fix: "Consider a circle around all of what's there.",
+                inFile: `Around ${names}. Give its link one circle there, [x, y, radius], that has the holes around it inside`,
+                changes: circled(
+                    part,
+                    entry,
+                    round.map(({ name }) => name)
+                )
+            });
+        }
+        const rough = [
+            ...corners
+                .filter(({ turn }) => Math.abs(turn) <= SHARP_TURN)
+                .map(({ at }) => at),
+            // Not a notch's sides, which can be short
+            ...(Array.isArray(entry.outline)
+                ? []
+                : shortJoins(
+                      outlineOf(entry).outline,
+                      SHORT_JOIN / MM_IN[units]
+                  ))
+        ];
+        if (!rough.length) continue;
+        findings.push({
+            check: "plate-joins",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)}'s edge isn't smooth where its curves meet.`,
+            fix: "Consider arcs that are tangent to what they meet, with no short straight piece between them.",
+            inFile: `Near ${near(rough)}. An arc link is tangent to the circles it goes through, and a larger corner blends links`,
+            changes: blended(part, entry)
+        });
+    }
+}
+
+/** A plate's links with one circle around each of these holes and what's beside it, if that leaves it round. */
+function circled(part: Part, plate: Plate, names: readonly string[]): Change[] {
+    const { outline } = plate;
+    if (Array.isArray(outline)) return [];
+    const holes = holesOf(plate);
+    const reach = ({ radius, wall = outline.wall }: (typeof holes)[number]) =>
+        radius + wall;
+    const links = structuredClone(
+        outline.links ?? [Object.keys(plate.holes ?? {})]
+    );
+    for (const name of names) {
+        const { at, radius } = holes.find((hole) => hole.name === name)!;
+        const near = flatsAround(edgeOf(plate).outline, at, radius)!;
+        const reaches = holes
+            .map((hole) => {
+                const away = Math.hypot(hole.at[0] - at[0], hole.at[1] - at[1]);
+                return away + reach(hole);
+            })
+            .filter((each) => each < near * NEARLY_ROUND);
+        const size = Math.ceil(Math.max(near, ...reaches) * 100) / 100;
+        const link = links.find(
+            (each) =>
+                Array.isArray(each) &&
+                each.some((one) => one === name || one === name.split("#")[0])
+        );
+        if (!Array.isArray(link)) return [];
+        link.push([...at, size]);
+    }
+    const after = edgeOf({ ...plate, outline: { ...outline, links } });
+    const isRound = names.every((name) => {
+        const { at, radius } = holes.find((hole) => hole.name === name)!;
+        return !flatsAround(after.outline, at, radius);
+    });
+    return isRound ? [changeTo(part, ["outline", "links"], links)] : [];
+}
+
+/** The least bigger corner that leaves a plate's edge smooth, and about the same size. */
+function blended(part: Part, plate: Plate): Change[] {
+    const { outline } = plate;
+    if (Array.isArray(outline)) return [];
+    const { units } = part.entry;
+    const size = Math.abs(areaOf(edgeOf(plate).outline));
+    const now = plate.corner ?? outline.wall;
+    const corner = BLENDS.map((times) => +(now * times).toFixed(2)).find(
+        (each) => {
+            const changed = { ...plate, corner: each };
+            const edge = edgeOf(changed);
+            const joins = shortJoins(
+                outlineOf(changed).outline,
+                SHORT_JOIN / MM_IN[units]
+            );
+            const added = Math.abs(areaOf(edge.outline)) / size - 1;
+            return (
+                !cornersOf(edge).length && !joins.length && added < BLEND_ADDS
+            );
+        }
+    );
+    return corner === undefined ? [] : [changeTo(part, ["corner"], corner)];
+}
+
+/** Whether a notch leaves a point of plate where its edge crosses the outline. */
+function hasPoint(outline: readonly Point[], notch: readonly Point[]): boolean {
+    const edges = (loop: readonly Point[]) =>
+        loop.map((from, i): [Point, Point] => [
+            from,
+            loop[(i + 1) % loop.length]
+        ]);
+    return edges(outline).some(([a, b]) =>
+        edges(notch).some(([c, d]) => {
+            const [ux, uy] = [b[0] - a[0], b[1] - a[1]];
+            const [vx, vy] = [d[0] - c[0], d[1] - c[1]];
+            const cross = ux * vy - uy * vx;
+            if (Math.abs(cross) < 1e-9) return false;
+            const [wx, wy] = [c[0] - a[0], c[1] - a[1]];
+            const s = (wx * vy - wy * vx) / cross;
+            const t = (wx * uy - wy * ux) / cross;
+            if (s < 0 || s > 1 || t < 0 || t > 1) return false;
+            // The plate is between the ways along each that stay on it
+            const nudge = 1e-4;
+            const on = (from: Point, x: number, y: number): Point => [
+                from[0] + x * nudge,
+                from[1] + y * nudge
+            ];
+            const at: Point = [a[0] + ux * s, a[1] + uy * s];
+            const out = isInside(notch, on(at, ux, uy)) ? -1 : 1;
+            const into = isInside(outline, on(at, vx, vy)) ? 1 : -1;
+            const cos =
+                (out * into * (ux * vx + uy * vy)) /
+                (Math.hypot(ux, uy) * Math.hypot(vx, vy));
+            return cos > Math.cos((SHARP_POINT * Math.PI) / 180);
+        })
+    );
+}
+
+/** How many of a loop's corners are sharp, by whether they're inside ones: those the plate goes around. */
+function loopOf(
+    {
+        outline,
+        corner = 0,
+        dogEars = 0
+    }: { outline: readonly Point[]; corner?: number; dogEars?: number },
+    units: Units,
+    isCutout: boolean
+): { inside: number; outside: number } {
+    const isLeftTurn = areaOf(outline) > 0;
+    let inside = 0;
+    let outside = 0;
+    outline.forEach((at, i) => {
+        const before = outline.at(i - 1)!;
+        const after = outline[(i + 1) % outline.length];
+        const a = [at[0] - before[0], at[1] - before[1]];
+        const b = [after[0] - at[0], after[1] - at[1]];
+        const turn =
+            (Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) *
+                180) /
+            Math.PI;
+        if (Math.abs(turn) < SHARP_TURN) return;
+        const isConvex = turn > 0 === isLeftTurn;
+        if (isConvex !== isCutout) {
+            if (corner === 0) outside++;
+        } else if (Math.max(corner, dogEars / 2) * MM_IN[units] < BIT_RADIUS) {
+            inside++;
+        }
+    });
+    return { inside, outside };
+}
+
+/** Screws clamping both walls of a thin tube, with nothing in it to press against. */
+export function checkCrushing(
+    worlds: readonly World[],
+    fastened: readonly Fastened[],
+    units: Units,
+    findings: Finding[]
+): void {
+    for (const { screw, held, tip, radius } of fastened) {
+        const { origin } = screw.at;
+        const axis = scale(screw.at.z, -1);
+        for (const tube of held) {
+            const wall = tube.part.model.wallMm;
+            if (wall === undefined || wall > THIN_WALL) continue;
+            // Its hole in each wall, along the screw
+            const spans = tube.holes.flatMap((hole) => {
+                const beside = besideAxis(hole, origin, axis);
+                return beside && beside.offset < hole.radius ? [beside] : [];
+            });
+            const from = Math.min(...spans.map((span) => span.from));
+            const to = Math.max(...spans.map((span) => span.to));
+            if (to - from < wall * 3 || from < -0.5 || tip < to - 0.1) continue;
+            const inside = [0.1, 0.5, 0.9].map(
+                (part) => from + wall + (to - from - wall * 2) * part
+            );
+            const isFilled = worlds.some(
+                (each) =>
+                    each !== tube &&
+                    each !== screw &&
+                    inside.every((depth) =>
+                        around(radius + 1).some(([x, y]) =>
+                            holds(
+                                each.placed,
+                                add(
+                                    pointFrom(screw.at, [x, y, 0]),
+                                    scale(axis, depth)
+                                )
+                            )
+                        )
+                    )
+            );
+            if (isFilled) continue;
+            findings.push({
+                check: "tube-crush",
+                severity: "consideration",
+                parts: [screw.part.id, tube.part.id],
+                message: `${labelOf(screw.part.id)} can crush ${labelOf(tube.part.id)}.`,
+                fix: `Put a block or spacer inside the tube, or fasten to one wall. Its walls are ${length(wall, units)} thick.`,
+                atMm: origin
+            });
+        }
+    }
+}
+
+function around(radius: number): Point[] {
+    return Array.from({ length: 8 }, (_, i): Point => {
+        const angle = (i * Math.PI) / 4;
+        return [radius * Math.cos(angle), radius * Math.sin(angle)];
+    });
+}
+
+/** The longest a standoff is, in millimeters: 4 in. Much longer, and a screw through it is hard to find. */
+const LONGEST_STANDOFF = 102;
+
+/** Standoffs with a screw into each end, where one through them would do. */
+export function checkStandoffs(
+    fastened: readonly Fastened[],
+    turning: readonly (readonly World[])[],
+    findings: Finding[]
+): void {
+    const spinning = new Set(turning.map(([, shaft]) => shaft));
+    const byShaft = new Map<World, World[]>();
+    for (const { screw, nuts, held } of fastened) {
+        if (nuts.length) continue;
+        for (const each of held) {
+            const { entry } = each.part.entry;
+            if (!("shape" in entry) || entry.shape !== "shaft") continue;
+            const long = each.part.model.geometry.bounds[1][2];
+            const isAlong = Math.abs(dot(screw.at.z, each.at.z)) > PARALLEL;
+            if (spinning.has(each) || long > LONGEST_STANDOFF || !isAlong) {
+                continue;
+            }
+            byShaft.set(each, [...(byShaft.get(each) ?? []), screw]);
+        }
+    }
+    const standoffs = [...byShaft].flatMap(([shaft, screws]) => {
+        const ways = new Set(
+            screws.map((screw) => dot(screw.at.z, shaft.at.z) > 0)
+        );
+        return ways.size === 2 ? [shaft] : [];
+    });
+    for (const [{ part }] of byEntry(standoffs)) {
+        const { id } = part.entry;
+        findings.push({
+            check: "through-screw",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} takes a screw in each end.`,
+            fix: "Consider one long screw through it all, with a nut. It's fewer parts, and nothing to tap."
+        });
+    }
+}

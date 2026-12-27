@@ -7,6 +7,7 @@
 
 import { fsFields } from "../../../fs/src/cli/part-sets.ts";
 import { mm, number, string } from "../../../fs/src/cli/tables.ts";
+import { screwField, type Screw } from "./common.ts";
 import type { ModelSize, WheelKind } from "./kind.ts";
 
 /** Holes evenly round the axis, the first on X. */
@@ -14,6 +15,7 @@ interface HoleCircle {
     count: number;
     distance: number;
     diameter: number;
+    screw?: Screw;
 }
 
 interface Rim {
@@ -77,7 +79,7 @@ const hex = (across: number) => ({ shape: "hex", across }) as const;
 const round = (across: number) => ({ shape: "round", across }) as const;
 
 const NUB_HOLES: HoleCircle = { count: 4, distance: 8, diameter: 3.5 };
-const ANDYMARK_HOLES: HoleCircle = { count: 6, distance: 23.812, diameter: 4.038 };
+const ANDYMARK_HOLES: HoleCircle = { count: 6, distance: 23.812, diameter: 4.038, screw: "10_24" };
 
 const andymark = (diameter: number, pocketed: Hub) => ({
     diameter,
@@ -118,7 +120,7 @@ const THRIFTY_BOT_3_INCH: StealthWheel = {
     pocketed: {
         recess: { depth: 7.112, inner: 10.1, outer: 30.5 },
         pockets: { inner: 10.3, outer: 30.25, spoke: 2.628, innerFillet: 1, outerFillet: 0, boss: 9.893, floor: 1.317 },
-        holes: { count: 6, distance: 23.812, diameter: 5.071 }
+        holes: { count: 6, distance: 23.812, diameter: 5.071, screw: "clearance" }
     },
     recessed: [-1, 1],
     pocketAngle: 30,
@@ -184,7 +186,7 @@ const maxSpline = (diameter: number, width: number, volume: number, rings: Ring[
     pocketAngle: 0,
     rings,
     boreRecess: { depth: 1.587, diameter: 34.925 },
-    holes: holes.map((distance) => ({ count: 6, distance, diameter: 5 })),
+    holes: holes.map((distance) => ({ count: 6, distance, diameter: 5, screw: "clearance" })),
     bore: { shape: "maxSpline" },
     volume
 });
@@ -232,8 +234,8 @@ const WHEELS: Record<string, StealthWheel> = {
 const degrees = (angle: number): string => `${number(angle)} * degree`;
 const list = (items: string[]): string => "[" + items.join(", ") + "]";
 
-const holeFields = ({ count, distance, diameter }: HoleCircle): string[] =>
-    Array.from({ length: count }, (_, i) => fsFields({ distance: mm(distance), angle: degrees((i * 360) / count), diameter: mm(diameter) }));
+const holeFields = ({ count, distance, diameter, screw }: HoleCircle): string[] =>
+    Array.from({ length: count }, (_, i) => fsFields({ distance: mm(distance), angle: degrees((i * 360) / count), diameter: mm(diameter), ...screwField(screw) }));
 
 const recessFields = ({ recessed }: StealthWheel, { recess }: Hub): string[] =>
     recessed.map((side) => fsFields({ side: String(side), depth: mm(recess.depth), inner: mm(recess.inner), outer: mm(recess.outer) }));

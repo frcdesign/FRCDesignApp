@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
 import(path : "core/bore.fs", version : "");
 import(path : "core/choices.fs", version : "");
@@ -118,11 +119,33 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
             unite(context, id + "rimUnion", [body, rim]);
         }
 
-        // 4. Its mate connectors, and its properties
+        // 4. Its mate connectors, its screws' holes, and its properties
+        markCutoutHoles(context, id + "holes", body, cutouts);
         addEndConnectors(context, id, body, 0 * meter, bottom, top);
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
         setPartProperties(context, body, sprocket, sprocket.material, BLACK);
     });
+
+/**
+ * Marks the holes in `cutouts`, each a #10 screw's clearance. No double sprocket has any.
+ */
+function markCutoutHoles(context is Context, id is Id, body is Query, cutouts is array)
+{
+    // Just the web's middle, as a billet's pockets take the rest
+    const length = 0.01 * inch;
+    for (var i, holes in cutoutHoles(cutouts))
+    {
+        markHolesAt(context, id + ("ring" ~ i), body, mapArray(holes.centers, function(hole)
+                {
+                    return {
+                            "start" : vector(hole.center[0], hole.center[1], -length / 2),
+                            "direction" : Z_DIRECTION,
+                            "length" : length,
+                            "wallDirection" : vector(hole.wall[0], hole.wall[1], 0)
+                        };
+                }), mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : holes.diameter }));
+    }
+}
 
 /**
  * Joins `bodies` into the first, where there's more than one.

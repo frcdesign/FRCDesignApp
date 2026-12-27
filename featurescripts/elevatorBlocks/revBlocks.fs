@@ -8,7 +8,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
 /**
  * REV's elevator blocks. Each builder takes its entry in ELEVATOR_BLOCKS, builds the block's pieces under `id`, and
- * returns what it cut, for its open tapped holes to be marked. Numbers are in inches (see blockShapes.fs).
+ * returns its open tapped holes and its mounting holes, to be marked. Numbers are in inches (see blockShapes.fs).
  */
 
 /** REV-20-2051: a round bar flatted onto its tube's 1 in face, out along +Z, reaching over the next tube on +Y. */
@@ -55,7 +55,7 @@ export const buildRevBearingBlock = function(context is Context, id is Id, block
         buildScrew(context, id + "faceScrew", BUTTON_8_32_X_3_8, [0, studEnd, axisZ], Y_DIRECTION);
         buildBearing(context, id + "sideBearing", BEARING_1_4_X_1_2, [0, boltY, standoffZ + JOIN], Z_DIRECTION);
         buildShoulderBolt(context, id + "sideBolt", SHOULDER_BOLT_1_4, [0, boltY, -0.2174], -Z_DIRECTION);
-        return holes;
+        return mapArray([-0.25, 0, 0.25], y => mountingHole(Z_DIRECTION, [0, y], CLEARANCE_10, back, 0, undefined));
     };
 
 /** REV-21-2636: clamps its tube's 1 in face, out along +Z, and rolls on the next tube's face and side, on +Y. */
@@ -130,7 +130,7 @@ export const buildRevClamping = function(context is Context, id is Id, block is 
         buildBearing(context, id + "faceBearing", BEARING_126, [post[0], post[1], -4 / 25.4], -Z_DIRECTION);
         buildBearing(context, id + "outerFaceBearing", BEARING_604, [post[0], post[1], -8 / 25.4], -Z_DIRECTION);
         buildScrew(context, id + "faceScrew", BUTTON_M3_X_10, [post[0], post[1], postEnd], -Z_DIRECTION);
-        return holes;
+        return append(holes, mountingHole(Z_DIRECTION, [0.25, 0], CLEARANCE_10, web, 0, undefined));
     };
 
 /** REV-21-2634: bolts to a 2x1 tube's 2 in face, out along +Z, filling the gap to the tube it rides on: a pin rolls on
@@ -224,7 +224,8 @@ export const buildRevMaxLiftFace = function(context is Context, id is Id, block 
                 buildNut(context, id + ("mountingNut" ~ i), THIN_NYLOCK_10_32, [0, y, -1], -Z_DIRECTION);
             }
         }
-        return holes;
+        // Its own screws are in them
+        return block.mountingHardware ? [] : mapArray(mountingY, y => mountingHole(Z_DIRECTION, [0, y], 0.201, thickness, 0, undefined));
     };
 
 /** REV-21-2618: mounts on a 2x1 tube's end, up out of it along +Z, and rolls on the tube beside it on +Y. */
@@ -308,5 +309,8 @@ export const buildRevMaxLiftEnd = function(context is Context, id is Id, block i
                     [prism(Y_DIRECTION, -0.5, 0.5, [outline])],
                     concatenateArrays([bothSides(endCuts, X_DIRECTION), holes])
                 ]);
-        return holes;
+        return concatenateArrays([
+                    mapArray([-0.5, 0, 0.5], x => mountingHole(Z_DIRECTION, [x, 0], CLEARANCE_10, 0.125, 0, undefined)),
+                    mapArray([-0.5, 0, 0.5], x => mountingHole(Y_DIRECTION, [middle, x], CLEARANCE_10, -0.375, -0.5, "backHoles"))
+                ]);
     };

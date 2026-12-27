@@ -19,6 +19,7 @@ import { EmulatedOnshape } from "./lib/onshape/emulated/emulated-onshape";
 import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
 import { withStagingReads } from "./lib/staging-reads";
 import { recordOnshapeRequest } from "./lib/telemetry";
+import { refreshFirstTeams } from "./features/teams/first-teams";
 
 setOnshapeEmulator(
     emulatesOnshape(toEnvironmentKind(env.ENVIRONMENT))
@@ -32,5 +33,9 @@ const app = createApp(productionAuth);
 
 export default {
     fetch: (request, env, ctx) =>
-        app.fetch(request, withStagingReads(withPreviewWorkflows(env)), ctx)
+        app.fetch(request, withStagingReads(withPreviewWorkflows(env)), ctx),
+    // The only cron, weekly; see `wrangler.jsonc`.
+    scheduled: (_controller, env, ctx) => {
+        ctx.waitUntil(refreshFirstTeams(env));
+    }
 } satisfies ExportedHandler<AppBindings>;

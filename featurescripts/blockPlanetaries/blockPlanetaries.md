@@ -40,7 +40,11 @@ Each planetary's axis is Z, with its output facing down:
 1. Its housing is one outline, extruded to the height its stages add up to.
 2. Its input's plate, boss or hex, and its output's ears or gearbox, are extruded and joined to it.
 3. A seam 0.01 in deep is cut round the housing between its input, stages and output.
-4. Its mounting holes are cut, 0.159 in: a #10-32 tapped hole's drill.
+4. Its mounting holes are cut, 0.159 in, and marked as #10-32 tapped, with threads (`tapHoles`): those in its sides, its
+   output's face, and PlanetaryX's input face. The holes in PlanetaryX's output carrier are its own, so aren't marked.
+
+The holes' places and depths are the block document's. REV's drawing of the MAXPlanetary (REV-21-2100-DR) and WCP's page
+for the PlanetaryX say they're #10-32. The four in PlanetaryX's input face are assumed to be, from their size.
 
 | Planetary | Its XY plane | Input | Each stage | Output |
 | --- | --- | --- | --- | --- |

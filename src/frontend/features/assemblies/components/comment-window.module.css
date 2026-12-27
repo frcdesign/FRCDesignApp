@@ -1,0 +1,6 @@
+.picture {
+    max-height: 12rem;
+    border: 1px solid var(--mantine-color-default-border);
+    cursor: pointer;
+    object-fit: contain;
+}

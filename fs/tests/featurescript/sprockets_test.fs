@@ -59,7 +59,7 @@ export function testToothFormIsTangentThroughEachSide()
 export function testEverySprocketHasItsProperties()
 {
     const sprockets = made(SPROCKETS);
-    expectEqual(size(sprockets), 160);
+    expectEqual(size(sprockets), 161);
     const vendors = ["West Coast Products", "AndyMark", "REV Robotics", "The Thrifty Bot"];
     for (var sprocket in sprockets)
     {

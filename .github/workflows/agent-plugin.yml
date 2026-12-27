@@ -1,0 +1,52 @@
+name: Agent plugin
+
+# Builds the plugin for AI agents from what's released, and pushes it to its own repository
+# (docs/architecture/agent-plugin.md). Does nothing until AGENT_PLUGIN_REPOSITORY names one.
+on:
+    push:
+        branches: [main]
+        paths:
+            - "skill/**"
+            - "featurescripts/**"
+            - "fs/**"
+            - "src/backend/features/search/**"
+            - "package-lock.json"
+    workflow_dispatch:
+
+concurrency: agent-plugin
+
+permissions:
+    contents: read
+
+jobs:
+    publish:
+        if: vars.AGENT_PLUGIN_REPOSITORY != '' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/checkout@v4
+              with:
+                  repository: ${{ vars.AGENT_PLUGIN_REPOSITORY }}
+                  # A deploy key with write access to that repository alone
+                  ssh-key: ${{ secrets.AGENT_PLUGIN_DEPLOY_KEY }}
+                  path: .agent-plugin
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - run: npm ci
+
+            - run: npm run skill:build
+
+            - name: Push
+              working-directory: .agent-plugin
+              run: |
+                  git add --all
+                  git diff --cached --quiet && exit 0
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -m "Build from FRCDesignApp ${GITHUB_SHA::12}"
+                  git push

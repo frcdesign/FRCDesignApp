@@ -6,7 +6,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
  * the first turned `angle` from X:
  *
  * - `"hole"`: a circle `diameter` across, `radius` from the axis.
- * - `"slot"`: `width` wide with round ends, their centers `from` and `to`.
+ * - `"slot"`: `width` wide with round ends, their centers `from` and `to`. With `holes`, it's two screws' holes run together.
  * - `"channel"`: as a slot, but with square ends at `from` and `to`.
  * - `"hex"`: a hexagon `across` its flats, centered `radius` from the axis, a corner `turn` from pointing out.
  * - `"window"`: the space between two spokes (see `windowSection`).
@@ -20,6 +20,37 @@ export function skCutouts(sketch is Sketch, name is string, shapes is array)
             skCutout(sketch, name ~ i ~ "_" ~ k ~ "_", shape, rotation2d(shape.angle + k * 360 * degree / shape.count));
         }
     }
+}
+
+/**
+ * The screws' holes among `shapes`: a map for each shape with any, of their `diameter` and their `centers`, each with the
+ * direction its `wall` is in, as a slot's is on its outside.
+ */
+export function cutoutHoles(shapes is array) returns array
+{
+    var found = [];
+    for (var shape in shapes)
+    {
+        var centers = [];
+        for (var k = 0; k < shape.count; k += 1)
+        {
+            const turn = rotation2d(shape.angle + k * 360 * degree / shape.count);
+            if (shape.shape == "hole")
+            {
+                centers = append(centers, { "center" : turn(vector(shape.radius, 0 * meter)), "wall" : turn(vector(1, 0)) });
+            }
+            else if (shape.holes ?? false)
+            {
+                const outward = turn(normalize(shape.to - shape.from));
+                centers = concatenateArrays([centers, [{ "center" : turn(shape.from), "wall" : -outward }, { "center" : turn(shape.to), "wall" : outward }]]);
+            }
+        }
+        if (centers != [])
+        {
+            found = append(found, { "diameter" : shape.shape == "hole" ? shape.diameter : shape.width, "centers" : centers });
+        }
+    }
+    return found;
 }
 
 function skCutout(sketch is Sketch, name is string, shape is map, turn is function)

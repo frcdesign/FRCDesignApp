@@ -1,0 +1,63 @@
+.viewer {
+    height: 100%;
+    background-color: var(--mantine-color-body);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.canvas {
+    position: relative;
+    height: 100%;
+}
+
+.drawing {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Its point is where the comment is, at the canvas's own top left until it's placed. */
+.pin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 2px solid var(--mantine-color-body);
+    border-bottom-left-radius: 0;
+    box-shadow: var(--mantine-shadow-sm);
+}
+
+/* Over the drawing, which still turns between them. */
+.controls {
+    position: absolute;
+    inset: var(--mantine-spacing-sm);
+    pointer-events: none;
+}
+
+.controls > * {
+    position: absolute;
+    pointer-events: auto;
+}
+
+.tabs {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.tab {
+    padding-inline: var(--mantine-spacing-xs);
+}
+
+.list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+}

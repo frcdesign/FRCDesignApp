@@ -27,3 +27,8 @@ it("puts its frame connector on the frame's top, at its corner on either side", 
         expectPoint(frame.z, [0, 0, -1]);
     }
 }, 60_000);
+
+it("marks its mounting holes on either side, in its plates' faces and edges", () => {
+    for (const moduleSide of ["A", "B"]) expect(build({ moduleSide, bottomPlate: "true" }).holes).toEqual(new Map([["clearance", 12], ["#10-32", 16 + 14 + 12 + 8]]));
+    expect(build({ bottomPlate: "false" }).holes).toEqual(new Map([["#10-32", 16 + 14 + 8]]));
+}, 60_000);

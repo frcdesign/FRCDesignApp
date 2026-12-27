@@ -107,7 +107,8 @@ No parameters are hidden. Editing logic sets the shown Merge scope and Opposite 
 ### Data flow
 
 `getPrintAdapter` looks up the chosen adapter by vendor (`adapterVendor`) and that vendor's parameter
-(`PRINT_ADAPTER_PARAMETERS`), giving its outline, thickness (0.25 in. for every adapter), boss, and bore. The pocket
+(`PRINT_ADAPTER_PARAMETERS`), giving its outline, thickness (0.25 in. for every adapter), boss, and bore, and its vendor,
+part number and store page, which only `operations/robotOperations.fs` uses. The pocket
 and bore are tools, made as new bodies and then subtracted from the merge scope, so nothing is changed until the end.
 
 ### Error handling

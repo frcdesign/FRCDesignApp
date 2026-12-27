@@ -45,6 +45,10 @@ src/frontend/paraglide/
 project.inlang/*
 !project.inlang/settings.json
 
+# Studio's example robots (npm run studio:examples)
+public/assets/
+public/studio-examples.json
+
 # Carried between deploys by deploy.yml
 .own-assets/
 .release-assets/
@@ -56,6 +60,8 @@ project.inlang/*
 .fs-render/
 # Release records, until fs posts them to the app (see docs/featurescripts/fs-cli.md#release-records)
 .fs-releases/
+# The built agent plugin (npm run skill:build)
+.agent-plugin/
 
 # A Preview's wrangler configs, written by CI (scripts/environments/preview-config.ts)
 wrangler.preview.jsonc

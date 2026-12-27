@@ -20,6 +20,7 @@ export function buildPneumaticWheel(context is Context, id is Id, model is map) 
         {
             pneumaticBody(context, errorId, model);
         });
+    markCutScrews(context, id + "screws", body, model.cuts, -model.halfWidth, model.halfWidth);
     return body;
 }
 

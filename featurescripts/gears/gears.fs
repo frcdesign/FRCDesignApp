@@ -5,6 +5,7 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 import(path : "core/bore.fs", version : "");
 // SPLINE_XS_BORE_CLEARANCES, its close fit
 import(path : "core/boreProfiles.gen.fs", version : "");
@@ -81,6 +82,10 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
             subtract(context, id + "cut", body, cuts);
         }
 
+        if (gear.holes != undefined)
+        {
+            markWebHoles(context, id + "markHoles", body, gear);
+        }
         const ends = gearEnds(gear);
         addEndConnectors(context, id, body, 0 * meter, ends.bottom, ends.top);
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
@@ -340,6 +345,29 @@ export function centerSide(gear is map, side is string) returns array
         skSolve(sketch);
         const ends = gearEnds(gear);
         return extrudeBetween(context, id + "extrude", qSketchRegion(id + "sketch"), ends.bottom - OVERLAP, ends.top + OVERLAP);
+    }
+
+    /** Marks the holes through the web, each a #10 screw's clearance: a slot is two run together. */
+    function markWebHoles(context is Context, id is Id, body is Query, gear is map)
+    {
+        const face = gear.faceWidth / 2;
+        const bottom = -(gear.pockets?.bottom?.floor ?? face);
+        const top = gear.pockets?.top?.floor ?? face;
+        for (var i, hole in GEAR_HOLES[gear.holes])
+        {
+            const along = size(hole) == 1 ? vector(1, 0) : normalize(vector(hole[1][0] - hole[0][0], hole[1][1] - hole[0][1]));
+            var holes = [];
+            for (var j, circle in hole)
+            {
+                holes = append(holes, {
+                            "start" : vector(circle[0] * inch, circle[1] * inch, bottom),
+                            "direction" : Z_DIRECTION,
+                            "length" : top - bottom,
+                            "wallDirection" : vector(along[0], along[1], 0) * (j == 0 ? -1 : 1)
+                        });
+            }
+            markHolesAt(context, id + ("hole" ~ i), body, holes, mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : 2 * hole[0][2] * inch }));
+        }
     }
 
     /**

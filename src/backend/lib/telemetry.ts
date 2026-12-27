@@ -40,6 +40,8 @@ export type Feature =
     | "releases"
     | "replacements"
     | "saved-parts"
+    | "studio"
+    | "teams"
     | "testbench"
     | "thumbnails"
     | "version-manager"

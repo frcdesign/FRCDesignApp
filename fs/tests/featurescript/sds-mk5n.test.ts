@@ -3,10 +3,12 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { sdsMk5n } from "../../../featurescripts/blockSwerves/lib/sdsMk5n.ts";
 import { loadConfig } from "../../src/cli/config.ts";
+import { tappedHoles } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { expectHolesMarked } from "./block-modules.ts";
 
 let evaluator: Evaluator;
 let studio: StudioRef;
@@ -25,7 +27,7 @@ function measure(choices: Record<string, string>) {
     expect(parts).toHaveLength(1);
     const solid = parts[0]!.shape!.solid!;
     const [lo, hi] = model.solids.bounds([solid]);
-    return { volume: model.solids.volume(solid).volume, lo, hi, mates: model.mateConnectors().map((mate) => mate.coordSystem![0]) };
+    return { volume: model.solids.volume(solid).volume, lo, hi, holes: expectHolesMarked(model), tapped: tappedHoles(model), mates: model.mateConnectors().map((mate) => mate.coordSystem![0]) };
 }
 
 const BARE = { driveMotor: "NONE", steerMotor: "NONE", lPlate: "NONE" };
@@ -68,5 +70,19 @@ describe("the module", () => {
         const { mates } = measure(BARE);
         expect(mates[0]).toEqual([0, 0, 0]);
         [0.0127, -0.0127, 0.003175].forEach((value, i) => expect(mates[1]![i]).toBeCloseTo(value, 9));
+    });
+
+    it.each(["A", "B"])("%s has SDS's corner block, tapped in both of the frame's outside faces", (moduleType) => {
+        const plain = measure({ ...BARE, moduleType, lPlate: "BELOW_FRAME" });
+        const { volume, tapped, holes } = measure({ ...BARE, moduleType, lPlate: "CORNER_BLOCK" });
+        expect(plain.holes).toEqual(new Map([["#10-32", 14 + 3], ["clearance", 4]]));
+        expect(holes.get("#10-32")).toBe(14 + 3 + 12);
+        expect(volume).toBeGreaterThan(plain.volume);
+        // From the frame's corner and top face, in inches
+        const sideways = tapped.filter(({ axis }) => Math.abs(axis[2]) < 0.5);
+        const at = sideways.map(({ origin: [x, y, z] }) => [x / 0.0254 - 0.5, y / 0.0254 + 0.5, z / 0.0254 - 0.125].map((value) => Math.round(value * 1000) / 1000 + 0));
+        const down = [-0.5, -1, -1.5];
+        const expected = [0.5, 1].flatMap((along) => down.flatMap((z) => [[0, along, z], [-along, 0, z]]));
+        expect(at.sort()).toEqual(expected.sort());
     });
 });

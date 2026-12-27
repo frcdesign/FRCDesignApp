@@ -60,13 +60,36 @@ body is below. A Kraken's bump is on +X. `mateConnector` is at the origin, along
 2. A Kraken's back is cut on a slant, on -X.
 3. The narrower back, and the boss with the shaft or spacer, are each a section revolved about the axis.
 4. A powerpole board is a plate, a powerpole and three Molex connectors, extruded from a Kraken's back.
-5. The pinion is a cylinder as wide as its teeth's addendum circle at 20 DP: 12 teeth are 0.7 in across.
+5. The tapped holes in its mounting face are cut and marked, with threads (`mountingHoles`). The block swerves leave
+   them out of theirs, which are bolted on already.
+6. The pinion is a cylinder as wide as its teeth's addendum circle at 20 DP: 12 teeth are 0.7 in across.
 
 A pinion with no length is left out.
 
+## Mounting holes
+
+Angles are from +X, seen from in front of the mounting face.
+
+| Motor | Holes | Circle | Angles | Depth | Source |
+| --- | --- | --- | --- | --- | --- |
+| Kraken X60 | 11 #10-32 | 2 in | Every 30°, but for the bump's, 0° | 0.25 in | WCP's docs, Mounting Kraken X60 |
+| Kraken X44 | 11 #10-32 | 1.375 in | Every 30°, but for the bump's, 0° | 0.25 in | WCP's docs, Mounting Kraken X44 |
+| NEO Vortex | 6 #10-32 | 2 in | 0, 45, 135, 180, 225, 315° | 6.3 mm | REV-21-1652's drawing |
+| NEO V2.0 | 6 #10-32 | 2 in | 0, 45, 135, 180, 225, 315° | 9.5 mm | REV-21-1653-DR |
+| NEO V1.0, V1.1 | 4 #10-32 | 2 in | Every 90° | 5.5 mm | REV-21-1650-DR |
+| NEO 550 | 4 M3 | 25 mm | Every 90° | 4.75 mm | REV-21-1651-DR |
+| Thrifty Pulsar | 4 #10-32 | 1.375 in | 45, 135, 225, 315° | 0.25 in | TTB-0350-DR |
+| | 4 M4 | 29 mm | Every 90° | 4.5 mm | TTB-0350-DR |
+| Falcon 500s | 6 #10-32 | 2 in | Every 60° | 0.25 in, assumed | Robot motor's table (`motorTables.ts`) |
+
+The Falcon's depth is assumed from a search result's account of WCP's manual, which says a screw must not go in more
+than 0.25 in; the manual itself wasn't read. The NEO 550's 6 M3 holes in its back, and the hole in a shaft's end, which
+the pinion's screw takes, are left out.
+
 ## Issues found
 
-- Each motor's volume, built offline, is within 0.01% of Block Motor's in Onshape, as are the Krakens' with their
+- Each motor's volume, built offline, is within 0.01% of Block Motor's in Onshape once its mounting holes, which Block
+  Motor doesn't have, are filled in, as are the Krakens' with their
   powerpole boards (`fs/tests/featurescript/block-motors.test.ts`).
 - None has run in Onshape.
 - Block Motor's NEO V1.0 and V1.1 are the same shape.

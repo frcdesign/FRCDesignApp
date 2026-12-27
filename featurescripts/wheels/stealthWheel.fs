@@ -34,7 +34,36 @@ export function buildStealthWheel(context is Context, id is Id, model is map) re
         {
             stealthBody(context, errorId, model);
         });
+    markScrews(context, id + "screws", body, model);
     return body;
+}
+
+// A model's screws are all one size, and its recesses all reach across them or none
+function markScrews(context is Context, id is Id, body is Query, model is map)
+{
+    const screws = filter(model.holes, hole => hole.screw != undefined);
+    if (screws == [])
+    {
+        return;
+    }
+    var bottom = -model.width / 2;
+    var top = model.width / 2;
+    for (var recess in model.recesses)
+    {
+        if (screws[0].distance > recess.inner && screws[0].distance < recess.outer)
+        {
+            if (recess.side > 0)
+            {
+                top -= recess.depth;
+            }
+            else
+            {
+                bottom += recess.depth;
+            }
+        }
+    }
+    const centers = mapArray(screws, hole => vector(cos(hole.angle), sin(hole.angle)) * hole.distance);
+    markScrewHoles(context, id, body, centers, screws[0].screw, screws[0].diameter, bottom, top);
 }
 
 function stealthBody(context is Context, id is Id, model is map) returns Query

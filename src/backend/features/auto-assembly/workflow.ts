@@ -194,6 +194,7 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
                 trackAssemblyRun(
                     this.env,
                     userId,
+                    request.assembly.documentId,
                     summarizeRun(fastenerRequest, finished)
                 ).catch((trackError: unknown) =>
                     console.error(
@@ -325,9 +326,16 @@ async function runSteps(ctx: RunContext, request: AutoAssemblyIn) {
     }
     // Whatever fastening managed, what was inserted counts
     await ctx.step.do("record-inserts", () =>
-        recordRunInserts(ctx.env, ctx.userId, set, parts, paths, mated).catch(
-            (error: unknown) =>
-                console.error("Failed to record Auto Assembly's inserts", error)
+        recordRunInserts(
+            ctx.env,
+            ctx.userId,
+            ctx.assembly.documentId,
+            set,
+            parts,
+            paths,
+            mated
+        ).catch((error: unknown) =>
+            console.error("Failed to record Auto Assembly's inserts", error)
         )
     );
 }
@@ -449,6 +457,7 @@ async function runDeclaredSteps(
         recordDeclaredInserts(
             ctx.env,
             ctx.userId,
+            ctx.assembly.documentId,
             inserts.map(({ insert }) => insert),
             paths,
             mated

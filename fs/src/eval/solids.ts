@@ -121,6 +121,7 @@ export class Solids {
     private readonly regions = new Map<number, { region: Region; frame: Frame }>();
 
     private readonly surfaces = new Map<number, Surface>();
+    private readonly sideless = new Map<number, Surface>();
     private readonly outward = new Map<number, boolean>();
 
     constructor() {
@@ -551,20 +552,33 @@ export class Solids {
 
     /** The face of the solids `from` each of a solid's faces is (a piece of), where it's one of theirs. */
     origins(solid: number, from: readonly number[]): Map<number, number> {
-        const inputs = from.flatMap((each) => [...this.kernel.getSolidFaces(each)]).map((face) => ({ face, surface: this.surface(face) }));
+        const inputs = from.flatMap((each) => [...this.kernel.getSolidFaces(each)]).map((face) => ({ face, surface: this.unsided(face) }));
+        const middles = lazily((face) => [...this.kernel.getFaceEdges(face)].map((edge) => this.middle(edge)));
         const origins = new Map<number, number>();
         for (const face of this.kernel.getSolidFaces(solid)) {
-            const surface = this.surface(face);
+            const surface = this.unsided(face);
             const same = inputs.filter((input) => isSameSurface(input.surface, surface));
             if (same.length < 2 && surface.type !== "other") {
                 if (same.length) origins.set(face, same[0]!.face);
                 continue;
             }
             // Of faces on the same surface, the one its edges are on
-            const points = [...this.kernel.getFaceEdges(face)].map((edge) => this.middle(edge));
-            const hits = same.map((input) => points.filter((p) => this.distance("FACE", input.face, p) * MM < TOUCHING).length);
-            const most = Math.max(...hits);
-            if (most > 0) origins.set(face, same[hits.indexOf(most)]!.face);
+            const points = middles(face);
+            let most = 0;
+            for (const input of same) {
+                // Most of its edges are still the face's own, which is far quicker to tell than how far each is from it
+                const own = new Set(middles(input.face).map(placeOf));
+                let hits = 0;
+                points.every((p, i) => {
+                    if (own.has(placeOf(p)) || this.distance("FACE", input.face, p) * MM < TOUCHING) hits++;
+                    return hits + points.length - 1 - i > most;
+                });
+                if (hits > most) {
+                    most = hits;
+                    origins.set(face, input.face);
+                }
+                if (hits === points.length) break;
+            }
         }
         return origins;
     }
@@ -607,6 +621,22 @@ export class Solids {
         return found;
     }
 
+    /** As `surface`, but a plane's normal can be either way, as finding which takes far longer. */
+    unsided(face: number): Surface {
+        const known = this.surfaces.get(face) ?? this.sideless.get(face);
+        if (known !== undefined) return known;
+        if (this.kernel.getSurfaceType(face) !== "plane") return this.surface(face);
+        const normal = unit([...this.kernel.getFaceNormal(face)] as Vec3);
+        const found: Surface = { type: "plane", origin: this.cornersMiddle(face), normal };
+        this.sideless.set(face, found);
+        return found;
+    }
+
+    private cornersMiddle(face: number): Vec3 {
+        const corners = [...this.kernel.getFaceVertices(face)].map((each) => this.vertex(each));
+        return scale(corners.reduce(add), 1 / corners.length);
+    }
+
     private readSurface(face: number): Surface {
         const params = JSON.parse(this.kernel.getAnalyticSurfaceParams(face)) as { type: string; [key: string]: unknown };
         const direction = (key: string): Vec3 => unit(params[key] as Vec3);
@@ -614,8 +644,7 @@ export class Solids {
         const length = (key: string): number => (params[key] as number) / MM;
         switch (params.type) {
             case "plane": {
-                const corners = [...this.kernel.getFaceVertices(face)].map((each) => this.vertex(each));
-                const middle = scale(corners.reduce(add), 1 / corners.length);
+                const middle = this.cornersMiddle(face);
                 // brepkit's own is into the solid on a face made by a cut
                 const normal = unit([...this.kernel.getFaceNormal(face)] as Vec3);
                 return { type: "plane", origin: middle, normal: this.winding(face, () => normal) >= 0 ? normal : scale(normal, -1) };
@@ -814,8 +843,15 @@ export class Solids {
         return this.pieces(shared).length ? "INTERFERE" : "ABUT_NO_CLASS";
     }
 
-    volume(solid: number): { volume: number; center: Vec3 } {
-        return { volume: this.kernel.volume(solid, MASS_DEFLECTION) / MM ** 3, center: meters(this.kernel.centerOfMass(solid, MASS_DEFLECTION)) };
+    /** Its center is only found once it's asked for, as that takes as long again. */
+    volume(solid: number): { volume: number; readonly center: Vec3 } {
+        const { kernel } = this;
+        return {
+            volume: kernel.volume(solid, MASS_DEFLECTION) / MM ** 3,
+            get center() {
+                return meters(kernel.centerOfMass(solid, MASS_DEFLECTION));
+            }
+        };
     }
 
     /** The axis-aligned bounds of solids. */
@@ -913,6 +949,11 @@ export class Solids {
         }
     }
 
+    /** The solids in a STEP file. */
+    fromStep(text: string): number[] {
+        return [...this.kernel.importStep(new TextEncoder().encode(text))];
+    }
+
     /** A solid as a STEP file's text, in millimeters, its faces in `shapeOf`'s order. */
     step(solid: number): string {
         return new TextDecoder().decode(this.kernel.exportStep(solid));
@@ -950,11 +991,25 @@ export function isRigid({ linear: [x, y, z] }: Motion): boolean {
     return [x, y, z].every((row) => near(norm(row), 1)) && near(dot(cross(x, y), z), 1);
 }
 
+/** The same for points within a rounding error of each other, nearly always. */
+function placeOf(p: Vec3): string {
+    return p.map((value) => Math.round((value * MM) / SAME)).join();
+}
+
+function near(p: Vec3, q: Vec3): boolean {
+    return norm(sub(p, q)) * MM < TOUCHING;
+}
+
+function equal(x: number, y: number): boolean {
+    return Math.abs(x - y) * MM < TOUCHING;
+}
+
+function parallel(x: Vec3, y: Vec3): boolean {
+    return norm(cross(x, y)) < SAME;
+}
+
 /** Whether two surfaces are the same one, whichever way their faces face. */
 function isSameSurface(a: Surface, b: Surface): boolean {
-    const near = (p: Vec3, q: Vec3) => norm(sub(p, q)) * MM < TOUCHING;
-    const equal = (x: number, y: number) => Math.abs(x - y) * MM < TOUCHING;
-    const parallel = (x: Vec3, y: Vec3) => norm(cross(x, y)) < SAME;
     if (a.type === "plane" && b.type === "plane") return parallel(a.normal, b.normal) && equal(dot(sub(a.origin, b.origin), a.normal), 0);
     if (a.type === "cylinder" && b.type === "cylinder") {
         return equal(a.radius, b.radius) && parallel(a.axis, b.axis) && norm(cross(sub(a.origin, b.origin), a.axis)) * MM < TOUCHING;

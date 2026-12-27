@@ -1,0 +1,1196 @@
+{
+    "format": 1,
+    "name": "Centering",
+    "units": "in",
+    "parts": {
+        "Bottom Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [0, 0, -1.25],
+            "corner": 1.25,
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["ends#1", "ends#2", "axles#1"],
+                    ["ends#3", "ends#4", "axles#4"],
+                    ["axles#1", "axles#2"],
+                    ["axles#3", "axles#4"],
+                    [
+                        "axles#2",
+                        "axles#3",
+                        "axles#5",
+                        "axles#6",
+                        "axles#7",
+                        "throughs"
+                    ],
+                    ["left", "reduction#1", "axles#1", [-6.575, -1.65, 0.35]],
+                    ["right", "reduction#2", "axles#4", [6.575, -1.65, 0.35]]
+                ]
+            },
+            "motors": {
+                "left": {
+                    "motor": "KRAKEN_X44",
+                    "at": [-8.075, 0.0333],
+                    "bore": 0.95,
+                    "screws": [90, 270, 330]
+                },
+                "right": {
+                    "motor": "KRAKEN_X44",
+                    "at": [8.075, 0.0333],
+                    "bore": 0.95,
+                    "screws": [90, 270, 210]
+                }
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [-14.505, -4],
+                        [-13.495, -4],
+                        [-13.495, 3],
+                        [-14.505, 3]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [13.495, -4],
+                        [14.505, -4],
+                        [14.505, 3],
+                        [13.495, 3]
+                    ],
+                    "corner": 0.1
+                }
+            ],
+            "holes": {
+                "axles": {
+                    "at": [
+                        [-11.226, -1.7],
+                        [-5.5174, -1.7],
+                        [5.5174, -1.7],
+                        [11.226, -1.7],
+                        [0, -1.7],
+                        [-0.9, -0.7],
+                        [0.9, -0.7]
+                    ],
+                    "diameter": 0.266,
+                    "wall": 0.4
+                },
+                "reduction": {
+                    "at": [
+                        [-9.976, 0.3004],
+                        [9.976, 0.3004]
+                    ],
+                    "diameter": 0.266,
+                    "wall": 0.4
+                },
+                "ends": {
+                    "at": [
+                        [-13.25, -1.3],
+                        [-13.25, -0.8],
+                        [13.25, -1.3],
+                        [13.25, -0.8]
+                    ],
+                    "diameter": 0.201
+                },
+                "throughs": {
+                    "at": [
+                        [-3.6, -1.49],
+                        [-3.6, -0.99],
+                        [3.6, -1.49],
+                        [3.6, -0.99]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Top Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [0, 0, 1],
+            "corner": 1.25,
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["ends#1", "ends#2", "axles#1"],
+                    ["ends#3", "ends#4", "axles#4"],
+                    ["axles#1", "axles#2"],
+                    ["axles#3", "axles#4"],
+                    [
+                        "axles#2",
+                        "axles#3",
+                        "axles#5",
+                        "axles#6",
+                        "axles#7",
+                        "throughs"
+                    ],
+                    ["left", "reduction#1", "axles#1", [-6.575, -1.65, 0.35]],
+                    ["right", "reduction#2", "axles#4", [6.575, -1.65, 0.35]]
+                ]
+            },
+            "motors": {
+                "left": {
+                    "motor": "KRAKEN_X44",
+                    "at": [-8.075, 0.0333],
+                    "bore": 0.95,
+                    "screws": [90, 270, 330]
+                },
+                "right": {
+                    "motor": "KRAKEN_X44",
+                    "at": [8.075, 0.0333],
+                    "bore": 0.95,
+                    "screws": [90, 270, 210]
+                }
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [-14.505, -4],
+                        [-13.495, -4],
+                        [-13.495, 3],
+                        [-14.505, 3]
+                    ],
+                    "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [13.495, -4],
+                        [14.505, -4],
+                        [14.505, 3],
+                        [13.495, 3]
+                    ],
+                    "corner": 0.1
+                }
+            ],
+            "holes": {
+                "axles": {
+                    "at": [
+                        [-11.226, -1.7],
+                        [-5.5174, -1.7],
+                        [5.5174, -1.7],
+                        [11.226, -1.7],
+                        [0, -1.7],
+                        [-0.9, -0.7],
+                        [0.9, -0.7]
+                    ],
+                    "diameter": 0.266,
+                    "wall": 0.4
+                },
+                "reduction": {
+                    "at": [
+                        [-9.976, 0.3004],
+                        [9.976, 0.3004]
+                    ],
+                    "diameter": 0.266,
+                    "wall": 0.4
+                },
+                "ends": {
+                    "at": [
+                        [-13.25, -1.3],
+                        [-13.25, -0.8],
+                        [13.25, -1.3],
+                        [13.25, -0.8]
+                    ],
+                    "diameter": 0.201
+                },
+                "throughs": {
+                    "at": [
+                        [-3.6, -1.49],
+                        [-3.6, -0.99],
+                        [3.6, -1.49],
+                        [3.6, -0.99]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Outer Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1.3,
+                    "length": 0.5
+                },
+                {
+                    "name": "low",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [-11.226, -1.7, -0.937]
+        },
+        "Left Outer Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Left Outer Hub.start", "Left Outer Hub.end"]
+        },
+        "Left Outer Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.567,
+            "material": "aluminum",
+            "at": [-11.226, -1.7, -0.783]
+        },
+        "Left Outer Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.021,
+            "material": "aluminum",
+            "at": [-11.226, -1.7, -1]
+        },
+        "Left Outer Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [-11.226, -1.7, 0.98]
+        },
+        "Left Inner Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1.3,
+                    "length": 0.5
+                },
+                {
+                    "name": "low",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [-5.5174, -1.7, -0.937]
+        },
+        "Left Inner Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Left Inner Hub.start", "Left Inner Hub.end"]
+        },
+        "Left Inner Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.567,
+            "material": "aluminum",
+            "at": [-5.5174, -1.7, -0.783]
+        },
+        "Left Inner Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.021,
+            "material": "aluminum",
+            "at": [-5.5174, -1.7, -1]
+        },
+        "Left Inner Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [-5.5174, -1.7, 0.98]
+        },
+        "Right Inner Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1.3,
+                    "length": 0.5
+                },
+                {
+                    "name": "low",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [5.5174, -1.7, -0.937]
+        },
+        "Right Inner Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Right Inner Hub.start", "Right Inner Hub.end"]
+        },
+        "Right Inner Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.567,
+            "material": "aluminum",
+            "at": [5.5174, -1.7, -0.783]
+        },
+        "Right Inner Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.021,
+            "material": "aluminum",
+            "at": [5.5174, -1.7, -1]
+        },
+        "Right Inner Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [5.5174, -1.7, 0.98]
+        },
+        "Right Outer Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1.3,
+                    "length": 0.5
+                },
+                {
+                    "name": "low",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [11.226, -1.7, -0.937]
+        },
+        "Right Outer Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Right Outer Hub.start", "Right Outer Hub.end"]
+        },
+        "Right Outer Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.567,
+            "material": "aluminum",
+            "at": [11.226, -1.7, -0.783]
+        },
+        "Right Outer Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.021,
+            "material": "aluminum",
+            "at": [11.226, -1.7, -1]
+        },
+        "Right Outer Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [11.226, -1.7, 0.98]
+        },
+        "Middle Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1.3,
+                    "length": 0.5
+                },
+                {
+                    "across": 1.5,
+                    "length": 0.0625
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [0, -1.7, -0.937]
+        },
+        "Middle Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Middle Hub.start", "Middle Hub.end"]
+        },
+        "Middle Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.2545,
+            "material": "aluminum",
+            "at": [0, -1.7, -0.783]
+        },
+        "Middle Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.021,
+            "material": "aluminum",
+            "at": [0, -1.7, -1]
+        },
+        "Middle Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.3325,
+            "material": "aluminum",
+            "at": [0, -1.7, -0.3325]
+        },
+        "Left Reverser Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "teeth": 18,
+                    "pitch": 10,
+                    "pressureAngle": 20,
+                    "thickness": 0.5
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [-0.9, -0.7, -0.2495]
+        },
+        "Left Reverser Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Left Reverser Hub.start", "Left Reverser Hub.end"]
+        },
+        "Left Reverser Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.8795,
+            "material": "aluminum",
+            "at": [-0.9, -0.7, -0.0955]
+        },
+        "Left Reverser Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.7085,
+            "material": "aluminum",
+            "at": [-0.9, -0.7, -1]
+        },
+        "Left Reverser Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [-0.9, -0.7, 0.98]
+        },
+        "Right Reverser Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "teeth": 18,
+                    "pitch": 10,
+                    "pressureAngle": 20,
+                    "thickness": 0.5
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 22,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [0.9, -0.7, -0.2495]
+        },
+        "Right Reverser Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Right Reverser Hub.start", "Right Reverser Hub.end"]
+        },
+        "Right Reverser Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.8795,
+            "material": "aluminum",
+            "at": [0.9, -0.7, -0.0955]
+        },
+        "Right Reverser Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.7085,
+            "material": "aluminum",
+            "at": [0.9, -0.7, -1]
+        },
+        "Right Reverser Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [0.9, -0.7, 0.98]
+        },
+        "Reduction Hub": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "name": "low",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 36,
+                    "flanges": "small"
+                },
+                {
+                    "name": "high",
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.354,
+                    "teeth": 18,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.44
+            },
+            "seats": {
+                "across": 0.627,
+                "depth": 0.154
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "at": [-9.976, 0.3004, -0.437]
+        },
+        "Reduction Bearings": {
+            "partNumber": "WCP-0042",
+            "on": ["Reduction Hub.start", "Reduction Hub.end"]
+        },
+        "Reduction Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 1.067,
+            "material": "aluminum",
+            "at": [-9.976, 0.3004, -0.283]
+        },
+        "Reduction Lower Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.521,
+            "material": "aluminum",
+            "at": [-9.976, 0.3004, -1]
+        },
+        "Reduction Upper Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.266,
+            "length": 0.02,
+            "material": "aluminum",
+            "at": [-9.976, 0.3004, 0.98]
+        },
+        "Flex Wheels": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 2,
+            "bore": 1.25,
+            "length": 0.5,
+            "material": "rubber",
+            "massLb": 0.05,
+            "buy": {
+                "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-2337",
+                "url": "https://wcproducts.com/products/wcp-2337"
+            },
+            "on": [
+                "Left Outer Hub.start",
+                "Left Inner Hub.start",
+                "Right Inner Hub.start",
+                "Right Outer Hub.start",
+                "Middle Hub.start"
+            ],
+            "flip": true,
+            "fixedTo": [
+                "Left Outer Hub",
+                "Left Inner Hub",
+                "Right Inner Hub",
+                "Right Outer Hub",
+                "Middle Hub"
+            ]
+        },
+        "Axle Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_3",
+                "fullyThreaded": "false"
+            },
+            "on": [
+                "Top Plate.axles#1",
+                "Top Plate.axles#2",
+                "Top Plate.axles#3",
+                "Top Plate.axles#4",
+                "Top Plate.axles#5"
+            ]
+        },
+        "Reverser Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_3_25",
+                "fullyThreaded": "false"
+            },
+            "on": "Sensor Mount.axles"
+        },
+        "Axle Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Bottom Plate.axles.back"
+        },
+        "Reduction Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_3"
+            },
+            "on": "Bottom Plate.reduction.back#1"
+        },
+        "Reduction Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Top Plate.reduction#1"
+        },
+        "Centering Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X44",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Top Plate.left",
+            "flip": true
+        },
+        "Centering Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Top Plate.leftScrews.back"
+        },
+        "Motor Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "SPLINE_XS",
+                "teeth": "T12_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Centering Motor",
+            "at": [0, 0, 1.3433],
+            "fixedTo": ["Centering Motor"]
+        },
+        "Left Upper End Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-13.25, -1.55, 0.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Upper Middle Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-3.6, -1.74, 1.5],
+            "xAxis": [0, 1, 0],
+            "drilled": {
+                "holes": ["top1#1", "top1#2"],
+                "diameter": 0.201
+            }
+        },
+        "Left Lower End Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-13.25, -1.55, -0.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Lower Middle Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [-3.6, -1.74, -1.5],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Upper End Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [13.25, -1.55, 0.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Upper Middle Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [3.6, -1.74, 1.5],
+            "xAxis": [0, 1, 0],
+            "drilled": {
+                "holes": ["top1#1", "top1#2"],
+                "diameter": 0.201
+            }
+        },
+        "Right Lower End Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [13.25, -1.55, -0.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Lower Middle Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-2495",
+            "length": 1.25,
+            "at": [3.6, -1.74, -1.5],
+            "xAxis": [0, 1, 0]
+        },
+        "End Strip Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": [
+                "Top Plate.ends#1",
+                "Top Plate.ends#2",
+                "Top Plate.ends#3",
+                "Top Plate.ends#4",
+                "Bottom Plate.ends.back#1",
+                "Bottom Plate.ends.back#2",
+                "Bottom Plate.ends.back#3",
+                "Bottom Plate.ends.back#4"
+            ]
+        },
+        "Left Tie Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2,
+            "at": [0, 0, -1],
+            "outline": {
+                "wall": 0.15
+            },
+            "holes": {
+                "screws": {
+                    "at": [
+                        [-3.6, -1.49],
+                        [-3.6, -0.99]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Tie Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2,
+            "at": [0, 0, -1],
+            "outline": {
+                "wall": 0.15
+            },
+            "holes": {
+                "screws": {
+                    "at": [
+                        [3.6, -1.49],
+                        [3.6, -0.99]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Middle Strip Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_3_5"
+            },
+            "on": [
+                "Left Upper Middle Strip.top1",
+                "Right Upper Middle Strip.top1"
+            ]
+        },
+        "Sensor Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "thickness": 2.6,
+            "at": [-1.3, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "outline": [
+                [-0.6, -1.25],
+                [1.1, -1.25],
+                [1.1, -1.5],
+                [-0.57, -1.5],
+                [-0.7328, -1.9279],
+                [-0.0672, -3.2721],
+                [-0.4256, -3.4496],
+                [-1.0913, -2.1054],
+                [-1, -1.5]
+            ],
+            "drilled": {
+                "axles": {
+                    "at": [
+                        [0.7, -1.5, 0.4],
+                        [0.7, -1.5, 2.2]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.25,
+                    "diameter": 0.266
+                },
+                "sensor": {
+                    "at": [
+                        [-0.4, -2.6, 0.8],
+                        [-0.4, -2.6, 1.8]
+                    ],
+                    "zAxis": [0.8961, 0.4438, 0],
+                    "depth": 0.4,
+                    "diameter": 0.129
+                }
+            }
+        },
+        "Coral Sensor": {
+            "partNumber": "WCP-1699",
+            "at": [0, 0.4, 2.6],
+            "zAxis": [0, -0.8961, -0.4438],
+            "xAxis": [1, 0, 0],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.5, 0, 0.6],
+                        [0.5, 0, 0.6]
+                    ]
+                }
+            }
+        },
+        "Sensor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Coral Sensor.mounts"
+        },
+        "Sensor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "type": "NYLOCK"
+            },
+            "on": "Sensor Mount.sensor.back"
+        }
+    },
+    "runs": {
+        "Motor Belt": {
+            "type": "belt",
+            "around": ["Motor Pulley", "Reduction Hub.low"],
+            "teeth": 45,
+            "width": 0.354,
+            "buy": {
+                "name": "45t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0162",
+                "url": "https://wcproducts.com/products/wcp-0162"
+            }
+        },
+        "Reduction Belt": {
+            "type": "belt",
+            "around": ["Reduction Hub.high", "Left Outer Hub.high"],
+            "teeth": 44,
+            "width": 0.354,
+            "buy": {
+                "name": "44t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-2433",
+                "url": "https://wcproducts.com/products/wcp-2433"
+            }
+        },
+        "Left Outer Belt": {
+            "type": "belt",
+            "around": ["Left Outer Hub.low", "Left Inner Hub.low"],
+            "teeth": 80,
+            "width": 0.354,
+            "buy": {
+                "name": "80t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0621",
+                "url": "https://wcproducts.com/products/wcp-0621"
+            }
+        },
+        "Left Inner Belt": {
+            "type": "belt",
+            "around": ["Left Inner Hub.high", "Left Reverser Hub.high"],
+            "teeth": 70,
+            "width": 0.354,
+            "buy": {
+                "name": "70t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0619",
+                "url": "https://wcproducts.com/products/wcp-0619"
+            }
+        },
+        "Right Inner Belt": {
+            "type": "belt",
+            "around": ["Right Reverser Hub.high", "Right Inner Hub.high"],
+            "teeth": 70,
+            "width": 0.354,
+            "buy": {
+                "name": "70t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0619",
+                "url": "https://wcproducts.com/products/wcp-0619"
+            }
+        },
+        "Right Outer Belt": {
+            "type": "belt",
+            "around": ["Right Inner Hub.low", "Right Outer Hub.low"],
+            "teeth": 80,
+            "width": 0.354,
+            "buy": {
+                "name": "80t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0621",
+                "url": "https://wcproducts.com/products/wcp-0621"
+            }
+        }
+    },
+    "folders": {
+        "Sensor": [
+            "Coral Sensor",
+            "Sensor Mount",
+            "Sensor Screws",
+            "Sensor Nuts"
+        ],
+        "Left Outer": [
+            "Left Outer Hub",
+            "Left Outer Bearings",
+            "Left Outer Inner Spacer",
+            "Left Outer Lower Spacer",
+            "Left Outer Upper Spacer"
+        ],
+        "Left Inner": [
+            "Left Inner Hub",
+            "Left Inner Bearings",
+            "Left Inner Inner Spacer",
+            "Left Inner Lower Spacer",
+            "Left Inner Upper Spacer"
+        ],
+        "Right Inner": [
+            "Right Inner Hub",
+            "Right Inner Bearings",
+            "Right Inner Inner Spacer",
+            "Right Inner Lower Spacer",
+            "Right Inner Upper Spacer"
+        ],
+        "Right Outer": [
+            "Right Outer Hub",
+            "Right Outer Bearings",
+            "Right Outer Inner Spacer",
+            "Right Outer Lower Spacer",
+            "Right Outer Upper Spacer"
+        ],
+        "Middle": [
+            "Middle Hub",
+            "Middle Bearings",
+            "Middle Inner Spacer",
+            "Middle Lower Spacer",
+            "Middle Upper Spacer"
+        ],
+        "Left Reverser": [
+            "Left Reverser Hub",
+            "Left Reverser Bearings",
+            "Left Reverser Inner Spacer",
+            "Left Reverser Lower Spacer",
+            "Left Reverser Upper Spacer"
+        ],
+        "Right Reverser": [
+            "Right Reverser Hub",
+            "Right Reverser Bearings",
+            "Right Reverser Inner Spacer",
+            "Right Reverser Lower Spacer",
+            "Right Reverser Upper Spacer"
+        ],
+        "Reduction": [
+            "Reduction Hub",
+            "Reduction Bearings",
+            "Reduction Inner Spacer",
+            "Reduction Lower Spacer",
+            "Reduction Upper Spacer"
+        ]
+    },
+    "accept": [
+        {
+            "check": "plate-dips",
+            "parts": ["Bottom Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Top Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
+        }
+    ]
+}

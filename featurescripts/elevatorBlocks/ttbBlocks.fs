@@ -8,7 +8,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
 /**
  * The Thrifty Bot's elevator block. Each builder takes its entry in ELEVATOR_BLOCKS, builds the block's pieces under `id`, and
- * returns what it cut, for its open tapped holes to be marked. Numbers are in inches (see blockShapes.fs).
+ * returns its open tapped holes and its mounting holes, to be marked. Numbers are in inches (see blockShapes.fs).
  */
 
 /** TTB's sliding block: a plate in an outer tube's open face, riding on a tube's 2 in face and sides, below it. */
@@ -70,7 +70,7 @@ export const buildTtbBearingBlock = function(context is Context, id is Id, block
             const axle = side * axleY;
             buildBearing(context, sideId + "faceBearing", BEARING_1_4_X_1_2, [0, side * 0.879, dowelZ], side * Y_DIRECTION);
             buildBearing(context, sideId + "sideBearing", BEARING_1_4_X_3_4, [0, axle, spacerZ], Z_DIRECTION);
-            buildPiece(context, sideId + "spacer", LIGHT_GRAY, [[tube([0, axle, spacerZ - JOIN], Z_DIRECTION, 0.262, 0.422, front - spacerZ + 2 * JOIN)]]);
+            buildPiece(context, sideId + "spacer", BLACK, [[tube([0, axle, spacerZ - JOIN], Z_DIRECTION, 0.262, 0.422, front - spacerZ + 2 * JOIN)]]);
             const underHead = [0, axle, spacerZ - 0.281];
             if (block.nuts)
             {
@@ -82,5 +82,9 @@ export const buildTtbBearingBlock = function(context is Context, id is Id, block
                 buildShoulderBolt(context, sideId + "bolt", SHOULDER_BOLT_1_2, underHead, -Z_DIRECTION);
             }
         }
-        return [];
+        // Where a tube's 1/2 in grid leaves room: one row on it, and the other drilled clear of it
+        return bothSides([
+                    mountingHole(Z_DIRECTION, [-0.325, 0.502], CLEARANCE_10, front, back, undefined),
+                    mountingHole(Z_DIRECTION, [0.325, 0.273], CLEARANCE_10, front, back, undefined)
+                ], Y_DIRECTION);
     };

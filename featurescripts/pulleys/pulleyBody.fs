@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/bore.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 import(path : "pulleys/pulleyTables.gen.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
@@ -56,7 +57,22 @@ export function buildPulley(context is Context, id is Id, pulley is map) returns
                 "operationType" : BooleanOperationType.UNION
             });
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-    return qUnion([hub, teeth]);
+    const body = qUnion([hub, teeth]);
+    for (var i, holes in pulley.holes ?? [])
+    {
+        markHoles(context, id + ("markHoles" ~ i), body, holes, pulley.halfWidth);
+    }
+    return body;
+}
+
+/** Marks a ring of holes, each a #10 screw's clearance. */
+function markHoles(context is Context, id is Id, body is Query, holes is map, halfWidth is ValueWithUnits)
+{
+    const centers = mapArray(holes.angles, function(angle)
+        {
+            return { "start" : vector(cos(angle) * holes.radius, sin(angle) * holes.radius, -halfWidth), "direction" : Z_DIRECTION, "length" : 2 * halfWidth };
+        });
+    markHolesAt(context, id, body, centers, mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : holes.diameter }));
 }
 
 /**

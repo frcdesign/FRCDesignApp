@@ -29,6 +29,7 @@ import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
 import { useIsMassAnalysis } from "./features/mass-analysis/navigation";
 import { useIsFrcShaper } from "./features/frcshaper/navigation";
+import { useIsStudio } from "./features/studio/navigation";
 import {
     FILLED_SHADE,
     FontWeight,
@@ -89,7 +90,9 @@ export const AppColor = {
     /** Mass Analysis acts on the open assembly, which is no library's. */
     MASS_ANALYSIS: "blue",
     /** FRCShaper's page is an extension's, in its own red. */
-    FRCSHAPER: "red"
+    FRCSHAPER: "red",
+    /** Studio's robots are teams' own. */
+    STUDIO: "blue"
 } as const;
 
 /**
@@ -104,6 +107,7 @@ export function useAppColor(libraryId: string): string {
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
     const isFrcShaper = useIsFrcShaper();
+    const isStudio = useIsStudio();
 
     if (isDashboard) {
         return dashboardLibraryId
@@ -124,6 +128,9 @@ export function useAppColor(libraryId: string): string {
     }
     if (isFrcShaper) {
         return AppColor.FRCSHAPER;
+    }
+    if (isStudio) {
+        return AppColor.STUDIO;
     }
     return getLibraryColor(libraryId);
 }

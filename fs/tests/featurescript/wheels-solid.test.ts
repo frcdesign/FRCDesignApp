@@ -14,6 +14,7 @@ import { build, configuration, partSetStudios, type StudioRef } from "../../src/
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { expectHolesMarked } from "./block-modules.ts";
 
 let evaluator: Evaluator;
 let studio: StudioRef;
@@ -27,6 +28,16 @@ beforeAll(async () => {
 
 const models = [REVOLVED, FLYWHEEL, MOLDED, PERFORMANCE, PNEUMATIC].flatMap((kind) => kind.models.map((model) => [model, kind] as const));
 
+const sixOf = (thread: string, models: string[]) => Object.fromEntries(models.map((model) => [model, { [thread]: 6 }]));
+/** Each model's holes for a team's screws, by thread. */
+const SCREWS: Record<string, Record<string, number>> = {
+    ...sixOf("clearance", ["doc/stealth-flywheel-3in", "doc/stealth-flywheel-4in", "doc/ttb-solid-rubber-flywheel-3in", "doc/am-pneu-6in-plastic"]),
+    ...sixOf("clearance", ["0198", "0199", "0512", "0436", "0438", "0514", "3315", "3316", "3317"].map((id) => `doc/am-${id}`)),
+    ...sixOf("#10-24", ["doc/am-2256", "doc/am-0940b", "doc/am-0420", "doc/am-0144a"]),
+    ...sixOf("#10-32", ["doc/am-perf-4in-hex", "doc/am-perf-4in-bearing"]),
+    "doc/swyft-steel-flywheel-4in": { clearance: 8 }
+};
+
 it.each(models)(
     "%s builds as its vendor's model measures",
     (model, kind) => {
@@ -35,6 +46,7 @@ it.each(models)(
         const built = build(evaluator, studio, configuration(studio.studio, record.values));
         const solids = built.parts().map((body) => body.shape!.solid!);
         expect(solids).toHaveLength(1);
+        expect(Object.fromEntries(expectHolesMarked(built))).toEqual(SCREWS[model] ?? {});
         const size = kind.sizes![model]!;
         const [lo, hi] = built.solids.bounds(solids);
         // A groove can cross X, so its rim's corners count too

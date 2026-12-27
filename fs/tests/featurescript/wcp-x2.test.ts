@@ -43,4 +43,15 @@ describe("block Swerve X2", () => {
         expect(steerMotors("X2C_LEFT")).toEqual(new Set(["KRAKEN_X44", "THRIFTY_PULSAR", "CTRE_MINION"]));
         expect(steerMotors("X2").size).toBe(10);
     });
+
+    it.each([
+        [{ configuration: "X2" }, 16, 6],
+        [{ configuration: "X2_LEFT", bottomSupportPlate: "false" }, 17, undefined],
+        [{ configuration: "X2I", mount: "TUBE" }, 17, undefined],
+        [{ configuration: "X2C_LEFT" }, 19, 6]
+    ] as [Record<string, string>, number, number | undefined][])("%j marks its holes over the frame and the open ones on its top", (choices, tapped, clearance) => {
+        const { holes } = build(choices);
+        expect(holes.get("#10-32")).toBe(tapped);
+        expect(holes.get("clearance")).toBe(clearance);
+    }, 60_000);
 });

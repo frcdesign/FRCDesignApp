@@ -10,7 +10,7 @@ import(path : "pulleys/pulleyTables.gen.fs", version : "");
 
 /**
  * WCP's elevator blocks. Each builder takes its entry in ELEVATOR_BLOCKS, builds the block's pieces under `id`, and
- * returns what it cut, for its open tapped holes to be marked. Numbers are in inches (see blockShapes.fs).
+ * returns its open tapped holes and its mounting holes, to be marked. Numbers are in inches (see blockShapes.fs).
  */
 
 // The belt in tube block (WCP-2113), plugging into a 2x1 tube's end: up out of the tube along +Z, the belt's open face -Y
@@ -371,7 +371,7 @@ export const buildWcpInline = function(context is Context, id is Id, block is ma
                                     roundedRectangle([-0.3538, -0.775], [0.3538, 0.775], 0.125)
                                 ])
                     ], concatenateArrays([cuts, bothSides(half, Y_DIRECTION), openHoles])]);
-        return openHoles;
+        return concatenateArrays([openHoles, mapArray([-0.5, 0, 0.5], y => mountingHole(X_DIRECTION, [y, 0.5], CLEARANCE_10, -0.0625, -0.5, undefined))]);
     };
 
 // The inline block's outline, in (y, z): a round lobe about each side bearing, necked by scallops above and below
@@ -469,7 +469,7 @@ export const buildWcpInlineClamping = function(context is Context, id is Id, blo
             buildBearing(context, sideId + "bearing", BEARING_1_4_X_3_4, underHead, Z_DIRECTION);
             buildShoulderBolt(context, sideId + "bolt", SHOULDER_BOLT_3_8, underHead, Z_DIRECTION);
         }
-        return openHoles;
+        return concatenateArrays([openHoles, mapArray([-0.5, 0, 0.5], y => mountingHole(Z_DIRECTION, [0, y], CLEARANCE_10, 0.1875, 0.087, undefined))]);
     };
 
 /** WCP-0323: clamps a tube's 1 in side, out along +Z, and rolls on the next tube, on -Y. */
@@ -535,7 +535,7 @@ export const buildWcpClamping = function(context is Context, id is Id, block is 
         const underHead = [0, -0.9713 - 0.281, boltZ];
         buildBearing(context, id + "sideBearing", BEARING_1_4_X_3_4, underHead, -Y_DIRECTION);
         buildShoulderBolt(context, id + "sideBolt", SHOULDER_BOLT_3_8, underHead, -Y_DIRECTION);
-        return [openHole];
+        return [openHole, mountingHole(Z_DIRECTION, [0.25, 0], CLEARANCE_10, web, 0, undefined)];
     };
 
 /**
@@ -731,7 +731,7 @@ export const buildWcpCorner = function(context is Context, id is Id, block is ma
                                     prism(Z_DIRECTION, 0, bottom, [rectangle([-0.7, -2], [0.7, 2])])
                                 ]])
                 ]);
-        return openHoles;
+        return concatenateArrays([openHoles, mapArray([-0.5, 0, 0.5], y => mountingHole(Z_DIRECTION, [0, y], CLEARANCE_10, 1.15, top, undefined))]);
     };
 
 // The corner block's outline: an ear at each end, about a cam follower

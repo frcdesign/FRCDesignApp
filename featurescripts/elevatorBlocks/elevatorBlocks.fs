@@ -41,13 +41,13 @@ export const libraryElevatorBlock = defineFeature(function(context is Context, i
         const block = choices.made;
 
         // 1. Its pieces, and their union
-        const cuts = BUILDERS[block.builder](context, id + "pieces", block);
+        const holes = BUILDERS[block.builder](context, id + "pieces", block);
         const body = qCreatedBy(id + "pieces", EntityType.BODY)->qBodyType(BodyType.SOLID);
         if (evaluateQueryCount(context, body) > 1)
         {
             opBoolean(context, id + "union", { "tools" : body, "operationType" : BooleanOperationType.UNION });
         }
-        markTappedHoles(context, id + "tapped", body, cuts);
+        markHoles(context, id + "tapped", body, holes);
 
         // 2. Seat it on its tube's face
         opMateConnector(context, id + "mateConnector", {

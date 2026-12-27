@@ -12,6 +12,7 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { toPlain } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { expectHolesMarked } from "./block-modules.ts";
 
 const INCH = 0.0254;
 const STUDIO = STUDIOS.gear;
@@ -73,6 +74,9 @@ describe("gears' geometry", () => {
     ])("%s builds as one part: %s", (partNumber, _, volume) => {
         const gear = GEAR_LIST.find((each) => each.listing.partNumber === partNumber)!;
         const model = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(COLUMNS.map((column, i) => [column, gear.key[i]!]))));
+        // A slot is two screws' holes run together
+        const holes = gear.dimensions.holes === undefined ? 0 : HOLES[gear.dimensions.holes]!.flat().length;
+        expect(expectHolesMarked(model).get("clearance") ?? 0).toBe(holes);
         const parts = model.parts();
         expect(parts).toHaveLength(1);
         const solid = parts[0]!.shape!.solid!;

@@ -4,7 +4,8 @@ import {
     ReactNode,
     useCallback,
     useEffect,
-    useMemo
+    useMemo,
+    useRef
 } from "react";
 import {
     type PartialSelection,
@@ -13,6 +14,7 @@ import {
     ConfigurationResult,
     ConfigurationParameter,
     type ParameterGroup,
+    ParameterRole,
     SearchRecord
 } from "@backend/features/configurations/contract";
 import {
@@ -25,7 +27,10 @@ import {
     toStoredSelection,
     fillDerivationValues
 } from "@backend/features/configurations/selection";
-import { isParameterShown } from "@backend/features/configurations/utils";
+import {
+    evaluateCondition,
+    isParameterShown
+} from "@backend/features/configurations/utils";
 import { ParameterGroup as ParameterGroupSection } from "../../../components/parameter-group";
 import { useConfigurationQuery } from "../queries";
 import { SectionError } from "../../../components/app-notice";
@@ -34,6 +39,17 @@ import {
     ParameterInput
 } from "../../../components/parameter-input";
 import { withParameterValue } from "../parameter-value";
+import {
+    useCurrentTeamSettings,
+    useVendorPreferences
+} from "../../teams/queries";
+import { toVendorPreferences } from "@backend/features/teams/contract";
+import {
+    applyVendorPreferences,
+    offeredVendorParameter
+} from "@backend/features/teams/vendor-policy";
+import { controlledParameters, findColorControl } from "../../teams/color";
+import { ColorRow } from "../../teams/components/color-row";
 
 /** Reported by the panel, since only it has the parameters. */
 export interface SelectionReport {
@@ -101,6 +117,10 @@ export function ConfigurationWrapper(
     } = props;
 
     const query = useConfigurationQuery(insertableId, microversionId);
+    const vendors = useVendorPreferences();
+    // Opened at its defaults: the team's preferred vendor fills an untouched
+    // Vendor, once the team is known. Read and cleared only by the effect below.
+    const opening = useRef(Object.keys(selection ?? {}).length === 0);
 
     const parameters = query.data?.parameters;
     // A search hit names only its overrides, so fill in the rest and apply the
@@ -108,30 +128,53 @@ export function ConfigurationWrapper(
     const whole = useMemo(
         () =>
             parameters
-                ? fillDerivationValues(
-                      normalizeSelection(
-                          toSelection(selection ?? {}, parameters),
+                ? applyVendorPreferences(
+                      fillDerivationValues(
+                          normalizeSelection(
+                              toSelection(selection ?? {}, parameters),
+                              parameters
+                          ),
                           parameters
                       ),
-                      parameters
+                      parameters,
+                      vendors.preferences,
+                      false
                   )
                 : undefined,
-        [parameters, selection]
+        [parameters, selection, vendors.preferences]
     );
 
     // The menu inserts the selection it holds, so settling has to reach it.
     // `sameSelection` stops the loop once normalizeSelection reaches a fixed point.
     useEffect(() => {
-        if (whole && !sameSelection(selection, whole)) {
-            setSelection(whole);
+        if (!whole || !parameters) return;
+        const settled = opening.current
+            ? applyVendorPreferences(
+                  whole,
+                  parameters,
+                  vendors.preferences,
+                  true
+              )
+            : whole;
+        if (vendors.isSettled) opening.current = false;
+        if (!sameSelection(selection, settled)) {
+            setSelection(settled);
         }
-    }, [whole, selection, setSelection]);
+    }, [
+        whole,
+        parameters,
+        selection,
+        setSelection,
+        vendors.preferences,
+        vendors.isSettled
+    ]);
 
     useReportSelection(query.data, whole, onReport);
 
     const editSelection = useCallback(
         (newSelection: Selection) => {
             onEdit?.();
+            opening.current = false;
             setSelection(newSelection);
         },
         [onEdit, setSelection]
@@ -202,19 +245,55 @@ function ConfigurationParameters(
         setSelection,
         faulty
     } = props;
+    const teamSettings = useCurrentTeamSettings();
+    const teamColors = teamSettings?.colors ?? [];
+    const generic = toVendorPreferences(teamSettings).generic;
     const { parameters } = configurationResult;
 
-    const toRow = (parameter: ConfigurationParameter) => (
-        <ParameterRow
-            key={parameter.id}
-            parameter={parameter}
-            isGenerated={isGenerated}
-            selection={selection}
-            setSelection={setSelection}
-            parameters={parameters}
-            isFaulty={faulty?.includes(parameter.id)}
-        />
+    const colorControl = useMemo(
+        () => findColorControl(parameters),
+        [parameters]
     );
+    const colorParameters = colorControl
+        ? controlledParameters(colorControl)
+        : [];
+
+    const toRow = (parameter: ConfigurationParameter) => {
+        if (colorControl && parameter === colorParameters[0]) {
+            // Hidden with the inputs it stands in for
+            if (
+                !evaluateCondition(parameter.condition, selection, parameters)
+            ) {
+                return null;
+            }
+            return (
+                <ColorRow
+                    key={parameter.id}
+                    control={colorControl}
+                    selection={selection}
+                    setSelection={setSelection}
+                    teamColors={teamColors}
+                />
+            );
+        }
+        if (colorParameters.includes(parameter)) return null;
+        const offered =
+            parameter.role === ParameterRole.VENDOR
+                ? offeredVendorParameter(parameter, generic)
+                : parameter;
+        if (!offered) return null;
+        return (
+            <ParameterRow
+                key={parameter.id}
+                parameter={offered}
+                isGenerated={isGenerated}
+                selection={selection}
+                setSelection={setSelection}
+                parameters={parameters}
+                isFaulty={faulty?.includes(parameter.id)}
+            />
+        );
+    };
 
     const toRun = ({ group, parameters: members }: ParameterRun) => {
         if (!group) {

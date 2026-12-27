@@ -825,27 +825,27 @@ export const PRINT_ADAPTER_PARAMETERS = {
 
 export const PRINT_ADAPTERS = {
         PrintAdapterVendor.ANDYMARK : {
-            AndyMarkAdapter.HEX_INSERT : { "profile" : ANDYMARK_HEX_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch }, "boss" : 0.03 * inch },
-            AndyMarkAdapter.HEX_3_8_INSERT : { "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.375 * inch }, "boss" : 0.03 * inch },
-            AndyMarkAdapter.KEYED_8MM_INSERT : { "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 10 * millimeter }, "boss" : 0.03 * inch },
-            AndyMarkAdapter.KRAKEN_INSERT : { "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 8.5 * millimeter, "splineXs" : true }, "boss" : 0.03 * inch }
+            AndyMarkAdapter.HEX_INSERT : { "vendor" : "AndyMark", "partNumber" : "am-5654", "profile" : ANDYMARK_HEX_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch }, "boss" : 0.03 * inch, "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts" },
+            AndyMarkAdapter.HEX_3_8_INSERT : { "vendor" : "AndyMark", "partNumber" : "am-5655", "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.375 * inch }, "boss" : 0.03 * inch, "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts" },
+            AndyMarkAdapter.KEYED_8MM_INSERT : { "vendor" : "AndyMark", "partNumber" : "am-5656", "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 10 * millimeter }, "boss" : 0.03 * inch, "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts" },
+            AndyMarkAdapter.KRAKEN_INSERT : { "vendor" : "AndyMark", "partNumber" : "am-5657", "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 8.5 * millimeter, "splineXs" : true }, "boss" : 0.03 * inch, "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts" }
         },
         PrintAdapterVendor.LAST_ANVIL : {
-            LastAnvilAdapter.HEX_3_8_INSERT : { "profile" : LAST_ANVIL_HEX_3_8_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.375 * inch } },
-            LastAnvilAdapter.HEX_INSERT : { "profile" : LAST_ANVIL_HEX_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch } }
+            LastAnvilAdapter.HEX_3_8_INSERT : { "vendor" : "Last Anvil", "partNumber" : "260160", "profile" : LAST_ANVIL_HEX_3_8_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.375 * inch } },
+            LastAnvilAdapter.HEX_INSERT : { "vendor" : "Last Anvil", "partNumber" : "260161", "profile" : LAST_ANVIL_HEX_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch } }
         },
         PrintAdapterVendor.SWYFT : {
-            SwyftAdapter.HEX_ADAPTER : { "profile" : SWYFT_HEX_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch } }
+            SwyftAdapter.HEX_ADAPTER : { "vendor" : "Swyft", "partNumber" : "SR-HEXto3DPRINT-01", "profile" : SWYFT_HEX_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch } }
         },
         PrintAdapterVendor.TTB : {
-            TtbAdapter.HEX_INSERT : { "profile" : TTB_HEX_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch } },
-            TtbAdapter.SPLINE_INSERT : { "profile" : WCP_SPLINE_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 8.5 * millimeter, "splineXs" : true } },
-            TtbAdapter.HEX_7MM_INSERT : { "profile" : TTB_HEX_7MM_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.2755905511811024 * inch } },
-            TtbAdapter.HEX_3_8_INSERT : { "profile" : TTB_HEX_3_8_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.375 * inch } }
+            TtbAdapter.HEX_INSERT : { "vendor" : "TTB", "partNumber" : "TTB-0034", "profile" : TTB_HEX_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch }, "url" : "https://www.thethriftybot.com/products/qty-5-aluminum-insert-for-3d-printed-parts" },
+            TtbAdapter.SPLINE_INSERT : { "vendor" : "TTB", "partNumber" : "TTB-0356", "profile" : WCP_SPLINE_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 8.5 * millimeter, "splineXs" : true }, "url" : "https://www.thethriftybot.com/products/spline-xs-3d-print-insert" },
+            TtbAdapter.HEX_7MM_INSERT : { "vendor" : "TTB", "partNumber" : "TTB-0437", "profile" : TTB_HEX_7MM_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.2755905511811024 * inch }, "url" : "https://www.thethriftybot.com/products/7mm-hex-3d-print-insert" },
+            TtbAdapter.HEX_3_8_INSERT : { "vendor" : "TTB", "partNumber" : "TTB-0438", "profile" : TTB_HEX_3_8_INSERT_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.375 * inch }, "url" : "https://www.thethriftybot.com/products/3-8-hex-3d-print-insert" }
         },
         PrintAdapterVendor.WCP : {
-            WcpAdapter.SPLINE_ADAPTER : { "profile" : WCP_SPLINE_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 8.5 * millimeter, "splineXs" : true } },
-            WcpAdapter.HEX_ADAPTER : { "profile" : WCP_HEX_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch } }
+            WcpAdapter.SPLINE_ADAPTER : { "vendor" : "WCP", "partNumber" : "WCP-1021", "profile" : WCP_SPLINE_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "diameter" : 8.5 * millimeter, "splineXs" : true }, "url" : "https://wcproducts.com/products/wcp-1021" },
+            WcpAdapter.HEX_ADAPTER : { "vendor" : "WCP", "partNumber" : "WCP-1121", "profile" : WCP_HEX_ADAPTER_PROFILE, "depth" : 0.25 * inch, "bore" : { "hexSize" : 0.5 * inch }, "url" : "https://wcproducts.com/products/wcp-1121" }
         }
     };
 
@@ -853,6 +853,9 @@ export const PRINT_ADAPTERS = {
  * A 3D print adapter (see printAdapterProfiles.ts).
  *
  * @type {{
+ *      @field vendor {string} :
+ *      @field partNumber {string} : Its vendor's.
+ *      @field url {string} : @optional Its page in its vendor's store.
  *      @field profile {SketchDataArray} : Its outline.
  *      @field depth {ValueWithUnits} : Its thickness.
  *      @field boss {ValueWithUnits} : @optional How tall the boss on one side of it is, if it has one.
@@ -866,6 +869,8 @@ export type PrintAdapter typecheck canBePrintAdapter;
 export predicate canBePrintAdapter(value)
 {
     value is map;
+    value.vendor is string;
+    value.partNumber is string;
     value.profile is SketchDataArray;
     isLength(value.depth);
     value.boss == undefined || isLength(value.boss);

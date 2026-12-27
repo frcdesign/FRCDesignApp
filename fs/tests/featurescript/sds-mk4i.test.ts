@@ -28,3 +28,9 @@ it("has the same L plate and standoff above the frame", () => {
     const below = build({ lPlate: "BELOW_FRAME" }).volume - none;
     expect(above - below).toBeCloseTo(Math.PI * 0.15625 ** 2 * 0.125, 2);
 }, 60_000);
+
+it("marks its holes over the frame, its L plate's, and its corner block's", () => {
+    expect(build({}).holes).toEqual(new Map([["#10-32", 24], ["clearance", 6]]));
+    expect(build({ lPlate: "TTB_CORNER_BLOCK" }).holes.get("#10-32")).toBe(24 + 12);
+    expect(build({ lPlate: "ABOVE_FRAME" }).holes.get("clearance")).toBe(6);
+}, 60_000);

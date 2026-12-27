@@ -3,6 +3,7 @@
 import { beforeAll, expect } from "vitest";
 import { loadConfig } from "../../src/cli/config.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
+import { type GeometryModel, toPlain } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import type { Vec3 } from "../../src/eval/vectors.ts";
@@ -10,12 +11,33 @@ import { nodeFiles } from "../../src/util/node-files.ts";
 
 const INCH = 0.0254;
 
+/** Checks that a built part's holes are each marked where there is one: a group's holes each say how many it has. */
+export function expectHolesMarked(model: GeometryModel): Map<string, number> {
+    const groups = new Map<string, { size: number; found: Set<number> }>();
+    const threads = new Map<string, number>();
+    for (const { value } of model.attributes) {
+        const attribute = toPlain(value) as Record<string, unknown> | undefined;
+        if (typeof attribute !== "object" || attribute?.holeFeatureCount === undefined) continue;
+        const key = String(attribute.attributeId).replace(/hole-\d+$/, "");
+        const group = groups.get(key) ?? { size: Number(attribute.holeFeatureCount), found: new Set() };
+        groups.set(key, group);
+        if (group.found.has(Number(attribute.holeNumber))) continue;
+        group.found.add(Number(attribute.holeNumber));
+        const thread = attribute.isTappedHole ? String(attribute.tapSize) : "clearance";
+        threads.set(thread, (threads.get(thread) ?? 0) + 1);
+    }
+    for (const [key, { size, found }] of groups) expect(found.size, key).toBe(size);
+    return threads;
+}
+
 export interface BlockModule {
     lo: Vec3;
     hi: Vec3;
     volume: number;
     name: unknown;
     vendor: unknown;
+    /** How many holes are marked, by thread, or `clearance`. */
+    holes: Map<string, number>;
     /** Each mate connector's origin and Z direction. */
     mateConnectors: { origin: Vec3; z: Vec3 }[];
 }
@@ -44,6 +66,7 @@ export function blockModuleBuilder(partSet: string, studio: string): (choices: R
             volume: model.solids.volume(solid).volume / INCH ** 3,
             name: part.properties.get("NAME"),
             vendor: part.properties.get("VENDOR"),
+            holes: expectHolesMarked(model),
             mateConnectors: model.mateConnectors().map(({ coordSystem }) => ({ origin: inches(coordSystem![0]), z: coordSystem![2] }))
         };
     };

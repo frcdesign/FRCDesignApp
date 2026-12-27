@@ -8,7 +8,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
 /**
  * Swerve Drive Specialties' elevator block. Each builder takes its entry in ELEVATOR_BLOCKS, builds the block's pieces under `id`, and
- * returns what it cut, for its open tapped holes to be marked. Numbers are in inches (see blockShapes.fs).
+ * returns its open tapped holes and its mounting holes, to be marked. Numbers are in inches (see blockShapes.fs).
  */
 
 /** SDS's billet block, in the corner of an outer tube: it rides on a tube's 2 in face, below it, on two bearings on a
@@ -98,5 +98,8 @@ export const buildSdsBearingBlock = function(context is Context, id is Id, block
                         "height" : 0.464
                     }, [axisX, side * camY, front - block.spacerLength], -Z_DIRECTION);
         }
-        return holes;
+        return concatenateArrays([
+                    mapArray([-0.5, 0, 0.5], y => mountingHole(Z_DIRECTION, [0, y], 0.191, 1.125, back, undefined)),
+                    mapArray([-0.5, 0, 0.5], y => mountingHole(X_DIRECTION, [y, 0.75], 0.191, -0.375, -0.5, "sideHoles"))
+                ]);
     };

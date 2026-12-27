@@ -34,3 +34,8 @@ it("puts its mate connectors on the frame corner, at the plate and on the frame'
     expectPoint(frame!.origin, [0, 0, 2.1687]);
     expectPoint(frame!.z, [0, 0, -1]);
 }, 60_000);
+
+it("marks its plates' holes over the frame, and the bracket's while it's off", () => {
+    expect(build({}).holes).toEqual(new Map([["clearance", 12], ["#10-32", 2]]));
+    expect(build({ motorControllerBracket: "true", assemblyDirection: "RIGHT" }).holes).toEqual(new Map([["clearance", 12]]));
+}, 60_000);

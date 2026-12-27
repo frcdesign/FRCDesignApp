@@ -40,6 +40,14 @@ export function buildFlywheel(context is Context, id is Id, model is map) return
                         "bottom" : -model.width / 2
                     }));
     }
+    for (var i, holes in model.holes)
+    {
+        if (holes.screw != undefined)
+        {
+            markScrewHoles(context, id + ("screws" ~ i), body, pointsRound(holes.count, holes.radius, holes.angle), holes.screw, holes.diameter,
+                model.pockets?.top ?? -model.width / 2, model.width / 2);
+        }
+    }
     return body;
 }
 

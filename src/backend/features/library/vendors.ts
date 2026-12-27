@@ -1,5 +1,6 @@
 import { clean } from "../../lib/text";
-import { LibraryId } from "./library-id";
+import type { LibraryId } from "./library-id";
+import { LIBRARY_PROGRAM, Program } from "./program";
 
 /** A part number's leading letters, which name the vendor that sells it. */
 const VENDOR_PREFIX = new RegExp("^([A-Za-z]+)-");
@@ -77,9 +78,19 @@ const FTC_VENDORS: Vendor[] = [
     Vendor.CUSTOM
 ];
 
-/** What a library's filters offer. MKCad shares FRC's list. */
+/** Who a program's teams buy from. */
+export function getProgramVendors(program: Program): Vendor[] {
+    switch (program) {
+        case Program.FRC:
+            return FRC_VENDORS;
+        case Program.FTC:
+            return FTC_VENDORS;
+    }
+}
+
+/** What a library's filters offer. */
 export function getLibraryVendors(libraryId: LibraryId): Vendor[] {
-    return libraryId === LibraryId.CONFIG_LIB ? FTC_VENDORS : FRC_VENDORS;
+    return getProgramVendors(LIBRARY_PROGRAM[libraryId]);
 }
 
 /** Drops what spellings of a name differ in: "ThriftyBot" is "The Thrifty Bot". */

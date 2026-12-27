@@ -24,4 +24,4 @@ export function powerpoleInput(id: string, name: string, motor: string, kraken: 
 }
 
 export const DRIVE_MOTOR_INPUT = enumInput("driveMotor", "Drive motor", SdsMk5DriveMotor);
-export const L_PLATE_INPUTS = lPlateInputs(["BELOW_FRAME", "CUSTOM", "ABOVE_FRAME", "NONE"]);
+export const L_PLATE_INPUTS = lPlateInputs(["BELOW_FRAME", "CORNER_BLOCK", "CUSTOM", "ABOVE_FRAME", "NONE"]);

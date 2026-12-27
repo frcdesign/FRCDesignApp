@@ -27,3 +27,9 @@ it("puts the frame connector on the frame's top", () => {
     expectPoint(frame.origin, [0, 0, 2.3125]);
     expectPoint(frame.z, [0, 0, -1]);
 }, 60_000);
+
+it("marks its mounting holes, and those in its bottom plate and corner block", () => {
+    const holes = (cornerBlock: string, bottomPlate: string) => build({ cornerBlock, bottomPlate }).holes;
+    expect(holes("false", "false")).toEqual(new Map([["#10-32", 16]]));
+    expect(holes("true", "true")).toEqual(new Map([["#10-32", 16 + 12], ["clearance", 6]]));
+}, 60_000);

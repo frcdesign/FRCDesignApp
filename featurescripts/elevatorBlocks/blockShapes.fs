@@ -5,8 +5,8 @@ import(path : "core/tappedHole.fs", version : "");
 
 /**
  * What the elevator blocks are built from: prisms, and turned profiles, along X, Y or Z, united and cut, each piece in one
- * color. Every number is in inches, but where `buildPiece` takes a unit. A point across an axis is in the two directions after it: (y, z) across X, (z, x)
- * across Y and (x, y) across Z.
+ * color. Every number is in inches, but where `buildPiece` takes a unit. A point across an axis is in the two directions
+ * after it: (y, z) across X, (z, x) across Y and (x, y) across Z.
  *
  * Every part of a block is united into one, so a shaft is drawn `JOIN` over its bore, and a spacer `JOIN` into its
  * neighbor, rather than only touching.
@@ -19,7 +19,6 @@ export const JOIN = 0.001;
 export const TAPPED_10_32 = 0.159;
 export const CLEARANCE_10 = 0.196;
 
-const THREAD_10_32 = { "size" : "#10", "pitch" : "32 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : TAPPED_10_32 * inch };
 
 // Loops: a circle is { "center", "radius" }; a path is an array of points, [x, y] reached by a line, or [x, y, mx, my]
 // by an arc through (mx, my), its first point's from the last
@@ -151,6 +150,19 @@ export function tappedHole(axis is Vector, center is array, from is number, to i
 export function blindTappedHole(axis is Vector, center is array, from is number, to is number) returns map
 {
     return mergeMaps(tappedHole(axis, center, from, to), { "blind" : true });
+}
+
+/**
+ * A hole for a #10 screw, `diameter` across, from its head's seat at `from` out of the part at `to`: where it is, to mark,
+ * once it's cut. `set` is what an assembly mounts on it by, where it isn't `holes`.
+ */
+export function mountingHole(axis is Vector, center is array, diameter is number, from is number, to is number, set) returns map
+precondition
+{
+    set == undefined || set is string;
+}
+{
+    return mergeMaps(cylinder(axis, center, diameter, min(from, to), max(from, to)), { "clearance" : diameter, "opening" : from, "blind" : false, "set" : set });
 }
 
 /**
@@ -420,25 +432,22 @@ function sketchLoop(sketch is Sketch, id is string, loop is array, unit is Value
     }
 }
 
-/** Marks the tapped holes among `solids`, cut in `body`, as the Hole feature marks them. */
-export function markTappedHoles(context is Context, id is Id, body is Query, solids is array)
+/** Marks the tapped and mounting holes among `solids`, cut in `body`, as the Hole feature marks them. */
+export function markHoles(context is Context, id is Id, body is Query, solids is array)
 {
-    const tapped = filter(solids, solid => solid.tapped != undefined);
-    for (var i, hole in tapped)
+    for (var i, hole in filter(solids, solid => solid.opening != undefined))
     {
         const across = crossPlane(hole.axis, hole.opening * inch);
-        const center = vector(hole.loops[0].center) * inch;
-        const into = hole.axis * (hole.opening == hole.from ? 1 : -1);
-        const wall = planeToWorld(across, center + vector(TAPPED_10_32 / 2, 0) * inch) + into * (hole.to - hole.from) / 2 * inch;
-        var marked = {
-            // Found by where it is: the union of the block's pieces may give its face another's identity
-            "faces" : qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.CYLINDER)->qContainsPoint(wall),
-            "coordSystem" : coordSystem(planeToWorld(across, center), across.x, into)
-        };
-        if (hole.blind)
-        {
-            marked.depth = (hole.to - hole.from) * inch;
-        }
-        setHoleAttributes(context, id + ("hole" ~ i), [marked], { "holeDiameter" : THREAD_10_32.tapDrillDiameter, "size" : THREAD_10_32.size, "thread" : THREAD_10_32 });
+        const starts = hole.opening == hole.from;
+        const center = vector(hole.loops[0].center);
+        markHolesAt(context, id + ("hole" ~ i), body, [{
+                        "start" : planeToWorld(across, center * inch),
+                        "direction" : hole.axis * (starts ? 1 : -1),
+                        "length" : (hole.to - hole.from) * inch,
+                        "blind" : hole.blind,
+                        // Its x, which is a wall of a slot along its y
+                        "wallDirection" : across.x,
+                        "set" : hole.set
+                    }], hole.spec ?? (hole.clearance == undefined ? TAPPED_HOLE_10_32 : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : hole.clearance * inch })));
     }
 }
