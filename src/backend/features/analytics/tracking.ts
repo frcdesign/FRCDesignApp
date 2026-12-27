@@ -531,10 +531,11 @@ export function trackStudio(
     c: AppContext,
     type: EventType.STUDIO_OPEN | EventType.STUDIO_PUBLISH,
     userId: string,
-    teamId: string
+    /** Null for an example. */
+    teamId: string | null
 ): Promise<void> {
     return runInBackground(c, "record a hosted robot's use", async () => {
-        const role = await getRole(getDb(c.env.DB), teamId, userId);
+        const role = teamId && (await getRole(getDb(c.env.DB), teamId, userId));
         await record(
             c.env,
             {

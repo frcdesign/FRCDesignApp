@@ -2,7 +2,7 @@
 import { eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
-import { getDb } from "../../db/client";
+import { type Db, getDb } from "../../db/client";
 import {
     forbiddenError,
     handledError,
@@ -14,6 +14,7 @@ import { type AppContext, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackStudio } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { isOwner, requireOwner } from "../auth/guards";
 import { getRequiredParam } from "../teams/guards";
 import { getRole } from "../teams/store";
 import {
@@ -46,11 +47,16 @@ export const studioRoutes = getApp();
 const nameType = z.string().trim().min(1).max(MAX_STUDIO_NAME_LENGTH);
 
 studioRoutes.get("/studios", requireViewerMiddleware, async (c) =>
-    c.json(await listStudios(getDb(c.env.DB), await c.var.getUserId()))
+    c.json(
+        await listStudios(getDb(c.env.DB), {
+            userId: await c.var.getUserId(),
+            isOwner: await isOwner(c)
+        })
+    )
 );
 
 const createType: z.ZodType<CreateStudioIn> = z.object({
-    teamId: z.string(),
+    teamId: z.string().optional(),
     name: nameType
 });
 
@@ -62,15 +68,8 @@ studioRoutes.post(
         const { teamId, name } = c.req.valid("json");
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
-        if ((await getRole(db, teamId, userId)) === undefined) {
-            throw forbiddenError("You must be on the team to add its robot.");
-        }
-        if ((await countTeamStudios(db, teamId)) >= MAX_TEAM_STUDIOS) {
-            throw handledError(
-                `A team can have ${MAX_TEAM_STUDIOS} robots. Delete one first.`,
-                HttpStatus.CONFLICT
-            );
-        }
+        if (teamId === undefined) await requireOwner(c);
+        else await requireRoomOnTeam(db, teamId, userId);
         const id = crypto.randomUUID();
         const uploadKey = randomToken();
         await db.insert(studios).values({
@@ -79,12 +78,29 @@ studioRoutes.post(
             name,
             createdBy: userId,
             createdAt: new Date(),
+            isPublic: teamId === undefined,
             uploadKeyHash: await hashKey(uploadKey),
             uploadKeyBy: userId
         });
         return c.json({ id, uploadKey } satisfies UploadKeyOut);
     }
 );
+
+async function requireRoomOnTeam(
+    db: Db,
+    teamId: string,
+    userId: string
+): Promise<void> {
+    if ((await getRole(db, teamId, userId)) === undefined) {
+        throw forbiddenError("You must be on the team to add its robot.");
+    }
+    if ((await countTeamStudios(db, teamId)) >= MAX_TEAM_STUDIOS) {
+        throw handledError(
+            `A team can have ${MAX_TEAM_STUDIOS} robots. Delete one first.`,
+            HttpStatus.CONFLICT
+        );
+    }
+}
 
 studioRoutes.get(studioRoute(), requireViewerMiddleware, async (c) => {
     const { studio, canManage } = await requireStudio(c);

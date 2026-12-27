@@ -5,6 +5,7 @@ import {
     eq,
     inArray,
     isNotNull,
+    isNull,
     notInArray
 } from "drizzle-orm";
 import type { Db } from "../../db/client";
@@ -24,21 +25,34 @@ export async function getStudio(
     return db.select().from(studios).where(eq(studios.id, id)).get();
 }
 
+export interface StudioCaller {
+    userId: string;
+    /** Whether they own the app, and so run its examples. */
+    isOwner: boolean;
+}
+
 /** What a caller may do with a robot. */
 export interface StudioAccess {
     canView: boolean;
-    /** Its creator, while on its team, and the team's admins. */
+    /** Its creator, while on its team, and the team's admins; the app's owner for an example. */
     canManage: boolean;
 }
 
 export async function getStudioAccess(
     db: Db,
     studio: StudioRow,
-    userId: string,
+    caller: StudioCaller,
     linkToken: string | undefined
 ): Promise<StudioAccess> {
-    const role = await getRole(db, studio.teamId, userId);
+    const { userId, isOwner } = caller;
     const hasLink = studio.linkToken !== null && studio.linkToken === linkToken;
+    if (studio.teamId === null) {
+        return {
+            canView: isOwner || studio.isPublic || hasLink,
+            canManage: isOwner
+        };
+    }
+    const role = await getRole(db, studio.teamId, userId);
     return {
         canView: role !== undefined || studio.isPublic || hasLink,
         canManage:
@@ -59,8 +73,15 @@ export async function countTeamStudios(
     return row?.value ?? 0;
 }
 
-export async function listStudios(db: Db, userId: string): Promise<StudiosOut> {
-    const memberships = await getMemberships(db, userId);
+export async function listStudios(
+    db: Db,
+    caller: StudioCaller
+): Promise<StudiosOut> {
+    const memberships = await getMemberships(db, caller.userId);
+    const isListed = and(
+        eq(studios.isPublic, true),
+        isNotNull(studios.publishedAt)
+    );
     const teamIds = memberships.map(({ teamId }) => teamId);
     const mine = await db
         .select()
@@ -68,27 +89,39 @@ export async function listStudios(db: Db, userId: string): Promise<StudiosOut> {
         .where(inArray(studios.teamId, teamIds))
         .orderBy(desc(studios.publishedAt), desc(studios.createdAt))
         .limit(MAX_LISTED);
+    const examples = await db
+        .select()
+        .from(studios)
+        .where(
+            and(isNull(studios.teamId), caller.isOwner ? undefined : isListed)
+        )
+        .orderBy(desc(studios.publishedAt), desc(studios.createdAt))
+        .limit(MAX_LISTED);
     const shared = await db
         .select()
         .from(studios)
         .where(
             and(
-                eq(studios.isPublic, true),
-                isNotNull(studios.publishedAt),
+                isListed,
+                isNotNull(studios.teamId),
                 notInArray(studios.teamId, teamIds)
             )
         )
         .orderBy(desc(studios.publishedAt))
         .limit(MAX_LISTED);
     const teams = await getTeamsById(db, [
-        ...new Set([...mine, ...shared].map(({ teamId }) => teamId))
+        ...new Set([...mine, ...shared].flatMap(({ teamId }) => teamId ?? []))
     ]);
     const summaries = (rows: StudioRow[]) =>
         rows.flatMap((row) => {
-            const team = teams.get(row.teamId);
+            const team = teams.get(row.teamId ?? "");
             return team ? [toSummary(row, team.first)] : [];
         });
-    return { mine: summaries(mine), shared: summaries(shared) };
+    return {
+        mine: summaries(mine),
+        examples: examples.map((row) => toSummary(row, undefined)),
+        shared: summaries(shared)
+    };
 }
 
 export async function toStudioOut(
@@ -96,10 +129,13 @@ export async function toStudioOut(
     studio: StudioRow,
     canManage: boolean
 ): Promise<StudioOut> {
-    const team = (await getTeamsById(db, [studio.teamId])).get(studio.teamId);
-    if (!team) throw new Error(`Studio ${studio.id} has no team`);
+    const { teamId } = studio;
+    const team =
+        teamId === null
+            ? undefined
+            : (await getTeamsById(db, [teamId])).get(teamId);
     return {
-        ...toSummary(studio, team.first),
+        ...toSummary(studio, team?.first),
         documents: studio.manifest?.documents ?? [],
         manage: canManage
             ? { linkToken: studio.linkToken ?? undefined }

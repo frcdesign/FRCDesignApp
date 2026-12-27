@@ -8,17 +8,15 @@ import {
 import { teams } from "../../db/schema";
 import type { StudioManifest } from "./contract";
 
-/** A robot hosted for a team. Its files are in R2, under its id; see `files.ts`. */
+/** A robot hosted for a team, or as an example for everyone. Its files are in R2, under its id; see `files.ts`. */
 export const studios = sqliteTable(
     "studios",
     {
         id: text("id")
             .primaryKey()
             .$defaultFn(() => crypto.randomUUID()),
-        // No cascade: a deleted row would leave its files behind.
-        teamId: text("team_id")
-            .notNull()
-            .references(() => teams.id),
+        // Null for an example. No cascade: a deleted row would leave its files behind.
+        teamId: text("team_id").references(() => teams.id),
         name: text("name").notNull(),
         createdBy: text("created_by").notNull(),
         createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),

@@ -109,7 +109,7 @@ function renderShare(manage: StudioOut["manage"], isPublic = false) {
 
 describe("the robots listed", () => {
     it("offers a new one only to somebody on a team", () => {
-        renderList({ mine: [], shared: [robot("a")] }, []);
+        renderList({ mine: [], examples: [], shared: [robot("a")] }, []);
         screen.getByText(/aren't on a team/);
         expect(screen.queryByText("New robot")).toBeNull();
         screen.getByText("Robot a");
@@ -118,16 +118,33 @@ describe("the robots listed", () => {
     it("says which of the team's are public", () => {
         renderList({
             mine: [robot("a", { isPublic: true }), robot("b")],
+            examples: [],
             shared: []
         });
         expect(screen.getAllByText("Public")).toHaveLength(1);
         screen.getByText("New robot");
     });
+
+    it("shows the examples to somebody on no team", () => {
+        renderList(
+            {
+                mine: [],
+                examples: [robot("a", { team: undefined })],
+                shared: []
+            },
+            []
+        );
+        screen.getByText("Example robots");
+        screen.getByText("Robot a");
+    });
 });
 
 it("makes a robot, then shows its key and page", async () => {
     mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
-    renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
+    renderWithProviders(
+        <NewRobotForm teams={[TEAM]} canMakeExample={false} />,
+        client()
+    );
     expect(
         screen.getByRole("button", { name: "Create" }).hasAttribute("disabled")
     ).toBe(true);
@@ -140,6 +157,16 @@ it("makes a robot, then shows its key and page", async () => {
     expect(mocks.navigate).toHaveBeenCalledWith({
         to: "/studio/$studioId",
         params: { studioId: "new" }
+    });
+});
+
+it("makes an example for no team", async () => {
+    mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
+    renderWithProviders(<NewRobotForm teams={[]} canMakeExample />, client());
+    await userEvent.type(screen.getByLabelText("Name"), "Reefscape");
+    await userEvent.click(screen.getByRole("button", { name: "Create" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/studios", {
+        body: { teamId: undefined, name: "Reefscape" }
     });
 });
 

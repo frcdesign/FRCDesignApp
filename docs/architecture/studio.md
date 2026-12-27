@@ -15,6 +15,8 @@ command that publishes to it.
   finished scenes, reports and picture.
 - Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
   team's. Its creator, while on the team, and the team's admins change it.
+- A robot with no team is an example, listed for everyone. Only the app's owner
+  adds or changes one.
 - A robot is seen by its team, by everyone while it's public, and by whoever has
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.

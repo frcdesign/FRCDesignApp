@@ -8,6 +8,7 @@ import {
 } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
+import { AccessLevel } from "../auth/access-level";
 import { EventType } from "../analytics/usage";
 import { Program, TeamRole } from "../teams/contract";
 import type {
@@ -229,6 +230,44 @@ describe("a robot", () => {
 
         await settings("maker", id, { isPublic: false });
         expect((await listFor("outsider")).shared).toEqual([]);
+    });
+
+    it("is an example for everyone when it's no team's", async () => {
+        const owner = createTestApp({
+            userId: "owner",
+            accessLevel: AccessLevel.OWNER
+        });
+        const make = (app: typeof owner) =>
+            app.request(
+                "/api/studios",
+                jsonRequest("POST", { name: "Example" }),
+                env
+            );
+        const listFor = async (app: typeof owner): Promise<StudiosOut> =>
+            (await app.request("/api/studios", {}, env)).json();
+
+        expect((await make(as("maker"))).status).toBe(403);
+        const { id, uploadKey }: UploadKeyOut = await (
+            await make(owner)
+        ).json();
+        expect((await listFor(owner)).examples).toHaveLength(1);
+        expect((await listFor(as("outsider"))).examples).toEqual([]);
+
+        await publish(uploadKey);
+        const { mine, examples, shared } = await listFor(as("outsider"));
+        expect(examples.map((each) => each.id)).toEqual([id]);
+        expect([...mine, ...shared]).toEqual([]);
+        expect(await status("outsider", `/studios/${id}`)).toBe(200);
+        expect((await settings("admin", id, { name: "Mine" })).status).toBe(
+            403
+        );
+        const hidden = await owner.request(
+            `/api/studios/${id}/settings`,
+            jsonRequest("POST", { isPublic: false }),
+            env
+        );
+        expect(hidden.status).toBe(200);
+        expect(await status("outsider", `/studios/${id}`)).toBe(404);
     });
 
     it("is changed only by whoever made it and the team's admins", async () => {

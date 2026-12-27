@@ -48,7 +48,7 @@ function RobotName(props: RobotProps): ReactNode {
         <Text truncate>
             {studio.name}{" "}
             <Text span inherit c={StatusColor.DIMMED}>
-                {teamLabel(studio.team)}
+                {studio.team ? teamLabel(studio.team) : m.studioExample()}
             </Text>
         </Text>
     );

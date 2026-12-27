@@ -1720,6 +1720,8 @@
     "studioLoading": "Loading robots...",
     "studioLoadFailed": "Failed to load robots.",
     "studioYours": "Your robots",
+    "studioExample": "Example",
+    "studioExamples": "Example robots",
     "studioPublicRobots": "Public robots",
     "studioNoRobots": "No robots yet",
     "studioNoTeam": "You aren't on a team yet.",

@@ -9,23 +9,38 @@ import { m } from "../../../paraglide/messages";
 import { openUploadKey } from "../open-upload-key";
 import { useCreateStudioMutation } from "../queries";
 
+/** Stands for no team in the picker. */
+const EXAMPLE = "example";
+
 interface NewRobotFormProps {
-    /** At least one. */
+    /** At least one, unless it can be an example. */
     teams: MyTeam[];
+    canMakeExample: boolean;
 }
 
 export function NewRobotForm(props: NewRobotFormProps): ReactNode {
-    const { teams } = props;
+    const { teams, canMakeExample } = props;
     const modal = useAppModal();
     const navigate = useNavigate();
     const create = useCreateStudioMutation();
     const [name, setName] = useState("");
-    const [teamId, setTeamId] = useState(teams[0].id);
+    const [teamId, setTeamId] = useState(teams[0]?.id ?? EXAMPLE);
+
+    const choices = teams.map(({ id, first }) => ({
+        value: id,
+        label: teamLabel(first)
+    }));
+    if (canMakeExample) {
+        choices.push({ value: EXAMPLE, label: m.studioExample() });
+    }
 
     const submit = (event: SubmitEvent) => {
         event.preventDefault();
         create.mutate(
-            { teamId, name: name.trim() },
+            {
+                teamId: teamId === EXAMPLE ? undefined : teamId,
+                name: name.trim()
+            },
             {
                 onSuccess: ({ id, uploadKey }) => {
                     modal.close();
@@ -49,15 +64,12 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                     onChange={(event) => setName(event.currentTarget.value)}
                     data-autofocus
                 />
-                {teams.length > 1 && (
+                {choices.length > 1 && (
                     <Select
                         label={m.studioTeam()}
                         value={teamId}
                         onChange={(value) => value && setTeamId(value)}
-                        data={teams.map(({ id, first }) => ({
-                            value: id,
-                            label: teamLabel(first)
-                        }))}
+                        data={choices}
                         allowDeselect={false}
                     />
                 )}

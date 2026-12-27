@@ -40,7 +40,8 @@ export interface StudioManifest {
 export interface StudioSummary {
     id: string;
     name: string;
-    team: FirstTeam;
+    /** Absent for an example, which is nobody's. */
+    team?: FirstTeam;
     isPublic: boolean;
     /** Absent until it's first published. */
     published?: { at: string } & Omit<StudioManifest, "documents">;
@@ -50,6 +51,8 @@ export interface StudioSummary {
 export interface StudiosOut {
     /** The caller's teams', the last changed first. */
     mine: StudioSummary[];
+    /** Robots anyone can learn from, which are no team's. */
+    examples: StudioSummary[];
     /** Every other team's public ones. */
     shared: StudioSummary[];
 }
@@ -65,7 +68,8 @@ export interface StudioOut extends StudioSummary {
 }
 
 export interface CreateStudioIn {
-    teamId: string;
+    /** Absent makes an example, which only the app's owner can. */
+    teamId?: string;
     name: string;
 }
 

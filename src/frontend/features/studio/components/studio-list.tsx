@@ -12,6 +12,7 @@ import {
 import { PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import { AccessLevel } from "@backend/features/auth/access-level";
 import type { StudioSummary } from "@backend/features/studio/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import {
@@ -27,16 +28,18 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
+import { useAccessData } from "../../auth/access-level";
 import { useTeamContextQuery } from "../../teams/queries";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useStudiosQuery } from "../queries";
 
 const PICTURE_HEIGHT = 200;
 
-/** Your teams' robots, then everyone's public ones. */
+/** Your teams' robots, then the examples, then everyone's public ones. */
 export function StudioList(): ReactNode {
     const studiosQuery = useStudiosQuery();
     const teamsQuery = useTeamContextQuery();
+    const { maxAccessLevel } = useAccessData();
     if (studiosQuery.isPending || teamsQuery.isPending) {
         return <PageLoading title={m.studioLoading()} />;
     }
@@ -48,10 +51,14 @@ export function StudioList(): ReactNode {
             />
         );
     }
-    const { mine, shared } = studiosQuery.data;
+    const { mine, examples, shared } = studiosQuery.data;
     const teams = teamsQuery.data?.teams ?? [];
+    const isOwner = maxAccessLevel === AccessLevel.OWNER;
     const newRobot = (
-        <Button leftSection={<PlusIcon />} onClick={() => openNewRobot(teams)}>
+        <Button
+            leftSection={<PlusIcon />}
+            onClick={() => openNewRobot(teams, isOwner)}
+        >
             {m.studioNewRobot()}
         </Button>
     );
@@ -60,7 +67,8 @@ export function StudioList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.studioYours()}</Title>
-                    {mine.length > 0 && teams.length > 0 && newRobot}
+                    {(isOwner || (mine.length > 0 && teams.length > 0)) &&
+                        newRobot}
                 </Group>
                 {teams.length === 0 ? (
                     <SectionNotice
@@ -72,12 +80,18 @@ export function StudioList(): ReactNode {
                     <SectionNotice
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.studioNoRobots()}
-                        action={newRobot}
+                        action={!isOwner && newRobot}
                     />
                 ) : (
                     <StudioCards studios={mine} isOwn />
                 )}
             </Stack>
+            {examples.length > 0 && (
+                <Stack>
+                    <Title order={3}>{m.studioExamples()}</Title>
+                    <StudioCards studios={examples} />
+                </Stack>
+            )}
             {shared.length > 0 && (
                 <Stack>
                     <Title order={3}>{m.studioPublicRobots()}</Title>
@@ -144,7 +158,7 @@ function StudioCard(props: StudioCardProps): ReactNode {
                 </Text>
                 {isPublicShown && <Badge>{m.studioPublic()}</Badge>}
             </Group>
-            <Text c={StatusColor.DIMMED}>{teamLabel(team)}</Text>
+            {team && <Text c={StatusColor.DIMMED}>{teamLabel(team)}</Text>}
             <Text c={StatusColor.DIMMED}>
                 {published ? factsOf(published) : m.studioNotPublished()}
             </Text>
