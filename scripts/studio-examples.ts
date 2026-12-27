@@ -21,6 +21,11 @@ const EXAMPLES = [
         id: "reefscape",
         name: "Reefscape robot",
         file: "skill/plugin/frcdesign/skills/frc-parts/examples/robot/Robot.assembly.json"
+    },
+    {
+        id: "thrifty-elevator",
+        name: "Thrifty Bot elevator",
+        file: "skill/plugin/frcdesign/skills/frc-parts/examples/elevator/Elevator.assembly.json"
     }
 ];
 

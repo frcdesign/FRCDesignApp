@@ -177,7 +177,7 @@ it("shows the examples to somebody on no team", () => {
         },
         []
     );
-    screen.getByText("Example robots");
+    screen.getByText("Examples");
     screen.getByText("Robot a");
 });
 
