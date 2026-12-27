@@ -107,8 +107,16 @@ export function recordOf(
     return best;
 }
 
+const rows = new WeakMap<LibraryPart, readonly Row[]>();
+
 /** Everything the part is made in, less what's typed in. */
-export function rowsOf({ entry, studio }: Part): Row[] {
+export function rowsOf(part: Part): readonly Row[] {
+    const known = rows.get(part.entry) ?? madeRows(part);
+    rows.set(part.entry, known);
+    return known;
+}
+
+function madeRows({ entry, studio }: Part): Row[] {
     const made = new Map(
         entry.records.map((record) => [keyOf(record.values), record.locked])
     );

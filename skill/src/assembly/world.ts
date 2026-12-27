@@ -1,5 +1,5 @@
 import type { Units } from "./file.ts";
-import { cornersAt } from "./footprint.ts";
+import { spanAt } from "./footprint.ts";
 import {
     add,
     dot,
@@ -38,9 +38,7 @@ function roundsAt(rounds: readonly Round[], at: Frame): Round[] {
 
 export function worldOf(part: Part, at: Frame): World {
     const { mesh } = part.model.geometry;
-    return laidOut(part, at, spanOf(cornersAt(mesh, at)), () =>
-        placed(mesh, at)
-    );
+    return laidOut(part, at, spanAt(mesh, at), () => placed(mesh, at));
 }
 
 /** Its triangles are only placed once something asks for them: most parts are never near enough to another to need it. */
@@ -62,18 +60,6 @@ function laidOut(
             return (body ??= place());
         }
     };
-}
-
-function spanOf(corners: readonly Vec3[]): [Vec3, Vec3] {
-    const least: Vec3 = [Infinity, Infinity, Infinity];
-    const most: Vec3 = [-Infinity, -Infinity, -Infinity];
-    for (const corner of corners) {
-        for (let axis = 0; axis < 3; axis++) {
-            least[axis] = Math.min(least[axis], corner[axis]);
-            most[axis] = Math.max(most[axis], corner[axis]);
-        }
-    }
-    return [least, most];
 }
 
 export function boxOf({ root: { box } }: Placed): [Vec3, Vec3] {
@@ -123,8 +109,15 @@ export function isSame(a: Frame, b: Frame): boolean {
 }
 
 export function near(a: Pick<World, "box">, b: Pick<World, "box">): boolean {
-    return [0, 1, 2].every(
-        (i) => a.box[0][i] <= b.box[1][i] && b.box[0][i] <= a.box[1][i]
+    const [least, most] = a.box;
+    const [from, to] = b.box;
+    return (
+        least[0] <= to[0] &&
+        from[0] <= most[0] &&
+        least[1] <= to[1] &&
+        from[1] <= most[1] &&
+        least[2] <= to[2] &&
+        from[2] <= most[2]
     );
 }
 

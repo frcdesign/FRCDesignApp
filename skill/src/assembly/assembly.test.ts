@@ -54,6 +54,8 @@ vi.setConfig({ testTimeout: 60_000 });
 const ROOT = resolve(import.meta.dirname, "../../..");
 let library: PartLibrary;
 let loader: Loader;
+/** As the check command loads them. */
+let measuring: Loader;
 let folder: string;
 
 beforeAll(async () => {
@@ -81,6 +83,7 @@ beforeAll(async () => {
         loadGeometryKernel()
     ]);
     loader = new Loader(library);
+    measuring = new Loader(library, { isDrawn: false });
 }, 120_000);
 
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
@@ -882,7 +885,7 @@ it.each(
             .map((file) => [folder, file])
     )
 )("the example %s's %s is sound", (folder, file) => {
-    const example = loader.load(join(EXAMPLES, folder, file));
+    const example = measuring.load(join(EXAMPLES, folder, file));
     expect(allOf(example)).toEqual([]);
 });
 

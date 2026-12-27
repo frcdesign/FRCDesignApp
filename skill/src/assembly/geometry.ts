@@ -78,7 +78,7 @@ export function geometryOf(
                     .reduce(add);
                 normals.push(...scale(sum, 1 / (norm(sum) || 1)));
             }
-            const surface = solids.surface(face);
+            const surface = solids.unsided(face);
             if (surface.type !== "cylinder" || !points.length) continue;
             const origin = scale(surface.origin, 1000);
             const axis = upward(surface.axis);
