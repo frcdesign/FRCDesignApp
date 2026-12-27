@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { dirname, relative, resolve } from "node:path";
+import { isBattery } from "./electronics.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
 import { isLaterLink, isLink } from "./energy-chains.ts";
@@ -94,6 +95,7 @@ export function toScene(
                 id,
                 entry: entry.id,
                 category: categoryOf(part),
+                ...(isBattery(part) && { isBattery: true }),
                 modified: modificationOf(part),
                 model: index,
                 placed: Object.fromEntries(

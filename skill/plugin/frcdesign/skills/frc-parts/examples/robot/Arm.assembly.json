@@ -4,53 +4,106 @@
     "units": "in",
     "kind": "mechanism",
     "parts": {
-        "Pivot Shaft": {
+        "Pivot Pipe": {
             "shape": "shaft",
-            "stock": "WCP-2022",
-            "length": 4.02,
-            "at": [0, 0, 0.03]
-        },
-        "Shaft Collar": {
-            "part": "shaftHardware/collar",
-            "choices": {
-                "outside": "OD_2"
+            "profile": "round",
+            "across": 1.5,
+            "bore": 1.375,
+            "length": 5.95,
+            "material": "aluminum",
+            "buy": {
+                "name": "1.5 in OD x 1.375 in ID Aluminum Round Tube",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-1272",
+                "url": "https://wcproducts.com/products/wcp-1272"
             },
-            "on": "Pivot Shaft",
-            "at": [0, 0, 0.532],
-            "fixedTo": ["Pivot Shaft"]
+            "at": [0, 0, -1.92]
         },
-        "Front Shaft Collar": {
-            "part": "shaftHardware/collar",
-            "choices": {
-                "outside": "OD_2"
-            },
-            "on": "Pivot Shaft",
-            "at": [0, 0, 1.1179],
-            "fixedTo": ["Pivot Shaft"]
+        "Pivot Sleeve": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.515,
+            "length": 3.21,
+            "material": "PETG",
+            "category": "print",
+            "on": "Pivot Pipe",
+            "fixedTo": ["Pivot Pipe"],
+            "at": [0, 0, 0.17]
+        },
+        "Gearbox Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.515,
+            "length": 0.284,
+            "material": "PETG",
+            "category": "print",
+            "on": "Pivot Pipe",
+            "fixedTo": ["Pivot Pipe"],
+            "at": [0, 0, 3.568]
         },
         "Back Arm Spacer": {
             "shape": "shaft",
             "profile": "round",
-            "across": 1.6,
-            "bore": 1.4,
+            "across": 1.66,
+            "bore": 1.515,
+            "length": 0.5,
             "material": "PETG",
             "category": "print",
-            "on": "Pivot Shaft",
-            "fixedTo": ["Pivot Shaft"],
-            "length": 0.218,
-            "at": [0, 0, 1.682]
+            "on": "Pivot Pipe",
+            "fixedTo": ["Pivot Pipe"],
+            "at": [0, 0, 3.97]
         },
-        "Front Arm Spacer": {
+        "Arm Spacer": {
             "shape": "shaft",
             "profile": "round",
-            "across": 1.6,
-            "bore": 1.4,
+            "across": 2,
+            "bore": 1.515,
+            "length": 1.0,
             "material": "PETG",
             "category": "print",
-            "on": "Pivot Shaft",
-            "fixedTo": ["Pivot Shaft"],
-            "length": 0.496,
-            "at": [0, 0, 2.022]
+            "on": "Pivot Pipe",
+            "fixedTo": ["Pivot Pipe"],
+            "at": [0, 0, 4.72]
+        },
+        "Pivot Back Cap": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": { "wall": 0.697 },
+            "holes": { "bolt": { "at": [0, 0], "diameter": 0.266 } },
+            "at": [0, 0, -2.188],
+            "fixedTo": ["Pivot Pipe"]
+        },
+        "Pivot Front Cap": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": { "wall": 0.697 },
+            "holes": { "bolt": { "at": [0, 0], "diameter": 0.266 } },
+            "at": [0, 0, 4.05],
+            "fixedTo": ["Pivot Pipe"]
+        },
+        "Pivot Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_7"
+            },
+            "on": "Pivot Back Cap.bolt.back"
+        },
+        "Pivot Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Pivot Front Cap.bolt"
         },
         "Back Plate": {
             "shape": "plate",
@@ -58,25 +111,12 @@
             "material": "aluminum",
             "outline": {
                 "wall": 0.3,
-                "links": [
-                    ["pivot", "clamp", "sprocket", [0, 0, 2], "tube", "bolts"]
-                ]
+                "links": [["pivot", "sprocket", [0, 0, 2], "tube", "bolts"]]
             },
             "holes": {
                 "pivot": {
                     "at": [0, 0],
-                    "diameter": 1.42
-                },
-                "clamp": {
-                    "at": [
-                        [0.5, 0.866],
-                        [0, 1],
-                        [-0.5, 0.866],
-                        [-0.5, -0.866],
-                        [0, -1],
-                        [0.5, -0.866]
-                    ],
-                    "diameter": 0.201
+                    "diameter": 1.51
                 },
                 "tube": {
                     "at": [
@@ -92,8 +132,7 @@
                         [-1.0, -1.7321],
                         [1.0, -1.7321]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 },
                 "bolts": {
                     "at": [
@@ -110,7 +149,8 @@
                 "rib": 0.25,
                 "corner": 0.1875
             },
-            "at": [0, 0, 2.55]
+            "at": [0, 0, 2.55],
+            "fixedTo": ["Pivot Pipe"]
         },
         "Arm Sprocket": {
             "part": "sprockets/sprocket",
@@ -120,6 +160,7 @@
                 "bore": "HXL",
                 "teeth": "T60_ALUMINUM"
             },
+            "modified": "Bored to 1.5 in",
             "at": [0, 0, 1.991]
         },
         "Sprocket Spacers": {
@@ -138,10 +179,19 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_875"
+                "length": "IN_1_125"
             },
             "on": "Back Plate.sprocket.back",
             "at": [0, 0, 0.618]
+        },
+        "Sprocket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.sprocket"
         },
         "Front Plate": {
             "shape": "plate",
@@ -149,23 +199,12 @@
             "material": "aluminum",
             "outline": {
                 "wall": 0.3,
-                "links": [["pivot", "clamp", [0, 0, 1.4], "tube", "bolts"]]
+                "links": [["pivot", [0, 0, 1.2], "tube", "bolts"]]
             },
             "holes": {
                 "pivot": {
                     "at": [0, 0],
-                    "diameter": 1.42
-                },
-                "clamp": {
-                    "at": [
-                        [0.5, 0.866],
-                        [0, 1],
-                        [-0.5, 0.866],
-                        [-0.5, -0.866],
-                        [0, -1],
-                        [0.5, -0.866]
-                    ],
-                    "diameter": 0.201
+                    "diameter": 1.51
                 },
                 "tube": {
                     "at": [
@@ -187,33 +226,15 @@
                 "wall": 0.25,
                 "tab": 0.2,
                 "rib": 0.25,
-                "corner": 0.1875
+                "corner": 0.1875,
+                "ribs": [
+                    ["tube#1", "tube#2"],
+                    ["tube#1", "pivot"],
+                    ["tube#2", "pivot"]
+                ]
             },
-            "at": [0, 0, 3.8]
-        },
-        "Back Collar": {
-            "partNumber": "WCP-2208",
-            "on": "Pivot Shaft",
-            "at": [0, 0, 3.02],
-            "fixedTo": ["Pivot Shaft"]
-        },
-        "Front Collar": {
-            "partNumber": "WCP-2208",
-            "on": "Pivot Shaft",
-            "at": [0, 0, 3.52],
-            "fixedTo": ["Pivot Shaft"],
-            "flip": true
-        },
-        "Collar Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_625"
-            },
-            "on": ["Back Plate.clamp.back", "Front Plate.clamp"]
+            "at": [0, 0, 3.8],
+            "fixedTo": ["Pivot Pipe"]
         },
         "Tube": {
             "shape": "tube",
@@ -231,22 +252,27 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [-0.9325, -0.5],
-                [0.9325, -0.5],
-                [0.9325, 0.3],
-                [-0.9325, 0.3]
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [0.8, -0.9325],
+                [0.8, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
-                        [-0.5, 0],
-                        [0.5, 0]
+                        [0.5, -0.5],
+                        [0.5, 0.5]
                     ],
                     "diameter": 0.201
                 }
             },
-            "at": [0, 1.9, 2.8675]
+            "at": [0, 1.4, 2.8675],
+            "zAxis": [0, 0, 1],
+            "xAxis": [0, 1, 0]
         },
         "Claw End Block": {
             "shape": "plate",
@@ -255,21 +281,24 @@
             "color": "#4dd188",
             "thickness": 1.865,
             "outline": [
-                [-0.3, -0.4325],
-                [0.5, -0.4325],
-                [0.5, 0.4325],
-                [-0.3, 0.4325]
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [0.8, -0.4325],
+                [0.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
-                    "at": [0, 0],
+                    "at": [0.5, 0],
                     "diameter": 0.201
                 }
             },
-            "at": [-0.9325, 13.4, 3.3],
+            "at": [-0.9325, 13.9, 3.3],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
+            "xAxis": [0, -1, 0]
         },
         "Tube Screws": {
             "part": "fasteners/screw",
@@ -327,36 +356,6 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#1", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#2", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#3", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#4", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#5", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#6", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
             "parts": ["Tube Screws#1", "Arm Sprocket"],
             "why": "They go in before the sprocket"
         },
@@ -369,6 +368,17 @@
             "check": "chain-run",
             "parts": ["Arm Sprocket"],
             "why": "Its chain comes from the gearbox, so it's in Robot"
+        },
+        {
+            "check": "single-screw",
+            "parts": ["Pivot Back Cap", "Pivot Front Cap"],
+            "why": "It's round, and turns with the pivot anyway"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Pivot Pipe", "Arm Sprocket"],
+            "why": "That's bored out for the pipe",
+            "state": "e0e77591"
         }
     ]
 }

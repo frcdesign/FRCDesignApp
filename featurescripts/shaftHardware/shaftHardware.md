@@ -66,7 +66,8 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
 - A hub (`buildHub`) has its flange above the origin, and its boss below, in its tube. A roller hub also has a raised ring
   for a bearing's inner race; a roller sleeve has a bearing's seat, and a recess for its flange.
 - A collar (`buildCollar`) and a spacer are centered on the origin. A collar is two halves, joined across their gap by the
-  shanks of its two clamping screws, so it's one part.
+  shanks of its two clamping screws, so it's one part. Its side is open to each screw's head on one half, and to its
+  tapped hole on the other (`clampingScrewTools`).
 - The motion block (`buildMotionBlock`) has its tube's face at the origin, and a pad at each corner below, past the tube's
   edges: a 2 in tube along X, or a 1 in one along Y. Its bearing's recess is in that face.
 - The box tube mount (`buildTubeMount`) has its tube's end at the origin, its plug below, and its shaft along Y above. Its
@@ -93,6 +94,8 @@ Assumed (`TODO: assumed` in the source):
   printed bushings and HXL pulleys are SLS.
 - The MotionX spacers' holes: WCP says only that they have the MotionX pattern. They're put where its 2-1/2 in HXL collar
   has them.
+- Where the collars' clamping screws' heads and ends are, and how wide their pockets are: WCP's drawings leave them out,
+  though its pictures show them.
 - The collars' and blocks' material, and the roller hubs' and sleeves' alloy (WCP says aluminum): Aluminum - 6061.
 - How deep the box tube mount's holes in its narrow faces go. They stop short of the ones across it.
 
@@ -101,7 +104,7 @@ Left out:
 - The MotionX spacers' nut pockets, whose size isn't published.
 - The pockets in the motion block's back and the box tube mount's head, whose depths the drawings don't give, so both
   weigh more here than they should.
-- The collars' screws' heads, the roller sleeves' shallow relief behind the bearing, small edge chamfers, and engraving.
+- The roller sleeves' shallow relief behind the bearing, small edge chamfers, and engraving.
 - WCP-2030, WCP-2031, WCP-2033 and WCP-2034 (stub roller hubs), and WCP-2599 and WCP-2773 (SLS roller sleeves): no
   drawing of them was found.
 - WCP-2024, WCP-2025 and WCP-2026 (more motion blocks): in WCP's docs, but not in its store.

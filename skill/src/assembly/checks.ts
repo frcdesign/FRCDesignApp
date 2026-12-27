@@ -33,8 +33,8 @@ import {
     isLink,
     type LinkPart
 } from "./energy-chains.ts";
-import { checkElectronics, checkWireRoom } from "./electronics.ts";
-import { isMockup, isSpringStrip } from "./category.ts";
+import { checkElectronics, checkWireRoom, isBattery } from "./electronics.ts";
+import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import {
@@ -47,11 +47,13 @@ import {
     checkPlateJoins,
     checkPlateSizes,
     checkPlugs,
+    checkPocketed,
     checkPockets,
     checkPrintedGearboxes,
     checkPrints,
     checkTubeEnds
 } from "./made-parts.ts";
+import { checkCollars, checkNutSides, checkTapped } from "./hardware.ts";
 import { checkBalance } from "./balance.ts";
 import { checkOutside } from "./outside.ts";
 import { checkRetention } from "./retention.ts";
@@ -70,7 +72,7 @@ import {
 import { checkMotors, motorScrewsIn } from "./motors.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
-import { checkRunFit } from "./runs.ts";
+import { checkRunFit, checkTensioners } from "./runs.ts";
 import {
     checkShafts,
     checkShaftSpans,
@@ -152,12 +154,16 @@ export function check(whole: Assembly): Report {
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
     checkShaftSpans(turning, file.units, findings);
-    checkCrushBlocks(fastened, findings);
+    checkCrushBlocks(worlds, fastened, findings);
+    checkCollars(worlds, findings);
+    checkNutSides(assembly, worlds, fastened, findings);
+    checkTapped(worlds, fastened, findings);
     checkToolAccess(assembly, worlds, fastened, findings);
     checkParts(assembly, worlds, findings);
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
+    checkTensioners(assembly, worlds, findings);
     checkEnergyChains(assembly, findings);
     checkArms(assembly, worlds, joints, findings);
     checkJackshafts(assembly, worlds, file.units, findings);
@@ -177,6 +183,7 @@ export function check(whole: Assembly): Report {
     checkMotors(assembly, worlds, findings);
     checkPrintedGearboxes(worlds, findings);
     checkPockets(assembly, findings);
+    checkPocketed(worlds, findings);
     checkStandoffs(fastened, turning, findings);
     for (const { id, around, run } of assembly.runs) {
         const [own] = worlds.filter(({ part }) => part.id === id);
@@ -982,6 +989,14 @@ function isOnBearings({ entry: { entry } }: Part): boolean {
     return "seats" in entry && entry.seats !== undefined;
 }
 
+/** Whether one is the end of the other's cable, drawn apart from it. */
+function isOneCable(...pair: [Part, Part]): boolean {
+    const runs = pair.map(({ entry: { entry } }) =>
+        "around" in entry && entry.type === "cable" ? entry : undefined
+    );
+    return runs.every(Boolean) && runs.some((run) => run?.ends);
+}
+
 /** Whether two parts mesh, so their teeth overlapping means nothing, and what's wrong with how far apart they are. */
 function meshing(
     a: World,
@@ -1045,6 +1060,7 @@ function checkOverlaps(
             for (let k = i + 1; k < worlds.length; k++) {
                 const [a, b] = [worlds[i], worlds[k]];
                 if (!near(a, b) || settled.has(a, b)) continue;
+                if (isOneCable(a.part, b.part)) continue;
                 const key = pairKey(a, b);
                 if (welded.has(key) || reported.has(key)) continue;
                 if (pose !== "start") {
@@ -1077,17 +1093,26 @@ function checkOverlaps(
                     if (reported.has(both)) continue;
                     reported.add(both);
                 }
+                const change = changeTo(a.part) ?? changeTo(b.part);
                 findings.push({
                     check: "overlap",
-                    severity: "error",
+                    severity: change ? "consideration" : "error",
                     parts: names,
                     message: `${listed(names)} overlap${pose === "start" ? "" : ` in ${pose}`}.`,
+                    ...(change && {
+                        fix: `Check that "${change}" makes the room.`
+                    }),
                     atMm: at,
                     ...(pose === "start" ? {} : { pose })
                 });
             }
         }
     }
+}
+
+/** What the team does to a bought part whose shape is as it's sold, before that. */
+function changeTo(part: Part): string | undefined {
+    return "shape" in part.entry.entry ? undefined : modificationOf(part);
 }
 
 /** Whether all that's changed between a bearing and another part is a turn around the bearing's axis. */
@@ -1317,10 +1342,9 @@ function checkMass(
                 .map(({ entry }) => entry.id)
         )
     ];
-    const massGrams = parts.reduce(
-        (sum, { model }) => sum + (model.massGrams ?? 0),
-        0
-    );
+    const massGrams = parts
+        .filter((part) => !isBattery(part))
+        .reduce((sum, { model }) => sum + (model.massGrams ?? 0), 0);
     const { massLb, massKg } = file.limits ?? {};
     const most = massKg !== undefined ? massKg * 1000 : massLb && massLb * LB;
     const say = (grams: number) =>

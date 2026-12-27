@@ -283,74 +283,6 @@
                 "type": "NYLOCK"
             },
             "on": "Main Breaker.mounts"
-        },
-        "Light Bracket": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "thickness": 2.25,
-            "corner": 0.1,
-            "at": [13, -1.625, 0],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0],
-            "outline": [
-                [-0.35, 2],
-                [0, 2],
-                [0, 6],
-                [-2.5, 6],
-                [-2.5, 5.65],
-                [-1.6, 5.65],
-                [-0.35, 4.3]
-            ],
-            "drilled": {
-                "rail": {
-                    "at": [
-                        [-0.35, 2.25, 0.375],
-                        [-0.35, 3.25, 0.375],
-                        [-0.35, 2.25, 1.875],
-                        [-0.35, 3.25, 1.875]
-                    ],
-                    "zAxis": [-1, 0, 0],
-                    "depth": 0.35,
-                    "diameter": 0.201
-                },
-                "light": {
-                    "at": [-1.25, 6, 1.125],
-                    "zAxis": [0, 1, 0],
-                    "depth": 0.35,
-                    "diameter": 0.886
-                }
-            }
-        },
-        "Light Bracket Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1_625"
-            },
-            "on": "Light Bracket.rail"
-        },
-        "Light Bracket Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": [
-                "Right Rail.right1#16",
-                "Right Rail.right3#16",
-                "Right Rail.right1#13",
-                "Right Rail.right3#13"
-            ]
-        },
-        "Robot Signal Light": {
-            "partNumber": "am-3583",
-            "on": "Light Bracket.light",
-            "fixedTo": ["Light Bracket"]
         }
     },
     "folders": {
@@ -367,7 +299,6 @@
         ["Electronics/Power Distribution Hub", "Front Right Module"],
         ["Electronics/Power Distribution Hub", "Back Left Module"],
         ["Electronics/Power Distribution Hub", "Back Right Module"],
-        ["Electronics/SystemCore", "Robot Signal Light"],
         [
             "Electronics/Battery",
             "Main Breaker",
@@ -398,6 +329,11 @@
             "parts": ["Electronics/Battery"],
             "why": "The elevator takes the room it would lie in",
             "state": "68f5056a"
+        },
+        {
+            "check": "electronics",
+            "parts": [],
+            "why": "It's at the top of the elevator, where more people can see it"
         }
     ]
 }

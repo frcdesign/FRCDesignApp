@@ -73,15 +73,12 @@
             "firstHole": 0.5,
             "holes": {
                 "access": {
-                    "face": "+z",
+                    "face": "-y",
                     "at": [
-                        [30.5, 0],
-                        [31.5, 0],
-                        [33, 0],
-                        [34, 0]
+                        [19.5, -0.5],
+                        [19.5, 0.5]
                     ],
-                    "diameter": 0.4,
-                    "through": false
+                    "diameter": 0.4
                 }
             }
         },
@@ -94,7 +91,7 @@
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 1, 0]
         },
-        "Left Bottom Front Gusset Rivet": {
+        "Left Bottom Front Gusset Rivets": {
             "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
@@ -104,14 +101,22 @@
                 "grip": "GRIP_1_4"
             },
             "on": [
-                "Left Bottom Front Gusset.holes.back#1",
-                "Left Bottom Front Gusset.holes.back#2",
-                "Left Bottom Front Gusset.holes.back#3",
-                "Left Bottom Front Gusset.holes.back#4",
-                "Left Bottom Front Gusset.holes.back#5",
                 "Left Bottom Front Gusset.holes.back#8",
                 "Left Bottom Front Gusset.holes.back#9"
             ]
+        },
+        "Left Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Bottom Front Gusset.holes.back#3",
+                "Left Bottom Front Gusset.holes.back#5"
+            ],
+            "turn": 30
         },
         "Left Bottom Front Gusset Screw": {
             "part": "fasteners/screw",
@@ -133,7 +138,7 @@
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 1, 0]
         },
-        "Left Bottom Back Gusset Rivet": {
+        "Left Bottom Back Gusset Rivets": {
             "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
@@ -143,13 +148,22 @@
                 "grip": "GRIP_1_4"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#1",
-                "Left Bottom Back Gusset.holes#2",
-                "Left Bottom Back Gusset.holes#3",
-                "Left Bottom Back Gusset.holes#4",
-                "Left Bottom Back Gusset.holes#5",
                 "Left Bottom Back Gusset.holes#8",
                 "Left Bottom Back Gusset.holes#9"
+            ]
+        },
+        "Left Gusset Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": [
+                "Left Bottom Back Gusset.holes#3",
+                "Left Bottom Back Gusset.holes#5"
             ]
         },
         "Left Bottom Back Gusset Screw": {
@@ -200,48 +214,74 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [-0.9325, -0.4],
-                [0.9325, -0.4],
-                [0.9325, 0.4],
-                [-0.9325, 0.4]
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [3.3, -0.9325],
+                [3.3, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
             ],
-            "corner": 0.05,
             "holes": {
-                "bolts": {
+                "block": {
                     "at": [
-                        [-0.5, -0.1],
-                        [0.5, -0.1]
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "plate": {
+                    "at": [
+                        [2, -0.5],
+                        [2, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
                     ],
                     "diameter": 0.201
                 }
             },
-            "at": [-6.9325, 0, 39.1],
+            "at": [-6.9325, 0, 39.5],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
+            "xAxis": [0, 0, -1]
         },
         "Left Top Bearing Plate": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
-            "at": [-6.0, 0, 37],
+            "at": [-7.0, 0, 37],
             "xAxis": [0, 1, 0],
-            "zAxis": [1, 0, 0]
+            "zAxis": [-1, 0, 0]
         },
-        "Left Top Bearing Plate Rivet": {
-            "part": "fasteners/rivet",
+        "Left Top Bearing Plate Screws": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_3_8"
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
             },
             "on": [
                 "Left Top Bearing Plate.holes#1",
                 "Left Top Bearing Plate.holes#3",
                 "Left Top Bearing Plate.holes#7",
                 "Left Top Bearing Plate.holes#9"
+            ]
+        },
+        "Left Top Bearing Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Upright.left1#71",
+                "Left Upright.left1#73",
+                "Left Upright.left3#71",
+                "Left Upright.left3#73"
             ]
         },
         "Left Top Bearing": {
@@ -269,25 +309,38 @@
             "choices": {
                 "hardwareType": "PLANETARY_PLATE"
             },
-            "at": [-7.995, 0, 0],
+            "at": [-8, 0, 0],
             "xAxis": [0, -1, 0],
             "zAxis": [0, 0, -1]
         },
-        "Left Planetary Plate Rivet": {
-            "part": "fasteners/rivet",
+        "Left Planetary Plate Bolts": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_3_8"
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
             },
             "on": [
-                "Left Planetary Plate.holes#1",
+                "Left Planetary Plate.holes#3",
                 "Left Planetary Plate.holes#5",
-                "Left Planetary Plate.holes#11",
-                "Left Planetary Plate.holes#15",
-                "Left Planetary Plate.holes#8"
+                "Left Planetary Plate.holes#13",
+                "Left Planetary Plate.holes#15"
+            ]
+        },
+        "Left Planetary Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Bottom Rail.left1#10",
+                "Bottom Rail.left1#8",
+                "Bottom Rail.left3#10",
+                "Bottom Rail.left3#8"
             ]
         },
         "Left Planetary Spacer": {
@@ -309,7 +362,7 @@
                 "stages": "STAGES_2",
                 "output": "HEX_BORE"
             },
-            "at": [-6.995, -2.7434, 1.3937],
+            "at": [-7, -2.7434, 1.3937],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "massKg": 0.549
@@ -333,12 +386,13 @@
         "Left Motor": {
             "part": "blockMotors/blockMotor",
             "choices": {
-                "motor": "NEO_2_0",
+                "motor": "KRAKEN_X60",
                 "spacer": "false",
                 "hasPinion": "false",
                 "pinionOffset": "0 in",
                 "pinionTeeth": "12",
-                "pinionLength": "0.75 in"
+                "pinionLength": "0.75 in",
+                "powerpoleBoard": "false"
             },
             "on": "Left Planetary.inputMateConnector",
             "flip": true,
@@ -351,6 +405,30 @@
             },
             "on": ["Left Upright.bottom1#66", "Left Upright.bottom1#68"]
         },
+        "Left Crossbar Strap": {
+            "shape": "plate",
+            "thickness": 0.1875,
+            "material": "aluminum",
+            "outline": [
+                [-0.375, -0.875],
+                [0.375, -0.875],
+                [0.375, 0.875],
+                [-0.375, 0.875]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, -0.5],
+                        [0, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-6.5, 1, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
         "Left Crossbar Screw": {
             "part": "fasteners/screw",
             "choices": {
@@ -358,11 +436,9 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_2_75",
-                "fullyThreaded": "false"
+                "length": "IN_5"
             },
-            "on": "Left Crossbar Spacer.bottom",
-            "at": [0, 0, 0.0625]
+            "on": "Left Crossbar Strap.bolts"
         },
         "Left Crossbar Nuts": {
             "part": "fasteners/nut",
@@ -372,6 +448,35 @@
                 "type": "NYLOCK"
             },
             "on": ["Crossbar.right1#1", "Crossbar.right3#1"]
+        },
+        "Left Crossbar End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [1.0, -0.9325],
+                [1.0, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-7.0, -3.3075, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
         },
         "Left Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
@@ -427,15 +532,12 @@
             "firstHole": 0.5,
             "holes": {
                 "access": {
-                    "face": "-z",
+                    "face": "-y",
                     "at": [
-                        [30.5, 0],
-                        [31.5, 0],
-                        [33, 0],
-                        [34, 0]
+                        [19.5, -0.5],
+                        [19.5, 0.5]
                     ],
-                    "diameter": 0.4,
-                    "through": false
+                    "diameter": 0.4
                 }
             }
         },
@@ -448,7 +550,7 @@
             "xAxis": [1, 0, 0],
             "zAxis": [0, -1, 0]
         },
-        "Right Bottom Front Gusset Rivet": {
+        "Right Bottom Front Gusset Rivets": {
             "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
@@ -458,14 +560,22 @@
                 "grip": "GRIP_1_4"
             },
             "on": [
-                "Right Bottom Front Gusset.holes#1",
-                "Right Bottom Front Gusset.holes#2",
-                "Right Bottom Front Gusset.holes#3",
-                "Right Bottom Front Gusset.holes#4",
-                "Right Bottom Front Gusset.holes#5",
                 "Right Bottom Front Gusset.holes#8",
                 "Right Bottom Front Gusset.holes#9"
             ]
+        },
+        "Right Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Right Bottom Front Gusset.holes#3",
+                "Right Bottom Front Gusset.holes#5"
+            ],
+            "turn": 30
         },
         "Right Bottom Front Gusset Screw": {
             "part": "fasteners/screw",
@@ -487,7 +597,7 @@
             "xAxis": [1, 0, 0],
             "zAxis": [0, -1, 0]
         },
-        "Right Bottom Back Gusset Rivet": {
+        "Right Bottom Back Gusset Rivets": {
             "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
@@ -497,13 +607,22 @@
                 "grip": "GRIP_1_4"
             },
             "on": [
-                "Right Bottom Back Gusset.holes.back#1",
-                "Right Bottom Back Gusset.holes.back#2",
-                "Right Bottom Back Gusset.holes.back#3",
-                "Right Bottom Back Gusset.holes.back#4",
-                "Right Bottom Back Gusset.holes.back#5",
                 "Right Bottom Back Gusset.holes.back#8",
                 "Right Bottom Back Gusset.holes.back#9"
+            ]
+        },
+        "Right Gusset Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": [
+                "Right Bottom Back Gusset.holes.back#3",
+                "Right Bottom Back Gusset.holes.back#5"
             ]
         },
         "Right Bottom Back Gusset Screw": {
@@ -554,48 +673,74 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [-0.9325, -0.4],
-                [0.9325, -0.4],
-                [0.9325, 0.4],
-                [-0.9325, 0.4]
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [3.3, -0.9325],
+                [3.3, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
             ],
-            "corner": 0.05,
             "holes": {
-                "bolts": {
+                "block": {
                     "at": [
-                        [-0.5, -0.1],
-                        [0.5, -0.1]
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "plate": {
+                    "at": [
+                        [2, -0.5],
+                        [2, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
                     ],
                     "diameter": 0.201
                 }
             },
-            "at": [6.0675, 0, 39.1],
+            "at": [6.0675, 0, 39.5],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
+            "xAxis": [0, 0, -1]
         },
         "Right Top Bearing Plate": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
-            "at": [6.0, 0, 37],
+            "at": [7.0, 0, 37],
             "xAxis": [0, 1, 0],
-            "zAxis": [-1, 0, 0]
+            "zAxis": [1, 0, 0]
         },
-        "Right Top Bearing Plate Rivet": {
-            "part": "fasteners/rivet",
+        "Right Top Bearing Plate Screws": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_3_8"
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
             },
             "on": [
                 "Right Top Bearing Plate.holes#1",
                 "Right Top Bearing Plate.holes#3",
                 "Right Top Bearing Plate.holes#7",
                 "Right Top Bearing Plate.holes#9"
+            ]
+        },
+        "Right Top Bearing Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Right Upright.left1#71",
+                "Right Upright.left1#73",
+                "Right Upright.left3#71",
+                "Right Upright.left3#73"
             ]
         },
         "Right Top Bearing": {
@@ -623,25 +768,38 @@
             "choices": {
                 "hardwareType": "PLANETARY_PLATE"
             },
-            "at": [7.495, 0, 0],
+            "at": [8, 0, -0.236],
             "xAxis": [0, -1, 0],
-            "zAxis": [0, 0, -1]
+            "zAxis": [0, 0, 1]
         },
-        "Right Planetary Plate Rivet": {
-            "part": "fasteners/rivet",
+        "Right Planetary Plate Bolts": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_3_8"
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
             },
             "on": [
-                "Right Planetary Plate.holes#1",
-                "Right Planetary Plate.holes#3",
-                "Right Planetary Plate.holes#11",
-                "Right Planetary Plate.holes#13",
-                "Right Planetary Plate.holes#8"
+                "Right Planetary Plate.holes.back#3",
+                "Right Planetary Plate.holes.back#5",
+                "Right Planetary Plate.holes.back#13",
+                "Right Planetary Plate.holes.back#15"
+            ]
+        },
+        "Right Planetary Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Bottom Rail.left1#42",
+                "Bottom Rail.left1#44",
+                "Bottom Rail.left3#42",
+                "Bottom Rail.left3#44"
             ]
         },
         "Right Planetary Spacer": {
@@ -650,10 +808,10 @@
                 "hardwareType": "PLANETARY_SPACER"
             },
             "on": [
-                "Right Planetary Plate.gearbox.back#13",
-                "Right Planetary Plate.gearbox.back#16",
-                "Right Planetary Plate.gearbox.back#25",
-                "Right Planetary Plate.gearbox.back#28"
+                "Right Planetary Plate.gearbox#12",
+                "Right Planetary Plate.gearbox#15",
+                "Right Planetary Plate.gearbox#24",
+                "Right Planetary Plate.gearbox#27"
             ]
         },
         "Right Planetary": {
@@ -663,7 +821,7 @@
                 "stages": "STAGES_2",
                 "output": "HEX_BORE"
             },
-            "at": [6.995, -2.7434, 1.3937],
+            "at": [7, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "massKg": 0.549
@@ -678,21 +836,22 @@
                 "length": "IN_1"
             },
             "on": [
-                "Right Planetary Plate.gearbox#13",
-                "Right Planetary Plate.gearbox#16",
-                "Right Planetary Plate.gearbox#25",
-                "Right Planetary Plate.gearbox#28"
+                "Right Planetary Plate.gearbox.back#12",
+                "Right Planetary Plate.gearbox.back#15",
+                "Right Planetary Plate.gearbox.back#24",
+                "Right Planetary Plate.gearbox.back#27"
             ]
         },
         "Right Motor": {
             "part": "blockMotors/blockMotor",
             "choices": {
-                "motor": "NEO_2_0",
+                "motor": "KRAKEN_X60",
                 "spacer": "false",
                 "hasPinion": "false",
                 "pinionOffset": "0 in",
                 "pinionTeeth": "12",
-                "pinionLength": "0.75 in"
+                "pinionLength": "0.75 in",
+                "powerpoleBoard": "false"
             },
             "on": "Right Planetary.inputMateConnector",
             "flip": true,
@@ -705,6 +864,30 @@
             },
             "on": ["Right Upright.top1#66", "Right Upright.top1#68"]
         },
+        "Right Crossbar Strap": {
+            "shape": "plate",
+            "thickness": 0.1875,
+            "material": "aluminum",
+            "outline": [
+                [-0.375, -0.875],
+                [0.375, -0.875],
+                [0.375, 0.875],
+                [-0.375, 0.875]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, -0.5],
+                        [0, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.5, 1, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
         "Right Crossbar Screw": {
             "part": "fasteners/screw",
             "choices": {
@@ -712,11 +895,9 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_2_75",
-                "fullyThreaded": "false"
+                "length": "IN_5"
             },
-            "on": "Right Crossbar Spacer.bottom",
-            "at": [0, 0, 0.0625]
+            "on": "Right Crossbar Strap.bolts"
         },
         "Right Crossbar Nuts": {
             "part": "fasteners/nut",
@@ -726,6 +907,35 @@
                 "type": "NYLOCK"
             },
             "on": ["Crossbar.right1#27", "Crossbar.right3#27"]
+        },
+        "Right Crossbar End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [1.0, -0.9325],
+                [1.0, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [7.0, -3.3075, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
         },
         "Right Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
@@ -916,8 +1126,8 @@
         "Top Shaft": {
             "shape": "shaft",
             "stock": "TTB-0069",
-            "length": 12.125,
-            "at": [-6.0625, -2.75, 37],
+            "length": 14.5,
+            "at": [-7.25, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "bore": 0.159,
@@ -968,7 +1178,7 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.0962,
+            "length": 1.35,
             "material": "polycarbonate",
             "at": [-5.5783, -2.75, 37],
             "zAxis": [-1, 0, 0],
@@ -1019,7 +1229,7 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.0962,
+            "length": 1.35,
             "material": "polycarbonate",
             "at": [5.5783, -2.75, 37],
             "zAxis": [1, 0, 0],
@@ -1163,48 +1373,6 @@
         }
     },
     "accept": [
-        {
-            "check": "tool-access",
-            "parts": ["Left Bearing Screw", "Left Top Sprocket"],
-            "why": "They go in before the shaft"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Right Bearing Screw", "Right Top Sprocket"],
-            "why": "They go in before the shaft"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Upright Back Screw",
-                "Left Bottom Front Gusset Rivet"
-            ],
-            "why": "They go in before the gussets and planetary plates"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Upright Front Screw",
-                "Left Bottom Back Gusset Rivet"
-            ],
-            "why": "They go in before the gussets and planetary plates"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Upright Back Screw",
-                "Right Bottom Front Gusset Rivet"
-            ],
-            "why": "They go in before the gussets and planetary plates"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Upright Front Screw",
-                "Right Bottom Back Gusset Rivet"
-            ],
-            "why": "They go in before the gussets and planetary plates"
-        },
         {
             "check": "chain-run",
             "parts": ["Left Bottom Sprocket"],

@@ -82,9 +82,9 @@ export function checkRetention(
             parts: ids,
             message: `Only a tight fit holds ${listed(ids)} in.`,
             fix: isOut
-                ? `Put screws beside ${it} in tapped holes, with heads that overlap ${it}. Plates outside the frame bend when they're hit, and bearings pop out.`
-                : `Consider screws beside ${it} in tapped holes, with heads that overlap ${it}. Lock nuts or a bearing hat work too.`,
-            inFile: "A #10 screw 0.72 in from the middle of a 1.125 in bearing misses its flange. In thin plate use lock nuts instead, or the hats find bearing retention lists, then printed ones"
+                ? `Put screws beside ${it}, with heads that overlap ${it} and lock nuts behind. Plates outside the frame bend when they're hit, and bearings pop out.`
+                : `Consider screws beside ${it}, with heads that overlap ${it} and lock nuts behind. A bearing hat works too.`,
+            inFile: "A #10 screw 0.72 in from the middle of a 1.125 in bearing misses its flange. Where no nut fits, tap the plate, or use the hats find bearing retention lists, then printed ones"
         });
     }
 }

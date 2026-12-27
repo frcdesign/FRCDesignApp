@@ -2,25 +2,6 @@
     "format": 1,
     "name": "Intake",
     "units": "in",
-    "accept": [
-        {
-            "check": "chain-run",
-            "parts": ["Pivot Sprocket"],
-            "why": "Its chain comes from the gearbox, so it's in Robot"
-        },
-        {
-            "check": "plate-dips",
-            "parts": ["Centering/Bottom Plate"],
-            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
-            "state": "5eca5b73"
-        },
-        {
-            "check": "plate-dips",
-            "parts": ["Centering/Top Plate"],
-            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
-            "state": "5eca5b73"
-        }
-    ],
     "parts": {
         "Pivot Shaft": {
             "shape": "shaft",
@@ -973,5 +954,39 @@
             "Left Pivot Spacer",
             "Right Pivot Spacer"
         ]
-    }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Pivot Sprocket"],
+            "why": "Its chain comes from the gearbox, so it's in Robot"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Centering/Bottom Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Centering/Top Plate"],
+            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
+            "state": "5eca5b73"
+        },
+        {
+            "check": "tapped-plate",
+            "parts": [
+                "Bearing Screws#1",
+                "Bearing Screws#2",
+                "Bearing Screws#3",
+                "Bearing Screws#4",
+                "Bearing Screws#7",
+                "Bearing Screws#8",
+                "Left Arm",
+                "Right Arm"
+            ],
+            "why": "The rollers turn right behind them, so nothing could hold a nut",
+            "state": "c0458db5"
+        }
+    ]
 }

@@ -1,5 +1,6 @@
 import { isMotor } from "./motors.ts";
 import { categoryOf } from "./category.ts";
+import { isBattery } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import {
     add,
@@ -64,10 +65,12 @@ export function checkToolAccess(
     const indexOf = new Map(start.map((world, i) => [world, i]));
     // On their own, they're what's being worked on
     const bumpers = bumperFolders(assembly).filter(Boolean);
-    /** Bumpers come off for any work on the robot. */
+    /** Bumpers and batteries come off for any work on the robot. */
     const isOff = ({ part }: World) =>
         // It bends out of the way
-        isLink(part) || bumpers.some((folder) => part.id.startsWith(folder));
+        isLink(part) ||
+        isBattery(part) ||
+        bumpers.some((folder) => part.id.startsWith(folder));
 
     for (const { screw, nuts, held } of fastened) {
         for (const each of [screw, ...nuts]) {
@@ -302,7 +305,7 @@ function* waysToHold({ at, part }: World, out: Vec3): Generator<Way> {
 }
 
 /** A round tool from a point of a part, along one of its directions. */
-function rod(
+export function rod(
     at: Frame,
     from: Vec3,
     way: Vec3,
