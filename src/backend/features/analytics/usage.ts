@@ -4,7 +4,7 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 6;
+export const EVENT_SCHEMA_VERSION = 7;
 
 /** Rows imported from the legacy app's log; see analytics.md, "Imported history". */
 export const LEGACY_SCHEMA_VERSION = 0;
@@ -56,6 +56,10 @@ export enum UseSource {
     /** The Saved list. */
     SAVED = "favorites",
     RECENTS = "recents",
+    /** The current team's favorites; see `features/teams`. */
+    TEAM_FAVORITES = "team_favorites",
+    /** What the current team's members inserted lately. */
+    TEAM_RECENTS = "team_recents",
     /** An Auto Assembly run, which inserts a part per fastener it places. */
     AUTO_ASSEMBLY = "auto_assembly",
     /** An Auto Assembly run placing the parts FeatureScripts declared. */
@@ -72,7 +76,9 @@ export const CLIENT_USE_SOURCES = [
     UseSource.GROUP_SEARCH,
     UseSource.BROWSE,
     UseSource.SAVED,
-    UseSource.RECENTS
+    UseSource.RECENTS,
+    UseSource.TEAM_FAVORITES,
+    UseSource.TEAM_RECENTS
 ] as const;
 
 /**
@@ -98,5 +104,9 @@ export enum AppFeature {
     MASS_ANALYSIS = "mass_analysis",
     /** FRCShaper's store buttons, clicked. */
     FRCSHAPER = "frcshaper",
-    REPORT = "report"
+    REPORT = "report",
+    /** A use started from the current team's favorites. */
+    TEAM_FAVORITES = "team_favorites",
+    /** A use started from what the team inserted lately. */
+    TEAM_RECENTS = "team_recents"
 }

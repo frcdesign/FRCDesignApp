@@ -38,6 +38,8 @@ import { renderRoutes } from "./features/generated-parts/render-routes";
 import { releaseRoutes } from "./features/releases/routes";
 import { performanceRoutes } from "./features/performance/routes";
 import { serveAsset } from "./lib/assets";
+import { teamRoutes } from "./features/teams/routes";
+import { teamFavoriteRoutes } from "./features/teams/favorites";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -83,7 +85,9 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["environments", previewRoutes],
     ["environments", pickerRoutes],
     ["featurescript-push", featureScriptPushRoutes],
-    ["performance", performanceRoutes]
+    ["performance", performanceRoutes],
+    ["teams", teamRoutes],
+    ["teams", teamFavoriteRoutes]
 ];
 
 export function createApp(resolveAuth: AuthResolver) {

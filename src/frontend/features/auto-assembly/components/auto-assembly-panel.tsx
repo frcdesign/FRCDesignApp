@@ -49,6 +49,8 @@ import {
     SOLID_BODIES
 } from "../../../lib/messages";
 import { fastenerOptions, selectionMode, settleChoices } from "../options";
+import { toVendorPreferences } from "@backend/features/teams/contract";
+import { useCurrentTeamSettings } from "../../teams/queries";
 import { FormInput } from "../parameters";
 import {
     useAssemblyJobQuery,
@@ -196,7 +198,11 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const program = useUiState((state) => state.program);
     const { data: job } = useAssemblyJobQuery(assembly);
     const insertMutation = useInsertMutation(assembly);
-    const settled = useMemo(() => settleChoices(set, choices), [set, choices]);
+    const teamSettings = useCurrentTeamSettings();
+    const settled = useMemo(
+        () => settleChoices(set, choices, toVendorPreferences(teamSettings)),
+        [set, choices, teamSettings]
+    );
     const mode = selectionMode(settled);
     const isRivet = settled.fastener === FastenerType.RIVET;
     const isFaces = mode === SelectionMode.FACES;

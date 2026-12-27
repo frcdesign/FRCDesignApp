@@ -64,6 +64,11 @@ import {
     type FastenerSet,
     StudioInput
 } from "@backend/features/auto-assembly/studios";
+import {
+    DEFAULT_TEAM_SETTINGS,
+    GenericVendorPolicy,
+    type TeamSettings
+} from "@backend/features/teams/contract";
 
 vi.mock("../../../lib/api-client", () => ({
     apiGet: vi.fn(),
@@ -77,6 +82,13 @@ vi.mock("../../../lib/tabs", () => ({ useNavigateToTab: () => navigateToTab }));
 
 // Signed out, so the job query only reads what a test seeds
 vi.mock("../../auth/access-level", () => ({ useIsSignedIn: () => false }));
+
+const team = vi.hoisted(() => ({
+    settings: undefined as TeamSettings | undefined
+}));
+vi.mock("../../teams/queries", () => ({
+    useCurrentTeamSettings: () => team.settings
+}));
 
 const ASSEMBLY = {
     documentId: "doc",
@@ -151,6 +163,7 @@ beforeEach(() => {
 afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+    team.settings = undefined;
 });
 
 /** Fakes the clock, for `settlePicks` to move; the user returned acts on it. */
@@ -341,6 +354,28 @@ describe("AutoAssemblyPanel", () => {
         expect(
             useAutoAssemblyStore.getState().parts[Part.SCREW_WASHER].vendor
         ).toBe("MCMASTER");
+    });
+
+    it("hides the vendor where the team requires Generic, and leaves Generic out where it bans it", async () => {
+        team.settings = {
+            ...DEFAULT_TEAM_SETTINGS,
+            genericVendor: GenericVendorPolicy.REQUIRE
+        };
+        const { unmount } = renderPanel();
+        await userEvent.click(
+            screen.getByRole("checkbox", { name: "Add screw washer" })
+        );
+        expect(screen.queryByLabelText("Vendor")).toBeNull();
+        unmount();
+
+        team.settings = {
+            ...DEFAULT_TEAM_SETTINGS,
+            genericVendor: GenericVendorPolicy.BAN
+        };
+        renderPanel();
+        await userEvent.click(screen.getAllByLabelText("Vendor")[0]);
+        expect(screen.queryByRole("option", { name: "Generic" })).toBeNull();
+        screen.getByRole("option", { name: "McMaster-Carr" });
     });
 
     it("sizes a screw automatically until switched to manual, then asks its length", async () => {

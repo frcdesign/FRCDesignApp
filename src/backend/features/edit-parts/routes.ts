@@ -244,6 +244,7 @@ editPartsRoutes.post(
                     fromList: false,
                     isQuickInsert: false,
                     source: UseSource.EDIT,
+                    targetDocumentId: assembly.documentId,
                     fasten: false,
                     fastenable: part.fastenInfo !== null,
                     preselected: false,

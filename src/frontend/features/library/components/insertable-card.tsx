@@ -1,4 +1,5 @@
 import { Group } from "@mantine/core";
+import { TeamFavoriteItem } from "../../teams/components/team-favorites";
 import { type MouseEvent, PropsWithChildren, ReactNode } from "react";
 import { InsertableOut } from "@backend/features/library/contract";
 import {
@@ -240,6 +241,11 @@ export function InsertableMenuItems(
                             selection={selection}
                             configurationKey={configurationKey}
                             source={source}
+                        />
+                        <TeamFavoriteItem
+                            insertable={insertable}
+                            selection={selection}
+                            configurationKey={configurationKey}
                         />
                     </MenuSection>
                 </RequireSignIn>

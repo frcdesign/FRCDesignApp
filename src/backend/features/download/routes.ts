@@ -1,4 +1,5 @@
 import { and, eq, isNotNull } from "drizzle-orm";
+import { vendorPreferencesFor } from "../teams/context";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb, type Db } from "../../db/client";
@@ -84,8 +85,14 @@ downloadRoutes.post(
         const { selection, parameters } = await readSelection(
             db,
             insertableId,
-            body.selection
+            body.selection,
+            await vendorPreferencesFor(
+                c.env,
+                await c.var.getUserId(),
+                undefined
+            )
         );
+        const signedIn = await isSignedIn(c);
         const track = async () =>
             trackDownload(
                 c,
@@ -97,9 +104,10 @@ downloadRoutes.post(
                     parameters,
                     isSaved: body.isSaved,
                     fromList: body.fromList,
-                    source: body.source
+                    source: body.source,
+                    targetDocumentId: undefined
                 },
-                await isSignedIn(c)
+                signedIn
             );
 
         // A generated part's file comes from the parts cache, never Onshape; one it lacks, the browser renders

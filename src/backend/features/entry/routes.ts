@@ -9,7 +9,6 @@ import {
     PERSONAL_SIGN_IN_PARAM,
     SIGN_IN_ATTEMPTED_PARAM
 } from "./access-problem";
-import { findAccessProblem } from "./document-access";
 import { getDocumentCompanyId } from "../auth/company";
 import { PERSONAL_COMPANY_ID } from "../auth/personal-company";
 import {
@@ -19,6 +18,8 @@ import {
     setChosenPreview
 } from "../environments/choice";
 import { isChoiceLive } from "../environments/picker-routes";
+import { checkLaunchDocument } from "./document-access";
+import { recordLaunch } from "../teams/membership";
 
 /**
  * No session, or one for another company than the caller's Onshape session. Asked once,
@@ -79,7 +80,11 @@ entryRoutes.get("/init", cacheMiddleware(), async (c) => {
     // Ours, and spent: the app is being opened, however that turned out.
     search.delete(SIGN_IN_ATTEMPTED_PARAM);
     search.delete(PERSONAL_SIGN_IN_PARAM);
-    let problem = await findAccessProblem(c, c.req.query("documentId"));
+    const launch = await checkLaunchDocument(c, c.req.query("documentId"));
+    if (launch.document) {
+        await recordLaunch(c, launch.document);
+    }
+    let problem = launch.problem;
     if (
         problem === AccessProblem.OTHER_ACCOUNT &&
         c.req.query(PERSONAL_SIGN_IN_PARAM) !== undefined
@@ -95,8 +100,8 @@ entryRoutes.get("/init", cacheMiddleware(), async (c) => {
 
 export const appOpenRoutes = getApp();
 
-/** POST /api/app-open: sent by the app on a launch from Onshape. */
+/** POST /api/app-open?documentId=: sent by the app on a launch from Onshape. */
 appOpenRoutes.post("/app-open", requireSignInMiddleware, async (c) => {
-    await trackAppOpen(c);
+    await trackAppOpen(c, c.req.query("documentId"));
     return c.json({});
 });
