@@ -5,7 +5,7 @@ import { CachePolicy, immutableCacheControl } from "../../lib/cache";
 import type { AppContext } from "../../lib/context";
 import { getRequiredParam } from "../teams/guards";
 import { namedExample, openExampleFile } from "./examples";
-import { filesOf, studioFileKey } from "./files";
+import { filesId, filesOf, studioFileKey } from "./files";
 import { requireStudio } from "./guards";
 import { isUsed } from "./versions";
 
@@ -44,9 +44,10 @@ async function openFile(
     const example = await namedExample(c);
     if (example) return openExampleFile(c, example, hash);
     const { studio, access } = await requireStudio(c);
+    const from = filesId(studio);
     const isServed =
         filesOf(studio.manifest).has(hash) ||
-        (access.isMember && (await isUsed(getDb(c.env.DB), studio.id, hash)));
+        (access.isMember && (await isUsed(getDb(c.env.DB), from, hash)));
     if (!isServed) return undefined;
-    return (await c.env.BLOB.get(studioFileKey(studio.id, hash)))?.body;
+    return (await c.env.BLOB.get(studioFileKey(from, hash)))?.body;
 }

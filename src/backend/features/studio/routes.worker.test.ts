@@ -19,10 +19,13 @@ import {
     EXAMPLES_PATH,
     type ComparedVersionsOut,
     type MissingFilesOut,
+    type NewProposalIn,
+    type NewProposalOut,
     type PublishIn,
     type StudioCommentsOut,
     type StudioManifest,
     type StudioOut,
+    type StudioProposalsOut,
     type StudiosOut,
     type StudioVersion,
     type StudioVersionOut,
@@ -943,6 +946,311 @@ describe("an AI agent", () => {
             (await ask("key", "agent/key", { method: "DELETE" })).status
         ).toBe(204);
         expect(await db.select().from(agentKeys)).toEqual([]);
+    });
+});
+
+describe("proposals", () => {
+    const KEY = "agent-key";
+    /** As the agent of whoever it's connected by. */
+    const ask = (path: string, init: RequestInit = {}) =>
+        createTestApp({ signedIn: false, userId: "nobody" }).request(
+            `/api/${path}`,
+            {
+                ...init,
+                headers: { ...init.headers, Authorization: `Bearer ${KEY}` }
+            },
+            env
+        );
+    const connect = async (userId: string) =>
+        post(userId, "/agents", {
+            keyHash: await hashOf(bytesOf(KEY)),
+            name: "Laptop"
+        });
+    const propose = async (
+        robot: string,
+        about: Partial<NewProposalIn> = {}
+    ): Promise<string> => {
+        const response = await ask(
+            `agent/robots/${robot}/proposals`,
+            jsonRequest("POST", {
+                name: "Climber",
+                description: "Hangs from the cage",
+                ...about
+            })
+        );
+        expect(response.status).toBe(200);
+        return (await response.json<NewProposalOut>()).id;
+    };
+    /** Publishes to a proposal as an agent does, and answers the status. */
+    const model = async (
+        id: string,
+        scene: string,
+        about: Partial<PublishIn> = {}
+    ): Promise<number> => {
+        const put = async (text: string) => {
+            const bytes = bytesOf(text);
+            const hash = await hashOf(bytes);
+            await ask(`studio-upload/files/${hash}?robot=${id}`, {
+                method: "PUT",
+                body: bytes,
+                headers: { "Content-Length": String(bytes.length) }
+            });
+            return hash;
+        };
+        const publish: PublishIn = {
+            documents: [
+                {
+                    file: "Robot.yaml",
+                    name: "Robot",
+                    scene: await put(scene),
+                    report: await put("report")
+                }
+            ],
+            picture: await put("picture"),
+            parts: 4,
+            mockups: 1,
+            massGrams: 1500,
+            isMassPartial: false,
+            units: "in",
+            source: {
+                top: "Robot.yaml",
+                files: { "Robot.yaml": await put(`${scene} design`) }
+            },
+            ...about
+        };
+        const path = `studio-upload/publish?robot=${id}`;
+        return (await ask(path, jsonRequest("POST", publish))).status;
+    };
+    const see = async <T = StudioOut>(path: string, userId = "member") =>
+        (await as(userId).request(`/api/studios/${path}`, {}, env)).json<T>();
+    const merge = async (userId: string, id: string) =>
+        (await post(userId, `/studios/${id}/proposal/merge`, {})).status;
+    const decide = async (id: string, status: string) =>
+        (await post("member", `/studios/${id}/proposal/status`, { status }))
+            .status;
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    /** A published robot, and a member's agent, who can't change it. */
+    const setUp = async () => {
+        const robot = await create();
+        await publish(robot.uploadKey, "one");
+        await connect("member");
+        return robot;
+    };
+
+    it("leave the robot as it is until a manager merges them, which only a person can", async () => {
+        const { id: robot } = await setUp();
+        const id = await propose(robot);
+        const before = await see(robot);
+        expect(await merge("maker", id)).toBe(409);
+        expect(await model(id, "climber", { base: 1 })).toBe(200);
+        expect(await see(robot)).toEqual(before);
+        expect((await see(id)).proposal).toMatchObject({
+            robot: { id: robot, name: "Robot" },
+            status: "open",
+            isModeled: true,
+            isBlocks: true,
+            isBehind: false,
+            canMerge: false
+        });
+
+        expect(await merge("member", id)).toBe(403);
+        expect(
+            (await ask(`agent/robots/${id}/proposal/merge`, { method: "POST" }))
+                .status
+        ).toBe(404);
+        expect(
+            (await ask(`studios/${id}/proposal/merge`, { method: "POST" }))
+                .status
+        ).toBe(401);
+        expect(await merge("maker", id)).toBe(200);
+        const merged = await see(robot);
+        expect(merged.version).toBe(2);
+        expect(merged.documents).toEqual((await see(id)).documents);
+        const { versions } = await see<StudioVersionsOut>(`${robot}/versions`);
+        expect(versions[0]).toMatchObject({
+            name: "Climber",
+            note: "Hangs from the cage"
+        });
+        expect((await see(id)).proposal).toMatchObject({
+            status: "merged",
+            mergedVersion: 2
+        });
+        // What's decided on doesn't change
+        expect(await merge("maker", id)).toBe(409);
+        expect(await decide(id, "open")).toBe(409);
+        expect(await model(id, "more")).toBe(409);
+        expect(loggedEvents().map(({ type }) => type)).toEqual(
+            expect.arrayContaining([
+                EventType.STUDIO_PROPOSAL,
+                EventType.STUDIO_MERGE
+            ])
+        );
+    });
+
+    it("never undo what the robot has changed since", async () => {
+        const { id: robot, uploadKey } = await setUp();
+        const id = await propose(robot);
+        await model(id, "climber");
+        await publish(uploadKey, "two");
+        expect((await see(id)).proposal?.isBehind).toBe(true);
+        expect(await merge("maker", id)).toBe(409);
+        expect(await model(id, "climber on two", { onto: 9 })).toBe(404);
+        expect(
+            await model(id, "climber on two", { onto: 2, about: "Lighter" })
+        ).toBe(200);
+        expect((await see(id)).proposal).toMatchObject({
+            base: 2,
+            isBehind: false,
+            description: "Lighter"
+        });
+        expect(await merge("maker", id)).toBe(200);
+        for (const change of [{ onto: 1 }, { about: "Lighter" }]) {
+            const { response } = await tryPublish(uploadKey, "three", change);
+            expect(response.status).toBe(400);
+        }
+    });
+
+    it("are their team's alone, and in no list of robots", async () => {
+        const { id: robot } = await setUp();
+        await settings("maker", robot, { isPublic: true });
+        const id = await propose(robot);
+        const { documents } = await see(id);
+        const scene = `/studios/${id}/files/${documents[0].scene}`;
+        for (const [path, answer] of [
+            [`/studios/${id}`, 404],
+            [scene, 404],
+            [`/studios/${robot}/proposals`, 403]
+        ] as const) {
+            expect(await status("outsider", path)).toBe(answer);
+            expect(await status("member", path)).toBe(200);
+        }
+        for (const body of [{ isPublic: true }, { link: "new" }]) {
+            expect((await settings("maker", id, body)).status).toBe(400);
+        }
+        const lists: StudiosOut = await (
+            await as("member").request("/api/studios", {}, env)
+        ).json();
+        expect(lists.mine.map((each) => each.id)).toEqual([robot]);
+        const agents = await ask("agent/robots");
+        const { robots } = await agents.json<AgentRobotsOut>();
+        expect(robots).toMatchObject([{ id: robot, proposals: [{ id }] }]);
+        expect(await decide(id, "closed")).toBe(200);
+        const later = await ask("agent/robots");
+        expect(
+            (await later.json<AgentRobotsOut>()).robots[0].proposals
+        ).toEqual([]);
+        expect(await model(id, "climber")).toBe(409);
+        expect(await decide(id, "open")).toBe(200);
+        expect(await model(id, "climber")).toBe(200);
+    });
+
+    it("are compared with the robot they were made from, unless told", async () => {
+        const { id: robot, uploadKey } = await setUp();
+        const id = await propose(robot);
+        await model(id, "climber");
+        await model(id, "smaller climber");
+        await publish(uploadKey, "two");
+        const [first] = (await see<StudioVersionOut>(`${robot}/versions/1`))
+            .documents;
+        const { from, to } = await see<ComparedVersionsOut>(`${id}/compare`);
+        expect(from.document).toEqual(first);
+        expect(to.number).toBe(3);
+        for (const { document } of [from, to]) {
+            const path = `/studios/${id}/files/${document.scene}`;
+            expect(await status("member", path)).toBe(200);
+        }
+        const revisions = await see<ComparedVersionsOut>(
+            `${id}/compare?from=2&to=3`
+        );
+        expect(revisions.from.number).toBe(2);
+        expect(await status("member", `/studios/${robot}/compare`)).toBe(400);
+    });
+
+    it("answer a comment, which merging resolves", async () => {
+        const { id: robot } = await setUp();
+        const other = await create();
+        await publish(other.uploadKey);
+        const about = { type: "proposal", detail: "blocks", parts: [] };
+        await post("member", `/studios/${robot}/comments`, {
+            ...about,
+            file: "Robot.yaml",
+            text: "Add a climber"
+        });
+        const [comment] = await commentsFor("member", robot);
+        expect(comment).toMatchObject({ ...about, status: "open" });
+        const elsewhere = await ask(
+            `agent/robots/${other.id}/proposals`,
+            jsonRequest("POST", {
+                name: "Climber",
+                description: "Hangs",
+                commentId: comment.id
+            })
+        );
+        expect(elsewhere.status).toBe(404);
+        const id = await propose(robot, { commentId: comment.id });
+        await model(id, "climber");
+        const { proposals } = await see<StudioProposalsOut>(
+            `${robot}/proposals`
+        );
+        expect(proposals).toMatchObject([{ id, commentId: comment.id }]);
+        await merge("maker", id);
+        expect((await commentsFor("member", robot))[0].status).toBe("resolved");
+    });
+
+    it("take only their own files with them, and go with their robot", async () => {
+        vi.useFakeTimers({ toFake: ["Date"] });
+        const { id: robot, uploadKey } = await setUp();
+        const [kept, dropped] = [await propose(robot), await propose(robot)];
+        await model(kept, "kept");
+        await model(dropped, "dropped");
+        const [keptScene, droppedScene] = await Promise.all(
+            [kept, dropped].map(
+                async (id) => (await see(id)).documents[0].scene
+            )
+        );
+        await post("member", `/studios/${kept}/comments`, {
+            file: "Robot.yaml",
+            text: "Lower",
+            parts: [],
+            picture: PNG
+        });
+        const remove = async (userId: string, id: string) =>
+            (
+                await as(userId).request(
+                    `/api/studios/${id}`,
+                    { method: "DELETE" },
+                    env
+                )
+            ).status;
+        // Past the time that an unfinished publish's files are kept for
+        vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
+        expect(await remove("member", dropped)).toBe(403);
+        expect(await remove("maker", dropped)).toBe(204);
+        const files = await listFiles(env.BLOB, robot);
+        expect(files.has(droppedScene)).toBe(false);
+        expect(files.has(keptScene)).toBe(true);
+        for (const id of [robot, kept]) {
+            const { documents } = await see(id);
+            const path = `/studios/${id}/files/${documents[0].scene}`;
+            expect(await status("member", path)).toBe(200);
+        }
+        // Publishing the robot clears what's stale too
+        await upload(
+            uploadKey,
+            "POST",
+            "missing",
+            JSON.stringify({ files: [] })
+        );
+        expect((await listFiles(env.BLOB, robot)).has(keptScene)).toBe(true);
+
+        expect(await remove("maker", robot)).toBe(204);
+        expect(await db.select().from(studios)).toEqual([]);
+        expect(await db.select().from(studioCommentMessages)).toEqual([]);
+        expect((await env.BLOB.list()).objects).toEqual([]);
     });
 });
 

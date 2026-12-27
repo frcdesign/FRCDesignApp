@@ -39,7 +39,11 @@ export enum EventType {
     /** A hosted robot's version saved, restored or named. Not a use. */
     STUDIO_VERSION = "studio_version",
     /** Two of a hosted robot's versions compared, by a person or their AI agent. Not a use. */
-    STUDIO_COMPARE = "studio_compare"
+    STUDIO_COMPARE = "studio_compare",
+    /** A proposal for a hosted robot made by an AI agent, closed or reopened. Not a use. */
+    STUDIO_PROPOSAL = "studio_proposal",
+    /** A proposal merged into its robot. Not a use. */
+    STUDIO_MERGE = "studio_merge"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */

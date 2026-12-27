@@ -6,6 +6,7 @@ import { RenderError } from "../../fs/src/cli/render-part.ts";
 import { byPartNumber, find } from "./find.ts";
 import {
     commentOnRobot,
+    listProposals,
     listRobots,
     lookAtRobot,
     replyOnRobot,
@@ -15,6 +16,7 @@ import { agentSender, login, logout } from "./app/session.ts";
 import {
     deleteVersion,
     listVersions,
+    propose,
     pull,
     renameVersion,
     robotDiff,
@@ -23,7 +25,7 @@ import {
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
 import { check } from "./assembly/checks.ts";
 import { needsReply } from "./assembly/comment.ts";
-import { commentType, extras } from "./assembly/comment-schema.ts";
+import { about, commentType, extras } from "./assembly/comment-schema.ts";
 import {
     addComment,
     checkParts,
@@ -38,7 +40,7 @@ import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
 import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { readSettings } from "./assembly/settings.ts";
-import { publish } from "./assembly/publish.ts";
+import { checkNote, publish } from "./assembly/publish.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -63,22 +65,24 @@ const USAGE = `Usage:
   parts assembly guide [name]
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
-  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--force]
+  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--force]
   parts assembly comments <file> [--all]
-  parts assembly comment <file> <text> [--type question] [--on PART,PART]
+  parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts assembly listen <file> [--after TIME] [--minutes 60]
   parts login
   parts logout
   parts robots
   parts robot pull <robot> [--out DIR] [--version N] [--force]
+  parts robot propose <robot> <title> --note TEXT [--for COMMENT] [--out DIR]
+  parts robot proposals <robot>
   parts robot versions <robot>
   parts robot save <robot> <name>
   parts robot restore <robot> <version>
   parts robot rename <robot> <version> <name>
   parts robot delete-version <robot> <version>
   parts robot comments <robot> [--all] [--out DIR]
-  parts robot comment <robot> <text> [--type question] [--file FILE] [--on PART,PART]
+  parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts robot listen <robot> [--after TIME] [--minutes 60] [--out DIR]
   parts robot diff <robot> [--from 1] [--to 2]`;
@@ -143,6 +147,12 @@ function typeNamed(name: string | undefined) {
     throw new PartsError(
         `--type is one of ${commentType.options.join(", ")}, not ${name}`
     );
+}
+
+function detailNamed(name: string | undefined) {
+    const parsed = about.detail.safeParse(name);
+    if (parsed.success) return parsed.data;
+    throw new PartsError(`--detail is blocks or full, not ${name}`);
 }
 
 function optionsOf(options: string[] | undefined) {
@@ -249,6 +259,26 @@ export async function command(
                         version: numberIfGiven(values.version),
                         isForced: values.force
                     });
+                case "propose":
+                    if (!first) throw new PartsError(USAGE);
+                    if (!values.note) {
+                        throw new PartsError(
+                            "Say with --note what it's for, and what it gains and costs"
+                        );
+                    }
+                    checkNote(values.note);
+                    return propose(
+                        send,
+                        robot,
+                        {
+                            name: first,
+                            description: values.note,
+                            commentId: values.for
+                        },
+                        { app: values.app, out: values.out ?? "proposals" }
+                    );
+                case "proposals":
+                    return listProposals(send, robot);
                 case "versions":
                     return listVersions(send, robot);
                 case "save":
@@ -292,6 +322,7 @@ export async function command(
                     return commentOnRobot(send, robot, {
                         text: first,
                         type: typeNamed(values.type),
+                        detail: detailNamed(values.detail),
                         file: values.file,
                         parts: values.on?.split(",") ?? []
                     });
@@ -332,6 +363,8 @@ export async function command(
                     key: process.env.FRCDESIGN_STUDIO_KEY,
                     name: values.name,
                     note: values.note,
+                    onto: numberIfGiven(values.onto),
+                    about: values.about,
                     isForced: values.force
                 });
             }
@@ -375,7 +408,12 @@ export async function command(
                     checkParts(assembly, parts);
                     return addComment(
                         resolve(path),
-                        { text: only, type: typeNamed(values.type), parts },
+                        {
+                            text: only,
+                            type: typeNamed(values.type),
+                            detail: detailNamed(values.detail),
+                            parts
+                        },
                         "ai"
                     );
                 }
@@ -438,12 +476,13 @@ function shownOf(
     return {
         ...answer,
         comments: answer.comments.map((comment) => {
-            const { path, id, type, status, needsReply } = comment;
+            const { path, id, type, detail, status, needsReply } = comment;
             const { parts, drawnOn, pose, moved, messages } = comment;
             return {
                 id,
                 file: path,
                 type,
+                detail,
                 status,
                 needsReply,
                 parts,
@@ -478,6 +517,10 @@ function parse(argv: readonly string[]) {
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
                 type: { type: "string" },
+                detail: { type: "string" },
+                for: { type: "string" },
+                onto: { type: "string" },
+                about: { type: "string" },
                 option: { type: "string", multiple: true },
                 note: { type: "string" },
                 after: { type: "string" },

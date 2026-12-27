@@ -5,20 +5,15 @@ import {
     eq,
     inArray,
     isNotNull,
+    isNull,
     notInArray,
     sql
 } from "drizzle-orm";
 import type { Db } from "../../db/client";
 import { TeamRole } from "../teams/contract";
 import { getMemberships, getRole, getTeamsById } from "../teams/store";
-import type {
-    StudioManifest,
-    StudioOut,
-    StudiosOut,
-    StudioSummary
-} from "./contract";
+import type { StudioManifest, StudiosOut, StudioSummary } from "./contract";
 import { studioCommentMessages, studioComments, studios } from "./schema";
-import { findVersion } from "./versions";
 
 export type StudioRow = typeof studios.$inferSelect;
 
@@ -36,7 +31,7 @@ export interface StudioAccess {
     canView: boolean;
     /** On its team, who alone see its comments, versions and own files. */
     isMember: boolean;
-    /** Its creator, while on its team, and the team's admins. */
+    /** Its creator, while on its team, and the team's admins. For a proposal, all its team. */
     canManage: boolean;
 }
 
@@ -53,7 +48,8 @@ export async function getStudioAccess(
         isMember: role !== undefined,
         canManage:
             role === TeamRole.ADMIN ||
-            (role !== undefined && studio.createdBy === userId)
+            (role !== undefined &&
+                (studio.createdBy === userId || studio.proposalFor !== null))
     };
 }
 
@@ -64,7 +60,7 @@ export async function countTeamStudios(
     const row = await db
         .select({ value: count() })
         .from(studios)
-        .where(eq(studios.teamId, teamId))
+        .where(and(eq(studios.teamId, teamId), isNull(studios.proposalFor)))
         .get();
     return row?.value ?? 0;
 }
@@ -78,7 +74,9 @@ export async function listStudios(
     const mine = await db
         .select()
         .from(studios)
-        .where(inArray(studios.teamId, teamIds))
+        .where(
+            and(inArray(studios.teamId, teamIds), isNull(studios.proposalFor))
+        )
         .orderBy(desc(studios.publishedAt), desc(studios.createdAt))
         .limit(MAX_LISTED);
     const shared = await db
@@ -147,26 +145,6 @@ export async function getOpenComments(
     );
 }
 
-export async function toStudioOut(
-    db: Db,
-    studio: StudioRow,
-    { isMember, canManage }: Omit<StudioAccess, "canView">
-): Promise<StudioOut> {
-    const team = (await getTeamsById(db, [studio.teamId])).get(studio.teamId);
-    if (!team) throw new Error(`Studio ${studio.id} has no team`);
-    return {
-        ...toSummary(studio, team.first),
-        documents: studio.manifest?.documents ?? [],
-        canComment: isMember,
-        version: isMember
-            ? (await findVersion(db, studio.id))?.number
-            : undefined,
-        manage: canManage
-            ? { linkToken: studio.linkToken ?? undefined }
-            : undefined
-    };
-}
-
 /** What a list says of a published robot. */
 export function publishedOf(
     manifest: StudioManifest
@@ -175,7 +153,7 @@ export function publishedOf(
     return { picture, parts, massGrams, isMassPartial, units };
 }
 
-function toSummary(
+export function toSummary(
     studio: StudioRow,
     team: StudioSummary["team"]
 ): StudioSummary {

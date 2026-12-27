@@ -1,5 +1,5 @@
 /** Robots hosted for teams, at `/studio`; see docs/architecture/studio.md. */
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb } from "../../db/client";
@@ -27,22 +27,23 @@ import {
     toExampleOut,
     toExampleSummary
 } from "./examples";
-import { deleteAllFiles } from "./files";
+import { deleteAllFiles, deleteStaleFiles, filesId } from "./files";
 import {
     requireManagedStudio,
     requireStudio,
     requireViewerMiddleware,
     studioRoute
 } from "./guards";
+import { requireRobotManager } from "./proposals";
 import { studioComments, studios } from "./schema";
 import { serveFile, serveJson } from "./serve-file";
 import {
     countTeamStudios,
     listStudios,
     randomToken,
-    type StudioRow,
-    toStudioOut
+    type StudioRow
 } from "./store";
+import { toStudioOut } from "./studio-out";
 
 export const studioRoutes = getApp();
 
@@ -104,15 +105,11 @@ studioRoutes.get(studioRoute(), requireViewerMiddleware, async (c) => {
         return c.json(await toExampleOut(c, example));
     }
     const { studio, access } = await requireStudio(c);
+    const userId = await c.var.getUserId();
     if (studio.manifest) {
-        await trackStudio(
-            c,
-            EventType.STUDIO_OPEN,
-            await c.var.getUserId(),
-            studio.teamId
-        );
+        await trackStudio(c, EventType.STUDIO_OPEN, userId, studio.teamId);
     }
-    return c.json(await toStudioOut(getDb(c.env.DB), studio, access));
+    return c.json(await toStudioOut(getDb(c.env.DB), studio, userId, access));
 });
 
 const settingsType: z.ZodType<StudioSettingsIn> = z.object({
@@ -128,6 +125,7 @@ studioRoutes.post(
     async (c) => {
         const studio = await requireManagedStudio(c);
         const { name, isPublic, link } = c.req.valid("json");
+        if (isPublic !== undefined || link !== undefined) requireRobot(studio);
         const changed: StudioRow = {
             ...studio,
             name: name ?? studio.name,
@@ -144,7 +142,7 @@ studioRoutes.post(
             })
             .where(eq(studios.id, studio.id));
         return c.json(
-            (await toStudioOut(db, changed, {
+            (await toStudioOut(db, changed, await c.var.getUserId(), {
                 isMember: true,
                 canManage: true
             })) satisfies StudioOut
@@ -166,12 +164,23 @@ function nextToken(
     }
 }
 
+/** A proposal is its team's alone, and only agents publish to it. */
+function requireRobot({ proposalFor }: StudioRow): void {
+    if (proposalFor === null) return;
+    throw handledError(
+        "A proposal can't be shared outside your team.",
+        HttpStatus.BAD_REQUEST
+    );
+}
+
 /** Replaces the key the command publishes with. */
 studioRoutes.post(
     `${studioRoute()}/upload-key`,
     requireViewerMiddleware,
     async (c) => {
-        const { id } = await requireManagedStudio(c);
+        const studio = await requireManagedStudio(c);
+        requireRobot(studio);
+        const { id } = studio;
         const uploadKey = randomToken();
         await getDb(c.env.DB)
             .update(studios)
@@ -185,16 +194,37 @@ studioRoutes.post(
 );
 
 studioRoutes.delete(studioRoute(), requireViewerMiddleware, async (c) => {
-    const { id } = await requireManagedStudio(c);
-    // Its key goes with the row, so nothing is added while its files are deleted.
+    const studio = await requireManagedStudio(c);
+    const { id } = studio;
     const db = getDb(c.env.DB);
+    const isProposal = studio.proposalFor !== null;
+    if (isProposal) {
+        await requireRobotManager(db, studio, await c.var.getUserId());
+    }
+    const proposals = await db
+        .select({ id: studios.id })
+        .from(studios)
+        .where(eq(studios.proposalFor, id));
+    // Its key goes with the row, so nothing is added while its files are deleted.
     await db.batch([
-        db.delete(studioComments).where(eq(studioComments.studioId, id)),
+        db
+            .delete(studioComments)
+            .where(
+                sql`${studioComments.studioId} in (select id from ${studios} where id = ${id} or proposal_for = ${id})`
+            ),
+        db.delete(studios).where(eq(studios.proposalFor, id)),
         db.delete(studios).where(eq(studios.id, id))
     ]);
     await runInBackground(c, "delete a robot's files", async () => {
-        await deleteAllFiles(c.env.BLOB, id);
-        await deletePictures(c.env.BLOB, id);
+        // A proposal's are among its robot's, which keeps those it needs
+        if (isProposal) {
+            await deleteStaleFiles(db, c.env.BLOB, filesId(studio));
+        } else {
+            await deleteAllFiles(c.env.BLOB, id);
+        }
+        for (const each of [{ id }, ...proposals]) {
+            await deletePictures(c.env.BLOB, each.id);
+        }
     });
     return c.body(null, 204);
 });

@@ -2,9 +2,18 @@
 
 export type Author = "team" | "ai";
 
-/** What a comment is after: a change to the design, an answer, or a decision nobody has made yet. */
-export const COMMENT_TYPES = ["change", "question", "idea"] as const;
+/** What a comment is after: a change to the design, an answer, a decision nobody has made yet, or an idea modeled to look at. */
+export const COMMENT_TYPES = [
+    "change",
+    "question",
+    "idea",
+    "proposal"
+] as const;
 export type CommentType = (typeof COMMENT_TYPES)[number];
+
+/** How far to model a proposal: plain blocks of about the right size, or real parts. */
+export const PROPOSAL_DETAILS = ["blocks", "full"] as const;
+export type ProposalDetail = (typeof PROPOSAL_DETAILS)[number];
 
 /** What a reply holds beside its words. */
 export interface ReplyExtras {
@@ -36,6 +45,8 @@ export interface NewComment {
     text: string;
     /** A change without. */
     type?: CommentType;
+    /** What a proposal asks for. */
+    detail?: ProposalDetail;
     /** The ids of the parts it's about. */
     parts: string[];
     /** Those behind what's drawn on its picture, which someone may not have meant: for an AI to go by. */
@@ -78,4 +89,4 @@ export function isTeamsToResolve(type: CommentType, askedBy: Author): boolean {
 }
 
 export const TEAMS_TO_RESOLVE =
-    "Only the team resolves its own questions and ideas. Reply, and leave it open.";
+    "Only the team resolves its own questions, ideas and proposals. Reply, and leave it open.";

@@ -11,6 +11,7 @@ import {
     Text,
     Textarea
 } from "@mantine/core";
+import { GitBranchIcon } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type {
     CommentMessage,
@@ -183,6 +184,17 @@ function Thread(props: ThreadProps): ReactNode {
                             : undefined
                     }
                 />
+            ))}
+            {store.proposalsFor?.(comment).map(({ id, name, onOpen }) => (
+                <Button
+                    key={id}
+                    size="compact-sm"
+                    variant="light"
+                    leftSection={<GitBranchIcon />}
+                    onClick={onOpen}
+                >
+                    {name}
+                </Button>
             ))}
             <Textarea
                 ref={inputRef}

@@ -93,16 +93,14 @@ export function CompareVersions(props: CompareVersionsProps): ReactNode {
     );
 }
 
-type Side = "before" | "both" | "after";
-
-interface ComparisonProps extends CompareVersionsProps {
+interface ComparisonProps extends Omit<CompareVersionsProps, "from"> {
     /** At least one, the newest first. */
     versions: StudioVersion[];
+    from: number;
 }
 
 function Comparison(props: ComparisonProps): ReactNode {
     const { studioId, link, versions, from, onClose } = props;
-    const { colors } = useMantineTheme();
     const [newer, setNewer] = useState(versions[0].number);
     const [older, setOlder] = useState(
         () =>
@@ -110,6 +108,90 @@ function Comparison(props: ComparisonProps): ReactNode {
                 .number
     );
     const comparedQuery = useComparedQuery(studioId, older, newer);
+    const options = versions.map((version) => ({
+        value: String(version.number),
+        label: m.studioVersionDated({
+            name: versionLabel(version),
+            date: new Date(version.at).toLocaleString(undefined, {
+                dateStyle: "medium",
+                timeStyle: "short"
+            })
+        })
+    }));
+    const note = comparedQuery.data?.to.note;
+    return (
+        <Changes
+            studioId={studioId}
+            link={link}
+            title={m.studioCompare()}
+            comparedQuery={comparedQuery}
+            onClose={onClose}
+        >
+            <Select
+                label={m.studioCompareFrom()}
+                value={String(older)}
+                onChange={(value) => value !== null && setOlder(Number(value))}
+                data={options}
+                allowDeselect={false}
+            />
+            <Select
+                label={m.studioCompareTo()}
+                value={String(newer)}
+                onChange={(value) => value !== null && setNewer(Number(value))}
+                data={options}
+                allowDeselect={false}
+            />
+            {note && <Note text={note} />}
+        </Changes>
+    );
+}
+
+interface ProposalChangesProps extends Pick<
+    CompareVersionsProps,
+    "studioId" | "onClose"
+> {
+    /** What it's for. */
+    note: string;
+}
+
+/** All that a proposal changes in the robot it was made from. */
+export function ProposalChanges(props: ProposalChangesProps): ReactNode {
+    const { studioId, note, onClose } = props;
+    const comparedQuery = useComparedQuery(studioId);
+    return (
+        <Changes
+            studioId={studioId}
+            link={undefined}
+            title={m.studioProposalChangesTitle()}
+            comparedQuery={comparedQuery}
+            onClose={onClose}
+        >
+            <Note text={note} />
+        </Changes>
+    );
+}
+
+function Note(props: { text: string }): ReactNode {
+    return (
+        <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
+            {props.text}
+        </Text>
+    );
+}
+
+type Side = "before" | "both" | "after";
+
+interface ChangesProps extends Omit<CompareVersionsProps, "from"> {
+    title: string;
+    comparedQuery: ReturnType<typeof useComparedQuery>;
+    /** What's said above the changes. */
+    children: ReactNode;
+}
+
+/** Two versions drawn as one, and a list of what's different. */
+function Changes(props: ChangesProps): ReactNode {
+    const { studioId, link, title, comparedQuery, onClose, children } = props;
+    const { colors } = useMantineTheme();
     const { from: was, to: now } = comparedQuery.data ?? {};
     const [side, setSide] = useState<Side>("both");
     const [active, setActive] = useState<string>();
@@ -169,22 +251,6 @@ function Comparison(props: ComparisonProps): ReactNode {
         const group = groups.find(({ parts }) => id && parts.includes(id));
         setActive(group && keyOf(group));
     };
-    const choose =
-        (set: (number: number) => void) => (value: string | null) => {
-            if (value === null) return;
-            set(Number(value));
-            setActive(undefined);
-        };
-    const options = versions.map((version) => ({
-        value: String(version.number),
-        label: m.studioVersionDated({
-            name: versionLabel(version),
-            date: new Date(version.at).toLocaleString(undefined, {
-                dateStyle: "medium",
-                timeStyle: "short"
-            })
-        })
-    }));
     const isOpening =
         comparedQuery.isPlaceholderData ||
         beforeQuery.isPlaceholderData ||
@@ -195,28 +261,10 @@ function Comparison(props: ComparisonProps): ReactNode {
                 <ScrollArea h="100%">
                     <Stack gap="xs" p="sm">
                         <Group justify="space-between">
-                            <Title order={4}>{m.studioCompare()}</Title>
+                            <Title order={4}>{title}</Title>
                             <CloseButton onClick={onClose} />
                         </Group>
-                        <Select
-                            label={m.studioCompareFrom()}
-                            value={String(older)}
-                            onChange={choose(setOlder)}
-                            data={options}
-                            allowDeselect={false}
-                        />
-                        <Select
-                            label={m.studioCompareTo()}
-                            value={String(newer)}
-                            onChange={choose(setNewer)}
-                            data={options}
-                            allowDeselect={false}
-                        />
-                        {now?.note && (
-                            <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                                {now.note}
-                            </Text>
-                        )}
+                        {children}
                         <MassChange before={before} after={after} />
                         <SegmentedControl
                             fullWidth

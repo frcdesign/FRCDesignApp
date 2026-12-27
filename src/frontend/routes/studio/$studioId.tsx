@@ -22,6 +22,8 @@ const RobotSearchType = z.object({
     version: z.int().positive().optional().catch(undefined),
     /** A version to show what's changed since, which only the team can. */
     compare: z.int().positive().optional().catch(undefined),
+    /** Whether to show all that a proposal changes. */
+    changes: z.literal(true).optional().catch(undefined),
     /** The file of an assembly inside the robot, shown by itself. */
     assembly: z.string().optional().catch(undefined)
 });
@@ -36,7 +38,7 @@ export const Route = createFileRoute("/studio/$studioId")({
 
 function RobotPage(): ReactNode {
     const { studioId } = Route.useParams();
-    const { link, version, compare, assembly } = Route.useSearch();
+    const { link, version, compare, changes, assembly } = Route.useSearch();
     const studioQuery = useStudioQuery(studioId, link);
     if (studioQuery.isPending) {
         return <PageLoading title={m.studioRobotLoading()} />;
@@ -60,11 +62,12 @@ function RobotPage(): ReactNode {
     }
     return (
         <HostedRobot
-            key={`${studioId} ${version} ${compare}`}
+            key={`${studioId} ${version} ${compare} ${changes}`}
             studio={studioQuery.data}
             link={link}
             version={version}
             compare={compare}
+            changes={changes}
             assembly={assembly}
         />
     );

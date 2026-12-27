@@ -232,6 +232,13 @@
             "when": 1798358425050,
             "tag": "0032_studio-comment-types",
             "breakpoints": true
+        },
+        {
+            "idx": 33,
+            "version": "6",
+            "when": 1798392753533,
+            "tag": "0033_studio-proposals",
+            "breakpoints": true
         }
     ]
 }

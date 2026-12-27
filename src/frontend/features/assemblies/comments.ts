@@ -12,6 +12,16 @@ export interface CommentStore {
     add: (comment: NewComment & { picture?: string }) => Promise<void>;
     reply: (comment: PlacedComment, reply: CommentReply) => Promise<void>;
     pictureUrl: (comment: PlacedComment) => string;
+    /** Whether a comment can ask for a proposal. */
+    canPropose: boolean;
+    /** What was modeled for a comment; absent where proposals aren't kept. */
+    proposalsFor?: (comment: PlacedComment) => CommentProposal[];
+}
+
+export interface CommentProposal {
+    id: string;
+    name: string;
+    onOpen: () => void;
 }
 
 export interface CommentReply {

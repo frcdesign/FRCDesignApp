@@ -53,6 +53,10 @@ interface PublishTo {
     name?: string;
     /** What changed since the last version, and why. */
     note?: string;
+    /** For a proposal, the robot's version whose changes these files now have. */
+    onto?: number;
+    /** What a proposal is for, now that it's changed. */
+    about?: string;
     /** Whether to publish over a version newer than these files. */
     isForced?: boolean;
 }
@@ -64,13 +68,10 @@ interface PublishTo {
 export async function publish(
     loader: Loader,
     path: string,
-    { app, robot, key, name, note, isForced = false }: PublishTo
+    { app, robot, key, name, note, onto, about, isForced = false }: PublishTo
 ): Promise<Published> {
-    if (note && note.length > MAX_VERSION_NOTE_LENGTH) {
-        throw new PartsError(
-            `--note can be ${MAX_VERSION_NOTE_LENGTH} letters long`
-        );
-    }
+    checkNote(note);
+    checkNote(about, "--about");
     const api = apiOf({ app, robot, key });
     const here = robot && robotUrl(app, robot);
     const base =
@@ -95,7 +96,9 @@ export async function publish(
         source: { top: source.top, files: sourceFiles },
         name,
         note,
-        base
+        base,
+        onto,
+        about
     });
     if (here) rememberVersion(here, version, source);
     return {
@@ -104,6 +107,13 @@ export async function publish(
         problems,
         uploaded: missing.length
     };
+}
+
+export function checkNote(note: string | undefined, flag = "--note"): void {
+    if (!note || note.length <= MAX_VERSION_NOTE_LENGTH) return;
+    throw new PartsError(
+        `${flag} can be ${MAX_VERSION_NOTE_LENGTH} letters long`
+    );
 }
 
 /** A robot's page, and the files it names by their hashes. */
@@ -173,6 +183,8 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
         packs: packs.map(({ file }) => file),
         picture: add(pictureOf(posedMesh(whole, whole.poses[0]), "iso")),
         parts: count,
+        mockups: scene.parts.filter(({ category }) => category === "mockup")
+            .length,
         massGrams: grams,
         isMassPartial: isPartial,
         units: scene.units

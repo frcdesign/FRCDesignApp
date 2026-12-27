@@ -16,7 +16,9 @@ import type {
     NewStudioComment,
     StudioCommentsOut,
     StudioDocument,
+    ProposalStatusIn,
     StudioOut,
+    StudioProposalsOut,
     StudioSettingsIn,
     StudiosOut,
     StudioVersionOut,
@@ -370,13 +372,19 @@ export function useVersionQuery(studioId: string, number: number) {
     });
 }
 
-/** Two versions to compare, for the robot's team alone. Read once a visit, since each read is counted. */
-export function useComparedQuery(studioId: string, from: number, to: number) {
+/**
+ * Two versions to compare, for the robot's team alone. Read once a visit, since each read is counted. Without them, all
+ * that a proposal changes.
+ */
+export function useComparedQuery(studioId: string, from?: number, to?: number) {
     return useQuery({
         queryKey: [STUDIOS_KEY, studioId, "compare", from, to],
         queryFn: () =>
             apiGet<ComparedVersionsOut>(`${toStudioPath(studioId)}/compare`, {
-                query: { from: String(from), to: String(to) }
+                query: {
+                    ...(from !== undefined && { from: String(from) }),
+                    ...(to !== undefined && { to: String(to) })
+                }
             }),
         staleTime: Infinity,
         placeholderData: keepPreviousData
@@ -426,5 +434,58 @@ export function useDeleteVersionMutation(studioId: string) {
             queryClient.invalidateQueries({
                 queryKey: versionsQueryKey(studioId)
             })
+    });
+}
+
+/** A robot's proposals, for its team alone. */
+export function useProposalsQuery(studioId: string, isEnabled = true) {
+    return useQuery({
+        queryKey: [STUDIOS_KEY, studioId, "proposals"],
+        queryFn: () =>
+            apiGet<StudioProposalsOut>(`${toStudioPath(studioId)}/proposals`),
+        enabled: isEnabled,
+        refetchInterval: COMMENTS_REFRESH_MS
+    });
+}
+
+/** Makes a proposal its robot's newest version. */
+export function useMergeProposalMutation(proposalId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: () =>
+            apiPost<StudioProposalsOut>(
+                `${toStudioPath(proposalId)}/proposal/merge`
+            ),
+        onError: (error) =>
+            showReportableErrorToast(m.studioProposalMergeFailed(), error),
+        // Not waited for, as the robot opens on success
+        onSettled: () =>
+            void queryClient.invalidateQueries({ queryKey: studiosQueryKey })
+    });
+}
+
+export function useProposalStatusMutation(proposalId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (status: ProposalStatusIn["status"]) =>
+            apiPost<StudioProposalsOut>(
+                `${toStudioPath(proposalId)}/proposal/status`,
+                { body: { status } satisfies ProposalStatusIn }
+            ),
+        onError: (error) =>
+            showReportableErrorToast(m.studioSaveFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: studiosQueryKey })
+    });
+}
+
+export function useDeleteProposalMutation(proposalId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: () => apiDelete(toStudioPath(proposalId)),
+        onError: (error) =>
+            showReportableErrorToast(m.studioProposalDeleteFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: studiosQueryKey })
     });
 }

@@ -33,12 +33,18 @@ import {
 } from "./contract";
 import {
     deleteStaleFiles,
+    filesId,
     filesOf,
     listFiles,
     sizeOf,
     studioFileKey
 } from "./files";
 import { noStudioError, notManagedError } from "./guards";
+import {
+    requireUndecided,
+    requireUpdatable,
+    updateProposal
+} from "./proposals";
 import { studios } from "./schema";
 import { getStudio, getStudioAccess, type StudioRow } from "./store";
 import { versionName } from "./version-routes";
@@ -67,8 +73,9 @@ studioUploadRoutes.post(
         const { studio } = await requirePublisher(c);
         const { files, base } = c.req.valid("json");
         const db = getDb(c.env.DB);
+        await requireUndecided(db, studio);
         await requireNewest(db, studio.id, base);
-        const stored = await deleteStaleFiles(db, c.env.BLOB, studio.id);
+        const stored = await deleteStaleFiles(db, c.env.BLOB, filesId(studio));
         const missing = files.filter((hash) => !stored.has(hash));
         return c.json({ missing } satisfies MissingFilesOut);
     }
@@ -81,7 +88,7 @@ studioUploadRoutes.put("/studio-upload/files/:hash", async (c) => {
     if (!FILE_HASH.test(hash) || !c.req.raw.body || !(size > 0)) {
         throw handledError("That isn't a file.", HttpStatus.BAD_REQUEST);
     }
-    const stored = await listFiles(c.env.BLOB, studio.id);
+    const stored = await listFiles(c.env.BLOB, filesId(studio));
     if (size > MAX_FILE_BYTES) throw tooLarge();
     if (sizeOf(stored.values()) + size > MAX_STORED_BYTES) {
         throw handledError(
@@ -89,10 +96,9 @@ studioUploadRoutes.put("/studio-upload/files/:hash", async (c) => {
             HttpStatus.PAYLOAD_TOO_LARGE
         );
     }
-    await c.env.BLOB.put(studioFileKey(studio.id, hash), c.req.raw.body, {
-        // R2 refuses bytes that aren't what they're named for
-        sha256: hash
-    });
+    const key = studioFileKey(filesId(studio), hash);
+    // R2 refuses bytes that aren't what they're named for
+    await c.env.BLOB.put(key, c.req.raw.body, { sha256: hash });
     return c.body(null, 204);
 });
 
@@ -122,13 +128,16 @@ const publishType: z.ZodType<PublishIn> = z.object({
     packs: z.array(hashType).max(MAX_STUDIO_PACKS).optional(),
     picture: hashType,
     parts: z.int().nonnegative(),
+    mockups: z.int().nonnegative().optional(),
     massGrams: z.number().nonnegative(),
     isMassPartial: z.boolean(),
     units: z.enum(["in", "mm"]),
     source: sourceType,
     name: versionName.optional(),
     note: z.string().trim().min(1).max(MAX_VERSION_NOTE_LENGTH).optional(),
-    base
+    base,
+    onto: z.int().positive().optional(),
+    about: z.string().trim().min(1).max(MAX_VERSION_NOTE_LENGTH).optional()
 });
 
 studioUploadRoutes.post(
@@ -136,13 +145,16 @@ studioUploadRoutes.post(
     validate("json", publishType),
     async (c) => {
         const { studio, userId } = await requirePublisher(c);
-        const { source, name, note, base, ...manifest } = c.req.valid("json");
+        const { source, name, note, base, onto, about, ...manifest } =
+            c.req.valid("json");
         const db = getDb(c.env.DB);
+        await requireUndecided(db, studio);
+        await requireUpdatable(db, studio, { onto, about });
         await requireNewest(db, studio.id, base);
         const hashes = [
             ...new Set([...filesOf(manifest), ...Object.values(source.files)])
         ];
-        const stored = await listFiles(c.env.BLOB, studio.id);
+        const stored = await listFiles(c.env.BLOB, filesId(studio));
         const files = hashes.map((hash) => stored.get(hash));
         if (files.includes(undefined)) {
             throw handledError(
@@ -164,6 +176,7 @@ studioUploadRoutes.post(
             note,
             userId
         });
+        await updateProposal(db, studio, { onto, about });
         await trackStudio(c, EventType.STUDIO_PUBLISH, userId, studio.teamId);
         return c.json({
             url: `${c.env.APP_URL}/studio/${studio.id}`,

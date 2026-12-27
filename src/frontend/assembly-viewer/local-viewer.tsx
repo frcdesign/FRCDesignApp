@@ -125,7 +125,8 @@ export function LocalViewer(): ReactNode {
                 setSaved({ of: shown, value: await send(shown.file, "") });
             },
             pictureUrl: ({ file, id }) =>
-                `/pictures/${id}?file=${encodeURIComponent(file)}`
+                `/pictures/${id}?file=${encodeURIComponent(file)}`,
+            canPropose: true
         }),
         [comments, shown]
     );

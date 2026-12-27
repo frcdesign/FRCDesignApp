@@ -13,7 +13,9 @@ import { type ReactNode, useMemo, useState } from "react";
 import {
     COMMENT_TYPES,
     type CommentType,
-    type NewComment
+    type NewComment,
+    PROPOSAL_DETAILS,
+    type ProposalDetail
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { showErrorToast } from "../../../lib/notifications";
@@ -23,7 +25,11 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { commentPrompt, commentTypeName } from "../comment-type-name";
+import {
+    commentPrompt,
+    commentTypeName,
+    proposalDetailName
+} from "../comment-type-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
 import styles from "./comment-window.module.css";
@@ -33,7 +39,7 @@ import { ViewerWindow } from "./viewer-window";
 /** What's written, and what goes with its screenshot when it has one. */
 export type CommentDraft = Pick<
     NewComment,
-    "text" | "type" | "drawnOn" | "pose" | "moved" | "view"
+    "text" | "type" | "detail" | "drawnOn" | "pose" | "moved" | "view"
 > & {
     /** A PNG, in base 64. */
     picture?: string;
@@ -45,15 +51,18 @@ interface CommentWindowProps {
     onRemove: (name: string) => void;
     onCapture: () => Screenshot | undefined;
     mouse: MouseControls;
+    canPropose: boolean;
     onSave: (draft: CommentDraft) => Promise<void>;
     onClose: () => void;
 }
 
 /** Writes a comment, in a window that can be moved off what it's about. */
 export function CommentWindow(props: CommentWindowProps): ReactNode {
-    const { names, onRemove, onCapture, mouse, onSave, onClose } = props;
+    const { names, onRemove, onCapture, mouse } = props;
+    const { canPropose, onSave, onClose } = props;
     const [text, setText] = useState("");
     const [type, setType] = useState<CommentType>("change");
+    const [detail, setDetail] = useState<ProposalDetail>("blocks");
     const [screenshot, setScreenshot] = useState<Screenshot>();
     const [shapes, setShapes] = useState<Shape[]>([]);
     /** What's being drawn on, which only goes with the comment once that's done. */
@@ -70,6 +79,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
             await onSave({
                 text: text.trim(),
                 type,
+                detail: type === "proposal" ? detail : undefined,
                 picture: picture?.split(",")[1],
                 drawnOn:
                     screenshot && shapes.length
@@ -109,11 +119,25 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         fullWidth
                         value={type}
                         onChange={setType}
-                        data={COMMENT_TYPES.map((value) => ({
+                        data={COMMENT_TYPES.filter(
+                            (value) => canPropose || value !== "proposal"
+                        ).map((value) => ({
                             value,
                             label: commentTypeName(value)
                         }))}
                     />
+                    {type === "proposal" && (
+                        <SegmentedControl
+                            fullWidth
+                            size="xs"
+                            value={detail}
+                            onChange={setDetail}
+                            data={PROPOSAL_DETAILS.map((value) => ({
+                                value,
+                                label: proposalDetailName(value)
+                            }))}
+                        />
+                    )}
                     {names.length > 0 ? (
                         <Pill.Group mah="6rem" style={{ overflowY: "auto" }}>
                             {names.map((name) => (

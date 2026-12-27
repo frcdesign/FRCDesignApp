@@ -3,7 +3,9 @@ import { join, resolve } from "node:path";
 import {
     type ComparedVersionsOut,
     isSourcePath,
+    type NewProposalIn,
     type NewVersionIn,
+    type StudioOut,
     type StudioVersionOut,
     type StudioVersionsOut,
     type VersionNameIn
@@ -13,7 +15,7 @@ import { massOf } from "../assembly/scene-mass.ts";
 import type { AssemblyScene, ScenePart } from "../assembly/scene.ts";
 import { PartsError } from "../library.ts";
 import { ask, originOf, type Send } from "./client.ts";
-import { readScene, robotPath } from "./robots.ts";
+import { makeProposal, readScene, robotPath } from "./robots.ts";
 import { writeSource } from "./working-copy.ts";
 
 export function robotUrl(app: string, robot: string): string {
@@ -69,7 +71,7 @@ export async function pull(
     send: Send,
     robot: string,
     { app, out, version, isForced }: PullOptions
-): Promise<unknown> {
+): Promise<object> {
     const asked =
         version ?? (await listVersions(send, robot)).versions[0]?.number;
     if (asked === undefined) {
@@ -103,25 +105,47 @@ export async function pull(
     };
 }
 
-/** What changed between two of a robot's versions: the last two, unless they're named. */
+/** Makes a copy of a robot to model an idea in, and writes its files to a folder, ready to change and publish. */
+export async function propose(
+    send: Send,
+    robot: string,
+    proposal: NewProposalIn,
+    { app, out }: Pick<PullOptions, "app" | "out">
+): Promise<unknown> {
+    const { id, url } = await makeProposal(send, robot, proposal);
+    const pulled = await pull(send, id, {
+        app,
+        // Each has a folder of its own, since its files are named as the robot's are
+        out: join(out, id),
+        version: undefined,
+        isForced: false
+    });
+    return { proposal: id, url, ...pulled };
+}
+
+/** What changed between two of a robot's versions: the last two, or all that a proposal changes, unless they're named. */
 export async function robotDiff(
     send: Send,
     robot: string,
     { from, to }: { from?: number; to?: number }
 ): Promise<unknown> {
-    const { versions } = await listVersions(send, robot);
+    const [{ versions }, { proposal }] = await Promise.all([
+        listVersions(send, robot),
+        ask<StudioOut>(send, "GET", robotPath(robot))
+    ]);
     const newer = to ?? versions.at(0)?.number;
+    const isFromRobot = proposal !== undefined && from === undefined;
     const older =
         from ??
         versions.find(({ number }) => newer !== undefined && number < newer)
             ?.number;
-    if (newer === undefined || older === undefined) {
+    if (newer === undefined || (older === undefined && !isFromRobot)) {
         throw new PartsError("There's no version before it to compare with");
     }
     const compared = await ask<ComparedVersionsOut>(
         send,
         "GET",
-        `${robotPath(robot)}/compare?from=${older}&to=${newer}`
+        `${robotPath(robot)}/compare?to=${newer}${isFromRobot ? "" : `&from=${older}`}`
     );
     const [before, after] = await Promise.all(
         [compared.from, compared.to].map(({ document }) =>
@@ -132,7 +156,8 @@ export async function robotDiff(
         part && scene.models[part.model].name;
     const groups = groupChanges(diffScenes(before, after), before, after);
     return {
-        from: older,
+        from: compared.from.number,
+        isFromRobot: isFromRobot || undefined,
         to: newer,
         note: compared.to.note,
         massGrams: { from: massOf(before).grams, to: massOf(after).grams },

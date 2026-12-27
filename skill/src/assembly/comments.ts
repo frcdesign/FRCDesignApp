@@ -69,6 +69,7 @@ export function addComment(
     {
         text,
         type = "change",
+        detail,
         parts,
         drawnOn,
         pin,
@@ -89,6 +90,7 @@ export function addComment(
         format: 1,
         status: "open",
         type,
+        detail,
         parts,
         drawnOn,
         pin,
@@ -178,13 +180,14 @@ export function checkParts(assembly: Assembly, parts: readonly string[]): void {
 }
 
 function withId(path: string, id: string, comment: Saved): Comment {
-    const { messages, status, type } = comment;
+    const { messages, status, type, detail } = comment;
     const { parts, drawnOn, pin, pose, moved, view } = comment;
     const hasPicture = picturePath(path, id) !== undefined;
     return {
         id,
         status,
         type,
+        detail,
         parts,
         drawnOn,
         pin,

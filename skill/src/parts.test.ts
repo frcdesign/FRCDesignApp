@@ -303,7 +303,11 @@ describe("a hosted robot", () => {
                             ? Response.json({ comments })
                             : Response.json({
                                   robots: [
-                                      { id: "bot", askedAt: "2026-01-01" }
+                                      {
+                                          id: "bot",
+                                          askedAt: "2026-01-01",
+                                          proposals: []
+                                      }
                                   ],
                                   documents: [
                                       {

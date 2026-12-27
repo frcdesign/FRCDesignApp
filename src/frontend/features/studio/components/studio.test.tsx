@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { ModalsProvider } from "@mantine/modals";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     type AccessData,
@@ -8,6 +9,7 @@ import {
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
 import type {
+    OpenedProposal,
     StudioOut,
     StudiosOut,
     StudioSummary
@@ -80,6 +82,7 @@ const { NewRobotForm } = await import("./new-robot-form");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
 const { VersionList } = await import("./version-list");
+const { ProposalList } = await import("./proposal-list");
 const { ConnectAgent } = await import("../../agents/components/connect-agent");
 
 afterEach(() => {
@@ -479,6 +482,179 @@ describe("versions", () => {
         expect(mocks.navigate).toHaveBeenCalledWith({
             to: "/studio/$studioId",
             params: { studioId: "one" }
+        });
+    });
+});
+
+describe("proposals", () => {
+    const proposal = (over: Partial<OpenedProposal> = {}): OpenedProposal => ({
+        id: "idea",
+        name: "Climber",
+        description: "Hangs from the cage",
+        status: "open",
+        at: "2026-01-01T00:00:00Z",
+        isModeled: true,
+        isBlocks: true,
+        robot: { id: "one", name: "Robot one" },
+        base: 1,
+        isBehind: false,
+        canMerge: true,
+        ...over
+    });
+    const document = {
+        file: "a.json",
+        name: "Robot",
+        scene: "scene",
+        report: "report"
+    };
+    const answer = (answers: Record<string, unknown>) => {
+        mocks.apiGet.mockImplementation((path) => {
+            const last = path.split("/").at(-1)!;
+            return last in answers
+                ? Promise.resolve(answers[last])
+                : new Promise(() => undefined);
+        });
+        // One that never comes would hold up the packs of later tests
+        mocks.apiGetGzipped.mockRejectedValue(new Error("Dropped"));
+    };
+    const show = (over: Partial<OpenedProposal>, changes?: true) => {
+        answer({
+            scene: platesAt({ Rail: ["a", 0], Winch: ["b", 0] }),
+            before: platesAt({ Rail: ["a", 0] }),
+            comments: { comments: [] },
+            compare: {
+                from: { number: 1, document: { ...document, scene: "before" } },
+                to: { number: 2, document }
+            }
+        });
+        const studio: StudioOut = {
+            ...robot("idea", { name: "Climber" }),
+            documents: [document],
+            canComment: true,
+            version: 2,
+            proposal: proposal(over)
+        };
+        return renderWithProviders(
+            <ModalsProvider>
+                <HostedRobot
+                    studio={studio}
+                    link={undefined}
+                    changes={changes}
+                />
+            </ModalsProvider>,
+            client()
+        );
+    };
+    const button = (name: string) => screen.queryByRole("button", { name });
+
+    it("are merged once someone who can confirms it, which opens the robot", async () => {
+        mocks.apiPost.mockResolvedValue({ proposals: [] });
+        show({});
+        await screen.findByText("Hangs from the cage");
+        screen.getByText("Block model");
+        await userEvent.click(button("Merge")!);
+        await screen.findByText("Its blocks still need designing.");
+        expect(mocks.apiPost).not.toHaveBeenCalled();
+        const asked = within(screen.getByRole("dialog"));
+        await userEvent.click(asked.getByRole("button", { name: "Merge" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith(
+            "/studios/idea/proposal/merge"
+        );
+        await vi.waitFor(() =>
+            expect(mocks.navigate).toHaveBeenCalledWith({
+                to: "/studio/$studioId",
+                params: { studioId: "one" }
+            })
+        );
+    });
+
+    it("offer only what can be done with them", async () => {
+        const cases: [Partial<OpenedProposal>, string[]][] = [
+            [{}, ["See changes", "Merge", "Close"]],
+            [{ canMerge: false }, ["See changes", "Close"]],
+            [{ isModeled: false }, ["Close"]],
+            [{ status: "closed" }, ["See changes", "Reopen"]],
+            [{ status: "merged" }, ["See changes"]]
+        ];
+        const all = ["See changes", "Merge", "Close", "Reopen"];
+        for (const [over, offered] of cases) {
+            const { unmount } = show(over);
+            await screen.findByText("Hangs from the cage");
+            expect(all.filter((name) => button(name))).toEqual(offered);
+            unmount();
+        }
+        show({ isBehind: true });
+        await screen.findByText(/The robot has changed since/);
+        expect(button("Merge")).toHaveProperty("disabled", true);
+    });
+
+    it("show what they change in the robot", async () => {
+        show({}, true);
+        await screen.findByText("Added");
+        screen.getByText("Winch");
+        expect(screen.queryByText("Rail")).toBeNull();
+        expect(
+            mocks.apiGet.mock.calls.find(([path]) => path.endsWith("/compare"))
+        ).toEqual(["/studios/idea/compare", { query: {} }]);
+    });
+
+    it("are listed with those to decide on first, and deleted only by a manager", async () => {
+        const proposals = [
+            proposal({ id: "done", name: "Turret", status: "closed" }),
+            proposal()
+        ];
+        for (const canManage of [false, true]) {
+            answer({ proposals: { proposals } });
+            const { unmount } = renderWithProviders(
+                <ProposalList studioId="one" canManage={canManage} />,
+                client()
+            );
+            await screen.findByText("Climber");
+            const names = screen.getAllByText(/^(Climber|Turret)$/);
+            expect(names.map((each) => each.textContent)).toEqual([
+                "Climber",
+                "Turret"
+            ]);
+            await userEvent.click(screen.getAllByTitle("View options")[0]);
+            await screen.findByText("View");
+            expect(screen.queryByText("Delete proposal") !== null).toBe(
+                canManage
+            );
+            unmount();
+        }
+    });
+
+    it("are opened from the comment that asked for them", async () => {
+        answer({
+            scene: platesAt({ Rail: ["a", 0] }),
+            comments: {
+                comments: [
+                    comment({ file: "a.json", parts: [], type: "proposal" })
+                ]
+            },
+            proposals: {
+                proposals: [
+                    proposal({ commentId: "one" }),
+                    proposal({ id: "other", name: "Turret" })
+                ]
+            }
+        });
+        const studio: StudioOut = {
+            ...robot("one"),
+            documents: [document],
+            canComment: true
+        };
+        renderWithProviders(
+            <HostedRobot studio={studio} link={undefined} />,
+            client()
+        );
+        await userEvent.click(await screen.findByText("Comments"));
+        await userEvent.click(await screen.findByText("Thicker"));
+        await userEvent.click(await screen.findByText("Climber"));
+        expect(screen.queryByText("Turret")).toBeNull();
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: "/studio/$studioId",
+            params: { studioId: "idea" }
         });
     });
 });

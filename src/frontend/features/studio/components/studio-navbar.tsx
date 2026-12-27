@@ -1,11 +1,14 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
+    ArrowLeftIcon,
     ClockCounterClockwiseIcon,
+    GitBranchIcon,
     type Icon,
     ShareNetworkIcon
 } from "@phosphor-icons/react";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import type { OpenedProposal } from "@backend/features/studio/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
 import { useIsNarrow } from "../../../lib/layout";
@@ -16,7 +19,7 @@ import {
 } from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
 import { m } from "../../../paraglide/messages";
-import { openShare, openVersions } from "../open-modals";
+import { openProposals, openShare, openVersions } from "../open-modals";
 import { useStudioQuery } from "../queries";
 
 /** The brand, then where in Studio this is, and the robot's sharing for whoever can change it. */
@@ -37,6 +40,7 @@ export function StudioNavbar(): ReactNode {
                 {studioId && <RobotName studioId={studioId} />}
             </Group>
             <Group gap="xs" ml="auto" className={styles.noShrink}>
+                {studioId && <ProposalsButton studioId={studioId} />}
                 {studioId && <VersionsButton studioId={studioId} />}
                 {studioId && <ShareButton studioId={studioId} />}
                 <SettingsControls />
@@ -54,12 +58,57 @@ function RobotName(props: RobotProps): ReactNode {
     const { link } = useSearch({ strict: false });
     const { data: studio } = useStudioQuery(studioId, link);
     if (!studio) return null;
+    if (studio.proposal) {
+        return (
+            <ProposalName name={studio.name} robot={studio.proposal.robot} />
+        );
+    }
     return (
         <Text truncate>
             {studio.name}{" "}
             <Text span inherit c={StatusColor.DIMMED}>
                 {studio.team ? teamLabel(studio.team) : m.studioExample()}
             </Text>
+        </Text>
+    );
+}
+
+interface ProposalNameProps {
+    name: string;
+    robot: OpenedProposal["robot"];
+}
+
+/** After the robot it would change, which is only an arrow back on a phone. */
+function ProposalName(props: ProposalNameProps): ReactNode {
+    const { name, robot } = props;
+    const isNarrow = useIsNarrow();
+    const toRobot = (others: object) => (
+        <Link
+            to="/studio/$studioId"
+            params={{ studioId: robot.id }}
+            {...others}
+        />
+    );
+    if (isNarrow) {
+        return (
+            <Group gap={4} wrap="nowrap" miw={0}>
+                <ActionIcon
+                    title={robot.name}
+                    variant="subtle"
+                    renderRoot={toRobot}
+                >
+                    <ArrowLeftIcon size={IconSize.CONTROL} />
+                </ActionIcon>
+                <Text truncate>{name}</Text>
+            </Group>
+        );
+    }
+    return (
+        <Text truncate>
+            <Anchor inherit renderRoot={toRobot}>
+                {robot.name}
+            </Anchor>
+            {` / ${name}`}
         </Text>
     );
 }
@@ -79,11 +128,27 @@ function VersionsButton(props: RobotProps): ReactNode {
     );
 }
 
+/** For the robot's team, once there's something to change. */
+function ProposalsButton(props: RobotProps): ReactNode {
+    const { studioId } = props;
+    const { link } = useSearch({ strict: false });
+    const { data: studio } = useStudioQuery(studioId, link);
+    if (!studio?.team || !studio.canComment || !studio.published) return null;
+    if (studio.proposal) return null;
+    return (
+        <NavbarButton
+            label={m.studioProposals()}
+            icon={GitBranchIcon}
+            onClick={() => openProposals(studioId, studio.manage !== undefined)}
+        />
+    );
+}
+
 function ShareButton(props: RobotProps): ReactNode {
     const { studioId } = props;
     const { link } = useSearch({ strict: false });
     const { data: studio } = useStudioQuery(studioId, link);
-    if (!studio?.manage) return null;
+    if (!studio?.manage || studio.proposal) return null;
     return (
         <NavbarButton
             label={m.studioShare()}

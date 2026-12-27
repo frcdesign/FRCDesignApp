@@ -319,7 +319,8 @@ it("opens a comment from its mark on a part, until marks are turned off", async 
         comments: [comment],
         add: vi.fn(),
         reply: vi.fn(),
-        pictureUrl: () => ""
+        pictureUrl: () => "",
+        canPropose: true
     });
     const scroll = vi
         .spyOn(Element.prototype, "scrollIntoView")
@@ -375,7 +376,13 @@ it("moves the view as each program does", () => {
 
 it("comments on what's picked, with no screenshot", async () => {
     const add = vi.fn(() => Promise.resolve());
-    show([], { comments: [], add, reply: vi.fn(), pictureUrl: () => "" });
+    show([], {
+        comments: [],
+        add,
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
     expand("Arm");
     await choose("Screws", "Comment");
     screen.getByPlaceholderText("What should change?");
@@ -565,7 +572,8 @@ it("shows a comment's parts and replies, and resolves it", async () => {
         comments: [comment],
         add: vi.fn(),
         reply,
-        pictureUrl: () => ""
+        pictureUrl: () => "",
+        canPropose: true
     });
     fireEvent.click(screen.getByText("Comments"));
     fireEvent.click(screen.getByText("Too short"));
@@ -606,7 +614,8 @@ it("starts a reply with the option picked, for a person to say why", async () =>
         comments: [comment],
         add: vi.fn(),
         reply,
-        pictureUrl: () => ""
+        pictureUrl: () => "",
+        canPropose: true
     });
     fireEvent.click(screen.getByText("Comments"));
     screen.getByText("Idea");
@@ -645,7 +654,8 @@ it("shows where a comment's parts were dragged, until a pose is picked", () => {
             comments: [comment],
             add: vi.fn(),
             reply: vi.fn(),
-            pictureUrl: () => ""
+            pictureUrl: () => "",
+            canPropose: true
         },
         {
             poses: ["start", "Up"],
@@ -735,10 +745,53 @@ function holdPhone() {
         });
 }
 
+it.each(["blocks", "full"])("asks for a proposal in %s", async (detail) => {
+    const add = vi.fn(() => Promise.resolve());
+    show([], {
+        comments: [],
+        add,
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    await choose("Drivetrain", "Comment");
+    fireEvent.click(screen.getByText("Proposal"));
+    if (detail === "full") fireEvent.click(screen.getByText("Detailed"));
+    fireEvent.change(
+        screen.getByPlaceholderText("What should your AI agent model?"),
+        { target: { value: "A climber" } }
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+        expect(add).toHaveBeenCalledWith(
+            expect.objectContaining({ type: "proposal", detail })
+        )
+    );
+});
+
+it("asks for no proposal where none can be made", async () => {
+    show([], {
+        comments: [],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: false
+    });
+    await choose("Drivetrain", "Comment");
+    screen.getByText("Question");
+    expect(screen.queryByText("Proposal")).toBeNull();
+});
+
 it("shows one card at a time on a phone, in the drawing", async () => {
     holdPhone();
     const pictureUrl = () => "";
-    show([], { comments: [], add: vi.fn(), reply: vi.fn(), pictureUrl });
+    show([], {
+        comments: [],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl,
+        canPropose: true
+    });
     fireEvent.click(row("Drivetrain"));
     expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
     expect(document.querySelector(".mantine-FloatingWindow-root")).toBeNull();
@@ -751,7 +804,13 @@ it("shows one card at a time on a phone, in the drawing", async () => {
 it("keeps a half-written comment and the drawing when a phone is turned", async () => {
     const turn = holdPhone();
     const pictureUrl = () => "";
-    show([], { comments: [], add: vi.fn(), reply: vi.fn(), pictureUrl });
+    show([], {
+        comments: [],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl,
+        canPropose: true
+    });
     const splitter = document.querySelector(".mantine-Splitter-root")!;
     const panes = () => [
         ...splitter.querySelectorAll(".mantine-Splitter-pane")

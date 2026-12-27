@@ -32,7 +32,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - The local viewer listens on this computer alone, and answers only requests made
   to it by that name, so no website can read a team's design. It saves only what
   its own page sends.
-- An agent never resolves a question or an idea that a person wrote, wherever
+- An agent never resolves a question, an idea or a proposal a person wrote, wherever
   it's kept. Whoever asked decides if they understand, or what to do.
 - One module, `motion.ts`, says where everything goes as it moves. The checks and the
   viewer both use it, so a part is dragged to where its pose would be checked.

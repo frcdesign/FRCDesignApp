@@ -21,7 +21,9 @@ import {
     vi
 } from "vitest";
 import { agentSender, login } from "../app/session.ts";
-import { pull } from "../app/versions.ts";
+import { lookAtRobot } from "../app/robots.ts";
+import { propose, pull, robotDiff } from "../app/versions.ts";
+import type { Send } from "../app/client.ts";
 import type { PartLibrary } from "../library.ts";
 import { command } from "../main.ts";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
@@ -978,6 +980,128 @@ describe("publishing", () => {
             })
         ).rejects.toThrow(/outside/);
         expect(existsSync(join(folder, "inside"))).toBe(false);
+    });
+
+    it("models a proposal in a folder of its own, and publishes only to it", async () => {
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
+        await login(APP).catch(() => undefined);
+        const design = (parts: object) =>
+            JSON.stringify({ format: 1, name: "Bot", units: "in", parts });
+        mkdirSync(join(folder, "mine"));
+        const mine = save("mine/Bot.assembly.json", design({ Base: plate() }));
+        await publish(loader, mine, { app: APP, robot: "one" });
+        const agent = agentSender(APP);
+        const made: unknown[] = [];
+        // Its id is the robot's here, whose files are all it has at first
+        const send: Send = (method, path, ...rest) => {
+            if (!path.endsWith("/proposals"))
+                return agent(method, path, ...rest);
+            made.push(path, JSON.parse(rest[0] as string));
+            return Promise.resolve(Response.json({ id: "one", url: "there" }));
+        };
+        const idea = { name: "Climber", description: "Hangs", commentId: "c" };
+        const out = join(folder, "proposals");
+        const proposed = await propose(send, "bot", idea, { app: APP, out });
+        expect(made).toEqual(["agent/robots/bot/proposals", idea]);
+        const { file } = proposed as { file: string };
+        expect(file).toBe(join(out, "one", "Bot.assembly.json"));
+        writeFileSync(
+            file,
+            design({
+                Winch: { shape: "box", size: [4, 3, 3], massLb: 3 },
+                Base: plate()
+            })
+        );
+        const to = { app: APP, robot: "one", onto: 4, about: "Lighter" };
+        expect((await publish(loader, file, to)).version).toBe(2);
+        expect(manifest).toMatchObject({
+            mockups: 1,
+            onto: 4,
+            about: "Lighter"
+        });
+    });
+
+    it("hears a robot's proposals along with it, and says which each is on", async () => {
+        const at = "2026-01-02T00:00:00.000Z";
+        const said = (id: string, type: string) => ({
+            id,
+            type,
+            status: "open",
+            parts: [],
+            file: "a",
+            detail: type === "proposal" ? "blocks" : undefined,
+            messages: [{ by: "team", at, text: "Hm" }]
+        });
+        const about = (id: string) => ({ id, askedAt: at });
+        const answers: Record<string, object> = {
+            "agent/robots": {
+                robots: [
+                    {
+                        ...about("bot"),
+                        proposals: [about("arm"), { id: "quiet" }]
+                    }
+                ]
+            },
+            "agent/robots/bot/comments": { comments: [said("1", "proposal")] },
+            "agent/robots/arm/comments": { comments: [said("2", "change")] }
+        };
+        const send: Send = (_, path) =>
+            Promise.resolve(Response.json(answers[path]));
+        const look = async (id: string, after = 0) => {
+            const found = await lookAtRobot(send, id, { after, out: folder });
+            return found?.comments.map((each) => [each.robot, each.id]);
+        };
+        expect(await look("bot")).toEqual([
+            ["bot", "1"],
+            ["arm", "2"]
+        ]);
+        expect(await look("arm")).toEqual([["arm", "2"]]);
+        expect(await look("quiet")).toBeUndefined();
+        expect(await look("bot", Date.parse(at))).toBeUndefined();
+        await expect(look("other")).rejects.toThrow("No robot other");
+        const heard = await lookAtRobot(send, "bot", { after: 0, out: folder });
+        expect(heard).toMatchObject({
+            needReply: 2,
+            howToAnswer: {
+                proposal: expect.stringContaining("robot propose"),
+                change: expect.any(String)
+            },
+            comments: [{ detail: "blocks" }, {}]
+        });
+    });
+
+    it("says all that a proposal changes in its robot, unless told", async () => {
+        const scene = toScene(loader.load(robot()), (each) => each);
+        const asked: string[] = [];
+        const send: Send = (_, path) => {
+            asked.push(path);
+            if (path.endsWith("/versions")) {
+                const versions = [{ number: 3 }, { number: 2 }, { number: 1 }];
+                return Promise.resolve(Response.json({ versions }));
+            }
+            if (path.includes("/compare")) {
+                const document = { scene: "s" };
+                return Promise.resolve(
+                    Response.json({
+                        from: { number: 7, document },
+                        to: { number: 3, document }
+                    })
+                );
+            }
+            const isScene = path.includes("/files/");
+            return Promise.resolve(
+                Response.json(isScene ? scene : { proposal: {} })
+            );
+        };
+        expect(await robotDiff(send, "arm", {})).toMatchObject({
+            from: 7,
+            isFromRobot: true
+        });
+        await robotDiff(send, "arm", { from: 2 });
+        expect(asked.filter((path) => path.includes("compare"))).toEqual([
+            "agent/robots/arm/compare?to=3",
+            "agent/robots/arm/compare?to=3&from=2"
+        ]);
     });
 
     it("never sends the key where it could be read", async () => {

@@ -94,6 +94,8 @@ someone deletes it. To work on a robot that's there:
 | Command                                        | Does                                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------------------ |
 | `robot pull <robot> [--out DIR] [--version N]` | Writes the newest version's files, or an earlier one's                         |
+| `robot propose <robot> <title> --note TEXT`    | Copies the robot to model an idea in. `--for COMMENT` and `--out` too          |
+| `robot proposals <robot>`                      | Lists its proposals, and which are open, merged and closed                     |
 | `robot versions <robot>`                       | Lists them, the newest first, with what each says changed                      |
 | `robot diff <robot> [--from N] [--to N]`       | The parts added, removed, changed and moved, between the last two unless named |
 | `robot save <robot> <name>`                    | Saves the robot as it is now as a version with a name, such as for an event    |
@@ -102,6 +104,55 @@ someone deletes it. To work on a robot that's there:
 | `robot delete-version <robot> <N>`             | Deletes one for good. Only when the person asks                                |
 
 `pull` refuses to replace a file with changes that aren't published. Ask the person before you use its `--force`.
+
+## Proposals
+
+A proposal is a copy of a robot that an idea is modeled in. The robot stays as it is while the team looks at the idea, comments
+on it and has it changed, until they merge it or close it. Make one when a comment's `type` is `proposal`, when someone
+asks for one, or when an `idea` is too big to weigh up in words: a new mechanism, a different one, or another layout. A small,
+clear change doesn't need one.
+
+1. `robot propose <robot> "Climber on the back" --note "<what it's for, what it gains and costs>"` makes it, and writes its files to
+   `proposals/<id>/`. Add `--for <comment>` if a comment asked for it. It answers with the `proposal`'s id, its `url` and the
+   `file` to change.
+2. Change and `check` that file, look at a `show` picture of it, then publish it with `assembly publish <file> --robot <proposal>`
+   and a `--note` of what changed. Nothing reaches the robot.
+3. Give the person the `url`, and say what to look at, what it gains and costs, and what you're unsure of. **See changes** there
+   shows what's new in it, and `robot diff <proposal>` tells you the same.
+4. They comment on the proposal as on a robot. `robot comments`, `reply`, `listen`, `pull` and `versions` all take its id, and
+   listening to a robot hears its proposals too, with the one it's on as `robot`. Publish to it again for each round, and
+   with `--about TEXT` when what it's for, gains or costs isn't what its page says anymore.
+5. **Only a person merges or closes one**, on its page. Never publish it to the robot yourself instead. Once merged it's the
+   robot's newest version, so `pull` the robot before you go on.
+
+If the robot changes meanwhile, the proposal can't be merged until it has those changes too. `robot diff <robot> --from <N>`,
+from the version the proposal was made on, says what they are. Make them in the proposal's files, `check` that the two still fit
+together, and publish with `--onto <the robot's newest version>`.
+
+For an assembly on this computer alone, copy its folder to `proposals/<title>/`, leave out the comments, change the copy, and
+`view` it. When the person approves it, make the change in the design itself.
+
+### Block models
+
+A big idea is worth seeing in an hour, not in a week, and most are dropped or changed once seen. Unless they ask for detail (a
+comment's `detail` is then `full`), model it in blocks first:
+
+- **As few blocks as show it.** One `box` or `cylinder` for each thing someone would name: the motor, the arm, the hook. Five to
+  fifteen are enough for most mechanisms. Leave out holes, screws, bearings and brackets.
+  What something slides in is a `tube` with `"mockup": true`, as two solid blocks would overlap.
+- **The right size, place and weight.** That's what a block model is for: does it fit, does it reach, what does it weigh and
+  what's in its way? Take sizes from `get` for a motor or gearbox, and guess the rest with a `massLb`. Say which are guesses.
+- **Make it move.** Give what pivots or slides a joint, and a pose for each thing it does, such as `Stowed`, `Reaching` and
+  `Hanging`. Overlaps, reach and height are checked in each.
+- **Keep it together.** Put the idea in an assembly file of its own, so that it reads as one thing in the list and in the changes.
+  Name each block for what it'll be: `Climber Winch`, not `Box 3`.
+- **Take out what it replaces.** If a mechanism makes way for it, remove that, so the team sees the real trade.
+- **Show 2 or 3 ways when they differ.** Make each a proposal of its own, with the same `--for`, and say what sets them apart in
+  each `--note`. Which one is theirs to choose.
+
+Findings about a block's fit, reach and weight matter: they're the answer to whether the idea works. When the team likes it, ask
+whether to merge the blocks and design them on the robot, or to detail the proposal first. Then turn blocks into real parts one
+at a time, as in [From a mockup to the real thing](#from-a-mockup-to-the-real-thing).
 
 ## Comments
 
@@ -118,6 +169,7 @@ wait for you as `needReply`. After a person says they've left some, and before y
 | ---------- | --------------------- | ---------------------------------------------------------------------------------------- |
 | `question` | To understand         | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense |
 | `idea`     | To weigh something up | Say what it gains and costs, and give ways to go. Change nothing until they choose       |
+| `proposal` | To see an idea        | Model it apart from the design, as under Proposals. They decide on it                    |
 | `change`   | The design different  | Make it, if it's clear and you're sure. If not, propose, and leave it open               |
 
 **Leave a comment open unless you're sure.** Resolve only a `change` that was clear, that you made, and that `check` agrees with:

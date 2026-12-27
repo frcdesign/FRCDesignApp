@@ -1,4 +1,7 @@
-import type { CommentType } from "../../../../skill/src/assembly/comment.ts";
+import type {
+    CommentType,
+    ProposalDetail
+} from "../../../../skill/src/assembly/comment.ts";
 import { m } from "../../paraglide/messages";
 
 export function commentTypeName(type: CommentType): string {
@@ -9,6 +12,17 @@ export function commentTypeName(type: CommentType): string {
             return m.assemblyViewerTypeQuestion();
         case "idea":
             return m.assemblyViewerTypeIdea();
+        case "proposal":
+            return m.assemblyViewerTypeProposal();
+    }
+}
+
+export function proposalDetailName(detail: ProposalDetail): string {
+    switch (detail) {
+        case "blocks":
+            return m.assemblyViewerDetailBlocks();
+        case "full":
+            return m.assemblyViewerDetailFull();
     }
 }
 
@@ -21,5 +35,7 @@ export function commentPrompt(type: CommentType): string {
             return m.assemblyViewerQuestionPlaceholder();
         case "idea":
             return m.assemblyViewerIdeaPlaceholder();
+        case "proposal":
+            return m.assemblyViewerProposalPlaceholder();
     }
 }

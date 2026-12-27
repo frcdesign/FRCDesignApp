@@ -20,6 +20,8 @@ export const MAX_VERSION_NAME_LENGTH = 80;
 export const MAX_VERSION_NOTE_LENGTH = 1000;
 export const MAX_SOURCE_FILES = 500;
 
+export const MAX_STUDIO_PROPOSALS = 100;
+
 export const MAX_STUDIO_COMMENTS = 1000;
 export const MAX_COMMENT_MESSAGES = 200;
 /** A comment as it's sent, with its picture in base 64. */
@@ -48,6 +50,8 @@ export interface StudioManifest {
     /** A PNG. */
     picture: string;
     parts: number;
+    /** How many of those are still blocks to design. Absent for one published before these were counted. */
+    mockups?: number;
     massGrams: number;
     /** Whether some parts have no mass. */
     isMassPartial: boolean;
@@ -87,6 +91,10 @@ export interface PublishIn extends StudioManifest, PublishBase {
     name?: string;
     /** What changed since the last version, and why. */
     note?: string;
+    /** The robot's version whose changes a proposal now has, for one that had fallen behind. */
+    onto?: number;
+    /** What a proposal is for, now that it's changed. */
+    about?: string;
 }
 
 /** One of a robot's versions. */
@@ -113,7 +121,7 @@ export interface StudioVersionOut extends StudioVersion {
     source?: StudioSource;
 }
 
-/** `GET /api/studios/:studioId/compare?from=1&to=2`. */
+/** `GET /api/studios/:studioId/compare?from=1&to=2`. Without `from`, a proposal is compared with the robot it was made from. */
 export interface ComparedVersionsOut {
     from: ComparedVersion;
     to: ComparedVersion;
@@ -179,11 +187,70 @@ export interface StudioOut extends StudioSummary {
     canComment: boolean;
     /** The number of the one that's shown, for its team alone. */
     version?: number;
+    /** What it proposes, if it's a proposal and not a robot. */
+    proposal?: OpenedProposal;
     /** What its managers can change; absent for everybody else. */
     manage?: {
         /** What opens it for whoever has the link; absent while there's none. */
         linkToken?: string;
     };
+}
+
+export const PROPOSAL_STATUSES = ["open", "merged", "closed"] as const;
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
+
+/** A copy of a robot that an idea is modeled in, apart from it until it's merged. It's a studio of its own, by the same id. */
+export interface StudioProposal {
+    id: string;
+    name: string;
+    /** What it's for, and what it gains and costs. It's the note of the version it becomes. */
+    description: string;
+    status: ProposalStatus;
+    /** When it was made, in ISO 8601. */
+    at: string;
+    /** Whether anything has been published to it yet. */
+    isModeled: boolean;
+    /** Whether it adds blocks that aren't designed yet. */
+    isBlocks: boolean;
+    /** The robot's comment that asked for it. */
+    commentId?: string;
+    /** The version of the robot it became. */
+    mergedVersion?: number;
+}
+
+/** A proposal on its own page. */
+export interface OpenedProposal extends StudioProposal {
+    robot: { id: string; name: string };
+    /** The robot's version it's made from. */
+    base: number;
+    /** Whether the robot has changed since, so that merging would undo that. */
+    isBehind: boolean;
+    /** Whether the caller can merge it, as whoever can change the robot can. */
+    canMerge: boolean;
+}
+
+/** `GET /api/studios/:studioId/proposals`. */
+export interface StudioProposalsOut {
+    /** The newest first. */
+    proposals: StudioProposal[];
+}
+
+/** `POST /api/agent/robots/:studioId/proposals`. */
+export interface NewProposalIn {
+    name: string;
+    description: string;
+    commentId?: string;
+}
+
+export interface NewProposalOut {
+    id: string;
+    /** Where it's shown. */
+    url: string;
+}
+
+/** `POST /api/studios/:studioId/proposal/status`. */
+export interface ProposalStatusIn {
+    status: Exclude<ProposalStatus, "merged">;
 }
 
 export interface CreateStudioIn {
@@ -237,12 +304,17 @@ export interface AgentRobotsOut {
     robots: AgentRobot[];
 }
 
-export interface AgentRobot {
-    id: string;
-    name: string;
+export interface AgentRobot extends AgentProposal {
     /** Absent for an example. */
     team?: FirstTeam;
     isPublished: boolean;
+    /** The open ones. */
+    proposals: AgentProposal[];
+}
+
+export interface AgentProposal {
+    id: string;
+    name: string;
     openComments: number;
     /** When the team last wrote something no AI has answered, in ISO 8601. */
     askedAt?: string;

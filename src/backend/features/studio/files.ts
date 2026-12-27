@@ -1,10 +1,19 @@
-/** Hosted robots' files in R2: `studio/<id>/<sha256>`, each written once, never changed, and shared by the versions that need it. */
+/** Hosted robots' files in R2: `studio/<id>/<sha256>`, each written once, never changed, and shared by the versions that need it, the robot's and its proposals'. */
 import type { Db } from "../../db/client";
 import type { StudioManifest } from "./contract";
+import type { StudioRow } from "./store";
 import { usedFiles } from "./versions";
 
 /** How long a file no version names is kept, so a publish under way keeps what it has sent. */
 const STALE_FILE_GRACE_MS = 60 * 60 * 1000;
+
+/** Whose files a studio's are among: the robot's, for a proposal. */
+export function filesId({
+    id,
+    proposalFor
+}: Pick<StudioRow, "id" | "proposalFor">): string {
+    return proposalFor ?? id;
+}
 
 export function studioPrefix(studioId: string): string {
     return `studio/${studioId}/`;
@@ -46,7 +55,7 @@ export function sizeOf(objects: Iterable<R2Object>): number {
     return [...objects].reduce((total, { size }) => total + size, 0);
 }
 
-/** Deletes what none of the robot's versions use, and answers what's left. */
+/** Deletes what none of the versions of a robot and its proposals use, and answers what's left. */
 export async function deleteStaleFiles(
     db: Db,
     bucket: R2Bucket,

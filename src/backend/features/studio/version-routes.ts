@@ -15,13 +15,14 @@ import {
     type StudioVersionsOut,
     type VersionNameIn
 } from "./contract";
-import { deleteStaleFiles } from "./files";
+import { deleteStaleFiles, filesId } from "./files";
 import {
     requireManagedStudio,
     requireTeamStudio,
     requireViewerMiddleware,
     studioRoute
 } from "./guards";
+import { requireUndecided, versionBefore } from "./proposals";
 import type { StudioRow } from "./store";
 import {
     addVersion,
@@ -49,8 +50,8 @@ const versionNameIn: z.ZodType<VersionNameIn> = z.object({
 });
 
 const comparedVersions = z.object({
-    from: z.coerce.number().int().positive(),
-    to: z.coerce.number().int().positive()
+    from: z.coerce.number().int().positive().optional(),
+    to: z.coerce.number().int().positive().optional()
 });
 
 /** The same routes for people and their agents. */
@@ -79,11 +80,14 @@ export function versionRoutes(
         guard,
         validate("query", comparedVersions),
         async (c) => {
-            const { id, teamId } = await requireTeamStudio(c);
+            const studio = await requireTeamStudio(c);
+            const { id, teamId } = studio;
             const { from, to } = c.req.valid("query");
             const db = getDb(c.env.DB);
             const [older, newer] = await Promise.all([
-                getVersion(db, id, from),
+                from === undefined
+                    ? versionBefore(db, studio)
+                    : getVersion(db, id, from),
                 getVersion(db, id, to)
             ]);
             const userId = await c.var.getUserId();
@@ -103,6 +107,7 @@ export function versionRoutes(
             const studio = await requireManagedStudio(c);
             const { from, name } = c.req.valid("json");
             const db = getDb(c.env.DB);
+            await requireUndecided(db, studio);
             const userId = await c.var.getUserId();
             const copied = await getVersion(db, studio.id, from);
             const { manifest, source, files } = copied;
@@ -147,7 +152,7 @@ export function versionRoutes(
         const db = getDb(c.env.DB);
         await deleteVersion(db, await named(c, studio));
         await runInBackground(c, "delete a version's files", async () => {
-            await deleteStaleFiles(db, c.env.BLOB, studio.id);
+            await deleteStaleFiles(db, c.env.BLOB, filesId(studio));
         });
         return list(c, studio);
     });

@@ -1,10 +1,11 @@
 /** What a new comment and a reply may hold, wherever they're kept. A leaf: the app's server reads it too. */
 import { z } from "zod";
-import { COMMENT_TYPES } from "./comment.ts";
+import { COMMENT_TYPES, PROPOSAL_DETAILS } from "./comment.ts";
 
 const point = z.tuple([z.number(), z.number(), z.number()]);
 
 export const about = {
+    detail: z.enum(PROPOSAL_DETAILS).optional(),
     parts: z.array(z.string()),
     drawnOn: z.array(z.string()).optional(),
     pin: point.optional(),

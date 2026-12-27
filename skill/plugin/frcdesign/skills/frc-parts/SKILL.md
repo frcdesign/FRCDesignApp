@@ -54,6 +54,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `login`                            | Signs in to FRCDesignApp, for the team's robots in Studio         |
 | `robots`                           | Those robots, and how many comments are open on each              |
 | `robot pull <robot>`               | The files one is designed in, to change and publish               |
+| `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on      |
 | `robot comments <robot>`           | What the team asked on one, with any screenshots                  |
 | `robot listen <robot>`             | Waits for the team's next comment on it, for you to answer        |
 | `robot diff <robot>`               | What changed between two of its versions                          |
@@ -85,6 +86,9 @@ To put parts together, write an assembly file, `NAME.assembly.json`, in the pers
 change. Its checks also give design advice, so don't wait for a finished design to run them. A rough idea can start as plain boxes, and turn into real parts one at a time. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open. Always answer a question someone left there.
+
+**Show a big idea before you build it.** Where someone wonders about a climber, a different mechanism or another layout, model
+it in a few blocks, apart from the design, and let them compare and decide. The same reference says how, under Proposals.
 
 ## Block parts
 

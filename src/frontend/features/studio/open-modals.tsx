@@ -1,6 +1,7 @@
 /** Separate so the component files export only components, which React Refresh needs. */
 import {
     ClockCounterClockwiseIcon,
+    GitBranchIcon,
     PlusIcon,
     ShareNetworkIcon
 } from "@phosphor-icons/react";
@@ -10,6 +11,7 @@ import { openAppModal } from "../../components/open-app-modal";
 import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
 import { NewRobotForm } from "./components/new-robot-form";
+import { ProposalList } from "./components/proposal-list";
 import { SharePanel } from "./components/share-panel";
 import { VersionList } from "./components/version-list";
 import { MODAL_SIZE } from "./open-upload-key";
@@ -37,6 +39,19 @@ export function openShare(studioId: string, link: string | undefined): void {
         ),
         size: MODAL_SIZE,
         children: <SharePanel studioId={studioId} link={link} />
+    });
+}
+
+export function openProposals(studioId: string, canManage: boolean): void {
+    openAppModal({
+        title: (
+            <AppTitle
+                title={m.studioProposals()}
+                icon={<GitBranchIcon size={IconSize.MEDIUM} />}
+            />
+        ),
+        size: MODAL_SIZE,
+        children: <ProposalList studioId={studioId} canManage={canManage} />
     });
 }
 

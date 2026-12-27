@@ -664,6 +664,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         canvasRef.current?.capture()
                                     }
                                     mouse={mouse}
+                                    canPropose={comments?.canPropose ?? false}
                                     onSave={saveComment}
                                     onClose={() => setIsCommenting(false)}
                                 />

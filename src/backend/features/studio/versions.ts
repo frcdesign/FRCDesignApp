@@ -18,7 +18,7 @@ export function newestNumber(studioId: string): SQL<number | null> {
     return sql`(select max(${studioVersions.number}) from ${studioVersions} where ${studioVersions.studioId} = ${studioId})`;
 }
 
-type VersionRow = typeof studioVersions.$inferSelect;
+export type VersionRow = typeof studioVersions.$inferSelect;
 
 /** The newest first. */
 export async function listVersions(
@@ -104,15 +104,25 @@ export async function requireNewest(
     base: number | undefined
 ): Promise<void> {
     if (base === undefined) return;
+    const newer = await newerThan(db, studioId, base);
+    if (newer !== undefined) throw staleError(newer);
+}
+
+/** The newest version's number, if it's made from other files than an earlier one. */
+export async function newerThan(
+    db: Db,
+    studioId: string,
+    base: number
+): Promise<number | undefined> {
     const newest = await findVersion(db, studioId);
     // One without its files can't be pulled, so there's nothing in it to lose
-    if (!newest?.source || newest.number === base) return;
+    if (!newest?.source || newest.number === base) return undefined;
     const made = await findVersion(db, studioId, base);
     // A version made from the same files, as naming or restoring one does
     const isSame =
         made !== undefined &&
         JSON.stringify(made.source) === JSON.stringify(newest.source);
-    if (!isSame) throw staleError(newest.number);
+    return isSame ? undefined : newest.number;
 }
 
 function staleError(number: number): ApiError {
@@ -217,13 +227,18 @@ export async function deleteVersion(
         );
 }
 
-/** Every file any of the robot's versions needs, by hash. */
+/** The versions of a robot and of its proposals, which share its files. */
+function sharingFiles(studioId: string): SQL {
+    return sql`(studio_id = ${studioId} or studio_id in (select id from ${studios} where proposal_for = ${studioId}))`;
+}
+
+/** Every file any version of a robot or its proposals needs, by hash. */
 export async function usedFiles(
     db: Db,
     studioId: string
 ): Promise<Set<string>> {
     const rows = await db.all<{ hash: string }>(
-        sql`select distinct value as hash from ${studioVersions}, json_each(files) where studio_id = ${studioId}`
+        sql`select distinct value as hash from ${studioVersions}, json_each(files) where ${sharingFiles(studioId)}`
     );
     return new Set(rows.map(({ hash }) => hash));
 }
@@ -234,7 +249,7 @@ export async function isUsed(
     hash: string
 ): Promise<boolean> {
     const row = await db.get(
-        sql`select 1 from ${studioVersions}, json_each(files) where studio_id = ${studioId} and value = ${hash} limit 1`
+        sql`select 1 from ${studioVersions}, json_each(files) where ${sharingFiles(studioId)} and value = ${hash} limit 1`
     );
     return row !== undefined;
 }

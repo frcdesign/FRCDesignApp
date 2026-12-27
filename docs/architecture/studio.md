@@ -66,10 +66,27 @@ command that publishes to it, and each side's `features/agents/` and
 - The key is made on the agent's computer. The app is sent only its hash until a
   signed-in person connects it, and keeps only that. One unused for
   `AGENT_KEY_DAYS` stops working.
-- Deleting a robot deletes its files and comments. Its team can't be deleted before it.
+- A proposal is a studio of its own, whose first version is its robot's newest when it
+  was made. It never changes the robot until it's merged, which makes its newest version
+  the robot's. One made on an older version is refused until someone publishes it with
+  what changed since, so merging undoes nothing.
+- Only a person merges or closes a proposal, on the website. No agent's key can.
+- Anyone on the team, and their agents, can make a proposal and publish to it, even
+  someone who can't change the robot. Merging or deleting one takes someone who can. It's
+  the team's alone, even while the robot is public, and one that's merged never changes.
+- A proposal's files are among its robot's, so that merging copies none. A file is deleted
+  only once no version of the robot or of any of its proposals needs it.
+- Merging a proposal resolves the comment that asked for it, since a person decided.
+- Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
 
 ## Decisions
 
+- **A proposal is a whole robot, not a list of changes.** It opens, is checked, commented
+  on, compared and published to by the same code as any robot, and what's reviewed is
+  exactly what's merged.
+- **A block model isn't a kind of proposal.** Its blocks are the design's own mockups, so
+  one is detailed in place. The badge comes from counting those a proposal adds, and so
+  can't be wrong about it.
 - **Examples are built, not committed or uploaded.** They always match the
   parts and checks they ship with, for a few minutes of a build that changes one. Each file has
   to stay under the 25 MiB Cloudflare allows a static asset.

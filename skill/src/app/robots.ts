@@ -2,15 +2,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type {
+    AgentProposal,
     AgentRobotsOut,
+    NewProposalIn,
+    NewProposalOut,
     NewStudioComment,
     StudioCommentsOut,
-    StudioOut
+    StudioOut,
+    StudioProposalsOut
 } from "../../../src/backend/features/studio/contract.ts";
 import { answerOf, isAskedAfter } from "../assembly/answering.ts";
 import type {
     CommentType,
     PlacedComment,
+    ProposalDetail,
     ReplyExtras
 } from "../assembly/comment.ts";
 import type { AssemblyScene } from "../assembly/scene.ts";
@@ -22,6 +27,21 @@ export const robotPath = (robot: string) =>
 
 export function listRobots(send: Send): Promise<AgentRobotsOut> {
     return ask(send, "GET", "agent/robots");
+}
+
+export function listProposals(
+    send: Send,
+    robot: string
+): Promise<StudioProposalsOut> {
+    return ask(send, "GET", `${robotPath(robot)}/proposals`);
+}
+
+export function makeProposal(
+    send: Send,
+    robot: string,
+    proposal: NewProposalIn
+): Promise<NewProposalOut> {
+    return ask(send, "POST", `${robotPath(robot)}/proposals`, proposal);
 }
 
 /** A robot's comments, with their pictures saved to a folder. */
@@ -42,7 +62,7 @@ export async function robotComments(
         comments: await Promise.all(
             answer.comments.map(async (comment) => {
                 const { id, file, status, type, parts, drawnOn } = comment;
-                const { needsReply } = comment;
+                const { needsReply, detail } = comment;
                 const { pose, moved, messages, hasPicture } = comment;
                 let picture: string | undefined;
                 if (hasPicture) {
@@ -58,6 +78,7 @@ export async function robotComments(
                     id,
                     file,
                     type,
+                    detail,
                     status,
                     needsReply,
                     parts,
@@ -72,20 +93,46 @@ export async function robotComments(
     };
 }
 
-/** Finds what the team has asked on a robot, by one small question until there's something. */
+/** Finds what the team has asked on a robot or its open proposals, by one small question until there's something. */
 export async function lookAtRobot(
     send: Send,
     robot: string,
     { after, out }: { after: number; out: string }
 ) {
     const { robots } = await listRobots(send);
-    const found = robots.find(({ id }) => id === robot);
-    if (!found) throw new PartsError(`No robot ${robot}. See robots`);
-    if (!found.askedAt || Date.parse(found.askedAt) <= after) return undefined;
-    return robotComments(send, robot, {
-        out,
-        isShown: (comment) => isAskedAfter(comment, after)
-    });
+    const whole = robots.find(({ id }) => id === robot);
+    const among: AgentProposal[] = whole
+        ? [whole, ...whole.proposals]
+        : robots
+              .flatMap(({ proposals }) => proposals)
+              .filter(({ id }) => id === robot);
+    if (!among.length) throw new PartsError(`No robot ${robot}. See robots`);
+    const asked = among.filter(
+        ({ askedAt }) => askedAt && Date.parse(askedAt) > after
+    );
+    if (!asked.length) return undefined;
+    const answers = await Promise.all(
+        asked.map(({ id }) =>
+            robotComments(send, id, {
+                out,
+                isShown: (comment) => isAskedAfter(comment, after)
+            })
+        )
+    );
+    const sum = (count: "open" | "needReply") =>
+        answers.reduce((total, answer) => total + answer[count], 0);
+    return {
+        open: sum("open"),
+        needReply: sum("needReply"),
+        howToAnswer: Object.assign(
+            {},
+            ...answers.map(({ howToAnswer }) => howToAnswer)
+        ) as Record<string, string>,
+        // Each says which it's on, to answer it there
+        comments: answers.flatMap(({ comments }, i) =>
+            comments.map((comment) => ({ robot: asked[i].id, ...comment }))
+        )
+    };
 }
 
 /** Comments on parts of one of a robot's assemblies: the top one, unless it's named. */
@@ -95,11 +142,13 @@ export async function commentOnRobot(
     {
         text,
         type,
+        detail,
         file,
         parts
     }: {
         text: string;
         type: CommentType | undefined;
+        detail: ProposalDetail | undefined;
         file: string | undefined;
         parts: string[];
     }
@@ -120,6 +169,7 @@ export async function commentOnRobot(
         file: document.file,
         text,
         type,
+        detail,
         parts
     };
     const { comments } = await ask<StudioCommentsOut>(

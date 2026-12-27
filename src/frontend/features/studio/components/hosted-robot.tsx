@@ -18,7 +18,8 @@ import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
 import { STUDIO_URL } from "../navigation";
-import { CompareVersions } from "./compare-versions";
+import { CompareVersions, ProposalChanges } from "./compare-versions";
+import { ProposalNotice } from "./proposal-notice";
 import { openShare } from "../open-modals";
 import {
     type ShownDocument,
@@ -38,13 +39,15 @@ interface HostedRobotProps {
     version?: number;
     /** The version to show what's changed since. */
     compare?: number;
+    /** Whether to show all that a proposal changes. */
+    changes?: true;
     /** The file of the assembly inside it to show in place of the whole robot. */
     assembly?: string;
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
-    const { studio, link, version, compare, assembly } = props;
+    const { studio, link, version, compare, changes, assembly } = props;
     const navigate = useNavigate();
     const router = useRouter();
     const canGoBack = useCanGoBack();
@@ -62,6 +65,15 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 studioId={studio.id}
                 link={link}
                 from={compare}
+                onClose={closeCompared}
+            />
+        );
+    }
+    if (changes && studio.proposal) {
+        return (
+            <ProposalChanges
+                studioId={studio.id}
+                note={studio.proposal.description}
                 onClose={closeCompared}
             />
         );
@@ -84,6 +96,14 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 assembly={assembly}
                 onOpen={open}
                 onCompare={(from) => show({ compare: from })}
+                notice={
+                    studio.proposal && (
+                        <ProposalNotice
+                            proposal={studio.proposal}
+                            onSeeChanges={() => show({ changes: true })}
+                        />
+                    )
+                }
             />
         );
     }
