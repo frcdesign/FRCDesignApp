@@ -5,7 +5,10 @@
       "name": "Shaft End Screw",
       "feature": "hardwareShaftEndScrew",
       "mateConnector": "mateConnector",
-      "location": null,
+      "location": {
+        "documentId": "77461d97ef7c9d816f0c7351",
+        "elementId": "ea708cab694754315d24baa3"
+      },
       "records": [
         {
           "values": {
@@ -211,7 +214,10 @@
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",
       "bottomMateConnector": "bottomMateConnector",
-      "location": null,
+      "location": {
+        "documentId": "77461d97ef7c9d816f0c7351",
+        "elementId": "7c2f62e9bf53d47d50ca2b33"
+      },
       "records": [
         {
           "values": {
@@ -301,7 +307,10 @@
       "feature": "hardwareTubeNut",
       "mateConnector": "mateConnector",
       "bottomMateConnector": "bottomMateConnector",
-      "location": null,
+      "location": {
+        "documentId": "77461d97ef7c9d816f0c7351",
+        "elementId": "10d041336ef29df2b43b327f"
+      },
       "records": [
         {
           "values": {
@@ -459,7 +468,10 @@
       "name": "Rod End",
       "feature": "hardwareRodEnd",
       "mateConnector": "mateConnector",
-      "location": null,
+      "location": {
+        "documentId": "77461d97ef7c9d816f0c7351",
+        "elementId": "5571777cdcddf745f4803a6b"
+      },
       "records": [
         {
           "values": {
