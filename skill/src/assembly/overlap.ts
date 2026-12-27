@@ -29,7 +29,7 @@ interface Node {
     box: Float64Array;
     children?: [Node, Node];
     /** Its triangles' indices. */
-    held?: number[];
+    held?: Uint32Array;
 }
 
 export function placed(mesh: Mesh, at: Frame): Placed {
@@ -54,7 +54,13 @@ export function placed(mesh: Mesh, at: Frame): Placed {
         moved[i + 1] = whole[i + 1] - (xy * nx + yy * ny + zy * nz);
         moved[i + 2] = whole[i + 2] - (xz * nx + yz * ny + zz * nz);
     }
-    const all = Array.from({ length: moved.length / 9 }, (_, i) => i);
+    const count = moved.length / 9;
+    const middles = new Float64Array(count * 3);
+    for (let i = 0; i < middles.length; i++) {
+        const at = Math.floor(i / 3) * 9 + (i % 3);
+        middles[i] = moved[at] + moved[at + 3] + moved[at + 6];
+    }
+    const all = Uint32Array.from({ length: count }, (_, i) => i);
     const inside = [0, 1, 2].map(
         (axis) => (moved[axis] + moved[axis + 3] + moved[axis + 6]) / 3
     ) as Vec3;
@@ -62,7 +68,7 @@ export function placed(mesh: Mesh, at: Frame): Placed {
         whole,
         triangles: moved,
         planes: planesOf(moved),
-        root: tree(whole, moved, all),
+        root: tree(whole, moved, middles, all, 0, count),
         inside
     };
 }
@@ -90,39 +96,40 @@ export function shifted(part: Placed, by: Vec3): Placed {
     };
 }
 
+/** The tree of `held[from]` up to `held[to]`, which it reorders. */
 function tree(
     whole: Float64Array,
     triangles: Float64Array,
-    held: number[]
+    middles: Float64Array,
+    held: Uint32Array,
+    from: number,
+    to: number
 ): Node {
-    const box = new Float64Array(
-        [1, 1, 1, -1, -1, -1].map((v) => v * Infinity)
-    );
-    for (const each of held) {
-        for (let k = 0; k < 9; k++) {
-            const axis = k % 3;
-            const [a, b] = [whole[each * 9 + k], triangles[each * 9 + k]];
-            box[axis] = Math.min(box[axis], a, b);
-            box[axis + 3] = Math.max(box[axis + 3], a, b);
+    let [ax, ay, az] = [Infinity, Infinity, Infinity];
+    let [bx, by, bz] = [-Infinity, -Infinity, -Infinity];
+    for (let i = from; i < to; i++) {
+        const start = held[i] * 9;
+        for (let k = start; k < start + 9; k += 3) {
+            ax = Math.min(ax, whole[k], triangles[k]);
+            ay = Math.min(ay, whole[k + 1], triangles[k + 1]);
+            az = Math.min(az, whole[k + 2], triangles[k + 2]);
+            bx = Math.max(bx, whole[k], triangles[k]);
+            by = Math.max(by, whole[k + 1], triangles[k + 1]);
+            bz = Math.max(bz, whole[k + 2], triangles[k + 2]);
         }
     }
-    if (held.length <= LEAF) return { box, held };
-    const sizes = [0, 1, 2].map((axis) => box[axis + 3] - box[axis]);
+    const box = Float64Array.of(ax, ay, az, bx, by, bz);
+    const list = held.subarray(from, to);
+    if (list.length <= LEAF) return { box, held: list };
+    const sizes = [bx - ax, by - ay, bz - az];
     const axis = sizes.indexOf(Math.max(...sizes));
-    const middle = (each: number) =>
-        triangles[each * 9 + axis] +
-        triangles[each * 9 + axis + 3] +
-        triangles[each * 9 + axis + 6];
-    const sorted = held
-        .map((each) => ({ each, at: middle(each) }))
-        .sort((a, b) => a.at - b.at)
-        .map(({ each }) => each);
-    const half = sorted.length >> 1;
+    list.sort((a, b) => middles[a * 3 + axis] - middles[b * 3 + axis]);
+    const half = from + (list.length >> 1);
     return {
         box,
         children: [
-            tree(whole, triangles, sorted.slice(0, half)),
-            tree(whole, triangles, sorted.slice(half))
+            tree(whole, triangles, middles, held, from, half),
+            tree(whole, triangles, middles, held, half, to)
         ]
     };
 }
@@ -136,6 +143,17 @@ function meets(a: Float64Array, b: Float64Array): boolean {
         a[2] <= b[5] &&
         b[2] <= a[5]
     );
+}
+
+/** Whether a triangle's own box meets another. */
+function reaches(t: Float64Array, i: number, box: Float64Array): boolean {
+    for (let k = 0; k < 3; k++) {
+        const [p, q, r] = [t[i + k], t[i + k + 3], t[i + k + 6]];
+        if (Math.max(p, q, r) < box[k] || Math.min(p, q, r) > box[k + 3]) {
+            return false;
+        }
+    }
+    return true;
 }
 
 /** The middle of where two parts run into each other, or undefined where they don't. */
@@ -181,12 +199,15 @@ function someCrossing(
         if (to.children) {
             return to.children.some((child) => visit(from, child));
         }
-        return from.held!.some((one) =>
-            to.held!.some(
-                (other) =>
-                    crossing(a, one, b, other, segment) && isEnough(segment)
-            )
-        );
+        for (const one of from.held!) {
+            if (!reaches(a.triangles, one * 9, to.box)) continue;
+            for (const other of to.held!) {
+                if (crossing(a, one, b, other, segment) && isEnough(segment)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     };
     return visit(a.root, b.root);
 }
@@ -251,6 +272,10 @@ function rayCrosses(
     return (e2x * qx + e2y * qy + e2z * qz) / size > 0;
 }
 
+/** Where each of two triangles' sides cross the other's plane. Kept, since a robot has many millions of them. */
+const ON_B = new Float64Array(6);
+const ON_A = new Float64Array(6);
+
 /** Whether two triangles pass through each other, and the line they do along. Triangles in one plane don't. */
 function crossing(
     a: Placed,
@@ -259,30 +284,31 @@ function crossing(
     other: number,
     segment: Float64Array
 ): boolean {
-    if (isBeside(a.triangles, one * 9, b.planes, other * 4)) return false;
-    if (isBeside(b.triangles, other * 9, a.planes, one * 4)) return false;
-    const planeA = a.planes.subarray(one * 4, one * 4 + 4);
-    const planeB = b.planes.subarray(other * 4, other * 4 + 4);
-    const onB = cut(a.triangles, one * 9, planeB);
-    const onA = cut(b.triangles, other * 9, planeA);
-    if (onB === undefined || onA === undefined) return false;
+    if (!cut(a.triangles, one * 9, b.planes, other * 4, ON_B)) return false;
+    if (!cut(b.triangles, other * 9, a.planes, one * 4, ON_A)) return false;
+    const [p, q] = [a.planes, b.planes];
+    const [i, j] = [one * 4, other * 4];
     // Both cuts are on the line the planes share, so they overlap along it or not at all
-    const line = [
-        planeA[1] * planeB[2] - planeA[2] * planeB[1],
-        planeA[2] * planeB[0] - planeA[0] * planeB[2],
-        planeA[0] * planeB[1] - planeA[1] * planeB[0]
-    ];
-    const size = Math.hypot(line[0], line[1], line[2]);
+    const x = p[i + 1] * q[j + 2] - p[i + 2] * q[j + 1];
+    const y = p[i + 2] * q[j] - p[i] * q[j + 2];
+    const z = p[i] * q[j + 1] - p[i + 1] * q[j];
+    const size = Math.sqrt(x * x + y * y + z * z);
     if (size < 1e-9) return false;
-    const along = (p: number[]) =>
-        (p[0] * line[0] + p[1] * line[1] + p[2] * line[2]) / size;
-    const [a1, a2] = onB.sort((p, q) => along(p) - along(q));
-    const [b1, b2] = onA.sort((p, q) => along(p) - along(q));
-    const start = along(a1) > along(b1) ? a1 : b1;
-    const end = along(a2) < along(b2) ? a2 : b2;
-    if (along(end) - along(start) < SHORTEST) return false;
-    segment.set(start, 0);
-    segment.set(end, 3);
+    const a1 = (ON_B[0] * x + ON_B[1] * y + ON_B[2] * z) / size;
+    const a2 = (ON_B[3] * x + ON_B[4] * y + ON_B[5] * z) / size;
+    const b1 = (ON_A[0] * x + ON_A[1] * y + ON_A[2] * z) / size;
+    const b2 = (ON_A[3] * x + ON_A[4] * y + ON_A[5] * z) / size;
+    const [startA, endA] = [Math.min(a1, a2), Math.max(a1, a2)];
+    const [startB, endB] = [Math.min(b1, b2), Math.max(b1, b2)];
+    const start = Math.max(startA, startB);
+    const end = Math.min(endA, endB);
+    if (end - start < SHORTEST) return false;
+    const [from, first] = startA > startB ? [ON_B, a1 <= a2] : [ON_A, b1 <= b2];
+    const [to, last] = endA < endB ? [ON_B, a1 > a2] : [ON_A, b1 > b2];
+    for (let k = 0; k < 3; k++) {
+        segment[k] = from[first ? k : k + 3];
+        segment[k + 3] = to[last ? k : k + 3];
+    }
     return true;
 }
 
@@ -307,12 +333,13 @@ function planesOf(t: Float64Array): Float64Array {
     return planes;
 }
 
-/** Whether a triangle is all on one side of a plane, or the plane is of one with no area. */
-function isBeside(
+/** Where a triangle's sides cross a plane, if it's on both sides of it. None do the plane of one with no area. */
+function cut(
     t: Float64Array,
     i: number,
     planes: Float64Array,
-    at: number
+    at: number,
+    points: Float64Array
 ): boolean {
     const x = planes[at];
     const y = planes[at + 1];
@@ -321,34 +348,30 @@ function isBeside(
     const p = x * t[i] + y * t[i + 1] + z * t[i + 2] - offset;
     const q = x * t[i + 3] + y * t[i + 4] + z * t[i + 5] - offset;
     const r = x * t[i + 6] + y * t[i + 7] + z * t[i + 8] - offset;
-    // Written so that NaN is beside it
-    return !(
+    // Written so that NaN has none
+    const isAcross =
         (p >= SAME || q >= SAME || r >= SAME) &&
-        (p <= -SAME || q <= -SAME || r <= -SAME)
-    );
+        (p <= -SAME || q <= -SAME || r <= -SAME);
+    if (!isAcross) return false;
+    let found = 0;
+    if (p > 0 !== q > 0) between(t, i, p, i + 3, q, points, 3 * found++);
+    if (q > 0 !== r > 0) between(t, i + 3, q, i + 6, r, points, 3 * found++);
+    if (r > 0 !== p > 0) between(t, i + 6, r, i, p, points, 3 * found++);
+    return found === 2;
 }
 
-/** Where a triangle's sides cross a plane, if it's on both sides of it. */
-function cut(
+/** Where a side crosses a plane that its ends are on each side of. */
+function between(
     t: Float64Array,
-    i: number,
-    [x, y, z, offset]: Float64Array
-): [number[], number[]] | undefined {
-    const side = [0, 3, 6].map(
-        (k) => x * t[i + k] + y * t[i + k + 1] + z * t[i + k + 2] - offset
-    );
-    if (Math.max(...side) < SAME || Math.min(...side) > -SAME) return undefined;
-    const points: number[][] = [];
+    from: number,
+    before: number,
+    to: number,
+    after: number,
+    points: Float64Array,
+    at: number
+): void {
+    const part = before / (before - after);
     for (let k = 0; k < 3; k++) {
-        const next = (k + 1) % 3;
-        if (side[k] > 0 === side[next] > 0) continue;
-        const part = side[k] / (side[k] - side[next]);
-        points.push(
-            [0, 1, 2].map((axis) => {
-                const from = t[i + k * 3 + axis];
-                return from + (t[i + next * 3 + axis] - from) * part;
-            })
-        );
+        points[at + k] = t[from + k] + (t[to + k] - t[from + k]) * part;
     }
-    return points.length === 2 ? [points[0], points[1]] : undefined;
 }

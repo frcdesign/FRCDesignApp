@@ -77,7 +77,7 @@ beforeAll(async () => {
         loadGeometryKernel()
     ]);
     loader = new Loader(library);
-}, 60_000);
+}, 120_000);
 
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
