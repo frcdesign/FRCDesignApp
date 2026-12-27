@@ -27,7 +27,7 @@ import { ViewerWindow } from "./viewer-window";
 /** What's written, and what goes with its screenshot when it has one. */
 export type CommentDraft = Pick<
     NewComment,
-    "text" | "drawnOn" | "pose" | "view"
+    "text" | "drawnOn" | "pose" | "moved" | "view"
 > & {
     /** A PNG, in base 64. */
     picture?: string;
@@ -68,7 +68,8 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         ? partsUnder(shapes, screenshot)
                         : undefined,
                 view: screenshot?.view,
-                pose: screenshot?.pose
+                pose: screenshot?.pose,
+                moved: screenshot?.moved
             });
         } catch (error) {
             console.error(error);

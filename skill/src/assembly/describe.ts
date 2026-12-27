@@ -1,6 +1,7 @@
 import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
 import { categoryOf, modificationOf } from "./category.ts";
+import { isLaterLink, isLink } from "./energy-chains.ts";
 import type { Units } from "./file.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import { MM_IN } from "./shapes.ts";
@@ -29,41 +30,60 @@ export function describe(
         ? parts.filter(({ part }) => part.id === only || part.entry.id === only)
         : parts;
     if (!shown.length) throw new PartsError(`No part ${only ?? "in it"}`);
+    const boundsOf = ({ part, at }: (typeof parts)[number]) => {
+        const all = isLink(part)
+            ? parts.filter((each) => each.part.entry === part.entry)
+            : [{ part, at }];
+        const boxes = all.map((each) => meshBounds(each.part.model, each.at));
+        const far = (corner: 0 | 1, pick: (...values: number[]) => number) =>
+            [0, 1, 2].map((axis) =>
+                pick(...boxes.map((box) => box[corner][axis]))
+            ) as Vec3;
+        return [far(0, Math.min), far(1, Math.max)];
+    };
     return {
         name: assembly.file.name,
         units: assembly.file.units,
         pose,
         poses: assembly.poses,
         libraryVersion: assembly.libraryVersion,
-        parts: shown.map(({ part: { id, model }, at }) => ({
-            id,
-            name: model.name,
-            partNumber: model.partNumber,
-            massGrams: model.massGrams && round(model.massGrams, 1),
-            atMm: millimeters(at.origin),
-            xAxis: direction(at.x),
-            zAxis: direction(at.z),
-            boundsMm: meshBounds(model, at).map(millimeters),
-            // Every part's would be too much to read at once
-            ...(only && {
-                choices: model.choices,
-                // Its terminals are named for the connectors they're at
-                ...model.electrical,
-                connectors: [...model.connectors].map(([name, own]) => ({
-                    name,
-                    inPartMm: own.map((each) => ({
-                        atMm: millimeters(each.origin),
-                        zAxis: direction(each.z)
+        parts: shown
+            .filter(({ part }) => !isLaterLink(part))
+            .map(({ part, part: { model }, at }) => ({
+                id: isLink(part) ? part.entry.id : part.id,
+                name: model.name,
+                partNumber: model.partNumber,
+                massGrams: massOfOne(part),
+                atMm: millimeters(at.origin),
+                xAxis: direction(at.x),
+                zAxis: direction(at.z),
+                boundsMm: boundsOf({ part, at }).map(millimeters),
+                // Every part's would be too much to read at once
+                ...(only && {
+                    choices: model.choices,
+                    // Its terminals are named for the connectors they're at
+                    ...model.electrical,
+                    connectors: [...model.connectors].map(([name, own]) => ({
+                        name,
+                        inPartMm: own.map((each) => ({
+                            atMm: millimeters(each.origin),
+                            zAxis: direction(each.z)
+                        }))
+                    })),
+                    holesInPartMm: model.geometry.holes.map((hole) => ({
+                        diameter: round(hole.radius * 2, 3),
+                        from: millimeters(hole.start),
+                        to: millimeters(hole.end)
                     }))
-                })),
-                holesInPartMm: model.geometry.holes.map((hole) => ({
-                    diameter: round(hole.radius * 2, 3),
-                    from: millimeters(hole.start),
-                    to: millimeters(hole.end)
-                }))
-            })
-        }))
+                })
+            }))
     };
+}
+
+/** A part's mass, or a whole energy chain's. */
+function massOfOne(part: Part): number | undefined {
+    const grams = isLink(part) ? part.chain.massGrams : part.model.massGrams;
+    return grams && round(grams, 1);
 }
 
 export function checkPose({ poses }: Assembly, pose: string): void {
@@ -118,7 +138,9 @@ export function billOfMaterials(assembly: Assembly): Bill {
     const { parts } = withoutPieces(assembly);
     const lines = new Map<string, { line: Line; part: Part }>();
     for (const part of parts) {
-        const { entry, model } = part;
+        if (isLaterLink(part)) continue;
+        const { entry } = part;
+        const { model } = part;
         const modified = modificationOf(part);
         const key = JSON.stringify([model.key, modified]);
         const found = lines.get(key);
@@ -146,7 +168,7 @@ export function billOfMaterials(assembly: Assembly): Bill {
                 material: model.material,
                 modified,
                 length: isLong ? own.length : undefined,
-                massGramsEach: model.massGrams && round(model.massGrams, 1),
+                massGramsEach: massOfOne(part),
                 parts: [entry.id]
             }
         });

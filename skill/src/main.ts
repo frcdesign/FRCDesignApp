@@ -310,6 +310,7 @@ export async function command(
                                 parts,
                                 drawnOn,
                                 pose,
+                                moved,
                                 messages
                             }) => ({
                                 id,
@@ -318,6 +319,7 @@ export async function command(
                                 parts,
                                 drawnOn,
                                 pose,
+                                moved,
                                 picture: picturePath(path, id),
                                 messages
                             })

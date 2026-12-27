@@ -34,7 +34,7 @@ export async function robotComments(
         comments: await Promise.all(
             shown.map(async (comment) => {
                 const { id, file, status, parts, drawnOn } = comment;
-                const { pose, messages, hasPicture } = comment;
+                const { pose, moved, messages, hasPicture } = comment;
                 let picture: string | undefined;
                 if (hasPicture) {
                     const found = await send("GET", `${path}/${id}/picture`);
@@ -52,6 +52,7 @@ export async function robotComments(
                     parts,
                     drawnOn,
                     pose,
+                    moved,
                     picture,
                     messages
                 };

@@ -1,14 +1,7 @@
 import type { Run } from "./file.ts";
-import {
-    dot,
-    type Frame,
-    frame,
-    pointFrom,
-    scale,
-    sub,
-    within
-} from "./frames.ts";
+import { dot, type Frame, pointFrom, sub, within } from "./frames.ts";
 import type { Assembly, Entry, Model, Part } from "./load.ts";
+import { runFrame } from "./motion.ts";
 import { type Around, aroundNamed, eachFile, layersOf } from "./names.ts";
 import type { Band, BeltSize, Made, Operations, Pulley } from "./operations.ts";
 import { PartsError } from "../library.ts";
@@ -121,12 +114,7 @@ export function frameOfRun(
     around: readonly Around[],
     frameOf: (around: Around) => Frame
 ): Frame {
-    const [first, second] = around.map((each) =>
-        middleOfPulley(each, frameOf(each))
-    );
-    const { origin, z } = first;
-    const away = sub(second.origin, origin);
-    return frame(origin, z, sub(away, scale(z, dot(away, z))));
+    return runFrame(around.map((each) => middleOfPulley(each, frameOf(each))));
 }
 
 /** What a belt's or chain's shape makes of it, kept by its key. */

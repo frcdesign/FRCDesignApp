@@ -16,6 +16,7 @@ export type CheckId =
     | "defaults"
     | "discontinued"
     | "electronics"
+    | "energy-chain"
     | "game-piece"
     | "gear-spacing"
     | "hole-edge"

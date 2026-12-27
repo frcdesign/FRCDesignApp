@@ -98,7 +98,12 @@ export function checkArms(
                 around.flatMap((name) => partsNamed(assembly, folder + name))
             )
     );
-    const seen = new Set<string>();
+    const { movers, linkages } = assembly.motion;
+    // What's driven through another part is held up by what drives that
+    const seen = new Set([
+        ...movers.filter(({ follows }) => follows).map(({ id }) => id),
+        ...linkages.flatMap(({ solves }) => solves.map((i) => movers[i].id))
+    ]);
     const entries = [...parts.map(({ entry }) => entry), ...assemblies];
     for (const { id, entry: made } of entries) {
         if (seen.has(id) || made.moves?.type !== "turn") continue;

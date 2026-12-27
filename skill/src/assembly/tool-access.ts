@@ -18,6 +18,7 @@ import type { Assembly } from "./load.ts";
 import { bumperFolders } from "./names.ts";
 import { overlaps, placed, type Placed } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
+import { isLink } from "./energy-chains.ts";
 import { boxOf, near, type World, worldsIn } from "./world.ts";
 
 /** How far a driver or socket reaches back from its screw to a hand, in millimeters. */
@@ -65,7 +66,8 @@ export function checkToolAccess(
     const bumpers = bumperFolders(assembly).filter(Boolean);
     /** Bumpers come off for any work on the robot. */
     const isOff = ({ part }: World) =>
-        bumpers.some((folder) => part.id.startsWith(folder));
+        // It bends out of the way
+        isLink(part) || bumpers.some((folder) => part.id.startsWith(folder));
 
     for (const { screw, nuts, held } of fastened) {
         for (const each of [screw, ...nuts]) {

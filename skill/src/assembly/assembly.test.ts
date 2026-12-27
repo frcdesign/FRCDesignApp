@@ -3734,13 +3734,21 @@ describe("comments", () => {
             text: "Make this thicker",
             parts: ["Base"],
             pin: [0, 0, 0.1],
+            pose: "start",
+            moved: { Arm: 40 },
             picture: PNG
         });
         const listed = (await run("comments", robot)) as {
-            comments: { id: string; picture: string; parts: string[] }[];
+            comments: {
+                id: string;
+                picture: string;
+                parts: string[];
+                moved: object;
+            }[];
         };
-        const [{ id, picture, parts }] = listed.comments;
+        const [{ id, picture, parts, moved }] = listed.comments;
         expect(parts).toEqual(["Base"]);
+        expect(moved).toEqual({ Arm: 40 });
         expect(readFileSync(picture).toString("base64")).toBe(PNG);
         expect(await run("check", robot)).toMatchObject({ openComments: 1 });
 
@@ -3793,6 +3801,171 @@ describe("comments", () => {
         for (const each of refused) expect(await status(each)).toBe(400);
         expect(await status(post("comments/..%2Fbot", comment))).toBe(404);
         expect(await comments()).toEqual([]);
+    });
+});
+
+describe("moving", () => {
+    const box = { shape: "box", size: [1, 1, 1] };
+    const slide = (rest: object = {}) => ({
+        ...box,
+        moves: { type: "slide", axis: "z", ...rest }
+    });
+    const turn = { type: "turn", axis: "z" };
+    /** Where a part is in the `Out` pose, in inches. */
+    const outAt = (assembly: Assembly, id: string) => {
+        const i = assembly.parts.findIndex((part) => part.id === id);
+        const { origin } = assembly.placed("Out")[i];
+        return origin.map((value) => Number((value / 25.4).toFixed(3)));
+    };
+
+    it("takes a follower along by its ratio", () => {
+        const parts = {
+            Stage: slide({ range: [0, 10] }),
+            Carriage: slide({ follows: { part: "Stage", ratio: 2 } })
+        };
+        const assembly = load(parts, { poses: { Out: { Stage: 4 } } });
+        expect(outAt(assembly, "Carriage")).toEqual([0, 0, 8]);
+        expect(() => load(parts, { poses: { Out: { Carriage: 4 } } })).toThrow(
+            "which follows Stage"
+        );
+        expect(() => load(parts, { poses: { Out: { Stage: 11 } } })).toThrow(
+            "its range is 0 to 10"
+        );
+        const circle = {
+            A: slide({ follows: { part: "B", ratio: 1 } }),
+            B: slide({ follows: { part: "A", ratio: 1 } })
+        };
+        expect(() => load(circle)).toThrow("in a circle");
+    });
+
+    it("goes as far as the poses take it, unless it has a range", () => {
+        const poses = { Out: { A: 4 }, In: { A: -2 } };
+        const parts = { A: slide(), B: slide(), C: slide({ range: [-1, 1] }) };
+        const { movers } = load(parts, { poses }).motion;
+        expect(movers.map(({ range }) => range)).toEqual([
+            [-2, 4],
+            undefined,
+            [-1, 1]
+        ]);
+    });
+
+    it("keeps a four bar together, and says where it can't go", () => {
+        const bars = (end: number[], tip: number[]) => ({
+            Crank: { ...box, moves: turn },
+            Coupler: {
+                ...box,
+                on: "Crank",
+                at: [0, 3, 0],
+                moves: turn,
+                connectors: { end: { at: end } }
+            },
+            Rocker: {
+                ...box,
+                at: [4, 0, 0],
+                moves: turn,
+                connectors: { tip: { at: tip } }
+            }
+        });
+        const linkages = {
+            Bar: {
+                joins: ["Coupler.end", "Rocker.tip"],
+                solves: ["Coupler", "Rocker"]
+            }
+        };
+        const poses = { Out: { Crank: 60 } };
+        const level = load(bars([4, 0, 0], [0, 3, 0]), { linkages, poses });
+        const i = level.parts.findIndex(({ id }) => id === "Coupler");
+        expect(outAt(level, "Coupler")).toEqual([-2.598, 1.5, 0]);
+        expect(level.placed("Out")[i].x[0]).toBeCloseTo(1, 6);
+
+        const short = bars([4, -2, 0], [0, 1, 0]);
+        expect(() => load(short, { linkages, poses })).toThrow(
+            "Pose Out goes further than its linkages can"
+        );
+        expect(() => load(bars([5, 0, 0], [0, 3, 0]), { linkages })).toThrow(
+            "Bar's connectors are 1 in apart at the start"
+        );
+    });
+
+    describe("an energy chain", () => {
+        const chained = (apart: number, travel: number) =>
+            load(
+                {
+                    Base: { ...box, connectors: { top: { at: [0, 0, 1] } } },
+                    Mast: {
+                        ...slide(),
+                        at: [apart, 0, 0],
+                        connectors: { top: { at: [0, 0, 1] } }
+                    }
+                },
+                {
+                    poses: { Out: { Mast: travel } },
+                    energyChains: {
+                        Chain: {
+                            from: "Base.top",
+                            to: "Mast.top",
+                            links: 20,
+                            pitch: 1,
+                            bend: 2,
+                            size: [1, 0.5],
+                            massLb: 2
+                        }
+                    }
+                }
+            );
+        const problems = (assembly: Assembly) =>
+            allOf(assembly).filter(({ check }) => check === "energy-chain");
+
+        it("rolls around its bend, one length however far it goes", () => {
+            const assembly = chained(4, 8);
+            expect(problems(assembly)).toEqual([]);
+            for (const pose of ["start", "Out"]) {
+                const middles = assembly
+                    .placed(pose)
+                    .slice(2)
+                    .map(({ origin, x }) =>
+                        origin.map((value, i) => value / 25.4 + x[i] * 0.47)
+                    );
+                expect(middles).toHaveLength(20);
+                const gaps = middles
+                    .slice(1)
+                    .map((at, i) =>
+                        Math.hypot(...at.map((each, k) => each - middles[i][k]))
+                    );
+                expect(Math.max(...gaps)).toBeCloseTo(1, 1);
+                expect(Math.min(...gaps)).toBeGreaterThan(0.95);
+                const [first, last] = [middles[0], middles[19]];
+                expect(first[2]).toBeCloseTo(1.5, 1);
+                expect(last[0]).toBeCloseTo(4, 3);
+                expect(last[2]).toBeCloseTo(pose === "Out" ? 9.5 : 1.5, 1);
+            }
+        });
+
+        it("is one part to buy and to look at", () => {
+            const assembly = chained(4, 8);
+            const scene = toScene(assembly, (path) => path);
+            expect(scene.parts.map(({ id }) => id)).toEqual([
+                "Base",
+                "Mast",
+                "Chain"
+            ]);
+            expect(check(assembly).parts).toBe(3);
+            const model = scene.models[scene.parts[2].model];
+            expect(model.massGrams).toBeCloseTo(907.18, 1);
+        });
+
+        it("has to be long enough, and as far across as it bends", () => {
+            expect(problems(chained(4, 15))).toMatchObject([
+                {
+                    parts: ["Chain", "Base", "Mast"],
+                    message: "Chain is too short in Out.",
+                    fix: "Add 2 links, or start it nearer the middle of the travel."
+                }
+            ]);
+            expect(problems(chained(5, 8))).toMatchObject([
+                { message: "Chain's ends are too far apart for how it bends." }
+            ]);
+        });
     });
 });
 
