@@ -60,13 +60,10 @@ export const requireEditorMiddleware = requireLibraryAccess(AccessLevel.EDITOR);
 export const requireAdminMiddleware = requireLibraryAccess(AccessLevel.ADMIN);
 
 /** The owner's access is the same everywhere, so any library answers. */
-export async function isOwner(c: AppContext): Promise<boolean> {
-    return (await c.var.getAccessLevel(DEFAULT_LIBRARY)) === AccessLevel.OWNER;
-}
-
 export async function requireOwner(c: AppContext): Promise<void> {
     await requireSignIn(c);
-    if (!(await isOwner(c))) {
+    const level = await c.var.getAccessLevel(DEFAULT_LIBRARY);
+    if (level !== AccessLevel.OWNER) {
         throw forbiddenError("Only the owner can use this functionality.");
     }
 }

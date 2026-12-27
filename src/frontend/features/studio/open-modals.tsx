@@ -9,7 +9,7 @@ import { NewRobotForm } from "./components/new-robot-form";
 import { SharePanel } from "./components/share-panel";
 import { MODAL_SIZE } from "./open-upload-key";
 
-export function openNewRobot(teams: MyTeam[], canMakeExample: boolean): void {
+export function openNewRobot(teams: MyTeam[]): void {
     openAppModal({
         title: (
             <AppTitle
@@ -18,7 +18,7 @@ export function openNewRobot(teams: MyTeam[], canMakeExample: boolean): void {
             />
         ),
         size: MODAL_SIZE,
-        children: <NewRobotForm teams={teams} canMakeExample={canMakeExample} />
+        children: <NewRobotForm teams={teams} />
     });
 }
 

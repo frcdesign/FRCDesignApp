@@ -41,6 +41,26 @@ export async function publish(
     // A key that doesn't work is found before the minutes of building
     await api.missing([]);
 
+    const { files, manifest, problems } = buildRobot(loader, path);
+    const missing = await api.missing([...files.keys()]);
+    for (const hash of missing) await api.upload(hash, files.get(hash)!);
+    const { url } = await api.publish(manifest);
+    return {
+        url,
+        problems,
+        uploaded: missing.length
+    };
+}
+
+/** A robot's page, and the files it names by their hashes. */
+interface BuiltRobot {
+    manifest: StudioManifest;
+    files: Map<string, Uint8Array<ArrayBuffer>>;
+    problems: number;
+}
+
+/** Builds and checks an assembly, and each inside it. */
+export function buildRobot(loader: Loader, path: string): BuiltRobot {
     const files = new Map<string, Uint8Array<ArrayBuffer>>();
     const add = (bytes: Uint8Array): string => {
         const hash = createHash("sha256").update(bytes).digest("hex");
@@ -76,15 +96,7 @@ export async function publish(
         0
     );
     if (total > MAX_STUDIO_BYTES) throw tooLarge();
-
-    const missing = await api.missing([...files.keys()]);
-    for (const hash of missing) await api.upload(hash, files.get(hash)!);
-    const { url } = await api.publish(manifest);
-    return {
-        url,
-        problems: report.findings.length,
-        uploaded: missing.length
-    };
+    return { manifest, files, problems: report.findings.length };
 }
 
 function tooLarge(): PartsError {

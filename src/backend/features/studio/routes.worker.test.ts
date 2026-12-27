@@ -1,6 +1,6 @@
-import { env } from "cloudflare:workers";
+import { env as bindings } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
     createTestApp,
     jsonRequest,
@@ -8,19 +8,34 @@ import {
 } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
-import { AccessLevel } from "../auth/access-level";
 import { EventType } from "../analytics/usage";
 import { Program, TeamRole } from "../teams/contract";
-import type {
-    MissingFilesOut,
-    StudioManifest,
-    StudioOut,
-    StudiosOut,
-    UploadKeyOut
+import {
+    exampleFilePath,
+    EXAMPLES_PATH,
+    type MissingFilesOut,
+    type StudioManifest,
+    type StudioOut,
+    type StudiosOut,
+    type UploadKeyOut
 } from "./contract";
 import { listFiles } from "./files";
 import { studios } from "./schema";
 
+/** The app's static files, by path; any other is answered with `index.html`. */
+const assets: Record<string, Response> = {};
+const env = {
+    ...bindings,
+    ASSETS: {
+        fetch: (url: URL) =>
+            Promise.resolve(
+                assets[url.pathname]?.clone() ??
+                    new Response("<html>", {
+                        headers: { "Content-Type": "text/html" }
+                    })
+            )
+    } as unknown as Fetcher
+};
 const db = getDb(env.DB);
 const TEAM = "team-a";
 const PICTURE = new Uint8Array([137, 80, 78, 71]);
@@ -232,44 +247,6 @@ describe("a robot", () => {
         expect((await listFor("outsider")).shared).toEqual([]);
     });
 
-    it("is an example for everyone when it's no team's", async () => {
-        const owner = createTestApp({
-            userId: "owner",
-            accessLevel: AccessLevel.OWNER
-        });
-        const make = (app: typeof owner) =>
-            app.request(
-                "/api/studios",
-                jsonRequest("POST", { name: "Example" }),
-                env
-            );
-        const listFor = async (app: typeof owner): Promise<StudiosOut> =>
-            (await app.request("/api/studios", {}, env)).json();
-
-        expect((await make(as("maker"))).status).toBe(403);
-        const { id, uploadKey }: UploadKeyOut = await (
-            await make(owner)
-        ).json();
-        expect((await listFor(owner)).examples).toHaveLength(1);
-        expect((await listFor(as("outsider"))).examples).toEqual([]);
-
-        await publish(uploadKey);
-        const { mine, examples, shared } = await listFor(as("outsider"));
-        expect(examples.map((each) => each.id)).toEqual([id]);
-        expect([...mine, ...shared]).toEqual([]);
-        expect(await status("outsider", `/studios/${id}`)).toBe(200);
-        expect((await settings("admin", id, { name: "Mine" })).status).toBe(
-            403
-        );
-        const hidden = await owner.request(
-            `/api/studios/${id}/settings`,
-            jsonRequest("POST", { isPublic: false }),
-            env
-        );
-        expect(hidden.status).toBe(200);
-        expect(await status("outsider", `/studios/${id}`)).toBe(404);
-    });
-
     it("is changed only by whoever made it and the team's admins", async () => {
         const { id } = await create();
         await settings("maker", id, { isPublic: true, link: "new" });
@@ -413,5 +390,71 @@ describe("publishing", () => {
         expect(response.status).toBe(204);
         expect((await listFiles(env.BLOB, id)).size).toBe(0);
         expect((await listFiles(env.BLOB, other.id)).size).toBe(3);
+    });
+});
+
+describe("an example", () => {
+    afterEach(() => {
+        for (const path of Object.keys(assets)) delete assets[path];
+    });
+
+    const manifest: StudioManifest = {
+        documents: [
+            {
+                file: "Robot.assembly.json",
+                name: "Robot",
+                scene: "a".repeat(64),
+                report: "b".repeat(64)
+            }
+        ],
+        picture: "c".repeat(64),
+        parts: 3,
+        massGrams: 100,
+        isMassPartial: false,
+        units: "in"
+    };
+    const get = (path: string) =>
+        as("outsider").request(`/api${path}`, {}, env);
+
+    beforeEach(() => {
+        assets[EXAMPLES_PATH] = Response.json([
+            { id: "reefscape", name: "Reefscape robot", manifest }
+        ]);
+        assets[exampleFilePath(manifest.picture)] = new Response(PICTURE);
+    });
+
+    it("is listed and opened by anyone, and changed by nobody", async () => {
+        const { examples }: StudiosOut = await (await get("/studios")).json();
+        expect(examples.map(({ id }) => id)).toEqual(["reefscape"]);
+        const studio: StudioOut = await (
+            await get("/studios/reefscape")
+        ).json();
+        expect(studio.documents).toEqual(manifest.documents);
+        expect(studio.manage).toBeUndefined();
+        const deleted = await as("admin").request(
+            "/api/studios/reefscape",
+            { method: "DELETE" },
+            env
+        );
+        expect(deleted.status).toBe(404);
+    });
+
+    it("serves only the files it names", async () => {
+        const picture = await get(
+            `/studios/reefscape/picture/${manifest.picture}`
+        );
+        expect(new Uint8Array(await picture.arrayBuffer())).toEqual(PICTURE);
+        const other = "d".repeat(64);
+        assets[exampleFilePath(other)] = new Response("{}");
+        expect((await get(`/studios/reefscape/files/${other}`)).status).toBe(
+            404
+        );
+    });
+
+    it("is missing, not an error, from a build without any", async () => {
+        delete assets[EXAMPLES_PATH];
+        const { examples }: StudiosOut = await (await get("/studios")).json();
+        expect(examples).toEqual([]);
+        expect((await get("/studios/reefscape")).status).toBe(404);
     });
 });

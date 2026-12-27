@@ -124,27 +124,11 @@ describe("the robots listed", () => {
         expect(screen.getAllByText("Public")).toHaveLength(1);
         screen.getByText("New robot");
     });
-
-    it("shows the examples to somebody on no team", () => {
-        renderList(
-            {
-                mine: [],
-                examples: [robot("a", { team: undefined })],
-                shared: []
-            },
-            []
-        );
-        screen.getByText("Example robots");
-        screen.getByText("Robot a");
-    });
 });
 
 it("makes a robot, then shows its key and page", async () => {
     mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
-    renderWithProviders(
-        <NewRobotForm teams={[TEAM]} canMakeExample={false} />,
-        client()
-    );
+    renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
     expect(
         screen.getByRole("button", { name: "Create" }).hasAttribute("disabled")
     ).toBe(true);
@@ -160,14 +144,17 @@ it("makes a robot, then shows its key and page", async () => {
     });
 });
 
-it("makes an example for no team", async () => {
-    mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
-    renderWithProviders(<NewRobotForm teams={[]} canMakeExample />, client());
-    await userEvent.type(screen.getByLabelText("Name"), "Reefscape");
-    await userEvent.click(screen.getByRole("button", { name: "Create" }));
-    expect(mocks.apiPost).toHaveBeenCalledWith("/studios", {
-        body: { teamId: undefined, name: "Reefscape" }
-    });
+it("shows the examples to somebody on no team", () => {
+    renderList(
+        {
+            mine: [],
+            examples: [robot("a", { team: undefined })],
+            shared: []
+        },
+        []
+    );
+    screen.getByText("Example robots");
+    screen.getByText("Robot a");
 });
 
 describe("sharing", () => {

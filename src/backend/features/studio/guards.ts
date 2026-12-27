@@ -2,7 +2,7 @@ import { HttpStatus } from "http-status-ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import type { AppContext } from "../../lib/context";
-import { isOwner, requireSignInMiddleware } from "../auth/guards";
+import { requireSignInMiddleware } from "../auth/guards";
 import { getRequiredParam } from "../teams/guards";
 import { getStudio, getStudioAccess, type StudioRow } from "./store";
 
@@ -24,7 +24,7 @@ export async function requireStudio(
         (await getStudioAccess(
             db,
             studio,
-            { userId: await c.var.getUserId(), isOwner: await isOwner(c) },
+            await c.var.getUserId(),
             c.req.query("link")
         ));
     if (!studio || !access?.canView) {

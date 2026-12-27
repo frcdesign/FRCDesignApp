@@ -12,7 +12,6 @@ import {
 import { PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import { AccessLevel } from "@backend/features/auth/access-level";
 import type { StudioSummary } from "@backend/features/studio/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import {
@@ -28,7 +27,6 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
-import { useAccessData } from "../../auth/access-level";
 import { useTeamContextQuery } from "../../teams/queries";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useStudiosQuery } from "../queries";
@@ -39,7 +37,6 @@ const PICTURE_HEIGHT = 200;
 export function StudioList(): ReactNode {
     const studiosQuery = useStudiosQuery();
     const teamsQuery = useTeamContextQuery();
-    const { maxAccessLevel } = useAccessData();
     if (studiosQuery.isPending || teamsQuery.isPending) {
         return <PageLoading title={m.studioLoading()} />;
     }
@@ -53,12 +50,8 @@ export function StudioList(): ReactNode {
     }
     const { mine, examples, shared } = studiosQuery.data;
     const teams = teamsQuery.data?.teams ?? [];
-    const isOwner = maxAccessLevel === AccessLevel.OWNER;
     const newRobot = (
-        <Button
-            leftSection={<PlusIcon />}
-            onClick={() => openNewRobot(teams, isOwner)}
-        >
+        <Button leftSection={<PlusIcon />} onClick={() => openNewRobot(teams)}>
             {m.studioNewRobot()}
         </Button>
     );
@@ -67,8 +60,7 @@ export function StudioList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.studioYours()}</Title>
-                    {(isOwner || (mine.length > 0 && teams.length > 0)) &&
-                        newRobot}
+                    {mine.length > 0 && teams.length > 0 && newRobot}
                 </Group>
                 {teams.length === 0 ? (
                     <SectionNotice
@@ -80,7 +72,7 @@ export function StudioList(): ReactNode {
                     <SectionNotice
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.studioNoRobots()}
-                        action={!isOwner && newRobot}
+                        action={newRobot}
                     />
                 ) : (
                     <StudioCards studios={mine} isOwn />

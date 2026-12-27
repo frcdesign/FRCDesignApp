@@ -42,6 +42,9 @@ doesn't cover fails naming the endpoint; add a function for it in
 `endpoints.ts`. A real launch always wins. **Add links** links the emulated
 document to a parent and a child, for the Version Manager.
 
+Studio's example robots are missing until `npm run studio:examples`, which takes
+about a minute.
+
 Local D1 starts empty, so a library renders "No groups found". Copy staging's
 in, as a new Preview's is, rather than reloading from Onshape, which spends the
 account's API allocation. It needs `npx wrangler login`:

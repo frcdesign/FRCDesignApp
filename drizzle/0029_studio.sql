@@ -100,7 +100,7 @@ CREATE TABLE `daily_team_users` (
 --> statement-breakpoint
 CREATE TABLE `studios` (
 	`id` text PRIMARY KEY NOT NULL,
-	`team_id` text,
+	`team_id` text NOT NULL,
 	`name` text NOT NULL,
 	`created_by` text NOT NULL,
 	`created_at` integer NOT NULL,

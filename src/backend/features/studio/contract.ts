@@ -36,6 +36,22 @@ export interface StudioManifest {
     units: "in" | "mm";
 }
 
+/** An example robot, which the build makes from the repository's own assembly. */
+export interface StudioExample {
+    /** Names it in its page's url, so it never changes. */
+    id: string;
+    name: string;
+    manifest: StudioManifest;
+}
+
+/** Lists every {@link StudioExample}, among the app's static files. */
+export const EXAMPLES_PATH = "/studio-examples.json";
+
+/** Beside the build's own chunks, so an open page still finds the last release's. */
+export function exampleFilePath(hash: string): string {
+    return `/assets/studio/${hash}.bin`;
+}
+
 /** A robot in a list. */
 export interface StudioSummary {
     id: string;
@@ -44,14 +60,14 @@ export interface StudioSummary {
     team?: FirstTeam;
     isPublic: boolean;
     /** Absent until it's first published. */
-    published?: { at: string } & Omit<StudioManifest, "documents">;
+    published?: Omit<StudioManifest, "documents">;
 }
 
 /** `GET /api/studios`. */
 export interface StudiosOut {
     /** The caller's teams', the last changed first. */
     mine: StudioSummary[];
-    /** Robots anyone can learn from, which are no team's. */
+    /** Robots to learn from, which come with the app. */
     examples: StudioSummary[];
     /** Every other team's public ones. */
     shared: StudioSummary[];
@@ -68,8 +84,7 @@ export interface StudioOut extends StudioSummary {
 }
 
 export interface CreateStudioIn {
-    /** Absent makes an example, which only the app's owner can. */
-    teamId?: string;
+    teamId: string;
     name: string;
 }
 

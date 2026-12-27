@@ -15,8 +15,10 @@ command that publishes to it.
   finished scenes, reports and picture.
 - Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
   team's. Its creator, while on the team, and the team's admins change it.
-- A robot with no team is an example, listed for everyone. Only the app's owner
-  adds or changes one.
+- The example robots come with the app: `npm run build` makes them from the
+  repository's own assemblies, listed in `scripts/studio-examples.ts`, and they're
+  served as static files. Nobody's account or key is behind one, and nobody
+  changes one in Studio. An example's id is in its url, so it's never renamed.
 - A robot is seen by its team, by everyone while it's public, and by whoever has
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.
@@ -34,6 +36,9 @@ command that publishes to it.
 
 ## Decisions
 
+- **Examples are built, not committed or uploaded.** They always match the
+  parts and checks they ship with, for about a minute of each build. Each file has
+  to stay under the 25 MiB Cloudflare allows a static asset.
 - **Published by a command, with a key.** The assembly is a file in the team's
   repository, and what builds it is the plugin already there. A key needs no
   browser, so a team's CI can publish too.

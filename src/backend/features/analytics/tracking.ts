@@ -531,8 +531,8 @@ export function trackStudio(
     c: AppContext,
     type: EventType.STUDIO_OPEN | EventType.STUDIO_PUBLISH,
     userId: string,
-    /** Null for an example. */
-    teamId: string | null
+    /** Absent for an example. */
+    teamId: string | undefined
 ): Promise<void> {
     return runInBackground(c, "record a hosted robot's use", async () => {
         const role = teamId && (await getRole(getDb(c.env.DB), teamId, userId));
