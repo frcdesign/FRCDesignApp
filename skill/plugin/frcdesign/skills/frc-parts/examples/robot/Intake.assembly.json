@@ -736,7 +736,7 @@
             "shape": "plate",
             "thickness": 0.25,
             "material": "polycarbonate",
-            "at": [3.1, 0, 0],
+            "at": [3.85, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "corner": 1.5,
@@ -820,7 +820,7 @@
             "shape": "plate",
             "thickness": 0.25,
             "material": "polycarbonate",
-            "at": [3.1, 0, 0],
+            "at": [3.85, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "corner": 1.5,
@@ -862,9 +862,9 @@
             "partNumber": "WCP-0783",
             "on": [
                 "Left Top Support.roller.back",
-                "Right Top Support.roller.back",
+                "Right Top Support.roller",
                 "Left Bottom Support.roller.back",
-                "Right Bottom Support.roller.back"
+                "Right Bottom Support.roller"
             ]
         },
         "Support Screws": {
@@ -878,9 +878,9 @@
             },
             "on": [
                 "Left Top Support.strips.back",
-                "Right Top Support.strips.back",
+                "Right Top Support.strips",
                 "Left Bottom Support.strips.back",
-                "Right Bottom Support.strips.back"
+                "Right Bottom Support.strips"
             ]
         },
         "Coral": {

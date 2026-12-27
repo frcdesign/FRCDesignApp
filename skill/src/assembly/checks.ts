@@ -39,6 +39,7 @@ import {
     checkPlateDips,
     checkPlateJoins,
     checkPlateSizes,
+    checkPlugs,
     checkPockets,
     checkPrintedGearboxes,
     checkPrints,
@@ -160,6 +161,7 @@ export function check(whole: Assembly): Report {
     checkShop(assembly, findings);
     checkTubes(assembly, findings);
     checkTubeEnds(worlds, fixed(assembly), findings);
+    checkPlugs(worlds, fastened, fixed(assembly), findings);
     checkPlateSizes(assembly, findings);
     checkPlateDips(assembly, findings);
     checkPlateJoins(assembly, findings);

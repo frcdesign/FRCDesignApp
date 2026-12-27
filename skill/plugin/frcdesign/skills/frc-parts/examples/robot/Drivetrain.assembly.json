@@ -101,7 +101,7 @@
         "Back Left Module": {
             "part": "blockSwerves/sdsMk5n",
             "choices": {
-                "moduleType": "B",
+                "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
                 "drivePowerpoleBoard": "false",
@@ -126,7 +126,7 @@
         "Back Right Module": {
             "part": "blockSwerves/sdsMk5n",
             "choices": {
-                "moduleType": "A",
+                "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
                 "drivePowerpoleBoard": "false",

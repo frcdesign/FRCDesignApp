@@ -26,7 +26,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [-6.775, -3.6283, 20],
+            "at": [-5.27, -3.6283, 20],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -35,7 +35,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [6.775, -3.6283, 20],
+            "at": [5.27, -3.6283, 20],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         }
@@ -119,7 +119,21 @@
                 "Second Stage/Bottom Rail",
                 "Second Stage/Top Rail",
                 "Second Stage/Left Upright",
-                "Second Stage/Right Upright"
+                "Second Stage/Right Upright",
+                "Second Stage/Left Bottom Front Gusset",
+                "Second Stage/Left Bottom Back Gusset",
+                "Second Stage/Left Bottom Crush Block",
+                "Second Stage/Right Bottom Front Gusset",
+                "Second Stage/Right Bottom Back Gusset",
+                "Second Stage/Right Bottom Crush Block",
+                "Second Stage/Left Top Front Gusset",
+                "Second Stage/Left Top Back Gusset",
+                "Second Stage/Left Top Crush Block",
+                "Second Stage/Right Top Front Gusset",
+                "Second Stage/Right Top Back Gusset",
+                "Second Stage/Right Top Crush Block",
+                "Second Stage/Left Chain Crush Block",
+                "Second Stage/Right Chain Crush Block"
             ],
             "why": "It rides on the bearing blocks, and the chains hold it up"
         },
@@ -131,7 +145,7 @@
                 "Base Stage/Right Bottom Sprocket"
             ],
             "why": "A gearbox turns each end, so it only keeps the sides together",
-            "state": "86dcd378"
+            "state": "148de5c8"
         },
         {
             "check": "thin-jackshaft",
@@ -141,7 +155,7 @@
                 "Base Stage/Right Top Sprocket"
             ],
             "why": "Nothing turns it but the chains, so it only keeps the sides together",
-            "state": "af6c8a00"
+            "state": "af1c4bd3"
         },
         {
             "check": "tool-access",
@@ -149,8 +163,8 @@
                 "Base Stage/Left Bearing Block Screw#1",
                 "Second Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
+            "why": "The blocks go on before the stages go together",
+            "state": "fe41ab49"
         },
         {
             "check": "tool-access",
@@ -158,26 +172,8 @@
                 "Base Stage/Left Bearing Block Screw#2",
                 "Second Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Left Bearing Block Screw#3",
-                "Second Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Left Bearing Block Screw#4",
-                "Second Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
+            "why": "The blocks go on before the stages go together",
+            "state": "fe41ab49"
         },
         {
             "check": "tool-access",
@@ -185,8 +181,8 @@
                 "Base Stage/Right Bearing Block Screw#1",
                 "Second Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
+            "why": "The blocks go on before the stages go together",
+            "state": "fe41ab49"
         },
         {
             "check": "tool-access",
@@ -194,26 +190,8 @@
                 "Base Stage/Right Bearing Block Screw#2",
                 "Second Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Right Bearing Block Screw#3",
-                "Second Stage/Right Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Right Bearing Block Screw#4",
-                "Second Stage/Right Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "f7b8702e"
+            "why": "The blocks go on before the stages go together",
+            "state": "fe41ab49"
         },
         {
             "check": "tool-access",
@@ -221,8 +199,8 @@
                 "Second Stage/Left Bearing Block Screw#1",
                 "Base Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
+            "why": "The blocks go on before the stages go together",
+            "state": "a0739b7b"
         },
         {
             "check": "tool-access",
@@ -230,26 +208,8 @@
                 "Second Stage/Left Bearing Block Screw#2",
                 "Base Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Left Bearing Block Screw#3",
-                "Base Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Left Bearing Block Screw#4",
-                "Base Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
+            "why": "The blocks go on before the stages go together",
+            "state": "a0739b7b"
         },
         {
             "check": "tool-access",
@@ -257,8 +217,8 @@
                 "Second Stage/Right Bearing Block Screw#1",
                 "Base Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
+            "why": "The blocks go on before the stages go together",
+            "state": "a0739b7b"
         },
         {
             "check": "tool-access",
@@ -266,26 +226,38 @@
                 "Second Stage/Right Bearing Block Screw#2",
                 "Base Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
+            "why": "The blocks go on before the stages go together",
+            "state": "a0739b7b"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Second Stage/Right Bearing Block Screw#3",
-                "Base Stage/Right Upright"
+                "Second Stage/Left Bottom Back Gusset Screw",
+                "Left Chain"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
+            "why": "It goes in before the gearbox",
+            "state": "9c03c2ad"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Second Stage/Left Bottom Pulley Bolt", "Left Chain"],
+            "why": "The chain comes off to reach them",
+            "state": "b11e7fd6"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Second Stage/Right Bearing Block Screw#4",
-                "Base Stage/Right Upright"
+                "Second Stage/Right Bottom Back Gusset Screw",
+                "Right Chain"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "6200a10a"
+            "why": "It goes in before the gearbox",
+            "state": "4496fca7"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Second Stage/Right Bottom Pulley Bolt", "Right Chain"],
+            "why": "The chain comes off to reach them",
+            "state": "553d714e"
         },
         {
             "check": "tool-access",
@@ -293,8 +265,8 @@
                 "Carriage/Left Bottom Bearing Block Screw#1",
                 "Second Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
+            "why": "The blocks go on before the stages go together",
+            "state": "70be1c7c"
         },
         {
             "check": "tool-access",
@@ -302,26 +274,8 @@
                 "Carriage/Left Bottom Bearing Block Screw#2",
                 "Second Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Left Bottom Bearing Block Screw#3",
-                "Second Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Left Bottom Bearing Block Screw#4",
-                "Second Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
+            "why": "The blocks go on before the stages go together",
+            "state": "70be1c7c"
         },
         {
             "check": "tool-access",
@@ -329,8 +283,8 @@
                 "Carriage/Left Top Bearing Block Screw#1",
                 "Second Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
+            "why": "The blocks go on before the stages go together",
+            "state": "ed357b2e"
         },
         {
             "check": "tool-access",
@@ -338,26 +292,8 @@
                 "Carriage/Left Top Bearing Block Screw#2",
                 "Second Stage/Left Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Left Top Bearing Block Screw#3",
-                "Second Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Left Top Bearing Block Screw#4",
-                "Second Stage/Left Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
+            "why": "The blocks go on before the stages go together",
+            "state": "ed357b2e"
         },
         {
             "check": "tool-access",
@@ -365,8 +301,8 @@
                 "Carriage/Right Bottom Bearing Block Screw#1",
                 "Second Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
+            "why": "The blocks go on before the stages go together",
+            "state": "70be1c7c"
         },
         {
             "check": "tool-access",
@@ -374,26 +310,8 @@
                 "Carriage/Right Bottom Bearing Block Screw#2",
                 "Second Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Bottom Bearing Block Screw#3",
-                "Second Stage/Right Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Bottom Bearing Block Screw#4",
-                "Second Stage/Right Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "7b002537"
+            "why": "The blocks go on before the stages go together",
+            "state": "70be1c7c"
         },
         {
             "check": "tool-access",
@@ -401,8 +319,8 @@
                 "Carriage/Right Top Bearing Block Screw#1",
                 "Second Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
+            "why": "The blocks go on before the stages go together",
+            "state": "ed357b2e"
         },
         {
             "check": "tool-access",
@@ -410,26 +328,8 @@
                 "Carriage/Right Top Bearing Block Screw#2",
                 "Second Stage/Right Upright"
             ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Top Bearing Block Screw#3",
-                "Second Stage/Right Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Top Bearing Block Screw#4",
-                "Second Stage/Right Upright"
-            ],
-            "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "37bf6107"
+            "why": "The blocks go on before the stages go together",
+            "state": "ed357b2e"
         }
     ]
 }

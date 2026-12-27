@@ -164,6 +164,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "print-teeth": "prints",
     "through-screw": "simple",
     "thin-jackshaft": "arm-drives",
+    "loose-plug": "tubes",
     "tube-crush": "tubes",
     "tube-plug": "tubes",
     "upright-electronics": "electronics",

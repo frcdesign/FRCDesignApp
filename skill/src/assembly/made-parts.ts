@@ -29,6 +29,7 @@ import {
     besideAxis,
     byEntry,
     length,
+    middleOf,
     near,
     PARALLEL,
     type World
@@ -209,6 +210,55 @@ export function checkTubeEnds(
             parts: [part.id, ...new Set(against)],
             message: `${labelOf(part.id)} has no plug where it meets ${listed(against)}.`,
             fix: "Consider a tube plug in its end, with screws into it."
+        });
+    }
+}
+
+/** Plugs that don't hold their tube to anything. */
+export function checkPlugs(
+    worlds: readonly World[],
+    fastened: readonly Fastened[],
+    welds: readonly (readonly string[])[],
+    findings: Finding[]
+): void {
+    for (const plug of worlds) {
+        const { id, model } = plug.part;
+        if (!model.part?.startsWith("tubePlugs/")) continue;
+        if (welds.some((pair) => pair.includes(id))) continue;
+        const middle = pointFrom(plug.at, middleOf(model.geometry.mesh));
+        const tube = worlds.find(({ part, at }) => {
+            const { entry } = part.entry;
+            if (!("shape" in entry) || entry.shape !== "tube") return false;
+            const [low, high] = part.model.geometry.bounds;
+            return pointFrom(inverse(at), middle).every(
+                (value, i) => value > low[i] && value < high[i]
+            );
+        });
+        if (!tube) continue;
+        const into = fastened.filter(({ held }) => held.includes(plug));
+        const isInTube = into.some(({ held }) => held.includes(tube));
+        const [low, high] = tube.part.model.geometry.bounds;
+        // Its head is off the tube, so something is between them
+        const isOnOther = into.some(({ screw }) =>
+            pointFrom(inverse(tube.at), screw.at.origin).some(
+                (value, i) => value < low[i] - 0.5 || value > high[i] + 0.5
+            )
+        );
+        if (isInTube && isOnOther) continue;
+        const own = labelOf(id);
+        const rail = labelOf(tube.part.id);
+        findings.push({
+            check: "loose-plug",
+            severity: "warning",
+            parts: [id, tube.part.id],
+            message: isInTube
+                ? `${own} holds ${rail} to nothing.`
+                : into.length
+                  ? `No screw holds ${rail} to ${own}.`
+                  : `${own} has no screws.`,
+            fix: isInTube
+                ? "Screw what the tube meets to it, or leave it out."
+                : "Screw through the tube's side into it."
         });
     }
 }
