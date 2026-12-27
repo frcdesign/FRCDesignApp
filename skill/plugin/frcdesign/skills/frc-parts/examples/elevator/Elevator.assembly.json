@@ -227,18 +227,6 @@
         },
         {
             "check": "tool-access",
-            "parts": ["Second Stage/Leg Nuts", "Right Chain"],
-            "why": "The chain comes off to reach it",
-            "state": "58c95dc4"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Second Stage/Leg Nuts", "Left Chain"],
-            "why": "The chain comes off to reach it",
-            "state": "3a48fc77"
-        },
-        {
-            "check": "tool-access",
             "parts": [
                 "Carriage/Side Plate Screws",
                 "Second Stage/Left Upright"
@@ -257,27 +245,39 @@
         },
         {
             "check": "tool-access",
+            "parts": ["Second Stage/Leg Nuts", "Right Chain"],
+            "why": "The chain comes off to reach it",
+            "state": "830d0eda"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Second Stage/Leg Nuts", "Left Chain"],
+            "why": "The chain comes off to reach it",
+            "state": "e173b2bc"
+        },
+        {
+            "check": "tool-access",
             "parts": ["Carriage/Left Bottom Cable Screw", "Left Cable"],
             "why": "The cable pushes aside for a hex key",
-            "state": "0f6919e4"
+            "state": "654ead90"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Left Top Cable Screw", "Left Cable"],
             "why": "The cable pushes aside for a hex key",
-            "state": "9d5c5083"
+            "state": "567037e1"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Right Bottom Cable Screw", "Right Cable"],
             "why": "The cable pushes aside for a hex key",
-            "state": "78aba5b8"
+            "state": "b5547162"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Right Top Cable Screw", "Right Cable"],
             "why": "The cable pushes aside for a hex key",
-            "state": "9ef6e4cd"
+            "state": "c5c427ea"
         }
     ]
 }

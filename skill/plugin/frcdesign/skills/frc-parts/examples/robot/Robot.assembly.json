@@ -351,6 +351,31 @@
             },
             "on": "Drivetrain/Electronics/Belly Pan.elevator.back"
         },
+        "Elevator Pan Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Drivetrain/Electronics/Belly Pan.elevatorBolts.back"
+        },
+        "Elevator Pan Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Elevator/Base Stage/Bottom Rail.left1#6",
+                "Elevator/Base Stage/Bottom Rail.left3#6",
+                "Elevator/Base Stage/Bottom Rail.left1#46",
+                "Elevator/Base Stage/Bottom Rail.left3#46"
+            ]
+        },
         "Elevator Pan Rivets": {
             "part": "fasteners/rivet",
             "choices": {
@@ -407,7 +432,7 @@
                     ],
                     "zAxis": [1, 0, 0],
                     "depth": 0.2,
-                    "diameter": 0.19
+                    "diameter": 0.201
                 },
                 "light": {
                     "at": [8.9, 35.6, 0.75],
@@ -417,16 +442,30 @@
                 }
             }
         },
-        "Signal Light Rivets": {
-            "part": "fasteners/rivet",
+        "Signal Light Screws": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_3_8"
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
             },
             "on": "Signal Light Mount.rail"
+        },
+        "Signal Light Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Elevator/Base Stage/Left Upright.left1#60",
+                "Elevator/Base Stage/Left Upright.left3#60",
+                "Elevator/Base Stage/Left Upright.left1#62",
+                "Elevator/Base Stage/Left Upright.left3#62"
+            ]
         },
         "Robot Signal Light": {
             "partNumber": "am-3583",
@@ -1298,6 +1337,8 @@
         ],
         "Elevator Mount": [
             "Elevator Pan Screws",
+            "Elevator Pan Bolts",
+            "Elevator Pan Nuts",
             "Elevator Pan Rivets",
             "Elevator Rail Screws"
         ],
@@ -1346,7 +1387,8 @@
         ],
         "Signal Light": [
             "Signal Light Mount",
-            "Signal Light Rivets",
+            "Signal Light Screws",
+            "Signal Light Nuts",
             "Robot Signal Light"
         ]
     },
@@ -1368,11 +1410,11 @@
             "Intake/Centering/Coral Sensor"
         ],
         [
-            "Drivetrain/Electronics/Left Elevator Controller",
+            "Drivetrain/Electronics/Power Distribution Hub",
             "Elevator/Base Stage/Right Motor"
         ],
         [
-            "Drivetrain/Electronics/Right Elevator Controller",
+            "Drivetrain/Electronics/Power Distribution Hub",
             "Elevator/Base Stage/Left Motor"
         ],
         [

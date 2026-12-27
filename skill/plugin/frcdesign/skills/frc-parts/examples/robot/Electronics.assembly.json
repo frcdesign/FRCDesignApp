@@ -87,18 +87,23 @@
                     ],
                     "diameter": 0.201
                 },
-                "elevatorRivets": {
+                "elevatorBolts": {
                     "at": [
                         [-10, 0.5],
                         [-10, 1.5],
+                        [10, 0.5],
+                        [10, 1.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "elevatorRivets": {
+                    "at": [
                         [-5, 0.5],
                         [-5, 1.5],
                         [0, 0.5],
                         [0, 1.5],
                         [5, 0.5],
-                        [5, 1.5],
-                        [10, 0.5],
-                        [10, 1.5]
+                        [5, 1.5]
                     ],
                     "diameter": 0.19
                 }
@@ -344,17 +349,6 @@
             "partNumber": "WCP-1538",
             "at": [-8.4, -4, 0.09],
             "fixedTo": ["Belly Pan"]
-        },
-        "Left Elevator Controller": {
-            "partNumber": "REV-11-2158",
-            "at": [-5.8, 6.4, 0.09],
-            "turn": 180,
-            "fixedTo": ["Belly Pan"]
-        },
-        "Right Elevator Controller": {
-            "partNumber": "REV-11-2158",
-            "at": [5.8, 6.4, 0.09],
-            "fixedTo": ["Belly Pan"]
         }
     },
     "folders": {
@@ -363,9 +357,7 @@
             "Battery Tray",
             "Battery Strap",
             "Power Distribution Hub",
-            "Hub Standoffs",
-            "Left Elevator Controller",
-            "Right Elevator Controller"
+            "Hub Standoffs"
         ],
         "Control": ["SystemCore", "Robot Radio", "Pigeon"]
     },
@@ -373,9 +365,7 @@
         ["Battery", "Power Distribution Hub"],
         ["Power Distribution Hub", "SystemCore"],
         ["Power Distribution Hub", "Robot Radio"],
-        ["Power Distribution Hub", "Pigeon"],
-        ["Power Distribution Hub", "Left Elevator Controller"],
-        ["Power Distribution Hub", "Right Elevator Controller"]
+        ["Power Distribution Hub", "Pigeon"]
     ],
     "accept": [
         {
