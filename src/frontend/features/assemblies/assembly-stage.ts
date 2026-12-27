@@ -47,6 +47,7 @@ import { formatAmount, roundAmount } from "./format-amount";
 import { type GuideColors, Guides, type GuidesShown } from "./guides";
 import { type Handle, handleAt, Handles } from "./handles";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
+import { forgetFingers } from "./lost-fingers";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
@@ -285,6 +286,8 @@ export class AssemblyStage {
         canvas.addEventListener("pointermove", this.hover);
         canvas.addEventListener("pointerup", this.release);
         canvas.addEventListener("pointercancel", this.letGo);
+        canvas.addEventListener("touchend", this.lift);
+        canvas.addEventListener("touchcancel", this.lift);
         canvas.addEventListener("click", this.click);
         canvas.addEventListener("pointerleave", this.leave);
         this.observer = new ResizeObserver(this.resize);
@@ -814,6 +817,9 @@ export class AssemblyStage {
     /** Has the controls do what this press does in the program chosen. */
     private readonly steer = (event: PointerEvent) => {
         const { controls, mouse } = this;
+        if (event.pointerType === "touch" && event.isPrimary) {
+            forgetFingers(controls);
+        }
         controls.zoomSpeed = 1;
         controls.enabled = !this.takeHandle(event);
         const action = dragAction(mouse.program, event);
@@ -1021,12 +1027,17 @@ export class AssemblyStage {
         if (event.button === 2 && this.isClick(event)) this.openMenu(event);
     };
 
+    private readonly lift = (event: TouchEvent) => {
+        if (event.targetTouches.length === 0) forgetFingers(this.controls);
+    };
+
     /** Waits for the button to be let go, since a Mac sends this as it's pressed, before it can be a drag. */
     private readonly steerMenu = (event: MouseEvent) => {
-        if (!event.isTrusted) return;
+        // The one `openMenu` sends
+        if (event.target === this.box) return;
         event.preventDefault();
         event.stopPropagation();
-        // Ctrl and a click on a Mac, which is no drag
+        // A held finger, or Ctrl and a click on a Mac, which are no drag
         if (event.button === 0) this.openMenu(event);
     };
 
