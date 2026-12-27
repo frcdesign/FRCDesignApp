@@ -13,16 +13,18 @@
                 "wall": 0.25,
                 "tab": 0.2,
                 "rib": 0.25,
-                "corner": 0.1875,
-                "ribs": [["standoffs#2", "second"]]
+                "corner": 0.1875
             },
-            "outline": {
-                "wall": 0.3
-            },
+            "outline": [
+                [-3.73, 0.5],
+                [3.73, 0.5],
+                [3.73, 7],
+                [-3.73, 7]
+            ],
             "holes": {
                 "pivot": {
                     "at": [0, 5.45],
-                    "diameter": 1.8504
+                    "diameter": 1.85
                 },
                 "second": {
                     "at": [1.3, 2.25],
@@ -31,15 +33,6 @@
                 "first": {
                     "at": [-0.45, 1.8293],
                     "diameter": 1.125
-                },
-                "standoffs": {
-                    "at": [
-                        [-1.7, 5.5],
-                        [1.7, 5.5],
-                        [-2.1, 1.2],
-                        [2.65, 1.2]
-                    ],
-                    "diameter": 0.201
                 },
                 "uprights": {
                     "at": [
@@ -50,8 +43,7 @@
                         [-3.49, 6.5],
                         [3.49, 6.5]
                     ],
-                    "diameter": 0.201,
-                    "wall": 0.2
+                    "diameter": 0.201
                 },
                 "encoder": {
                     "at": [
@@ -68,26 +60,20 @@
                     "bore": 0.76,
                     "screws": [30, 120, 210]
                 }
-            }
+            },
+            "corner": 0.25
         },
         "Front Plate": {
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
             "at": [0, 0, 1.46],
-            "outline": {
-                "wall": 0.3,
-                "links": [
-                    [
-                        "pivot",
-                        "second",
-                        "first",
-                        "standoffs",
-                        [2.42782, 3.3277400000000004, 0.55],
-                        [3.0215799999999997, 3.24146, 0.55]
-                    ]
-                ]
-            },
+            "outline": [
+                [-3.99, 0.5],
+                [3.99, 0.5],
+                [3.99, 7],
+                [-3.99, 7]
+            ],
             "lighten": {
                 "pattern": "truss",
                 "wall": 0.25,
@@ -98,7 +84,16 @@
             "holes": {
                 "pivot": {
                     "at": [0, 5.45],
-                    "diameter": 1.8504
+                    "diameter": 1.875
+                },
+                "pivotRetention": {
+                    "at": [
+                        [0.0, 6.57],
+                        [-0.9699, 4.89],
+                        [0.9699, 4.89]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
                 },
                 "second": {
                     "at": [1.3, 2.25],
@@ -108,15 +103,18 @@
                     "at": [-0.45, 1.8293],
                     "diameter": 1.125
                 },
-                "standoffs": {
+                "uprights": {
                     "at": [
-                        [-1.7, 5.5],
-                        [1.7, 5.5],
-                        [-2.1, 1.2],
-                        [2.65, 1.2]
+                        [-3.49, 1.75],
+                        [3.49, 1.75],
+                        [-3.49, 3.25],
+                        [3.49, 3.25],
+                        [-3.49, 4.75],
+                        [3.49, 4.75],
+                        [-3.49, 5.75],
+                        [3.49, 5.75]
                     ],
-                    "diameter": 0.201,
-                    "countersink": 0.42
+                    "diameter": 0.201
                 }
             },
             "cutouts": [
@@ -144,36 +142,8 @@
                         [2.4134, 3.2283]
                     ]
                 }
-            ]
-        },
-        "Standoffs": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.5,
-            "bore": 0.201,
-            "length": 1.21,
-            "material": "aluminum",
-            "on": "Back Plate.standoffs"
-        },
-        "Standoff Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "FLAT",
-                "finish": "BLACK",
-                "length": "IN_2"
-            },
-            "on": "Front Plate.standoffs"
-        },
-        "Standoff Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": "Back Plate.standoffs.back"
+            ],
+            "corner": 0.25
         },
         "Arm Motor": {
             "part": "blockMotors/blockMotor",
@@ -209,9 +179,30 @@
                 "Front Plate.second.back"
             ]
         },
-        "Pivot Bearings": {
-            "partNumber": "WCP-1471",
-            "on": ["Back Plate.pivot", "Front Plate.pivot.back"]
+        "Pivot Bearing": {
+            "partNumber": "WCP-1869",
+            "on": "Front Plate.pivot.back"
+        },
+        "Pivot Bearing Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_04",
+                "finish": "BLACK"
+            },
+            "on": "Front Plate.pivotRetention.back"
+        },
+        "Pivot Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": "Pivot Bearing Washers.top"
         },
         "First Shaft": {
             "shape": "shaft",
@@ -392,7 +383,12 @@
     },
     "folders": {
         "Gears": ["Motor Pinion", "First Gear", "Second Pinion", "Second Gear"],
-        "Bearings": ["Shaft Bearings", "Pivot Bearings"],
+        "Bearings": [
+            "Shaft Bearings",
+            "Pivot Bearing",
+            "Pivot Bearing Washers",
+            "Pivot Bearing Screws"
+        ],
         "Chain": [
             "Output Sprocket",
             "Sprocket Spacer",
@@ -410,10 +406,37 @@
             "why": "Its chain drives the arm, so it's in Robot"
         },
         {
+            "check": "loose-part",
+            "parts": ["Front Plate"],
+            "why": "The carriage's sides hold it, in Robot"
+        },
+        {
             "check": "bearing-retention",
-            "parts": ["Pivot Bearings#1", "Pivot Bearings#2"],
-            "why": "The arm's collars keep them in",
-            "state": "56612161"
+            "parts": [
+                "Shaft Bearings#1",
+                "Shaft Bearings#2",
+                "Shaft Bearings#3",
+                "Shaft Bearings#4"
+            ],
+            "why": "The plates trap them, once the carriage holds both",
+            "state": "30d280aa"
+        },
+        {
+            "check": "bearing-retention",
+            "parts": ["Pivot Bearing"],
+            "why": "The arm's pivot holds its other side",
+            "state": "f8c2b9c2"
+        },
+        {
+            "check": "tapped-plate",
+            "parts": [
+                "Pivot Bearing Screws#1",
+                "Pivot Bearing Screws#2",
+                "Pivot Bearing Screws#3",
+                "Front Plate"
+            ],
+            "why": "The arm's sprocket turns right in front of them, so nuts don't fit",
+            "state": "2a8309ef"
         }
     ]
 }

@@ -404,7 +404,7 @@ needs power. Each other motor needs a controller of its own.
 - `"buy": { "name", "vendor", "partNumber", "url" }` makes a shape or STEP file a bought part the library doesn't have.
   Take its number from the vendor's page, never from memory.
 - `"modified": "Bored to 1/2 in hex"` says what the team does to a bought part. It's still ordered, and is in `modify` too.
-  The checks still use its shape as bought.
+  The checks still use its shape as bought, so what it then makes room for is guidance to `accept`, not an error.
 
 `stock` gives the total length of each, with nothing added for the saw or for lengths that don't divide
 evenly, so say that when you tell someone what to order.

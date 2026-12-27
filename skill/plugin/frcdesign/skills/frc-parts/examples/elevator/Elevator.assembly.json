@@ -131,13 +131,13 @@
         "Energy Chain": {
             "from": "Base Stage/Chain Mount.chain",
             "to": "Carriage/Chain Mount.chain",
-            "links": 46,
+            "links": 41,
             "pitch": 0.7874,
             "bend": 1.1024,
             "size": [1.0433, 0.5906],
-            "massKg": 0.165,
+            "massKg": 0.147,
             "buy": {
-                "name": "E06-20-028-0 energy chain, 46 links",
+                "name": "E06-20-028-0 energy chain, 41 links",
                 "vendor": "igus",
                 "partNumber": "E06-20-028-0",
                 "url": "https://www.igus.com/us/pdf/se06.pdf"
@@ -225,24 +225,6 @@
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Carriage/Side Plate Screws",
-                "Second Stage/Left Upright"
-            ],
-            "why": "They go in before the stages go together",
-            "state": "1180266b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Side Plate Screws",
-                "Second Stage/Right Upright"
-            ],
-            "why": "They go in before the stages go together",
-            "state": "fdba89c4"
-        },
-        {
-            "check": "tool-access",
             "parts": ["Second Stage/Leg Nuts", "Right Chain"],
             "why": "The chain comes off to reach it",
             "state": "58c95dc4"
@@ -252,6 +234,24 @@
             "parts": ["Second Stage/Leg Nuts", "Left Chain"],
             "why": "The chain comes off to reach it",
             "state": "3a48fc77"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Side Plate Screws",
+                "Second Stage/Left Upright"
+            ],
+            "why": "They go in before the stages go together",
+            "state": "1a1d40cb"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Side Plate Screws",
+                "Second Stage/Right Upright"
+            ],
+            "why": "They go in before the stages go together",
+            "state": "5261269f"
         }
     ]
 }

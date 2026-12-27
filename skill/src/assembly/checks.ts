@@ -34,7 +34,7 @@ import {
     type LinkPart
 } from "./energy-chains.ts";
 import { checkElectronics, checkWireRoom, isBattery } from "./electronics.ts";
-import { isMockup, isSpringStrip } from "./category.ts";
+import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import {
@@ -1093,17 +1093,26 @@ function checkOverlaps(
                     if (reported.has(both)) continue;
                     reported.add(both);
                 }
+                const change = changeTo(a.part) ?? changeTo(b.part);
                 findings.push({
                     check: "overlap",
-                    severity: "error",
+                    severity: change ? "consideration" : "error",
                     parts: names,
                     message: `${listed(names)} overlap${pose === "start" ? "" : ` in ${pose}`}.`,
+                    ...(change && {
+                        fix: `Check that "${change}" makes the room.`
+                    }),
                     atMm: at,
                     ...(pose === "start" ? {} : { pose })
                 });
             }
         }
     }
+}
+
+/** What the team does to a bought part whose shape is as it's sold, before that. */
+function changeTo(part: Part): string | undefined {
+    return "shape" in part.entry.entry ? undefined : modificationOf(part);
 }
 
 /** Whether all that's changed between a bearing and another part is a turn around the bearing's axis. */

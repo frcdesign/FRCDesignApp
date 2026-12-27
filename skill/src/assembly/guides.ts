@@ -25,6 +25,9 @@ export const GUIDES: Record<GuideId, Guide> = {
         points: [
             "Keep the pivot low, and as near the frame as what's under it allows. Everything on the arm gets lower and closer with it.",
             "Take the load from the last gear or sprocket to the arm by the shortest, stiffest way: bolt it to the arm's plate, or clamp both to one large tube shaft.",
+            "Put the pivot's two bearings as far apart as there's room for. The further the arm hangs out past them, the more each has to take.",
+            "On a lift, make the carriage and the arm's gearbox one box: sides that run from the lift's bearings out to both gearbox plates. Hold the front plate on from the front, so the gears come out with the carriage still on the lift.",
+            "Clamp a pivot tube, its spacers and the arm's plates together with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off.",
             "Drive a wide arm on both sides, or by one stiff shaft across. A thin one winds up and bends over a long span.",
             "Put the biggest reduction last, so what's before it carries less. Chain suits it, with a way to take up its slack.",
             "To tighten a chain or belt, slide an idler along slots in both plates. Push it at both ends, each with a screw through a short piece of nut strip on the plate's inside, so it can't tilt.",
@@ -41,6 +44,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "A tight hole lets go once the plate bends or the hole wears. Something has to overlap the bearing's edge.",
             "Two screws beside it, with heads that overlap its flange and lock nuts behind, hold it with the fewest parts.",
             "Where there's no room behind the plate for a nut, tap the plate. Bearing hats you buy or print work too.",
+            "A thin bearing with no flange needs an edge on each side. Put screws with washers over its outer ring on one, and a spacer against its inner ring on the other.",
             "A short shaft between two plates bolted together needs nothing more: each plate traps its own bearing.",
             "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate."
         ]

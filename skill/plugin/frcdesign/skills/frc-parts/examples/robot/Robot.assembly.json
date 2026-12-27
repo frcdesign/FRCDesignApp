@@ -1119,7 +1119,7 @@
                 "type": "turn"
             }
         },
-        "Gearbox Screws": {
+        "Back Gearbox Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -1129,6 +1129,51 @@
                 "length": "IN_0_625"
             },
             "on": "Arm Gearbox/Back Plate.uprights"
+        },
+        "Front Gearbox Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Arm Gearbox/Front Plate.uprights"
+        },
+        "Back Pivot Bearing": {
+            "partNumber": "WCP-1869",
+            "on": "Elevator/Carriage/Back Plate.pivot.back"
+        },
+        "Back Pivot Bearing Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_04",
+                "finish": "BLACK"
+            },
+            "on": "Elevator/Carriage/Back Plate.pivotRetention.back"
+        },
+        "Back Pivot Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Back Pivot Bearing Washers.top"
+        },
+        "Back Pivot Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Elevator/Carriage/Back Plate.pivotRetention"
         },
         "Reef": {
             "assembly": "Reef.assembly.json",
@@ -1257,7 +1302,12 @@
             "Elevator Rail Screws"
         ],
         "Arm Mount": [
-            "Gearbox Screws",
+            "Back Gearbox Screws",
+            "Front Gearbox Screws",
+            "Back Pivot Bearing",
+            "Back Pivot Bearing Washers",
+            "Back Pivot Bearing Screws",
+            "Back Pivot Bearing Nuts",
             "Arm Encoder",
             "Arm Encoder Screws",
             "Arm Encoder Nuts"
@@ -1380,22 +1430,6 @@
             "state": "4e0488e8"
         },
         {
-            "check": "tool-access",
-            "parts": [
-                "Arm Gearbox/Standoff Screws",
-                "Arm/Back Plate",
-                "Arm/Arm Sprocket"
-            ],
-            "why": "The gearbox goes together before the arm goes on",
-            "state": "6fa373aa"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Arm/Sprocket Screws", "Arm Gearbox/Second Gear"],
-            "why": "They go in before the arm goes on",
-            "state": "4595cbb1"
-        },
-        {
             "check": "wire-room",
             "parts": [
                 "Drivetrain/Electronics/Power Distribution Hub",
@@ -1443,18 +1477,6 @@
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Arm Gearbox/Standoff Screws",
-                "Arm/Back Plate",
-                "Arm/Arm Sprocket",
-                "Arm/Tube",
-                "Arm/Arm End Block"
-            ],
-            "why": "The gearbox goes together before the arm goes on",
-            "state": "c5ae1a43"
-        },
-        {
-            "check": "tool-access",
             "parts": ["Brace Bolts", "Drivetrain/Back Left Module"],
             "why": "A hex key's short end is enough to tighten them",
             "state": "d033da24"
@@ -1464,6 +1486,21 @@
             "parts": ["Brace Bolts", "Drivetrain/Back Right Module"],
             "why": "A hex key's short end is enough to tighten them",
             "state": "084e6ad3"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Arm/Sprocket Screws", "Arm Gearbox/Front Plate"],
+            "why": "They go in before the arm goes on",
+            "state": "466b96c4"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Carriage/Chain Mount Screws",
+                "Arm Gearbox/Arm Motor"
+            ],
+            "why": "It goes on before the gearbox",
+            "state": "2cf81949"
         }
     ]
 }

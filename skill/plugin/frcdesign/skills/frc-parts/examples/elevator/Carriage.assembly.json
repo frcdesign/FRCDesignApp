@@ -50,23 +50,22 @@
                 "spring": { "at": [0, 7.5], "diameter": 0.201 },
                 "chain": {
                     "at": [
-                        [-1, 6.625],
-                        [1, 6.625]
+                        [-1.15, 4.2],
+                        [0.35, 4.2]
                     ],
                     "diameter": 0.201
-                }
-            },
-            "cutouts": [
-                {
-                    "outline": [
-                        [-0.68, 6.86],
-                        [0.68, 6.86],
-                        [0.68, 7.015],
-                        [-0.68, 7.015]
+                },
+                "pivot": { "at": [0, 5.45], "diameter": 1.875 },
+                "pivotRetention": {
+                    "at": [
+                        [0.0, 6.57],
+                        [-0.9699, 4.89],
+                        [0.9699, 4.89]
                     ],
-                    "corner": 0.0625
-                }
-            ],
+                    "diameter": 0.201
+                },
+                "motor": { "at": [1.55, 3.0592], "diameter": 2.05 }
+            },
             "lighten": {
                 "pattern": "truss",
                 "wall": 0.25,
@@ -93,6 +92,8 @@
             "outline": [
                 [-0.75, -0.5],
                 [1, -0.5],
+                [2.46, 0.25],
+                [2.46, 7.25],
                 [1, 8],
                 [-0.75, 8]
             ],
@@ -112,7 +113,11 @@
                         [-0.5, 5],
                         [0.75, 1.25],
                         [0.75, 3.75],
-                        [0.75, 6.25]
+                        [0.75, 6.25],
+                        [2.21, 2],
+                        [2.21, 3],
+                        [2.21, 5],
+                        [2.21, 5.5]
                     ],
                     "diameter": 0.201
                 }
@@ -144,11 +149,27 @@
             "xAxis": [0, 0, 1],
             "zAxis": [1, 0, 0]
         },
-        "Left Front Nut Strip": {
+        "Left Middle Nut Strip": {
             "shape": "nutStrip",
             "stock": "WCP-0336",
             "length": 6,
             "at": [-3.49, 0.75, 3.329],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Lower Front Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 2,
+            "at": [-3.49, 2.21, 4.079],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Upper Front Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1.5,
+            "at": [-3.49, 2.21, 7.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0]
         },
@@ -180,6 +201,8 @@
             "outline": [
                 [-0.75, -0.5],
                 [1, -0.5],
+                [2.46, 0.25],
+                [2.46, 7.25],
                 [1, 8],
                 [-0.75, 8]
             ],
@@ -199,7 +222,11 @@
                         [-0.5, 5],
                         [0.75, 1.25],
                         [0.75, 3.75],
-                        [0.75, 6.25]
+                        [0.75, 6.25],
+                        [2.21, 2],
+                        [2.21, 3],
+                        [2.21, 5],
+                        [2.21, 5.5]
                     ],
                     "diameter": 0.201
                 }
@@ -231,11 +258,27 @@
             "xAxis": [0, 0, 1],
             "zAxis": [1, 0, 0]
         },
-        "Right Front Nut Strip": {
+        "Right Middle Nut Strip": {
             "shape": "nutStrip",
             "stock": "WCP-0336",
             "length": 6,
             "at": [3.49, 0.75, 3.329],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Lower Front Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 2,
+            "at": [3.49, 2.21, 4.079],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Upper Front Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1.5,
+            "at": [3.49, 2.21, 7.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0]
         },
@@ -466,21 +509,21 @@
             "thickness": 0.125,
             "material": "aluminum",
             "outline": [
-                [-1.25, 0.25],
-                [1.25, 0.25],
-                [1.25, 0.74],
-                [0.6, 0.74],
-                [0.6, 2.05],
-                [-0.6, 2.05],
-                [-0.6, 0.74],
-                [-1.25, 0.74]
+                [-1.2, 1],
+                [0.9, 1],
+                [0.9, 1.5],
+                [0.5, 1.5],
+                [0.5, 2.05],
+                [-0.7, 2.05],
+                [-0.7, 1.5],
+                [-1.2, 1.5]
             ],
             "corner": 0.0625,
             "holes": {
                 "strip": {
                     "at": [
-                        [-0.75, 0.5],
-                        [0.75, 0.5]
+                        [-0.9, 1.25],
+                        [0.6, 1.25]
                     ],
                     "diameter": 0.201
                 }
@@ -490,15 +533,15 @@
                     "at": [-0.1, 1.7156, 0.125]
                 }
             },
-            "at": [0, 0, 9.579],
+            "at": [0, 0, 6.529],
             "zAxis": [0, 0, -1],
             "xAxis": [1, 0, 0]
         },
         "Chain Mount Nut Strip": {
             "shape": "nutStrip",
             "stock": "WCP-1553",
-            "length": 3,
-            "at": [-1.5, -0.5, 9.204],
+            "length": 2.5,
+            "at": [-1.65, -1.25, 6.779],
             "zAxis": [0, 0, 1]
         },
         "Chain Mount Screws": {
@@ -510,7 +553,7 @@
                 "finish": "BLACK",
                 "length": "IN_0_5"
             },
-            "on": ["Chain Mount.strip.back"]
+            "on": ["Chain Mount.strip"]
         },
         "Chain Strip Screws": {
             "part": "fasteners/screw",
@@ -521,7 +564,7 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": ["Back Plate.chain"]
+            "on": ["Back Plate.chain.back"]
         }
     },
     "runs": {

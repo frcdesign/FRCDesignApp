@@ -351,6 +351,39 @@ describe("checking what fits", () => {
         expect(found(inside)).toEqual(["overlap A B"]);
     });
 
+    it("asks whether a change to a bought part makes the room", () => {
+        const sprocket = (modified?: string) => ({
+            Pipe: {
+                shape: "shaft",
+                profile: "round",
+                across: 1.5,
+                length: 2,
+                material: "aluminum",
+                at: [0, 0, -1]
+            },
+            Sprocket: {
+                part: "sprockets/sprocket",
+                choices: {
+                    vendor: "WCP",
+                    chain: "ANSI_25",
+                    bore: "HXL",
+                    teeth: "T60_ALUMINUM"
+                },
+                ...(modified && { modified })
+            }
+        });
+        const overlaps = (modified?: string) => {
+            const { findings, guidance } = check(load(sprocket(modified)));
+            return [...findings, ...guidance]
+                .filter((each) => each.check === "overlap")
+                .map(({ severity, fix }) => [severity, fix]);
+        };
+        expect(overlaps()).toEqual([["error", undefined]]);
+        expect(overlaps("Bored to 1.5 in")).toEqual([
+            ["consideration", 'Check that "Bored to 1.5 in" makes the room.']
+        ]);
+    });
+
     it("checks that a plate's edge is even around a roller", () => {
         const arm = (outline: number[][], fixedTo = ["Roller"]) => ({
             Arm: {
