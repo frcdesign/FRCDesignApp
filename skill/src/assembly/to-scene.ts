@@ -66,6 +66,7 @@ export function toScene(
                     url,
                     material,
                     massGrams,
+                    bounds: mesh.bounds,
                     mesh
                 });
             }

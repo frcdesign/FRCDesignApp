@@ -21,6 +21,7 @@ import { hasWebGL } from "../../generated-parts/part-object";
 import type { MouseControls } from "../mouse-controls";
 import {
     AssemblyStage,
+    type Packs,
     type Pin,
     type Shown,
     type StageActions
@@ -39,6 +40,8 @@ export interface CanvasHandle {
 
 interface AssemblyCanvasProps extends StageActions {
     scene: AssemblyScene;
+    /** Its packs, if its meshes come apart from it. */
+    packs?: Packs;
     shown: Shown;
     mouse: MouseControls;
     guides: GuidesShown;
@@ -49,7 +52,8 @@ interface AssemblyCanvasProps extends StageActions {
 
 /** The assembly in 3D, with its view cube. */
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
-    const { scene, shown, mouse, guides, onPick, onMenu, pins, ref } = props;
+    const { scene, packs, shown, mouse, guides } = props;
+    const { onPick, onMenu, pins, ref } = props;
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
@@ -101,6 +105,9 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
 
     // Again for a new stage, which has nothing on it
     useEffect(() => stageRef.current?.load(scene), [scene, colors, isDark]);
+    useEffect(() => {
+        if (packs) stageRef.current?.showPacks(packs);
+    }, [packs, scene, colors, isDark]);
     useEffect(
         () => stageRef.current?.show(shown),
         [shown, scene, colors, isDark]

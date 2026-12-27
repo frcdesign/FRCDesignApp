@@ -18,6 +18,7 @@ import {
     MAX_FILE_BYTES,
     MAX_STUDIO_BYTES,
     MAX_STUDIO_DOCUMENTS,
+    MAX_STUDIO_PACKS,
     type MissingFilesOut,
     type PublishOut,
     type StudioManifest
@@ -39,9 +40,11 @@ const MAX_STORED_BYTES = 2 * MAX_STUDIO_BYTES;
 
 const hashType = z.string().regex(FILE_HASH);
 
-/** Two to each document, and one picture. */
+/** Two to each document, the packs, and one picture. */
 const missingType = z.object({
-    files: z.array(hashType).max(2 * MAX_STUDIO_DOCUMENTS + 1)
+    files: z
+        .array(hashType)
+        .max(2 * MAX_STUDIO_DOCUMENTS + MAX_STUDIO_PACKS + 1)
 });
 
 studioUploadRoutes.post(
@@ -93,6 +96,7 @@ const manifestType: z.ZodType<StudioManifest> = z.object({
         )
         .min(1)
         .max(MAX_STUDIO_DOCUMENTS),
+    packs: z.array(hashType).max(MAX_STUDIO_PACKS).optional(),
     picture: hashType,
     parts: z.int().nonnegative(),
     massGrams: z.number().nonnegative(),

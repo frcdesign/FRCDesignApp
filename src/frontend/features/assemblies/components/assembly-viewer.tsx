@@ -6,10 +6,9 @@ import {
     Group,
     Loader,
     LoadingOverlay,
+    Progress,
     SegmentedControl,
     Select,
-    Splitter,
-    Stack,
     Tabs,
     Text,
     Title,
@@ -17,7 +16,6 @@ import {
     useTree
 } from "@mantine/core";
 import {
-    type SplitterPaneSize,
     useLocalStorage,
     useSessionStorage,
     useWindowEvent
@@ -36,10 +34,11 @@ import type {
     PartCategory,
     SceneAssembly
 } from "../../../../../skill/src/assembly/scene.ts";
+import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
 import { STATUS_COLOR } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import type { Pin } from "../assembly-stage";
+import type { Packs, Pin } from "../assembly-stage";
 import { type CommentStore, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
@@ -61,11 +60,14 @@ import { PartMenuItems, SpaceMenuItems } from "./menu-items";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { ViewOptions } from "./view-options";
+import { ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
 
 interface AssemblyViewerProps {
     /** Give each assembly shown its own `key`, since what's picked is one's own. */
     scene: AssemblyScene;
+    /** Its packs, if its meshes come apart from it. */
+    packs?: Packs;
     /** What the checks found, once they have. */
     report?: Report;
     /** Whether they're checking it again. */
@@ -95,7 +97,10 @@ interface MenuTarget {
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
-    const { documents, onOpen, comments, notice } = props;
+    const { packs, documents, onOpen, comments, notice } = props;
+    const isNarrow = useIsNarrow();
+    const isPhone = useIsPhone();
+    const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
     const [chosenPose, setChosenPose] = useState(scene.poses[0]);
     const [selected, setSelected] = useState(NONE);
@@ -105,11 +110,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [tab, setTab] = useSessionStorage<string | null>({
         key: "assembly-viewer-tab",
         defaultValue: "instances",
-        getInitialValueInEffect: false
-    });
-    const [width, setWidth] = useLocalStorage<SplitterPaneSize>({
-        key: "assembly-viewer-list-width",
-        defaultValue: "24rem",
         getInitialValueInEffect: false
     });
     const [activeComment, setActiveComment] = useState<string>();
@@ -328,19 +328,21 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         );
 
     const mass = formatMass(grams, units);
+    const come = packs?.filter((pack) => pack !== undefined).length ?? 0;
+    const poses = scene.poses.map((value) => ({
+        value,
+        label: value === "start" ? m.assemblyViewerPoseStart() : value
+    }));
     return (
-        <Splitter
-            className={styles.viewer}
-            onResizeEnd={(_, [listWidth]) => setWidth(listWidth)}
-        >
-            <Splitter.Pane
-                defaultSize={width}
-                min="10rem"
-                max="50%"
-                collapsible
-            >
+        <ViewerLayout
+            list={
                 <div className={styles.panel}>
-                    <Stack gap="xs" p="sm">
+                    <Group
+                        className={styles.heading}
+                        gap="xs"
+                        p="sm"
+                        data-narrow={isNarrow || undefined}
+                    >
                         {documents.length > 1 ? (
                             <Select
                                 value={opening ?? file}
@@ -365,12 +367,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             </Text>
                         </Group>
                         {notice}
-                    </Stack>
+                    </Group>
                     <Tabs
                         value={tab}
                         onChange={setTab}
                         className={styles.tabs}
-                        classNames={{ tab: styles.tab }}
+                        classNames={{
+                            tab: styles.tab,
+                            tabSection: styles.tabSection
+                        }}
                     >
                         <Tabs.List grow>
                             <Tabs.Tab value="instances">
@@ -385,6 +390,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         findings.length > 0 && (
                                             <Badge
                                                 miw="fit-content"
+                                                size={
+                                                    isPhone ? "xs" : undefined
+                                                }
                                                 color={
                                                     STATUS_COLOR[
                                                         // The worst is first
@@ -409,6 +417,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         <Badge
                                             color={StatusColor.INFO}
                                             miw="fit-content"
+                                            size={isPhone ? "xs" : undefined}
                                         >
                                             {guidance.length}
                                         </Badge>
@@ -425,6 +434,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             <Badge
                                                 color={StatusColor.INFO}
                                                 miw="fit-content"
+                                                size={
+                                                    isPhone ? "xs" : undefined
+                                                }
                                             >
                                                 {openOf(comments).length}
                                             </Badge>
@@ -498,18 +510,27 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         )}
                     </Tabs>
                 </div>
-            </Splitter.Pane>
-            <Splitter.Pane defaultSize={100}>
+            }
+            drawing={
                 <div className={styles.canvas}>
                     <LoadingOverlay
                         visible={opening !== undefined}
                         // Most open before anyone would see it
                         transitionProps={{ enterDelay: 150 }}
                     />
+                    {packs && come < packs.length && (
+                        <Progress
+                            value={(100 * come) / packs.length}
+                            size="xs"
+                            radius={0}
+                            className={styles.progress}
+                        />
+                    )}
                     <ViewerMenu items={menuItems} className={styles.drawing}>
                         <AssemblyCanvas
                             ref={canvasRef}
                             scene={scene}
+                            packs={packs}
                             shown={shown}
                             mouse={mouse}
                             guides={guides}
@@ -518,102 +539,135 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             pins={pins}
                         />
                     </ViewerMenu>
-                    {isCommenting && (
-                        <CommentWindow
-                            names={namesOf(parts, selected)}
-                            onRemove={(name) =>
-                                toggle(
-                                    partsOf(parts, [name]).map(({ id }) => id)
-                                )
-                            }
-                            onCapture={() => canvasRef.current?.capture()}
-                            mouse={mouse}
-                            onSave={saveComment}
-                            onClose={() => setIsCommenting(false)}
-                        />
-                    )}
-                    {picked.length > 0 && (
-                        <PartDetails
-                            scene={scene}
-                            picked={picked}
-                            onPickAssembly={({ id }) =>
-                                select(
-                                    parts
-                                        .filter((part) =>
-                                            part.id.startsWith(`${id}/`)
-                                        )
-                                        .map((part) => part.id)
-                                )
-                            }
-                            isHidden={isPickedHidden}
-                            onHide={() =>
-                                hide(
-                                    picked.map(({ id }) => id),
-                                    !isPickedHidden
-                                )
-                            }
-                            onComment={comment}
-                            menuItems={partMenuItems(
-                                assemblyAround(picked[0].id)
-                            )}
-                            onClose={() => select([])}
-                        />
-                    )}
                     <div className={styles.controls}>
-                        {scene.poses.length > 1 && (
-                            <SegmentedControl
-                                top={0}
-                                left={0}
-                                value={pose}
-                                onChange={setChosenPose}
-                                data={scene.poses.map((value) => ({
-                                    value,
-                                    label:
-                                        value === "start"
-                                            ? m.assemblyViewerPoseStart()
-                                            : value
-                                }))}
-                            />
-                        )}
-                        <Group bottom={0} right={0} gap="xs">
-                            {hidden.size > 0 && (
-                                <Button size="compact-sm" onClick={showAll}>
-                                    {m.assemblyViewerShowAll()}
-                                </Button>
-                            )}
-                            {comments && !isCommenting && (
-                                <Tooltip label={m.assemblyViewerComment()}>
-                                    <ActionIcon
-                                        variant="default"
-                                        size="lg"
-                                        onClick={comment}
-                                    >
-                                        <ChatCircleIcon
-                                            size={IconSize.MEDIUM}
+                        {scene.poses.length > 1 &&
+                            (isPhone ? (
+                                <Select
+                                    top={0}
+                                    left={0}
+                                    w="9rem"
+                                    value={pose}
+                                    onChange={(value) =>
+                                        value && setChosenPose(value)
+                                    }
+                                    data={poses}
+                                    allowDeselect={false}
+                                />
+                            ) : (
+                                <SegmentedControl
+                                    top={0}
+                                    left={0}
+                                    value={pose}
+                                    onChange={setChosenPose}
+                                    data={poses}
+                                />
+                            ))}
+                        <div className={styles.dock}>
+                            {/* A phone has no room for both */}
+                            {!(isPhone && isCommenting) && (
+                                <Group gap="xs">
+                                    {hidden.size > 0 && (
+                                        <Button
+                                            size="compact-sm"
+                                            onClick={showAll}
+                                        >
+                                            {m.assemblyViewerShowAll()}
+                                        </Button>
+                                    )}
+                                    {comments && !isCommenting && (
+                                        <Tooltip
+                                            label={m.assemblyViewerComment()}
+                                        >
+                                            <ActionIcon
+                                                variant="default"
+                                                size="lg"
+                                                onClick={comment}
+                                            >
+                                                <ChatCircleIcon
+                                                    size={IconSize.MEDIUM}
+                                                />
+                                            </ActionIcon>
+                                        </Tooltip>
+                                    )}
+                                    <ViewOptions
+                                        guides={guides}
+                                        onChange={setGuides}
+                                        canShowLimits={
+                                            scene.limits !== undefined
+                                        }
+                                    />
+                                    {!isTouchscreen && (
+                                        <MouseSettings
+                                            mouse={mouse}
+                                            onChange={setMouse}
                                         />
-                                    </ActionIcon>
-                                </Tooltip>
+                                    )}
+                                    <Tooltip label={m.assemblyViewerFit()}>
+                                        <ActionIcon
+                                            variant="default"
+                                            size="lg"
+                                            onClick={fit}
+                                        >
+                                            <CornersOutIcon
+                                                size={IconSize.MEDIUM}
+                                            />
+                                        </ActionIcon>
+                                    </Tooltip>
+                                </Group>
                             )}
-                            <ViewOptions
-                                guides={guides}
-                                onChange={setGuides}
-                                canShowLimits={scene.limits !== undefined}
-                            />
-                            <MouseSettings mouse={mouse} onChange={setMouse} />
-                            <Tooltip label={m.assemblyViewerFit()}>
-                                <ActionIcon
-                                    variant="default"
-                                    size="lg"
-                                    onClick={fit}
-                                >
-                                    <CornersOutIcon size={IconSize.MEDIUM} />
-                                </ActionIcon>
-                            </Tooltip>
-                        </Group>
+                            {isCommenting && (
+                                <CommentWindow
+                                    names={namesOf(parts, selected)}
+                                    onRemove={(name) =>
+                                        toggle(
+                                            partsOf(parts, [name]).map(
+                                                ({ id }) => id
+                                            )
+                                        )
+                                    }
+                                    onCapture={() =>
+                                        canvasRef.current?.capture()
+                                    }
+                                    mouse={mouse}
+                                    onSave={saveComment}
+                                    onClose={() => setIsCommenting(false)}
+                                />
+                            )}
+                            {picked.length > 0 &&
+                                !(isPhone && isCommenting) && (
+                                    <PartDetails
+                                        scene={scene}
+                                        picked={picked}
+                                        onPickAssembly={({ id }) =>
+                                            select(
+                                                parts
+                                                    .filter((part) =>
+                                                        part.id.startsWith(
+                                                            `${id}/`
+                                                        )
+                                                    )
+                                                    .map((part) => part.id)
+                                            )
+                                        }
+                                        isHidden={isPickedHidden}
+                                        onHide={() =>
+                                            hide(
+                                                picked.map(({ id }) => id),
+                                                !isPickedHidden
+                                            )
+                                        }
+                                        onComment={comment}
+                                        menuItems={partMenuItems(
+                                            assemblyAround(picked[0].id)
+                                        )}
+                                        onClose={() => select([])}
+                                    />
+                                )}
+                        </div>
                     </div>
                 </div>
-            </Splitter.Pane>
-        </Splitter>
+            }
+        />
     );
 }
 

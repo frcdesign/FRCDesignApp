@@ -23,17 +23,14 @@ import {
     THREAD_SHADER
 } from "../../../../fs/src/cli/cosmetic-thread.ts";
 import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
+import {
+    fromBase64,
+    type PackedMesh
+} from "../../../../skill/src/assembly/mesh-pack.ts";
 
 const EDGE_COLOR = 0x14181d;
 
-function bytes(base64: string): ArrayBuffer {
-    const binary = atob(base64);
-    const out = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-        out[i] = binary.charCodeAt(i);
-    }
-    return out.buffer;
-}
+type DrawnMesh = PageMesh | PackedMesh;
 
 function insertAfterIncludes(
     source: string,
@@ -67,24 +64,27 @@ function addThread(material: Material, thread: CosmeticThread): void {
     };
 }
 
-function lineGeometry(edges: string): BufferGeometry {
-    const geometry = new BufferGeometry();
-    geometry.setAttribute(
-        "position",
-        new BufferAttribute(new Float32Array(bytes(edges)), 3)
-    );
-    return geometry;
+function vectors(values: DrawnMesh["edges"]): BufferAttribute {
+    const floats =
+        typeof values === "string"
+            ? new Float32Array(fromBase64(values))
+            : values;
+    return new BufferAttribute(floats, 3);
 }
 
-function faceGeometry(primitive: PageMesh["primitives"][number]) {
-    const geometry = lineGeometry(primitive.positions);
-    geometry.setAttribute(
-        "normal",
-        new BufferAttribute(new Float32Array(bytes(primitive.normals)), 3)
-    );
-    geometry.setIndex(
-        new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
-    );
+function lineGeometry(edges: DrawnMesh["edges"]): BufferGeometry {
+    return new BufferGeometry().setAttribute("position", vectors(edges));
+}
+
+function faceGeometry(primitive: DrawnMesh["primitives"][number]) {
+    const { positions, normals, indices } = primitive;
+    const geometry = lineGeometry(positions);
+    geometry.setAttribute("normal", vectors(normals));
+    const corners =
+        typeof indices === "string"
+            ? new Uint32Array(fromBase64(indices))
+            : indices;
+    geometry.setIndex(new BufferAttribute(corners, 1));
     return geometry;
 }
 
@@ -105,7 +105,7 @@ const HIGHLIGHT_ORDER = 1;
  */
 function addHighlights(
     part: Group,
-    { primitives, lines }: NonNullable<PageMesh["highlights"]>
+    { primitives, lines }: NonNullable<DrawnMesh["highlights"]>
 ): void {
     const colorOf = ([r, g, b]: number[]) =>
         new Color().setRGB(r, g, b, SRGBColorSpace);
@@ -162,7 +162,7 @@ function addHighlights(
 }
 
 /** A part as three.js draws it, in meters. */
-export function buildPart(mesh: PageMesh): Group {
+export function buildPart(mesh: DrawnMesh): Group {
     const part = new Group();
     for (const primitive of mesh.primitives) {
         const [r = 0.7, g = 0.7, b = 0.7, opacity = 1] = primitive.color;

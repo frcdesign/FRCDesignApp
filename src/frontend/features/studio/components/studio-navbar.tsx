@@ -1,10 +1,15 @@
-import { Anchor, Button, Group, Text } from "@mantine/core";
+import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import { ShareNetworkIcon } from "@phosphor-icons/react";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { teamLabel } from "@backend/features/teams/contract";
 import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
-import { FontWeight, StatusColor } from "../../../lib/style-constants";
+import { useIsNarrow } from "../../../lib/layout";
+import {
+    FontWeight,
+    IconSize,
+    StatusColor
+} from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
 import { m } from "../../../paraglide/messages";
 import { openShare } from "../open-modals";
@@ -58,7 +63,21 @@ function ShareButton(props: RobotProps): ReactNode {
     const { studioId } = props;
     const { link } = useSearch({ strict: false });
     const { data: studio } = useStudioQuery(studioId, link);
+    const isNarrow = useIsNarrow();
     if (!studio?.manage) return null;
+    // Its words would leave no room for the robot's name
+    if (isNarrow) {
+        return (
+            <ActionIcon
+                title={m.studioShare()}
+                my="auto"
+                size="input-sm"
+                onClick={() => openShare(studioId, link)}
+            >
+                <ShareNetworkIcon size={IconSize.CONTROL} />
+            </ActionIcon>
+        );
+    }
     return (
         <Button
             my="auto"

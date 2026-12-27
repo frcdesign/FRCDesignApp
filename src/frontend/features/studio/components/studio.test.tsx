@@ -26,13 +26,17 @@ import { withSafeLinks } from "../safe-links";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
-    apiGet: vi.fn(() => new Promise(() => undefined)),
+    apiGet: vi.fn<(path: string) => Promise<unknown>>(
+        () => new Promise(() => undefined)
+    ),
+    apiGetGzipped: vi.fn(),
     navigate: vi.fn(),
     openUploadKey: vi.fn()
 }));
 
 vi.mock("../../../lib/api-client", () => ({
     apiGet: mocks.apiGet,
+    apiGetGzipped: mocks.apiGetGzipped,
     apiPost: mocks.apiPost,
     apiDelete: vi.fn()
 }));
@@ -56,6 +60,7 @@ const { studioQueryKey, studiosQueryKey } = await import("../queries");
 const { StudioList } = await import("./studio-list");
 const { NewRobotForm } = await import("./new-robot-form");
 const { SharePanel } = await import("./share-panel");
+const { HostedRobot } = await import("./hosted-robot");
 
 afterEach(() => vi.clearAllMocks());
 
@@ -178,6 +183,49 @@ describe("sharing", () => {
         renderShare(undefined, true);
         expect(screen.queryByRole("switch")).toBeNull();
     });
+});
+
+it("shows a robot before its meshes come, and asks again for one that didn't", async () => {
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [{ name: "Tube", packed: [0, 0] }],
+        parts: [
+            {
+                id: "Rail",
+                entry: "Rail",
+                category: "stock",
+                model: 0,
+                placed: {}
+            }
+        ],
+        assemblies: [],
+        folders: [],
+        packs: ["pack"]
+    };
+    mocks.apiGet.mockImplementation((path) =>
+        path.endsWith("/scene")
+            ? Promise.resolve(scene)
+            : new Promise(() => undefined)
+    );
+    mocks.apiGetGzipped.mockRejectedValueOnce(new Error("Dropped"));
+    const studio: StudioOut = {
+        ...robot("one"),
+        documents: [
+            { file: "a.json", name: "Robot", scene: "scene", report: "report" }
+        ]
+    };
+    renderWithProviders(
+        <HostedRobot studio={studio} link={undefined} />,
+        client()
+    );
+    await screen.findByTitle("Rail");
+    await screen.findByText("Some parts failed to load.");
+
+    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(mocks.apiGetGzipped).toHaveBeenCalledTimes(2);
 });
 
 it("keeps only a published part's links to websites", () => {

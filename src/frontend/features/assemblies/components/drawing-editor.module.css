@@ -32,6 +32,12 @@
     }
 }
 
+@media (max-height: 500px) and (pointer: coarse) {
+    .canvas {
+        max-height: calc(100dvh - 8.5rem);
+    }
+}
+
 .fit {
     position: absolute;
     right: var(--mantine-spacing-xs);

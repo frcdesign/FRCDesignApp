@@ -7,13 +7,19 @@ import {
     type PublishOut,
     type StudioManifest
 } from "../../../src/backend/features/studio/contract.ts";
+import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 import { pictureOf } from "../get.ts";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
 import type { Loader } from "./load.ts";
+import { packMeshes } from "./mesh-pack.ts";
 import { posedMesh } from "./posed-mesh.ts";
+import type { AssemblyScene } from "./scene.ts";
 import { massOf } from "./scene-mass.ts";
 import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
+
+/** How much text a pack's meshes are before another is started: about half a megabyte once it's sent. */
+const PACK_LENGTH = 4_000_000;
 
 /** What a published robot's page says of it, for whoever ran the command. */
 interface Published {
@@ -72,19 +78,39 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
 
     const whole = loader.load(path);
     const fileOf = fileNamer(path);
-    const scene = toScene(whole, fileOf);
-    const report = check(whole);
-    const { count, grams, isPartial } = massOf(scene);
-    const manifest: StudioManifest = {
-        documents: documentsOf(whole, path).map(({ file, name, path }, i) => {
-            const shown = i === 0 ? whole : loader.load(path);
+    const documents = documentsOf(whole, path).map(
+        ({ file, name, path }, i) => {
+            const assembly = i === 0 ? whole : loader.load(path);
             return {
                 file,
                 name,
-                scene: addJson(i === 0 ? scene : toScene(shown, fileOf)),
-                report: addJson(i === 0 ? report : check(shown))
+                scene: toScene(assembly, fileOf),
+                report: check(assembly)
             };
-        }),
+        }
+    );
+    const [{ scene, report }] = documents;
+    const { count, grams, isPartial } = massOf(scene);
+    const packs = packsOf(documents.map(({ scene }) => scene)).map(
+        ({ meshes, scenes }) => ({
+            file: add(gzipSync(packMeshes(meshes))),
+            meshes,
+            scenes
+        })
+    );
+    const manifest: StudioManifest = {
+        documents: documents.map(({ file, name, scene, report }) => ({
+            file,
+            name,
+            scene: addJson(
+                withPacks(
+                    scene,
+                    packs.filter(({ scenes }) => scenes.has(scene))
+                )
+            ),
+            report: addJson(report)
+        })),
+        packs: packs.map(({ file }) => file),
         picture: add(pictureOf(posedMesh(whole, whole.poses[0]), "iso")),
         parts: count,
         massGrams: grams,
@@ -97,6 +123,70 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
     );
     if (total > MAX_STUDIO_BYTES) throw tooLarge();
     return { manifest, files, problems: report.findings.length };
+}
+
+interface Pack {
+    meshes: PageMesh[];
+    /** Those that draw every one of its meshes. */
+    scenes: Set<AssemblyScene>;
+}
+
+/**
+ * Shares out every mesh, once each, the largest first. A pack's are all drawn by the same scenes, so that opening one
+ * reads nothing it doesn't draw.
+ */
+function packsOf(scenes: AssemblyScene[]): Pack[] {
+    const drawnIn = new Map<PageMesh, Set<AssemblyScene>>();
+    for (const scene of scenes) {
+        for (const { mesh } of scene.models) {
+            const already = drawnIn.get(mesh!) ?? new Set();
+            drawnIn.set(mesh!, already.add(scene));
+        }
+    }
+    const packs: Pack[] = [];
+    const filling = new Map<string, { pack: Pack; length: number }>();
+    const largestFirst = [...drawnIn].sort(([a], [b]) => sizeOf(b) - sizeOf(a));
+    for (const [mesh, drawing] of largestFirst) {
+        const key = [...drawing].map((scene) => scenes.indexOf(scene)).join();
+        const length = JSON.stringify(mesh).length;
+        const last = filling.get(key);
+        if (last && last.length + length <= PACK_LENGTH) {
+            last.pack.meshes.push(mesh);
+            last.length += length;
+            continue;
+        }
+        const pack = { meshes: [mesh], scenes: drawing };
+        packs.push(pack);
+        filling.set(key, { pack, length });
+    }
+    return packs;
+}
+
+function sizeOf({ bounds: [low, high] }: PageMesh): number {
+    return Math.hypot(...high.map((value, i) => value - low[i]));
+}
+
+/** The scene with its meshes named by where they're packed. */
+function withPacks(
+    scene: AssemblyScene,
+    packs: { file: string; meshes: PageMesh[] }[]
+): AssemblyScene {
+    const places = new Map(
+        packs.flatMap(({ meshes }, pack) =>
+            meshes.map((mesh, i): [PageMesh, [number, number]] => [
+                mesh,
+                [pack, i]
+            ])
+        )
+    );
+    return {
+        ...scene,
+        models: scene.models.map(({ mesh, ...model }) => ({
+            ...model,
+            packed: places.get(mesh!)
+        })),
+        packs: packs.map(({ file }) => file)
+    };
 }
 
 function tooLarge(): PartsError {

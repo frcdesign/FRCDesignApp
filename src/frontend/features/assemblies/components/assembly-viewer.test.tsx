@@ -1,4 +1,5 @@
 import {
+    act,
     cleanup,
     fireEvent,
     screen,
@@ -536,4 +537,95 @@ it("shows an assembly before it's checked", () => {
     expect(screen.getByText("At least 1.00 lb")).toBeDefined();
     fireEvent.click(screen.getByText("Problems"));
     expect(screen.queryByText("No problems found")).toBeNull();
+});
+
+/** A phone held upright, until it's turned. */
+function holdPhone() {
+    const queries = new EventTarget();
+    let isUpright = true;
+    vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+        const isEither = query.includes("max-height");
+        const matches = () =>
+            isEither || (isUpright && query.includes("max-width"));
+        return {
+            matches: matches(),
+            addEventListener: (_: string, listener: (event: object) => void) =>
+                queries.addEventListener("turn", () =>
+                    listener({ matches: matches() })
+                ),
+            removeEventListener: () => undefined
+        } as unknown as MediaQueryList;
+    });
+    return () =>
+        act(() => {
+            isUpright = false;
+            queries.dispatchEvent(new Event("turn"));
+        });
+}
+
+it("shows one card at a time on a phone, in the drawing", async () => {
+    holdPhone();
+    const pictureUrl = () => "";
+    show([], { comments: [], add: vi.fn(), reply: vi.fn(), pictureUrl });
+    fireEvent.click(row("Drivetrain"));
+    expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
+    expect(document.querySelector(".mantine-FloatingWindow-root")).toBeNull();
+
+    await choose("Drivetrain", "Comment");
+    expect(screen.getByText("New comment")).toBeDefined();
+    expect(screen.queryByText("0.25 in aluminum plate")).toBeNull();
+});
+
+it("keeps a half-written comment and the drawing when a phone is turned", async () => {
+    const turn = holdPhone();
+    const pictureUrl = () => "";
+    show([], { comments: [], add: vi.fn(), reply: vi.fn(), pictureUrl });
+    const splitter = document.querySelector(".mantine-Splitter-root")!;
+    const panes = () => [
+        ...splitter.querySelectorAll(".mantine-Splitter-pane")
+    ];
+    const [drawing, list] = panes();
+    expect(list.contains(row("Drivetrain"))).toBe(true);
+    await choose("Drivetrain", "Comment");
+    const input = screen.getByPlaceholderText("What should change?");
+    fireEvent.change(input, { target: { value: "Shorter" } });
+
+    turn();
+    expect(panes()).toEqual([list, drawing]);
+    expect(screen.getByDisplayValue("Shorter")).toBe(input);
+});
+
+it("pinches a picture with two fingers, rather than drawing on it", async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    HTMLElement.prototype.setPointerCapture = vi.fn();
+    const onDone = vi.fn();
+    renderWithProviders(
+        <DrawingEditor
+            screenshot={screenshot}
+            shapes={[]}
+            mouse={DEFAULT_MOUSE_CONTROLS}
+            onDone={onDone}
+            onCancel={vi.fn()}
+        />
+    );
+    fireEvent.click(await screen.findByText("Line"));
+    const canvas = document.querySelector("canvas")!;
+    const frame = canvas.parentElement!.parentElement!.parentElement!;
+    frame.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    const finger = (pointerId: number, clientX: number) => ({
+        pointerType: "touch",
+        pointerId,
+        button: 0,
+        clientX,
+        clientY: 50
+    });
+    fireEvent.pointerDown(canvas, finger(1, 40));
+    fireEvent.pointerDown(canvas, finger(2, 60));
+    fireEvent.pointerMove(canvas, finger(2, 80));
+    fireEvent.pointerUp(canvas, finger(2, 80));
+    fireEvent.pointerMove(canvas, finger(1, 10));
+    fireEvent.pointerUp(canvas, finger(1, 10));
+    expect(screen.getByText("Zoom to fit")).toBeDefined();
+    fireEvent.click(screen.getByText("Done"));
+    expect(onDone).toHaveBeenCalledWith([]);
 });

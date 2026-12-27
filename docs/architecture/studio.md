@@ -29,7 +29,7 @@ command that publishes to it.
 - A file is stored under the SHA-256 of its bytes, which R2 checks, so its url
   never changes meaning. A manifest is saved only once all its files are there,
   and only its files are served.
-- A published file is its sender's word: it's served as JSON or PNG with
+- A published file is its sender's word: it's served as JSON, PNG or plain bytes with
   `nosniff`, and its links are dropped unless they're to a website.
 - Neither an assembly's own file nor its comments are published.
 - Deleting a robot deletes its files. Its team can't be deleted before it.
@@ -47,4 +47,9 @@ command that publishes to it.
   what it has sent.
 - **One file to each assembly inside, not one for the robot.** Opening one reads
   it alone, and publishing sends only those that changed.
+- **Meshes are apart from the assemblies, in packs.** They're nearly all of a robot's
+  size, so it's shown at once with a box for each part, and phones aren't left
+  waiting. Each mesh is in one pack, whose meshes are all drawn by the same
+  assemblies, so opening one reads nothing it doesn't draw. The first packs have the
+  largest parts.
 - **An opening is counted for the team only from its members**, as any use is.

@@ -1,5 +1,6 @@
 import {
     Box3,
+    BoxGeometry,
     type BufferGeometry,
     Group,
     LineBasicMaterial,
@@ -21,8 +22,10 @@ import {
     WebGLRenderTarget
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { PackedMesh } from "../../../../skill/src/assembly/mesh-pack.ts";
 import type {
     AssemblyScene,
+    SceneModel,
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
@@ -51,6 +54,10 @@ const DISTANCE = 20;
 const MOVE_MS = 300;
 /** Further than this and a press is a drag, in pixels. */
 const CLICK_SLOP = 4;
+/** A finger's, which never holds as still. */
+const TOUCH_SLOP = 12;
+/** A phone's screen has more pixels than it can draw a whole robot on smoothly. */
+const MOST_PIXEL_RATIO = 2;
 const MARGIN = 1.15;
 /** How many pixels across each point of a screenshot that knows its part is. */
 const SEEN_STEP = 2;
@@ -84,6 +91,9 @@ export interface StageActions {
     onMenu: (id: string | undefined) => void;
 }
 
+/** A scene's packs, each once it has come. */
+export type Packs = readonly (PackedMesh[] | undefined)[];
+
 interface PlacedPart {
     part: ScenePart;
     object: Group;
@@ -97,6 +107,24 @@ function placeOf(part: ScenePart, pose: string): Matrix4 | undefined {
     return new Matrix4()
         .makeBasis(axis(0), axis(3), axis(6))
         .setPosition(axis(9));
+}
+
+/** What holds a model's place until its mesh comes: the box around it. */
+function buildPlaceholder({ bounds: [low, high] }: SceneModel): Group {
+    const [corner, opposite] = [new Vector3(...low), new Vector3(...high)];
+    const size = opposite.clone().sub(corner);
+    const middle = corner.add(opposite).divideScalar(2);
+    return new Group().add(
+        new Mesh(
+            new BoxGeometry(...size.toArray()).translate(...middle.toArray()),
+            new MeshStandardMaterial({
+                color: 0x868e96,
+                transparent: true,
+                opacity: 0.15,
+                depthWrite: false
+            })
+        )
+    );
 }
 
 /** Draws an assembly in a box, only when something changes. */
@@ -123,11 +151,13 @@ export class AssemblyStage {
     });
     private readonly raycaster = new Raycaster();
     private models: Group[] = [];
+    /** The models still held by a placeholder, by index, and where their meshes will be. */
+    private awaited = new Map<number, [number, number]>();
     private parts: PlacedPart[] = [];
     private shown: Shown | undefined;
     private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
-    private pressed: { button: number; at: Vector2 } | undefined;
+    private pressed: { button: number; at: Vector2; slop: number } | undefined;
     private moving = 0;
     private turning = 0;
     private queued: number | undefined;
@@ -141,7 +171,9 @@ export class AssemblyStage {
         private readonly actions: StageActions
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
-        this.renderer.setPixelRatio(window.devicePixelRatio || 1);
+        this.renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, MOST_PIXEL_RATIO)
+        );
         const canvas = this.renderer.domElement;
         canvas.style.display = "block";
         canvas.style.touchAction = "none";
@@ -188,20 +220,17 @@ export class AssemblyStage {
     load(scene: AssemblyScene): void {
         const isFirst = this.models.length === 0;
         this.clear();
-        this.models = scene.models.map((model) => buildPart(model.mesh));
-        this.parts = scene.parts.map((part) => {
-            const object = this.models[part.model].clone();
-            object.matrixAutoUpdate = true;
-            const own = new Map<Object3D, Material>();
-            object.traverse((child) => {
-                child.userData.part = part.id;
-                if (child instanceof Mesh || child instanceof LineSegments) {
-                    own.set(child, (child as Mesh).material as Material);
-                }
-            });
-            this.scene.add(object);
-            return { part, object, own };
+        this.models = scene.models.map((model, i) => {
+            if (model.mesh) return buildPart(model.mesh);
+            if (model.packed) this.awaited.set(i, model.packed);
+            return buildPlaceholder(model);
         });
+        this.parts = scene.parts.map((part) => {
+            const object = new Group();
+            this.scene.add(object);
+            return { part, object, own: new Map<Object3D, Material>() };
+        });
+        this.parts.forEach(this.dress);
         this.guides.load(scene.limits);
         this.shown = undefined;
         this.show({
@@ -212,6 +241,35 @@ export class AssemblyStage {
         });
         if (isFirst) this.fit(false);
     }
+
+    /** Puts each model in its placeholder's place, once its mesh has come. */
+    showPacks(packs: Packs): void {
+        const come = new Set<number>();
+        for (const [i, [pack, place]] of this.awaited) {
+            const mesh = packs[pack]?.[place];
+            if (!mesh) continue;
+            dispose(this.models[i]);
+            this.models[i] = buildPart(mesh);
+            this.awaited.delete(i);
+            come.add(i);
+        }
+        if (come.size === 0) return;
+        this.parts
+            .filter(({ part }) => come.has(part.model))
+            .forEach(this.dress);
+        this.show(this.shown!);
+    }
+
+    /** Draws a part as its model now is. */
+    private readonly dress = ({ part, object, own }: PlacedPart) => {
+        object.clear();
+        own.clear();
+        for (const child of this.models[part.model].clone().children.slice()) {
+            child.userData.part = part.id;
+            own.set(child, (child as Mesh).material as Material);
+            object.add(child);
+        }
+    };
 
     setMouse(mouse: MouseControls): void {
         this.mouse = mouse;
@@ -399,6 +457,7 @@ export class AssemblyStage {
         for (const { object } of this.parts) this.scene.remove(object);
         this.models.forEach(dispose);
         this.models = [];
+        this.awaited.clear();
         this.parts = [];
     }
 
@@ -585,7 +644,8 @@ export class AssemblyStage {
 
     private readonly press = (event: PointerEvent) => {
         const at = new Vector2(event.offsetX, event.offsetY);
-        this.pressed = { button: event.button, at };
+        const slop = event.pointerType === "touch" ? TOUCH_SLOP : CLICK_SLOP;
+        this.pressed = { button: event.button, at, slop };
     };
 
     /** Whether a button was let go where it was pressed. */
@@ -594,7 +654,7 @@ export class AssemblyStage {
         const at = new Vector2(event.offsetX, event.offsetY);
         return (
             pressed?.button === event.button &&
-            pressed.at.distanceTo(at) < CLICK_SLOP
+            pressed.at.distanceTo(at) < pressed.slop
         );
     }
 

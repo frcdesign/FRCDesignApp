@@ -25,7 +25,12 @@ export interface SceneModel {
     url?: string;
     material?: string;
     massGrams?: number;
-    mesh: PageMesh;
+    /** Two opposite corners of the box around it, in meters. */
+    bounds: PageMesh["bounds"];
+    /** Absent where it's in one of the scene's `packs`. */
+    mesh?: PageMesh;
+    /** Which of the scene's `packs` its mesh is in, and its place there. */
+    packed?: [number, number];
 }
 
 export interface ScenePart {
@@ -83,6 +88,8 @@ export interface AssemblyScene {
     folders: SceneFolder[];
     /** Where the file says how far it may reach. */
     limits?: SceneLimits;
+    /** The files its meshes are in, those of its largest parts first, where they come apart from it. */
+    packs?: string[];
 }
 
 /** What the local viewer is sent: an assembly as it now is, or what's wrong with its file. */

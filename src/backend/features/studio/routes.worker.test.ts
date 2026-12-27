@@ -121,6 +121,7 @@ async function publish(key: string, scene = "scene"): Promise<StudioManifest> {
                 report: await send(key, bytesOf("report"))
             }
         ],
+        packs: [await send(key, bytesOf(`${scene} meshes`))],
         picture: await send(key, PICTURE),
         parts: 3,
         massGrams: 1200,
@@ -183,10 +184,11 @@ describe("a robot", () => {
 
     it("is private to its team until it's shared", async () => {
         const { id, uploadKey } = await create();
-        const { documents, picture } = await publish(uploadKey);
+        const { documents, packs, picture } = await publish(uploadKey);
         const paths = [
             `/studios/${id}`,
             `/studios/${id}/files/${documents[0].scene}`,
+            `/studios/${id}/packs/${packs![0]}`,
             `/studios/${id}/picture/${picture}`
         ];
         for (const path of paths) {
@@ -346,7 +348,7 @@ describe("publishing", () => {
             uploadKey,
             "POST",
             "publish",
-            JSON.stringify({ ...manifest, picture: "0".repeat(64) })
+            JSON.stringify({ ...manifest, packs: ["0".repeat(64)] })
         );
         expect(response.status).toBe(409);
         const [row] = await db.select().from(studios).where(eq(studios.id, id));
@@ -371,10 +373,16 @@ describe("publishing", () => {
         const { id, uploadKey } = await create();
         const old = await publish(uploadKey, "old");
         const now = await publish(uploadKey, "new");
-        const path = (each: StudioManifest) =>
-            `/studios/${id}/files/${each.documents[0].scene}`;
-        expect(await status("member", path(old))).toBe(404);
-        expect(await status("member", path(now))).toBe(200);
+        const paths = (each: StudioManifest) => [
+            `/studios/${id}/files/${each.documents[0].scene}`,
+            `/studios/${id}/packs/${each.packs![0]}`
+        ];
+        for (const path of paths(old)) {
+            expect(await status("member", path)).toBe(404);
+        }
+        for (const path of paths(now)) {
+            expect(await status("member", path)).toBe(200);
+        }
     });
 
     it("leaves no files behind a deleted robot, and none of another's gone", async () => {
@@ -389,7 +397,7 @@ describe("publishing", () => {
         );
         expect(response.status).toBe(204);
         expect((await listFiles(env.BLOB, id)).size).toBe(0);
-        expect((await listFiles(env.BLOB, other.id)).size).toBe(3);
+        expect((await listFiles(env.BLOB, other.id)).size).toBe(4);
     });
 });
 

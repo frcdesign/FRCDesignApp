@@ -52,8 +52,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   so it's a request of its own, and runs in a thread of its own to leave the
   server free to open another assembly meanwhile.
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
-  on the left at any width, and its mouse controls are Onshape's unless someone
-  picks another program's.
+  on the left, or under the drawing on a phone held upright, and its mouse controls
+  are Onshape's unless someone picks another program's.
 - **A sub-assembly opens as its own file**, with its own origin, poses, limits
   and checks, as it would in CAD.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as

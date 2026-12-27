@@ -77,6 +77,22 @@ export async function apiGet<T>(
     return handleResponse<T>(response, "GET", path);
 }
 
+/** {@link apiGet} for a gzipped file, whose url names its bytes, so a deploy never changes them. */
+export async function apiGetGzipped(
+    path: string,
+    options?: QueryOptions
+): Promise<ArrayBuffer> {
+    const response = await fetch(getUrl(path, options?.query), {
+        headers: baseHeaders(),
+        signal: options?.signal
+    });
+    if (!response.ok || !response.body) {
+        return handleResponse(response, "GET", path);
+    }
+    const unzipped = response.body.pipeThrough(new DecompressionStream("gzip"));
+    return new Response(unzipped).arrayBuffer();
+}
+
 export async function apiGetText(
     path: string,
     options?: QueryOptionsWithCacheId

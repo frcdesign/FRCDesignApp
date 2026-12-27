@@ -213,6 +213,17 @@ studioRoutes.get(
     }
 );
 
+/** GET /api/studios/:studioId/packs/:hash — some of its meshes, still compressed: what's between may mangle an encoded binary. */
+studioRoutes.get(
+    `${studioRoute()}/packs/:hash`,
+    requireViewerMiddleware,
+    async (c) => {
+        return serveFile(c, {
+            "Content-Type": "application/octet-stream"
+        });
+    }
+);
+
 studioRoutes.get(
     `${studioRoute()}/picture/:hash`,
     requireViewerMiddleware,

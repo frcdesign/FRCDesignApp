@@ -28,6 +28,7 @@ import {
     useRef,
     useState
 } from "react";
+import { useIsPhone } from "../../../lib/layout";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import {
@@ -69,13 +70,15 @@ interface DrawingEditorProps {
     onCancel: () => void;
 }
 
-/** Draws on a screenshot. The wheel zooms, and any button but the left pans. */
+/** Draws on a screenshot. The wheel zooms, and any button but the left pans; two fingers do both. */
 export function DrawingEditor(props: DrawingEditorProps): ReactNode {
     const { screenshot, mouse, onDone, onCancel } = props;
     const [shapes, history, { history: steps, current: step }] =
         useStateHistory(props.shapes);
     const [tool, setTool] = useState<Tool>("pen");
     const [color, setColor] = useState(DRAWING_COLORS[0]);
+    const isPhone = useIsPhone();
+    const buttonSize = isPhone ? "xs" : undefined;
 
     useHotkeys([
         ["mod+Z", () => history.back()],
@@ -89,6 +92,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
             onClose={onCancel}
             title={m.assemblyViewerDrawTitle()}
             size="min(92vw, 90rem)"
+            fullScreen={isPhone}
             centered
         >
             <Stack gap="sm">
@@ -112,12 +116,13 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                             };
                         })}
                     />
-                    <Group gap="xs">
+                    <Group gap={isPhone ? 4 : "xs"}>
                         {DRAWING_COLORS.map((value) => (
                             <ColorSwatch
                                 key={value}
                                 component="button"
                                 color={value}
+                                size={isPhone ? 26 : undefined}
                                 className={styles.swatch}
                                 onClick={() => setColor(value)}
                             >
@@ -130,6 +135,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                     <Group gap="xs">
                         <Button
                             variant="default"
+                            size={buttonSize}
                             disabled={step === 0}
                             leftSection={
                                 <ArrowCounterClockwiseIcon
@@ -142,6 +148,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                         </Button>
                         <Button
                             variant="default"
+                            size={buttonSize}
                             disabled={step === steps.length - 1}
                             leftSection={
                                 <ArrowClockwiseIcon size={IconSize.SMALL} />
@@ -152,6 +159,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                         </Button>
                         <Button
                             variant="default"
+                            size={buttonSize}
                             disabled={shapes.length === 0}
                             onClick={() => history.set([])}
                         >
@@ -161,6 +169,7 @@ export function DrawingEditor(props: DrawingEditorProps): ReactNode {
                     <Button
                         ml="auto"
                         flex="none"
+                        size={buttonSize}
                         onClick={() => onDone(shapes)}
                     >
                         {m.assemblyViewerDone()}
@@ -199,6 +208,9 @@ function Drawing(props: DrawingProps): ReactNode {
     const [panFrom, setPanFrom] = useState<Point>();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const frameRef = useRef<HTMLDivElement>(null);
+    /** Where each finger is, and whether they've pinched since the first came down. */
+    const fingersRef = useRef(new Map<number, Point>());
+    const isPinchRef = useRef(false);
     const zoomsInToward = wheelZoomsInToward(mouse);
     // Between the picture's and the screen's, so that both a detail and the whole can be read
     const size = 1 / Math.sqrt(zoom.scale);
@@ -240,7 +252,31 @@ function Drawing(props: DrawingProps): ReactNode {
             ((event.clientY - box.top) / box.height) * screenshot.height
         ];
     };
+    const pinch = (event: PointerEvent) => {
+        const fingers = fingersRef.current;
+        const [oldMiddle, oldGap] = between([...fingers.values()]);
+        fingers.set(event.pointerId, [event.clientX, event.clientY]);
+        const [middle, gap] = between([...fingers.values()]);
+        const box = frameRef.current!.getBoundingClientRect();
+        const size: Point = [box.width, box.height];
+        const by: Point = [middle[0] - oldMiddle[0], middle[1] - oldMiddle[1]];
+        const at: Point = [middle[0] - box.left, middle[1] - box.top];
+        setZoom((last) =>
+            zoomAt(panBy(last, by, size), gap / oldGap, at, size)
+        );
+    };
     const start = (event: PointerEvent) => {
+        if (event.pointerType === "touch") {
+            const fingers = fingersRef.current;
+            if (fingers.size === 0) isPinchRef.current = false;
+            fingers.set(event.pointerId, [event.clientX, event.clientY]);
+            if (fingers.size > 1) {
+                isPinchRef.current = true;
+                setTypingAt(undefined);
+                stop();
+                return;
+            }
+        }
         if (event.button !== 0) {
             event.preventDefault();
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -262,6 +298,11 @@ function Drawing(props: DrawingProps): ReactNode {
         );
     };
     const move = (event: PointerEvent) => {
+        if (isPinchRef.current && event.pointerType === "touch") {
+            // The finger left when the other is lifted doesn't draw
+            if (fingersRef.current.size === 2) pinch(event);
+            return;
+        }
         if (panFrom) {
             const { clientX, clientY } = event;
             const { width, height } = frameRef.current!.getBoundingClientRect();
@@ -278,6 +319,8 @@ function Drawing(props: DrawingProps): ReactNode {
                 : { ...current, to: at }
         );
     };
+    const lift = (event: PointerEvent) =>
+        fingersRef.current.delete(event.pointerId);
     const stop = () => {
         setCurrent(undefined);
         setPanFrom(undefined);
@@ -309,8 +352,14 @@ function Drawing(props: DrawingProps): ReactNode {
                         data-panning={panFrom !== undefined}
                         onPointerDown={start}
                         onPointerMove={move}
-                        onPointerUp={finish}
-                        onPointerCancel={stop}
+                        onPointerUp={(event) => {
+                            lift(event);
+                            finish();
+                        }}
+                        onPointerCancel={(event) => {
+                            lift(event);
+                            stop();
+                        }}
                         onContextMenu={(event) => event.preventDefault()}
                     />
                     {typingAt && (
@@ -349,6 +398,14 @@ function Drawing(props: DrawingProps): ReactNode {
             )}
         </div>
     );
+}
+
+/** Halfway between two fingers, and how far apart they are. */
+function between([a, b]: Point[]): [Point, number] {
+    return [
+        [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+        Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]))
+    ];
 }
 
 function isSlip(shape: Shape, scale: number): boolean {

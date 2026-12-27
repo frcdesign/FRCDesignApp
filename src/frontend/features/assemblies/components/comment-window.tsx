@@ -82,98 +82,102 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     };
 
     return (
-        <ViewerWindow
-            name="comment"
-            width="22rem"
-            // Under the view cube
-            initialPlace={{ top: 148, right: 16 }}
-            title={
-                <Text fw={FontWeight.SEMI_BOLD}>
-                    {m.assemblyViewerNewComment()}
-                </Text>
-            }
-            onClose={onClose}
-        >
-            <Stack gap="sm" p="sm" pt={0}>
-                {names.length > 0 ? (
-                    <Pill.Group mah="6rem" style={{ overflowY: "auto" }}>
-                        {names.map((name) => (
-                            <Pill
-                                key={name}
-                                withRemoveButton
-                                onRemove={() => onRemove(name)}
-                            >
-                                {labelOf(name)}
-                            </Pill>
-                        ))}
-                    </Pill.Group>
-                ) : (
-                    <Text size="sm" c={StatusColor.DIMMED}>
-                        {m.assemblyViewerCommentHint()}
+        <>
+            <ViewerWindow
+                name="comment"
+                width="22rem"
+                // Under the view cube
+                initialPlace={{ top: 148, right: 16 }}
+                title={
+                    <Text fw={FontWeight.SEMI_BOLD}>
+                        {m.assemblyViewerNewComment()}
                     </Text>
-                )}
-                <Textarea
-                    autoFocus
-                    autosize
-                    minRows={2}
-                    maxRows={6}
-                    placeholder={m.assemblyViewerCommentPlaceholder()}
-                    value={text}
-                    onChange={(event) => setText(event.currentTarget.value)}
-                />
-                {picture && (
-                    <Image
-                        src={picture}
-                        radius="sm"
-                        className={styles.picture}
-                        onClick={() => setDrawnOn(screenshot)}
+                }
+                onClose={onClose}
+            >
+                <Stack gap="sm" p="sm" pt={0}>
+                    {names.length > 0 ? (
+                        <Pill.Group mah="6rem" style={{ overflowY: "auto" }}>
+                            {names.map((name) => (
+                                <Pill
+                                    key={name}
+                                    withRemoveButton
+                                    onRemove={() => onRemove(name)}
+                                >
+                                    {labelOf(name)}
+                                </Pill>
+                            ))}
+                        </Pill.Group>
+                    ) : (
+                        <Text size="sm" c={StatusColor.DIMMED}>
+                            {m.assemblyViewerCommentHint()}
+                        </Text>
+                    )}
+                    <Textarea
+                        autoFocus
+                        autosize
+                        minRows={2}
+                        maxRows={6}
+                        placeholder={m.assemblyViewerCommentPlaceholder()}
+                        value={text}
+                        onChange={(event) => setText(event.currentTarget.value)}
                     />
-                )}
-                <Group gap="xs">
-                    {picture ? (
-                        <>
+                    {picture && (
+                        <Image
+                            src={picture}
+                            radius="sm"
+                            className={styles.picture}
+                            onClick={() => setDrawnOn(screenshot)}
+                        />
+                    )}
+                    <Group gap="xs">
+                        {picture ? (
+                            <>
+                                <Button
+                                    size="compact-sm"
+                                    variant="default"
+                                    leftSection={
+                                        <PencilSimpleIcon
+                                            size={IconSize.SMALL}
+                                        />
+                                    }
+                                    onClick={() => setDrawnOn(screenshot)}
+                                >
+                                    {m.assemblyViewerEditDrawing()}
+                                </Button>
+                                <Button
+                                    size="compact-sm"
+                                    variant="subtle"
+                                    color={StatusColor.NEUTRAL}
+                                    onClick={removeDrawing}
+                                >
+                                    {m.assemblyViewerRemoveDrawing()}
+                                </Button>
+                            </>
+                        ) : (
                             <Button
                                 size="compact-sm"
                                 variant="default"
                                 leftSection={
                                     <PencilSimpleIcon size={IconSize.SMALL} />
                                 }
-                                onClick={() => setDrawnOn(screenshot)}
+                                onClick={() => setDrawnOn(onCapture())}
                             >
-                                {m.assemblyViewerEditDrawing()}
+                                {m.assemblyViewerAddDrawing()}
                             </Button>
-                            <Button
-                                size="compact-sm"
-                                variant="subtle"
-                                color={StatusColor.NEUTRAL}
-                                onClick={removeDrawing}
-                            >
-                                {m.assemblyViewerRemoveDrawing()}
-                            </Button>
-                        </>
-                    ) : (
+                        )}
                         <Button
+                            ml="auto"
                             size="compact-sm"
-                            variant="default"
-                            leftSection={
-                                <PencilSimpleIcon size={IconSize.SMALL} />
-                            }
-                            onClick={() => setDrawnOn(onCapture())}
+                            disabled={!text.trim()}
+                            loading={isSaving}
+                            onClick={() => void save()}
                         >
-                            {m.assemblyViewerAddDrawing()}
+                            {m.assemblyViewerComment()}
                         </Button>
-                    )}
-                    <Button
-                        ml="auto"
-                        size="compact-sm"
-                        disabled={!text.trim()}
-                        loading={isSaving}
-                        onClick={() => void save()}
-                    >
-                        {m.assemblyViewerComment()}
-                    </Button>
-                </Group>
-            </Stack>
+                    </Group>
+                </Stack>
+            </ViewerWindow>
             {drawnOn && (
                 <DrawingEditor
                     screenshot={drawnOn}
@@ -187,7 +191,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                     onCancel={() => setDrawnOn(undefined)}
                 />
             )}
-        </ViewerWindow>
+        </>
     );
 }
 

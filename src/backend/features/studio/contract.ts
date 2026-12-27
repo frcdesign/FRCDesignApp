@@ -4,6 +4,7 @@ import type { FirstTeam } from "../teams/contract";
 export const MAX_STUDIO_NAME_LENGTH = 80;
 export const MAX_TEAM_STUDIOS = 50;
 export const MAX_STUDIO_DOCUMENTS = 200;
+export const MAX_STUDIO_PACKS = 1000;
 /** One file as it's sent, which is compressed. */
 export const MAX_FILE_BYTES = 60_000_000;
 /** All a published robot's files. */
@@ -27,6 +28,8 @@ export interface StudioDocument {
 export interface StudioManifest {
     /** The top assembly first. */
     documents: StudioDocument[];
+    /** Every file of meshes that the documents' scenes name; see `mesh-pack.ts`. Absent where they hold their own. */
+    packs?: string[];
     /** A PNG. */
     picture: string;
     parts: number;

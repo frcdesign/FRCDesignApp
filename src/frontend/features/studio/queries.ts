@@ -1,8 +1,10 @@
 import {
     keepPreviousData,
     useMutation,
+    useQueries,
     useQuery,
-    useQueryClient
+    useQueryClient,
+    type UseQueryResult
 } from "@tanstack/react-query";
 import type {
     CreateStudioIn,
@@ -12,10 +14,20 @@ import type {
     StudiosOut,
     UploadKeyOut
 } from "@backend/features/studio/contract";
+import {
+    type PackedMesh,
+    unpackMeshes
+} from "../../../../skill/src/assembly/mesh-pack.ts";
 import type { Report } from "../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../skill/src/assembly/scene.ts";
-import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
+import {
+    apiDelete,
+    apiGet,
+    apiGetGzipped,
+    apiPost
+} from "../../lib/api-client";
 import { showReportableErrorToast } from "../../lib/errors";
+import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
 import { useIsSignedIn } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
@@ -92,10 +104,52 @@ export function useSceneQuery(
         },
         placeholderData: keepPreviousData,
         staleTime: Infinity,
-        // Up to 100 MB each, and the browser keeps the file
+        // Large, and the browser keeps the file
         gcTime: 0,
         structuralSharing: false
     });
+}
+
+/** So that the largest parts, which come first, aren't slowed by the rest. */
+const inTurn = takeTurns(6);
+
+/** The scene's packs, as each one comes. */
+export function usePackQueries(
+    studioId: string,
+    link: string | undefined,
+    scene: AssemblyScene | undefined
+) {
+    return useQueries({
+        queries: (scene?.packs ?? []).map((pack) => ({
+            queryKey: [STUDIOS_KEY, studioId, "pack", pack],
+            queryFn: ({ signal }: { signal: AbortSignal }) =>
+                inTurn(async () =>
+                    unpackMeshes(
+                        await apiGetGzipped(
+                            `${toStudioPath(studioId)}/packs/${pack}`,
+                            { query: linkQuery(link), signal }
+                        )
+                    )
+                ),
+            staleTime: Infinity,
+            // Large, and the browser keeps the file
+            gcTime: 0,
+            structuralSharing: false as const
+        })),
+        combine: combinePacks
+    });
+}
+
+function combinePacks(results: UseQueryResult<PackedMesh[]>[]) {
+    return {
+        packs: results.map(({ data }) => data),
+        isError: results.some(({ isError }) => isError),
+        retry: () => {
+            for (const { isError, refetch } of results) {
+                if (isError) void refetch();
+            }
+        }
+    };
 }
 
 export function useReportQuery(

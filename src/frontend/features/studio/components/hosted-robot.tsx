@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { RobotIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, RobotIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import type { StudioOut } from "@backend/features/studio/contract";
 import {
@@ -7,11 +7,13 @@ import {
     PageLoading,
     PageNotice
 } from "../../../components/app-notice";
+import { Callout, CalloutButton } from "../../../components/callout";
+import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
 import { openShare } from "../open-modals";
-import { useReportQuery, useSceneQuery } from "../queries";
+import { usePackQueries, useReportQuery, useSceneQuery } from "../queries";
 
 interface HostedRobotProps {
     studio: StudioOut;
@@ -49,6 +51,7 @@ function PublishedRobot(props: HostedRobotProps): ReactNode {
         documents.find((document) => document.file === file) ?? documents[0];
     const sceneQuery = useSceneQuery(id, link, asked);
     const shown = sceneQuery.data;
+    const { packs, isError, retry } = usePackQueries(id, link, shown?.scene);
     const reportQuery = useReportQuery(id, link, shown?.document ?? asked);
 
     if (shown === undefined) {
@@ -62,11 +65,29 @@ function PublishedRobot(props: HostedRobotProps): ReactNode {
         <AssemblyViewer
             key={shown.document.file}
             scene={shown.scene}
+            packs={packs}
             file={shown.document.file}
             report={reportQuery.data}
             documents={documents}
             opening={sceneQuery.isPlaceholderData ? asked.file : undefined}
             onOpen={setFile}
+            notice={
+                isError && (
+                    <Callout
+                        status={Status.ERROR}
+                        text={m.studioPartsFailed()}
+                        action={
+                            <CalloutButton
+                                status={Status.ERROR}
+                                icon={<ArrowClockwiseIcon />}
+                                onClick={retry}
+                            >
+                                {m.studioRetry()}
+                            </CalloutButton>
+                        }
+                    />
+                )
+            }
         />
     );
 }

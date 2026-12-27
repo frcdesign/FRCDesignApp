@@ -31,7 +31,7 @@ import { fix } from "./fix.ts";
 import { type Assembly, Loader } from "./load.ts";
 import type { Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
-import type { SceneUpdate } from "./scene.ts";
+import type { AssemblyScene, SceneUpdate } from "./scene.ts";
 import type { PlacedComment } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
 import {
@@ -45,6 +45,7 @@ import type { Point } from "./footprint.ts";
 import { overlap, overlaps } from "./overlap.ts";
 import { type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
+import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
 import type { StudioManifest } from "../../../src/backend/features/studio/contract.ts";
@@ -834,6 +835,35 @@ describe("publishing", () => {
                 expect(JSON.stringify(read(hash))).not.toContain(folder);
             }
         }
+    });
+
+    it("sends each mesh once, apart from what draws it and just as it was", async () => {
+        const path = robot();
+        await publish(loader, path, "key", APP);
+        // Both assemblies' only part is the same plate
+        expect(manifest?.packs).toHaveLength(1);
+        const [mesh] = unpackMeshes(
+            new Uint8Array(gunzipSync(sent.get(manifest!.packs![0])!)).buffer
+        );
+        for (const { scene } of manifest!.documents) {
+            const { models, packs } = read(scene) as AssemblyScene;
+            expect(packs).toEqual(manifest!.packs);
+            expect(models).toHaveLength(1);
+            expect(models[0].packed).toEqual([0, 0]);
+            expect(models[0].mesh).toBeUndefined();
+        }
+        // Whole steps have no -0
+        const floats = (text: string) =>
+            new Float32Array(fromBase64(text)).map((value) => value + 0);
+        const drawn = toScene(loader.load(path), (each) => each).models[0];
+        expect(drawn.mesh!.primitives.length).toBeGreaterThan(0);
+        drawn.mesh!.primitives.forEach((each, i) => {
+            const { positions, normals, indices } = mesh.primitives[i];
+            expect(positions).toEqual(floats(each.positions));
+            expect(normals).toEqual(floats(each.normals));
+            expect(indices).toEqual(new Uint32Array(fromBase64(each.indices)));
+        });
+        expect(mesh.edges).toEqual(floats(drawn.mesh!.edges));
     });
 
     it("sends only what changed the next time", async () => {

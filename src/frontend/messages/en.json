@@ -1750,6 +1750,8 @@
     "studioRobot": "Robot",
     "studioRobotLoading": "Loading robot...",
     "studioRobotFailed": "Failed to load robot.",
+    "studioPartsFailed": "Some parts failed to load.",
+    "studioRetry": "Retry",
     "studioShare": "Share",
     "studioPublic": "Public",
     "studioPublicDescription": "Lists it in Studio for everyone.",

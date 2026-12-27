@@ -144,11 +144,13 @@ function StudioCard(props: StudioCardProps): ReactNode {
                     />
                 </Card.Section>
             )}
-            <Group justify="space-between" mt={published && "md"}>
+            <Group justify="space-between" wrap="nowrap" mt={published && "md"}>
                 <Text fw={FontWeight.SEMI_BOLD} size="md" truncate>
                     {name}
                 </Text>
-                {isPublicShown && <Badge>{m.studioPublic()}</Badge>}
+                {isPublicShown && (
+                    <Badge miw="fit-content">{m.studioPublic()}</Badge>
+                )}
             </Group>
             {team && <Text c={StatusColor.DIMMED}>{teamLabel(team)}</Text>}
             <Text c={StatusColor.DIMMED}>

@@ -17,6 +17,7 @@ export function filesOf(manifest: StudioManifest | null): Set<string> {
     if (!manifest) return new Set();
     return new Set([
         manifest.picture,
+        ...(manifest.packs ?? []),
         ...manifest.documents.flatMap(({ scene, report }) => [scene, report])
     ]);
 }
