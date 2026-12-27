@@ -10,7 +10,7 @@ export function toScene(
     assembly: Assembly,
     fileOf: (path: string) => string
 ): AssemblyScene {
-    const { file, parts, poses, placed } = assembly;
+    const { file, parts, poses, placed, isLeftOut } = assembly;
     const models: SceneModel[] = [];
     const indices = new Map<string, number>();
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
@@ -46,10 +46,11 @@ export function toScene(
                 modified: modificationOf(part),
                 model: index,
                 placed: Object.fromEntries(
-                    frames.map(({ pose, at }) => {
+                    frames.flatMap(({ pose, at }) => {
+                        if (isLeftOut(part, pose)) return [];
                         const { x, y, z, origin } = at[i];
                         const meters = origin.map((value) => value / 1000);
-                        return [pose, [...x, ...y, ...z, ...meters]];
+                        return [[pose, [...x, ...y, ...z, ...meters]]];
                     })
                 )
             };

@@ -26,7 +26,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [-7.525, -3.6283, 20],
+            "at": [-6.775, -3.6283, 20],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -35,19 +35,19 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [7.525, -3.6283, 20],
+            "at": [6.775, -3.6283, 20],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         }
     },
     "poses": {
         "Halfway": {
-            "Second Stage": 18,
-            "Carriage": 36
+            "Second Stage": 13.75,
+            "Carriage": 27.5
         },
         "Up": {
-            "Second Stage": 36,
-            "Carriage": 72
+            "Second Stage": 27.5,
+            "Carriage": 55
         }
     },
     "runs": {
@@ -131,7 +131,7 @@
                 "Base Stage/Right Bottom Sprocket"
             ],
             "why": "A gearbox turns each end, so it only keeps the sides together",
-            "state": "b8673fd9"
+            "state": "86dcd378"
         },
         {
             "check": "thin-jackshaft",
@@ -141,7 +141,7 @@
                 "Base Stage/Right Top Sprocket"
             ],
             "why": "Nothing turns it but the chains, so it only keeps the sides together",
-            "state": "33ada7ef"
+            "state": "af6c8a00"
         },
         {
             "check": "tool-access",
@@ -150,7 +150,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -159,7 +159,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -168,7 +168,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -177,7 +177,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -186,7 +186,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -195,7 +195,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -204,7 +204,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -213,7 +213,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "ea6fd78f"
+            "state": "f7b8702e"
         },
         {
             "check": "tool-access",
@@ -222,7 +222,7 @@
                 "Base Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -231,7 +231,7 @@
                 "Base Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -240,7 +240,7 @@
                 "Base Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -249,7 +249,7 @@
                 "Base Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -258,7 +258,7 @@
                 "Base Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -267,7 +267,7 @@
                 "Base Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -276,7 +276,7 @@
                 "Base Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -285,7 +285,7 @@
                 "Base Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "2c81325a"
+            "state": "6200a10a"
         },
         {
             "check": "tool-access",
@@ -294,7 +294,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -303,7 +303,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -312,7 +312,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -321,7 +321,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -330,7 +330,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -339,7 +339,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -348,7 +348,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -357,7 +357,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -366,7 +366,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -375,7 +375,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -384,7 +384,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -393,7 +393,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "c321a1cc"
+            "state": "7b002537"
         },
         {
             "check": "tool-access",
@@ -402,7 +402,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -411,7 +411,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -420,7 +420,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         },
         {
             "check": "tool-access",
@@ -429,7 +429,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "A wrench down the tube's open end reaches it, with the stages apart",
-            "state": "8553dd71"
+            "state": "37bf6107"
         }
     ]
 }

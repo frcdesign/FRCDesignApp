@@ -889,7 +889,7 @@ it("counts what's in an assembly once for each", () => {
             partNumber
         ])
     ).toEqual([
-        [11, "WCP-1297"],
+        [10, "WCP-1297"],
         [1, "WCP-1121"],
         [2, undefined],
         [2, undefined]
@@ -1192,6 +1192,32 @@ describe("considering how it's made and put together", () => {
         };
         expect(long(1)).toBe(2);
         expect(long(0.7)).toBe(1);
+    });
+
+    it("puts ribs around a motor whose bore is most of its size", () => {
+        const { ribs } = trussOf({
+            loops: [
+                [
+                    [-3, -2],
+                    [3, -2],
+                    [3, 7],
+                    [-3, 7]
+                ]
+            ],
+            holes: [
+                { center: [0, 0], radius: 0.6 },
+                { center: [0, 0], radius: 0.4 },
+                { center: [0, 4], radius: 0.6 }
+            ],
+            wall: 0.25,
+            tab: 0.2,
+            rib: 0.25,
+            corner: 0.125
+        });
+        expect(ribs).toContainEqual([
+            [0, 0],
+            [0, 4]
+        ]);
     });
 
     it("pockets both ends of a plate with a narrow middle", () => {
@@ -3530,5 +3556,60 @@ describe("a game piece", () => {
         expect(hits(3, 0.5)).toEqual([]);
         expect(hits(0, 0.1)).toEqual(["Ball hits Arm."]);
         expect(hits(3, 4)).toEqual(["Ball hits Arm in Up."]);
+    });
+
+    it("can go over what it's scored on, but not hit it", () => {
+        const pipe = {
+            shape: "cylinder",
+            diameter: 1.5,
+            length: 10,
+            gamePiece: true
+        };
+        const file = { format: 1, name: "Reef", units: "in" };
+        save(
+            "Reef.assembly.json",
+            JSON.stringify({ ...file, parts: { Pipe: pipe, Post: pipe } })
+        );
+        const Ring = {
+            shape: "shaft",
+            profile: "round",
+            across: 4.5,
+            bore: 4,
+            length: 2,
+            material: "pvc",
+            gamePiece: true,
+            at: [0, 0, 3]
+        };
+        const hits = (x: number) =>
+            check(
+                load({
+                    Ring,
+                    Reef: { assembly: "Reef.assembly.json", at: [x, 0, 0] }
+                })
+            ).findings.map(({ message }) => message);
+        expect(hits(0)).toEqual([]);
+        expect(hits(1.8)).toEqual(["Ring hits Pipe and Post."]);
+    });
+
+    it("can be left out of a pose", () => {
+        const posed = (poses: object) => load(parts(0), { poses });
+        const hits = (poses: object) =>
+            check(posed(poses))
+                .findings.filter((each) => each.check === "game-piece")
+                .map(({ message }) => message);
+        const out = { Ball: false };
+        expect(hits({ start: out, Up: { Arm: 0.1 } })).toEqual([
+            "Ball hits Arm in Up."
+        ]);
+        expect(hits({ start: out, Up: { Arm: 0.1, ...out } })).toEqual([]);
+        const scene = toScene(posed({ start: out }), (path) => path);
+        const seen = scene.parts.filter(({ placed }) => placed.start);
+        expect(seen.map(({ id }) => id)).toEqual(["Arm", "Wheel"]);
+        expect(() => posed({ Up: { Arm: false } })).toThrow(
+            "Pose Up leaves out Arm, which isn't a game piece"
+        );
+        expect(() => posed({ start: { Arm: 1 } })).toThrow(
+            "Pose start moves Arm"
+        );
     });
 });

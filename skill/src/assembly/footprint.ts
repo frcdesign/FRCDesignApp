@@ -1,6 +1,7 @@
 /** An assembly seen from above, in millimeters. */
 
-import { pointFrom, type Vec3 } from "./frames.ts";
+import { type Frame, pointFrom, type Vec3 } from "./frames.ts";
+import type { Mesh } from "./geometry.ts";
 import type { Assembly } from "./load.ts";
 
 export type Point = [number, number];
@@ -27,6 +28,24 @@ export function footprint(points: readonly Vec3[]): Point[] {
     return outline.length ? outline : sorted.slice(0, 1);
 }
 
+const cornersOf = new WeakMap<Mesh, Vec3[]>();
+
+/** A mesh's corners where it's placed, each once. */
+export function cornersAt(mesh: Mesh, at: Frame): Vec3[] {
+    let corners = cornersOf.get(mesh);
+    if (!corners) {
+        const { triangles } = mesh;
+        const found = new Map<string, Vec3>();
+        for (let i = 0; i < triangles.length; i += 3) {
+            const [x, y, z] = triangles.subarray(i, i + 3);
+            found.set(`${x},${y},${z}`, [x, y, z]);
+        }
+        corners = [...found.values()];
+        cornersOf.set(mesh, corners);
+    }
+    return corners.map((corner) => pointFrom(at, corner));
+}
+
 /** The outline of the parts a file says are its frame, or of them all, at the start. */
 export function frameOutline({ file, parts, placed }: Assembly): Point[] {
     const names = file.limits?.frame;
@@ -36,13 +55,7 @@ export function frameOutline({ file, parts, placed }: Assembly): Point[] {
             if (names && !names.includes(id) && !names.includes(entry.id)) {
                 return [];
             }
-            const { triangles } = model.geometry.mesh;
-            const corners: Vec3[] = [];
-            for (let k = 0; k < triangles.length; k += 3) {
-                const [x, y, z] = triangles.subarray(k, k + 3);
-                corners.push(pointFrom(frames[i], [x, y, z]));
-            }
-            return corners;
+            return cornersAt(model.geometry.mesh, frames[i]);
         })
     );
 }

@@ -3,7 +3,10 @@ import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { near, type World, worldOf, worldsIn } from "./world.ts";
 
-/** What a robot carrying a game piece hits it with. Its wheels and belts are meant to press on it. */
+/**
+ * What a robot carrying a game piece hits it with, and the other pieces it hits, such as what it scores on. The robot's
+ * wheels and belts are meant to press on it, and one assembly's own pieces can be joined.
+ */
 export function checkPieces(
     whole: Assembly,
     assembly: Assembly,
@@ -16,13 +19,23 @@ export function checkPieces(
     if (!pieces.length) return;
     for (const pose of whole.poses) {
         const frames = whole.placed(pose);
-        const worlds = worldsIn(assembly, start, pose);
-        for (const { part, i, hits } of pieces) {
-            const piece = worldOf(part, frames[i]);
-            const added = worlds.filter(
+        const worlds = worldsIn(assembly, start, pose).filter(
+            (each) => !isGrip(each)
+        );
+        const here = pieces
+            .filter(({ part }) => !whole.isLeftOut(part, pose))
+            .map((each) => ({
+                ...each,
+                piece: worldOf(each.part, frames[each.i])
+            }));
+        for (const [n, { part, piece, hits }] of here.entries()) {
+            const others = here
+                .slice(n + 1)
+                .filter((each) => folderOf(each.part.id) !== folderOf(part.id))
+                .map((each) => each.piece);
+            const added = [...worlds, ...others].filter(
                 (each) =>
                     !hits.has(each.part.id) &&
-                    !isGrip(each) &&
                     near(piece, each) &&
                     overlaps(piece.placed, each.placed)
             );
@@ -39,6 +52,10 @@ export function checkPieces(
             });
         }
     }
+}
+
+function folderOf(id: string): string {
+    return id.slice(0, id.lastIndexOf("/") + 1);
 }
 
 function isGrip({ part: { entry, model } }: World): boolean {

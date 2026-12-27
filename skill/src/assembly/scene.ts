@@ -37,8 +37,8 @@ export interface ScenePart {
     modified?: string;
     /** Its index in `models`. */
     model: number;
-    /** By pose, its X, Y and Z axes, then its origin in meters. */
-    placed: Record<string, number[]>;
+    /** By pose, its X, Y and Z axes, then its origin in meters. A pose it's left out of isn't there. */
+    placed: Partial<Record<string, number[]>>;
 }
 
 export interface SceneAssembly {

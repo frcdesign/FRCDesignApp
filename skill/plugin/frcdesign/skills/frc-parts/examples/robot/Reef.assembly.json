@@ -1,0 +1,141 @@
+{
+    "format": 1,
+    "name": "Reef",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Trough": {
+            "shape": "box",
+            "size": [12, 37.8, 0.5],
+            "at": [6, 0, 17.5],
+            "material": "polycarbonate",
+            "gamePiece": true
+        },
+        "Left L2 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 11.084,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [2.1011, -6.5, 31.1951],
+            "zAxis": [0.819152, 0, -0.573576],
+            "xAxis": [0, 1, 0]
+        },
+        "Left L3 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 11.084,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [2.1011, -6.5, 46.9451],
+            "zAxis": [0.819152, 0, -0.573576],
+            "xAxis": [0, 1, 0]
+        },
+        "Left L4 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 12,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [1.955, -6.5, 60],
+            "zAxis": [0, 0, 1]
+        },
+        "Left L4 Bend": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 10.663,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [2.4465, -6.5, 59.3059],
+            "zAxis": [0.819152, 0, -0.573576],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Post": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 35.466,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [12, -6.5, 18.05],
+            "zAxis": [0, 0, 1]
+        },
+        "Right L2 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 11.084,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [2.1011, 6.5, 31.1951],
+            "zAxis": [0.819152, 0, -0.573576],
+            "xAxis": [0, 1, 0]
+        },
+        "Right L3 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 11.084,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [2.1011, 6.5, 46.9451],
+            "zAxis": [0.819152, 0, -0.573576],
+            "xAxis": [0, 1, 0]
+        },
+        "Right L4 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 12,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [1.955, 6.5, 60],
+            "zAxis": [0, 0, 1]
+        },
+        "Right L4 Bend": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 10.663,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [2.4465, 6.5, 59.3059],
+            "zAxis": [0.819152, 0, -0.573576],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Post": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "length": 35.466,
+            "material": "steel",
+            "gamePiece": true,
+            "color": "#8f7fc4",
+            "at": [12, 6.5, 18.05],
+            "zAxis": [0, 0, 1]
+        }
+    }
+}

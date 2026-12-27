@@ -105,7 +105,7 @@ export function checkArms(
         seen.add(id);
         const angles = [
             0,
-            ...Object.values(file.poses ?? {}).map((pose) => pose[id] ?? 0)
+            ...Object.values(file.poses ?? {}).map((pose) => pose[id] || 0)
         ];
         const travel = Math.max(...angles) - Math.min(...angles);
         const encoders = measures.filter(({ of }) => of === id);

@@ -7,22 +7,22 @@
         "Bottom Rail": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 13.5,
-            "at": [-6.75, 0, 1.53],
+            "length": 12,
+            "at": [-6.0, 0, 1.53],
             "zAxis": [0, -1, 0]
         },
         "Top Rail": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 13.5,
-            "at": [-6.75, 0, 47.53],
+            "length": 12,
+            "at": [-6.0, 0, 39.03],
             "zAxis": [0, -1, 0]
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 47,
-            "at": [-7.25, 0, 1.03],
+            "length": 38.5,
+            "at": [-6.5, 0, 1.03],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
             "holes": {
@@ -42,7 +42,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [-7.25, -1, 1.53],
+            "at": [-6.5, -1, 1.53],
             "xAxis": [1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -71,7 +71,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [-7.25, 1.0984, 1.53],
+            "at": [-6.5, 1.0984, 1.53],
             "xAxis": [1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -100,7 +100,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [-7.25, -1.0984, 47.53],
+            "at": [-6.5, -1.0984, 39.03],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -129,7 +129,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [-7.25, 1, 47.53],
+            "at": [-6.5, 1, 39.03],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -159,7 +159,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-8.255, 0, 1.855],
+            "at": [-7.505, 0, 1.855],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -189,7 +189,7 @@
             "choices": {
                 "hardwareType": "CHAIN_ATTACHMENT"
             },
-            "at": [-7.25, -1, 4.53],
+            "at": [-6.5, -1, 4.53],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -211,8 +211,8 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 47,
-            "at": [7.25, 0, 1.03],
+            "length": 38.5,
+            "at": [6.5, 0, 1.03],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "holes": {
@@ -232,7 +232,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [7.25, -1.0984, 1.53],
+            "at": [6.5, -1.0984, 1.53],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -261,7 +261,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [7.25, 1, 1.53],
+            "at": [6.5, 1, 1.53],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -290,7 +290,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [7.25, -1, 47.53],
+            "at": [6.5, -1, 39.03],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -319,7 +319,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [7.25, 1.0984, 47.53],
+            "at": [6.5, 1.0984, 39.03],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -349,7 +349,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [8.255, 0, 1.855],
+            "at": [7.505, 0, 1.855],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -379,7 +379,7 @@
             "choices": {
                 "hardwareType": "CHAIN_ATTACHMENT"
             },
-            "at": [7.25, -1, 4.53],
+            "at": [6.5, -1, 4.53],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -403,7 +403,7 @@
             "choices": {
                 "hardwareType": "PULLEY_BRACKET"
             },
-            "at": [-4, -1, 1.53],
+            "at": [-3.25, -1, 1.53],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -451,7 +451,7 @@
             "choices": {
                 "hardwareType": "PULLEY_BRACKET"
             },
-            "at": [4, -1, 1.53],
+            "at": [3.25, -1, 1.53],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -465,7 +465,7 @@
                 "length": "IN_2_25",
                 "fullyThreaded": "false"
             },
-            "on": ["Bottom Rail.bottom1#20", "Bottom Rail.bottom1#23"]
+            "on": ["Bottom Rail.bottom1#17", "Bottom Rail.bottom1#20"]
         },
         "Right Bottom Pulley": {
             "part": "elevatorHardware/elevatorHardware",
@@ -499,7 +499,7 @@
             "choices": {
                 "hardwareType": "PULLEY_BRACKET"
             },
-            "at": [-4, -1, 47.53],
+            "at": [-3.25, -1, 39.03],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -547,7 +547,7 @@
             "choices": {
                 "hardwareType": "PULLEY_BRACKET"
             },
-            "at": [4, -1, 47.53],
+            "at": [3.25, -1, 39.03],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -561,7 +561,7 @@
                 "length": "IN_2_25",
                 "fullyThreaded": "false"
             },
-            "on": ["Top Rail.bottom1#20", "Top Rail.bottom1#23"]
+            "on": ["Top Rail.bottom1#17", "Top Rail.bottom1#20"]
         },
         "Right Top Pulley": {
             "part": "elevatorHardware/elevatorHardware",
@@ -595,7 +595,7 @@
             "choices": {
                 "hardwareType": "SPRING_BRACKET"
             },
-            "at": [-1.5, -1, 47.53],
+            "at": [-1.75, -1, 39.03],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -609,14 +609,14 @@
                 "length": "IN_2_25",
                 "fullyThreaded": "false"
             },
-            "on": ["Top Rail.bottom1#10", "Top Rail.bottom1#11"]
+            "on": ["Top Rail.bottom1#8", "Top Rail.bottom1#9"]
         },
         "Right Spring Bracket": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "SPRING_BRACKET"
             },
-            "at": [1.5, -1, 47.53],
+            "at": [1.75, -1, 39.03],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -630,14 +630,14 @@
                 "length": "IN_2_25",
                 "fullyThreaded": "false"
             },
-            "on": ["Top Rail.bottom1#16", "Top Rail.bottom1#17"]
+            "on": ["Top Rail.bottom1#15", "Top Rail.bottom1#16"]
         },
         "Spring Spool": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "SPRING_SPOOL"
             },
-            "at": [-0.65, -2.063, 47.53],
+            "at": [-0.65, -2.063, 39.03],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -646,7 +646,7 @@
             "choices": {
                 "hardwareType": "SPRING"
             },
-            "at": [0, -2.063, 47.53],
+            "at": [0, -2.063, 39.03],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Spring Spool"]
@@ -656,7 +656,7 @@
             "choices": {
                 "hardwareType": "SPRING_RETAINER"
             },
-            "at": [-0.65, -2.063, 47.53],
+            "at": [-0.65, -2.063, 39.03],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -665,7 +665,7 @@
             "choices": {
                 "hardwareType": "SPRING_RETAINER"
             },
-            "at": [0.65, -2.063, 47.53],
+            "at": [0.65, -2.063, 39.03],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -676,7 +676,7 @@
                 "size": "QUARTER_20",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_2_25",
+                "length": "IN_2_75",
                 "fullyThreaded": "false"
             },
             "on": "Left Spring Bracket.axleHoles.back"
@@ -747,13 +747,13 @@
             "check": "tube-plug",
             "parts": ["Bottom Rail", "Left Upright", "Right Upright"],
             "why": "The kit's gussets join them on both sides",
-            "state": "1c501e89"
+            "state": "b07c0398"
         },
         {
             "check": "tube-plug",
             "parts": ["Top Rail", "Left Upright", "Right Upright"],
             "why": "The kit's gussets join them on both sides",
-            "state": "577023d5"
+            "state": "4f3bb69b"
         }
     ]
 }

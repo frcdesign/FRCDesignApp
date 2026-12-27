@@ -14,6 +14,7 @@ import {
 } from "./frames.ts";
 import type { Round } from "./geometry.ts";
 import {
+    cornersAt,
     fits,
     footprint,
     frameOutline,
@@ -77,7 +78,8 @@ import {
     PARALLEL,
     type World,
     worldOf,
-    worldsIn
+    worldsIn,
+    isSame
 } from "./world.ts";
 
 /** How far off its hole's or nut's axis a screw can be and still go in, in millimeters. */
@@ -1092,22 +1094,16 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
     const { limits = {}, units } = file;
     const mm = MM_IN[units];
     const say = (value: number) => length(value, units);
+    const atStart = placedIn("start");
+    const start = parts.map(({ model }, i) =>
+        cornersAt(model.geometry.mesh, atStart[i])
+    );
     const cornersIn = (pose: string) =>
-        parts.map(({ model }, i) => {
-            const at = placedIn(pose)[i];
-            const { triangles } = model.geometry.mesh;
-            const corners: Vec3[] = [];
-            for (let k = 0; k < triangles.length; k += 3) {
-                corners.push(
-                    pointFrom(at, [
-                        triangles[k],
-                        triangles[k + 1],
-                        triangles[k + 2]
-                    ])
-                );
-            }
-            return corners;
-        });
+        placedIn(pose).map((at, i) =>
+            isSame(at, atStart[i])
+                ? start[i]
+                : cornersAt(parts[i].model.geometry.mesh, at)
+        );
     const over = (is: number, most: number) =>
         `It's ${say(is)}, and the most allowed is ${say(most)}.`;
     const add = (
@@ -1126,7 +1122,6 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
             ...(pose === "start" ? {} : { pose })
         });
     if (!parts.length) return poses.map(() => [0, 0, 0]);
-    const start = cornersIn("start");
     const unknown = limits.frame?.filter(
         (name) =>
             !parts.some(({ id, entry }) => name === id || name === entry.id)

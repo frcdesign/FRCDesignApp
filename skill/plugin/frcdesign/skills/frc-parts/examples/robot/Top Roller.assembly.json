@@ -21,7 +21,6 @@
                         [0, 0, 6.613],
                         [0, 0, 9.013],
                         [0, 0, 11.413],
-                        [0, 0, 13.813],
                         [0, 0, 16.213],
                         [0, 0, 18.613],
                         [0, 0, 21.013],
@@ -59,14 +58,23 @@
                 "Axle.wheels#1",
                 "Axle.wheels#2",
                 "Axle.wheels#3",
-                "Axle.wheels#5",
-                "Axle.wheels#6",
+                "Axle.wheels#7",
                 "Axle.wheels#8",
-                "Axle.wheels#9",
-                "Axle.wheels#10"
+                "Axle.wheels#9"
             ],
             "at": [0, 0, 0.505],
             "fixedTo": ["Axle"]
+        },
+        "Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 3.79,
+            "material": "polycarbonate",
+            "at": [0, 0, 0.505],
+            "fixedTo": ["Axle"],
+            "on": "Axle.wheels#5"
         },
         "Left Support Spacers": {
             "shape": "shaft",

@@ -1,4 +1,5 @@
 import type { Units } from "./file.ts";
+import { cornersAt } from "./footprint.ts";
 import {
     add,
     dot,
@@ -36,16 +37,43 @@ function roundsAt(rounds: readonly Round[], at: Frame): Round[] {
 }
 
 export function worldOf(part: Part, at: Frame): World {
-    const { mesh, holes, shanks } = part.model.geometry;
-    const body = placed(mesh, at);
+    const { mesh } = part.model.geometry;
+    return laidOut(part, at, spanOf(cornersAt(mesh, at)), () =>
+        placed(mesh, at)
+    );
+}
+
+/** Its triangles are only placed once something asks for them: most parts are never near enough to another to need it. */
+function laidOut(
+    part: Part,
+    at: Frame,
+    box: [Vec3, Vec3],
+    place: () => Placed
+): World {
+    const { holes, shanks } = part.model.geometry;
+    let body: Placed | undefined;
     return {
         part,
         at,
         holes: roundsAt(holes, at),
         shanks: roundsAt(shanks, at),
-        box: boxOf(body),
-        placed: body
+        box,
+        get placed() {
+            return (body ??= place());
+        }
     };
+}
+
+function spanOf(corners: readonly Vec3[]): [Vec3, Vec3] {
+    const least: Vec3 = [Infinity, Infinity, Infinity];
+    const most: Vec3 = [-Infinity, -Infinity, -Infinity];
+    for (const corner of corners) {
+        for (let axis = 0; axis < 3; axis++) {
+            least[axis] = Math.min(least[axis], corner[axis]);
+            most[axis] = Math.max(most[axis], corner[axis]);
+        }
+    }
+    return [least, most];
 }
 
 export function boxOf({ root: { box } }: Placed): [Vec3, Vec3] {
@@ -53,14 +81,6 @@ export function boxOf({ root: { box } }: Placed): [Vec3, Vec3] {
         [box[0], box[1], box[2]],
         [box[3], box[4], box[5]]
     ];
-}
-
-export function cornersOf({ whole }: Placed): Vec3[] {
-    const corners: Vec3[] = [];
-    for (let i = 0; i < whole.length; i += 3) {
-        corners.push([whole[i], whole[i + 1], whole[i + 2]]);
-    }
-    return corners;
 }
 
 /** Every part in a pose, but for those that haven't moved since the start. */
@@ -84,22 +104,22 @@ const posed = new WeakMap<readonly World[], Map<string, readonly World[]>>();
 
 function movedTo(world: World, at: Frame): World {
     if (at === world.at) return world;
-    const hasTurned = (["x", "y", "z"] as const).some(
-        (axis) => norm(sub(at[axis], world.at[axis])) > 1e-9
-    );
-    if (hasTurned) return worldOf(world.part, at);
+    if (hasTurned(at, world.at)) return worldOf(world.part, at);
     const by = sub(at.origin, world.at.origin);
-    if (norm(by) < 1e-9) return world;
-    const { holes, shanks } = world.part.model.geometry;
-    const body = shifted(world.placed, by);
-    return {
-        part: world.part,
-        at,
-        holes: roundsAt(holes, at),
-        shanks: roundsAt(shanks, at),
-        box: boxOf(body),
-        placed: body
-    };
+    return norm(by) < 1e-9 ? world : moved(world, by);
+}
+
+function hasTurned(now: Frame, before: Frame): boolean {
+    return (["x", "y", "z"] as const).some(
+        (axis) => norm(sub(now[axis], before[axis])) > 1e-9
+    );
+}
+
+/** Whether a part is in the same place in two poses. */
+export function isSame(a: Frame, b: Frame): boolean {
+    return (
+        a === b || (!hasTurned(a, b) && norm(sub(a.origin, b.origin)) < 1e-9)
+    );
 }
 
 export function near(a: Pick<World, "box">, b: Pick<World, "box">): boolean {
@@ -109,18 +129,11 @@ export function near(a: Pick<World, "box">, b: Pick<World, "box">): boolean {
 }
 
 export function moved(world: World, by: Vec3): World {
-    const { part, at } = world;
-    const { holes, shanks } = part.model.geometry;
-    const to = { ...at, origin: add(at.origin, by) };
-    const body = shifted(world.placed, by);
-    return {
-        part,
-        at: to,
-        holes: roundsAt(holes, to),
-        shanks: roundsAt(shanks, to),
-        box: boxOf(body),
-        placed: body
-    };
+    const at = { ...world.at, origin: add(world.at.origin, by) };
+    const [least, most] = world.box;
+    return laidOut(world.part, at, [add(least, by), add(most, by)], () =>
+        shifted(world.placed, by)
+    );
 }
 
 export function isBearing({ model }: Part): boolean {

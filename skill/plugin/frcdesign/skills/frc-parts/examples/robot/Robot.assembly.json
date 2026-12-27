@@ -319,20 +319,452 @@
             },
             "fixedTo": ["Drivetrain/Front Rail", "Pivot Gearbox/Standoffs"]
         },
+        "Elevator": {
+            "assembly": "../elevator/Elevator.assembly.json",
+            "at": [0, 1, 1.75],
+            "xAxis": [-1, 0, 0]
+        },
+        "Elevator Pan Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Drivetrain/Electronics/Belly Pan.elevator.back"
+        },
+        "Elevator Pan Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Elevator/Base Stage/Bottom Rail.left1#3",
+                "Elevator/Base Stage/Bottom Rail.left1#49",
+                "Elevator/Base Stage/Bottom Rail.left3#3",
+                "Elevator/Base Stage/Bottom Rail.left3#49"
+            ]
+        },
+        "Elevator Rail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Drivetrain/Left Rail.left1#21",
+                "Drivetrain/Left Rail.left1#23",
+                "Drivetrain/Right Rail.right1#21",
+                "Drivetrain/Right Rail.right1#23"
+            ]
+        },
+        "Left Brace Foot": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.86,
+            "corner": 0.025,
+            "outline": [
+                [0, -0.9],
+                [0.35, -0.9],
+                [0.35, 0.72],
+                [1.1927, 0.8934],
+                [1.2374, 1.0883],
+                [1.1399, 1.1107],
+                [1.5419, 2.8652],
+                [0.7621, 3.0439],
+                [0.3601, 1.2893],
+                [0.2626, 1.3117],
+                [0.2403, 1.2142],
+                [0, 0.9]
+            ],
+            "holes": {
+                "brace": {
+                    "at": [
+                        [0.8505, 1.6386],
+                        [1.0738, 2.6134]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "drilled": {
+                "frame": {
+                    "at": [
+                        [0.35, -0.5, 0.43],
+                        [0.35, 0.5, 0.43]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.35,
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5.07, 13, 2.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Brace Top": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.86,
+            "corner": 0.025,
+            "outline": [
+                [0, -0.9],
+                [0.35, -0.9],
+                [0.35, 0.72],
+                [1.1927, 0.8934],
+                [1.2374, 1.0883],
+                [1.1399, 1.1107],
+                [1.5419, 2.8652],
+                [0.7621, 3.0439],
+                [0.3601, 1.2893],
+                [0.2626, 1.3117],
+                [0.2403, 1.2142],
+                [0, 0.9]
+            ],
+            "holes": {
+                "brace": {
+                    "at": [
+                        [0.8505, 1.6386],
+                        [1.0738, 2.6134]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "drilled": {
+                "frame": {
+                    "at": [
+                        [0.35, -0.5, 0.43],
+                        [0.35, 0.5, 0.43]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.35,
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5.07, 4.375, 36.25],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Brace": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 31.9,
+            "firstHole": 0.45,
+            "at": [-5.5, 12.24933, 3.95292],
+            "xAxis": [0, -0.223314, 0.974747],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Brace Foot": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.86,
+            "corner": 0.025,
+            "outline": [
+                [0, -0.9],
+                [0.35, -0.9],
+                [0.35, 0.72],
+                [1.1927, 0.8934],
+                [1.2374, 1.0883],
+                [1.1399, 1.1107],
+                [1.5419, 2.8652],
+                [0.7621, 3.0439],
+                [0.3601, 1.2893],
+                [0.2626, 1.3117],
+                [0.2403, 1.2142],
+                [0, 0.9]
+            ],
+            "holes": {
+                "brace": {
+                    "at": [
+                        [0.8505, 1.6386],
+                        [1.0738, 2.6134]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "drilled": {
+                "frame": {
+                    "at": [
+                        [0.35, -0.5, 0.43],
+                        [0.35, 0.5, 0.43]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.35,
+                    "diameter": 0.201
+                }
+            },
+            "at": [5.93, 13, 2.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Right Brace Top": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.86,
+            "corner": 0.025,
+            "outline": [
+                [0, -0.9],
+                [0.35, -0.9],
+                [0.35, 0.72],
+                [1.1927, 0.8934],
+                [1.2374, 1.0883],
+                [1.1399, 1.1107],
+                [1.5419, 2.8652],
+                [0.7621, 3.0439],
+                [0.3601, 1.2893],
+                [0.2626, 1.3117],
+                [0.2403, 1.2142],
+                [0, 0.9]
+            ],
+            "holes": {
+                "brace": {
+                    "at": [
+                        [0.8505, 1.6386],
+                        [1.0738, 2.6134]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "drilled": {
+                "frame": {
+                    "at": [
+                        [0.35, -0.5, 0.43],
+                        [0.35, 0.5, 0.43]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.35,
+                    "diameter": 0.201
+                }
+            },
+            "at": [5.93, 4.375, 36.25],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Brace": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 31.9,
+            "firstHole": 0.45,
+            "at": [5.5, 12.24933, 3.95292],
+            "xAxis": [0, -0.223314, 0.974747],
+            "zAxis": [1, 0, 0]
+        },
+        "Brace Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Left Brace.top1#1",
+                "Left Brace.top1#3",
+                "Left Brace.top1#61",
+                "Left Brace.top1#63",
+                "Right Brace.bottom1#1",
+                "Right Brace.bottom1#3",
+                "Right Brace.bottom1#61",
+                "Right Brace.bottom1#63"
+            ]
+        },
+        "Brace Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Brace.bottom1#1",
+                "Left Brace.bottom1#3",
+                "Left Brace.bottom1#61",
+                "Left Brace.bottom1#63",
+                "Right Brace.top1#1",
+                "Right Brace.top1#3",
+                "Right Brace.top1#61",
+                "Right Brace.top1#63"
+            ]
+        },
+        "Brace Mount Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_625"
+            },
+            "on": [
+                "Left Brace Foot.frame",
+                "Left Brace Top.frame",
+                "Right Brace Foot.frame",
+                "Right Brace Top.frame"
+            ]
+        },
+        "Brace Mount Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Drivetrain/Back Rail.left1#9",
+                "Drivetrain/Back Rail.left1#31",
+                "Drivetrain/Back Rail.left3#9",
+                "Drivetrain/Back Rail.left3#31",
+                "Elevator/Base Stage/Crossbar.left1#6",
+                "Elevator/Base Stage/Crossbar.left1#28",
+                "Elevator/Base Stage/Crossbar.left3#6",
+                "Elevator/Base Stage/Crossbar.left3#28"
+            ]
+        },
         "Intake": {
             "assembly": "Intake.assembly.json",
             "at": [0, -11.75, 7.6],
             "xAxis": [1, 0, 0],
-            "zAxis": [0, 0.65, -0.76],
+            "zAxis": [0, 0.8438, -0.53675],
             "moves": {
                 "type": "turn",
                 "axis": "x"
             }
+        },
+        "Arm Gearbox": {
+            "assembly": "Arm Gearbox.assembly.json",
+            "on": "Elevator/Carriage/Bottom Rail.bottom1#9",
+            "turn": 180
+        },
+        "Arm": {
+            "assembly": "Arm.assembly.json",
+            "on": "Arm Gearbox/Back Plate.pivot",
+            "at": [0, 0, -0.25],
+            "moves": {
+                "type": "turn"
+            }
+        },
+        "Gearbox Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5",
+                "fullyThreaded": "false"
+            },
+            "on": "Arm Gearbox/Back Plate.rail"
+        },
+        "Gearbox Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Elevator/Carriage/Top Rail.top1#8",
+                "Elevator/Carriage/Top Rail.top1#10",
+                "Elevator/Carriage/Bottom Rail.top1#8",
+                "Elevator/Carriage/Bottom Rail.top1#10"
+            ]
+        },
+        "Reef": {
+            "assembly": "Reef.assembly.json",
+            "at": [17.625, 0.32, 0]
+        },
+        "Arm Encoder": {
+            "partNumber": "REV-11-1271",
+            "on": "Arm Gearbox/Back Plate.second.back",
+            "xAxis": [0.866025, 0.5, 0],
+            "zAxis": [0, 0, 1],
+            "measures": {
+                "part": "Arm",
+                "turns": 4
+            },
+            "connectors": {
+                "ears": {
+                    "at": [
+                        [0.7767, 0.6299, 0.1969],
+                        [-0.7767, -0.6299, 0.1969]
+                    ]
+                }
+            }
+        },
+        "Arm Encoder Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Arm Encoder.ears"
         }
     },
     "poses": {
+        "start": {
+            "Reef": false,
+            "Intake/Coral": false,
+            "Arm/Claw/Coral": false
+        },
         "Deployed": {
-            "Intake": 139.4608
+            "Intake": 122.4608,
+            "Reef": false,
+            "Intake/Coral": false,
+            "Arm/Claw/Coral": false
+        },
+        "Handoff": {
+            "Intake": -17,
+            "Elevator/Second Stage": 15.3605,
+            "Elevator/Carriage": 30.721,
+            "Arm": -180,
+            "Reef": false,
+            "Intake/Coral": false
+        },
+        "Score L1": {
+            "Intake": 122.4608,
+            "Elevator/Second Stage": 2.2605,
+            "Elevator/Carriage": 4.521,
+            "Arm": -60,
+            "Intake/Coral": false
+        },
+        "Score L2": {
+            "Intake": 0,
+            "Elevator/Second Stage": 9.0605,
+            "Elevator/Carriage": 18.121,
+            "Arm": -70,
+            "Intake/Coral": false
+        },
+        "Score L3": {
+            "Intake": 0,
+            "Elevator/Second Stage": 16.9355,
+            "Elevator/Carriage": 33.871,
+            "Arm": -70,
+            "Intake/Coral": false
+        },
+        "Score L4": {
+            "Intake": 0,
+            "Elevator/Second Stage": 26.3105,
+            "Elevator/Carriage": 52.621,
+            "Arm": -55,
+            "Intake/Coral": false
         }
     },
     "runs": {
@@ -356,6 +788,27 @@
             "Hardstops",
             "Hardstop Screws",
             "Hardstop Nuts"
+        ],
+        "Elevator Mount": [
+            "Elevator Pan Screws",
+            "Elevator Pan Nuts",
+            "Elevator Rail Screws",
+            "Left Brace",
+            "Right Brace",
+            "Left Brace Foot",
+            "Right Brace Foot",
+            "Left Brace Top",
+            "Right Brace Top",
+            "Brace Screws",
+            "Brace Nuts",
+            "Brace Mount Screws",
+            "Brace Mount Nuts"
+        ],
+        "Arm Mount": [
+            "Gearbox Screws",
+            "Gearbox Nuts",
+            "Arm Encoder",
+            "Arm Encoder Screws"
         ]
     },
     "wires": [
@@ -374,9 +827,89 @@
         [
             "Drivetrain/Electronics/Power Distribution Hub",
             "Intake/Centering/Coral Sensor"
+        ],
+        [
+            "Drivetrain/Electronics/Left Elevator Controller",
+            "Elevator/Base Stage/Right Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Right Elevator Controller",
+            "Elevator/Base Stage/Left Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Arm Gearbox/Arm Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Arm/Claw/Claw Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Arm/Claw/Claw Sensor"
         ]
     ],
     "accept": [
+        {
+            "check": "tool-access",
+            "parts": [
+                "Brace Screws#1",
+                "Drivetrain/Electronics/Battery",
+                "Drivetrain/Electronics/Battery Strap"
+            ],
+            "why": "The battery lifts out to reach them"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Brace Screws#2",
+                "Drivetrain/Electronics/Battery",
+                "Drivetrain/Electronics/Battery Strap"
+            ],
+            "why": "The battery lifts out to reach them"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Brace Screws#5",
+                "Drivetrain/Electronics/Battery",
+                "Drivetrain/Electronics/Battery Strap"
+            ],
+            "why": "The battery lifts out to reach them"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Brace Screws#6",
+                "Drivetrain/Electronics/Battery",
+                "Drivetrain/Electronics/Battery Strap"
+            ],
+            "why": "The battery lifts out to reach them"
+        },
+        {
+            "check": "arm-encoder",
+            "parts": ["Arm Encoder", "Arm"],
+            "why": "The arm starts straight up, which says which of the two it is"
+        },
+        {
+            "check": "wire-room",
+            "parts": [
+                "Drivetrain/Electronics/Power Distribution Hub",
+                "Elevator/Carriage/Left Bottom Cable Cam",
+                "Elevator/Carriage/Right Bottom Cable Cam",
+                "Arm Gearbox/Arm Motor",
+                "Elevator/Left Cable",
+                "Elevator/Second Stage/Left Bottom Pulley Bracket",
+                "Elevator/Second Stage/Left Bottom Pulley"
+            ],
+            "why": "Those wires turn up behind the carriage"
+        },
+        {
+            "check": "arm-drive",
+            "parts": ["Arm"],
+            "why": "The arm is light, and its gearbox is right beside its pivot",
+            "state": "4f53cda1"
+        },
         {
             "check": "outside-frame",
             "parts": ["Left Pivot Plate"],
@@ -390,16 +923,44 @@
             "state": "fbf747da"
         },
         {
-            "check": "plate-dips",
-            "parts": ["Intake/Centering/Bottom Plate"],
-            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
-            "state": "5eca5b73"
+            "check": "balance",
+            "parts": [],
+            "why": "It only goes up this far beside the reef",
+            "state": "4f53cda1"
         },
         {
-            "check": "plate-dips",
-            "parts": ["Intake/Centering/Top Plate"],
-            "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
-            "state": "5eca5b73"
+            "check": "tool-access",
+            "parts": [
+                "Drivetrain/Breaker Screws#1",
+                "Elevator/Base Stage/Bottom Rail",
+                "Elevator/Base Stage/Right Rail Plug"
+            ],
+            "why": "The breaker goes on before the elevator",
+            "state": "31244d98"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Bumpers/Bracket Screws#5",
+                "Drivetrain/Electronics/Battery"
+            ],
+            "why": "The brackets go on before what's beside them, and stay on",
+            "state": "7d75d5b9"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Bumpers/Bracket Screws#8",
+                "Drivetrain/Electronics/Battery"
+            ],
+            "why": "The brackets go on before what's beside them, and stay on",
+            "state": "7d75d5b9"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Bumpers/Bracket Screws#13", "Drivetrain/Light Bracket"],
+            "why": "The brackets go on before what's beside them, and stay on",
+            "state": "3acf308f"
         },
         {
             "check": "tool-access",
@@ -409,7 +970,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "71e54406"
+            "state": "62a50e1b"
         },
         {
             "check": "tool-access",
@@ -419,7 +980,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "71e54406"
+            "state": "62a50e1b"
         },
         {
             "check": "tool-access",
@@ -429,7 +990,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "71e54406"
+            "state": "62a50e1b"
         },
         {
             "check": "tool-access",
@@ -439,7 +1000,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "71e54406"
+            "state": "62a50e1b"
         },
         {
             "check": "tool-access",
@@ -449,7 +1010,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "71e54406"
+            "state": "62a50e1b"
         },
         {
             "check": "tool-access",
@@ -459,7 +1020,7 @@
                 "Pivot Bearings#1"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "71e54406"
+            "state": "62a50e1b"
         },
         {
             "check": "tool-access",
@@ -469,7 +1030,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "76f69521"
+            "state": "e97ce8d3"
         },
         {
             "check": "tool-access",
@@ -479,7 +1040,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "76f69521"
+            "state": "e97ce8d3"
         },
         {
             "check": "tool-access",
@@ -489,7 +1050,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "76f69521"
+            "state": "e97ce8d3"
         },
         {
             "check": "tool-access",
@@ -499,7 +1060,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "76f69521"
+            "state": "e97ce8d3"
         },
         {
             "check": "tool-access",
@@ -509,7 +1070,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "76f69521"
+            "state": "e97ce8d3"
         },
         {
             "check": "tool-access",
@@ -519,7 +1080,7 @@
                 "Pivot Bearings#2"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "76f69521"
+            "state": "e97ce8d3"
         }
     ]
 }

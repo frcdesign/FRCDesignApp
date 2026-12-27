@@ -2,6 +2,7 @@ import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import {
     apart,
+    cornersAt,
     footprint,
     frameOutline,
     outsideBy,
@@ -9,7 +10,7 @@ import {
 } from "./footprint.ts";
 import type { Assembly } from "./load.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
-import { byEntry, cornersOf, length, type World, worldsIn } from "./world.ts";
+import { byEntry, length, type World, worldsIn } from "./world.ts";
 
 /** What a screw's head can stick out past the frame, in millimeters: 1/4 in, and a little for a curve's flats. */
 const MINOR = 6.5;
@@ -56,7 +57,7 @@ export function checkOutside(
     return outside;
 }
 
-function isPast(frame: readonly Point[], { box, placed }: World): boolean {
+function isPast(frame: readonly Point[], { part, at, box }: World): boolean {
     const [[x0, y0], [x1, y1]] = box;
     const isNear = [
         [x0, y0],
@@ -65,7 +66,7 @@ function isPast(frame: readonly Point[], { box, placed }: World): boolean {
         [x0, y1]
     ].every(([x, y]) => outsideBy(frame, [x, y]) <= MINOR);
     if (isNear) return false;
-    return footprint(cornersOf(placed)).some(
+    return footprint(cornersAt(part.model.geometry.mesh, at)).some(
         (point) => outsideBy(frame, point) > MINOR
     );
 }
@@ -121,7 +122,9 @@ function checkBumperGap(
     const near = start.flatMap((world) => {
         const { entry, model } = world.part;
         if (!WOOD.test(model.material ?? "")) return [];
-        const board = footprint(cornersOf(world.placed));
+        const board = footprint(
+            cornersAt(world.part.model.geometry.mesh, world.at)
+        );
         // Bumpers go all the way around, so a board under the robot isn't one
         const middle = [0, 1].map(
             (axis) =>

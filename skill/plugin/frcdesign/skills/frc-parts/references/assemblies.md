@@ -107,7 +107,8 @@ always in millimeters and grams.
   don't apply.
 - `folders`: parts listed together, only to keep a long list tidy. What's built on its own, such as a gearbox or a roller, is
   an assembly instead.
-- `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0.
+- `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
+  piece, or an assembly of them, such as `"start": { "Intake/Coral": false }`.
 - `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
 
 A robot's origin is the middle of its frame, on the floor, with its front toward -Y and its right toward +X. Give a drivetrain
@@ -151,7 +152,8 @@ Each entry in `parts` is one of:
   `diameter` and `length`. Both are centered on X and Y, and up from Z 0. Give it `massLb` or `massKg` if you know it.
 - **A STEP file**: `"step": "cad/gearbox.step"`.
 - **A game piece**: any shape with `"gamePiece": true`, placed where the robot holds it. Add one to anything that picks one up.
-  `check` says what it hits, but for wheels and belts, and leaves it out of the weight, size and parts to buy.
+  `check` says what it hits, but for wheels and belts, and leaves it out of the weight, size and parts to buy. What the robot
+  scores on is one too: put it where the robot would be up against it, and add a pose for each place to score.
 - **Another assembly**: `"assembly": "Intake.assembly.json"`. Its parts are then `Intake/Roller`.
 
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.

@@ -90,8 +90,9 @@ interface PlacedPart {
     own: Map<Object3D, Material>;
 }
 
-function placeOf(part: ScenePart, pose: string): Matrix4 {
+function placeOf(part: ScenePart, pose: string): Matrix4 | undefined {
     const at = part.placed[pose];
+    if (at === undefined) return undefined;
     const axis = (i: number) => new Vector3(at[i], at[i + 1], at[i + 2]);
     return new Matrix4()
         .makeBasis(axis(0), axis(3), axis(6))
@@ -220,7 +221,9 @@ export class AssemblyStage {
         const before = this.shown;
         this.shown = shown;
         for (const { part, object, own } of this.parts) {
-            object.visible = !shown.hidden.has(part.id);
+            object.visible =
+                !shown.hidden.has(part.id) &&
+                part.placed[shown.pose] !== undefined;
             const isSelected = shown.selected.has(part.id);
             for (const [child, material] of own) {
                 const [face, edge] = isSelected
@@ -233,7 +236,7 @@ export class AssemblyStage {
             }
         }
         if (before === undefined) this.place(shown.pose);
-        else if (before.pose !== shown.pose) this.move(shown.pose);
+        else if (before.pose !== shown.pose) this.move(before.pose, shown.pose);
         this.queue();
     }
 
@@ -346,6 +349,7 @@ export class AssemblyStage {
             if (!object.visible || (only && !only.has(part.id))) continue;
             // Where it's going, when it's on its way to another pose
             const place = placeOf(part, this.shown!.pose);
+            if (place === undefined) continue;
             for (const { geometry } of object.children as Mesh[]) {
                 geometry.computeBoundingBox();
                 around.union(geometry.boundingBox!.clone().applyMatrix4(place));
@@ -492,7 +496,7 @@ export class AssemblyStage {
 
     private place(pose: string): void {
         for (const { part, object } of this.parts) {
-            placeOf(part, pose).decompose(
+            placeOf(part, pose)?.decompose(
                 object.position,
                 object.quaternion,
                 object.scale
@@ -501,12 +505,19 @@ export class AssemblyStage {
         this.queue();
     }
 
-    private move(pose: string): void {
+    private move(before: string, pose: string): void {
         cancelAnimationFrame(this.moving);
-        const moves = this.parts.map(({ part, object }) => {
+        const moves = this.parts.flatMap(({ part, object }) => {
+            const to = placeOf(part, pose);
+            if (to === undefined) return [];
             const position = new Vector3();
             const quaternion = new Quaternion();
-            placeOf(part, pose).decompose(position, quaternion, new Vector3());
+            to.decompose(position, quaternion, new Vector3());
+            if (part.placed[before] === undefined) {
+                object.position.copy(position);
+                object.quaternion.copy(quaternion);
+                return [];
+            }
             return {
                 object,
                 from: {

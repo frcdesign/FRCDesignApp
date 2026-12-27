@@ -7,23 +7,44 @@
         "Bottom Rail": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 22.5,
-            "at": [-11.25, 0, 0.5],
-            "zAxis": [0, -1, 0]
+            "length": 26,
+            "at": [-13.0, 0, 0.5],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.5
+        },
+        "Left Rail Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_8"
+            },
+            "on": "Bottom Rail.start",
+            "turn": 90
+        },
+        "Right Rail Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_8"
+            },
+            "on": "Bottom Rail.end",
+            "turn": 90
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 47,
-            "at": [-8.755, 0, 1],
+            "length": 38.5,
+            "at": [-8.005, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "holes": {
                 "block": {
                     "face": "+y",
                     "at": [
-                        [45.85, -0.273],
-                        [45.85, 0.273]
+                        [37.35, -0.273],
+                        [37.35, 0.273]
                     ],
                     "diameter": 0.201,
                     "through": false
@@ -35,7 +56,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-8.755, -1.0984, 0.5],
+            "at": [-8.005, -1.0984, 0.5],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -64,7 +85,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-8.755, 1, 0.5],
+            "at": [-8.005, 1, 0.5],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -94,7 +115,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-7.75, 0, 47.175],
+            "at": [-7.0, 0, 38.675],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -124,7 +145,7 @@
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
-            "at": [-8.255, 0, 45.5],
+            "at": [-7.505, 0, 37],
             "xAxis": [0, 1, 0],
             "zAxis": [1, 0, 0]
         },
@@ -169,7 +190,7 @@
             "choices": {
                 "hardwareType": "PLANETARY_PLATE"
             },
-            "at": [-9.75, 0, 0],
+            "at": [-9, 0, 0],
             "xAxis": [0, -1, 0],
             "zAxis": [0, 0, -1]
         },
@@ -209,7 +230,7 @@
                 "stages": "STAGES_2",
                 "output": "HEX_BORE"
             },
-            "at": [-8.75, -2.7434, 1.3937],
+            "at": [-8, -2.7434, 1.3937],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "massKg": 0.549
@@ -249,7 +270,7 @@
             "choices": {
                 "hardwareType": "CROSSBAR_SPACER"
             },
-            "on": ["Left Upright.bottom1#83", "Left Upright.bottom1#85"]
+            "on": ["Left Upright.bottom1#66", "Left Upright.bottom1#68"]
         },
         "Left Crossbar Screw": {
             "part": "fasteners/screw",
@@ -270,14 +291,14 @@
                 "size": "NO_10_32",
                 "type": "THIN_NYLOCK"
             },
-            "on": ["Left Upright.top1#83", "Left Upright.top1#85"]
+            "on": ["Left Upright.top1#66", "Left Upright.top1#68"]
         },
         "Left Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "CLAMP_BASE"
             },
-            "at": [-4, -2.375, 43],
+            "at": [-3.25, -2.375, 34.5],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -319,16 +340,16 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 47,
-            "at": [8.755, 0, 1],
+            "length": 38.5,
+            "at": [8.005, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
             "holes": {
                 "block": {
                     "face": "+y",
                     "at": [
-                        [45.85, -0.273],
-                        [45.85, 0.273]
+                        [37.35, -0.273],
+                        [37.35, 0.273]
                     ],
                     "diameter": 0.201,
                     "through": false
@@ -340,7 +361,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [8.755, -1, 0.5],
+            "at": [8.005, -1, 0.5],
             "xAxis": [1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -369,7 +390,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [8.755, 1.0984, 0.5],
+            "at": [8.005, 1.0984, 0.5],
             "xAxis": [1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -399,7 +420,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [7.75, 0, 47.175],
+            "at": [7.0, 0, 38.675],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -429,7 +450,7 @@
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
-            "at": [8.255, 0, 45.5],
+            "at": [7.505, 0, 37],
             "xAxis": [0, 1, 0],
             "zAxis": [-1, 0, 0]
         },
@@ -474,7 +495,7 @@
             "choices": {
                 "hardwareType": "PLANETARY_PLATE"
             },
-            "at": [9.25, 0, 0],
+            "at": [8.5, 0, 0],
             "xAxis": [0, -1, 0],
             "zAxis": [0, 0, -1]
         },
@@ -514,7 +535,7 @@
                 "stages": "STAGES_2",
                 "output": "HEX_BORE"
             },
-            "at": [8.75, -2.7434, 1.3937],
+            "at": [8, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "massKg": 0.549
@@ -554,7 +575,7 @@
             "choices": {
                 "hardwareType": "CROSSBAR_SPACER"
             },
-            "on": ["Right Upright.top1#83", "Right Upright.top1#85"]
+            "on": ["Right Upright.top1#66", "Right Upright.top1#68"]
         },
         "Right Crossbar Screw": {
             "part": "fasteners/screw",
@@ -565,7 +586,7 @@
                 "finish": "BLACK",
                 "length": "IN_5"
             },
-            "on": ["Crossbar.right1#36", "Crossbar.right3#36"],
+            "on": ["Crossbar.right1#33", "Crossbar.right3#33"],
             "at": [0.005, 0, 0]
         },
         "Right Crossbar Nut": {
@@ -575,14 +596,14 @@
                 "size": "NO_10_32",
                 "type": "THIN_NYLOCK"
             },
-            "on": ["Right Upright.bottom1#83", "Right Upright.bottom1#85"]
+            "on": ["Right Upright.bottom1#66", "Right Upright.bottom1#68"]
         },
         "Right Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "CLAMP_BASE"
             },
-            "at": [4, -2.375, 43],
+            "at": [3.25, -2.375, 34.5],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -604,10 +625,10 @@
                 "length": "IN_1_25"
             },
             "on": [
+                "Crossbar.right1#22",
                 "Crossbar.right1#25",
-                "Crossbar.right1#28",
-                "Crossbar.right3#25",
-                "Crossbar.right3#28"
+                "Crossbar.right3#22",
+                "Crossbar.right3#25"
             ]
         },
         "Right Clamp Screw": {
@@ -624,15 +645,15 @@
         "Crossbar": {
             "shape": "tube",
             "stock": "TTB-0094",
-            "length": 18.5,
-            "at": [-9.25, -2.875, 43],
+            "length": 17,
+            "at": [-8.5, -2.875, 34.5],
             "zAxis": [0, 0, 1]
         },
         "Bottom Shaft": {
             "shape": "shaft",
             "stock": "TTB-0069",
-            "length": 18.8,
-            "at": [-9.4, -2.7434, 1.3937],
+            "length": 17.3,
+            "at": [-8.65, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "bore": 0.159,
@@ -648,7 +669,7 @@
                 "bore": "HEX_1_2",
                 "teeth": "T22_ALUMINUM"
             },
-            "at": [-7.525, -2.7434, 1.3937],
+            "at": [-6.775, -2.7434, 1.3937],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Bottom Shaft"]
@@ -666,7 +687,7 @@
                 "profile": "hex",
                 "across": 0.51
             },
-            "at": [-7.8313, -2.7434, 1.3937],
+            "at": [-7.0813, -2.7434, 1.3937],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Bottom Shaft"]
@@ -677,7 +698,7 @@
             "layers": [
                 {
                     "across": 0.7,
-                    "length": 7.46
+                    "length": 6.71
                 }
             ],
             "bore": {
@@ -697,7 +718,7 @@
                 "bore": "HEX_1_2",
                 "teeth": "T22_ALUMINUM"
             },
-            "at": [7.525, -2.7434, 1.3937],
+            "at": [6.775, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Bottom Shaft"]
@@ -715,7 +736,7 @@
                 "profile": "hex",
                 "across": 0.51
             },
-            "at": [7.8313, -2.7434, 1.3937],
+            "at": [7.0813, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Bottom Shaft"]
@@ -726,7 +747,7 @@
             "layers": [
                 {
                     "across": 0.7,
-                    "length": 7.46
+                    "length": 6.71
                 }
             ],
             "bore": {
@@ -741,8 +762,8 @@
         "Top Shaft": {
             "shape": "shaft",
             "stock": "TTB-0069",
-            "length": 16.635,
-            "at": [-8.3175, -2.75, 45.5],
+            "length": 15.135,
+            "at": [-7.5675, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "bore": 0.159,
@@ -757,7 +778,7 @@
                 "bore": "HEX_1_2",
                 "teeth": "T22_ALUMINUM"
             },
-            "at": [-7.525, -2.75, 45.5],
+            "at": [-6.775, -2.75, 37],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -775,7 +796,7 @@
                 "profile": "hex",
                 "across": 0.51
             },
-            "at": [-7.8313, -2.75, 45.5],
+            "at": [-7.0813, -2.75, 37],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -786,14 +807,14 @@
             "layers": [
                 {
                     "across": 0.7,
-                    "length": 7.46
+                    "length": 6.71
                 }
             ],
             "bore": {
                 "profile": "hex",
                 "across": 0.51
             },
-            "at": [-0.005, -2.75, 45.5],
+            "at": [-0.005, -2.75, 37],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -806,7 +827,7 @@
                 "bore": "HEX_1_2",
                 "teeth": "T22_ALUMINUM"
             },
-            "at": [7.525, -2.75, 45.5],
+            "at": [6.775, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -824,7 +845,7 @@
                 "profile": "hex",
                 "across": 0.51
             },
-            "at": [7.8313, -2.75, 45.5],
+            "at": [7.0813, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -835,14 +856,14 @@
             "layers": [
                 {
                     "across": 0.7,
-                    "length": 7.46
+                    "length": 6.71
                 }
             ],
             "bore": {
                 "profile": "hex",
                 "across": 0.51
             },
-            "at": [0.005, -2.75, 45.5],
+            "at": [0.005, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -1015,7 +1036,7 @@
             "check": "print-bore",
             "parts": ["Left Bottom Middle Spacer"],
             "why": "Only keeps the sprockets in place, and turns nothing",
-            "state": "100e4eb0"
+            "state": "0d9b196f"
         },
         {
             "check": "print-bore",
@@ -1027,7 +1048,7 @@
             "check": "print-bore",
             "parts": ["Right Bottom Middle Spacer"],
             "why": "Only keeps the sprockets in place, and turns nothing",
-            "state": "100e4eb0"
+            "state": "0d9b196f"
         },
         {
             "check": "print-bore",
@@ -1039,7 +1060,7 @@
             "check": "print-bore",
             "parts": ["Left Top Middle Spacer"],
             "why": "Only keeps the sprockets in place, and turns nothing",
-            "state": "100e4eb0"
+            "state": "0d9b196f"
         },
         {
             "check": "print-bore",
@@ -1051,7 +1072,7 @@
             "check": "print-bore",
             "parts": ["Right Top Middle Spacer"],
             "why": "Only keeps the sprockets in place, and turns nothing",
-            "state": "100e4eb0"
+            "state": "0d9b196f"
         }
     ]
 }

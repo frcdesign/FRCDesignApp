@@ -1018,10 +1018,11 @@ export function connectionsOf(plate: Ribbed): Connection[] {
     const { loops, holes, wall, tab, rib } = plate;
     const found: Connection[] = [];
     for (const hole of [...holes].sort((a, b) => b.radius - a.radius)) {
-        // A small hole beside a large one, or beside its pair, is part of it
+        // One inside another, such as a motor's bore, is part of it, and so is a small one beside a large one or its pair
         const { center, radius } = hole;
         const own = found.find((each) => {
             const apart = distance(each.at, center) - each.radius - radius;
+            if (apart <= -2 * radius + SAME) return true;
             return radius < each.radius / 2
                 ? apart < tab
                 : each.radius < 2 * tab && apart < 2 * tab;

@@ -23,14 +23,19 @@ function each(
  * Every part of an assembly in one mesh, in meters as `render` takes it. What's see-through is a highlight, the only thing
  * `render` blends.
  */
-export function posedMesh({ parts, placed }: Assembly, pose: string): PartMesh {
+export function posedMesh(
+    { parts, placed, isLeftOut }: Assembly,
+    pose: string
+): PartMesh {
     const frames = placed(pose);
     const primitives: Primitive[] = [];
     const edges: Vec3[][] = [];
     const clear: Highlights = { primitives: [], lines: [], occluded: true };
     const least: Vec3 = [Infinity, Infinity, Infinity];
     const most: Vec3 = [-Infinity, -Infinity, -Infinity];
-    parts.forEach(({ model }, i) => {
+    parts.forEach((part, i) => {
+        if (isLeftOut(part, pose)) return;
+        const { model } = part;
         const at = frames[i];
         const inMeters: Frame = {
             ...at,

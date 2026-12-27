@@ -24,6 +24,8 @@ const name = z
         /^[A-Z0-9]\w*( [A-Z0-9]\w*)*$/,
         "names are capitalized words with no hyphens, like Left Rail"
     );
+/** `start` is already there, and can only leave things out. */
+const poseName = z.union([z.literal("start"), name]);
 /** A hole's or connector's. */
 const word = z
     .string()
@@ -617,8 +619,16 @@ const assemblyFile = z.strictObject({
     parts: z.record(name, entry),
     /** Parts listed together, by what to call them. It moves and holds nothing. */
     folders: z.record(name, z.array(z.string()).min(1)).optional(),
-    /** How far each part that moves has gone, a slide in `units` and a turn in degrees. All 0 in `start`. */
-    poses: z.record(name, z.record(z.string(), z.number())).optional(),
+    /**
+     * How far each part that moves has gone, a slide in `units` and a turn in degrees. All 0 in `start`. `false` leaves a
+     * game piece, or an assembly of them, out of it.
+     */
+    poses: z
+        .record(
+            poseName,
+            z.record(z.string(), z.union([z.number(), z.literal(false)]))
+        )
+        .optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** What's wired to what: each list is parts wired one to the next. */

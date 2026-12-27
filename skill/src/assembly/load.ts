@@ -134,6 +134,8 @@ export interface Assembly {
     poses: string[];
     /** Where each of `parts` is in a pose. */
     placed: (pose: string) => Frame[];
+    /** Whether a pose leaves a game piece out. */
+    isLeftOut: (part: Part, pose: string) => boolean;
     /** Where they are with entries moved this far, and nothing else. */
     placedAt: (amounts: Record<string, number>) => Frame[];
 }
@@ -256,7 +258,7 @@ export class Loader {
         const placed = (pose: string): Frame[] => {
             let found = known.get(pose);
             if (found === undefined) {
-                found = placedAt(file.poses?.[pose] ?? {});
+                found = placedAt(movedIn(file, pose));
                 known.set(pose, found);
             }
             return found;
@@ -271,6 +273,10 @@ export class Loader {
             assemblies,
             poses,
             placed,
+            isLeftOut: ({ entry }, pose) =>
+                Object.entries(file.poses?.[pose] ?? {}).some(
+                    ([id, amount]) => amount === false && isIn(entry.id, id)
+                ),
             placedAt
         };
     }
@@ -733,13 +739,42 @@ function fastenerKind(part: string): FastenerKind | undefined {
     }
 }
 
+/** Whether an entry is this one, or in it. */
+function isIn(id: string, outer: string): boolean {
+    return id === outer || id.startsWith(`${outer}/`);
+}
+
+function movedIn(file: AssemblyFile, pose: string): Record<string, number> {
+    return Object.fromEntries(
+        Object.entries(file.poses?.[pose] ?? {}).flatMap(([id, amount]) =>
+            amount === false ? [] : [[id, amount]]
+        )
+    );
+}
+
 function checkPoses(file: AssemblyFile, entries: Map<string, Entry>): void {
     for (const [pose, amounts] of Object.entries(file.poses ?? {})) {
-        for (const id of Object.keys(amounts)) {
+        for (const [id, amount] of Object.entries(amounts)) {
             const entry = entries.get(id);
             if (entry === undefined) {
                 throw new PartsError(
                     `Pose ${pose} moves ${id}, which isn't a part`
+                );
+            }
+            if (amount === false) {
+                const inside = [...entries.values()].filter(
+                    (each) => each.model && isIn(each.id, id)
+                );
+                if (inside.every((each) => isGamePiece({ entry: each }))) {
+                    continue;
+                }
+                throw new PartsError(
+                    `Pose ${pose} leaves out ${id}, which isn't a game piece`
+                );
+            }
+            if (pose === "start") {
+                throw new PartsError(
+                    `Pose start moves ${id}, but everything is at 0 in it`
                 );
             }
             if (entry.entry.moves === undefined) {

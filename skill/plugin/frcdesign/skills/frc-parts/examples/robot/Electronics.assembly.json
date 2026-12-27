@@ -52,43 +52,52 @@
                 "breaker": {
                     "at": [
                         [-13.5, -0.5],
-                        [-13.5, 0.5]
+                        [-13.5, 0]
                     ],
                     "diameter": 0.201
                 },
                 "tray": {
                     "at": [
-                        [-3.93, 6.5],
-                        [3.93, 6.5],
-                        [-3.93, 11.7],
-                        [3.93, 11.7]
+                        [-3.93, 10.3],
+                        [3.93, 10.3],
+                        [-3.93, 12.4],
+                        [3.93, 12.4]
                     ],
                     "diameter": 0.201
                 },
                 "hub": {
                     "at": [
-                        [-2, -5.75],
-                        [2, -5.75],
-                        [-2, 2.75],
-                        [2, 2.75]
+                        [-4.25, 4.35],
+                        [4.25, 4.35],
+                        [-4.25, 8.35],
+                        [4.25, 8.35]
                     ],
                     "diameter": 0.201
                 },
                 "controller": {
                     "at": [
-                        [4.94, -3.52],
-                        [7.46, -3.52],
-                        [4.94, 1.52],
-                        [7.46, 1.52]
+                        [4.34, -7.119999999999999],
+                        [6.859999999999999, -7.119999999999999],
+                        [4.34, -2.0799999999999996],
+                        [6.859999999999999, -2.0799999999999996]
                     ],
                     "diameter": 0.177
                 },
                 "imu": {
                     "at": [
-                        [-0.57, 0.57],
-                        [0.57, -0.57]
+                        [-0.57, -0.43000000000000005],
+                        [0.57, -1.5699999999999998]
                     ],
                     "diameter": 0.125
+                },
+                "elevator": {
+                    "at": [
+                        [-11.5, 0.5],
+                        [-11.5, 1.5],
+                        [11.5, 0.5],
+                        [11.5, 1.5]
+                    ],
+                    "diameter": 0.201
                 }
             },
             "cutouts": [
@@ -103,21 +112,39 @@
                 },
                 {
                     "outline": [
-                        [-3.71, 8.05],
-                        [-3.49, 8.05],
-                        [-3.49, 9.15],
-                        [-3.71, 9.15]
+                        [-3.71, 11.42],
+                        [-3.49, 11.42],
+                        [-3.49, 12.58],
+                        [-3.71, 12.58]
                     ],
                     "corner": 0.1
                 },
                 {
                     "outline": [
-                        [3.49, 8.05],
-                        [3.71, 8.05],
-                        [3.71, 9.15],
-                        [3.49, 9.15]
+                        [3.49, 11.42],
+                        [3.71, 11.42],
+                        [3.71, 12.58],
+                        [3.49, 12.58]
                     ],
                     "corner": 0.1
+                },
+                {
+                    "outline": [
+                        [-10.29, -0.12],
+                        [-7.21, -0.12],
+                        [-7.21, 4.62],
+                        [-10.29, 4.62]
+                    ],
+                    "corner": 0.125
+                },
+                {
+                    "outline": [
+                        [7.21, -0.12],
+                        [10.29, -0.12],
+                        [10.29, 4.62],
+                        [7.21, 4.62]
+                    ],
+                    "corner": 0.125
                 }
             ],
             "lighten": {
@@ -136,29 +163,22 @@
             "corner": 0.25,
             "at": [0, 0, 0.09],
             "outline": [
-                [-4.2, 5.25],
-                [4.2, 5.25],
-                [4.2, 12.8],
-                [-4.2, 12.8]
-            ],
-            "cutouts": [
-                {
-                    "outline": [
-                        [-3.66, 5.79],
-                        [3.66, 5.79],
-                        [3.66, 12.41],
-                        [-3.66, 12.41]
-                    ],
-                    "corner": 0.125
-                }
+                [-4.2, 9.6],
+                [4.2, 9.6],
+                [4.2, 12.97],
+                [3.66, 12.97],
+                [3.66, 9.94],
+                [-3.66, 9.94],
+                [-3.66, 12.97],
+                [-4.2, 12.97]
             ],
             "holes": {
                 "pan": {
                     "at": [
-                        [-3.93, 6.5],
-                        [3.93, 6.5],
-                        [-3.93, 11.7],
-                        [3.93, 11.7]
+                        [-3.93, 10.3],
+                        [3.93, 10.3],
+                        [-3.93, 12.4],
+                        [3.93, 12.4]
                     ],
                     "diameter": 0.201
                 }
@@ -186,18 +206,16 @@
         },
         "Battery": {
             "partNumber": "ES17-12",
-            "at": [0, 12.4, 1.642],
-            "zAxis": [0, -1, 0],
-            "xAxis": [-1, 0, 0]
+            "at": [0, 11.5, 0.1]
         },
         "Battery Strap": {
             "shape": "tube",
-            "size": [7.25, 3.262],
+            "size": [7.25, 6.785],
             "wall": 0.05,
             "length": 1,
             "material": "webbing",
             "massLb": 0.1,
-            "at": [0, 8.1, 1.561],
+            "at": [0, 11.5, 3.3225],
             "xAxis": [0, 1, 0],
             "buy": {
                 "name": "1 in Wide Buckle Battery Strap",
@@ -209,7 +227,7 @@
         },
         "Pigeon": {
             "partNumber": "WCP-1521",
-            "at": [0, 0, 0.09],
+            "at": [0, -1, 0.09],
             "connectors": {
                 "mounts": {
                     "at": [
@@ -242,16 +260,16 @@
         "Hub Standoffs": {
             "shape": "shaft",
             "profile": "round",
-            "across": 0.5,
+            "across": 0.375,
             "bore": 0.201,
-            "length": 1,
+            "length": 2,
             "material": "aluminum",
             "on": "Belly Pan.hub"
         },
         "Power Distribution Hub": {
             "partNumber": "REV-11-1850",
-            "at": [0, -1.5, 1.09],
-            "turn": 180,
+            "at": [0, 6.35, 2.09],
+            "turn": -90,
             "connectors": {
                 "mounts": {
                     "at": [
@@ -270,7 +288,7 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_1_75",
+                "length": "IN_2_75",
                 "fullyThreaded": "false"
             },
             "on": "Power Distribution Hub.mounts"
@@ -286,7 +304,7 @@
         },
         "SystemCore": {
             "partNumber": "am-6000",
-            "at": [6.2, -1, 0.09],
+            "at": [5.6, -4.6, 0.09],
             "turn": 90,
             "connectors": {
                 "mounts": {
@@ -323,6 +341,17 @@
             "partNumber": "WCP-1538",
             "at": [-8.4, -4, 0.09],
             "fixedTo": ["Belly Pan"]
+        },
+        "Left Elevator Controller": {
+            "partNumber": "REV-11-2158",
+            "at": [-6.3, 6.4, 0.09],
+            "turn": 180,
+            "fixedTo": ["Belly Pan"]
+        },
+        "Right Elevator Controller": {
+            "partNumber": "REV-11-2158",
+            "at": [6.3, 6.4, 0.09],
+            "fixedTo": ["Belly Pan"]
         }
     },
     "folders": {
@@ -331,7 +360,9 @@
             "Battery Tray",
             "Battery Strap",
             "Power Distribution Hub",
-            "Hub Standoffs"
+            "Hub Standoffs",
+            "Left Elevator Controller",
+            "Right Elevator Controller"
         ],
         "Control": ["SystemCore", "Robot Radio", "Pigeon"]
     },
@@ -339,18 +370,15 @@
         ["Battery", "Power Distribution Hub"],
         ["Power Distribution Hub", "SystemCore"],
         ["Power Distribution Hub", "Robot Radio"],
-        ["Power Distribution Hub", "Pigeon"]
+        ["Power Distribution Hub", "Pigeon"],
+        ["Power Distribution Hub", "Left Elevator Controller"],
+        ["Power Distribution Hub", "Right Elevator Controller"]
     ],
     "accept": [
         {
-            "check": "tool-access",
-            "parts": ["Pigeon Screws#1", "Power Distribution Hub"],
-            "why": "The IMU goes on the pan before the hub goes over it"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Pigeon Screws#2", "Power Distribution Hub"],
-            "why": "The IMU goes on the pan before the hub goes over it"
+            "check": "wire-room",
+            "parts": ["Power Distribution Hub", "Battery"],
+            "why": "Its wires on that side turn up in front of the battery"
         }
     ]
 }

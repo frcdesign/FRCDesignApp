@@ -1,0 +1,380 @@
+{
+    "format": 1,
+    "name": "Arm Gearbox",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    [
+                        "pivot",
+                        "second",
+                        "first",
+                        "motor",
+                        "standoffs",
+                        "encoder",
+                        "rail"
+                    ]
+                ]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 5.45],
+                    "diameter": 1.8504
+                },
+                "second": {
+                    "at": [-0.95, 3.4104],
+                    "diameter": 1.125
+                },
+                "first": {
+                    "at": [0.75, 2.8188],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [-1.55, 1.55],
+                        [1.6, 1.35],
+                        [2.12, 5.3],
+                        [-2.12, 5.3]
+                    ],
+                    "diameter": 0.201
+                },
+                "rail": {
+                    "at": [
+                        [-0.5, 7.5],
+                        [0.5, 7.5],
+                        [-0.5, 0],
+                        [0.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "encoder": {
+                    "at": [
+                        [-1.3077, 4.3443],
+                        [-0.5923, 2.4765]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "motors": {
+                "motor": {
+                    "motor": "KRAKEN_X44",
+                    "at": [-0.1089, 1.41],
+                    "bore": 0.76,
+                    "screws": [150, 240, 330]
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            }
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    [
+                        "pivot",
+                        "second",
+                        "first",
+                        "motor",
+                        "standoffs",
+                        "encoder",
+                        "rail"
+                    ]
+                ]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 5.45],
+                    "diameter": 1.8504
+                },
+                "second": {
+                    "at": [-0.95, 3.4104],
+                    "diameter": 1.125
+                },
+                "first": {
+                    "at": [0.75, 2.8188],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [-1.55, 1.55],
+                        [1.6, 1.35],
+                        [2.12, 5.3],
+                        [-2.12, 5.3]
+                    ],
+                    "diameter": 0.201
+                },
+                "rail": {
+                    "at": [
+                        [-0.5, 7.5],
+                        [0.5, 7.5],
+                        [-0.5, 0],
+                        [0.5, 0]
+                    ],
+                    "diameter": 0.4
+                },
+                "encoder": {
+                    "at": [
+                        [-1.3077, 4.3443],
+                        [-0.5923, 2.4765]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "motors": {
+                "motor": {
+                    "motor": "KRAKEN_X44",
+                    "at": [-0.1089, 1.41],
+                    "bore": 0.76,
+                    "screws": [150, 240, 330]
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "at": [0, 0, 2]
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 1.75,
+            "material": "aluminum",
+            "on": "Back Plate.standoffs"
+        },
+        "Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Front Plate.standoffs"
+        },
+        "Standoff Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.standoffs.back"
+        },
+        "Arm Motor": {
+            "part": "blockMotors/blockMotor",
+            "choices": {
+                "motor": "KRAKEN_X44",
+                "powerpoleBoard": "false",
+                "spacer": "false",
+                "hasPinion": "false",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "on": "Back Plate.motor.back",
+            "flip": true
+        },
+        "Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Back Plate.motorScrews"
+        },
+        "Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Back Plate.first",
+                "Front Plate.first.back",
+                "Back Plate.second",
+                "Front Plate.second.back"
+            ]
+        },
+        "Pivot Bearings": {
+            "partNumber": "WCP-1471",
+            "on": ["Back Plate.pivot", "Front Plate.pivot.back"]
+        },
+        "First Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.25,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [0.75, 2.8188, 0]
+        },
+        "Second Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.855,
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20",
+            "at": [-0.95, 3.4104, -0.605]
+        },
+        "First Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.53,
+            "material": "polycarbonate",
+            "on": "First Shaft",
+            "at": [0, 0, 1.405],
+            "fixedTo": ["First Shaft"]
+        },
+        "Second Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.57,
+            "material": "polycarbonate",
+            "on": "Second Shaft",
+            "at": [0, 0, 0.925],
+            "fixedTo": ["Second Shaft"]
+        },
+        "Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": [
+                "First Shaft.start",
+                "First Shaft.end",
+                "Second Shaft.start",
+                "Second Shaft.end"
+            ]
+        },
+        "Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Shaft Washers.top"
+        },
+        "Motor Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "SPLINE_XS",
+                "teeth": "T12_STEEL"
+            },
+            "on": "Arm Motor",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["Arm Motor"]
+        },
+        "First Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T54_ALUMINUM"
+            },
+            "on": "First Shaft",
+            "at": [0, 0, 0.63],
+            "fixedTo": ["First Shaft"]
+        },
+        "Second Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T18_STEEL"
+            },
+            "on": "First Shaft",
+            "at": [0, 0, 1.15],
+            "fixedTo": ["First Shaft"]
+        },
+        "Second Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T54_ALUMINUM"
+            },
+            "on": "Second Shaft",
+            "at": [0, 0, 1.755],
+            "fixedTo": ["Second Shaft"]
+        },
+        "Third Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T18_STEEL"
+            },
+            "on": "Second Shaft",
+            "at": [0, 0, 2.275],
+            "fixedTo": ["Second Shaft"]
+        }
+    },
+    "folders": {
+        "Gears": [
+            "Motor Pinion",
+            "First Gear",
+            "Second Pinion",
+            "Second Gear",
+            "Third Pinion"
+        ],
+        "Bearings": ["Shaft Bearings", "Pivot Bearings"]
+    },
+    "accept": [
+        {
+            "check": "bearing-retention",
+            "parts": ["Pivot Bearings#1", "Pivot Bearings#2"],
+            "why": "Their flanges are inside the plates, so what's between them on the shaft keeps them in",
+            "state": "689b4773"
+        },
+        {
+            "check": "plate-round",
+            "parts": ["Back Plate"],
+            "why": "Its bolts have to miss the screws for the elevator's cables beside them",
+            "state": "e37b1988"
+        },
+        {
+            "check": "plate-round",
+            "parts": ["Front Plate"],
+            "why": "Its bolts have to miss the screws for the elevator's cables beside them",
+            "state": "3339ec5b"
+        }
+    ]
+}

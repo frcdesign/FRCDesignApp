@@ -22,7 +22,9 @@ export function describe(
 ): object {
     checkPose(assembly, pose);
     const frames = assembly.placed(pose);
-    const parts = assembly.parts.map((part, i) => ({ part, at: frames[i] }));
+    const parts = assembly.parts
+        .map((part, i) => ({ part, at: frames[i] }))
+        .filter(({ part }) => !assembly.isLeftOut(part, pose));
     const shown = only
         ? parts.filter(({ part }) => part.id === only || part.entry.id === only)
         : parts;

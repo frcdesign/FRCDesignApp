@@ -1,0 +1,283 @@
+{
+    "format": 1,
+    "name": "Arm",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Pivot Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-2022",
+            "length": 4.02,
+            "at": [0, 0, 0.03]
+        },
+        "Pivot Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HXL",
+                "teeth": "T72_ALUMINUM"
+            },
+            "on": "Pivot Shaft",
+            "at": [0, 0, 1.64],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Shaft Collar": {
+            "part": "shaftHardware/collar",
+            "choices": {
+                "outside": "OD_2"
+            },
+            "on": "Pivot Shaft",
+            "at": [0, 0, 0.53],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Gear Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.6,
+            "bore": 1.4,
+            "length": 0.608,
+            "material": "PETG",
+            "category": "print",
+            "on": "Pivot Shaft",
+            "at": [0, 0, 0.781],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Front Gear Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.6,
+            "bore": 1.4,
+            "length": 0.02,
+            "material": "aluminum",
+            "on": "Pivot Shaft",
+            "at": [0, 0, 1.8905],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Arm Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.6,
+            "bore": 1.4,
+            "length": 0.328,
+            "material": "PETG",
+            "category": "print",
+            "on": "Pivot Shaft",
+            "at": [0, 0, 2.189],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [["pivot", "clamp", [0, 0, 1.4], "tube"]]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 1.42
+                },
+                "clamp": {
+                    "at": [
+                        [0.5, 0.866],
+                        [0, 1],
+                        [-0.5, 0.866],
+                        [-0.5, -0.866],
+                        [0, -1],
+                        [0.5, -0.866]
+                    ],
+                    "diameter": 0.201
+                },
+                "tube": {
+                    "at": [
+                        [-0.5, 1.9],
+                        [0.5, 1.9],
+                        [-0.5, 4.4],
+                        [0.5, 4.4]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "at": [0, 0, 2.55]
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [["pivot", "clamp", [0, 0, 1.4], "tube"]]
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 1.42
+                },
+                "clamp": {
+                    "at": [
+                        [0.5, 0.866],
+                        [0, 1],
+                        [-0.5, 0.866],
+                        [-0.5, -0.866],
+                        [0, -1],
+                        [0.5, -0.866]
+                    ],
+                    "diameter": 0.201
+                },
+                "tube": {
+                    "at": [
+                        [-0.5, 1.9],
+                        [0.5, 1.9],
+                        [-0.5, 4.4],
+                        [0.5, 4.4]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "at": [0, 0, 3.8]
+        },
+        "Back Collar": {
+            "partNumber": "WCP-2208",
+            "on": "Pivot Shaft",
+            "at": [0, 0, 3.02],
+            "fixedTo": ["Pivot Shaft"]
+        },
+        "Front Collar": {
+            "partNumber": "WCP-2208",
+            "on": "Pivot Shaft",
+            "at": [0, 0, 3.52],
+            "fixedTo": ["Pivot Shaft"],
+            "flip": true
+        },
+        "Collar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": ["Back Plate.clamp.back", "Front Plate.clamp"]
+        },
+        "Tube": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 12.5,
+            "firstHole": 0.5,
+            "at": [0, 1.4, 3.3],
+            "xAxis": [0, 1, 0],
+            "zAxis": [1, 0, 0]
+        },
+        "Tube Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": "Back Plate.tube.back"
+        },
+        "Tube Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Front Plate.tube"
+        },
+        "Claw": {
+            "assembly": "Claw.assembly.json"
+        },
+        "Claw Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 0.0625,
+            "material": "aluminum",
+            "on": ["Claw/Left Plate.tube", "Claw/Right Plate.tube.back"]
+        },
+        "Claw Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_3"
+            },
+            "on": "Claw/Right Plate.tube"
+        },
+        "Claw Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Claw/Left Plate.tube.back"
+        }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Collar Screws#1", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Collar Screws#2", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Collar Screws#3", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Collar Screws#4", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Collar Screws#5", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Collar Screws#6", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Tube Screws#1", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Tube Screws#2", "Pivot Gear"],
+            "why": "The arm goes together before its shaft goes through the gearbox"
+        }
+    ]
+}
