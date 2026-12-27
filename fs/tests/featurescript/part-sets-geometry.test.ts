@@ -32,7 +32,8 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+    const refs = [...(await partSetStudios(config, "bearings")), ...(await partSetStudios(config, "fasteners"))];
+    studios = new Map(refs.map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
 }, 60_000);
 
 /** Its diameter (the largest size, twice) and its width, smallest. */
@@ -55,29 +56,28 @@ it.each([
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
 
+// Each vendor's STEP file's length and head diameter in millimeters. Their modeled threads take seconds each to measure
 it.each([
-    ["IN_1_4", "STANDARD", "NO_10_24", "IN_1", "91259A542"],
-    ["IN_1_4", "STANDARD", "NO_10_32", "IN_0_375", "94361A112"],
-    ["IN_1_4", "LOW", "NO_10_24", "IN_0_25", "94328A911"],
-    ["IN_1_4", "ULTRA_LOW", "NO_10_24", "IN_0_25", "90969A110"],
-    ["IN_3_8", "STANDARD", "IN_5_16_18", "IN_1", "91259A624"],
-    ["IN_3_8", "LOW", "IN_5_16_18", "IN_0_375", "94328A962"],
-    ["IN_3_8", "ULTRA_LOW", "IN_5_16_18", "IN_0_25", "90969A280"],
-    ["IN_1_4", "STANDARD", "QUARTER_20", "IN_0_375", "REV-29-1237"]
-])("a shoulder screw measures its vendor's model (%s %s %s %s, %s)", async (diameter, head, thread, length, partNumber) => {
-    const ref = (await partSetStudios(config, "fasteners")).find(({ studio }) => studio.name === "shoulderScrew")!;
+    ["IN_1_4", "STANDARD", "NO_10_24", "IN_1", "91259A542", 39.6875, 9.525],
+    ["IN_1_4", "STANDARD", "NO_10_32", "IN_0_375", "94361A112", 18.2626, 9.525],
+    ["IN_1_4", "LOW", "NO_10_24", "IN_0_25", "94328A911", 19.05, 9.525],
+    ["IN_1_4", "ULTRA_LOW", "NO_10_24", "IN_0_25", "90969A110", 17.4625, 9.525],
+    ["IN_3_8", "STANDARD", "IN_5_16_18", "IN_1", "91259A624", 44.45, 14.2875],
+    ["IN_3_8", "LOW", "IN_5_16_18", "IN_0_375", "94328A962", 26.5906, 14.2875],
+    ["IN_3_8", "ULTRA_LOW", "IN_5_16_18", "IN_0_25", "90969A280", 21.0344, 14.2875],
+    ["IN_1_4", "STANDARD", "QUARTER_20", "IN_0_375", "REV-29-1237", 23.8125, 9.525]
+])("a shoulder screw measures its vendor's model (%s %s %s %s, %s)", (diameter, head, thread, length, partNumber, overall, headDiameter) => {
+    const ref = studios.get("fasteners/shoulderScrew")!;
     const vendor = partNumber.startsWith("REV") ? "REV" : "MCMASTER";
     const model = build(evaluator, ref, configuration(ref.studio, { vendor, diameter, head, thread, length }));
     const [lo, hi] = model.solids.bounds(model.parts().map((body) => body.shape!.solid!));
-    const [overall, headDiameter] = diameterAndWidth((await readStep(fs.readFileSync(join(config.codeDir, "fasteners", "vendor", `${partNumber}.STEP`)))).bounds);
     expect(Math.abs(hi[2] - lo[2] - overall / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[0] - lo[0] - headDiameter / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
 
-it("draws a screw's cosmetic thread as far up its shank as it's threaded, and a nut's in its bore", async () => {
-    const fasteners = await partSetStudios(config, "fasteners");
+it("draws a screw's cosmetic thread as far up its shank as it's threaded, and a nut's in its bore", () => {
     const mesh = (name: string, choices: Record<string, string>) => {
-        const ref = fasteners.find((each) => each.studio.name === name)!;
+        const ref = studios.get(`fasteners/${name}`)!;
         return meshPart(build(evaluator, ref, configuration(ref.studio, { size: "NO_10_32", ...choices })));
     };
     const screw = mesh("screw", { head: "SOCKET", length: "IN_3" });

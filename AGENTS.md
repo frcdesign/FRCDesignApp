@@ -110,7 +110,10 @@ it current.
   need bindings. Everything else runs in Node, and `*.test.tsx` in jsdom.
 - Every test passes alone and in any order. Tests run shuffled: reproduce with
   `--sequence.seed=<seed>`. Clean up what a test leaves running in `afterEach`.
-- Add cases to an existing file; starting a file costs more than its tests.
+- Add cases to an existing file; starting a file costs more than its tests. Split
+  one only once it takes over a minute, as a file never runs in parallel.
+- Building a part takes seconds. Build a configuration once per file, and compare
+  with a vendor's measurements written down rather than reading its STEP file.
 - Component tests use `renderWithProviders` and `setQueryData`, and check what a
   person does and sees.
 - A rule whose breaking would lose data or break someone's document gets a test,

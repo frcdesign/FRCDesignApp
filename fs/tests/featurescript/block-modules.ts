@@ -42,7 +42,7 @@ export interface BlockModule {
     mateConnectors: { origin: Vec3; z: Vec3 }[];
 }
 
-/** Sets a test file up to build `studio`'s configurations, each checked to be one solid. */
+/** Sets a test file up to build `studio`'s configurations, each once, checked to be one solid. */
 export function blockModuleBuilder(partSet: string, studio: string): (choices: Record<string, string>) => BlockModule {
     let evaluator: Evaluator;
     let ref: StudioRef;
@@ -54,13 +54,18 @@ export function blockModuleBuilder(partSet: string, studio: string): (choices: R
     }, 60_000);
 
     const inches = (point: Vec3): Vec3 => point.map((value) => value / INCH) as Vec3;
+    const measured = new Map<string, BlockModule>();
     return (choices) => {
-        const model = build(evaluator, ref, configuration(ref.studio, choices));
+        const combination = configuration(ref.studio, choices);
+        const key = JSON.stringify(combination);
+        const known = measured.get(key);
+        if (known) return known;
+        const model = build(evaluator, ref, combination);
         expect(model.parts()).toHaveLength(1);
         const part = model.parts()[0]!;
         const solid = part.shape!.solid!;
         const [lo, hi] = model.solids.bounds([solid]);
-        return {
+        const module: BlockModule = {
             lo: inches(lo),
             hi: inches(hi),
             volume: model.solids.volume(solid).volume / INCH ** 3,
@@ -69,6 +74,9 @@ export function blockModuleBuilder(partSet: string, studio: string): (choices: R
             holes: expectHolesMarked(model),
             mateConnectors: model.mateConnectors().map(({ coordSystem }) => ({ origin: inches(coordSystem![0]), z: coordSystem![2] }))
         };
+        model.solids.dispose();
+        measured.set(key, module);
+        return module;
     };
 }
 
