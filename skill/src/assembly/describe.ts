@@ -1,6 +1,6 @@
 import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
-import { categoryOf, modificationOf } from "./category.ts";
+import { categoryOf, isSpringStrip, modificationOf } from "./category.ts";
 import { isLaterLink, isLink } from "./energy-chains.ts";
 import type { Units } from "./file.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
@@ -138,7 +138,7 @@ export function billOfMaterials(assembly: Assembly): Bill {
     const { parts } = withoutPieces(assembly);
     const lines = new Map<string, { line: Line; part: Part }>();
     for (const part of parts) {
-        if (isLaterLink(part)) continue;
+        if (isLaterLink(part) || isSpringStrip(part)) continue;
         const { entry } = part;
         const { model } = part;
         const modified = modificationOf(part);

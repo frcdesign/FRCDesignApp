@@ -135,7 +135,9 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Use prepunched tube. Its holes fit most parts, and let you move things later.",
             "Where a tube ends at a plate, put a tube plug in its end and screw through the plate into it. It's quick, square and stiff, and comes apart.",
             "A tube with a plug in each end, across between two plates, keeps them square and is somewhere to mount things.",
-            "Don't clamp both walls of thin tube without something inside: a plug, a block or a spacer."
+            "Leave a plug out where every screw into it goes through the tube's side. A short 3D printed block in the tube's end, with screws through it into nuts, does the same job and is cheaper and lighter.",
+            "A screw straight through both walls is fine for most things. To tighten it hard on thin tube, make its hole in the near wall big enough for the head to clamp the far one, or put a short printed block in the tube's end.",
+            "Don't put a block in the middle of a tube, or run one along it. It's hard to put there, and adds weight for little."
         ]
     }
 };
@@ -146,6 +148,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     balance: "simple",
     battery: "electronics",
     "bearing-retention": "bearings",
+    "crush-block": "tubes",
     "custom-tube": "tubes",
     imu: "electronics",
     "outside-frame": "outside-frame",
@@ -165,7 +168,6 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "through-screw": "simple",
     "thin-jackshaft": "arm-drives",
     "loose-plug": "tubes",
-    "tube-crush": "tubes",
     "tube-plug": "tubes",
     "upright-electronics": "electronics",
     "wire-room": "electronics"

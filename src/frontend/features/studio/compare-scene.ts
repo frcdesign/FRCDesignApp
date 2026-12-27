@@ -199,6 +199,9 @@ function withMotion(
             if ("chain" in place) {
                 return { ...place, chain: bothIn(place.chain) };
             }
+            if ("strip" in place) {
+                return { ...place, strip: bothIn(place.strip) };
+            }
             if ("run" in place) return { run: bothIn(place.run) };
             return heldIn(place);
         }

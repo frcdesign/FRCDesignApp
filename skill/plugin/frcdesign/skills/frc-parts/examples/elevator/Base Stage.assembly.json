@@ -10,7 +10,20 @@
             "length": 26,
             "at": [-13.0, 0, 0.5],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.5
+            "firstHole": 0.5,
+            "holes": {
+                "uprights": {
+                    "face": "-y",
+                    "at": [
+                        [6.5, -0.5],
+                        [6.5, 0.5],
+                        [19.5, -0.5],
+                        [19.5, 0.5]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            }
         },
         "Left Rail Plug": {
             "part": "tubePlugs/tubePlug",
@@ -32,6 +45,16 @@
             "on": "Bottom Rail.end",
             "turn": 90
         },
+        "Upright Plugs": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "on": ["Left Upright.start", "Right Upright.start"],
+            "turn": 90
+        },
         "Crossbar": {
             "shape": "tube",
             "stock": "WCP-0895",
@@ -47,17 +70,20 @@
             "at": [-6.5, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
-            "firstHole": 0.5
-        },
-        "Left Upright Plug": {
-            "part": "tubePlugs/tubePlug",
-            "choices": {
-                "vendor": "WCP",
-                "dimensions": "TUBE_2X1",
-                "wall": "WALL_1_16"
-            },
-            "on": ["Left Upright.start", "Left Upright.end"],
-            "turn": 90
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "+z",
+                    "at": [
+                        [30.5, 0],
+                        [31.5, 0],
+                        [33, 0],
+                        [34, 0]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            }
         },
         "Left Bottom Front Gusset": {
             "part": "elevatorHardware/elevatorHardware",
@@ -154,9 +180,44 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_1_5"
             },
             "on": ["Left Bearing Block.holes#1", "Left Bearing Block.holes#3"]
+        },
+        "Left Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Upright.right1#76", "Left Upright.right3#76"]
+        },
+        "Left End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.9325, -0.4],
+                [0.9325, -0.4],
+                [0.9325, 0.4],
+                [-0.9325, 0.4]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-0.5, -0.1],
+                        [0.5, -0.1]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-6.9325, 0, 39.1],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
         },
         "Left Top Bearing Plate": {
             "part": "elevatorHardware/elevatorHardware",
@@ -283,16 +344,6 @@
             "flip": true,
             "fixedTo": ["Left Planetary"]
         },
-        "Left Crossbar Plug": {
-            "part": "tubePlugs/tubePlug",
-            "choices": {
-                "vendor": "WCP",
-                "dimensions": "TUBE_2X1",
-                "wall": "WALL_1_16"
-            },
-            "on": "Crossbar.start",
-            "turn": 90
-        },
         "Left Crossbar Spacer": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
@@ -307,42 +358,27 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_4"
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
             },
-            "on": ["Left Upright.top1#66", "Left Upright.top1#68"]
+            "on": "Left Crossbar Spacer.bottom",
+            "at": [0, 0, 0.0625]
         },
-        "Left Upright Crush Block": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "color": "#4dd188",
-            "thickness": 1.865,
-            "outline": [
-                [-0.75, -0.4325],
-                [0.75, -0.4325],
-                [0.75, 0.4325],
-                [-0.75, 0.4325]
-            ],
-            "corner": 0.05,
-            "holes": {
-                "bolts": {
-                    "at": [
-                        [-0.5, 0],
-                        [0.5, 0]
-                    ],
-                    "diameter": 0.201
-                }
+        "Left Crossbar Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
             },
-            "at": [-6.5, 0.9325, 34.5],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1]
+            "on": ["Crossbar.right1#1", "Crossbar.right3#1"]
         },
         "Left Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "CLAMP_BASE"
             },
-            "at": [-2.75, -2.375, 34.5],
+            "at": [-3.25, -2.375, 34.5],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -364,10 +400,10 @@
                 "length": "IN_1_25"
             },
             "on": [
-                "Crossbar.right1#7",
-                "Crossbar.right1#10",
-                "Crossbar.right3#7",
-                "Crossbar.right3#10"
+                "Crossbar.right1#6",
+                "Crossbar.right1#9",
+                "Crossbar.right3#6",
+                "Crossbar.right3#9"
             ]
         },
         "Left Clamp Screw": {
@@ -381,45 +417,6 @@
             },
             "on": "Left Clamp Top.holes"
         },
-        "Left Crossbar Crush Block": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "color": "#4dd188",
-            "thickness": 0.865,
-            "outline": [
-                [-1.0, -0.9325],
-                [1.0, -0.9325],
-                [1.0, 0.9325],
-                [-1.0, 0.9325]
-            ],
-            "corner": 0.05,
-            "holes": {
-                "bolts": {
-                    "at": [
-                        [-0.75, -0.5],
-                        [-0.75, 0.5],
-                        [0.75, -0.5],
-                        [0.75, 0.5]
-                    ],
-                    "diameter": 0.201
-                }
-            },
-            "at": [-2.75, -2.4425, 34.5],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0],
-            "cutouts": [
-                {
-                    "outline": [
-                        [-0.4, -0.7],
-                        [0.4, -0.7],
-                        [0.4, 0.7],
-                        [-0.4, 0.7]
-                    ],
-                    "corner": 0.1
-                }
-            ]
-        },
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
@@ -427,17 +424,20 @@
             "at": [6.5, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.5
-        },
-        "Right Upright Plug": {
-            "part": "tubePlugs/tubePlug",
-            "choices": {
-                "vendor": "WCP",
-                "dimensions": "TUBE_2X1",
-                "wall": "WALL_1_16"
-            },
-            "on": ["Right Upright.start", "Right Upright.end"],
-            "turn": 90
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "-z",
+                    "at": [
+                        [30.5, 0],
+                        [31.5, 0],
+                        [33, 0],
+                        [34, 0]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            }
         },
         "Right Bottom Front Gusset": {
             "part": "elevatorHardware/elevatorHardware",
@@ -534,9 +534,44 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_1_5"
             },
             "on": ["Right Bearing Block.holes#1", "Right Bearing Block.holes#3"]
+        },
+        "Right Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Right Upright.right1#76", "Right Upright.right3#76"]
+        },
+        "Right End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.9325, -0.4],
+                [0.9325, -0.4],
+                [0.9325, 0.4],
+                [-0.9325, 0.4]
+            ],
+            "corner": 0.05,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-0.5, -0.1],
+                        [0.5, -0.1]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.0675, 0, 39.1],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
         },
         "Right Top Bearing Plate": {
             "part": "elevatorHardware/elevatorHardware",
@@ -603,9 +638,9 @@
             },
             "on": [
                 "Right Planetary Plate.holes#1",
-                "Right Planetary Plate.holes#5",
+                "Right Planetary Plate.holes#3",
                 "Right Planetary Plate.holes#11",
-                "Right Planetary Plate.holes#15",
+                "Right Planetary Plate.holes#13",
                 "Right Planetary Plate.holes#8"
             ]
         },
@@ -663,16 +698,6 @@
             "flip": true,
             "fixedTo": ["Right Planetary"]
         },
-        "Right Crossbar Plug": {
-            "part": "tubePlugs/tubePlug",
-            "choices": {
-                "vendor": "WCP",
-                "dimensions": "TUBE_2X1",
-                "wall": "WALL_1_16"
-            },
-            "on": "Crossbar.end",
-            "turn": 90
-        },
         "Right Crossbar Spacer": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
@@ -687,42 +712,27 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_4"
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
             },
-            "on": ["Right Upright.bottom1#66", "Right Upright.bottom1#68"]
+            "on": "Right Crossbar Spacer.bottom",
+            "at": [0, 0, 0.0625]
         },
-        "Right Upright Crush Block": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "color": "#4dd188",
-            "thickness": 1.865,
-            "outline": [
-                [-0.75, -0.4325],
-                [0.75, -0.4325],
-                [0.75, 0.4325],
-                [-0.75, 0.4325]
-            ],
-            "corner": 0.05,
-            "holes": {
-                "bolts": {
-                    "at": [
-                        [-0.5, 0],
-                        [0.5, 0]
-                    ],
-                    "diameter": 0.201
-                }
+        "Right Crossbar Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
             },
-            "at": [6.5, 0.9325, 34.5],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1]
+            "on": ["Crossbar.right1#27", "Crossbar.right3#27"]
         },
         "Right Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
             "choices": {
                 "hardwareType": "CLAMP_BASE"
             },
-            "at": [2.75, -2.375, 34.5],
+            "at": [3.25, -2.375, 34.5],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -744,10 +754,10 @@
                 "length": "IN_1_25"
             },
             "on": [
-                "Crossbar.right1#18",
-                "Crossbar.right1#21",
-                "Crossbar.right3#18",
-                "Crossbar.right3#21"
+                "Crossbar.right1#19",
+                "Crossbar.right1#22",
+                "Crossbar.right3#19",
+                "Crossbar.right3#22"
             ]
         },
         "Right Clamp Screw": {
@@ -760,45 +770,6 @@
                 "length": "IN_0_375"
             },
             "on": "Right Clamp Top.holes"
-        },
-        "Right Crossbar Crush Block": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "color": "#4dd188",
-            "thickness": 0.865,
-            "outline": [
-                [-1.0, -0.9325],
-                [1.0, -0.9325],
-                [1.0, 0.9325],
-                [-1.0, 0.9325]
-            ],
-            "corner": 0.05,
-            "holes": {
-                "bolts": {
-                    "at": [
-                        [-0.75, -0.5],
-                        [-0.75, 0.5],
-                        [0.75, -0.5],
-                        [0.75, 0.5]
-                    ],
-                    "diameter": 0.201
-                }
-            },
-            "at": [2.75, -2.4425, 34.5],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0],
-            "cutouts": [
-                {
-                    "outline": [
-                        [-0.4, -0.7],
-                        [0.4, -0.7],
-                        [0.4, 0.7],
-                        [-0.4, 0.7]
-                    ],
-                    "corner": 0.1
-                }
-            ]
         },
         "Bottom Shaft": {
             "shape": "shaft",
@@ -1099,6 +1070,54 @@
             "on": "Top Shaft.end",
             "at": [0, 0, 0.062]
         },
+        "Left Upright Back Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [-6.5, -0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
+        "Left Upright Front Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [-6.5, 0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
+        "Right Upright Back Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [6.5, -0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
+        "Right Upright Front Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [6.5, 0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
         "Chain Mount": {
             "shape": "plate",
             "thickness": 0.25,
@@ -1146,23 +1165,45 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Left Bearing Screw#1", "Left Top Sprocket"],
+            "parts": ["Left Bearing Screw", "Left Top Sprocket"],
             "why": "They go in before the shaft"
         },
         {
             "check": "tool-access",
-            "parts": ["Left Bearing Screw#2", "Left Top Sprocket"],
+            "parts": ["Right Bearing Screw", "Right Top Sprocket"],
             "why": "They go in before the shaft"
         },
         {
             "check": "tool-access",
-            "parts": ["Right Bearing Screw#1", "Right Top Sprocket"],
-            "why": "They go in before the shaft"
+            "parts": [
+                "Left Upright Back Screw",
+                "Left Bottom Front Gusset Rivet"
+            ],
+            "why": "They go in before the gussets and planetary plates"
         },
         {
             "check": "tool-access",
-            "parts": ["Right Bearing Screw#2", "Right Top Sprocket"],
-            "why": "They go in before the shaft"
+            "parts": [
+                "Left Upright Front Screw",
+                "Left Bottom Back Gusset Rivet"
+            ],
+            "why": "They go in before the gussets and planetary plates"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Right Upright Back Screw",
+                "Right Bottom Front Gusset Rivet"
+            ],
+            "why": "They go in before the gussets and planetary plates"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Right Upright Front Screw",
+                "Right Bottom Back Gusset Rivet"
+            ],
+            "why": "They go in before the gussets and planetary plates"
         },
         {
             "check": "chain-run",

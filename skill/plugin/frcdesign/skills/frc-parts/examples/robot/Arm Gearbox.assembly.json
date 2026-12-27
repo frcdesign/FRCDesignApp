@@ -42,42 +42,30 @@
                 },
                 "rail": {
                     "at": [
-                        [-0.25, 7.5],
-                        [0.25, 7.5],
-                        [-0.25, 0],
-                        [0.25, 0]
+                        [-0.5, 0],
+                        [0.5, 0]
                     ],
                     "diameter": 0.201
                 },
                 "uprights": {
                     "at": [
-                        [-3.49, 7.5],
-                        [3.49, 7.5],
-                        [-3.49, 0],
-                        [3.49, 0]
+                        [-3.49, 6.5],
+                        [3.49, 6.5],
+                        [-3.49, 1],
+                        [3.49, 1]
                     ],
                     "diameter": 0.201,
                     "wall": 0.13
                 },
                 "cams": {
                     "at": [
-                        [-1.25, 0],
-                        [1.25, 0],
-                        [-1.25, 7.5],
-                        [1.25, 7.5]
+                        [-1.5, 0],
+                        [1.5, 0],
+                        [-1.5, 7.5],
+                        [1.5, 7.5]
                     ],
                     "diameter": 0.4,
                     "wall": 0.2
-                },
-                "posts": {
-                    "at": [
-                        [-2.75, 0],
-                        [2.75, 0],
-                        [-2.75, 7.5],
-                        [2.75, 7.5]
-                    ],
-                    "diameter": 0.625,
-                    "wall": 0.16
                 },
                 "encoder": {
                     "at": [
@@ -86,6 +74,21 @@
                     ],
                     "diameter": 0.159,
                     "tap": "#10-32"
+                },
+                "plugs": {
+                    "at": [
+                        [-2.49, 7.5],
+                        [2.49, 7.5],
+                        [-2.49, 0],
+                        [2.49, 0]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.2
+                },
+                "spring": {
+                    "at": [0, 7.5],
+                    "diameter": 0.47,
+                    "wall": 0.2
                 }
             },
             "motors": {
@@ -110,7 +113,9 @@
                         "second",
                         "first",
                         "standoffs",
-                        [2.8435, 3.2673, 0.35]
+                        "cam",
+                        [2.458, 3.323, 0.35],
+                        [2.824, 3.27, 0.35]
                     ]
                 ]
             },
@@ -143,29 +148,34 @@
                     ],
                     "diameter": 0.201,
                     "countersink": 0.42
+                },
+                "cam": {
+                    "at": [3.1589, 3.2215],
+                    "diameter": 0.206,
+                    "countersink": 0.42
                 }
             },
             "cutouts": [
                 {
                     "outline": [
-                        [2.9925, 3.1112],
-                        [3.0444, 3.1139],
-                        [3.0912, 3.1362],
-                        [3.126, 3.1747],
-                        [3.1433, 3.2237],
-                        [3.1406, 3.2755],
-                        [3.1183, 3.3223],
-                        [3.0798, 3.3571],
-                        [3.0309, 3.3744],
-                        [2.6944, 3.4234],
-                        [2.6426, 3.4208],
-                        [2.5958, 3.3985],
-                        [2.561, 3.3599],
-                        [2.5437, 3.311],
-                        [2.5463, 3.2592],
-                        [2.5686, 3.2123],
-                        [2.6072, 3.1776],
-                        [2.6561, 3.1602]
+                        [2.8092, 3.1708],
+                        [2.8484, 3.1728],
+                        [2.8838, 3.1897],
+                        [2.91, 3.2188],
+                        [2.9231, 3.2558],
+                        [2.9211, 3.2949],
+                        [2.9042, 3.3303],
+                        [2.8751, 3.3566],
+                        [2.8381, 3.3697],
+                        [2.472, 3.4229],
+                        [2.4328, 3.4209],
+                        [2.3974, 3.404],
+                        [2.3712, 3.3749],
+                        [2.3581, 3.3379],
+                        [2.3601, 3.2987],
+                        [2.377, 3.2633],
+                        [2.4061, 3.2371],
+                        [2.4431, 3.224]
                     ]
                 }
             ]
@@ -367,7 +377,7 @@
             "shape": "shaft",
             "profile": "round",
             "across": 1.0,
-            "bore": 0.266,
+            "bore": 0.201,
             "length": 0.36,
             "material": "acetal",
             "at": [2.7247, 3.2846, 1.76]
@@ -376,7 +386,7 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.5,
-            "bore": 0.266,
+            "bore": 0.201,
             "length": 0.045,
             "material": "aluminum",
             "at": [2.7247, 3.2846, 1.7125]
@@ -385,21 +395,91 @@
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "QUARTER_20",
+                "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1"
+                "length": "IN_1_25"
             },
             "at": [2.7247, 3.2846, 2.12]
+        },
+        "Tensioner Cam": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "steel",
+            "massLb": 0.054,
+            "outline": [
+                [-0.493, -0.37],
+                [-0.416, -0.43],
+                [-0.329, -0.475],
+                [-0.238, -0.504],
+                [-0.143, -0.518],
+                [-0.049, -0.514],
+                [0.044, -0.493],
+                [0.129, -0.456],
+                [0.206, -0.403],
+                [0.27, -0.336],
+                [0.32, -0.259],
+                [0.351, -0.174],
+                [0.364, -0.084],
+                [0.357, 0.004],
+                [0.332, 0.088],
+                [0.286, 0.163],
+                [0.225, 0.225],
+                [0.152, 0.27],
+                [0.07, 0.294],
+                [-0.016, 0.294],
+                [-0.097, 0.272],
+                [-0.168, 0.225],
+                [-0.221, 0.161],
+                [-0.248, 0.082],
+                [-0.248, 0.0]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "at": [3.1589, 3.2215, 1.21],
+            "turn": 156.81,
+            "buy": {
+                "name": "WCP Cam",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0882",
+                "url": "https://wcproducts.com/products/wcp-0882"
+            }
+        },
+        "Cam Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "FLAT",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Front Plate.cam"
+        },
+        "Idler Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_04",
+                "finish": "BLACK"
+            },
+            "at": [2.7247, 3.2846, 1.21],
+            "flip": true
         },
         "Idler Nut": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "QUARTER_20",
+                "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "at": [2.7247, 3.2846, 1.46],
+            "at": [2.7247, 3.2846, 1.17],
             "flip": true
         }
     },
@@ -412,7 +492,10 @@
             "Chain Idler",
             "Idler Spacer",
             "Idler Screw",
-            "Idler Nut"
+            "Idler Washer",
+            "Idler Nut",
+            "Tensioner Cam",
+            "Cam Screw"
         ]
     },
     "accept": [
@@ -426,6 +509,22 @@
             "parts": ["Pivot Bearings#1", "Pivot Bearings#2"],
             "why": "The arm's collars keep them in",
             "state": "56612161"
+        },
+        {
+            "check": "plate-round",
+            "parts": ["Back Plate"],
+            "why": "Its corner goes around the carriage's holes, not the shaft",
+            "state": "6fbcc078"
+        },
+        {
+            "check": "single-screw",
+            "parts": ["Front Plate", "Tensioner Cam"],
+            "why": "The cam turns on it to tighten the chain"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Cam Screw", "Chain Idler", "Idler Spacer"],
+            "why": "It goes in before the idler"
         }
     ]
 }

@@ -1155,45 +1155,68 @@ describe("considering how it's made and put together", () => {
         ...more
     });
 
-    it("asks about a screw through both walls of a thin tube", () => {
-        expect(found(clamped(0.0625))).toEqual(["tube-crush Screw Tube"]);
-        expect(found(clamped(0.125))).toEqual([]);
-        const block = plate({
-            outline: [
-                [2, -0.8],
-                [4, -0.8],
-                [4, 0.8],
-                [2, 0.8]
-            ],
-            thickness: 0.875,
-            material: "PETG",
-            at: [0, 0, -0.4375],
-            fixedTo: ["Tube"],
-            holes: { m: { at: [3, 0], diameter: 0.201 } }
-        });
-        expect(found(clamped(0.0625, { Block: block }))).toEqual([]);
+    const blocked = (
+        from: number,
+        to: number,
+        { wall = 0.0625, at = 3 } = {}
+    ) => {
+        const holes = { m: { at: [at, 0], diameter: 0.201 } };
+        const { Tube, ...parts } = clamped(wall);
+        return {
+            ...parts,
+            Tube: { ...Tube, holes: { m: { ...holes.m, face: "+z" } } },
+            Block: plate({
+                category: "print",
+                outline: [
+                    [from, -0.8],
+                    [to, -0.8],
+                    [to, 0.8],
+                    [from, 0.8]
+                ],
+                thickness: 0.8,
+                material: "PETG",
+                at: [0, 0, -0.4],
+                fixedTo: ["Tube"],
+                holes
+            })
+        };
+    };
+
+    it("asks about a printed block that's long, or deep in a tube, and not about going without", () => {
+        expect(found(clamped(0.0625))).toEqual([]);
+        const asked = ["crush-block Block Tube"];
+        const messages = (parts: object) =>
+            check(load(parts)).guidance.map(({ message }) => message);
+        expect(found(blocked(2.6, 3.4))).toEqual(asked);
+        expect(messages(blocked(2.6, 3.4))).toEqual([
+            "Block is in the middle of Tube, where it's hard to put."
+        ]);
+        expect(messages(blocked(0.1, 3.4))).toEqual([
+            "Block is longer than it needs to be."
+        ]);
+        expect(found(blocked(0.1, 0.9, { at: 0.5 }))).toEqual([]);
     });
 
     it("asks again once what was accepted has changed", () => {
-        const [{ state }] = check(load(clamped(0.0625))).guidance;
+        const [{ state }] = check(load(blocked(2, 4))).guidance;
         const accept = [
             {
-                check: "tube-crush",
-                parts: ["Screw", "Tube"],
-                why: "Loose",
+                check: "crush-block",
+                parts: ["Block", "Tube"],
+                why: "It holds a bearing",
                 state
             }
         ];
-        const crush = ["tube-crush Screw Tube"];
-        expect(found(clamped(0.0625), { accept })).toEqual([]);
-        expect(found(clamped(0.05), { accept })).toEqual(crush);
+        const asked = ["crush-block Block Tube"];
+        expect(found(blocked(2, 4), { accept })).toEqual([]);
+        expect(found(blocked(2, 4, { wall: 0.05 }), { accept })).toEqual(asked);
         expect(
-            found(clamped(0.0625), {
+            found(blocked(2, 4), {
                 accept: [{ ...accept[0], state: undefined }]
             })
-        ).toEqual(crush);
+        ).toEqual(asked);
         // Where the assembly itself is doesn't matter, and its own file's reasons still count
-        const parts = clamped(0.0625);
+        const parts = blocked(2, 4);
         const file = { format: 1, name: "In", units: "in", parts, accept };
         save("Inner.assembly.json", JSON.stringify(file));
         const inner = {
@@ -2901,6 +2924,13 @@ describe("cutting stock", () => {
         expect(plugs({ Across })).toEqual(loose);
         expect(plugs({ Side })).toEqual(loose);
         expect(plugs({ Side, Across })).toEqual([]);
+        // Through a plate, but still only in by the tube's side
+        const Strap = plate({
+            at: [8, -1, 0.5],
+            holes: { side: { at: [1.5, 0.5], diameter: 0.201 } }
+        });
+        const Through = screw("IN_0_5", "Strap.side");
+        expect(plugs({ Strap, Through })).toEqual(loose);
     });
 
     it("cuts HXL tube, which fits what's made for its bore", () => {
@@ -3101,6 +3131,54 @@ describe("parts the operations make", () => {
         expect(() => roped({ diameter: undefined })).toThrow(
             /needs a diameter/
         );
+    });
+
+    it("pays a constant force spring's strip out to what its end is on", () => {
+        const pulled = (end: number[], run: object = {}) =>
+            load(
+                {
+                    Coil: {
+                        part: "elevatorHardware/elevatorHardware",
+                        choices: { hardwareType: "SPRING" }
+                    },
+                    Carriage: {
+                        shape: "box",
+                        size: [0.25, 0.25, 0.25],
+                        at: end,
+                        material: "aluminum",
+                        moves: { type: "slide", axis: "y" }
+                    }
+                },
+                {
+                    poses: { Down: { Carriage: -10 } },
+                    runs: {
+                        Strip: {
+                            type: "spring",
+                            around: ["Coil", "Carriage"],
+                            ...run
+                        }
+                    }
+                }
+            );
+        const assembly = pulled([0.95, -5, 0]);
+        const [{ length }] = assembly.runs;
+        expect(length / 25.4).toBeCloseTo(5.25, 1);
+        const stretch = (pose: string) =>
+            Math.hypot(...assembly.placed(pose).at(-1)!.x);
+        expect(stretch("start")).toBeCloseTo(1, 6);
+        expect(stretch("Down")).toBeCloseTo(15.25 / 5.25, 1);
+        const { cots } = billOfMaterials(assembly);
+        expect(cots.flatMap(({ parts }) => parts)).toEqual(["Coil"]);
+        const messages = (each: ReturnType<typeof load>) =>
+            check(each)
+                .findings.filter((finding) => finding.check === "run-fit")
+                .map(({ message }) => message);
+        expect(messages(assembly)).toEqual([]);
+        expect(messages(pulled([0.95, -5, 1]))).toEqual([
+            "Strip doesn't pull straight."
+        ]);
+        expect(() => pulled([0.2, 0, 0])).toThrow(/is inside Coil/);
+        expect(() => pulled([0, 0, 0], { around: ["Coil", "Coil"] })).toThrow();
     });
 
     it("mount screws in a library part's own holes", () => {

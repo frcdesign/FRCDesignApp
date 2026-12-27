@@ -224,29 +224,19 @@
             "xAxis": [0, 1, 0],
             "zAxis": [1, 0, 0]
         },
-        "Tube Plugs": {
-            "part": "tubePlugs/tubePlug",
-            "choices": {
-                "vendor": "WCP",
-                "dimensions": "TUBE_2X1",
-                "wall": "WALL_1_16"
-            },
-            "on": ["Tube.start", "Tube.end"],
-            "turn": 90
-        },
-        "Tube Crush Block": {
+        "Arm End Block": {
             "shape": "plate",
             "category": "print",
             "material": "PETG",
             "color": "#4dd188",
-            "corner": 0.05,
             "thickness": 0.865,
             "outline": [
                 [-0.9325, -0.5],
                 [0.9325, -0.5],
-                [0.9325, 0.5],
-                [-0.9325, 0.5]
+                [0.9325, 0.3],
+                [-0.9325, 0.3]
             ],
+            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
@@ -256,28 +246,28 @@
                     "diameter": 0.201
                 }
             },
-            "at": [0, 4.4, 2.8675]
+            "at": [0, 1.9, 2.8675]
         },
-        "Claw Crush Block": {
+        "Claw End Block": {
             "shape": "plate",
             "category": "print",
             "material": "PETG",
             "color": "#4dd188",
-            "corner": 0.05,
             "thickness": 1.865,
             "outline": [
-                [-0.5, -0.4325],
+                [-0.3, -0.4325],
                 [0.5, -0.4325],
                 [0.5, 0.4325],
-                [-0.5, 0.4325]
+                [-0.3, 0.4325]
             ],
+            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [0, 0],
                     "diameter": 0.201
                 }
             },
-            "at": [-0.9325, 11.4, 3.3],
+            "at": [-0.9325, 13.4, 3.3],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -290,7 +280,7 @@
                 "finish": "BLACK",
                 "length": "IN_1_75"
             },
-            "on": "Back Plate.bolts.back"
+            "on": ["Back Plate.tube.back", "Back Plate.bolts.back"]
         },
         "Tube Nuts": {
             "part": "fasteners/nut",
@@ -299,18 +289,7 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Front Plate.bolts"
-        },
-        "Plug Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_625"
-            },
-            "on": ["Back Plate.tube.back", "Front Plate.tube"]
+            "on": ["Front Plate.tube", "Front Plate.bolts"]
         },
         "Claw": {
             "assembly": "Claw.assembly.json"
@@ -333,7 +312,7 @@
                 "finish": "BLACK",
                 "length": "IN_3"
             },
-            "on": "Claw/Right Plate.tube#1"
+            "on": "Claw/Right Plate.tube"
         },
         "Claw Nuts": {
             "part": "fasteners/nut",
@@ -342,18 +321,7 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Claw/Left Plate.tube.back#1"
-        },
-        "Claw Plug Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_625"
-            },
-            "on": ["Claw/Right Plate.tube#2", "Claw/Left Plate.tube.back#2"]
+            "on": "Claw/Left Plate.tube.back"
         }
     },
     "accept": [
@@ -389,12 +357,12 @@
         },
         {
             "check": "tool-access",
-            "parts": ["Plug Screws#1", "Arm Sprocket"],
+            "parts": ["Tube Screws#1", "Arm Sprocket"],
             "why": "They go in before the sprocket"
         },
         {
             "check": "tool-access",
-            "parts": ["Plug Screws#2", "Arm Sprocket"],
+            "parts": ["Tube Screws#2", "Arm Sprocket"],
             "why": "They go in before the sprocket"
         },
         {

@@ -11,6 +11,11 @@ export function isMockup(part: Part): boolean {
     return categoryOf(part) === "mockup";
 }
 
+/** Whether it's a constant force spring's strip, which its coil is bought and weighed with. */
+export function isSpringStrip({ entry: { entry } }: Part): boolean {
+    return "around" in entry && entry.type === "spring";
+}
+
 export function categoryOf(part: Part): PartCategory {
     if (isGamePiece(part)) return "game-piece";
     const {

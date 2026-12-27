@@ -66,13 +66,14 @@
         "Left Cable": {
             "type": "cable",
             "around": [
-                "Second Stage/Left Bottom Pulley",
-                "Second Stage/Left Top Pulley"
+                "Second Stage/Bottom Pulleys/Left Pulley",
+                "Second Stage/Top Pulleys/Left Pulley"
             ],
             "diameter": 0.1575,
             "radius": 0.4766,
             "tensioner": "Carriage/Left Top Cable Cam",
             "fixedTo": [
+                "Base Stage/Crossbar",
                 "Base Stage/Left Clamp Base",
                 "Base Stage/Left Clamp Top",
                 "Carriage/Left Bottom Cable Cam"
@@ -96,13 +97,14 @@
         "Right Cable": {
             "type": "cable",
             "around": [
-                "Second Stage/Right Bottom Pulley",
-                "Second Stage/Right Top Pulley"
+                "Second Stage/Bottom Pulleys/Right Pulley",
+                "Second Stage/Top Pulleys/Right Pulley"
             ],
             "diameter": 0.1575,
             "radius": 0.4766,
             "tensioner": "Carriage/Right Top Cable Cam",
             "fixedTo": [
+                "Base Stage/Crossbar",
                 "Base Stage/Right Clamp Base",
                 "Base Stage/Right Clamp Top",
                 "Carriage/Right Bottom Cable Cam"
@@ -113,6 +115,11 @@
                 "partNumber": "TTB-0056",
                 "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
             }
+        },
+        "Spring Strip": {
+            "type": "spring",
+            "around": ["Second Stage/Spring", "Carriage/Spring Screw"],
+            "fixedTo": ["Carriage/Spring Spacer"]
         }
     },
     "energyChains": {
@@ -140,20 +147,10 @@
                 "Second Stage/Top Rail",
                 "Second Stage/Left Upright",
                 "Second Stage/Right Upright",
-                "Second Stage/Left Bottom Front Gusset",
-                "Second Stage/Left Bottom Back Gusset",
-                "Second Stage/Left Bottom Crush Block",
-                "Second Stage/Right Bottom Front Gusset",
-                "Second Stage/Right Bottom Back Gusset",
-                "Second Stage/Right Bottom Crush Block",
-                "Second Stage/Left Top Front Gusset",
-                "Second Stage/Left Top Back Gusset",
-                "Second Stage/Left Top Crush Block",
-                "Second Stage/Right Top Front Gusset",
-                "Second Stage/Right Top Back Gusset",
-                "Second Stage/Right Top Crush Block",
-                "Second Stage/Left Chain Crush Block",
-                "Second Stage/Right Chain Crush Block"
+                "Second Stage/Left End Block",
+                "Second Stage/Right End Block",
+                "Second Stage/Bottom Pulleys/Plate",
+                "Second Stage/Top Pulleys/Plate"
             ],
             "why": "It rides on the bearing blocks, and the chains hold it up"
         },
@@ -180,176 +177,80 @@
         {
             "check": "tool-access",
             "parts": [
-                "Base Stage/Left Bearing Block Screw#1",
+                "Base Stage/Left Bearing Block Screw",
                 "Second Stage/Left Upright"
             ],
-            "why": "The blocks go on before the stages go together",
-            "state": "fe41ab49"
+            "why": "They go in before the stages go together",
+            "state": "7a48048b"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Base Stage/Left Bearing Block Screw#2",
-                "Second Stage/Left Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "fe41ab49"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Right Bearing Block Screw#1",
+                "Base Stage/Right Bearing Block Screw",
                 "Second Stage/Right Upright"
             ],
-            "why": "The blocks go on before the stages go together",
-            "state": "fe41ab49"
+            "why": "They go in before the stages go together",
+            "state": "7a48048b"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Base Stage/Right Bearing Block Screw#2",
-                "Second Stage/Right Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "fe41ab49"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Left Bearing Block Screw#1",
+                "Second Stage/Left Bearing Block Screws",
                 "Base Stage/Left Upright"
             ],
-            "why": "The blocks go on before the stages go together",
-            "state": "a0739b7b"
+            "why": "They go in before the stages go together",
+            "state": "a9c4a5b3"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Second Stage/Left Bearing Block Screw#2",
-                "Base Stage/Left Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "a0739b7b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Right Bearing Block Screw#1",
+                "Second Stage/Right Bearing Block Screws",
                 "Base Stage/Right Upright"
             ],
-            "why": "The blocks go on before the stages go together",
-            "state": "a0739b7b"
+            "why": "They go in before the stages go together",
+            "state": "16e8c1b3"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Second Stage/Right Bearing Block Screw#2",
-                "Base Stage/Right Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "a0739b7b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Left Bottom Back Gusset Screw",
+                "Second Stage/Bottom Pulleys/Left Pulley Bolt",
                 "Left Chain"
             ],
-            "why": "It goes in before the gearbox",
-            "state": "9c03c2ad"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Second Stage/Left Bottom Pulley Bolt", "Left Chain"],
-            "why": "The chain comes off to reach them",
-            "state": "b11e7fd6"
+            "why": "The chain comes off to reach it",
+            "state": "e037a503"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Second Stage/Right Bottom Back Gusset Screw",
+                "Second Stage/Bottom Pulleys/Right Pulley Bolt",
                 "Right Chain"
             ],
-            "why": "It goes in before the gearbox",
-            "state": "4496fca7"
+            "why": "The chain comes off to reach it",
+            "state": "06204cd2"
         },
         {
             "check": "tool-access",
-            "parts": ["Second Stage/Right Bottom Pulley Bolt", "Right Chain"],
-            "why": "The chain comes off to reach them",
-            "state": "553d714e"
+            "parts": ["Second Stage/Leg Bolts", "Right Chain"],
+            "why": "The chain comes off to reach it",
+            "state": "6de1ee6e"
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Carriage/Left Bottom Bearing Block Screw#1",
-                "Second Stage/Left Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "70be1c7c"
+            "parts": ["Second Stage/Leg Bolts", "Left Chain"],
+            "why": "The chain comes off to reach it",
+            "state": "db0e8ff8"
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Carriage/Left Bottom Bearing Block Screw#2",
-                "Second Stage/Left Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "70be1c7c"
+            "parts": ["Carriage/Corner Screws", "Second Stage/Left Upright"],
+            "why": "They go in before the stages go together",
+            "state": "8ee05ed4"
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Carriage/Left Top Bearing Block Screw#1",
-                "Second Stage/Left Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "ed357b2e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Left Top Bearing Block Screw#2",
-                "Second Stage/Left Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "ed357b2e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Bottom Bearing Block Screw#1",
-                "Second Stage/Right Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "70be1c7c"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Bottom Bearing Block Screw#2",
-                "Second Stage/Right Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "70be1c7c"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Top Bearing Block Screw#1",
-                "Second Stage/Right Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "ed357b2e"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Top Bearing Block Screw#2",
-                "Second Stage/Right Upright"
-            ],
-            "why": "The blocks go on before the stages go together",
-            "state": "ed357b2e"
+            "parts": ["Carriage/Corner Screws", "Second Stage/Right Upright"],
+            "why": "They go in before the stages go together",
+            "state": "b8da1448"
         }
     ]
 }

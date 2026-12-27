@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
+import(path : "color/colorTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
@@ -67,7 +68,7 @@ export const libraryElevatorHardware = defineFeature(function(context is Context
         setPartProperties(context, body, part, partMaterial, appearance);
     });
 
-const APPEARANCES = { "BLACK" : BLACK, "BARE_ALUMINUM" : LIGHT_GRAY, "BARE_STEEL" : STEEL_GRAY };
+const APPEARANCES = { "BLACK" : BLACK, "BARE_ALUMINUM" : LIGHT_GRAY, "BARE_STEEL" : STEEL_GRAY, "GOLD" : STANDARD_COLORS[StandardColor.DARK_YELLOW] };
 
 // Each builds its part under `id`, in its `appearance`, and returns its `holes`, to mark, and any `connectors` by id. Numbers are in inches.
 const BUILDERS = {

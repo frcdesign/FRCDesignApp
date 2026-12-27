@@ -1,5 +1,6 @@
 /** How an assembly moves. A leaf: the viewer moves it as the checks do. */
 import {
+    add,
     cross,
     dot,
     type Frame,
@@ -64,10 +65,24 @@ export interface ChainPath {
     link: number;
 }
 
-/** Where a part goes: along with a joint, as a run around its first two pulleys, or as each link of an energy chain. */
+/** How a constant force spring's strip comes off its coil, in millimeters. */
+export interface StripPath {
+    /** From the coil's middle to the strip's. */
+    radius: number;
+    /** How long its shape is drawn, which stretches to how far out it is. */
+    drawn: number;
+    /** How far it goes past what its end is on. */
+    past: number;
+}
+
+/**
+ * Where a part goes: along with a joint, as a run around its first two pulleys, as a spring's strip from its coil to its
+ * end, or as each link of an energy chain.
+ */
 export type Place =
     | Held
     | { run: [Held, Held] }
+    | { strip: [Held, Held]; path: StripPath }
     | { chain: [Held, Held]; path: ChainPath };
 
 /** Where an assembly has been moved to. */
@@ -305,6 +320,7 @@ export class Mechanism {
 /** What a place goes along with, the end that moves most first. */
 function heldIn(place: Place): Held[] {
     if ("chain" in place) return [place.chain[1], place.chain[0]];
+    if ("strip" in place) return [place.strip[1], place.strip[0]];
     return "run" in place ? place.run : [place];
 }
 
@@ -318,6 +334,12 @@ export function framesOf(place: Place, { joints }: Position): Frame[] {
         const [from, to] = place.chain.map(heldAt);
         return linksAlong(from, to, place.path);
     }
+    if ("strip" in place) {
+        const { radius, drawn, past } = place.path;
+        const [coil, end] = place.strip.map(heldAt);
+        const { at, length } = stripAlong(coil, end, radius);
+        return [{ ...at, x: scale(at.x, (length + past) / drawn) }];
+    }
     if ("run" in place) return [runFrame(place.run.map(heldAt))];
     return [heldAt(place)];
 }
@@ -327,6 +349,26 @@ export function runFrame([first, second]: readonly Frame[]): Frame {
     const { origin, z } = first;
     const away = sub(second.origin, origin);
     return frame(origin, z, sub(away, scale(z, dot(away, z))));
+}
+
+/** A spring's strip: along X, straight off its coil's +X side to its end. */
+export function stripAlong(coil: Frame, end: Frame, radius: number) {
+    const { origin, x, z } = coil;
+    const away = sub(end.origin, origin);
+    const flat = sub(away, scale(z, dot(away, z)));
+    const distance = norm(flat);
+    const length = Math.sqrt(Math.max(distance ** 2 - radius ** 2, 0));
+    // The two ways a line from its end can touch the coil
+    const [touch] = [1, -1]
+        .map((side) =>
+            add(
+                scale(flat, (radius / distance) ** 2),
+                scale(cross(z, flat), (side * radius * length) / distance ** 2)
+            )
+        )
+        .sort((a, b) => dot(b, x) - dot(a, x));
+    const at = frame(add(origin, touch), z, sub(flat, touch));
+    return { at, length, distance };
 }
 
 /** How an energy chain lies between its ends. */

@@ -1136,7 +1136,11 @@ function moversIn(file: AssemblyFile, entries: Map<string, Entry>): Mover[] {
 
 /** A run goes along with its pulleys, or stretches between them where they move apart. */
 function placeOfRun(heldOf: ReadonlyMap<Part, Held>) {
-    return ({ around }: RunPart): Place => {
+    return ({ around, strip }: RunPart): Place => {
+        if (strip) {
+            const [coil, end] = around.map(({ part }) => heldOf.get(part)!);
+            return { strip: [coil, end], path: strip };
+        }
         const [first, second, ...rest] = around.map((each): Held => {
             const { joint, at } = heldOf.get(each.part)!;
             return { joint, at: middleOfPulley(each, at) };
