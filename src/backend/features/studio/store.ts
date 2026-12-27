@@ -17,7 +17,8 @@ import type {
     StudiosOut,
     StudioSummary
 } from "./contract";
-import { studioComments, studios } from "./schema";
+import { studioCommentMessages, studioComments, studios } from "./schema";
+import { findVersion } from "./versions";
 
 export type StudioRow = typeof studios.$inferSelect;
 
@@ -103,14 +104,33 @@ export async function listStudios(
     return { mine: summaries(mine), shared: summaries(shared) };
 }
 
-/** How many comments are open on each robot that has any. */
-export async function countOpenComments(
+/** A robot's open comments, and when the team last wrote one no AI has answered; see `needsReply`. */
+interface OpenComments {
+    count: number;
+    askedAt?: Date;
+}
+
+/** Those of each robot that has any. */
+export async function getOpenComments(
     db: Db,
     studioIds: string[]
-): Promise<Map<string, number>> {
+): Promise<Map<string, OpenComments>> {
     const rows = await db
-        .select({ id: studioComments.studioId, value: count() })
+        .select({
+            id: studioComments.studioId,
+            count: count(),
+            askedAt: sql<
+                number | null
+            >`max(case when ${studioCommentMessages.by} = 'team' then ${studioCommentMessages.at} end)`
+        })
         .from(studioComments)
+        .innerJoin(
+            studioCommentMessages,
+            eq(
+                studioCommentMessages.id,
+                sql`(select max(id) from studio_comment_messages where comment_id = ${studioComments.id})`
+            )
+        )
         .where(
             and(
                 // One parameter, since a statement takes at most 100
@@ -119,7 +139,12 @@ export async function countOpenComments(
             )
         )
         .groupBy(studioComments.studioId);
-    return new Map(rows.map(({ id, value }) => [id, value]));
+    return new Map(
+        rows.map(({ id, count, askedAt }) => [
+            id,
+            { count, askedAt: askedAt === null ? undefined : new Date(askedAt) }
+        ])
+    );
 }
 
 export async function toStudioOut(
@@ -133,6 +158,9 @@ export async function toStudioOut(
         ...toSummary(studio, team.first),
         documents: studio.manifest?.documents ?? [],
         canComment: isMember,
+        version: isMember
+            ? (await findVersion(db, studio.id))?.number
+            : undefined,
         manage: canManage
             ? { linkToken: studio.linkToken ?? undefined }
             : undefined

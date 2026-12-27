@@ -332,14 +332,18 @@ it("comments on what's picked, with no screenshot", async () => {
     show([], { comments: [], add, reply: vi.fn(), pictureUrl: () => "" });
     expand("Arm");
     await choose("Screws", "Comment");
-    fireEvent.change(screen.getByPlaceholderText("What should change?"), {
-        target: { value: "Use longer ones" }
-    });
+    screen.getByPlaceholderText("What should change?");
+    fireEvent.click(screen.getByRole("radio", { name: "Question" }));
+    fireEvent.change(
+        screen.getByPlaceholderText("What do you want to understand?"),
+        { target: { value: "Use longer ones" } }
+    );
     fireEvent.click(screen.getByRole("button", { name: "Comment" }));
     await waitFor(() =>
         expect(add).toHaveBeenCalledWith(
             expect.objectContaining({
                 text: "Use longer ones",
+                type: "question",
                 parts: ["Arm/Screws"],
                 picture: undefined,
                 drawnOn: undefined,
@@ -502,6 +506,7 @@ it("shows a comment's parts and replies, and resolves it", async () => {
         id: "abcdefgh",
         file: "robot.assembly.json",
         status: "open",
+        type: "question",
         parts: ["Arm/Screws"],
         hasPicture: false,
         messages: [
@@ -527,6 +532,51 @@ it("shows a comment's parts and replies, and resolves it", async () => {
         expect(reply).toHaveBeenCalledWith(comment, {
             status: "resolved",
             text: undefined
+        })
+    );
+});
+
+it("starts a reply with the option picked, for a person to say why", async () => {
+    const at = "2026-12-01T12:00:00.000Z";
+    const reply = vi.fn(() => Promise.resolve());
+    const ask = { by: "team" as const, at, text: "Lighter?" };
+    const answer = {
+        by: "ai" as const,
+        at: "2026-12-01T12:01:00.000Z",
+        text: "Two ways",
+        parts: ["Arm/Screws"],
+        options: ["Pocket the plate", "Use thinner plate"]
+    };
+    const comment: PlacedComment = {
+        id: "abcdefgh",
+        file: "robot.assembly.json",
+        status: "open",
+        type: "idea",
+        parts: ["Plate"],
+        hasPicture: false,
+        messages: [ask, answer]
+    };
+    show([], {
+        comments: [comment],
+        add: vi.fn(),
+        reply,
+        pictureUrl: () => ""
+    });
+    fireEvent.click(screen.getByText("Comments"));
+    screen.getByText("Idea");
+    fireEvent.click(screen.getByText("Lighter?"));
+    fireEvent.click(screen.getByRole("button", { name: "Screws" }));
+    screen.getByText("WCP-0253");
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Choose" })[1]);
+    const box = screen.getByPlaceholderText<HTMLTextAreaElement>("Reply");
+    expect(box.value).toBe("Option 2, because ");
+    expect(reply).not.toHaveBeenCalled();
+    fireEvent.change(box, { target: { value: "Option 2, because it's easy" } });
+    fireEvent.click(screen.getByRole("button", { name: "Reply" }));
+    await waitFor(() =>
+        expect(reply).toHaveBeenCalledWith(comment, {
+            text: "Option 2, because it's easy"
         })
     );
 });

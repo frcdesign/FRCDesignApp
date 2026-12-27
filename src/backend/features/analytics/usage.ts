@@ -37,7 +37,9 @@ export enum EventType {
     /** A comment or a reply on a hosted robot, by a person or their AI agent. Not a use. */
     STUDIO_COMMENT = "studio_comment",
     /** A hosted robot's version saved, restored or named. Not a use. */
-    STUDIO_VERSION = "studio_version"
+    STUDIO_VERSION = "studio_version",
+    /** Two of a hosted robot's versions compared, by a person or their AI agent. Not a use. */
+    STUDIO_COMPARE = "studio_compare"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */

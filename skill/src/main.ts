@@ -7,6 +7,7 @@ import { byPartNumber, find } from "./find.ts";
 import {
     commentOnRobot,
     listRobots,
+    lookAtRobot,
     replyOnRobot,
     robotComments
 } from "./app/robots.ts";
@@ -16,9 +17,13 @@ import {
     listVersions,
     pull,
     renameVersion,
+    robotDiff,
     saveVersion
 } from "./app/versions.ts";
+import { answerOf, listen, lookAt } from "./assembly/answering.ts";
 import { check } from "./assembly/checks.ts";
+import { needsReply } from "./assembly/comment.ts";
+import { commentType, extras } from "./assembly/comment-schema.ts";
 import {
     addComment,
     checkParts,
@@ -58,10 +63,11 @@ const USAGE = `Usage:
   parts assembly guide [name]
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
-  parts assembly publish <file> --robot ID [--name NAME] [--force]
+  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--force]
   parts assembly comments <file> [--all]
-  parts assembly comment <file> <text> [--on PART,PART]
-  parts assembly reply <file> <comment> <text> [--resolve]
+  parts assembly comment <file> <text> [--type question] [--on PART,PART]
+  parts assembly reply <file> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
+  parts assembly listen <file> [--after TIME] [--minutes 60]
   parts login
   parts logout
   parts robots
@@ -72,8 +78,14 @@ const USAGE = `Usage:
   parts robot rename <robot> <version> <name>
   parts robot delete-version <robot> <version>
   parts robot comments <robot> [--all] [--out DIR]
-  parts robot comment <robot> <text> [--file FILE] [--on PART,PART]
-  parts robot reply <robot> <comment> <text> [--resolve]`;
+  parts robot comment <robot> <text> [--type question] [--file FILE] [--on PART,PART]
+  parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
+  parts robot listen <robot> [--after TIME] [--minutes 60] [--out DIR]
+  parts robot diff <robot> [--from 1] [--to 2]`;
+
+/** How often a listener looks: a hosted robot less, since each look is a request. */
+const LOCAL_POLL_MS = 2000;
+const HOSTED_POLL_MS = 20_000;
 
 /** Where files are put, unless a command says. */
 const PARTS_FOLDER = "parts";
@@ -95,6 +107,10 @@ function versionNumber(text: string | undefined): number {
     );
 }
 
+function numberIfGiven(text: string | undefined): number | undefined {
+    return text === undefined ? undefined : versionNumber(text);
+}
+
 function guideNamed(name: string | undefined): unknown {
     if (name === undefined) {
         return Object.entries(GUIDES).map(([guide, { title }]) => ({
@@ -111,7 +127,31 @@ function guideNamed(name: string | undefined): unknown {
 }
 
 /** What an assembly is only measured for, which loads it faster. */
-const MEASURING = ["check", "fix", "bom", "comments", "comment", "reply"];
+const MEASURING = [
+    "check",
+    "fix",
+    "bom",
+    "comments",
+    "comment",
+    "reply",
+    "listen"
+];
+
+function typeNamed(name: string | undefined) {
+    const parsed = commentType.optional().safeParse(name);
+    if (parsed.success) return parsed.data;
+    throw new PartsError(
+        `--type is one of ${commentType.options.join(", ")}, not ${name}`
+    );
+}
+
+function optionsOf(options: string[] | undefined) {
+    const parsed = extras.options.safeParse(options);
+    if (parsed.success) return parsed.data;
+    throw new PartsError(
+        "Give 2 to 4 of --option, each up to 1000 letters. One way alone is a proposal, so put it in the reply"
+    );
+}
 
 /** What a command answers, as JSON. */
 export async function command(
@@ -206,10 +246,7 @@ export async function command(
                     return pull(send, robot, {
                         app: values.app,
                         out: values.out ?? ".",
-                        version:
-                            values.version === undefined
-                                ? undefined
-                                : versionNumber(values.version),
+                        version: numberIfGiven(values.version),
                         isForced: values.force
                     });
                 case "versions":
@@ -233,13 +270,28 @@ export async function command(
                     return deleteVersion(send, robot, versionNumber(first));
                 case "comments":
                     return robotComments(send, robot, {
-                        all: values.all,
-                        out: values.out ?? PARTS_FOLDER
+                        out: values.out ?? PARTS_FOLDER,
+                        isShown: ({ status }) => values.all || status === "open"
+                    });
+                case "listen":
+                    return listen(
+                        (after) =>
+                            lookAtRobot(send, robot, {
+                                after,
+                                out: values.out ?? PARTS_FOLDER
+                            }),
+                        { ...values, pollMs: HOSTED_POLL_MS }
+                    );
+                case "diff":
+                    return robotDiff(send, robot, {
+                        from: numberIfGiven(values.from),
+                        to: numberIfGiven(values.to)
                     });
                 case "comment":
                     if (!first) throw new PartsError(USAGE);
                     return commentOnRobot(send, robot, {
                         text: first,
+                        type: typeNamed(values.type),
                         file: values.file,
                         parts: values.on?.split(",") ?? []
                     });
@@ -247,7 +299,9 @@ export async function command(
                     if (!first || !second) throw new PartsError(USAGE);
                     return replyOnRobot(send, robot, first, {
                         text: second,
-                        isResolved: values.resolve
+                        isResolved: values.resolve,
+                        parts: values.on?.split(","),
+                        options: optionsOf(values.option)
                     });
                 default:
                     throw new PartsError(USAGE);
@@ -277,10 +331,21 @@ export async function command(
                     robot: values.robot,
                     key: process.env.FRCDESIGN_STUDIO_KEY,
                     name: values.name,
+                    note: values.note,
                     isForced: values.force
                 });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "listen") {
+                const look = lookAt(loader, resolve(path));
+                return listen(
+                    (after) => {
+                        const asked = look(after);
+                        return Promise.resolve(shownOf(asked, asked));
+                    },
+                    { ...values, pollMs: LOCAL_POLL_MS }
+                );
+            }
             const assembly = loader.load(path);
             switch (action) {
                 case "check": {
@@ -289,40 +354,20 @@ export async function command(
                         ...check(assembly),
                         openComments: comments.filter(
                             ({ status }) => status === "open"
-                        ).length
+                        ).length,
+                        needReply: comments.filter(needsReply).length
                     };
                 }
                 case "bom":
                     return billOfMaterials(assembly);
                 case "comments": {
                     const all = commentsIn(assembly, resolve(path));
-                    const shown = all.filter(
-                        ({ status }) => values.all || status === "open"
-                    );
-                    return {
-                        open: all.filter(({ status }) => status === "open")
-                            .length,
-                        comments: shown.map(
-                            ({
-                                path,
-                                id,
-                                status,
-                                parts,
-                                drawnOn,
-                                pose,
-                                messages
-                            }) => ({
-                                id,
-                                file: path,
-                                status,
-                                parts,
-                                drawnOn,
-                                pose,
-                                picture: picturePath(path, id),
-                                messages
-                            })
+                    return shownOf(
+                        all,
+                        all.filter(
+                            ({ status }) => values.all || status === "open"
                         )
-                    };
+                    );
                 }
                 case "comment": {
                     if (!only) throw new PartsError(USAGE);
@@ -330,7 +375,7 @@ export async function command(
                     checkParts(assembly, parts);
                     return addComment(
                         resolve(path),
-                        { text: only, parts },
+                        { text: only, type: typeNamed(values.type), parts },
                         "ai"
                     );
                 }
@@ -340,12 +385,23 @@ export async function command(
                     const on = commentsIn(assembly, resolve(path)).find(
                         ({ id }) => id === only
                     );
+                    const file = on?.path ?? resolve(path);
+                    const parts = values.on
+                        ?.split(",")
+                        .map((name) =>
+                            on && name.startsWith(on.folder)
+                                ? name.slice(on.folder.length)
+                                : name
+                        );
+                    if (parts) checkParts(loader.load(file), parts);
                     return replyTo(
-                        on?.path ?? resolve(path),
+                        file,
                         only,
                         {
                             text,
-                            status: values.resolve ? "resolved" : undefined
+                            status: values.resolve ? "resolved" : undefined,
+                            parts,
+                            options: optionsOf(values.option)
                         },
                         "ai"
                     );
@@ -373,6 +429,33 @@ export async function command(
     }
 }
 
+/** An assembly's comments as a command answers them, with where their pictures are. */
+function shownOf(
+    all: ReturnType<typeof commentsIn>,
+    shown: ReturnType<typeof commentsIn>
+) {
+    const answer = answerOf(all, shown);
+    return {
+        ...answer,
+        comments: answer.comments.map((comment) => {
+            const { path, id, type, status, needsReply } = comment;
+            const { parts, drawnOn, pose, messages } = comment;
+            return {
+                id,
+                file: path,
+                type,
+                status,
+                needsReply,
+                parts,
+                drawnOn,
+                pose,
+                picture: picturePath(path, id),
+                messages
+            };
+        })
+    };
+}
+
 function parse(argv: readonly string[]) {
     try {
         return parseArgs({
@@ -393,6 +476,13 @@ function parse(argv: readonly string[]) {
                 name: { type: "string" },
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
+                type: { type: "string" },
+                option: { type: "string", multiple: true },
+                note: { type: "string" },
+                after: { type: "string" },
+                minutes: { type: "string", default: "60" },
+                from: { type: "string" },
+                to: { type: "string" },
                 all: { type: "boolean", default: false },
                 resolve: { type: "boolean", default: false }
             }

@@ -240,11 +240,25 @@ describe("a hosted robot", () => {
                 id: "one",
                 file: "Robot.assembly.json",
                 status: "open",
+                type: "change",
                 parts: ["Arm/Plate"],
                 hasPicture: true,
                 messages: [{ by: "team", at: "2026-01-01", text: "Thicker" }]
             }
         ];
+        const versions = [3, 2, 1].map((number) => ({
+            number,
+            at: "2026-01-01",
+            note: `Note ${number}`,
+            document: { file: "Robot.assembly.json", scene: `v${number}` }
+        }));
+        const compared = (query: URLSearchParams) => {
+            const numbered = (name: string) =>
+                versions.find(
+                    ({ number }) => number === Number(query.get(name))
+                );
+            return { from: numbered("from"), to: numbered("to") };
+        };
         vi.stubGlobal("fetch", (url: string, init: RequestInit) => {
             const key = new Headers(init.headers)
                 .get("authorization")!
@@ -262,20 +276,42 @@ describe("a hosted robot", () => {
                 init.body && JSON.parse(init.body as string)
             ]);
             return Promise.resolve(
-                path.endsWith("/picture")
-                    ? new Response("png")
-                    : path.includes("/files/")
-                      ? Response.json({
-                            parts: [{ id: "Plate#1", entry: "Plate" }]
-                        })
-                      : path.includes("/comments")
-                        ? Response.json({ comments })
-                        : Response.json({
-                              robots: [],
-                              documents: [
-                                  { file: "Robot.assembly.json", scene: "abc" }
-                              ]
-                          })
+                path.endsWith("/versions")
+                    ? Response.json({ versions })
+                    : path.includes("/compare")
+                      ? Response.json(compared(new URL(url).searchParams))
+                      : path.endsWith("/picture")
+                        ? new Response("png")
+                        : path.includes("/files/")
+                          ? Response.json({
+                                poses: ["start"],
+                                assemblies: [],
+                                // Each version's plate is another shape
+                                models: [
+                                    { name: path, shape: path, massGrams: 1 }
+                                ],
+                                parts: [
+                                    {
+                                        id: "Plate#1",
+                                        entry: "Plate",
+                                        model: 0,
+                                        placed: {}
+                                    }
+                                ]
+                            })
+                          : path.includes("/comments")
+                            ? Response.json({ comments })
+                            : Response.json({
+                                  robots: [
+                                      { id: "bot", askedAt: "2026-01-01" }
+                                  ],
+                                  documents: [
+                                      {
+                                          file: "Robot.assembly.json",
+                                          scene: "abc"
+                                      }
+                                  ]
+                              })
             );
         });
     });
@@ -339,6 +375,25 @@ describe("a hosted robot", () => {
             { text: "1/4 in now", status: "resolved" }
         ]);
         await expect(
+            run("robot", "reply", "bot", "one", "This", "--on", "Plat")
+        ).rejects.toThrow("No part Plat");
+        const both = ["--option", "Thicker", "--option", "Ribbed"];
+        await run(
+            "robot",
+            "reply",
+            "bot",
+            "one",
+            "Or",
+            "--on",
+            "Plate",
+            ...both
+        );
+        expect(asked.at(-1)?.[2]).toEqual({
+            text: "Or",
+            parts: ["Plate"],
+            options: ["Thicker", "Ribbed"]
+        });
+        await expect(
             run("robot", "comment", "bot", "Is this bent?", "--on", "Plat")
         ).rejects.toThrow("No part Plat");
         await run("robot", "comment", "bot", "Is this bent?", "--on", "Plate");
@@ -347,5 +402,35 @@ describe("a hosted robot", () => {
             text: "Is this bent?",
             parts: ["Plate"]
         });
+    });
+
+    it("wakes an agent listening to it, and says what changed", async () => {
+        const { url } = await run("login");
+        connected.add(new URL(url as string).searchParams.get("key")!);
+        const listen = ["robot", "listen", "bot", "--out", config];
+        expect(await run(...listen)).toMatchObject({
+            needReply: 1,
+            comments: [{ id: "one", needsReply: true }],
+            next: expect.stringContaining("--after 2026-01-01T")
+        });
+        const seen = ["--after", "2026-01-01", "--minutes", "0.01"];
+        expect(await run(...listen, ...seen)).toMatchObject({ comments: [] });
+        await expect(run("robot", "listen", "none")).rejects.toThrow(
+            "No robot none"
+        );
+
+        expect(await run("robot", "diff", "bot")).toMatchObject({
+            from: 2,
+            to: 3,
+            note: "Note 3",
+            changes: [{ kind: "changed", name: "Plate", parts: 1 }]
+        });
+        expect(await run("robot", "diff", "bot", "--from", "1")).toMatchObject({
+            from: 1,
+            to: 3
+        });
+        await expect(
+            run("robot", "diff", "bot", "--from", "first")
+        ).rejects.toThrow("A version is a number");
     });
 });

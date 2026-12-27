@@ -23,15 +23,20 @@ import {
 } from "../../../../__test_utils__/render";
 import { accessDataQueryKey } from "../../../lib/query-keys";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
 import { withSafeLinks } from "../safe-links";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
     apiPut: vi.fn(),
-    apiGet: vi.fn<(path: string) => Promise<unknown>>(
-        () => new Promise(() => undefined)
-    ),
+    apiGet: vi.fn<
+        (
+            path: string,
+            options?: { query?: Record<string, string> }
+        ) => Promise<unknown>
+    >(() => new Promise(() => undefined)),
     apiGetGzipped: vi.fn(),
     navigate: vi.fn(),
     openUploadKey: vi.fn()
@@ -243,6 +248,7 @@ const comment = (over: Partial<PlacedComment>): PlacedComment => ({
     id: "one",
     file: "arm.json",
     status: "open",
+    type: "change",
     parts: ["Plate"],
     hasPicture: false,
     messages: [{ by: "team", at: "2026-01-01T00:00:00Z", text: "Thicker" }],
@@ -415,6 +421,136 @@ describe("versions", () => {
             params: { studioId: "one" }
         });
     });
+});
+
+/** Plates by name, each a shape in a pack of its own, this far along. */
+function platesAt(plates: Record<string, [string, number]>): AssemblyScene {
+    const entries = Object.entries(plates);
+    return {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: entries.map(([, [shape]], i) => ({
+            name: `${shape} plate`,
+            shape,
+            massGrams: 453.59237,
+            bounds: [
+                [0, 0, 0],
+                [1, 1, 1]
+            ],
+            packed: [i, 0]
+        })),
+        parts: entries.map(([id, [, x]], model) => ({
+            id,
+            entry: id,
+            category: "plate",
+            model,
+            placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, x, 0, 0] }
+        })),
+        assemblies: [],
+        folders: [],
+        packs: entries.map(([, [shape]]) => shape)
+    };
+}
+
+it("draws two versions as one, asking for each mesh once", () => {
+    const { scene, tints, onlyBefore, onlyAfter } = compareScenes(
+        platesAt({ Same: ["a", 0], Far: ["b", 1], Gone: ["c", 0] }),
+        platesAt({ Same: ["a", 0], Far: ["b", 2], New: ["d", 0] }),
+        (kind) => kind
+    );
+    expect(scene.packs).toEqual(["a", "b", "d", "c"]);
+    const shapeOf = (id: string) => {
+        const part = scene.parts.find((each) => each.id === id)!;
+        const { shape, packed } = scene.models[part.model];
+        expect(scene.packs![packed![0]]).toBe(shape);
+        return [shape, part.placed.start![9]];
+    };
+    expect([...onlyBefore].map(shapeOf)).toEqual([
+        ["b", 1],
+        ["c", 0]
+    ]);
+    expect([...onlyAfter].map(shapeOf)).toEqual([
+        ["b", 2],
+        ["d", 0]
+    ]);
+    expect(tints.has("Same")).toBe(false);
+    expect(tints.get("New")).toEqual({ color: "added", isFaint: false });
+});
+
+it("compares a robot with how it was when a comment was written", async () => {
+    const scenes: Record<string, AssemblyScene> = {
+        s1: platesAt({ Rail: ["a", 0], Old: ["b", 0] }),
+        s2: platesAt({ Rail: ["a", 0], Middle: ["b", 5] }),
+        s3: platesAt({ Rail: ["a", 0.0254] })
+    };
+    const document = (number: number) => ({
+        file: "a.json",
+        name: "Robot",
+        scene: `s${number}`,
+        report: "report"
+    });
+    const versions = [3, 2, 1].map((number) => ({
+        number,
+        at: "2026-01-01T00:00:00Z",
+        note: number === 3 ? "Moved it to clear the arm" : undefined,
+        document: document(number)
+    }));
+    const compared = (number: number) =>
+        versions.find((each) => each.number === number);
+    const at = "2026-01-01T00:00:00Z";
+    const comments = [
+        comment({
+            file: "a.json",
+            parts: [],
+            messages: [{ by: "team", at, text: "It hits", version: 1 }]
+        })
+    ];
+    mocks.apiGet.mockImplementation((path, options) => {
+        const scene = scenes[path.split("/").at(-1)!];
+        if (scene) return Promise.resolve(scene);
+        if (path.endsWith("/versions")) return Promise.resolve({ versions });
+        if (path.endsWith("/compare")) {
+            const { from, to } = options!.query!;
+            return Promise.resolve({
+                from: compared(Number(from)),
+                to: compared(Number(to))
+            });
+        }
+        if (path.endsWith("/comments")) return Promise.resolve({ comments });
+        return new Promise(() => undefined);
+    });
+    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    const studio: StudioOut = {
+        ...robot("one"),
+        documents: [document(3)],
+        canComment: true,
+        version: 3
+    };
+    const { unmount } = renderWithProviders(
+        <HostedRobot studio={studio} link={undefined} />,
+        client()
+    );
+    await userEvent.click(await screen.findByText("Comments"));
+    await userEvent.click(await screen.findByText("It hits"));
+    await userEvent.click(
+        screen.getByRole("button", { name: "See changes since" })
+    );
+    expect(mocks.navigate).toHaveBeenCalledWith({
+        to: "/studio/$studioId",
+        params: { studioId: "one" },
+        search: { link: undefined, compare: 1 }
+    });
+    unmount();
+    renderWithProviders(
+        <HostedRobot studio={studio} link={undefined} compare={1} />,
+        client()
+    );
+    await screen.findByText("Moved it to clear the arm");
+    screen.getByText("Old");
+    expect(screen.queryByText("Middle")).toBeNull();
+    screen.getByText("Moved 1.000 in");
+    screen.getByText("1.00 lb");
 });
 
 it("connects an agent only once someone chooses to", async () => {

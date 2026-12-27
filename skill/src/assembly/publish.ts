@@ -5,6 +5,7 @@ import { gzipSync } from "node:zlib";
 import {
     MAX_FILE_BYTES,
     MAX_STUDIO_BYTES,
+    MAX_VERSION_NOTE_LENGTH,
     type MissingFilesIn,
     type MissingFilesOut,
     type PublishIn,
@@ -50,6 +51,8 @@ interface PublishTo {
     key?: string;
     /** The version's. */
     name?: string;
+    /** What changed since the last version, and why. */
+    note?: string;
     /** Whether to publish over a version newer than these files. */
     isForced?: boolean;
 }
@@ -61,8 +64,13 @@ interface PublishTo {
 export async function publish(
     loader: Loader,
     path: string,
-    { app, robot, key, name, isForced = false }: PublishTo
+    { app, robot, key, name, note, isForced = false }: PublishTo
 ): Promise<Published> {
+    if (note && note.length > MAX_VERSION_NOTE_LENGTH) {
+        throw new PartsError(
+            `--note can be ${MAX_VERSION_NOTE_LENGTH} letters long`
+        );
+    }
     const api = apiOf({ app, robot, key });
     const here = robot && robotUrl(app, robot);
     const base =
@@ -86,6 +94,7 @@ export async function publish(
         ...manifest,
         source: { top: source.top, files: sourceFiles },
         name,
+        note,
         base
     });
     if (here) rememberVersion(here, version, source);

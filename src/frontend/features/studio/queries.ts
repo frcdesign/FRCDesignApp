@@ -1,5 +1,6 @@
 import {
     keepPreviousData,
+    skipToken,
     useMutation,
     useQueries,
     useQuery,
@@ -7,6 +8,7 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import type {
+    ComparedVersionsOut,
     CreateStudioIn,
     NewStudioComment,
     StudioCommentsOut,
@@ -93,23 +95,30 @@ export interface ShownDocument {
 export function useSceneQuery(
     studioId: string,
     link: string | undefined,
-    document: StudioDocument
+    /** Absent until it's known which. */
+    document: StudioDocument | undefined
 ) {
     return useQuery({
         queryKey: [
             STUDIOS_KEY,
             studioId,
             "scene",
-            document.file,
-            document.scene
+            document?.file,
+            document?.scene
         ],
-        queryFn: async ({ signal }): Promise<ShownDocument> => {
-            const scene = await apiGet<AssemblyScene>(
-                `${toStudioPath(studioId)}/files/${document.scene}`,
-                { query: linkQuery(link), cacheId: document.scene, signal }
-            );
-            return { document, scene: withSafeLinks(scene) };
-        },
+        queryFn: document
+            ? async ({ signal }): Promise<ShownDocument> => {
+                  const scene = await apiGet<AssemblyScene>(
+                      `${toStudioPath(studioId)}/files/${document.scene}`,
+                      {
+                          query: linkQuery(link),
+                          cacheId: document.scene,
+                          signal
+                      }
+                  );
+                  return { document, scene: withSafeLinks(scene) };
+              }
+            : skipToken,
         placeholderData: keepPreviousData,
         staleTime: Infinity,
         // Large, and the browser keeps the file
@@ -299,6 +308,19 @@ export function useVersionQuery(studioId: string, number: number) {
         queryKey: [...versionsQueryKey(studioId), number],
         queryFn: () =>
             apiGet<StudioVersionOut>(`${toVersionsPath(studioId)}/${number}`)
+    });
+}
+
+/** Two versions to compare, for the robot's team alone. Read once a visit, since each read is counted. */
+export function useComparedQuery(studioId: string, from: number, to: number) {
+    return useQuery({
+        queryKey: [STUDIOS_KEY, studioId, "compare", from, to],
+        queryFn: () =>
+            apiGet<ComparedVersionsOut>(`${toStudioPath(studioId)}/compare`, {
+                query: { from: String(from), to: String(to) }
+            }),
+        staleTime: Infinity,
+        placeholderData: keepPreviousData
     });
 }
 

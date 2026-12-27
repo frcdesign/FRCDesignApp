@@ -62,6 +62,13 @@ const MARGIN = 1.15;
 /** How many pixels across each point of a screenshot that knows its part is. */
 const SEEN_STEP = 2;
 
+/** How a part is told apart from the rest. */
+export interface Tint {
+    color: string;
+    /** Whether it's see-through, for what's in its place now to show. */
+    isFaint: boolean;
+}
+
 export interface StageColors extends CubeColors, GuideColors {
     selected: string;
 }
@@ -73,6 +80,8 @@ export interface Shown {
     hidden: ReadonlySet<string>;
     /** Whether the rest is see-through, for what's selected to show behind it. */
     isGhosted: boolean;
+    /** Those drawn in one color, unless they're selected. */
+    tints?: ReadonlyMap<string, Tint>;
 }
 
 /** A comment's marker, which the stage keeps over its part. */
@@ -149,6 +158,11 @@ export class AssemblyStage {
         transparent: true,
         opacity: 0.35
     });
+    /** By their tint, each made once. */
+    private readonly tinted = new Map<
+        string,
+        [MeshStandardMaterial, LineBasicMaterial]
+    >();
     private readonly raycaster = new Raycaster();
     private models: Group[] = [];
     /** The models still held by a placeholder, by index, and where their meshes will be. */
@@ -283,12 +297,15 @@ export class AssemblyStage {
                 !shown.hidden.has(part.id) &&
                 part.placed[shown.pose] !== undefined;
             const isSelected = shown.selected.has(part.id);
+            const tint = shown.tints?.get(part.id);
             for (const [child, material] of own) {
                 const [face, edge] = isSelected
                     ? [this.selectedFace, this.selectedEdge]
-                    : shown.isGhosted
-                      ? [this.ghostFace, this.ghostEdge]
-                      : [material, material];
+                    : tint
+                      ? this.tintedAs(tint)
+                      : shown.isGhosted
+                        ? [this.ghostFace, this.ghostEdge]
+                        : [material, material];
                 (child as Mesh).material =
                     child instanceof LineSegments ? edge : face;
             }
@@ -296,6 +313,31 @@ export class AssemblyStage {
         if (before === undefined) this.place(shown.pose);
         else if (before.pose !== shown.pose) this.move(before.pose, shown.pose);
         this.queue();
+    }
+
+    private tintedAs({ color, isFaint }: Tint) {
+        const key = `${color} ${isFaint}`;
+        const found = this.tinted.get(key);
+        if (found) return found;
+        const look = {
+            color: threeColor(color),
+            transparent: isFaint,
+            depthWrite: !isFaint
+        };
+        const made: [MeshStandardMaterial, LineBasicMaterial] = [
+            new MeshStandardMaterial({
+                ...look,
+                opacity: isFaint ? 0.3 : 1,
+                roughness: 0.5,
+                polygonOffset: true,
+                polygonOffsetFactor: 1,
+                polygonOffsetUnits: 1
+            }),
+            new LineBasicMaterial({ ...look, opacity: isFaint ? 0.6 : 1 })
+        ];
+        made[1].color.multiplyScalar(0.5);
+        this.tinted.set(key, made);
+        return made;
     }
 
     showGuides(shown: GuidesShown): void {
@@ -448,6 +490,9 @@ export class AssemblyStage {
         this.selectedEdge.dispose();
         this.ghostFace.dispose();
         this.ghostEdge.dispose();
+        for (const materials of this.tinted.values()) {
+            materials.forEach((material) => material.dispose());
+        }
         this.renderer.dispose();
         this.renderer.forceContextLoss();
         this.renderer.domElement.remove();

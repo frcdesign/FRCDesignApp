@@ -1,11 +1,14 @@
 /** What's said about hosted robots and the examples: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
 import { asc, count, eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
-import type {
-    Author,
-    CommentMessage,
-    PlacedComment
+import {
+    type Author,
+    type CommentMessage,
+    isTeamsToResolve,
+    type PlacedComment,
+    TEAMS_TO_RESOLVE
 } from "../../../../skill/src/assembly/comment.ts";
+import type { Reply } from "../../../../skill/src/assembly/comment-schema.ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import {
@@ -16,6 +19,7 @@ import {
 } from "./contract";
 import { deleteObjects } from "./files";
 import { studioCommentMessages, studioComments } from "./schema";
+import { newestNumber } from "./versions";
 
 type CommentRow = typeof studioComments.$inferSelect;
 
@@ -55,19 +59,22 @@ export async function listComments(
         .orderBy(asc(studioCommentMessages.id));
     const comments = new Map<string, PlacedComment>();
     for (const { comment, message } of rows) {
-        const { id, file, status, about, hasPicture } = comment;
+        const { id, file, status, type, about, hasPicture } = comment;
         const found = comments.get(id) ?? {
             ...about,
             id,
             file,
             status,
+            type,
             hasPicture,
             messages: [] as CommentMessage[]
         };
         found.messages.push({
             by: message.by,
             at: message.at.toISOString(),
-            text: message.text
+            text: message.text,
+            ...message.extras,
+            version: message.version ?? undefined
         });
         comments.set(id, found);
     }
@@ -94,7 +101,7 @@ export async function addComment(
     db: Db,
     bucket: R2Bucket,
     studio: Commented,
-    { file, text, picture, ...about }: NewStudioComment,
+    { file, text, type, picture, ...about }: NewStudioComment,
     { by, userId }: Writer
 ): Promise<void> {
     if (!studio.manifest?.documents.some((each) => each.file === file)) {
@@ -125,21 +132,38 @@ export async function addComment(
             studioId: studio.id,
             file,
             status: "open",
+            type,
             about,
             hasPicture: picture !== undefined
         }),
-        db
-            .insert(studioCommentMessages)
-            .values({ commentId: id, by, userId, at: new Date(), text })
+        db.insert(studioCommentMessages).values({
+            commentId: id,
+            by,
+            userId,
+            at: new Date(),
+            text,
+            version: newestNumber(studio.id)
+        })
     ]);
 }
 
 export async function replyTo(
     db: Db,
     comment: CommentRow,
-    { text, status }: { text?: string; status?: PlacedComment["status"] },
+    { text, status, ...extras }: Reply,
     { by, userId }: Writer
 ): Promise<void> {
+    if (by === "ai" && status === "resolved") {
+        const first = await db
+            .select({ by: studioCommentMessages.by })
+            .from(studioCommentMessages)
+            .where(eq(studioCommentMessages.commentId, comment.id))
+            .orderBy(asc(studioCommentMessages.id))
+            .get();
+        if (isTeamsToResolve(comment.type, first?.by ?? "team")) {
+            throw handledError(TEAMS_TO_RESOLVE, HttpStatus.CONFLICT);
+        }
+    }
     const update = db
         .update(studioComments)
         .set({ status: status ?? comment.status })
@@ -159,9 +183,15 @@ export async function replyTo(
             HttpStatus.CONFLICT
         );
     }
-    const message = db
-        .insert(studioCommentMessages)
-        .values({ commentId: comment.id, by, userId, at: new Date(), text });
+    const message = db.insert(studioCommentMessages).values({
+        commentId: comment.id,
+        by,
+        userId,
+        at: new Date(),
+        text,
+        extras: extras.parts || extras.options ? extras : undefined,
+        version: newestNumber(comment.studioId)
+    });
     // One written while someone else resolves it leaves it resolved
     await (status === undefined ? message : db.batch([message, update]));
 }

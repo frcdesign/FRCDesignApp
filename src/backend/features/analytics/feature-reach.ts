@@ -54,7 +54,8 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         event.type === EventType.STUDIO_OPEN ||
         event.type === EventType.STUDIO_PUBLISH ||
         event.type === EventType.STUDIO_COMMENT ||
-        event.type === EventType.STUDIO_VERSION
+        event.type === EventType.STUDIO_VERSION ||
+        event.type === EventType.STUDIO_COMPARE
     ) {
         return [AppFeature.STUDIO];
     }

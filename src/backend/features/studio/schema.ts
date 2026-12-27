@@ -9,7 +9,9 @@ import {
 import type {
     Author,
     Comment,
-    NewComment
+    CommentType,
+    NewComment,
+    ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
 import { teams } from "../../db/schema";
 import type { StudioManifest, StudioSource } from "./contract";
@@ -58,6 +60,8 @@ export const studioVersions = sqliteTable(
         // From 1, and never used again.
         number: integer("number").notNull(),
         name: text("name"),
+        // What changed and why, in the words of whoever published it.
+        note: text("note"),
         createdBy: text("created_by").notNull(),
         createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
         manifest: text("manifest", { mode: "json" })
@@ -81,8 +85,9 @@ export const studioComments = sqliteTable(
         // The assembly it's on, as the manifest names it.
         file: text("file").notNull(),
         status: text("status").$type<Comment["status"]>().notNull(),
+        type: text("type").$type<CommentType>().notNull().default("change"),
         about: text("about", { mode: "json" })
-            .$type<Omit<NewComment, "text">>()
+            .$type<Omit<NewComment, "text" | "type">>()
             .notNull(),
         hasPicture: integer("has_picture", { mode: "boolean" }).notNull()
     },
@@ -102,7 +107,10 @@ export const studioCommentMessages = sqliteTable(
         // Whose it is, or whose agent's. Never shown: a team has no member list.
         userId: text("user_id").notNull(),
         at: integer("at", { mode: "timestamp_ms" }).notNull(),
-        text: text("text").notNull()
+        text: text("text").notNull(),
+        extras: text("extras", { mode: "json" }).$type<ReplyExtras>(),
+        // The robot's newest when it was written; null on an example.
+        version: integer("version")
     },
     (t) => [index("studio_comment_messages_comment_idx").on(t.commentId)]
 );

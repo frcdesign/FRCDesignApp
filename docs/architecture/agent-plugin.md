@@ -30,6 +30,9 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   default is named in `defaulted`.
 - A mass nobody knows is left out, never 0. A block part's is too, unless its
   vendor publishes one, since a solid block's own mass is far from the real one.
+- The skill teaches first: that it's for students to learn is at the top of
+  `SKILL.md`, before any command, and nothing below it tells an agent to decide
+  for them.
 - The skill's folder is whole by itself, since claude.ai can take it without
   the rest of the plugin.
 - The skill is the open Agent Skills format (agentskills.io) alone: nothing in

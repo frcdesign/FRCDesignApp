@@ -17,6 +17,7 @@ import {
     type AgentRobotsOut,
     exampleFilePath,
     EXAMPLES_PATH,
+    type ComparedVersionsOut,
     type MissingFilesOut,
     type PublishIn,
     type StudioCommentsOut,
@@ -419,6 +420,48 @@ describe("publishing", () => {
         for (const path of paths(now)) {
             expect(await status("outsider", path)).toBe(200);
         }
+        expect(await status("outsider", `/studios/${id}/versions`)).toBe(403);
+        const other = await create("admin");
+        expect(
+            await status("member", paths(old)[0].replace(id, other.id))
+        ).toBe(404);
+    });
+
+    it("gives the team two versions to compare, with why the newer was made", async () => {
+        const { id, uploadKey } = await create();
+        const old = await publish(uploadKey, "old");
+        const note = "Lowered the arm so it clears";
+        const now = await publish(uploadKey, "new", { note });
+        const path = `/studios/${id}/compare?from=1&to=2`;
+        const response = await as("member").request(`/api${path}`, {}, env);
+        expect(await response.json()).toEqual({
+            from: {
+                number: 1,
+                at: expect.any(String),
+                document: old.documents[0]
+            },
+            to: {
+                number: 2,
+                at: expect.any(String),
+                note,
+                document: now.documents[0]
+            }
+        } satisfies ComparedVersionsOut);
+        expect(loggedEvents().map(({ type }) => type)).toContain(
+            EventType.STUDIO_COMPARE
+        );
+        await settings("maker", id, { isPublic: true });
+        expect(await status("outsider", path)).toBe(403);
+        expect(await status("member", path.replace("to=2", "to=3"))).toBe(404);
+        expect(await status("member", `/studios/${id}/compare`)).toBe(400);
+        const shownTo = async (userId: string) => {
+            const shown: StudioOut = await (
+                await as(userId).request(`/api/studios/${id}`, {}, env)
+            ).json();
+            return shown.version;
+        };
+        expect(await shownTo("member")).toBe(2);
+        expect(await shownTo("outsider")).toBeUndefined();
     });
 
     it("leaves no files behind a deleted robot, and none of another's gone", async () => {
@@ -788,6 +831,49 @@ describe("an AI agent", () => {
         expect((await ask("key", "agent/robots")).status).toBe(200);
         await disconnect("member");
         expect((await ask("key", "agent/robots")).status).toBe(401);
+    });
+
+    it("is told what waits for it, and leaves a question to whoever asked", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        const path = `/studios/${id}/comments`;
+        const about = { file: "Robot.yaml", text: "Why?", parts: ["Plate"] };
+        const askedAt = async () => (await robotsOf("key")).robots[0].askedAt;
+        expect(await askedAt()).toBeUndefined();
+        await post("maker", path, { ...about, type: "question" });
+        const [{ id: commentId, type, messages }] = await commentsFor(
+            "maker",
+            id
+        );
+        expect(type).toBe("question");
+        expect(await askedAt()).toBe(messages[0].at);
+
+        const answer = (body: object) =>
+            ask(
+                "key",
+                `agent${path.replace("studios", "robots")}/${commentId}`,
+                jsonRequest("POST", body)
+            );
+        const extras = { parts: ["Plate"], options: ["Thicker", "Ribbed"] };
+        const resolving = { text: "It bends", status: "resolved" };
+        expect((await answer(resolving)).status).toBe(409);
+        expect((await answer({ ...extras, text: "It bends" })).status).toBe(
+            200
+        );
+        expect(await askedAt()).toBeUndefined();
+        await publish(uploadKey, "changed");
+        await post("maker", `${path}/${commentId}`, { text: "Option 1" });
+        expect(await askedAt()).toBeDefined();
+        const [answered] = await commentsFor("maker", id);
+        expect(answered.status).toBe("open");
+        expect(answered.messages).toMatchObject([
+            { by: "team", version: 1 },
+            { by: "ai", version: 1, ...extras },
+            { by: "team", version: 2 }
+        ]);
+        await post("maker", `${path}/${commentId}`, { status: "resolved" });
+        expect(await askedAt()).toBeUndefined();
     });
 
     it("reaches nothing but its own routes", async () => {

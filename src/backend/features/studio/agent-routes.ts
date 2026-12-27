@@ -13,7 +13,7 @@ import {
 } from "./examples";
 import { requireStudio } from "./guards";
 import { serveJson } from "./serve-file";
-import { countOpenComments, listStudios, toStudioOut } from "./store";
+import { getOpenComments, listStudios, toStudioOut } from "./store";
 import { versionRoutes } from "./version-routes";
 
 const ROBOT = "/agent/robots/:studioId";
@@ -26,7 +26,7 @@ studioAgentRoutes.get("/agent/robots", requireAgentMiddleware, async (c) => {
     const robots = (await canCommentOnExamples(c))
         ? [...mine, ...(await getExamples(c)).map(toExampleSummary)]
         : mine;
-    const open = await countOpenComments(
+    const open = await getOpenComments(
         db,
         robots.map(({ id }) => id)
     );
@@ -36,7 +36,8 @@ studioAgentRoutes.get("/agent/robots", requireAgentMiddleware, async (c) => {
             name,
             team,
             isPublished: published !== undefined,
-            openComments: open.get(id) ?? 0,
+            openComments: open.get(id)?.count ?? 0,
+            askedAt: open.get(id)?.askedAt?.toISOString(),
             url: `${c.env.APP_URL}/studio/${id}`
         }))
     } satisfies AgentRobotsOut);

@@ -3,13 +3,18 @@ import {
     Group,
     Image,
     Pill,
+    SegmentedControl,
     Stack,
     Text,
     Textarea
 } from "@mantine/core";
 import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
-import type { NewComment } from "../../../../../skill/src/assembly/comment.ts";
+import {
+    COMMENT_TYPES,
+    type CommentType,
+    type NewComment
+} from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { showErrorToast } from "../../../lib/notifications";
 import {
@@ -18,6 +23,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { commentPrompt, commentTypeName } from "../comment-type-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
 import styles from "./comment-window.module.css";
@@ -27,7 +33,7 @@ import { ViewerWindow } from "./viewer-window";
 /** What's written, and what goes with its screenshot when it has one. */
 export type CommentDraft = Pick<
     NewComment,
-    "text" | "drawnOn" | "pose" | "view"
+    "text" | "type" | "drawnOn" | "pose" | "view"
 > & {
     /** A PNG, in base 64. */
     picture?: string;
@@ -47,6 +53,7 @@ interface CommentWindowProps {
 export function CommentWindow(props: CommentWindowProps): ReactNode {
     const { names, onRemove, onCapture, mouse, onSave, onClose } = props;
     const [text, setText] = useState("");
+    const [type, setType] = useState<CommentType>("change");
     const [screenshot, setScreenshot] = useState<Screenshot>();
     const [shapes, setShapes] = useState<Shape[]>([]);
     /** What's being drawn on, which only goes with the comment once that's done. */
@@ -62,6 +69,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
         try {
             await onSave({
                 text: text.trim(),
+                type,
                 picture: picture?.split(",")[1],
                 drawnOn:
                     screenshot && shapes.length
@@ -96,6 +104,15 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 onClose={onClose}
             >
                 <Stack gap="sm" p="sm" pt={0}>
+                    <SegmentedControl
+                        fullWidth
+                        value={type}
+                        onChange={setType}
+                        data={COMMENT_TYPES.map((value) => ({
+                            value,
+                            label: commentTypeName(value)
+                        }))}
+                    />
                     {names.length > 0 ? (
                         <Pill.Group mah="6rem" style={{ overflowY: "auto" }}>
                             {names.map((name) => (
@@ -118,7 +135,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         autosize
                         minRows={2}
                         maxRows={6}
-                        placeholder={m.assemblyViewerCommentPlaceholder()}
+                        placeholder={commentPrompt(type)}
                         value={text}
                         onChange={(event) => setText(event.currentTarget.value)}
                     />

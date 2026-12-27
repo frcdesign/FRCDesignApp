@@ -10,8 +10,14 @@ import {
 import { basename, join } from "node:path";
 import { z } from "zod";
 import { PartsError } from "../library.ts";
-import type { Author, Comment, NewComment } from "./comment.ts";
-import { about, type reply } from "./comment-schema.ts";
+import {
+    type Author,
+    type Comment,
+    isTeamsToResolve,
+    type NewComment,
+    TEAMS_TO_RESOLVE
+} from "./comment.ts";
+import { about, commentType, extras, type Reply } from "./comment-schema.ts";
 import type { Assembly } from "./load.ts";
 import { partsNamed } from "./names.ts";
 
@@ -21,13 +27,15 @@ const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const saved = z.strictObject({
     format: z.literal(1),
     status: z.enum(["open", "resolved"]),
+    type: commentType.default("change"),
     ...about,
     messages: z
         .array(
             z.strictObject({
                 by: z.enum(["team", "ai"]),
                 at: z.iso.datetime(),
-                text: z.string()
+                text: z.string(),
+                ...extras
             })
         )
         .min(1)
@@ -58,7 +66,7 @@ export function picturePath(path: string, id: string): string | undefined {
 
 export function addComment(
     path: string,
-    { text, parts, drawnOn, pin, pose, view }: NewComment,
+    { text, type = "change", parts, drawnOn, pin, pose, view }: NewComment,
     by: Author,
     picture?: Buffer
 ): Comment {
@@ -71,6 +79,7 @@ export function addComment(
     const comment: Saved = {
         format: 1,
         status: "open",
+        type,
         parts,
         drawnOn,
         pin,
@@ -90,15 +99,25 @@ export function addComment(
 export function replyTo(
     path: string,
     id: string,
-    { text, status }: z.infer<typeof reply>,
+    { text, status, parts, options }: Reply,
     by: Author
 ): Comment {
     const before = readSaved(path, id);
+    if (
+        by === "ai" &&
+        status === "resolved" &&
+        isTeamsToResolve(before.type, before.messages[0].by)
+    ) {
+        throw new PartsError(TEAMS_TO_RESOLVE);
+    }
     const at = new Date().toISOString();
     const comment: Saved = {
         ...before,
         status: status ?? before.status,
-        messages: [...before.messages, ...(text ? [{ by, at, text }] : [])]
+        messages: [
+            ...before.messages,
+            ...(text ? [{ by, at, text, parts, options }] : [])
+        ]
     };
     save(path, id, comment);
     return withId(path, id, comment);
@@ -108,7 +127,7 @@ export function replyTo(
 export function commentsIn(
     assembly: Assembly,
     path: string
-): (Comment & { path: string })[] {
+): (Comment & { path: string; folder: string })[] {
     const seen = new Set<string>();
     const files = [
         { path, folder: "" },
@@ -121,8 +140,13 @@ export function commentsIn(
         readComments(path).map((comment) => ({
             ...comment,
             path,
+            folder,
             parts: comment.parts.map((id) => folder + id),
-            drawnOn: comment.drawnOn?.map((id) => folder + id)
+            drawnOn: comment.drawnOn?.map((id) => folder + id),
+            messages: comment.messages.map((message) => ({
+                ...message,
+                parts: message.parts?.map((id) => folder + id)
+            }))
         }))
     );
 }
@@ -136,11 +160,13 @@ export function checkParts(assembly: Assembly, parts: readonly string[]): void {
 }
 
 function withId(path: string, id: string, comment: Saved): Comment {
-    const { messages, status, parts, drawnOn, pin, pose, view } = comment;
+    const { messages, status, type } = comment;
+    const { parts, drawnOn, pin, pose, view } = comment;
     const hasPicture = picturePath(path, id) !== undefined;
     return {
         id,
         status,
+        type,
         parts,
         drawnOn,
         pin,

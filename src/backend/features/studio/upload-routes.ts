@@ -24,6 +24,7 @@ import {
     MAX_STUDIO_BYTES,
     MAX_STUDIO_DOCUMENTS,
     MAX_STUDIO_PACKS,
+    MAX_VERSION_NOTE_LENGTH,
     type MissingFilesIn,
     type MissingFilesOut,
     type PublishIn,
@@ -126,6 +127,7 @@ const publishType: z.ZodType<PublishIn> = z.object({
     units: z.enum(["in", "mm"]),
     source: sourceType,
     name: versionName.optional(),
+    note: z.string().trim().min(1).max(MAX_VERSION_NOTE_LENGTH).optional(),
     base
 });
 
@@ -134,7 +136,7 @@ studioUploadRoutes.post(
     validate("json", publishType),
     async (c) => {
         const { studio, userId } = await requirePublisher(c);
-        const { source, name, base, ...manifest } = c.req.valid("json");
+        const { source, name, note, base, ...manifest } = c.req.valid("json");
         const db = getDb(c.env.DB);
         await requireNewest(db, studio.id, base);
         const hashes = [
@@ -159,6 +161,7 @@ studioUploadRoutes.post(
             source,
             files: hashes,
             name,
+            note,
             userId
         });
         await trackStudio(c, EventType.STUDIO_PUBLISH, userId, studio.teamId);

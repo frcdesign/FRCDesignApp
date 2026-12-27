@@ -24,7 +24,11 @@ export function placeComments(
             {
                 ...comment,
                 parts: comment.parts.map(named),
-                drawnOn: comment.drawnOn?.map(named)
+                drawnOn: comment.drawnOn?.map(named),
+                messages: comment.messages.map((message) => ({
+                    ...message,
+                    parts: message.parts?.map(named)
+                }))
             }
         ];
     });

@@ -1,15 +1,19 @@
-/** A hosted robot's versions, and getting the files one was designed in. */
+/** A hosted robot's versions, what changed between them, and getting the files one was designed in. */
 import { join, resolve } from "node:path";
 import {
+    type ComparedVersionsOut,
     isSourcePath,
     type NewVersionIn,
     type StudioVersionOut,
     type StudioVersionsOut,
     type VersionNameIn
 } from "../../../src/backend/features/studio/contract.ts";
+import { diffScenes, groupChanges, groupMove } from "../assembly/diff.ts";
+import { massOf } from "../assembly/scene-mass.ts";
+import type { AssemblyScene, ScenePart } from "../assembly/scene.ts";
 import { PartsError } from "../library.ts";
 import { ask, originOf, type Send } from "./client.ts";
-import { robotPath } from "./robots.ts";
+import { readScene, robotPath } from "./robots.ts";
 import { writeSource } from "./working-copy.ts";
 
 export function robotUrl(app: string, robot: string): string {
@@ -96,5 +100,55 @@ export async function pull(
         name,
         file: join(folder, source.top),
         files: [...files.keys()]
+    };
+}
+
+/** What changed between two of a robot's versions: the last two, unless they're named. */
+export async function robotDiff(
+    send: Send,
+    robot: string,
+    { from, to }: { from?: number; to?: number }
+): Promise<unknown> {
+    const { versions } = await listVersions(send, robot);
+    const newer = to ?? versions.at(0)?.number;
+    const older =
+        from ??
+        versions.find(({ number }) => newer !== undefined && number < newer)
+            ?.number;
+    if (newer === undefined || older === undefined) {
+        throw new PartsError("There's no version before it to compare with");
+    }
+    const compared = await ask<ComparedVersionsOut>(
+        send,
+        "GET",
+        `${robotPath(robot)}/compare?from=${older}&to=${newer}`
+    );
+    const [before, after] = await Promise.all(
+        [compared.from, compared.to].map(({ document }) =>
+            readScene(send, robot, document.scene)
+        )
+    );
+    const nameOf = (scene: AssemblyScene, part: ScenePart | undefined) =>
+        part && scene.models[part.model].name;
+    const groups = groupChanges(diffScenes(before, after), before, after);
+    return {
+        from: older,
+        to: newer,
+        note: compared.to.note,
+        massGrams: { from: massOf(before).grams, to: massOf(after).grams },
+        changes: groups.map((group) => {
+            const { kind, id, changes, isAssembly } = group;
+            const [first] = changes;
+            const move = groupMove(group);
+            return {
+                kind,
+                name: id,
+                parts: changes.length,
+                was: isAssembly ? undefined : nameOf(before, first.before),
+                now: isAssembly ? undefined : nameOf(after, first.after),
+                movedMm: move && Number((move.meters * 1000).toFixed(2)),
+                pose: move?.pose
+            };
+        })
     };
 }
