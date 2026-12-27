@@ -448,6 +448,138 @@ export function opRobotBelt(context is Context, id is Id, definition is map) ret
     return beltLength(definition.pulleys);
 }
 
+/**
+ * Opens a chain where an inline tensioner joins it: takes out what's between its two pins, and leaves a round end on each,
+ * slotted for the tensioner's tab.
+ *
+ * @param definition {{
+ *      @field chain {Query} : What `opRobotBelt` made.
+ *      @field plane {Plane} : The middle of its width.
+ *      @field pins {array} : The two pins' centers, each a Vector on the plane.
+ *      @field pinRadius {ValueWithUnits} :
+ *      @field thickness {ValueWithUnits} : The chain's, from inside to outside.
+ *      @field width {ValueWithUnits} : The chain's.
+ *      @field slotWidth {ValueWithUnits} : How much of its width the slot takes.
+ *      @field slotRadius {ValueWithUnits} : The slot's round end's.
+ * }}
+ */
+export function opRobotChainEnds(context is Context, id is Id, definition is map)
+{
+    const pins = definition.pins;
+    const along = normalize(pins[1] - pins[0]);
+    const across = vector(-along[1], along[0]);
+    const extrude = function(name is string, width is ValueWithUnits, draw is function) returns Query
+        {
+            const sketch = newSketchOnPlane(context, id + name + "sketch", { "sketchPlane" : definition.plane });
+            draw(sketch);
+            skSolve(sketch);
+            opExtrude(context, id + name + "extrude", {
+                        "entities" : qSketchRegion(id + name + "sketch"),
+                        "direction" : definition.plane.normal,
+                        "startBound" : BoundingType.BLIND,
+                        "startDepth" : width / 2,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : width / 2
+                    });
+            opDeleteBodies(context, id + name + "cleanup", { "entities" : qCreatedBy(id + name + "sketch", EntityType.BODY) });
+            return qCreatedBy(id + name + "extrude", EntityType.BODY);
+        };
+    const circles = function(name is string, radius is ValueWithUnits) returns Query
+        {
+            return extrude(name, definition.width, function(sketch is Sketch)
+                {
+                    for (var i, pin in pins)
+                    {
+                        skCircle(sketch, "circle" ~ i, { "center" : pin, "radius" : radius });
+                    }
+                });
+        };
+    const between = function(name is string, width is ValueWithUnits, half is ValueWithUnits, isRound is boolean) returns Query
+        {
+            return extrude(name, width, function(sketch is Sketch)
+                {
+                    for (var i, pin in pins)
+                    {
+                        const out = (i == 0 ? -1 : 1) * along * half;
+                        const side = across * half;
+                        if (isRound)
+                        {
+                            skArc(sketch, "end" ~ i, { "start" : pin - side, "mid" : pin + out, "end" : pin + side });
+                        }
+                        else
+                        {
+                            skLineSegment(sketch, "end" ~ i, { "start" : pin - side, "end" : pin + side });
+                        }
+                        const edge = (i == 0 ? -1 : 1) * side;
+                        skLineSegment(sketch, "side" ~ i, { "start" : pins[0] + edge, "end" : pins[1] + edge });
+                    }
+                });
+        };
+    const combine = function(name is string, tools is Query, operation is BooleanOperationType)
+        {
+            const isUnion = operation == BooleanOperationType.UNION;
+            opBoolean(context, id + name, isUnion
+                        ? { "tools" : qUnion(definition.chain, tools), "operationType" : operation }
+                        : { "tools" : tools, "targets" : definition.chain, "operationType" : operation });
+        };
+    combine("open", between("gap", 2 * definition.width, definition.thickness, false), BooleanOperationType.SUBTRACTION);
+    combine("round", circles("ends", definition.thickness / 2), BooleanOperationType.UNION);
+    combine("cutSlot", between("slot", definition.slotWidth, definition.slotRadius, true), BooleanOperationType.SUBTRACTION);
+    combine("join", circles("pins", definition.pinRadius), BooleanOperationType.UNION);
+}
+
+/**
+ * Creates the end of a rope: it comes a quarter turn around the first of its wheels, goes counterclockwise around each, and
+ * winds once around the last.
+ *
+ * @param definition {{
+ *      @field plane {Plane} : The middle of the rope.
+ *      @field pulleys {array} : As `opRobotBelt`'s, each `radius` to the middle of the rope.
+ *      @field diameter {ValueWithUnits} : The rope's.
+ * }}
+ */
+export function opRobotCableEnd(context is Context, id is Id, definition is map)
+{
+    const loop = beltPath(definition.pulleys);
+    const first = indexOf(mapArray(loop, function(arc is map)
+            {
+                return arc.center;
+            }), definition.pulleys[0].center);
+    const path = concatenateArrays([subArray(loop, first), subArray(loop, 0, first)]);
+    const onPlane = function(point is Vector) returns Vector
+        {
+            return planeToWorld(definition.plane, point);
+        };
+    const last = size(path) - 1;
+    for (var i, arc in path)
+    {
+        const from = i == 0 ? arc.to - 90 * degree : arc.from;
+        const turn = i == last ? 360 * degree : arc.to - from;
+        const out = toward(from);
+        const profile = newSketchOnPlane(context, id + ("sketch" ~ i), {
+                    "sketchPlane" : plane(onPlane(arc.center + out * arc.radius),
+                        onPlane(vector(-out[1], out[0]) * meter) - definition.plane.origin)
+                });
+        skCircle(profile, "rope", { "center" : vector(0, 0) * meter, "radius" : definition.diameter / 2 });
+        skSolve(profile);
+        opRevolve(context, id + ("arc" ~ i), {
+                    "entities" : qSketchRegion(id + ("sketch" ~ i)),
+                    "axis" : line(onPlane(arc.center), definition.plane.normal),
+                    "angleForward" : turn
+                });
+        opDeleteBodies(context, id + ("cleanup" ~ i), { "entities" : qCreatedBy(id + ("sketch" ~ i), EntityType.BODY) });
+        if (i < last)
+        {
+            const next = path[i + 1];
+            fCylinder(context, id + ("line" ~ i), {
+                        "bottomCenter" : onPlane(arc.center + toward(arc.to) * arc.radius),
+                        "topCenter" : onPlane(next.center + toward(arc.to) * next.radius),
+                        "radius" : definition.diameter / 2
+                    });
+        }
+    }
+}
+
 /** The length of the pitch line of a belt pulled tight around `pulleys` (see `opRobotBelt`). */
 export function beltLength(pulleys is array) returns ValueWithUnits
 {

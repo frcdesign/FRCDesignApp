@@ -62,8 +62,7 @@
                         [9, 2.25],
                         [9, 3.25]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 },
                 "corner": {
                     "at": [
@@ -120,8 +119,7 @@
                         [-9, 2.25],
                         [-9, 3.25]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 },
                 "corner": {
                     "at": [
@@ -150,7 +148,16 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_25"
+                "length": "IN_1_5"
+            },
+            "on": ["Left Pivot Plate.rail", "Right Pivot Plate.rail"]
+        },
+        "Pivot Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
             },
             "on": [
                 "Drivetrain/Right Rail.left1#5",
@@ -253,9 +260,18 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_75"
             },
             "on": "Pivot Encoder.ears"
+        },
+        "Encoder Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Pivot Gearbox/Outer Plate.encoder.back"
         },
         "Left Zip Tie": {
             "shape": "plate",
@@ -361,6 +377,61 @@
                 "Drivetrain/Right Rail.right1#21",
                 "Drivetrain/Right Rail.right1#23"
             ]
+        },
+        "Signal Light Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.5,
+            "corner": 0.1,
+            "at": [0, 1.75, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [7, 32.4],
+                [7.2, 32.4],
+                [7.2, 34.1],
+                [8.3, 34.2],
+                [9.6, 34.2],
+                [9.6, 35.6],
+                [7, 35.6]
+            ],
+            "drilled": {
+                "rail": {
+                    "at": [
+                        [7.2, 32.75, 0.25],
+                        [7.2, 33.75, 0.25],
+                        [7.2, 32.75, 1.25],
+                        [7.2, 33.75, 1.25]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.2,
+                    "diameter": 0.19
+                },
+                "light": {
+                    "at": [8.9, 35.6, 0.75],
+                    "zAxis": [0, 1, 0],
+                    "depth": 1.38,
+                    "diameter": 0.886
+                }
+            }
+        },
+        "Signal Light Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_8"
+            },
+            "on": "Signal Light Mount.rail"
+        },
+        "Robot Signal Light": {
+            "partNumber": "am-3583",
+            "on": "Signal Light Mount.light",
+            "fixedTo": ["Signal Light Mount"]
         },
         "Left Foot Plug": {
             "part": "tubePlugs/tubePlug",
@@ -478,12 +549,15 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [0.05, -0.4325],
-                [1.95, -0.4325],
-                [1.95, 0.4325],
-                [0.05, 0.4325]
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
@@ -504,12 +578,15 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [0.05, -0.4325],
-                [1.95, -0.4325],
-                [1.95, 0.4325],
-                [0.05, 0.4325]
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
@@ -747,12 +824,15 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [0.05, -0.4325],
-                [1.95, -0.4325],
-                [1.95, 0.4325],
-                [0.05, 0.4325]
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
@@ -773,12 +853,15 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [0.05, -0.4325],
-                [1.95, -0.4325],
-                [1.95, 0.4325],
-                [0.05, 0.4325]
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
@@ -923,9 +1006,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_2_5"
             },
-            "at": [-6.5, 1.9375, 33.25],
+            "at": [-6.5, 0, 33.25],
             "zAxis": [0, -1, 0]
         },
         "Left Upper Plug Upper Screw": {
@@ -935,9 +1018,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_2_5"
             },
-            "at": [-6.5, 1.9375, 34.25],
+            "at": [-6.5, 0, 34.25],
             "zAxis": [0, -1, 0]
         },
         "Right Upper Plug Lower Screw": {
@@ -947,9 +1030,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_2_5"
             },
-            "at": [6.5, 1.9375, 33.25],
+            "at": [6.5, 0, 33.25],
             "zAxis": [0, -1, 0]
         },
         "Right Upper Plug Upper Screw": {
@@ -959,9 +1042,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_2_5"
             },
-            "at": [6.5, 1.9375, 34.25],
+            "at": [6.5, 0, 34.25],
             "zAxis": [0, -1, 0]
         },
         "Gusset Screws": {
@@ -994,9 +1077,9 @@
                 "length": "IN_1_5"
             },
             "on": [
-                "Left Brace Right Foot Gusset.brace",
+                "Left Brace Left Foot Gusset.brace.back",
                 "Left Brace Left Upper Gusset.brace.back",
-                "Right Brace Left Foot Gusset.brace.back",
+                "Right Brace Right Foot Gusset.brace",
                 "Right Brace Right Upper Gusset.brace"
             ]
         },
@@ -1008,9 +1091,9 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Brace Left Foot Gusset.brace.back",
+                "Left Brace Right Foot Gusset.brace",
                 "Left Brace Right Upper Gusset.brace",
-                "Right Brace Right Foot Gusset.brace",
+                "Right Brace Left Foot Gusset.brace.back",
                 "Right Brace Left Upper Gusset.brace.back"
             ]
         },
@@ -1026,9 +1109,7 @@
         },
         "Arm Gearbox": {
             "assembly": "Arm Gearbox.assembly.json",
-            "on": "Elevator/Carriage/Bottom Rail.bottom1#6",
-            "turn": 180,
-            "at": [0, 0, 0]
+            "on": "Elevator/Carriage/Back Plate.mechanism"
         },
         "Arm": {
             "assembly": "Arm.assembly.json",
@@ -1043,61 +1124,11 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_2_5",
-                "fullyThreaded": "false"
-            },
-            "on": "Arm Gearbox/Back Plate.rail"
-        },
-        "Gearbox Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": [
-                "Elevator/Carriage/Bottom Rail.top1#5",
-                "Elevator/Carriage/Bottom Rail.top1#7"
-            ]
-        },
-        "Gearbox Upright Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_2_5",
-                "fullyThreaded": "false"
-            },
-            "on": "Arm Gearbox/Back Plate.uprights"
-        },
-        "Gearbox Upright Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": [
-                "Elevator/Carriage/Left Upright.top1#3",
-                "Elevator/Carriage/Left Upright.top1#14",
-                "Elevator/Carriage/Right Upright.bottom1#3",
-                "Elevator/Carriage/Right Upright.bottom1#14"
-            ]
-        },
-        "Gearbox Plug Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Arm Gearbox/Back Plate.plugs"
+            "on": "Arm Gearbox/Back Plate.uprights"
         },
         "Reef": {
             "assembly": "Reef.assembly.json",
@@ -1128,9 +1159,18 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_75"
             },
             "on": "Arm Encoder.ears"
+        },
+        "Arm Encoder Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Arm Gearbox/Back Plate.encoder"
         }
     },
     "poses": {
@@ -1175,6 +1215,12 @@
             "Elevator/Second Stage": 26.3105,
             "Arm": -55,
             "Intake/Coral": false
+        },
+        "Service": {
+            "Elevator/Second Stage": 18.97,
+            "Reef": false,
+            "Intake/Coral": false,
+            "Arm/Claw/Coral": false
         }
     },
     "runs": {
@@ -1197,6 +1243,7 @@
             "Left Pivot Plate",
             "Right Pivot Plate",
             "Pivot Plate Screws",
+            "Pivot Plate Nuts",
             "Corner Screws",
             "Pivot Bearings",
             "Pivot Bearing Screws",
@@ -1211,12 +1258,9 @@
         ],
         "Arm Mount": [
             "Gearbox Screws",
-            "Gearbox Nuts",
-            "Gearbox Upright Screws",
-            "Gearbox Upright Nuts",
-            "Gearbox Plug Screws",
             "Arm Encoder",
-            "Arm Encoder Screws"
+            "Arm Encoder Screws",
+            "Arm Encoder Nuts"
         ],
         "Braces": [
             "Left Foot Plug",
@@ -1249,6 +1293,11 @@
             "Gusset Screws",
             "Brace Bolts",
             "Brace Nuts"
+        ],
+        "Signal Light": [
+            "Signal Light Mount",
+            "Signal Light Rivets",
+            "Robot Signal Light"
         ]
     },
     "wires": [
@@ -1287,50 +1336,14 @@
         [
             "Drivetrain/Electronics/Power Distribution Hub",
             "Arm/Claw/Claw Sensor"
-        ]
+        ],
+        ["Drivetrain/Electronics/SystemCore", "Robot Signal Light"]
     ],
     "accept": [
-        {
-            "check": "tool-access",
-            "parts": ["Elevator/Carriage/Spring Nut", "Arm Gearbox/Back Plate"],
-            "why": "It goes on before the gearbox, whose plate has a hole for it"
-        },
-        {
-            "check": "hole-size",
-            "parts": [
-                "Elevator/Carriage/Spring Screw",
-                "Arm Gearbox/Back Plate"
-            ],
-            "why": "It goes on before the gearbox, whose plate has a hole for it"
-        },
         {
             "check": "arm-encoder",
             "parts": ["Arm Encoder", "Arm"],
             "why": "The arm starts straight up, which says which of the two it is"
-        },
-        {
-            "check": "wire-room",
-            "parts": [
-                "Drivetrain/Electronics/Power Distribution Hub",
-                "Elevator/Carriage/Left Bottom Cable Cam",
-                "Elevator/Carriage/Right Bottom Cable Cam",
-                "Elevator/Left Cable",
-                "Elevator/Second Stage/Bottom Pulleys/Left Pulley Bracket",
-                "Elevator/Second Stage/Bottom Pulleys/Left Pulley"
-            ],
-            "why": "Those wires turn up behind the carriage"
-        },
-        {
-            "check": "outside-frame",
-            "parts": ["Left Pivot Plate"],
-            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "9867fe16"
-        },
-        {
-            "check": "outside-frame",
-            "parts": ["Right Pivot Plate"],
-            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "fbf747da"
         },
         {
             "check": "balance",
@@ -1347,31 +1360,6 @@
             ],
             "why": "The breaker goes on before the elevator",
             "state": "4348eb74"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Bumpers/Bracket Screws",
-                "Drivetrain/Electronics/Battery"
-            ],
-            "why": "The brackets go on before what's beside them, and stay on",
-            "state": "7d75d5b9"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Bumpers/Bracket Screws", "Drivetrain/Light Bracket"],
-            "why": "The brackets go on before what's beside them, and stay on",
-            "state": "3acf308f"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Elevator/Carriage/Cable Cam Screws",
-                "Arm/Arm Sprocket",
-                "Arm Chain"
-            ],
-            "why": "They go in before the arm goes on",
-            "state": "e845ffae"
         },
         {
             "check": "tool-access",
@@ -1393,9 +1381,45 @@
         },
         {
             "check": "tool-access",
-            "parts": ["Brace Bolts", "Drivetrain/Electronics/Battery"],
-            "why": "A hex key's short end is enough to tighten them",
-            "state": "59b5d4ae"
+            "parts": [
+                "Arm Gearbox/Standoff Screws",
+                "Arm/Back Plate",
+                "Arm/Arm Sprocket"
+            ],
+            "why": "The gearbox goes together before the arm goes on",
+            "state": "6fa373aa"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Arm/Sprocket Screws", "Arm Gearbox/Second Gear"],
+            "why": "They go in before the arm goes on",
+            "state": "4595cbb1"
+        },
+        {
+            "check": "wire-room",
+            "parts": [
+                "Drivetrain/Electronics/Power Distribution Hub",
+                "Elevator/Carriage/Left Bottom Cable Cam",
+                "Elevator/Carriage/Right Bottom Cable Cam",
+                "Elevator/Carriage/Left Bottom Cable Post",
+                "Elevator/Carriage/Right Bottom Cable Post",
+                "Elevator/Left Cable",
+                "Elevator/Second Stage/Bottom Pulleys/Left Pulley Bracket",
+                "Elevator/Second Stage/Bottom Pulleys/Left Pulley"
+            ],
+            "why": "Those wires turn up behind the carriage"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Left Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "a0c191ad"
+        },
+        {
+            "check": "outside-frame",
+            "parts": ["Right Pivot Plate"],
+            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
+            "state": "bb9f5986"
         },
         {
             "check": "tool-access",
@@ -1405,7 +1429,7 @@
                 "Pivot Bearings"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "62a50e1b"
+            "state": "28167732"
         },
         {
             "check": "tool-access",
@@ -1415,17 +1439,7 @@
                 "Pivot Bearings"
             ],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "e97ce8d3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Arm Gearbox/Standoff Screws",
-                "Arm/Back Plate",
-                "Arm/Arm Sprocket"
-            ],
-            "why": "The gearbox goes together before the arm goes on",
-            "state": "688865fa"
+            "state": "3a5db5d7"
         },
         {
             "check": "tool-access",
@@ -1433,17 +1447,23 @@
                 "Arm Gearbox/Standoff Screws",
                 "Arm/Back Plate",
                 "Arm/Arm Sprocket",
-                "Arm/Sprocket Spacers",
-                "Arm/Sprocket Screws"
+                "Arm/Tube",
+                "Arm/Arm End Block"
             ],
             "why": "The gearbox goes together before the arm goes on",
-            "state": "435777c3"
+            "state": "c5ae1a43"
         },
         {
             "check": "tool-access",
-            "parts": ["Arm/Sprocket Screws", "Arm Gearbox/Second Gear"],
-            "why": "They go in before the arm goes on",
-            "state": "b03b62e7"
+            "parts": ["Brace Bolts", "Drivetrain/Back Left Module"],
+            "why": "A hex key's short end is enough to tighten them",
+            "state": "d033da24"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Brace Bolts", "Drivetrain/Back Right Module"],
+            "why": "A hex key's short end is enough to tighten them",
+            "state": "084e6ad3"
         }
     ]
 }

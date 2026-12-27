@@ -276,8 +276,14 @@ const plate = z.strictObject({
             rib: positive,
             /** Along each side of a triangle or square, from rib to rib. */
             spacing: positive.optional(),
-            corner: positive.optional()
+            corner: positive.optional(),
+            /** Pairs of holes a truss has to have a rib between, as `motor#2`. The rest go around them. */
+            ribs: z.array(z.tuple([z.string(), z.string()])).optional()
         })
+        .refine(
+            ({ pattern, ribs }) => pattern === "truss" || !ribs,
+            "only a truss has ribs"
+        )
         .refine(
             ({ pattern, spacing }) =>
                 (pattern === "truss") === (spacing === undefined),
@@ -597,6 +603,11 @@ const run = z.strictObject({
     diameter: positive.optional(),
     /** From a cable's pulleys' axes to its middle. Without, they're cylinders it lies on. */
     radius: positive.optional(),
+    /**
+     * A cable that ends on the last of what it's around, such as a spool. It comes a quarter turn around the first, and
+     * goes counterclockwise around the first's Z.
+     */
+    ends: z.literal(true).optional(),
     /** What size it is, where its pulleys don't say. */
     size: z
         .enum([

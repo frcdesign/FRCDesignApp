@@ -8,28 +8,23 @@
             "shape": "plate",
             "thickness": 0.125,
             "material": "aluminum",
-            "corner": 0.25,
+            "corner": 0.5,
             "outline": {
                 "wall": 0.25,
                 "links": [
-                    [[-4.995, 0, 0.22], "pulleys", "rail", [4.995, 0, 0.22]],
-                    [[-4.995, 0, 0.22], "legs#1", "legs#2"],
-                    [[4.995, 0, 0.22], "legs#3", "legs#4"]
+                    ["legs#1", "pulleys", "legs#4"],
+                    ["legs#1", "legs#2", "legs#3"],
+                    ["legs#4", "legs#5", "legs#6"]
                 ]
             },
             "holes": {
-                "rail": {
-                    "at": [
-                        [-0.5, 0],
-                        [0.5, 0]
-                    ],
-                    "diameter": 0.201
-                },
                 "legs": {
                     "at": [
-                        [-4.995, 0.5],
+                        [-4.995, 0],
+                        [-4.995, 1],
                         [-4.995, 2],
-                        [4.995, 0.5],
+                        [4.995, 0],
+                        [4.995, 1],
                         [4.995, 2]
                     ],
                     "diameter": 0.201,
@@ -42,11 +37,50 @@
                         [2.25, 0],
                         [3.75, 0]
                     ],
-                    "diameter": 0.206,
-                    "countersink": 0.42
+                    "diameter": 0.201
                 }
             },
             "at": [0, -0.125, 0],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["legs#1", "pulleys", "legs#4"],
+                    ["legs#1", "legs#2", "legs#3"],
+                    ["legs#4", "legs#5", "legs#6"]
+                ]
+            },
+            "holes": {
+                "legs": {
+                    "at": [
+                        [-4.995, 0],
+                        [-4.995, 1],
+                        [-4.995, 2],
+                        [4.995, 0],
+                        [4.995, 1],
+                        [4.995, 2]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.12
+                },
+                "pulleys": {
+                    "at": [
+                        [-3.75, 0],
+                        [-2.25, 0],
+                        [2.25, 0],
+                        [3.75, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 2, 0],
             "zAxis": [0, 1, 0],
             "xAxis": [-1, 0, 0]
         },
@@ -127,18 +161,11 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "FLAT",
+                "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_3125"
+                "length": "IN_2_5"
             },
-            "on": ["Plate.pulleys"]
+            "on": ["Front Plate.pulleys"]
         }
-    },
-    "accept": [
-        {
-            "check": "loose-part",
-            "parts": ["Plate"],
-            "why": "Everything else here bolts to it"
-        }
-    ]
+    }
 }

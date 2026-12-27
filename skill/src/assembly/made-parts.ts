@@ -33,6 +33,8 @@ type Plate = Extract<PartEntry, { shape: "plate" }>;
 const LONGEST_BLOCK = 51;
 /** How far into a tube a block is still easy to put, in millimeters: 1/2 in. Assumed. */
 const DEEPEST_BLOCK = 13;
+/** How far past a tube's end to look for what closes it, in millimeters. */
+const PAST_END = 0.8;
 /** The radius a 1/8 in router bit leaves, in millimeters. */
 const BIT_RADIUS = 1.58;
 /** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
@@ -59,6 +61,10 @@ const ROUND_HOLE = 12.7;
 const CORNERS = [3.175, 1.5875];
 /** Straight pieces between two curves shorter than this, in millimeters, look like a mistake: 1/4 in. */
 const SHORT_JOIN = 6.35;
+const PLASTIC = /poly|acetal|delrin|acrylic|nylon|hdpe|pvc|\babs\b/i;
+/** How many places around a hole to look for what holds it, and how many ribs wide one with its corners is. */
+const AROUND_HOLE = 72;
+const ONE_RIB = 2.5;
 /** Points of plate narrower than this, in degrees, cut hands. */
 const SHARP_POINT = 60;
 
@@ -483,6 +489,67 @@ export function checkPockets(assembly: Assembly, findings: Finding[]): void {
     }
 }
 
+/** Pocketed plates that bend too easily, and holes that only one rib holds. */
+export function checkPocketed(
+    worlds: readonly World[],
+    findings: Finding[]
+): void {
+    const seen = new Set<string>();
+    for (const { part, placed, at } of worlds) {
+        const { id, units } = part.entry;
+        const plate = plateOf(part);
+        if (seen.has(id) || !plate?.lighten) continue;
+        seen.add(id);
+        const { wall, tab = wall, rib, corner = 0 } = plate.lighten;
+        if (PLASTIC.test(part.model.material ?? "")) {
+            findings.push({
+                check: "plate-flimsy",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} is plastic, with pockets.`,
+                fix: "Consider leaving them out. They save little in plastic, and it bends far more easily with them.",
+                changes: [changeTo(part, ["lighten"], undefined)]
+            });
+        }
+        const mm = MM_IN[units];
+        const lone = holesOf(plate).filter(({ at: [x, y], radius }) => {
+            const out = radius + tab + corner;
+            const isSolid = Array.from({ length: AROUND_HOLE }, (_, i) => {
+                const angle = (i * 2 * Math.PI) / AROUND_HOLE;
+                // All the way out, since a wall across a pocket doesn't hold it
+                return [0.2, 0.6, 1].every((share) => {
+                    const from = radius + tab + share * corner;
+                    const point: Point3 = [
+                        (x + from * Math.cos(angle)) * mm,
+                        (y + from * Math.sin(angle)) * mm,
+                        (plate.thickness / 2) * mm
+                    ];
+                    return holds(placed, pointFrom(at, point));
+                });
+            });
+            const starts = isSolid.filter(
+                (each, i) => each && !isSolid.at(i - 1)
+            ).length;
+            const share = isSolid.filter(Boolean).length / AROUND_HOLE;
+            const across = 2 * out * Math.sin(Math.PI * Math.min(share, 0.5));
+            // As wide as what's around the hole, it's no rib
+            const most = Math.min(ONE_RIB * rib, 1.8 * (radius + tab));
+            return starts === 1 && across < most;
+        });
+        if (!lone.length) continue;
+        const names = lone.map(({ name }) => name);
+        const isMany = lone.length > 1;
+        findings.push({
+            check: "plate-rib",
+            severity: "warning",
+            parts: [id],
+            message: `Only one rib holds ${isMany ? `each of ${lone.length} holes` : "a hole"} in ${labelOf(id)}.`,
+            fix: "Add a rib to it from another side, or leave out a pocket beside it. On one rib, it bends with every load.",
+            inFile: `${names.join(", ")}. Give its lighten ribs, such as [["${names[0]}", "another hole"]]`
+        });
+    }
+}
+
 function plateOf({ entry: { entry } }: Part): Plate | undefined {
     return "shape" in entry && entry.shape === "plate" ? entry : undefined;
 }
@@ -843,8 +910,9 @@ function loopOf(
     return { inside, outside };
 }
 
-/** Printed blocks in a tube that are longer than its screws need, or too far in to put there. */
+/** Printed blocks in a tube that are longer than its screws need, too far in to put there, or that can fall further in. */
 export function checkCrushBlocks(
+    worlds: readonly World[],
     fastened: readonly Fastened[],
     findings: Finding[]
 ): void {
@@ -869,7 +937,24 @@ export function checkCrushBlocks(
                 const isLong = to[0] - from[0] > LONGEST_BLOCK;
                 const isDeep =
                     Math.min(from[0] - low[0], high[0] - to[0]) > DEEPEST_BLOCK;
-                if (!isLong && !isDeep) continue;
+                const isAtEnd = from[0] - low[0] < high[0] - to[0];
+                const past = isAtEnd ? low[0] - PAST_END : high[0] + PAST_END;
+                const wall = tube.part.model.wallMm ?? 0;
+                const isClosed = [-0.6, 0, 0.6].some((share) =>
+                    [1, 2].some((axis) => {
+                        const point: Point3 = [past, 0, 0];
+                        point[axis] = share * (high[axis] - wall);
+                        const spot = pointFrom(tube.at, point);
+                        return worlds.some(
+                            (each) =>
+                                each !== tube &&
+                                near({ box: [spot, spot] }, each) &&
+                                holds(each.placed, spot)
+                        );
+                    })
+                );
+                const isLoose = !isLong && !isDeep && !isClosed;
+                if (!isLong && !isDeep && !isLoose) continue;
                 seen.add(block);
                 const own = labelOf(block.part.id);
                 const rail = labelOf(tube.part.id);
@@ -879,10 +964,14 @@ export function checkCrushBlocks(
                     parts: [block.part.id, tube.part.id],
                     message: isDeep
                         ? `${own} is in the middle of ${rail}, where it's hard to put.`
-                        : `${own} is longer than it needs to be.`,
+                        : isLong
+                          ? `${own} is longer than it needs to be.`
+                          : `${own} can fall into ${rail}.`,
                     fix: isDeep
                         ? "Consider leaving it out. A screw straight through is fine, or its head can go through a bigger hole in the near wall to clamp the far one."
-                        : "Consider a short one, only around the screws at the tube's end."
+                        : isLong
+                          ? "Consider a short one, only around the screws at the tube's end."
+                          : "Consider a lip on it as wide as the tube, so it stops at the end with its holes lined up."
                 });
             }
         }

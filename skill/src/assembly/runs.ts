@@ -1,13 +1,27 @@
 import type { Run } from "./file.ts";
-import { dot, type Frame, pointFrom, sub, within } from "./frames.ts";
+import { dot, type Frame, norm, pointFrom, sub, within } from "./frames.ts";
 import type { Assembly, Entry, Model, Part } from "./load.ts";
 import { runFrame, stripAlong, type StripPath } from "./motion.ts";
-import { type Around, aroundNamed, eachFile, layersOf } from "./names.ts";
-import type { Band, BeltSize, Made, Operations, Pulley } from "./operations.ts";
+import {
+    type Around,
+    aroundNamed,
+    eachFile,
+    layersOf,
+    partsNamed
+} from "./names.ts";
+import type { Point } from "./footprint.ts";
+import type {
+    Band,
+    BeltSize,
+    ChainJoint,
+    Made,
+    Operations,
+    Pulley
+} from "./operations.ts";
 import { PartsError } from "../library.ts";
 import { type Finding, labelOf } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
-import { length } from "./world.ts";
+import { length, type World } from "./world.ts";
 
 /** What each size of pulley and sprocket takes, by the library's names for them. */
 const SIZES: Record<string, BeltSize> = {
@@ -184,13 +198,27 @@ export function runParts(
                 : run.width
                   ? run.width * MM_IN[units]
                   : Math.min(...around.map(beltWidthOf));
-            const key = JSON.stringify([size, width, steady(pulleys)]);
+            const joint = isChain
+                ? jointOf(
+                      assembly,
+                      folder,
+                      run,
+                      { at, pulleys, half: band.inside },
+                      frameOf
+                  )
+                : undefined;
+            const key = JSON.stringify([
+                size,
+                width,
+                steady(pulleys),
+                ...(joint ? [steadyJoint(joint)] : [])
+            ]);
             const made = build(
                 key,
                 isChain
                     ? { color: "#8c9199" }
                     : { material: "rubber", color: "#212124" },
-                () => operations.belt(pulleys, band, width)
+                () => operations.belt(pulleys, band, width, joint)
             );
             const needed = operations.beltLength(pulleys);
             const count = run.teeth ?? Math.round(needed / band.pitch);
@@ -248,6 +276,70 @@ function pulleysIn(
     });
 }
 
+/** Where a chain ends at each pin of the tensioner in line with it, in the run's own plane. */
+function jointOf(
+    assembly: Pick<Assembly, "parts">,
+    folder: string,
+    { tensioner }: Run,
+    { at, pulleys, half }: { at: Frame; pulleys: Pulley[]; half: number },
+    frameOf: (part: Part) => Frame
+): ChainJoint | undefined {
+    if (!tensioner) return undefined;
+    const part = partsNamed(assembly, folder + tensioner).at(0);
+    if (!part?.model.part?.startsWith("tensioners/")) return undefined;
+    const place = frameOf(part);
+    const pins = part.model.geometry.holes.map(({ start, end, radius }) => {
+        const [from, to] = [start, end].map((point) => {
+            const away = sub(pointFrom(place, point), at.origin);
+            return [dot(away, at.x), dot(away, at.y), dot(away, at.z)];
+        });
+        const isAlong = Math.hypot(from[0] - to[0], from[1] - to[1]) < 0.01;
+        const center: Point = [from[0], from[1]];
+        return { center, radius, tab: Math.abs(to[2] - from[2]), isAlong };
+    });
+    if (pins.length !== 2 || !pins.every(({ isAlong }) => isAlong)) {
+        return undefined;
+    }
+    const [{ radius, tab }] = pins;
+    const on = pins.map(({ center }) => onStrand(pulleys, center, half));
+    const [from, to] = on;
+    return from && to && { from, to, pin: radius, tab };
+}
+
+/** The nearest point on a chain's pitch line between two sprockets, if one is within `most`. */
+function onStrand(
+    pulleys: readonly Pulley[],
+    [x, y]: Point,
+    most: number
+): Point | undefined {
+    const sides = pulleys.flatMap((one) =>
+        pulleys
+            .filter((other) => other !== one)
+            .map((other) => {
+                const away = other.center.map((v, i) => v - one.center[i]);
+                const size = Math.hypot(...away);
+                const angle =
+                    Math.atan2(away[1], away[0]) -
+                    Math.acos((one.radius - other.radius) / size);
+                const [outX, outY] = [Math.cos(angle), Math.sin(angle)];
+                const [fromX, fromY] = one.center;
+                const past =
+                    (x - fromX) * outX + (y - fromY) * outY - one.radius;
+                return {
+                    past,
+                    at: [x - past * outX, y - past * outY] as Point
+                };
+            })
+    );
+    const near = sides.filter(({ past }) => Math.abs(past) < most);
+    if (!near.length) return undefined;
+    return near.reduce((a, b) => (Math.abs(b.past) < Math.abs(a.past) ? b : a))
+        .at;
+}
+
+const steadyJoint = ({ from, to, pin, tab }: ChainJoint): number[] =>
+    [...from, ...to, pin, tab].map((value) => Number(value.toFixed(4)));
+
 const steady = (pulleys: readonly Pulley[]): number[][] =>
     pulleys.map(({ center, radius }) =>
         [...center, radius].map((value) => Number(value.toFixed(4)))
@@ -284,11 +376,19 @@ function cablePart(
             `${id} needs a radius: how far its middle is from its pulleys' axes`
         );
     }
-    const key = JSON.stringify(["cable", diameter, steady(pulleys)]);
+    const key = JSON.stringify([
+        run.ends ? "cable end" : "cable",
+        diameter,
+        steady(pulleys)
+    ]);
     const made = build(key, { color: "#f2f2ee" }, () =>
-        operations.cable(pulleys, diameter)
+        run.ends
+            ? operations.cableEnd(pulleys, diameter)
+            : operations.cable(pulleys, diameter)
     );
-    const needed = operations.beltLength(pulleys);
+    const needed = run.ends
+        ? endLength(pulleys)
+        : operations.beltLength(pulleys);
     const model: Model = {
         ...made,
         key,
@@ -312,6 +412,23 @@ function cablePart(
         connectors: model.connectors
     };
     return [{ id, entry, model, run, around, band, length: needed }];
+}
+
+/** How much cable an end takes: a quarter turn, the way between its wheels, and once around the last. */
+function endLength(pulleys: readonly Pulley[]): number {
+    const between = pulleys
+        .slice(1)
+        .reduce(
+            (sum, { center }, i) =>
+                sum +
+                Math.hypot(...center.map((v, j) => v - pulleys[i].center[j])),
+            0
+        );
+    return (
+        (Math.PI / 2) * pulleys[0].radius +
+        between +
+        2 * Math.PI * pulleys[pulleys.length - 1].radius
+    );
 }
 
 /** The strip of a constant force spring, as long as where its end is makes it. Its coil is a part, and has its weight. */
@@ -372,10 +489,57 @@ function springPart(
     return [{ id, entry, model, run, around, band, length: drawn, strip }];
 }
 
+/** Between sprockets nearer than this, in millimeters, a chain has no end to be near: 1 ft. Assumed. */
+const LONG_CHAIN = 305;
+/** How much of the way from one sprocket to the other an inline tensioner can be and still be near an end. */
+const NEAR_END = 0.25;
+
+/** Tensioners in the middle of a long chain, which a sprocket stops halfway through its travel. */
+export function checkTensioners(
+    { runs }: Assembly,
+    worlds: readonly World[],
+    findings: Finding[]
+): void {
+    for (const { id, entry, run, around } of runs) {
+        const { tensioner } = run;
+        if (run.type !== "chain" || !tensioner || around.length !== 2) continue;
+        const inline = worlds.find(
+            ({ part }) =>
+                part.id === entry.folder + tensioner &&
+                part.model.part?.startsWith("tensioners/")
+        );
+        if (!inline) continue;
+        const [from, to] = around.map((each) => {
+            const { at } = worlds.find(({ part }) => part === each.part)!;
+            return middleOfPulley(each, at).origin;
+        });
+        const span = sub(to, from);
+        const size = norm(span);
+        const share = dot(sub(inline.at.origin, from), span) / size ** 2;
+        if (size < LONG_CHAIN || Math.abs(share - 0.5) > 0.5 - NEAR_END) {
+            continue;
+        }
+        findings.push({
+            check: "tensioner-place",
+            severity: "consideration",
+            parts: [inline.part.id, id],
+            message: `${labelOf(inline.part.id)} is near the middle of ${labelOf(id)}.`,
+            fix: "Consider putting it near one end, on the side where it moves away from that sprocket. It goes along with the chain, and can't go around a sprocket."
+        });
+    }
+}
+
 /** How far a belt can be from its pulleys' spacing, along its length, in millimeters: what a press on it takes up. */
 const STRETCH = 0.8;
 /** How far out of line pulleys can be, in millimeters: 1/16 in. */
 const OUT_OF_LINE = 1.6;
+
+/** How far a cable is past either end of a spool, which it can wind onto anywhere along. */
+function pastSpool({ model }: Part, { origin }: Frame, at: Frame): number {
+    const along = dot(sub(origin, at.origin), at.z);
+    const [low, high] = model.geometry.bounds.map(([, , z]) => z);
+    return Math.max(0, low - along, along - high);
+}
 
 /** Belts, chains and cables whose pulleys are out of line, or are spaced for a length nobody makes. */
 export function checkRunFit(assembly: Assembly, findings: Finding[]): void {
@@ -387,8 +551,14 @@ export function checkRunFit(assembly: Assembly, findings: Finding[]): void {
             const at = frames[parts.indexOf(each.part)];
             return run.type === "spring" && i ? at : middleOfPulley(each, at);
         });
-        const off = others.map(({ origin }) =>
-            Math.abs(dot(sub(origin, first.origin), first.z))
+        const off = others.map(({ origin }, i) =>
+            run.ends
+                ? pastSpool(
+                      around[i + 1].part,
+                      first,
+                      frames[parts.indexOf(around[i + 1].part)]
+                  )
+                : Math.abs(dot(sub(origin, first.origin), first.z))
         );
         const most = Math.max(...off);
         const ids = [id, ...around.map(({ part }) => part.id)];

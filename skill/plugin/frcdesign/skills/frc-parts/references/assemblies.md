@@ -260,7 +260,8 @@ Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xA
 `"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
 with short straight ribs from each hole to those near it, and to its edge where a pocket would be too big. A rib too close to a wall or another rib is left out. It keeps `wall` along its
 edges, and `tab` around its holes. It isn't a strength check, so say so. A big plate can have a pattern instead, with a `spacing`
-from rib to rib: `"squares"` on their corners, such as for a belly pan, or `"triangles"`.
+from rib to rib: `"squares"` on their corners, such as for a belly pan, or `"triangles"`. Where a truss leaves out a rib
+that a hole needs, `ribs` names pairs of holes to have one between: `[["standoffs#2", "axle"]]`.
 
 `motors` bolts motors to a plate: `{ "drive": { "motor": "KRAKEN_X60", "at": [2, 1], "bore": 0.95, "screws": [90, 210, 330] } }`. It makes
 the holes, `drive` for the shaft and `driveScrews`, and an outline whose links name `drive` goes around the whole motor. `motor` is a
@@ -350,11 +351,14 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
   its electronics, and so does any file with swerve modules in it that doesn't say.
 - `runs`: each chain or belt, by the sprockets or pulleys it's `around`. For a pulley in a `hub`, that's `Hub.name`. `tensioner` is the part that takes up its slack: a
   tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, and a belt on the right spacing doesn't.
+  An inline tensioner is part of the chain, which is drawn to its two ends.
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
 - A `cable` is a rope around pulleys, such as an elevator's: `{ "type": "cable", "around": ["Stage/Low Pulley", "Stage/High Pulley"],
 "diameter": 0.16, "radius": 0.477 }`. `radius` is from a pulley's axis to the rope's middle, and isn't needed for a `cylinder`.
+  Where its end is clamped, give that end a cable of its own with `"ends": true`: from its first pulley, around whatever else
+  it passes, to the spool that takes it up. It goes counterclockwise, seen from the first's +Z.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil.
@@ -367,6 +371,7 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
   the vendor's page. The connectors have to be twice `bend` apart, across it. Put the fixed end near the middle of the travel, and
   it needs about half the travel, plus 3.14 times `bend`, plus two links.
 - `wires`: each list is parts wired one to the next.
+- The battery isn't in the robot's weight, as FIRST weighs a robot without it, and comes out to get a tool to what's behind it.
 - The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which
   `show` lists), and the room their wires need. For one it doesn't have, use a `box` of the right size with `buy`, and
   `"electrical"`: `battery`, `main-breaker`, `power-distribution`, `robot-controller`, `radio`, `signal-light`,

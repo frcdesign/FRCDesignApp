@@ -316,11 +316,37 @@ function buildCollar(context is Context, id is Id, collar is map) returns Query
                     gap,
                     holeTools(context, id + "holes", base, collar.width, collar.holes),
                     circleTools(context, id + "upperCounterbores", upper, counterboreLength, collar.holes, collar.counterboreDiameter),
-                    circleTools(context, id + "lowerCounterbores", lower, counterboreLength, collar.holes, collar.counterboreDiameter)
+                    circleTools(context, id + "lowerCounterbores", lower, counterboreLength, collar.holes, collar.counterboreDiameter),
+                    clampingScrewTools(context, id + "screws", collar)
                 ]));
     const threadBase = plane(base.origin + collar.counterboreDepth * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
     markHoles(context, id + "mark", body, threadBase, collar.width - 2 * collar.counterboreDepth, collar.holes);
     return body;
+}
+
+/** What opens a collar's side to its clamping screws: a pocket over each head in one half, and each one's tapped hole out of the other. */
+function clampingScrewTools(context is Context, id is Id, collar is map) returns Query
+{
+    var tools = [];
+    for (var side in [1, -1])
+    {
+        const screwId = id + (side > 0 ? "plus" : "minus");
+        const center = side * collar.screwSpacing / 2 * X_DIRECTION;
+        const head = plane(center - collar.screwHeadEnd * Y_DIRECTION, -Y_DIRECTION, X_DIRECTION);
+        const end = plane(center + collar.screwEnd * Y_DIRECTION, Y_DIRECTION, X_DIRECTION);
+        const keyDepth = collar.screwDiameter / 2;
+        tools = append(tools, cylinder(context, screwId + "head", head, collar.outside / 2, collar.screwHeadDiameter));
+        tools = append(tools, cylinder(context, screwId + "end", end, collar.outside / 2, collar.screwHoleDiameter));
+        tools = append(tools, prism(context, screwId + "key", plane(head.origin + keyDepth * Y_DIRECTION, -Y_DIRECTION, X_DIRECTION), 2 * keyDepth, function(sketch is Sketch)
+                {
+                    skRegularPolygon(sketch, "hex", {
+                                "center" : vector(0, 0) * meter,
+                                "firstVertex" : vector(0 * meter, collar.screwKey / sqrt(3)),
+                                "sides" : 6
+                            });
+                }));
+    }
+    return qUnion(tools);
 }
 
 /**

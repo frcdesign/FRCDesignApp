@@ -10,6 +10,7 @@ export type GuideId =
     | "arm-drives"
     | "bearings"
     | "electronics"
+    | "fastening"
     | "motors"
     | "outside-frame"
     | "plates"
@@ -27,6 +28,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Drive a wide arm on both sides, or by one stiff shaft across. A thin one winds up and bends over a long span.",
             "Put the biggest reduction last, so what's before it carries less. Chain suits it, with a way to take up its slack.",
             "To tighten a chain or belt, slide an idler along slots in both plates. Push it at both ends, each with a screw through a short piece of nut strip on the plate's inside, so it can't tilt.",
+            "Put a tensioner that's part of the chain near one end of it, where a tool gets to it, and never where it would meet a sprocket.",
             "Make an idler about twice as wide as its chain, so that the chain stays on when something shifts.",
             "Gear it for the speed it needs. Too much gearing is slow, and harder to push back when it's hit.",
             "Give it solid stops at each end of its travel, on the robot's structure rather than something soft, such as a bumper.",
@@ -37,8 +39,8 @@ export const GUIDES: Record<GuideId, Guide> = {
         title: "Holding bearings in",
         points: [
             "A tight hole lets go once the plate bends or the hole wears. Something has to overlap the bearing's edge.",
-            "Two screws beside it in tapped holes, with heads that overlap its flange, hold it with the fewest parts.",
-            "Where the plate's too thin to tap, put lock nuts on them. Bearing hats you buy or print work too.",
+            "Two screws beside it, with heads that overlap its flange and lock nuts behind, hold it with the fewest parts.",
+            "Where there's no room behind the plate for a nut, tap the plate. Bearing hats you buy or print work too.",
             "A short shaft between two plates bolted together needs nothing more: each plate traps its own bearing.",
             "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate."
         ]
@@ -50,9 +52,20 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Short of room? Put one device over another on standoffs. That leaves a way for wires underneath, too.",
             "Turn each motor so that its wires come out toward the inside of the robot, where nothing hits them.",
             "Leave room for wires to bend wherever they leave a device, most of all the thick ones for power.",
-            "Put the main breaker where someone can reach it with the robot on the field, and the signal light where it's seen.",
+            "Put the main breaker where someone can reach it with the robot on the field, and the signal light high up, where it's seen from all around.",
             "Strap the battery to the robot itself, through slots in what it sits on.",
             "Put the IMU near the middle, away from motors and the battery's wires."
+        ]
+    },
+    fastening: {
+        title: "Screws, nuts and rivets",
+        points: [
+            "Put a lock nut on a screw wherever one fits, rather than tapping a plate. It doesn't shake loose, and there's nothing to tap or strip.",
+            "Put heads on the outside and nuts on the inside. A driver gets to a screw more easily than a wrench does.",
+            "Run a screw all the way through what it holds. It clamps everything together, which one into a plug or a countersink doesn't.",
+            "Put two or three fasteners in each tube at a joint. Rivet the ones no tool can get to later, and use screws for the rest.",
+            "Put a plate on both sides of a joint. The two make it stiff on their own, and then it needs no plug or block.",
+            "Drill a hole for a driver in whatever slides in front of a screw. Then there's a position where you can reach it."
         ]
     },
     motors: {
@@ -88,12 +101,14 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Make two plates that do the same job the same plate, even if one has holes it doesn't use.",
             "A router leaves inside corners round. Where something square fits into one, such as a notch over a tube, give it a dog ear.",
             "Hook a plate over the tube it's on, or rest it on something, so that its screws don't take all the load.",
-            "Pocket a gearbox's plates, and any others that aren't small.",
+            "Pocket a gearbox's plates, and any other aluminum ones that aren't small.",
+            "Leave plastic plates whole. Pockets save little there, and make them bend far more.",
+            "Run at least two ribs, from different sides, to each hole that isn't at the edge. On one rib, it bends with every load.",
             "Run ribs from hole to hole, or to the middle of an arc on the edge. Where that middle is somewhere odd, end one halfway along the arc, or square to a straight edge. Ribs that meet at a point with nothing there look wrong.",
             "Keep ribs short. Join what's next to each other, and don't cross a plate with one long rib.",
             "Go by how the ribs look first, and the load second. Each rib divides two pockets. One too close to a wall or another rib only leaves a solid patch between them, so leave it out. Leave nothing much bigger than the rest.",
-            "Only a big plate needs a pattern, such as squares on their corners for a belly pan, ribs side by side, or arcs around a shooter's pivot. Give each hole a round tab no bigger than its screw needs.",
-            "Put screw heads on the outside, where a tool gets to them."
+            "Run a belly pan's edges square to the frame, and cut square notches for the swerve modules.",
+            "Only a big plate needs a pattern, such as squares on their corners for a belly pan, ribs side by side, or arcs around a shooter's pivot. Give each hole a round tab no bigger than its screw needs."
         ]
     },
     prints: {
@@ -105,6 +120,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Give a printed pulley a flange on each side. Without them the belt walks off its edge, and wears away.",
             "Hold a motor off its plate with one printed spacer shaped like a C, open where its belt leaves, rather than a standoff on each screw. It's one part, and can reach out past the motor to steady it.",
             "Buy the metal one where a pulley is too small for an adapter, such as on a motor.",
+            "Use metal gears and pulleys where the load is high, such as in a claw that squeezes hard, and wheels with a hex bore on hex shaft.",
             "Printed gears need big teeth, such as 10 DP, an adapter, and more width than metal ones.",
             "Printed hubs in the ends of a tube, on bearings, make a roller that turns on a shaft that doesn't."
         ]
@@ -124,6 +140,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Before you add a part, see if one that's already there can do its job. Each one left out is one less to make, carry and fix.",
             "Not every roller needs a motor. The game piece can turn the one across from the driven one. A little drag on it helps keep the piece from only spinning in place.",
             "Run one long screw through a whole stack, with plain spacers between its plates. It takes the place of two short screws and a tapped standoff, and can hold the stack to what it's on.",
+            "Hold a part on a shaft with one collar and a printed spacer, rather than two collars side by side.",
             "Give each part only the material that what it holds needs.",
             "Put what's heavy low and near the middle, motors and the battery first. A belt or chain can reach what has to be high or far out.",
             "Weight that moves costs the most. On an arm or a lift, it needs more motor as well."
@@ -135,7 +152,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Use prepunched tube. Its holes fit most parts, and let you move things later.",
             "Where a tube ends at a plate, put a tube plug in its end and screw through the plate into it. It's quick, square and stiff, and comes apart.",
             "A tube with a plug in each end, across between two plates, keeps them square and is somewhere to mount things.",
-            "Leave a plug out where every screw into it goes through the tube's side. A short 3D printed block in the tube's end, with screws through it into nuts, does the same job and is cheaper and lighter.",
+            "Leave a plug out where every screw into it goes through the tube's side. A short 3D printed block in the tube's end, with screws through it into nuts, does the same job and is cheaper and lighter. Give it a lip as wide as the tube, so that it can't slide in.",
             "A screw straight through both walls is fine for most things. To tighten it hard on thin tube, make its hole in the near wall big enough for the head to clamp the far one, or put a short printed block in the tube's end.",
             "Don't put a block in the middle of a tube, or run one along it. It's hard to put there, and adds weight for little."
         ]
@@ -159,6 +176,12 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "plate-joins": "plates",
     "plate-round": "plates",
     "plate-size": "plates",
+    "plate-flimsy": "plates",
+    "plate-rib": "plates",
+    "nut-side": "fastening",
+    "paired-collars": "simple",
+    "tapped-plate": "fastening",
+    "tensioner-place": "arm-drives",
     "motor-bore": "motors",
     "motor-spacer": "prints",
     "print-bore": "prints",

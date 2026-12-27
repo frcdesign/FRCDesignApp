@@ -19,14 +19,17 @@
             "at": [0, 0, 0.532],
             "fixedTo": ["Pivot Shaft"]
         },
-        "Front Shaft Collar": {
-            "part": "shaftHardware/collar",
-            "choices": {
-                "outside": "OD_2"
-            },
+        "Shaft Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.6,
+            "bore": 1.32,
+            "material": "PETG",
+            "category": "print",
             "on": "Pivot Shaft",
-            "at": [0, 0, 1.1179],
-            "fixedTo": ["Pivot Shaft"]
+            "fixedTo": ["Pivot Shaft"],
+            "length": 0.583,
+            "at": [0, 0, 0.784]
         },
         "Back Arm Spacer": {
             "shape": "shaft",
@@ -92,8 +95,7 @@
                         [-1.0, -1.7321],
                         [1.0, -1.7321]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 },
                 "bolts": {
                     "at": [
@@ -138,10 +140,19 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_875"
+                "length": "IN_1_125"
             },
             "on": "Back Plate.sprocket.back",
             "at": [0, 0, 0.618]
+        },
+        "Sprocket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.sprocket"
         },
         "Front Plate": {
             "shape": "plate",
@@ -187,33 +198,73 @@
                 "wall": 0.25,
                 "tab": 0.2,
                 "rib": 0.25,
-                "corner": 0.1875
+                "corner": 0.1875,
+                "ribs": [
+                    ["tube#1", "tube#2"],
+                    ["tube#1", "clamp#3"],
+                    ["tube#2", "clamp#1"]
+                ]
             },
             "at": [0, 0, 3.8]
         },
-        "Back Collar": {
+        "Collar": {
             "partNumber": "WCP-2208",
             "on": "Pivot Shaft",
             "at": [0, 0, 3.02],
             "fixedTo": ["Pivot Shaft"]
         },
-        "Front Collar": {
-            "partNumber": "WCP-2208",
-            "on": "Pivot Shaft",
-            "at": [0, 0, 3.52],
-            "fixedTo": ["Pivot Shaft"],
-            "flip": true
+        "Collar Spacer": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.496,
+            "outline": { "wall": 0.17 },
+            "holes": {
+                "shaft": { "at": [0, 0], "diameter": 1.36 },
+                "clamp": {
+                    "at": [
+                        [0.5, 0.866],
+                        [0, 1],
+                        [-0.5, 0.866],
+                        [-0.5, -0.866],
+                        [0, -1],
+                        [0.5, -0.866]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 3.302]
         },
-        "Collar Screws": {
+        "Front Collar Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_1_25"
             },
-            "on": ["Back Plate.clamp.back", "Front Plate.clamp"]
+            "on": [
+                "Front Plate.clamp#1",
+                "Front Plate.clamp#3",
+                "Front Plate.clamp#5"
+            ]
+        },
+        "Back Collar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": [
+                "Back Plate.clamp.back#2",
+                "Back Plate.clamp.back#4",
+                "Back Plate.clamp.back#6"
+            ]
         },
         "Tube": {
             "shape": "tube",
@@ -231,22 +282,27 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [-0.9325, -0.5],
-                [0.9325, -0.5],
-                [0.9325, 0.3],
-                [-0.9325, 0.3]
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [0.8, -0.9325],
+                [0.8, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
-                        [-0.5, 0],
-                        [0.5, 0]
+                        [0.5, -0.5],
+                        [0.5, 0.5]
                     ],
                     "diameter": 0.201
                 }
             },
-            "at": [0, 1.9, 2.8675]
+            "at": [0, 1.4, 2.8675],
+            "zAxis": [0, 0, 1],
+            "xAxis": [0, 1, 0]
         },
         "Claw End Block": {
             "shape": "plate",
@@ -255,21 +311,24 @@
             "color": "#4dd188",
             "thickness": 1.865,
             "outline": [
-                [-0.3, -0.4325],
-                [0.5, -0.4325],
-                [0.5, 0.4325],
-                [-0.3, 0.4325]
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [0.8, -0.4325],
+                [0.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
-                    "at": [0, 0],
+                    "at": [0.5, 0],
                     "diameter": 0.201
                 }
             },
-            "at": [-0.9325, 13.4, 3.3],
+            "at": [-0.9325, 13.9, 3.3],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
+            "xAxis": [0, -1, 0]
         },
         "Tube Screws": {
             "part": "fasteners/screw",
@@ -327,36 +386,6 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Collar Screws#1", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#2", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#3", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#4", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#5", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Collar Screws#6", "Arm Sprocket"],
-            "why": "They go in before the sprocket"
-        },
-        {
-            "check": "tool-access",
             "parts": ["Tube Screws#1", "Arm Sprocket"],
             "why": "They go in before the sprocket"
         },
@@ -369,6 +398,11 @@
             "check": "chain-run",
             "parts": ["Arm Sprocket"],
             "why": "Its chain comes from the gearbox, so it's in Robot"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Back Collar Screws", "Arm Sprocket"],
+            "why": "They go in before the sprocket"
         }
     ]
 }

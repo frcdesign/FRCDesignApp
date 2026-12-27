@@ -10,18 +10,7 @@
             "length": 8.99,
             "at": [-4.495, 0, 1.53],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.495,
-            "holes": {
-                "plugs": {
-                    "face": "-z",
-                    "at": [
-                        [0.5, 0],
-                        [8.49, 0]
-                    ],
-                    "diameter": 0.21,
-                    "through": false
-                }
-            }
+            "firstHole": 0.245
         },
         "Top Rail": {
             "shape": "tube",
@@ -29,73 +18,45 @@
             "length": 8.99,
             "at": [-4.495, 0, 39.03],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.495,
-            "holes": {
-                "plugs": {
-                    "face": "-z",
-                    "at": [
-                        [0.5, 0],
-                        [8.49, 0]
-                    ],
-                    "diameter": 0.21,
-                    "through": false
-                }
-            }
+            "firstHole": 0.245
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.5,
-            "at": [-4.995, 0, 1.03],
+            "length": 38.375,
+            "at": [-4.995, 0, 1.155],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.5,
+            "firstHole": 0.375,
             "holes": {
                 "access": {
                     "face": "+y",
                     "at": [
-                        [38, -0.5],
-                        [38, 0.5]
+                        [18.875, -0.5],
+                        [18.875, 0.5]
                     ],
-                    "diameter": 0.4,
-                    "through": false
+                    "diameter": 0.4
                 }
             }
         },
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.5,
-            "at": [4.995, 0, 1.03],
+            "length": 38.375,
+            "at": [4.995, 0, 1.155],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
-            "firstHole": 0.5,
+            "firstHole": 0.375,
             "holes": {
                 "access": {
                     "face": "+y",
                     "at": [
-                        [38, -0.5],
-                        [38, 0.5]
+                        [18.875, -0.5],
+                        [18.875, 0.5]
                     ],
-                    "diameter": 0.4,
-                    "through": false
+                    "diameter": 0.4
                 }
             }
-        },
-        "Rail Plugs": {
-            "part": "tubePlugs/tubePlug",
-            "choices": {
-                "vendor": "WCP",
-                "dimensions": "TUBE_2X1",
-                "wall": "WALL_1_16"
-            },
-            "on": [
-                "Bottom Rail.start",
-                "Bottom Rail.end",
-                "Top Rail.start",
-                "Top Rail.end"
-            ],
-            "turn": 90
         },
         "Left Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -114,9 +75,18 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_75"
+                "length": "IN_1_5"
             },
             "on": ["Left Bearing Block.holes#1", "Left Bearing Block.holes#3"]
+        },
+        "Left Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Upright.right1#1", "Left Upright.right3#1"]
         },
         "Left End Block": {
             "shape": "plate",
@@ -125,48 +95,41 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [-0.9325, -0.4],
-                [0.9325, -0.4],
-                [0.9325, 0.4],
-                [-0.9325, 0.4]
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [0.8, -0.9325],
+                [0.8, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
-                        [-0.5, 0.1],
-                        [0.5, 0.1]
+                        [0.375, -0.5],
+                        [0.375, 0.5]
                     ],
                     "diameter": 0.201
                 }
             },
-            "at": [-5.4275, 0, 1.43],
+            "drilled": {
+                "rivets": {
+                    "at": [[0.375, -0.9325, 0.4325]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.3,
+                    "diameter": 0.201
+                },
+                "rivetsFar": {
+                    "at": [[0.375, 0.9325, 0.4325]],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.3,
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5.4275, 0, 1.155],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
-        },
-        "Left Top Corner Back Screw": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
-            },
-            "at": [-4.5575, -0.5, 39.03],
-            "zAxis": [-1, 0, 0]
-        },
-        "Left Top Corner Front Screw": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
-            },
-            "at": [-4.5575, 0.5, 39.03],
-            "zAxis": [-1, 0, 0]
+            "xAxis": [0, 0, 1]
         },
         "Right Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -185,9 +148,18 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_75"
+                "length": "IN_1_5"
             },
             "on": ["Right Bearing Block.holes#1", "Right Bearing Block.holes#3"]
+        },
+        "Right Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Right Upright.right1#1", "Right Upright.right3#1"]
         },
         "Right End Block": {
             "shape": "plate",
@@ -196,48 +168,41 @@
             "color": "#4dd188",
             "thickness": 0.865,
             "outline": [
-                [-0.9325, -0.4],
-                [0.9325, -0.4],
-                [0.9325, 0.4],
-                [-0.9325, 0.4]
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [0.8, -0.9325],
+                [0.8, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
             ],
-            "corner": 0.05,
             "holes": {
                 "bolts": {
                     "at": [
-                        [-0.5, 0.1],
-                        [0.5, 0.1]
+                        [0.375, -0.5],
+                        [0.375, 0.5]
                     ],
                     "diameter": 0.201
                 }
             },
-            "at": [4.5625, 0, 1.43],
+            "drilled": {
+                "rivets": {
+                    "at": [[0.375, -0.9325, 0.4325]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.3,
+                    "diameter": 0.201
+                },
+                "rivetsFar": {
+                    "at": [[0.375, 0.9325, 0.4325]],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.3,
+                    "diameter": 0.201
+                }
+            },
+            "at": [4.5625, 0, 1.155],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
-        },
-        "Right Top Corner Back Screw": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
-            },
-            "at": [4.5575, -0.5, 39.03],
-            "zAxis": [1, 0, 0]
-        },
-        "Right Top Corner Front Screw": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
-            },
-            "at": [4.5575, 0.5, 39.03],
-            "zAxis": [1, 0, 0]
+            "xAxis": [0, 0, 1]
         },
         "Bottom Pulleys": {
             "assembly": "Bottom Pulleys.assembly.json",
@@ -247,56 +212,28 @@
             "assembly": "Top Pulleys.assembly.json",
             "at": [0, -1, 39.03]
         },
-        "Left Bottom Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "THIN_GUSSET"
-            },
-            "at": [-4.995, 1.0984, 1.53],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, -1, 0]
-        },
-        "Right Bottom Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "THIN_GUSSET"
-            },
-            "at": [4.995, 1, 1.53],
-            "xAxis": [-1, 0, 0],
-            "zAxis": [0, 1, 0]
-        },
-        "Left Top Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "THIN_GUSSET"
-            },
-            "at": [-4.995, 1, 39.03],
-            "xAxis": [1, 0, 0],
-            "zAxis": [0, 1, 0]
-        },
-        "Right Top Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "THIN_GUSSET"
-            },
-            "at": [4.995, 1.0984, 39.03],
-            "xAxis": [-1, 0, 0],
-            "zAxis": [0, -1, 0]
-        },
-        "Plug Screws": {
-            "part": "fasteners/screw",
+        "Leg Rivets": {
+            "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
             },
             "on": [
-                "Left Bottom Front Gusset.holes.back#3",
-                "Right Bottom Front Gusset.holes#3",
-                "Left Top Front Gusset.holes#3",
-                "Right Top Front Gusset.holes.back#3"
+                "Bottom Pulleys/Plate.legs.back#1",
+                "Bottom Pulleys/Plate.legs.back#4",
+                "Bottom Pulleys/Front Plate.legs#1",
+                "Bottom Pulleys/Front Plate.legs#4",
+                "Top Pulleys/Plate.legs.back#1",
+                "Top Pulleys/Plate.legs.back#3",
+                "Top Pulleys/Plate.legs.back#4",
+                "Top Pulleys/Plate.legs.back#6",
+                "Top Pulleys/Front Plate.legs#1",
+                "Top Pulleys/Front Plate.legs#3",
+                "Top Pulleys/Front Plate.legs#4",
+                "Top Pulleys/Front Plate.legs#6"
             ]
         },
         "Leg Bolts": {
@@ -309,8 +246,12 @@
                 "length": "IN_2_5"
             },
             "on": [
-                "Bottom Pulleys/Plate.legs.back#1",
-                "Bottom Pulleys/Plate.legs.back#3"
+                "Bottom Pulleys/Front Plate.legs#2",
+                "Bottom Pulleys/Front Plate.legs#3",
+                "Bottom Pulleys/Front Plate.legs#5",
+                "Bottom Pulleys/Front Plate.legs#6",
+                "Top Pulleys/Front Plate.legs#2",
+                "Top Pulleys/Front Plate.legs#5"
             ]
         },
         "Leg Nuts": {
@@ -321,70 +262,14 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Bottom Front Gusset.holes.back#6",
-                "Right Bottom Front Gusset.holes#6"
-            ]
-        },
-        "Plate Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
                 "Bottom Pulleys/Plate.legs.back#2",
-                "Bottom Pulleys/Plate.legs.back#4",
-                "Top Pulleys/Plate.legs.back"
-            ]
-        },
-        "Front Gusset Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": [
-                "Left Bottom Front Gusset.holes.back#9",
-                "Right Bottom Front Gusset.holes#9",
-                "Left Top Front Gusset.holes#7",
-                "Left Top Front Gusset.holes#9",
-                "Right Top Front Gusset.holes.back#7",
-                "Right Top Front Gusset.holes.back#9"
-            ]
-        },
-        "Rail Bolts": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_2_5"
-            },
-            "on": [
-                "Bottom Pulleys/Plate.rail.back",
-                "Top Pulleys/Plate.rail.back"
-            ]
-        },
-        "Rail Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": [
-                "Bottom Rail.bottom1#8",
-                "Bottom Rail.bottom1#10",
-                "Top Rail.bottom1#8",
-                "Top Rail.bottom1#10"
-            ]
+                "Bottom Pulleys/Plate.legs.back#3",
+                "Bottom Pulleys/Plate.legs.back#5",
+                "Bottom Pulleys/Plate.legs.back#6",
+                "Top Pulleys/Plate.legs.back#2",
+                "Top Pulleys/Plate.legs.back#5"
+            ],
+            "turn": 30
         },
         "Left Chain Attachment": {
             "part": "elevatorHardware/elevatorHardware",
@@ -509,53 +394,13 @@
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Rail Bolts",
-                "Spring Spool",
-                "Spring",
-                "Right Spring Retainer",
-                "Spring Bolt"
-            ],
-            "why": "They go in before the spring"
+            "parts": ["Left Bearing Block Nuts", "Bottom Rail"],
+            "why": "They go on before the rail"
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Rail Bolts",
-                "Spring Spool",
-                "Spring",
-                "Left Spring Retainer",
-                "Spring Bolt"
-            ],
-            "why": "They go in before the spring"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Bottom Pulleys/Bracket Screws",
-                "Bottom Rail",
-                "Rail Plugs"
-            ],
-            "why": "The plate comes off the rail with them",
-            "state": "4826df50"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Bottom Pulleys/Bracket Screws", "Bottom Rail"],
-            "why": "The plate comes off the rail with them",
-            "state": "a20dc175"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Top Pulleys/Bracket Screws", "Top Rail", "Rail Plugs"],
-            "why": "The plate comes off the rail with them",
-            "state": "eefbc43c"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Top Pulleys/Bracket Screws", "Top Rail"],
-            "why": "The plate comes off the rail with them",
-            "state": "67602936"
+            "parts": ["Right Bearing Block Nuts", "Bottom Rail"],
+            "why": "They go on before the rail"
         }
     ]
 }

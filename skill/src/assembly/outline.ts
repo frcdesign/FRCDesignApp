@@ -879,6 +879,8 @@ interface Ribbed {
     corner: number;
     /** What's left around each hole, where that isn't round. */
     tabs?: Point[][];
+    /** Ribs a truss has to have, before any of its own. */
+    named?: [Point, Point][];
 }
 
 /** What pockets a plate leaves room for: its edges, and what's around its holes and under its motors. */
@@ -888,8 +890,15 @@ export function ribbedOf(
         wall,
         tab = wall,
         rib,
-        corner
-    }: { wall: number; tab?: number; rib: number; corner: number },
+        corner,
+        ribs = []
+    }: {
+        wall: number;
+        tab?: number;
+        rib: number;
+        corner: number;
+        ribs?: readonly (readonly [string, string])[];
+    },
     cutouts: readonly { outline: Point[] }[]
 ): Ribbed {
     const { outline } = edgeOf(plate);
@@ -914,8 +923,20 @@ export function ribbedOf(
         wall,
         tab,
         rib,
-        corner
+        corner,
+        named: ribs.map(([from, to]) => [
+            holeNamed(plate, from),
+            holeNamed(plate, to)
+        ])
     };
+}
+
+function holeNamed(plate: Plate, name: string): Point {
+    const found = holesOf(plate).find((hole) => hole.name === name);
+    if (found) return found.at;
+    throw new PartsError(
+        `its ribs join ${name}, which isn't one of its holes: name one of a pattern as bolts#2`
+    );
 }
 
 /** Pockets that leave ribs in squares stood on their corners, a wall along every edge, and a round tab at each hole. */
@@ -1014,6 +1035,8 @@ export function squarePockets(plate: Ribbed & { spacing: number }): Point[][] {
 const SMALL_POCKET = 10;
 /** Ribs closer together than this, in degrees, leave only a sliver between them. */
 const RIBS_APART = 30;
+/** A second rib that steadies a hole comes at least this far around from its first, as a cosine: 60 degrees. */
+const SPREAD_RIBS = 0.5;
 /** How many times the longest rib needed another can be. */
 const LONG_RIB = 1.5;
 /** An arc that turns this far, in degrees, has a middle for ribs to meet at. */
@@ -1203,7 +1226,7 @@ function gapOf([a, b]: Pair): number {
  * nothing else holds.
  */
 function ribsOf(plate: Ribbed): Pair[] {
-    const { loops, rib, tab, wall } = plate;
+    const { loops, rib, tab, wall, named = [] } = plate;
     const places = connectionsOf(plate);
     const circles = places.filter(({ kind }) => kind === "circle");
     const byGap = (a: Pair, b: Pair) => gapOf(a) - gapOf(b);
@@ -1223,11 +1246,9 @@ function ribsOf(plate: Ribbed): Pair[] {
     const longest = LONG_RIB * longestJoin(circles, pairs);
 
     const kept: Pair[] = [];
-    const held = new Set(
-        circles.filter(({ at, radius }) =>
-            loops.some((loop) => nearestTo(loop, at) < radius + tab + wall)
-        )
-    );
+    const isAtEdge = ({ at, radius }: Connection) =>
+        loops.some((loop) => nearestTo(loop, at) < radius + tab + wall);
+    const held = new Set(circles.filter(isAtEdge));
     const isHeld = (place: Connection) =>
         place.kind !== "circle" || held.has(place);
     const keep = (pair: Pair) => {
@@ -1241,6 +1262,11 @@ function ribsOf(plate: Ribbed): Pair[] {
         }
     };
     const fits = (pair: Pair) => canJoin(plate, circles, kept, pair);
+    const placeAt = (at: Point): Connection =>
+        circles.find((each) =>
+            each.holes.some(({ center }) => distance(center, at) < SAME)
+        ) ?? { kind: "circle", at, radius: 0, holes: [] };
+    named.forEach(([from, to]) => keep([placeAt(from), placeAt(to)]));
     // Too narrow between two tabs for a pocket to go through, so a rib there takes nothing from one
     const isNeck = (pair: Pair) => gapOf(pair) - 2 * tab < 2 * rib;
     for (const pair of pairs) {
@@ -1260,6 +1286,24 @@ function ribsOf(plate: Ribbed): Pair[] {
     for (const pair of [...pairs, ...toEdges].sort(byGap)) {
         if (pair.every(isHeld) || !pair.some(isHeld)) continue;
         if (fits(pair)) keep(pair);
+    }
+    // On one rib, it only hangs there
+    for (const circle of circles) {
+        const isOn = (pair: Pair) => pair.includes(circle);
+        const [first, ...others] = kept.filter(isOn);
+        if (isAtEdge(circle) || !first || others.length) continue;
+        const wayOf = ([a, b]: Pair) => {
+            const { at } = a === circle ? b : a;
+            const size = distance(at, circle.at);
+            return at.map((value, i) => (value - circle.at[i]) / size);
+        };
+        const [x, y] = wayOf(first);
+        const second = [...pairs, ...toEdges].sort(byGap).find((pair) => {
+            if (!isOn(pair) || !fits(pair)) return false;
+            const [toX, toY] = wayOf(pair);
+            return x * toX + y * toY < SPREAD_RIBS;
+        });
+        if (second) keep(second);
     }
     return kept;
 }
