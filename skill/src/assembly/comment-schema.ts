@@ -9,6 +9,7 @@ export const about = {
     drawnOn: z.array(z.string()).optional(),
     pin: point.optional(),
     pose: z.string().optional(),
+    moved: z.record(z.string(), z.number()).optional(),
     view: z
         .strictObject({
             direction: point,

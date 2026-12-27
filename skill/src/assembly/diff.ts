@@ -48,8 +48,11 @@ export function diffScenes(
                     ? shape
                     : JSON.stringify([name, partNumber, massGrams, bounds])
         );
-        return ({ model, modified = "" }: ScenePart) =>
-            `${models[model]} ${modified}`;
+        return ({ model, modified = "", place }: ScenePart) => {
+            const chain =
+                place && "chain" in place ? JSON.stringify(place.path) : "";
+            return `${models[model]} ${modified} ${chain}`;
+        };
     };
     const [lookBefore, lookAfter] = [looks(before), looks(after)];
     const moveOf = (from: ScenePart, to: ScenePart) =>

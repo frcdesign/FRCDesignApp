@@ -1,0 +1,185 @@
+import type { Units } from "./file.ts";
+import { dot } from "./frames.ts";
+import type { Assembly, Entry, Model, Part } from "./load.ts";
+import {
+    type ChainPath,
+    framesOf,
+    type Held,
+    lanesOf,
+    straightOf
+} from "./motion.ts";
+import { eachFile } from "./names.ts";
+import { PartsError } from "../library.ts";
+import { type Finding, labelOf } from "./report.ts";
+import { MM_IN } from "./shapes.ts";
+import { length, PARALLEL } from "./world.ts";
+
+const LB = 453.59237;
+/** How much of its pitch a link takes up, so that they show apart. */
+const LINK = 0.94;
+/** A link's walls, beside its height. */
+const WALL = 0.13;
+/** How far its ends can be from where its bend puts them, in millimeters: 1/16 in. */
+const OFF_BEND = 1.6;
+
+/** One link of an energy chain. They're parts apart, since each moves its own way. */
+export interface LinkPart extends Part {
+    /** What they share. */
+    chain: EnergyChainPlace;
+    index: number;
+}
+
+export interface EnergyChainPlace {
+    id: string;
+    ends: [Held, Held];
+    /** The connectors they're on. */
+    from: string;
+    to: string;
+    path: ChainPath;
+    /** All its links'. */
+    massGrams?: number;
+}
+
+export function isLink(part: Part): part is LinkPart {
+    return "chain" in part;
+}
+
+/** Whether it's a link past an energy chain's first, which stands for all of them. */
+export function isLaterLink(part: Part): boolean {
+    return isLink(part) && part.index > 0;
+}
+
+/** Every energy chain's links. `linkOf` makes one, along X from 0. */
+export function energyChainParts(
+    assembly: Pick<Assembly, "file" | "assemblies">,
+    heldAt: (from: string, folder: string, reference: string) => Held[],
+    linkOf: (
+        id: string,
+        size: [number, number],
+        wall: number,
+        length: number,
+        units: Units
+    ) => Model
+): LinkPart[] {
+    return eachFile(assembly).flatMap(({ file, folder }) =>
+        Object.entries(file.energyChains ?? {}).flatMap(([name, chain]) => {
+            const { units } = file;
+            const id = folder + name;
+            const mm = MM_IN[units];
+            const { links, pitch, bend, size, massLb, massKg, buy } = chain;
+            const ends = [chain.from, chain.to].map((reference) => {
+                const held = heldAt(id, folder, reference);
+                if (held.length === 1) return held[0];
+                throw new PartsError(
+                    `${id} is on ${reference}, which is ${held.length} places. Name one, like ${reference}#1`
+                );
+            }) as [Held, Held];
+            if (dot(ends[0].at.z, ends[1].at.z) < PARALLEL) {
+                throw new PartsError(
+                    `${id} has to leave ${chain.from} and ${chain.to} the same way: turn one of those connectors, so their Z axes match`
+                );
+            }
+            const massGrams =
+                massKg !== undefined ? massKg * 1000 : massLb && massLb * LB;
+            const link: Model = {
+                ...linkOf(id, size, size[1] * WALL, pitch * LINK, units),
+                name: buy?.name ?? `Energy chain, ${links} links`,
+                vendor: buy?.vendor,
+                partNumber: buy?.partNumber,
+                url: buy?.url,
+                isStandIn: false,
+                material: undefined,
+                wallMm: undefined,
+                connectors: new Map(),
+                massGrams: massGrams && massGrams / links
+            };
+            const entry: Entry = {
+                id,
+                folder,
+                entry: chain,
+                units,
+                model: link,
+                connectors: link.connectors
+            };
+            const place: EnergyChainPlace = {
+                id,
+                ends,
+                from: folder + chain.from.replace(/[.#].*$/, ""),
+                to: folder + chain.to.replace(/[.#].*$/, ""),
+                path: {
+                    links,
+                    pitch: pitch * mm,
+                    bend: bend * mm,
+                    link: pitch * LINK * mm
+                },
+                massGrams
+            };
+            return Array.from(
+                { length: links },
+                (_, index): LinkPart => ({
+                    id: `${id}#${index + 1}`,
+                    entry,
+                    model: link,
+                    chain: place,
+                    index
+                })
+            );
+        })
+    );
+}
+
+/** Energy chains whose ends aren't as far apart as they bend, or that don't reach somewhere they have to. */
+export function checkEnergyChains(
+    { parts, file, poses, positionIn }: Assembly,
+    findings: Finding[]
+): void {
+    const say = (value: number) => length(value, file.units);
+    for (const { chain } of parts.filter(isLink).filter((p) => !p.index)) {
+        const { id, ends, path, from, to } = chain;
+        const own = labelOf(id);
+        const lanesIn = poses.map((pose) => {
+            const position = positionIn(pose);
+            const [a, b] = ends.map((end) => framesOf(end, position)[0]);
+            return { pose, turned: dot(a.z, b.z), ...lanesOf(a, b) };
+        });
+        const where = (pose: string) => (pose === "start" ? "" : ` in ${pose}`);
+        const inPose = (pose: string) => (pose === "start" ? {} : { pose });
+        const bent = lanesIn.find(
+            ({ apart, turned }) =>
+                turned < PARALLEL || Math.abs(apart - 2 * path.bend) > OFF_BEND
+        );
+        if (bent) {
+            const { pose, apart, turned } = bent;
+            findings.push({
+                check: "energy-chain",
+                severity: "error",
+                parts: [id, from, to],
+                message:
+                    turned < PARALLEL
+                        ? `${own}'s ends don't stay in line${where(pose)}.`
+                        : `${own}'s ends are too ${apart > 2 * path.bend ? "far apart" : "close together"} for how it bends${where(pose)}.`,
+                fix:
+                    turned < PARALLEL
+                        ? "It only works between parts that slide past each other."
+                        : `Put them ${say(2 * path.bend)} apart, across it. They're ${say(apart)} apart.`,
+                ...inPose(pose)
+            });
+            continue;
+        }
+        const straight = straightOf(path);
+        const furthest = lanesIn.reduce((a, b) =>
+            Math.abs(b.ahead) > Math.abs(a.ahead) ? b : a
+        );
+        const short = Math.abs(furthest.ahead) - straight;
+        if (short <= 0) continue;
+        const more = Math.ceil(short / path.pitch);
+        findings.push({
+            check: "energy-chain",
+            severity: "error",
+            parts: [id, from, to],
+            message: `${own} is too short${where(furthest.pose)}.`,
+            fix: `Add ${more} link${more === 1 ? "" : "s"}, or start it nearer the middle of the travel.`,
+            ...inPose(furthest.pose)
+        });
+    }
+}

@@ -42,7 +42,7 @@ import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
 import { STATUS_COLOR } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import type { Packs, Pin } from "../assembly-stage";
+import type { Moved, Packs, Pin } from "../assembly-stage";
 import { type CommentStore, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
@@ -117,6 +117,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
     const [chosenPose, setChosenPose] = useState(scene.poses[0]);
+    const [draggedTo, setDraggedTo] = useState<Moved>();
     const [selected, setSelected] = useState(NONE);
     const [hidden, setHidden] = useState(NONE);
     const [isGhosted, setIsGhosted] = useState(false);
@@ -163,15 +164,20 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
 
     // A saved file can lose the pose being shown
     const pose = scene.poses.includes(chosenPose) ? chosenPose : scene.poses[0];
+    const moved = scene.motion && draggedTo;
     const shown = useMemo(
-        () => ({ pose, selected, hidden, isGhosted }),
-        [pose, selected, hidden, isGhosted]
+        () => ({ pose, moved, selected, hidden, isGhosted }),
+        [pose, moved, selected, hidden, isGhosted]
     );
     const { parts, units } = scene;
     const { count, grams, isPartial } = massOf(scene);
     const { findings = [], guidance = [], accepted = [] } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
 
+    const showPose = (value: string) => {
+        setChosenPose(value);
+        setDraggedTo(undefined);
+    };
     const select = (ids: Iterable<string>) => {
         setSelected(new Set(ids));
         setIsGhosted(false);
@@ -226,7 +232,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     };
     const showFindings = (findings: Finding[]) => {
         const [{ pose: findingPose }] = findings;
-        setChosenPose(findingPose ?? scene.poses[0]);
+        showPose(findingPose ?? scene.poses[0]);
         showParts([...new Set(findings.flatMap(({ parts }) => parts))]);
     };
     const showCategory = (value: PartCategory | undefined) => {
@@ -277,6 +283,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         if (comment.file !== file) return;
         if (comment.pose && scene.poses.includes(comment.pose)) {
             setChosenPose(comment.pose);
+            setDraggedTo(comment.moved);
         }
         if (comment.view) canvasRef.current?.lookFrom(comment.view);
     };
@@ -294,6 +301,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                 : names,
             pin: isPinned ? touched.at : undefined,
             pose: draft.pose ?? pose,
+            moved: draft.pose ? draft.moved : moved,
             view: draft.view ?? canvasRef.current?.view()
         });
         setIsCommenting(false);
@@ -551,14 +559,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             guides={guides}
                             onPick={pick}
                             onMenu={openPartMenu}
+                            onMove={setDraggedTo}
                             pins={pins}
                         />
                     </ViewerMenu>
                     <div className={styles.controls}>
                         <PosePicker
                             poses={scene.poses}
-                            pose={pose}
-                            onChange={setChosenPose}
+                            pose={moved ? undefined : pose}
+                            onChange={showPose}
                         />
                         <div className={styles.dock}>
                             {/* A phone has no room for both */}

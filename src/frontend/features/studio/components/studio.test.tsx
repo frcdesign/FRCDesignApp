@@ -23,6 +23,10 @@ import {
 } from "../../../../__test_utils__/render";
 import { accessDataQueryKey } from "../../../lib/query-keys";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
+import {
+    framesOf,
+    Mechanism
+} from "../../../../../skill/src/assembly/motion.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
@@ -476,6 +480,60 @@ it("draws two versions as one, asking for each mesh once", () => {
     ]);
     expect(tints.has("Same")).toBe(false);
     expect(tints.get("New")).toEqual({ color: "added", isFaint: false });
+});
+
+it("moves each version's parts by its own joints", () => {
+    const sliding = (names: string[], up: number): AssemblyScene => {
+        const scene = platesAt({ Arm: ["a", up] });
+        const joint = names.length - 1;
+        return {
+            ...scene,
+            poses: ["start", "Up"],
+            parts: scene.parts.map((part) => ({
+                ...part,
+                place: {
+                    joint,
+                    at: {
+                        origin: [0, 0, 0],
+                        x: [1, 0, 0],
+                        y: [0, 1, 0],
+                        z: [0, 0, 1]
+                    }
+                }
+            })),
+            motion: {
+                movers: names.map((id) => ({
+                    id,
+                    type: "slide",
+                    units: "mm"
+                })),
+                joints: names.map((_, mover) => ({
+                    mover,
+                    origin: [0, 0, 0],
+                    axis: [0, 0, 1]
+                })),
+                linkages: [],
+                poses: { start: {}, Up: { Arm: up } }
+            }
+        };
+    };
+    const { scene } = compareScenes(
+        sliding(["Arm"], 10),
+        sliding(["Wrist", "Arm"], 30),
+        (kind) => kind
+    );
+    const { position } = new Mechanism(scene.motion!).moveTo(
+        scene.motion!.poses.Up
+    );
+    expect(
+        scene.parts.map(({ id, place }) => [
+            id,
+            framesOf(place!, position)[0].origin[2]
+        ])
+    ).toEqual([
+        ["Arm", 30],
+        ["/Arm", 10]
+    ]);
 });
 
 it("compares a robot with how it was when a comment was written", async () => {

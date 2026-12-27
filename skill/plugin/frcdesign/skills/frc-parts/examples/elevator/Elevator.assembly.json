@@ -11,14 +11,19 @@
             "assembly": "Second Stage.assembly.json",
             "moves": {
                 "type": "slide",
-                "axis": "z"
+                "axis": "z",
+                "range": [0, 27.5]
             }
         },
         "Carriage": {
             "assembly": "Carriage.assembly.json",
             "moves": {
                 "type": "slide",
-                "axis": "z"
+                "axis": "z",
+                "follows": {
+                    "part": "Second Stage",
+                    "ratio": 2
+                }
             }
         },
         "Left Chain Tensioner": {
@@ -42,12 +47,10 @@
     },
     "poses": {
         "Halfway": {
-            "Second Stage": 13.75,
-            "Carriage": 27.5
+            "Second Stage": 13.75
         },
         "Up": {
-            "Second Stage": 27.5,
-            "Carriage": 55
+            "Second Stage": 27.5
         }
     },
     "runs": {
@@ -109,6 +112,23 @@
                 "vendor": "The Thrifty Bot",
                 "partNumber": "TTB-0056",
                 "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+            }
+        }
+    },
+    "energyChains": {
+        "Energy Chain": {
+            "from": "Base Stage/Chain Mount.chain",
+            "to": "Carriage/Chain Mount.chain",
+            "links": 46,
+            "pitch": 0.7874,
+            "bend": 1.1024,
+            "size": [1.0433, 0.5906],
+            "massKg": 0.165,
+            "buy": {
+                "name": "E06-20-028-0 energy chain, 46 links",
+                "vendor": "igus",
+                "partNumber": "E06-20-028-0",
+                "url": "https://www.igus.com/us/pdf/se06.pdf"
             }
         }
     },

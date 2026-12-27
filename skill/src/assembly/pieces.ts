@@ -59,7 +59,7 @@ function folderOf(id: string): string {
 }
 
 function isGrip({ part: { entry, model } }: World): boolean {
-    if ("around" in entry.entry) return true;
+    if ("around" in entry.entry || "links" in entry.entry) return true;
     const bought = "buy" in entry.entry ? entry.entry.buy?.name : undefined;
     return (
         (model.part ?? "").startsWith("wheels/") || /wheel/i.test(bought ?? "")

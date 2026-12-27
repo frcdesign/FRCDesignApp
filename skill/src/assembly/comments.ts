@@ -66,7 +66,16 @@ export function picturePath(path: string, id: string): string | undefined {
 
 export function addComment(
     path: string,
-    { text, type = "change", parts, drawnOn, pin, pose, view }: NewComment,
+    {
+        text,
+        type = "change",
+        parts,
+        drawnOn,
+        pin,
+        pose,
+        moved,
+        view
+    }: NewComment,
     by: Author,
     picture?: Buffer
 ): Comment {
@@ -84,6 +93,7 @@ export function addComment(
         drawnOn,
         pin,
         pose,
+        moved,
         view,
         messages: [{ by, at: new Date().toISOString(), text }]
     };
@@ -143,6 +153,14 @@ export function commentsIn(
             folder,
             parts: comment.parts.map((id) => folder + id),
             drawnOn: comment.drawnOn?.map((id) => folder + id),
+            moved:
+                comment.moved &&
+                Object.fromEntries(
+                    Object.entries(comment.moved).map(([id, amount]) => [
+                        folder + id,
+                        amount
+                    ])
+                ),
             messages: comment.messages.map((message) => ({
                 ...message,
                 parts: message.parts?.map((id) => folder + id)
@@ -161,7 +179,7 @@ export function checkParts(assembly: Assembly, parts: readonly string[]): void {
 
 function withId(path: string, id: string, comment: Saved): Comment {
     const { messages, status, type } = comment;
-    const { parts, drawnOn, pin, pose, view } = comment;
+    const { parts, drawnOn, pin, pose, moved, view } = comment;
     const hasPicture = picturePath(path, id) !== undefined;
     return {
         id,
@@ -171,6 +189,7 @@ function withId(path: string, id: string, comment: Saved): Comment {
         drawnOn,
         pin,
         pose,
+        moved,
         view,
         hasPicture,
         messages

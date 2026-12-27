@@ -22,6 +22,8 @@ export interface Screenshot {
     height: number;
     view: CommentView;
     pose: string;
+    /** How far it was dragged from that pose. */
+    moved?: Readonly<Record<string, number>>;
     /** The part seen at a point. */
     partAt: (x: number, y: number) => string | undefined;
 }

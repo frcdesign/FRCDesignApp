@@ -43,6 +43,8 @@ export interface NewComment {
     /** Where on its first part its pin is, in that part's axes and meters. */
     pin?: [number, number, number];
     pose?: string;
+    /** How far each part that moves had been dragged, where that wasn't to a pose. In its file's units, or degrees. */
+    moved?: Record<string, number>;
     view?: CommentView;
 }
 

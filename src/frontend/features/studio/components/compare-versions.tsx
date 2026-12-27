@@ -266,6 +266,7 @@ function Comparison(props: ComparisonProps): ReactNode {
                             pins={NO_PINS}
                             onPick={pick}
                             onMenu={() => undefined}
+                            onMove={() => undefined}
                         />
                     </div>
                     <div className={styles.controls}>
@@ -312,6 +313,7 @@ function shownOf(
         selected: NONE,
         hidden,
         isGhosted: true,
+        isFixed: true,
         tints: group
             ? new Map([...tints].filter(([id]) => group.parts.includes(id)))
             : tints

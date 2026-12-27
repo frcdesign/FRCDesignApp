@@ -5,7 +5,8 @@ import { m } from "../../../paraglide/messages";
 
 interface PosePickerProps {
     poses: string[];
-    pose: string;
+    /** Absent once something was dragged from it. */
+    pose?: string;
     onChange: (pose: string) => void;
 }
 
@@ -13,7 +14,7 @@ interface PosePickerProps {
 export function PosePicker(props: PosePickerProps): ReactNode {
     const { poses, pose, onChange } = props;
     const isPhone = useIsPhone();
-    if (poses.length < 2) return null;
+    if (poses.length < 2 && pose) return null;
     const data = poses.map((value) => ({
         value,
         label: value === "start" ? m.assemblyViewerPoseStart() : value
@@ -23,7 +24,8 @@ export function PosePicker(props: PosePickerProps): ReactNode {
             top={0}
             left={0}
             w="9rem"
-            value={pose}
+            value={pose ?? null}
+            placeholder={m.assemblyViewerMoved()}
             onChange={(value) => value && onChange(value)}
             data={data}
             allowDeselect={false}
@@ -32,7 +34,7 @@ export function PosePicker(props: PosePickerProps): ReactNode {
         <SegmentedControl
             top={0}
             left={0}
-            value={pose}
+            value={pose ?? ""}
             onChange={onChange}
             data={data}
         />

@@ -1,5 +1,6 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
+import type { Motion, Place } from "./motion.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 
 /** How a part is got: bought, or how the team makes it. */
@@ -46,6 +47,13 @@ export interface ScenePart {
     model: number;
     /** By pose, its X, Y and Z axes, then its origin in meters. A pose it's left out of isn't there. */
     placed: Partial<Record<string, number[]>>;
+    /** What moves it, in millimeters. Absent where nothing does. */
+    place?: Place;
+}
+
+/** What can be moved, and how far each pose moves it, by its id. */
+export interface SceneMotion extends Motion {
+    poses: Record<string, Record<string, number>>;
 }
 
 export interface SceneAssembly {
@@ -84,6 +92,8 @@ export interface AssemblyScene {
     poses: string[];
     models: SceneModel[];
     parts: ScenePart[];
+    /** Absent from a robot published before parts could be dragged. */
+    motion?: SceneMotion;
     /** The assemblies inside it, at any depth. A part's id starts with those it's in. */
     assemblies: SceneAssembly[];
     /** At any depth. */

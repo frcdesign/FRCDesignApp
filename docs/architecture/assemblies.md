@@ -34,6 +34,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   its own page sends.
 - An agent never resolves a question or an idea that a person wrote, wherever
   it's kept. Whoever asked decides if they understand, or what to do.
+- One module, `motion.ts`, says where everything goes as it moves. The checks and the
+  viewer both use it, so a part is dragged to where its pose would be checked.
+- Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
 - The viewer hosted in the app ([studio.md](./studio.md)) requires signing in to
@@ -93,5 +96,15 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails
   on solids that touch, which bolted parts always do.
+- **Parts move one joint at a time, not by a mate solver.** Every part that moves
+  says so, on what it's mounted on, so where it goes is worked out directly, and
+  a drag can't pull anything apart. A drag moves the nearest joint, and a picked
+  part has a handle for each.
+- **A loop is one linkage, with two parts solved for.** That's enough for a four
+  bar or a slider crank. It's followed from the start in small steps and stops
+  where it lines up, since past there it could go either way.
+- **An energy chain is laid out, not simulated**: straight, half a turn, and
+  straight, between ends that slide past each other. One that twists or goes to
+  an arm isn't drawn.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long.

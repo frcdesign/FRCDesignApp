@@ -10,11 +10,9 @@ import { afterEach, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type { Finding } from "../../../../../skill/src/assembly/report.ts";
-import type {
-    AssemblyScene,
-    SceneLimits
-} from "../../../../../skill/src/assembly/scene.ts";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
+import { pulled } from "../drag";
 import {
     NOT_ZOOMED,
     panBy,
@@ -50,7 +48,7 @@ const tight = (copy: number): Finding => ({
 function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
-    limits?: SceneLimits
+    rest?: Partial<Pick<AssemblyScene, "limits" | "poses" | "motion">>
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
@@ -87,7 +85,7 @@ function show(
         ],
         assemblies: [{ id: "Arm", name: "Arm", file: "arm.assembly.json" }],
         folders: [{ id: "Drivetrain", entries: ["Plate"] }],
-        limits
+        ...rest
     } as unknown as AssemblyScene;
     const onOpen = vi.fn();
     renderWithProviders(
@@ -290,7 +288,7 @@ it("offers the extension limits only where the assembly has them", async () => {
         [1, 0],
         [1, 1]
     ];
-    show([], undefined, { frame, reach: 0.3 });
+    show([], undefined, { limits: { frame, reach: 0.3 } });
     openViewOptions();
     fireEvent.click(await screen.findByLabelText("Extension limits"));
     expect(JSON.parse(localStorage.getItem("assembly-viewer-guides")!)).toEqual(
@@ -578,6 +576,82 @@ it("starts a reply with the option picked, for a person to say why", async () =>
         expect(reply).toHaveBeenCalledWith(comment, {
             text: "Option 2, because it's easy"
         })
+    );
+});
+
+it("shows where a comment's parts were dragged, until a pose is picked", () => {
+    const comment = {
+        id: "abcdefgh",
+        file: "robot.assembly.json",
+        status: "open",
+        type: "change",
+        parts: ["Plate"],
+        hasPicture: false,
+        pose: "start",
+        moved: { Arm: 40 },
+        messages: [{ by: "team", at: "2026-12-01T12:00:00.000Z", text: "Hits" }]
+    } satisfies PlacedComment;
+    show(
+        [],
+        {
+            comments: [comment],
+            add: vi.fn(),
+            reply: vi.fn(),
+            pictureUrl: () => ""
+        },
+        {
+            poses: ["start", "Up"],
+            motion: {
+                movers: [{ id: "Arm", type: "turn", units: "in" }],
+                joints: [{ mover: 0, origin: [0, 0, 0], axis: [0, 0, 1] }],
+                linkages: [],
+                poses: { start: {}, Up: { Arm: 90 } }
+            }
+        }
+    );
+    const isShown = (pose: string) =>
+        screen.getByRole<HTMLInputElement>("radio", { name: pose }).checked;
+    expect(isShown("Start")).toBe(true);
+    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(screen.getByText("Hits"));
+    expect(isShown("Start")).toBe(false);
+    fireEvent.click(screen.getByRole("radio", { name: "Start" }));
+    expect(isShown("Start")).toBe(true);
+});
+
+it("drags a part as near the pointer as it goes", () => {
+    const slide = (to: [number, number]) =>
+        pulled({
+            amount: 0,
+            range: [0, 50],
+            seenAt: (amount) => [amount, 2 * amount],
+            to,
+            nudge: 0.01,
+            most: 100,
+            least: 0.1
+        });
+    expect(slide([20, 40])).toBeCloseTo(20, 1);
+    expect(slide([22, 39])).toBeCloseTo(20, 1);
+    expect(slide([200, 400])).toBe(50);
+    expect(slide([-10, -10])).toBe(0);
+
+    const turn = (to: [number, number], from = 0, tilt = 1) =>
+        pulled({
+            amount: from,
+            seenAt: (amount) => {
+                const angle = (amount * Math.PI) / 180;
+                return [100 * Math.cos(angle) * tilt, 100 * Math.sin(angle)];
+            },
+            to,
+            nudge: 0.01,
+            most: 15,
+            least: 0
+        });
+    expect(turn([-50, 50])).toBeCloseTo(135, 0);
+    // From its side, where its end is as far across as it gets
+    expect(Math.sin((turn([0, 20], 90, 0) * Math.PI) / 180)).toBeCloseTo(
+        0.2,
+        1
     );
 });
 

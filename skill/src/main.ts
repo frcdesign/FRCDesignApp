@@ -439,7 +439,7 @@ function shownOf(
         ...answer,
         comments: answer.comments.map((comment) => {
             const { path, id, type, status, needsReply } = comment;
-            const { parts, drawnOn, pose, messages } = comment;
+            const { parts, drawnOn, pose, moved, messages } = comment;
             return {
                 id,
                 file: path,
@@ -449,6 +449,7 @@ function shownOf(
                 parts,
                 drawnOn,
                 pose,
+                moved,
                 picture: picturePath(path, id),
                 messages
             };

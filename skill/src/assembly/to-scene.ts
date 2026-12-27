@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import { dirname, relative, resolve } from "node:path";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
-import { type Assembly, drawnOf } from "./load.ts";
+import { isLaterLink, isLink } from "./energy-chains.ts";
+import { type Assembly, drawnOf, movedIn } from "./load.ts";
+import type { Place } from "./motion.ts";
 import { eachFile } from "./names.ts";
 import type {
     AssemblyDocument,
@@ -41,6 +43,7 @@ export function toScene(
     fileOf: (path: string) => string
 ): AssemblyScene {
     const { file, parts, poses, placed, isLeftOut } = assembly;
+    const { motion, places } = assembly;
     const models: SceneModel[] = [];
     const indices = new Map<string, number>();
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
@@ -49,8 +52,20 @@ export function toScene(
         units: file.units,
         poses,
         models,
-        parts: parts.map((part, i) => {
-            const { id, entry, model } = part;
+        motion: {
+            ...motion,
+            poses: Object.fromEntries(
+                poses.map((pose) => [pose, movedIn(file, pose)])
+            )
+        },
+        parts: parts.flatMap((part, i) => {
+            // An energy chain is one part to look at
+            if (isLaterLink(part)) return [];
+            const { entry } = part;
+            const id = isLink(part) ? entry.id : part.id;
+            const model = isLink(part)
+                ? { ...part.model, massGrams: part.chain.massGrams }
+                : part.model;
             // Copies with connectors or a weight of their own are still one shape
             const key = JSON.stringify([model.key, model.massGrams]);
             let index = indices.get(key);
@@ -88,7 +103,8 @@ export function toScene(
                         const meters = origin.map((value) => value / 1000);
                         return [[pose, [...x, ...y, ...z, ...meters]]];
                     })
-                )
+                ),
+                place: isMoved(places[i]) ? places[i] : undefined
             };
         }),
         folders: eachFile(assembly).flatMap(({ file: each, folder }) =>
@@ -104,6 +120,10 @@ export function toScene(
             file: fileOf(path)
         }))
     };
+}
+
+function isMoved(place: Place): boolean {
+    return !("at" in place) || place.joint !== undefined;
 }
 
 function limitsOf(assembly: Assembly): SceneLimits | undefined {
