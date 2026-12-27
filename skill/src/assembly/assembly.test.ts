@@ -3366,6 +3366,57 @@ describe("parts the operations make", () => {
         expect(checks(2)).toContain("run-fit");
     });
 
+    it("starts a cable's end at a point, and takes it to each point along its way", () => {
+        const at = (x: number, y: number, z: number) => ({
+            at: [x, y, z],
+            zAxis: [0, 0, 1]
+        });
+        const ended = (radius: number[]) =>
+            load(
+                {
+                    Base: {
+                        ...base,
+                        connectors: {
+                            from: at(-0.2, 3, 1),
+                            under: at(0, 0, 0.5)
+                        }
+                    },
+                    Spool: {
+                        ...roller([5, -5, 0], { diameter: 0.5, length: 2 }),
+                        connectors: { rope: at(0, 0, 1.5) }
+                    }
+                },
+                {
+                    runs: {
+                        Rope: {
+                            type: "cable",
+                            diameter: 0.125,
+                            around: ["Base.from", "Base.under", "Spool.rope"],
+                            radius,
+                            ends: true
+                        }
+                    }
+                }
+            );
+        const rope = ended([0, 0.2, 0.35]);
+        const [{ length }] = rope.runs;
+        expect(length / 25.4).toBeCloseTo(
+            Math.hypot(0.2, 3, 0.5) +
+                (Math.PI / 2) * 0.2 +
+                Math.hypot(5, 1) +
+                2 * Math.PI * 0.35,
+            3
+        );
+        const { parts } = describeAssembly(rope, "start", "Rope") as {
+            parts: { boundsMm: number[][] }[];
+        };
+        expect(parts[0].boundsMm.map(([, , z]) => z / 25.4)).toEqual([
+            expect.closeTo(0.5 - 0.0625, 2),
+            expect.closeTo(1.5 + 0.0625, 2)
+        ]);
+        expect(() => ended([0, 0.2])).toThrow(/2 radiuses/);
+    });
+
     it("joins a chain to the inline tensioner in it, which goes near one end", () => {
         const sprocket = (z: number) => ({
             part: "sprockets/sprocket",

@@ -530,11 +530,12 @@ export function opRobotChainEnds(context is Context, id is Id, definition is map
 
 /**
  * Creates the end of a rope: it comes a quarter turn around the first of its wheels, goes counterclockwise around each, and
- * winds once around the last.
+ * winds once around the last. One with no radius is only a point it starts at.
  *
  * @param definition {{
  *      @field plane {Plane} : The middle of the rope.
- *      @field pulleys {array} : As `opRobotBelt`'s, each `radius` to the middle of the rope.
+ *      @field pulleys {array} : As `opRobotBelt`'s, each `radius` to the middle of the rope, and `height` how far above the
+ *          plane the rope is there.
  *      @field diameter {ValueWithUnits} : The rope's.
  * }}
  */
@@ -546,19 +547,42 @@ export function opRobotCableEnd(context is Context, id is Id, definition is map)
                 return arc.center;
             }), definition.pulleys[0].center);
     const path = concatenateArrays([subArray(loop, first), subArray(loop, 0, first)]);
-    const onPlane = function(point is Vector) returns Vector
+    const heightOf = function(arc is map) returns Vector
         {
-            return planeToWorld(definition.plane, point);
+            for (var pulley in definition.pulleys)
+            {
+                if (pulley.center == arc.center)
+                {
+                    return pulley.height * definition.plane.normal;
+                }
+            }
         };
     const last = size(path) - 1;
     for (var i, arc in path)
     {
+        const onPlane = function(point is Vector) returns Vector
+            {
+                return planeToWorld(definition.plane, point) + heightOf(arc);
+            };
+        if (i < last)
+        {
+            const next = path[i + 1];
+            fCylinder(context, id + ("line" ~ i), {
+                        "bottomCenter" : onPlane(arc.center + toward(arc.to) * arc.radius),
+                        "topCenter" : planeToWorld(definition.plane, next.center + toward(arc.to) * next.radius) + heightOf(next),
+                        "radius" : definition.diameter / 2
+                    });
+        }
+        if (arc.radius <= definition.diameter / 2)
+        {
+            continue;
+        }
         const from = i == 0 ? arc.to - 90 * degree : arc.from;
         const turn = i == last ? 360 * degree : arc.to - from;
         const out = toward(from);
         const profile = newSketchOnPlane(context, id + ("sketch" ~ i), {
                     "sketchPlane" : plane(onPlane(arc.center + out * arc.radius),
-                        onPlane(vector(-out[1], out[0]) * meter) - definition.plane.origin)
+                        planeToWorld(definition.plane, vector(-out[1], out[0]) * meter) - definition.plane.origin)
                 });
         skCircle(profile, "rope", { "center" : vector(0, 0) * meter, "radius" : definition.diameter / 2 });
         skSolve(profile);
@@ -568,15 +592,6 @@ export function opRobotCableEnd(context is Context, id is Id, definition is map)
                     "angleForward" : turn
                 });
         opDeleteBodies(context, id + ("cleanup" ~ i), { "entities" : qCreatedBy(id + ("sketch" ~ i), EntityType.BODY) });
-        if (i < last)
-        {
-            const next = path[i + 1];
-            fCylinder(context, id + ("line" ~ i), {
-                        "bottomCenter" : onPlane(arc.center + toward(arc.to) * arc.radius),
-                        "topCenter" : onPlane(next.center + toward(arc.to) * next.radius),
-                        "radius" : definition.diameter / 2
-                    });
-        }
     }
 }
 

@@ -44,6 +44,8 @@ export interface Band {
 export interface Pulley {
     center: Point;
     radius: number;
+    /** How far above the run's plane a cable's end is there. */
+    height?: number;
 }
 
 export interface Gear {
@@ -512,4 +514,4 @@ function pocketFor(id: string, partNumber?: string): string[] {
 const mm = (value: number) => `${value} * millimeter`;
 const vector = ([x, y]: Point) => `vector(${x}, ${y}) * millimeter`;
 const pulleysOf = (pulleys: readonly Pulley[]) =>
-    `[${pulleys.map(({ center, radius }) => `{ "center" : ${vector(center)}, "radius" : ${mm(radius)} }`).join(", ")}]`;
+    `[${pulleys.map(({ center, radius, height = 0 }) => `{ "center" : ${vector(center)}, "radius" : ${mm(radius)}, "height" : ${mm(height)} }`).join(", ")}]`;

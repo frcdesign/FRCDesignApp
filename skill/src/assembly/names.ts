@@ -29,7 +29,7 @@ export interface Around {
     layer?: string;
 }
 
-/** What a run names: a part, or `Hub.name` for one of a hub's layers. */
+/** What a run names: a part, or `Hub.name` for one of a hub's layers or a part's connectors. */
 export function aroundNamed(
     assembly: Pick<Assembly, "parts">,
     name: string
@@ -39,8 +39,10 @@ export function aroundNamed(
     const [, hub, layer] = /^(.+)\.([^.]+)$/.exec(name) ?? [];
     if (!hub) return [];
     return partsNamed(assembly, hub)
-        .filter(({ entry }) =>
-            layersOf(entry.entry).some((each) => each.name === layer)
+        .filter(
+            ({ entry, model }) =>
+                layersOf(entry.entry).some((each) => each.name === layer) ||
+                model.connectors.has(layer)
         )
         .map((part) => ({ part, layer }));
 }

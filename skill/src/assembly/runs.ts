@@ -265,14 +265,21 @@ function pulleysIn(
     at: Frame,
     around: readonly Around[],
     frameOf: (part: Part) => Frame,
-    radiusOf: (around: Around) => number | undefined
+    radiusOf: (around: Around, index: number) => number | undefined
 ): Pulley[] {
-    return around.flatMap((each): Pulley[] => {
-        const radius = radiusOf(each);
+    return around.flatMap((each, i): Pulley[] => {
+        const radius = radiusOf(each, i);
         if (radius === undefined) return [];
         const { origin } = middleOfPulley(each, frameOf(each.part));
         const away = sub(origin, at.origin);
-        return [{ center: [dot(away, at.x), dot(away, at.y)], radius }];
+        return [
+            {
+                center: [dot(away, at.x), dot(away, at.y)],
+                radius,
+                // Without a point named on it, a cable's end winds on wherever it lines up
+                ...(each.layer && { height: dot(away, at.z) })
+            }
+        ];
     });
 }
 
@@ -341,8 +348,10 @@ const steadyJoint = ({ from, to, pin, tab }: ChainJoint): number[] =>
     [...from, ...to, pin, tab].map((value) => Number(value.toFixed(4)));
 
 const steady = (pulleys: readonly Pulley[]): number[][] =>
-    pulleys.map(({ center, radius }) =>
-        [...center, radius].map((value) => Number(value.toFixed(4)))
+    pulleys.map(({ center, radius, height }) =>
+        [...center, radius, ...(height === undefined ? [] : [height])].map(
+            (value) => Number(value.toFixed(4))
+        )
     );
 
 function cablePart(
@@ -364,8 +373,15 @@ function cablePart(
     const half = diameter / 2;
     const band: Band = { pitch: diameter, inside: half, outside: half };
     const at = frameOfRun(around, ({ part }) => frameOf(part));
-    const pulleys = pulleysIn(at, around, frameOf, ({ part: { entry } }) => {
-        if (run.radius !== undefined) return run.radius * MM_IN[units];
+    const { radius } = run;
+    if (Array.isArray(radius) && radius.length !== around.length) {
+        throw new PartsError(
+            `${id} goes around ${around.length} parts, but has ${radius.length} radiuses`
+        );
+    }
+    const pulleys = pulleysIn(at, around, frameOf, ({ part: { entry } }, i) => {
+        const given = Array.isArray(radius) ? radius[i] : radius;
+        if (given !== undefined) return given * MM_IN[units];
         const { entry: made } = entry;
         if (!("shape" in made) || made.shape !== "cylinder") return undefined;
         return (made.diameter / 2) * MM_IN[entry.units] + half;
@@ -414,18 +430,21 @@ function cablePart(
     return [{ id, entry, model, run, around, band, length: needed }];
 }
 
-/** How much cable an end takes: a quarter turn, the way between its wheels, and once around the last. */
+/** How much cable an end takes: a quarter turn on each wheel, the way between them, and once around the last. */
 function endLength(pulleys: readonly Pulley[]): number {
-    const between = pulleys
+    const points = pulleys.map(({ center, height = 0 }) => [...center, height]);
+    const between = points
         .slice(1)
         .reduce(
-            (sum, { center }, i) =>
-                sum +
-                Math.hypot(...center.map((v, j) => v - pulleys[i].center[j])),
+            (sum, point, i) =>
+                sum + Math.hypot(...point.map((v, j) => v - points[i][j])),
             0
         );
+    const turns = pulleys
+        .slice(0, -1)
+        .reduce((sum, { radius }) => sum + radius, 0);
     return (
-        (Math.PI / 2) * pulleys[0].radius +
+        (Math.PI / 2) * turns +
         between +
         2 * Math.PI * pulleys[pulleys.length - 1].radius
     );
@@ -535,7 +554,11 @@ const STRETCH = 0.8;
 const OUT_OF_LINE = 1.6;
 
 /** How far a cable is past either end of a spool, which it can wind onto anywhere along. */
-function pastSpool({ model }: Part, { origin }: Frame, at: Frame): number {
+function pastSpool(
+    { model }: Part,
+    { origin }: Pick<Frame, "origin">,
+    at: Frame
+): number {
     const along = dot(sub(origin, at.origin), at.z);
     const [low, high] = model.geometry.bounds.map(([, , z]) => z);
     return Math.max(0, low - along, along - high);
@@ -555,7 +578,7 @@ export function checkRunFit(assembly: Assembly, findings: Finding[]): void {
             run.ends
                 ? pastSpool(
                       around[i + 1].part,
-                      first,
+                      around[i + 1].layer ? { origin } : first,
                       frames[parts.indexOf(around[i + 1].part)]
                   )
                 : Math.abs(dot(sub(origin, first.origin), first.z))

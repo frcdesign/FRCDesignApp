@@ -40,10 +40,10 @@
                 },
                 "posts": {
                     "at": [
-                        [-2.476, 0],
-                        [2.476, 0],
-                        [-2.476, 7.5],
-                        [2.476, 7.5]
+                        [-2.826, 1],
+                        [2.826, 1],
+                        [-2.826, 6.5],
+                        [2.826, 6.5]
                     ],
                     "diameter": 0.201
                 },
@@ -78,6 +78,26 @@
                     "at": [0, 0, -1.75],
                     "zAxis": [0, 0, -1],
                     "xAxis": [-1, 0, 0]
+                },
+                "leftBottomRope": {
+                    "at": [-3.0, -0.45, 0.6864],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [1, 0, 0]
+                },
+                "leftTopRope": {
+                    "at": [-3.0, 8.35, 0.6864],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                },
+                "rightBottomRope": {
+                    "at": [3.0, -0.45, 0.6864],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                },
+                "rightTopRope": {
+                    "at": [3.0, 8.35, 0.6864],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [1, 0, 0]
                 }
             },
             "at": [0, -0.75, 2.579],
@@ -175,20 +195,14 @@
         },
         "Left Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
+            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
             "at": [-4.495, 0, 2.904],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
         "Left Top Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
+            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
             "at": [-4.495, 0, 9.754],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
@@ -284,20 +298,14 @@
         },
         "Right Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
+            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
             "at": [4.495, 0, 2.904],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, 1]
         },
         "Right Top Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
+            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
             "at": [4.495, 0, 9.754],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
@@ -372,31 +380,27 @@
         },
         "Left Bottom Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "on": "Back Plate.cams#1"
+            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "on": "Back Plate.cams#1",
+            "connectors": { "rope": { "at": [0, 0, 0.225] } }
         },
         "Left Top Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "on": "Back Plate.cams#3"
+            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "on": "Back Plate.cams#3",
+            "connectors": { "rope": { "at": [0, 0, 0.225] } }
         },
         "Right Bottom Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "on": "Back Plate.cams#2"
+            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "on": "Back Plate.cams#2",
+            "connectors": { "rope": { "at": [0, 0, 0.225] } }
         },
         "Right Top Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "on": "Back Plate.cams#4"
+            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "on": "Back Plate.cams#4",
+            "connectors": { "rope": { "at": [0, 0, 0.225] } }
         },
         "Cable Cam Screws": {
             "part": "fasteners/screw",
@@ -409,63 +413,90 @@
             },
             "on": "Back Plate.cams.back"
         },
-        "Left Bottom Cable Post": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.89,
-            "bore": 0.201,
-            "length": 0.716,
-            "material": "nylon",
-            "at": [-2.476, -1.716, 2.579],
-            "zAxis": [0, 1, 0]
+        "Cable Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_049",
+                "finish": "BLACK"
+            },
+            "on": "Back Plate.posts",
+            "at": [0, 0, 0.1575]
         },
-        "Left Top Cable Post": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.89,
-            "bore": 0.201,
-            "length": 0.716,
-            "material": "nylon",
-            "at": [-2.476, -1, 10.079],
-            "zAxis": [0, -1, 0]
-        },
-        "Right Bottom Cable Post": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.89,
-            "bore": 0.201,
-            "length": 0.716,
-            "material": "nylon",
-            "at": [2.476, -1, 2.579],
-            "zAxis": [0, -1, 0]
-        },
-        "Right Top Cable Post": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.89,
-            "bore": 0.201,
-            "length": 0.716,
-            "material": "nylon",
-            "at": [2.476, -1.716, 10.079],
-            "zAxis": [0, 1, 0]
-        },
-        "Cable Post Screws": {
+        "Left Bottom Cable Screw": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_1_25"
+                "length": "IN_0_875"
             },
-            "on": [
-                "Left Bottom Cable Post.start",
-                "Right Bottom Cable Post.end",
-                "Left Top Cable Post.end",
-                "Right Top Cable Post.start"
-            ]
+            "on": "Cable Washers#1.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
         },
-        "Cable Post Nuts": {
+        "Left Top Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#3.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Bottom Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#2.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Top Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#4.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Cable Screw Nuts": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
@@ -528,11 +559,7 @@
                     "diameter": 0.201
                 }
             },
-            "connectors": {
-                "chain": {
-                    "at": [-0.1, 1.7156, 0.125]
-                }
-            },
+            "connectors": { "chain": { "at": [-0.1, 1.7156, 0.125] } },
             "at": [0, 0, 6.529],
             "zAxis": [0, 0, -1],
             "xAxis": [1, 0, 0]
@@ -570,35 +597,55 @@
     "runs": {
         "Left Bottom Cable End": {
             "type": "cable",
-            "around": ["Left Bottom Cable Post", "Left Bottom Cable Cam"],
+            "around": [
+                "Back Plate.leftBottomRope",
+                "Left Bottom Cable Screw.rope",
+                "Left Bottom Cable Cam.rope"
+            ],
             "ends": true,
             "diameter": 0.1575,
-            "radius": 0.524,
-            "tensioner": "Left Bottom Cable Cam"
+            "radius": [0, 0.1738, 0.524],
+            "tensioner": "Left Bottom Cable Cam",
+            "fixedTo": ["Cable Washers"]
         },
         "Left Top Cable End": {
             "type": "cable",
-            "around": ["Left Top Cable Post", "Left Top Cable Cam"],
+            "around": [
+                "Back Plate.leftTopRope",
+                "Left Top Cable Screw.rope",
+                "Left Top Cable Cam.rope"
+            ],
             "ends": true,
             "diameter": 0.1575,
-            "radius": 0.524,
-            "tensioner": "Left Top Cable Cam"
+            "radius": [0, 0.1738, 0.524],
+            "tensioner": "Left Top Cable Cam",
+            "fixedTo": ["Cable Washers"]
         },
         "Right Bottom Cable End": {
             "type": "cable",
-            "around": ["Right Bottom Cable Post", "Right Bottom Cable Cam"],
+            "around": [
+                "Back Plate.rightBottomRope",
+                "Right Bottom Cable Screw.rope",
+                "Right Bottom Cable Cam.rope"
+            ],
             "ends": true,
             "diameter": 0.1575,
-            "radius": 0.524,
-            "tensioner": "Right Bottom Cable Cam"
+            "radius": [0, 0.1738, 0.524],
+            "tensioner": "Right Bottom Cable Cam",
+            "fixedTo": ["Cable Washers"]
         },
         "Right Top Cable End": {
             "type": "cable",
-            "around": ["Right Top Cable Post", "Right Top Cable Cam"],
+            "around": [
+                "Back Plate.rightTopRope",
+                "Right Top Cable Screw.rope",
+                "Right Top Cable Cam.rope"
+            ],
             "ends": true,
             "diameter": 0.1575,
-            "radius": 0.524,
-            "tensioner": "Right Top Cable Cam"
+            "radius": [0, 0.1738, 0.524],
+            "tensioner": "Right Top Cable Cam",
+            "fixedTo": ["Cable Washers"]
         }
     }
 }

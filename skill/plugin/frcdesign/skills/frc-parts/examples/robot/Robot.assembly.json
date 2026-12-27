@@ -1430,20 +1430,6 @@
             "state": "4e0488e8"
         },
         {
-            "check": "wire-room",
-            "parts": [
-                "Drivetrain/Electronics/Power Distribution Hub",
-                "Elevator/Carriage/Left Bottom Cable Cam",
-                "Elevator/Carriage/Right Bottom Cable Cam",
-                "Elevator/Carriage/Left Bottom Cable Post",
-                "Elevator/Carriage/Right Bottom Cable Post",
-                "Elevator/Left Cable",
-                "Elevator/Second Stage/Bottom Pulleys/Left Pulley Bracket",
-                "Elevator/Second Stage/Bottom Pulleys/Left Pulley"
-            ],
-            "why": "Those wires turn up behind the carriage"
-        },
-        {
             "check": "outside-frame",
             "parts": ["Left Pivot Plate"],
             "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
@@ -1501,6 +1487,18 @@
             ],
             "why": "It goes on before the gearbox",
             "state": "2cf81949"
+        },
+        {
+            "check": "wire-room",
+            "parts": [
+                "Drivetrain/Electronics/Power Distribution Hub",
+                "Elevator/Carriage/Left Bottom Cable Cam",
+                "Elevator/Carriage/Right Bottom Cable Cam",
+                "Elevator/Left Cable",
+                "Elevator/Second Stage/Bottom Pulleys/Left Pulley Bracket",
+                "Elevator/Second Stage/Bottom Pulleys/Left Pulley"
+            ],
+            "why": "Those wires turn up behind the carriage"
         }
     ]
 }

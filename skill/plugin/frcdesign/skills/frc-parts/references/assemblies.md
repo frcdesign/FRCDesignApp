@@ -356,9 +356,12 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
 - A `cable` is a rope around pulleys, such as an elevator's: `{ "type": "cable", "around": ["Stage/Low Pulley", "Stage/High Pulley"],
-"diameter": 0.16, "radius": 0.477 }`. `radius` is from a pulley's axis to the rope's middle, and isn't needed for a `cylinder`.
+"diameter": 0.16, "radius": 0.477 }`. `radius` is from a pulley's axis to the rope's middle, and isn't needed for a `cylinder`. Where they differ, list one for
+  each.
   Where its end is clamped, give that end a cable of its own with `"ends": true`: from its first pulley, around whatever else
-  it passes, to the spool that takes it up. It goes counterclockwise, seen from the first's +Z.
+  it passes, to the spool that takes it up. It goes counterclockwise, seen from the first's +Z. To clamp it under a screw and
+  washer, give the screw a connector where the rope goes and put that in `around`, as `Screw.rope`. Connectors can be at
+  different heights, and one with a `radius` of 0 is a point the rope starts from.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil.

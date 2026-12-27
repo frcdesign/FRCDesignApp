@@ -78,8 +78,9 @@
                 "Base Stage/Left Clamp Base",
                 "Base Stage/Left Clamp Top",
                 "Carriage/Left Bottom Cable Cam",
-                "Carriage/Left Bottom Cable Post",
-                "Carriage/Left Top Cable Post"
+                "Carriage/Left Bottom Cable Screw",
+                "Carriage/Left Top Cable Screw",
+                "Carriage/Cable Washers"
             ],
             "buy": {
                 "name": "25 FT Dyneema Cable 4mm Diameter",
@@ -111,8 +112,9 @@
                 "Base Stage/Right Clamp Base",
                 "Base Stage/Right Clamp Top",
                 "Carriage/Right Bottom Cable Cam",
-                "Carriage/Right Bottom Cable Post",
-                "Carriage/Right Top Cable Post"
+                "Carriage/Right Bottom Cable Screw",
+                "Carriage/Right Top Cable Screw",
+                "Carriage/Cable Washers"
             ],
             "buy": {
                 "name": "25 FT Dyneema Cable 4mm Diameter",
@@ -252,6 +254,30 @@
             ],
             "why": "They go in before the stages go together",
             "state": "5261269f"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Left Bottom Cable Screw", "Left Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "0f6919e4"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Left Top Cable Screw", "Left Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "9d5c5083"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Right Bottom Cable Screw", "Right Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "78aba5b8"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Right Top Cable Screw", "Right Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "9ef6e4cd"
         }
     ]
 }

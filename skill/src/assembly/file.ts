@@ -591,8 +591,8 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
 const run = z.strictObject({
     type: z.enum(["chain", "belt", "cable", "spring"]),
     /**
-     * Its pulleys or sprockets: a part, or one of a hub's layers, as `Hub.name`. For a constant force spring, its coil,
-     * then what its end is on.
+     * Its pulleys or sprockets: a part, or its middle at one of a hub's layers or its connectors, as `Hub.name`. For a
+     * constant force spring, its coil, then what its end is on.
      */
     around: z.array(z.string()).min(2),
     /** The part that takes up its slack. */
@@ -601,8 +601,13 @@ const run = z.strictObject({
     fixedTo: z.array(z.string()).optional(),
     /** How wide a cable is. */
     diameter: positive.optional(),
-    /** From a cable's pulleys' axes to its middle. Without, they're cylinders it lies on. */
-    radius: positive.optional(),
+    /**
+     * From a cable's pulleys' axes to its middle, or a list with each one's: 0 for a point that its end starts at. Without,
+     * they're cylinders it lies on.
+     */
+    radius: z
+        .union([positive, z.array(z.number().nonnegative()).min(2)])
+        .optional(),
     /**
      * A cable that ends on the last of what it's around, such as a spool. It comes a quarter turn around the first, and
      * goes counterclockwise around the first's Z.
