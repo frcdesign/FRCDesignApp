@@ -171,11 +171,11 @@ export function check(whole: Assembly): Report {
         for (const world of worlds) {
             const isOn =
                 around.some(({ part }) => part === world.part) ||
-                (run.tensioner !== undefined &&
-                    isPartOf(
-                        world.part,
-                        own.part.entry.folder + run.tensioner
-                    ));
+                [run.tensioner, ...(run.fixedTo ?? [])].some(
+                    (each) =>
+                        each !== undefined &&
+                        isPartOf(world.part, own.part.entry.folder + each)
+                );
             if (isOn) settled.add(own, world);
         }
     }

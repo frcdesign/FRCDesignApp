@@ -281,6 +281,17 @@ export class Operations {
         );
     }
 
+    /** A round cable around pulleys, its middle in the XY plane. */
+    cable(pulleys: readonly Pulley[], diameterMm: number): Made {
+        const half = mm(diameterMm / 2);
+        return this.build(
+            `opRobotBelt(context, makeId("cable"), { "plane" : XY_PLANE, "pulleys" : ${pulleysOf(pulleys)},
+                "inside" : ${half}, "outside" : ${half}, "width" : ${mm(diameterMm)} })`,
+            // All the way to round leaves a face with no width
+            `opFillet(context, makeId("round"), { "entities" : qAllNonMeshSolidBodies()->qOwnedByBody(EntityType.EDGE), "radius" : ${mm(diameterMm * 0.49)} })`
+        );
+    }
+
     /** A gear up from the XY plane. */
     gear(gear: Gear): Made {
         const { bore } = gear;

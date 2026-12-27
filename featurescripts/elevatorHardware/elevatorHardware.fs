@@ -139,7 +139,7 @@ const buildTopBearingPlate = function(context is Context, id is Id, appearance i
         const retention = mapArray([[-2.2458, -0.5042], [-3.2542, 0.5042]], function(point is array) returns map
             {
                 const hole = cylinder(Z_DIRECTION, point, 0.136, 0, thickness);
-                return mergeMaps(hole, { "opening" : 0, "blind" : false, "spec" : TAPPED_HOLE_8_32, "set" : "retention" });
+                return mergeMaps(hole, { "opening" : thickness, "blind" : false, "spec" : TAPPED_HOLE_8_32, "set" : "retention" });
             });
         buildPiece(context, id, appearance, [
                     [prism(Z_DIRECTION, 0, thickness, [roundedRectangle([-3.5, -0.75], [1, 0.75], 0.25)])],
@@ -147,7 +147,7 @@ const buildTopBearingPlate = function(context is Context, id is Id, appearance i
                 ]);
         return {
                 "holes" : concatenateArrays([holes, retention]),
-                // The bearing's flange sits on the tube's side, under the retention screws' heads
+                // The bearing's flange sits on the tube's side, and the retention screws' heads over its other end
                 "connectors" : { "bearing" : { "at" : [-2.75, 0, 0], "zAxis" : -Z_DIRECTION } }
             };
     };
@@ -276,9 +276,11 @@ const buildPulley = function(context is Context, id is Id, appearance is Color) 
                                 [0.575, half],
                                 [bore, half]
                             ])]]);
+        // A block's bearings are drawn tight on their bolts, and this one's bolt is another part
+        const bearing = mergeMaps(BEARING_1_4_X_1_2, { "bore" : (0.25 + JOIN) * inch });
         for (var side in [-1, 1])
         {
-            buildBearing(context, id + ("bearing" ~ side), BEARING_1_4_X_1_2, [0, 0, side * (0.188 + JOIN)], side * Z_DIRECTION);
+            buildBearing(context, id + ("bearing" ~ side), bearing, [0, 0, side * (0.188 + JOIN)], side * Z_DIRECTION);
         }
         return {};
     };

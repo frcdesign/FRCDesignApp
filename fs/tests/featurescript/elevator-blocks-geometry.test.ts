@@ -102,7 +102,7 @@ function faceColors(name: string): string[] {
 it.each([
     ["Elevator Bearing Block - Inline (3/4 in Bearings)", ["Bearing recess", "General black", "General white", "Light grey", "Steel & neodymium grey"]],
     ["Elevator Bearing Block (Long Spacers)", ["Bearing recess", "General black", "Light grey", "Steel & neodymium grey"]],
-    ["Sliding Elevator Bearing Block V2", ["Bearing recess", "General black", "General white", "Light grey", "Steel & neodymium grey", "Zinc-coated steel (nuts)"]]
+    ["Sliding Elevator Bearing Block V2", ["Bearing recess", "General black", "General white", "Steel & neodymium grey", "Zinc-coated steel (nuts)"]]
 ])("colors every face of %s by FRCDesignLib's standards", (name, colors) => {
     expect(faceColors(name)).toEqual(colors);
 });

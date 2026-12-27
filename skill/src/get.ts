@@ -4,6 +4,7 @@ import type { GeometryModel } from "../../fs/src/eval/geometry.ts";
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import type { Vec3 } from "../../fs/src/eval/vectors.ts";
 import {
+    markedHoles,
     meshPart,
     metadata,
     type PartMesh
@@ -55,6 +56,8 @@ export interface PartInfo {
     boundsMm: { min: Vec3; max: Vec3 };
     centerOfMassMm?: Vec3;
     connectors: Connector[];
+    /** Where its marked holes open, by the names an assembly mounts screws in them by. */
+    holes?: Record<string, Vec3[]>;
     threads?: unknown;
     /** An electronic device's: its terminals, named for the connectors they're at, and its wires' room. */
     electrical?: Electrical;
@@ -202,6 +205,7 @@ export function buildPart(
                 xAxis: direction(connector.xAxis),
                 zAxis: direction(connector.zAxis)
             })),
+            holes: holesIn(model),
             threads: made.threads,
             electrical: entry.electrical,
             message: featureStatus(evaluator, model, studio.feature)?.message
@@ -211,6 +215,14 @@ export function buildPart(
         model.solids.dispose();
         throw error;
     }
+}
+
+function holesIn(model: Parameters<typeof markedHoles>[0]): PartInfo["holes"] {
+    const sets: Record<string, Vec3[]> = {};
+    for (const { set, origin } of markedHoles(model)) {
+        (sets[set] ??= []).push(millimeters(origin));
+    }
+    return Object.keys(sets).length ? sets : undefined;
 }
 
 /** What builds a library's parts. */

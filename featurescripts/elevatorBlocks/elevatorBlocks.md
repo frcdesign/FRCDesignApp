@@ -75,7 +75,9 @@ The face of the tube a block rides on, or mounts to, is on the XY plane at the o
    turned.
 3. The pieces are united into one part. Each runs into the next rather than only touching it, so the union leaves one
    solid: `fs render --check-all` fails a configuration that makes more.
-4. Each tapped hole gets the Hole feature's attributes and a cosmetic thread (`markTappedHoles`).
+4. Each tapped hole, and each hole a screw holds the block on by, is marked for the assembly tool (`markHoles`). A block held
+   on two ways names its second set, such as `sideHoles`. The Thrifty Bot's slots are marked where its CAD has the screws:
+   one row on a tube's 1/2 in grid, and the other drilled.
 5. A mate connector at the origin points up (`mateConnector`).
 
 The pulleys set draws the belt-in-tube block's toothed pulley. Its smooth one is a turned profile.

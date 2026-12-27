@@ -70,10 +70,36 @@ export function worldsIn(
     pose: string
 ): readonly World[] {
     if (pose === "start") return start;
-    return assembly.placed(pose).map((at, i) => {
-        const isStill = at === assembly.placed("start")[i];
-        return isStill ? start[i] : worldOf(start[i].part, at);
-    });
+    const known = posed.get(start) ?? new Map<string, readonly World[]>();
+    posed.set(start, known);
+    const found =
+        known.get(pose) ??
+        assembly.placed(pose).map((at, i) => movedTo(start[i], at));
+    known.set(pose, found);
+    return found;
+}
+
+/** Each pose's, since every check asks for them. */
+const posed = new WeakMap<readonly World[], Map<string, readonly World[]>>();
+
+function movedTo(world: World, at: Frame): World {
+    if (at === world.at) return world;
+    const hasTurned = (["x", "y", "z"] as const).some(
+        (axis) => norm(sub(at[axis], world.at[axis])) > 1e-9
+    );
+    if (hasTurned) return worldOf(world.part, at);
+    const by = sub(at.origin, world.at.origin);
+    if (norm(by) < 1e-9) return world;
+    const { holes, shanks } = world.part.model.geometry;
+    const body = shifted(world.placed, by);
+    return {
+        part: world.part,
+        at,
+        holes: roundsAt(holes, at),
+        shanks: roundsAt(shanks, at),
+        box: boxOf(body),
+        placed: body
+    };
 }
 
 export function near(a: Pick<World, "box">, b: Pick<World, "box">): boolean {

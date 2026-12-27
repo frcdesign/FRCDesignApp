@@ -776,10 +776,12 @@ function checkNames(
         }
         const named = [
             ...Object.entries(file.runs ?? {}).flatMap(
-                ([run, { around, tensioner }]) =>
-                    [...around, ...(tensioner ? [tensioner] : [])].map(
-                        (name) => ({ what: `The run ${run}`, name })
-                    )
+                ([run, { around, tensioner, fixedTo = [] }]) =>
+                    [
+                        ...around,
+                        ...(tensioner ? [tensioner] : []),
+                        ...fixedTo
+                    ].map((name) => ({ what: `The run ${run}`, name }))
             ),
             ...(file.wires ?? [])
                 .flat()

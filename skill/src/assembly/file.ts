@@ -562,11 +562,17 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
 }
 
 const run = z.strictObject({
-    type: z.enum(["chain", "belt"]),
+    type: z.enum(["chain", "belt", "cable"]),
     /** Its pulleys or sprockets: a part, or one of a hub's layers, as `Hub.name`. */
     around: z.array(z.string()).min(2),
     /** The part that takes up its slack. */
     tensioner: z.string().optional(),
+    /** The parts it's clamped, tied or hooked to. */
+    fixedTo: z.array(z.string()).optional(),
+    /** How wide a cable is. */
+    diameter: positive.optional(),
+    /** From a cable's pulleys' axes to its middle. Without, they're cylinders it lies on. */
+    radius: positive.optional(),
     /** What size it is, where its pulleys don't say. */
     size: z
         .enum([

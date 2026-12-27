@@ -158,9 +158,8 @@ export function markHolesAt(context is Context, id is Id, body is Query, holes i
     const walls = qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.CYLINDER);
     setHoleAttributes(context, id, mapArray(holes, function(hole)
                 {
-                    const axis = coordSystem(hole.start, hole.wallDirection ?? perpendicularVector(hole.direction), hole.direction);
-                    const wall = toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, hole.length * WALL_AT));
-                    var marked = { "faces" : walls->qContainsPoint(wall), "coordSystem" : axis };
+                    const axis = holeAxis(hole);
+                    var marked = { "faces" : holeWall(context, walls, axis, hole.length, spec), "coordSystem" : axis };
                     if (hole.blind ?? false)
                     {
                         marked.depth = hole.length;
@@ -169,9 +168,9 @@ export function markHolesAt(context is Context, id is Id, body is Query, holes i
                 }), spec);
     for (var hole in holes)
     {
-        const axis = coordSystem(hole.start, hole.wallDirection ?? perpendicularVector(hole.direction), hole.direction);
+        const axis = holeAxis(hole);
         setAttribute(context, {
-                    "entities" : walls->qContainsPoint(toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, hole.length * WALL_AT))),
+                    "entities" : holeWall(context, walls, axis, hole.length, spec),
                     "name" : MARKED_HOLE_ATTRIBUTE,
                     "attribute" : {
                         "start" : axis,
@@ -185,8 +184,22 @@ export function markHolesAt(context is Context, id is Id, body is Query, holes i
 
 /** What `markHolesAt` names its own mark on each hole: where it starts, and the set assemblies mount on it by. */
 export const MARKED_HOLE_ATTRIBUTE = "frcMarkedHole";
-// How far down a hole its wall is looked for: past a countersink
-const WALL_AT = 0.75;
+
+function holeAxis(hole is map) returns CoordSystem
+{
+    return coordSystem(hole.start, hole.wallDirection ?? perpendicularVector(hole.direction), hole.direction);
+}
+
+/** A hole's wall, halfway down it, or further where a countersink reaches that far. */
+function holeWall(context is Context, walls is Query, axis is CoordSystem, length is ValueWithUnits, spec is map) returns Query
+{
+    const wallAt = function(depth is number) returns Query
+        {
+            return walls->qContainsPoint(toWorld(axis, vector(spec.holeDiameter / 2, 0 * meter, length * depth)));
+        };
+    const halfway = wallAt(0.5);
+    return isQueryEmpty(context, halfway) ? wallAt(0.75) : halfway;
+}
 
 /**
  * Removes the hole attributes and cosmetic threads (see `setHoleAttributes`) from faces, e.g. to mark a hole again.

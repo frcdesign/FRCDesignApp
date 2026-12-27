@@ -1,0 +1,759 @@
+{
+    "format": 1,
+    "name": "Second Stage",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Bottom Rail": {
+            "shape": "tube",
+            "stock": "TTB-0094",
+            "length": 13.5,
+            "at": [-6.75, 0, 1.53],
+            "zAxis": [0, -1, 0]
+        },
+        "Top Rail": {
+            "shape": "tube",
+            "stock": "TTB-0094",
+            "length": 13.5,
+            "at": [-6.75, 0, 47.53],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "TTB-0094",
+            "length": 47,
+            "at": [-7.25, 0, 1.03],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0],
+            "holes": {
+                "block": {
+                    "face": "+y",
+                    "at": [
+                        [1.15, -0.273],
+                        [1.15, 0.273]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                }
+            }
+        },
+        "Left Bottom Front Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [-7.25, -1, 1.53],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Bottom Front Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Bottom Front Gusset.holes#1",
+                "Left Bottom Front Gusset.holes#3",
+                "Left Bottom Front Gusset.holes#4",
+                "Left Bottom Front Gusset.holes#5",
+                "Left Bottom Front Gusset.holes#6",
+                "Left Bottom Front Gusset.holes#7",
+                "Left Bottom Front Gusset.holes#8",
+                "Left Bottom Front Gusset.holes#9"
+            ]
+        },
+        "Left Bottom Back Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [-7.25, 1.0984, 1.53],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Bottom Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Bottom Back Gusset.holes.back#1",
+                "Left Bottom Back Gusset.holes.back#3",
+                "Left Bottom Back Gusset.holes.back#4",
+                "Left Bottom Back Gusset.holes.back#5",
+                "Left Bottom Back Gusset.holes.back#6",
+                "Left Bottom Back Gusset.holes.back#7",
+                "Left Bottom Back Gusset.holes.back#8",
+                "Left Bottom Back Gusset.holes.back#9"
+            ]
+        },
+        "Left Top Front Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [-7.25, -1.0984, 47.53],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Top Front Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Top Front Gusset.holes.back#1",
+                "Left Top Front Gusset.holes.back#3",
+                "Left Top Front Gusset.holes.back#4",
+                "Left Top Front Gusset.holes.back#5",
+                "Left Top Front Gusset.holes.back#6",
+                "Left Top Front Gusset.holes.back#7",
+                "Left Top Front Gusset.holes.back#8",
+                "Left Top Front Gusset.holes.back#9"
+            ]
+        },
+        "Left Top Back Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [-7.25, 1, 47.53],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Top Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Top Back Gusset.holes#1",
+                "Left Top Back Gusset.holes#3",
+                "Left Top Back Gusset.holes#4",
+                "Left Top Back Gusset.holes#5",
+                "Left Top Back Gusset.holes#6",
+                "Left Top Back Gusset.holes#7",
+                "Left Top Back Gusset.holes#8",
+                "Left Top Back Gusset.holes#9"
+            ]
+        },
+        "Left Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [-8.255, 0, 1.855],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Bearing Block Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Left Bearing Block.holes"
+        },
+        "Left Bearing Block Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Left Bearing Block.holes.back",
+            "at": [0, 0, 0.125]
+        },
+        "Left Chain Attachment": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "CHAIN_ATTACHMENT"
+            },
+            "at": [-7.25, -1, 4.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Chain Attachment Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "on": [
+                "Left Upright.bottom1#6",
+                "Left Upright.bottom1#7",
+                "Left Upright.bottom1#8"
+            ]
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "TTB-0094",
+            "length": 47,
+            "at": [7.25, 0, 1.03],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "block": {
+                    "face": "+y",
+                    "at": [
+                        [1.15, -0.273],
+                        [1.15, 0.273]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                }
+            }
+        },
+        "Right Bottom Front Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [7.25, -1.0984, 1.53],
+            "xAxis": [-1, 0, 0],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Bottom Front Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Bottom Front Gusset.holes.back#1",
+                "Right Bottom Front Gusset.holes.back#3",
+                "Right Bottom Front Gusset.holes.back#4",
+                "Right Bottom Front Gusset.holes.back#5",
+                "Right Bottom Front Gusset.holes.back#6",
+                "Right Bottom Front Gusset.holes.back#7",
+                "Right Bottom Front Gusset.holes.back#8",
+                "Right Bottom Front Gusset.holes.back#9"
+            ]
+        },
+        "Right Bottom Back Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [7.25, 1, 1.53],
+            "xAxis": [-1, 0, 0],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Bottom Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Bottom Back Gusset.holes#1",
+                "Right Bottom Back Gusset.holes#3",
+                "Right Bottom Back Gusset.holes#4",
+                "Right Bottom Back Gusset.holes#5",
+                "Right Bottom Back Gusset.holes#6",
+                "Right Bottom Back Gusset.holes#7",
+                "Right Bottom Back Gusset.holes#8",
+                "Right Bottom Back Gusset.holes#9"
+            ]
+        },
+        "Right Top Front Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [7.25, -1, 47.53],
+            "xAxis": [-1, 0, 0],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Top Front Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Top Front Gusset.holes#1",
+                "Right Top Front Gusset.holes#3",
+                "Right Top Front Gusset.holes#4",
+                "Right Top Front Gusset.holes#5",
+                "Right Top Front Gusset.holes#6",
+                "Right Top Front Gusset.holes#7",
+                "Right Top Front Gusset.holes#8",
+                "Right Top Front Gusset.holes#9"
+            ]
+        },
+        "Right Top Back Gusset": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [7.25, 1.0984, 47.53],
+            "xAxis": [-1, 0, 0],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Top Back Gusset Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Top Back Gusset.holes.back#1",
+                "Right Top Back Gusset.holes.back#3",
+                "Right Top Back Gusset.holes.back#4",
+                "Right Top Back Gusset.holes.back#5",
+                "Right Top Back Gusset.holes.back#6",
+                "Right Top Back Gusset.holes.back#7",
+                "Right Top Back Gusset.holes.back#8",
+                "Right Top Back Gusset.holes.back#9"
+            ]
+        },
+        "Right Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [8.255, 0, 1.855],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Bearing Block Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Right Bearing Block.holes"
+        },
+        "Right Bearing Block Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Right Bearing Block.holes.back",
+            "at": [0, 0, 0.125]
+        },
+        "Right Chain Attachment": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "CHAIN_ATTACHMENT"
+            },
+            "at": [7.25, -1, 4.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Right Chain Attachment Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "on": [
+                "Right Upright.top1#6",
+                "Right Upright.top1#7",
+                "Right Upright.top1#8"
+            ]
+        },
+        "Left Bottom Pulley Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY_BRACKET"
+            },
+            "at": [-4, -1, 1.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Bottom Pulley Bracket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Bottom Rail.bottom1#4", "Bottom Rail.bottom1#7"]
+        },
+        "Left Bottom Pulley": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY"
+            },
+            "on": "Left Bottom Pulley Bracket.axle"
+        },
+        "Left Bottom Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Left Bottom Pulley Bracket.axleHoles#1"
+        },
+        "Left Bottom Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Left Bottom Pulley Bracket.axleHoles#2"
+        },
+        "Right Bottom Pulley Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY_BRACKET"
+            },
+            "at": [4, -1, 1.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Bottom Pulley Bracket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Bottom Rail.bottom1#20", "Bottom Rail.bottom1#23"]
+        },
+        "Right Bottom Pulley": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY"
+            },
+            "on": "Right Bottom Pulley Bracket.axle"
+        },
+        "Right Bottom Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Right Bottom Pulley Bracket.axleHoles#2"
+        },
+        "Right Bottom Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Right Bottom Pulley Bracket.axleHoles#1"
+        },
+        "Left Top Pulley Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY_BRACKET"
+            },
+            "at": [-4, -1, 47.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Top Pulley Bracket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Top Rail.bottom1#4", "Top Rail.bottom1#7"]
+        },
+        "Left Top Pulley": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY"
+            },
+            "on": "Left Top Pulley Bracket.axle"
+        },
+        "Left Top Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Left Top Pulley Bracket.axleHoles#1"
+        },
+        "Left Top Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Left Top Pulley Bracket.axleHoles#2"
+        },
+        "Right Top Pulley Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY_BRACKET"
+            },
+            "at": [4, -1, 47.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Top Pulley Bracket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Top Rail.bottom1#20", "Top Rail.bottom1#23"]
+        },
+        "Right Top Pulley": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY"
+            },
+            "on": "Right Top Pulley Bracket.axle"
+        },
+        "Right Top Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Right Top Pulley Bracket.axleHoles#2"
+        },
+        "Right Top Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Right Top Pulley Bracket.axleHoles#1"
+        },
+        "Left Spring Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "SPRING_BRACKET"
+            },
+            "at": [-1.5, -1, 47.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Left Spring Bracket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Top Rail.bottom1#10", "Top Rail.bottom1#11"]
+        },
+        "Right Spring Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "SPRING_BRACKET"
+            },
+            "at": [1.5, -1, 47.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Spring Bracket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": ["Top Rail.bottom1#16", "Top Rail.bottom1#17"]
+        },
+        "Spring Spool": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "SPRING_SPOOL"
+            },
+            "at": [-0.65, -2.063, 47.53],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Spring": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "SPRING"
+            },
+            "at": [0, -2.063, 47.53],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Spring Spool"]
+        },
+        "Left Spring Retainer": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "SPRING_RETAINER"
+            },
+            "at": [-0.65, -2.063, 47.53],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Spring Retainer": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "SPRING_RETAINER"
+            },
+            "at": [0.65, -2.063, 47.53],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Spring Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": "Left Spring Bracket.axleHoles.back"
+        },
+        "Spring Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Right Spring Bracket.axleHoles.back"
+        }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": [
+                "Left Bearing Block Nut#2",
+                "Left Bearing Block Screw#1",
+                "Left Bearing Block Nut#1",
+                "Left Bearing Block Nut#3"
+            ],
+            "why": "A wrench down the tube's open end reaches it, with the stages apart"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Left Bearing Block Nut#4",
+                "Left Bearing Block Screw#3",
+                "Left Bearing Block Nut#1",
+                "Left Bearing Block Nut#3"
+            ],
+            "why": "A wrench down the tube's open end reaches it, with the stages apart"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Right Bearing Block Nut#2",
+                "Right Bearing Block Screw#1",
+                "Right Bearing Block Nut#1",
+                "Right Bearing Block Nut#3"
+            ],
+            "why": "A wrench down the tube's open end reaches it, with the stages apart"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Right Bearing Block Nut#4",
+                "Right Bearing Block Screw#3",
+                "Right Bearing Block Nut#1",
+                "Right Bearing Block Nut#3"
+            ],
+            "why": "A wrench down the tube's open end reaches it, with the stages apart"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Spring Bolt",
+                "Left Top Pulley Bracket",
+                "Left Top Pulley",
+                "Left Top Pulley Bolt",
+                "Left Top Pulley Nut"
+            ],
+            "why": "It goes in before the pulleys beside it"
+        },
+        {
+            "check": "tube-plug",
+            "parts": ["Bottom Rail", "Left Upright", "Right Upright"],
+            "why": "The kit's gussets join them on both sides",
+            "state": "1c501e89"
+        },
+        {
+            "check": "tube-plug",
+            "parts": ["Top Rail", "Left Upright", "Right Upright"],
+            "why": "The kit's gussets join them on both sides",
+            "state": "577023d5"
+        }
+    ]
+}

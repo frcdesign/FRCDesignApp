@@ -4,7 +4,9 @@ An assembly is one `NAME.assembly.json` in the person's project. You and the per
 that say what a part is, and one entry for parts that repeat. Names are capitalized words with no hyphens, such as
 `Left Rail` or `Pivot Bearings`. A whole example has no problems, so copy its shape:
 [`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json) is a swerve drivetrain with electronics and
-bumpers, and an intake that swings out over them. Each part of it that's built on its own is a file.
+bumpers, and an intake that swings out over them. Each part of it that's built on its own is a file. For stages that slide,
+[`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
+elevator kit, with its chains and cables.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -191,6 +193,8 @@ Connectors point out of the material:
 - Prepunched tube has a connector for each row of holes, on each face: `top1` and `bottom1` on the narrow faces of 2x1, and
   `left1` to `left3` and `right1` to `right3`, from the bottom up, on its wide ones. `Rail.left1#4` is the fourth hole along.
 - Library parts have `main`, `top` and `bottom`, as in SKILL.md, and mount by `main` without `by`.
+- Library parts' screw holes are sets too: `holes` for a screw to go through, `tapped` for threaded ones, or a name of their
+  own, such as an elevator block's `sideHoles`. `get` lists them. `NAME.back` is where one goes through.
 
 With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"`. Washers have no `bottom`: they sit on what
 `on` names without `by`.
@@ -230,6 +234,10 @@ on it goes along. `fixedTo` lists parts it's welded, glued, pressed or keyed to,
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
+- A `cable` is a rope around pulleys, such as an elevator's: `{ "type": "cable", "around": ["Stage/Low Pulley", "Stage/High Pulley"],
+"diameter": 0.16, "radius": 0.477 }`. `radius` is from a pulley's axis to the rope's middle, and isn't needed for a `cylinder`.
+- `fixedTo` on a run lists what it's clamped, tied or hooked to, such as the block that a chain pulls a stage by. A run is only
+  drawn around its pulleys, so it goes straight through these.
 - `wires`: each list is parts wired one to the next.
 - The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which
   `show` lists), and the room their wires need. For one it doesn't have, use a `box` of the right size with `buy`, and

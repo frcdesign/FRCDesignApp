@@ -65,6 +65,8 @@ beforeAll(async () => {
             "pulleys",
             "shaftHardware",
             "sprockets",
+            "elevatorBlocks",
+            "elevatorHardware",
             "tensioners",
             "tubePlugs",
             "wheels"
@@ -867,11 +869,13 @@ it("sorts parts by how they're got", () => {
 const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 
 it.each(
-    readdirSync(join(EXAMPLES, "robot")).filter((file) =>
-        file.endsWith(".assembly.json")
+    ["robot", "elevator"].flatMap((folder) =>
+        readdirSync(join(EXAMPLES, folder))
+            .filter((file) => file.endsWith(".assembly.json"))
+            .map((file) => [folder, file])
     )
-)("the example robot's %s is sound", (file) => {
-    const example = loader.load(join(EXAMPLES, "robot", file));
+)("the example %s's %s is sound", (folder, file) => {
+    const example = loader.load(join(EXAMPLES, folder, file));
     expect(allOf(example)).toEqual([]);
 });
 
@@ -2750,6 +2754,72 @@ describe("parts the operations make", () => {
         const crooked = { at: [apart, 0, 0.25] };
         expect(messages(belted(apart, {}, crooked))).toEqual([
             "Belt's pulleys don't line up."
+        ]);
+    });
+
+    it("draw a round cable around its pulleys, through what it's fixed to", () => {
+        const roped = (run: object = {}) =>
+            load(
+                {
+                    Base: base,
+                    Pulley: roller([0, 0, 0]),
+                    Idler: roller([10, 0, 0]),
+                    Clamp: {
+                        shape: "box",
+                        size: [1, 0.5, 0.5],
+                        at: [5, 0.55, 0.25],
+                        material: "aluminum",
+                        fixedTo: ["Base"]
+                    }
+                },
+                {
+                    runs: {
+                        Rope: {
+                            type: "cable",
+                            diameter: 0.125,
+                            around: ["Pulley", "Idler"],
+                            ...run
+                        }
+                    }
+                }
+            );
+        const [{ model, length }] = roped().runs;
+        expect(length / 25.4).toBeCloseTo(20 + Math.PI * 1.125, 3);
+        const [low, high] = model.geometry.bounds;
+        expect(high[2] - low[2]).toBeCloseTo(0.125 * 25.4, 1);
+        const [wider] = roped({ radius: 0.6 }).runs;
+        expect(wider.length / 25.4).toBeCloseTo(20 + Math.PI * 1.2, 3);
+
+        const overlaps = (run?: object) =>
+            check(roped(run)).findings.filter(
+                (each) => each.check === "overlap"
+            );
+        expect(overlaps().map(({ parts }) => parts)).toEqual([
+            ["Clamp", "Rope"]
+        ]);
+        expect(overlaps({ fixedTo: ["Clamp"] })).toEqual([]);
+        expect(() => roped({ fixedTo: ["Missing"] })).toThrow(/isn't a part/);
+        expect(() => roped({ diameter: undefined })).toThrow(
+            /needs a diameter/
+        );
+    });
+
+    it("mount screws in a library part's own holes", () => {
+        const { parts } = load({
+            Block: {
+                part: "elevatorBlocks/elevatorBlock",
+                choices: { vendor: "THRIFTYBOT", version: "V2" }
+            },
+            Screw: { ...screw("IN_0_625", "Block.holes"), on: "Block.holes" },
+            Nut: nut("Block.holes.back#2")
+        });
+        expect(parts.map(({ id }) => id)).toEqual([
+            "Block",
+            "Screw#1",
+            "Screw#2",
+            "Screw#3",
+            "Screw#4",
+            "Nut"
         ]);
     });
 
