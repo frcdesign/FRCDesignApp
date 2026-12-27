@@ -1,0 +1,24 @@
+name: Set up
+description: Node and the repository's packages, kept from the last run with the same package-lock.json
+
+runs:
+    using: composite
+    steps:
+        - uses: actions/setup-node@v4
+          with:
+              node-version: 22
+
+        - uses: actions/cache@v4
+          id: modules
+          with:
+              path: node_modules
+              key: node-modules-${{ runner.os }}-${{ runner.arch }}-22-${{ hashFiles('package-lock.json') }}
+
+        - if: steps.modules.outputs.cache-hit != 'true'
+          shell: bash
+          run: npm ci
+
+        # What `npm ci` generates outside node_modules
+        - if: steps.modules.outputs.cache-hit == 'true'
+          shell: bash
+          run: npm run messages
