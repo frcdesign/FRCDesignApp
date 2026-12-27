@@ -71,6 +71,9 @@ function guideNamed(name: string | undefined): unknown {
     return GUIDES[name as GuideId];
 }
 
+/** What an assembly is only measured for, which loads it faster. */
+const MEASURING = ["check", "fix", "bom", "comments", "comment", "reply"];
+
 /** What a command answers, as JSON. */
 export async function command(
     argv: readonly string[],
@@ -155,7 +158,7 @@ export async function command(
             if (!path) throw new PartsError(USAGE);
             checkView(values.view);
             await loadKernel();
-            const isDrawn = action === "view" || action === "show";
+            const isDrawn = !MEASURING.includes(action);
             const loader = new Loader(library, { isDrawn });
             if (action === "view") {
                 const { url } = await serveViewer(
