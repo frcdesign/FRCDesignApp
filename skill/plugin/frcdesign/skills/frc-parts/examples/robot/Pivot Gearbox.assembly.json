@@ -2,13 +2,6 @@
     "format": 1,
     "name": "Pivot Gearbox",
     "units": "in",
-    "accept": [
-        {
-            "check": "chain-run",
-            "parts": ["Output Sprocket"],
-            "why": "Its chain goes to the intake's shaft, so it's in Robot"
-        }
-    ],
     "parts": {
         "Motor Plate": {
             "shape": "plate",
@@ -82,8 +75,7 @@
                         [-12.87, 7.6],
                         [-10.63, 7.6]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 },
                 "output": {
                     "at": [-11.9606, 5.2605],
@@ -112,8 +104,7 @@
                         [-11.6029, 6.1943],
                         [-12.3184, 4.3266]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 }
             },
             "motors": {
@@ -204,8 +195,7 @@
                         [-12.87, 7.6],
                         [-10.63, 7.6]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 },
                 "output": {
                     "at": [-11.9606, 5.2605],
@@ -234,8 +224,7 @@
                         [-11.6029, 6.1943],
                         [-12.3184, 4.3266]
                     ],
-                    "diameter": 0.159,
-                    "tap": "#10-32"
+                    "diameter": 0.201
                 }
             },
             "motors": {
@@ -329,13 +318,25 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_3125"
+                "length": "IN_0_625"
             },
             "on": [
                 "Motor Plate.pivotRetention.back",
                 "Outer Plate.pivotRetention"
             ],
             "at": [0, 0, 0.0591]
+        },
+        "Pivot Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Motor Plate.pivotRetention",
+                "Outer Plate.pivotRetention.back"
+            ]
         },
         "Middle Shaft": {
             "shape": "shaft",
@@ -569,5 +570,12 @@
             "Nut Strip Screws",
             "Jack Screws"
         ]
-    }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Output Sprocket"],
+            "why": "Its chain goes to the intake's shaft, so it's in Robot"
+        }
+    ]
 }

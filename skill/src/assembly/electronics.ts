@@ -45,6 +45,11 @@ export function roleOf({ entry: { entry }, model }: Part): string | undefined {
     );
 }
 
+/** A battery comes out for any work, and a robot is weighed without it. */
+export function isBattery(part: Part): boolean {
+    return roleOf(part) === "battery";
+}
+
 /** A robot's electronics, once the file is of a whole robot or its drivetrain: a mechanism's are elsewhere. */
 export function checkElectronics(
     assembly: Assembly,

@@ -10,30 +10,18 @@
             "material": "aluminum",
             "corner": 0.25,
             "outline": [
-                [14, 7.166],
-                [11.694, 5.777],
-                [8.915, 7.025],
-                [8.575, 7.84],
-                [7.25, 12.936],
-                [7.25, 14],
-                [-7.25, 14],
-                [-7.25, 12.936],
-                [-8.575, 7.84],
-                [-8.915, 7.025],
-                [-11.694, 5.777],
-                [-14, 7.166],
-                [-14, -7.25],
-                [-12.936, -7.25],
-                [-7.84, -8.575],
-                [-7.025, -8.915],
-                [-5.777, -11.694],
-                [-7.166, -14],
-                [7.166, -14],
-                [5.777, -11.694],
-                [7.025, -8.915],
-                [7.84, -8.575],
-                [12.936, -7.25],
-                [14, -7.25]
+                [14, 6.1],
+                [7.5, 6.1],
+                [7.5, 14],
+                [-7.5, 14],
+                [-7.5, 6.1],
+                [-14, 6.1],
+                [-14, -7.5],
+                [-6.1, -7.5],
+                [-6.1, -14],
+                [6.1, -14],
+                [6.1, -7.5],
+                [14, -7.5]
             ],
             "holes": {
                 "mounts": {
@@ -99,18 +87,23 @@
                     ],
                     "diameter": 0.201
                 },
-                "elevatorRivets": {
+                "elevatorBolts": {
                     "at": [
                         [-10, 0.5],
                         [-10, 1.5],
+                        [10, 0.5],
+                        [10, 1.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "elevatorRivets": {
+                    "at": [
                         [-5, 0.5],
                         [-5, 1.5],
                         [0, 0.5],
                         [0, 1.5],
                         [5, 0.5],
-                        [5, 1.5],
-                        [10, 0.5],
-                        [10, 1.5]
+                        [5, 1.5]
                     ],
                     "diameter": 0.19
                 }
@@ -356,17 +349,6 @@
             "partNumber": "WCP-1538",
             "at": [-8.4, -4, 0.09],
             "fixedTo": ["Belly Pan"]
-        },
-        "Left Elevator Controller": {
-            "partNumber": "REV-11-2158",
-            "at": [-6.3, 6.4, 0.09],
-            "turn": 180,
-            "fixedTo": ["Belly Pan"]
-        },
-        "Right Elevator Controller": {
-            "partNumber": "REV-11-2158",
-            "at": [6.3, 6.4, 0.09],
-            "fixedTo": ["Belly Pan"]
         }
     },
     "folders": {
@@ -375,9 +357,7 @@
             "Battery Tray",
             "Battery Strap",
             "Power Distribution Hub",
-            "Hub Standoffs",
-            "Left Elevator Controller",
-            "Right Elevator Controller"
+            "Hub Standoffs"
         ],
         "Control": ["SystemCore", "Robot Radio", "Pigeon"]
     },
@@ -385,9 +365,7 @@
         ["Battery", "Power Distribution Hub"],
         ["Power Distribution Hub", "SystemCore"],
         ["Power Distribution Hub", "Robot Radio"],
-        ["Power Distribution Hub", "Pigeon"],
-        ["Power Distribution Hub", "Left Elevator Controller"],
-        ["Power Distribution Hub", "Right Elevator Controller"]
+        ["Power Distribution Hub", "Pigeon"]
     ],
     "accept": [
         {

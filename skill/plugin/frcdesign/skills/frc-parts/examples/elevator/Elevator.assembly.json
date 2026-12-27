@@ -31,7 +31,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [-5.27, -3.6283, 20],
+            "at": [-5.27, -3.6283, 32],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -40,7 +40,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [5.27, -3.6283, 20],
+            "at": [5.27, -3.6283, 32],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         }
@@ -49,6 +49,7 @@
         "Halfway": {
             "Second Stage": 13.75
         },
+        "Service": { "Second Stage": 18.97 },
         "Up": {
             "Second Stage": 27.5
         }
@@ -76,7 +77,10 @@
                 "Base Stage/Crossbar",
                 "Base Stage/Left Clamp Base",
                 "Base Stage/Left Clamp Top",
-                "Carriage/Left Bottom Cable Cam"
+                "Carriage/Left Bottom Cable Cam",
+                "Carriage/Left Bottom Cable Screw",
+                "Carriage/Left Top Cable Screw",
+                "Carriage/Cable Washers"
             ],
             "buy": {
                 "name": "25 FT Dyneema Cable 4mm Diameter",
@@ -107,7 +111,10 @@
                 "Base Stage/Crossbar",
                 "Base Stage/Right Clamp Base",
                 "Base Stage/Right Clamp Top",
-                "Carriage/Right Bottom Cable Cam"
+                "Carriage/Right Bottom Cable Cam",
+                "Carriage/Right Bottom Cable Screw",
+                "Carriage/Right Top Cable Screw",
+                "Carriage/Cable Washers"
             ],
             "buy": {
                 "name": "25 FT Dyneema Cable 4mm Diameter",
@@ -126,13 +133,13 @@
         "Energy Chain": {
             "from": "Base Stage/Chain Mount.chain",
             "to": "Carriage/Chain Mount.chain",
-            "links": 46,
+            "links": 41,
             "pitch": 0.7874,
             "bend": 1.1024,
             "size": [1.0433, 0.5906],
-            "massKg": 0.165,
+            "massKg": 0.147,
             "buy": {
-                "name": "E06-20-028-0 energy chain, 46 links",
+                "name": "E06-20-028-0 energy chain, 41 links",
                 "vendor": "igus",
                 "partNumber": "E06-20-028-0",
                 "url": "https://www.igus.com/us/pdf/se06.pdf"
@@ -140,20 +147,6 @@
         }
     },
     "accept": [
-        {
-            "check": "loose-part",
-            "parts": [
-                "Second Stage/Bottom Rail",
-                "Second Stage/Top Rail",
-                "Second Stage/Left Upright",
-                "Second Stage/Right Upright",
-                "Second Stage/Left End Block",
-                "Second Stage/Right End Block",
-                "Second Stage/Bottom Pulleys/Plate",
-                "Second Stage/Top Pulleys/Plate"
-            ],
-            "why": "It rides on the bearing blocks, and the chains hold it up"
-        },
         {
             "check": "thin-jackshaft",
             "parts": [
@@ -165,6 +158,22 @@
             "state": "148de5c8"
         },
         {
+            "check": "loose-part",
+            "parts": [
+                "Second Stage/Bottom Rail",
+                "Second Stage/Top Rail",
+                "Second Stage/Left Upright",
+                "Second Stage/Right Upright",
+                "Second Stage/Left End Block",
+                "Second Stage/Right End Block",
+                "Second Stage/Bottom Pulleys/Plate",
+                "Second Stage/Bottom Pulleys/Front Plate",
+                "Second Stage/Top Pulleys/Plate",
+                "Second Stage/Top Pulleys/Front Plate"
+            ],
+            "why": "It rides on the bearing blocks, and the chains hold it up"
+        },
+        {
             "check": "thin-jackshaft",
             "parts": [
                 "Base Stage/Top Shaft",
@@ -172,43 +181,7 @@
                 "Base Stage/Right Top Sprocket"
             ],
             "why": "Nothing turns it but the chains, so it only keeps the sides together",
-            "state": "af1c4bd3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Left Bearing Block Screw",
-                "Second Stage/Left Upright"
-            ],
-            "why": "They go in before the stages go together",
-            "state": "7a48048b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Base Stage/Right Bearing Block Screw",
-                "Second Stage/Right Upright"
-            ],
-            "why": "They go in before the stages go together",
-            "state": "7a48048b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Left Bearing Block Screws",
-                "Base Stage/Left Upright"
-            ],
-            "why": "They go in before the stages go together",
-            "state": "a9c4a5b3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Right Bearing Block Screws",
-                "Base Stage/Right Upright"
-            ],
-            "why": "They go in before the stages go together",
-            "state": "16e8c1b3"
+            "state": "e34c6abb"
         },
         {
             "check": "tool-access",
@@ -217,7 +190,7 @@
                 "Left Chain"
             ],
             "why": "The chain comes off to reach it",
-            "state": "e037a503"
+            "state": "9a444192"
         },
         {
             "check": "tool-access",
@@ -226,31 +199,85 @@
                 "Right Chain"
             ],
             "why": "The chain comes off to reach it",
-            "state": "06204cd2"
+            "state": "a91e3296"
         },
         {
             "check": "tool-access",
-            "parts": ["Second Stage/Leg Bolts", "Right Chain"],
-            "why": "The chain comes off to reach it",
-            "state": "6de1ee6e"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Second Stage/Leg Bolts", "Left Chain"],
-            "why": "The chain comes off to reach it",
-            "state": "db0e8ff8"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Carriage/Corner Screws", "Second Stage/Left Upright"],
+            "parts": ["Carriage/Block Screws", "Second Stage/Left Upright"],
             "why": "They go in before the stages go together",
-            "state": "8ee05ed4"
+            "state": "edc271ff"
         },
         {
             "check": "tool-access",
-            "parts": ["Carriage/Corner Screws", "Second Stage/Right Upright"],
+            "parts": ["Carriage/Block Screws", "Second Stage/Right Upright"],
             "why": "They go in before the stages go together",
-            "state": "b8da1448"
+            "state": "f6a2c04a"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Block Bolts", "Second Stage/Left Upright"],
+            "why": "They go in before the stages go together",
+            "state": "8d25d6d5"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Block Bolts", "Second Stage/Right Upright"],
+            "why": "They go in before the stages go together",
+            "state": "489313a8"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Side Plate Screws",
+                "Second Stage/Left Upright"
+            ],
+            "why": "They go in before the stages go together",
+            "state": "1a1d40cb"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Side Plate Screws",
+                "Second Stage/Right Upright"
+            ],
+            "why": "They go in before the stages go together",
+            "state": "5261269f"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Second Stage/Leg Nuts", "Right Chain"],
+            "why": "The chain comes off to reach it",
+            "state": "830d0eda"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Second Stage/Leg Nuts", "Left Chain"],
+            "why": "The chain comes off to reach it",
+            "state": "e173b2bc"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Left Bottom Cable Screw", "Left Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "654ead90"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Left Top Cable Screw", "Left Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "567037e1"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Right Bottom Cable Screw", "Right Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "b5547162"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Right Top Cable Screw", "Right Cable"],
+            "why": "The cable pushes aside for a hex key",
+            "state": "c5c427ea"
         }
     ]
 }

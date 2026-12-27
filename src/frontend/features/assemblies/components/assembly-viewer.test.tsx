@@ -6,6 +6,8 @@ import {
     waitFor,
     within
 } from "@testing-library/react";
+import { OrthographicCamera } from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { afterEach, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
@@ -22,6 +24,7 @@ import {
     zoomAt
 } from "../drawing";
 import { outlineAround } from "../guides";
+import { forgetFingers } from "../lost-fingers";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
@@ -859,4 +862,40 @@ it("pinches a picture with two fingers, rather than drawing on it", async () => 
     expect(screen.getByText("Zoom to fit")).toBeDefined();
     fireEvent.click(screen.getByText("Done"));
     expect(onDone).toHaveBeenCalledWith([]);
+});
+
+it("opens a row's menu when a finger holds it, but not for a pinch", async () => {
+    show([]);
+    const target = row("Drivetrain");
+    const at = (clientX: number) => ({ clientX, clientY: 10, target });
+    const hold = async (...touches: object[]) => {
+        fireEvent.touchStart(target, { touches: [at(10)] });
+        if (touches.length) fireEvent.touchStart(target, { touches });
+        await act(() => new Promise((done) => setTimeout(done, 550)));
+        // Or it's a click, which would close the menu
+        return fireEvent.touchEnd(target, { touches: [] });
+    };
+    await hold(at(10), at(60));
+    expect(screen.queryByRole("menuitem")).toBeNull();
+    expect(isPicked("Drivetrain")).toBe(false);
+
+    expect(await hold()).toBe(false);
+    expect(await screen.findByRole("menuitem", { name: "Hide" })).toBeDefined();
+    expect(isPicked("Drivetrain")).toBe(true);
+});
+
+it("turns with one finger after another's lifting was never reported", () => {
+    const canvas = document.createElement("canvas");
+    canvas.setPointerCapture = vi.fn();
+    const controls = new OrbitControls(new OrthographicCamera(), canvas);
+    const stateOf = () => (controls as unknown as { state: number }).state;
+    const press = (pointerId: number) =>
+        fireEvent.pointerDown(canvas, { pointerType: "touch", pointerId });
+    press(1);
+    const turning = stateOf();
+    press(2);
+    expect(stateOf()).not.toBe(turning);
+    forgetFingers(controls);
+    press(3);
+    expect(stateOf()).toBe(turning);
 });

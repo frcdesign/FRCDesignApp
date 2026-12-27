@@ -255,7 +255,7 @@ describe("checking a joint", () => {
             Top: JOINT.Top,
             Screws: screw("IN_0_5", "Top.m")
         });
-        expect(found(tapped("#10-32", 0.25))).toEqual([]);
+        expect(check(load(tapped("#10-32", 0.25))).findings).toEqual([]);
         expect(found(tapped("#10-32", 0.125))).toContain(
             "screw-length Screws#1 Bottom"
         );
@@ -351,6 +351,39 @@ describe("checking what fits", () => {
             B: { ...pair(0).B, size: [0.5, 0.5, 0.5], at: [0, 0, 0.25] }
         };
         expect(found(inside)).toEqual(["overlap A B"]);
+    });
+
+    it("asks whether a change to a bought part makes the room", () => {
+        const sprocket = (modified?: string) => ({
+            Pipe: {
+                shape: "shaft",
+                profile: "round",
+                across: 1.5,
+                length: 2,
+                material: "aluminum",
+                at: [0, 0, -1]
+            },
+            Sprocket: {
+                part: "sprockets/sprocket",
+                choices: {
+                    vendor: "WCP",
+                    chain: "ANSI_25",
+                    bore: "HXL",
+                    teeth: "T60_ALUMINUM"
+                },
+                ...(modified && { modified })
+            }
+        });
+        const overlaps = (modified?: string) => {
+            const { findings, guidance } = check(load(sprocket(modified)));
+            return [...findings, ...guidance]
+                .filter((each) => each.check === "overlap")
+                .map(({ severity, fix }) => [severity, fix]);
+        };
+        expect(overlaps()).toEqual([["error", undefined]]);
+        expect(overlaps("Bored to 1.5 in")).toEqual([
+            ["consideration", 'Check that "Bored to 1.5 in" makes the room.']
+        ]);
     });
 
     it("checks that a plate's edge is even around a roller", () => {
@@ -1282,7 +1315,7 @@ describe("considering how it's made and put together", () => {
     const blocked = (
         from: number,
         to: number,
-        { wall = 0.0625, at = 3 } = {}
+        { wall = 0.0625, at = 3, lip = false } = {}
     ) => {
         const holes = { m: { at: [at, 0], diameter: 0.201 } };
         const { Tube, ...parts } = clamped(wall);
@@ -1292,12 +1325,21 @@ describe("considering how it's made and put together", () => {
             Block: plate({
                 category: "print",
                 outline: [
+                    ...(lip
+                        ? [
+                              [from, 1],
+                              [from - 0.125, 1],
+                              [from - 0.125, -1],
+                              [from, -1]
+                          ]
+                        : []),
                     [from, -0.8],
                     [to, -0.8],
                     [to, 0.8],
                     [from, 0.8]
                 ],
                 thickness: 0.8,
+                corner: 0.05,
                 material: "PETG",
                 at: [0, 0, -0.4],
                 fixedTo: ["Tube"],
@@ -1318,7 +1360,148 @@ describe("considering how it's made and put together", () => {
         expect(messages(blocked(0.1, 3.4))).toEqual([
             "Block is longer than it needs to be."
         ]);
-        expect(found(blocked(0.1, 0.9, { at: 0.5 }))).toEqual([]);
+        const atEnd = { at: 0.5, lip: true };
+        expect(found(blocked(0, 0.9, atEnd))).toEqual([]);
+        expect(messages(blocked(0, 0.9, { at: 0.5 }))).toEqual([
+            "Block can fall into Tube."
+        ]);
+    });
+
+    it("asks for a spacer in place of one of two collars side by side", () => {
+        const collars = (apart: number) => {
+            const collar = (at: number) => ({
+                partNumber: "WCP-2208",
+                on: "Shaft",
+                at: [0, 0, at],
+                fixedTo: ["Shaft"]
+            });
+            return found({
+                Shaft: { shape: "shaft", stock: "WCP-2022", length: 6 },
+                One: collar(1),
+                Other: collar(1 + apart)
+            }).filter((each) => each.startsWith("paired-collars"));
+        };
+        expect(collars(0.5)).toEqual(["paired-collars One Other"]);
+        expect(collars(2)).toEqual([]);
+    });
+
+    it("asks for a lock nut behind a tapped plate, where one fits", () => {
+        const { Bottom, Top } = JOINT;
+        const { m } = Bottom.holes;
+        const tapped = {
+            Bottom: {
+                ...Bottom,
+                holes: { m: { ...m, diameter: 0.159, tap: "#10-32" } }
+            },
+            Top,
+            Screws: screw("IN_0_5", "Top.m")
+        };
+        const asked = "tapped-plate Screws#1 Screws#2 Bottom";
+        expect(found(tapped)).toEqual([asked]);
+        const Behind = {
+            shape: "box",
+            size: [6, 6, 1],
+            at: [2, 1, -1.05],
+            fixedTo: ["Bottom"],
+            category: "print"
+        };
+        expect(found({ ...tapped, Behind })).not.toContain(asked);
+        expect(found(JOINT)).toEqual([]);
+    });
+
+    it("asks for heads outside and nuts inside, where there's room for them", () => {
+        const Frame = plate({
+            outline: [
+                [-10, -10],
+                [10, -10],
+                [10, 10],
+                [-10, 10]
+            ],
+            holes: {}
+        });
+        const side = (x: number, more: object = {}) =>
+            found(
+                {
+                    Frame,
+                    ...JOINT,
+                    Bottom: plate({
+                        at: [x, 0, 4],
+                        zAxis: [-1, 0, 0],
+                        xAxis: [0, 1, 0]
+                    }),
+                    ...more
+                },
+                { limits: { frame: ["Frame"] } }
+            ).filter((each) => each.startsWith("nut-side"));
+        expect(side(9)).toEqual(["nut-side Nuts#1 Nuts#2"]);
+        expect(side(-9)).toEqual([]);
+        const Inside = {
+            shape: "box",
+            size: [0.5, 6, 6],
+            at: [8.1, 2, 1],
+            category: "print"
+        };
+        expect(side(9, { Inside })).toEqual([]);
+    });
+
+    it("asks about pockets in plastic, and finds a hole that only one rib holds", () => {
+        const pocketed = (ribs: string[][], material = "aluminum") => ({
+            Plate: {
+                shape: "plate",
+                material,
+                thickness: 0.25,
+                outline: {
+                    wall: 0.3,
+                    links: [["pivot", "clamp", [0, 0, 1.4], "tube", "bolts"]]
+                },
+                holes: {
+                    pivot: { at: [0, 0], diameter: 1.42 },
+                    clamp: {
+                        at: [
+                            [0.5, 0.866],
+                            [0, 1],
+                            [-0.5, 0.866],
+                            [-0.5, -0.866],
+                            [0, -1],
+                            [0.5, -0.866]
+                        ],
+                        diameter: 0.201
+                    },
+                    tube: {
+                        at: [
+                            [-0.5, 1.9],
+                            [0.5, 1.9]
+                        ],
+                        diameter: 0.201
+                    },
+                    bolts: {
+                        at: [
+                            [-0.5, 4.4],
+                            [0.5, 4.4]
+                        ],
+                        diameter: 0.201
+                    }
+                },
+                lighten: {
+                    pattern: "truss",
+                    wall: 0.25,
+                    tab: 0.2,
+                    rib: 0.25,
+                    corner: 0.1875,
+                    ribs
+                }
+            }
+        });
+        const about = (parts: object) =>
+            found(parts).filter((each) => /^plate-(rib|flimsy)/.test(each));
+        const one = [["tube#1", "tube#2"]];
+        const more = [...one, ["tube#1", "clamp#3"], ["tube#2", "clamp#1"]];
+        expect(about(pocketed(one))).toEqual(["plate-rib Plate"]);
+        expect(about(pocketed(more))).toEqual([]);
+        expect(about(pocketed(more, "polycarbonate"))).toEqual([
+            "plate-flimsy Plate"
+        ]);
+        expect(() => load(pocketed([["tube#1", "tube#9"]]))).toThrow(/tube#9/);
     });
 
     it("asks again once what was accepted has changed", () => {
@@ -2793,6 +2976,25 @@ describe("a robot's electronics", () => {
         ]);
     });
 
+    it("leaves its battery out of its weight, and out of a tool's way", () => {
+        const { massGrams } = check(load(core));
+        expect(massGrams / 453.592).toBeCloseTo(roles.length - 1, 3);
+        const over = (more: object) =>
+            found({
+                ...JOINT,
+                Battery: {
+                    shape: "box",
+                    size: [6, 6, 1],
+                    at: [2, 1, 0.8],
+                    massLb: 12,
+                    fixedTo: ["Top"],
+                    ...more
+                }
+            }).filter((each) => each.startsWith("tool-access"));
+        expect(over({})).not.toEqual([]);
+        expect(over({ electrical: "battery" })).toEqual([]);
+    });
+
     it("has a controller for each motor without its own", () => {
         const parts = {
             ...core,
@@ -3255,6 +3457,139 @@ describe("parts the operations make", () => {
         expect(() => roped({ diameter: undefined })).toThrow(
             /needs a diameter/
         );
+    });
+
+    it("winds a cable's end onto its spool, anywhere along it", () => {
+        const ended = (z: number) =>
+            load(
+                {
+                    Base: base,
+                    Post: roller([0, 0, 0], { diameter: 0.25 }),
+                    Spool: roller([5, 0, z], { diameter: 0.5, length: 2 })
+                },
+                {
+                    runs: {
+                        Rope: {
+                            type: "cable",
+                            diameter: 0.125,
+                            around: ["Post", "Spool"],
+                            ends: true
+                        }
+                    }
+                }
+            );
+        const [{ length }] = ended(-0.5).runs;
+        const [post, spool] = [0.25, 0.5].map((across) => across / 2 + 0.0625);
+        expect(length / 25.4).toBeCloseTo(
+            (Math.PI / 2) * post + 5 + 2 * Math.PI * spool,
+            2
+        );
+        const checks = (z: number) =>
+            check(ended(z)).findings.map((each) => each.check);
+        expect(checks(-0.5)).toEqual([]);
+        expect(checks(2)).toContain("run-fit");
+    });
+
+    it("starts a cable's end at a point, and takes it to each point along its way", () => {
+        const at = (x: number, y: number, z: number) => ({
+            at: [x, y, z],
+            zAxis: [0, 0, 1]
+        });
+        const ended = (radius: number[]) =>
+            load(
+                {
+                    Base: {
+                        ...base,
+                        connectors: {
+                            from: at(-0.2, 3, 1),
+                            under: at(0, 0, 0.5)
+                        }
+                    },
+                    Spool: {
+                        ...roller([5, -5, 0], { diameter: 0.5, length: 2 }),
+                        connectors: { rope: at(0, 0, 1.5) }
+                    }
+                },
+                {
+                    runs: {
+                        Rope: {
+                            type: "cable",
+                            diameter: 0.125,
+                            around: ["Base.from", "Base.under", "Spool.rope"],
+                            radius,
+                            ends: true
+                        }
+                    }
+                }
+            );
+        const rope = ended([0, 0.2, 0.35]);
+        const [{ length }] = rope.runs;
+        expect(length / 25.4).toBeCloseTo(
+            Math.hypot(0.2, 3, 0.5) +
+                (Math.PI / 2) * 0.2 +
+                Math.hypot(5, 1) +
+                2 * Math.PI * 0.35,
+            3
+        );
+        const { parts } = describeAssembly(rope, "start", "Rope") as {
+            parts: { boundsMm: number[][] }[];
+        };
+        expect(parts[0].boundsMm.map(([, , z]) => z / 25.4)).toEqual([
+            expect.closeTo(0.5 - 0.0625, 2),
+            expect.closeTo(1.5 + 0.0625, 2)
+        ]);
+        expect(() => ended([0, 0.2])).toThrow(/2 radiuses/);
+    });
+
+    it("joins a chain to the inline tensioner in it, which goes near one end", () => {
+        const sprocket = (z: number) => ({
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "TTB",
+                chain: "ANSI_25",
+                bore: "HEX_1_2",
+                teeth: "T22_ALUMINUM"
+            },
+            at: [0, 0, z],
+            zAxis: [1, 0, 0],
+            xAxis: [0, 1, 0],
+            fixedTo: ["Base"]
+        });
+        const chained = (z: number, run: object = {}) =>
+            load(
+                {
+                    Base: base,
+                    Low: sprocket(0),
+                    High: sprocket(35.6),
+                    Tensioner: {
+                        part: "tensioners/tensioner",
+                        choices: { vendor: "THRIFTYBOT" },
+                        at: [0, -0.8783, z],
+                        zAxis: [1, 0, 0],
+                        xAxis: [0, 0, 1]
+                    }
+                },
+                {
+                    runs: {
+                        Chain: {
+                            type: "chain",
+                            around: ["Low", "High"],
+                            tensioner: "Tensioner",
+                            ...run
+                        }
+                    }
+                }
+            );
+        const about = (assembly: Assembly) =>
+            allOf(assembly)
+                .filter(({ check }) =>
+                    ["overlap", "tensioner-place"].includes(check)
+                )
+                .map(({ check }) => check);
+        expect(about(chained(30))).toEqual([]);
+        expect(about(chained(18))).toEqual(["tensioner-place"]);
+        // Drawn past it, as around an idler, the chain would go through it
+        expect(about(chained(30, { tensioner: "Base" }))).toEqual(["overlap"]);
     });
 
     it("pays a constant force spring's strip out to what its end is on", () => {

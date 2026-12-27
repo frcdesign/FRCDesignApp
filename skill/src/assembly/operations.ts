@@ -44,6 +44,8 @@ export interface Band {
 export interface Pulley {
     center: Point;
     radius: number;
+    /** How far above the run's plane a cable's end is there. */
+    height?: number;
 }
 
 export interface Gear {
@@ -151,6 +153,16 @@ interface SoldRow {
         slot?: number;
         maxSpline?: boolean;
     }[];
+}
+
+/** Where a chain is pinned to each end of an inline tensioner, in millimeters. */
+export interface ChainJoint {
+    from: Point;
+    to: Point;
+    /** A pin's radius. */
+    pin: number;
+    /** How thick the tab on it is. */
+    tab: number;
 }
 
 /** What cuts a plate, all in millimeters. */
@@ -273,11 +285,23 @@ export class Operations {
         return toPython(length, "millimeter") as number;
     }
 
-    /** A belt in the XY plane, half its width either side. */
-    belt(pulleys: readonly Pulley[], band: Band, widthMm: number): Made {
+    /** A belt in the XY plane, half its width either side. A chain ends at a joint's two pins. */
+    belt(
+        pulleys: readonly Pulley[],
+        band: Band,
+        widthMm: number,
+        joint?: ChainJoint
+    ): Made {
         return this.build(
             `opRobotBelt(context, makeId("belt"), { "plane" : XY_PLANE, "pulleys" : ${pulleysOf(pulleys)},
-                "inside" : ${mm(band.inside)}, "outside" : ${mm(band.outside)}, "width" : ${mm(widthMm)} })`
+                "inside" : ${mm(band.inside)}, "outside" : ${mm(band.outside)}, "width" : ${mm(widthMm)} })`,
+            ...(joint
+                ? [
+                      `opRobotChainEnds(context, makeId("ends"), { "chain" : qCreatedBy(makeId("belt"), EntityType.BODY), "plane" : XY_PLANE,
+                "pins" : [${vector(joint.from)}, ${vector(joint.to)}], "pinRadius" : ${mm(joint.pin)}, "width" : ${mm(widthMm)},
+                "thickness" : ${mm(band.inside + band.outside)}, "slotWidth" : ${mm(joint.tab + 2 * TAB_ROOM)}, "slotRadius" : ${mm(band.pitch / 2 + TAB_ROOM)} })`
+                  ]
+                : [])
         );
     }
 
@@ -289,6 +313,14 @@ export class Operations {
                 "inside" : ${half}, "outside" : ${half}, "width" : ${mm(diameterMm)} })`,
             // All the way to round leaves a face with no width
             `opFillet(context, makeId("round"), { "entities" : qAllNonMeshSolidBodies()->qOwnedByBody(EntityType.EDGE), "radius" : ${mm(diameterMm * 0.49)} })`
+        );
+    }
+
+    /** A cable's end, as `opRobotCableEnd` winds it onto the last of its wheels. */
+    cableEnd(pulleys: readonly Pulley[], diameterMm: number): Made {
+        return this.build(
+            `opRobotCableEnd(context, makeId("cable"), { "plane" : XY_PLANE, "pulleys" : ${pulleysOf(pulleys)},
+                "diameter" : ${mm(diameterMm)} })`
         );
     }
 
@@ -467,6 +499,9 @@ function teethOf(
     return `"module" : ${mm(gear.moduleMm)}, "teeth" : ${gear.teeth}, "pressureAngle" : ${gear.pressureAngle} * degree, "thickness" : ${mm(gear.thicknessMm)}`;
 }
 
+/** How far a chain's end clears the tab it's pinned to, in millimeters. */
+const TAB_ROOM = 0.15;
+
 /** What cuts an adapter's pocket into the top of what was made as `id`. */
 function pocketFor(id: string, partNumber?: string): string[] {
     if (!partNumber) return [];
@@ -479,4 +514,4 @@ function pocketFor(id: string, partNumber?: string): string[] {
 const mm = (value: number) => `${value} * millimeter`;
 const vector = ([x, y]: Point) => `vector(${x}, ${y}) * millimeter`;
 const pulleysOf = (pulleys: readonly Pulley[]) =>
-    `[${pulleys.map(({ center, radius }) => `{ "center" : ${vector(center)}, "radius" : ${mm(radius)} }`).join(", ")}]`;
+    `[${pulleys.map(({ center, radius, height = 0 }) => `{ "center" : ${vector(center)}, "radius" : ${mm(radius)}, "height" : ${mm(height)} }`).join(", ")}]`;

@@ -178,7 +178,21 @@ function collar(partNumber: string, od: string, outside: number, screwSpacing: n
         partNumber,
         name: `HXL Bore x ${od}" OD Clamping Shaft Collar (Split)`,
         material: "ALUMINUM", // TODO: assumed
-        dimensions: { outside, width: 0.5, gap: 0.063, screwSpacing, screwDiameter: 0.19, counterboreDiameter: 0.196, counterboreDepth: 0.063 },
+        dimensions: {
+            outside,
+            width: 0.5,
+            gap: 0.063,
+            screwSpacing,
+            screwDiameter: 0.19,
+            counterboreDiameter: 0.196,
+            counterboreDepth: 0.063,
+            // TODO: assumed: its drawing leaves out where its screws go in and come out
+            screwHeadDiameter: 0.33,
+            screwHeadEnd: 0.44,
+            screwKey: 5 / 32,
+            screwEnd: 0.35,
+            screwHoleDiameter: 0.159
+        },
         holes: [holes]
     };
 }

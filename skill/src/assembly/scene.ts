@@ -41,6 +41,8 @@ export interface ScenePart {
     /** What the file calls it, which every copy shares. */
     entry: string;
     category: PartCategory;
+    /** A robot is weighed without it. */
+    isBattery?: boolean;
     /** What's done to it once bought. */
     modified?: string;
     /** Its index in `models`. */
