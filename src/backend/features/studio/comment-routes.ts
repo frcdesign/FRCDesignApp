@@ -1,4 +1,4 @@
-/** Comments on hosted robots, which the team's members read and write, and their agents. */
+/** Comments on hosted robots, which the team's members read and write, or the app's admins on an example, and their agents. */
 import { bodyLimit } from "hono/body-limit";
 import type { MiddlewareHandler } from "hono";
 import { HttpStatus } from "http-status-ts";
@@ -18,6 +18,7 @@ import { EventType } from "../analytics/usage";
 import { getRequiredParam } from "../teams/guards";
 import {
     addComment,
+    type Commented,
     getComment,
     listComments,
     openPicture,
@@ -33,7 +34,6 @@ import {
     requireViewerMiddleware,
     studioRoute
 } from "./guards";
-import type { StudioRow } from "./store";
 
 /** All but its words and picture. */
 const MAX_ABOUT_LENGTH = 100_000;
@@ -54,11 +54,11 @@ export function commentRoutes(
     by: Author
 ) {
     const routes = getApp();
-    const list = async (c: AppContext, studio: StudioRow) =>
+    const list = async (c: AppContext, studio: Commented) =>
         c.json({
             comments: await listComments(getDb(c.env.DB), studio)
         } satisfies StudioCommentsOut);
-    const track = async (c: AppContext, studio: StudioRow) =>
+    const track = async (c: AppContext, studio: Commented) =>
         trackStudio(
             c,
             EventType.STUDIO_COMMENT,

@@ -11,8 +11,13 @@ export const MAX_STUDIO_DOCUMENTS = 200;
 export const MAX_STUDIO_PACKS = 1000;
 /** One file as it's sent, which is compressed. */
 export const MAX_FILE_BYTES = 60_000_000;
-/** All a published robot's files. */
+/** All one version's files. */
 export const MAX_STUDIO_BYTES = 150_000_000;
+/** All a robot's versions', which share the files that are the same. */
+export const MAX_STORED_BYTES = 2_000_000_000;
+export const MAX_STUDIO_VERSIONS = 1000;
+export const MAX_VERSION_NAME_LENGTH = 80;
+export const MAX_SOURCE_FILES = 500;
 
 export const MAX_STUDIO_COMMENTS = 1000;
 export const MAX_COMMENT_MESSAGES = 200;
@@ -46,6 +51,73 @@ export interface StudioManifest {
     /** Whether some parts have no mass. */
     isMassPartial: boolean;
     units: "in" | "mm";
+}
+
+/** The files a robot is designed in, which only its team can read. */
+export interface StudioSource {
+    /** The top assembly's path. */
+    top: string;
+    /** Each file's hash, as gzipped, by its path in the folder that holds them all. See {@link isSourcePath}. */
+    files: Record<string, string>;
+}
+
+/** Whether a path stays inside the folder it's put in, on every computer. */
+export function isSourcePath(path: string): boolean {
+    return (
+        path.length <= 300 &&
+        // eslint-disable-next-line no-control-regex
+        !/[\\:\u0000-\u001f]/.test(path) &&
+        path
+            .split("/")
+            .every((each) => each !== "" && each !== "." && each !== "..")
+    );
+}
+
+/** What a publish is made from. The server refuses one made from an older version than the robot's. */
+interface PublishBase {
+    /** The version whose files were changed, or 0 for none. Absent to publish over whatever is there. */
+    base?: number;
+}
+
+/** `POST /api/studio-upload/publish`, which makes a version. */
+export interface PublishIn extends StudioManifest, PublishBase {
+    source: StudioSource;
+    /** The version's. */
+    name?: string;
+}
+
+/** One of a robot's versions. */
+export interface StudioVersion {
+    number: number;
+    /** Absent for one nobody named. */
+    name?: string;
+    /** When it was made, in ISO 8601. */
+    at: string;
+}
+
+/** `GET /api/studios/:studioId/versions`, and what each change to them answers. */
+export interface StudioVersionsOut {
+    /** The newest first, which is the one shown. */
+    versions: StudioVersion[];
+}
+
+/** `GET /api/studios/:studioId/versions/:number`. */
+export interface StudioVersionOut extends StudioVersion {
+    documents: StudioDocument[];
+    /** Absent for one published before these were kept. */
+    source?: StudioSource;
+}
+
+/** `POST /api/studios/:studioId/versions`: a new version, the same as an earlier one. */
+export interface NewVersionIn {
+    /** Which one, whose name it keeps unless it's given another. The newest without. */
+    from?: number;
+    name?: string;
+}
+
+/** `PUT /api/studios/:studioId/versions/:number`. */
+export interface VersionNameIn {
+    name: string;
 }
 
 /** An example robot, which the build makes from the repository's own assembly. */
@@ -88,7 +160,7 @@ export interface StudiosOut {
 /** `GET /api/studios/:studioId`. */
 export interface StudioOut extends StudioSummary {
     documents: StudioDocument[];
-    /** Whether the caller is on its team, who alone read its comments and write them. */
+    /** Whether the caller is on its team, or an admin if it's an example, who alone read its comments and write them. */
     canComment: boolean;
     /** What its managers can change; absent for everybody else. */
     manage?: {
@@ -116,7 +188,7 @@ export interface StudioSettingsIn {
 }
 
 /** `POST /api/studio-upload/missing`: which files the robot doesn't have yet. */
-export interface MissingFilesIn {
+export interface MissingFilesIn extends PublishBase {
     files: string[];
 }
 
@@ -127,6 +199,7 @@ export interface MissingFilesOut {
 export interface PublishOut {
     /** Where it's shown. */
     url: string;
+    version: number;
 }
 
 /** `POST /api/studios/:studioId/comments`. */
@@ -142,7 +215,7 @@ export interface StudioCommentsOut {
     comments: PlacedComment[];
 }
 
-/** `GET /api/agent/robots`: the teams' of whoever the agent acts for. */
+/** `GET /api/agent/robots`: the teams' of whoever the agent acts for, and the examples if they're an admin. */
 export interface AgentRobotsOut {
     robots: AgentRobot[];
 }
@@ -150,6 +223,7 @@ export interface AgentRobotsOut {
 export interface AgentRobot {
     id: string;
     name: string;
+    /** Absent for an example. */
     team?: FirstTeam;
     isPublished: boolean;
     openComments: number;

@@ -18,6 +18,8 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   Node.
 - It keeps its key to the app in the person's home folder, never in the project,
   and shows it to nobody.
+- `robot pull` never replaces a file with changes that aren't published, unless
+  it's told to with `--force`.
 - What `parts.mjs` takes and answers is public: people's designs and scripts
   hold its part ids, input and option ids, and JSON fields. Add to them, but
   never rename or remove one. Assembly files are public too

@@ -8,7 +8,6 @@ import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb } from "../../db/client";
 import { handledError } from "../../lib/api-error";
-import { runInBackground } from "../../lib/background";
 import { type AppContext, getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
@@ -18,13 +17,18 @@ import { EventType } from "../analytics/usage";
 import { getRequiredParam } from "../teams/guards";
 import {
     FILE_HASH,
+    isSourcePath,
     MAX_FILE_BYTES,
+    MAX_SOURCE_FILES,
+    MAX_STORED_BYTES,
     MAX_STUDIO_BYTES,
     MAX_STUDIO_DOCUMENTS,
     MAX_STUDIO_PACKS,
+    type MissingFilesIn,
     type MissingFilesOut,
+    type PublishIn,
     type PublishOut,
-    type StudioManifest
+    type StudioSource
 } from "./contract";
 import {
     deleteStaleFiles,
@@ -36,19 +40,23 @@ import {
 import { noStudioError, notManagedError } from "./guards";
 import { studios } from "./schema";
 import { getStudio, getStudioAccess, type StudioRow } from "./store";
+import { versionName } from "./version-routes";
+import { addVersion, requireNewest } from "./versions";
 
 export const studioUploadRoutes = getApp();
 
-/** Room for a published robot and the one replacing it. */
-const MAX_STORED_BYTES = 2 * MAX_STUDIO_BYTES;
-
 const hashType = z.string().regex(FILE_HASH);
 
-/** Two to each document, the packs, and one picture. */
-const missingType = z.object({
+const base = z.int().nonnegative().optional();
+
+/** Two to each document, the packs, the files it's designed in, and one picture. */
+const missingType: z.ZodType<MissingFilesIn> = z.object({
     files: z
         .array(hashType)
-        .max(2 * MAX_STUDIO_DOCUMENTS + MAX_STUDIO_PACKS + 1)
+        .max(
+            2 * MAX_STUDIO_DOCUMENTS + MAX_STUDIO_PACKS + MAX_SOURCE_FILES + 1
+        ),
+    base
 });
 
 studioUploadRoutes.post(
@@ -56,12 +64,10 @@ studioUploadRoutes.post(
     validate("json", missingType),
     async (c) => {
         const { studio } = await requirePublisher(c);
-        const stored = await deleteStaleFiles(
-            c.env.BLOB,
-            studio.id,
-            studio.manifest
-        );
-        const { files } = c.req.valid("json");
+        const { files, base } = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        await requireNewest(db, studio.id, base);
+        const stored = await deleteStaleFiles(db, c.env.BLOB, studio.id);
         const missing = files.filter((hash) => !stored.has(hash));
         return c.json({ missing } satisfies MissingFilesOut);
     }
@@ -75,11 +81,12 @@ studioUploadRoutes.put("/studio-upload/files/:hash", async (c) => {
         throw handledError("That isn't a file.", HttpStatus.BAD_REQUEST);
     }
     const stored = await listFiles(c.env.BLOB, studio.id);
-    if (
-        size > MAX_FILE_BYTES ||
-        sizeOf(stored.values()) + size > MAX_STORED_BYTES
-    ) {
-        throw tooLarge();
+    if (size > MAX_FILE_BYTES) throw tooLarge();
+    if (sizeOf(stored.values()) + size > MAX_STORED_BYTES) {
+        throw handledError(
+            `The robot's versions can be ${MAX_STORED_BYTES / 1e9} GB. Delete some first.`,
+            HttpStatus.PAYLOAD_TOO_LARGE
+        );
     }
     await c.env.BLOB.put(studioFileKey(studio.id, hash), c.req.raw.body, {
         // R2 refuses bytes that aren't what they're named for
@@ -88,7 +95,18 @@ studioUploadRoutes.put("/studio-upload/files/:hash", async (c) => {
     return c.body(null, 204);
 });
 
-const manifestType: z.ZodType<StudioManifest> = z.object({
+const sourceType: z.ZodType<StudioSource> = z
+    .object({
+        top: z.string(),
+        files: z.record(z.string().refine(isSourcePath), hashType)
+    })
+    .refine(
+        ({ top, files }) =>
+            Object.hasOwn(files, top) &&
+            Object.keys(files).length <= MAX_SOURCE_FILES
+    );
+
+const publishType: z.ZodType<PublishIn> = z.object({
     documents: z
         .array(
             z.object({
@@ -105,17 +123,25 @@ const manifestType: z.ZodType<StudioManifest> = z.object({
     parts: z.int().nonnegative(),
     massGrams: z.number().nonnegative(),
     isMassPartial: z.boolean(),
-    units: z.enum(["in", "mm"])
+    units: z.enum(["in", "mm"]),
+    source: sourceType,
+    name: versionName.optional(),
+    base
 });
 
 studioUploadRoutes.post(
     "/studio-upload/publish",
-    validate("json", manifestType),
+    validate("json", publishType),
     async (c) => {
         const { studio, userId } = await requirePublisher(c);
-        const manifest = c.req.valid("json");
+        const { source, name, base, ...manifest } = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        await requireNewest(db, studio.id, base);
+        const hashes = [
+            ...new Set([...filesOf(manifest), ...Object.values(source.files)])
+        ];
         const stored = await listFiles(c.env.BLOB, studio.id);
-        const files = [...filesOf(manifest)].map((hash) => stored.get(hash));
+        const files = hashes.map((hash) => stored.get(hash));
         if (files.includes(undefined)) {
             throw handledError(
                 "Some files weren't uploaded. Publish it again.",
@@ -128,16 +154,17 @@ studioUploadRoutes.post(
         ) {
             throw tooLarge();
         }
-        await getDb(c.env.DB)
-            .update(studios)
-            .set({ manifest, publishedAt: new Date() })
-            .where(eq(studios.id, studio.id));
-        await runInBackground(c, "delete a robot's old files", async () => {
-            await deleteStaleFiles(c.env.BLOB, studio.id, manifest);
+        const version = await addVersion(db, studio.id, {
+            manifest,
+            source,
+            files: hashes,
+            name,
+            userId
         });
         await trackStudio(c, EventType.STUDIO_PUBLISH, userId, studio.teamId);
         return c.json({
-            url: `${c.env.APP_URL}/studio/${studio.id}`
+            url: `${c.env.APP_URL}/studio/${studio.id}`,
+            version
         } satisfies PublishOut);
     }
 );

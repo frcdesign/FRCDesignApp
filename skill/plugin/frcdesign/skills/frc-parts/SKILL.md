@@ -32,6 +32,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly comments <file>`         | What people asked for in `view`, with any screenshots             |
 | `login`                            | Signs in to FRCDesignApp, for the team's robots in Studio         |
 | `robots`                           | Those robots, and how many comments are open on each              |
+| `robot pull <robot>`               | The files one is designed in, to change and publish               |
 | `robot comments <robot>`           | What the team asked for on one, with any screenshots              |
 
 `list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.

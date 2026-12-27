@@ -34,7 +34,7 @@ import {
     requireViewerMiddleware,
     studioRoute
 } from "./guards";
-import { studios } from "./schema";
+import { studioComments, studios } from "./schema";
 import { serveFile, serveJson } from "./serve-file";
 import {
     countTeamStudios,
@@ -101,7 +101,7 @@ studioRoutes.get(studioRoute(), requireViewerMiddleware, async (c) => {
             await c.var.getUserId(),
             undefined
         );
-        return c.json(toExampleOut(example));
+        return c.json(await toExampleOut(c, example));
     }
     const { studio, access } = await requireStudio(c);
     if (studio.manifest) {
@@ -145,7 +145,7 @@ studioRoutes.post(
             .where(eq(studios.id, studio.id));
         return c.json(
             (await toStudioOut(db, changed, {
-                canComment: true,
+                isMember: true,
                 canManage: true
             })) satisfies StudioOut
         );
@@ -187,7 +187,11 @@ studioRoutes.post(
 studioRoutes.delete(studioRoute(), requireViewerMiddleware, async (c) => {
     const { id } = await requireManagedStudio(c);
     // Its key goes with the row, so nothing is added while its files are deleted.
-    await getDb(c.env.DB).delete(studios).where(eq(studios.id, id));
+    const db = getDb(c.env.DB);
+    await db.batch([
+        db.delete(studioComments).where(eq(studioComments.studioId, id)),
+        db.delete(studios).where(eq(studios.id, id))
+    ]);
     await runInBackground(c, "delete a robot's files", async () => {
         await deleteAllFiles(c.env.BLOB, id);
         await deletePictures(c.env.BLOB, id);
@@ -195,7 +199,7 @@ studioRoutes.delete(studioRoute(), requireViewerMiddleware, async (c) => {
     return c.body(null, 204);
 });
 
-/** GET /api/studios/:studioId/files/:hash — a scene or a report, as it was sent. */
+/** GET /api/studios/:studioId/files/:hash — a scene, a report or a file it's designed in, as it was sent. */
 studioRoutes.get(
     `${studioRoute()}/files/:hash`,
     requireViewerMiddleware,

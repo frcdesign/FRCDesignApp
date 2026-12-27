@@ -17,7 +17,9 @@ import { m } from "../../paraglide/messages";
 
 const RobotSearchType = z.object({
     /** A view-only link's token. */
-    link: z.string().optional().catch(undefined)
+    link: z.string().optional().catch(undefined),
+    /** An earlier version, which only the team can open. */
+    version: z.int().positive().optional().catch(undefined)
 });
 
 type RobotSearch = z.infer<typeof RobotSearchType>;
@@ -30,7 +32,7 @@ export const Route = createFileRoute("/studio/$studioId")({
 
 function RobotPage(): ReactNode {
     const { studioId } = Route.useParams();
-    const { link } = Route.useSearch();
+    const { link, version } = Route.useSearch();
     const studioQuery = useStudioQuery(studioId, link);
     if (studioQuery.isPending) {
         return <PageLoading title={m.studioRobotLoading()} />;
@@ -52,5 +54,12 @@ function RobotPage(): ReactNode {
             />
         );
     }
-    return <HostedRobot key={studioId} studio={studioQuery.data} link={link} />;
+    return (
+        <HostedRobot
+            key={`${studioId} ${version}`}
+            studio={studioQuery.data}
+            link={link}
+            version={version}
+        />
+    );
 }

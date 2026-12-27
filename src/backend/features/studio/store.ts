@@ -33,8 +33,8 @@ export async function getStudio(
 /** What a caller may do with a robot. */
 export interface StudioAccess {
     canView: boolean;
-    /** On its team, who alone read its comments and write them. */
-    canComment: boolean;
+    /** On its team, who alone see its comments, versions and own files. */
+    isMember: boolean;
     /** Its creator, while on its team, and the team's admins. */
     canManage: boolean;
 }
@@ -49,7 +49,7 @@ export async function getStudioAccess(
     const hasLink = studio.linkToken !== null && studio.linkToken === linkToken;
     return {
         canView: role !== undefined || studio.isPublic || hasLink,
-        canComment: role !== undefined,
+        isMember: role !== undefined,
         canManage:
             role === TeamRole.ADMIN ||
             (role !== undefined && studio.createdBy === userId)
@@ -125,14 +125,14 @@ export async function countOpenComments(
 export async function toStudioOut(
     db: Db,
     studio: StudioRow,
-    { canComment, canManage }: Omit<StudioAccess, "canView">
+    { isMember, canManage }: Omit<StudioAccess, "canView">
 ): Promise<StudioOut> {
     const team = (await getTeamsById(db, [studio.teamId])).get(studio.teamId);
     if (!team) throw new Error(`Studio ${studio.id} has no team`);
     return {
         ...toSummary(studio, team.first),
         documents: studio.manifest?.documents ?? [],
-        canComment,
+        canComment: isMember,
         manage: canManage
             ? { linkToken: studio.linkToken ?? undefined }
             : undefined

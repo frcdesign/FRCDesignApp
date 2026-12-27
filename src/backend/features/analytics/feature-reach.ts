@@ -53,7 +53,8 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (
         event.type === EventType.STUDIO_OPEN ||
         event.type === EventType.STUDIO_PUBLISH ||
-        event.type === EventType.STUDIO_COMMENT
+        event.type === EventType.STUDIO_COMMENT ||
+        event.type === EventType.STUDIO_VERSION
     ) {
         return [AppFeature.STUDIO];
     }

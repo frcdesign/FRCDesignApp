@@ -532,7 +532,8 @@ export function trackStudio(
     type:
         | EventType.STUDIO_OPEN
         | EventType.STUDIO_PUBLISH
-        | EventType.STUDIO_COMMENT,
+        | EventType.STUDIO_COMMENT
+        | EventType.STUDIO_VERSION,
     userId: string,
     /** Absent for an example. */
     teamId: string | undefined

@@ -1,7 +1,9 @@
-/** Hosted robots' files in R2: `studio/<id>/<sha256>`, each written once and never changed. */
+/** Hosted robots' files in R2: `studio/<id>/<sha256>`, each written once, never changed, and shared by the versions that need it. */
+import type { Db } from "../../db/client";
 import type { StudioManifest } from "./contract";
+import { usedFiles } from "./versions";
 
-/** How long a file no manifest names is kept, so a publish under way keeps what it has sent. */
+/** How long a file no version names is kept, so a publish under way keeps what it has sent. */
 const STALE_FILE_GRACE_MS = 60 * 60 * 1000;
 
 export function studioPrefix(studioId: string): string {
@@ -44,14 +46,15 @@ export function sizeOf(objects: Iterable<R2Object>): number {
     return [...objects].reduce((total, { size }) => total + size, 0);
 }
 
-/** Deletes what the robot no longer uses, and answers what's left. */
+/** Deletes what none of the robot's versions use, and answers what's left. */
 export async function deleteStaleFiles(
+    db: Db,
     bucket: R2Bucket,
-    studioId: string,
-    manifest: StudioManifest | null
+    studioId: string
 ): Promise<Map<string, R2Object>> {
     const files = await listFiles(bucket, studioId);
-    const used = filesOf(manifest);
+    // Asked for last, so that a version made meanwhile keeps its files
+    const used = await usedFiles(db, studioId);
     const oldest = Date.now() - STALE_FILE_GRACE_MS;
     const stale = [...files].filter(
         ([hash, { uploaded }]) => !used.has(hash) && uploaded.getTime() < oldest

@@ -257,7 +257,8 @@ async function getLibraryAccessLevel(
     return level;
 }
 
-async function lookUpAccessLevel(
+/** What someone was granted, whether or not they have a session. */
+export async function lookUpAccessLevel(
     c: AppContext,
     libraryId: LibraryId,
     userId: string

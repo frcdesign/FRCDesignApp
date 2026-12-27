@@ -3,7 +3,8 @@
 ## Purpose
 
 Lets a team and its AI agent design a robot from the library's generated parts,
-as a text file in the team's own repository. The parts command
+as a text file on their own computer, in a repository or hosted in Studio
+([studio.md](./studio.md)). The parts command
 ([agent-plugin.md](./agent-plugin.md)) checks it, draws it, and shows it in a
 viewer. `skill/src/assembly/` holds the file format and checks,
 `src/frontend/features/assemblies/` the viewer, and
@@ -38,7 +39,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 
 ## Decisions
 
-- **Comments are a file each, in the team's repository.** Two people commenting
+- **Comments are a file each, beside the design.** Two people commenting
   at once don't conflict, and they reach teammates and agents as the design does.
 - **People pick a comment's parts, and a drawing doesn't.** What's under a drawing
   goes to the agent apart, as `drawnOn`, since a stroke crosses parts nobody

@@ -64,6 +64,8 @@ export function AppContextMenu(props: AppContextMenuProps): ReactNode {
                 "contextmenu"
             ]}
             position={position}
+            // It would take the focus from a name that an item starts editing.
+            returnFocus={false}
             middlewares={{ shift: KEEP_ON_SCREEN, size: scrollable }}
             onClose={onClose}
         >

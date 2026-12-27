@@ -1,6 +1,7 @@
 import {
     ActionIcon,
     Badge,
+    Box,
     Button,
     Center,
     Group,
@@ -366,8 +367,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     : mass}
                             </Text>
                         </Group>
-                        {notice}
                     </Group>
+                    {notice && (
+                        <Box px="sm" pb="sm">
+                            {notice}
+                        </Box>
+                    )}
                     <Tabs
                         value={tab}
                         onChange={setTab}

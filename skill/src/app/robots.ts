@@ -10,20 +10,13 @@ import type {
 import type { PlacedComment } from "../assembly/comment.ts";
 import type { AssemblyScene } from "../assembly/scene.ts";
 import { PartsError } from "../library.ts";
-import type { Send } from "./client.ts";
+import { ask, type Send } from "./client.ts";
 
-const robotPath = (robot: string) =>
+export const robotPath = (robot: string) =>
     `agent/robots/${encodeURIComponent(robot)}`;
 
-async function ask<T>(send: Send, path: string, body?: object): Promise<T> {
-    const response = body
-        ? await send("POST", path, JSON.stringify(body))
-        : await send("GET", path);
-    return (await response.json()) as T;
-}
-
 export function listRobots(send: Send): Promise<AgentRobotsOut> {
-    return ask(send, "agent/robots");
+    return ask(send, "GET", "agent/robots");
 }
 
 /** A robot's comments, with their pictures saved to a folder. */
@@ -33,7 +26,7 @@ export async function robotComments(
     { all, out }: { all: boolean; out: string }
 ): Promise<unknown> {
     const path = `${robotPath(robot)}/comments`;
-    const { comments } = await ask<StudioCommentsOut>(send, path);
+    const { comments } = await ask<StudioCommentsOut>(send, "GET", path);
     const folder = resolve(out);
     const shown = comments.filter(({ status }) => all || status === "open");
     return {
@@ -77,7 +70,7 @@ export async function commentOnRobot(
         parts
     }: { text: string; file: string | undefined; parts: string[] }
 ): Promise<unknown> {
-    const { documents } = await ask<StudioOut>(send, robotPath(robot));
+    const { documents } = await ask<StudioOut>(send, "GET", robotPath(robot));
     const document = file
         ? documents.find((each) => each.file === file)
         : documents[0];
@@ -91,6 +84,7 @@ export async function commentOnRobot(
     if (parts.length) {
         const scene = await ask<AssemblyScene>(
             send,
+            "GET",
             `${robotPath(robot)}/files/${document.scene}`
         );
         for (const name of parts) {
@@ -106,6 +100,7 @@ export async function commentOnRobot(
     const comment: NewStudioComment = { file: document.file, text, parts };
     const { comments } = await ask<StudioCommentsOut>(
         send,
+        "POST",
         `${robotPath(robot)}/comments`,
         comment
     );
@@ -120,6 +115,7 @@ export async function replyOnRobot(
 ): Promise<unknown> {
     const { comments } = await ask<StudioCommentsOut>(
         send,
+        "POST",
         `${robotPath(robot)}/comments/${encodeURIComponent(id)}`,
         { text, status: isResolved ? "resolved" : undefined }
     );

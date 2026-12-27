@@ -19,7 +19,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly show <file> [part]`                     | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
 | `assembly bom <file>`                             | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]`                 | A web page showing it in 3D on this computer, which follows each save              |
-| `assembly publish <file> --robot ID`              | Shows it on its page in FRCDesignApp Studio, for its team or the public            |
+| `assembly publish <file> --robot ID`              | Makes it the newest version of a robot in FRCDesignApp Studio                      |
 | `assembly comments <file> [--all]`                | What people asked for in `view`: words, parts, and any screenshots                 |
 | `assembly reply <file> <id> <text> [--resolve]`   | Your answer to a comment                                                           |
 | `assembly comment <file> <text> [--on PART,PART]` | A comment of your own                                                              |
@@ -69,7 +69,32 @@ https://app.frcdesign.org/studio. Building and checking happen on this computer 
 Where nobody can sign in, such as in CI, set `FRCDESIGN_STUDIO_KEY` to the robot's upload key from **Share**, and leave out
 `--robot`.
 
-Its parts, checks and one picture are sent. The files themselves and the comments aren't. Publishing again replaces it.
+Its parts, checks and one picture are sent, and the files it's read from, which only the team can get. The comments in
+`NAME.comments/` aren't.
+
+### Versions
+
+Studio keeps a robot's files, so a team needs no repository. Each publish makes a version, and every one is kept until
+someone deletes it. To work on a robot that's there:
+
+1. `robot pull <robot> --out <folder>` writes its files, and answers which `file` is the robot. Pull again before each new piece
+   of work, since a teammate may have published.
+2. Change and `check` it as usual, then `assembly publish <file> --robot <id>`. `--name "Week 1"` names the version.
+3. If it answers that a version is newer than your files, someone published meanwhile. Pull into another folder, make your
+   change there and publish that. Use `--force` only when the person says to publish over theirs.
+
+`.frcdesign-robots.json` in the folder says which version the files are from. Leave it there, and don't edit it.
+
+| Command                                        | Does                                                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `robot pull <robot> [--out DIR] [--version N]` | Writes the newest version's files, or an earlier one's                      |
+| `robot versions <robot>`                       | Lists them, the newest first                                                |
+| `robot save <robot> <name>`                    | Saves the robot as it is now as a version with a name, such as for an event |
+| `robot restore <robot> <N>`                    | Makes an earlier version the newest again, as a new version                 |
+| `robot rename <robot> <N> <name>`              | Names one                                                                   |
+| `robot delete-version <robot> <N>`             | Deletes one for good. Only when the person asks                             |
+
+`pull` refuses to replace a file with changes that aren't published. Ask the person before you use its `--force`.
 
 ## Comments
 

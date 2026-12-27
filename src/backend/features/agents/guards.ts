@@ -6,7 +6,7 @@ import { type Db, getDb } from "../../db/client";
 import { type ApiError, handledError } from "../../lib/api-error";
 import type { AppContext, AppContextEnv } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
-import { AccessLevel } from "../auth/access-level";
+import { lookUpAccessLevel } from "../auth/request-auth";
 import { AGENT_KEY_DAYS } from "./contract";
 import { agentKeys } from "./schema";
 
@@ -45,7 +45,7 @@ export function agentSignInError(): ApiError {
     );
 }
 
-/** Makes the caller whoever connected the agent, without an Onshape session or any library access. */
+/** Makes the caller whoever connected the agent, without an Onshape session. */
 export const requireAgentMiddleware: MiddlewareHandler<AppContextEnv> = async (
     c,
     next
@@ -57,7 +57,9 @@ export const requireAgentMiddleware: MiddlewareHandler<AppContextEnv> = async (
     c.set("getOnshapeApi", () =>
         Promise.reject(new Error("An agent has no Onshape session"))
     );
-    c.set("getAccessLevel", () => Promise.resolve(AccessLevel.USER));
+    c.set("getAccessLevel", (libraryId) =>
+        lookUpAccessLevel(c, libraryId, userId)
+    );
     c.set("isAuthenticated", () => Promise.resolve(false));
     await next();
 };
