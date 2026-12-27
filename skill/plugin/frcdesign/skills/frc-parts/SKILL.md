@@ -87,8 +87,20 @@ change. Its checks also give design advice, so don't wait for a finished design 
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open. Always answer a question someone left there.
 
-**Show a big idea before you build it.** Where someone wonders about a climber, a different mechanism or another layout, model
-it in a few blocks, apart from the design, and let them compare and decide. The same reference says how, under Proposals.
+### Propose major work first
+
+**Don't start major work on the design itself.** That's a redesign, a new or different mechanism, another layout, or anything
+that changes many parts or undoes what the team settled. Model it apart from the design, usually in a few blocks, say what it
+gains and costs, and stop there. Change the design only once a person approves it. The same reference says how, under
+Proposals. Go straight ahead only when:
+
+- **The robot is at an early stage**: mostly blocks, or a mechanism that isn't there yet, so there's little to undo. Still stop
+  at each decision.
+- **They've said clearly what to build**, such as "swap the arm's chain for a 5:1 gearbox on the pivot", or they've told you to
+  just do it. "Make the intake better" or "could we fit a climber?" isn't that: it leaves the big choices open, so propose.
+
+If you can't tell which it is, propose. If a small job turns out to need major work, stop and say so before you go on. Small
+fixes, and what `check` finds, need no proposal.
 
 ## Block parts
 

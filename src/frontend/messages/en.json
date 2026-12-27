@@ -1737,6 +1737,7 @@
     "settingsOpenStudio": "Open Studio",
     "studioTitle": "Studio",
     "studioSignIn": "Sign in to Onshape to see your team's robots",
+    "studioSignInRobot": "Sign in to Onshape to see this robot",
     "studioSignInButton": "Sign in",
     "studioLoading": "Loading robots...",
     "studioLoadFailed": "Failed to load robots.",

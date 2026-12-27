@@ -8,8 +8,10 @@ import { runInBackground } from "../../lib/background";
 import { getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
+import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackStudio } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { isSignedIn } from "../auth/request-auth";
 import { getRole } from "../teams/store";
 import {
     type CreateStudioIn,
@@ -32,6 +34,7 @@ import {
     requireManagedStudio,
     requireStudio,
     requireViewerMiddleware,
+    requireViewerOrExampleMiddleware,
     studioRoute
 } from "./guards";
 import { requireRobotManager } from "./proposals";
@@ -49,12 +52,14 @@ export const studioRoutes = getApp();
 
 const nameType = z.string().trim().min(1).max(MAX_STUDIO_NAME_LENGTH);
 
-studioRoutes.get("/studios", requireViewerMiddleware, async (c) =>
-    c.json({
-        ...(await listStudios(getDb(c.env.DB), await c.var.getUserId())),
-        examples: (await getExamples(c)).map(toExampleSummary)
-    } satisfies StudiosOut)
-);
+/** GET /api/studios — only the examples for somebody signed out. */
+studioRoutes.get("/studios", async (c) => {
+    const examples = (await getExamples(c)).map(toExampleSummary);
+    const robots = (await isSignedIn(c))
+        ? await listStudios(getDb(c.env.DB), await c.var.getUserId())
+        : { mine: [], shared: [] };
+    return c.json({ ...robots, examples } satisfies StudiosOut);
+});
 
 const createType: z.ZodType<CreateStudioIn> = z.object({
     teamId: z.string(),
@@ -93,13 +98,15 @@ studioRoutes.post(
     }
 );
 
-studioRoutes.get(studioRoute(), requireViewerMiddleware, async (c) => {
+studioRoutes.get(studioRoute(), requireViewerOrExampleMiddleware, async (c) => {
     const example = await namedExample(c);
     if (example) {
         await trackStudio(
             c,
             EventType.STUDIO_OPEN,
-            await c.var.getUserId(),
+            (await isSignedIn(c))
+                ? await c.var.getUserId()
+                : SIGNED_OUT_USER_ID,
             undefined
         );
         return c.json(await toExampleOut(c, example));
@@ -232,17 +239,19 @@ studioRoutes.delete(studioRoute(), requireViewerMiddleware, async (c) => {
 /** GET /api/studios/:studioId/files/:hash — a scene, a report or a file it's designed in, as it was sent. */
 studioRoutes.get(
     `${studioRoute()}/files/:hash`,
-    requireViewerMiddleware,
+    requireViewerOrExampleMiddleware,
     serveJson
 );
 
 /** GET /api/studios/:studioId/packs/:hash — some of its meshes, still compressed: what's between may mangle an encoded binary. */
-studioRoutes.get(`${studioRoute()}/packs/:hash`, requireViewerMiddleware, (c) =>
-    serveFile(c, { "Content-Type": "application/octet-stream" })
+studioRoutes.get(
+    `${studioRoute()}/packs/:hash`,
+    requireViewerOrExampleMiddleware,
+    (c) => serveFile(c, { "Content-Type": "application/octet-stream" })
 );
 
 studioRoutes.get(
     `${studioRoute()}/picture/:hash`,
-    requireViewerMiddleware,
+    requireViewerOrExampleMiddleware,
     (c) => serveFile(c, { "Content-Type": "image/png" })
 );

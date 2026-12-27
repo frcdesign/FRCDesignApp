@@ -102,12 +102,12 @@ function robot(id: string, over: Partial<StudioSummary> = {}): StudioSummary {
     return { id, name: `Robot ${id}`, team: FIRST, isPublic: false, ...over };
 }
 
-function client() {
+function client(signedIn = true) {
     const queryClient = createTestQueryClient();
     for (const libraryId of Object.values(LibraryId)) {
         queryClient.setQueryData<AccessData>(accessDataQueryKey(libraryId), {
             maxAccessLevel: AccessLevel.USER,
-            signedIn: true,
+            signedIn,
             seenHints: []
         });
     }
@@ -187,6 +187,20 @@ it("shows the examples to somebody on no team", () => {
     );
     screen.getByText("Examples");
     screen.getByText("Robot a");
+});
+
+it("shows the examples to somebody signed out, and asks them to sign in for the rest", () => {
+    const queryClient = client(false);
+    queryClient.setQueryData<StudiosOut>(studiosQueryKey, {
+        mine: [],
+        examples: [robot("a", { team: undefined })],
+        shared: []
+    });
+    renderWithProviders(<StudioList />, queryClient);
+    screen.getByText("Robot a");
+    screen.getByText("Sign in to Onshape to see your team's robots");
+    screen.getByRole("button", { name: "Sign in" });
+    expect(screen.queryByText(/aren't on a team/)).toBeNull();
 });
 
 describe("sharing", () => {

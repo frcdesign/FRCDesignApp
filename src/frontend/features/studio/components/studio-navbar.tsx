@@ -10,7 +10,11 @@ import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { OpenedProposal } from "@backend/features/studio/contract";
 import { teamLabel } from "@backend/features/teams/contract";
-import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
+import {
+    NavbarRow,
+    SettingsControls,
+    SignInButton
+} from "../../../components/app-navbar";
 import { useIsNarrow } from "../../../lib/layout";
 import {
     FontWeight,
@@ -43,6 +47,7 @@ export function StudioNavbar(): ReactNode {
                 {studioId && <ProposalsButton studioId={studioId} />}
                 {studioId && <VersionsButton studioId={studioId} />}
                 {studioId && <ShareButton studioId={studioId} />}
+                {studioId && <RobotSignInButton studioId={studioId} />}
                 <SettingsControls />
             </Group>
         </NavbarRow>
@@ -156,6 +161,14 @@ function ShareButton(props: RobotProps): ReactNode {
             onClick={() => openShare(studioId, link)}
         />
     );
+}
+
+/** Beside an example, since every other page asks for a sign-in itself. */
+function RobotSignInButton(props: RobotProps): ReactNode {
+    const { studioId } = props;
+    const { link } = useSearch({ strict: false });
+    const { data: studio } = useStudioQuery(studioId, link);
+    return studio && <SignInButton />;
 }
 
 interface NavbarButtonProps {

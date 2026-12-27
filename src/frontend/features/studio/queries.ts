@@ -45,7 +45,7 @@ import { retryUnexpected } from "../../lib/query-client";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
 import type { CommentReply } from "../assemblies/comments";
-import { useIsSignedIn } from "../auth/access-level";
+import { useAccessData } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
 
 const STUDIOS_KEY = "studios";
@@ -69,25 +69,26 @@ export function pictureUrl(studioId: string, hash: string): string {
     return `/api${toStudioPath(studioId)}/picture/${hash}`;
 }
 
+/** Signed out, only the examples. */
 export function useStudiosQuery() {
-    const isSignedIn = useIsSignedIn();
+    const { isPending } = useAccessData();
     return useQuery({
         queryKey: studiosQueryKey,
         queryFn: () => apiGet<StudiosOut>("/studios"),
-        enabled: isSignedIn
+        enabled: !isPending
     });
 }
 
 /** Read once a visit, unless a file it names is gone, since each read is counted as an opening. */
 export function useStudioQuery(studioId: string, link: string | undefined) {
-    const isSignedIn = useIsSignedIn();
+    const { isPending } = useAccessData();
     return useQuery({
         queryKey: studioQueryKey(studioId, link),
         queryFn: () =>
             apiGet<StudioOut>(toStudioPath(studioId), {
                 query: linkQuery(link)
             }),
-        enabled: isSignedIn,
+        enabled: !isPending,
         staleTime: Infinity
     });
 }

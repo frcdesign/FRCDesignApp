@@ -57,4 +57,8 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   version. A version there would hold everyone on it until someone changed it.
 - **The app's tokenizer reads names.** `1/2`, `.5` and `0.50` are one size here
   as in the app's search ([search.md](./search.md)).
+- **Major work is proposed first.** An agent can redesign a robot in minutes, and a team
+  that didn't choose it can't explain it. The skill has it model the idea apart from the design
+  and wait for a person, but for an early robot or a clear request, where asking again
+  would only slow them.
 - **AGPL-3.0 as a whole.** It includes brepkit, which is.

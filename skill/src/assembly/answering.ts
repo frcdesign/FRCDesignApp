@@ -15,10 +15,10 @@ import type { Assembly, Loader } from "./load.ts";
 const HOW_TO_ANSWER: Record<CommentType, string> = {
     question:
         "Always answer it, and change nothing. Explain why, with the numbers and the parts it's about, so that whoever asked could work out the next one. Leave it open: they resolve it.",
-    idea: "Say what it gains and costs, and give 2 to 4 ways to go with --option, and which you'd pick and why. Change nothing until they choose. Leave it open: they resolve it.",
+    idea: "Say what it gains and costs, and give 2 to 4 ways to go with --option, and which you'd pick and why. Change nothing until they choose. If it's too big to weigh up in words, model it as a proposal. Leave it open: they resolve it.",
     proposal:
         "Model it apart from the design, for them to look at and decide on. On a hosted robot, robot propose with --for and this comment's id, then change and publish the copy it pulls. For an assembly on this computer, copy its folder, change the copy, and view that. Where detail is blocks, use a few plain boxes and cylinders of about the right size, and poses for what moves. Where there's more than one good way, model 2 or 3, each a proposal of its own. Then reply with where to see each, what it gains and costs, and what you're unsure of. Leave the design as it is and the comment open: they decide.",
-    change: "If it's clear what they want and it's a good idea, change it, say what you changed, by how much and why that works, and resolve it. If you're unsure, or there's more than one good way, change nothing: reply with a proposal, or with --option for each way, and leave it open."
+    change: "If it's clear what they want and it's a good idea, change it, say what you changed, by how much and why that works, and resolve it. If you're unsure, or there's more than one good way, change nothing: reply with what you'd do, or with --option for each way, and leave it open. If it's major, such as a redesign or a different mechanism, make a proposal of it first and wait for their approval, unless the robot is at an early stage or they said clearly what to build."
 };
 
 type Shown = Pick<Comment, "type" | "status" | "messages">;

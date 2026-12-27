@@ -1,6 +1,7 @@
 /** The example robots, which `scripts/studio-examples.ts` puts among the app's static files. */
 import type { AppContext } from "../../lib/context";
 import { AccessLevel, isWithinAccessLevel } from "../auth/access-level";
+import { isSignedIn } from "../auth/request-auth";
 import { DEFAULT_LIBRARY } from "../library/library-id";
 import { getRequiredParam } from "../teams/guards";
 import {
@@ -54,7 +55,7 @@ export async function toExampleOut(
     return {
         ...toExampleSummary(example),
         documents: example.manifest.documents,
-        canComment: await canCommentOnExamples(c)
+        canComment: (await isSignedIn(c)) && (await canCommentOnExamples(c))
     };
 }
 

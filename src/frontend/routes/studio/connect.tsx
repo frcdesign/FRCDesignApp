@@ -8,7 +8,10 @@ import {
 import * as z from "zod";
 import { AgentList } from "../../features/agents/components/agent-list";
 import { ConnectAgent } from "../../features/agents/components/connect-agent";
+import { useNeedsSignIn } from "../../features/auth/access-level";
+import { SignInNotice } from "../../features/studio/components/sign-in-notice";
 import { parseSearch } from "../../lib/search-params";
+import { m } from "../../paraglide/messages";
 
 /** What the plugin's `login` puts in the url; see `connectPath`. */
 const ConnectSearchType = z.object({
@@ -26,7 +29,9 @@ export const Route = createFileRoute("/studio/connect")({
 
 function ConnectPage(): ReactNode {
     const { key, name } = Route.useSearch();
+    const needsSignIn = useNeedsSignIn();
     const shownName = name?.trim().slice(0, MAX_AGENT_NAME_LENGTH);
+    if (needsSignIn) return <SignInNotice title={m.studioSignIn()} isPage />;
     return (
         <Container size="xs" py="xl">
             <Stack gap="xl">

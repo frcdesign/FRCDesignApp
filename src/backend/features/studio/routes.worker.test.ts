@@ -201,19 +201,27 @@ describe("a robot", () => {
         expect(await db.select().from(studios)).toHaveLength(0);
     });
 
-    it("needs Onshape for everything, even a public one", async () => {
+    it("is only for somebody signed in, even a public one", async () => {
         const { id, uploadKey } = await create();
-        const { documents } = await publish(uploadKey);
+        const { documents, packs, picture } = await publish(uploadKey);
         await settings("maker", id, { isPublic: true });
         const app = createTestApp({ signedIn: false, isAuthenticated: false });
         for (const path of [
-            "/studios",
             `/studios/${id}`,
-            `/studios/${id}/files/${documents[0].scene}`
+            `/studios/${id}/files/${documents[0].scene}`,
+            `/studios/${id}/packs/${packs![0]}`,
+            `/studios/${id}/picture/${picture}`,
+            `/studios/${id}/comments`
         ]) {
             const response = await app.request(`/api${path}`, {}, env);
             expect(response.status).toBe(401);
         }
+        const listed = await app.request("/api/studios", {}, env);
+        expect(await listed.json()).toEqual({
+            mine: [],
+            shared: [],
+            examples: []
+        });
     });
 
     it("is private to its team until it's shared", async () => {
@@ -883,13 +891,16 @@ describe("an AI agent", () => {
         const { id } = await create();
         await connect("admin", "key");
         for (const [method, path] of [
-            ["GET", "studios"],
+            ["GET", `studios/${id}`],
             ["GET", `studios/${id}/comments`],
             ["DELETE", `studios/${id}`],
             ["GET", "agents"]
         ]) {
             expect((await ask("key", path, { method })).status).toBe(401);
         }
+        // Answered as it would be to anyone signed out
+        const list = await ask("key", "studios");
+        expect(await list.json()).toMatchObject({ mine: [], shared: [] });
     });
 
     it("publishes only a robot its person can change", async () => {
@@ -1298,6 +1309,29 @@ describe("an example", () => {
             env
         );
         expect(deleted.status).toBe(404);
+    });
+
+    it("is only looked at by somebody signed out", async () => {
+        const app = createTestApp({ signedIn: false, isAuthenticated: false });
+        const ask = (path: string, init?: RequestInit) =>
+            app.request(`/api${path}`, init, env);
+        const list: StudiosOut = await (await ask("/studios")).json();
+        expect(list.examples.map(({ id }) => id)).toEqual(["reefscape"]);
+        const opened: StudioOut = await (
+            await ask("/studios/reefscape")
+        ).json();
+        expect(opened).toMatchObject({
+            documents: manifest.documents,
+            canComment: false
+        });
+        const picture = `/studios/reefscape/picture/${manifest.picture}`;
+        expect((await ask(picture)).status).toBe(200);
+        const comments = "/studios/reefscape/comments";
+        const comment = { file: "Robot.assembly.json", text: "Hm", parts: [] };
+        expect((await ask(comments)).status).toBe(401);
+        expect((await ask(comments, jsonRequest("POST", comment))).status).toBe(
+            401
+        );
     });
 
     it("is commented on by the app's admins alone, and their agents", async () => {

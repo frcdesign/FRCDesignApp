@@ -23,8 +23,9 @@ command that publishes to it, and each side's `features/agents/` and
 - A robot is seen by its team, by everyone while it's public, and by whoever has
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.
-- Everything asks for an Onshape sign-in, public robots included, through
-  `requireViewerMiddleware` alone.
+- An example is seen by anyone, signed in or not, but only seen. Everything else asks for
+  an Onshape sign-in, public robots included. `guards.ts` alone says which, and a robot
+  that isn't an example is refused the same whether or not it exists.
 - An upload key publishes to its one robot and does nothing else: it reads
   nothing back, and changes neither name nor sharing. Only its hash is kept.
 - Each publish makes a version, numbered from 1 and never again. A version's

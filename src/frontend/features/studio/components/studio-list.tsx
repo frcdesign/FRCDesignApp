@@ -29,17 +29,20 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
+import { useNeedsSignIn } from "../../auth/access-level";
 import { useTeamContextQuery } from "../../teams/queries";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useStudiosQuery } from "../queries";
+import { SignInNotice } from "./sign-in-notice";
 
 const PICTURE_HEIGHT = 200;
 
-/** Your teams' robots, then the examples, then everyone's public ones. */
+/** Your teams' robots, then the examples, then everyone's public ones. Signed out, only the examples. */
 export function StudioList(): ReactNode {
+    const needsSignIn = useNeedsSignIn();
     const studiosQuery = useStudiosQuery();
     const teamsQuery = useTeamContextQuery();
-    if (studiosQuery.isPending || teamsQuery.isPending) {
+    if (studiosQuery.isPending || (teamsQuery.isPending && !needsSignIn)) {
         return <PageLoading title={m.studioLoading()} />;
     }
     if (studiosQuery.isError) {
@@ -69,7 +72,9 @@ export function StudioList(): ReactNode {
                         </Group>
                     )}
                 </Group>
-                {teams.length === 0 ? (
+                {needsSignIn ? (
+                    <SignInNotice title={m.studioSignIn()} />
+                ) : teams.length === 0 ? (
                     <SectionNotice
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.studioNoTeam()}

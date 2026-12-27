@@ -79,7 +79,7 @@ Its parts, checks and one picture are sent, and the files it's read from, which 
 ### Versions
 
 Studio keeps a robot's files, so a team needs no repository. Each publish makes a version, and every one is kept until
-someone deletes it. To work on a robot that's there:
+someone deletes it. Major work goes in a [proposal](#proposals) first. For anything else on a robot that's there:
 
 1. `robot pull <robot> --out <folder>` writes its files, and answers which `file` is the robot. Pull again before each new piece
    of work, since a teammate may have published.
@@ -108,9 +108,14 @@ someone deletes it. To work on a robot that's there:
 ## Proposals
 
 A proposal is a copy of a robot that an idea is modeled in. The robot stays as it is while the team looks at the idea, comments
-on it and has it changed, until they merge it or close it. Make one when a comment's `type` is `proposal`, when someone
-asks for one, or when an `idea` is too big to weigh up in words: a new mechanism, a different one, or another layout. A small,
-clear change doesn't need one.
+on it and has it changed, until they merge it or close it. Make one when:
+
+- a comment's `type` is `proposal`, or someone asks for one;
+- the work is major, whoever thought of it: a redesign, a new or different mechanism, or another layout. An `idea` that's too
+  big to weigh up in words is one too.
+
+Then wait for a person to approve it, and don't make the change on the robot meanwhile. Skip the proposal only for a robot at an
+early stage, or when they've said clearly what to build. A small, clear change doesn't need one.
 
 1. `robot propose <robot> "Climber on the back" --note "<what it's for, what it gains and costs>"` makes it, and writes its files to
    `proposals/<id>/`. Add `--for <comment>` if a comment asked for it. It answers with the `proposal`'s id, its `url` and the
@@ -170,7 +175,7 @@ wait for you as `needReply`. After a person says they've left some, and before y
 | `question` | To understand         | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense |
 | `idea`     | To weigh something up | Say what it gains and costs, and give ways to go. Change nothing until they choose       |
 | `proposal` | To see an idea        | Model it apart from the design, as under Proposals. They decide on it                    |
-| `change`   | The design different  | Make it, if it's clear and you're sure. If not, propose, and leave it open               |
+| `change`   | The design different  | Make it, if it's clear and you're sure. If it's major, make a proposal first             |
 
 **Leave a comment open unless you're sure.** Resolve only a `change` that was clear, that you made, and that `check` agrees with:
 `assembly reply <file> <id> "<what you changed, by how much, and why that works>" --resolve`. Otherwise leave the design as it is
@@ -178,7 +183,8 @@ and reply without `--resolve`:
 
 - **More than one good way**: give each as an `--option`, 2 to 4 of them, with what it gains and costs. Say in the reply which
   you'd pick and why. They pick one in the viewer, and say why.
-- **One way, but you're not sure**: propose it. Say what you'd change, what it does to the rest, and what you're unsure of.
+- **It's major, and they haven't said clearly what to build**: make a proposal with `--for`, and reply with where to see it.
+- **One way, but you're not sure**: suggest it. Say what you'd change, what it does to the rest, and what you're unsure of.
 - **You'd advise against it**: say why, and what you'd do instead.
 - **You can't tell what they want**: ask.
 

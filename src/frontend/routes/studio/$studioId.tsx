@@ -9,6 +9,7 @@ import {
     PageNotice
 } from "../../components/app-notice";
 import { HostedRobot } from "../../features/studio/components/hosted-robot";
+import { SignInNotice } from "../../features/studio/components/sign-in-notice";
 import { useStudioQuery } from "../../features/studio/queries";
 import { AppError } from "../../lib/errors";
 import { IconSize } from "../../lib/style-constants";
@@ -44,6 +45,12 @@ function RobotPage(): ReactNode {
         return <PageLoading title={m.studioRobotLoading()} />;
     }
     const { error } = studioQuery;
+    if (
+        error instanceof AppError &&
+        error.body.kind === ApiErrorKind.SIGN_IN_REQUIRED
+    ) {
+        return <SignInNotice title={m.studioSignInRobot()} isPage />;
+    }
     if (error instanceof AppError && error.body.kind === ApiErrorKind.HANDLED) {
         return (
             <PageNotice
