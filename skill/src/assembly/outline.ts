@@ -877,6 +877,8 @@ interface Ribbed {
     tab: number;
     rib: number;
     corner: number;
+    /** What's left around each hole, where that isn't round. */
+    tabs?: Point[][];
 }
 
 /** What pockets a plate leaves room for: its edges, and what's around its holes and under its motors. */
@@ -981,7 +983,31 @@ export function squarePockets(plate: Ribbed & { spacing: number }): Point[][] {
                 : at(u, v - away[1]);
         return [strapped(at(u, v), nearest, size)];
     });
-    return between(plate, [...ribs, ...arms]);
+    // Cut off along a rib that already leaves enough beside the hole, rather than bulging past it
+    const tabs = holes.map(({ center, radius }) => {
+        const size = radius + plate.tab;
+        const enough = radius + plate.tab / 2;
+        const off = [center[0] - middle[0], center[1] - middle[1]];
+        const along = ways.map(([x, y]) => off[0] * x + off[1] * y);
+        const limits = along.map((each, i) => {
+            const away = offLine(each - shift[i], spacing);
+            if (Math.abs(away) > rib / 2) return [-size, size];
+            const [low, high] = [-rib / 2 - away, rib / 2 - away];
+            return [
+                -low >= enough ? Math.max(low, -size) : -size,
+                high >= enough ? Math.min(high, size) : size
+            ];
+        });
+        return coarse([0, 0], size).map((point): Point => {
+            const [u, v] = ways.map(([x, y], i) => {
+                const [low, high] = limits[i];
+                const reach = point[0] * x + point[1] * y;
+                return Math.min(high, Math.max(low, reach));
+            });
+            return at(along[0] + u, along[1] + v);
+        });
+    });
+    return between({ ...plate, tabs }, [...ribs, ...arms]);
 }
 
 /** Pockets smaller than this many times their corner's square aren't worth cutting. */
@@ -1337,15 +1363,20 @@ function longestJoin(
 
 /** The gaps in a plate between ribs, a wall along its edges, and a tab around each hole. */
 function between(
-    { loops, holes, wall, tab, rib, corner }: Ribbed,
+    {
+        loops,
+        holes,
+        wall,
+        tab,
+        rib,
+        corner,
+        tabs = holes.map(({ center, radius }) => coarse(center, radius + tab))
+    }: Ribbed,
     ribs: readonly Point[][]
 ): Point[][] {
     const [outline, ...cutouts] = loops;
     const walls = loops.flatMap((loop) =>
         sidesOf(loop).map(([a, b]) => strapped(a, b, wall))
-    );
-    const tabs = holes.map(({ center, radius }) =>
-        coarse(center, radius + tab)
     );
     const solid = [...ribs, ...walls, ...tabs];
     for (let tries = 0; ; tries++) {

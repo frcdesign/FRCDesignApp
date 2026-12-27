@@ -33,7 +33,14 @@ import { posedMesh } from "./posed-mesh.ts";
 import type { SceneUpdate } from "./scene.ts";
 import type { PlacedComment } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
-import { isInside, trussOf, trussPockets } from "./outline.ts";
+import {
+    areaOf,
+    isInside,
+    squarePockets,
+    trussOf,
+    trussPockets
+} from "./outline.ts";
+import type { Point } from "./footprint.ts";
 import { overlap, overlaps } from "./overlap.ts";
 import { type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
@@ -2630,6 +2637,37 @@ describe("cutting stock", () => {
         expect(plugs(end({ Plug }))).toEqual([]);
     });
 
+    it("asks for screws from a plug into its tube and what it's against", () => {
+        const plugs = (parts: object) =>
+            found({
+                Rail: rail(),
+                Plug: {
+                    part: "tubePlugs/tubePlug",
+                    choices: {
+                        vendor: "WCP",
+                        dimensions: "TUBE_2X1",
+                        wall: "WALL_1_8"
+                    },
+                    on: "Rail.end",
+                    turn: 90
+                },
+                End: plate({
+                    at: [10, -2, -1],
+                    zAxis: [1, 0, 0],
+                    xAxis: [0, 1, 0],
+                    holes: { plug: { at: [2, 1], diameter: 0.201 } }
+                }),
+                ...parts
+            }).filter((each) => each.startsWith("loose-plug"));
+        const Side = screw("IN_0_5", "Rail.top1#19");
+        const Across = screw("IN_0_5", "End.plug");
+        const loose = ["loose-plug Plug Rail"];
+        expect(plugs({})).toEqual(loose);
+        expect(plugs({ Across })).toEqual(loose);
+        expect(plugs({ Side })).toEqual(loose);
+        expect(plugs({ Side, Across })).toEqual([]);
+    });
+
     it("cuts HXL tube, which fits what's made for its bore", () => {
         const { parts } = load({
             Tube: { shape: "shaft", stock: "WCP-2063", length: 47 }
@@ -3279,6 +3317,35 @@ describe("parts the operations make", () => {
         const diagonal = mass({ lighten: squares }) / mass({});
         expect(diagonal).toBeGreaterThan(0.3);
         expect(diagonal).toBeLessThan(0.8);
+        // A tab doesn't bulge past a rib that leaves enough beside its hole
+        const along = Math.SQRT1_2 + 0.02;
+        const pockets = squarePockets({
+            loops: [
+                [
+                    [-6, -6],
+                    [6, -6],
+                    [6, 6],
+                    [-6, 6]
+                ]
+            ],
+            holes: [{ center: [along, along], radius: 0.06 }],
+            wall: 0.4,
+            tab: 0.2,
+            rib: 0.4,
+            corner: 0.125,
+            spacing: 2
+        });
+        expect(pockets.length).toBeGreaterThan(10);
+        const isConvex = (loop: Point[]) =>
+            loop.every((b, i) => {
+                const a = loop.at(i - 1)!;
+                const c = loop[(i + 1) % loop.length];
+                const turn =
+                    (b[0] - a[0]) * (c[1] - b[1]) -
+                    (b[1] - a[1]) * (c[0] - b[0]);
+                return turn * areaOf(loop) > -1e-9;
+            });
+        expect(pockets.every(isConvex)).toBe(true);
         // One of its walls cuts a pocket right at its corner
         const pivot = {
             outline: [

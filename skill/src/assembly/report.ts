@@ -23,6 +23,7 @@ export type CheckId =
     | "imu"
     | "loose-nut"
     | "loose-part"
+    | "loose-plug"
     | "mass"
     | "motor-controller"
     | "origin"
