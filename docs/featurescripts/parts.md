@@ -23,12 +23,13 @@ frontend = "frcdesignlib-fasteners"
 ```
 
 Each set names its own frontend document, as each of FRCDesignLib's and ConfigLib's part families is a document of its
-own; a set without one can be built, but not released. Two sets can
+own: the group its parts belong in. See [Choosing its group](#choosing-its-group). Two sets can
 share a folder, its Feature Studio and its tables, each configuring its own Part Studios for its own frontend: FRC's
 fasteners and FTC's (`ftcFasteners`, released into ConfigLib's fasteners document) build the same features, each
 offering its own sizes. A set can also take some of a folder's studios: the retainers (`retainers` and
 `ftcRetainers`) are the fasteners' Retention ring studio alone, released into the shafts documents, and `camFollowers` the hardware's Cam
-follower studio alone, released into the bearings document. Each then names its
+follower studio alone, released into the bearings document. `electronics` and `sensors` split one folder's devices
+between two documents. Each then names its
 definition, since a set otherwise takes every definition in its folder:
 
 ```toml
@@ -48,6 +49,30 @@ npm run fs -- publish fasteners                       # on main: version the fro
 npm run fs -- configuration <url>                     # print a Part Studio's configuration as Onshape stores it
 npm run fs -- features <url>                          # print its features as Onshape stores them, namespaces and all
 ```
+
+### Choosing its group
+
+Every part set names a `frontend` from the start, before it's ever released: naming one releases nothing, and a test
+fails without it. It also lets a Preview build the set. `fs.toml` lists every group of FRCDesignLib (`frcdesignlib-*`)
+and ConfigLib (`configlib-*`), between two markers.
+
+1. Find the parts it replaces, or the nearest ones, in the library. `npm run fs -- cots 'shaft collar'` (with
+   `--library config` for FTC's) prints each part's group in brackets.
+2. Name that group's document. FTC's sets go in ConfigLib, and the rest in FRCDesignLib. Block models go in Block Models,
+   whatever they're of.
+3. Where its studios belong in different groups, make a set for each, sharing the folder. Where one studio's parts do,
+   keep them together, in the group that holds most of them.
+
+If no group fits, ask. If the library has a new group that `fs.toml` doesn't, list them again:
+
+```
+npm run fs -- libraries            # list the groups in fs.toml again
+npm run fs -- libraries --dry-run  # only say what's new
+```
+
+It reads FRCDesign's public API, never Onshape (see [Researching COTS parts](cots-research.md#frcdesigns-api)). A
+document keeps the name it has in `fs.toml`, even when its group is renamed. It stops, changing nothing, if a set's document
+is no longer a group.
 
 The folder holds:
 

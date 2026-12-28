@@ -12,9 +12,8 @@ in one Part Studio whose configuration sets every parameter. Files:
   `wheelGeometry.fs`.
 - `lib/`: each kind's models and their dimensions (`lib/kinds.ts`).
 
-Unreleased. It's a part set (`[parts.wheels]`, see docs/featurescripts/parts.md) with no frontend document yet: build
-it, or release it to a library, to try it. Its Part Studio, Wheel, is built from its definition's `STUDIOS`, never by
-hand.
+Unreleased. It's a part set (`[parts.wheels]`, see docs/featurescripts/parts.md), for FRCDesignLib's Wheels. Its Part
+Studio, Wheel, is built from its definition's `STUDIOS`, never by hand.
 
 So far it holds these wheels from FRCDesign's Wheels document, less VEX's. Issues found lists the rest. From the
 Compliant Wheels folder:

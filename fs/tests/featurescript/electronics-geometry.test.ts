@@ -4,7 +4,8 @@
  */
 
 import { beforeAll, expect, it } from "vitest";
-import { DEVICES, STUDIOS } from "../../../featurescripts/electronics/electronicTables.ts";
+import { CONTROL_DEVICES, SENSORS, STUDIOS } from "../../../featurescripts/electronics/electronicTables.ts";
+import * as SENSOR_SET from "../../../featurescripts/electronics/sensorTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { build, configuration, partSetStudios } from "../../src/cli/render.ts";
 import { toPlain, type GeometryModel } from "../../src/eval/geometry.ts";
@@ -12,14 +13,17 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
+const DEVICES = [...CONTROL_DEVICES, ...SENSORS];
 const BUILT = new Map<string, GeometryModel>();
 
 beforeAll(async () => {
     const config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     const evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    for (const ref of await partSetStudios(config, "electronics")) {
-        BUILT.set(ref.studio.name, build(evaluator, ref, configuration(ref.studio, {})));
+    for (const set of ["electronics", "sensors"]) {
+        for (const ref of await partSetStudios(config, set)) {
+            BUILT.set(ref.studio.name, build(evaluator, ref, configuration(ref.studio, {})));
+        }
     }
 }, 180_000);
 
@@ -162,7 +166,7 @@ const MEASURED: Record<string, Measured> = {
 
 it("measures every device", () => {
     expect([...BUILT.keys()].sort()).toEqual(Object.keys(MEASURED).sort());
-    expect(Object.keys(STUDIOS).sort()).toEqual(Object.keys(MEASURED).sort());
+    expect(Object.keys({ ...STUDIOS, ...SENSOR_SET.STUDIOS }).sort()).toEqual(Object.keys(MEASURED).sort());
 });
 
 it.each(DEVICES.map((device) => [device.name, device] as const))("%s is one solid with its size, holes and properties", (_, device) => {
@@ -196,9 +200,9 @@ it.each(DEVICES.map((device) => [device.name, device] as const))("%s is one soli
     expect(property("MASS_OVERRIDE")).toBeCloseTo(device.mass, 6);
 });
 
-const SENSORS = DEVICES.filter(({ role }) => role === "sensor");
+const BEAMS = SENSORS.filter(({ role }) => role === "sensor");
 
-it.each(SENSORS.map((device) => [device.name, device] as const))("%s has a mate connector on its beam", (_, device) => {
+it.each(BEAMS.map((device) => [device.name, device] as const))("%s has a mate connector on its beam", (_, device) => {
     const model = BUILT.get(device.studio)!;
     const { from, along } = MEASURED[device.studio]!.beam!;
     const connectors = model.mateConnectors().filter(({ createdBy }) => createdBy.at(-1) === "beam");

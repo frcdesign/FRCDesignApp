@@ -7,7 +7,8 @@ part built from its vendor's drawing or CAD. So far it's what WCP sells for HXL,
 Files: `shaftHardware.fs` (the features), `shaftHardwareTables.ts` (the catalog and its dimensions: the enums and data in
 `shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`).
 
-Unreleased. It's a part set (`[parts.shaftHardware]`, see docs/featurescripts/parts.md), with no frontend document yet.
+Unreleased. It's a part set (`[parts.shaftHardware]`, see docs/featurescripts/parts.md), for
+FRCDesignLib's Shaft & Bearing Accessories.
 
 | Studio | Feature | Inputs after Vendor |
 | --- | --- | --- |

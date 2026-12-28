@@ -7,7 +7,8 @@ it's The Thrifty Bot's: its plates, gussets, chain attachment, cable pulleys and
 `elevatorHardware.fs` (the feature), `elevatorHardwareTables.ts` (the catalog: the enums and data in
 `elevatorHardwareTables.gen.fs`, the Part Studio's configurations, and FRCDesign's manifest `elevatorHardware.gen.json`).
 
-Unreleased. It's a part set (`[parts.elevatorHardware]`, see docs/featurescripts/parts.md), with no frontend document yet.
+Unreleased. It's a part set (`[parts.elevatorHardware]`, see docs/featurescripts/parts.md), for
+FRCDesignLib's Linear Mechanism Components.
 
 The configuration asks Vendor, hidden until another vendor joins, then Type.
 

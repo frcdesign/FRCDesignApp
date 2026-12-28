@@ -12,7 +12,8 @@ and releases features. Every command takes `--help`. For tests and the evaluator
   Enterprise document, holds copies of what's pushed to it (`fs push NAME --to DOC`, see
   [Pushing to another backend](#pushing-to-another-backend)) and part sets built there (`fs build SET --to DOC`).
 - **frontend**: user facing. Releases go there, numbered, from the main branch: FeatureScripts' to `frontend` in `fs.toml`, and each
-  part set's to its own (`[parts.<set>] frontend`): FRCDesignLib's and ConfigLib's documents, one per part set.
+  part set's to its own (`[parts.<set>] frontend`): FRCDesignLib's and ConfigLib's documents, one per group,
+  which `fs libraries` lists (see [parts.md](parts.md#choosing-its-group)).
 
 ```toml
 backend = "backend"     # the backend synced with featurescripts/

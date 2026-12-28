@@ -7,7 +7,8 @@ The Thrifty Bot's chain turnbuckles, each one part, built from a few dimensions 
 Files: `tensioners.fs` (the feature), `tensionerTables.ts` (the catalog and its dimensions: the enums and data in
 `tensionerTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `tensioners.gen.json`).
 
-Unreleased. It's a part set (`[parts.tensioners]`, see docs/featurescripts/parts.md), with no frontend document yet.
+Unreleased. It's a part set (`[parts.tensioners]`, see docs/featurescripts/parts.md), for FRCDesignLib's
+Sprockets & Chain Accessories.
 
 ## Strings
 

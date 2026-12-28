@@ -48,33 +48,139 @@ keys = "FRCDESIGN"
 role = "frontend"
 url = "https://cad.onshape.com/documents/9cffa92db8b62219498f89af/w/06b332ccabc9d2e0aa0abf88"
 
-[documents.frcdesignlib-fasteners]   # FRCDesignLib's fasteners
+# Library groups: written by `fs libraries`, not by hand
+[documents.frcdesignlib-block-models]   # FRCDesignLib's Block Models
+role = "frontend"
+url = "https://cad.onshape.com/documents/5e3874e07384706ec3840340"
+
+[documents.frcdesignlib-fasteners]   # FRCDesignLib's Fasteners
 role = "frontend"
 url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
 
-[documents.configlib-fasteners]   # ConfigLib's (FTC's) fasteners
-role = "frontend"
-url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
-
-[documents.frcdesignlib-bearings]   # FRCDesignLib's bearings and bushings
+[documents.frcdesignlib-bearings]   # FRCDesignLib's Bearings & Bushings
 role = "frontend"
 url = "https://cad.onshape.com/documents/836cd26e60025118646fa104"
 
-[documents.frcdesignlib-shafts]   # FRCDesignLib's shaft and bearing accessories
+[documents.frcdesignlib-gears]   # FRCDesignLib's Gears
 role = "frontend"
-url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
-
-[documents.configlib-shafts]   # ConfigLib's (FTC's) shafts, collars and bearings
-role = "frontend"
-url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
+url = "https://cad.onshape.com/documents/8ca1bcd2ce433ef31ae559db"
 
 [documents.frcdesignlib-pulleys]   # FRCDesignLib's Pulleys & Belt Accessories
 role = "frontend"
 url = "https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe"
 
-[documents.configlib-pulleys]   # ConfigLib's (FTC's) Pulleys & Sprockets
+[documents.frcdesignlib-sprockets]   # FRCDesignLib's Sprockets & Chain Accessories
+role = "frontend"
+url = "https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae"
+
+[documents.frcdesignlib-wheels]   # FRCDesignLib's Wheels
+role = "frontend"
+url = "https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2"
+
+[documents.frcdesignlib-gearboxes]   # FRCDesignLib's Gearboxes
+role = "frontend"
+url = "https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa"
+
+[documents.frcdesignlib-spacers]   # FRCDesignLib's Spacers & Standoffs
+role = "frontend"
+url = "https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785"
+
+[documents.frcdesignlib-shafts]   # FRCDesignLib's Shaft & Bearing Accessories
+role = "frontend"
+url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
+
+[documents.frcdesignlib-control-system]   # FRCDesignLib's Control System
+role = "frontend"
+url = "https://cad.onshape.com/documents/913294293c53429a987b0e72"
+
+[documents.frcdesignlib-sensors]   # FRCDesignLib's Sensors & Cameras
+role = "frontend"
+url = "https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b"
+
+[documents.frcdesignlib-motors]   # FRCDesignLib's Motors & Servos
+role = "frontend"
+url = "https://cad.onshape.com/documents/1e490f667f2060acc06d66b0"
+
+[documents.frcdesignlib-pneumatics]   # FRCDesignLib's Pneumatics
+role = "frontend"
+url = "https://cad.onshape.com/documents/b03982302b9bdf74a4b349e0"
+
+[documents.frcdesignlib-structure]   # FRCDesignLib's Structure
+role = "frontend"
+url = "https://cad.onshape.com/documents/b0e317da377b0565c96fc265"
+
+[documents.frcdesignlib-extrusions]   # FRCDesignLib's Extrusions & Shafts
+role = "frontend"
+url = "https://cad.onshape.com/documents/360f7941a43b138116bd29b6"
+
+[documents.frcdesignlib-swerve]   # FRCDesignLib's Swerve
+role = "frontend"
+url = "https://cad.onshape.com/documents/698e922b5304f1d6a2b06339"
+
+[documents.frcdesignlib-linear-mechanism-components]   # FRCDesignLib's Linear Mechanism Components
+role = "frontend"
+url = "https://cad.onshape.com/documents/f984b6b78196881d9906e72e"
+
+[documents.frcdesignlib-bumper-mounting]   # FRCDesignLib's Bumper Mounting
+role = "frontend"
+url = "https://cad.onshape.com/documents/c559dc1b8f5457e1ea9357b1"
+
+[documents.frcdesignlib-useful-3d-prints]   # FRCDesignLib's Useful 3D Prints
+role = "frontend"
+url = "https://cad.onshape.com/documents/ce38cca4e9fd4690c009c6d1"
+
+[documents.frcdesignlib-game-elements]   # FRCDesignLib's Game Elements
+role = "frontend"
+url = "https://cad.onshape.com/documents/6535fdc0dcac8f323c608865"
+
+[documents.frcdesignlib-krayoncad]   # FRCDesignLib's KrayonCAD
+role = "frontend"
+url = "https://cad.onshape.com/documents/3b1327a7833c100083f0c653"
+
+[documents.configlib-fasteners]   # ConfigLib's Fasteners & Hardware
+role = "frontend"
+url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
+
+[documents.configlib-standoffs]   # ConfigLib's Standoffs, Spacers, & Beams
+role = "frontend"
+url = "https://cad.onshape.com/documents/c35c5483f4a0608a90dbbef3"
+
+[documents.configlib-shafts]   # ConfigLib's Shafts & Collars & Bearings
+role = "frontend"
+url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
+
+[documents.configlib-pulleys]   # ConfigLib's Pulleys & Sprockets
 role = "frontend"
 url = "https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c"
+
+[documents.configlib-gears]   # ConfigLib's Gears & Gearboxes
+role = "frontend"
+url = "https://cad.onshape.com/documents/f01abb325fb036370240bc19"
+
+[documents.configlib-structure]   # ConfigLib's Structure
+role = "frontend"
+url = "https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a"
+
+[documents.configlib-wheels]   # ConfigLib's Wheels
+role = "frontend"
+url = "https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff"
+
+[documents.configlib-linear-motion]   # ConfigLib's Linear Motion
+role = "frontend"
+url = "https://cad.onshape.com/documents/f0a33f10cc168b34761523c1"
+
+[documents.configlib-motors]   # ConfigLib's Motors & Servos
+role = "frontend"
+url = "https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1"
+
+[documents.configlib-electronics]   # ConfigLib's Electronics
+role = "frontend"
+url = "https://cad.onshape.com/documents/a17c3f45387f5824075bd871"
+
+[documents.configlib-misc]   # ConfigLib's Misc
+role = "frontend"
+url = "https://cad.onshape.com/documents/a7be3bdca23f6faec4408ea4"
+# End of library groups
 
 # Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
 # docs/featurescripts/fs-cli.md#holding-a-release).
@@ -83,7 +189,7 @@ bearingHats = "The bearing hats are still being worked on."
 
 # Part sets: Part Studios built from a definition in `folder`, whose FeatureScript is in the backend document but only
 # they use. `fs build SET` builds them there as `<Part> (TEST)`; `fs release SET` releases them into their `frontend`,
-# the document people insert them from (see docs/featurescripts/parts.md)
+# the document people insert them from: the library group its parts belong in (see docs/featurescripts/parts.md)
 [parts.fasteners]
 title = "Fasteners"
 folder = "fasteners"
@@ -154,11 +260,12 @@ folder = "bearingHats"
 definition = "hatTables.ts"
 frontend = "frcdesignlib-shafts"
 
-# Simplified MAXPlanetary and PlanetaryX, modeled after FRCDesignLib's block document. Not released yet, so no frontend.
+# Simplified MAXPlanetary and PlanetaryX, modeled after FRCDesignLib's block document
 [parts.blockPlanetaries]
 title = "Block Planetaries"
 folder = "blockPlanetaries"
 definition = "blockPlanetaryTables.ts"
+frontend = "frcdesignlib-block-models"
 
 # 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
 # the pulleys they go on
@@ -176,48 +283,58 @@ folder = "printedBelts"
 definition = "ftcPrintedBeltTables.ts"
 frontend = "configlib-pulleys"
 
-# Tube plugs from WCP, REV, The Thrifty Bot, Swyft, SDS and Last Anvil. Not released yet: give it its FRCDesignLib
-# document as its frontend.
+# Tube plugs from WCP, REV, The Thrifty Bot, Swyft, SDS and Last Anvil
 [parts.tubePlugs]
 title = "Tube Plugs"
 folder = "tubePlugs"
 definition = "tubePlugTables.ts"
+frontend = "frcdesignlib-structure"
 
-# FRCDesignLib's elevator blocks, each one simplified part. Not released yet: give it its FRCDesignLib
-# document as its frontend.
+# FRCDesignLib's elevator blocks, each one simplified part
 [parts.elevatorBlocks]
 title = "Elevator Blocks"
 folder = "elevatorBlocks"
 definition = "blockTables.ts"
+frontend = "frcdesignlib-linear-mechanism-components"
 
 # What The Thrifty Bot's elevator kits have besides their bearing blocks: plates, gussets, the chain attachment, cable
-# pulleys and the constant force spring. Not released yet: give it its FRCDesignLib document as its frontend.
+# pulleys and the constant force spring
 [parts.elevatorHardware]
 title = "Elevator hardware"
 folder = "elevatorHardware"
 definition = "elevatorHardwareTables.ts"
+frontend = "frcdesignlib-linear-mechanism-components"
 
-# WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles. Not released yet: give it its
-# FRCDesignLib document as its frontend.
+# WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles
 [parts.tensioners]
 title = "Tensioners"
 folder = "tensioners"
 definition = "tensionerTables.ts"
+frontend = "frcdesignlib-sprockets"
 
 # The hubs, stub shafts, shaft collars, spacers and blocks that go on or in a shaft: so far, WCP's for its HXL
-# tube. Not released yet: give it its FRCDesignLib document as its frontend.
+# tube
 [parts.shaftHardware]
 title = "Shaft hardware"
 folder = "shaftHardware"
 definition = "shaftHardwareTables.ts"
+frontend = "frcdesignlib-shafts"
 
-# FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, and
-# its sensors: distance sensors, beam breaks and the Pigeon. Each is one simplified part. Not released yet: give it its
-# FRCDesignLib document as its frontend.
+# FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, each
+# one simplified part
 [parts.electronics]
 title = "Electronics"
 folder = "electronics"
 definition = "electronicTables.ts"
+frontend = "frcdesignlib-control-system"
+
+# FRC's sensors: distance sensors, beam breaks, the through bore encoder and the Pigeon. The electronics' feature and
+# tables, released beside the library's other sensors
+[parts.sensors]
+title = "Sensors"
+folder = "electronics"
+definition = "sensorTables.ts"
+frontend = "frcdesignlib-sensors"
 
 # Custom pulleys, the Custom vendor's: Robot pulley's teeth, with flanges, a bore and bosses to order
 [parts.customPulleys]
@@ -234,11 +351,12 @@ folder = "customPulleys"
 definition = "ftcCustomPulleyTables.ts"
 frontend = "configlib-pulleys"
 
-# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+# WCP's, AndyMark's and REV's spur gears
 [parts.gears]
 title = "Gears"
 folder = "gears"
 definition = "gearTables.ts"
+frontend = "frcdesignlib-gears"
 
 # WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys
 [parts.pulleys]
@@ -247,28 +365,30 @@ folder = "pulleys"
 definition = "pulleyTables.ts"
 frontend = "frcdesignlib-pulleys"
 
-# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
-# document as its frontend.
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets
 [parts.sprockets]
 title = "Sprockets"
 folder = "sprockets"
 definition = "sprocketTables.ts"
+frontend = "frcdesignlib-sprockets"
 
-# Wheels from WCP, AndyMark, REV, The Thrifty Bot, SDS and Swyft. Not released yet: give it its FRCDesignLib document as
-# its frontend.
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot, SDS and Swyft
 [parts.wheels]
 title = "Wheels"
 folder = "wheels"
 definition = "wheelTables.ts"
+frontend = "frcdesignlib-wheels"
 
 # FRC's motors as low-detail blocks, for block CAD: the block planetaries and swerves build theirs from the same function
 [parts.blockMotors]
 title = "Block Motors"
 folder = "blockMotors"
 definition = "blockMotorTables.ts"
+frontend = "frcdesignlib-block-models"
 
 # Vendors' swerve modules as low-detail blocks, for block CAD, their motors built by the block motors' function
 [parts.blockSwerves]
 title = "Block Swerves"
 folder = "blockSwerves"
 definition = "blockSwerveTables.ts"
+frontend = "frcdesignlib-block-models"

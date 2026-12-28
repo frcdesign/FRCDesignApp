@@ -22,13 +22,16 @@ adding if it's cheap to, and a handful usually isn't. Configuration usage says w
 the default), and which to leave out. The part numbers (with names and vendor links) FRCDesign's configurations
 carry are a good starting point, but check them against the vendor (below): some are out of date.
 
-FRCDesign's API (`https://app.frcdesign.org/api`; see `fs/src/cli/cots.ts`), in case `fs cots` doesn't show what you
-need. These work without signing in; `{date}`s are like `2026-01-31`:
+### FRCDesign's API
+
+`fs cots` and `fs libraries` read it (`https://app.frcdesign.org/api`; see `fs/src/cli/cots.ts` and `library-groups.ts`),
+and you can too, for what they don't show. It's production's: ask one thing at a time, above all of
+its analytics, which read a lot. These work without signing in; `{date}`s are like `2026-01-31`:
 
 | Endpoint | Returns |
 | --- | --- |
 | `/library-version/library/{library}` | The library's version, which the data below is cached by |
-| `/library-data/library/{library}?v={version}` | Its groups and parts ("insertables": each part's id, its Onshape document, version, and element, its name, group, and vendors) |
+| `/library-data/library/{library}?v={version}` | Its groups (`groupOrder`, their ids in order, and `groups`: each one's name and its Onshape document, `documentId`) and parts ("insertables": each part's id, its Onshape document, version, and element, its name, group, and vendors) |
 | `/configuration/insertable/{insertable id}?v={version}` | A part's configuration: its `parameters` (each enum's options, by id and name, and `optionConditions` saying when options show), and its `records`: part numbers, names, and vendor links, each for a `configurationKey` like `List_l2QKrmBsSfWUeG=_2__x_1__x_0_125_;List_42mcINAxohfhAK=Top` (parameter id = option id, for the options not left at their defaults) |
 | `/analytics/parts/library/{library}?from={date}&to={date}` | How often each part was inserted |
 | `/analytics/insertable/library/{library}/element/{element id}?from=...&to=...` | How often each of a part's configuration options was chosen |

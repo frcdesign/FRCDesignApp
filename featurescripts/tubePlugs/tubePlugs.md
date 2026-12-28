@@ -7,8 +7,8 @@ configuration sets every parameter. It offers WCP's, REV's, The Thrifty Bot's, S
 for the end of box tube. Files: `tubePlugs.fs` (the feature), `tubePlugTables.ts` (the catalog: the enums and data in
 `tubePlugTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `tubePlugs.gen.json`).
 
-Unreleased. It's a part set (`[parts.tubePlugs]`, see docs/featurescripts/parts.md), its Part Studio, Tube Plug, built
-from its definition's `STUDIOS`, never by hand.
+Unreleased. It's a part set (`[parts.tubePlugs]`, see docs/featurescripts/parts.md), for FRCDesignLib's Structure. Its
+Part Studio, Tube Plug, is built from its definition's `STUDIOS`, never by hand.
 
 ## Strings
 

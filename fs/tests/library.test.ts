@@ -2,7 +2,10 @@
 
 import { describe, expect, it } from "vitest";
 import { boreNamed, products } from "../src/cli/library-products.ts";
+import { END, START, libraryGroups, setsWithoutGroup, withGroups } from "../src/cli/library-groups.ts";
 import { type LibraryPart, product, records } from "../src/cli/library.ts";
+import { loadConfig } from "../src/cli/config.ts";
+import { nodeFiles } from "../src/util/node-files.ts";
 
 const PARTS: Record<string, LibraryPart> = {
     "NEO Brushless Motor": {
@@ -98,5 +101,56 @@ describe("library", () => {
             ["TTB", "TTB-0002", { List_teeth: "_18t", Flag: "false" }]
         ]);
         expect([boreNamed('1/2" Rounded Hex'), boreNamed("8mm Keyed"), boreNamed("Unknown")]).toEqual(['1/2" Hex', "8mm CIM/NEO", undefined]);
+    });
+});
+
+describe("library groups", () => {
+    const groups = (named: Record<string, string>) => ({
+        groupOrder: Object.keys(named),
+        groups: Object.fromEntries(Object.entries(named).map(([documentId, name]) => [documentId, { name, documentId }]))
+    });
+    const library: Record<string, unknown> = {
+        "/library-version/library/frc-design-lib": { version: 3 },
+        "/library-data/library/frc-design-lib": groups({ d1: "Gears", d2: "Sprockets & Chain Accessories", d3: "Shaft & Bearings" }),
+        "/library-version/library/config-lib": { version: 4 },
+        "/library-data/library/config-lib": groups({ d4: "Gears & Gearboxes", d5: "Gears, Custom" })
+    };
+    const session = (answers: Record<string, unknown>) => ({
+        async get(url: string) {
+            const path = url.replace("https://app.frcdesign.org/api", "");
+            return { status: path in answers ? 200 : 500, text: "", json: () => answers[path] };
+        }
+    });
+
+    it("names each group's document after it, and keeps the names it has", async () => {
+        const found = await libraryGroups(new Map([["d3", "frcdesignlib-shafts"]]), session(library));
+        expect(found.map(({ name, documentId }) => [name, documentId])).toEqual([
+            ["frcdesignlib-gears", "d1"],
+            ["frcdesignlib-sprockets", "d2"],
+            ["frcdesignlib-shafts", "d3"],
+            ["configlib-gears", "d4"],
+            ["configlib-gears-custom", "d5"]
+        ]);
+        const toml = withGroups(`before\n${START}\nold\n${END}\nafter\n`, found.slice(0, 1));
+        expect(toml).toBe(
+            `before\n${START}\n[documents.frcdesignlib-gears]   # FRCDesignLib's Gears\nrole = "frontend"\n` +
+                `url = "https://cad.onshape.com/documents/d1"\n${END}\nafter\n`
+        );
+    });
+
+    it("lists nothing when the app fails or answers no groups", async () => {
+        await expect(libraryGroups(new Map(), session({}))).rejects.toThrow(/returned 500/);
+        const empty = { ...library, "/library-data/library/config-lib": groups({}) };
+        await expect(libraryGroups(new Map(), session(empty))).rejects.toThrow(/no groups in ConfigLib/);
+    });
+
+    it("every part set in fs.toml is released into a library group", () => {
+        const config = loadConfig(nodeFiles, process.cwd());
+        const toml = nodeFiles.readText(`${config.root}/fs.toml`);
+        const listed = toml.slice(toml.indexOf(START), toml.indexOf(END));
+        // A new set needs the group its parts belong in: docs/featurescripts/parts.md#choosing-its-group
+        expect(config.parts.filter(({ frontend }) => frontend === null).map(({ name }) => name)).toEqual([]);
+        for (const { name, frontend } of config.parts) expect(listed, name).toContain(`[documents.${frontend!.name}]`);
+        expect(setsWithoutGroup(config, [])).toHaveLength(config.parts.length);
     });
 });

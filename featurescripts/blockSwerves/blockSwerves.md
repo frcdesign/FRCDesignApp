@@ -16,8 +16,8 @@ Files:
 - `sdsShapes.fs`, `sdsAccessories.fs` and `lib/sdsAccessories.ts`: what SDS's modules share.
 - `sdsMk5.fs` and `lib/sdsMk5.ts`: what the MK5i and MK5n share.
 
-It's a part set (`[parts.blockSwerves]`, see docs/featurescripts/parts.md), with no frontend document yet. Motors are
-built by `blockMotors/blockMotor.fs`.
+It's a part set (`[parts.blockSwerves]`, see docs/featurescripts/parts.md), for FRCDesignLib's Block Models. Motors
+are built by `blockMotors/blockMotor.fs`.
 
 Unreleased.
 

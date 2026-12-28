@@ -12,8 +12,8 @@ in one Part Studio whose configuration sets every parameter. Files:
 - `vendor/gear-dimensions.json`: each gear's named dimensions, in inches and degrees, measured once off its vendor's
   model. WCP's drawings are beside it.
 
-Unreleased. It's a part set (`[parts.gears]`, see docs/featurescripts/parts.md) with no frontend document yet: build it,
-or release it to a library, to try it. Its Part Studio, Gear, is built from its definition's `STUDIOS`, never by hand.
+Unreleased. It's a part set (`[parts.gears]`, see docs/featurescripts/parts.md), for FRCDesignLib's Gears. Its Part
+Studio, Gear, is built from its definition's `STUDIOS`, never by hand.
 
 The gears are every spur gear FRCDesignLib's Gears document has of WCP, AndyMark and REV:
 
