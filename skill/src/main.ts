@@ -34,11 +34,13 @@ import {
     replyTo
 } from "./assembly/comments.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
+import { copyCheck, listChecks } from "./assembly/copy-check.ts";
 import { fix } from "./assembly/fix.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
 import { type GuideId, GUIDES } from "./assembly/guides.ts";
+import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
 import { serveViewer } from "./assembly/serve.ts";
@@ -63,6 +65,8 @@ const USAGE = `Usage:
   parts assembly fix <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
+  parts assembly checks
+  parts assembly checks copy <check> --note WHY
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
   parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--force]
@@ -341,9 +345,19 @@ export async function command(
         case "assembly": {
             const [action, path, only, text] = rest;
             if (action === "guide") return guideNamed(path);
+            if (action === "checks") {
+                if (path === undefined) {
+                    return listChecks(library.checks, process.cwd());
+                }
+                if (path !== "copy" || !only) throw new PartsError(USAGE);
+                return copyCheck(library.checks, process.cwd(), {
+                    check: only,
+                    why: values.note
+                });
+            }
             if (!path) throw new PartsError(USAGE);
             checkView(values.view);
-            await loadKernel();
+            await Promise.all([loadKernel(), loadSandbox()]);
             const isDrawn = !MEASURING.includes(action);
             const loader = new Loader(library, { isDrawn });
             if (action === "view") {

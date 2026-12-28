@@ -10,6 +10,7 @@ import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
 import { Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/publish.ts";
+import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
@@ -33,7 +34,7 @@ const root = resolve(import.meta.dirname, "..");
 const inPublic = (path: string) => join(root, "public", path);
 const folder = dirname(inPublic(exampleFilePath("")));
 
-await loadGeometryKernel();
+await Promise.all([loadGeometryKernel(), loadSandbox()]);
 const library = await partLibrary(root, "examples");
 rmSync(folder, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });

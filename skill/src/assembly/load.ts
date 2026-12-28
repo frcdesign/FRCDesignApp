@@ -151,6 +151,8 @@ export interface Part {
 export interface Assembly {
     file: AssemblyFile;
     settings: Settings;
+    /** The library's checks that are scripts. */
+    checks: PartLibrary["checks"];
     /** Every file it was read from. */
     paths: string[];
     libraryVersion: string;
@@ -251,7 +253,9 @@ export class Loader {
         const start = resolve(path);
         const entries = new Map<string, Entry>();
         const settings = readSettings(dirname(start));
-        const paths = settings.path ? [settings.path] : [];
+        const paths = settings.path
+            ? [settings.path, ...settings.scripts.map(({ file }) => file)]
+            : [];
         const file = this.read(start, "", entries, paths, []);
         const poses = [
             "start",
@@ -342,6 +346,7 @@ export class Loader {
         return {
             file,
             settings,
+            checks: this.library.checks,
             paths,
             libraryVersion: this.library.version,
             parts,

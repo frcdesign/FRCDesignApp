@@ -6,6 +6,7 @@ import type * as Brepkit from "brepkit-wasm";
 import { setGeometryKernel } from "../../fs/src/eval/geometry.ts";
 import { answerChecks, checkIn } from "./assembly/checker.ts";
 import { Loader } from "./assembly/load.ts";
+import { loadSandbox } from "./assembly/sandbox.ts";
 import type { PartLibrary } from "./library.ts";
 import { main } from "./main.ts";
 
@@ -30,5 +31,6 @@ const install = () => ({
 
 if (parentPort) {
     loadKernel();
+    await loadSandbox();
     answerChecks(new Loader(library(), { isDrawn: false }), parentPort);
 } else process.exitCode = await main(process.argv.slice(2), install);

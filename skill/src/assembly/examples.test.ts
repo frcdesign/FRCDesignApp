@@ -4,6 +4,7 @@ import { beforeAll, expect, it } from "vitest";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check } from "./checks.ts";
+import { loadSandbox } from "./sandbox.ts";
 import { Loader } from "./load.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -14,7 +15,8 @@ let loader: Loader;
 beforeAll(async () => {
     const [library] = await Promise.all([
         partLibrary(ROOT, "test"),
-        loadGeometryKernel()
+        loadGeometryKernel(),
+        loadSandbox()
     ]);
     // As the check command loads them
     loader = new Loader(library, { isDrawn: false });

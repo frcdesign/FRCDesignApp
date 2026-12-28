@@ -22,8 +22,8 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   it's told to with `--force`.
 - What `parts.mjs` takes and answers is public: people's designs and scripts
   hold its part ids, input and option ids, and JSON fields. Add to them, but
-  never rename or remove one. Assembly files are public too
-  ([assemblies.md](./assemblies.md)).
+  never rename or remove one. Assembly files, and what a team's checks can read, are
+  public too ([assemblies.md](./assemblies.md)).
 - Lengths it answers are in millimeters, in the STEP file's own axes, and a
   field's name says its unit.
 - A choice is honored or refused, never ignored, and every input left at its

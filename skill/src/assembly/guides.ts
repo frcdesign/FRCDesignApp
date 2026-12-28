@@ -179,9 +179,7 @@ export const GUIDES: Record<GuideId, Guide> = {
 const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "arm-drive": "arm-drives",
     "arm-encoder": "arm-drives",
-    balance: "simple",
     battery: "electronics",
-    "bearing-retention": "bearings",
     "crush-block": "tubes",
     "custom-tube": "tubes",
     imu: "electronics",

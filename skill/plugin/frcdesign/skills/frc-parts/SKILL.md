@@ -45,6 +45,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
+| `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one       |
 | `assembly show <file>`             | A picture of it, and where each part is                           |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                       |
 | `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
@@ -87,6 +88,9 @@ change. Divide a robot into its mechanisms, such as a drivetrain, bumpers, intak
 of them. Its checks also give design advice, so don't wait for a finished design to run them. A rough idea can start as plain boxes, and turn into real parts one at a time. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open. Always answer a question someone left there.
+
+A team can write checks of its own, change ours and turn them off: read [references/checks.md](references/checks.md) before you
+touch one. That's the team's decision, never a way to make a finding go away.
 
 ### Propose major work first
 

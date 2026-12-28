@@ -1,75 +1,81 @@
 /** What's found wrong with an assembly, and what it adds up to. A leaf: the viewer reads it too. */
 
-import type { GuideId } from "./guides.ts";
+import type { Guide, GuideId } from "./guides.ts";
 
-export type CheckId =
-    | "accept"
-    | "arm-drive"
-    | "arm-encoder"
-    | "balance"
-    | "battery"
-    | "bearing-fit"
-    | "bearing-retention"
-    | "bumper-gap"
-    | "chain-run"
-    | "crush-block"
-    | "custom-tube"
-    | "defaults"
-    | "discontinued"
-    | "electronics"
-    | "energy-chain"
-    | "game-piece"
-    | "gear-spacing"
-    | "hole-edge"
-    | "hole-size"
-    | "imu"
-    | "loose-nut"
-    | "loose-part"
-    | "loose-plug"
-    | "no-mechanism"
-    | "mass"
-    | "motor-controller"
-    | "nut-side"
-    | "origin"
-    | "outside-frame"
-    | "overlap"
-    | "paired-collars"
-    | "piece-sensor"
-    | "plate-dips"
-    | "plate-flimsy"
-    | "plate-motor"
-    | "plate-pockets"
-    | "plate-joins"
-    | "plate-round"
-    | "plate-rib"
-    | "plate-size"
-    | "motor-bore"
-    | "motor-spacer"
-    | "print-bore"
-    | "print-flange"
-    | "print-gearbox"
-    | "print-teeth"
-    | "reach"
-    | "run-fit"
-    | "screw-hold"
-    | "screw-length"
-    | "single-screw"
-    | "shaft-slide"
-    | "sharp-corner"
-    | "shop"
-    | "size"
-    | "long-shaft"
-    | "tapped-plate"
-    | "tensioner-place"
-    | "thin-jackshaft"
-    | "thread"
-    | "through-screw"
-    | "tool-access"
-    | "tube-plug"
-    | "uneven-edge"
-    | "upright-electronics"
-    | "wire-room"
-    | "wiring";
+/** Every check of ours. Files and scripts name them, so one is only ever retired, in `skill/checks/retired.json`. */
+export const CHECK_IDS = [
+    "accept",
+    "arm-drive",
+    "arm-encoder",
+    "balance",
+    "battery",
+    "bearing-fit",
+    "bearing-retention",
+    "bumper-gap",
+    "chain-run",
+    "check-script",
+    "crush-block",
+    "custom-tube",
+    "defaults",
+    "discontinued",
+    "electronics",
+    "energy-chain",
+    "game-piece",
+    "gear-spacing",
+    "hole-edge",
+    "hole-size",
+    "imu",
+    "long-shaft",
+    "loose-nut",
+    "loose-part",
+    "loose-plug",
+    "mass",
+    "motor-bore",
+    "motor-controller",
+    "motor-spacer",
+    "no-mechanism",
+    "nut-side",
+    "origin",
+    "outside-frame",
+    "overlap",
+    "paired-collars",
+    "piece-sensor",
+    "plate-dips",
+    "plate-flimsy",
+    "plate-joins",
+    "plate-motor",
+    "plate-pockets",
+    "plate-rib",
+    "plate-round",
+    "plate-size",
+    "print-bore",
+    "print-flange",
+    "print-gearbox",
+    "print-teeth",
+    "reach",
+    "run-fit",
+    "screw-hold",
+    "screw-length",
+    "shaft-slide",
+    "sharp-corner",
+    "shop",
+    "single-screw",
+    "size",
+    "tapped-plate",
+    "tensioner-place",
+    "thin-jackshaft",
+    "thread",
+    "through-screw",
+    "tool-access",
+    "tube-plug",
+    "uneven-edge",
+    "upright-electronics",
+    "wire-room",
+    "wiring"
+] as const;
+export type CheckId = (typeof CHECK_IDS)[number];
+/** One of ours, or a team's own by its file's name. */
+export type CheckName = CheckId | `team/${string}`;
 
 /** What `assembly fix` changes in a file to settle a finding. */
 export interface Change {
@@ -84,7 +90,7 @@ export interface Change {
 }
 
 export interface Finding {
-    check: CheckId;
+    check: CheckName;
     /**
      * An error won't go together, or breaks a limit. A warning is probably wrong. A consideration is often a mistake, but
      * someone has to decide.
@@ -96,7 +102,7 @@ export interface Finding {
     /** What to do about it, where the message doesn't make that plain. */
     fix?: string;
     /** Where there's more about it. */
-    guide?: GuideId;
+    guide?: GuideId | CheckName;
     /** What to change in the file, by its fields' names: for an agent, and never shown to a person. */
     inFile?: string;
     /** What settles it, where there's one clear answer. */
@@ -122,6 +128,10 @@ export interface Report {
     guidance: Finding[];
     /** Findings the file accepts, with its reason. */
     accepted: (Finding & { why: string })[];
+    /** Checks the team turned off, with its reason. Absent in reports from before they could be. */
+    off?: { check: CheckId; why: string }[];
+    /** The guides of a team's own checks that found something, by check. */
+    guides?: Record<string, Guide>;
     joints: Joint[];
     parts: number;
     massGrams: number;
@@ -131,6 +141,12 @@ export interface Report {
     mockups: string[];
     /** The most it spans along X, Y and Z, by pose. */
     sizeMm: Record<string, [number, number, number]>;
+}
+
+/** What people call a check: `team/long-chain` is "Long chain". */
+export function titleOf(check: string): string {
+    const words = check.split("/").at(-1)!.replaceAll("-", " ");
+    return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 /** What people call a part: its own name, and which copy, as `Pan Screws <2>`. */

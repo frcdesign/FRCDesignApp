@@ -11,7 +11,10 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { afterEach, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
-import type { Finding } from "../../../../../skill/src/assembly/report.ts";
+import type {
+    Finding,
+    Report
+} from "../../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
 import { pulled } from "../drag";
@@ -51,7 +54,8 @@ const tight = (copy: number): Finding => ({
 function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
-    rest?: Partial<Pick<AssemblyScene, "limits" | "poses" | "motion">>
+    rest?: Partial<Pick<AssemblyScene, "limits" | "poses" | "motion">>,
+    team?: Pick<Report, "off" | "guides">
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
@@ -108,7 +112,8 @@ function show(
                     massGrams: 453.59237,
                     massUnknown: ["Arm/Screws"],
                     mockups: [],
-                    sizeMm: {}
+                    sizeMm: {},
+                    ...team
                 }
             }
             isChecking={!findings}
@@ -177,6 +182,29 @@ it("lists what's a matter of judgment apart, with more about it", () => {
     fireEvent.click(screen.getByText("Only a tight fit holds Plate in."));
     expect(screen.getByText("Holding bearings in")).toBeDefined();
     expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
+});
+
+it("says why a team has a check of its own, and why it turned one of ours off", () => {
+    const check = "team/no-small-screws";
+    const finding: Finding = {
+        check,
+        severity: "consideration",
+        parts: ["Plate"],
+        message: "Plate has small screws.",
+        guide: check
+    };
+    show([finding], undefined, undefined, {
+        off: [{ check: "tapped-plate", why: "We use thread locker" }],
+        guides: {
+            [check]: { title: "No small screws", points: ["They strip"] }
+        }
+    });
+    fireEvent.click(screen.getByText("Guidance"));
+    fireEvent.click(screen.getByText("Plate has small screws."));
+    expect(screen.getByText("They strip")).toBeDefined();
+    expect(screen.getByText("Turned off")).toBeDefined();
+    expect(screen.getByText("Tapped plate")).toBeDefined();
+    expect(screen.getByText("We use thread locker")).toBeDefined();
 });
 
 it("lists an assembly's parts under it, and its copies under them", () => {

@@ -206,7 +206,13 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     );
     const { parts, units } = scene;
     const { count, grams, isPartial } = massOf(scene);
-    const { findings = [], guidance = [], accepted = [] } = report ?? {};
+    const {
+        findings = [],
+        guidance = [],
+        accepted = [],
+        off,
+        guides
+    } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
 
     const showPose = (value: string) => {
@@ -598,6 +604,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         ({ severity }) =>
                                             severity !== "consideration"
                                     )}
+                                    guides={guides}
                                     empty={m.assemblyViewerNoProblems()}
                                     onShow={showFindings}
                                 />
@@ -615,6 +622,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         ({ severity }) =>
                                             severity === "consideration"
                                     )}
+                                    off={off}
+                                    guides={guides}
                                     empty={m.assemblyViewerNoGuidance()}
                                     onShow={showFindings}
                                 />

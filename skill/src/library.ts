@@ -70,6 +70,17 @@ export interface PartLibrary extends Pick<
     version: string;
     /** By id, `<set>/<studio>`. */
     parts: Record<string, LibraryPart>;
+    checks: CheckScripts;
+}
+
+/** The assembly checks that are scripts, as teams' own are, so that a team can copy and change one. */
+export interface CheckScripts {
+    /** Run ahead of each. */
+    setup: string;
+    /** By check. */
+    ours: Record<string, string>;
+    /** What to use in place of each check, or field a script can read, such as `part.sizeMm`, that's going or gone. */
+    retired: Record<string, string>;
 }
 
 /** Each input's option, those a configuration hides included. */

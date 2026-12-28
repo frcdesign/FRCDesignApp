@@ -5,7 +5,7 @@ import {
     type ServerResponse
 } from "node:http";
 import type { AddressInfo } from "node:net";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
 import type { PlacedComment } from "./comment.ts";
@@ -20,6 +20,7 @@ import { newComment, reply } from "./comment-schema.ts";
 import type { Loader } from "./load.ts";
 import type { Report } from "./report.ts";
 import type { SceneUpdate } from "./scene.ts";
+import { CHECKS_FOLDER } from "./settings.ts";
 import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
 
 const HOST = "127.0.0.1";
@@ -52,7 +53,10 @@ export async function serveViewer(
     const read = (file: string | undefined): SceneUpdate => {
         try {
             const whole = loader.load(top);
-            watch(whole.paths);
+            const { path: settings } = whole.settings;
+            // A new check changes only its folder
+            const checks = settings && join(dirname(settings), CHECKS_FOLDER);
+            watch([...whole.paths, ...(checks ? [checks] : [])]);
             watchComments([top, ...whole.assemblies.map(({ path }) => path)]);
             const documents = documentsOf(whole, top).map(({ file, name }) => ({
                 file,

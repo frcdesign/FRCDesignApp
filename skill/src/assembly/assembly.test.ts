@@ -30,6 +30,7 @@ import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check } from "./checks.ts";
+import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { fix } from "./fix.ts";
 import { type Assembly, Loader } from "./load.ts";
@@ -87,7 +88,8 @@ beforeAll(async () => {
             "tubePlugs",
             "wheels"
         ]),
-        loadGeometryKernel()
+        loadGeometryKernel(),
+        loadSandbox()
     ]);
     loader = new Loader(library);
 }, 120_000);
@@ -2256,6 +2258,261 @@ describe("considering how it's made and put together", () => {
         } finally {
             rmSync(settings);
         }
+    });
+
+    describe("a team's own checks", () => {
+        const axle = {
+            Axle: {
+                shape: "shaft",
+                stock: "WCP-0914",
+                length: 24,
+                connectors: { seats: { at: [1, 12, 23].map((z) => [0, 0, z]) } }
+            },
+            Bearings: { partNumber: "WCP-0783", on: "Axle.seats" }
+        };
+        const checks = () => join(folder, "checks");
+        const script = (body: string, rest = `why: "We bent one"`) =>
+            `export default { api: 1, ${rest}, check(robot) {\n${body}\n} };`;
+        const team = (scripts: Record<string, string>, settings = {}) => {
+            save("frcdesign.json", JSON.stringify({ format: 1, ...settings }));
+            mkdirSync(checks(), { recursive: true });
+            for (const [name, source] of Object.entries(scripts)) {
+                writeFileSync(join(checks(), `${name}.js`), source);
+            }
+        };
+        const broken = (from = loader) =>
+            check(
+                from.load(join(folder, "test.assembly.json"))
+            ).findings.filter((each) => each.check === "check-script");
+        const said = (body: string) => {
+            team({ said: script(body) });
+            return allOf(load(axle)).find(({ check }) => check === "team/said")
+                ?.message;
+        };
+
+        afterEach(() => {
+            vi.restoreAllMocks();
+            rmSync(checks(), { recursive: true, force: true });
+            rmSync(join(folder, "frcdesign.json"), { force: true });
+        });
+
+        it("find what they look for, with why the team has them", () => {
+            const long = script(
+                `for (const shaft of robot.shafts) {
+                    if (shaft.longestSpanMm > 20 * shaft.diameterMm) {
+                        robot.report({ parts: [shaft], message: shaft.name + " is long." });
+                    }
+                }`
+            );
+            team({ "long-axle": long });
+            const assembly = load(axle);
+            // What's published with it, and pulled
+            expect(assembly.paths).toContain(join(checks(), "long-axle.js"));
+            const { guidance, guides } = check(assembly);
+            const [finding] = guidance.filter(
+                (each) => each.check === "team/long-axle"
+            );
+            expect(finding).toMatchObject({
+                parts: ["Axle"],
+                message: "Axle is long.",
+                severity: "consideration"
+            });
+            expect(guides![finding.guide!]).toEqual({
+                title: "Long axle",
+                points: ["We bent one"]
+            });
+            const accept = [
+                {
+                    check: "team/long-axle",
+                    parts: ["Axle"],
+                    why: "It only turns",
+                    state: finding.state
+                }
+            ];
+            const { accepted } = check(load(axle, { accept }));
+            expect(accepted.map(({ why }) => why)).toEqual(["It only turns"]);
+        });
+
+        it("can be a copy of ours, in its place", async () => {
+            vi.spyOn(process, "cwd").mockReturnValue(folder);
+            const copy = (name: string, ...more: string[]) =>
+                command(["assembly", "checks", "copy", name, ...more], {
+                    library,
+                    viewerPage: () => "",
+                    loadKernel: () => undefined
+                });
+            await expect(copy("overlap")).rejects.toThrow(
+                /can't be copied yet/
+            );
+            await expect(copy("long-shaft")).rejects.toThrow(/--note/);
+            await copy("long-shaft", "--note", "Ours bent at 11 in");
+            const path = join(checks(), "long-shaft.js");
+            const asked = () =>
+                allOf(load(axle)).filter(({ check }) =>
+                    /long-shaft|check-script/.test(check)
+                );
+            expect(asked()).toEqual([]);
+            const source = readFileSync(path, "utf-8");
+            writeFileSync(path, source.replace("SLENDER = 36", "SLENDER = 20"));
+            expect(asked()).toMatchObject([
+                { check: "long-shaft", parts: ["Axle"], guide: "long-shaft" }
+            ]);
+            await expect(copy("long-shaft", "--note", "Again")).rejects.toThrow(
+                /there already/
+            );
+        });
+
+        it("can turn ours off, with a reason, and other checks go on without it", () => {
+            const thread = {
+                Hub: {
+                    shape: "box",
+                    size: [1, 1, 1],
+                    massLb: 1,
+                    category: "billet"
+                }
+            };
+            team({}, { off: { shop: "Our sponsor mills them" } });
+            const { findings, off } = check(load(thread));
+            expect(findings).toEqual([]);
+            expect(off).toEqual([
+                { check: "shop", why: "Our sponsor mills them" }
+            ]);
+            const at = [1, 3, 2].map((x, i) => [x, i < 2 ? 1 : 2]);
+            const sheet = {
+                A: plate({
+                    holes: { m: { at, diameter: 0.201 } },
+                    outline: [
+                        [0, 0],
+                        [8, 0],
+                        [8, 6],
+                        [0, 6]
+                    ],
+                    fixedTo: ["A"]
+                })
+            };
+            team({});
+            expect(found(sheet)).toEqual(["plate-size A"]);
+            // Pockets are only asked about once a plate is the right size
+            team({}, { off: { "plate-size": "It covers the electronics" } });
+            expect(found(sheet)).toContain("plate-pockets A");
+            team({}, { off: { shpo: "Typo", accept: "Noise" } });
+            load(thread);
+            expect(broken().map(({ inFile }) => inFile)).toEqual([
+                expect.stringMatching(/lists shpo/),
+                expect.stringMatching(/lists accept/)
+            ]);
+            team({}, { off: { shop: "" } });
+            expect(() => load(thread)).toThrow(/Say why it's off/);
+        });
+
+        it("say where they're wrong, and don't stop the others", () => {
+            team({
+                misspelled: script("robot.parts[0].massgrams"),
+                unready: "export default {",
+                whyless: script("", `guide: "tubes"`),
+                newer: "export default { api: 2, check() {} }",
+                later: `export default { api: 1, why: "x", async check() {} }`,
+                hungry: script(
+                    "const all = []; for (;;) all.push(new Array(1e5).fill(1));"
+                ),
+                deep: script("const dig = () => dig() + 1; dig();"),
+                works: script(`robot.report({ parts: [], message: "Hello" });`)
+            });
+            expect(found(axle)).toContain("team/works");
+            const inFile = broken().map((each) => each.inFile!);
+            expect(inFile.sort()).toEqual([
+                expect.stringMatching(
+                    /^checks\/deep.js line 2: .*stack overflow/
+                ),
+                expect.stringMatching(/^checks\/hungry.js.*out of memory/),
+                expect.stringMatching(/^checks\/later.js.*can't be async/),
+                expect.stringMatching(
+                    /^checks\/misspelled.js line 2: .*part has no massgrams. It has id, name/
+                ),
+                expect.stringMatching(/^checks\/newer.js: .*newer version/),
+                expect.stringMatching(
+                    /^checks\/unready.js line 1: SyntaxError/
+                ),
+                expect.stringMatching(/^checks\/whyless.js: why has to say/)
+            ]);
+        });
+
+        it("are stopped if they never end", () => {
+            team({ endless: script("for (;;) {}") });
+            load(axle);
+            let now = 0;
+            vi.spyOn(performance, "now").mockImplementation(
+                () => (now += 1000)
+            );
+            expect(broken()[0].inFile).toMatch(/took too long/);
+        });
+
+        it("reach nothing of the computer they run on", () => {
+            const names = [
+                "process",
+                "require",
+                "fetch",
+                "Buffer",
+                "WebAssembly"
+            ];
+            const body = `const all = [].constructor.constructor("return globalThis")();
+                const seen = ${JSON.stringify(names)}.filter((each) => each in all);
+                robot.report({ parts: [], message: "saw " + seen.length });`;
+            expect(said(body)).toBe("saw 0");
+            team({ reads: `import "node:fs";\n${script("")}` });
+            load(axle);
+            expect(broken()).toHaveLength(1);
+        });
+
+        it("are told what to use in place of what's going away", () => {
+            const retired = {
+                "part.sizeMm": "Use part.boxMm",
+                "old-shop": "It's shop now"
+            };
+            const later = new Loader({
+                ...library,
+                checks: { ...library.checks, retired }
+            });
+            team(
+                {
+                    copied: script("", `why: "x", replaces: "old-shop"`),
+                    old: script(
+                        `robot.report({ parts: [], message: "Size " + robot.parts[0].sizeMm.length });`
+                    )
+                },
+                { off: { "old-shop": "Gone" } }
+            );
+            load(axle);
+            const all = check(later.load(join(folder, "test.assembly.json")));
+            expect(all.guidance.map(({ message }) => message)).toContain(
+                "Size 3"
+            );
+            expect(broken(later).map(({ inFile }) => inFile)).toEqual(
+                expect.arrayContaining([
+                    "off in frcdesign.json lists old-shop. It's shop now",
+                    "checks/copied.js: replaces names old-shop, which isn't a check of ours. It's shop now",
+                    "checks/old.js uses part.sizeMm: Use part.boxMm"
+                ])
+            );
+        });
+
+        it("can read what their reference says, and nothing it leaves out", () => {
+            const reference = readFileSync(
+                join(
+                    ROOT,
+                    "skill/plugin/frcdesign/skills/frc-parts/references/checks.md"
+                ),
+                "utf-8"
+            );
+            const fields = said(
+                `const keys = [robot, robot.parts[0], robot.parts[0].at, robot.shafts[0].bearings[0], robot.parts.find((each) => each.holes.length).holes[0], robot.centerOfMass()].flatMap(Object.keys);
+                robot.report({ parts: [], message: keys.join() });`
+            )!.split(",");
+            expect(fields).toContain("canSlide");
+            expect(
+                fields.filter((each) => !reference.includes(`\`${each}`))
+            ).toEqual([]);
+        });
     });
 
     describe("a shaft", () => {

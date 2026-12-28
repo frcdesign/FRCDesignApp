@@ -29,6 +29,17 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   its `frcdesign.json`, and anything unusual is refused until it's there.
 - What a file accepts for when it's `alone` still counts in every assembly
   it's in: a screw that threads into nothing there is a real one.
+- A team can add checks, copy and change ours that are scripts, and turn any off, but
+  only with a reason, which is shown with what it finds or in the list of those off.
+- A check that's a script runs in a sandbox with nothing to reach but the assembly:
+  no files, network or Node. One that fails is a finding, and stops no other.
+- What a script can read is public, as what it says of itself is. Add to it, but keep
+  what's there working. To change something, put what to use instead in
+  `skill/checks/retired.json`: scripts using it still work, and an agent is told how to
+  update them. Take it out no sooner than the season after. A changed meaning is a new
+  `api`, with `skill/checks/setup.js` still giving old scripts the old one.
+- A check's id is in teams' files, so it's retired the same way, never renamed.
+- A script's misspelled field is an error, since the check would only find nothing.
 - A consideration is only accepted with its `state`, so a reason lasts no longer
   than the parts it was about.
 - The local viewer listens on this computer alone, and answers only requests made
@@ -73,7 +84,15 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   Only the list of files opens one by itself, for its own origin, poses, limits
   and checks.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as
-  the change to the robot, and it can be opened without running anyone's code.
+  the change to the robot, and it can be opened without running anyone's code. Checking
+  it does run its team's checks.
+- **Teams write checks in JavaScript, not settings.** A list of limits would never have
+  the one a team needs, and they'd copy this repository to add it.
+- **Ours run as theirs do**, those that are scripts, so what a team can read is enough
+  for a real check, and a copy finds what ours did. The rest are in the command until
+  they're moved. Fasteners and overlaps settle each other's pairs, so they stay there.
+- **Turned off, a check never ran.** Some checks wait for others, as pockets do for a
+  plate's size, so what's off is left out as it's found, not at the end.
 - **Parts are sorted by how a team gets them, not by shape**: bought, cut from
   stock, plate, print or other. Cut stock is apart since it's both ordered and
   made. A bought part that's changed stays bought, marked `modified`, so it's

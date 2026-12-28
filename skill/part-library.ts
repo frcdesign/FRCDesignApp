@@ -1,9 +1,12 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { loadConfig } from "../fs/src/cli/config.ts";
 import { offlinePartSet } from "../fs/src/cli/parts.ts";
 import { sourcesOf } from "../fs/src/cli/render-source.ts";
 import { nodeFiles } from "../fs/src/util/node-files.ts";
 import { OPERATIONS } from "./src/assembly/operations.ts";
 import type {
+    CheckScripts,
     Electrical,
     LibraryPart,
     PartLibrary,
@@ -42,7 +45,27 @@ export async function partLibrary(
             };
         }
     }
-    return { version, ...folders, files, parts };
+    return {
+        version,
+        ...folders,
+        files,
+        parts,
+        checks: checkScripts(join(root, "skill/checks"))
+    };
+}
+
+function checkScripts(folder: string): CheckScripts {
+    const read = (path: string) => readFileSync(join(folder, path), "utf-8");
+    return {
+        setup: read("setup.js"),
+        ours: Object.fromEntries(
+            readdirSync(join(folder, "ours")).map((file) => [
+                basename(file, ".js"),
+                read(`ours/${file}`)
+            ])
+        ),
+        retired: JSON.parse(read("retired.json")) as Record<string, string>
+    };
 }
 
 function electricalOf(

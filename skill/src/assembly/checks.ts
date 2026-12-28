@@ -54,14 +54,14 @@ import {
     checkTubeEnds
 } from "./made-parts.ts";
 import { checkCollars, checkNutSides, checkTapped } from "./hardware.ts";
-import { checkBalance } from "./balance.ts";
 import { checkOutside } from "./outside.ts";
-import { checkRetention } from "./retention.ts";
 import { guideFor } from "./guides.ts";
+import { isOurs, runScripts, scriptsFor } from "./scripts.ts";
 import { holesOf, outlineOf } from "./outline.ts";
 import { holds, overlap } from "./overlap.ts";
 import {
     type CheckId,
+    type CheckName,
     type Change,
     type Finding,
     type Joint,
@@ -73,11 +73,7 @@ import { checkMotors, motorScrewsIn } from "./motors.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
 import { checkRunFit, checkTensioners } from "./runs.ts";
-import {
-    checkShafts,
-    checkShaftSpans,
-    shaftsInBearings
-} from "./shaft-slide.ts";
+import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import {
@@ -137,7 +133,8 @@ function pairKey({ part: a }: World, { part: b }: World): string {
 export function check(whole: Assembly): Report {
     const assembly = withoutPieces(whole);
     const { file, parts, poses } = assembly;
-    const findings: Finding[] = [];
+    const scripts = scriptsFor(assembly);
+    const findings = findingsWithout(scripts.without);
     const worlds = parts.map((part, i) =>
         worldOf(part, assembly.placed("start")[i])
     );
@@ -153,7 +150,6 @@ export function check(whole: Assembly): Report {
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
-    checkShaftSpans(turning, file.units, findings);
     checkCrushBlocks(worlds, fastened, findings);
     checkCollars(worlds, findings);
     checkNutSides(assembly, worlds, fastened, findings);
@@ -170,8 +166,6 @@ export function check(whole: Assembly): Report {
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
-    checkRetention(worlds, outside, fastened, fixed(assembly), findings);
-    checkBalance(assembly, findings);
     checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
     checkTubes(assembly, findings);
@@ -217,9 +211,22 @@ export function check(whole: Assembly): Report {
     checkPieces(whole, assembly, worlds, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
-    const { kept, accepted } = accept(whole, findings);
+    const scripted = runScripts(scripts, assembly, {
+        assembly,
+        worlds,
+        fastened,
+        turning,
+        outside,
+        welds: fixed(assembly)
+    });
+    const { kept, accepted } = accept(whole, [
+        ...findings,
+        ...scripts.findings,
+        ...scripted
+    ]);
+    const said = new Set([...kept, ...accepted].map(({ check }) => check));
     const rank = { error: 0, warning: 1, consideration: 2 };
-    const subject = ({ check }: Finding) => guideFor(check) ?? check;
+    const subject = (finding: Finding) => guideOf(finding) ?? finding.check;
     return {
         findings: kept
             .filter(({ severity }) => severity !== "consideration")
@@ -231,6 +238,12 @@ export function check(whole: Assembly): Report {
             .sort((a, b) => subject(a).localeCompare(subject(b)))
             .map(tidy),
         accepted: accepted.map(tidy),
+        off: scripts.off,
+        guides: Object.fromEntries(
+            [...scripts.guides].filter(([check]) =>
+                said.has(check as CheckName)
+            )
+        ),
         joints,
         parts: parts.filter((part) => !isLaterLink(part)).length,
         massGrams: rounded(massGrams),
@@ -242,6 +255,21 @@ export function check(whole: Assembly): Report {
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
     };
+}
+
+/** A list that never takes what these checks find, so the checks that go by what's in it don't see it either. */
+function findingsWithout(checks: ReadonlySet<string>): Finding[] {
+    const findings: Finding[] = [];
+    findings.push = (...found) =>
+        Array.prototype.push.apply(
+            findings,
+            found.filter(({ check }) => !checks.has(check))
+        );
+    return findings;
+}
+
+function guideOf({ check, guide }: Finding): Finding["guide"] {
+    return guide ?? (isOurs(check) ? guideFor(check) : undefined);
 }
 
 /** An energy chain's links go into each other as they bend, and its ends into what they're on. */
@@ -266,8 +294,8 @@ function rounded(value: number): number {
 }
 
 function tidy<Each extends Finding>(finding: Each): Each {
-    const { atMm, check } = finding;
-    const guide = guideFor(check);
+    const { atMm } = finding;
+    const guide = guideOf(finding);
     return {
         ...finding,
         ...(atMm && { atMm: atMm.map(rounded) }),
