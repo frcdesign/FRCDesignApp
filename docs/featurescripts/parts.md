@@ -62,7 +62,8 @@ and ConfigLib (`configlib-*`), between two markers.
    whatever they're of.
 3. Match the library even where that splits a family: where its parts belong in different groups, make a set for each,
    sharing the folder, as the shaft hardware does (`shaftHardware`, `rollerHardware` and `shaftSpacers`). A feature can
-   have a studio in each set, offering only that set's parts.
+   have a studio in each set, offering only that set's parts. If the set has been released, see
+   [Moving parts between sets](#moving-parts-between-sets).
 
 If no group fits, ask. If the library has a new group that `fs.toml` doesn't, list them again:
 
@@ -160,9 +161,11 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
    ties the code to the tab, so never change a released studio's key, as with its option ids. For now a release also
    takes a tab by its name, for tabs released before they were recorded (`TEMP:` in `fs/src/cli/parts.ts`). `fs build`'s `(TEST)` tabs are always found by
    name, since nothing records them.
-6. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
+6. Takes out the tabs the set no longer uses (see [Moving parts between sets](#moving-parts-between-sets)).
+7. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
    each tab, and under `backend`, the backend's), and writes the definition's `EXPORTS` again.
-7. Writes staging's release record (see [Release records](fs-cli.md#release-records)).
+8. Writes staging's release record (see [Release records](fs-cli.md#release-records)).
+
 A release on `staging` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
 the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
 (`Fasteners - v1.2.0`).
@@ -180,3 +183,25 @@ and Auto Assembly reads the record's catalog, so a release needs no change there
 
 `fs release` refuses a part set's FeatureScript by name (`fs release fasteners.fs`): name the part set, which releases
 it with its Part Studios.
+
+## Moving parts between sets
+
+When a set changes its `frontend`, or drops a studio (as when it's split), its next release cleans up after it:
+
+- **In a frontend**, it deletes a tab no version of the document holds. It renames one a version holds
+  `DEPRECATED <tab>`, as documents using it would break once they updated. FRCDesignApp's loads skip those. The set's
+  Feature Studio goes with its last Part Studio there.
+- **In the backend**, it deletes the tab, versioned or not. Only staging inserts from the backend, and its versions keep
+  theirs.
+
+It finds them by `<definition>.studios.json`, so never edit or delete that file to move a set. Then:
+
+1. Ask for a release of every set that lost or gained studios, in `releases/`. A test fails while a released set would
+   leave tabs behind and no release of it is asked for.
+2. If a studio goes to another set in the same document, move its entries to that definition's `.studios.json`, so it
+   keeps its tab.
+3. If the release renamed tabs in a document the set moved out of, version that document by hand once it's published.
+   The release says so. FRCDesignApp loads the old tabs until then.
+
+An unreleased set has no tabs, so it can be split or moved freely. A contributor's own document keeps the tabs a Preview
+built in it: delete those by hand.

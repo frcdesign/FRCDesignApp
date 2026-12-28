@@ -216,6 +216,8 @@ export class FakeOnshape implements Remote {
         this.studios(instance.documentId, instance.instanceId).delete(elementId);
         this.images(instance.documentId, instance.instanceId).delete(elementId);
         this.files.get(key(instance.documentId, instance.instanceId))?.delete(elementId);
+        const parts = this.partStudiosOf(instance.documentId, instance.instanceId);
+        for (const [name, id] of [...parts]) if (id === elementId) parts.delete(name);
     }
 
     async rename(instance: InstancePath, elementId: string, name: string): Promise<void> {

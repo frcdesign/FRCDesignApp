@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import { boreNamed, products } from "../src/cli/library-products.ts";
 import { END, START, libraryGroups, setsWithoutGroup, withGroups } from "../src/cli/library-groups.ts";
 import { type LibraryPart, product, records } from "../src/cli/library.ts";
-import { loadConfig } from "../src/cli/config.ts";
+import { type PartSet, loadConfig } from "../src/cli/config.ts";
+import { releasedDefinitions, strandedTabs } from "../src/cli/left-tabs.ts";
+import { partSetDefinitions } from "../src/cli/parts.ts";
+import { pending } from "../src/cli/release-files.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 
 const PARTS: Record<string, LibraryPart> = {
@@ -142,6 +145,20 @@ describe("library groups", () => {
         await expect(libraryGroups(new Map(), session({}))).rejects.toThrow(/returned 500/);
         const empty = { ...library, "/library-data/library/config-lib": groups({}) };
         await expect(libraryGroups(new Map(), session(empty))).rejects.toThrow(/no groups in ConfigLib/);
+    });
+
+    it("no part set leaves tabs behind that no release is asked to clean up", async () => {
+        const config = loadConfig(nodeFiles, process.cwd());
+        const sets: { partSet: PartSet; definitions: Awaited<ReturnType<typeof partSetDefinitions>> }[] = [];
+        for (const partSet of config.parts) sets.push({ partSet, definitions: await partSetDefinitions({ config }, partSet) });
+        const asked = new Set(pending(nodeFiles, config).map(({ name }) => name));
+        // See docs/featurescripts/parts.md#moving-parts-between-sets
+        expect(strandedTabs(sets, releasedDefinitions(config), asked)).toEqual([]);
+        expect(strandedTabs([], releasedDefinitions(config), asked)).not.toEqual([]);
+        const [moved] = sets.filter(({ partSet }) => partSet.name === "bushings");
+        const elsewhere = { ...moved!, partSet: { ...moved!.partSet, frontend: config.backendDocument } as PartSet };
+        expect(strandedTabs([elsewhere], [], new Set())).toEqual([expect.stringContaining("bushings leaves tabs behind")]);
+        expect(strandedTabs([elsewhere], [], new Set(["bushings"]))).toEqual([]);
     });
 
     it("every part set in fs.toml is released into a library group", () => {

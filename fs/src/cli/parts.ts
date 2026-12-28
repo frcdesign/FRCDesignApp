@@ -7,7 +7,8 @@
  *   `<tab> (TEST)`, from the FeatureScript as pushed, to try a change. Nothing else is written.
  * - `fs release SET` builds each Part Studio in the backend workspace as `<tab> (<title>)`, versions the backend
  *   document, points the set's frontend document at that version, builds each Part Studio there (in the tab it was built
- *   in before, found by its key), deletes the files FRCDesignApp read before release records, records where the Part
+ *   in before, found by its key), takes out the tabs the set no longer uses (see left-tabs.ts), deletes the files
+ *   FRCDesignApp read before release records, records where the Part
  *   Studios are beside their definition (`<definition>.studios.json`), writes the definition's exports again, and writes
  *   the app's release record. That's a soft release; a hard one (`--hard`) also versions the frontend.
  *
@@ -31,6 +32,7 @@ import {
 } from "./configured-studios.ts";
 import { writeLocations } from "./configured-studios-node.ts";
 import { type Definition, loadDefinition } from "./definitions.ts";
+import { leftTabs, removeTabs, sharesFeatureStudio, unused } from "./left-tabs.ts";
 import { App, APPS, writeRecords } from "./records.ts";
 import {
     atVersion,
@@ -376,6 +378,14 @@ export async function runPartRelease(
             tabsIn(readBackendLocations(nodeFiles, definition), workspace.instance.documentId)
         );
     }
+    // Before it's versioned, so the version leaves them out. Deleted always: only staging inserts from the backend, at
+    // versions, which keep theirs.
+    for (const [definition, studios] of plan.definitions) {
+        const { backend: left } = leftTabs(definition, studios, plan.target.documentId);
+        const ids = new Set(unused(workspace.config, definition, left, inBackend[definition]!));
+        if (!ids.size) continue;
+        await removeTabs(workspace.remote, workspace.instance, (tab) => ids.has(tab.elementId), "backend document", log, true);
+    }
     const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
     const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, name, plan.label, log);
     log(`Updating ${name} in the ${plan.label}...`);
@@ -402,6 +412,7 @@ export async function runPartRelease(
         ]);
     }
     await deleteFiles(remote, plan.target, await oldFiles(plan), plan.label, log);
+    for (const [definition, studios] of built) await removeLeftTabs(workspace, plan, definition, studios, log);
 
     if (hard) {
         log(`Creating version ${plan.versionName} in the ${plan.label}...`);
@@ -426,6 +437,41 @@ export async function runPartRelease(
         (app) => partSetRecordAt(workspace, plan.partSet, app, backend.version),
         log
     );
+}
+
+/** Takes what a definition's release leaves behind out of the frontends it was released in. */
+async function removeLeftTabs(
+    workspace: Workspace,
+    plan: PartReleasePlan,
+    definition: string,
+    built: Readonly<Record<string, Built>>,
+    log: Log
+): Promise<void> {
+    const studios = plan.definitions.find(([path]) => path === definition)![1];
+    for (const [documentId, left] of leftTabs(definition, studios, plan.target.documentId).frontends) {
+        const document = workspace.config.documents.find((each) => each.documentId === documentId);
+        if (document === undefined) {
+            log(`The set's old tabs are in a document fs.toml doesn't name (${documentId}): delete them there by hand.`);
+            continue;
+        }
+        const ids = new Set(unused(workspace.config, definition, left, built));
+        const moved = documentId !== plan.target.documentId;
+        const studioLeft = moved && !sharesFeatureStudio(workspace.config, definition, documentId);
+        const featureStudio = plan.studio.remote!.name;
+        const label = `${document.role} document (${document.name})`;
+        const renamed = await removeTabs(
+            workspace.remoteFor(document),
+            await workspace.instanceOf(document),
+            (tab) =>
+                ids.has(tab.elementId) ||
+                (studioLeft && tab.elementType === "FEATURESTUDIO" && tab.name === featureStudio),
+            label,
+            log
+        );
+        if (moved && renamed.length) {
+            log(`Version the ${label} once this is published: FRCDesignApp loads ${renamed.join(", ")} until then.`);
+        }
+    }
 }
 
 /** The set's studios as a release builds them in the backend: named for the set too, as sets share the backend. */
