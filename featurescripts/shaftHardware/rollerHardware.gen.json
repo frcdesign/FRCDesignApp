@@ -1,0 +1,214 @@
+{
+  "source": "featurescripts/shaftHardware/rollerHardwareTables.ts",
+  "studios": {
+    "rollerHub": {
+      "name": "Roller hub",
+      "feature": "libraryShaftHub",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "hubType": "ROLLER",
+            "outside": "HXL"
+          },
+          "name": "1/2\" Hex ID x HXL OD Aluminum Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2095",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2095"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER",
+            "outside": "HEX_1"
+          },
+          "name": "1/2\" Hex ID x 1\" Hex OD Aluminum Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2097",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2097"
+        },
+        {
+          "values": {
+            "hubType": "STUB_ROLLER",
+            "outside": "HEX_1",
+            "end": "FLANGE"
+          },
+          "name": "1\" Hex OD Aluminum Stub Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2030",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2030"
+        },
+        {
+          "values": {
+            "hubType": "STUB_ROLLER",
+            "outside": "HEX_1",
+            "end": "PULLEY_20T"
+          },
+          "name": "20t Pulley to 1\" Hex OD Aluminum Stub Roller Hub (5mm HTD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2031",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2031"
+        },
+        {
+          "values": {
+            "hubType": "STUB_ROLLER",
+            "outside": "HEX_1",
+            "end": "HXL"
+          },
+          "name": "HXL OD to 1\" Hex OD Aluminum Stub Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2033",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2033"
+        },
+        {
+          "values": {
+            "hubType": "STUB_ROLLER",
+            "outside": "ROUND_1_1_8"
+          },
+          "name": "HXL OD to 1-1/8\" OD Aluminum Stub Roller Hub",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2034",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2034"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER_SLEEVE",
+            "material": "SLS",
+            "bore": "ROUND_7_8"
+          },
+          "name": "7/8\" ID x 1\" Hex OD SLS Roller Sleeve",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2773",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2773"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER_SLEEVE",
+            "material": "SLS",
+            "bore": "ROUND_1"
+          },
+          "name": "1\" ID x 1-1/16\" Hex OD SLS Roller Sleeve",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2599",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2599"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER_SLEEVE",
+            "material": "ALUMINUM",
+            "bore": "ROUND_7_8"
+          },
+          "name": "7/8\" ID x 1\" Hex OD Aluminum Roller Sleeve",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2099",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2099"
+        },
+        {
+          "values": {
+            "hubType": "ROLLER_SLEEVE",
+            "material": "ALUMINUM",
+            "bore": "ROUND_1_1_8"
+          },
+          "name": "1-1/8\" ID x 1\" Hex OD Aluminum Roller Sleeve",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2100",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2100"
+        }
+      ]
+    },
+    "stubShaft": {
+      "name": "Stub shaft",
+      "feature": "libraryStubShaft",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "diameter": "IN_1_2",
+            "length": "IN_1_3_4"
+          },
+          "name": "1-3/4\" L x 1/2\" OD Stub Shaft (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1741",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-1741"
+        },
+        {
+          "values": {
+            "diameter": "IN_1_2",
+            "length": "IN_2_1_4"
+          },
+          "name": "2-1/4\" L x 1/2\" OD Stub Shaft (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1742",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-1742"
+        },
+        {
+          "values": {
+            "diameter": "IN_1_2",
+            "length": "IN_2_3_4"
+          },
+          "name": "2-3/4\" L x 1/2\" OD Stub Shaft (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1743",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-1743"
+        },
+        {
+          "values": {
+            "diameter": "IN_3_8",
+            "length": "IN_1_3_4"
+          },
+          "name": "1-3/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2502",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2502"
+        },
+        {
+          "values": {
+            "diameter": "IN_3_8",
+            "length": "IN_2_1_4"
+          },
+          "name": "2-1/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2503",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2503"
+        },
+        {
+          "values": {
+            "diameter": "IN_3_8",
+            "length": "IN_2_3_4"
+          },
+          "name": "2-3/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2504",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-2504"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}

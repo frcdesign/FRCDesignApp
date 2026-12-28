@@ -1,0 +1,131 @@
+{
+  "source": "featurescripts/shaftHardware/shaftSpacerTables.ts",
+  "studios": {
+    "spacer": {
+      "name": "Shaft spacer",
+      "feature": "libraryShaftSpacer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_32"
+          },
+          "name": "1/32\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2186",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2186"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_16"
+          },
+          "name": "1/16\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2187",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2187"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_8"
+          },
+          "name": "1/8\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2188",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2188"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_4"
+          },
+          "name": "1/4\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2189",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2189"
+        },
+        {
+          "values": {
+            "outside": "OD_35MM",
+            "width": "IN_1_2"
+          },
+          "name": "1/2\" WD x HXL Bore x 35mm OD Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2190",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2190"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_32"
+          },
+          "name": "1/32\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2191",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2191"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_16"
+          },
+          "name": "1/16\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2192",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2192"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_8"
+          },
+          "name": "1/8\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2193",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2193"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_4"
+          },
+          "name": "1/4\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2194",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2194"
+        },
+        {
+          "values": {
+            "outside": "OD_2_1_2",
+            "width": "IN_1_2"
+          },
+          "name": "1/2\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2195",
+          "material": "Plastic - SLS",
+          "url": "https://wcproducts.com/products/wcp-2195"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}

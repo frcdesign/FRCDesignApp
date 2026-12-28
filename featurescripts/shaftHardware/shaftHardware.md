@@ -5,18 +5,22 @@
 The hubs, stub shafts, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one
 part built from its vendor's drawing or CAD. So far it's what WCP sells for HXL, its 1-1/8 in hex tube; another vendor's join its tables.
 Files: `shaftHardware.fs` (the features), `shaftHardwareTables.ts` (the catalog and its dimensions: the enums and data in
-`shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`).
+`shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`), and
+`rollerHardwareTables.ts` and `shaftSpacerTables.ts` (the other two sets' studios and manifests).
 
-Unreleased. It's a part set (`[parts.shaftHardware]`, see docs/featurescripts/parts.md), for
-FRCDesignLib's Shaft & Bearing Accessories.
+Unreleased. It's three part sets (see docs/featurescripts/parts.md), one for each FRCDesignLib document its parts belong
+in:
 
-| Studio | Feature | Inputs after Vendor |
-| --- | --- | --- |
-| `hub` | `libraryShaftHub` | Type, Material, Bore, Outside, Other end, Holes |
-| `stubShaft` | `libraryStubShaft` | Diameter, Length |
-| `collar` | `libraryShaftCollar` | Bore, Outside |
-| `spacer` | `libraryShaftSpacer` | Bore, Outside, Width |
-| `block` | `libraryShaftBlock` | Type, Bore |
+| Set | FRCDesignLib's | Studio | Feature | Inputs after Vendor |
+| --- | --- | --- | --- | --- |
+| `shaftHardware` | Shaft & Bearing Accessories | `hub` | `libraryShaftHub` | Bore, Outside, Holes |
+| | | `collar` | `libraryShaftCollar` | Bore, Outside |
+| | | `block` | `libraryShaftBlock` | Type, Bore |
+| `rollerHardware` | Wheels | `rollerHub` | `libraryShaftHub` | Type, Material, Bore, Outside, Other end, Holes |
+| | | `stubShaft` | `libraryStubShaft` | Diameter, Length |
+| `shaftSpacers` | Spacers & Standoffs | `spacer` | `libraryShaftSpacer` | Bore, Outside, Width |
+
+The hub feature builds every hub: `hub` offers its MotionX hubs, and `rollerHub` the rest.
 
 An input with one option is hidden, as in every part set: Vendor, until another vendor joins. Material shows only for a
 roller sleeve, and Other end only for a stub roller hub with a 1 in hex.

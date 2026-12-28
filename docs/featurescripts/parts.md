@@ -60,8 +60,9 @@ and ConfigLib (`configlib-*`), between two markers.
    `--library config` for FTC's) prints each part's group in brackets.
 2. Name that group's document. FTC's sets go in ConfigLib, and the rest in FRCDesignLib. Block models go in Block Models,
    whatever they're of.
-3. Where its studios belong in different groups, make a set for each, sharing the folder. Where one studio's parts do,
-   keep them together, in the group that holds most of them.
+3. Match the library even where that splits a family: where its parts belong in different groups, make a set for each,
+   sharing the folder, as the shaft hardware does (`shaftHardware`, `rollerHardware` and `shaftSpacers`). A feature can
+   have a studio in each set, offering only that set's parts.
 
 If no group fits, ask. If the library has a new group that `fs.toml` doesn't, list them again:
 

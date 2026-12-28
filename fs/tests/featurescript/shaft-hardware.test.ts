@@ -1,10 +1,12 @@
 /**
- * What shaftHardwareTables.ts offers, and each part built offline as `fs render` builds it: one solid, the size WCP's
+ * What the shaft hardware's three part sets offer, and each part built offline as `fs render` builds it: one solid, the size WCP's
  * drawing or STEP file gives, bored for its shaft, with every hole marked.
  */
 
 import { beforeAll, describe, expect, it } from "vitest";
-import * as DEFINITION from "../../../featurescripts/shaftHardware/shaftHardwareTables.ts";
+import * as ROLLER from "../../../featurescripts/shaftHardware/rollerHardwareTables.ts";
+import * as SHAFT from "../../../featurescripts/shaftHardware/shaftHardwareTables.ts";
+import * as SPACER from "../../../featurescripts/shaftHardware/shaftSpacerTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { inputShows, shows } from "../../src/cli/configured-studios.ts";
 import { metadata } from "../../src/cli/part-mesh.ts";
@@ -13,6 +15,9 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { toPlain } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+
+const STUDIOS = { ...SHAFT.STUDIOS, ...ROLLER.STUDIOS, ...SPACER.STUDIOS };
+const RECORDS = { ...SHAFT.RECORDS, ...ROLLER.RECORDS, ...SPACER.RECORDS };
 
 const INCH = 0.0254;
 const HXL = 1.1245;
@@ -49,33 +54,33 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
 };
 
 /** How far along Z each studio's parts are bored through and nothing else, in inches: a stub hub's bore is its bearings'. */
-const BORED_AT: Record<string, number> = { hub: -0.2, stubHub: -0.75, stubShaft: 0.5, collar: 0, spacer: 0, block: 0.2 };
+const BORED_AT: Record<string, number> = { hub: -0.2, rollerHub: -0.2, stubHub: -0.75, stubShaft: 0.5, collar: 0, spacer: 0, block: 0.2 };
 
-const PARTS = Object.entries(DEFINITION.RECORDS).flatMap(([studio, records]) =>
+const PARTS = Object.entries(RECORDS).flatMap(([studio, records]) =>
     records.values().map((record) => [record.part.partNumber, studio, record] as const)
 );
 
 function shown(studio: string, inputId: string, selection: Record<string, string>): string[] {
-    const input = DEFINITION.STUDIOS[studio]!.inputs.find((each) => each.id === inputId)!;
+    const input = STUDIOS[studio]!.inputs.find((each) => each.id === inputId)!;
     if (input.fixed || !inputShows(input, selection)) return [];
     return input.options.filter((option) => shows(option, selection)).map((option) => option.id);
 }
 
 describe("shaft hardware configuration", () => {
     it("asks vendor first", () => {
-        for (const studio of Object.values(DEFINITION.STUDIOS)) expect(studio.inputs[0]!.id).toBe("vendor");
+        for (const studio of Object.values(STUDIOS)) expect(studio.inputs[0]!.id).toBe("vendor");
     });
 
     it("offers only what's sold", () => {
-        expect(shown("hub", "bore", { hubType: "ROLLER_SLEEVE", material: "ALUMINUM" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
-        expect(shown("hub", "bore", { hubType: "ROLLER_SLEEVE", material: "SLS" })).toEqual(["ROUND_7_8", "ROUND_1"]);
-        expect(shown("hub", "material", { hubType: "MOTIONX" })).toEqual([]);
-        expect(shown("hub", "end", { hubType: "STUB_ROLLER", outside: "HEX_1" })).toEqual(["FLANGE", "HXL", "PULLEY_20T"]);
-        expect(shown("hub", "end", { hubType: "ROLLER", outside: "HEX_1" })).toEqual([]);
-        expect(shown("hub", "outside", { hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
+        expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "ALUMINUM" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
+        expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "SLS" })).toEqual(["ROUND_7_8", "ROUND_1"]);
+        for (const hidden of ["hubType", "material", "end"]) expect(shown("hub", hidden, {})).toEqual([]);
+        expect(shown("rollerHub", "end", { hubType: "STUB_ROLLER", outside: "HEX_1" })).toEqual(["FLANGE", "HXL", "PULLEY_20T"]);
+        expect(shown("rollerHub", "end", { hubType: "ROLLER", outside: "HEX_1" })).toEqual([]);
+        expect(shown("rollerHub", "outside", { hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
         // Only the 1/2 in hex to HXL hub comes both ways
-        expect(shown("hub", "holes", { hubType: "MOTIONX", bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
-        expect(shown("hub", "holes", { hubType: "MOTIONX", bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
+        expect(shown("hub", "holes", { bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
+        expect(shown("hub", "holes", { bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
         expect(shown("spacer", "width", { outside: "OD_35MM" })).toHaveLength(5);
     });
 
@@ -107,7 +112,8 @@ describe("shaft hardware", () => {
         const config = loadConfig(nodeFiles, process.cwd());
         await loadGeometryKernel();
         evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-        studios = new Map((await partSetStudios(config, "shaftHardware")).map((ref) => [ref.studio.name, ref]));
+        const sets = await Promise.all(["shaftHardware", "rollerHardware", "shaftSpacers"].map((set) => partSetStudios(config, set)));
+        studios = new Map(sets.flat().map((ref) => [ref.studio.name, ref]));
     }, 60_000);
 
     it.each(PARTS)("%s (%s) is one solid as WCP draws it, its holes marked", (partNumber, name, record) => {

@@ -5,6 +5,9 @@
  *
  * Every studio asks Vendor first, then what tells its parts apart, offering only what that vendor sells
  * (`LookupTable`).
+ *
+ * They're three part sets, since FRCDesignLib keeps them in three documents: this one's, and those of
+ * rollerHardwareTables.ts and shaftSpacerTables.ts.
  */
 
 import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -13,6 +16,7 @@ import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
+import { basename } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
@@ -472,20 +476,29 @@ interface StudioSpec {
 
 const VENDOR_INPUT = ["Vendor", ShaftHardwareVendor, "WCP"] as const;
 
+const hubInputs = (hubType: string, bore: string): StudioSpec["inputs"] => ({
+    vendor: VENDOR_INPUT,
+    hubType: ["Type", HubType, hubType],
+    material: ["Material", HubMaterial, "ALUMINUM"],
+    bore: ["Bore", HubBore, bore],
+    outside: ["Outside", HubOutside, "HXL"],
+    end: ["Other end", HubEnd, "FLANGE"],
+    holes: ["Holes", HubHoles, "TAPPED"]
+});
+const hubsWhere = (isIn: (hubType: string) => boolean) => table(HUBS.items().filter(([[, hubType]]) => isIn(hubType!)));
+
 const SPECS: Record<string, StudioSpec> = {
     hub: {
         feature: "libraryShaftHub",
         tab: "Hub",
-        parts: HUBS,
-        inputs: {
-            vendor: VENDOR_INPUT,
-            hubType: ["Type", HubType, "MOTIONX"],
-            material: ["Material", HubMaterial, "ALUMINUM"],
-            bore: ["Bore", HubBore, "HEX_1_2"],
-            outside: ["Outside", HubOutside, "HXL"],
-            end: ["Other end", HubEnd, "FLANGE"],
-            holes: ["Holes", HubHoles, "TAPPED"]
-        }
+        parts: hubsWhere((hubType) => hubType === "MOTIONX"),
+        inputs: hubInputs("MOTIONX", "HEX_1_2")
+    },
+    rollerHub: {
+        feature: "libraryShaftHub",
+        tab: "Roller hub",
+        parts: hubsWhere((hubType) => hubType !== "MOTIONX"),
+        inputs: hubInputs("ROLLER", "ROUND_7_8")
     },
     stubShaft: {
         feature: "libraryStubShaft",
@@ -526,7 +539,7 @@ const LOOKUPS = Object.fromEntries(
     Object.entries(SPECS).map(([name, { inputs, parts }]) => [name, new LookupTable(Object.keys(inputs), parts.keys())])
 );
 
-export const STUDIOS: Record<string, ConfiguredStudio> = Object.fromEntries(
+const ALL_STUDIOS: Record<string, ConfiguredStudio> = Object.fromEntries(
     Object.entries(SPECS).map(([name, { feature, tab, inputs }]) => [
         name,
         new ConfiguredStudio({
@@ -567,7 +580,7 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const RECORDS: Record<string, KeyMap<Key, Record_>> = Object.fromEntries(
+const ALL_RECORDS: Record<string, KeyMap<Key, Record_>> = Object.fromEntries(
     Object.entries(SPECS).map(([name, { parts }]) => [
         name,
         new KeyMap(
@@ -576,6 +589,16 @@ export const RECORDS: Record<string, KeyMap<Key, Record_>> = Object.fromEntries(
         )
     ])
 );
+
+/** The studios named, and their records, as a definition exports them. */
+export function studiosNamed(names: readonly string[]): { studios: typeof ALL_STUDIOS; records: typeof ALL_RECORDS } {
+    return {
+        studios: Object.fromEntries(names.map((name) => [name, ALL_STUDIOS[name]!])),
+        records: Object.fromEntries(names.map((name) => [name, ALL_RECORDS[name]!]))
+    };
+}
+
+export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "collar", "block"]);
 
 // Where each studio was last released: `fs release shaftHardware` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -602,8 +625,8 @@ function partFields(key: Key, { partNumber, name, material, dimensions, holes, m
     });
 }
 
-function partsTable(constant: string, doc: string, name: string): Code {
-    const { parts, inputs } = SPECS[name]!;
+function partsTable(constant: string, doc: string, name: string, parts = SPECS[name]!.parts): Code {
+    const { inputs } = SPECS[name]!;
     const entries = parts.items().map(([key, part]): [Key, string] => [key, partFields(key, part)]);
     const enums = Object.values(inputs).map(([, enumeration]) => enumeration);
     return new Code(`/** ${doc} */\nexport const ${constant} = ${nested(entries, enums)};`);
@@ -626,7 +649,7 @@ export const CONTENTS = [
     SpacerWidth,
     ShaftBlockType,
     ShaftBlockBore,
-    partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub"),
+    partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub", HUBS),
     partsTable("STUB_SHAFTS", "The stub shafts each vendor sells, by the stub shaft feature's parameters in order.", "stubShaft"),
     partsTable("SHAFT_COLLARS", "The shaft collars each vendor sells, by the collar feature's parameters in order.", "collar"),
     partsTable("SHAFT_SPACERS", "The shaft spacers each vendor sells, by the spacer feature's parameters in order.", "spacer"),
@@ -635,13 +658,20 @@ export const CONTENTS = [
 
 // FRCDesign's manifest
 
-/** The part set's manifest, for FRCDesign: its studios and records. */
-export function manifest(): Record<string, unknown> {
+/** A part set's manifest, for FRCDesign: its studios and records. */
+export function manifest(
+    { studios, records }: ReturnType<typeof studiosNamed>,
+    locations: ReturnType<typeof readLocations>,
+    source: string
+): Record<string, unknown> {
     return {
-        source: "featurescripts/shaftHardware/shaftHardwareTables.ts",
-        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        source: `featurescripts/shaftHardware/${source}`,
+        studios: studiosManifest(studios, records, locations),
         vendors: vendorsManifest(ShaftHardwareVendor)
     };
 }
 
-export const EXPORTS = { "shaftHardware.gen.json": jsonDumps(manifest(), 2) + "\n" };
+export const EXPORTS = {
+    "shaftHardware.gen.json":
+        jsonDumps(manifest({ studios: STUDIOS, records: RECORDS }, LOCATIONS, basename(modulePath(import.meta.url))), 2) + "\n"
+};
