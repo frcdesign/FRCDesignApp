@@ -2,19 +2,20 @@
 
 ## Summary
 
-FRCDesign's block electronics, generated for FRCDesignApp: `blockElectronic`, each device's outside box with its mounting
-holes, for block CAD. It's one Part Studio, Block Electrical Component, whose configuration sets the device.
+FRCDesign's block electronics, generated for FRCDesignApp: `blockElectronic`, each device as a few plain shapes with its
+mounting holes, for block CAD. It's one Part Studio, Block Electrical Component, whose configuration sets the device.
 
 | File | Holds |
 | --- | --- |
 | `blockElectronic.fs` | `buildBlockElectronic`, which builds a device at a coordinate system. It imports only std and the table, so other features can use it |
 | `blockElectronics.fs` | The feature: its dialog, marked holes, mate connector and properties |
-| `blockElectronicTables.ts` | Each device's size, holes and properties. It generates `blockElectronicTables.gen.fs` and the manifest `blockElectronics.gen.json` |
+| `blockElectronicTables.ts` | Each device's size, shapes, holes and properties. It generates `blockElectronicTables.gen.fs` and the manifest `blockElectronics.gen.json` |
 
-Every size is measured from FRCDesignLib's block document
+Every outside size and hole is measured from FRCDesignLib's block document
 (https://cad.onshape.com/documents/5e3874e07384706ec3840340/v/02eddefbbbe47c0aa22dae87), tab Block Electrical Component.
 The input and its options have the same names, and each part has the same origin and axes, so it can take that one's
-place. The `electronics` set has some of these devices in more detail, with their connectors, but with its own origins.
+place. Its parts are plain boxes, where these have each device's basic shape inside the same box. The `electronics` set has
+some of these devices in more detail, with their connectors, but with its own origins.
 
 It's a part set (`[parts.blockElectronics]`, see docs/featurescripts/parts.md). It has no frontend, so it can't be
 released yet.
@@ -42,24 +43,49 @@ has no messages.
 | Talon FXS | 4.5 × 1.43 × 1.025 | 2, #10, 0.21 in | West Coast Products | WCP-1692 | 0.3 lb with its mounting plate, [CTRE's guide](https://ctre.download/files/user-manual/Talon%20FXS%20User's%20Guide.pdf) |
 | Nova | 2.1792 × 2.147 × 0.7607 | 2, 0.1065 in | The Thrifty Bot | TTB-0100 | 0.21 lb, The Thrifty Bot's page |
 
-A screw is named only where the device's maker names it. The mass is always an override, as a solid box's volume doesn't
+A screw is named only where the device's maker names it. The mass is always an override, as a solid block's volume doesn't
 give its weight. Each is black, but for the white SPARK MAX, as in `electronics`. The materials are ABS, assumed, but for
 the Pigeon's polycarbonate and the Talon FXS's aluminum, which CTRE gives.
+
+## Shapes
+
+Each is a few extrudes, with no small fillets, text, pins or wires. Where its real size isn't the box's, its shape is fitted
+to the box.
+
+| Device | Shows | From |
+| --- | --- | --- |
+| Power Distribution Hub (PDH) | Base, notched body, four rows of outputs, breakers' slots, CAN terminals, battery terminals and levers | `electronics` |
+| Power Distribution Panel (PDP) 2.0 | Base, notched body, two rows of outputs, breakers' slots, battery studs | CTRE's pictures; positions and heights are **estimated** |
+| AndyMark Power Distribution (AMPD) | Base, notched body, two rows of outputs, breakers' slots, battery terminals and levers | AndyMark's pictures; positions and heights are **estimated** |
+| Mini Power Module (MPM) | Base, body, outputs, fuses' slots, battery terminals and levers | `electronics` |
+| Main Breaker | Base, body, studs and what's between them, reset lever, trip button | `electronics`, taller to fit the box |
+| RoboRio 1.0/2.0 | Body, USB and Ethernet housing, power connector, buttons, DIO, PWM, MXP, relay, analog and SPI headers | NI's roboRIO 2.0 user manual; the headers' sizes are **estimated** |
+| SystemCore | Body, USB, Ethernet, CAN, Smart I/O, I2C and power ports, display | `electronics` |
+| Robot Radio (VH-109 V2) 2.0 | Rounded body, Ethernet and power ports, mounting notches | `electronics`' 1.0, which AndyMark's pictures show the same shape as |
+| Robot Radio (VH-109) 1.0 | The same | `electronics`, which is from Vivid-Hosting's drawing |
+| Pigeon 2.0 | Rounded body, its label sunk 1/16 in to show | `electronics` |
+| CANandGyro | Body, cut down round its mounting holes, and its connector's opening | Redux's pictures; depths are **estimated** |
+| CANivore | Rounded body, CAN connector, its label sunk 1/16 in to show | CTRE's guide |
+| SparkMax | Body with its waisted ends, zip ties' notches, data, USB and encoder ports | `electronics` |
+| Talon FXS | Mounting plate, body, raised cover, motor and power terminals | CTRE's guide |
+| Nova | Round body, both connectors in their pockets, data port | The Thrifty Bot's pictures; positions and depths are **estimated** |
 
 ## How it works
 
 Every device's top is centered on the origin, with its body below, along -Z. `mateConnector` is there, pointing up, out
 of the part. The radios stand on end.
 
-1. The housing is one sketch, a rectangle and its holes' circles, extruded down.
-2. The roboRIO's holes don't go through, so they're cut up into its bottom.
+1. A device's `steps` are shapes extruded between two heights above its bottom. Those that add are joined, then those that
+   cut are cut out. The radios' are drawn lying down, then stood on end.
+2. The mounting holes are cut with them: up into the roboRIO's bottom, and through the rest.
 3. The holes are marked with their size, as the Hole feature marks them, and the roboRIO's with threads (`markHolesAt`).
 
 ## Issues found
 
-- Built offline, each device is within 0.001 in of the block document's bounds, and 0.1% of its volume
-  (`fs/tests/featurescript/block-electronics-geometry.test.ts`). Nothing in it is left out.
+- Built offline, each device is one solid within 0.001 in of the block document's bounds, with its holes open
+  (`fs/tests/featurescript/block-electronics-geometry.test.ts`).
 - The block document's own part names and colors weren't in what was measured, so the names are its options' and the
   colors are `electronics`'.
-- The block document's CANivore has four holes, where CTRE's drawing has two, at opposite corners.
+- The block document's CANivore has four holes, where CTRE's drawing has two, at opposite corners. All four are kept, so two are in its label.
+- The counterbores of the Pigeon's and CANivore's holes are left out.
 - None has run in Onshape.

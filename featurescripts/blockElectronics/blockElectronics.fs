@@ -19,8 +19,8 @@ const HOUSINGS = {
 const THREAD_4_40 = { "size" : "#4", "pitch" : "40 tpi", "majorDiameter" : 0.112 * inch, "tapDrillDiameter" : 0.089 * inch };
 
 /**
- * FRCDesign's block electronics, generated for FRCDesignApp: each device's outside box with its mounting holes, in a Part
- * Studio whose configuration sets the device.
+ * FRCDesign's block electronics, generated for FRCDesignApp: each device as a few plain shapes with its
+ * mounting holes, in a Part Studio whose configuration sets the device.
  *
  * Its top is centered on the origin, facing up. It has a mate connector there, pointing up, out of it.
  */
@@ -59,7 +59,7 @@ function markMountingHoles(context is Context, id is Id, body is Query, device i
     markHolesAt(context, id, body, mapArray(holes.at, center => {
                         "start" : vector(center[0], center[1], -device.size[2]),
                         "direction" : Z_DIRECTION,
-                        "length" : tapped ? holes.tappedDepth : device.size[2],
+                        "length" : holes.tappedDepth ?? holes.wall,
                         "blind" : tapped
                     }), spec);
 }

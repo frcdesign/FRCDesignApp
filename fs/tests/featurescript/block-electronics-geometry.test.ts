@@ -1,6 +1,6 @@
 /**
- * The block electronics, built offline, measure what FRCDesignLib's Block Electrical Component does with each device:
- * sizes and volumes here are of its mesh, exported from Onshape.
+ * The block electronics, built offline, fill the outside box of each device in FRCDesignLib's Block Electrical
+ * Component, with its mounting holes: sizes and volumes here are of its mesh, exported from Onshape.
  */
 
 import { beforeAll, describe, expect, it } from "vitest";
@@ -40,7 +40,8 @@ describe("block electronics", () => {
         const built = build({ device });
         [-x / 2, -y / 2, -z].forEach((value, axis) => expect(built.lo[axis]).toBeCloseTo(value, 3));
         [x / 2, y / 2, 0].forEach((value, axis) => expect(built.hi[axis]).toBeCloseTo(value, 3));
-        expect(Math.abs(built.volume / volume - 1)).toBeLessThan(0.001);
+        expect(built.volume).toBeLessThan(volume);
+        expect(built.volume).toBeGreaterThan(volume / 3);
         expect(built.holes).toEqual(new Map(holes));
         expect(built.name).toBe(DEVICES[device]!.name);
         expect(built.vendor).toBe(VENDORS[DEVICES[device]!.vendor].company);
@@ -60,8 +61,7 @@ describe("buildBlockElectronic", () => {
         evaluator = new Evaluator(nodeFiles, process.cwd(), { geometry: true });
     }, 60_000);
 
-    // The roboRIO's holes are cut separately, from the other end
-    it.each(["TALON_FXS", "ROBORIO"])("puts a %s where it's told, leaving only its solid", (device) => {
+    it.each(MEASURED)("puts a %s where it's told, as one solid with its holes open", (device, [length, width, height]) => {
         const context = evaluator.eval("newContextWithDefaults()");
         const before = geometryModel(context)!.bodies.size;
         const location = "coordSystem(vector(10, 20, 30) * inch, Y_DIRECTION, X_DIRECTION)";
@@ -73,12 +73,25 @@ describe("buildBlockElectronic", () => {
         const model = geometryModel(context)!;
         expect(model.bodies.size).toBe(before + 1);
         const solid = model.parts()[0]!.shape!.solid!;
-        const [, [length, width, height], volume] = MEASURED.find(([id]) => id === device)!;
         // Its length is along Y, its width along Z and its top toward +X
         const [lo, hi] = model.solids.bounds([solid]);
         [10 - height, 20 - length / 2, 30 - width / 2].forEach((value, axis) => expect(lo[axis]! / INCH).toBeCloseTo(value, 3));
         [10, 20 + length / 2, 30 + width / 2].forEach((value, axis) => expect(hi[axis]! / INCH).toBeCloseTo(value, 3));
-        expect(model.solids.volume(solid).volume / INCH ** 3 / volume).toBeCloseTo(1, 3);
+
+        const { holes } = DEVICES[device]!;
+        const filled = (up: number, [x, y]: [number, number]) =>
+            evaluator.eval(
+                `!isQueryEmpty(context, qContainsPoint(qAllModifiableSolidBodies(), vector(${10 - height + up}, ${20 + x}, ${30 + y}) * inch))`,
+                undefined,
+                { context }
+            );
+        for (const at of holes?.at ?? []) {
+            const open = holes!.tappedDepth ?? height;
+            for (let up = 0.02; up < open; up += 0.04) expect(filled(up, at)).toBe(false);
+            const beside: [number, number] = [at[0] - (Math.sign(at[0]) * holes!.diameter) / 2 - Math.sign(at[0]) * 0.01, at[1]];
+            if (at[0] !== 0) expect(filled(0.05, beside)).toBe(true);
+            if (holes!.tappedDepth) expect(filled(open + 0.02, at)).toBe(true);
+        }
         model.solids.dispose();
-    });
+    }, 60_000);
 });

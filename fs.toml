@@ -160,7 +160,7 @@ title = "Block Planetaries"
 folder = "blockPlanetaries"
 definition = "blockPlanetaryTables.ts"
 
-# Electronics as their outside boxes with mounting holes, modeled after FRCDesignLib's block document. Not released yet, so
+# Electronics as a few plain shapes with mounting holes, sized as in FRCDesignLib's block document. Not released yet, so
 # no frontend.
 [parts.blockElectronics]
 title = "Block Electronics"
