@@ -97,6 +97,35 @@ describe("visibility switch", () => {
     });
 });
 
+describe("a FeatureScript part", () => {
+    afterEach(() => queryClient.clear());
+
+    it.each([
+        { isVisible: true, switches: 0 },
+        { isVisible: false, switches: 1 }
+    ])(
+        "offers only to show it (isVisible=$isVisible)",
+        ({ isVisible, switches }) => {
+            queryClient.setQueryData<LibraryBuildStatus>(
+                buildStatusQueryKey(DEFAULT_LIBRARY, 0),
+                {
+                    groups: {},
+                    insertables: {
+                        i1: insertableBuildStatus({
+                            isGenerated: true,
+                            isVisible
+                        })
+                    }
+                }
+            );
+            renderWithProviders(<Settings />, queryClient);
+
+            expect(screen.queryAllByRole("switch")).toHaveLength(switches);
+            expect(screen.getByText("Replace with...")).toBeTruthy();
+        }
+    );
+});
+
 describe("suggested FeatureScript", () => {
     afterEach(() => {
         mocks.apiPost.mockReset();

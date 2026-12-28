@@ -71,6 +71,31 @@ describe("group admin routes", () => {
         expect(kept).toHaveLength(1);
     });
 
+    it("POST /set-insertable-visibility shows a generated part, and refuses to hide it", async () => {
+        await seedGroup(db);
+        await seedInsertable(db, { id: "by-hand", elementId: "by-hand" });
+        await seedInsertable(db, {
+            isVisible: false,
+            partSet: "fasteners",
+            studioKey: "nut"
+        });
+        const setVisibility = (isVisible: boolean) =>
+            createTestApp().request(
+                `/api/set-insertable-visibility/library/${TEST_LIBRARY_ID}`,
+                jsonRequest("POST", {
+                    insertableIds: ["by-hand", TEST_PART_STUDIO_ID],
+                    isVisible
+                }),
+                env
+            );
+
+        expect((await setVisibility(true)).status).toBe(200);
+        expect((await setVisibility(false)).status).toBe(400);
+
+        const rows = await db.select().from(insertables).all();
+        expect(rows.map((row) => row.isVisible)).toEqual([true, true]);
+    });
+
     // Search reads isVisible from the index.
     it.each([false, true])(
         "POST /set-insertable-visibility rebuilds the search index (isVisible=%s)",

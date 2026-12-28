@@ -204,6 +204,7 @@ export async function planPlacement(
             sortOrder: insertables.sortOrder,
             folder: insertables.folder,
             replacedById: insertables.replacedById,
+            isVisible: insertables.isVisible,
             buildIssues: insertables.buildIssues,
             largeThumbnailUrl: insertables.largeThumbnailUrl
         })
@@ -242,6 +243,7 @@ export async function planPlacement(
             row.versionId === release.source.versionId &&
             row.elementId === studio.elementId &&
             row.microversionId === studio.microversionId &&
+            row.isVisible &&
             isCurrentRender(row.largeThumbnailUrl) &&
             !hasBuildIssue(row.buildIssues, BuildIssueType.LOAD_FAILED);
         if (!matches || force) {

@@ -44,10 +44,13 @@ export function InsertableSettings(props: InsertableSettingsProps): ReactNode {
     const { insertableId, status } = props;
     return (
         <Stack gap="sm">
-            <VisibilitySwitch
-                insertableId={insertableId}
-                isVisible={status.isVisible}
-            />
+            {/* A FeatureScript part can be shown, as after a replacement, but not hidden */}
+            {!(status.isGenerated && status.isVisible) && (
+                <VisibilitySwitch
+                    insertableId={insertableId}
+                    isVisible={status.isVisible}
+                />
+            )}
             {/* A FeatureScript part always fastens */}
             {!status.isGenerated && (
                 <FastenSwitch insertableId={insertableId} status={status} />

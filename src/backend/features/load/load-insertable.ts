@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { releasedStudioFeatures } from "../releases/store";
 import { type Db, getDb } from "../../db/client";
 import {
@@ -410,6 +410,7 @@ export async function saveInsertable(
             folder: placed.folder
         })
     };
+    const isGenerated = placed !== undefined;
 
     const insertableWrite = db
         .insert(insertables)
@@ -419,14 +420,20 @@ export async function saveInsertable(
             groupId: target.groupId,
             sortOrder: target.sortOrder,
             folder: target.folder ?? null,
-            // Only on insert, so an existing row keeps the user's choices.
-            isVisible: false,
+            // Only on insert, so an existing hand-made row keeps the user's choices.
+            isVisible: isGenerated,
             indexConfigurations: false,
             ...reloaded
         })
         .onConflictDoUpdate({
             target: insertables.id,
-            set: reloaded
+            set: {
+                ...reloaded,
+                ...(isGenerated && {
+                    // One replaced since the placement was planned stays hidden.
+                    isVisible: sql`${insertables.replacedById} is null`
+                })
+            }
         });
 
     // A configurations row exists exactly when the insertable is configurable.

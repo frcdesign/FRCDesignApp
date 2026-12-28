@@ -247,7 +247,7 @@ describe("POST /api/releases", () => {
                 path: []
             },
             fastenDisabled: false,
-            isVisible: false,
+            isVisible: true,
             // When its version was made, as the record says
             versionCreatedAt: new Date(RELEASED_AT)
         });
@@ -297,7 +297,6 @@ describe("POST /api/releases", () => {
             id: "loaded-nut",
             elementId: NUT_TAB,
             documentId: RELEASE_FRONTEND,
-            isVisible: true,
             partSet: "fasteners",
             studioKey: "nut"
         });
@@ -309,9 +308,7 @@ describe("POST /api/releases", () => {
         expect(rows.find((row) => row.studioKey === "nut")).toMatchObject({
             id: "loaded-nut",
             elementId: "backend-nut",
-            documentId: "backend",
-            // An editor's choice, which placement keeps
-            isVisible: true
+            documentId: "backend"
         });
     });
 
@@ -664,6 +661,19 @@ describe("placeReleasedSets", () => {
         expect(await placeReleasedSets(CTX, group, { force: true })).toBe(
             true
         );
+    });
+
+    it("shows a hidden studio, though its row matches its release", async () => {
+        await postAndPlace();
+        await db.update(insertables).set({ isVisible: false });
+
+        expect(await placeReleasedSets(CTX, group, { force: false })).toBe(
+            true
+        );
+        expect((await placedRows()).map((row) => row.isVisible)).toEqual([
+            true,
+            true
+        ]);
     });
 
     it("places studios as their frontend tabs sit, when the load read them", async () => {

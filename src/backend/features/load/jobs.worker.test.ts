@@ -1,7 +1,12 @@
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
-import { TEST_LIBRARY_ID, resetDb, seedGroup } from "../../../__test_utils__";
+import {
+    TEST_LIBRARY_ID,
+    resetDb,
+    seedGroup,
+    seedInsertable
+} from "../../../__test_utils__";
 import { getDb } from "../../db/client";
 import { groups } from "../../db/schema";
 import { BuildIssueType } from "../build-checker/issues";
@@ -123,6 +128,20 @@ describe("library reloads", () => {
 
         expect(rebuild).toHaveBeenCalledOnce();
         expect(await claimLibrary(env, params(["b"]), "second")).toBeDefined();
+    });
+
+    it("clears the all-hidden issue of a group whose parts placement showed", async () => {
+        await seedInsertable(db, { groupId: "a", isVisible: true });
+        await db
+            .update(groups)
+            .set({
+                buildIssues: [{ type: BuildIssueType.NO_UNHIDDEN_INSERTABLES }]
+            })
+            .where(eq(groups.id, "a"));
+
+        await finishReload(env, TEST_LIBRARY_ID, "first", true);
+
+        expect(await issuesOf("a")).toEqual([]);
     });
 
     it("leaves search alone when nothing changed", async () => {

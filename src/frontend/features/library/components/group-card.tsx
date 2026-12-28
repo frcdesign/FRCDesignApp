@@ -189,7 +189,15 @@ function ShowAllElementsMenuItem(props: AllElementsVisibilityProps): ReactNode {
 }
 
 function HideAllElementsMenuItem(props: AllElementsVisibilityProps): ReactNode {
-    const mutation = useSetVisibilityMutation(props.insertableOrder);
+    const status = useBuildStatusQuery().data;
+    // A FeatureScript part can't be hidden.
+    const insertableIds = props.insertableOrder.filter(
+        (id) => !status?.insertables[id]?.isGenerated
+    );
+    const mutation = useSetVisibilityMutation(insertableIds);
+    if (insertableIds.length === 0) {
+        return null;
+    }
     return (
         <Menu.Item
             color={StatusColor.ERROR}

@@ -1,9 +1,9 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { cacheMiddleware } from "../../../lib/cache";
 import { getApp } from "../../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../../lib/route-params";
-import { getDb } from "../../../db/client";
+import { type Db, getDb } from "../../../db/client";
 import { chunkForInArray } from "../../../db/chunk";
 import { getSessionId } from "../../auth/session";
 import { getDocument } from "../../../lib/onshape/endpoints/documents";
@@ -26,6 +26,7 @@ import {
     teamRecentInserts
 } from "../../../db/schema";
 import { bumpLibraryVersion, rebuildSearchDb } from "../db";
+import type { LibraryId } from "../library-id";
 import { recheckVisibility } from "../../build-checker/visibility";
 import { HttpStatus } from "http-status-ts";
 import { handledError } from "../../../lib/api-error";
@@ -74,6 +75,35 @@ groupRoutes.get(
     }
 );
 
+/** A generated part is always visible, which placement sets. */
+async function refuseGenerated(
+    db: Db,
+    libraryId: LibraryId,
+    insertableIds: string[]
+): Promise<void> {
+    const found = await Promise.all(
+        chunkForInArray(insertableIds).map((ids) =>
+            db
+                .select({ id: insertables.id })
+                .from(insertables)
+                .where(
+                    and(
+                        eq(insertables.libraryId, libraryId),
+                        inArray(insertables.id, ids),
+                        isNotNull(insertables.partSet)
+                    )
+                )
+                .limit(1)
+        )
+    );
+    if (found.flat().length > 0) {
+        throw handledError(
+            "A FeatureScript part can't be hidden.",
+            HttpStatus.BAD_REQUEST
+        );
+    }
+}
+
 /** POST /api/set-insertable-visibility/library/:libraryId */
 groupRoutes.post(
     "/set-insertable-visibility" + libraryRoute(),
@@ -84,6 +114,9 @@ groupRoutes.post(
         const body = c.req.valid("json");
 
         const db = getDb(c.env.DB);
+        if (!body.isVisible) {
+            await refuseGenerated(db, libraryId, body.insertableIds);
+        }
 
         // "Hide all" can name more ids than one statement binds.
         const writes: BatchItem<"sqlite">[] = [];

@@ -25,6 +25,8 @@ Parts modeled by hand aren't generated, whatever their configuration.
   so placement takes the records without comparing them to the configuration.
 - A generated part's indexing isn't configurable: the indexing routes refuse it
   (400), and placement ignores its stored settings.
+- A generated part is visible from its first placement and can't be hidden: the
+  visibility route refuses it (400). Only replacing it hides it.
 - A generated studio holds one feature, the set's, which makes exactly one mate
   connector: insert and fasten names it by that feature's id.
 - A set's catalog is its last stored release's.

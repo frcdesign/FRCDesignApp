@@ -8,6 +8,7 @@ import type { AppBindings } from "../../lib/context";
 import { getDb } from "../../db/client";
 import { kvStore } from "../../lib/kv-store";
 import { isWorkflowActive } from "../../lib/workflows";
+import { recheckVisibility } from "../build-checker/visibility";
 import { bumpLibraryVersion, rebuildSearchDb } from "../library/db";
 import type { LibraryId } from "../library/library-id";
 import { pushJobStatus, pushLibraryChanged } from "../push/notify";
@@ -155,8 +156,10 @@ export async function finishReload(
     changed: boolean
 ): Promise<void> {
     const db = getDb(env.DB);
-    // Before the bump, which makes /search-db immutable for a year.
     if (changed) {
+        // Placement shows parts after each group's own check.
+        await recheckVisibility(db, libraryId);
+        // Before the bump, which makes /search-db immutable for a year.
         await rebuildSearchDb(env.BLOB, db, libraryId);
         const version = await bumpLibraryVersion(db, libraryId);
         await pushLibraryChanged(env, libraryId, version);
