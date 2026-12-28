@@ -18,8 +18,8 @@ Every size is measured from FRCDesignLib's block document
 (https://cad.onshape.com/documents/5e3874e07384706ec3840340/v/02eddefbbbe47c0aa22dae87), tab Block Model Elevator Block
 (WCP). The blocks have its origin, axes and Block Type names, so each can replace its own.
 
-It's a part set (`[parts.blockElevatorBlocks]`, see docs/featurescripts/parts.md). It has no frontend, so it can't be
-released yet.
+Unreleased. It's a part set (`[parts.blockElevatorBlocks]`, see docs/featurescripts/parts.md), for FRCDesignLib's Block
+Models.
 
 ## Strings
 

@@ -17,8 +17,8 @@ The input and its options have the same names as in FRCDesignLib's block documen
 and each part has the same origin and axes, so it can take that one's place. Its sizes don't come from there: that
 document's boxes are up to 0.2 in off the devices.
 
-It's a part set (`[parts.blockElectronics]`, see docs/featurescripts/parts.md). It has no frontend, so it can't be
-released yet.
+Unreleased. It's a part set (`[parts.blockElectronics]`, see docs/featurescripts/parts.md), for FRCDesignLib's Block
+Models.
 
 ## Strings
 
