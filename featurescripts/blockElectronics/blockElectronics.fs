@@ -7,20 +7,15 @@ import(path : "core/tappedHole.fs", version : "");
 // Also exports the enum used as a parameter type
 export import(path : "blockElectronics/blockElectronic.fs", version : "");
 
-// Each device's housing, as blockElectronicTables.ts names them
-const HOUSINGS = {
-        "plastic" : { "material" : ABS, "color" : BLACK },
-        "whitePlastic" : { "material" : ABS, "color" : WHITE },
-        "polycarbonate" : { "material" : POLYCARBONATE, "color" : BLACK },
-        "aluminum" : { "material" : ALUMINUM, "color" : BLACK }
-    };
+// What the devices' housings are made of, as blockElectronicTables.ts names them
+const MATERIALS = { "ABS" : ABS, "POLYCARBONATE" : POLYCARBONATE, "ALUMINUM" : ALUMINUM };
 
 // The roboRIO's holes, the only tapped ones
 const THREAD_4_40 = { "size" : "#4", "pitch" : "40 tpi", "majorDiameter" : 0.112 * inch, "tapDrillDiameter" : 0.089 * inch };
 
 /**
  * FRCDesign's block electronics, generated for FRCDesignApp: each device as a few plain shapes with its
- * mounting holes, in a Part Studio whose configuration sets the device.
+ * mounting holes, the size and color of its full-detail part, in a Part Studio whose configuration sets the device.
  *
  * Its top is centered on the origin, facing up. It has a mate connector there, pointing up, out of it.
  */
@@ -35,6 +30,7 @@ export const blockElectronic = defineFeature(function(context is Context, id is 
     {
         const device = BLOCK_ELECTRONICS[definition.device];
         const body = buildBlockElectronic(context, id + "device", definition.device, WORLD_COORD_SYSTEM);
+        colorBlockElectronic(context, id + "device", definition.device);
         if (device.holes != undefined)
         {
             markMountingHoles(context, id + "markHoles", body, device);
@@ -57,7 +53,7 @@ function markMountingHoles(context is Context, id is Id, body is Query, device i
         spec.thread = THREAD_4_40;
     }
     markHolesAt(context, id, body, mapArray(holes.at, center => {
-                        "start" : vector(center[0], center[1], -device.size[2]),
+                        "start" : vector(center[0], center[1], device.bottom[2]),
                         "direction" : Z_DIRECTION,
                         "length" : holes.tappedDepth ?? holes.wall,
                         "blind" : tapped
@@ -66,13 +62,10 @@ function markMountingHoles(context is Context, id is Id, body is Query, device i
 
 function setDeviceProperties(context is Context, body is Query, properties is map)
 {
-    const housing = HOUSINGS[properties.housing];
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : properties.name });
     setDescription(context, body, properties);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : properties.vendor });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : properties.partNumber });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : housing.material });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : MATERIALS[properties.material] });
     // A solid box's volume doesn't give its weight
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : properties.mass });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : housing.color });
 }
