@@ -109,10 +109,11 @@ fixes, and what `check` finds, need no proposal.
 
 ## Block parts
 
-Motors, planetaries and swerve modules (`blockMotors/`, `blockPlanetaries/` and `blockSwerves/`) are simple solid shapes
-of the right size, for laying out a robot. Say so when it matters, and don't take fine details, such as small screw
-holes, from them. Planetaries and swerve modules are listed by kind, not part number: `find` one, then choose its motors
-with `options`.
+Motors, planetaries, swerve modules and electronics (`blockMotors/`, `blockPlanetaries/`, `blockSwerves/` and
+`blockElectronics/`) are simple solid shapes of the right size, for laying out a robot. Say so when it matters, and don't
+take fine details, such as small screw holes, from them. Planetaries and swerve modules are listed by kind, not part
+number: `find` one, then choose its motors with `options`. Use `electronics/` for a device it has: only its parts have
+the terminals `check` reads.
 
 `blockElevatorBlocks/` has WCP's elevator blocks the same way, for laying out an elevator; `elevatorBlocks/` has them in
 full detail.

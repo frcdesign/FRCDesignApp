@@ -1,0 +1,24 @@
+Generated from blockElectronics.fs by `fs gen` -- DO NOT EDIT
+
+Block electronic device
+=======================
+A simplified electronic device.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Electrical component:
+        | Power Distribution Hub (PDH)
+        | Power Distribution Panel (PDP) 2.0
+        | AndyMark Power Distribution (AMPD)
+        | Mini Power Module (MPM)
+        | Main Breaker
+        | RoboRio 1.0/2.0
+        | SystemCore
+        | Robot Radio (VH-109 V2) 2.0
+        | Robot Radio (VH-109) 1.0
+        | Pigeon 2.0
+        | CANandGyro
+        | CANivore
+        | SparkMax
+        | Talon FXS
+        | Nova
