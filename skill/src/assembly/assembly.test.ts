@@ -87,6 +87,8 @@ beforeAll(async () => {
             "sprockets",
             "elevatorBlocks",
             "elevatorHardware",
+            "elevatorPlates",
+            "chainAttachments",
             "tensioners",
             "tubePlugs",
             "wheels"

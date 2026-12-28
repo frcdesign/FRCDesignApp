@@ -83,7 +83,7 @@
             }
         },
         "Left Bottom Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
@@ -130,7 +130,7 @@
             "on": "Left Bottom Front Gusset.holes.back#7"
         },
         "Left Bottom Back Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
@@ -246,7 +246,7 @@
             "xAxis": [0, 0, -1]
         },
         "Left Top Bearing Plate": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
@@ -305,7 +305,7 @@
             "on": "Left Top Bearing Plate.retention"
         },
         "Left Planetary Plate": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "PLANETARY_PLATE"
             },
@@ -344,7 +344,7 @@
             ]
         },
         "Left Planetary Spacer": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "PLANETARY_SPACER"
             },
@@ -399,7 +399,7 @@
             "fixedTo": ["Left Planetary"]
         },
         "Left Crossbar Spacer": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "CROSSBAR_SPACER"
             },
@@ -542,7 +542,7 @@
             }
         },
         "Right Bottom Front Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
@@ -589,7 +589,7 @@
             "on": "Right Bottom Front Gusset.holes#7"
         },
         "Right Bottom Back Gusset": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
@@ -705,7 +705,7 @@
             "xAxis": [0, 0, -1]
         },
         "Right Top Bearing Plate": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
@@ -764,7 +764,7 @@
             "on": "Right Top Bearing Plate.retention"
         },
         "Right Planetary Plate": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "PLANETARY_PLATE"
             },
@@ -803,7 +803,7 @@
             ]
         },
         "Right Planetary Spacer": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "PLANETARY_SPACER"
             },
@@ -858,7 +858,7 @@
             "fixedTo": ["Right Planetary"]
         },
         "Right Crossbar Spacer": {
-            "part": "elevatorHardware/elevatorHardware",
+            "part": "elevatorPlates/elevatorPlate",
             "choices": {
                 "hardwareType": "CROSSBAR_SPACER"
             },

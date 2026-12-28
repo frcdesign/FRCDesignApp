@@ -244,10 +244,7 @@
             "turn": 30
         },
         "Left Chain Attachment": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CHAIN_ATTACHMENT"
-            },
+            "part": "chainAttachments/chainAttachment",
             "at": [-4.995, -1, 4.53],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
@@ -269,10 +266,7 @@
             ]
         },
         "Right Chain Attachment": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CHAIN_ATTACHMENT"
-            },
+            "part": "chainAttachments/chainAttachment",
             "at": [4.995, -1, 4.53],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, -1]

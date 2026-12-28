@@ -1,0 +1,27 @@
+{
+  "source": "featurescripts/elevatorHardware/chainAttachmentTables.ts",
+  "studios": {
+    "chainAttachment": {
+      "name": "Chain attachment",
+      "feature": "libraryElevatorHardware",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "25 Chain Attachment Part",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-001",
+          "material": "Steel",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    }
+  ]
+}

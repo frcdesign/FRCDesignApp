@@ -297,13 +297,27 @@ folder = "elevatorBlocks"
 definition = "blockTables.ts"
 frontend = "frcdesignlib-linear-mechanism-components"
 
-# What The Thrifty Bot's elevator kits have besides their bearing blocks: plates, gussets, the chain attachment, cable
-# pulleys and the constant force spring
+# The Thrifty Bot's elevator cable pulleys, cable clamps and constant force spring
 [parts.elevatorHardware]
 title = "Elevator hardware"
 folder = "elevatorHardware"
 definition = "elevatorHardwareTables.ts"
 frontend = "frcdesignlib-linear-mechanism-components"
+
+# The rest of The Thrifty Bot's elevator kits, from the elevator hardware's feature and table: its gussets and drive
+# plates, released beside the library's other gussets and plates
+[parts.elevatorPlates]
+title = "Elevator plates"
+folder = "elevatorHardware"
+definition = "elevatorPlateTables.ts"
+frontend = "frcdesignlib-structure"
+
+# And its chain attachment, released beside the library's others
+[parts.chainAttachments]
+title = "Chain attachments"
+folder = "elevatorHardware"
+definition = "chainAttachmentTables.ts"
+frontend = "frcdesignlib-sprockets"
 
 # WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles
 [parts.tensioners]

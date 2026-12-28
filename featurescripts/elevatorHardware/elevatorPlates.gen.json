@@ -1,0 +1,79 @@
+{
+  "source": "featurescripts/elevatorHardware/elevatorPlateTables.ts",
+  "studios": {
+    "elevatorPlate": {
+      "name": "Elevator plate",
+      "feature": "libraryElevatorHardware",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "hardwareType": "TOP_BEARING_PLATE"
+          },
+          "name": "Top Elevator Bearing Plate",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-002",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "PLANETARY_PLATE"
+          },
+          "name": "Thrifty Planetary Mount Plate",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-004",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "PLANETARY_SPACER"
+          },
+          "name": "Planetary Mount Spacer",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-005",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "CROSSBAR_SPACER"
+          },
+          "name": "1.375\" Long Aluminum Spacer for Crossbar",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-008",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-25h-chain-drive-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "GUSSET"
+          },
+          "name": "Regular 90 Degree Elevator Gusset",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-GUSSETS-001",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-gusset-kit"
+        },
+        {
+          "values": {
+            "hardwareType": "THIN_GUSSET"
+          },
+          "name": "2nd Stage Elevator Gusset",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-GUSSETS-002",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/elevator-gusset-kit"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    }
+  ]
+}
