@@ -1,6 +1,6 @@
 /**
- * The block electronics, built offline, against each device's full-detail part: the `electronics` set's, built here too,
- * or else FRCDesignLib's, measured in Onshape.
+ * The block electronics, built offline, against each device's full-detail part: the `electronics` or `sensors` set's,
+ * built here too, or else FRCDesignLib's, measured in Onshape.
  */
 
 import { beforeAll, describe, expect, it } from "vitest";
@@ -30,7 +30,7 @@ interface Counterpart {
     holes: [x: number, y: number, diameter: number][];
 }
 
-/** The studio of the `electronics` set each device is, and how many quarter turns clockwise its block is from it. */
+/** The studio of the `electronics` or `sensors` set each device is, and how many quarter turns clockwise its block is from it. */
 const ELECTRONICS: Record<string, [studio: string, quarters: number]> = {
     POWER_DISTRIBUTION_HUB: ["powerDistributionHub", 1],
     MINI_POWER_MODULE: ["miniPowerModule", 1],
@@ -142,10 +142,10 @@ beforeAll(async () => {
     const config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = await partSetStudios(config, "electronics");
+    studios = [...(await partSetStudios(config, "electronics")), ...(await partSetStudios(config, "sensors"))];
 }, 60_000);
 
-/** A device's part in the `electronics` set, turned to its block's axes, its top on the XY plane. */
+/** A device's part in the `electronics` or `sensors` set, turned to its block's axes, its top on the XY plane. */
 function electronicsPart(studio: string, quarters: number): Counterpart {
     let bounds: [Vec3, Vec3];
     let holes: Counterpart["holes"];

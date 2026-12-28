@@ -41,7 +41,7 @@ stick out.
 | SystemCore | ±1.408 | ±2.667 | 1.127 | 4, 4.5 mm | `electronics` |
 | Robot Radio (VH-109 V2) 2.0 | ±1.063 | -0.591 to 0.593 | 4.612 | none | `electronics`' 1.0: FRCDesignLib has one model for both |
 | Robot Radio (VH-109) 1.0 | ±1.063 | -0.591 to 0.593 | 4.612 | none | `electronics` |
-| Pigeon 2.0 | -0.969 to 0.885 | ±0.885 | 0.51 | 2, #4, 0.1285 in | `electronics` |
+| Pigeon 2.0 | -0.969 to 0.885 | ±0.885 | 0.51 | 2, #4, 0.1285 in | `sensors` |
 | CANandGyro | -0.750 to 0.697 | ±0.728 | 0.705 | 2, 0.1695 in | FRCDesignLib |
 | CANivore | -1.085 to 1.170 | ±0.775 | 0.760 | 2, 0.1285 in | FRCDesignLib |
 | SparkMax | ±1.363 | ±0.679 | 0.984 | none | `electronics`, without its wires |
@@ -122,7 +122,7 @@ of the part. The radios stand on end.
 
 - Built offline, each device is one solid within 0.01 in of its full-detail part's bounds, with its holes in the same
   places and every color on a face (`fs/tests/featurescript/block-electronics-geometry.test.ts`, which builds the
-  `electronics` parts to compare).
+  `electronics` and `sensors` parts to compare).
 - The block document's CANivore has four holes, where the device has two, at opposite corners. Its CANandGyro has X and Y
   swapped.
 - Some steps' order and overlaps in the PDP 2.0 are there because brepkit can't join faces that only just touch.
