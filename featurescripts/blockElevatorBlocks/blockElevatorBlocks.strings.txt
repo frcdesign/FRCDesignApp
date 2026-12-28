@@ -1,0 +1,14 @@
+Generated from blockElevatorBlocks.fs by `fs gen` -- DO NOT EDIT
+
+Block elevator block
+====================
+A low-detail elevator block.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Block type:
+        | Corner Bearing Block
+        | Corner Bearing Block Tube Plug
+        | Corner Bearing Block + BIT Block
+        | Belt-In-Tube Block
+        | Inline Bearing Block

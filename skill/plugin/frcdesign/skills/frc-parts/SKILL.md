@@ -114,6 +114,9 @@ of the right size, for laying out a robot. Say so when it matters, and don't tak
 holes, from them. Planetaries and swerve modules are listed by kind, not part number: `find` one, then choose its motors
 with `options`.
 
+`blockElevatorBlocks/` has WCP's elevator blocks the same way, for laying out an elevator; `elevatorBlocks/` has them in
+full detail.
+
 ## Placing parts
 
 Lengths are in millimeters, in the same axes as the STEP file. `connectors` say where a part mates:
