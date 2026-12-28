@@ -62,18 +62,24 @@ interface AssemblyCanvasProps extends StageActions {
 /** The assembly in 3D, with its view cube. */
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
-    const { onPick, onMenu, onMove, pins, onPin, onPinMenu, ref } = props;
+    const { onPick, onDoubleTap, onMenu, onMove } = props;
+    const { pins, onPin, onPinMenu, ref } = props;
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
-    const actionsRef = useRef<StageActions>({ onPick, onMenu, onMove });
+    const actionsRef = useRef<StageActions>({
+        onPick,
+        onDoubleTap,
+        onMenu,
+        onMove
+    });
     const stageRef = useRef<AssemblyStage | undefined>(undefined);
     const readoutRef = useRef<HTMLDivElement>(null);
     const pinsRef = useRef(new Map<string, HTMLElement>());
     const [isDrawable] = useState(hasWebGL);
 
     useEffect(() => {
-        actionsRef.current = { onPick, onMenu, onMove };
+        actionsRef.current = { onPick, onDoubleTap, onMenu, onMove };
     });
 
     useEffect(() => {
@@ -104,6 +110,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             },
             {
                 onPick: (id, at) => actionsRef.current.onPick(id, at),
+                onDoubleTap: (id, at) => actionsRef.current.onDoubleTap(id, at),
                 onMenu: (id) => actionsRef.current.onMenu(id),
                 onMove: (moved) => actionsRef.current.onMove(moved)
             }

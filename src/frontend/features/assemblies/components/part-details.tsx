@@ -150,6 +150,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             }
             actions={actions}
             onClose={onClose}
+            canSwipe
         >
             {names.length === 1 && <PartFacts scene={scene} part={first} />}
         </ViewerWindow>

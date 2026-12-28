@@ -72,6 +72,9 @@ const MOVE_MS = 300;
 const CLICK_SLOP = 4;
 /** A finger's, which never holds as still. */
 const TOUCH_SLOP = 12;
+/** The longest between a double tap's two, and the furthest apart, in pixels. */
+const DOUBLE_TAP_MS = 300;
+const DOUBLE_TAP_REACH = 30;
 /** A phone's screen has more pixels than it can draw a whole robot on smoothly. */
 const MOST_PIXEL_RATIO = 2;
 const MARGIN = 1.15;
@@ -137,6 +140,8 @@ interface Fit {
 export interface StageActions {
     /** `at` is where on it, in its own axes. */
     onPick: (id: string | undefined, at: Pin["at"]) => void;
+    /** A second tap soon after one, which was already picked. */
+    onDoubleTap: (id: string | undefined, at: Pin["at"]) => void;
     /** Before a `contextmenu` event for it, which only comes when the press wasn't a drag. */
     onMenu: (id: string | undefined) => void;
     /** Once a drag is done. */
@@ -145,6 +150,18 @@ export interface StageActions {
 
 /** A scene's packs, each once it has come. */
 export type Packs = readonly (PackedMesh[] | undefined)[];
+
+interface Hit {
+    id: string;
+    at: Pin["at"];
+    point: Vector3;
+}
+
+interface Tap {
+    at: Vector2;
+    time: number;
+    hit: Hit | undefined;
+}
 
 interface PlacedPart {
     part: ScenePart;
@@ -241,7 +258,10 @@ export class AssemblyStage {
     private readout: HTMLElement | undefined;
     private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
-    private pressed: { button: number; at: Vector2; slop: number } | undefined;
+    private pressed:
+        | { button: number; at: Vector2; slop: number; isTouch: boolean }
+        | undefined;
+    private tapped: Tap | undefined;
     private moving = 0;
     private turning = 0;
     private queued: number | undefined;
@@ -886,7 +906,7 @@ export class AssemblyStage {
         const at = new Vector2(event.offsetX, event.offsetY);
         const isTouch = event.pointerType === "touch";
         const slop = isTouch ? TOUCH_SLOP : CLICK_SLOP;
-        this.pressed = { button: event.button, at, slop };
+        this.pressed = { button: event.button, at, slop, isTouch };
         // A finger turns the view instead
         if (event.button === 0 && !isTouch) this.takePart(event);
     };
@@ -1038,13 +1058,26 @@ export class AssemblyStage {
 
     private readonly click = (event: MouseEvent) => {
         if (!this.isClick(event)) return;
+        const before = this.tapped;
+        this.tapped = undefined;
         const view = this.cubeView(event);
         if (view) {
             this.cube.highlight(undefined);
             this.fit(true, { from: view.toArray() });
             return;
         }
-        const hit = this.hitAt(event.offsetX, event.offsetY);
+        const at = new Vector2(event.offsetX, event.offsetY);
+        const isSecond =
+            this.pressed?.isTouch &&
+            before &&
+            event.timeStamp - before.time < DOUBLE_TAP_MS &&
+            before.at.distanceTo(at) < DOUBLE_TAP_REACH;
+        if (isSecond) {
+            this.actions.onDoubleTap(before.hit?.id, before.hit?.at);
+            return;
+        }
+        const hit = this.hitAt(at.x, at.y);
+        this.tapped = { at, time: event.timeStamp, hit };
         this.actions.onPick(hit?.id, hit?.at);
     };
 
@@ -1083,10 +1116,7 @@ export class AssemblyStage {
     }
 
     /** The part at a point of the canvas, and where on it in its own axes. */
-    private hitAt(
-        x: number,
-        y: number
-    ): { id: string; at: Pin["at"]; point: Vector3 } | undefined {
+    private hitAt(x: number, y: number): Hit | undefined {
         const { clientWidth, clientHeight } = this.box;
         this.raycaster.setFromCamera(
             new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),

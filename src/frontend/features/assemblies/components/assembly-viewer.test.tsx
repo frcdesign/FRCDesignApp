@@ -859,6 +859,38 @@ it("asks for no proposal where none can be made", async () => {
     expect(screen.queryByText("Proposal")).toBeNull();
 });
 
+it("closes a part's card on a phone when it's swiped down", () => {
+    holdPhone();
+    show([]);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(100);
+    const card = () => screen.queryByText("0.25 in aluminum plate");
+    let time = 0;
+    /** Drags the card to each height, a while apart. */
+    const swipe = (...heights: number[]) => {
+        const send = (type: string, target: Node, clientY: number) => {
+            const event = new PointerEvent(type, {
+                bubbles: true,
+                pointerId: 1,
+                pointerType: "touch",
+                clientY
+            });
+            time += 200;
+            Object.defineProperty(event, "timeStamp", { value: time });
+            fireEvent(target, event);
+        };
+        send("pointerdown", card()!, 0);
+        heights.forEach((height) => send("pointermove", document, height));
+        send("pointerup", document, heights.at(-1)!);
+    };
+    fireEvent.click(row("Drivetrain"));
+    swipe(20, 40);
+    expect(card()).not.toBeNull();
+    swipe(-60);
+    expect(card()).not.toBeNull();
+    swipe(30, 60);
+    expect(card()).toBeNull();
+});
+
 it("shows one card at a time on a phone, in the drawing", async () => {
     holdPhone();
     const pictureUrl = () => "";

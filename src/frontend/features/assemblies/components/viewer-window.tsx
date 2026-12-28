@@ -1,8 +1,11 @@
 import { CloseButton, FloatingWindow, Group, Paper } from "@mantine/core";
-import { useSessionStorage } from "@mantine/hooks";
-import { type ReactNode, useRef } from "react";
+import { useDrag, useMergedRef, useSessionStorage } from "@mantine/hooks";
+import { type ReactNode, useRef, useState } from "react";
 import { useIsPhone } from "../../../lib/layout";
 import styles from "./viewer-window.module.css";
+
+/** How fast a swipe closes a card however short it is, in pixels a millisecond. */
+const FLICK = 0.4;
 
 interface Place {
     top?: number;
@@ -20,13 +23,15 @@ interface ViewerWindowProps {
     /** Buttons beside its title. */
     actions?: ReactNode;
     onClose: () => void;
+    /** Whether a phone's can be swiped down to close it. */
+    canSwipe?: boolean;
     children: ReactNode;
 }
 
 /** A card over the drawing, which can be moved off what's under it, or on a phone is in its corner. */
 export function ViewerWindow(props: ViewerWindowProps): ReactNode {
     const { name, width, initialPlace, title, actions } = props;
-    const { onClose, children } = props;
+    const { onClose, canSwipe = false, children } = props;
     const [place, setPlace] = useSessionStorage<Place>({
         key: `assembly-viewer-window-${name}`,
         defaultValue: initialPlace,
@@ -34,6 +39,22 @@ export function ViewerWindow(props: ViewerWindowProps): ReactNode {
     });
     const movedRef = useRef<Place>(undefined);
     const isPhone = useIsPhone();
+    const cardRef = useRef<HTMLDivElement>(null);
+    const [swiped, setSwiped] = useState(0);
+    const { ref: dragRef, active: isSwiping } = useDrag<HTMLDivElement>(
+        ({ movement: [, down], elapsedTime, last, canceled }) => {
+            if (!last) {
+                setSwiped(Math.max(0, down));
+                return;
+            }
+            const half = (cardRef.current?.clientHeight ?? 0) / 2;
+            const isFar = down > half || down / elapsedTime > FLICK;
+            if (down > 0 && isFar && !canceled) onClose();
+            else setSwiped(0);
+        },
+        { axis: "y", threshold: 8, enabled: isPhone && canSwipe }
+    );
+    const phoneRef = useMergedRef(cardRef, dragRef);
     const content = (
         <>
             <Group
@@ -55,7 +76,16 @@ export function ViewerWindow(props: ViewerWindowProps): ReactNode {
     );
     if (isPhone) {
         return (
-            <Paper withBorder shadow="lg" radius="md" className={styles.docked}>
+            <Paper
+                ref={phoneRef}
+                withBorder
+                shadow="lg"
+                radius="md"
+                className={styles.docked}
+                data-swipes={canSwipe || undefined}
+                data-swiping={isSwiping || undefined}
+                style={{ translate: `0 ${swiped}px` }}
+            >
                 {content}
             </Paper>
         );

@@ -313,6 +313,11 @@ function Changes(props: ChangesProps): ReactNode {
                             guides={NO_GUIDES}
                             pins={NO_PINS}
                             onPick={pick}
+                            onDoubleTap={(id) =>
+                                canvasRef.current?.fit(
+                                    id ? new Set([id]) : undefined
+                                )
+                            }
                             onMenu={() => undefined}
                             onMove={() => undefined}
                         />

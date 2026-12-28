@@ -397,6 +397,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     };
 
     const fit = () => canvasRef.current?.fit();
+    const zoomTo = (id: string | undefined, at: Pin["at"]) => {
+        if (!id) {
+            fit();
+            return;
+        }
+        // The first tap let go of one that was picked
+        if (!selected.has(id)) pick(id, at);
+        setLook({ parts: new Set([id]) });
+    };
     const zoom = () => setLook({ parts: selected });
     const showAll = () => setHidden(NONE);
     const comment = comments && (() => setIsCommenting(true));
@@ -658,6 +667,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             mouse={mouse}
                             guides={view}
                             onPick={pick}
+                            onDoubleTap={zoomTo}
                             onMenu={openPartMenu}
                             onMove={setDraggedTo}
                             pins={pins}

@@ -7,6 +7,14 @@
     max-width: 26rem;
     overflow-y: auto;
 
+    &[data-swipes] {
+        touch-action: none;
+    }
+
+    &:not([data-swiping]) {
+        transition: translate 150ms ease;
+    }
+
     .header {
         cursor: default;
     }
