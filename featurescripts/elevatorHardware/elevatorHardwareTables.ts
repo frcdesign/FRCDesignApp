@@ -1,6 +1,9 @@
 /**
  * What an elevator kit has besides its bearing blocks, generated for FRCDesignApp: The Thrifty Bot's plates, gussets, chain
  * attachment, cable pulleys and constant force spring (see elevatorHardware.md). Their shapes are in elevatorHardware.fs.
+ *
+ * They're three part sets, since FRCDesignLib keeps them in three documents: this one's, and those of
+ * elevatorPlateTables.ts and chainAttachmentTables.ts.
  */
 
 import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -9,6 +12,7 @@ import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
+import { basename } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
@@ -87,20 +91,6 @@ export const PARTS = new KeyMap<Key, Part>(keyOf, [
 export const productUrl = ({ kit }: Part): string => `https://www.thethriftybot.com/products/${kit}`;
 
 const COLUMNS = ["vendor", "hardwareType"];
-const TABLE = new LookupTable(COLUMNS, PARTS.keys());
-
-export const STUDIOS = {
-    elevatorHardware: new ConfiguredStudio({
-        name: "elevatorHardware",
-        feature: "libraryElevatorHardware",
-        tab: "Elevator hardware",
-        inputs: [
-            TABLE.input(listInput({ id: "vendor", name: "Vendor", enumeration: ElevatorHardwareVendor, default: "THRIFTYBOT" })),
-            TABLE.input(listInput({ id: "hardwareType", name: "Type", enumeration: ElevatorHardwareType, default: "GUSSET" }))
-        ],
-        mateConnector: "mateConnector"
-    })
-};
 
 /** One configuration of the studio: its inputs' options, and the part it makes. */
 export class Record_ {
@@ -126,12 +116,50 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
-    elevatorHardware: new KeyMap(
-        keyOf,
-        PARTS.items().map(([key, each]): [Key, Record_] => [key, new Record_(TABLE.shown(key), key, each)])
-    )
-};
+type Type = keyof typeof TYPES;
+
+/** What another set offers, as FRCDesignLib keeps it elsewhere. The drive kit's spacers go with the plates they hold. */
+export const PLATE_TYPES: readonly Type[] = [
+    "GUSSET",
+    "TOP_BEARING_PLATE",
+    "PLANETARY_PLATE",
+    "PLANETARY_SPACER",
+    "CROSSBAR_SPACER",
+    "THIN_GUSSET"
+];
+export const CHAIN_TYPES: readonly Type[] = ["CHAIN_ATTACHMENT"];
+
+/** The studio offering `types`, the first by default, and its records, as a definition exports them. */
+export function studioOf(
+    name: string,
+    tab: string,
+    types: readonly Type[]
+): { studios: Record<string, ConfiguredStudio>; records: Record<string, KeyMap<Key, Record_>> } {
+    const items = PARTS.items().filter(([[, type]]) => (types as readonly string[]).includes(type!));
+    const table = new LookupTable(
+        COLUMNS,
+        items.map(([key]) => key)
+    );
+    const studio = new ConfiguredStudio({
+        name,
+        feature: "libraryElevatorHardware",
+        tab,
+        inputs: [
+            table.input(listInput({ id: "vendor", name: "Vendor", enumeration: ElevatorHardwareVendor, default: "THRIFTYBOT" })),
+            table.input(listInput({ id: "hardwareType", name: "Type", enumeration: ElevatorHardwareType, default: types[0]! }))
+        ],
+        mateConnector: "mateConnector"
+    });
+    const records = items.map(([key, each]): [Key, Record_] => [key, new Record_(table.shown(key), key, each)]);
+    return { studios: { [name]: studio }, records: { [name]: new KeyMap(keyOf, records) } };
+}
+
+const elsewhere = [...PLATE_TYPES, ...CHAIN_TYPES];
+export const { studios: STUDIOS, records: RECORDS } = studioOf(
+    "elevatorHardware",
+    "Elevator hardware",
+    (Object.keys(TYPES) as Type[]).filter((type) => !elsewhere.includes(type))
+);
 
 // Where the studio was last released: `fs release elevatorHardware` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -172,13 +200,20 @@ export const CONTENTS = [
 
 // FRCDesign's manifest
 
-/** The part set's manifest, for FRCDesign: its studio and records. */
-export function manifest(): Record<string, unknown> {
+/** A part set's manifest, for FRCDesign: its studio and records. */
+export function manifest(
+    { studios, records }: ReturnType<typeof studioOf>,
+    locations: ReturnType<typeof readLocations>,
+    source: string
+): Record<string, unknown> {
     return {
-        source: "featurescripts/elevatorHardware/elevatorHardwareTables.ts",
-        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        source: `featurescripts/elevatorHardware/${source}`,
+        studios: studiosManifest(studios, records, locations),
         vendors: vendorsManifest(ElevatorHardwareVendor)
     };
 }
 
-export const EXPORTS = { "elevatorHardware.gen.json": jsonDumps(manifest(), 2) + "\n" };
+export const EXPORTS = {
+    "elevatorHardware.gen.json":
+        jsonDumps(manifest({ studios: STUDIOS, records: RECORDS }, LOCATIONS, basename(modulePath(import.meta.url))), 2) + "\n"
+};

@@ -13,13 +13,15 @@ Files:
   function for each device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
 - `electronicTables.ts`: the devices and their properties. It generates `electronicTables.gen.fs` and FRCDesign's
   manifest (`electronics.gen.json`).
+- `sensorTables.ts`: the sensors' set and manifest (`sensors.gen.json`), from the same tables.
 - `vendor/`: the STEP files, drawings and data sheets the dimensions are from. Two of REV's STEP files are too big to
   keep: [REV-11-1850](https://www.revrobotics.com/content/cad/REV-11-1850.STEP) (70 MB) and
   [REV-11-1956](https://www.revrobotics.com/content/cad/REV-11-1956.STEP) (14 MB), as is
   [REV-11-1271](https://www.revrobotics.com/content/cad/REV-11-1271.STEP) (10 MB).
   The sensors' drawings are linked in [Sensors](#sensors) instead.
 
-Unreleased. It's a part set (`[parts.electronics]`, see docs/featurescripts/parts.md), with no frontend document yet.
+Unreleased. It's two part sets (see docs/featurescripts/parts.md): `[parts.electronics]`, for FRCDesignLib's Control
+System, and `[parts.sensors]`, for its Sensors & Cameras.
 
 ## Strings
 

@@ -21,7 +21,7 @@ import {
     checkPublishBranch,
     checkSyncedWithOrigin
 } from "./branches.ts";
-import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
+import { CONFIG_FILE, type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
 import { MANIFEST_TAB } from "./frontend.ts";
 import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
@@ -450,6 +450,14 @@ export function makeParser(): ArgumentParser {
         action: "store_true",
         help: "also show each part's configuration usage and part numbers"
     });
+
+    dryRun(
+        command(
+            "libraries",
+            "list FRCDesignLib's and ConfigLib's groups in fs.toml, as the documents part sets release into (no Onshape API calls)",
+            false
+        )
+    );
 
     const stores = command(
         "stores",
@@ -1548,6 +1556,11 @@ async function releasePartSet(workspace: Workspace, partSet: PartSet, document: 
             plan.definitions.map(([definition]) => basename(definition)).join(", ") +
             ", and write their exports again"
     ];
+    const { leavesTabs, leftTabs } = await import("./left-tabs.ts");
+    const { DEPRECATED } = await import("./release.ts");
+    if (plan.definitions.some(([path, studios]) => leavesTabs(leftTabs(path, studios, document.documentId)))) {
+        steps.push(`Delete the tabs it no longer uses, or rename them ${DEPRECATED}... where a frontend's version holds them`);
+    }
     if (args.hard) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
     steps.push(`Write its release record${args.hard ? "s" : ""} to ${RECORDS_FOLDER}/`);
     steps.forEach((step, index) => print(`  ${index + 1}. ${step}`));
@@ -2139,6 +2152,34 @@ async function cotsCommand(_config: Config, args: Args): Promise<number> {
     return 0;
 }
 
+async function librariesCommand(config: Config, args: Args): Promise<number> {
+    const { CotsError } = await import("./cots.ts");
+    const { libraryGroups, setsWithoutGroup, withGroups } = await import("./library-groups.ts");
+    try {
+        const listed = config.documents.filter((document) => document.role === Role.FRONTEND);
+        const groups = await libraryGroups(new Map(listed.map(({ documentId, name }) => [documentId, name])));
+        const stranded = setsWithoutGroup(config, groups);
+        if (stranded.length) {
+            throw new UsageError(`Give these part sets another frontend first; theirs is no longer a group: ${stranded.join(", ")}.`);
+        }
+        const path = join(config.root, CONFIG_FILE);
+        const toml = nodeFiles.readText(path);
+        const updated = withGroups(toml, groups);
+        const names = new Set(listed.map(({ name }) => name));
+        for (const { name, title } of groups) if (!names.has(name)) print(`${name}: ${title}`);
+        if (updated === toml) print(`fs.toml lists all ${groups.length} groups.`);
+        else if (args.dry_run) print("fs.toml is out of date.");
+        else {
+            writeText(path, updated);
+            print(`Listed ${groups.length} groups in fs.toml.`);
+        }
+    } catch (error) {
+        if (error instanceof CotsError) throw new UsageError(error.message);
+        throw error;
+    }
+    return 0;
+}
+
 async function storesCommand(config: Config, args: Args): Promise<number> {
     const { STORES, StoreError, dumpSnapshot, loadStore, searchStores, snapshotPath, storeOf, syncStore } =
         await import("./stores.ts");
@@ -2611,6 +2652,7 @@ const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
     gen,
     icons: iconsCommand,
     cots: cotsCommand,
+    libraries: librariesCommand,
     stores: storesCommand,
     fsdoc: fsdocCommand,
     step: stepCommand,

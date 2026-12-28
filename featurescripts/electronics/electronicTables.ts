@@ -3,6 +3,7 @@
  * function in FeatureScript (`revElectronics.fs` and the rest).
  *
  * Each device has a Part Studio of its own, so FRCDesign lists each by its own name. Its one input, the device, is fixed.
+ * The sensors' studios are a part set of their own (sensorTables.ts).
  */
 
 import { ConfiguredStudio, Input, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -121,7 +122,8 @@ function breakBeam(light: 3 | 5, partNumber: string, rangeMm: number, tip: numbe
 }
 
 /** Every device, the most used of each kind first. */
-export const DEVICES: Device[] = [
+/** FRCDesignLib's Control System. */
+export const CONTROL_DEVICES: Device[] = [
     {
         id: "SYSTEM_CORE",
         studio: "systemCore",
@@ -297,7 +299,11 @@ export const DEVICES: Device[] = [
             { id: "negative", name: "Input -", at: [3.4, -43, 13], out: [0, -1, 0] }
         ],
         wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }]
-    },
+    }
+];
+
+/** FRCDesignLib's Sensors & Cameras, which sensorTables.ts makes a part set of. */
+export const SENSORS: Device[] = [
     {
         id: "CANRANGE",
         studio: "canRange",
@@ -500,32 +506,38 @@ export const DEVICES: Device[] = [
     }
 ];
 
+const DEVICES = [...CONTROL_DEVICES, ...SENSORS];
+
 export const ElectronicDevice = new Enum(
     "ElectronicDevice",
     DEVICES.map(({ id }) => id),
     Object.fromEntries(DEVICES.map(({ id, name }) => [id, name]))
 );
 
-export const STUDIOS: Record<string, ConfiguredStudio> = Object.fromEntries(
-    DEVICES.map(({ id, studio, tab, name }) => [
-        studio,
-        new ConfiguredStudio({
-            name: studio,
-            feature: "libraryElectronicDevice",
-            inputs: [
-                new Input({
-                    id: "device",
-                    name: "Device",
-                    parameter: "device",
-                    enumName: ElectronicDevice.name,
-                    options: [new Option({ id, name, value: id })]
-                })
-            ],
-            tab,
-            mateConnector: "mateConnector"
-        })
-    ])
-);
+export function studiosOf(devices: Device[]): Record<string, ConfiguredStudio> {
+    return Object.fromEntries(
+        devices.map(({ id, studio, tab, name }) => [
+            studio,
+            new ConfiguredStudio({
+                name: studio,
+                feature: "libraryElectronicDevice",
+                inputs: [
+                    new Input({
+                        id: "device",
+                        name: "Device",
+                        parameter: "device",
+                        enumName: ElectronicDevice.name,
+                        options: [new Option({ id, name, value: id })]
+                    })
+                ],
+                tab,
+                mateConnector: "mateConnector"
+            })
+        ])
+    );
+}
+
+export const STUDIOS = studiosOf(CONTROL_DEVICES);
 
 /** A studio's one configuration, and the part it makes. */
 export class Record_ {
@@ -544,9 +556,13 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const RECORDS: Record<string, KeyMap<Key, Record_>> = Object.fromEntries(
-    DEVICES.map((device) => [device.studio, new KeyMap(keyOf, [[[device.id], new Record_(device)] as [Key, Record_]])])
-);
+export function recordsOf(devices: Device[]): Record<string, KeyMap<Key, Record_>> {
+    return Object.fromEntries(
+        devices.map((device) => [device.studio, new KeyMap(keyOf, [[[device.id], new Record_(device)] as [Key, Record_]])])
+    );
+}
+
+export const RECORDS = recordsOf(CONTROL_DEVICES);
 
 // Where the studios were last released: `fs release electronics` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -596,13 +612,13 @@ export const CONTENTS = [
 
 // FRCDesign's manifest
 
-/** The part set's manifest, for FRCDesign: its studios and records, and its catalog. */
-export function manifest(): Record<string, unknown> {
+/** A part set's manifest, for FRCDesign: its studios and records, and its catalog. */
+export function manifest(devices: Device[], locations: ReturnType<typeof readLocations>, source: string): Record<string, unknown> {
     return {
-        source: "featurescripts/electronics/electronicTables.ts",
-        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        source: `featurescripts/electronics/${source}`,
+        studios: studiosManifest(studiosOf(devices), recordsOf(devices), locations),
         vendors: vendorsManifest(ElectronicVendor),
-        electronics: DEVICES.map(({ id, studio, vendor, partNumber, role, terminals, wireRoom, beam }) => ({
+        electronics: devices.map(({ id, studio, vendor, partNumber, role, terminals, wireRoom, beam }) => ({
             device: id,
             studio,
             vendor,
@@ -615,4 +631,4 @@ export function manifest(): Record<string, unknown> {
     };
 }
 
-export const EXPORTS = { "electronics.gen.json": jsonDumps(manifest(), 2) + "\n" };
+export const EXPORTS = { "electronics.gen.json": jsonDumps(manifest(CONTROL_DEVICES, LOCATIONS, "electronicTables.ts"), 2) + "\n" };

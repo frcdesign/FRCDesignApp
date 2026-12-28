@@ -23,7 +23,8 @@ Files:
   FRCDesign's manifest (`elevatorBlocks.gen.json`).
 
 Unreleased. It's a part set (`[parts.elevatorBlocks]`, see docs/featurescripts/parts.md), its Part Studio, Elevator
-Block, built from its definition's `STUDIOS`, never by hand. It has no frontend document yet.
+Block, built from its definition's `STUDIOS`, never by hand. It's for FRCDesignLib's
+Linear Mechanism Components.
 
 It holds the blocks in the Elevator Blocks folder of FRCDesignLib's Linear Mechanism Components document.
 

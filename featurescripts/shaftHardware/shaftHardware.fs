@@ -8,15 +8,17 @@ import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
+import(path : "released/belt/robotBeltCommon.fs", version : "");
+import(path : "released/belt/robotPulleyCommon.fs", version : "");
 import(path : "released/shaft/robotShaftCommon.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "shaftHardware/shaftHardwareTables.gen.fs", version : "");
 
 /**
- * Shaft hardware, generated for FRCDesignApp: hubs, shaft collars, spacers and blocks, each in a Part Studio whose
- * configuration sets every parameter and offers only what's sold (see shaftHardwareTables.ts).
+ * Shaft hardware, generated for FRCDesignApp: hubs, stub shafts, shaft collars, spacers and blocks, each in a Part Studio
+ * whose configuration sets every parameter and offers only what's sold (see shaftHardwareTables.ts).
  *
- * Each is one part, built from its vendor's drawing. A shaft runs along Z through the origin, an HXL's corner on X, but
+ * Each is one part, built from its vendor's drawing or CAD. A shaft runs along Z through the origin, an HXL's corner on X, but
  * through a box tube mount (see `buildTubeMount`).
  */
 annotation { "Feature Type Name" : "Shaft hub",
@@ -30,21 +32,50 @@ export const libraryShaftHub = defineFeature(function(context is Context, id is 
         annotation { "Name" : "Type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.hubType is HubType;
 
+        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.material is HubMaterial;
+
         annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.bore is HubBore;
 
         annotation { "Name" : "Outside", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.outside is HubOutside;
 
+        annotation { "Name" : "Other end", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.end is HubEnd;
+
         annotation { "Name" : "Holes", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.holes is HubHoles;
     }
     {
-        const chosen = chosenPart(SHAFT_HUBS, definition, ["vendor", "hubType", "bore", "outside", "holes"]);
-        const body = buildHub(context, id + "hub", chosen.made, chosen.definition.bore, chosen.definition.outside);
-        const top = chosen.made.flangeWidth + (chosen.made.ringHeight ?? 0 * meter);
-        addEndConnectors(context, id, body, 0 * meter, -chosen.made.length, top);
-        finishPart(context, id, body, chosen.made);
+        const chosen = chosenPart(SHAFT_HUBS, definition, ["vendor", "hubType", "material", "bore", "outside", "end", "holes"]);
+        const hub = chosen.made;
+        const body = chosen.definition.hubType == HubType.STUB_ROLLER ?
+            buildStubHub(context, id + "hub", hub, chosen.definition.outside) :
+            buildHub(context, id + "hub", hub, chosen.definition.bore, chosen.definition.outside);
+        addEndConnectors(context, id, body, 0 * meter, -hub.length, hub.top ?? hub.flangeWidth + (hub.ringHeight ?? 0 * meter));
+        finishPart(context, id, body, hub);
+    });
+
+annotation { "Feature Type Name" : "Stub shaft",
+        "Feature Type Description" : "A short shaft that a stub roller hub turns on." ~ CREDIT }
+export const libraryStubShaft = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is ShaftHardwareVendor;
+
+        annotation { "Name" : "Diameter", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.diameter is StubShaftDiameter;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.length is StubShaftLength;
+    }
+    {
+        const shaft = chosenPart(STUB_SHAFTS, definition, ["vendor", "diameter", "length"]).made;
+        const body = buildStubShaft(context, id + "shaft", shaft);
+        addEndConnectors(context, id, body, 0 * meter, -shaft.headWidth, shaft.top);
+        finishPart(context, id, body, shaft);
     });
 
 annotation { "Feature Type Name" : "Shaft collar",
@@ -90,7 +121,16 @@ export const libraryShaftSpacer = defineFeature(function(context is Context, id 
         const base = plane(-spacer.width / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
         const body = cylinder(context, id + "spacer", base, spacer.width, spacer.outside);
         const bore = boreTool(context, id + "bore", HXL_BORE, XY_PLANE);
-        subtract(context, id + "cut", body, qUnion([bore, holeTools(context, id + "holes", base, spacer.width, spacer.holes)]));
+        var cuts = [bore, holeTools(context, id + "holes", base, spacer.width, spacer.holes)];
+        if (spacer.slotWidth != undefined)
+        {
+            cuts = append(cuts, slotTools(context, id + "slots", spacer.slotWidth, spacer.outside, -spacer.width / 2, spacer.width));
+        }
+        if (spacer.nutWidth != undefined)
+        {
+            cuts = append(cuts, nutPocketTools(context, id + "nuts", spacer));
+        }
+        subtract(context, id + "cut", body, qUnion(cuts));
         markHoles(context, id + "mark", body, base, spacer.width, spacer.holes);
         addEndConnectors(context, id, body, 0 * meter, -spacer.width / 2, spacer.width / 2);
         finishPart(context, id, body, spacer);
@@ -184,9 +224,9 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
             {
                 skHxlOutside(sketch, "outside", HXL_WIDTH, HXL_CORNER_DIAMETER);
             }
-            else if (outside == HubOutside.HEX_1)
+            else if (outside == HubOutside.HEX_1 || outside == HubOutside.HEX_1_1_16)
             {
-                skFilletedHex(sketch, HEX_1_WIDTH, HEX_CORNER_RADIUS);
+                skFilletedHex(sketch, hub.hexWidth ?? HEX_1_WIDTH, hub.cornerRadius ?? HEX_CORNER_RADIUS);
             }
             else
             {
@@ -206,6 +246,11 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
     }
     opBoolean(context, id + "union", { "tools" : qUnion(pieces), "operationType" : BooleanOperationType.UNION });
 
+    if (hub.seatDiameter != undefined && hub.sideHoleDepth == undefined)
+    {
+        subtract(context, id + "cut", body, bearingSeatTool(context, id + "seat", hub));
+        return body;
+    }
     if (hub.seatDiameter != undefined)
     {
         const cuts = qUnion([bearingSeatTool(context, id + "seat", hub), sideHoleTool(context, id + "sideHoles", hub)]);
@@ -266,23 +311,35 @@ function hubBoreTool(context is Context, id is Id, hub is map, bore is HubBore) 
                 } as Bore, plane(WORLD_ORIGIN, Z_DIRECTION, Y_DIRECTION));
 }
 
-/** A roller sleeve's inside, down from its flange: a recess for its bearing's flange, the bearing's seat, and its bore. */
+/**
+ * A roller sleeve's inside, down from its flange: a recess for its bearing's flange, the bearing's seat, and its bore,
+ * where the seat doesn't go right through.
+ */
 function bearingSeatTool(context is Context, id is Id, sleeve is map) returns Query
 {
     const top = sleeve.flangeWidth;
     const seatTop = top - sleeve.recessDepth;
-    const seatBottom = seatTop - sleeve.seatDepth;
     const bottom = -sleeve.length - OVERRUN;
-    return revolvePolygons(context, id, [[
-                    vector(0 * meter, bottom),
-                    vector(sleeve.bore / 2, bottom),
-                    vector(sleeve.bore / 2, seatBottom),
-                    vector(sleeve.seatDiameter / 2, seatBottom),
-                    vector(sleeve.seatDiameter / 2, seatTop),
-                    vector(sleeve.recessDiameter / 2, seatTop),
-                    vector(sleeve.recessDiameter / 2, top + OVERRUN),
-                    vector(0 * meter, top + OVERRUN)
-                ]]);
+    var points = [vector(0 * meter, bottom)];
+    if (sleeve.bore == undefined)
+    {
+        points = append(points, vector(sleeve.seatDiameter / 2, bottom));
+    }
+    else
+    {
+        const seatBottom = seatTop - sleeve.seatDepth;
+        points = concatenateArrays([points, [
+                        vector(sleeve.bore / 2, bottom),
+                        vector(sleeve.bore / 2, seatBottom),
+                        vector(sleeve.seatDiameter / 2, seatBottom)
+                    ]]);
+    }
+    return revolvePolygons(context, id, [concatenateArrays([points, [
+                            vector(sleeve.seatDiameter / 2, seatTop),
+                            vector(sleeve.recessDiameter / 2, seatTop),
+                            vector(sleeve.recessDiameter / 2, top + OVERRUN),
+                            vector(0 * meter, top + OVERRUN)
+                        ]])]);
 }
 
 /** A roller sleeve's holes, in through two of its hex's flats. */
@@ -291,6 +348,221 @@ function sideHoleTool(context is Context, id is Id, sleeve is map) returns Query
     const reach = HEX_1_WIDTH / 2 + OVERRUN;
     const base = plane(vector(0 * meter, -reach, -sleeve.sideHoleDepth), Y_DIRECTION, X_DIRECTION);
     return cylinder(context, id, base, 2 * reach, TAPPED_HOLE_10_32.holeDiameter);
+}
+
+/**
+ * A stub roller hub: its boss below the origin, inside its tube, and above it a flange, then on some an HXL, or a
+ * pulley, out past the tube's end. Its two bearings are part of it, so its bore is theirs.
+ */
+function buildStubHub(context is Context, id is Id, hub is map, outside is HubOutside) returns Query
+{
+    const bottom = -hub.length;
+    const body = cylinder(context, id + "flange", XY_PLANE, hub.flangeWidth, hub.flangeDiameter);
+    var pieces = [body, prism(context, id + "boss", plane(bottom * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), hub.length + hub.flangeWidth / 2, function(sketch is Sketch)
+        {
+            if (outside == HubOutside.HEX_1)
+            {
+                skFilletedHex(sketch, HEX_1_WIDTH, HEX_CORNER_RADIUS);
+            }
+            else
+            {
+                skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : hub.roundDiameter / 2 });
+            }
+        })];
+    // Each from inside the last, so they share more than a face
+    const inFlange = hub.flangeWidth / 2;
+    if (hub.hxlLength != undefined)
+    {
+        pieces = append(pieces, prism(context, id + "hxl", plane(inFlange * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), inFlange + hub.hxlLength, function(sketch is Sketch)
+                {
+                    skHxlOutside(sketch, "outside", HXL_WIDTH, HXL_CORNER_DIAMETER);
+                }));
+        pieces = append(pieces, stubHubCap(context, id + "cap", hub));
+    }
+    else if (hub.teeth != undefined)
+    {
+        pieces = append(pieces, pulleyCore(context, id + "core", hub));
+    }
+    opBoolean(context, id + "union", { "tools" : qUnion(pieces), "operationType" : BooleanOperationType.UNION });
+
+    const directions = outside == HubOutside.HEX_1 ? [Y_DIRECTION] : [X_DIRECTION, Y_DIRECTION];
+    var cuts = [stubHubInside(context, id + "inside", hub)];
+    var sideHoles = [];
+    const reach = hub.flangeDiameter / 2;
+    const surface = (hub.roundDiameter ?? HEX_1_WIDTH) / 2;
+    for (var i, direction in directions)
+    {
+        const center = vector(0 * meter, 0 * meter, -hub.sideHoleDepth);
+        const base = plane(center - reach * direction, direction, Z_DIRECTION);
+        cuts = append(cuts, cylinder(context, id + ("sideHoles" ~ i), base, 2 * reach, TAPPED_HOLE_10_32.holeDiameter));
+        for (var side in [1, -1])
+        {
+            sideHoles = append(sideHoles, {
+                        "start" : center + side * surface * direction,
+                        "direction" : -side * direction,
+                        "length" : surface - hub.spaceDiameter / 2
+                    });
+        }
+    }
+    subtract(context, id + "cut", body, qUnion(cuts));
+    if (hub.teeth != undefined)
+    {
+        // Last, as cutting a part with so many faces is slow offline
+        const teeth = pulleyTeeth(context, id + "teeth", hub);
+        opBoolean(context, id + "addTeeth", { "tools" : qUnion([body, teeth]), "operationType" : BooleanOperationType.UNION });
+    }
+    markHolesAt(context, id + "mark", body, sideHoles, TAPPED_HOLE_10_32);
+    return body;
+}
+
+/** What a stub hub's inside leaves open: all but its bearings, the lower one's snap ring groove included. */
+function stubHubInside(context is Context, id is Id, hub is map) returns Query
+{
+    const bottom = -hub.length;
+    const outside = hub.bearingDiameter / 2;
+    const lower = bottom + hub.lowerPocketDepth;
+    const lowerBearing = lower - hub.bearingWidth;
+    const upper = hub.top - hub.upperPocketDepth;
+    const upperBearing = upper + hub.bearingWidth;
+    return revolvePolygons(context, id, [[
+                    vector(0 * meter, bottom - OVERRUN),
+                    vector(outside, bottom - OVERRUN),
+                    vector(outside, lowerBearing - hub.grooveWidth),
+                    vector(hub.grooveDiameter / 2, lowerBearing - hub.grooveWidth),
+                    vector(hub.grooveDiameter / 2, lowerBearing),
+                    vector(hub.bore / 2, lowerBearing),
+                    vector(hub.bore / 2, lower),
+                    vector(hub.spaceDiameter / 2, lower),
+                    vector(hub.spaceDiameter / 2, upper),
+                    vector(hub.bore / 2, upper),
+                    vector(hub.bore / 2, upperBearing),
+                    vector(outside, upperBearing),
+                    vector(outside, hub.top + OVERRUN),
+                    vector(0 * meter, hub.top + OVERRUN)
+                ]]);
+}
+
+/** Past a stub hub's HXL: its groove, the snap ring in it, and its end. */
+function stubHubCap(context is Context, id is Id, hub is map) returns Query
+{
+    const hxlTop = hub.flangeWidth + hub.hxlLength;
+    const inHxl = hxlTop - hub.flangeWidth;
+    const groove = hub.ringGrooveDiameter / 2;
+    const ring = hub.ringDiameter / 2;
+    return revolvePolygons(context, id, [[
+                    vector(0 * meter, inHxl),
+                    vector(groove, inHxl),
+                    vector(groove, hxlTop),
+                    vector(ring, hxlTop),
+                    vector(ring, hxlTop + hub.ringWidth),
+                    vector(groove, hxlTop + hub.ringWidth),
+                    vector(groove, hxlTop + hub.ringGrooveWidth),
+                    vector(hub.capDiameter / 2, hxlTop + hub.ringGrooveWidth),
+                    vector(hub.capDiameter / 2, hub.top),
+                    vector(0 * meter, hub.top)
+                ]]);
+}
+
+// How far inside a pulley's teeth's roots its core reaches, and twice as far, where the teeth start: they overlap between
+const ROOT_CLEARANCE = 0.25 * millimeter;
+
+/** A pulley hub inside its teeth, with its outer flange, dished on its far side, and its end. */
+function pulleyCore(context is Context, id is Id, hub is map) returns Query
+{
+    const core = hub.rootDiameter / 2 - ROOT_CLEARANCE;
+    const flat = hub.outerFlangeFlatDiameter / 2;
+    const outside = hub.flangeDiameter / 2;
+    return revolvePolygons(context, id, [[
+                    vector(0 * meter, hub.flangeWidth / 2),
+                    vector(core, hub.flangeWidth / 2),
+                    vector(core, hub.teethTop),
+                    vector(outside, hub.teethTop),
+                    vector(outside, hub.outerFlangeTop),
+                    vector(flat, hub.outerFlangeFlat),
+                    vector(hub.capDiameter / 2, hub.outerFlangeFlat),
+                    vector(hub.capDiameter / 2, hub.top),
+                    vector(0 * meter, hub.top)
+                ]]);
+}
+
+/** A ring of HTD 5mm teeth, from halfway into one flange to halfway into the other. */
+function pulleyTeeth(context is Context, id is Id, hub is map) returns Query
+{
+    const base = plane(hub.flangeWidth / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    const top = (hub.teethTop + hub.outerFlangeFlat) / 2;
+    sketchPulleyGrooves(context, id + "profile", base, BeltType._5_MM_HTD, hub.teeth, 0 * meter, 0 * meter);
+    opExtrude(context, id + "extrude", {
+                "entities" : qCreatedBy(id + "profile", EntityType.FACE),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : top - base.origin[2]
+            });
+    const teeth = qCreatedBy(id + "extrude", EntityType.BODY);
+    const inside = plane(vector(0 * meter, 0 * meter, -OVERRUN), Z_DIRECTION, X_DIRECTION);
+    subtract(context, id + "ring", teeth, cylinder(context, id + "core", inside, top + 2 * OVERRUN, hub.rootDiameter - 4 * ROOT_CLEARANCE));
+    return teeth;
+}
+
+/**
+ * A stub shaft: up from the origin, where the hub's bearing sits on its shoulder, through the hub to its snap ring, then
+ * flats for a wrench. Its head below has a pocket for the nut of the #10 screw through it.
+ */
+function buildStubShaft(context is Context, id is Id, shaft is map) returns Query
+{
+    const head = shaft.headDiameter / 2;
+    const radius = shaft.diameter / 2;
+    const groove = shaft.grooveDiameter / 2;
+    var points = [vector(0 * meter, -shaft.headWidth), vector(head, -shaft.headWidth), vector(head, -shaft.shoulderWidth)];
+    if (shaft.shoulderWidth > 0 * meter)
+    {
+        points = concatenateArrays([points, [vector(shaft.shoulderDiameter / 2, -shaft.shoulderWidth), vector(shaft.shoulderDiameter / 2, 0 * meter)]]);
+    }
+    const body = revolvePolygons(context, id + "body", [concatenateArrays([points, [
+                            vector(radius, 0 * meter),
+                            vector(radius, shaft.span),
+                            vector(groove, shaft.span),
+                            vector(groove, shaft.span + shaft.grooveWidth),
+                            vector(radius, shaft.span + shaft.grooveWidth),
+                            vector(radius, shaft.top),
+                            vector(0 * meter, shaft.top)
+                        ]])]);
+
+    const past = plane((-shaft.headWidth - OVERRUN) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    const holeStart = shaft.nutDepth - shaft.headWidth;
+    const flats = prism(context, id + "flats", plane(shaft.span * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), shaft.top - shaft.span + OVERRUN, function(sketch is Sketch)
+        {
+            for (var side in [1, -1])
+            {
+                skRectangle(sketch, "flat" ~ side, {
+                            "firstCorner" : vector(side * shaft.flats / 2, -shaft.diameter),
+                            "secondCorner" : vector(side * shaft.diameter, shaft.diameter)
+                        });
+            }
+        });
+    subtract(context, id + "cut", body, qUnion([
+                    flats,
+                    cylinder(context, id + "hole", past, shaft.headWidth + shaft.top + 2 * OVERRUN, WCP_CLEARANCE_HOLE.holeDiameter),
+                    prism(context, id + "nut", past, shaft.nutDepth + OVERRUN, function(sketch is Sketch)
+                        {
+                            skHexAt(sketch, "nut", vector(0, 0) * meter, shaft.nutWidth, 0 * degree);
+                        })
+                ]));
+
+    // From inside the shaft and clear of its groove's sides, so they share more than a face
+    const ringInside = shaft.flats / 2 - 0.02 * inch;
+    const ringBottom = shaft.span + (shaft.grooveWidth - shaft.ringWidth) / 2;
+    const ring = prism(context, id + "ring", plane(ringBottom * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), shaft.ringWidth, function(sketch is Sketch)
+        {
+            skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : shaft.ringDiameter / 2 });
+            skCircle(sketch, "inside", { "center" : vector(0, 0) * meter, "radius" : ringInside });
+        });
+    opBoolean(context, id + "union", { "tools" : qUnion([body, ring]), "operationType" : BooleanOperationType.UNION });
+    markHolesAt(context, id + "mark", body, [{
+                        "start" : holeStart * Z_DIRECTION,
+                        "direction" : Z_DIRECTION,
+                        "length" : shaft.top - holeStart
+                    }], WCP_CLEARANCE_HOLE);
+    return body;
 }
 
 /** A split collar, centered on the origin: two halves, joined across the gap by its clamping screws, which run along Y. */
@@ -429,34 +701,72 @@ function buildTubeMount(context is Context, id is Id, mount is map) returns Quer
         });
     opBoolean(context, id + "union", { "tools" : qUnion([body, plug]), "operationType" : BooleanOperationType.UNION });
 
-    // Across the plug's wide faces, and into its narrow ones: brepkit, which `fs render` builds with, can't cut holes
-    // that cross at one point three ways
+    // Across the plug's wide faces, and in through its narrow ones to its hollow
     const wide = plane(vector(0 * meter, -mount.plugThickness / 2, 0 * meter), Y_DIRECTION, X_DIRECTION);
     // Its y axis is -Z
     const wideHoles = mapArray([[-0.5, 0.5], [0, 0.5], [0.5, 0.5], [-0.5, 1], [0, 1], [0.5, 1]], hole => vector(hole[0], hole[1]) * inch);
     var tools = [
         boreTool(context, id + "bore", HXL_BORE, front),
         holeTools(context, id + "holes", front, mount.thickness, mount.holes),
-        pointTools(context, id + "wideHoles", wide, mount.plugThickness, wideHoles, TAPPED_HOLE_10_32.holeDiameter)
+        pointTools(context, id + "wideHoles", wide, mount.plugThickness, wideHoles, TAPPED_HOLE_10_32.holeDiameter),
+        prism(context, id + "hollow", plane((-mount.plugLength - OVERRUN) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), mount.plugLength + OVERRUN, function(sketch is Sketch)
+            {
+                skRoundedRectangle(sketch, mount.hollowWidth, mount.hollowThickness, PLUG_CORNER_RADIUS);
+            })
     ];
-    // TODO: assumed: how deep they go
-    const narrowDepth = mount.plugWidth / 2 - 0.6 * inch;
+    const narrowDepth = (mount.plugWidth - mount.hollowWidth) / 2;
     var narrow = [];
     for (var side in [1, -1])
     {
         const base = plane(side * mount.plugWidth / 2 * X_DIRECTION, -side * X_DIRECTION, Y_DIRECTION);
         const points = mapArray([0.5, 1], depth => worldToPlane(base, vector(side * mount.plugWidth / 2, 0 * meter, -depth * inch)));
-        tools = append(tools, pointTools(context, id + ("narrowHoles" ~ side), base, narrowDepth, points, TAPPED_HOLE_10_32.holeDiameter));
+        tools = append(tools, pointTools(context, id + ("narrowHoles" ~ side), base, narrowDepth + OVERRUN, points, TAPPED_HOLE_10_32.holeDiameter));
         narrow = concatenateArrays([narrow, holesAt(base, narrowDepth, points)]);
     }
     subtract(context, id + "cut", body, qUnion(tools));
     markHoles(context, id + "mark", body, front, mount.thickness, mount.holes);
-    markHolesAt(context, id + "markWide", body, holesAt(wide, mount.plugThickness, wideHoles), TAPPED_HOLE_10_32);
-    markHolesAt(context, id + "markNarrow", body, mapArray(narrow, hole => mergeMaps(hole, { "blind" : true })), TAPPED_HOLE_10_32);
+    // One in each wall
+    const wideDepth = (mount.plugThickness - mount.hollowThickness) / 2;
+    const near = holesAt(wide, wideDepth, wideHoles);
+    const far = mapArray(near, hole => mergeMaps(hole, { "start" : hole.start + mount.plugThickness * Y_DIRECTION, "direction" : -Y_DIRECTION }));
+    markHolesAt(context, id + "markWide", body, concatenateArrays([near, far]), TAPPED_HOLE_10_32);
+    markHolesAt(context, id + "markNarrow", body, narrow, TAPPED_HOLE_10_32);
     return body;
 }
 
 const PLUG_CORNER_RADIUS = 0.1 * inch;
+
+/** A pocket for a #10 nut in both faces of a spacer over each of its holes, a flat of each toward the spacer's middle. */
+function nutPocketTools(context is Context, id is Id, spacer is map) returns Query
+{
+    var tools = [];
+    for (var side in [1, -1])
+    {
+        const base = plane(side * spacer.nutFloor / 2 * Z_DIRECTION, side * Z_DIRECTION, X_DIRECTION);
+        tools = append(tools, prism(context, id + ("side" ~ side), base, spacer.width / 2, function(sketch is Sketch)
+                {
+                    for (var i, group in spacer.holes)
+                    {
+                        const points = holePoints(group);
+                        for (var j, angle in group.angles)
+                        {
+                            skHexAt(sketch, "nut" ~ i ~ "x" ~ j, points[j], spacer.nutWidth, (angle + 30) * degree);
+                        }
+                    }
+                }));
+    }
+    return qUnion(tools);
+}
+
+/** A hex `width` across its flats, centered on `center`, with a corner at `angle`. */
+function skHexAt(sketch is Sketch, sketchId is string, center is Vector, width is ValueWithUnits, angle is ValueWithUnits)
+{
+    skRegularPolygon(sketch, sketchId, {
+                "center" : center,
+                "firstVertex" : center + width / sqrt(3) * vector(cos(angle), sin(angle)),
+                "sides" : 6
+            });
+}
 
 /** Where `holes` (the table's: each a circle, and angles round it) are on a plane, as 2D vectors. */
 function holePoints(holes is map) returns array

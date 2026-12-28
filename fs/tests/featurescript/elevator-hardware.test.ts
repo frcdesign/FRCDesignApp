@@ -1,7 +1,9 @@
 /** Elevator hardware, each part built offline as `fs render` builds it: one solid, its vendor's size, its holes marked. */
 
 import { beforeAll, expect, it } from "vitest";
-import { RECORDS } from "../../../featurescripts/elevatorHardware/elevatorHardwareTables.ts";
+import { RECORDS as CHAIN } from "../../../featurescripts/elevatorHardware/chainAttachmentTables.ts";
+import { RECORDS as HARDWARE } from "../../../featurescripts/elevatorHardware/elevatorHardwareTables.ts";
+import { RECORDS as PLATES } from "../../../featurescripts/elevatorHardware/elevatorPlateTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { markedHoles } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios } from "../../src/cli/render.ts";
@@ -31,22 +33,26 @@ const DRAWN: Record<string, [size: [number, number, number], holes: Record<strin
     SPRING_RETAINER: [[1.925, 1.925, 0.15], {}]
 };
 
-const records = RECORDS.elevatorHardware!.values();
+const records = Object.entries({ ...HARDWARE, ...PLATES, ...CHAIN }).flatMap(([name, made]) =>
+    made.values().map((record) => ({ name, record }))
+);
 let evaluator: Evaluator;
-let studio: Awaited<ReturnType<typeof partSetStudios>>[number];
+let studios: Map<string, Awaited<ReturnType<typeof partSetStudios>>[number]>;
 
 beforeAll(async () => {
     const config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    [studio] = (await partSetStudios(config, "elevatorHardware")) as [typeof studio];
+    const sets = ["elevatorHardware", "elevatorPlates", "chainAttachments"].map((set) => partSetStudios(config, set));
+    studios = new Map((await Promise.all(sets)).flat().map((ref) => [ref.studio.name, ref]));
 }, 60_000);
 
 it("has every part sold", () => {
-    expect(records.map(({ key }) => key[1]).sort()).toEqual(Object.keys(DRAWN).sort());
+    expect(records.map(({ record }) => record.key[1]).sort()).toEqual(Object.keys(DRAWN).sort());
 });
 
-it.each(records.map((record) => [record.part.partNumber, record] as const))("%s is its vendor's size, with its holes marked", (_, record) => {
+it.each(records.map((each) => [each.record.part.partNumber, each] as const))("%s is its vendor's size, with its holes marked", (_, { name, record }) => {
+    const studio = studios.get(name)!;
     const [size, holes] = DRAWN[record.key[1]!]!;
     const model = build(evaluator, studio, configuration(studio.studio, record.values));
     try {

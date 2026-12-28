@@ -5,11 +5,19 @@
 What an elevator kit has besides its bearing blocks (`elevatorBlocks`), generated for FRCDesignApp, each one part. So far
 it's The Thrifty Bot's: its plates, gussets, chain attachment, cable pulleys and constant force spring. Files:
 `elevatorHardware.fs` (the feature), `elevatorHardwareTables.ts` (the catalog: the enums and data in
-`elevatorHardwareTables.gen.fs`, the Part Studio's configurations, and FRCDesign's manifest `elevatorHardware.gen.json`).
+`elevatorHardwareTables.gen.fs`, the Part Studio's configurations, and FRCDesign's manifest `elevatorHardware.gen.json`),
+and `elevatorPlateTables.ts` and `chainAttachmentTables.ts` (the other two sets' studios and manifests).
 
-Unreleased. It's a part set (`[parts.elevatorHardware]`, see docs/featurescripts/parts.md), with no frontend document yet.
+Unreleased. It's three part sets (see docs/featurescripts/parts.md), one for each FRCDesignLib document its parts belong
+in:
 
-The configuration asks Vendor, hidden until another vendor joins, then Type.
+| Set | FRCDesignLib's | Studio | Parts |
+| --- | --- | --- | --- |
+| `elevatorHardware` | Linear Mechanism Components | `elevatorHardware` | ELEV-PULLEY and ELEV-SPRING |
+| `elevatorPlates` | Structure | `elevatorPlate` | ELEV-GUSSETS, and ELEV-DRIVE but for the chain attachment |
+| `chainAttachments` | Sprockets & Chain Accessories | `chainAttachment` | ELEV-DRIVE-001 |
+
+The configuration asks Vendor, hidden until another vendor joins, then Type, hidden for the one chain attachment.
 
 The rest of the kits is in other sets: its bearing blocks in `elevatorBlocks`, the 22 tooth sprocket (ELEV-DRIVE-003) in
 `sprockets`, the chain tensioner (ELEV-DRIVE-007) in `tensioners`, and its bearings and fasteners in theirs.

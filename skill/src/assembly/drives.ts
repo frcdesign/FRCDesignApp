@@ -73,7 +73,11 @@ export function checkArms(
         worlds
             .filter((shaft) => isShaft(shaft) && widthOf(shaft) >= STIFF_SHAFT)
             .map((shaft) =>
-                turnedBy(shaft, worlds, /^(sprockets|shaftHardware)\//)
+                turnedBy(
+                    shaft,
+                    worlds,
+                    /^(sprockets|shaftHardware|rollerHardware|shaftSpacers)\//
+                )
             )
             .filter((turned) => turned.some(({ part }) => isBolted(part)))
             .flatMap((turned) => turned.map(({ part }) => part))

@@ -60,6 +60,12 @@ try them in) or a frontend (user facing: what releases go to); see
 FeatureScript-backed parts (FRCDesign's fasteners) are part sets, built by `fs build SET` and released by
 `fs release SET`, each into its own frontend document; see `docs/featurescripts/parts.md`.
 
+Give every new part set its `frontend` in `fs.toml` as you make it: the FRCDesignLib or ConfigLib group its parts belong
+in. Choose it yourself, as `docs/featurescripts/parts.md#choosing-its-group` says, and tell the user which. Naming one
+releases nothing. Before moving or splitting a released set, read `docs/featurescripts/parts.md#moving-parts-between-sets`,
+so no tab is left behind. When you delete a FeatureScript, leave its entry in `fs-studios.json`: staging's push deletes the
+tab by it. `fs libraries` lists the groups in `fs.toml`, from FRCDesign's public API rather than Onshape.
+
 To try a change in Onshape, push from its branch with plain `fs push`, which writes the contributor's own document; see
 below. To try just some FeatureScripts elsewhere, push them (they bring what they import) to another backend with
 `fs push NAME --to enterprise` (FRCDesign's Enterprise document, with its own keys); see

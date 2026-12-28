@@ -40,6 +40,7 @@
     "27a285cb4896851b4f7a7e1a": "sprockets/sprocketTables.gen.fs",
     "2a16115a92783f73dc3b6fac": "color/colorTables.gen.fs",
     "2a613bad8772bfc3fb529e3c": "tensioners/tensionerTables.gen.fs",
+    "2af9335de51b991d9fabeaa9": "released/belt/pulleyText.fs",
     "2b79b7a7dfc82b1b62070bf8": "blockSwerves/sdsShapes.fs",
     "2bb7e359d45d244ec1548b79": "wheels/flexWheel.fs",
     "2eb8ead01facc96de09c58bc": "elevatorBlocks/blockTables.gen.fs",

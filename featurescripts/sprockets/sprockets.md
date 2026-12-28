@@ -29,9 +29,8 @@ Files:
 - `lib/weights.ts`: published weights.
 - `vendor/`: WCP's drawings, and the volumes of every vendor's STEP file (`volumes.json`), which the tests compare.
 
-Unreleased. It's a part set (`[parts.sprockets]`, see docs/featurescripts/parts.md) with no frontend document yet, so
-it can be built and test-released to a library, but not released. Its Part Studio, Sprocket, is built from its
-definition's `STUDIOS`, never by hand.
+Unreleased. It's a part set (`[parts.sprockets]`, see docs/featurescripts/parts.md), for FRCDesignLib's
+Sprockets & Chain Accessories. Its Part Studio, Sprocket, is built from its definition's `STUDIOS`, never by hand.
 
 ## Strings
 

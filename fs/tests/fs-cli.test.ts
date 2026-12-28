@@ -1179,6 +1179,63 @@ describe("part sets", () => {
         expect(JSON.parse(read(local("Parts/otherTables.studios.json"))).documentId).toBe(OTHER_FRONTEND);
     });
 
+    /** Moves the part set to another frontend, as fs.toml would. */
+    const moveParts = () =>
+        fs.writeFileSync(
+            `${repo}/fs.toml`,
+            read(`${repo}/fs.toml`).replace('frontend = "parts-frontend"', 'frontend = "moved-frontend"') +
+                `\n[documents.moved-frontend]\nrole = "frontend"\nurl = "https://cad.onshape.com/documents/${OTHER_FRONTEND}"\n`
+        );
+    const tabNames = async (document: string) =>
+        (await onshape.frontendTabs(new InstancePath(document, "lw"))).map(({ name }) => name).sort();
+
+    it("a part set that moves takes tabs no version holds out of its old frontend", async () => {
+        await partSet();
+        await run(onshape, "release", "parts", "--minor", "-y");
+        onshape.addPartStudio("Made by hand", [], PART_FRONTEND, "lw");
+        moveParts();
+        capsys.readouterr();
+
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(capsys.readouterr().out).toContain("Delete the tabs it no longer uses");
+        expect(await tabNames(PART_FRONTEND)).toEqual(["Made by hand"]);
+        expect(await tabNames(OTHER_FRONTEND)).toEqual(["Screw", "partMaker.fs"]);
+        expect([...onshape.partStudiosOf("back", "bw").keys()]).toEqual(["Screw (Parts)"]);
+    });
+
+    it("a part set that moves deprecates the tabs its old frontend's versions hold", async () => {
+        await partSet();
+        await run(onshape, "release", "parts", "--minor", "--hard", "-y");
+        moveParts();
+
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(await tabNames(PART_FRONTEND)).toEqual(["DEPRECATED Screw", "DEPRECATED partMaker.fs"]);
+        expect(capsys.readouterr().out).toContain("Version the frontend document (parts-frontend)");
+    });
+
+    it("a release removes the tabs of a studio its set dropped, but not one another set took", async () => {
+        await twoPartSets();
+        const both = PART_TABLES.replace("export const STUDIOS = {", "const OLD = {").replace(
+            "export const EXPORTS",
+            'export const STUDIOS = { ...OLD, washer: OLD.screw.replace({ name: "washer" }), nut: OLD.screw.replace({ name: "nut" }) };\nexport const EXPORTS'
+        );
+        const manifest = '"screw": {"name": "Screw"';
+        const entry = (name: string) => both.slice(both.indexOf(manifest), both.indexOf('}, "sizes"')).replaceAll('"screw"', `"${name}"`);
+        write("Parts/partTables.ts", both.replace(manifest, `${entry("washer")}, ${entry("nut")}, ${manifest}`));
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(await tabNames(PART_FRONTEND)).toEqual(["Nut", "Screw", "Washer", "partMaker.fs"]);
+
+        const recorded = JSON.parse(read(local("Parts/partTables.studios.json")));
+        write(
+            "Parts/otherTables.studios.json",
+            JSON.stringify({ documentId: PART_FRONTEND, elements: { nut: recorded.elements.nut } })
+        );
+        write("Parts/partTables.ts", PART_TABLES);
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(await tabNames(PART_FRONTEND)).toEqual(["Nut", "Screw", "partMaker.fs"]);
+        expect([...onshape.partStudiosOf("back", "bw").keys()]).toEqual(["Screw (Parts)"]);
+    });
+
     it("a part set is built only once pushed", async () => {
         await partSet();
         write("Parts/partMaker.fs", PART_MAKER + "// edited\n");

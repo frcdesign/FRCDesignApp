@@ -14,8 +14,7 @@ CAD, built in one Part Studio whose configuration sets every parameter.
 The dimensions are read from FRCDesignLib's Block Motor (document `5e3874e07384706ec3840340`, version
 `02eddefbbbe47c0aa22dae87`).
 
-It's a part set (`[parts.blockMotors]`, see docs/featurescripts/parts.md). It has no `frontend` yet, so it can't be
-released.
+Unreleased. It's a part set (`[parts.blockMotors]`, see docs/featurescripts/parts.md), for FRCDesignLib's Block Models.
 
 ## Strings
 
