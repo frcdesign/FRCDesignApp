@@ -160,6 +160,13 @@ title = "Block Planetaries"
 folder = "blockPlanetaries"
 definition = "blockPlanetaryTables.ts"
 
+# Electronics as their outside boxes with mounting holes, modeled after FRCDesignLib's block document. Not released yet, so
+# no frontend.
+[parts.blockElectronics]
+title = "Block Electronics"
+folder = "blockElectronics"
+definition = "blockElectronicTables.ts"
+
 # 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
 # the pulleys they go on
 [parts.printedBelts]
