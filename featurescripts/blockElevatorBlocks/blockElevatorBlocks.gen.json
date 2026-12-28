@@ -1,0 +1,11 @@
+{
+  "source": "featurescripts/blockElevatorBlocks/blockElevatorBlockTables.ts",
+  "studios": {
+    "elevatorBlock": {
+      "name": "Block Elevator Block",
+      "feature": "blockElevatorBlock",
+      "mateConnector": "mateConnector",
+      "location": null
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "source": "featurescripts/blockElectronics/blockElectronicTables.ts",
+  "studios": {
+    "blockElectronic": {
+      "name": "Block Electrical Component",
+      "feature": "blockElectronic",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "device": "POWER_DISTRIBUTION_HUB"
+          },
+          "name": "Power Distribution Hub (PDH) (Block)",
+          "vendor": "REV Robotics",
+          "url": "https://www.revrobotics.com/rev-11-1850/"
+        },
+        {
+          "values": {
+            "device": "POWER_DISTRIBUTION_PANEL_2_0"
+          },
+          "name": "Power Distribution Panel (PDP) 2.0 (Block)",
+          "vendor": "West Coast Products",
+          "url": "https://wcproducts.com/products/wcp-1690"
+        },
+        {
+          "values": {
+            "device": "ANDYMARK_POWER_DISTRIBUTION"
+          },
+          "name": "AndyMark Power Distribution (AMPD) (Block)",
+          "vendor": "AndyMark",
+          "url": "https://andymark.com/products/ampd-andymark-power-distribution"
+        },
+        {
+          "values": {
+            "device": "MINI_POWER_MODULE"
+          },
+          "name": "Mini Power Module (MPM) (Block)",
+          "vendor": "REV Robotics",
+          "url": "https://www.revrobotics.com/rev-11-1956/"
+        },
+        {
+          "values": {
+            "device": "MAIN_BREAKER"
+          },
+          "name": "Main Breaker (Block)",
+          "vendor": "AndyMark",
+          "url": "https://andymark.com/products/surface-mount-120-amp-breaker-by-eaton-bussmann"
+        },
+        {
+          "values": {
+            "device": "ROBORIO"
+          },
+          "name": "RoboRio 1.0/2.0 (Block)",
+          "vendor": "AndyMark",
+          "url": "https://andymark.com/products/ni-roborio-2-0"
+        },
+        {
+          "values": {
+            "device": "SYSTEM_CORE"
+          },
+          "name": "SystemCore (Block)",
+          "vendor": "AndyMark",
+          "url": "https://andymark.com/products/limelight-systemcore"
+        },
+        {
+          "values": {
+            "device": "RADIO_2_0"
+          },
+          "name": "Robot Radio (VH-109 V2) 2.0 (Block)",
+          "vendor": "AndyMark",
+          "url": "https://andymark.com/products/vivid-hosting-vh-109-frc-radio-v2"
+        },
+        {
+          "values": {
+            "device": "RADIO_1_0"
+          },
+          "name": "Robot Radio (VH-109) 1.0 (Block)",
+          "vendor": "West Coast Products",
+          "url": "https://wcproducts.com/products/frc-radio"
+        },
+        {
+          "values": {
+            "device": "PIGEON_2_0"
+          },
+          "name": "Pigeon 2.0 (Block)",
+          "vendor": "West Coast Products",
+          "url": "https://wcproducts.com/products/wcp-1521"
+        },
+        {
+          "values": {
+            "device": "CANANDGYRO"
+          },
+          "name": "CANandGyro (Block)",
+          "vendor": "Redux Robotics",
+          "url": "https://shop.reduxrobotics.com/products/boron-canandgyro"
+        },
+        {
+          "values": {
+            "device": "CANIVORE"
+          },
+          "name": "CANivore (Block)",
+          "vendor": "West Coast Products",
+          "url": "https://wcproducts.com/products/wcp-1522"
+        },
+        {
+          "values": {
+            "device": "SPARK_MAX"
+          },
+          "name": "SparkMax (Block)",
+          "vendor": "REV Robotics",
+          "url": "https://www.revrobotics.com/rev-11-2158/"
+        },
+        {
+          "values": {
+            "device": "TALON_FXS"
+          },
+          "name": "Talon FXS (Block)",
+          "vendor": "West Coast Products",
+          "url": "https://wcproducts.com/products/wcp-1692"
+        },
+        {
+          "values": {
+            "device": "NOVA"
+          },
+          "name": "Nova (Block)",
+          "vendor": "The Thrifty Bot",
+          "url": "https://www.thethriftybot.com/products/thrifty-nova"
+        }
+      ]
+    }
+  }
+}

@@ -267,6 +267,20 @@ folder = "blockPlanetaries"
 definition = "blockPlanetaryTables.ts"
 frontend = "frcdesignlib-block-models"
 
+# Simplified elevator bearing blocks and belt-in-tube block, modeled after FRCDesignLib's block document
+[parts.blockElevatorBlocks]
+title = "Block Elevator Blocks"
+folder = "blockElevatorBlocks"
+definition = "blockElevatorBlockTables.ts"
+frontend = "frcdesignlib-block-models"
+
+# Electronics as a few plain shapes with mounting holes, the size and color of the full-detail parts
+[parts.blockElectronics]
+title = "Block Electronics"
+folder = "blockElectronics"
+definition = "blockElectronicTables.ts"
+frontend = "frcdesignlib-block-models"
+
 # 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
 # the pulleys they go on
 [parts.printedBelts]
