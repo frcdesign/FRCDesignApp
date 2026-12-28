@@ -2,8 +2,8 @@
 
 ## Summary
 
-The hubs, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one part built
-from its vendor's drawing. So far it's what WCP sells for HXL, its 1-1/8 in hex tube; another vendor's join its tables.
+The hubs, stub shafts, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one
+part built from its vendor's drawing or CAD. So far it's what WCP sells for HXL, its 1-1/8 in hex tube; another vendor's join its tables.
 Files: `shaftHardware.fs` (the features), `shaftHardwareTables.ts` (the catalog and its dimensions: the enums and data in
 `shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`).
 
@@ -11,12 +11,14 @@ Unreleased. It's a part set (`[parts.shaftHardware]`, see docs/featurescripts/pa
 
 | Studio | Feature | Inputs after Vendor |
 | --- | --- | --- |
-| `hub` | `libraryShaftHub` | Type, Bore, Outside, Holes |
+| `hub` | `libraryShaftHub` | Type, Material, Bore, Outside, Other end, Holes |
+| `stubShaft` | `libraryStubShaft` | Diameter, Length |
 | `collar` | `libraryShaftCollar` | Bore, Outside |
 | `spacer` | `libraryShaftSpacer` | Bore, Outside, Width |
 | `block` | `libraryShaftBlock` | Type, Bore |
 
-An input with one option is hidden, as in every part set: Vendor, until another vendor joins.
+An input with one option is hidden, as in every part set: Vendor, until another vendor joins. Material shows only for a
+roller sleeve, and Other end only for a stub roller hub with a 1 in hex.
 
 HXL tube itself is in Robot shaft. HXL gears, sprockets, pulleys and plastic sleeves are in their own sets.
 
@@ -44,19 +46,40 @@ Every part is WCP's, its Description `https://wcproducts.com/products/<part numb
 | WCP-2015 | MotionX hub | HXL | 1.5 round | 0.750 | 8 tapped |
 | WCP-2095 | Roller hub | 1/2 hex | HXL | 0.563 | 2 tapped, 4 counterbored |
 | WCP-2097 | Roller hub | 1/2 hex | 1 hex | 0.563 | none |
+| WCP-2030 | Stub roller hub | 0.5 round | 1 hex | 1.375 | 2 tapped, in its sides |
+| WCP-2031 | Stub roller hub, 20t HTD 5mm pulley | 0.5 round | 1 hex | 1.875 | 2 tapped, in its sides |
+| WCP-2033 | Stub roller hub, HXL | 0.5 round | 1 hex | 2.375 | 2 tapped, in its sides |
+| WCP-2034 | Stub roller hub, HXL | 0.5 round | 1.124 round | 2.375 | 4 tapped, in its sides |
 | WCP-2099 | Roller sleeve | 0.875 bearing | 1 hex | 0.688 | 2 tapped, in its sides |
 | WCP-2100 | Roller sleeve | 1.125 bearing | 1 hex | 0.813 | 2 tapped, in its sides |
+| WCP-2773 | SLS roller sleeve | 0.875 bearing | 1 hex | 0.375 | none |
+| WCP-2599 | SLS roller sleeve | 1 bearing | 1-1/16 hex | 0.375 | none |
+| WCP-1741 to WCP-1743 | Stub shaft | 0.196 round | 0.499 round | 1.75, 2.25, 2.75 | 1 clearance |
+| WCP-2502 to WCP-2504 | Stub shaft | 0.196 round | 0.374 round | 1.75, 2.25, 2.75 | 1 clearance |
 | WCP-2207 | Shaft collar | HXL | 2 round | 0.5 | 2 tapped |
 | WCP-2208 | Shaft collar | HXL | 2.5 round | 0.5 | 6 tapped |
 | WCP-2186 to WCP-2190 | Spacer | HXL | 35 mm round | 1/32, 1/16, 1/8, 1/4, 1/2 | none |
-| WCP-2191 to WCP-2195 | MotionX spacer | HXL | 2.5 round | 1/32, 1/16, 1/8, 1/4, 1/2 | 6 clearance |
+| WCP-2191 to WCP-2195 | MotionX spacer | HXL | 2.5 round | 1/32, 1/16, 1/8, 1/4, 1/2 | 8 clearance |
 | WCP-2023 | Motion block | HXL | 2 by 2.75 | 0.375 | 6 tapped, 4 clearance |
 | WCP-2392 | Box tube mount | HXL | 2 by 1 by 3.25 | 1 | 22 tapped openings |
 
 Tapped holes are #10-32 and clearance holes 0.196 in, for #10. Each is marked with its size (`markHolesAt`).
 
-No part has a mass override: WCP's weights are on its product pages, which refused to load when this was written. A
-part's mass is its volume at its material's density.
+A part's mass is its volume at its material's density, but for:
+
+- The stub roller hubs, whose bearings are steel: what WCP's store lists.
+- The 1/8 in and thicker MotionX spacers and the motion block, which are lightened by pockets left out here: their STEP
+  files' volumes.
+
+A stub roller hub takes the 1/2 in stub shaft that holds both its bearings between its shoulder and its snap ring:
+
+| Hub | Stub shaft |
+| --- | --- |
+| WCP-2030 | WCP-1741, 1-3/4 in |
+| WCP-2031 | WCP-1742, 2-1/4 in |
+| WCP-2033, WCP-2034 | WCP-1743, 2-3/4 in |
+
+WCP's hubs come with bearings for 1/2 in stub shafts only.
 
 ## How it works
 
@@ -65,19 +88,30 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
 
 - A hub (`buildHub`) has its flange above the origin, and its boss below, in its tube. A roller hub also has a raised ring
   for a bearing's inner race; a roller sleeve has a bearing's seat, and a recess for its flange.
+- A stub roller hub (`buildStubHub`) has its boss below the origin too, and above its flange an HXL with a snap ring past
+  it, or a 20t pulley. Its two WCP-0777 bearings are part of it, plain rings, so it's one part whose bore takes a shaft.
+- A stub shaft (`buildStubShaft`) has the face its hub's lower bearing sits on at the origin, 0.099 in up from the hub's
+  bottom. Its snap ring is part of it. The #10 screw and nut it's sold with aren't, as the screw's length depends on
+  the plate.
 - A collar (`buildCollar`) and a spacer are centered on the origin. A collar is two halves, joined across their gap by the
   shanks of its two clamping screws, so it's one part. Its side is open to each screw's head on one half, and to its
   tapped hole on the other (`clampingScrewTools`).
 - The motion block (`buildMotionBlock`) has its tube's face at the origin, and a pad at each corner below, past the tube's
   edges: a 2 in tube along X, or a 1 in one along Y. Its bearing's recess is in that face.
-- The box tube mount (`buildTubeMount`) has its tube's end at the origin, its plug below, and its shaft along Y above. Its
+- The box tube mount (`buildTubeMount`) has its tube's end at the origin, its hollow plug below, and its shaft along Y above. Its
   top and bottom mate connectors are on its bore.
 
 ## Sources
 
 WCP's drawings, at `https://wcproducts.info/files/frc/drawings/`: `Web-HexTube MotionX Hubs.pdf`, and
-`Web-WCP-<number>.pdf` for 2023, 2095, 2097, 2099, 2100, 2207, 2208 and 2392. The spacers have none: their bore, outside
-and width are their titles'. The motion block's recess's depth is from WCP's docs (HXL Bore Bearing Blocks).
+`Web-WCP-<number>.pdf` for 2023, 2095, 2097, 2099, 2100, 2207, 2208 and 2392. The motion block's recess's depth is from
+WCP's docs (HXL Bore Bearing Blocks).
+
+WCP's STEP files, at `https://wcproducts.info/files/frc/cad/WCP-<number>.step` (or `.STEP`), are where the stub roller
+hubs, stub shafts, SLS roller sleeves, MotionX spacers and the box tube mount's hollow are from. The ones used are in
+`vendor/`, but for WCP-2193, 2194, 2195 and 2023, at 3 to 6 MB each. Every part but WCP-2187 and WCP-2189, which have none,
+was compared with its STEP file: the rest were within 4% of its volume, but where pockets
+are left out.
 
 The drawings are to scale, and what they show but don't dimension was measured off their outlines:
 
@@ -92,21 +126,19 @@ Assumed (`TODO: assumed` in the source):
 
 - The spacers' material, Plastic - SLS: WCP lists them with its black plastic washers and doesn't say which plastic. Its
   printed bushings and HXL pulleys are SLS.
-- The MotionX spacers' holes: WCP says only that they have the MotionX pattern. They're put where its 2-1/2 in HXL collar
-  has them.
 - Where the collars' clamping screws' heads and ends are, and how wide their pockets are: WCP's drawings leave them out,
   though its pictures show them.
 - The collars' and blocks' material, and the roller hubs' and sleeves' alloy (WCP says aluminum): Aluminum - 6061.
-- How deep the box tube mount's holes in its narrow faces go. They stop short of the ones across it.
 
 Left out:
 
-- The MotionX spacers' nut pockets, whose size isn't published.
-- The pockets in the motion block's back and the box tube mount's head, whose depths the drawings don't give, so both
-  weigh more here than they should.
+- The 1/8 in and thicker MotionX spacers' lightening pockets, and the motion block's. The nut pockets of the 1/4 in and
+  1/2 in spacers are there.
+- The four grooves down the box tube mount's hollow, for its cross holes' screws.
+- The second motion block of the pair WCP sells, and its four screws.
+- The stub roller hubs' bearings' shields, and the slope under WCP-2031's outer flange.
 - The roller sleeves' shallow relief behind the bearing, small edge chamfers, and engraving.
-- WCP-2030, WCP-2031, WCP-2033 and WCP-2034 (stub roller hubs), and WCP-2599 and WCP-2773 (SLS roller sleeves): no
-  drawing of them was found.
+- WCP-1744 and WCP-2505, the stub shafts' wrenches: they aren't on a robot.
 - WCP-2024, WCP-2025 and WCP-2026 (more motion blocks): in WCP's docs, but not in its store.
 
 None of the geometry has run in Onshape.

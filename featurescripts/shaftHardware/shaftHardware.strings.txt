@@ -7,10 +7,22 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP
-    Type: MotionX hub | Roller hub | Roller sleeve
-    Bore: 1/2 in hex | HXL | 0.159 in round | 7/8 in bearing | 1-1/8 in bearing
-    Outside: HXL | 1 in hex | 1-1/2 in round
+    Type: MotionX hub | Roller hub | Stub roller hub | Roller sleeve
+    Material: Aluminum | SLS plastic
+    Bore: 1/2 in hex | HXL | 0.159 in round | 1/2 in round | 7/8 in bearing | 1 in bearing | 1-1/8 in bearing
+    Outside: HXL | 1 in hex | 1-1/16 in hex | 1-1/8 in round | 1-1/2 in round
+    Other end: Flange | HXL | 20t pulley (HTD 5mm)
     Holes: #10-32 tapped | #10 clearance | None
+
+Stub shaft
+==========
+A short shaft that a stub roller hub turns on.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Diameter: 1/2 in | 3/8 in
+    Length: 1-3/4 in | 2-1/4 in | 2-3/4 in
 
 Shaft collar
 ============

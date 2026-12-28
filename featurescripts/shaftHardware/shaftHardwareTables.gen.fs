@@ -15,8 +15,18 @@ export enum HubType
     MOTIONX,
     annotation { "Name" : "Roller hub" }
     ROLLER,
+    annotation { "Name" : "Stub roller hub" }
+    STUB_ROLLER,
     annotation { "Name" : "Roller sleeve" }
     ROLLER_SLEEVE
+}
+
+export enum HubMaterial
+{
+    annotation { "Name" : "Aluminum" }
+    ALUMINUM,
+    annotation { "Name" : "SLS plastic" }
+    SLS
 }
 
 export enum HubBore
@@ -27,8 +37,12 @@ export enum HubBore
     HXL,
     annotation { "Name" : "0.159 in round" }
     ROUND_0_159,
+    annotation { "Name" : "1/2 in round" }
+    ROUND_1_2,
     annotation { "Name" : "7/8 in bearing" }
     ROUND_7_8,
+    annotation { "Name" : "1 in bearing" }
+    ROUND_1,
     annotation { "Name" : "1-1/8 in bearing" }
     ROUND_1_1_8
 }
@@ -39,8 +53,22 @@ export enum HubOutside
     HXL,
     annotation { "Name" : "1 in hex" }
     HEX_1,
+    annotation { "Name" : "1-1/16 in hex" }
+    HEX_1_1_16,
+    annotation { "Name" : "1-1/8 in round" }
+    ROUND_1_1_8,
     annotation { "Name" : "1-1/2 in round" }
     ROUND_1_1_2
+}
+
+export enum HubEnd
+{
+    annotation { "Name" : "Flange" }
+    FLANGE,
+    annotation { "Name" : "HXL" }
+    HXL,
+    annotation { "Name" : "20t pulley (HTD 5mm)" }
+    PULLEY_20T
 }
 
 export enum HubHoles
@@ -51,6 +79,24 @@ export enum HubHoles
     CLEARANCE,
     annotation { "Name" : "None" }
     NONE
+}
+
+export enum StubShaftDiameter
+{
+    annotation { "Name" : "1/2 in" }
+    IN_1_2,
+    annotation { "Name" : "3/8 in" }
+    IN_3_8
+}
+
+export enum StubShaftLength
+{
+    annotation { "Name" : "1-3/4 in" }
+    IN_1_3_4,
+    annotation { "Name" : "2-1/4 in" }
+    IN_2_1_4,
+    annotation { "Name" : "2-3/4 in" }
+    IN_2_3_4
 }
 
 export enum CollarBore
@@ -113,47 +159,123 @@ export enum ShaftBlockBore
 export const SHAFT_HUBS = {
     ShaftHardwareVendor.WCP : {
         HubType.MOTIONX : {
-            HubBore.ROUND_0_159 : {
-                HubOutside.HXL : {
-                    HubHoles.CLEARANCE : { "bore" : 0.159 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2011", "name" : ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2011" }
-                }
-            },
-            HubBore.HEX_1_2 : {
-                HubOutside.HXL : {
-                    HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2012", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2012" },
-                    HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2013", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2013" }
+            HubMaterial.ALUMINUM : {
+                HubBore.ROUND_0_159 : {
+                    HubOutside.HXL : {
+                        HubEnd.FLANGE : {
+                            HubHoles.CLEARANCE : { "bore" : 0.159 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2011", "name" : ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2011" }
+                        }
+                    }
                 },
-                HubOutside.HEX_1 : {
-                    HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2014", "name" : "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2014" }
-                }
-            },
-            HubBore.HXL : {
-                HubOutside.ROUND_1_1_2 : {
-                    HubHoles.TAPPED : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2015", "name" : "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2015" }
+                HubBore.HEX_1_2 : {
+                    HubOutside.HXL : {
+                        HubEnd.FLANGE : {
+                            HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2012", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2012" },
+                            HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2013", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2013" }
+                        }
+                    },
+                    HubOutside.HEX_1 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2014", "name" : "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2014" }
+                        }
+                    }
+                },
+                HubBore.HXL : {
+                    HubOutside.ROUND_1_1_2 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2015", "name" : "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2015" }
+                        }
+                    }
                 }
             }
         },
         HubType.ROLLER : {
-            HubBore.HEX_1_2 : {
-                HubOutside.HXL : {
-                    HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "bore" : 0.502 * inch, "flangeWidth" : 0.062 * inch, "length" : 0.438 * inch, "ringInside" : 0.63 * inch, "ringOutside" : 0.75 * inch, "ringHeight" : 0.063 * inch, "counterboreDiameter" : 0.316 * inch, "counterboreDepth" : 0.19 * inch, "holes" : [{ "circle" : 0.875 * inch, "angles" : [0, 180], "tapped" : true }, { "circle" : 0.875 * inch, "angles" : [60, 120, 240, 300], "tapped" : false }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2095", "name" : "1/2\" Hex ID x HXL OD Aluminum Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2095" }
-                },
-                HubOutside.HEX_1 : {
-                    HubHoles.NONE : { "flangeDiameter" : 1.249 * inch, "bore" : 0.502 * inch, "flangeWidth" : 0.062 * inch, "length" : 0.438 * inch, "ringInside" : 0.63 * inch, "ringOutside" : 0.75 * inch, "ringHeight" : 0.063 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2097", "name" : "1/2\" Hex ID x 1\" Hex OD Aluminum Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2097" }
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.HXL : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "bore" : 0.502 * inch, "flangeWidth" : 0.062 * inch, "length" : 0.438 * inch, "ringInside" : 0.63 * inch, "ringOutside" : 0.75 * inch, "ringHeight" : 0.063 * inch, "counterboreDiameter" : 0.316 * inch, "counterboreDepth" : 0.19 * inch, "holes" : [{ "circle" : 0.875 * inch, "angles" : [0, 180], "tapped" : true }, { "circle" : 0.875 * inch, "angles" : [60, 120, 240, 300], "tapped" : false }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2095", "name" : "1/2\" Hex ID x HXL OD Aluminum Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2095" }
+                        }
+                    },
+                    HubOutside.HEX_1 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.NONE : { "flangeDiameter" : 1.249 * inch, "bore" : 0.502 * inch, "flangeWidth" : 0.062 * inch, "length" : 0.438 * inch, "ringInside" : 0.63 * inch, "ringOutside" : 0.75 * inch, "ringHeight" : 0.063 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2097", "name" : "1/2\" Hex ID x 1\" Hex OD Aluminum Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2097" }
+                        }
+                    }
+                }
+            }
+        },
+        HubType.STUB_ROLLER : {
+            HubMaterial.ALUMINUM : {
+                HubBore.ROUND_1_2 : {
+                    HubOutside.HEX_1 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.375 * inch, "length" : 1 * inch, "bore" : 0.5 * inch, "bearingDiameter" : 0.875 * inch, "bearingWidth" : 0.281 * inch, "lowerPocketDepth" : 0.38 * inch, "upperPocketDepth" : 0.3213 * inch, "spaceDiameter" : 0.75 * inch, "grooveDiameter" : 0.931 * inch, "grooveWidth" : 0.046 * inch, "sideHoleDepth" : 0.5 * inch, "flangeWidth" : 0.375 * inch, "top" : 0.375 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 53 * gram, "url" : "https://wcproducts.com/products/wcp-2030", "name" : "1\" Hex OD Aluminum Stub Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2030" }
+                        },
+                        HubEnd.PULLEY_20T : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.3976 * inch, "length" : 1 * inch, "bore" : 0.5 * inch, "bearingDiameter" : 0.875 * inch, "bearingWidth" : 0.281 * inch, "lowerPocketDepth" : 0.38 * inch, "upperPocketDepth" : 0.3213 * inch, "spaceDiameter" : 0.75 * inch, "grooveDiameter" : 0.931 * inch, "grooveWidth" : 0.046 * inch, "sideHoleDepth" : 0.5 * inch, "flangeWidth" : 0.0625 * inch, "top" : 0.875 * inch, "teeth" : 20, "rootDiameter" : 1.05 * inch, "teethTop" : 0.7963 * inch, "outerFlangeTop" : 0.8505 * inch, "outerFlangeFlat" : 0.8356 * inch, "outerFlangeFlatDiameter" : 1.2204 * inch, "capDiameter" : 1.0433 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 58 * gram, "url" : "https://wcproducts.com/products/wcp-2031", "name" : "20t Pulley to 1\" Hex OD Aluminum Stub Roller Hub (5mm HTD)", "vendor" : "West Coast Products", "partNumber" : "WCP-2031" }
+                        },
+                        HubEnd.HXL : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.375 * inch, "length" : 1 * inch, "bore" : 0.5 * inch, "bearingDiameter" : 0.875 * inch, "bearingWidth" : 0.281 * inch, "lowerPocketDepth" : 0.38 * inch, "upperPocketDepth" : 0.3213 * inch, "spaceDiameter" : 0.75 * inch, "grooveDiameter" : 0.931 * inch, "grooveWidth" : 0.046 * inch, "sideHoleDepth" : 0.5 * inch, "flangeWidth" : 0.125 * inch, "top" : 1.375 * inch, "hxlLength" : 1.125 * inch, "capDiameter" : 1.1235 * inch, "ringGrooveDiameter" : 1.059 * inch, "ringGrooveWidth" : 0.06 * inch, "ringDiameter" : 1.2376 * inch, "ringWidth" : 0.05 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 76 * gram, "url" : "https://wcproducts.com/products/wcp-2033", "name" : "HXL OD to 1\" Hex OD Aluminum Stub Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2033" }
+                        }
+                    },
+                    HubOutside.ROUND_1_1_8 : {
+                        HubEnd.HXL : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.375 * inch, "length" : 1 * inch, "bore" : 0.5 * inch, "bearingDiameter" : 0.875 * inch, "bearingWidth" : 0.281 * inch, "lowerPocketDepth" : 0.38 * inch, "upperPocketDepth" : 0.3213 * inch, "spaceDiameter" : 0.75 * inch, "grooveDiameter" : 0.931 * inch, "grooveWidth" : 0.046 * inch, "sideHoleDepth" : 0.5 * inch, "flangeWidth" : 0.125 * inch, "top" : 1.375 * inch, "hxlLength" : 1.125 * inch, "capDiameter" : 1.1235 * inch, "ringGrooveDiameter" : 1.059 * inch, "ringGrooveWidth" : 0.06 * inch, "ringDiameter" : 1.2376 * inch, "ringWidth" : 0.05 * inch, "roundDiameter" : 1.124 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 81 * gram, "url" : "https://wcproducts.com/products/wcp-2034", "name" : "HXL OD to 1-1/8\" OD Aluminum Stub Roller Hub", "vendor" : "West Coast Products", "partNumber" : "WCP-2034" }
+                        }
+                    }
                 }
             }
         },
         HubType.ROLLER_SLEEVE : {
-            HubBore.ROUND_7_8 : {
-                HubOutside.HEX_1 : {
-                    HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.01 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 0.875 * inch, "seatDepth" : 0.219 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2099", "name" : "7/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2099" }
+            HubMaterial.SLS : {
+                HubBore.ROUND_7_8 : {
+                    HubOutside.HEX_1 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.NONE : { "flangeDiameter" : 1.249 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.25 * inch, "hexWidth" : 0.9946 * inch, "cornerRadius" : 0.128 * inch, "recessDiameter" : 1 * inch, "recessDepth" : 0.0625 * inch, "seatDiameter" : 0.875 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2773", "name" : "7/8\" ID x 1\" Hex OD SLS Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2773" }
+                        }
+                    }
+                },
+                HubBore.ROUND_1 : {
+                    HubOutside.HEX_1_1_16 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.NONE : { "flangeDiameter" : 1.249 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.25 * inch, "hexWidth" : 1.057 * inch, "cornerRadius" : 0.158 * inch, "recessDiameter" : 1.125 * inch, "recessDepth" : 0.0625 * inch, "seatDiameter" : 1 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2599", "name" : "1\" ID x 1-1/16\" Hex OD SLS Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2599" }
+                        }
+                    }
                 }
             },
-            HubBore.ROUND_1_1_8 : {
-                HubOutside.HEX_1 : {
-                    HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.375 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.25 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 1.125 * inch, "seatDepth" : 0.25 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2100", "name" : "1-1/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2100" }
+            HubMaterial.ALUMINUM : {
+                HubBore.ROUND_7_8 : {
+                    HubOutside.HEX_1 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.01 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 0.875 * inch, "seatDepth" : 0.219 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2099", "name" : "7/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2099" }
+                        }
+                    }
+                },
+                HubBore.ROUND_1_1_8 : {
+                    HubOutside.HEX_1 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.375 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.25 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 1.125 * inch, "seatDepth" : 0.25 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2100", "name" : "1-1/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2100" }
+                        }
+                    }
                 }
             }
+        }
+    }
+};
+
+/** The stub shafts each vendor sells, by the stub shaft feature's parameters in order. */
+export const STUB_SHAFTS = {
+    ShaftHardwareVendor.WCP : {
+        StubShaftDiameter.IN_1_2 : {
+            StubShaftLength.IN_1_3_4 : { "diameter" : 0.499 * inch, "shoulderDiameter" : 0.6299 * inch, "shoulderWidth" : 0 * inch, "grooveDiameter" : 0.468 * inch, "grooveWidth" : 0.04 * inch, "ringDiameter" : 0.5645 * inch, "ringWidth" : 0.035 * inch, "flats" : 0.4375 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 1.2462000000000002 * inch, "top" : 1.4062000000000001 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-1741", "name" : "1-3/4\" L x 1/2\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-1741" },
+            StubShaftLength.IN_2_1_4 : { "diameter" : 0.499 * inch, "shoulderDiameter" : 0.6299 * inch, "shoulderWidth" : 0 * inch, "grooveDiameter" : 0.468 * inch, "grooveWidth" : 0.04 * inch, "ringDiameter" : 0.5645 * inch, "ringWidth" : 0.035 * inch, "flats" : 0.4375 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 1.7462000000000002 * inch, "top" : 1.9062000000000001 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-1742", "name" : "2-1/4\" L x 1/2\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-1742" },
+            StubShaftLength.IN_2_3_4 : { "diameter" : 0.499 * inch, "shoulderDiameter" : 0.6299 * inch, "shoulderWidth" : 0 * inch, "grooveDiameter" : 0.468 * inch, "grooveWidth" : 0.04 * inch, "ringDiameter" : 0.5645 * inch, "ringWidth" : 0.035 * inch, "flats" : 0.4375 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 2.2462 * inch, "top" : 2.4062 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-1743", "name" : "2-3/4\" L x 1/2\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-1743" }
+        },
+        StubShaftDiameter.IN_3_8 : {
+            StubShaftLength.IN_1_3_4 : { "diameter" : 0.374 * inch, "shoulderDiameter" : 0.4528 * inch, "shoulderWidth" : 0.0313 * inch, "grooveDiameter" : 0.352 * inch, "grooveWidth" : 0.03 * inch, "ringDiameter" : 0.4172 * inch, "ringWidth" : 0.025 * inch, "flats" : 0.3125 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 1.2462000000000002 * inch, "top" : 1.4062000000000001 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2502", "name" : "1-3/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2502" },
+            StubShaftLength.IN_2_1_4 : { "diameter" : 0.374 * inch, "shoulderDiameter" : 0.4528 * inch, "shoulderWidth" : 0.0313 * inch, "grooveDiameter" : 0.352 * inch, "grooveWidth" : 0.03 * inch, "ringDiameter" : 0.4172 * inch, "ringWidth" : 0.025 * inch, "flats" : 0.3125 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 1.7462000000000002 * inch, "top" : 1.9062000000000001 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2503", "name" : "2-1/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2503" },
+            StubShaftLength.IN_2_3_4 : { "diameter" : 0.374 * inch, "shoulderDiameter" : 0.4528 * inch, "shoulderWidth" : 0.0313 * inch, "grooveDiameter" : 0.352 * inch, "grooveWidth" : 0.03 * inch, "ringDiameter" : 0.4172 * inch, "ringWidth" : 0.025 * inch, "flats" : 0.3125 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 2.2462 * inch, "top" : 2.4062 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2504", "name" : "2-3/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2504" }
         }
     }
 };
@@ -180,11 +302,11 @@ export const SHAFT_SPACERS = {
                 SpacerWidth.IN_1_2 : { "outside" : 35 * millimeter, "width" : 0.5 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2190", "name" : "1/2\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2190" }
             },
             SpacerOutside.OD_2_1_2 : {
-                SpacerWidth.IN_1_32 : { "outside" : 2.5 * inch, "width" : 0.03125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2191", "name" : "1/32\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2191" },
-                SpacerWidth.IN_1_16 : { "outside" : 2.5 * inch, "width" : 0.0625 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2192", "name" : "1/16\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2192" },
-                SpacerWidth.IN_1_8 : { "outside" : 2.5 * inch, "width" : 0.125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2193", "name" : "1/8\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2193" },
-                SpacerWidth.IN_1_4 : { "outside" : 2.5 * inch, "width" : 0.25 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2194", "name" : "1/4\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2194" },
-                SpacerWidth.IN_1_2 : { "outside" : 2.5 * inch, "width" : 0.5 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2195", "name" : "1/2\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2195" }
+                SpacerWidth.IN_1_32 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "width" : 0.03125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2191", "name" : "1/32\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2191" },
+                SpacerWidth.IN_1_16 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "width" : 0.0625 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2192", "name" : "1/16\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2192" },
+                SpacerWidth.IN_1_8 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "width" : 0.125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "mass" : 5.4 * gram, "url" : "https://wcproducts.com/products/wcp-2193", "name" : "1/8\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2193" },
+                SpacerWidth.IN_1_4 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "nutWidth" : 0.375 * inch, "nutFloor" : 0.0787 * inch, "width" : 0.25 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "mass" : 8.9 * gram, "url" : "https://wcproducts.com/products/wcp-2194", "name" : "1/4\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2194" },
+                SpacerWidth.IN_1_2 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "nutWidth" : 0.375 * inch, "nutFloor" : 0.0787 * inch, "width" : 0.5 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "mass" : 15.6 * gram, "url" : "https://wcproducts.com/products/wcp-2195", "name" : "1/2\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2195" }
             }
         }
     }
@@ -194,10 +316,10 @@ export const SHAFT_SPACERS = {
 export const SHAFT_BLOCKS = {
     ShaftHardwareVendor.WCP : {
         ShaftBlockType.MOTION_BLOCK : {
-            ShaftBlockBore.HXL : { "width" : 2 * inch, "height" : 2.75 * inch, "thickness" : 0.25 * inch, "padHeight" : 0.125 * inch, "tubeHeight" : 2.005 * inch, "padGap" : 1.005 * inch, "recessDiameter" : 1.38 * inch, "recessDepth" : 0.0625 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2023", "name" : "2\" HXL Bore Motion Block (Centered)", "vendor" : "West Coast Products", "partNumber" : "WCP-2023" }
+            ShaftBlockBore.HXL : { "width" : 2 * inch, "height" : 2.75 * inch, "thickness" : 0.25 * inch, "padHeight" : 0.125 * inch, "tubeHeight" : 2.005 * inch, "padGap" : 1.005 * inch, "recessDiameter" : 1.38 * inch, "recessDepth" : 0.0625 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : true }], "material" : "ALUMINUM", "mass" : 34.2 * gram, "url" : "https://wcproducts.com/products/wcp-2023", "name" : "2\" HXL Bore Motion Block (Centered)", "vendor" : "West Coast Products", "partNumber" : "WCP-2023" }
         },
         ShaftBlockType.TUBE_MOUNT : {
-            ShaftBlockBore.HXL : { "width" : 2 * inch, "thickness" : 1 * inch, "boreHeight" : 1 * inch, "plugWidth" : 1.74 * inch, "plugThickness" : 0.74 * inch, "plugLength" : 1.25 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2392", "name" : "HXL Bore to 2\" x 1\" x 0.125\" Box Tube (#10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2392" }
+            ShaftBlockBore.HXL : { "width" : 2 * inch, "thickness" : 1 * inch, "boreHeight" : 1 * inch, "plugWidth" : 1.74 * inch, "plugThickness" : 0.74 * inch, "plugLength" : 1.25 * inch, "hollowWidth" : 1.38 * inch, "hollowThickness" : 0.38 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2392", "name" : "HXL Bore to 2\" x 1\" x 0.125\" Box Tube (#10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2392" }
         }
     }
 };
