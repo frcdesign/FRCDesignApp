@@ -80,6 +80,7 @@ beforeAll(async () => {
             "fasteners",
             "gears",
             "pulleys",
+            "sensors",
             "shaftHardware",
             "sprockets",
             "elevatorBlocks",
