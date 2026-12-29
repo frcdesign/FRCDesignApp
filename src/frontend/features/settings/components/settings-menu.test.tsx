@@ -40,9 +40,9 @@ vi.mock("../../../lib/api-client", () => ({
     apiPost: mocks.apiPost,
     apiDelete: vi.fn()
 }));
-vi.mock("../../studio/navigation", () => ({
-    STUDIO_URL: "/studio",
-    useIsStudio: () => false
+vi.mock("../../aster/navigation", () => ({
+    ASTER_URL: "/aster",
+    useIsAster: () => false
 }));
 vi.mock("../../dashboard/dashboard-nav", () => ({
     useIsDashboard: () => false

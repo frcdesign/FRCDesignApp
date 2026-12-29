@@ -41,12 +41,12 @@ import { serveAsset } from "./lib/assets";
 import { teamRoutes } from "./features/teams/routes";
 import { teamFavoriteRoutes } from "./features/teams/favorites";
 import { agentRoutes } from "./features/agents/routes";
-import { studioAgentRoutes } from "./features/studio/agent-routes";
-import { studioCommentRoutes } from "./features/studio/comment-routes";
-import { studioRoutes } from "./features/studio/routes";
-import { studioUploadRoutes } from "./features/studio/upload-routes";
-import { studioProposalRoutes } from "./features/studio/proposal-routes";
-import { studioVersionRoutes } from "./features/studio/version-routes";
+import { asterAgentRoutes } from "./features/aster/agent-routes";
+import { asterCommentRoutes } from "./features/aster/comment-routes";
+import { asterRoutes } from "./features/aster/routes";
+import { asterUploadRoutes } from "./features/aster/upload-routes";
+import { asterProposalRoutes } from "./features/aster/proposal-routes";
+import { asterVersionRoutes } from "./features/aster/version-routes";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -95,13 +95,13 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["performance", performanceRoutes],
     ["teams", teamRoutes],
     ["teams", teamFavoriteRoutes],
-    ["studio", studioRoutes],
-    ["studio", studioUploadRoutes],
-    ["studio", studioCommentRoutes],
-    ["studio", studioVersionRoutes],
-    ["studio", studioProposalRoutes],
-    ["studio", studioAgentRoutes],
-    ["studio", agentRoutes]
+    ["aster", asterRoutes],
+    ["aster", asterUploadRoutes],
+    ["aster", asterCommentRoutes],
+    ["aster", asterVersionRoutes],
+    ["aster", asterProposalRoutes],
+    ["aster", asterAgentRoutes],
+    ["aster", agentRoutes]
 ];
 
 export function createApp(resolveAuth: AuthResolver) {

@@ -89,11 +89,13 @@ import { EnvironmentMenu } from "../features/environments/components/environment
 interface NavbarRowProps extends PropsWithChildren {
     /** The app's, linking out to FRCDesign.org, without. */
     brand?: ReactNode;
+    /** Whether a line sets the brand off from what's after it. @default true */
+    isDivided?: boolean;
 }
 
 /** Stretched so a full-height child's underline lands on the row's border. */
 export function NavbarRow(props: NavbarRowProps): ReactNode {
-    const { brand = <AppBrand />, children } = props;
+    const { brand = <AppBrand />, isDivided = true, children } = props;
     return (
         <Group
             gap="sm"
@@ -103,7 +105,7 @@ export function NavbarRow(props: NavbarRowProps): ReactNode {
             className={`${styles.frame} ${styles.dividerBottom}`}
         >
             {brand}
-            {children && (
+            {children && isDivided && (
                 // Mantine's own divider all but vanishes on gray.
                 <Divider
                     orientation="vertical"

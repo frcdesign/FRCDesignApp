@@ -45,9 +45,9 @@ src/frontend/paraglide/
 project.inlang/*
 !project.inlang/settings.json
 
-# Studio's example robots (npm run studio:examples)
+# Aster's example robots (npm run aster:examples)
 public/assets/
-public/studio-examples.json
+public/aster-examples.json
 
 # Carried between deploys by deploy.yml
 .own-assets/

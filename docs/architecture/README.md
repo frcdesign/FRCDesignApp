@@ -41,7 +41,7 @@ adds an invariant, or reverses a decision. Most changes touch none.
 | [frcshaper.md](./frcshaper.md)             | FRCShaper: the extension's homepage in a tab of its own, and its store clicks      |
 | [agent-plugin.md](./agent-plugin.md)       | The plugin for AI agents: the parts skill, its command, and what of it is public   |
 | [assemblies.md](./assemblies.md)           | Assembly files, their checks, and the viewer                                       |
-| [studio.md](./studio.md)                   | Studio: teams' robots hosted at `/studio`, their sharing, and publishing them      |
+| [aster.md](./aster.md)                     | Aster: teams' robots hosted at `/aster`, their sharing, and publishing them        |
 | [teams.md](./teams.md)                     | FIRST teams: organizations, membership, team context, settings, medals             |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
 

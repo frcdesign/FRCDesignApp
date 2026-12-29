@@ -374,7 +374,7 @@ export async function command(
                 return publish(loader, path, {
                     app: values.app,
                     robot: values.robot,
-                    key: process.env.FRCDESIGN_STUDIO_KEY,
+                    key: process.env.FRCDESIGN_ASTER_KEY,
                     name: values.name,
                     note: values.note,
                     onto: numberIfGiven(values.onto),

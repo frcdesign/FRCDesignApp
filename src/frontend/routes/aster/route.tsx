@@ -1,0 +1,38 @@
+import { Box, Stack } from "@mantine/core";
+import { useDocumentTitle, useFavicon } from "@mantine/hooks";
+import { useModals } from "@mantine/modals";
+import { createFileRoute, Outlet, useBlocker } from "@tanstack/react-router";
+import { type ReactNode } from "react";
+import { AsterNavbar } from "../../features/aster/components/aster-navbar";
+import { m } from "../../paraglide/messages";
+
+import asterIcon from "/aster-icon.svg";
+
+export const Route = createFileRoute("/aster")({
+    component: AsterLayout
+});
+
+/** A sibling of `/app`, for a whole window rather than the panel. */
+function AsterLayout(): ReactNode {
+    const { modals, closeModal } = useModals();
+    useDocumentTitle(m.asterTitle());
+    useFavicon(asterIcon);
+    // Going back closes what's over the page before it leaves the page
+    useBlocker({
+        shouldBlockFn: ({ action }) => {
+            const top = modals.at(-1);
+            if (action !== "BACK" || !top) return false;
+            closeModal(top.id);
+            return true;
+        },
+        enableBeforeUnload: false
+    });
+    return (
+        <Stack gap={0} h="100dvh">
+            <AsterNavbar />
+            <Box flex={1} mih={0} style={{ overflow: "auto" }}>
+                <Outlet />
+            </Box>
+        </Stack>
+    );
+}

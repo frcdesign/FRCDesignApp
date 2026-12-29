@@ -1,0 +1,126 @@
+# Aster
+
+## Purpose
+
+Robots designed as assembly files ([assemblies.md](./assemblies.md)), hosted for
+teams at `/aster`: a page each, with the files it's designed in and its versions, private to the team until it's made public or
+given a view-only link. `src/backend/features/aster/` and
+`src/frontend/features/aster/` hold it, `skill/src/assembly/publish.ts` the
+command that publishes to it, and each side's `features/agents/` and
+`skill/src/app/` the sign-in that lets a person's AI agent act for them. The code calls
+a robot or a proposal for one a design.
+
+## Invariants
+
+- The server never builds, draws or checks an assembly, or opens a published
+  file. The command does all of it on the computer it runs on, and sends the
+  finished scenes, reports and picture, with the files they were made from.
+- Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
+  team's. Its creator, while on the team, and the team's admins change it.
+- The example robots come with the app: `npm run build` makes them from the
+  repository's own assemblies, listed in `scripts/aster-examples.ts`, and they're
+  served as static files. Nobody's account or key is behind one, and nobody
+  changes one in Aster. An example's id is in its url, so it's never renamed.
+- A robot is seen by its team, by everyone while it's public, and by whoever has
+  its link's token. Its files are asked for by the same rule as its page. One the
+  caller can't see is answered as if it didn't exist.
+- An example is seen by anyone, signed in or not, but only seen. Everything else asks for
+  an Onshape sign-in, public robots included. `guards.ts` alone says which, and a robot
+  that isn't an example is refused the same whether or not it exists.
+- An upload key publishes to its one robot and does nothing else: it reads
+  nothing back, and changes neither name nor sharing. Only its hash is kept.
+- Each publish makes a version, numbered from 1 and never again. A version's
+  design never changes, only its name. The newest is the one shown, and the only
+  one that can't be deleted. Restoring one makes a new version of it.
+- Nothing deletes a version but someone who can change the robot, asking for that
+  one. A robot with too many, or too much in them, is refused a new one.
+- A publish by an agent names the version its files came from, and is refused if a
+  newer one was made from other files, so nobody's work is replaced unseen.
+- A robot's versions, and the files it's designed in, are its team's alone, however
+  the robot is shared. Only what's drawn is public, and only the newest.
+- A design file's path stays inside the folder it's pulled to. Both the server and
+  the command check it.
+- A file is stored under the SHA-256 of its bytes, which R2 checks, so its url
+  never changes meaning. Versions share the ones that are the same, and one is
+  deleted once no version needs it. A version is saved only once all its files are
+  there, and only its files are served.
+- A file can go while a page that names it is open, as a publish or a deploy replaces
+  it. The page then reads the robot again, and what's shown stays until the next is
+  there to show.
+- The robot, version and assembly shown are in the url, so going back, a reload and a
+  copied link all show the same.
+- A published file is its sender's word: it's served as JSON, PNG or plain bytes with
+  `nosniff`, and its links are dropped unless they're to a website.
+- The comments kept beside an assembly's file aren't published. A hosted robot's
+  comments are its own, written there.
+- A robot's comments are read and written by its team alone, and by their agents,
+  even while it's public or opened by its link. An example's are the owner's and the
+  main library's admins', since it has no team, and each environment has its own.
+- Publishing never changes or deletes a comment. One on an assembly or a part
+  that's gone is still listed. Their pictures are in R2 apart from the robot's
+  files, since publishing clears those.
+- A comment is under the name of whoever wrote it, or whose agent did, as Onshape
+  last gave it when they opened the robot's comments. Only its team is sent
+  names: an agent is told only whether a person or an AI wrote it.
+- An agent's key works on `/api/agent` and, naming a robot, on
+  `/api/aster-upload`, and nowhere else. There it does what whoever connected it
+  could, asked again each time, so leaving the team ends it. It never reaches
+  Onshape, and reaches no library's routes.
+- The key is made on the agent's computer. The app is sent only its hash until a
+  signed-in person connects it, and keeps only that. One unused for
+  `AGENT_KEY_DAYS` stops working.
+- A proposal is a design of its own, whose first version is its robot's newest when it
+  was made. It never changes the robot until it's merged, which makes its newest version
+  the robot's. One made on an older version is refused until someone publishes it with
+  what changed since, so merging undoes nothing.
+- Only a person merges or closes a proposal, on the website. No agent's key can.
+- Anyone on the team, and their agents, can make a proposal and publish to it, even
+  someone who can't change the robot. Merging or deleting one takes someone who can. It's
+  the team's alone, even while the robot is public, and one that's merged never changes.
+- A proposal's files are among its robot's, so that merging copies none. A file is deleted
+  only once no version of the robot or of any of its proposals needs it.
+- Merging a proposal resolves the comment that asked for it, since a person decided.
+- Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
+
+## Decisions
+
+- **A proposal is a whole robot, not a list of changes.** It opens, is checked, commented
+  on, compared and published to by the same code as any robot, and what's reviewed is
+  exactly what's merged.
+- **A block model isn't a kind of proposal.** Its blocks are the design's own mockups, so
+  one is detailed in place. The badge comes from counting those a proposal adds, and so
+  can't be wrong about it.
+- **Examples are built, not committed or uploaded.** They always match the
+  parts and checks they ship with, for a few minutes of a build that changes one. Each file has
+  to stay under the 25 MiB Cloudflare allows a static asset.
+- **Published by a command.** What builds an assembly is the plugin that wrote it.
+  An agent someone connected publishes as them. An upload key needs nobody signed
+  in, so a team's CI can publish too.
+- **Agents sign in through the website.** The person is already signed in to
+  Onshape there, and their team is known from it. The command shows a url and a
+  code and ends, rather than waiting, since an agent only sees what a command
+  says once it's done. The url holds the key's hash, so nothing is stored for an
+  agent nobody connects.
+- **Aster keeps the design, so a team needs no repository.** Few teams have one, and
+  an agent on any teammate's computer can pull the robot and carry on.
+- **Every publish is a version, and naming one is separate.** Nobody has to remember
+  to save. Refusing a new version when the space is used, rather than deleting the
+  oldest, is so that no design goes without someone deciding it.
+- **A late publish is refused, not merged.** Two changes to one mechanism can each
+  be right and not fit together, which only building it again finds.
+- **A file no version needs is kept for an hour**, so a publish under way keeps what
+  it has sent.
+- **Versions are compared where they're shown**, by the browser or the command,
+  from the two scenes. A part is the same if what made it is, not its mesh, so a
+  new release of the plugin doesn't change every part.
+- **Agents ask, and aren't told.** Each asks for its robots every so often while
+  it listens. Its computer can't be reached from outside, and the answer is one small
+  query.
+- **One file to each assembly inside, not one for the robot.** Opening one reads
+  it alone, and publishing sends only those that changed.
+- **Meshes are apart from the assemblies, in packs.** They're nearly all of a robot's
+  size, so it's shown at once with a box for each part, and phones aren't left
+  waiting. Each mesh is in one pack, whose meshes are all drawn by the same
+  assemblies, so opening one reads nothing it doesn't draw. The first packs have the
+  largest parts.
+- **An opening is counted for the team only from its members**, as any use is.

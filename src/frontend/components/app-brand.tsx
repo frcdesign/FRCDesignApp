@@ -12,14 +12,18 @@ const FRC_DESIGN_URL = "https://frcdesign.org";
 /** The book's share of the tile it sits on. */
 const BOOK_SCALE = 2 / 3;
 
-interface AppBrandMarkProps {
+interface BrandTileProps {
+    /** An svg's url. */
+    mark: string;
+    /** The mark's share of the tile. */
+    scale: number;
     /** @default IconSize.CONTROL */
     size?: IconSize;
 }
 
-/** The app's mark: its book on a tile in the library's color. */
-export function AppBrandMark(props: AppBrandMarkProps): ReactNode {
-    const { size = IconSize.CONTROL } = props;
+/** A mark on a tile in the page's color. */
+export function BrandTile(props: BrandTileProps): ReactNode {
+    const { mark, scale, size = IconSize.CONTROL } = props;
 
     return (
         <ThemeIcon
@@ -29,15 +33,18 @@ export function AppBrandMark(props: AppBrandMarkProps): ReactNode {
             // The contrast color flips to black on lighter libraries.
             autoContrast={false}
         >
-            {/* Masked, not drawn, so the book takes the color above rather
-                than the gray in the file. */}
-            <Box
-                w={size * BOOK_SCALE}
-                h={size * BOOK_SCALE}
-                style={maskedImage(frcDesignBook)}
-            />
+            {/* Masked, not drawn, so the mark takes the color above rather
+                than the file's. */}
+            <Box w={size * scale} h={size * scale} style={maskedImage(mark)} />
         </ThemeIcon>
     );
+}
+
+type AppBrandMarkProps = Pick<BrandTileProps, "size">;
+
+/** The app's mark: its book. */
+export function AppBrandMark(props: AppBrandMarkProps): ReactNode {
+    return <BrandTile mark={frcDesignBook} scale={BOOK_SCALE} {...props} />;
 }
 
 /**

@@ -21,12 +21,12 @@ export function AgentList(props: AgentListProps): ReactNode {
     const agentsQuery = useAgentsQuery();
     const disconnect = useDisconnectAgentMutation();
     if (agentsQuery.isPending) {
-        return <SectionLoading title={m.studioAgentsLoading()} />;
+        return <SectionLoading title={m.asterAgentsLoading()} />;
     }
     if (agentsQuery.isError) {
         return (
             <SectionError
-                title={m.studioAgentsFailed()}
+                title={m.asterAgentsFailed()}
                 error={agentsQuery.error}
             />
         );
@@ -37,21 +37,21 @@ export function AgentList(props: AgentListProps): ReactNode {
         return (
             <SectionNotice
                 icon={<SparkleIcon size={IconSize.SECTION} />}
-                title={m.studioNoAgents()}
-                description={m.studioNoAgentsDescription()}
+                title={m.asterNoAgents()}
+                description={m.asterNoAgentsDescription()}
             />
         );
     }
     return (
         <Stack>
-            <Title order={3}>{m.studioAgents()}</Title>
+            <Title order={3}>{m.asterAgents()}</Title>
             {agents.map(({ id, name, lastUsedAt }) => (
                 <Card key={id}>
                     <Group justify="space-between" wrap="nowrap">
                         <div style={{ minWidth: 0 }}>
                             <Text truncate>{name}</Text>
                             <Text size="sm" c={StatusColor.DIMMED}>
-                                {m.studioAgentLastUsed({
+                                {m.asterAgentLastUsed({
                                     date: new Date(
                                         lastUsedAt
                                     ).toLocaleDateString(undefined, {
@@ -69,7 +69,7 @@ export function AgentList(props: AgentListProps): ReactNode {
                             }
                             onClick={() => disconnect.mutate(id)}
                         >
-                            {m.studioDisconnect()}
+                            {m.asterDisconnect()}
                         </Button>
                     </Group>
                 </Card>

@@ -1,7 +1,7 @@
 # A team's own checks
 
 A team can add checks to `assembly check`, change ours, and turn ours off. They go with the design: `assembly publish` sends
-them, `robot pull` brings them, and the viewer and Studio show what they find.
+them, `robot pull` brings them, and the viewer and Aster show what they find.
 
 **A check is the team's decision.** Suggest one when they learn something the hard way, such as a shaft that bent, or keep
 saying the same thing about a design. Say what it would look for and why, and write it once they agree. Never turn one off,

@@ -4,14 +4,14 @@ import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import {
     MAX_FILE_BYTES,
-    MAX_STUDIO_BYTES,
+    MAX_DESIGN_BYTES,
     MAX_VERSION_NOTE_LENGTH,
     type MissingFilesIn,
     type MissingFilesOut,
     type PublishIn,
     type PublishOut,
-    type StudioManifest
-} from "../../../src/backend/features/studio/contract.ts";
+    type DesignManifest
+} from "../../../src/backend/features/aster/contract.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 import { originOf, type Send, senderTo } from "../app/client.ts";
 import { agentSender } from "../app/session.ts";
@@ -62,7 +62,7 @@ interface PublishTo {
 }
 
 /**
- * Makes an assembly, and each inside it, its robot's newest version in Studio. Everything is built and checked here, so
+ * Makes an assembly, and each inside it, its robot's newest version in Aster. Everything is built and checked here, so
  * the app only stores what it's sent. The files it's read from are too, for the team alone, but not their comments.
  */
 export async function publish(
@@ -88,7 +88,7 @@ export async function publish(
             return [each, hash];
         })
     );
-    if (sizeOf(files) > MAX_STUDIO_BYTES) throw tooLarge();
+    if (sizeOf(files) > MAX_DESIGN_BYTES) throw tooLarge();
     const missing = await api.missing({ files: [...files.keys()], base });
     for (const hash of missing) await api.upload(hash, files.get(hash)!);
     const { url, version } = await api.publish({
@@ -118,7 +118,7 @@ export function checkNote(note: string | undefined, flag = "--note"): void {
 
 /** A robot's page, and the files it names by their hashes. */
 interface BuiltRobot {
-    manifest: StudioManifest;
+    manifest: DesignManifest;
     files: Map<string, Uint8Array<ArrayBuffer>>;
     problems: number;
     source: SourceFiles;
@@ -168,7 +168,7 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
             scenes
         })
     );
-    const manifest: StudioManifest = {
+    const manifest: DesignManifest = {
         documents: documents.map(({ file, name, scene, report }) => ({
             file,
             name,
@@ -189,7 +189,7 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
         isMassPartial: isPartial,
         units: scene.units
     };
-    if (sizeOf(files) > MAX_STUDIO_BYTES) throw tooLarge();
+    if (sizeOf(files) > MAX_DESIGN_BYTES) throw tooLarge();
     return {
         manifest,
         files,
@@ -274,7 +274,7 @@ function withPacks(
 
 function tooLarge(): PartsError {
     return new PartsError(
-        `It's too large to publish: its files can be ${MAX_STUDIO_BYTES / 1e6} MB, compressed`
+        `It's too large to publish: its files can be ${MAX_DESIGN_BYTES / 1e6} MB, compressed`
     );
 }
 
@@ -287,7 +287,7 @@ function apiOf({ app, robot, key }: PublishTo) {
     }
     const sendAs = robot ? agentSender(app) : senderTo(originOf(app), key!);
     const send: Send = (method, path, body, type) =>
-        sendAs(method, `studio-upload/${path}${query}`, body, type);
+        sendAs(method, `aster-upload/${path}${query}`, body, type);
     const sendJson = async <T>(path: string, body: unknown): Promise<T> => {
         const response = await send("POST", path, JSON.stringify(body));
         return (await response.json()) as T;

@@ -1,0 +1,322 @@
+/** What the frontend and the command share with hosted robots: a leaf, so it lands in either bundle alone. */
+import type {
+    NewComment,
+    PlacedComment
+} from "../../../../skill/src/assembly/comment.ts";
+import type { FirstTeam } from "../teams/contract";
+
+export const MAX_DESIGN_NAME_LENGTH = 80;
+export const MAX_TEAM_DESIGNS = 50;
+export const MAX_DESIGN_DOCUMENTS = 200;
+export const MAX_DESIGN_PACKS = 1000;
+/** One file as it's sent, which is compressed. */
+export const MAX_FILE_BYTES = 60_000_000;
+/** All one version's files. */
+export const MAX_DESIGN_BYTES = 150_000_000;
+/** All a robot's versions', which share the files that are the same. */
+export const MAX_STORED_BYTES = 2_000_000_000;
+export const MAX_DESIGN_VERSIONS = 1000;
+export const MAX_VERSION_NAME_LENGTH = 80;
+export const MAX_VERSION_NOTE_LENGTH = 1000;
+export const MAX_SOURCE_FILES = 500;
+
+export const MAX_DESIGN_PROPOSALS = 100;
+
+export const MAX_DESIGN_COMMENTS = 1000;
+export const MAX_COMMENT_MESSAGES = 200;
+/** A comment as it's sent, with its picture in base 64. */
+export const MAX_COMMENT_BYTES = 15_000_000;
+
+/** A stored file: the SHA-256 of its bytes. */
+export const FILE_HASH = /^[0-9a-f]{64}$/;
+
+/** One assembly of a robot, and where its files are. */
+export interface DesignDocument {
+    /** Its path beside the top assembly's, which others name it by. */
+    file: string;
+    name: string;
+    /** Its `AssemblyScene`, as gzipped JSON. */
+    scene: string;
+    /** Its checks' `Report`, as gzipped JSON. */
+    report: string;
+}
+
+/** What the command publishes, built and checked on the computer it ran on. */
+export interface DesignManifest {
+    /** The top assembly first. */
+    documents: DesignDocument[];
+    /** Every file of meshes that the documents' scenes name; see `mesh-pack.ts`. Absent where they hold their own. */
+    packs?: string[];
+    /** A PNG. */
+    picture: string;
+    parts: number;
+    /** How many of those are still blocks to design. Absent for one published before these were counted. */
+    mockups?: number;
+    massGrams: number;
+    /** Whether some parts have no mass. */
+    isMassPartial: boolean;
+    units: "in" | "mm";
+}
+
+/** The files a robot is designed in, which only its team can read. */
+export interface DesignSource {
+    /** The top assembly's path. */
+    top: string;
+    /** Each file's hash, as gzipped, by its path in the folder that holds them all. See {@link isSourcePath}. */
+    files: Record<string, string>;
+}
+
+/** Whether a path stays inside the folder it's put in, on every computer. */
+export function isSourcePath(path: string): boolean {
+    return (
+        path.length <= 300 &&
+        // eslint-disable-next-line no-control-regex
+        !/[\\:\u0000-\u001f]/.test(path) &&
+        path
+            .split("/")
+            .every((each) => each !== "" && each !== "." && each !== "..")
+    );
+}
+
+/** What a publish is made from. The server refuses one made from an older version than the robot's. */
+interface PublishBase {
+    /** The version whose files were changed, or 0 for none. Absent to publish over whatever is there. */
+    base?: number;
+}
+
+/** `POST /api/aster-upload/publish`, which makes a version. */
+export interface PublishIn extends DesignManifest, PublishBase {
+    source: DesignSource;
+    /** The version's. */
+    name?: string;
+    /** What changed since the last version, and why. */
+    note?: string;
+    /** The robot's version whose changes a proposal now has, for one that had fallen behind. */
+    onto?: number;
+    /** What a proposal is for, now that it's changed. */
+    about?: string;
+}
+
+/** One of a robot's versions. */
+export interface DesignVersion {
+    number: number;
+    /** Absent for one nobody named. */
+    name?: string;
+    /** When it was made, in ISO 8601. */
+    at: string;
+    /** What changed in it and why, in the words of whoever published it. */
+    note?: string;
+}
+
+/** `GET /api/designs/:designId/versions`, and what each change to them answers. */
+export interface DesignVersionsOut {
+    /** The newest first, which is the one shown. */
+    versions: DesignVersion[];
+}
+
+/** `GET /api/designs/:designId/versions/:number`. */
+export interface DesignVersionOut extends DesignVersion {
+    documents: DesignDocument[];
+    /** Absent for one published before these were kept. */
+    source?: DesignSource;
+}
+
+/** `GET /api/designs/:designId/compare?from=1&to=2`. Without `from`, a proposal is compared with the robot it was made from. */
+export interface ComparedVersionsOut {
+    from: ComparedVersion;
+    to: ComparedVersion;
+}
+
+export interface ComparedVersion extends DesignVersion {
+    /** The top assembly, which has every part. */
+    document: DesignDocument;
+}
+
+/** `POST /api/designs/:designId/versions`: a new version, the same as an earlier one. */
+export interface NewVersionIn {
+    /** Which one, whose name it keeps unless it's given another. The newest without. */
+    from?: number;
+    name?: string;
+}
+
+/** `PUT /api/designs/:designId/versions/:number`. */
+export interface VersionNameIn {
+    name: string;
+}
+
+/** An example robot, which the build makes from the repository's own assembly. */
+export interface DesignExample {
+    /** Names it in its page's url, so it never changes. */
+    id: string;
+    name: string;
+    manifest: DesignManifest;
+}
+
+/** Lists every {@link DesignExample}, among the app's static files. */
+export const EXAMPLES_PATH = "/aster-examples.json";
+
+export function exampleFilePath(hash: string): string {
+    return `/assets/aster/${hash}.bin`;
+}
+
+/** A robot in a list. */
+export interface DesignSummary {
+    id: string;
+    name: string;
+    /** Absent for an example, which is nobody's. */
+    team?: FirstTeam;
+    isPublic: boolean;
+    /** Absent until it's first published. */
+    published?: Omit<DesignManifest, "documents">;
+}
+
+/** `GET /api/designs`. */
+export interface DesignsOut {
+    /** The caller's teams', the last changed first. */
+    mine: DesignSummary[];
+    /** Robots to learn from, which come with the app. */
+    examples: DesignSummary[];
+    /** Every other team's public ones. */
+    shared: DesignSummary[];
+}
+
+/** `GET /api/designs/:designId`. */
+export interface DesignOut extends DesignSummary {
+    documents: DesignDocument[];
+    /** Whether the caller is on its team, or an admin if it's an example, who alone read its comments and write them. */
+    canComment: boolean;
+    /** The number of the one that's shown, for its team alone. */
+    version?: number;
+    /** What it proposes, if it's a proposal and not a robot. */
+    proposal?: OpenedProposal;
+    /** What its managers can change; absent for everybody else. */
+    manage?: {
+        /** What opens it for whoever has the link; absent while there's none. */
+        linkToken?: string;
+    };
+}
+
+export const PROPOSAL_STATUSES = ["open", "merged", "closed"] as const;
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
+
+/** A copy of a robot that an idea is modeled in, apart from it until it's merged. It's a design of its own, by the same id. */
+export interface DesignProposal {
+    id: string;
+    name: string;
+    /** What it's for, and what it gains and costs. It's the note of the version it becomes. */
+    description: string;
+    status: ProposalStatus;
+    /** When it was made, in ISO 8601. */
+    at: string;
+    /** Whether anything has been published to it yet. */
+    isModeled: boolean;
+    /** Whether it adds blocks that aren't designed yet. */
+    isBlocks: boolean;
+    /** The robot's comment that asked for it. */
+    commentId?: string;
+    /** The version of the robot it became. */
+    mergedVersion?: number;
+}
+
+/** A proposal on its own page. */
+export interface OpenedProposal extends DesignProposal {
+    robot: { id: string; name: string };
+    /** The robot's version it's made from. */
+    base: number;
+    /** Whether the robot has changed since, so that merging would undo that. */
+    isBehind: boolean;
+    /** Whether the caller can merge it, as whoever can change the robot can. */
+    canMerge: boolean;
+}
+
+/** `GET /api/designs/:designId/proposals`. */
+export interface DesignProposalsOut {
+    /** The newest first. */
+    proposals: DesignProposal[];
+}
+
+/** `POST /api/agent/robots/:designId/proposals`. */
+export interface NewProposalIn {
+    name: string;
+    description: string;
+    commentId?: string;
+}
+
+export interface NewProposalOut {
+    id: string;
+    /** Where it's shown. */
+    url: string;
+}
+
+/** `POST /api/designs/:designId/proposal/status`. */
+export interface ProposalStatusIn {
+    status: Exclude<ProposalStatus, "merged">;
+}
+
+export interface CreateDesignIn {
+    teamId: string;
+    name: string;
+}
+
+export interface UploadKeyOut {
+    id: string;
+    /** Shown once: only its hash is kept. */
+    uploadKey: string;
+}
+
+export interface DesignSettingsIn {
+    name?: string;
+    isPublic?: boolean;
+    /** `new` replaces the link, so the last one stops working. */
+    link?: "new" | "none";
+}
+
+/** `POST /api/aster-upload/missing`: which files the robot doesn't have yet. */
+export interface MissingFilesIn extends PublishBase {
+    files: string[];
+}
+
+export interface MissingFilesOut {
+    missing: string[];
+}
+
+export interface PublishOut {
+    /** Where it's shown. */
+    url: string;
+    version: number;
+}
+
+/** `POST /api/designs/:designId/comments`. */
+export interface NewDesignComment extends NewComment {
+    /** The assembly it's on. */
+    file: string;
+    /** A PNG, in base 64. */
+    picture?: string;
+}
+
+/** Every comment on a robot, the oldest first; parts are named as in each one's own file. */
+export interface DesignCommentsOut {
+    comments: PlacedComment[];
+}
+
+/** `GET /api/agent/robots`: the teams' of whoever the agent acts for, and the examples if they're an admin. */
+export interface AgentRobotsOut {
+    robots: AgentRobot[];
+}
+
+export interface AgentRobot extends AgentProposal {
+    /** Absent for an example. */
+    team?: FirstTeam;
+    isPublished: boolean;
+    /** The open ones. */
+    proposals: AgentProposal[];
+}
+
+export interface AgentProposal {
+    id: string;
+    name: string;
+    openComments: number;
+    /** When the team last wrote something no AI has answered, in ISO 8601. */
+    askedAt?: string;
+    url: string;
+}

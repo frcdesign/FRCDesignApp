@@ -1,4 +1,4 @@
-/** Connecting AI agents to an account, and disconnecting them; see docs/architecture/studio.md. */
+/** Connecting AI agents to an account, and disconnecting them; see docs/architecture/aster.md. */
 import { and, count, desc, eq, lt } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
@@ -7,7 +7,7 @@ import { handledError } from "../../lib/api-error";
 import { getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
-import { requireViewerMiddleware } from "../studio/guards";
+import { requireViewerMiddleware } from "../aster/guards";
 import { getRequiredParam } from "../teams/guards";
 import {
     AGENT_KEY_DAYS,

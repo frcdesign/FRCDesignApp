@@ -1,0 +1,931 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ModalsProvider } from "@mantine/modals";
+import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import {
+    type AccessData,
+    AccessLevel
+} from "@backend/features/auth/access-level";
+import { ApiErrorKind } from "@backend/lib/api-error";
+import { LibraryId } from "@backend/features/library/library-id";
+import type {
+    OpenedProposal,
+    DesignOut,
+    DesignsOut,
+    DesignSummary
+} from "@backend/features/aster/contract";
+import {
+    DEFAULT_TEAM_SETTINGS,
+    Program,
+    type TeamContextOut,
+    TeamRole
+} from "@backend/features/teams/contract";
+import {
+    createTestQueryClient,
+    renderWithProviders
+} from "../../../../__test_utils__/render";
+import { accessDataQueryKey } from "../../../lib/query-keys";
+import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
+import {
+    framesOf,
+    Mechanism
+} from "../../../../../skill/src/assembly/motion.ts";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import { compareScenes } from "../compare-scene";
+import { placeComments } from "../place-comments";
+import { withSafeLinks } from "../safe-links";
+
+const mocks = vi.hoisted(() => ({
+    apiPost: vi.fn(),
+    apiPut: vi.fn(),
+    apiGet: vi.fn<
+        (
+            path: string,
+            options?: { query?: Record<string, string> }
+        ) => Promise<unknown>
+    >(() => new Promise(() => undefined)),
+    apiGetGzipped: vi.fn(),
+    navigate: vi.fn(),
+    back: vi.fn(),
+    openUploadKey: vi.fn()
+}));
+
+vi.mock("../../../lib/api-client", () => ({
+    apiGet: mocks.apiGet,
+    apiGetGzipped: mocks.apiGetGzipped,
+    apiPost: mocks.apiPost,
+    apiPut: mocks.apiPut,
+    apiDelete: vi.fn()
+}));
+vi.mock("@tanstack/react-router", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+    useNavigate: () => mocks.navigate,
+    useCanGoBack: () => true,
+    useRouter: () => ({ history: { back: mocks.back } }),
+    useParams: () => ({ designId: "one" }),
+    useSearch: () => ({})
+}));
+vi.mock("../open-upload-key", () => ({
+    MODAL_SIZE: 460,
+    openUploadKey: mocks.openUploadKey
+}));
+vi.mock("../../../lib/library", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    useShownLibraryId: () => undefined,
+    useLibraryId: () => LibraryId.FRC_DESIGN_LIB
+}));
+
+const { teamContextQueryKey } = await import("../../teams/queries");
+const { designQueryKey, designsQueryKey } = await import("../queries");
+const { DesignList } = await import("./design-list");
+const { NewRobotForm } = await import("./new-robot-form");
+const { AsterNavbar } = await import("./aster-navbar");
+const { SharePanel } = await import("./share-panel");
+const { HostedRobot } = await import("./hosted-robot");
+const { VersionList } = await import("./version-list");
+const { ProposalList } = await import("./proposal-list");
+const { ConnectAgent } = await import("../../agents/components/connect-agent");
+
+afterEach(() => {
+    vi.clearAllMocks();
+    sessionStorage.clear();
+});
+
+const FIRST = { program: Program.FRC, number: 254, name: "Poofs" };
+const TEAM = {
+    id: "team-1",
+    first: FIRST,
+    role: TeamRole.MEMBER,
+    settings: DEFAULT_TEAM_SETTINGS
+};
+
+function robot(id: string, over: Partial<DesignSummary> = {}): DesignSummary {
+    return { id, name: `Robot ${id}`, team: FIRST, isPublic: false, ...over };
+}
+
+function client(signedIn = true) {
+    const queryClient = createTestQueryClient();
+    for (const libraryId of Object.values(LibraryId)) {
+        queryClient.setQueryData<AccessData>(accessDataQueryKey(libraryId), {
+            maxAccessLevel: AccessLevel.USER,
+            signedIn,
+            seenHints: []
+        });
+    }
+    return queryClient;
+}
+
+function renderList(designs: DesignsOut, teams = [TEAM]) {
+    const queryClient = client();
+    queryClient.setQueryData(designsQueryKey, designs);
+    queryClient.setQueryData<TeamContextOut>(teamContextQueryKey(undefined), {
+        teams
+    });
+    renderWithProviders(<DesignList />, queryClient);
+}
+
+function renderShare(manage: DesignOut["manage"], isPublic = false) {
+    const queryClient = client();
+    const design: DesignOut = {
+        ...robot("one", { isPublic }),
+        documents: [],
+        canComment: true,
+        manage
+    };
+    queryClient.setQueryData(designQueryKey("one", undefined), design);
+    mocks.apiPost.mockResolvedValue({ ...design, isPublic: true });
+    renderWithProviders(
+        <SharePanel designId="one" link={undefined} />,
+        queryClient
+    );
+}
+
+describe("the robots listed", () => {
+    it("offers a new one only to somebody on a team", () => {
+        renderList({ mine: [], examples: [], shared: [robot("a")] }, []);
+        screen.getByText(/aren't on a team/);
+        expect(screen.queryByText("New robot")).toBeNull();
+        screen.getByText("Robot a");
+    });
+
+    it("says which of the team's are public", () => {
+        renderList({
+            mine: [robot("a", { isPublic: true }), robot("b")],
+            examples: [],
+            shared: []
+        });
+        expect(screen.getAllByText("Public")).toHaveLength(1);
+        screen.getByText("New robot");
+    });
+});
+
+it("keeps to the robot's name and a menu in the navbar on a phone", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+        (query) =>
+            ({
+                matches: query.includes("max-width"),
+                addEventListener: () => undefined,
+                removeEventListener: () => undefined
+            }) as unknown as MediaQueryList
+    );
+    const queryClient = client();
+    queryClient.setQueryData<DesignOut>(designQueryKey("one", undefined), {
+        ...robot("one"),
+        documents: [],
+        canComment: true,
+        published: { version: 1 } as unknown as DesignOut["published"],
+        manage: {}
+    });
+    renderWithProviders(<AsterNavbar />, queryClient);
+    screen.getByText("Robot one");
+    expect(screen.queryByText("Aster")).toBeNull();
+    expect(screen.queryByText("Versions")).toBeNull();
+    await userEvent.click(screen.getByTitle("Menu"));
+    const items = await screen.findAllByRole("menuitem");
+    expect(items.map(({ textContent }) => textContent)).toEqual([
+        "Proposals",
+        "Versions",
+        "Share",
+        expect.stringMatching(/^(Light|Dark) mode$/),
+        "Team",
+        "Settings"
+    ]);
+    vi.mocked(window.matchMedia).mockRestore();
+});
+
+it("makes a robot, then shows its key and page", async () => {
+    mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
+    renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
+    expect(
+        screen.getByRole("button", { name: "Create" }).hasAttribute("disabled")
+    ).toBe(true);
+    await userEvent.type(screen.getByLabelText("Name"), "Swerve bot ");
+    await userEvent.click(screen.getByRole("button", { name: "Create" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/designs", {
+        body: { teamId: "team-1", name: "Swerve bot" }
+    });
+    expect(mocks.openUploadKey).toHaveBeenCalledWith("secret");
+    expect(mocks.navigate).toHaveBeenCalledWith({
+        to: "/aster/$designId",
+        params: { designId: "new" }
+    });
+});
+
+it("shows the examples to somebody on no team", () => {
+    renderList(
+        {
+            mine: [],
+            examples: [robot("a", { team: undefined })],
+            shared: []
+        },
+        []
+    );
+    screen.getByText("Examples");
+    screen.getByText("Robot a");
+});
+
+it("shows the examples to somebody signed out, and asks them to sign in for the rest", () => {
+    const queryClient = client(false);
+    queryClient.setQueryData<DesignsOut>(designsQueryKey, {
+        mine: [],
+        examples: [robot("a", { team: undefined })],
+        shared: []
+    });
+    renderWithProviders(<DesignList />, queryClient);
+    screen.getByText("Robot a");
+    screen.getByText("Sign in to Onshape to see your team's robots");
+    screen.getByRole("button", { name: "Sign in" });
+    expect(screen.queryByText(/aren't on a team/)).toBeNull();
+});
+
+describe("sharing", () => {
+    it("shows the link only while there is one", () => {
+        renderShare({ linkToken: "token" });
+        screen.getByDisplayValue(
+            `${window.location.origin}/aster/one?link=token`
+        );
+    });
+
+    it("makes a robot public without touching its link", async () => {
+        renderShare({});
+        expect(screen.queryByLabelText("Link")).toBeNull();
+        await userEvent.click(screen.getByRole("switch", { name: /Public/ }));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/settings", {
+            body: { isPublic: true }
+        });
+    });
+
+    it("shows nothing to somebody who can't change it", () => {
+        renderShare(undefined, true);
+        expect(screen.queryByRole("switch")).toBeNull();
+    });
+});
+
+it("shows a robot before its meshes come, and asks again for one that didn't", async () => {
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [{ name: "Tube", packed: [0, 0] }],
+        parts: [
+            {
+                id: "Rail",
+                entry: "Rail",
+                category: "stock",
+                model: 0,
+                placed: {}
+            }
+        ],
+        assemblies: [],
+        folders: [],
+        packs: ["pack"]
+    };
+    mocks.apiGet.mockImplementation((path) =>
+        path.endsWith("/scene")
+            ? Promise.resolve(scene)
+            : new Promise(() => undefined)
+    );
+    mocks.apiGetGzipped.mockRejectedValue(new Error("Dropped"));
+    const design: DesignOut = {
+        ...robot("one"),
+        documents: [
+            { file: "a.json", name: "Robot", scene: "scene", report: "report" }
+        ],
+        canComment: false
+    };
+    const queryClient = client();
+    queryClient.setDefaultOptions({ queries: { retryDelay: 0 } });
+    renderWithProviders(
+        <HostedRobot design={design} link={undefined} />,
+        queryClient
+    );
+    await screen.findByTitle("Rail");
+    await screen.findByText("Some parts failed to load.");
+
+    mocks.apiGetGzipped.mockClear();
+    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(mocks.apiGetGzipped).toHaveBeenCalledOnce();
+});
+
+it("reads a robot again when a file it names is gone, and keeps what's shown", async () => {
+    const { AppError } = await import("../../../lib/errors");
+    const scenes: Record<string, AssemblyScene> = {
+        robot: platesAt({ Rail: ["a", 0] }),
+        arm2: platesAt({ Tube: ["b", 0] })
+    };
+    mocks.apiGet.mockImplementation((path) => {
+        const hash = path.split("/").at(-1)!;
+        if (hash in scenes) return Promise.resolve(scenes[hash]);
+        if (!path.endsWith("/arm1")) return new Promise(() => undefined);
+        return Promise.reject(
+            new AppError(
+                { kind: ApiErrorKind.INTERNAL, message: "No such file" },
+                { method: "GET", path, status: 404 }
+            )
+        );
+    });
+    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    const published = (arm: string): DesignOut => ({
+        ...robot("one"),
+        documents: [
+            { file: "a.json", name: "Robot", scene: "robot", report: "r1" },
+            { file: "arm.json", name: "Arm", scene: arm, report: "r2" }
+        ],
+        canComment: false
+    });
+    const show = (design: DesignOut, assembly?: string) => (
+        <HostedRobot design={design} link={undefined} assembly={assembly} />
+    );
+    const queryClient = client();
+    const key = designQueryKey("one", undefined);
+    queryClient.setQueryData(key, published("arm1"));
+    const { rerender } = renderWithProviders(
+        show(published("arm1")),
+        queryClient
+    );
+    await screen.findByTitle("Rail");
+
+    rerender(show(published("arm1"), "arm.json"));
+    await screen.findByText("Failed to open Arm.");
+    screen.getByTitle("Rail");
+    expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+
+    rerender(show(published("arm2"), "arm.json"));
+    await screen.findByTitle("Tube");
+    expect(screen.queryByText("Failed to open Arm.")).toBeNull();
+});
+
+const comment = (over: Partial<PlacedComment>): PlacedComment => ({
+    id: "one",
+    file: "arm.json",
+    status: "open",
+    type: "change",
+    parts: ["Plate"],
+    hasPicture: false,
+    messages: [{ by: "team", at: "2026-01-01T00:00:00Z", text: "Thicker" }],
+    ...over
+});
+
+it("names a comment's parts as the shown assembly does, and loses none", () => {
+    const robot = { top: "bot.json", files: new Set(["bot.json", "arm.json"]) };
+    const comments = [
+        comment({ id: "inside", drawnOn: ["Bolt#1"] }),
+        comment({ id: "own", file: "bot.json" }),
+        comment({ id: "lost", file: "gone.json" })
+    ];
+    const arms = ["Left", "Right"].map((id) => ({
+        id,
+        name: "Arm",
+        file: "arm.json"
+    }));
+    const top = placeComments(comments, "bot.json", arms, robot);
+    expect(top.map(({ id, parts }) => [id, ...parts])).toEqual([
+        ["inside", "Left/Plate"],
+        ["own", "Plate"],
+        ["lost", "Plate"]
+    ]);
+    expect(top[0].drawnOn).toEqual(["Left/Bolt#1"]);
+    expect(placeComments(comments, "arm.json", [], robot)).toEqual([
+        comments[0]
+    ]);
+});
+
+it("replies to a comment on a hosted robot, for its team alone", async () => {
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [],
+        parts: [],
+        assemblies: [],
+        folders: [],
+        packs: []
+    };
+    const comments = [comment({ file: "a.json", parts: [] })];
+    mocks.apiGet.mockImplementation((path) =>
+        path.endsWith("/scene")
+            ? Promise.resolve(scene)
+            : path.endsWith("/comments")
+              ? Promise.resolve({ comments })
+              : new Promise(() => undefined)
+    );
+    const design = (canComment: boolean): DesignOut => ({
+        ...robot("one"),
+        documents: [
+            { file: "a.json", name: "Robot", scene: "scene", report: "report" }
+        ],
+        canComment
+    });
+    const { unmount } = renderWithProviders(
+        <HostedRobot design={design(false)} link={undefined} />,
+        client()
+    );
+    await screen.findByText("Instances");
+    expect(screen.queryByText("Comments")).toBeNull();
+    expect(mocks.apiGet.mock.calls.flat()).not.toContain(
+        "/designs/one/comments"
+    );
+    unmount();
+
+    renderWithProviders(
+        <HostedRobot design={design(true)} link={undefined} />,
+        client()
+    );
+    await userEvent.click(await screen.findByText("Comments"));
+    await userEvent.click(await screen.findByText("Thicker"));
+    await userEvent.type(screen.getByPlaceholderText("Reply"), "Done");
+    const resolved = [{ ...comments[0], status: "resolved" }];
+    mocks.apiPost.mockResolvedValue({ comments: resolved });
+    await userEvent.click(screen.getByRole("button", { name: "Resolve" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/comments/one", {
+        body: { text: "Done", status: "resolved" }
+    });
+    await screen.findByText("Resolved");
+});
+
+describe("versions", () => {
+    const versions = [
+        { number: 3, at: "2026-03-01T00:00:00Z" },
+        { number: 2, name: "Week 1", at: "2026-02-01T00:00:00Z" }
+    ];
+    const renderVersions = (canManage: boolean) => {
+        mocks.apiGet.mockResolvedValue({ versions });
+        renderWithProviders(
+            <VersionList designId="one" canManage={canManage} />,
+            client()
+        );
+    };
+    const openMenu = async (row: number) =>
+        userEvent.click(screen.getAllByTitle("View options")[row]);
+
+    it("brings an earlier one back, and offers neither that nor deleting for the current", async () => {
+        renderVersions(true);
+        await screen.findByText("Week 1");
+        await openMenu(0);
+        await screen.findByText("Rename");
+        expect(screen.queryByText("Restore")).toBeNull();
+        expect(screen.queryByText("Delete version")).toBeNull();
+        await userEvent.keyboard("{Escape}");
+        mocks.apiPost.mockResolvedValue({ versions });
+        await openMenu(1);
+        await userEvent.click(await screen.findByText("Restore"));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/versions", {
+            body: { from: 2 }
+        });
+    });
+
+    it("are renamed in the list", async () => {
+        renderVersions(true);
+        await screen.findByText("Week 1");
+        await openMenu(1);
+        await userEvent.click(await screen.findByText("Rename"));
+        // Longer than the menu takes to give its focus back
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await userEvent.keyboard("{Control>}a{/Control}Week one{Enter}");
+        expect(mocks.apiPut).toHaveBeenCalledWith("/designs/one/versions/2", {
+            body: { name: "Week one" }
+        });
+    });
+
+    it("are only opened by somebody who can't change them", async () => {
+        renderVersions(false);
+        await screen.findByText("Version 3");
+        await openMenu(1);
+        await screen.findByText("Open");
+        expect(screen.queryByText("Rename")).toBeNull();
+        expect(screen.queryByText("Restore")).toBeNull();
+    });
+
+    it("show an earlier robot without its comments, and the way back", async () => {
+        mocks.apiGet.mockResolvedValueOnce({
+            ...versions[1],
+            documents: [
+                { file: "a.json", name: "Robot", scene: "old", report: "r" }
+            ]
+        });
+        mocks.apiGet.mockImplementation((path) =>
+            path.endsWith("/files/old")
+                ? Promise.resolve({
+                      name: "Robot",
+                      units: "in",
+                      poses: ["start"],
+                      models: [],
+                      parts: [],
+                      assemblies: [],
+                      folders: [],
+                      packs: []
+                  })
+                : new Promise(() => undefined)
+        );
+        const design = { ...robot("one"), documents: [], canComment: true };
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} version={2} />,
+            client()
+        );
+        await screen.findByText("You're viewing Week 1.");
+        expect(screen.queryByText("Comments")).toBeNull();
+        await userEvent.click(
+            screen.getByRole("button", { name: "Back to current" })
+        );
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: "/aster/$designId",
+            params: { designId: "one" }
+        });
+    });
+});
+
+describe("proposals", () => {
+    const proposal = (over: Partial<OpenedProposal> = {}): OpenedProposal => ({
+        id: "idea",
+        name: "Climber",
+        description: "Hangs from the cage",
+        status: "open",
+        at: "2026-01-01T00:00:00Z",
+        isModeled: true,
+        isBlocks: true,
+        robot: { id: "one", name: "Robot one" },
+        base: 1,
+        isBehind: false,
+        canMerge: true,
+        ...over
+    });
+    const document = {
+        file: "a.json",
+        name: "Robot",
+        scene: "scene",
+        report: "report"
+    };
+    const answer = (answers: Record<string, unknown>) => {
+        mocks.apiGet.mockImplementation((path) => {
+            const last = path.split("/").at(-1)!;
+            return last in answers
+                ? Promise.resolve(answers[last])
+                : new Promise(() => undefined);
+        });
+        // One that never comes would hold up the packs of later tests
+        mocks.apiGetGzipped.mockRejectedValue(new Error("Dropped"));
+    };
+    const show = (over: Partial<OpenedProposal>, changes?: true) => {
+        answer({
+            scene: platesAt({ Rail: ["a", 0], Winch: ["b", 0] }),
+            before: platesAt({ Rail: ["a", 0] }),
+            comments: { comments: [] },
+            compare: {
+                from: { number: 1, document: { ...document, scene: "before" } },
+                to: { number: 2, document }
+            }
+        });
+        const design: DesignOut = {
+            ...robot("idea", { name: "Climber" }),
+            documents: [document],
+            canComment: true,
+            version: 2,
+            proposal: proposal(over)
+        };
+        return renderWithProviders(
+            <ModalsProvider>
+                <HostedRobot
+                    design={design}
+                    link={undefined}
+                    changes={changes}
+                />
+            </ModalsProvider>,
+            client()
+        );
+    };
+    const button = (name: string) => screen.queryByRole("button", { name });
+
+    it("are merged once someone who can confirms it, which opens the robot", async () => {
+        mocks.apiPost.mockResolvedValue({ proposals: [] });
+        show({});
+        await screen.findByText("Hangs from the cage");
+        screen.getByText("Block model");
+        await userEvent.click(button("Merge")!);
+        await screen.findByText("Its blocks still need designing.");
+        expect(mocks.apiPost).not.toHaveBeenCalled();
+        const asked = within(screen.getByRole("dialog"));
+        await userEvent.click(asked.getByRole("button", { name: "Merge" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith(
+            "/designs/idea/proposal/merge"
+        );
+        await vi.waitFor(() =>
+            expect(mocks.navigate).toHaveBeenCalledWith({
+                to: "/aster/$designId",
+                params: { designId: "one" }
+            })
+        );
+    });
+
+    it("offer only what can be done with them", async () => {
+        const cases: [Partial<OpenedProposal>, string[]][] = [
+            [{}, ["See changes", "Merge", "Close"]],
+            [{ canMerge: false }, ["See changes", "Close"]],
+            [{ isModeled: false }, ["Close"]],
+            [{ status: "closed" }, ["See changes", "Reopen"]],
+            [{ status: "merged" }, ["See changes"]]
+        ];
+        const all = ["See changes", "Merge", "Close", "Reopen"];
+        for (const [over, offered] of cases) {
+            const { unmount } = show(over);
+            await screen.findByText("Hangs from the cage");
+            expect(all.filter((name) => button(name))).toEqual(offered);
+            unmount();
+        }
+        show({ isBehind: true });
+        await screen.findByText(/The robot has changed since/);
+        expect(button("Merge")).toHaveProperty("disabled", true);
+    });
+
+    it("show what they change in the robot", async () => {
+        show({}, true);
+        await screen.findByText("Added");
+        screen.getByText("Winch");
+        expect(screen.queryByText("Rail")).toBeNull();
+        expect(
+            mocks.apiGet.mock.calls.find(([path]) => path.endsWith("/compare"))
+        ).toEqual(["/designs/idea/compare", { query: {} }]);
+    });
+
+    it("are listed with those to decide on first, and deleted only by a manager", async () => {
+        const proposals = [
+            proposal({ id: "done", name: "Turret", status: "closed" }),
+            proposal()
+        ];
+        for (const canManage of [false, true]) {
+            answer({ proposals: { proposals } });
+            const { unmount } = renderWithProviders(
+                <ProposalList designId="one" canManage={canManage} />,
+                client()
+            );
+            await screen.findByText("Climber");
+            const names = screen.getAllByText(/^(Climber|Turret)$/);
+            expect(names.map((each) => each.textContent)).toEqual([
+                "Climber",
+                "Turret"
+            ]);
+            await userEvent.click(screen.getAllByTitle("View options")[0]);
+            await screen.findByText("View");
+            expect(screen.queryByText("Delete proposal") !== null).toBe(
+                canManage
+            );
+            unmount();
+        }
+    });
+
+    it("are opened from the comment that asked for them", async () => {
+        answer({
+            scene: platesAt({ Rail: ["a", 0] }),
+            comments: {
+                comments: [
+                    comment({ file: "a.json", parts: [], type: "proposal" })
+                ]
+            },
+            proposals: {
+                proposals: [
+                    proposal({ commentId: "one" }),
+                    proposal({ id: "other", name: "Turret" })
+                ]
+            }
+        });
+        const design: DesignOut = {
+            ...robot("one"),
+            documents: [document],
+            canComment: true
+        };
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} />,
+            client()
+        );
+        await userEvent.click(await screen.findByText("Comments"));
+        await userEvent.click(await screen.findByText("Thicker"));
+        await userEvent.click(await screen.findByText("Climber"));
+        expect(screen.queryByText("Turret")).toBeNull();
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: "/aster/$designId",
+            params: { designId: "idea" }
+        });
+    });
+});
+
+/** Plates by name, each a shape in a pack of its own, this far along. */
+function platesAt(plates: Record<string, [string, number]>): AssemblyScene {
+    const entries = Object.entries(plates);
+    return {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: entries.map(([, [shape]], i) => ({
+            name: `${shape} plate`,
+            shape,
+            massGrams: 453.59237,
+            bounds: [
+                [0, 0, 0],
+                [1, 1, 1]
+            ],
+            packed: [i, 0]
+        })),
+        parts: entries.map(([id, [, x]], model) => ({
+            id,
+            entry: id,
+            category: "plate",
+            model,
+            placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, x, 0, 0] }
+        })),
+        assemblies: [],
+        folders: [],
+        packs: entries.map(([, [shape]]) => shape)
+    };
+}
+
+it("draws two versions as one, asking for each mesh once", () => {
+    const { scene, tints, onlyBefore, onlyAfter } = compareScenes(
+        platesAt({ Same: ["a", 0], Far: ["b", 1], Gone: ["c", 0] }),
+        platesAt({ Same: ["a", 0], Far: ["b", 2], New: ["d", 0] }),
+        (kind) => kind
+    );
+    expect(scene.packs).toEqual(["a", "b", "d", "c"]);
+    const shapeOf = (id: string) => {
+        const part = scene.parts.find((each) => each.id === id)!;
+        const { shape, packed } = scene.models[part.model];
+        expect(scene.packs![packed![0]]).toBe(shape);
+        return [shape, part.placed.start![9]];
+    };
+    expect([...onlyBefore].map(shapeOf)).toEqual([
+        ["b", 1],
+        ["c", 0]
+    ]);
+    expect([...onlyAfter].map(shapeOf)).toEqual([
+        ["b", 2],
+        ["d", 0]
+    ]);
+    expect(tints.has("Same")).toBe(false);
+    expect(tints.get("New")).toEqual({ color: "added", isFaint: false });
+});
+
+it("moves each version's parts by its own joints", () => {
+    const sliding = (names: string[], up: number): AssemblyScene => {
+        const scene = platesAt({ Arm: ["a", up] });
+        const joint = names.length - 1;
+        return {
+            ...scene,
+            poses: ["start", "Up"],
+            parts: scene.parts.map((part) => ({
+                ...part,
+                place: {
+                    joint,
+                    at: {
+                        origin: [0, 0, 0],
+                        x: [1, 0, 0],
+                        y: [0, 1, 0],
+                        z: [0, 0, 1]
+                    }
+                }
+            })),
+            motion: {
+                movers: names.map((id) => ({
+                    id,
+                    type: "slide",
+                    units: "mm"
+                })),
+                joints: names.map((_, mover) => ({
+                    mover,
+                    origin: [0, 0, 0],
+                    axis: [0, 0, 1]
+                })),
+                linkages: [],
+                poses: { start: {}, Up: { Arm: up } }
+            }
+        };
+    };
+    const { scene } = compareScenes(
+        sliding(["Arm"], 10),
+        sliding(["Wrist", "Arm"], 30),
+        (kind) => kind
+    );
+    const { position } = new Mechanism(scene.motion!).moveTo(
+        scene.motion!.poses.Up
+    );
+    expect(
+        scene.parts.map(({ id, place }) => [
+            id,
+            framesOf(place!, position)[0].origin[2]
+        ])
+    ).toEqual([
+        ["Arm", 30],
+        ["/Arm", 10]
+    ]);
+});
+
+it("compares a robot with how it was when a comment was written", async () => {
+    const scenes: Record<string, AssemblyScene> = {
+        s1: platesAt({ Rail: ["a", 0], Old: ["b", 0] }),
+        s2: platesAt({ Rail: ["a", 0], Middle: ["b", 5] }),
+        s3: platesAt({ Rail: ["a", 0.0254] })
+    };
+    const document = (number: number) => ({
+        file: "a.json",
+        name: "Robot",
+        scene: `s${number}`,
+        report: "report"
+    });
+    const versions = [3, 2, 1].map((number) => ({
+        number,
+        at: "2026-01-01T00:00:00Z",
+        note: number === 3 ? "Moved it to clear the arm" : undefined,
+        document: document(number)
+    }));
+    const compared = (number: number) =>
+        versions.find((each) => each.number === number);
+    const at = "2026-01-01T00:00:00Z";
+    const comments = [
+        comment({
+            file: "a.json",
+            parts: [],
+            messages: [{ by: "team", at, text: "It hits", version: 1 }]
+        })
+    ];
+    mocks.apiGet.mockImplementation((path, options) => {
+        const scene = scenes[path.split("/").at(-1)!];
+        if (scene) return Promise.resolve(scene);
+        if (path.endsWith("/versions")) return Promise.resolve({ versions });
+        if (path.endsWith("/compare")) {
+            const { from, to } = options!.query!;
+            return Promise.resolve({
+                from: compared(Number(from)),
+                to: compared(Number(to))
+            });
+        }
+        if (path.endsWith("/comments")) return Promise.resolve({ comments });
+        return new Promise(() => undefined);
+    });
+    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    const design: DesignOut = {
+        ...robot("one"),
+        documents: [document(3)],
+        canComment: true,
+        version: 3
+    };
+    const { unmount } = renderWithProviders(
+        <HostedRobot design={design} link={undefined} />,
+        client()
+    );
+    await userEvent.click(await screen.findByText("Comments"));
+    await userEvent.click(await screen.findByText("It hits"));
+    await userEvent.click(
+        screen.getByRole("button", { name: "See changes since" })
+    );
+    expect(mocks.navigate).toHaveBeenCalledWith({
+        to: "/aster/$designId",
+        params: { designId: "one" },
+        search: { link: undefined, compare: 1 }
+    });
+    unmount();
+    renderWithProviders(
+        <HostedRobot design={design} link={undefined} compare={1} />,
+        client()
+    );
+    await screen.findByText("Moved it to clear the arm");
+    screen.getByText("Old");
+    expect(screen.queryByText("Middle")).toBeNull();
+    screen.getByText("Moved 1.000 in");
+    screen.getByText("1.00 lb");
+    await userEvent.click(screen.getAllByRole("button")[0]);
+    expect(mocks.back).toHaveBeenCalledOnce();
+});
+
+it("connects an agent only once someone chooses to", async () => {
+    mocks.apiPost.mockResolvedValue(undefined);
+    const agent = { keyHash: `7f3a99c1${"0".repeat(56)}`, name: "Laptop" };
+    renderWithProviders(<ConnectAgent agent={agent} />, client());
+    screen.getByText("7F3A-99C1");
+    expect(mocks.apiPost).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Connect" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", { body: agent });
+    await screen.findByText("Agent connected.");
+});
+
+it("keeps only a published part's links to websites", () => {
+    const urls = [
+        "https://wcproducts.com/x",
+        "javascript:alert(1)",
+        "data:text/html,x",
+        undefined
+    ];
+    const scene = withSafeLinks({
+        name: "",
+        units: "in",
+        poses: [],
+        parts: [],
+        assemblies: [],
+        folders: [],
+        models: urls.map((url) => ({ url }) as never)
+    });
+    expect(scene.models.map(({ url }) => url)).toEqual([
+        urls[0],
+        undefined,
+        undefined,
+        undefined
+    ]);
+});

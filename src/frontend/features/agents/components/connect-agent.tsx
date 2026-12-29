@@ -27,29 +27,29 @@ export function ConnectAgent(props: ConnectAgentProps): ReactNode {
                         color={StatusColor.SUCCESS}
                     />
                 }
-                title={m.studioConnected()}
-                description={m.studioConnectedDescription()}
+                title={m.asterConnected()}
+                description={m.asterConnectedDescription()}
             />
         );
     }
     return (
         <Card>
             <Stack>
-                <Title order={3}>{m.studioConnectAgent()}</Title>
-                <Text>{m.studioConnectAgentDescription()}</Text>
+                <Title order={3}>{m.asterConnectAgent()}</Title>
+                <Text>{m.asterConnectAgentDescription()}</Text>
                 <div>
                     <Text size="xl" ff="monospace">
                         {agentCode(agent.keyHash)}
                     </Text>
                     <Text c={StatusColor.DIMMED}>{agent.name}</Text>
                 </div>
-                <Text>{m.studioConnectAgentCode()}</Text>
+                <Text>{m.asterConnectAgentCode()}</Text>
                 <Group justify="flex-end">
                     <Button
                         loading={connect.isPending}
                         onClick={() => connect.mutate(agent)}
                     >
-                        {m.studioConnect()}
+                        {m.asterConnect()}
                     </Button>
                 </Group>
             </Stack>

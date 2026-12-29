@@ -8,7 +8,7 @@ import {
     SignOutIcon
 } from "@phosphor-icons/react";
 import { useIsDashboard } from "../../dashboard/dashboard-nav";
-import { STUDIO_URL, useIsStudio } from "../../studio/navigation";
+import { ASTER_URL, useIsAster } from "../../aster/navigation";
 import { StatusColor } from "../../../lib/style-constants";
 import { ReactNode, useState } from "react";
 import {
@@ -101,7 +101,7 @@ function UserSettings(): ReactNode {
     const libraryId = useLibraryId();
     const isConnected = useIsConnectedToOnshape();
     const isDashboard = useIsDashboard();
-    const isStudio = useIsStudio();
+    const isAster = useIsAster();
     const modal = useAppModal();
 
     return (
@@ -140,11 +140,11 @@ function UserSettings(): ReactNode {
                     />
                 </InputRow>
             )}
-            {!isStudio && (
-                <InputRow label={m.studioTitle()}>
+            {!isAster && (
+                <InputRow label={m.asterTitle()}>
                     <OpenUrlButton
-                        text={m.settingsOpenStudio()}
-                        url={STUDIO_URL}
+                        text={m.settingsOpenAster()}
+                        url={ASTER_URL}
                     />
                 </InputRow>
             )}

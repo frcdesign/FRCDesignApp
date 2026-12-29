@@ -527,16 +527,16 @@ export function trackFrcShaperClick(c: AppContext): Promise<void> {
 }
 
 /** A hosted robot opened, published or commented on. Its team is credited only for its members, since anyone can open a public one. */
-export function trackStudio(
+export function trackAster(
     c: AppContext,
     type:
-        | EventType.STUDIO_OPEN
-        | EventType.STUDIO_PUBLISH
-        | EventType.STUDIO_COMMENT
-        | EventType.STUDIO_VERSION
-        | EventType.STUDIO_COMPARE
-        | EventType.STUDIO_PROPOSAL
-        | EventType.STUDIO_MERGE,
+        | EventType.ASTER_OPEN
+        | EventType.ASTER_PUBLISH
+        | EventType.ASTER_COMMENT
+        | EventType.ASTER_VERSION
+        | EventType.ASTER_COMPARE
+        | EventType.ASTER_PROPOSAL
+        | EventType.ASTER_MERGE,
     userId: string,
     /** Absent for an example. */
     teamId: string | undefined

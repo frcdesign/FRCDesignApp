@@ -51,15 +51,15 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         return [AppFeature.MASS_ANALYSIS];
     }
     if (
-        event.type === EventType.STUDIO_OPEN ||
-        event.type === EventType.STUDIO_PUBLISH ||
-        event.type === EventType.STUDIO_COMMENT ||
-        event.type === EventType.STUDIO_VERSION ||
-        event.type === EventType.STUDIO_COMPARE ||
-        event.type === EventType.STUDIO_PROPOSAL ||
-        event.type === EventType.STUDIO_MERGE
+        event.type === EventType.ASTER_OPEN ||
+        event.type === EventType.ASTER_PUBLISH ||
+        event.type === EventType.ASTER_COMMENT ||
+        event.type === EventType.ASTER_VERSION ||
+        event.type === EventType.ASTER_COMPARE ||
+        event.type === EventType.ASTER_PROPOSAL ||
+        event.type === EventType.ASTER_MERGE
     ) {
-        return [AppFeature.STUDIO];
+        return [AppFeature.ASTER];
     }
     if (event.type === EventType.FRCSHAPER_CLICK) {
         return [AppFeature.FRCSHAPER];
