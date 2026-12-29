@@ -236,6 +236,26 @@
             "check": "electronics",
             "parts": [],
             "why": "It's at the top of the elevator, where more people can see it"
+        },
+        {
+            "check": "pan-snag",
+            "parts": [
+                "Electronics/Pigeon Screws#1",
+                "Electronics/Pigeon Nuts#1",
+                "Electronics/Pigeon Screws#2",
+                "Electronics/Pigeon Nuts#2",
+                "Electronics/Hub Screws#1",
+                "Electronics/Hub Nuts#3",
+                "Electronics/Hub Screws#2",
+                "Electronics/Hub Nuts#4",
+                "Electronics/Hub Screws#3",
+                "Electronics/Hub Nuts#1",
+                "Electronics/Hub Screws#4",
+                "Electronics/Hub Nuts#2",
+                "Electronics/Belly Pan"
+            ],
+            "why": "This season's field is flat, and these mount the ordinary way, with screws from above",
+            "state": "0508226e"
         }
     ]
 }

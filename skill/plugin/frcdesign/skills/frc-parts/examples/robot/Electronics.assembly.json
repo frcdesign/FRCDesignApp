@@ -60,7 +60,7 @@
                         [10.15, -5.95],
                         [10.15, -1.95]
                     ],
-                    "diameter": 0.177
+                    "diameter": 0.201
                 },
                 "controller": {
                     "at": [
@@ -295,8 +295,8 @@
             "connectors": {
                 "mounts": {
                     "at": [
-                        [-0.57, 0.57, 0.51],
-                        [0.57, -0.57, 0.51]
+                        [-0.57, 0.57, 0.37],
+                        [0.57, -0.57, 0.37]
                     ]
                 }
             }
@@ -306,19 +306,9 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_4_40",
-                "head": "BUTTON",
+                "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_0_875"
-            },
-            "on": "Belly Pan.imu.back"
-        },
-        "Pigeon Washers": {
-            "part": "fasteners/washer",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_4_40",
-                "type": "OD_5_16_X_0_032",
-                "finish": "BLACK"
+                "length": "IN_0_75"
             },
             "on": "Pigeon.mounts"
         },
@@ -329,7 +319,7 @@
                 "size": "NO_4_40",
                 "type": "NYLOCK"
             },
-            "on": "Pigeon Washers.top"
+            "on": "Belly Pan.imu.back"
         },
         "Power Distribution Hub": {
             "partNumber": "REV-11-1850",
@@ -350,22 +340,21 @@
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "NO_8_32",
-                "head": "BUTTON",
+                "size": "NO_10_32",
+                "head": "SOCKET",
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": "Belly Pan.hub.back"
+            "on": "Power Distribution Hub.mounts"
         },
         "Hub Nuts": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "NO_8_32",
+                "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Power Distribution Hub.mounts",
-            "turn": 90
+            "on": "Belly Pan.hub.back"
         },
         "SystemCore": {
             "partNumber": "am-6000",
@@ -424,12 +413,5 @@
         ["Power Distribution Hub", "SystemCore"],
         ["Power Distribution Hub", "Robot Radio"],
         ["Power Distribution Hub", "Pigeon"]
-    ],
-    "accept": [
-        {
-            "check": "tool-access",
-            "parts": ["Hub Nuts", "Power Distribution Hub"],
-            "why": "The hub's own corners keep them from turning, so only their screws need a tool, from below"
-        }
     ]
 }

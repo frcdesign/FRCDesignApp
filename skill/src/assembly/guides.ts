@@ -58,7 +58,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Turn each motor so that its wires come out toward the inside of the robot, where nothing hits them.",
             "Leave room for wires to bend wherever they leave a device, most of all the thick ones for power.",
             "Put the main breaker where someone can reach it with the robot on the field, and the signal light high up, where it's seen from all around.",
-            "Keep the belly pan's underside smooth: button heads below, and nuts on top. What hangs down catches on the field.",
+            "Put button heads below the belly pan and nuts on top where that's easy. What hangs down can catch on bumps or ramps, but a flat field is kinder, so don't mount something oddly just for this.",
             "Strap the battery to the robot itself, through slots in what it sits on.",
             "Put the IMU near the middle, away from motors and the battery's wires."
         ]

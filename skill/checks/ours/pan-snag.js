@@ -37,7 +37,7 @@ export default {
             report({
                 parts: [...hanging, pan],
                 message: `${listed(hanging)} ${hanging.length > 1 ? "hang" : "hangs"} up to ${length(most)} below ${pan.name}.`,
-                fix: "Consider button heads below, and nuts on top. What hangs down catches on the field.",
+                fix: "Consider button heads below and nuts on top, where that's easy. It matters most in a season with bumps or ramps to drive over.",
                 atMm: hanging[0].at.originMm
             });
         }
