@@ -11,15 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestbenchRouteImport } from './routes/testbench'
 import { Route as FeedbackRouteImport } from './routes/feedback'
-import { Route as StudioRouteRouteImport } from './routes/studio/route'
 import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
+import { Route as AsterRouteRouteImport } from './routes/aster/route'
 import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as StudioConnectRouteImport } from './routes/studio/connect'
-import { Route as StudioStudioIdRouteImport } from './routes/studio/$studioId'
+import { Route as AsterIndexRouteImport } from './routes/aster/index'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
+import { Route as AsterConnectRouteImport } from './routes/aster/connect'
+import { Route as AsterDesignIdRouteImport } from './routes/aster/$designId'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
@@ -53,14 +53,14 @@ const FeedbackRoute = FeedbackRouteImport.update({
   path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudioRouteRoute = StudioRouteRouteImport.update({
-  id: '/studio',
-  path: '/studio',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DashboardRouteRoute = DashboardRouteRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AsterRouteRoute = AsterRouteRouteImport.update({
+  id: '/aster',
+  path: '/aster',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -73,30 +73,30 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudioIndexRoute = StudioIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => StudioRouteRoute,
-} as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
-const StudioConnectRoute = StudioConnectRouteImport.update({
-  id: '/connect',
-  path: '/connect',
-  getParentRoute: () => StudioRouteRoute,
-} as any)
-const StudioStudioIdRoute = StudioStudioIdRouteImport.update({
-  id: '/$studioId',
-  path: '/$studioId',
-  getParentRoute: () => StudioRouteRoute,
+const AsterIndexRoute = AsterIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AsterRouteRoute,
 } as any)
 const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
   id: '/auto-assembly',
   path: '/auto-assembly',
   getParentRoute: () => DashboardRouteRoute,
+} as any)
+const AsterConnectRoute = AsterConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
+  getParentRoute: () => AsterRouteRoute,
+} as any)
+const AsterDesignIdRoute = AsterDesignIdRouteImport.update({
+  id: '/$designId',
+  path: '/$designId',
+  getParentRoute: () => AsterRouteRoute,
 } as any)
 const AppVersionManagerRoute = AppVersionManagerRouteImport.update({
   id: '/version-manager',
@@ -218,8 +218,8 @@ const AppLibraryLibraryIdGroupsGroupIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/aster': typeof AsterRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
-  '/studio': typeof StudioRouteRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
@@ -236,11 +236,11 @@ export interface FileRoutesByFullPath {
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/aster/$designId': typeof AsterDesignIdRoute
+  '/aster/connect': typeof AsterConnectRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
-  '/studio/$studioId': typeof StudioStudioIdRoute
-  '/studio/connect': typeof StudioConnectRoute
+  '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
-  '/studio/': typeof StudioIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
@@ -268,11 +268,11 @@ export interface FileRoutesByTo {
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/aster/$designId': typeof AsterDesignIdRoute
+  '/aster/connect': typeof AsterConnectRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
-  '/studio/$studioId': typeof StudioStudioIdRoute
-  '/studio/connect': typeof StudioConnectRoute
+  '/aster': typeof AsterIndexRoute
   '/dashboard': typeof DashboardIndexRoute
-  '/studio': typeof StudioIndexRoute
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
   '/app/featurescripts': typeof AppFeaturescriptsIndexRoute
   '/dashboard/library/$libraryId/part': typeof DashboardLibraryLibraryIdPartRoute
@@ -284,8 +284,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/aster': typeof AsterRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
-  '/studio': typeof StudioRouteRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
@@ -302,11 +302,11 @@ export interface FileRoutesById {
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/aster/$designId': typeof AsterDesignIdRoute
+  '/aster/connect': typeof AsterConnectRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
-  '/studio/$studioId': typeof StudioStudioIdRoute
-  '/studio/connect': typeof StudioConnectRoute
+  '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
-  '/studio/': typeof StudioIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
@@ -321,8 +321,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/app'
+    | '/aster'
     | '/dashboard'
-    | '/studio'
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
@@ -339,11 +339,11 @@ export interface FileRouteTypes {
     | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/aster/$designId'
+    | '/aster/connect'
     | '/dashboard/auto-assembly'
-    | '/studio/$studioId'
-    | '/studio/connect'
+    | '/aster/'
     | '/dashboard/'
-    | '/studio/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/dashboard/teams/$teamId'
@@ -371,11 +371,11 @@ export interface FileRouteTypes {
     | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/aster/$designId'
+    | '/aster/connect'
     | '/dashboard/auto-assembly'
-    | '/studio/$studioId'
-    | '/studio/connect'
+    | '/aster'
     | '/dashboard'
-    | '/studio'
     | '/dashboard/teams/$teamId'
     | '/app/featurescripts'
     | '/dashboard/library/$libraryId/part'
@@ -386,8 +386,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/app'
+    | '/aster'
     | '/dashboard'
-    | '/studio'
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
@@ -404,11 +404,11 @@ export interface FileRouteTypes {
     | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/aster/$designId'
+    | '/aster/connect'
     | '/dashboard/auto-assembly'
-    | '/studio/$studioId'
-    | '/studio/connect'
+    | '/aster/'
     | '/dashboard/'
-    | '/studio/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/dashboard/teams/$teamId'
@@ -422,8 +422,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  AsterRouteRoute: typeof AsterRouteRouteWithChildren
   DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
-  StudioRouteRoute: typeof StudioRouteRouteWithChildren
   FeedbackRoute: typeof FeedbackRoute
   TestbenchRoute: typeof TestbenchRoute
   PagesBetaCompleteRoute: typeof PagesBetaCompleteRoute
@@ -453,18 +453,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/studio': {
-      id: '/studio'
-      path: '/studio'
-      fullPath: '/studio'
-      preLoaderRoute: typeof StudioRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aster': {
+      id: '/aster'
+      path: '/aster'
+      fullPath: '/aster'
+      preLoaderRoute: typeof AsterRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app': {
@@ -481,13 +481,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/studio/': {
-      id: '/studio/'
-      path: '/'
-      fullPath: '/studio/'
-      preLoaderRoute: typeof StudioIndexRouteImport
-      parentRoute: typeof StudioRouteRoute
-    }
     '/dashboard/': {
       id: '/dashboard/'
       path: '/'
@@ -495,19 +488,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
-    '/studio/connect': {
-      id: '/studio/connect'
-      path: '/connect'
-      fullPath: '/studio/connect'
-      preLoaderRoute: typeof StudioConnectRouteImport
-      parentRoute: typeof StudioRouteRoute
-    }
-    '/studio/$studioId': {
-      id: '/studio/$studioId'
-      path: '/$studioId'
-      fullPath: '/studio/$studioId'
-      preLoaderRoute: typeof StudioStudioIdRouteImport
-      parentRoute: typeof StudioRouteRoute
+    '/aster/': {
+      id: '/aster/'
+      path: '/'
+      fullPath: '/aster/'
+      preLoaderRoute: typeof AsterIndexRouteImport
+      parentRoute: typeof AsterRouteRoute
     }
     '/dashboard/auto-assembly': {
       id: '/dashboard/auto-assembly'
@@ -515,6 +501,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/auto-assembly'
       preLoaderRoute: typeof DashboardAutoAssemblyRouteImport
       parentRoute: typeof DashboardRouteRoute
+    }
+    '/aster/connect': {
+      id: '/aster/connect'
+      path: '/connect'
+      fullPath: '/aster/connect'
+      preLoaderRoute: typeof AsterConnectRouteImport
+      parentRoute: typeof AsterRouteRoute
+    }
+    '/aster/$designId': {
+      id: '/aster/$designId'
+      path: '/$designId'
+      fullPath: '/aster/$designId'
+      preLoaderRoute: typeof AsterDesignIdRouteImport
+      parentRoute: typeof AsterRouteRoute
     }
     '/app/version-manager': {
       id: '/app/version-manager'
@@ -726,6 +726,22 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
 )
 
+interface AsterRouteRouteChildren {
+  AsterDesignIdRoute: typeof AsterDesignIdRoute
+  AsterConnectRoute: typeof AsterConnectRoute
+  AsterIndexRoute: typeof AsterIndexRoute
+}
+
+const AsterRouteRouteChildren: AsterRouteRouteChildren = {
+  AsterDesignIdRoute: AsterDesignIdRoute,
+  AsterConnectRoute: AsterConnectRoute,
+  AsterIndexRoute: AsterIndexRoute,
+}
+
+const AsterRouteRouteWithChildren = AsterRouteRoute._addFileChildren(
+  AsterRouteRouteChildren,
+)
+
 interface DashboardLibraryLibraryIdRouteRouteChildren {
   DashboardLibraryLibraryIdPartRoute: typeof DashboardLibraryLibraryIdPartRoute
   DashboardLibraryLibraryIdIndexRoute: typeof DashboardLibraryLibraryIdIndexRoute
@@ -761,27 +777,11 @@ const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
   DashboardRouteRouteChildren,
 )
 
-interface StudioRouteRouteChildren {
-  StudioStudioIdRoute: typeof StudioStudioIdRoute
-  StudioConnectRoute: typeof StudioConnectRoute
-  StudioIndexRoute: typeof StudioIndexRoute
-}
-
-const StudioRouteRouteChildren: StudioRouteRouteChildren = {
-  StudioStudioIdRoute: StudioStudioIdRoute,
-  StudioConnectRoute: StudioConnectRoute,
-  StudioIndexRoute: StudioIndexRoute,
-}
-
-const StudioRouteRouteWithChildren = StudioRouteRoute._addFileChildren(
-  StudioRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
+  AsterRouteRoute: AsterRouteRouteWithChildren,
   DashboardRouteRoute: DashboardRouteRouteWithChildren,
-  StudioRouteRoute: StudioRouteRouteWithChildren,
   FeedbackRoute: FeedbackRoute,
   TestbenchRoute: TestbenchRoute,
   PagesBetaCompleteRoute: PagesBetaCompleteRoute,

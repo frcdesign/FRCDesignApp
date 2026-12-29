@@ -42,7 +42,7 @@ doesn't cover fails naming the endpoint; add a function for it in
 `endpoints.ts`. A real launch always wins. **Add links** links the emulated
 document to a parent and a child, for the Version Manager.
 
-Studio's examples are missing until `npm run studio:examples`, which takes a few
+Aster's examples are missing until `npm run aster:examples`, which takes a few
 minutes.
 
 Local D1 starts empty, so a library renders "No groups found". Copy staging's

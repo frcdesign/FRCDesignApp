@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, parse, relative, resolve, sep } from "node:path";
-import { isSourcePath } from "../../../src/backend/features/studio/contract.ts";
+import { isSourcePath } from "../../../src/backend/features/aster/contract.ts";
 import { PartsError } from "../library.ts";
 
 /** Kept in the folder that holds the robot's files. */

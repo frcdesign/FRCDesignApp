@@ -15,6 +15,7 @@ import type { OnshapeRequest } from "./onshape/client";
 export type Feature =
     | "admin-team"
     | "analytics"
+    | "aster"
     | "auth"
     | "auto-assembly"
     | "build-checker"
@@ -40,7 +41,6 @@ export type Feature =
     | "releases"
     | "replacements"
     | "saved-parts"
-    | "studio"
     | "teams"
     | "testbench"
     | "thumbnails"

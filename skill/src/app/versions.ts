@@ -5,11 +5,11 @@ import {
     isSourcePath,
     type NewProposalIn,
     type NewVersionIn,
-    type StudioOut,
-    type StudioVersionOut,
-    type StudioVersionsOut,
+    type DesignOut,
+    type DesignVersionOut,
+    type DesignVersionsOut,
     type VersionNameIn
-} from "../../../src/backend/features/studio/contract.ts";
+} from "../../../src/backend/features/aster/contract.ts";
 import { diffScenes, groupChanges, groupMove } from "../assembly/diff.ts";
 import { massOf } from "../assembly/scene-mass.ts";
 import type { AssemblyScene, ScenePart } from "../assembly/scene.ts";
@@ -19,7 +19,7 @@ import { makeProposal, readScene, robotPath } from "./robots.ts";
 import { writeSource } from "./working-copy.ts";
 
 export function robotUrl(app: string, robot: string): string {
-    return `${originOf(app)}/studio/${robot}`;
+    return `${originOf(app)}/aster/${robot}`;
 }
 
 const versionsPath = (robot: string) => `${robotPath(robot)}/versions`;
@@ -27,7 +27,7 @@ const versionsPath = (robot: string) => `${robotPath(robot)}/versions`;
 export function listVersions(
     send: Send,
     robot: string
-): Promise<StudioVersionsOut> {
+): Promise<DesignVersionsOut> {
     return ask(send, "GET", versionsPath(robot));
 }
 
@@ -36,7 +36,7 @@ export function saveVersion(
     send: Send,
     robot: string,
     version: NewVersionIn
-): Promise<StudioVersionsOut> {
+): Promise<DesignVersionsOut> {
     return ask(send, "POST", versionsPath(robot), version);
 }
 
@@ -45,7 +45,7 @@ export function renameVersion(
     robot: string,
     number: number,
     name: string
-): Promise<StudioVersionsOut> {
+): Promise<DesignVersionsOut> {
     const named: VersionNameIn = { name };
     return ask(send, "PUT", `${versionsPath(robot)}/${number}`, named);
 }
@@ -54,7 +54,7 @@ export function deleteVersion(
     send: Send,
     robot: string,
     number: number
-): Promise<StudioVersionsOut> {
+): Promise<DesignVersionsOut> {
     return ask(send, "DELETE", `${versionsPath(robot)}/${number}`);
 }
 
@@ -77,7 +77,7 @@ export async function pull(
     if (asked === undefined) {
         throw new PartsError("The robot isn't published yet");
     }
-    const { number, name, source } = await ask<StudioVersionOut>(
+    const { number, name, source } = await ask<DesignVersionOut>(
         send,
         "GET",
         `${versionsPath(robot)}/${asked}`
@@ -131,7 +131,7 @@ export async function robotDiff(
 ): Promise<unknown> {
     const [{ versions }, { proposal }] = await Promise.all([
         listVersions(send, robot),
-        ask<StudioOut>(send, "GET", robotPath(robot))
+        ask<DesignOut>(send, "GET", robotPath(robot))
     ]);
     const newer = to ?? versions.at(0)?.number;
     const isFromRobot = proposal !== undefined && from === undefined;

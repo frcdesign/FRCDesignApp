@@ -17,7 +17,7 @@ export function agentCode(keyHash: string): string {
 /** The page a person connects an agent on, under the app's own url. */
 export function connectPath(keyHash: string, name: string): string {
     const query = new URLSearchParams({ key: keyHash, name });
-    return `/studio/connect?${query.toString()}`;
+    return `/aster/connect?${query.toString()}`;
 }
 
 /** `POST /api/agents`. */

@@ -1,0 +1,18 @@
+name: Aster's examples
+description: Builds the example robots into public/, or takes them from the last build of the same sources
+
+runs:
+    using: composite
+    steps:
+        - uses: actions/cache@v4
+          id: examples
+          with:
+              path: |
+                  public/assets/aster
+                  public/aster-examples.json
+              # Everything scripts/aster-examples.ts reads, and the folders of what it imports from the app
+              key: aster-examples-${{ hashFiles('scripts/aster-examples.ts', 'skill/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
+
+        - if: steps.examples.outputs.cache-hit != 'true'
+          shell: bash
+          run: npm run aster:examples

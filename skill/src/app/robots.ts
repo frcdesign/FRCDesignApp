@@ -1,4 +1,4 @@
-/** The robots hosted in Studio, and what their teams say about them. */
+/** The robots hosted in Aster, and what their teams say about them. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type {
@@ -6,11 +6,11 @@ import type {
     AgentRobotsOut,
     NewProposalIn,
     NewProposalOut,
-    NewStudioComment,
-    StudioCommentsOut,
-    StudioOut,
-    StudioProposalsOut
-} from "../../../src/backend/features/studio/contract.ts";
+    NewDesignComment,
+    DesignCommentsOut,
+    DesignOut,
+    DesignProposalsOut
+} from "../../../src/backend/features/aster/contract.ts";
 import { answerOf, isAskedAfter } from "../assembly/answering.ts";
 import type {
     CommentType,
@@ -32,7 +32,7 @@ export function listRobots(send: Send): Promise<AgentRobotsOut> {
 export function listProposals(
     send: Send,
     robot: string
-): Promise<StudioProposalsOut> {
+): Promise<DesignProposalsOut> {
     return ask(send, "GET", `${robotPath(robot)}/proposals`);
 }
 
@@ -54,7 +54,7 @@ export async function robotComments(
     }: { out: string; isShown: (comment: PlacedComment) => boolean }
 ) {
     const path = `${robotPath(robot)}/comments`;
-    const { comments } = await ask<StudioCommentsOut>(send, "GET", path);
+    const { comments } = await ask<DesignCommentsOut>(send, "GET", path);
     const folder = resolve(out);
     const answer = answerOf(comments, comments.filter(isShown));
     return {
@@ -153,7 +153,7 @@ export async function commentOnRobot(
         parts: string[];
     }
 ): Promise<unknown> {
-    const { documents } = await ask<StudioOut>(send, "GET", robotPath(robot));
+    const { documents } = await ask<DesignOut>(send, "GET", robotPath(robot));
     const document = file
         ? documents.find((each) => each.file === file)
         : documents[0];
@@ -165,14 +165,14 @@ export async function commentOnRobot(
         );
     }
     await checkNames(send, robot, document.scene, parts);
-    const comment: NewStudioComment = {
+    const comment: NewDesignComment = {
         file: document.file,
         text,
         type,
         detail,
         parts
     };
-    const { comments } = await ask<StudioCommentsOut>(
+    const { comments } = await ask<DesignCommentsOut>(
         send,
         "POST",
         `${robotPath(robot)}/comments`,
@@ -221,8 +221,8 @@ export async function replyOnRobot(
     const path = `${robotPath(robot)}/comments`;
     if (parts) {
         const [before, { documents }] = await Promise.all([
-            ask<StudioCommentsOut>(send, "GET", path),
-            ask<StudioOut>(send, "GET", robotPath(robot))
+            ask<DesignCommentsOut>(send, "GET", path),
+            ask<DesignOut>(send, "GET", robotPath(robot))
         ]);
         const on = before.comments.find((each) => each.id === id);
         const document = documents.find(({ file }) => file === on?.file);
@@ -235,7 +235,7 @@ export async function replyOnRobot(
         }
         await checkNames(send, robot, document.scene, parts);
     }
-    const { comments } = await ask<StudioCommentsOut>(
+    const { comments } = await ask<DesignCommentsOut>(
         send,
         "POST",
         `${path}/${encodeURIComponent(id)}`,

@@ -1,0 +1,172 @@
+import {
+    and,
+    count,
+    desc,
+    eq,
+    inArray,
+    isNotNull,
+    isNull,
+    notInArray,
+    sql
+} from "drizzle-orm";
+import type { Db } from "../../db/client";
+import { TeamRole } from "../teams/contract";
+import { getMemberships, getRole, getTeamsById } from "../teams/store";
+import type { DesignManifest, DesignsOut, DesignSummary } from "./contract";
+import { designCommentMessages, designComments, designs } from "./schema";
+
+export type DesignRow = typeof designs.$inferSelect;
+
+const MAX_LISTED = 100;
+
+export async function getDesign(
+    db: Db,
+    id: string
+): Promise<DesignRow | undefined> {
+    return db.select().from(designs).where(eq(designs.id, id)).get();
+}
+
+/** What a caller may do with a robot. */
+export interface DesignAccess {
+    canView: boolean;
+    /** On its team, who alone see its comments, versions and own files. */
+    isMember: boolean;
+    /** Its creator, while on its team, and the team's admins. For a proposal, all its team. */
+    canManage: boolean;
+}
+
+export async function getDesignAccess(
+    db: Db,
+    design: DesignRow,
+    userId: string,
+    linkToken: string | undefined
+): Promise<DesignAccess> {
+    const role = await getRole(db, design.teamId, userId);
+    const hasLink = design.linkToken !== null && design.linkToken === linkToken;
+    return {
+        canView: role !== undefined || design.isPublic || hasLink,
+        isMember: role !== undefined,
+        canManage:
+            role === TeamRole.ADMIN ||
+            (role !== undefined &&
+                (design.createdBy === userId || design.proposalFor !== null))
+    };
+}
+
+export async function countTeamDesigns(
+    db: Db,
+    teamId: string
+): Promise<number> {
+    const row = await db
+        .select({ value: count() })
+        .from(designs)
+        .where(and(eq(designs.teamId, teamId), isNull(designs.proposalFor)))
+        .get();
+    return row?.value ?? 0;
+}
+
+export async function listDesigns(
+    db: Db,
+    userId: string
+): Promise<Omit<DesignsOut, "examples">> {
+    const memberships = await getMemberships(db, userId);
+    const teamIds = memberships.map(({ teamId }) => teamId);
+    const mine = await db
+        .select()
+        .from(designs)
+        .where(
+            and(inArray(designs.teamId, teamIds), isNull(designs.proposalFor))
+        )
+        .orderBy(desc(designs.publishedAt), desc(designs.createdAt))
+        .limit(MAX_LISTED);
+    const shared = await db
+        .select()
+        .from(designs)
+        .where(
+            and(
+                eq(designs.isPublic, true),
+                isNotNull(designs.publishedAt),
+                notInArray(designs.teamId, teamIds)
+            )
+        )
+        .orderBy(desc(designs.publishedAt))
+        .limit(MAX_LISTED);
+    const teams = await getTeamsById(db, [
+        ...new Set([...mine, ...shared].map(({ teamId }) => teamId))
+    ]);
+    const summaries = (rows: DesignRow[]) =>
+        rows.flatMap((row) => {
+            const team = teams.get(row.teamId);
+            return team ? [toSummary(row, team.first)] : [];
+        });
+    return { mine: summaries(mine), shared: summaries(shared) };
+}
+
+/** A robot's open comments, and when the team last wrote one no AI has answered; see `needsReply`. */
+interface OpenComments {
+    count: number;
+    askedAt?: Date;
+}
+
+/** Those of each robot that has any. */
+export async function getOpenComments(
+    db: Db,
+    designIds: string[]
+): Promise<Map<string, OpenComments>> {
+    const rows = await db
+        .select({
+            id: designComments.designId,
+            count: count(),
+            askedAt: sql<
+                number | null
+            >`max(case when ${designCommentMessages.by} = 'team' then ${designCommentMessages.at} end)`
+        })
+        .from(designComments)
+        .innerJoin(
+            designCommentMessages,
+            eq(
+                designCommentMessages.id,
+                sql`(select max(id) from design_comment_messages where comment_id = ${designComments.id})`
+            )
+        )
+        .where(
+            and(
+                // One parameter, since a statement takes at most 100
+                sql`${designComments.designId} in (select value from json_each(${JSON.stringify(designIds)}))`,
+                eq(designComments.status, "open")
+            )
+        )
+        .groupBy(designComments.designId);
+    return new Map(
+        rows.map(({ id, count, askedAt }) => [
+            id,
+            { count, askedAt: askedAt === null ? undefined : new Date(askedAt) }
+        ])
+    );
+}
+
+/** What a list says of a published robot. */
+export function publishedOf(
+    manifest: DesignManifest
+): NonNullable<DesignSummary["published"]> {
+    const { picture, parts, massGrams, isMassPartial, units } = manifest;
+    return { picture, parts, massGrams, isMassPartial, units };
+}
+
+export function toSummary(
+    design: DesignRow,
+    team: DesignSummary["team"]
+): DesignSummary {
+    const { id, name, isPublic, manifest, publishedAt } = design;
+    if (!manifest || !publishedAt) return { id, name, team, isPublic };
+    return { id, name, team, isPublic, published: publishedOf(manifest) };
+}
+
+/** 256 random bits, as text that needs no escaping in a url. */
+export function randomToken(): string {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    return btoa(String.fromCharCode(...bytes))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replaceAll("=", "");
+}

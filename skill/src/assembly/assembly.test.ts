@@ -54,7 +54,7 @@ import { moved, worldOf } from "./world.ts";
 import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
-import type { PublishIn } from "../../../src/backend/features/studio/contract.ts";
+import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -859,7 +859,7 @@ describe("publishing", () => {
                 );
             }
             const [, action, hash] =
-                /studio-upload\/(\w+)\/?(\w*)$/.exec(url) ?? [];
+                /aster-upload\/(\w+)\/?(\w*)$/.exec(url) ?? [];
             const body = await new Response(init.body).arrayBuffer();
             if (action === "files") {
                 sent.set(hash, new Uint8Array(body));
@@ -879,7 +879,7 @@ describe("publishing", () => {
             manifest = json as PublishIn;
             versions.push(manifest);
             return Response.json({
-                url: `${APP}/studio/one`,
+                url: `${APP}/aster/one`,
                 version: versions.length
             });
         });
@@ -907,7 +907,7 @@ describe("publishing", () => {
     it("sends each assembly built and checked, and nothing of this computer", async () => {
         const path = robot();
         const { url } = await publish(loader, path, { app: APP, key: "key" });
-        expect(url).toBe(`${APP}/studio/one`);
+        expect(url).toBe(`${APP}/aster/one`);
         expect(new Set(auth)).toEqual(new Set(["Bearer key"]));
         expect(manifest).toMatchObject({ parts: 2, units: "in" });
         expect(

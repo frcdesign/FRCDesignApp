@@ -30,20 +30,20 @@ export enum EventType {
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
     ASSEMBLY_CHECK = "assembly_check",
-    /** A hosted robot opened; see `features/studio`. Not a use. */
-    STUDIO_OPEN = "studio_open",
+    /** A hosted robot opened; see `features/aster`. Not a use. */
+    ASTER_OPEN = "aster_open",
     /** A robot published by the command, for whoever made its key. Not a use. */
-    STUDIO_PUBLISH = "studio_publish",
+    ASTER_PUBLISH = "aster_publish",
     /** A comment or a reply on a hosted robot, by a person or their AI agent. Not a use. */
-    STUDIO_COMMENT = "studio_comment",
+    ASTER_COMMENT = "aster_comment",
     /** A hosted robot's version saved, restored or named. Not a use. */
-    STUDIO_VERSION = "studio_version",
+    ASTER_VERSION = "aster_version",
     /** Two of a hosted robot's versions compared, by a person or their AI agent. Not a use. */
-    STUDIO_COMPARE = "studio_compare",
+    ASTER_COMPARE = "aster_compare",
     /** A proposal for a hosted robot made by an AI agent, closed or reopened. Not a use. */
-    STUDIO_PROPOSAL = "studio_proposal",
+    ASTER_PROPOSAL = "aster_proposal",
     /** A proposal merged into its robot. Not a use. */
-    STUDIO_MERGE = "studio_merge"
+    ASTER_MERGE = "aster_merge"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -124,5 +124,5 @@ export enum AppFeature {
     /** A use started from what the team inserted lately. */
     TEAM_RECENTS = "team_recents",
     /** A hosted robot opened, published or commented on. */
-    STUDIO = "studio"
+    ASTER = "aster"
 }

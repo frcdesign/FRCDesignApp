@@ -48,7 +48,7 @@ jobs:
 
             - uses: ./.github/actions/setup
 
-            - uses: ./.github/actions/studio-examples
+            - uses: ./.github/actions/aster-examples
 
             # The @cloudflare/vite-plugin picks the Worker at build time from
             # CLOUDFLARE_ENV, and writes the config `wrangler deploy` reads.

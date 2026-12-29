@@ -29,7 +29,7 @@ import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
 import { useIsMassAnalysis } from "./features/mass-analysis/navigation";
 import { useIsFrcShaper } from "./features/frcshaper/navigation";
-import { useIsStudio } from "./features/studio/navigation";
+import { useIsAster } from "./features/aster/navigation";
 import {
     FILLED_SHADE,
     FontWeight,
@@ -91,8 +91,8 @@ export const AppColor = {
     MASS_ANALYSIS: "blue",
     /** FRCShaper's page is an extension's, in its own red. */
     FRCSHAPER: "red",
-    /** Studio's robots are teams' own. */
-    STUDIO: "blue"
+    /** Aster has a brand of its own, in its flower's color. */
+    ASTER: "grape"
 } as const;
 
 /**
@@ -107,7 +107,7 @@ export function useAppColor(libraryId: string): string {
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
     const isFrcShaper = useIsFrcShaper();
-    const isStudio = useIsStudio();
+    const isAster = useIsAster();
 
     if (isDashboard) {
         return dashboardLibraryId
@@ -129,8 +129,8 @@ export function useAppColor(libraryId: string): string {
     if (isFrcShaper) {
         return AppColor.FRCSHAPER;
     }
-    if (isStudio) {
-        return AppColor.STUDIO;
+    if (isAster) {
+        return AppColor.ASTER;
     }
     return getLibraryColor(libraryId);
 }

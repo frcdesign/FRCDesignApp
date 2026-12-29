@@ -207,13 +207,13 @@ function run(dump, populated) {
             }
         }
         // A robot published before versions is its first.
-        if (populated && !dump && tables(db).includes("studio_versions")) {
+        if (populated && !dump && tables(db).includes("design_versions")) {
             const row = db
-                .prepare("SELECT files FROM studio_versions WHERE number = 1")
+                .prepare("SELECT files FROM design_versions WHERE number = 1")
                 .get();
             const files = JSON.parse(row?.files ?? "[]").map((hash) => hash[0]);
             if (files.join() !== "a,b") {
-                failures.push(`studio_versions keeps ${files.join()}, not a,b`);
+                failures.push(`design_versions keeps ${files.join()}, not a,b`);
             }
         }
         // A favorite becomes a saved part named for its part.

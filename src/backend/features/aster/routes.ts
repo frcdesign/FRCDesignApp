@@ -1,0 +1,257 @@
+/** Robots hosted for teams, at `/aster`; see docs/architecture/aster.md. */
+import { eq, sql } from "drizzle-orm";
+import { HttpStatus } from "http-status-ts";
+import z from "zod";
+import { getDb } from "../../db/client";
+import { forbiddenError, handledError } from "../../lib/api-error";
+import { runInBackground } from "../../lib/background";
+import { getApp } from "../../lib/context";
+import { sha256Hex } from "../../lib/sha256";
+import { validate } from "../../lib/validate";
+import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
+import { trackAster } from "../analytics/tracking";
+import { EventType } from "../analytics/usage";
+import { isSignedIn } from "../auth/request-auth";
+import { getRole } from "../teams/store";
+import {
+    type CreateDesignIn,
+    MAX_DESIGN_NAME_LENGTH,
+    MAX_TEAM_DESIGNS,
+    type DesignOut,
+    type DesignSettingsIn,
+    type DesignsOut,
+    type UploadKeyOut
+} from "./contract";
+import { deletePictures } from "./comments";
+import {
+    getExamples,
+    namedExample,
+    toExampleOut,
+    toExampleSummary
+} from "./examples";
+import { deleteAllFiles, deleteStaleFiles, filesId } from "./files";
+import {
+    requireManagedDesign,
+    requireDesign,
+    requireViewerMiddleware,
+    requireViewerOrExampleMiddleware,
+    designRoute
+} from "./guards";
+import { requireRobotManager } from "./proposals";
+import { designComments, designs } from "./schema";
+import { serveFile, serveJson } from "./serve-file";
+import {
+    countTeamDesigns,
+    listDesigns,
+    randomToken,
+    type DesignRow
+} from "./store";
+import { toDesignOut } from "./design-out";
+
+export const asterRoutes = getApp();
+
+const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
+
+/** GET /api/designs — only the examples for somebody signed out. */
+asterRoutes.get("/designs", async (c) => {
+    const examples = (await getExamples(c)).map(toExampleSummary);
+    const robots = (await isSignedIn(c))
+        ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
+        : { mine: [], shared: [] };
+    return c.json({ ...robots, examples } satisfies DesignsOut);
+});
+
+const createType: z.ZodType<CreateDesignIn> = z.object({
+    teamId: z.string(),
+    name: nameType
+});
+
+asterRoutes.post(
+    "/designs",
+    requireViewerMiddleware,
+    validate("json", createType),
+    async (c) => {
+        const { teamId, name } = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        const userId = await c.var.getUserId();
+        if ((await getRole(db, teamId, userId)) === undefined) {
+            throw forbiddenError("You must be on the team to add its robot.");
+        }
+        if ((await countTeamDesigns(db, teamId)) >= MAX_TEAM_DESIGNS) {
+            throw handledError(
+                `A team can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`,
+                HttpStatus.CONFLICT
+            );
+        }
+        const id = crypto.randomUUID();
+        const uploadKey = randomToken();
+        await db.insert(designs).values({
+            id,
+            teamId,
+            name,
+            createdBy: userId,
+            createdAt: new Date(),
+            uploadKeyHash: await sha256Hex(uploadKey),
+            uploadKeyBy: userId
+        });
+        return c.json({ id, uploadKey } satisfies UploadKeyOut);
+    }
+);
+
+asterRoutes.get(designRoute(), requireViewerOrExampleMiddleware, async (c) => {
+    const example = await namedExample(c);
+    if (example) {
+        await trackAster(
+            c,
+            EventType.ASTER_OPEN,
+            (await isSignedIn(c))
+                ? await c.var.getUserId()
+                : SIGNED_OUT_USER_ID,
+            undefined
+        );
+        return c.json(await toExampleOut(c, example));
+    }
+    const { design, access } = await requireDesign(c);
+    const userId = await c.var.getUserId();
+    if (design.manifest) {
+        await trackAster(c, EventType.ASTER_OPEN, userId, design.teamId);
+    }
+    return c.json(await toDesignOut(getDb(c.env.DB), design, userId, access));
+});
+
+const settingsType: z.ZodType<DesignSettingsIn> = z.object({
+    name: nameType.optional(),
+    isPublic: z.boolean().optional(),
+    link: z.enum(["new", "none"]).optional()
+});
+
+asterRoutes.post(
+    `${designRoute()}/settings`,
+    requireViewerMiddleware,
+    validate("json", settingsType),
+    async (c) => {
+        const design = await requireManagedDesign(c);
+        const { name, isPublic, link } = c.req.valid("json");
+        if (isPublic !== undefined || link !== undefined) requireRobot(design);
+        const changed: DesignRow = {
+            ...design,
+            name: name ?? design.name,
+            isPublic: isPublic ?? design.isPublic,
+            linkToken: nextToken(design.linkToken, link)
+        };
+        const db = getDb(c.env.DB);
+        await db
+            .update(designs)
+            .set({
+                name: changed.name,
+                isPublic: changed.isPublic,
+                linkToken: changed.linkToken
+            })
+            .where(eq(designs.id, design.id));
+        return c.json(
+            (await toDesignOut(db, changed, await c.var.getUserId(), {
+                isMember: true,
+                canManage: true
+            })) satisfies DesignOut
+        );
+    }
+);
+
+function nextToken(
+    current: string | null,
+    link: DesignSettingsIn["link"]
+): string | null {
+    switch (link) {
+        case "new":
+            return randomToken();
+        case "none":
+            return null;
+        case undefined:
+            return current;
+    }
+}
+
+/** A proposal is its team's alone, and only agents publish to it. */
+function requireRobot({ proposalFor }: DesignRow): void {
+    if (proposalFor === null) return;
+    throw handledError(
+        "A proposal can't be shared outside your team.",
+        HttpStatus.BAD_REQUEST
+    );
+}
+
+/** Replaces the key the command publishes with. */
+asterRoutes.post(
+    `${designRoute()}/upload-key`,
+    requireViewerMiddleware,
+    async (c) => {
+        const design = await requireManagedDesign(c);
+        requireRobot(design);
+        const { id } = design;
+        const uploadKey = randomToken();
+        await getDb(c.env.DB)
+            .update(designs)
+            .set({
+                uploadKeyHash: await sha256Hex(uploadKey),
+                uploadKeyBy: await c.var.getUserId()
+            })
+            .where(eq(designs.id, id));
+        return c.json({ id, uploadKey } satisfies UploadKeyOut);
+    }
+);
+
+asterRoutes.delete(designRoute(), requireViewerMiddleware, async (c) => {
+    const design = await requireManagedDesign(c);
+    const { id } = design;
+    const db = getDb(c.env.DB);
+    const isProposal = design.proposalFor !== null;
+    if (isProposal) {
+        await requireRobotManager(db, design, await c.var.getUserId());
+    }
+    const proposals = await db
+        .select({ id: designs.id })
+        .from(designs)
+        .where(eq(designs.proposalFor, id));
+    // Its key goes with the row, so nothing is added while its files are deleted.
+    await db.batch([
+        db
+            .delete(designComments)
+            .where(
+                sql`${designComments.designId} in (select id from ${designs} where id = ${id} or proposal_for = ${id})`
+            ),
+        db.delete(designs).where(eq(designs.proposalFor, id)),
+        db.delete(designs).where(eq(designs.id, id))
+    ]);
+    await runInBackground(c, "delete a robot's files", async () => {
+        // A proposal's are among its robot's, which keeps those it needs
+        if (isProposal) {
+            await deleteStaleFiles(db, c.env.BLOB, filesId(design));
+        } else {
+            await deleteAllFiles(c.env.BLOB, id);
+        }
+        for (const each of [{ id }, ...proposals]) {
+            await deletePictures(c.env.BLOB, each.id);
+        }
+    });
+    return c.body(null, 204);
+});
+
+/** GET /api/designs/:designId/files/:hash — a scene, a report or a file it's designed in, as it was sent. */
+asterRoutes.get(
+    `${designRoute()}/files/:hash`,
+    requireViewerOrExampleMiddleware,
+    serveJson
+);
+
+/** GET /api/designs/:designId/packs/:hash — some of its meshes, still compressed: what's between may mangle an encoded binary. */
+asterRoutes.get(
+    `${designRoute()}/packs/:hash`,
+    requireViewerOrExampleMiddleware,
+    (c) => serveFile(c, { "Content-Type": "application/octet-stream" })
+);
+
+asterRoutes.get(
+    `${designRoute()}/picture/:hash`,
+    requireViewerOrExampleMiddleware,
+    (c) => serveFile(c, { "Content-Type": "image/png" })
+);

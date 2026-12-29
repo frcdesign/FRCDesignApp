@@ -21,7 +21,7 @@ export function useConnectAgentMutation() {
     return useMutation({
         mutationFn: (body: ConnectAgentIn) => apiPost("/agents", { body }),
         onError: (error) =>
-            showReportableErrorToast(m.studioConnectFailed(), error),
+            showReportableErrorToast(m.asterConnectFailed(), error),
         onSettled: () =>
             queryClient.invalidateQueries({ queryKey: agentsQueryKey })
     });
@@ -32,7 +32,7 @@ export function useDisconnectAgentMutation() {
     return useMutation({
         mutationFn: (id: string) => apiDelete(`/agents/${id}`),
         onError: (error) =>
-            showReportableErrorToast(m.studioDisconnectFailed(), error),
+            showReportableErrorToast(m.asterDisconnectFailed(), error),
         onSettled: () =>
             queryClient.invalidateQueries({ queryKey: agentsQueryKey })
     });

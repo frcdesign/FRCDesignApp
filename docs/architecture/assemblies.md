@@ -3,8 +3,8 @@
 ## Purpose
 
 Lets a team and its AI agent design a robot from the library's generated parts,
-as a text file on their own computer, in a repository or hosted in Studio
-([studio.md](./studio.md)). The parts command
+as a text file on their own computer, in a repository or hosted in Aster
+([aster.md](./aster.md)). The parts command
 ([agent-plugin.md](./agent-plugin.md)) checks it, draws it, and shows it in a
 viewer. `skill/src/assembly/` holds the file format and checks,
 `src/frontend/features/assemblies/` the viewer, and
@@ -52,7 +52,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
-- The viewer hosted in the app ([studio.md](./studio.md)) requires signing in to
+- The viewer hosted in the app ([aster.md](./aster.md)) requires signing in to
   Onshape. The local one works without, and may only offer it.
 
 ## Decisions

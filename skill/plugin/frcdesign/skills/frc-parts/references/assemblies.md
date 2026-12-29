@@ -19,7 +19,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
 | `assembly bom <file>`                              | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save              |
-| `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in FRCDesignApp Studio                      |
+| `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                    |
 | `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                     |
 | `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too    |
 | `assembly comment <file> <text>`                   | A comment of your own. `--on PART,PART` and `--type question` too                  |
@@ -82,16 +82,16 @@ Settle this with the person while the robot is still blocks. It's how the work g
 
 ## Publishing
 
-`assembly publish <file>` puts the assembly, and each inside it, on a robot's page in Studio, at
-https://app.frcdesign.org/studio. Building and checking happen on this computer first, which takes minutes for a whole robot.
+`assembly publish <file>` puts the assembly, and each inside it, on a robot's page in Aster, at
+https://app.frcdesign.org/aster. Building and checking happen on this computer first, which takes minutes for a whole robot.
 
 1. Publish only when the person asks. It leaves their computer, and a public robot is seen by everyone.
 2. Sign in with `login`, once on each computer. It answers with a `url` and a `code`. Give the person both, and once they've
    chosen Connect there, run `login` again. Don't connect it yourself.
-3. `robots` lists their teams' robots, by `id`. Someone on the team makes a new one in Studio, under **New robot**.
+3. `robots` lists their teams' robots, by `id`. Someone on the team makes a new one in Aster, under **New robot**.
 4. `assembly publish <file> --robot <id>`. Give them the `url` it answers. Who can see it is set on that page, under **Share**.
 
-Where nobody can sign in, such as in CI, set `FRCDESIGN_STUDIO_KEY` to the robot's upload key from **Share**, and leave out
+Where nobody can sign in, such as in CI, set `FRCDESIGN_ASTER_KEY` to the robot's upload key from **Share**, and leave out
 `--robot`.
 
 Its parts, checks and one picture are sent, and the files it's read from, which only the team can get. The comments in
@@ -99,7 +99,7 @@ Its parts, checks and one picture are sent, and the files it's read from, which 
 
 ### Versions
 
-Studio keeps a robot's files, so a team needs no repository. Each publish makes a version, and every one is kept until
+Aster keeps a robot's files, so a team needs no repository. Each publish makes a version, and every one is kept until
 someone deletes it. Major work goes in a [proposal](#proposals) first. For anything else on a robot that's there:
 
 1. `robot pull <robot> --out <folder>` writes its files, and answers which `file` is the robot. Pull again before each new piece
@@ -225,7 +225,7 @@ Comments are kept in `NAME.comments/` beside `NAME.assembly.json`. Commit them w
 
 ### On a hosted robot
 
-A robot in Studio has its own comments, which its team writes there, often from a phone. They aren't in `NAME.comments/`, so
+A robot in Aster has its own comments, which its team writes there, often from a phone. They aren't in `NAME.comments/`, so
 look at both. `robots` says how many are open on each, and `askedAt` when the team last wrote one that waits for you.
 
 | Command                           | Does                                                                              |

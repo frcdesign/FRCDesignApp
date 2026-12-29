@@ -3,7 +3,7 @@
 FRCDesignLib and ConfigLib parts for designing robots with an AI agent: find a part, and get its STEP file, part number,
 mass and mate connectors. Then put parts together in an assembly file, which it checks for problems, such as screws that
 don't fit, and shows in 3D in your browser. It runs on your computer, with no Onshape account.
-You only sign in to show a robot to your team in FRCDesignApp Studio, and answer their comments there.
+You only sign in to show a robot to your team in Aster, FRCDesignApp's site for robot designs, and answer their comments there.
 
 FIRST is about students learning, so it tells your agent to teach: to explain why, to give you ways to go rather than pick one
 for you, and to answer the questions you leave on a design. Ask it "why?" as often as you like.
@@ -37,7 +37,7 @@ folder, usually `.agents/skills` in your project.
 Then ask for a part, like "get me a 1/2 in hex bearing from WCP", or for a mechanism, like "design an intake roller and
 show it to me".
 
-To have your agent answer your team's comments on a robot in Studio as they come, ask it to "listen for comments on our robot".
+To have your agent answer your team's comments on a robot in Aster as they come, ask it to "listen for comments on our robot".
 
 ## Changing it
 

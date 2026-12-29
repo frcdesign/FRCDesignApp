@@ -1,0 +1,1423 @@
+import { env as bindings } from "cloudflare:workers";
+import { eq } from "drizzle-orm";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    createTestApp,
+    jsonRequest,
+    loggedEvents
+} from "../../../__test_utils__";
+import { getDb } from "../../db/client";
+import { teamMembers, teams } from "../../db/schema";
+import { EventType } from "../analytics/usage";
+import { AccessLevel } from "../auth/access-level";
+import { Program, TeamRole } from "../teams/contract";
+import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
+import { agentKeys } from "../agents/schema";
+import {
+    type AgentRobotsOut,
+    exampleFilePath,
+    EXAMPLES_PATH,
+    type ComparedVersionsOut,
+    type MissingFilesOut,
+    type NewProposalIn,
+    type NewProposalOut,
+    type PublishIn,
+    type DesignCommentsOut,
+    type DesignManifest,
+    type DesignOut,
+    type DesignProposalsOut,
+    type DesignsOut,
+    type DesignVersion,
+    type DesignVersionOut,
+    type DesignVersionsOut,
+    type UploadKeyOut
+} from "./contract";
+import { listComments } from "./comments";
+import { filesOf, listFiles } from "./files";
+import { designCommentMessages, designs } from "./schema";
+
+/** The app's static files, by path; any other is answered with `index.html`. */
+const assets: Record<string, Response> = {};
+const env = {
+    ...bindings,
+    ASSETS: {
+        fetch: (url: URL) =>
+            Promise.resolve(
+                assets[url.pathname]?.clone() ??
+                    new Response("<html>", {
+                        headers: { "Content-Type": "text/html" }
+                    })
+            )
+    } as unknown as Fetcher
+};
+const db = getDb(env.DB);
+const TEAM = "team-a";
+const PICTURE = new Uint8Array([137, 80, 78, 71]);
+
+const as = (userId: string) => createTestApp({ userId });
+
+async function seedTeam(id: string, members: Record<string, TeamRole>) {
+    const now = new Date();
+    await db.insert(teams).values({
+        id,
+        program: Program.FRC,
+        number: 10553,
+        registeredBy: "admin",
+        registeredAt: now
+    });
+    await db.insert(teamMembers).values(
+        Object.entries(members).map(([userId, role]) => ({
+            teamId: id,
+            userId,
+            role,
+            joinedAt: now,
+            lastSeenAt: now
+        }))
+    );
+}
+
+async function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+    const response = await as(userId).request(
+        "/api/designs",
+        jsonRequest("POST", { teamId, name: "Robot" }),
+        env
+    );
+    expect(response.status).toBe(200);
+    return response.json();
+}
+
+async function hashOf(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return [...new Uint8Array(digest)]
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function upload(
+    key: string,
+    method: string,
+    path: string,
+    body: BodyInit,
+    headers: Record<string, string> = { "Content-Type": "application/json" }
+) {
+    return as("nobody").request(
+        `/api/aster-upload/${path}`,
+        {
+            method,
+            body,
+            headers: { ...headers, Authorization: `Bearer ${key}` }
+        },
+        env
+    );
+}
+
+async function send(
+    key: string,
+    bytes: Uint8Array<ArrayBuffer>
+): Promise<string> {
+    const hash = await hashOf(bytes);
+    const response = await upload(key, "PUT", `files/${hash}`, bytes, {
+        "Content-Length": String(bytes.length)
+    });
+    expect(response.status).toBe(204);
+    return hash;
+}
+
+const bytesOf = (text: string) => new TextEncoder().encode(text);
+
+/** Sent with its key, so over whatever is there unless a base is given. */
+async function publish(
+    key: string,
+    scene = "scene",
+    about: Partial<PublishIn> = {}
+): Promise<DesignManifest> {
+    const { manifest, response } = await tryPublish(key, scene, about);
+    expect(response.status).toBe(200);
+    return manifest;
+}
+
+async function tryPublish(
+    key: string,
+    scene: string,
+    about: Partial<PublishIn>
+) {
+    const manifest: DesignManifest = {
+        documents: [
+            {
+                file: "Robot.yaml",
+                name: "Robot",
+                scene: await send(key, bytesOf(scene)),
+                report: await send(key, bytesOf("report"))
+            }
+        ],
+        packs: [await send(key, bytesOf(`${scene} meshes`))],
+        picture: await send(key, PICTURE),
+        parts: 3,
+        massGrams: 1200,
+        isMassPartial: false,
+        units: "in"
+    };
+    const source = {
+        top: "Robot.yaml",
+        files: { "Robot.yaml": await send(key, bytesOf(`${scene} design`)) }
+    };
+    const response = await upload(
+        key,
+        "POST",
+        "publish",
+        JSON.stringify({ ...manifest, source, ...about } satisfies PublishIn)
+    );
+    return { manifest, response };
+}
+
+const status = async (userId: string, path: string) =>
+    (await as(userId).request(`/api${path}`, {}, env)).status;
+
+const settings = (userId: string, id: string, body: object) =>
+    as(userId).request(
+        `/api/designs/${id}/settings`,
+        jsonRequest("POST", body),
+        env
+    );
+
+const post = (userId: string, path: string, body: object) =>
+    as(userId).request(`/api${path}`, jsonRequest("POST", body), env);
+
+beforeEach(async () => {
+    await seedTeam(TEAM, {
+        admin: TeamRole.ADMIN,
+        maker: TeamRole.MEMBER,
+        member: TeamRole.MEMBER
+    });
+});
+
+describe("a robot", () => {
+    it("is only made by someone on the team it's for", async () => {
+        const response = await as("outsider").request(
+            "/api/designs",
+            jsonRequest("POST", { teamId: TEAM, name: "Robot" }),
+            env
+        );
+        expect(response.status).toBe(403);
+        expect(await db.select().from(designs)).toHaveLength(0);
+    });
+
+    it("is only for somebody signed in, even a public one", async () => {
+        const { id, uploadKey } = await create();
+        const { documents, packs, picture } = await publish(uploadKey);
+        await settings("maker", id, { isPublic: true });
+        const app = createTestApp({ signedIn: false, isAuthenticated: false });
+        for (const path of [
+            `/designs/${id}`,
+            `/designs/${id}/files/${documents[0].scene}`,
+            `/designs/${id}/packs/${packs![0]}`,
+            `/designs/${id}/picture/${picture}`,
+            `/designs/${id}/comments`
+        ]) {
+            const response = await app.request(`/api${path}`, {}, env);
+            expect(response.status).toBe(401);
+        }
+        const listed = await app.request("/api/designs", {}, env);
+        expect(await listed.json()).toEqual({
+            mine: [],
+            shared: [],
+            examples: []
+        });
+    });
+
+    it("is private to its team until it's shared", async () => {
+        const { id, uploadKey } = await create();
+        const { documents, packs, picture } = await publish(uploadKey);
+        const paths = [
+            `/designs/${id}`,
+            `/designs/${id}/files/${documents[0].scene}`,
+            `/designs/${id}/packs/${packs![0]}`,
+            `/designs/${id}/picture/${picture}`
+        ];
+        for (const path of paths) {
+            expect(await status("member", path)).toBe(200);
+            expect(await status("outsider", path)).toBe(404);
+        }
+        await settings("maker", id, { isPublic: true });
+        for (const path of paths) {
+            expect(await status("outsider", path)).toBe(200);
+        }
+        await settings("maker", id, { isPublic: false });
+        for (const path of paths) {
+            expect(await status("outsider", path)).toBe(404);
+        }
+    });
+
+    it("opens with its link, until the link is replaced", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const linkOf = async (link: "new" | "none") => {
+            const response = await settings("maker", id, { link });
+            const out: DesignOut = await response.json();
+            return out.manage?.linkToken;
+        };
+        const first = await linkOf("new");
+        expect(await status("outsider", `/designs/${id}?link=${first}`)).toBe(
+            200
+        );
+        expect(await status("outsider", `/designs/${id}?link=wrong`)).toBe(404);
+
+        const second = await linkOf("new");
+        expect(await status("outsider", `/designs/${id}?link=${first}`)).toBe(
+            404
+        );
+        await linkOf("none");
+        for (const path of [`?link=${second}`, "?link=", ""]) {
+            expect(await status("outsider", `/designs/${id}${path}`)).toBe(404);
+        }
+    });
+
+    it("lists a team's own, and others' only while public", async () => {
+        const { id, uploadKey } = await create();
+        const listFor = async (userId: string): Promise<DesignsOut> =>
+            (await as(userId).request("/api/designs", {}, env)).json();
+        const ids = (list: { id: string }[]) => list.map((each) => each.id);
+
+        await settings("maker", id, { isPublic: true, link: "new" });
+        // Nothing to look at yet
+        expect((await listFor("outsider")).shared).toEqual([]);
+        await publish(uploadKey);
+        expect(ids((await listFor("outsider")).shared)).toEqual([id]);
+        expect(JSON.stringify(await listFor("outsider"))).not.toContain("link");
+        const own = await listFor("member");
+        expect(ids(own.mine)).toEqual([id]);
+        expect(own.shared).toEqual([]);
+
+        await settings("maker", id, { isPublic: false });
+        expect((await listFor("outsider")).shared).toEqual([]);
+    });
+
+    it("is changed only by whoever made it and the team's admins", async () => {
+        const { id } = await create();
+        await settings("maker", id, { isPublic: true, link: "new" });
+        for (const userId of ["member", "outsider"]) {
+            const seen: DesignOut = await (
+                await as(userId).request(`/api/designs/${id}`, {}, env)
+            ).json();
+            expect(seen.manage).toBeUndefined();
+            const responses = [
+                await settings(userId, id, { name: "Theirs" }),
+                await as(userId).request(
+                    `/api/designs/${id}/upload-key`,
+                    { method: "POST" },
+                    env
+                ),
+                await as(userId).request(
+                    `/api/designs/${id}`,
+                    { method: "DELETE" },
+                    env
+                )
+            ];
+            for (const response of responses) {
+                expect(response.status).toBe(403);
+            }
+        }
+        expect((await settings("admin", id, { name: "Ours" })).status).toBe(
+            200
+        );
+        await db.delete(teamMembers).where(eq(teamMembers.userId, "maker"));
+        expect((await settings("maker", id, { name: "Mine" })).status).toBe(
+            403
+        );
+    });
+
+    it("counts an opening for its team only from its members", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await settings("maker", id, { isPublic: true });
+        await status("member", `/designs/${id}`);
+        await status("outsider", `/designs/${id}`);
+        const events = loggedEvents().map(({ type, userId, teamId }) => [
+            type,
+            userId,
+            teamId
+        ]);
+        expect(events).toEqual([
+            [EventType.ASTER_PUBLISH, "maker", TEAM],
+            [EventType.ASTER_OPEN, "member", TEAM],
+            [EventType.ASTER_OPEN, "outsider", null]
+        ]);
+    });
+});
+
+describe("publishing", () => {
+    it("takes only the robot's own key, which a new one replaces", async () => {
+        const first = await create();
+        const other = await create();
+        await publish(first.uploadKey);
+        const rows = await db.select().from(designs);
+        expect(rows.find(({ id }) => id === other.id)?.manifest).toBeNull();
+        expect((await listFiles(env.BLOB, other.id)).size).toBe(0);
+        expect(JSON.stringify(rows)).not.toContain(first.uploadKey);
+
+        const renewed: UploadKeyOut = await (
+            await as("admin").request(
+                `/api/designs/${first.id}/upload-key`,
+                { method: "POST" },
+                env
+            )
+        ).json();
+        const body = JSON.stringify({ files: [] });
+        for (const key of [first.uploadKey, "wrong", first.id]) {
+            const response = await upload(key, "POST", "missing", body);
+            expect(response.status).toBe(401);
+        }
+        await publish(renewed.uploadKey);
+    });
+
+    it("asks only for the files it lacks", async () => {
+        const { uploadKey } = await create();
+        const { documents } = await publish(uploadKey);
+        const other = await hashOf(bytesOf("other"));
+        const response = await upload(
+            uploadKey,
+            "POST",
+            "missing",
+            JSON.stringify({ files: [documents[0].scene, other] })
+        );
+        const out: MissingFilesOut = await response.json();
+        expect(out.missing).toEqual([other]);
+    });
+
+    it("refuses a robot whose files aren't all there, and keeps the last", async () => {
+        const { id, uploadKey } = await create();
+        const manifest = await publish(uploadKey);
+        const response = await upload(
+            uploadKey,
+            "POST",
+            "publish",
+            JSON.stringify({
+                ...manifest,
+                source: await sourceOf(id),
+                packs: ["0".repeat(64)]
+            })
+        );
+        expect(response.status).toBe(409);
+        const [row] = await db.select().from(designs).where(eq(designs.id, id));
+        expect(row.manifest).toEqual(manifest);
+    });
+
+    it("refuses a file that isn't what it's named for", async () => {
+        const { id, uploadKey } = await create();
+        const bytes = bytesOf("one");
+        const response = await upload(
+            uploadKey,
+            "PUT",
+            `files/${await hashOf(bytesOf("two"))}`,
+            bytes,
+            { "Content-Length": String(bytes.length) }
+        );
+        expect(response.ok).toBe(false);
+        expect((await listFiles(env.BLOB, id)).size).toBe(0);
+    });
+
+    it("shows what it replaced to the team alone", async () => {
+        const { id, uploadKey } = await create();
+        await settings("maker", id, { isPublic: true });
+        const old = await publish(uploadKey, "old");
+        const now = await publish(uploadKey, "new");
+        const paths = (each: DesignManifest) => [
+            `/designs/${id}/files/${each.documents[0].scene}`,
+            `/designs/${id}/packs/${each.packs![0]}`
+        ];
+        for (const path of paths(old)) {
+            expect(await status("member", path)).toBe(200);
+            expect(await status("outsider", path)).toBe(404);
+        }
+        for (const path of paths(now)) {
+            expect(await status("outsider", path)).toBe(200);
+        }
+        expect(await status("outsider", `/designs/${id}/versions`)).toBe(403);
+        const other = await create("admin");
+        expect(
+            await status("member", paths(old)[0].replace(id, other.id))
+        ).toBe(404);
+    });
+
+    it("gives the team two versions to compare, with why the newer was made", async () => {
+        const { id, uploadKey } = await create();
+        const old = await publish(uploadKey, "old");
+        const note = "Lowered the arm so it clears";
+        const now = await publish(uploadKey, "new", { note });
+        const path = `/designs/${id}/compare?from=1&to=2`;
+        const response = await as("member").request(`/api${path}`, {}, env);
+        expect(await response.json()).toEqual({
+            from: {
+                number: 1,
+                at: expect.any(String),
+                document: old.documents[0]
+            },
+            to: {
+                number: 2,
+                at: expect.any(String),
+                note,
+                document: now.documents[0]
+            }
+        } satisfies ComparedVersionsOut);
+        expect(loggedEvents().map(({ type }) => type)).toContain(
+            EventType.ASTER_COMPARE
+        );
+        await settings("maker", id, { isPublic: true });
+        expect(await status("outsider", path)).toBe(403);
+        expect(await status("member", path.replace("to=2", "to=3"))).toBe(404);
+        expect(await status("member", `/designs/${id}/compare`)).toBe(400);
+        const shownTo = async (userId: string) => {
+            const shown: DesignOut = await (
+                await as(userId).request(`/api/designs/${id}`, {}, env)
+            ).json();
+            return shown.version;
+        };
+        expect(await shownTo("member")).toBe(2);
+        expect(await shownTo("outsider")).toBeUndefined();
+    });
+
+    it("leaves no files behind a deleted robot, and none of another's gone", async () => {
+        const { id, uploadKey } = await create();
+        const other = await create();
+        await publish(uploadKey);
+        await publish(other.uploadKey);
+        const response = await as("maker").request(
+            `/api/designs/${id}`,
+            { method: "DELETE" },
+            env
+        );
+        expect(response.status).toBe(204);
+        expect((await listFiles(env.BLOB, id)).size).toBe(0);
+        expect((await listFiles(env.BLOB, other.id)).size).toBe(5);
+    });
+});
+
+async function versionsOf(id: string): Promise<DesignVersion[]> {
+    const response = await as("member").request(
+        `/api/designs/${id}/versions`,
+        {},
+        env
+    );
+    const { versions }: DesignVersionsOut = await response.json();
+    return versions;
+}
+
+async function versionOf(
+    id: string,
+    number: number
+): Promise<DesignVersionOut> {
+    const response = await as("member").request(
+        `/api/designs/${id}/versions/${number}`,
+        {},
+        env
+    );
+    return response.json();
+}
+
+const sourceOf = async (id: string) =>
+    (await versionOf(id, (await versionsOf(id))[0].number)).source!;
+
+describe("versions", () => {
+    const change = (
+        userId: string,
+        method: string,
+        id: string,
+        number: number,
+        body: object = {}
+    ) =>
+        as(userId).request(
+            `/api/designs/${id}/versions/${number}`,
+            jsonRequest(method, body),
+            env
+        );
+
+    it("are made by each publish, and are the team's alone with their files", async () => {
+        const { id, uploadKey } = await create();
+        await settings("maker", id, { isPublic: true });
+        await publish(uploadKey, "one");
+        await publish(uploadKey, "two", { name: "Week 1" });
+        const versions = await versionsOf(id);
+        expect(versions.map(({ number, name }) => [number, name])).toEqual([
+            [2, "Week 1"],
+            [1, undefined]
+        ]);
+        const { source } = await versionOf(id, 2);
+        for (const path of [
+            `/designs/${id}/versions`,
+            `/designs/${id}/versions/1`
+        ]) {
+            expect(await status("outsider", path)).toBe(403);
+        }
+        // Its design isn't public, though it is
+        const path = `/designs/${id}/files/${source!.files["Robot.yaml"]}`;
+        expect(await status("member", path)).toBe(200);
+        expect(await status("outsider", path)).toBe(404);
+        const seen = await as("outsider").request(
+            `/api/designs/${id}`,
+            {},
+            env
+        );
+        expect(await seen.text()).not.toContain("source");
+    });
+
+    it("refuse what was made from an older one, unless the files are the same", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey, "one", { base: 0 });
+        await publish(uploadKey, "two", { base: 1 });
+        for (const base of [0, 1]) {
+            const { response } = await tryPublish(uploadKey, "late", { base });
+            expect(response.status).toBe(409);
+            const asked = JSON.stringify({ files: [], base });
+            const early = await upload(uploadKey, "POST", "missing", asked);
+            expect(early.status).toBe(409);
+        }
+        expect(await versionsOf(id)).toHaveLength(2);
+        // Saving the newest under a name changes nothing in it
+        await post("maker", `/designs/${id}/versions`, { name: "Week 1" });
+        await publish(uploadKey, "three", { base: 2 });
+        expect(await versionsOf(id)).toHaveLength(4);
+    });
+
+    it("keep one of two made at once", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey, "one");
+        const results = await Promise.all(
+            ["two", "three"].map((scene) =>
+                tryPublish(uploadKey, scene, { base: 1 })
+            )
+        );
+        const kept = results.filter(({ response }) => response.ok);
+        expect(kept).toHaveLength(1);
+        const [row] = await db.select().from(designs).where(eq(designs.id, id));
+        expect(row.manifest).toEqual(kept[0].manifest);
+    });
+
+    it("bring an earlier one back as the newest, and lose none", async () => {
+        const { id, uploadKey } = await create();
+        const first = await publish(uploadKey, "one", { name: "Week 1" });
+        await publish(uploadKey, "two");
+        await post("maker", `/designs/${id}/versions`, { from: 1 });
+        expect(
+            (await versionsOf(id)).map(({ number, name }) => [number, name])
+        ).toEqual([
+            [3, "Week 1"],
+            [2, undefined],
+            [1, "Week 1"]
+        ]);
+        const now: DesignOut = await (
+            await as("member").request(`/api/designs/${id}`, {}, env)
+        ).json();
+        expect(now.documents).toEqual(first.documents);
+        expect((await versionOf(id, 3)).source).toEqual(
+            (await versionOf(id, 1)).source
+        );
+    });
+
+    it("are changed only by the robot's managers, and never the newest deleted", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey, "one");
+        await publish(uploadKey, "two");
+        for (const [method, body] of [
+            ["PUT", { name: "Theirs" }],
+            ["DELETE", {}]
+        ] as const) {
+            const { status } = await change("member", method, id, 1, body);
+            expect(status).toBe(403);
+        }
+        const path = `/designs/${id}/versions`;
+        expect((await post("member", path, {})).status).toBe(403);
+        expect((await change("maker", "DELETE", id, 2)).status).toBe(409);
+        expect((await change("maker", "DELETE", id, 9)).status).toBe(404);
+        await change("admin", "PUT", id, 1, { name: "Week 1" });
+        expect((await versionsOf(id))[1].name).toBe("Week 1");
+    });
+
+    it("take their files with them, but for those another needs", async () => {
+        const { id, uploadKey } = await create();
+        const old = await publish(uploadKey, "one");
+        const now = await publish(uploadKey, "two");
+        const { source } = await versionOf(id, 1);
+        await change("maker", "DELETE", id, 1);
+        // Kept for a while, in case a publish under way counts on them
+        vi.useFakeTimers({ now: Date.now() + 2 * 3_600_000, toFake: ["Date"] });
+        await upload(uploadKey, "POST", "missing", '{"files":[]}');
+        vi.useRealTimers();
+        const left = [...(await listFiles(env.BLOB, id)).keys()];
+        expect(left).toHaveLength(5);
+        expect(left).toEqual(expect.arrayContaining([...filesOf(now)]));
+        for (const gone of [
+            old.documents[0].scene,
+            ...Object.values(source!.files)
+        ]) {
+            expect(left).not.toContain(gone);
+        }
+    });
+
+    it("refuse a design file that would leave its folder", async () => {
+        const { uploadKey } = await create();
+        const hash = "a".repeat(64);
+        for (const path of ["../a", "/a", "a/../../b", "C:\\a", "a//b", ""]) {
+            const source = { top: path, files: { [path]: hash } };
+            const { response } = await tryPublish(uploadKey, "one", { source });
+            expect(response.status).toBe(400);
+        }
+    });
+});
+
+const PNG = btoa("\x89PNG\r\n\x1a\nrest");
+
+async function commentsFor(userId: string, id: string) {
+    const response = await as(userId).request(
+        `/api/designs/${id}/comments`,
+        {},
+        env
+    );
+    const { comments }: DesignCommentsOut = await response.json();
+    return comments;
+}
+
+describe("comments", () => {
+    const comment = { file: "Robot.yaml", text: "Move it", parts: ["Plate"] };
+
+    it("are read and written by the robot's team alone, however it's shared", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const path = `/designs/${id}/comments`;
+        const added = await post("member", path, { ...comment, picture: PNG });
+        expect(added.status).toBe(200);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const paths = [path, `${path}/${commentId}/picture`];
+        for (const each of paths) {
+            expect(await status("maker", each)).toBe(200);
+            expect(await status("outsider", each)).toBe(404);
+        }
+        await settings("maker", id, { isPublic: true });
+        for (const each of paths) {
+            expect(await status("outsider", each)).toBe(403);
+        }
+        for (const [each, body] of [
+            [path, comment],
+            [`${path}/${commentId}`, { text: "No" }]
+        ] as const) {
+            expect((await post("outsider", each, body)).status).toBe(403);
+        }
+        const seen = async (userId: string): Promise<DesignOut> =>
+            (await as(userId).request(`/api/designs/${id}`, {}, env)).json();
+        expect((await seen("member")).canComment).toBe(true);
+        expect((await seen("outsider")).canComment).toBe(false);
+    });
+
+    it("keep their replies, and a robot's stay with it as it's published again", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const path = `/designs/${id}/comments`;
+        const about = { drawnOn: ["Arm"], pin: [1, 2, 3], pose: "up" };
+        await post("member", path, { ...comment, ...about, picture: PNG });
+        await post("member", path, { ...comment, text: "Second" });
+        const [{ id: first }] = await commentsFor("member", id);
+        await post("maker", `${path}/${first}`, { text: "Done" });
+        await post("maker", `${path}/${first}`, { status: "resolved" });
+        await publish(uploadKey, "changed");
+        const comments = await commentsFor("member", id);
+        expect(comments).toMatchObject([
+            {
+                ...about,
+                file: "Robot.yaml",
+                parts: ["Plate"],
+                status: "resolved",
+                hasPicture: true,
+                messages: [
+                    { by: "team", text: "Move it" },
+                    { by: "team", text: "Done" }
+                ]
+            },
+            { status: "open", hasPicture: false, messages: [{}] }
+        ]);
+        expect(JSON.stringify(comments)).not.toContain("member");
+        const picture = await as("member").request(
+            `/api${path}/${first}/picture`,
+            {},
+            env
+        );
+        expect(btoa(String.fromCharCode(...(await picture.bytes())))).toBe(PNG);
+    });
+
+    it("are under the name of whoever wrote them, even before it was known, but not to an agent", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const path = `/designs/${id}/comments`;
+        const names = async () =>
+            (await commentsFor("maker", id))[0].messages.map(
+                ({ name }) => name
+            );
+        await post("member", path, comment);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        await post("maker", `${path}/${commentId}`, { text: "Done" });
+        expect(await names()).toEqual([undefined, undefined]);
+        for (const userName of ["Sam Lee", "Sam Li"]) {
+            const app = createTestApp({ userId: "member", userName });
+            await app.request(`/api${path}`, {}, env);
+            expect(await names()).toEqual([userName, undefined]);
+        }
+        const asAgent = await listComments(db, { id, manifest: null }, "ai");
+        expect(asAgent[0].messages[0].name).toBeUndefined();
+    });
+
+    it("are refused on what isn't there, and one robot's aren't another's", async () => {
+        const { id, uploadKey } = await create();
+        const other = await create();
+        await publish(uploadKey);
+        await publish(other.uploadKey);
+        const path = `/designs/${id}/comments`;
+        await post("member", path, comment);
+        const [{ id: commentId }] = await commentsFor("member", id);
+        for (const [to, body, answer] of [
+            [path, { ...comment, file: "Other.yaml" }, 409],
+            [path, { ...comment, text: " " }, 400],
+            [path, { ...comment, picture: btoa("<svg>") }, 400],
+            [path, { ...comment, parts: ["x".repeat(200_000)] }, 400],
+            [`/designs/${other.id}/comments/${commentId}`, { text: "a" }, 404]
+        ] as const) {
+            expect((await post("member", to, body)).status).toBe(answer);
+        }
+        expect(await commentsFor("member", id)).toHaveLength(1);
+        expect(await commentsFor("member", other.id)).toEqual([]);
+    });
+
+    it("go with a deleted robot, and leave another's", async () => {
+        const robots = [await create(), await create()];
+        for (const { id, uploadKey } of robots) {
+            await publish(uploadKey);
+            const path = `/designs/${id}/comments`;
+            await post("member", path, { ...comment, picture: PNG });
+        }
+        await as("maker").request(
+            `/api/designs/${robots[0].id}`,
+            { method: "DELETE" },
+            env
+        );
+        const { objects } = await env.BLOB.list({ prefix: "aster-comments/" });
+        expect(objects).toHaveLength(1);
+        expect(objects[0].key).toContain(robots[1].id);
+        expect(await db.select().from(designCommentMessages)).toHaveLength(1);
+    });
+});
+
+describe("an AI agent", () => {
+    const connect = async (userId: string, key: string) =>
+        (
+            await post(userId, "/agents", {
+                keyHash: await hashOf(bytesOf(key)),
+                name: "Laptop"
+            })
+        ).status;
+    /** With no session behind it, as from a command. */
+    const ask = (key: string, path: string, init: RequestInit = {}) =>
+        createTestApp({ signedIn: false, userId: "nobody" }).request(
+            `/api/${path}`,
+            {
+                ...init,
+                headers: { ...init.headers, Authorization: `Bearer ${key}` }
+            },
+            env
+        );
+    const robotsOf = async (key: string): Promise<AgentRobotsOut> =>
+        (await ask(key, "agent/robots")).json();
+
+    it("acts for whoever connected it, until they disconnect it", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        expect((await ask("key", "agent/robots")).status).toBe(401);
+        expect(await connect("member", "key")).toBe(204);
+        await connect("outsider", "theirs");
+        await post("maker", `/designs/${id}/comments`, {
+            file: "Robot.yaml",
+            text: "Why?",
+            parts: []
+        });
+        expect((await robotsOf("key")).robots).toMatchObject([
+            { id, isPublished: true, openComments: 1 }
+        ]);
+        expect((await robotsOf("theirs")).robots).toEqual([]);
+        expect(
+            (await ask("theirs", `agent/robots/${id}/comments`)).status
+        ).toBe(404);
+
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const reply = jsonRequest("POST", { text: "So", status: "resolved" });
+        await ask("key", `agent/robots/${id}/comments/${commentId}`, reply);
+        const [{ status: now, messages }] = await commentsFor("maker", id);
+        expect(now).toBe("resolved");
+        expect(messages.map(({ by }) => by)).toEqual(["team", "ai"]);
+
+        const agentsOf = async (userId: string): Promise<AgentsOut> =>
+            (await as(userId).request("/api/agents", {}, env)).json();
+        const [agent] = (await agentsOf("member")).agents;
+        const disconnect = (userId: string) =>
+            as(userId).request(
+                `/api/agents/${agent.id}`,
+                { method: "DELETE" },
+                env
+            );
+        await disconnect("outsider");
+        expect((await ask("key", "agent/robots")).status).toBe(200);
+        await disconnect("member");
+        expect((await ask("key", "agent/robots")).status).toBe(401);
+    });
+
+    it("is told what waits for it, and leaves a question to whoever asked", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        const path = `/designs/${id}/comments`;
+        const about = { file: "Robot.yaml", text: "Why?", parts: ["Plate"] };
+        const askedAt = async () => (await robotsOf("key")).robots[0].askedAt;
+        expect(await askedAt()).toBeUndefined();
+        await post("maker", path, { ...about, type: "question" });
+        const [{ id: commentId, type, messages }] = await commentsFor(
+            "maker",
+            id
+        );
+        expect(type).toBe("question");
+        expect(await askedAt()).toBe(messages[0].at);
+
+        const answer = (body: object) =>
+            ask(
+                "key",
+                `agent${path.replace("designs", "robots")}/${commentId}`,
+                jsonRequest("POST", body)
+            );
+        const extras = { parts: ["Plate"], options: ["Thicker", "Ribbed"] };
+        const resolving = { text: "It bends", status: "resolved" };
+        expect((await answer(resolving)).status).toBe(409);
+        expect((await answer({ ...extras, text: "It bends" })).status).toBe(
+            200
+        );
+        expect(await askedAt()).toBeUndefined();
+        await publish(uploadKey, "changed");
+        await post("maker", `${path}/${commentId}`, { text: "Option 1" });
+        expect(await askedAt()).toBeDefined();
+        const [answered] = await commentsFor("maker", id);
+        expect(answered.status).toBe("open");
+        expect(answered.messages).toMatchObject([
+            { by: "team", version: 1 },
+            { by: "ai", version: 1, ...extras },
+            { by: "team", version: 2 }
+        ]);
+        await post("maker", `${path}/${commentId}`, { status: "resolved" });
+        expect(await askedAt()).toBeUndefined();
+    });
+
+    it("reaches nothing but its own routes", async () => {
+        const { id } = await create();
+        await connect("admin", "key");
+        for (const [method, path] of [
+            ["GET", `designs/${id}`],
+            ["GET", `designs/${id}/comments`],
+            ["DELETE", `designs/${id}`],
+            ["GET", "agents"]
+        ]) {
+            expect((await ask("key", path, { method })).status).toBe(401);
+        }
+        // Answered as it would be to anyone signed out
+        const list = await ask("key", "designs");
+        expect(await list.json()).toMatchObject({ mine: [], shared: [] });
+    });
+
+    it("publishes only a robot its person can change", async () => {
+        const { id, uploadKey } = await create();
+        const other = await create("admin");
+        const manifest = await publish(uploadKey);
+        const source = await sourceOf(id);
+        await connect("maker", "key");
+        const send = (robot: string) =>
+            ask(
+                "key",
+                `aster-upload/publish?robot=${robot}`,
+                jsonRequest("POST", { ...manifest, source, parts: 4 })
+            );
+        expect((await send(id)).status).toBe(200);
+        expect((await send(other.id)).status).toBe(403);
+        const [row] = await db.select().from(designs).where(eq(designs.id, id));
+        expect(row.manifest?.parts).toBe(4);
+        // A robot's own key can't name another
+        const named = await upload(
+            uploadKey,
+            "POST",
+            `publish?robot=${other.id}`,
+            JSON.stringify({ ...manifest, source })
+        );
+        expect(named.status).toBe(401);
+    });
+
+    it("sees the versions of its person's robots, and changes those they can", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("maker", "key");
+        await connect("member", "theirs");
+        const path = `agent/robots/${id}/versions`;
+        const save = jsonRequest("POST", { name: "Week 1" });
+        expect((await ask("theirs", path)).status).toBe(200);
+        expect((await ask("theirs", path, save)).status).toBe(403);
+        expect((await ask("key", path, save)).status).toBe(200);
+        expect((await versionsOf(id))[0].name).toBe("Week 1");
+        const { files } = await sourceOf(id);
+        const file = `agent/robots/${id}/files/${files["Robot.yaml"]}`;
+        expect((await ask("theirs", file)).status).toBe(200);
+    });
+
+    it("stops working once it's long unused, and can be connected again", async () => {
+        await connect("member", "key");
+        const old = new Date(Date.now() - (AGENT_KEY_DAYS + 1) * 86_400_000);
+        await db.update(agentKeys).set({ lastUsedAt: old });
+        expect((await ask("key", "agent/robots")).status).toBe(401);
+        expect(await connect("member", "key")).toBe(204);
+        expect((await ask("key", "agent/robots")).status).toBe(200);
+        expect(await connect("outsider", "key")).toBe(409);
+        expect(
+            (await ask("key", "agent/key", { method: "DELETE" })).status
+        ).toBe(204);
+        expect(await db.select().from(agentKeys)).toEqual([]);
+    });
+});
+
+describe("proposals", () => {
+    const KEY = "agent-key";
+    /** As the agent of whoever it's connected by. */
+    const ask = (path: string, init: RequestInit = {}) =>
+        createTestApp({ signedIn: false, userId: "nobody" }).request(
+            `/api/${path}`,
+            {
+                ...init,
+                headers: { ...init.headers, Authorization: `Bearer ${KEY}` }
+            },
+            env
+        );
+    const connect = async (userId: string) =>
+        post(userId, "/agents", {
+            keyHash: await hashOf(bytesOf(KEY)),
+            name: "Laptop"
+        });
+    const propose = async (
+        robot: string,
+        about: Partial<NewProposalIn> = {}
+    ): Promise<string> => {
+        const response = await ask(
+            `agent/robots/${robot}/proposals`,
+            jsonRequest("POST", {
+                name: "Climber",
+                description: "Hangs from the cage",
+                ...about
+            })
+        );
+        expect(response.status).toBe(200);
+        return (await response.json<NewProposalOut>()).id;
+    };
+    /** Publishes to a proposal as an agent does, and answers the status. */
+    const model = async (
+        id: string,
+        scene: string,
+        about: Partial<PublishIn> = {}
+    ): Promise<number> => {
+        const put = async (text: string) => {
+            const bytes = bytesOf(text);
+            const hash = await hashOf(bytes);
+            await ask(`aster-upload/files/${hash}?robot=${id}`, {
+                method: "PUT",
+                body: bytes,
+                headers: { "Content-Length": String(bytes.length) }
+            });
+            return hash;
+        };
+        const publish: PublishIn = {
+            documents: [
+                {
+                    file: "Robot.yaml",
+                    name: "Robot",
+                    scene: await put(scene),
+                    report: await put("report")
+                }
+            ],
+            picture: await put("picture"),
+            parts: 4,
+            mockups: 1,
+            massGrams: 1500,
+            isMassPartial: false,
+            units: "in",
+            source: {
+                top: "Robot.yaml",
+                files: { "Robot.yaml": await put(`${scene} design`) }
+            },
+            ...about
+        };
+        const path = `aster-upload/publish?robot=${id}`;
+        return (await ask(path, jsonRequest("POST", publish))).status;
+    };
+    const see = async <T = DesignOut>(path: string, userId = "member") =>
+        (await as(userId).request(`/api/designs/${path}`, {}, env)).json<T>();
+    const merge = async (userId: string, id: string) =>
+        (await post(userId, `/designs/${id}/proposal/merge`, {})).status;
+    const decide = async (id: string, status: string) =>
+        (await post("member", `/designs/${id}/proposal/status`, { status }))
+            .status;
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    /** A published robot, and a member's agent, who can't change it. */
+    const setUp = async () => {
+        const robot = await create();
+        await publish(robot.uploadKey, "one");
+        await connect("member");
+        return robot;
+    };
+
+    it("leave the robot as it is until a manager merges them, which only a person can", async () => {
+        const { id: robot } = await setUp();
+        const id = await propose(robot);
+        const before = await see(robot);
+        expect(await merge("maker", id)).toBe(409);
+        expect(await model(id, "climber", { base: 1 })).toBe(200);
+        expect(await see(robot)).toEqual(before);
+        expect((await see(id)).proposal).toMatchObject({
+            robot: { id: robot, name: "Robot" },
+            status: "open",
+            isModeled: true,
+            isBlocks: true,
+            isBehind: false,
+            canMerge: false
+        });
+
+        expect(await merge("member", id)).toBe(403);
+        expect(
+            (await ask(`agent/robots/${id}/proposal/merge`, { method: "POST" }))
+                .status
+        ).toBe(404);
+        expect(
+            (await ask(`designs/${id}/proposal/merge`, { method: "POST" }))
+                .status
+        ).toBe(401);
+        expect(await merge("maker", id)).toBe(200);
+        const merged = await see(robot);
+        expect(merged.version).toBe(2);
+        expect(merged.documents).toEqual((await see(id)).documents);
+        const { versions } = await see<DesignVersionsOut>(`${robot}/versions`);
+        expect(versions[0]).toMatchObject({
+            name: "Climber",
+            note: "Hangs from the cage"
+        });
+        expect((await see(id)).proposal).toMatchObject({
+            status: "merged",
+            mergedVersion: 2
+        });
+        // What's decided on doesn't change
+        expect(await merge("maker", id)).toBe(409);
+        expect(await decide(id, "open")).toBe(409);
+        expect(await model(id, "more")).toBe(409);
+        expect(loggedEvents().map(({ type }) => type)).toEqual(
+            expect.arrayContaining([
+                EventType.ASTER_PROPOSAL,
+                EventType.ASTER_MERGE
+            ])
+        );
+    });
+
+    it("never undo what the robot has changed since", async () => {
+        const { id: robot, uploadKey } = await setUp();
+        const id = await propose(robot);
+        await model(id, "climber");
+        await publish(uploadKey, "two");
+        expect((await see(id)).proposal?.isBehind).toBe(true);
+        expect(await merge("maker", id)).toBe(409);
+        expect(await model(id, "climber on two", { onto: 9 })).toBe(404);
+        expect(
+            await model(id, "climber on two", { onto: 2, about: "Lighter" })
+        ).toBe(200);
+        expect((await see(id)).proposal).toMatchObject({
+            base: 2,
+            isBehind: false,
+            description: "Lighter"
+        });
+        expect(await merge("maker", id)).toBe(200);
+        for (const change of [{ onto: 1 }, { about: "Lighter" }]) {
+            const { response } = await tryPublish(uploadKey, "three", change);
+            expect(response.status).toBe(400);
+        }
+    });
+
+    it("are their team's alone, and in no list of robots", async () => {
+        const { id: robot } = await setUp();
+        await settings("maker", robot, { isPublic: true });
+        const id = await propose(robot);
+        const { documents } = await see(id);
+        const scene = `/designs/${id}/files/${documents[0].scene}`;
+        for (const [path, answer] of [
+            [`/designs/${id}`, 404],
+            [scene, 404],
+            [`/designs/${robot}/proposals`, 403]
+        ] as const) {
+            expect(await status("outsider", path)).toBe(answer);
+            expect(await status("member", path)).toBe(200);
+        }
+        for (const body of [{ isPublic: true }, { link: "new" }]) {
+            expect((await settings("maker", id, body)).status).toBe(400);
+        }
+        const lists: DesignsOut = await (
+            await as("member").request("/api/designs", {}, env)
+        ).json();
+        expect(lists.mine.map((each) => each.id)).toEqual([robot]);
+        const agents = await ask("agent/robots");
+        const { robots } = await agents.json<AgentRobotsOut>();
+        expect(robots).toMatchObject([{ id: robot, proposals: [{ id }] }]);
+        expect(await decide(id, "closed")).toBe(200);
+        const later = await ask("agent/robots");
+        expect(
+            (await later.json<AgentRobotsOut>()).robots[0].proposals
+        ).toEqual([]);
+        expect(await model(id, "climber")).toBe(409);
+        expect(await decide(id, "open")).toBe(200);
+        expect(await model(id, "climber")).toBe(200);
+    });
+
+    it("are compared with the robot they were made from, unless told", async () => {
+        const { id: robot, uploadKey } = await setUp();
+        const id = await propose(robot);
+        await model(id, "climber");
+        await model(id, "smaller climber");
+        await publish(uploadKey, "two");
+        const [first] = (await see<DesignVersionOut>(`${robot}/versions/1`))
+            .documents;
+        const { from, to } = await see<ComparedVersionsOut>(`${id}/compare`);
+        expect(from.document).toEqual(first);
+        expect(to.number).toBe(3);
+        for (const { document } of [from, to]) {
+            const path = `/designs/${id}/files/${document.scene}`;
+            expect(await status("member", path)).toBe(200);
+        }
+        const revisions = await see<ComparedVersionsOut>(
+            `${id}/compare?from=2&to=3`
+        );
+        expect(revisions.from.number).toBe(2);
+        expect(await status("member", `/designs/${robot}/compare`)).toBe(400);
+    });
+
+    it("answer a comment, which merging resolves", async () => {
+        const { id: robot } = await setUp();
+        const other = await create();
+        await publish(other.uploadKey);
+        const about = { type: "proposal", detail: "blocks", parts: [] };
+        await post("member", `/designs/${robot}/comments`, {
+            ...about,
+            file: "Robot.yaml",
+            text: "Add a climber"
+        });
+        const [comment] = await commentsFor("member", robot);
+        expect(comment).toMatchObject({ ...about, status: "open" });
+        const elsewhere = await ask(
+            `agent/robots/${other.id}/proposals`,
+            jsonRequest("POST", {
+                name: "Climber",
+                description: "Hangs",
+                commentId: comment.id
+            })
+        );
+        expect(elsewhere.status).toBe(404);
+        const id = await propose(robot, { commentId: comment.id });
+        await model(id, "climber");
+        const { proposals } = await see<DesignProposalsOut>(
+            `${robot}/proposals`
+        );
+        expect(proposals).toMatchObject([{ id, commentId: comment.id }]);
+        await merge("maker", id);
+        expect((await commentsFor("member", robot))[0].status).toBe("resolved");
+    });
+
+    it("take only their own files with them, and go with their robot", async () => {
+        vi.useFakeTimers({ toFake: ["Date"] });
+        const { id: robot, uploadKey } = await setUp();
+        const [kept, dropped] = [await propose(robot), await propose(robot)];
+        await model(kept, "kept");
+        await model(dropped, "dropped");
+        const [keptScene, droppedScene] = await Promise.all(
+            [kept, dropped].map(
+                async (id) => (await see(id)).documents[0].scene
+            )
+        );
+        await post("member", `/designs/${kept}/comments`, {
+            file: "Robot.yaml",
+            text: "Lower",
+            parts: [],
+            picture: PNG
+        });
+        const remove = async (userId: string, id: string) =>
+            (
+                await as(userId).request(
+                    `/api/designs/${id}`,
+                    { method: "DELETE" },
+                    env
+                )
+            ).status;
+        // Past the time that an unfinished publish's files are kept for
+        vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
+        expect(await remove("member", dropped)).toBe(403);
+        expect(await remove("maker", dropped)).toBe(204);
+        const files = await listFiles(env.BLOB, robot);
+        expect(files.has(droppedScene)).toBe(false);
+        expect(files.has(keptScene)).toBe(true);
+        for (const id of [robot, kept]) {
+            const { documents } = await see(id);
+            const path = `/designs/${id}/files/${documents[0].scene}`;
+            expect(await status("member", path)).toBe(200);
+        }
+        // Publishing the robot clears what's stale too
+        await upload(
+            uploadKey,
+            "POST",
+            "missing",
+            JSON.stringify({ files: [] })
+        );
+        expect((await listFiles(env.BLOB, robot)).has(keptScene)).toBe(true);
+
+        expect(await remove("maker", robot)).toBe(204);
+        expect(await db.select().from(designs)).toEqual([]);
+        expect(await db.select().from(designCommentMessages)).toEqual([]);
+        expect((await env.BLOB.list()).objects).toEqual([]);
+    });
+});
+
+describe("an example", () => {
+    afterEach(() => {
+        for (const path of Object.keys(assets)) delete assets[path];
+    });
+
+    const manifest: DesignManifest = {
+        documents: [
+            {
+                file: "Robot.assembly.json",
+                name: "Robot",
+                scene: "a".repeat(64),
+                report: "b".repeat(64)
+            }
+        ],
+        picture: "c".repeat(64),
+        parts: 3,
+        massGrams: 100,
+        isMassPartial: false,
+        units: "in"
+    };
+    const get = (path: string) =>
+        as("outsider").request(`/api${path}`, {}, env);
+
+    beforeEach(() => {
+        assets[EXAMPLES_PATH] = Response.json([
+            { id: "reefscape", name: "Reefscape robot", manifest }
+        ]);
+        assets[exampleFilePath(manifest.picture)] = new Response(PICTURE);
+    });
+
+    it("is listed and opened by anyone, and changed by nobody", async () => {
+        const { examples }: DesignsOut = await (await get("/designs")).json();
+        expect(examples.map(({ id }) => id)).toEqual(["reefscape"]);
+        const design: DesignOut = await (
+            await get("/designs/reefscape")
+        ).json();
+        expect(design.documents).toEqual(manifest.documents);
+        expect(design.manage).toBeUndefined();
+        const deleted = await as("admin").request(
+            "/api/designs/reefscape",
+            { method: "DELETE" },
+            env
+        );
+        expect(deleted.status).toBe(404);
+    });
+
+    it("is only looked at by somebody signed out", async () => {
+        const app = createTestApp({ signedIn: false, isAuthenticated: false });
+        const ask = (path: string, init?: RequestInit) =>
+            app.request(`/api${path}`, init, env);
+        const list: DesignsOut = await (await ask("/designs")).json();
+        expect(list.examples.map(({ id }) => id)).toEqual(["reefscape"]);
+        const opened: DesignOut = await (
+            await ask("/designs/reefscape")
+        ).json();
+        expect(opened).toMatchObject({
+            documents: manifest.documents,
+            canComment: false
+        });
+        const picture = `/designs/reefscape/picture/${manifest.picture}`;
+        expect((await ask(picture)).status).toBe(200);
+        const comments = "/designs/reefscape/comments";
+        const comment = { file: "Robot.assembly.json", text: "Hm", parts: [] };
+        expect((await ask(comments)).status).toBe(401);
+        expect((await ask(comments, jsonRequest("POST", comment))).status).toBe(
+            401
+        );
+    });
+
+    it("is commented on by the app's admins alone, and their agents", async () => {
+        const path = "/designs/reefscape/comments";
+        const comment = { file: "Robot.assembly.json", text: "Hm", parts: [] };
+        const at = (accessLevel: AccessLevel) => {
+            const app = createTestApp({ userId: "owner", accessLevel });
+            return {
+                send: () =>
+                    app.request(
+                        `/api${path}`,
+                        jsonRequest("POST", comment),
+                        env
+                    ),
+                read: () => app.request(`/api${path}`, {}, env),
+                open: async (): Promise<DesignOut> =>
+                    (
+                        await app.request("/api/designs/reefscape", {}, env)
+                    ).json()
+            };
+        };
+        for (const level of [AccessLevel.USER, AccessLevel.EDITOR]) {
+            expect((await at(level).send()).status).toBe(403);
+            expect((await at(level).read()).status).toBe(403);
+            expect((await at(level).open()).canComment).toBe(false);
+        }
+        for (const level of [AccessLevel.ADMIN, AccessLevel.OWNER]) {
+            expect((await at(level).send()).status).toBe(200);
+            expect((await at(level).open()).canComment).toBe(true);
+        }
+
+        for (const userId of ["owner", "outsider"]) {
+            const keyHash = await hashOf(bytesOf(userId));
+            await post(userId, "/agents", { keyHash, name: "Laptop" });
+        }
+        const robotsOf = async (key: string): Promise<AgentRobotsOut> =>
+            (
+                await as("nobody").request(
+                    "/api/agent/robots",
+                    { headers: { Authorization: `Bearer ${key}` } },
+                    { ...env, OWNER_USER_ID: "owner" }
+                )
+            ).json();
+        expect((await robotsOf("owner")).robots).toMatchObject([
+            { id: "reefscape", openComments: 2 }
+        ]);
+        expect((await robotsOf("outsider")).robots).toEqual([]);
+    });
+
+    it("serves only the files it names", async () => {
+        const picture = await get(
+            `/designs/reefscape/picture/${manifest.picture}`
+        );
+        expect(new Uint8Array(await picture.arrayBuffer())).toEqual(PICTURE);
+        const other = "d".repeat(64);
+        assets[exampleFilePath(other)] = new Response("{}");
+        expect((await get(`/designs/reefscape/files/${other}`)).status).toBe(
+            404
+        );
+    });
+
+    it("is missing, not an error, from a build without any", async () => {
+        delete assets[EXAMPLES_PATH];
+        const { examples }: DesignsOut = await (await get("/designs")).json();
+        expect(examples).toEqual([]);
+        expect((await get("/designs/reefscape")).status).toBe(404);
+    });
+});
