@@ -385,7 +385,10 @@ const bore = z
 /** A metal insert for prints, by its vendor's number, such as WCP-1121: pressed into the pocket cut for it at its `end`. */
 const adapter = z.string().optional();
 
-/** A spur gear the team makes, centered on Z and up from Z 0. */
+/** How far a gear's teeth slant, in degrees: up counterclockwise when positive. The one it turns slants the other way. */
+const helix = z.number().min(-45).max(45).optional();
+
+/** A gear the team makes, centered on Z and up from Z 0. */
 const gear = z.strictObject({
     shape: z.literal("gear"),
     ...made,
@@ -393,6 +396,7 @@ const gear = z.strictObject({
     /** Its diametral pitch: teeth for each inch across. */
     pitch: positive,
     pressureAngle: positive.default(14.5),
+    helix,
     thickness: positive,
     bore,
     adapter,
@@ -453,6 +457,7 @@ const hub = z.strictObject({
                     teeth: z.int().min(6),
                     pitch: positive,
                     pressureAngle: positive.default(14.5),
+                    helix,
                     thickness: positive
                 }),
                 z.strictObject({

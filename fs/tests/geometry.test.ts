@@ -406,6 +406,29 @@ export function revolvedPartway(context is Context, id is Id)
     return mm3(context, bodies(id + "revolve"));
 }
 
+/** A square turned 90 degrees over 9 mm through four profiles: its volume, then its faces, its caps, and those around it. */
+export function lofted(context is Context, id is Id)
+{
+    var profiles = [];
+    for (var i = 0; i < 4; i += 1)
+    {
+        const angle = i * 30 * degree;
+        const sketchId = id + "sketch" + i;
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(0, 0, 3 * i) * millimeter, Z_DIRECTION, vector(cos(angle), sin(angle), 0)) });
+        skRectangle(sketch, "square", { "firstCorner" : vector(-5, -5) * millimeter, "secondCorner" : vector(5, 5) * millimeter });
+        skSolve(sketch);
+        profiles = append(profiles, qSketchRegion(sketchId));
+    }
+    opLoft(context, id + "loft", { "profileSubqueries" : profiles });
+    const faces = qOwnedByBody(bodies(id + "loft"), EntityType.FACE);
+    return [
+            round(mm3(context, bodies(id + "loft")) / 100) * 100,
+            size(evaluateQuery(context, faces)),
+            size(evaluateQuery(context, qCapEntity(id + "loft", CapType.EITHER, EntityType.FACE))),
+            size(evaluateQuery(context, qNonCapEntity(id + "loft", EntityType.FACE)))
+        ];
+}
+
 /** Out of the plate, then its other side: past the hexagon, then through it. */
 export function raycasts(context is Context, id is Id)
 {
@@ -722,6 +745,7 @@ it.each<[string, number | number[]]>([
     ["mirrored", [-1, 0, 6]],
     ["split", [300, 700]],
     ["revolvedPartway", (Math.PI * 9 * 2) / 4],
+    ["lofted", [900, 6, 2, 4]],
     ["raycasts", [4, 4, 9, 2, -3, 2]],
     ["raycastRound", [6, 14]],
     ["apart", 5],

@@ -524,6 +524,52 @@ describe("checking what fits", () => {
         expect(found(pair(2.503))).toEqual([]);
         expect(found(pair(2.45))).toEqual(["gear-spacing A B"]);
         expect(found(pair(2.55))).toEqual(["gear-spacing A B"]);
+
+        const slanted = (helix?: number, x = 0) => ({
+            shape: "gear",
+            teeth: 18,
+            pitch: 10,
+            thickness: 0.5,
+            helix,
+            material: "steel",
+            at: [x, 0, 0]
+        });
+        const meshed = (...helix: [number?, number?]) =>
+            found({ A: slanted(helix[0]), B: slanted(helix[1], 1.8) }).filter(
+                (each) => !each.startsWith("loose-part")
+            );
+        expect(meshed(20, -20)).toEqual([]);
+        expect(meshed(20, 20)).toEqual(["gear-spacing A B"]);
+        expect(meshed(20)).toEqual(["gear-spacing A B"]);
+    });
+
+    it("finds screws that leave a nut strip's threads unused", () => {
+        const into = (length: string) =>
+            found({
+                Plate: plate({
+                    holes: {
+                        m: {
+                            at: [
+                                [1, 1],
+                                [2, 1]
+                            ],
+                            diameter: 0.201
+                        }
+                    }
+                }),
+                Strip: {
+                    shape: "nutStrip",
+                    stock: "WCP-1553",
+                    length: 1.5,
+                    on: "Plate.m#1.back",
+                    by: "top1#1"
+                },
+                Screws: screw(length, "Plate.m")
+            });
+        expect(into("IN_0_5")).toEqual([
+            "strip-thread Screws#1 Screws#2 Strip"
+        ]);
+        expect(into("IN_0_75")).toEqual([]);
     });
 
     it("finds a hole near a plate's edge or another hole", () => {
@@ -3329,6 +3375,33 @@ describe("a robot's electronics", () => {
     });
 });
 
+it("finds what hangs down from a belly pan, but not button heads or what's on the frame below", () => {
+    const pan = (screws: object, nuts: object, up = 1.5) =>
+        found(
+            {
+                Pan: plate({
+                    thickness: 0.09,
+                    at: [0, 0, up]
+                }),
+                Hub: {
+                    ...plate(),
+                    electrical: "power-distribution",
+                    massLb: 1,
+                    at: [0, 0, up + 0.09]
+                },
+                Screws: screws,
+                Nuts: nuts
+            },
+            { kind: "drivetrain" }
+        ).filter((each) => each.startsWith("pan-snag"));
+    const down = [screw("IN_0_75", "Hub.m"), nut("Pan.m.back")] as const;
+    expect(pan(...down)).toEqual([
+        "pan-snag Screws#1 Nuts#1 Screws#2 Nuts#2 Pan"
+    ]);
+    expect(pan(screw("IN_0_75", "Pan.m.back"), nut("Hub.m"))).toEqual([]);
+    expect(pan(...down, 12)).toEqual([]);
+});
+
 describe("how electronics are mounted", () => {
     const names = (parts: object, rest: object = {}) =>
         found(parts, { kind: "robot", ...rest }).filter((each) =>
@@ -3444,7 +3517,7 @@ describe("cutting stock", () => {
         const parts = {
             Plate: plate(),
             Strip: { ...strip, on: "Plate.m#1.back", by: "top1#1" },
-            Screws: screw("IN_0_625", "Plate.m#1"),
+            Screws: screw("IN_0_75", "Plate.m#1"),
             Side: screw("IN_0_5", "Strip.left1#2")
         };
         const [, made] = load(parts).parts;

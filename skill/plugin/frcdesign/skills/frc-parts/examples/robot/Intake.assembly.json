@@ -57,7 +57,7 @@
                     "diameter": 0.201
                 },
                 "stop": {
-                    "at": [13.7, 6.578],
+                    "at": [13.7202, 6.5335],
                     "diameter": 0.201
                 }
             },
@@ -112,7 +112,7 @@
                     "diameter": 0.201
                 },
                 "stop": {
-                    "at": [-13.7, 6.578],
+                    "at": [-13.7202, 6.5335],
                     "diameter": 0.201
                 }
             },
@@ -377,13 +377,13 @@
             "check": "tool-access",
             "parts": ["Collar Screws", "Left Pivot Plate", "Pivot Bearings"],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "737b176f"
+            "state": "3d1e7e77"
         },
         {
             "check": "tool-access",
             "parts": ["Collar Screws", "Right Pivot Plate", "Pivot Bearings"],
             "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "12133737"
+            "state": "a3329eab"
         },
         {
             "check": "screw-hold",

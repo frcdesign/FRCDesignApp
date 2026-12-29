@@ -14,8 +14,20 @@
             "outline": {
                 "wall": 0.3,
                 "links": [
-                    ["pivot", "clamp", [0, 0, 1.41], "motor"],
-                    ["motor", "tube", "jack", "jackPosts"],
+                    [
+                        "pivot",
+                        "clamp",
+                        [0, 0, 1.41],
+                        "motor",
+                        [-5.4036, 2.4362, 1.4]
+                    ],
+                    [
+                        "motor",
+                        [-5.4036, 2.4362, 1.4],
+                        "tube",
+                        "jack",
+                        "jackPosts"
+                    ],
                     [
                         "top",
                         "retention#1",
@@ -112,7 +124,7 @@
                     "motor": "KRAKEN_X60",
                     "at": [-5.4036, 2.4362],
                     "bore": 1,
-                    "screws": [90, 120, 180, -90],
+                    "screws": [90, 120, 180, -90, 300],
                     "turn": -164.2611
                 }
             }
@@ -128,8 +140,20 @@
             "outline": {
                 "wall": 0.3,
                 "links": [
-                    ["pivot", "clamp", [0, 0, 1.41], "motor"],
-                    ["motor", "tube", "jack", "jackPosts"],
+                    [
+                        "pivot",
+                        "clamp",
+                        [0, 0, 1.41],
+                        "motor",
+                        [-5.4036, 2.4362, 1.4]
+                    ],
+                    [
+                        "motor",
+                        [-5.4036, 2.4362, 1.4],
+                        "tube",
+                        "jack",
+                        "jackPosts"
+                    ],
                     [
                         "top",
                         "retention#1",
@@ -226,7 +250,7 @@
                     "motor": "KRAKEN_X60",
                     "at": [-5.4036, 2.4362],
                     "bore": 1,
-                    "screws": [90, 120, 180, -90],
+                    "screws": [90, 120, 180, -90, 300],
                     "turn": -164.2611
                 }
             }
@@ -288,9 +312,10 @@
                 "wall": 0.2,
                 "links": [
                     {
-                        "arc": ["mounts#1", "mounts#3", "mounts#4"]
+                        "arc": ["mounts#1", "mounts#3", "mounts#5"]
                     },
-                    ["mounts#2"]
+                    ["mounts#2"],
+                    ["mounts#4"]
                 ]
             },
             "holes": {
@@ -299,7 +324,8 @@
                         [-5.1324, 1.4737],
                         [-4.6874, 1.7383],
                         [-4.4411, 2.7075],
-                        [-5.6749, 3.3987]
+                        [-5.6749, 3.3987],
+                        [-6.1197, 3.1342]
                     ],
                     "diameter": 0.201
                 }
@@ -527,7 +553,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_75"
             },
             "on": ["Left Arm.drag.back", "Right Arm.drag"]
         },
@@ -539,7 +565,7 @@
             "bore": 0.201,
             "boreDepth": 1,
             "tap": "1/4-20",
-            "material": "aluminum",
+            "material": "polycarbonate",
             "at": [-13.5, -14.8093, -1.7747],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
@@ -551,7 +577,7 @@
                 "size": "QUARTER_20",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_75"
+                "length": "IN_1"
             },
             "on": ["Left Arm.crash.back", "Right Arm.crash"]
         },
@@ -568,7 +594,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_75"
             },
             "on": ["Left Arm.tube.back", "Right Arm.tube"]
         },
@@ -756,7 +782,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_75"
             },
             "on": [
                 "Left Top Support.strips.back",
@@ -865,7 +891,7 @@
                 "Right Arm"
             ],
             "why": "The rollers turn right behind them, so nothing could hold a nut",
-            "state": "c0458db5"
+            "state": "00e45c3d"
         }
     ]
 }

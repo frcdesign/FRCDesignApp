@@ -145,12 +145,11 @@
         {
             "check": "tool-access",
             "parts": [
-                "Drivetrain/Breaker Screws",
-                "Elevator/Stages/Base Stage/Bottom Rail",
-                "Elevator/Stages/Base Stage/Right Rail Plug"
+                "Elevator/Stages/Base Stage/Left Gusset Bolts",
+                "Drivetrain/Electronics/Power Distribution Hub"
             ],
-            "why": "The breaker goes on before the elevator",
-            "state": "4348eb74"
+            "why": "They go in before the hub does",
+            "state": "bf250de0"
         },
         {
             "check": "tool-access",
@@ -159,31 +158,19 @@
                 "Arm/Arm Gearbox/Arm Motor"
             ],
             "why": "It goes on before the gearbox",
-            "state": "2cf81949"
-        },
-        {
-            "check": "wire-room",
-            "parts": [
-                "Drivetrain/Electronics/Power Distribution Hub",
-                "Elevator/Stages/Carriage/Left Bottom Cable Cam",
-                "Elevator/Stages/Carriage/Right Bottom Cable Cam",
-                "Elevator/Stages/Left Cable",
-                "Elevator/Stages/Second Stage/Bottom Pulleys/Left Pulley Bracket",
-                "Elevator/Stages/Second Stage/Bottom Pulleys/Left Pulley"
-            ],
-            "why": "Those wires turn up behind the carriage"
+            "state": "d4df8460"
         },
         {
             "check": "outside-frame",
             "parts": ["Intake/Left Pivot Plate"],
             "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "603de84e"
+            "state": "9690d56a"
         },
         {
             "check": "outside-frame",
             "parts": ["Intake/Right Pivot Plate"],
             "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "e1286660"
+            "state": "bbc9469e"
         }
     ]
 }

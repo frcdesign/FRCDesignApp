@@ -28,6 +28,7 @@ import {
 } from "../drawing";
 import { outlineAround } from "../guides";
 import { forgetFingers } from "../lost-fingers";
+import { measuredAt } from "../measure";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
@@ -35,6 +36,7 @@ import {
 } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
 import { DrawingEditor } from "./drawing-editor";
+import { MeasureWindow } from "./measure-window";
 
 afterEach(() => {
     vi.restoreAllMocks();
@@ -296,6 +298,66 @@ it("hides what's picked from its card, and closes it", () => {
     fireEvent.click(within(card()!).getAllByRole("button").at(-1)!);
     expect(card()).toBeNull();
     expect(isPicked("Plate")).toBe(false);
+});
+
+it("isolates what's picked from its card, and shows all again", () => {
+    show([]);
+    expand("Drivetrain");
+    expand("Arm");
+    fireEvent.click(row("Plate"));
+    const card = document.querySelector<HTMLElement>(
+        ".mantine-FloatingWindow-root"
+    )!;
+    const opacityOf = (label: string) =>
+        within(row(label)).getByText(label).style.opacity;
+    // It has no comments, so its second button isolates
+    fireEvent.click(within(card).getAllByRole("button")[1]);
+    expect(opacityOf("Plate")).toBe("1");
+    expect(opacityOf("Arm")).toBe("0.5");
+    fireEvent.click(screen.getByText("Show all"));
+    expect(opacityOf("Arm")).toBe("1");
+});
+
+it("measures from a hole's center, a corner, an edge, or right there", () => {
+    // As finely as meshes are drawn: a #10 hole at 1, 1 in in a plate's corner
+    const round = (value: number) => Math.round(value * 1e6) / 1e6;
+    const inch = 0.0254;
+    const rim = Array.from({ length: 33 }, (_, i) => {
+        const angle = (i / 32) * 2 * Math.PI;
+        return [Math.cos(angle), Math.sin(angle)].map((along) =>
+            round(inch + 0.0025 * along)
+        );
+    });
+    const pieces = [
+        ...rim.slice(1).map((to, i) => [...rim[i], 0, ...to, 0]),
+        [0, 0, 0, round(4 * inch), 0, 0],
+        [0, 0, 0, 0, round(2 * inch), 0]
+    ];
+    const at = (x: number, y: number) =>
+        measuredAt([x * inch, y * inch, 0], pieces.flat(), 0.001).map(
+            (value) => Number((value / inch).toFixed(3)) || 0
+        );
+    expect(at(1.1, 1)).toEqual([1, 1, 0]);
+    expect(at(0.02, 0.01)).toEqual([0, 0, 0]);
+    expect(at(2, 0.02)).toEqual([2, 0, 0]);
+    expect(at(2, 1)).toEqual([2, 1, 0]);
+});
+
+it("says how far apart what's measured is, along each axis too", () => {
+    renderWithProviders(
+        <MeasureWindow
+            ends={[
+                [0.0254, 0, 0],
+                [-0.0508, 0.1016, 0]
+            ]}
+            units="in"
+            onClose={() => undefined}
+        />
+    );
+    expect(screen.getByText("5.000 in")).toBeTruthy();
+    expect(
+        screen.getByText("X 3.000 in · Y 4.000 in · Z 0.000 in")
+    ).toBeTruthy();
 });
 
 it("hides everything in a folder from its menu", async () => {
@@ -649,6 +711,43 @@ it("shows a comment's parts and replies, and resolves it", async () => {
             text: undefined
         })
     );
+});
+
+it("marks what's gone from a comment, and highlights the rest again once let go of", async () => {
+    const comment: PlacedComment = {
+        id: "abcdefgh",
+        file: "robot.assembly.json",
+        status: "open",
+        type: "change",
+        parts: ["Old Bracket", "Plate"],
+        hasPicture: false,
+        messages: [
+            { by: "team", at: "2026-12-01T12:00:00.000Z", text: "Too thin" }
+        ]
+    };
+    show([], {
+        comments: [comment],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(screen.getByText("Too thin"));
+    const isPicked = () =>
+        screen.queryByText("0.25 in aluminum plate") !== null;
+    expect(isPicked()).toBe(true);
+    screen.getByRole("button", { name: "Plate" });
+    expect(screen.queryByRole("button", { name: "Old Bracket" })).toBeNull();
+    fireEvent.mouseEnter(screen.getByText("Old Bracket"));
+    await screen.findByText("No longer in the assembly");
+
+    fireEvent.keyDown(window, { key: " " });
+    expect(isPicked()).toBe(false);
+    fireEvent.click(screen.getByText("Too thin"));
+    expect(isPicked()).toBe(true);
+    fireEvent.click(screen.getByText("Too thin"));
+    expect(isPicked()).toBe(false);
 });
 
 it("isolates what a comment is about, or resolves it, from its menu", async () => {

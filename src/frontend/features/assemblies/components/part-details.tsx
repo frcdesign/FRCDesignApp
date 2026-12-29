@@ -13,7 +13,8 @@ import {
     ChatCircleIcon,
     DotsThreeIcon,
     EyeIcon,
-    EyeSlashIcon
+    EyeSlashIcon,
+    SelectionForegroundIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
@@ -44,6 +45,8 @@ interface PartDetailsProps {
     onPickAssembly: (assembly: SceneAssembly) => void;
     isHidden: boolean;
     onHide: () => void;
+    /** Hides everything else. */
+    onIsolate: () => void;
     /** None where comments can't be kept. */
     onComment?: () => void;
     /** Everything else that can be done with them. */
@@ -53,8 +56,8 @@ interface PartDetailsProps {
 
 /** What's picked, one kind of part or several, and what can be done with it. */
 export function PartDetails(props: PartDetailsProps): ReactNode {
-    const { scene, picked, isHidden, onHide, onComment } = props;
-    const { menuItems, onPickAssembly, onClose } = props;
+    const { scene, picked, isHidden, onHide, onIsolate } = props;
+    const { onComment, menuItems, onPickAssembly, onClose } = props;
     const names = [...new Set(picked.map(({ entry }) => entry))];
     const [first] = picked;
     const around = assembliesAround(
@@ -104,6 +107,15 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
                     ) : (
                         <EyeSlashIcon size={IconSize.SMALL} />
                     )}
+                </ActionIcon>
+            </Tooltip>
+            <Tooltip label={m.assemblyViewerIsolate()}>
+                <ActionIcon
+                    variant="subtle"
+                    color={StatusColor.NEUTRAL}
+                    onClick={onIsolate}
+                >
+                    <SelectionForegroundIcon size={IconSize.SMALL} />
                 </ActionIcon>
             </Tooltip>
             <Menu position="bottom-end" shadow="md" width={220}>

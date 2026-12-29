@@ -359,7 +359,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_75"
             },
             "on": "Arm Gearbox/Back Plate.uprights"
         },
@@ -370,7 +370,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_75"
             },
             "on": "Arm Gearbox/Front Plate.uprights"
         },
@@ -487,7 +487,7 @@
             "check": "tool-access",
             "parts": ["Sprocket Screws", "Arm Gearbox/Front Plate"],
             "why": "They go in before the arm goes on",
-            "state": "466b96c4"
+            "state": "7e510600"
         },
         {
             "check": "screw-hold",

@@ -9,32 +9,39 @@ import {
     NavLink,
     Stack,
     Text,
-    Textarea
+    Textarea,
+    Tooltip
 } from "@mantine/core";
-import { GitBranchIcon } from "@phosphor-icons/react";
+import { GitBranchIcon, LinkBreakIcon } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type {
     CommentMessage,
     PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
+import type { ScenePart } from "../../../../../skill/src/assembly/scene.ts";
 import { useIsPhone } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
 import {
     CATEGORY_COLOR,
     FontWeight,
+    IconSize,
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { commentTypeName } from "../comment-type-name";
-import type { CommentReply, CommentStore } from "../comments";
+import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
 import { ViewerMenu } from "./viewer-menu";
 
 interface CommentsListProps {
     store: CommentStore;
+    /** What there is for them to be about. */
+    parts: readonly ScenePart[];
     /** The one that's open. */
     active?: string;
+    /** Whether its parts are still picked. */
+    isHighlighted: boolean;
     /** Shows a comment and its parts, or none. */
     onShow: (comment: PlacedComment | undefined) => void;
     /** Shows the parts a comment or a reply is about. */
@@ -46,8 +53,8 @@ interface CommentsListProps {
 }
 
 export function CommentsList(props: CommentsListProps): ReactNode {
-    const { store, active, onShow, onShowParts, versions } = props;
-    const { onMenu, menuItems } = props;
+    const { store, parts, active, isHighlighted, versions } = props;
+    const { onShow, onShowParts, onMenu, menuItems } = props;
     const isPhone = useIsPhone();
     const activeRef = useRef<HTMLDivElement>(null);
     // What opens under a comment, or one opened from its pin, can be past the list's end
@@ -79,8 +86,12 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                         description={
                             // Its thread links to them
                             !isActive &&
-                            comment.parts.length > 0 &&
-                            comment.parts.map(labelOf).join(", ")
+                            comment.parts.length > 0 && (
+                                <PartNames
+                                    names={comment.parts}
+                                    parts={parts}
+                                />
+                            )
                         }
                         leftSection={
                             number !== undefined && (
@@ -103,12 +114,17 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                                 whiteSpace: "nowrap"
                             }
                         }}
-                        onClick={() => onShow(isActive ? undefined : comment)}
+                        onClick={() =>
+                            onShow(
+                                isActive && isHighlighted ? undefined : comment
+                            )
+                        }
                     />
                 </ViewerMenu>
                 {isActive && (
                     <Thread
                         store={store}
+                        parts={parts}
                         comment={comment}
                         onShowParts={onShowParts}
                         versions={versions}
@@ -141,14 +157,14 @@ export function CommentsList(props: CommentsListProps): ReactNode {
 
 interface ThreadProps extends Pick<
     CommentsListProps,
-    "store" | "onShowParts" | "versions"
+    "store" | "parts" | "onShowParts" | "versions"
 > {
     comment: PlacedComment;
 }
 
 /** A comment's picture and replies, and a box for another. */
 function Thread(props: ThreadProps): ReactNode {
-    const { store, comment, onShowParts, versions } = props;
+    const { store, parts, comment, onShowParts, versions } = props;
     const [text, setText] = useState("");
     const [isSending, setIsSending] = useState(false);
     const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -190,6 +206,7 @@ function Thread(props: ThreadProps): ReactNode {
                         i === 0 ? { ...message, parts: comment.parts } : message
                     }
                     isFirst={i === 0}
+                    assemblyParts={parts}
                     onShowParts={onShowParts}
                     // Only the last can still be answered
                     onChoose={
@@ -253,17 +270,64 @@ function Thread(props: ThreadProps): ReactNode {
     );
 }
 
+interface PartNamesProps {
+    names: string[];
+    parts: readonly ScenePart[];
+    /** Links to those that are there. */
+    onShow?: (names: string[]) => void;
+}
+
+/** What a comment is about, with what's no longer there marked. */
+function PartNames(props: PartNamesProps): ReactNode {
+    const { names, parts, onShow } = props;
+    const gone = names.filter((name) => isGone(parts, name));
+    const there = names.filter((name) => !gone.includes(name));
+    const label = there.map(labelOf).join(", ");
+    return (
+        <>
+            {onShow && there.length > 0 ? (
+                <Anchor
+                    component="button"
+                    inherit
+                    ta="start"
+                    onClick={() => onShow(there)}
+                >
+                    {label}
+                </Anchor>
+            ) : (
+                label
+            )}
+            {gone.map((name, i) => (
+                <span key={name}>
+                    {(i > 0 || there.length > 0) && ", "}
+                    <Tooltip label={m.assemblyViewerPartGone()}>
+                        <Text span inherit c={StatusColor.ERROR}>
+                            <LinkBreakIcon
+                                size={IconSize.TINY}
+                                style={{ verticalAlign: "-0.125em" }}
+                            />{" "}
+                            {labelOf(name)}
+                        </Text>
+                    </Tooltip>
+                </span>
+            ))}
+        </>
+    );
+}
+
 interface MessageProps {
     message: CommentMessage;
     /** The comment itself, whose words are already in the row above. */
     isFirst: boolean;
+    assemblyParts: readonly ScenePart[];
     onShowParts: (names: string[]) => void;
     /** Answers with one of its options, by its number; none where it's too late to. */
     onChoose?: (option: number) => void;
 }
 
 function Message(props: MessageProps): ReactNode {
-    const { message, isFirst, onShowParts, onChoose } = props;
+    const { message, isFirst, assemblyParts } = props;
+    const { onShowParts, onChoose } = props;
     const { at, text, parts = [], options = [] } = message;
     return (
         <div>
@@ -306,14 +370,13 @@ function Message(props: MessageProps): ReactNode {
                 </Stack>
             )}
             {parts.length > 0 && (
-                <Anchor
-                    component="button"
-                    size="sm"
-                    ta="start"
-                    onClick={() => onShowParts(parts)}
-                >
-                    {parts.map(labelOf).join(", ")}
-                </Anchor>
+                <Text size="sm">
+                    <PartNames
+                        names={parts}
+                        parts={assemblyParts}
+                        onShow={onShowParts}
+                    />
+                </Text>
             )}
         </div>
     );

@@ -59,21 +59,29 @@ export function bumperFolders(assembly: Assembly): string[] {
         .map(({ folder }) => folder);
 }
 
-/** A gear's teeth, those it's spaced as, and its pitch, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
+/** The teeth a gear's spaced as, its pitch, and how far they slant, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
 export function gearOf({
     model,
     entry: { entry }
-}: Part): { spaced: number; pitch: number } | undefined {
+}: Part): { spaced: number; pitch: number; helix: number } | undefined {
     if ("shape" in entry && entry.shape === "gear") {
-        return { spaced: entry.teeth, pitch: entry.pitch };
+        return {
+            spaced: entry.teeth,
+            pitch: entry.pitch,
+            helix: entry.helix ?? 0
+        };
     }
     for (const layer of layersOf(entry)) {
         if (!("pitch" in layer)) continue;
-        return { spaced: layer.teeth, pitch: layer.pitch };
+        return {
+            spaced: layer.teeth,
+            pitch: layer.pitch,
+            helix: layer.helix ?? 0
+        };
     }
     if (model.part !== "gears/gear") return undefined;
     const [, teeth, pitch] = /^(\d+)t .*\((\d+) DP/.exec(model.name) ?? [];
     if (!pitch) return undefined;
     const [, spaced] = /(\d+)t Center Distance/.exec(model.name) ?? [];
-    return { spaced: Number(spaced ?? teeth), pitch: Number(pitch) };
+    return { spaced: Number(spaced ?? teeth), pitch: Number(pitch), helix: 0 };
 }

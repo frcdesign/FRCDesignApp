@@ -517,6 +517,7 @@ function layersIn({ layers }: Shaped<"hub">, mm: number): HubLayer[] {
             return {
                 teeth: layer.teeth,
                 pressureAngle: layer.pressureAngle,
+                helix: layer.helix,
                 moduleMm: MM_IN.in / layer.pitch,
                 thicknessMm: layer.thickness * mm
             };
@@ -537,6 +538,7 @@ function gearIn(
         teeth,
         pitch,
         pressureAngle,
+        helix,
         thickness,
         bore,
         adapter,
@@ -549,6 +551,7 @@ function gearIn(
         moduleMm: MM_IN.in / pitch,
         teeth,
         pressureAngle,
+        helix,
         thicknessMm: thickness * mm,
         bore: boreIn(bore, mm),
         adapter,

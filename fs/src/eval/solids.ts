@@ -266,6 +266,11 @@ export class Solids {
         );
     }
 
+    /** A solid through faces in order, each edge of one going smoothly on to the next one's. */
+    loft(faces: readonly number[]): number {
+        return this.exactly("loft", () => this.kernel.loftSmooth([...faces]));
+    }
+
     /** Faces revolved from `-back` to `forward` around an axis, as a solid each, joined where they touch. */
     revolve(faces: readonly number[], axis: [Vec3, Vec3], back: number, forward: number): number[] {
         const [origin, direction] = axis;

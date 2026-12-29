@@ -1,11 +1,13 @@
+import { longer } from "./changes.ts";
 import type { Fastened } from "./fastened.ts";
+import type { Units } from "./file.ts";
 import { frameOutline } from "./footprint.ts";
 import { dot, scale } from "./frames.ts";
 import type { Assembly } from "./load.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { rod } from "./tool-access.ts";
-import { besideAxis, byEntry, near, type World } from "./world.ts";
+import { besideAxis, byEntry, length, near, type World } from "./world.ts";
 import { categoryOf } from "./category.ts";
 
 /** How far apart two collars can be and still be side by side, in millimeters. */
@@ -18,6 +20,8 @@ const MIDDLE = 76;
 /** Half a lock nut's width and all of its height, in screw widths. */
 const NUT_RADIUS = 1.15;
 const NUT_HEIGHT = 1.25;
+/** How far short of the far side of a nut strip a screw can stop, in millimeters: 1/16 in. */
+const NEARLY_THROUGH = 1.7;
 
 /** Clamping collars side by side on a shaft, where one and a spacer would do. */
 export function checkCollars(
@@ -163,6 +167,39 @@ export function checkTapped(
             parts: [...ids, ...new Set(plates)],
             message: `${listed(ids)} ${ids.length > 1 ? "thread" : "threads"} into ${listed(plates)}.`,
             fix: `Consider lock nuts behind ${plates.every((each) => each === plates[0]) ? labelOf(plates[0]) : "them"}. They don't shake loose, and there's nothing to tap.`
+        });
+    }
+}
+
+export function isNutStrip({ part }: World): boolean {
+    const { entry } = part.entry;
+    return "shape" in entry && entry.shape === "nutStrip";
+}
+
+/** Screws that stop partway through a nut strip, with room to go on. */
+export function checkStripThreads(
+    fastened: readonly Fastened[],
+    units: Units,
+    findings: Finding[]
+): void {
+    const short = fastened.flatMap(({ screw, shortIn }) =>
+        shortIn
+            .filter(({ engaged, depth }) => depth - engaged > NEARLY_THROUGH)
+            .map((each) => ({ screw, ...each }))
+    );
+    for (const screws of byEntry(short.map(({ screw }) => screw))) {
+        const own = short.filter(({ screw }) => screws.includes(screw));
+        const ids = [...new Set(screws.map(({ part }) => part.id))];
+        const strips = [...new Set(own.map(({ strip }) => strip.part.id))];
+        const least = own.reduce((a, b) => (b.engaged < a.engaged ? b : a));
+        const more = Math.min(...own.map((each) => each.depth - each.engaged));
+        findings.push({
+            check: "strip-thread",
+            severity: "consideration",
+            parts: [...ids, ...strips],
+            message: `${listed(ids)} ${ids.length > 1 ? "use" : "uses"} only ${length(least.engaged, units)} of the ${length(least.depth, units)} of threads in ${listed(strips)}.`,
+            fix: `Consider ${ids.length > 1 ? "screws" : "one"} ${length(more, units)} longer. Soft aluminum threads strip less easily when a screw uses them all.`,
+            changes: [longer(screws[0].part, more)]
         });
     }
 }

@@ -24,7 +24,8 @@ import {
 import {
     ChatCircleIcon,
     ClockCounterClockwiseIcon,
-    CornersOutIcon
+    CornersOutIcon,
+    RulerIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type {
@@ -35,6 +36,7 @@ import type {
     Finding,
     Report
 } from "../../../../../skill/src/assembly/report.ts";
+import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type {
     AssemblyDocument,
@@ -49,7 +51,7 @@ import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Moved, Packs, Pin } from "../assembly-stage";
 import { assembliesAround, partsInside } from "../assemblies-around";
-import { type CommentStore, namesOf, partsOf } from "../comments";
+import { type CommentStore, isGone, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { formatMass } from "../format-mass";
 import {
@@ -66,6 +68,7 @@ import { CommentsList } from "./comments-list";
 import { FindingsList } from "./findings-list";
 import { InstanceList } from "./instance-list";
 import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
+import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
@@ -105,6 +108,7 @@ export interface VersionsShown {
 }
 
 const NONE: ReadonlySet<string> = new Set();
+const NOWHERE: readonly Vec3[] = [];
 const DEFAULT_VIEW: ViewShown = {
     hasOrigin: true,
     hasLimits: false,
@@ -148,6 +152,13 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     /** What was last clicked, and where on it. */
     const [touched, setTouched] = useState<Pin>();
     const [isCommenting, setIsCommenting] = useState(false);
+    const [isMeasuring, setIsMeasuring] = useState(false);
+    /** Its ends, for as long as nothing they're on has moved. */
+    const [measured, setMeasured] = useState({
+        scene,
+        pose: "",
+        ends: NOWHERE
+    });
     const [menuTarget, setMenuTarget] = useState<MenuTarget>({
         isOnPart: false,
         assemblies: []
@@ -201,8 +212,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const pose = scene.poses.includes(chosenPose) ? chosenPose : scene.poses[0];
     const moved = scene.motion && draggedTo;
     const shown = useMemo(
-        () => ({ pose, moved, selected, hidden, isGhosted }),
-        [pose, moved, selected, hidden, isGhosted]
+        () => ({
+            pose,
+            moved,
+            selected,
+            hidden,
+            isGhosted,
+            isFixed: isMeasuring,
+            isMeasuring
+        }),
+        [pose, moved, selected, hidden, isGhosted, isMeasuring]
     );
     const { parts, units } = scene;
     const { count, grams, isPartial } = massOf(scene);
@@ -214,6 +233,10 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         guides
     } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
+    const ends =
+        isMeasuring && measured.scene === scene && measured.pose === pose
+            ? measured.ends
+            : NOWHERE;
 
     const showPose = (value: string) => {
         setChosenPose(value);
@@ -302,19 +325,19 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     };
     const pins = useMemo(
         () =>
-            openOf(comments).flatMap((comment, i) =>
-                view.hasComments && comment.parts.length
-                    ? [
-                          {
-                              key: comment.id,
-                              part: comment.parts[0],
-                              at: comment.pin,
-                              content: i + 1
-                          }
-                      ]
-                    : []
-            ),
-        [comments, view.hasComments]
+            openOf(comments).flatMap((comment, i) => {
+                const on = comment.parts.find((name) => !isGone(parts, name));
+                if (!view.hasComments || !on) return [];
+                return [
+                    {
+                        key: comment.id,
+                        part: on,
+                        at: on === comment.parts[0] ? comment.pin : undefined,
+                        content: i + 1
+                    }
+                ];
+            }),
+        [comments, parts, view.hasComments]
     );
     const showComment = (comment: PlacedComment | undefined) => {
         setActiveComment(comment?.id);
@@ -337,7 +360,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             setLook({ view });
         }
     };
-    const commentOf = (id: string) =>
+    const commentOf = (id: string | undefined) =>
         comments?.comments.find((comment) => comment.id === id);
     const openPin = (id: string) => {
         const comment = commentOf(id);
@@ -414,7 +437,23 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     };
     const zoom = () => setLook({ parts: selected });
     const showAll = () => setHidden(NONE);
-    const comment = comments && (() => setIsCommenting(true));
+    const setMeasuring = (isOn: boolean) => {
+        setIsMeasuring(isOn);
+        setMeasured({ scene, pose, ends: NOWHERE });
+    };
+    // A third starts again
+    const measure = (at: Vec3) =>
+        setMeasured({
+            scene,
+            pose,
+            ends: ends.length === 1 ? [...ends, at] : [at]
+        });
+    const comment =
+        comments &&
+        (() => {
+            setMeasuring(false);
+            setIsCommenting(true);
+        });
     const partMenuItems = (
         assemblies: SceneAssembly[],
         onComment: (() => void) | undefined
@@ -640,7 +679,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             >
                                 <CommentsList
                                     store={comments}
+                                    parts={parts}
                                     active={activeComment}
+                                    isHighlighted={partsOf(
+                                        parts,
+                                        commentOf(activeComment)?.parts ?? []
+                                    ).every(({ id }) => selected.has(id))}
                                     onShow={showComment}
                                     onShowParts={showParts}
                                     onMenu={openCommentMenu}
@@ -679,6 +723,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             onDoubleTap={zoomTo}
                             onMenu={openPartMenu}
                             onMove={setDraggedTo}
+                            onMeasure={measure}
+                            ruler={ends}
                             pins={pins}
                             onPin={openPin}
                             onPinMenu={(id) => openCommentMenu(commentOf(id))}
@@ -696,7 +742,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 <Group gap="xs">
                                     {hidden.size > 0 && (
                                         <Button
-                                            size="compact-sm"
+                                            // As tall as the icons beside it
+                                            size="compact-lg"
+                                            fz="sm"
                                             onClick={showAll}
                                         >
                                             {m.assemblyViewerShowAll()}
@@ -712,6 +760,27 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 onClick={comment}
                                             >
                                                 <ChatCircleIcon
+                                                    size={IconSize.MEDIUM}
+                                                />
+                                            </ActionIcon>
+                                        </Tooltip>
+                                    )}
+                                    {!isCommenting && (
+                                        <Tooltip
+                                            label={m.assemblyViewerMeasure()}
+                                        >
+                                            <ActionIcon
+                                                variant={
+                                                    isMeasuring
+                                                        ? "filled"
+                                                        : "default"
+                                                }
+                                                size="lg"
+                                                onClick={() =>
+                                                    setMeasuring(!isMeasuring)
+                                                }
+                                            >
+                                                <RulerIcon
                                                     size={IconSize.MEDIUM}
                                                 />
                                             </ActionIcon>
@@ -782,7 +851,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     onClose={() => setIsCommenting(false)}
                                 />
                             )}
+                            {isMeasuring && (
+                                <MeasureWindow
+                                    ends={ends}
+                                    units={units}
+                                    onClose={() => setMeasuring(false)}
+                                />
+                            )}
                             {picked.length > 0 &&
+                                !isMeasuring &&
                                 !(isPhone && isCommenting) && (
                                     <PartDetails
                                         scene={scene}
@@ -796,6 +873,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 picked.map(({ id }) => id),
                                                 !isPickedHidden
                                             )
+                                        }
+                                        onIsolate={() =>
+                                            isolate(picked.map(({ id }) => id))
                                         }
                                         onComment={comment}
                                         menuItems={partMenuItems(

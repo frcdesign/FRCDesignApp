@@ -459,8 +459,8 @@
                 [-0.125, -1.0],
                 [0, -1.0],
                 [0, -0.9325],
-                [1.0, -0.9325],
-                [1.0, 0.9325],
+                [5, -0.9325],
+                [5, 0.9325],
                 [0, 0.9325],
                 [0, 1.0],
                 [-0.125, 1.0]
@@ -472,11 +472,40 @@
                         [0.5, 0.5]
                     ],
                     "diameter": 0.201
+                },
+                "clamp": {
+                    "at": [
+                        [3, -0.5],
+                        [3, 0.5],
+                        [4.5, -0.5],
+                        [4.5, 0.5]
+                    ],
+                    "diameter": 0.201
                 }
             },
             "at": [-7.0, -3.3075, 34.5],
             "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0]
+            "xAxis": [1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [1, -0.5],
+                        [2.5, -0.5],
+                        [2.5, 0.5],
+                        [1, 0.5]
+                    ],
+                    "corner": 0.2
+                },
+                {
+                    "outline": [
+                        [3.4, -0.5],
+                        [4.1, -0.5],
+                        [4.1, 0.5],
+                        [3.4, 0.5]
+                    ],
+                    "corner": 0.2
+                }
+            ]
         },
         "Left Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
@@ -918,8 +947,8 @@
                 [-0.125, -1.0],
                 [0, -1.0],
                 [0, -0.9325],
-                [1.0, -0.9325],
-                [1.0, 0.9325],
+                [5, -0.9325],
+                [5, 0.9325],
                 [0, 0.9325],
                 [0, 1.0],
                 [-0.125, 1.0]
@@ -931,11 +960,40 @@
                         [0.5, 0.5]
                     ],
                     "diameter": 0.201
+                },
+                "clamp": {
+                    "at": [
+                        [3, -0.5],
+                        [3, 0.5],
+                        [4.5, -0.5],
+                        [4.5, 0.5]
+                    ],
+                    "diameter": 0.201
                 }
             },
             "at": [7.0, -3.3075, 34.5],
             "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0]
+            "xAxis": [-1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [1, -0.5],
+                        [2.5, -0.5],
+                        [2.5, 0.5],
+                        [1, 0.5]
+                    ],
+                    "corner": 0.2
+                },
+                {
+                    "outline": [
+                        [3.4, -0.5],
+                        [4.1, -0.5],
+                        [4.1, 0.5],
+                        [3.4, 0.5]
+                    ],
+                    "corner": 0.2
+                }
+            ]
         },
         "Right Clamp Base": {
             "part": "elevatorHardware/elevatorHardware",
@@ -1179,7 +1237,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 1.35,
-            "material": "polycarbonate",
+            "material": "PLA",
             "at": [-5.5783, -2.75, 37],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
@@ -1230,7 +1288,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 1.35,
-            "material": "polycarbonate",
+            "material": "PLA",
             "at": [5.5783, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
@@ -1347,7 +1405,7 @@
                         [-1, 0.5],
                         [1, 0.5]
                     ],
-                    "diameter": 0.19
+                    "diameter": 0.201
                 }
             },
             "connectors": {
@@ -1360,16 +1418,30 @@
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
-        "Chain Mount Rivet": {
-            "part": "fasteners/rivet",
+        "Chain Mount Rail Screws": {
+            "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_3_8"
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
             },
             "on": "Chain Mount.rail"
+        },
+        "Chain Mount Rail Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Crossbar.left1#12",
+                "Crossbar.left1#16",
+                "Crossbar.left3#12",
+                "Crossbar.left3#16"
+            ]
         }
     },
     "accept": [

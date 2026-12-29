@@ -47,7 +47,10 @@
                     ],
                     "diameter": 0.201
                 },
-                "spring": { "at": [0, 7.5], "diameter": 0.201 },
+                "spring": {
+                    "at": [0, 7.5],
+                    "diameter": 0.201
+                },
                 "chain": {
                     "at": [
                         [-1.15, 4.2],
@@ -55,7 +58,10 @@
                     ],
                     "diameter": 0.201
                 },
-                "pivot": { "at": [0, 5.45], "diameter": 1.875 },
+                "pivot": {
+                    "at": [0, 5.45],
+                    "diameter": 1.875
+                },
                 "pivotRetention": {
                     "at": [
                         [0.0, 6.57],
@@ -64,7 +70,10 @@
                     ],
                     "diameter": 0.201
                 },
-                "motor": { "at": [1.55, 3.0592], "diameter": 2.05 }
+                "motor": {
+                    "at": [1.55, 3.0592],
+                    "diameter": 2.05
+                }
             },
             "lighten": {
                 "pattern": "truss",
@@ -195,14 +204,20 @@
         },
         "Left Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
             "at": [-4.495, 0, 2.904],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
         "Left Top Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
             "at": [-4.495, 0, 9.754],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
@@ -298,14 +313,20 @@
         },
         "Right Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
             "at": [4.495, 0, 2.904],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, 1]
         },
         "Right Top Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
-            "choices": { "vendor": "THRIFTYBOT", "version": "V2" },
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
             "at": [4.495, 0, 9.754],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
@@ -363,7 +384,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_75"
             },
             "on": ["Left Side Plate.strips.back", "Right Side Plate.strips"]
         },
@@ -374,33 +395,57 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_75"
             },
             "on": "Back Plate.strips"
         },
         "Left Bottom Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
             "on": "Back Plate.cams#1",
-            "connectors": { "rope": { "at": [0, 0, 0.225] } }
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
         },
         "Left Top Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
             "on": "Back Plate.cams#3",
-            "connectors": { "rope": { "at": [0, 0, 0.225] } }
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
         },
         "Right Bottom Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
             "on": "Back Plate.cams#2",
-            "connectors": { "rope": { "at": [0, 0, 0.225] } }
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
         },
         "Right Top Cable Cam": {
             "part": "elevatorHardware/elevatorHardware",
-            "choices": { "hardwareType": "TENSIONING_CAM" },
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
             "on": "Back Plate.cams#4",
-            "connectors": { "rope": { "at": [0, 0, 0.225] } }
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
         },
         "Cable Cam Screws": {
             "part": "fasteners/screw",
@@ -559,7 +604,11 @@
                     "diameter": 0.201
                 }
             },
-            "connectors": { "chain": { "at": [-0.1, 1.7156, 0.125] } },
+            "connectors": {
+                "chain": {
+                    "at": [-0.1, 1.7156, 0.125]
+                }
+            },
             "at": [0, 0, 6.529],
             "zAxis": [0, 0, -1],
             "xAxis": [1, 0, 0]
@@ -578,7 +627,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_625"
             },
             "on": ["Chain Mount.strip"]
         },
@@ -589,7 +638,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_75"
             },
             "on": ["Back Plate.chain.back"]
         }

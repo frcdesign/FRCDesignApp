@@ -104,7 +104,7 @@ export function opRobotShaft(context is Context, id is Id, definition is map)
 }
 
 /**
- * Creates a spur gear centered on `plane`, up along its normal: Robot gear's involute teeth.
+ * Creates a gear centered on `plane`, up along its normal: Robot gear's involute teeth, straight or slanted.
  *
  * @param definition {{
  *      @field plane {Plane} :
@@ -112,6 +112,7 @@ export function opRobotShaft(context is Context, id is Id, definition is map)
  *      @field teeth {number} :
  *      @field pressureAngle {ValueWithUnits} :
  *      @field thickness {ValueWithUnits} :
+ *      @field helix {ValueWithUnits} : @optional The angle its teeth slant at, negative for a left hand. Its mate's is the opposite.
  *      @field boreDiameter {ValueWithUnits} : @optional Across a hex's flats.
  *      @field hexBore {boolean} : @requiredif {`boreDiameter` is set}
  *      @field holes {array} : @optional Each a map of `center` (a Vector on the plane) and `diameter`.
@@ -120,13 +121,20 @@ export function opRobotShaft(context is Context, id is Id, definition is map)
 export function opRobotGear(context is Context, id is Id, definition is map)
 {
     const form = getGearForm(definition.module, definition.teeth, definition.pressureAngle, 1, 0 * meter);
-    const profile = sketchGearProfile(context, id + "profile", definition.plane, form, undefined);
-    opExtrude(context, id + "gear", {
-                "entities" : profile,
-                "direction" : definition.plane.normal,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : definition.thickness
-            });
+    const helix = definition.helix ?? 0 * degree;
+    if (helix == 0 * degree)
+    {
+        opExtrude(context, id + "gear", {
+                    "entities" : sketchGearProfile(context, id + "profile", definition.plane, form, undefined),
+                    "direction" : definition.plane.normal,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : definition.thickness
+                });
+    }
+    else
+    {
+        loftHelicalGear(context, id, definition, form);
+    }
 
     const holes = definition.holes ?? [];
     if (definition.boreDiameter != undefined || holes != [])
@@ -159,6 +167,26 @@ export function opRobotGear(context is Context, id is Id, definition is map)
                 });
     }
     opDeleteBodies(context, id + "cleanup", { "entities" : qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES) });
+}
+
+/** How far a helical gear's teeth turn between the profiles it's lofted through, at most. */
+const HELIX_STEP = 10 * degree;
+
+/** Lofts a helical gear's teeth through its profile, turned further each step up. */
+function loftHelicalGear(context is Context, id is Id, definition is map, form is map)
+{
+    const gearPlane = definition.plane;
+    const turn = definition.thickness * tan(definition.helix) / form.pitchRadius * radian;
+    const steps = max(2, ceil(abs(turn) / HELIX_STEP));
+    var profiles = [];
+    for (var i = 0; i <= steps; i += 1)
+    {
+        const angle = turn * i / steps;
+        const x = gearPlane.x * cos(angle) + cross(gearPlane.normal, gearPlane.x) * sin(angle);
+        const at = plane(gearPlane.origin + gearPlane.normal * definition.thickness * i / steps, gearPlane.normal, x);
+        profiles = append(profiles, sketchGearProfile(context, id + "profile" + i, at, form, undefined));
+    }
+    opLoft(context, id + "gear", { "profileSubqueries" : profiles });
 }
 
 /**
