@@ -53,7 +53,13 @@ import {
     checkPrints,
     checkTubeEnds
 } from "./made-parts.ts";
-import { checkCollars, checkNutSides, checkTapped } from "./hardware.ts";
+import {
+    checkCollars,
+    checkNutSides,
+    checkStripThreads,
+    checkTapped,
+    isNutStrip
+} from "./hardware.ts";
 import { checkOutside } from "./outside.ts";
 import { guideFor } from "./guides.ts";
 import { isOurs, runScripts, scriptsFor } from "./scripts.ts";
@@ -154,6 +160,7 @@ export function check(whole: Assembly): Report {
     checkCollars(worlds, findings);
     checkNutSides(assembly, worlds, fastened, findings);
     checkTapped(worlds, fastened, findings);
+    checkStripThreads(fastened, file.units, findings);
     checkToolAccess(assembly, worlds, fastened, findings);
     checkParts(assembly, worlds, findings);
     checkCorners(assembly, findings);
@@ -388,6 +395,7 @@ function checkFasteners(
 
         const held = new Set<World>();
         const ownNuts: World[] = [];
+        const shortIn: Fastened["shortIn"] = [];
         let isCaught = fastener === "rivet";
         for (const { world, hole, offset, from, to } of reached) {
             const { part } = world;
@@ -456,6 +464,33 @@ function checkFasteners(
                         `Use one that goes ${mm(major)} deep or more.`,
                         [longer(screw.part, major - engaged)]
                     );
+                } else if (isNutStrip(world) && depthOfTip < to) {
+                    const isBlocked = [0.5, 1].some((part) =>
+                        worlds.some(
+                            (each) =>
+                                each !== world &&
+                                each !== screw &&
+                                near(world, each) &&
+                                holds(
+                                    each.placed,
+                                    add(
+                                        origin,
+                                        scale(
+                                            axis,
+                                            depthOfTip +
+                                                (to - depthOfTip) * part
+                                        )
+                                    )
+                                )
+                        )
+                    );
+                    if (!isBlocked) {
+                        shortIn.push({
+                            strip: world,
+                            engaged,
+                            depth: to - from
+                        });
+                    }
                 }
                 continue;
             }
@@ -577,7 +612,8 @@ function checkFasteners(
                 nuts: ownNuts,
                 held: [...held],
                 tip: depthOfTip,
-                radius: shank.radius
+                radius: shank.radius,
+                shortIn: ownNuts.length ? [] : shortIn
             });
         }
         const between = [...held].map(({ part }) => part.id).sort();
@@ -1068,6 +1104,17 @@ function meshing(
                     parts,
                     message: `${listed(parts)} have different pitches.`,
                     fix: `One is ${one.pitch} DP and the other ${other.pitch} DP.`
+                }
+            };
+        }
+        if (one.helix !== -other.helix) {
+            return {
+                finding: {
+                    check: "gear-spacing",
+                    severity: "error",
+                    parts,
+                    message: `${listed(parts)} have teeth that don't line up.`,
+                    fix: `Give one the opposite helix of the other. They're ${one.helix} and ${other.helix} degrees.`
                 }
             };
         }

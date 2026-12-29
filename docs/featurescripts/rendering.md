@@ -172,7 +172,7 @@ fails.
   that crosses another curve is an error. `qSketchRegion`'s `filterInnerLoops` leaves out the
   regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
   which every part set's are.
-- **Operations**: extrude (blind, through all), revolve, boolean, transform, pattern, fillet, chamfer (equal offsets),
+- **Operations**: extrude (blind, through all), revolve, loft (a solid, smoothly through one planar face each), boolean, transform, pattern, fillet, chamfer (equal offsets),
   draft (from a plane), split by a plane, offset wire, offset face, mate connectors, deleting bodies, polylines, and construction planes and points. A
   boolean's result keeps the identity of what it changed (a union's first tool, a subtraction's targets). An
   intersection's is new. Faces it splits or trims keep their creator, found by the surface they're on, and tracking
@@ -197,7 +197,7 @@ FeatureScript using something new fails loudly. The largest gaps:
 
 - `opDeleteFace`, `opMoveFace`, `opShell` and `opThicken`, which change a solid's existing faces. Robot lighten needs
   the first and third.
-- `opSweep`, `opLoft` and `opHelix`.
+- `opSweep` and `opHelix`, and a loft's guides, connections and surfaces.
 - Extruding up to a face, body or vertex.
 - Sheet metal, sketch constraints, and parts derived from other documents (Robot motor's Block Motor).
 

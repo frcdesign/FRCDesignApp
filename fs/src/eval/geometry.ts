@@ -20,7 +20,7 @@ import type { Interpreter } from "./interpreter.ts";
 import { evaluations, type Operation } from "./evaluations.ts";
 import { boolean, coordSystem, enumName, field, idParts, items, line, makerOf, motion, number, OperationError, optionalNumber, plane, vec3, type FeatureId } from "./geometry-values.ts";
 import { keyOfId, modelOf, POINT_TOLERANCE, type GeometryModel, type Shown } from "./model.ts";
-import { booleanOperation, chamfer, constructionPlane, draft, extrude, fillet, offsetFace, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
+import { booleanOperation, chamfer, constructionPlane, draft, extrude, fillet, loft, offsetFace, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
 import { evaluateQuery, matches } from "./queries.ts";
 import { RecordedSketch } from "./sketch.ts";
 import { sketchRegions, toPiece } from "./regions.ts";
@@ -258,6 +258,20 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         const startBound = enumName(d.getStr("startBound"));
         const start = startBound === undefined ? 0 : depth(startBound, d.getStr("startDepth"));
         extrude(model, idParts(args[1]), ids(model, d.getStr("entities")), vec3(d.getStr("direction")), end, start);
+        return undefined;
+    });
+    setOperation("opLoft", (_, model, args) => {
+        const d = definitionOf(args);
+        for (const field of ["guideSubqueries", "connections", "derivativeInfo", "makePeriodic", "addSections"]) {
+            const value = d.getStr(field);
+            if (value !== undefined && value !== false && !(value instanceof FSArray && value.items.length === 0)) {
+                throw new OperationError(`A loft's ${field} isn't supported`);
+            }
+        }
+        if ((enumName(d.getStr("bodyType")) ?? "SOLID") !== "SOLID") throw new OperationError("Only a solid loft is supported");
+        const profiles = d.getStr("profileSubqueries");
+        if (!(profiles instanceof FSArray)) throw new OperationError("A loft's profiles are an array of queries");
+        loft(model, idParts(args[1]), profiles.items.map((profile) => ids(model, profile)));
         return undefined;
     });
     setOperation("opRevolve", (_, model, args) => {

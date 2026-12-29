@@ -314,8 +314,10 @@ Each entry in `parts` is one of:
     - `nutStrip`: `length` with `stock`. A bar of tapped holes along X from 0, two rows that cross through it: `top1` with
       `bottom1`, and `left1` with `right1` between them. `drilled` (`holes` such as `["top1#2"]`, and `diameter`) takes the
       threads out of some, for a screw that only passes through.
-    - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a spur
-      gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say.
+    - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a
+      gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say. `helix` slants its teeth by that many
+      degrees, so a printed one is stronger and quieter, and its mate's is the opposite (`20` and `-20`). They push along their shafts,
+      so keep both from sliding.
     - `pulley`: a belt pulley to print, which Robot pulley builds. `belt` (`5mm HTD`, `3mm GT2` or `RT25`), `beltWidth` for all
       but RT25, `teeth`, `flanges` (`small`, `medium` or `large`, or leave them out), and `bore` as a gear's. Its middle is at Z 0.
     - `hub`: several things on one axis, printed as one part, such as a wheel's hub with its pulleys. `layers` go from Z 0 up:

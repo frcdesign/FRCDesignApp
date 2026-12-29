@@ -117,6 +117,15 @@ export function extrude(model: GeometryModel, op: FeatureId, faceIds: string[], 
     newSolids(model, op, made, { start: planesOf(model, from, by(-startDepth)), end: planesOf(model, from, by(endDepth)) }, from, by((endDepth - startDepth) / 2));
 }
 
+/** A solid through planar faces, one from each of `profiles`, in order. */
+export function loft(model: GeometryModel, op: FeatureId, profiles: string[][]): void {
+    const from = profiles.map((profile) => faces(model, profile));
+    if (from.length < 2 || from.some((profile) => profile.length !== 1)) throw new OperationError("A loft needs at least two profiles, each one face");
+    const planes = from.map((profile) => planesOf(model, profile, (p) => p));
+    const made = model.solids.loft(from.map(([face]) => face!.handle));
+    newSolids(model, op, [made], { start: planes[0]!, end: planes.at(-1)! }, from.flat(), (p) => p);
+}
+
 /** Revolves faces from the angle `start` to `end`, all the way around when they're the same. */
 export function revolve(model: GeometryModel, op: FeatureId, faceIds: string[], axis: [Vec3, Vec3], start: number, end: number): void {
     const from = faces(model, faceIds);

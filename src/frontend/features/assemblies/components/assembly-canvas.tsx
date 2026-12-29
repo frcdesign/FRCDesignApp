@@ -14,6 +14,7 @@ import {
     useRef,
     useState
 } from "react";
+import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import type { CommentView } from "../../../../../skill/src/assembly/comment.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { StatusColor } from "../../../lib/style-constants";
@@ -51,6 +52,8 @@ interface AssemblyCanvasProps extends StageActions {
     shown: Shown;
     mouse: MouseControls;
     guides: GuidesShown;
+    /** The ends of what's being measured, in meters. */
+    ruler?: readonly Vec3[];
     /** What to keep over parts, by a key. */
     pins: (Pin & { key: string; content: ReactNode })[];
     onPin?: (key: string) => void;
@@ -62,8 +65,8 @@ interface AssemblyCanvasProps extends StageActions {
 /** The assembly in 3D, with its view cube. */
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
-    const { onPick, onDoubleTap, onMenu, onMove } = props;
-    const { pins, onPin, onPinMenu, ref } = props;
+    const { onPick, onDoubleTap, onMenu, onMove, onMeasure } = props;
+    const { ruler, pins, onPin, onPinMenu, ref } = props;
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
@@ -71,7 +74,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         onPick,
         onDoubleTap,
         onMenu,
-        onMove
+        onMove,
+        onMeasure
     });
     const stageRef = useRef<AssemblyStage | undefined>(undefined);
     const readoutRef = useRef<HTMLDivElement>(null);
@@ -79,7 +83,13 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const [isDrawable] = useState(hasWebGL);
 
     useEffect(() => {
-        actionsRef.current = { onPick, onDoubleTap, onMenu, onMove };
+        actionsRef.current = {
+            onPick,
+            onDoubleTap,
+            onMenu,
+            onMove,
+            onMeasure
+        };
     });
 
     useEffect(() => {
@@ -112,7 +122,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 onPick: (id, at) => actionsRef.current.onPick(id, at),
                 onDoubleTap: (id, at) => actionsRef.current.onDoubleTap(id, at),
                 onMenu: (id) => actionsRef.current.onMenu(id),
-                onMove: (moved) => actionsRef.current.onMove(moved)
+                onMove: (moved) => actionsRef.current.onMove(moved),
+                onMeasure: (at) => actionsRef.current.onMeasure?.(at)
             }
         );
         stage.setReadout(readoutRef.current ?? undefined);
@@ -136,6 +147,10 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     useEffect(
         () => stageRef.current?.showGuides(guides),
         [guides, colors, isDark]
+    );
+    useEffect(
+        () => stageRef.current?.showRuler(ruler ?? []),
+        [ruler, colors, isDark]
     );
     useEffect(() => {
         stageRef.current?.setPins(

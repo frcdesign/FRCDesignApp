@@ -59,7 +59,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 1.39,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": [
                 "Axle.wheels#1",
                 "Axle.wheels#2",
@@ -77,7 +77,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 3.79,
-            "material": "polycarbonate",
+            "material": "PLA",
             "at": [0, 0, 0.505],
             "fixedTo": ["Axle"],
             "on": "Axle.wheels#5"
@@ -88,7 +88,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.1275,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Axle.before",
             "fixedTo": ["Axle"]
         },
@@ -98,7 +98,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.94,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Axle.after",
             "fixedTo": ["Axle"]
         },
@@ -125,7 +125,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.54,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Axle",
             "at": [0, 0, 0.768],
             "fixedTo": ["Axle"]
@@ -136,7 +136,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.54,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Axle",
             "at": [0, 0, 26.318],
             "fixedTo": ["Axle"]

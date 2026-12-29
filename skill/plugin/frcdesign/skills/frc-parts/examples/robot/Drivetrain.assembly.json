@@ -174,10 +174,9 @@
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "SOCKET",
+                "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_3",
-                "fullyThreaded": "false"
+                "length": "IN_3"
             },
             "on": "Electronics/Belly Pan.mounts.back"
         },
@@ -205,84 +204,6 @@
                 "partNumber": "WCP-1109",
                 "url": "https://wcproducts.com/products/wcp-1109"
             }
-        },
-        "Breaker Plate": {
-            "shape": "plate",
-            "thickness": 0.25,
-            "material": "polycarbonate",
-            "at": [0, 0, 3.75],
-            "outline": {
-                "wall": 0.3
-            },
-            "holes": {
-                "rail": {
-                    "at": [
-                        [-13.5, -0.5],
-                        [-13.5, 0]
-                    ],
-                    "diameter": 0.201
-                },
-                "breaker": {
-                    "at": [
-                        [-12.375, 1.365],
-                        [-11.244, -0.865]
-                    ],
-                    "diameter": 0.266
-                }
-            }
-        },
-        "Breaker Plate Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_2_75",
-                "fullyThreaded": "false"
-            },
-            "on": "Breaker Plate.rail"
-        },
-        "Breaker Plate Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": "Electronics/Belly Pan.breaker.back"
-        },
-        "Main Breaker": {
-            "partNumber": "am-0282a",
-            "at": [-11.85, 0.25, 4],
-            "connectors": {
-                "mounts": {
-                    "at": [
-                        [-0.525, 1.115, 0.4],
-                        [0.606, -1.115, 0.4]
-                    ]
-                }
-            }
-        },
-        "Breaker Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "QUARTER_20",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1"
-            },
-            "on": "Breaker Plate.breaker.back"
-        },
-        "Breaker Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "QUARTER_20",
-                "type": "NYLOCK"
-            },
-            "on": "Main Breaker.mounts"
         }
     },
     "folders": {
@@ -298,22 +219,9 @@
         ["Electronics/Power Distribution Hub", "Front Left Module"],
         ["Electronics/Power Distribution Hub", "Front Right Module"],
         ["Electronics/Power Distribution Hub", "Back Left Module"],
-        ["Electronics/Power Distribution Hub", "Back Right Module"],
-        [
-            "Electronics/Battery",
-            "Main Breaker",
-            "Electronics/Power Distribution Hub"
-        ]
+        ["Electronics/Power Distribution Hub", "Back Right Module"]
     ],
     "accept": [
-        {
-            "check": "wire-room",
-            "parts": [
-                "Electronics/Power Distribution Hub",
-                "Electronics/Battery"
-            ],
-            "why": "Its wires on that side turn up in front of the battery"
-        },
         {
             "check": "mass",
             "parts": [
@@ -323,12 +231,6 @@
                 "Back Right Module"
             ],
             "why": "SDS's page wouldn't open when this was made. Weigh a module before you trust the total"
-        },
-        {
-            "check": "battery",
-            "parts": ["Electronics/Battery"],
-            "why": "The elevator takes the room it would lie in",
-            "state": "68f5056a"
         },
         {
             "check": "electronics",

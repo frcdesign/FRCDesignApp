@@ -1,8 +1,9 @@
 import {
     Box3,
     BoxGeometry,
-    type BufferGeometry,
+    BufferGeometry,
     Group,
+    Line,
     LineBasicMaterial,
     LineSegments,
     type Material,
@@ -16,6 +17,7 @@ import {
     Quaternion,
     Raycaster,
     Scene,
+    SphereGeometry,
     Vector2,
     Vector3,
     WebGLRenderer,
@@ -25,7 +27,8 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
     type Frame,
     inverse,
-    pointFrom
+    pointFrom,
+    type Vec3
 } from "../../../../skill/src/assembly/frames.ts";
 import type { PackedMesh } from "../../../../skill/src/assembly/mesh-pack.ts";
 import type {
@@ -48,6 +51,7 @@ import { type GuideColors, Guides, type GuidesShown } from "./guides";
 import { type Handle, handleAt, Handles } from "./handles";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
 import { forgetFingers } from "./lost-fingers";
+import { measuredAt } from "./measure";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
@@ -85,6 +89,10 @@ const HANDLE_TOUCH_REACH = 22;
 const FLAT = 0.15;
 /** The furthest a drag goes at a try, in millimeters or radians. */
 const MOST_PULL = { slide: 100, turn: Math.PI / 12 };
+/** How close to a part's edge measures from it, in pixels. */
+const EDGE_REACH = 10;
+/** The radius of what marks each end of what's measured, in pixels. */
+const RULER_END = 5;
 /** Too small to see, in millimeters or radians. */
 const NUDGE = 1e-2;
 /** How many pixels across each point of a screenshot that knows its part is. */
@@ -113,6 +121,8 @@ export interface Shown {
     isGhosted: boolean;
     /** Whether nothing can be dragged. */
     isFixed?: boolean;
+    /** Whether a click measures from there rather than picks what's under it. */
+    isMeasuring?: boolean;
     /** Those drawn in one color, unless they're selected. */
     tints?: ReadonlyMap<string, Tint>;
 }
@@ -146,6 +156,8 @@ export interface StageActions {
     onMenu: (id: string | undefined) => void;
     /** Once a drag is done. */
     onMove: (moved: Moved) => void;
+    /** Where to measure from, in meters: the middle of a hole, a corner, or right there. */
+    onMeasure?: (at: Vec3) => void;
 }
 
 /** A scene's packs, each once it has come. */
@@ -155,6 +167,8 @@ interface Hit {
     id: string;
     at: Pin["at"];
     point: Vector3;
+    /** What of the part is under the pointer. */
+    body: Object3D;
 }
 
 interface Tap {
@@ -243,6 +257,9 @@ export class AssemblyStage {
         [MeshStandardMaterial, LineBasicMaterial]
     >();
     private readonly raycaster = new Raycaster();
+    private readonly ruler = new Group();
+    private readonly rulerLine: LineBasicMaterial;
+    private readonly rulerEnd: MeshBasicMaterial;
     private models: Group[] = [];
     /** The models still held by a placeholder, by index, and where their meshes will be. */
     private awaited = new Map<number, [number, number]>();
@@ -299,7 +316,14 @@ export class AssemblyStage {
         this.cube = new ViewCube(labels, colors);
         this.guides = new Guides(colors);
         this.handles = new Handles(colors.handle);
-        this.scene.add(this.guides.root, this.handles.root);
+        const seenThrough = {
+            color: threeColor(colors.handle),
+            depthTest: false,
+            transparent: true
+        };
+        this.rulerLine = new LineBasicMaterial(seenThrough);
+        this.rulerEnd = new MeshBasicMaterial(seenThrough);
+        this.scene.add(this.guides.root, this.handles.root, this.ruler);
 
         this.controls = new OrbitControls(this.camera, canvas);
         this.controls.zoomToCursor = true;
@@ -522,6 +546,30 @@ export class AssemblyStage {
         this.queue();
     }
 
+    /** Marks what's being measured: its ends so far, in meters, and a line between them. */
+    showRuler(ends: readonly Vec3[]): void {
+        this.clearRuler();
+        const points = ends.map((end) => new Vector3(...end));
+        for (const point of points) {
+            const end = new Mesh(new SphereGeometry(1, 16, 12), this.rulerEnd);
+            end.position.copy(point);
+            this.ruler.add(end);
+        }
+        if (points.length > 1) {
+            const line = new BufferGeometry().setFromPoints(points);
+            this.ruler.add(new Line(line, this.rulerLine));
+        }
+        this.ruler.traverse((child) => (child.renderOrder = 2));
+        this.queue();
+    }
+
+    private clearRuler(): void {
+        for (const child of this.ruler.children) {
+            (child as Mesh | Line).geometry.dispose();
+        }
+        this.ruler.clear();
+    }
+
     /** Keeps each element over its pin's part from now on. */
     setPins(pins: { pin: Pin; element: HTMLElement }[]): void {
         this.pins = pins;
@@ -693,6 +741,9 @@ export class AssemblyStage {
         this.cube.dispose();
         this.guides.dispose();
         this.handles.dispose();
+        this.clearRuler();
+        this.rulerLine.dispose();
+        this.rulerEnd.dispose();
         this.selectedFace.dispose();
         this.selectedEdge.dispose();
         this.ghostFace.dispose();
@@ -729,9 +780,13 @@ export class AssemblyStage {
     private readonly draw = () => {
         cancelAnimationFrame(this.queued ?? 0);
         this.queued = undefined;
-        const { clientHeight } = this.box;
-        const metersPerPixel = this.span / this.camera.zoom / clientHeight;
+        const metersPerPixel = this.metersPerPixel();
         this.guides.resize(metersPerPixel);
+        for (const child of this.ruler.children) {
+            if (child instanceof Mesh) {
+                child.scale.setScalar(metersPerPixel * RULER_END);
+            }
+        }
         this.handles.place(
             this.position.joints,
             metersPerPixel,
@@ -742,6 +797,10 @@ export class AssemblyStage {
         this.cube.draw(this.renderer, this.direction(), up);
         this.placePins();
     };
+
+    private metersPerPixel(): number {
+        return this.span / this.camera.zoom / this.box.clientHeight;
+    }
 
     private placePins(): void {
         for (const { pin, element } of this.pins) {
@@ -1067,6 +1126,11 @@ export class AssemblyStage {
             return;
         }
         const at = new Vector2(event.offsetX, event.offsetY);
+        if (this.shown?.isMeasuring) {
+            const hit = this.hitAt(at.x, at.y);
+            if (hit) this.actions.onMeasure?.(this.measuredOn(hit));
+            return;
+        }
         const isSecond =
             this.pressed?.isTouch &&
             before &&
@@ -1115,6 +1179,25 @@ export class AssemblyStage {
         );
     }
 
+    /** Where to measure from, for a click on a part. */
+    private measuredOn({ body, point }: Hit): Vec3 {
+        const edges = body.children
+            .filter((child) => child instanceof LineSegments)
+            .map(
+                ({ geometry }) =>
+                    (geometry as BufferGeometry).getAttribute("position").array
+            );
+        const reach =
+            this.metersPerPixel() *
+            (this.pressed?.isTouch ? HANDLE_TOUCH_REACH : EDGE_REACH);
+        const at = measuredAt(
+            body.worldToLocal(point.clone()).toArray(),
+            edges[0] ?? [],
+            reach
+        );
+        return body.localToWorld(new Vector3(...at)).toArray();
+    }
+
     /** The part at a point of the canvas, and where on it in its own axes. */
     private hitAt(x: number, y: number): Hit | undefined {
         const { clientWidth, clientHeight } = this.box;
@@ -1139,7 +1222,7 @@ export class AssemblyStage {
             ({ part, bodies }) => part.id === id && bodies.length > 1
         );
         const at = object.parent!.worldToLocal(point.clone()).toArray();
-        return { id, at: isLink ? undefined : at, point };
+        return { id, at: isLink ? undefined : at, point, body: object.parent! };
     }
 }
 

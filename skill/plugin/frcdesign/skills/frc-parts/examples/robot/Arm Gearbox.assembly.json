@@ -68,18 +68,19 @@
             "thickness": 0.25,
             "material": "aluminum",
             "at": [0, 0, 1.46],
-            "outline": [
-                [-3.99, 0.5],
-                [3.99, 0.5],
-                [3.99, 7],
-                [-3.99, 7]
-            ],
+            "outline": {
+                "wall": 0.3
+            },
             "lighten": {
                 "pattern": "truss",
                 "wall": 0.25,
                 "tab": 0.2,
                 "rib": 0.25,
-                "corner": 0.1875
+                "corner": 0.1875,
+                "ribs": [
+                    ["pivot", "first"],
+                    ["pivot", "second"]
+                ]
             },
             "holes": {
                 "pivot": {
@@ -93,7 +94,8 @@
                         [0.9699, 4.89]
                     ],
                     "diameter": 0.159,
-                    "tap": "#10-32"
+                    "tap": "#10-32",
+                    "wall": 0.25
                 },
                 "second": {
                     "at": [1.3, 2.25],
@@ -114,7 +116,8 @@
                         [-3.49, 5.75],
                         [3.49, 5.75]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.201,
+                    "wall": 0.3995
                 }
             },
             "cutouts": [
@@ -142,8 +145,7 @@
                         [2.4134, 3.2283]
                     ]
                 }
-            ],
-            "corner": 0.25
+            ]
         },
         "Arm Motor": {
             "part": "blockMotors/blockMotor",
@@ -228,7 +230,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.5535,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Second Shaft",
             "at": [0, 0, 0.9195],
             "fixedTo": ["Second Shaft"]
@@ -239,7 +241,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.09,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Second Shaft",
             "at": [0, 0, 2.317],
             "fixedTo": ["Second Shaft"]

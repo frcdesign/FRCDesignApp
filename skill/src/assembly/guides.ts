@@ -58,6 +58,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Turn each motor so that its wires come out toward the inside of the robot, where nothing hits them.",
             "Leave room for wires to bend wherever they leave a device, most of all the thick ones for power.",
             "Put the main breaker where someone can reach it with the robot on the field, and the signal light high up, where it's seen from all around.",
+            "Keep the belly pan's underside smooth: button heads below, and nuts on top. What hangs down catches on the field.",
             "Strap the battery to the robot itself, through slots in what it sits on.",
             "Put the IMU near the middle, away from motors and the battery's wires."
         ]
@@ -68,6 +69,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Put a lock nut on a screw wherever one fits, rather than tapping a plate. It doesn't shake loose, and there's nothing to tap or strip.",
             "Put heads on the outside and nuts on the inside. A driver gets to a screw more easily than a wrench does.",
             "Use button heads behind the bumpers too, rather than countersinking a plate for flat ones. Leave the bumpers a small gap for them.",
+            "Pick a screw that reaches the far side of a nut strip. More threads share the load, and aluminum ones strip easily.",
             "Run a screw all the way through what it holds. It clamps everything together, which one into a plug or a countersink doesn't.",
             "Put two or three screws in each tube at a joint. Rivet only where a nut would hit something, such as an elevator's rollers at the end of a bracket, or where no tool reaches.",
             "Put a plate on both sides of a joint. The two make it stiff on their own, and then it needs no plug or block.",
@@ -99,7 +101,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "What's past the frame gets hit by walls, other robots and the field. It lasts by bending and coming back, not by being stiff.",
             "Polycarbonate, about 1/4 in thick, is the usual choice. Aluminum the same size stays bent.",
             "Small aluminum plates can stiffen it where it's needed, such as around a pivot or bearing.",
-            "A round aluminum bar across, ahead of everything else, takes the hits for what's behind it and holds the plates together.",
+            "A round polycarbonate bar across, ahead of everything else, takes the hits for what's behind it and holds the plates together.",
             "Keep motors, belts and wires on the inside of the plates, where they aren't what gets hit."
         ]
     },
@@ -184,6 +186,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "custom-tube": "tubes",
     imu: "electronics",
     "outside-frame": "outside-frame",
+    "pan-snag": "electronics",
     "piece-sensor": "sensing",
     "plate-dips": "plates",
     "plate-motor": "plates",
@@ -196,6 +199,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "nut-side": "fastening",
     "no-mechanism": "mechanisms",
     "paired-collars": "simple",
+    "strip-thread": "fastening",
     "tapped-plate": "fastening",
     "tensioner-place": "arm-drives",
     "motor-bore": "motors",

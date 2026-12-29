@@ -527,6 +527,7 @@
                     "teeth": 18,
                     "pitch": 10,
                     "pressureAngle": 20,
+                    "helix": 20,
                     "thickness": 0.5
                 },
                 {
@@ -587,6 +588,7 @@
                     "teeth": 18,
                     "pitch": 10,
                     "pressureAngle": 20,
+                    "helix": -20,
                     "thickness": 0.5
                 },
                 {
@@ -899,7 +901,7 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_75"
             },
             "on": [
                 "Top Plate.ends#1",

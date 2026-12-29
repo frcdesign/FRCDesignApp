@@ -174,7 +174,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.143,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Back Gear Shaft",
             "at": [0, 0, 0.3175],
             "fixedTo": ["Back Gear Shaft"]
@@ -185,7 +185,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.711,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Back Gear Shaft",
             "at": [0, 0, 1.5965],
             "fixedTo": ["Back Gear Shaft"]
@@ -232,7 +232,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.143,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Front Gear Shaft",
             "at": [0, 0, 0.3175],
             "fixedTo": ["Front Gear Shaft"]
@@ -243,7 +243,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.711,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Front Gear Shaft",
             "at": [0, 0, 1.5965],
             "fixedTo": ["Front Gear Shaft"]
@@ -278,7 +278,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.202,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Back Roller Shaft",
             "at": [0, 0, 0.3175],
             "fixedTo": ["Back Roller Shaft"]
@@ -289,7 +289,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.202,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Back Roller Shaft",
             "at": [0, 0, 2.1055],
             "fixedTo": ["Back Roller Shaft"]
@@ -350,7 +350,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.202,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Front Roller Shaft",
             "at": [0, 0, 0.3175],
             "fixedTo": ["Front Roller Shaft"]
@@ -361,7 +361,7 @@
             "across": 0.75,
             "bore": 0.64,
             "length": 0.202,
-            "material": "polycarbonate",
+            "material": "PLA",
             "on": "Front Roller Shaft",
             "at": [0, 0, 2.1055],
             "fixedTo": ["Front Roller Shaft"]

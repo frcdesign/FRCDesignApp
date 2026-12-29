@@ -53,10 +53,17 @@ export interface Gear {
     teeth: number;
     pressureAngle: number;
     thicknessMm: number;
+    /** How far its teeth slant, in degrees: up counterclockwise when positive. */
+    helix?: number;
     bore?: { isHex: boolean; acrossMm: number };
     holes: { center: Point; diameterMm: number }[];
     adapter?: string;
 }
+
+type GearTeeth = Pick<
+    Gear,
+    "moduleMm" | "teeth" | "pressureAngle" | "thicknessMm" | "helix"
+>;
 
 /** A pulley to print, which Robot pulley builds. */
 export interface PrintedPulley {
@@ -73,7 +80,7 @@ export interface PrintedPulley {
 /** One layer of a printed hub: a pulley, a gear or a plain round, all in millimeters. */
 export type HubLayer =
     | Pick<PrintedPulley, "belt" | "beltWidthMm" | "teeth" | "flanges">
-    | Pick<Gear, "moduleMm" | "teeth" | "pressureAngle" | "thicknessMm">
+    | GearTeeth
     | { acrossMm: number; lengthMm: number };
 
 /** Layers printed as one part, from the bottom up. */
@@ -493,10 +500,8 @@ function beltOf({
     ].join(", ");
 }
 
-function teethOf(
-    gear: Pick<Gear, "moduleMm" | "teeth" | "pressureAngle" | "thicknessMm">
-): string {
-    return `"module" : ${mm(gear.moduleMm)}, "teeth" : ${gear.teeth}, "pressureAngle" : ${gear.pressureAngle} * degree, "thickness" : ${mm(gear.thicknessMm)}`;
+function teethOf(gear: GearTeeth): string {
+    return `"module" : ${mm(gear.moduleMm)}, "teeth" : ${gear.teeth}, "pressureAngle" : ${gear.pressureAngle} * degree, "thickness" : ${mm(gear.thicknessMm)}, "helix" : ${gear.helix ?? 0} * degree`;
 }
 
 /** How far a chain's end clears the tab it's pinned to, in millimeters. */

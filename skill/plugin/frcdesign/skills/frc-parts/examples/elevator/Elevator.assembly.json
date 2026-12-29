@@ -77,6 +77,7 @@
             "tensioner": "Carriage/Left Top Cable Cam",
             "fixedTo": [
                 "Base Stage/Crossbar",
+                "Base Stage/Left Crossbar End Block",
                 "Base Stage/Left Clamp Base",
                 "Base Stage/Left Clamp Top",
                 "Carriage/Left Bottom Cable Cam",
@@ -111,6 +112,7 @@
             "tensioner": "Carriage/Right Top Cable Cam",
             "fixedTo": [
                 "Base Stage/Crossbar",
+                "Base Stage/Right Crossbar End Block",
                 "Base Stage/Right Clamp Base",
                 "Base Stage/Right Clamp Top",
                 "Carriage/Right Bottom Cable Cam",
@@ -234,7 +236,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "They go in before the stages go together",
-            "state": "1a1d40cb"
+            "state": "04a153ee"
         },
         {
             "check": "tool-access",
@@ -243,7 +245,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "They go in before the stages go together",
-            "state": "5261269f"
+            "state": "96e3f233"
         },
         {
             "check": "tool-access",

@@ -42,6 +42,11 @@ export function partsOf(
     );
 }
 
+/** Whether a comment names something that isn't there, such as a part since renamed or taken out. */
+export function isGone(parts: readonly ScenePart[], name: string): boolean {
+    return partsOf(parts, [name]).length === 0;
+}
+
 /** The fewest names for some parts: an entry's where every copy of it is there. */
 export function namesOf(
     parts: readonly ScenePart[],
