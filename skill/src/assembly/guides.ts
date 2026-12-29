@@ -173,7 +173,8 @@ export const GUIDES: Record<GuideId, Guide> = {
             "A tube with a plug in each end, across between two plates, keeps them square and is somewhere to mount things.",
             "Leave a plug out where every screw into it goes through the tube's side. A short 3D printed block in the tube's end, with screws through it into nuts, does the same job and is cheaper and lighter. Give it a lip as wide as the tube, so that it can't slide in.",
             "A screw straight through both walls is fine for most things. To tighten it hard on thin tube, make its hole in the near wall big enough for the head to clamp the far one, or put a short printed block in the tube's end.",
-            "Don't put a block in the middle of a tube, or run one along it. It's hard to put there, and adds weight for little."
+            "Where a block at a tube's end can reach more of the screws through it, make it long enough to. Not every screw needs one.",
+            "Don't put a block on its own in the middle of a tube. It's hard to put there, and adds weight for little."
         ]
     }
 };
