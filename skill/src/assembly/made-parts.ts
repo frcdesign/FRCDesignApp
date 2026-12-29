@@ -3,7 +3,7 @@ import { categoryOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { footprint, type Point, spanAt } from "./footprint.ts";
-import { dot, inverse, pointFrom, within } from "./frames.ts";
+import { add, dot, inverse, pointFrom, scale, within } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { holds } from "./overlap.ts";
 import {
@@ -29,11 +29,19 @@ import { byEntry, middleOf, near, PARALLEL, type World } from "./world.ts";
 
 type Plate = Extract<PartEntry, { shape: "plate" }>;
 
-/** The longest a printed block in a tube has to be, in millimeters: 2 in, for two pairs of screws. Assumed. */
-const LONGEST_BLOCK = 51;
+/** How far past its last screw a block in a tube can go before it's longer than it has to be, in millimeters: 1 in. */
+const PAST_SCREW = 25.4;
+/** How far past a block, or the last screw it's asked to reach, another is worth reaching, in millimeters: 2 in. */
+const MORE_BLOCK = 51;
+/** How far into a tube a screw is still worth a block's weight, in millimeters: 6 in. Assumed. */
+const FARTHEST_SCREW = 153;
+/** How far apart to look along a tube for what's in the way of a longer block, in millimeters. */
+const CLEAR_STEP = 2.5;
+/** How near a tube's outside a block comes to have a lip, in millimeters. */
+const AT_LIP = 0.05;
 /** How far into a tube a block is still easy to put, in millimeters: 1/2 in. Assumed. */
 const DEEPEST_BLOCK = 13;
-/** How far past a tube's end to look for what closes it, in millimeters. */
+/** How far past a tube's end, or in from what's beside it, to look for something, in millimeters. */
 const PAST_END = 0.8;
 /** The radius a 1/8 in router bit leaves, in millimeters. */
 const BIT_RADIUS = 1.58;
@@ -910,69 +918,214 @@ function loopOf(
     return { inside, outside };
 }
 
-/** Printed blocks in a tube that are longer than its screws need, too far in to put there, or that can fall further in. */
+/** Where a part is along a tube, if it's in it, and whether its lip stops it going further in. */
+function spanIn(
+    tube: World,
+    world: World
+): { from: number; to: number; hasLip: boolean } | undefined {
+    const [low, high] = tube.part.model.geometry.bounds;
+    const [from, to] = spanAt(
+        world.part.model.geometry.mesh,
+        within(inverse(tube.at), world.at)
+    );
+    const isInside =
+        to[0] > low[0] + AT_LIP &&
+        from[0] < high[0] - AT_LIP &&
+        [1, 2].every(
+            (axis) =>
+                from[axis] > low[axis] - AT_LIP &&
+                to[axis] < high[axis] + AT_LIP
+        );
+    if (!isInside) return undefined;
+    const hasLip = [1, 2].some(
+        (axis) =>
+            from[axis] < low[axis] + AT_LIP && to[axis] > high[axis] - AT_LIP
+    );
+    return { from: from[0], to: to[0], hasLip };
+}
+
+/** How far along a tube a screw goes through both its walls, squeezing them together. */
+function squeezeAt(tube: World, { screw, tip }: Fastened): number | undefined {
+    const [low, high] = tube.part.model.geometry.bounds;
+    const into = inverse(tube.at);
+    const head = pointFrom(into, screw.at.origin);
+    const end = pointFrom(into, add(screw.at.origin, scale(screw.at.z, -tip)));
+    const isThrough = [1, 2].some((axis) => {
+        const [least, most] = [head[axis], end[axis]].sort((a, b) => a - b);
+        return least < low[axis] + AT_LIP && most > high[axis] - AT_LIP;
+    });
+    return isThrough ? (head[0] + end[0]) / 2 : undefined;
+}
+
+/** Whether there's nothing in a tube from one place along it to another, but for its screws. */
+function isClear(
+    tube: World,
+    from: number,
+    to: number,
+    others: readonly World[]
+): boolean {
+    const [, high] = tube.part.model.geometry.bounds;
+    const wall = tube.part.model.wallMm ?? 0;
+    const spread = (least: number, most: number) => {
+        const steps = Math.ceil((most - least) / CLEAR_STEP);
+        return Array.from(
+            { length: steps + 1 },
+            (_, i) => least + ((most - least) * i) / steps
+        );
+    };
+    const across = (axis: 1 | 2) => {
+        const half = high[axis] - wall - PAST_END;
+        return spread(-half, half);
+    };
+    const spots = spread(
+        Math.min(from, to) + PAST_END,
+        Math.max(from, to)
+    ).flatMap((x) =>
+        across(1).flatMap((y) =>
+            across(2).map((z) => pointFrom(tube.at, [x, y, z]))
+        )
+    );
+    const range = (pick: (...values: number[]) => number): Point3 => [
+        spots.reduce((so, [x]) => pick(so, x), spots[0][0]),
+        spots.reduce((so, [, y]) => pick(so, y), spots[0][1]),
+        spots.reduce((so, [, , z]) => pick(so, z), spots[0][2])
+    ];
+    const box: World["box"] = [range(Math.min), range(Math.max)];
+    return !others.some(
+        (each) =>
+            near({ box }, each) &&
+            spots.some(
+                (spot) =>
+                    near({ box: [spot, spot] }, each) &&
+                    holds(each.placed, spot)
+            )
+    );
+}
+
+/**
+ * Printed blocks in a tube that are longer than its screws need, that stop just short of more of them, that are too far
+ * in to put there, or that can fall further in.
+ */
 export function checkCrushBlocks(
     worlds: readonly World[],
     fastened: readonly Fastened[],
     findings: Finding[]
 ): void {
-    const seen = new Set<World>();
-    for (const { held } of fastened) {
-        for (const tube of held) {
-            const { entry } = tube.part.entry;
-            if (!("shape" in entry) || entry.shape !== "tube") continue;
-            const [low, high] = tube.part.model.geometry.bounds;
-            for (const block of held) {
-                if (seen.has(block) || categoryOf(block.part) !== "print") {
-                    continue;
+    const fasteners = new Set(
+        fastened.flatMap(({ screw, nuts }) => [screw, ...nuts])
+    );
+    const tubes = new Set(
+        fastened.flatMap(({ held }) =>
+            held.filter(({ part: { entry } }) => {
+                const own = entry.entry;
+                return "shape" in own && own.shape === "tube";
+            })
+        )
+    );
+    for (const tube of tubes) {
+        const [low, high] = tube.part.model.geometry.bounds;
+        const wall = tube.part.model.wallMm ?? 0;
+        const inside = new Map<World, ReturnType<typeof spanIn>>();
+        const squeezes: { screw: World; at: number; isBacked: boolean }[] = [];
+        for (const each of fastened) {
+            if (!each.held.includes(tube)) continue;
+            for (const other of each.held) {
+                if (other !== tube && !inside.has(other)) {
+                    inside.set(other, spanIn(tube, other));
                 }
-                const [from, to] = spanAt(
-                    block.part.model.geometry.mesh,
-                    within(inverse(tube.at), block.at)
-                );
-                const isInside = [1, 2].every(
-                    (axis) => from[axis] > low[axis] && to[axis] < high[axis]
-                );
-                if (!isInside) continue;
-                const isLong = to[0] - from[0] > LONGEST_BLOCK;
-                const isDeep =
-                    Math.min(from[0] - low[0], high[0] - to[0]) > DEEPEST_BLOCK;
-                const isAtEnd = from[0] - low[0] < high[0] - to[0];
-                const past = isAtEnd ? low[0] - PAST_END : high[0] + PAST_END;
-                const wall = tube.part.model.wallMm ?? 0;
-                const isClosed = [-0.6, 0, 0.6].some((share) =>
-                    [1, 2].some((axis) => {
-                        const point: Point3 = [past, 0, 0];
-                        point[axis] = share * (high[axis] - wall);
-                        const spot = pointFrom(tube.at, point);
-                        return worlds.some(
-                            (each) =>
-                                each !== tube &&
-                                near({ box: [spot, spot] }, each) &&
-                                holds(each.placed, spot)
-                        );
-                    })
-                );
-                const isLoose = !isLong && !isDeep && !isClosed;
-                if (!isLong && !isDeep && !isLoose) continue;
-                seen.add(block);
-                const own = labelOf(block.part.id);
-                const rail = labelOf(tube.part.id);
+            }
+            const at = squeezeAt(tube, each);
+            if (at === undefined) continue;
+            const isBacked = each.held.some((other) => inside.get(other));
+            squeezes.push({ screw: each.screw, at, isBacked });
+        }
+        const others = (block: World) =>
+            worlds.filter(
+                (each) =>
+                    each !== tube && each !== block && !fasteners.has(each)
+            );
+        /** Whether something is in the tube at a place along it. */
+        const isClosedAt = (along: number) =>
+            [-0.6, 0, 0.6].some((share) =>
+                [1, 2].some((axis) => {
+                    const point: Point3 = [along, 0, 0];
+                    point[axis] = share * (high[axis] - wall);
+                    const spot = pointFrom(tube.at, point);
+                    return worlds.some(
+                        (each) =>
+                            each !== tube &&
+                            !fasteners.has(each) &&
+                            near({ box: [spot, spot] }, each) &&
+                            holds(each.placed, spot)
+                    );
+                })
+            );
+        for (const [block, span] of inside) {
+            if (!span || categoryOf(block.part) !== "print") continue;
+            const { from, to, hasLip } = span;
+            const own = labelOf(block.part.id);
+            const rail = labelOf(tube.part.id);
+            const ask = (message: string, fix: string, more: World[] = []) => {
                 findings.push({
                     check: "crush-block",
                     severity: "consideration",
-                    parts: [block.part.id, tube.part.id],
-                    message: isDeep
-                        ? `${own} is in the middle of ${rail}, where it's hard to put.`
-                        : isLong
-                          ? `${own} is longer than it needs to be.`
-                          : `${own} can fall into ${rail}.`,
-                    fix: isDeep
-                        ? "Consider leaving it out. A screw straight through is fine, or its head can go through a bigger hole in the near wall to clamp the far one."
-                        : isLong
-                          ? "Consider a short one, only around the screws at the tube's end."
-                          : "Consider a lip on it as wide as the tube, so it stops at the end with its holes lined up."
+                    parts: [
+                        ...more.map(({ part }) => part.id),
+                        block.part.id,
+                        tube.part.id
+                    ],
+                    message,
+                    fix
                 });
+            };
+            if (Math.min(from - low[0], high[0] - to) > DEEPEST_BLOCK) {
+                ask(
+                    `${own} is in the middle of ${rail}, where it's hard to put.`,
+                    "Consider leaving it out. A screw straight through is fine, or its head can go through a bigger hole in the near wall to clamp the far one."
+                );
+                continue;
+            }
+            const isAtStart = from - low[0] < high[0] - to;
+            /** How far past the block's inner end a place is. */
+            const past = (along: number) =>
+                isAtStart ? along - to : from - along;
+            const backed = squeezes.filter(({ at }) => at >= from && at <= to);
+            const spare = Math.min(...backed.map(({ at }) => -past(at)));
+            const inner = isAtStart ? to : from;
+            const depth = isAtStart ? to - low[0] : high[0] - from;
+            const most = Math.min(FARTHEST_SCREW, (high[0] - low[0]) / 2);
+            const short: World[] = [];
+            let reached = 0;
+            for (const { screw, at, isBacked } of squeezes.toSorted(
+                (one, other) => past(one.at) - past(other.at)
+            )) {
+                const further = past(at);
+                if (isBacked || further <= 0) continue;
+                if (further - reached > MORE_BLOCK || depth + further > most) {
+                    break;
+                }
+                if (!isClear(tube, inner, at, others(block))) break;
+                short.push(screw);
+                reached = further;
+            }
+            if (short.length) {
+                ask(
+                    `${own} stops short of ${listed(short.map(({ part }) => part.id))}, which can crush ${rail}.`,
+                    "Consider a longer one that reaches there too. Not every screw needs a block, but it's easy where one is already close.",
+                    short
+                );
+            } else if (backed.length && spare > PAST_SCREW) {
+                ask(
+                    `${own} is longer than it needs to be.`,
+                    "Consider one that ends just past its last screw."
+                );
+            }
+            const end = isAtStart ? low[0] - PAST_END : high[0] + PAST_END;
+            if (!hasLip && !isClosedAt(end)) {
+                ask(
+                    `${own} can fall into ${rail}.`,
+                    "Consider a lip on it as wide as the tube, so it stops at the end with its holes lined up."
+                );
             }
         }
     }

@@ -1439,14 +1439,54 @@ describe("considering how it's made and put together", () => {
         expect(messages(blocked(2.6, 3.4))).toEqual([
             "Block is in the middle of Tube, where it's hard to put."
         ]);
-        expect(messages(blocked(0.1, 3.4))).toEqual([
+        const atEnd = { at: 0.5, lip: true };
+        expect(messages(blocked(0, 3.4, atEnd))).toEqual([
             "Block is longer than it needs to be."
         ]);
-        const atEnd = { at: 0.5, lip: true };
+        expect(found(blocked(0, 3.4, { lip: true }))).toEqual([]);
         expect(found(blocked(0, 0.9, atEnd))).toEqual([]);
         expect(messages(blocked(0, 0.9, { at: 0.5 }))).toEqual([
             "Block can fall into Tube."
         ]);
+    });
+
+    it("asks for a block to reach screws just past it, where nothing's in the way", () => {
+        const { Tube, ...parts } = blocked(0, 0.9, { at: 0.5, lip: true });
+        const more = (at: number[], rest: object = {}) =>
+            check(
+                load({
+                    ...parts,
+                    Tube: {
+                        ...Tube,
+                        holes: {
+                            ...Tube.holes,
+                            more: {
+                                face: "+z",
+                                at: at.map((x) => [x, 0]),
+                                diameter: 0.201
+                            }
+                        }
+                    },
+                    More: screw("IN_1_25", "Tube.more"),
+                    Nuts: nut("Tube.more.back"),
+                    ...rest
+                })
+            )
+                .guidance.filter((each) => each.check === "crush-block")
+                .map((each) => each.parts.join(" "));
+        const asked = ["More#1 More#2 Block Tube"];
+        expect(more([1.5, 2.5])).toEqual(asked);
+        // Past the middle, it's nearer the other end
+        expect(more([1.5, 2.5, 3.5])).toEqual(asked);
+        // Too far for this block to be worth it
+        expect(more([2.95])).toEqual([]);
+        const Inside = {
+            shape: "box",
+            size: [0.2, 0.2, 0.2],
+            at: [1.2, 0.6, 0],
+            fixedTo: ["Tube"]
+        };
+        expect(more([1.5, 2.5], { Inside })).toEqual([]);
     });
 
     it("asks for a spacer in place of one of two collars side by side", () => {
