@@ -18,6 +18,38 @@
         }
       ]
     },
+    "limelight3G": {
+      "name": "Limelight 3G",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Limelight 3G Camera",
+          "vendor": "Limelight",
+          "material": "Aluminum - 6061",
+          "mass": 0.17,
+          "url": "https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3g"
+        }
+      ]
+    },
+    "limelight3": {
+      "name": "Limelight 3",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Limelight 3 Camera",
+          "vendor": "Limelight",
+          "material": "Nylon 6/6",
+          "mass": 0.12,
+          "url": "https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3"
+        }
+      ]
+    },
     "canRange": {
       "name": "CANrange",
       "feature": "libraryElectronicDevice",
@@ -357,6 +389,14 @@
     {
       "id": "CZH_LABS",
       "name": "CZH-LABS"
+    },
+    {
+      "id": "CTRE",
+      "name": "CTRE"
+    },
+    {
+      "id": "LIMELIGHT",
+      "name": "Limelight"
     }
   ],
   "electronics": [
@@ -400,6 +440,98 @@
           "to": [
             30,
             -24.1,
+            24
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "LIMELIGHT_3G",
+      "studio": "limelight3G",
+      "vendor": "LIMELIGHT",
+      "partNumber": null,
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            40.1,
+            6,
+            9
+          ],
+          "to": [
+            78.2,
+            16,
+            19
+          ]
+        },
+        {
+          "name": "Ethernet",
+          "from": [
+            13,
+            -62.7,
+            9
+          ],
+          "to": [
+            30,
+            -24.6,
+            24
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "LIMELIGHT_3",
+      "studio": "limelight3",
+      "vendor": "LIMELIGHT",
+      "partNumber": null,
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            40.3,
+            6,
+            9
+          ],
+          "to": [
+            78.4,
+            16,
+            19
+          ]
+        },
+        {
+          "name": "Ethernet",
+          "from": [
+            13,
+            -62.7,
+            9
+          ],
+          "to": [
+            30,
+            -24.6,
             24
           ]
         }

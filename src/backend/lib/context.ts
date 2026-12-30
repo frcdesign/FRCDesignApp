@@ -86,6 +86,8 @@ interface AppVariables {
     onshapeApi?: OAuthApi;
     /** Internal cache for `isSignedIn` in features/auth/request-auth.ts. */
     signedIn?: boolean;
+    /** The connected agent that's asking; absent for a person. */
+    agentId?: string;
     /** Injected by {@link bindAuth}; see {@link RequestAuth}. */
     getOnshapeApi: () => Promise<OAuthApi>;
     getUserId: () => Promise<string>;

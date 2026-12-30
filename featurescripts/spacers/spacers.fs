@@ -39,15 +39,21 @@ export const librarySpacer = defineFeature(function(context is Context, id is Id
     {
         const chosen = chosenPart(SPACERS, definition, ["vendor", "screw", "material", "outside", "length"]);
         const spacer = chosen.made;
-        const body = revolvePolygons(context, id + "spacer", [[
-                        vector(spacer.bore / 2, 0 * meter),
-                        vector(spacer.outside / 2, 0 * meter),
+        // A shoulder spacer's flange is at its bottom
+        const flange = spacer.flange == undefined ? [] : [
+                vector(spacer.flange.diameter / 2, 0 * meter),
+                vector(spacer.flange.diameter / 2, spacer.flange.thickness)
+            ];
+        const body = revolvePolygons(context, id + "spacer", [concatenateArrays([
+                        [vector(spacer.bore / 2, 0 * meter)],
+                        flange,
+                        [vector(spacer.outside / 2, spacer.flange == undefined ? 0 * meter : spacer.flange.thickness),
                         vector(spacer.outside / 2, spacer.length),
-                        vector(spacer.bore / 2, spacer.length)
-                    ]]);
+                        vector(spacer.bore / 2, spacer.length)]
+                    ])]);
         markHolesAt(context, id + "mark", body, [{ "start" : WORLD_ORIGIN, "direction" : Z_DIRECTION, "length" : spacer.length }], {
                     "holeDiameter" : spacer.bore,
-                    "size" : chosen.definition.screw == SpacerScrew.NO_10 ? "#10" : "1/4"
+                    "size" : { SpacerScrew.NO_10 : "#10", SpacerScrew.QUARTER : "1/4", SpacerScrew.THREE_EIGHTHS : "3/8", SpacerScrew.HALF : "1/2" }[chosen.definition.screw]
                 });
         finishPart(context, id, body, spacer);
     });

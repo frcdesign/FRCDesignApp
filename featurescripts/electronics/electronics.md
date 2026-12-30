@@ -43,7 +43,10 @@ messages of its own.
 | Robot Signal Light | Robot Signal Light (RSL) | AndyMark | am-3583 | 49 g | Werma's data sheet and STEP file |
 | SPARK MAX | SPARK MAX Brushless Motor Controller | REV | REV-11-2158 | 113 g | REV's STEP file |
 | Mini Power Module | Mini Power Module (MPM) | REV | REV-11-1956 | 57 g, estimated | REV's STEP file |
+| Voltage Regulator Module | Voltage Regulator Module (VRM) | CTRE | 14-868277, discontinued | 51 g | [CTRE's guide](https://ctre.download/files/user-manual/VRM%20User%27s%20Guide.pdf) and pictures |
 | Limelight 4 | Limelight 4 Camera | AndyMark | am-3833_4 | 200 g, assumed | Limelight's STEP file and drawing |
+| Limelight 3 | Limelight 3 Camera | Limelight | None listed | 120 g, assumed | Limelight's STEP file and drawing |
+| Limelight 3G | Limelight 3G Camera | Limelight | None listed | 170 g, assumed | Limelight's STEP file and drawing |
 | CANrange | CANrange Distance Sensor | WCP | WCP-1699 | 17 g, without its enclosure | [CTRE's guide](https://ctre.download/files/user-manual/CANrange%20User's%20Guide.pdf) |
 | LaserCAN | LaserCAN Distance Sensor | Grapple Robotics | lasercan | 1.9 g, estimated | [Grapple's drawing](https://github.com/GrappleRobotics/LaserCAN/blob/master/LaserCAN-Major-Dimensions.pdf) |
 | CAN Lidar Sensor | CAN Lidar Distance Sensor | AndyMark | am-5684 | 9.7 g, estimated | [AndyMark's specifications](https://docs.andymark.com/frc-electronics/can-sensors/can-lidar-am-5684/specifications) |
@@ -81,7 +84,7 @@ FRCDesign's assembly checks.
    solid. Two pieces' sides are never flush, as the union would merge them into one face of one color.
 3. Its `decals` are printed: each an image drawn from outlines, on the flat or round face at a point. The CTRE, REV and roboRIO
    ones are traced from their makers' CAD where it has them, and the rest are drawn from the makers' pictures, their
-   lettering in Inter. The logos are their makers'.
+   lettering in Inter, or in Liberation Sans on the Voltage Regulator Module. The logos are their makers'.
 4. A sensor's mounting holes are cut last, from the table's `holes`, and marked with their size as the Hole feature marks
    them.
 
@@ -116,7 +119,9 @@ number, so a robot's parts list counts it twice for a pair.
 
 - **Sensors to measure:**
   - CANrange: its weight. CTRE's leaves out its enclosure.
-  - Limelight 4 and CANivore: their weights.
+  - Limelight 3, 3G and 4, and CANivore: their weights, and what the Limelight 3's housing is made of.
+  - Voltage Regulator Module: its mounting holes, 45.72 by 40.64 mm apart and 4.4 mm across, are scaled off CTRE's pictures, and its
+    ears' height too. CTRE's guide gives only its overall size.
   - LaserCAN: it's the bare board, as Grapple sells it. The case The Thrifty Bot adds (TTB-0112) has no published
     dimensions. Its thickness, 1.6 mm, and its parts' heights are assumed; Grapple's page gives 7.5 mm in all.
   - CAN Lidar Sensor: its windows are scaled off the IMU's drawing, which AndyMark's lidar page shows. That drawing's

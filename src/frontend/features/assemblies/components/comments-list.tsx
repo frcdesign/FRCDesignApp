@@ -15,9 +15,10 @@ import {
 } from "@mantine/core";
 import { GitBranchIcon, LinkBreakIcon } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import type {
-    CommentMessage,
-    PlacedComment
+import {
+    needsReply,
+    type CommentMessage,
+    type PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type { ScenePart } from "../../../../../skill/src/assembly/scene.ts";
@@ -299,6 +300,13 @@ export function Thread(props: ThreadProps): ReactNode {
                     </Text>
                 </Group>
             )}
+            {store.isHeard === false &&
+                needsReply(comment) &&
+                !comment.isWorking && (
+                    <Text size="sm" c={StatusColor.DIMMED}>
+                        {m.assemblyViewerNotHeard()}
+                    </Text>
+                )}
             <Textarea
                 ref={inputRef}
                 autosize

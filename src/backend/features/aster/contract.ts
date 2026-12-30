@@ -341,6 +341,22 @@ export interface NewDesignComment extends NewComment {
 /** Every comment on a robot, the oldest first; parts are named as in each one's own file. */
 export interface DesignCommentsOut {
     comments: PlacedComment[];
+    /** Whether an agent is waiting to be told of a new one. Only people are told. */
+    isHeard?: boolean;
+}
+
+/** The longest one request waits for a comment, which is less than what sits between would cut it off at. */
+export const MAX_WAIT_SECONDS = 50;
+
+/** `GET /api/agent/robots/:designId/asked?after=&seconds=`, once the team has asked something later, or the seconds are over. */
+export interface AskedOut {
+    isAsked: boolean;
+}
+
+/** `POST /api/agent/robots/:designId/comments/:commentId/working`. */
+export interface WorkOnIn {
+    /** It's on it already, and takes longer. */
+    isAgain?: boolean;
 }
 
 /** `GET /api/agent/robots`: the teams' of whoever the agent acts for, and the examples if they're an admin. */

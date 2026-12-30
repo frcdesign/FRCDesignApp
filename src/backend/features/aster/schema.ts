@@ -121,7 +121,9 @@ export const designComments = sqliteTable(
             .notNull(),
         hasPicture: integer("has_picture", { mode: "boolean" }).notNull(),
         // When an AI last said it was on it. Null once it answers.
-        workingAt: integer("working_at", { mode: "timestamp_ms" })
+        workingAt: integer("working_at", { mode: "timestamp_ms" }),
+        // The id of that one's key.
+        workingBy: text("working_by")
     },
     (t) => [index("design_comments_design_idx").on(t.designId)]
 );

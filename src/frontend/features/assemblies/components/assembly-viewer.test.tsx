@@ -809,6 +809,37 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     );
 });
 
+it("says when no agent is there to hear a comment", () => {
+    const comment = (id: string, type: PlacedComment["type"]) => ({
+        id,
+        file: "robot.assembly.json",
+        status: "open" as const,
+        type,
+        parts: [],
+        hasPicture: false,
+        messages: [
+            {
+                by: "team" as const,
+                at: "2026-12-01T12:00:00.000Z",
+                text: `A ${type}`
+            }
+        ]
+    });
+    show([], {
+        comments: [comment("asked", "auto"), comment("noted", "note")],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true,
+        isHeard: false
+    });
+    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(screen.getByText("A auto"));
+    screen.getByText(/No AI agent is listening/);
+    fireEvent.click(screen.getByText("A note"));
+    expect(screen.queryByText(/No AI agent is listening/)).toBeNull();
+});
+
 it("shows that an AI is on a comment, opened or not", () => {
     const comment: PlacedComment = {
         id: "abcdefgh",

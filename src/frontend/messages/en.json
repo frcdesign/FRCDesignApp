@@ -1598,6 +1598,7 @@
     "assemblyViewerResolved": "Resolved",
     "assemblyViewerByAi": "AI",
     "assemblyViewerAiWorking": "AI is working on this",
+    "assemblyViewerNotHeard": "No AI agent is listening right now.",
     "assemblyViewerByAiFor": "{name}'s AI",
     "assemblyViewerByTeam": "Team",
     "assemblyViewerInstances": "Instances",

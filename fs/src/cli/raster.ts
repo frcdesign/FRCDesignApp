@@ -39,6 +39,7 @@ export interface Image {
 interface Surface {
     color: Vec3;
     normals: ArrayLike<number>;
+    indices: ArrayLike<number>;
     x: Float64Array;
     y: Float64Array;
     positions: ArrayLike<number>;
@@ -271,7 +272,9 @@ function draw(
 
     // Depth first, so only each sample's nearest triangle is shaded
     const nearest = new Int32Array(nx * ny).fill(-1);
-    const triangles: { a: number; b: number; c: number; surface: Surface }[] = [];
+    /** Which of `surfaces` that triangle is of */
+    const owners = new Int32Array(nx * ny);
+    const surfaces: Surface[] = [];
     const occluding = new Set(occluders);
     for (const primitive of [...occluders, ...mesh.primitives]) {
         const { color, positions, normals, indices, thread } = primitive;
@@ -280,6 +283,7 @@ function draw(
             // Lit in linear light
             color: color.slice(0, 3).map((c) => c ** 2.2) as Vec3,
             normals,
+            indices,
             x: new Float64Array(count),
             y: new Float64Array(count),
             positions,
@@ -287,6 +291,7 @@ function draw(
             // A turn's height on the image, in pixels
             strength: thread ? threadStrength((thread.pitch * fit * Math.hypot(dot(thread.axis, right), dot(thread.axis, up))) / supersample) : 0
         };
+        const owner = surfaces.push(surface) - 1;
         const occludes = occluding.has(primitive);
         // Set back a little, so highlighting one of the part's own faces shows
         const setBack = occludes ? 2 / fit : 0;
@@ -302,7 +307,6 @@ function draw(
             const [cx, cy, cz] = [sx[c]!, sy[c]!, sz[c]!];
             const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
             if (Math.abs(area) < 1e-12) continue;
-            const id = triangles.push({ a, b, c, surface }) - 1;
             const xmin = Math.max(Math.floor(Math.min(ax, bx, cx)), 0);
             const xmax = Math.min(Math.ceil(Math.max(ax, bx, cx)), nx - 1);
             const ymin = Math.max(Math.floor(Math.min(ay, by, cy)), 0);
@@ -320,7 +324,8 @@ function draw(
                     const index = y * nx + x;
                     if (!(depth > depths[index]!)) continue;
                     depths[index] = depth;
-                    nearest[index] = occludes ? -1 : id;
+                    nearest[index] = occludes ? -1 : t;
+                    owners[index] = owner;
                 }
             }
         }
@@ -332,8 +337,10 @@ function draw(
     for (let index = 0; index < nearest.length; index++) {
         if (nearest[index]! < 0) continue;
         covered[index] = 1;
-        const { a, b, c, surface } = triangles[nearest[index]!]!;
-        const { x: sx, y: sy, normals, color, positions, thread, strength } = surface;
+        const surface = surfaces[owners[index]!]!;
+        const first = nearest[index]!;
+        const { x: sx, y: sy, indices, normals, color, positions, thread, strength } = surface;
+        const [a, b, c] = [indices[first]!, indices[first + 1]!, indices[first + 2]!];
         const gx = (index % nx) + 0.5;
         const gy = Math.floor(index / nx) + 0.5;
         const area = (sx[b]! - sx[a]!) * (sy[c]! - sy[a]!) - (sy[b]! - sy[a]!) * (sx[c]! - sx[a]!);
@@ -474,8 +481,11 @@ function halved({ width, height, rgba }: Pixels): Pixels {
 /** What decals color the samples they show on: linear light, and how much of it covers the face's own color. */
 function paintDecals(decals: readonly MeshDecal[], toScreen: (p: Vec3) => Vec3, nx: number, ny: number, depths: Float32Array, bias: number): Float32Array {
     const painted = new Float32Array(nx * ny * 4);
+    // An assembly's copies of a part have the same ones
+    const read = new Map<string, Pixels[]>();
     for (const { image, positions, uvs } of decals) {
-        const levels = [decodePng(pngOf(image))];
+        const levels = read.get(image) ?? [decodePng(pngOf(image))];
+        read.set(image, levels);
         for (let t = 0; t < uvs.length / 2; t += 3) {
             const corners = [t, t + 1, t + 2].map((i) => {
                 const [x, y, z] = toScreen([positions[i * 3]!, positions[i * 3 + 1]!, positions[i * 3 + 2]!]);

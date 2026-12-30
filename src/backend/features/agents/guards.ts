@@ -16,11 +16,11 @@ export function bearerOf(c: AppContext): string | undefined {
     return /^Bearer (\S+)$/.exec(c.req.header("Authorization") ?? "")?.[1];
 }
 
-/** Whom an agent's key acts for. */
-export async function agentUserId(
+/** The agent whose key this is, and whom it acts for. */
+export async function findAgent(
     db: Db,
     key: string
-): Promise<string | undefined> {
+): Promise<{ id: string; userId: string } | undefined> {
     const agent = await db
         .select()
         .from(agentKeys)
@@ -35,7 +35,7 @@ export async function agentUserId(
             .set({ lastUsedAt: new Date() })
             .where(eq(agentKeys.id, agent.id));
     }
-    return agent.userId;
+    return agent;
 }
 
 export function agentSignInError(): ApiError {
@@ -51,8 +51,10 @@ export const requireAgentMiddleware: MiddlewareHandler<AppContextEnv> = async (
     next
 ) => {
     const key = bearerOf(c);
-    const userId = key && (await agentUserId(getDb(c.env.DB), key));
-    if (!userId) throw agentSignInError();
+    const agent = key ? await findAgent(getDb(c.env.DB), key) : undefined;
+    if (!agent) throw agentSignInError();
+    const { id, userId } = agent;
+    c.set("agentId", id);
     c.set("getUserId", () => Promise.resolve(userId));
     c.set("getUserName", () => Promise.resolve(undefined));
     c.set("getAccount", () => Promise.resolve(undefined));

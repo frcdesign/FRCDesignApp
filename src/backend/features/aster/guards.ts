@@ -38,10 +38,11 @@ export function designRoute(): string {
 
 /** The robot a route names, for whoever may see it. One that's private isn't told apart from none. */
 export async function requireDesign(
-    c: AppContext
+    c: AppContext,
+    id = getRequiredParam(c, "designId")
 ): Promise<{ design: DesignRow; access: DesignAccess }> {
     const db = getDb(c.env.DB);
-    const design = await getDesign(db, getRequiredParam(c, "designId"));
+    const design = await getDesign(db, id);
     const access =
         design &&
         (await getDesignAccess(
@@ -87,14 +88,15 @@ export async function requireManagedDesign(c: AppContext): Promise<DesignRow> {
 
 /** The robot or example a route names, for whoever may read its comments and write them. */
 export async function requireCommentedDesign(
-    c: AppContext
+    c: AppContext,
+    id = getRequiredParam(c, "designId")
 ): Promise<Commented> {
-    const example = await namedExample(c);
+    const example = await namedExample(c, id);
     if (example) {
         if (await canCommentOnExamples(c)) return example;
         throw forbiddenError("Only admins can comment on an example.");
     }
-    const { design, access } = await requireDesign(c);
+    const { design, access } = await requireDesign(c, id);
     if (!access.isMember) {
         throw forbiddenError("Only the robot's team can comment on it.");
     }
@@ -102,8 +104,11 @@ export async function requireCommentedDesign(
 }
 
 /** The robot a route names, for its team, who alone see its versions and the files it's designed in. */
-export async function requireTeamDesign(c: AppContext): Promise<DesignRow> {
-    const { design, access } = await requireDesign(c);
+export async function requireTeamDesign(
+    c: AppContext,
+    id = getRequiredParam(c, "designId")
+): Promise<DesignRow> {
+    const { design, access } = await requireDesign(c, id);
     if (!access.isMember) {
         throw forbiddenError("Only the robot's team can see its versions.");
     }

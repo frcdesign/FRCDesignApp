@@ -50,6 +50,8 @@ export interface Part {
     roundedDiameter?: number;
     /** How deep each end of a standoff is tapped, where it isn't right through */
     threadDepth?: number;
+    /** A shoulder spacer's flange, at its bottom */
+    flange?: { diameter: number; thickness: number };
     /** A motor spacer's bolt circle's radius */
     boltRadius?: number;
     /** Anodized black, where aluminum is otherwise bare */
@@ -87,8 +89,16 @@ const inches = (value: number): string => sizeName(value).replace(" in", '"');
 
 // Spacers
 
-export const SpacerScrew = new Enum("SpacerScrew", ["NO_10", "QUARTER"], { NO_10: "#10", QUARTER: "1/4 in" });
-type Screw = "NO_10" | "QUARTER";
+export const SpacerScrew = new Enum("SpacerScrew", ["NO_10", "QUARTER", "THREE_EIGHTHS", "HALF"], {
+    NO_10: "#10",
+    QUARTER: "1/4 in",
+    THREE_EIGHTHS: "3/8 in",
+    HALF: "1/2 in"
+});
+/** The least hole each takes, in inches */
+const SCREWS = { HALF: 0.5, THREE_EIGHTHS: 0.375, QUARTER: 0.25, NO_10: 0.19 };
+type Screw = keyof typeof SCREWS;
+const screwOf = (bore: number): Screw => (Object.keys(SCREWS) as Screw[]).find((screw) => bore >= SCREWS[screw])!;
 
 interface Spacer extends Part {
     vendor: VendorId;
@@ -97,7 +107,7 @@ interface Spacer extends Part {
 }
 
 function spacer(vendor: VendorId, partNumber: string, screw: Screw, bore: number, outside: number, length: number, material: Material): Spacer {
-    const name = `${inches(length)} L x ${screw === "NO_10" ? "#10" : '1/4"'} ID x ${inches(outside)} OD ${SpacerMaterial.names![material]} Spacer`;
+    const name = `${inches(length)} L x ${SpacerScrew.names![screw]!.replace(" in", '"')} ID x ${inches(outside)} OD ${SpacerMaterial.names![material]} Spacer`;
     return { vendor, screw, partNumber, name, material, length, outside, bore };
 }
 
@@ -138,7 +148,7 @@ const REV_SPACERS: [length: number, partNumber: string][] = [
 ];
 const REV_BORE = 0.196; // TODO: assumed
 
-// AndyMark's store titles, for #10 and 1/4 in screws: hole, outside, length
+// AndyMark's store titles: hole, outside, length
 const ANDYMARK_SPACERS: [partNumber: string, bore: number, outside: number, length: number, material: Material][] = [
     ["am-1757", 0.192, 0.313, 0.281, "ALUMINUM"],
     ["am-2919a", 0.192, 0.313, 0.625, "ALUMINUM"],
@@ -161,12 +171,19 @@ const ANDYMARK_SPACERS: [partNumber: string, bore: number, outside: number, leng
     ["am-1726", 0.192, 0.375, 0.125, "STEEL"],
     ["am-1758", 0.192, 0.313, 0.5, "STEEL"],
     ["am-0701a", 0.192, 0.25, 1.746, "BRASS"],
+    ["am-1519", 0.375, 0.5, 0.32, "NYLON"],
+    ["am-1611", 0.375, 0.5, 0.688, "NYLON"],
+    ["am-3713", 0.375, 0.438, 0.875, "BRASS"],
+    ["am-3551", 0.5, 0.625, 0.625, "NYLON"],
     ["am-3424", 0.257, 0.313, 0.25, "ALUMINUM"],
     ["am-1747", 0.252, 0.375, 0.5, "ALUMINUM"],
     ["am-1571", 0.257, 0.375, 1.875, "ALUMINUM"],
     ["am-3944", 0.257, 0.5, 1.125, "ALUMINUM"],
     ["am-3720", 0.257, 0.625, 0.5, "ALUMINUM"]
 ];
+
+/** Its shoulder spacer's page */
+const SHOULDER = { partNumber: "am-1519", flange: { diameter: 0.75, thickness: 0.125 } };
 
 // McMaster-Carr's, as FRCDesignLib has them: 0.192 in through, 3/8 in outside
 const MCMASTER_SPACERS: [length: number, partNumber: string][] = [
@@ -213,7 +230,10 @@ const MCMASTER_SPACERS: [length: number, partNumber: string][] = [
 const SPACER_LIST: Spacer[] = [
     ...WCP_SPACERS.map(([length, partNumber, outside = 3 / 8]) => spacer("WCP", partNumber, "NO_10", 0.196, outside, length, "ALUMINUM")),
     ...ANDYMARK_SPACERS.map(([partNumber, bore, outside, length, material]) =>
-        spacer("ANDYMARK", partNumber, bore < 0.2 ? "NO_10" : "QUARTER", bore, exact(outside), exact(length), material)
+        ({
+            ...spacer("ANDYMARK", partNumber, screwOf(bore), bore, exact(outside), exact(length), material),
+            ...(partNumber === SHOULDER.partNumber ? { flange: SHOULDER.flange } : {})
+        })
     ),
     ...REV_SPACERS.map(([length, partNumber]) => spacer("REV", partNumber, "NO_10", REV_BORE, 3 / 8, length, "NYLON")),
     ...MCMASTER_SPACERS.map(([length, partNumber]) => spacer("MCMASTER", partNumber, "NO_10", 0.192, 3 / 8, length, "ALUMINUM"))
@@ -324,6 +344,65 @@ const MCMASTER_STANDOFFS: [length: number, partNumber: string][] = [
     [6, "91780A094"]
 ];
 
+// Its 1/4 in ones, tapped the same. TODO: assumed: FRCDesignLib gives 93330A474 for both 3/4 in and 1/8 in round, taken as 3/4 in
+const MCMASTER_QUARTER_HEXES: [length: number, partNumber: string][] = [
+    [1 / 8, "91780A181"],
+    [5 / 32, "91780A410"],
+    [3 / 16, "91780A182"],
+    [7 / 32, "91780A414"],
+    [1 / 4, "91780A183"],
+    [9 / 32, "91780A418"],
+    [5 / 16, "91780A152"],
+    [11 / 32, "91780A422"],
+    [3 / 8, "91780A184"],
+    [13 / 32, "91780A426"],
+    [7 / 16, "91780A430"],
+    [15 / 32, "91780A434"],
+    [1 / 2, "91780A185"],
+    [5 / 8, "91780A186"],
+    [3 / 4, "91780A187"],
+    [7 / 8, "91780A409"],
+    [1, "91780A188"],
+    [1 + 1 / 4, "91780A189"],
+    [1 + 1 / 2, "91780A190"],
+    [2, "91780A176"],
+    [2 + 1 / 4, "91780A044"],
+    [2 + 1 / 2, "91780A048"],
+    [3, "91780A052"],
+    [3 + 1 / 2, "91780A056"],
+    [4, "91780A060"]
+];
+const MCMASTER_QUARTER_ROUNDS: [length: number, partNumber: string][] = [
+    [5 / 32, "93330A494"],
+    [3 / 16, "93330A490"],
+    [7 / 32, "93330A498"],
+    [1 / 4, "93330A405"],
+    [9 / 32, "93330A502"],
+    [5 / 16, "93330A466"],
+    [11 / 32, "93330A506"],
+    [3 / 8, "93330A467"],
+    [13 / 32, "93330A510"],
+    [7 / 16, "93330A514"],
+    [15 / 32, "93330A518"],
+    [1 / 2, "93330A468"],
+    [9 / 16, "93330A574"],
+    [5 / 8, "93330A469"],
+    [3 / 4, "93330A474"],
+    [7 / 8, "93330A475"],
+    [1, "93330A476"],
+    [1 + 1 / 4, "93330A491"],
+    [1 + 1 / 2, "93330A492"],
+    [2, "93330A493"],
+    [2 + 1 / 2, "93330A534"],
+    [3, "93330A544"],
+    [3 + 1 / 2, "93330A554"],
+    [4, "93330A564"]
+];
+
+function mcmasterStandoffs(sizes: [length: number, partNumber: string][], outside: number, isHex: boolean): Standoff[] {
+    return sizes.map(([length, partNumber]) => ({ ...standoff("MCMASTER", partNumber, length, outside, isHex), ...(length > 1 ? { threadDepth: 1 / 2 } : {}) }));
+}
+
 const STANDOFF_LIST: Standoff[] = [
     ...["WCP-0230", "WCP-0312", "WCP-0313", "WCP-0314", "WCP-0315", "WCP-0316", "WCP-0317"].map((partNumber, index) =>
         standoff("WCP", partNumber, index + 2, 3 / 8)
@@ -344,9 +423,9 @@ const STANDOFF_LIST: Standoff[] = [
         ([length, partNumber]): Standoff => ({ ...standoff("REV", partNumber, length, 1 / 2), material: "ALUMINUM_7075", roundedDiameter: 13.75 / 25.4 })
     ),
     ...SWYFT_STANDOFFS,
-    ...MCMASTER_STANDOFFS.map(
-        ([length, partNumber]): Standoff => ({ ...standoff("MCMASTER", partNumber, length, 3 / 8), ...(length > 1 ? { threadDepth: 1 / 2 } : {}) })
-    )
+    ...mcmasterStandoffs(MCMASTER_STANDOFFS, 3 / 8, true),
+    ...mcmasterStandoffs(MCMASTER_QUARTER_HEXES, 1 / 4, true),
+    ...mcmasterStandoffs(MCMASTER_QUARTER_ROUNDS, 1 / 4, false)
 ];
 export const StandoffOutside = sizeEnum("StandoffOutside", STANDOFF_LIST.map(({ outside }) => outside));
 export const StandoffLength = sizeEnum("StandoffLength", STANDOFF_LIST.map(({ length }) => length));
@@ -486,11 +565,12 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 function partFields(key: Key, part: Part): string {
     const { name, vendor, partNumber, url } = propertiesOf(key, part);
-    const { length, outside, bore, roundedDiameter, threadDepth, boltRadius, isBlack, material } = part;
+    const { length, outside, bore, flange, roundedDiameter, threadDepth, boltRadius, isBlack, material } = part;
     return fsFields({
         length: inch(length),
         outside: outside === MM_7 ? mm(7) : inch(outside),
         ...(bore === undefined ? {} : { bore: inch(bore) }),
+        ...(flange === undefined ? {} : { flange: fsFields({ diameter: inch(flange.diameter), thickness: inch(flange.thickness) }) }),
         ...(roundedDiameter === undefined ? {} : { roundedDiameter: mm(13.75) }),
         ...(threadDepth === undefined ? {} : { threadDepth: inch(threadDepth) }),
         ...(boltRadius === undefined ? {} : { boltRadius: inch(boltRadius) }),

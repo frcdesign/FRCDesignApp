@@ -65,8 +65,11 @@ describe("pulleys, built", () => {
 
     it.each([
         ["WCP-2044", 98.425, 14.1125],
-        ["WCP-2042", 79.375, 14.2875]
-    ])("%s, molded, is its drawing's size", (partNumber, across, width) => {
+        ["WCP-2042", 79.375, 14.2875],
+        ["am-3402", 42, 14],
+        ["am-3403", 42, 14],
+        ["am-2234b", 74.168, 21.59]
+    ])("%s, molded, is its drawing's or page's size", (partNumber, across, width) => {
         const { size } = part(partNumber);
         expect(size[0]).toBeCloseTo(across, 2);
         expect(size[2]).toBeCloseTo(width, 2);
@@ -75,6 +78,7 @@ describe("pulleys, built", () => {
     it.each([
         ["TTB-0128", 12],
         ["am-2361a", 6],
+        ["am-2813", 6],
         ["WCP-2044", 16],
         ["WCP-2041", 12],
         ["WCP-0564", 0],
@@ -125,7 +129,7 @@ describe("pulleys manifest", () => {
 
     it("lists every pulley once, by part number, but for REV's kits, which make two widths", () => {
         const { pulleys } = manifest() as { pulleys: { partNumber: string }[] };
-        expect(pulleys).toHaveLength(90);
-        expect(new Set(pulleys.map((pulley) => pulley.partNumber)).size).toBe(84);
+        expect(pulleys).toHaveLength(94);
+        expect(new Set(pulleys.map((pulley) => pulley.partNumber)).size).toBe(88);
     });
 });

@@ -109,11 +109,20 @@ export function needsReply({
     return status === "open" && !isNote && messages.at(-1)?.by === "team";
 }
 
+/** So that two agents never answer the same one. */
+export const IS_TAKEN =
+    "An agent is already on that one, so leave it alone. If that's you, say you're on it again.";
+
 /** How long an AI is taken to be on a comment once it says so, since one that stops says nothing. */
 export const WORKING_MINUTES = 30;
 
 export function isStillWorking(since: Date): boolean {
-    return Date.now() - since.getTime() < WORKING_MINUTES * 60_000;
+    return since > workingSince();
+}
+
+/** One that said so by then has stopped. */
+export function workingSince(): Date {
+    return new Date(Date.now() - WORKING_MINUTES * 60_000);
 }
 
 export const NOT_OPEN = "That comment is resolved.";

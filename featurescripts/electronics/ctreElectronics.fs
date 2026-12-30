@@ -246,3 +246,42 @@ export const buildTalonFxs = function(context is Context, id is Id)
                     stud([-0.2, 0], 0.2, 1), stud([-0.93, 0], 0.2, 1), stud([-1.27, 0.46], 0.17, 0.995), stud([-1.27, -0.46], 0.17, 0.995)
                 ]]);
     };
+
+/** The Voltage Regulator Module, from CTRE's guide and pictures: its label up, its input toward +Y. */
+export const buildVoltageRegulatorModule = function(context is Context, id is Id)
+    {
+        const TOP = 18.6;
+        const TERMINALS = 19.31;
+        const wires = STANDARD_COLORS[StandardColor.DARK_BLACK];
+        const side = [28.194, 25.781];
+        // Notched at its corners, over the ears its screws go through
+        const notch = [20.5, 17.8];
+        const quarter = [[side[0], notch[1]], notch, [notch[0], side[1]]];
+        const outline = concatenateArrays([
+                    quarter,
+                    reverse(mapArray(quarter, point => [-point[0], point[1]])),
+                    mapArray(quarter, point => [-point[0], -point[1]]),
+                    reverse(mapArray(quarter, point => [point[0], -point[1]]))
+                ]);
+
+        buildPiece(context, id + "housing", BLACK, [[
+                        prism(Z_DIRECTION, 0, TOP, [roundedLoop(outline, concatenateArrays(makeArray(4, [1.5, 2, 1.5])))]),
+                        prism(Z_DIRECTION, 0, 10, [roundedRectangle([-26.5, -23.5], [26.5, 23.5], 4.5)])
+                    ]], millimeter);
+        const housing = qCreatedBy(id + "housing", EntityType.BODY)->qBodyType(BodyType.SOLID);
+
+        const terminals = [
+                { "id" : "twelve", "at" : portAt([-21.2, 0, TERMINALS], Y_DIRECTION, Z_DIRECTION), "wires" : 8 },
+                { "id" : "five", "at" : portAt([21.2, 0, TERMINALS], -Y_DIRECTION, Z_DIRECTION), "wires" : 8 },
+                { "id" : "input", "at" : portAt([0, 18, TERMINALS], X_DIRECTION, Z_DIRECTION), "wires" : 2 }
+            ];
+        cutPorts(context, id + "ports", housing, append(
+                    mapArray(terminals, block => { "at" : block.at, "solid" : portPocket(block.wires * 3.5 + 0.8, 9, 7) }),
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, TOP - 1, TOP + 1, [circle([-6.9, -18.7], 5), circle([6.9, -18.7], 5)]) }));
+        for (var block in terminals)
+        {
+            buildPushTerminals(context, id + block.id, block.at, block.wires, 3.5, 9, wires);
+        }
+        buildPiece(context, id + "lights", STANDARD_COLORS[StandardColor.LIGHTER_BLACK],
+            [[prism(Z_DIRECTION, TOP - 1.5, TOP + 0.15, [circle([-6.9, -18.7], 5.2), circle([6.9, -18.7], 5.2)])]], millimeter);
+    };
