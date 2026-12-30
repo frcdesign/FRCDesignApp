@@ -54,7 +54,9 @@ export const buildRadio = function(context is Context, id is Id)
 /** Werma's 206 300 00, from its data sheet: its panel's top face on the XY plane, and its stem through the panel. */
 export const buildSignalLight = function(context is Context, id is Id)
     {
-        const ribs = mapArray(range(0, 23), i => [13.7 * cos(i * 15 * degree), 13.7 * sin(i * 15 * degree)]);
+        // The nut's grip: a rib every 15 degrees
+        const grip = concatenateArrays(mapArray(range(0, 23), i => mapArray([[12.9, 0], [12.9, 3], [13.6, 4], [13.6, 14]],
+                            corner => [corner[0] * cos((15 * i + corner[1]) * degree), corner[0] * sin((15 * i + corner[1]) * degree)])));
         buildPiece(context, id + "stem", BLACK, [[
                     cylinder(Z_DIRECTION, [0, 0], 40, 0, 1.5),
                     cylinder(Z_DIRECTION, [0, 0], 55.5, 1, 2.5),
@@ -65,7 +67,7 @@ export const buildSignalLight = function(context is Context, id is Id)
                     cylinder(Z_DIRECTION, [0, 0], 20.2, -29, -16)
                 ], mapArray(range(1, 10), i => tube([0, 0, -1.5 * i - 0.8], Z_DIRECTION, 20.8, 24, 0.6))], millimeter);
         // Where its maker draws it, 6.7 mm below the panel's face
-        buildPiece(context, id + "nut", BLACK, [[cylinder(Z_DIRECTION, [0, 0], 27.4, -15, -6.7)], [prism(Z_DIRECTION, -16, -9.2, mapArray(ribs, at => circle(at, 1.6)))]], millimeter);
+        buildPiece(context, id + "nut", BLACK, [[cylinder(Z_DIRECTION, [0, 0], 27.4, -9.2, -6.7), prism(Z_DIRECTION, -15, -9, [grip])]], millimeter);
 
         buildPiece(context, id + "tabs", BRASS_YELLOW,
             [[prism(Z_DIRECTION, -34, -28, [rectangle([-4.5, -3.15], [-3.7, 3.15]), rectangle([3.7, -3.15], [4.5, 3.15])])]], millimeter);
