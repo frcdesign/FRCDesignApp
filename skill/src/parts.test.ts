@@ -247,6 +247,7 @@ describe("a hosted robot", () => {
         title: "Fixed spacing",
         works: "64 links",
         change: "It can't be moved",
+        file: "Arm Drive.assembly.json",
         robot: { ...method.robot, builtBy: 9999 }
     };
 
@@ -399,6 +400,7 @@ describe("a hosted robot", () => {
                 team: 254,
                 robot: "Lockdown",
                 robotId: "old",
+                model: `${APP}/aster/old`,
                 season: 2024,
                 cad: "https://a.com"
             },
@@ -410,6 +412,8 @@ describe("a hosted robot", () => {
                 readFromCadBy: 254,
                 robot: "Lockdown",
                 robotId: "old",
+                assembly: "Arm Drive.assembly.json",
+                model: `${APP}/aster/old?assembly=Arm+Drive.assembly.json`,
                 season: 2024,
                 cad: "https://a.com"
             }

@@ -17,8 +17,9 @@ import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
-import { ASTER_URL, PROVEN_URL } from "../navigation";
+import { ASTER_URL } from "../navigation";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
+import { MethodLinks } from "./method-links";
 import { ProposalNotice } from "./proposal-notice";
 import { RobotMethods } from "./robot-methods";
 import { openShare } from "../open-modals";
@@ -241,7 +242,7 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             documents={documents}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
-            provenUrl={PROVEN_URL}
+            renderMethods={(topic) => <MethodLinks topic={topic} />}
             comments={comments}
             versions={
                 onCompare && version !== undefined && version > 1

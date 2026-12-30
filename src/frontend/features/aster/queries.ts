@@ -526,8 +526,9 @@ export function methodsQueryKey(topic: TopicId | undefined) {
 }
 
 /** Every team's, on one topic or all. Read once a visit, since each read is counted. */
-export function useMethodsQuery(topic: TopicId | undefined) {
+export function useMethodsQuery(topic: TopicId | undefined, enabled = true) {
     return useQuery({
+        enabled,
         queryKey: methodsQueryKey(topic),
         queryFn: () =>
             apiGet<MethodsOut>("/methods", { query: topic ? { topic } : {} }),
