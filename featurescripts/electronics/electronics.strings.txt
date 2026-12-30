@@ -18,7 +18,10 @@ Dialog
         | SPARK MAX Brushless Motor Controller
         | Talon FXS Motor Controller
         | Mini Power Module (MPM)
+        | Voltage Regulator Module (VRM)
         | Limelight 4 Camera
+        | Limelight 3G Camera
+        | Limelight 3 Camera
         | CANrange Distance Sensor
         | LaserCAN Distance Sensor
         | CAN Lidar Distance Sensor

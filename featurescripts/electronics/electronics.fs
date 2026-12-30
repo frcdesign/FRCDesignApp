@@ -78,7 +78,10 @@ export const libraryElectronicDevice = defineFeature(function(context is Context
 const BUILDERS = {
         "buildRoboRio" : buildRoboRio,
         "buildSystemCore" : buildSystemCore,
+        "buildVoltageRegulatorModule" : buildVoltageRegulatorModule,
         "buildLimelight4" : buildLimelight4,
+        "buildLimelight3G" : buildLimelight3G,
+        "buildLimelight3" : buildLimelight3,
         "buildCanivore" : buildCanivore,
         "buildPowerDistributionHub" : buildPowerDistributionHub,
         "buildMiniPowerModule" : buildMiniPowerModule,

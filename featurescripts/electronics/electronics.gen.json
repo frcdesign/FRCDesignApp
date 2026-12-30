@@ -187,6 +187,23 @@
           "url": "https://www.revrobotics.com/rev-11-1956/"
         }
       ]
+    },
+    "voltageRegulatorModule": {
+      "name": "Voltage Regulator Module",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Voltage Regulator Module (VRM)",
+          "vendor": "CTRE",
+          "partNumber": "14-868277",
+          "material": "ABS",
+          "mass": 0.051029141625,
+          "url": "https://store.ctr-electronics.com/products/voltage-regulator-module"
+        }
+      ]
     }
   },
   "vendors": [
@@ -217,6 +234,14 @@
     {
       "id": "PWF",
       "name": "Playing With Fusion"
+    },
+    {
+      "id": "CTRE",
+      "name": "CTRE"
+    },
+    {
+      "id": "LIMELIGHT",
+      "name": "Limelight"
     }
   ],
   "electronics": [
@@ -669,6 +694,47 @@
             9,
             -43,
             26
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "VOLTAGE_REGULATOR_MODULE",
+      "studio": "voltageRegulatorModule",
+      "vendor": "CTRE",
+      "partNumber": "14-868277",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Input +"
+        },
+        {
+          "id": "negative",
+          "name": "Input -"
+        },
+        {
+          "id": "twelveVolts",
+          "name": "12 V outputs"
+        },
+        {
+          "id": "fiveVolts",
+          "name": "5 V outputs"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "wires",
+          "from": [
+            -28,
+            -15,
+            19.9
+          ],
+          "to": [
+            28,
+            24,
+            58
           ]
         }
       ],

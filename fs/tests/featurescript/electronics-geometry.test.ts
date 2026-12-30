@@ -65,6 +65,11 @@ const MEASURED: Record<string, Measured> = {
     canivore: { low: [-19.69, -28.16, 0], high: [19.69, 27.56, 19.3], diameter: 3.26, holes: [[-11.43, -20.32], [11.43, 20.32]], height: 10 },
     // Limelight-4.step
     limelight4: { low: [-40.05, -24.15, 0], high: [40.65, 24.05, 32.61], diameter: 5.105, holes: corners(36, 20) },
+    // Limelight-3.step and Limelight-3G.step, and their drawings
+    limelight3: { low: [-40.3, -24.6, 0], high: [40.9, 24.5, 29.46], diameter: 5.105, holes: corners(36, 20) },
+    limelight3G: { low: [-40.05, -24.15, 0], high: [40.65, 24.05, 29.46], diameter: 5.105, holes: corners(36, 20) },
+    // CTRE's guide gives its size. Its holes are scaled off its pictures.
+    voltageRegulatorModule: { low: [-28.194, -25.781, 0], high: [28.194, 25.781, 19.91], diameter: 4.4, holes: corners(22.86, 20.32), height: 10 },
     // SYSTEMCORE_SIMPLIFIED_STEP.step
     systemCore: { low: [-67.75, -35.75, 0], high: [67.75, 35.75, 28.62], diameter: 4.5, holes: corners(64, 32) },
     // REV-11-1850.STEP. Its levers' edges are drawn straight, so they stop 0.4 mm short of its bowed ones.
