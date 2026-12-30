@@ -16,8 +16,10 @@ export type GuideId =
     | "outside-frame"
     | "plates"
     | "prints"
+    | "ratios"
     | "sensing"
     | "simple"
+    | "symmetry"
     | "tubes";
 
 export const GUIDES: Record<GuideId, Guide> = {
@@ -51,7 +53,8 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Where there's no room behind the plate for a nut, tap the plate. Bearing hats you buy or print work too.",
             "A thin bearing with no flange needs an edge on each side. Put screws with washers over its outer ring on one, and a spacer against its inner ring on the other.",
             "A short shaft between two plates bolted together needs nothing more: each plate traps its own bearing.",
-            "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate."
+            "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate.",
+            "Put a gear, sprocket or pulley between its shaft's two bearings. Hung out past them, it's a lever: twice as far out as they are apart, the nearest bearing takes three times the load."
         ]
     },
     electronics: {
@@ -148,6 +151,18 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Printed hubs in the ends of a tube, on bearings, make a roller that turns on a shaft that doesn't."
         ]
     },
+    ratios: {
+        title: "Choosing a gear ratio",
+        points: [
+            "Gearing trades speed for strength. Twice the reduction holds twice as much, and takes twice as long to move.",
+            "Start with how long the move should take, then see if the motor can hold the weight at that ratio. If it can't do both, it needs another motor or less weight, not another ratio.",
+            "Work out the weight where it's hardest to hold: for an arm, straight out to its side.",
+            "A motor that pushes without turning makes only heat. Keep what it takes to hold still well under what it could give, or let a spring or counterweight take the load.",
+            "Plan for well under the free speed, and leave plenty of strength over what holding takes, since speeding up and friction need some too.",
+            "Split a big reduction into stages. One small pulley or sprocket beside a huge one has few teeth doing the work, and they skip.",
+            "Try the numbers yourself: multiply driven teeth over driving teeth for each stage."
+        ]
+    },
     sensing: {
         title: "Sensing a game piece",
         points: [
@@ -167,6 +182,17 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Give each part only the material that what it holds needs.",
             "Put what's heavy low and near the middle, motors and the battery first. A belt or chain can reach what has to be high or far out.",
             "Weight that moves costs the most. On an arm or a lift, it needs more motor as well."
+        ]
+    },
+    symmetry: {
+        title: "Making both sides the same",
+        points: [
+            "Most mechanisms do the same thing on both sides, so start from the middle and mirror what you put on one side.",
+            "Plates that are the same are quicker to draw and cut, and one spare fits either side.",
+            "A plate that's nearly the same both ways around will be put in the wrong way around. Make it fully the same, or so different that it only goes in one way.",
+            "What goes across between two sides, such as a shaft or a roller, binds if its holes don't line up.",
+            "Not everything should match. A motor, a gearbox or an encoder often goes on one side only. If its holes are in both plates, they can still be the same part.",
+            "Where one side has to differ, know why, so that you can tell a choice from a mistake."
         ]
     },
     tubes: {
@@ -202,12 +228,15 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "plate-flimsy": "plates",
     "plate-rib": "plates",
     "nut-side": "fastening",
+    "run-wrap": "ratios",
+    "shaft-overhang": "bearings",
     "no-mechanism": "mechanisms",
     "paired-collars": "simple",
     "strip-thread": "fastening",
     "tapped-plate": "fastening",
     "tensioner-place": "arm-drives",
     "motor-bore": "motors",
+    "motor-load": "ratios",
     "motor-spacer": "prints",
     "print-bore": "prints",
     "print-flange": "prints",
@@ -217,6 +246,8 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "thin-jackshaft": "arm-drives",
     "loose-plug": "tubes",
     "tube-plug": "tubes",
+    "uneven-pair": "symmetry",
+    "uneven-sides": "symmetry",
     "upright-electronics": "electronics",
     "wire-room": "electronics"
 };

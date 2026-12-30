@@ -110,9 +110,13 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                     <Badge color={CATEGORY_COLOR}>{TOPICS[topic]}</Badge>
                     {robot.builtBy !== undefined && (
                         <Tooltip
-                            label={m.asterMethodInferredHelp({
-                                team: teamLabel(robot.team)
-                            })}
+                            label={
+                                robot.team
+                                    ? m.asterMethodInferredHelp({
+                                          team: teamLabel(robot.team)
+                                      })
+                                    : m.asterMethodInferredHelpSolo()
+                            }
                         >
                             <Badge>{m.asterMethodInferred()}</Badge>
                         </Tooltip>
@@ -135,7 +139,7 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                         {[
                             robot.builtBy !== undefined
                                 ? builtByLabel(robot.team, robot.builtBy)
-                                : teamLabel(robot.team),
+                                : robot.team && teamLabel(robot.team),
                             robot.name,
                             m.asterSeasonOf({ season: String(robot.season) }),
                             robot.results

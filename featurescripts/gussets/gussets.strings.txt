@@ -1,0 +1,41 @@
+Generated from gussets.fs by `fs gen` -- DO NOT EDIT
+
+Gusset
+======
+A flat plate that joins box tubes.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | ThriftyBot | REV
+    Shape:
+        | 90 degree
+        | 90 degree, sharp corner
+        | 90 degree, elevator corner
+        | Large 90 degree
+        | T
+        | T, sharp corners
+        | Large T
+        | Plus
+        | Straight
+        | Joiner
+        | 30 degree
+        | 45 degree
+        | 60 degree
+        | 120 degree
+        | 135 degree
+        | 150 degree
+        | Internal 3-4-5 shallow
+        | Internal 3-4-5 steep
+        | External 3-4-5 shallow
+        | External 3-4-5 steep
+    Screw: #10 | #8
+
+Corner bracket
+==============
+A bracket that joins two parts at a right angle.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | ThriftyBot | REV
+    Type: Light duty | Inside corner
+    Screw: #10 | #8

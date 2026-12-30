@@ -3,7 +3,7 @@
   "studios": {
     "rollerHub": {
       "name": "Roller hub",
-      "feature": "libraryShaftHub",
+      "feature": "libraryRollerHub",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",
       "bottomMateConnector": "bottomMateConnector",

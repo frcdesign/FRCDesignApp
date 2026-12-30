@@ -17,7 +17,7 @@ import {
     useDesignQuery,
     useDesignSettingsMutation
 } from "../queries";
-import { CopyField } from "./copy-field";
+import { CopyField } from "../../../components/copy-field";
 
 interface SharePanelProps {
     designId: string;

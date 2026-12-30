@@ -1,0 +1,11 @@
+Generated from spacerStock.fs by `fs gen` -- DO NOT EDIT
+
+Spacer stock
+============
+A hex shaft spacer, cut to length.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: AndyMark
+    Color: Silver | Red | Green | Purple
+    Length

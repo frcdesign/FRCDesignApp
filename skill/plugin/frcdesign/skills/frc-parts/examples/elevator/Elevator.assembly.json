@@ -152,16 +152,6 @@
     },
     "accept": [
         {
-            "check": "thin-jackshaft",
-            "parts": [
-                "Base Stage/Bottom Shaft",
-                "Base Stage/Left Bottom Sprocket",
-                "Base Stage/Right Bottom Sprocket"
-            ],
-            "why": "A gearbox turns each end, so it only keeps the sides together",
-            "state": "148de5c8"
-        },
-        {
             "check": "loose-part",
             "parts": [
                 "Second Stage/Bottom Rail",
@@ -176,34 +166,6 @@
                 "Second Stage/Top Pulleys/Front Plate"
             ],
             "why": "It rides on the bearing blocks, and the chains hold it up"
-        },
-        {
-            "check": "thin-jackshaft",
-            "parts": [
-                "Base Stage/Top Shaft",
-                "Base Stage/Left Top Sprocket",
-                "Base Stage/Right Top Sprocket"
-            ],
-            "why": "Nothing turns it but the chains, so it only keeps the sides together",
-            "state": "e34c6abb"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Bottom Pulleys/Left Pulley Bolt",
-                "Left Chain"
-            ],
-            "why": "The chain comes off to reach it",
-            "state": "9a444192"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Second Stage/Bottom Pulleys/Right Pulley Bolt",
-                "Right Chain"
-            ],
-            "why": "The chain comes off to reach it",
-            "state": "a91e3296"
         },
         {
             "check": "tool-access",
@@ -246,42 +208,6 @@
             ],
             "why": "They go in before the stages go together",
             "state": "96e3f233"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Second Stage/Leg Nuts", "Right Chain"],
-            "why": "The chain comes off to reach it",
-            "state": "830d0eda"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Second Stage/Leg Nuts", "Left Chain"],
-            "why": "The chain comes off to reach it",
-            "state": "e173b2bc"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Carriage/Left Bottom Cable Screw", "Left Cable"],
-            "why": "The cable pushes aside for a hex key",
-            "state": "654ead90"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Carriage/Left Top Cable Screw", "Left Cable"],
-            "why": "The cable pushes aside for a hex key",
-            "state": "567037e1"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Carriage/Right Bottom Cable Screw", "Right Cable"],
-            "why": "The cable pushes aside for a hex key",
-            "state": "b5547162"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Carriage/Right Top Cable Screw", "Right Cable"],
-            "why": "The cable pushes aside for a hex key",
-            "state": "c5c427ea"
         },
         {
             "check": "loose-plug",
