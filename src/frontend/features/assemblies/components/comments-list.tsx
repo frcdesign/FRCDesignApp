@@ -21,6 +21,7 @@ import type {
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type { ScenePart } from "../../../../../skill/src/assembly/scene.ts";
+import { formatShortTimeAgo, formatTimeAgo } from "../../../lib/format-time";
 import { useIsPhone } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
 import {
@@ -30,6 +31,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { tagName } from "../tag-name";
 import { commentTypeName } from "../comment-type-name";
 import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
@@ -85,13 +87,20 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                             </Text>
                         }
                         description={
-                            // Its thread links to them
-                            !isActive &&
-                            comment.parts.length > 0 && (
-                                <PartNames
-                                    names={comment.parts}
-                                    parts={parts}
-                                />
+                            // Its thread says it all
+                            !isActive && (
+                                <>
+                                    {whenSaid(comment)}
+                                    {comment.parts.length > 0 && (
+                                        <>
+                                            {" · "}
+                                            <PartNames
+                                                names={comment.parts}
+                                                parts={parts}
+                                            />
+                                        </>
+                                    )}
+                                </>
                             )
                         }
                         leftSection={
@@ -110,7 +119,7 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                                         <Loader size="xs" />
                                     </Tooltip>
                                 )}
-                                {comment.type !== "change" && (
+                                {comment.type !== "auto" && (
                                     <Badge
                                         variant="light"
                                         color={CATEGORY_COLOR}
@@ -175,16 +184,27 @@ interface ThreadProps extends Pick<
     comment: PlacedComment;
 }
 
+/** When a comment was last written on, after its author where that's an AI. */
+function whenSaid({ messages }: PlacedComment): string {
+    const when = formatShortTimeAgo(Date.parse(messages.at(-1)!.at));
+    const [first] = messages;
+    return first.by === "ai" ? `${authorName(first)} · ${when}` : when;
+}
+
 /** A comment's picture and replies, and a box for another. */
-function Thread(props: ThreadProps): ReactNode {
+export function Thread(props: ThreadProps): ReactNode {
     const { store, parts, comment, onShowParts, versions } = props;
     const [text, setText] = useState("");
     const [isSending, setIsSending] = useState(false);
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const isOpen = comment.status === "open";
     const [{ version }] = comment.messages;
+    const changes = store.changesFor?.(comment) ?? [];
     const isOlder =
-        versions && version !== undefined && version < versions.version;
+        changes.length === 0 &&
+        versions &&
+        version !== undefined &&
+        version < versions.version;
 
     /** Starts the reply, for whoever picks it to say why. */
     const choose = (option: number) => {
@@ -229,6 +249,11 @@ function Thread(props: ThreadProps): ReactNode {
                     }
                 />
             ))}
+            {comment.tagged && (
+                <Text size="sm" c={StatusColor.DIMMED}>
+                    {comment.tagged.map(tagName).join(", ")}
+                </Text>
+            )}
             {store.proposalsFor?.(comment).map(({ id, name, onOpen }) => (
                 <Button
                     key={id}
@@ -239,6 +264,32 @@ function Thread(props: ThreadProps): ReactNode {
                 >
                     {name}
                 </Button>
+            ))}
+            {changes.map(({ number, at, note, onOpen }) => (
+                <Card key={number} withBorder p="xs">
+                    <Group gap="xs" justify="space-between" wrap="nowrap">
+                        <div>
+                            <Text size="sm" fw={FontWeight.SEMI_BOLD}>
+                                {m.asterFixedIn({ number })}
+                            </Text>
+                            <Text size="xs" c={StatusColor.DIMMED}>
+                                {formatTimeAgo(Date.parse(at))}
+                            </Text>
+                        </div>
+                        <Button
+                            size="compact-sm"
+                            variant="light"
+                            onClick={onOpen}
+                        >
+                            {m.asterSeeChanges()}
+                        </Button>
+                    </Group>
+                    {note && (
+                        <Text size="sm" mt="xs">
+                            {note}
+                        </Text>
+                    )}
+                </Card>
             ))}
             {comment.isWorking && (
                 <Group gap="xs">

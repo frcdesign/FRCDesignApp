@@ -15,6 +15,7 @@ import {
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 import { originOf, type Send, senderTo } from "../app/client.ts";
 import { agentSender } from "../app/session.ts";
+import { findLostLinks, type LostLinks, readDocuments } from "../app/links.ts";
 import { robotUrl } from "../app/versions.ts";
 import {
     rememberVersion,
@@ -24,6 +25,7 @@ import {
 } from "../app/working-copy.ts";
 import { pictureOf } from "../get.ts";
 import { PartsError } from "../library.ts";
+import { findRenames, type NamedDocument } from "./relink.ts";
 import { check } from "./checks.ts";
 import type { Assembly, Loader } from "./load.ts";
 import { packMeshes } from "./mesh-pack.ts";
@@ -42,6 +44,10 @@ interface Published {
     version: number;
     problems: number;
     uploaded: number;
+    /** What was renamed, so that comments on it still point at it. */
+    renamed?: Record<string, string>;
+    /** The open comments on parts that aren't there anymore. */
+    lostLinks?: LostLinks;
 }
 
 interface PublishTo {
@@ -58,6 +64,8 @@ interface PublishTo {
     onto?: number;
     /** What a proposal is for, now that it's changed. */
     about?: string;
+    /** The robot's comments it answers, by id. */
+    comments?: string[];
     /** Whether to publish over a version newer than these files. */
     isForced?: boolean;
 }
@@ -69,8 +77,9 @@ interface PublishTo {
 export async function publish(
     loader: Loader,
     path: string,
-    { app, robot, key, name, note, onto, about, isForced = false }: PublishTo
+    { app, robot, key, ...given }: PublishTo
 ): Promise<Published> {
+    const { name, note, onto, about, comments, isForced = false } = given;
     checkNote(note);
     checkNote(about, "--about");
     const api = apiOf({ app, robot, key });
@@ -80,7 +89,10 @@ export async function publish(
     // A key that doesn't work, or files that are out of date, are found before the minutes of building
     await api.missing({ files: [], base });
 
-    const { files, manifest, problems, source } = buildRobot(loader, path);
+    const { files, manifest, problems, source, documents } = buildRobot(
+        loader,
+        path
+    );
     const sourceFiles = Object.fromEntries(
         [...source.files].map(([each, bytes]) => {
             const zipped = new Uint8Array(gzipSync(bytes));
@@ -90,6 +102,10 @@ export async function publish(
         })
     );
     if (sizeOf(files) > MAX_DESIGN_BYTES) throw tooLarge();
+    // An upload key reads nothing back
+    const send = robot === undefined ? undefined : agentSender(app);
+    const renames =
+        send && findRenames(await readDocuments(send, robot!), documents);
     const missing = await api.missing({ files: [...files.keys()], base });
     for (const hash of missing) await api.upload(hash, files.get(hash)!);
     const { url, version } = await api.publish({
@@ -99,14 +115,27 @@ export async function publish(
         note,
         base,
         onto,
-        about
+        about,
+        comments,
+        renames
     });
     if (here) rememberVersion(here, version, source);
+    const renamed = Object.assign(
+        {},
+        ...(renames ?? []).map(({ parts }) => parts)
+    ) as Record<string, string>;
     return {
         url,
         version,
         problems,
-        uploaded: missing.length
+        uploaded: missing.length,
+        renamed: Object.keys(renamed).length ? renamed : undefined,
+        // It's published, whether or not these can be read
+        lostLinks:
+            send &&
+            (await findLostLinks(send, robot!, documents).catch(
+                () => undefined
+            ))
     };
 }
 
@@ -135,6 +164,7 @@ interface BuiltRobot {
     files: Map<string, Uint8Array<ArrayBuffer>>;
     problems: number;
     source: SourceFiles;
+    documents: NamedDocument[];
 }
 
 /** Builds an assembly, and each inside it, and checks them, unless it's one that's played. */
@@ -211,7 +241,8 @@ export function buildRobot(
         manifest,
         files,
         problems: report.findings.length,
-        source: sourceOf(path, read)
+        source: sourceOf(path, read),
+        documents
     };
 }
 

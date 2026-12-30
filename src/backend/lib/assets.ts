@@ -24,3 +24,19 @@ export async function serveAsset(c: AppContext): Promise<Response> {
     }
     return response;
 }
+
+export function fetchAsset(c: AppContext, path: string): Promise<Response> {
+    return c.env.ASSETS.fetch(new URL(path, c.req.url));
+}
+
+/** Nothing for one this build lacks, whose fallback answers with `index.html`. */
+export async function readJsonAsset<T>(
+    c: AppContext,
+    path: string
+): Promise<T | undefined> {
+    const found = await fetchAsset(c, path);
+    const isJson = found.headers
+        .get("Content-Type")
+        ?.startsWith("application/json");
+    return found.ok && isJson ? found.json<T>() : undefined;
+}

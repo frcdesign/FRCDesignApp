@@ -7,6 +7,7 @@ import {
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import type { DesignOut } from "@backend/features/aster/contract";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import {
     PageError,
     PageLoading,
@@ -17,6 +18,7 @@ import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
+import type { Packs } from "../../assemblies/assembly-stage";
 import { ASTER_URL } from "../navigation";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
 import { MethodLinks } from "./method-links";
@@ -41,6 +43,8 @@ interface HostedRobotProps {
     version?: number;
     /** The version to show what's changed since. */
     compare?: number;
+    /** The version to stop at, in place of the newest. */
+    to?: number;
     /** Whether to show all that a proposal changes. */
     changes?: true;
     /** The file of the assembly inside it to show in place of the whole robot. */
@@ -51,12 +55,15 @@ interface HostedRobotProps {
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
-    const { design, link, version, compare, changes, assembly, parts } = props;
+    const { design, link, version, compare, to } = props;
+    const { changes, assembly, parts } = props;
     const navigate = useNavigate();
     const router = useRouter();
     const canGoBack = useCanGoBack();
     const show = (
-        search: Omit<HostedRobotProps, "design" | "link" | "parts">
+        search: Omit<HostedRobotProps, "design" | "link" | "parts"> & {
+            parts?: string;
+        }
     ) =>
         void navigate({
             to: `${ASTER_URL}/$designId`,
@@ -68,10 +75,12 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
     if (compare !== undefined) {
         return (
             <CompareVersions
-                designId={design.id}
+                design={design}
                 link={link}
                 from={compare}
+                to={to}
                 onClose={closeCompared}
+                onShowParts={(names) => show({ parts: names.join(",") })}
             />
         );
     }
@@ -191,6 +200,13 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
     );
 }
 
+/** An assembly with every part of it there to draw. */
+interface Drawn {
+    file: string;
+    scene: AssemblyScene;
+    packs: Packs;
+}
+
 interface PublishedRobotProps {
     design: DesignOut;
     link: string | undefined;
@@ -220,6 +236,15 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
         isError: isMissingParts,
         retry
     } = usePackQueries(id, link, shown?.scene);
+    // One that changes while it's shown stays as it was until all of it has come
+    const [whole, setWhole] = useState<Drawn>();
+    if (
+        shown &&
+        whole?.scene !== shown.scene &&
+        packs.every((pack) => pack !== undefined)
+    ) {
+        setWhole({ file: shown.document.file, scene: shown.scene, packs });
+    }
     const reportQuery = useReportQuery(id, link, shown?.document ?? asked);
     const comments = useHostedComments(design, shown);
 
@@ -231,6 +256,10 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
         );
     }
     const { isFetching } = sceneQuery;
+    const drawn =
+        whole?.file === shown.document.file
+            ? whole
+            : { scene: shown.scene, packs };
     const failed = sceneQuery.isError
         ? {
               text: m.asterAssemblyFailed({ name: asked.name }),
@@ -242,8 +271,8 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
     return (
         <AssemblyViewer
             key={shown.document.file}
-            scene={shown.scene}
-            packs={packs}
+            scene={drawn.scene}
+            packs={drawn.packs}
             file={shown.document.file}
             report={reportQuery.data}
             documents={documents}

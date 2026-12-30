@@ -35,6 +35,7 @@ import { check, drives, sweep } from "./checks.ts";
 import { entryName, importStep } from "./import-step.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
+import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
 import { fix } from "./fix.ts";
 import { gearing, gearingIn } from "./gearing.ts";
@@ -931,15 +932,24 @@ describe("publishing", () => {
     let manifest: PublishIn | undefined;
     let versions: PublishIn[] = [];
     let auth: (string | null)[] = [];
+    let comments: object[] = [];
 
     beforeEach(() => {
         sent.clear();
+        comments = [];
         auth = [];
         manifest = undefined;
         versions = [];
         vi.stubGlobal("fetch", async (sentTo: string, init: RequestInit) => {
             auth.push(new Headers(init.headers).get("authorization"));
             const url = sentTo.replace("?robot=one", "");
+            if (url.endsWith("agent/robots/one")) {
+                const documents = versions.at(-1)?.documents ?? [];
+                return Response.json({ documents });
+            }
+            if (url.endsWith("agent/robots/one/comments")) {
+                return Response.json({ comments });
+            }
             const [, part, last] =
                 /agent\/robots\/one\/(versions|files)\/?(\w*)$/.exec(url) ?? [];
             if (part === "files") {
@@ -985,6 +995,7 @@ describe("publishing", () => {
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
+        rmSync(join(folder, ".frcdesign-robots.json"), { force: true });
     });
 
     const write = (name: string, parts: object) =>
@@ -1128,6 +1139,50 @@ describe("publishing", () => {
         await publish(loader, theirs, to);
         await pull(send, "one", back);
         expect(readFileSync(mine, "utf8")).toBe(design("Three", 4));
+    });
+
+    it("says what it renamed, and which comments it leaves behind", async () => {
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
+        await login(APP).catch(() => undefined);
+        const block = (x: number) => ({
+            shape: "box",
+            size: [x, 1, 1],
+            massLb: 1
+        });
+        const arm = { assembly: "PublishedArm.assembly.json", at: [0, 0, 5] };
+        const placed = (x: number) => ({ ...plate(), at: [x, 0, 0] });
+        write("PublishedArm", { Base: plate(), Left: placed(20) });
+        const path = write("PublishedRobot", { Motor: block(3), Arm: arm });
+        const to = { app: APP, robot: "one", comments: ["c"] };
+        await publish(loader, path, to);
+        expect(versions[0].renames).toEqual([]);
+        expect(versions[0].comments).toEqual(["c"]);
+
+        const about = {
+            file: "PublishedRobot.assembly.json",
+            status: "open",
+            messages: [{ by: "team", at: "2026-01-01", text: "Hm" }]
+        };
+        comments = [
+            { ...about, id: "kept", parts: ["Lift/Rib"] },
+            { ...about, id: "lost", parts: ["Lift/Rib", "Motor"] }
+        ];
+        write("PublishedArm", { Base: plate(), Rib: placed(20) });
+        write("PublishedRobot", { Winch: block(2), Lift: arm });
+        const { renamed, lostLinks } = await publish(loader, path, to);
+        expect(renamed).toMatchObject({
+            Arm: "Lift",
+            "Arm/Left": "Lift/Rib",
+            Left: "Rib"
+        });
+        expect(renamed).not.toHaveProperty("Motor");
+        expect(versions[1].renames).toMatchObject([
+            { file: "PublishedRobot.assembly.json", isSameShape: true },
+            { file: "PublishedArm.assembly.json", parts: { Left: "Rib" } }
+        ]);
+        expect(lostLinks?.comments).toMatchObject([
+            { id: "lost", gone: ["Motor"] }
+        ]);
     });
 
     it("won't pull a file to anywhere outside the folder", async () => {
@@ -6036,6 +6091,23 @@ describe("comments", () => {
         expect(await isWorking()).toBeUndefined();
     });
 
+    it("follow a part that's renamed, on an assembly inside too", async () => {
+        const grip = "comments?file=grip.assembly.json";
+        await post(grip, { text: "Wider", parts: ["Old"], pin: [0, 0, 1] });
+        const listed = async () =>
+            ((await run("comments", robot)) as { comments: object[] })
+                .comments[0];
+        expect(await listed()).toMatchObject({ gone: ["Left/Old"] });
+        await expect(run("relink", robot, "Left/Old=Left/Lid")).rejects.toThrow(
+            "No part Left/Lid"
+        );
+        await run("relink", robot, "Left/Old=Left/Base");
+        const [{ parts, pin }] = await comments();
+        expect(parts).toEqual(["Left/Base"]);
+        expect(pin).toBeUndefined();
+        expect(await listed()).not.toHaveProperty("gone", expect.anything());
+    });
+
     it("saved before they had types are changes to make", async () => {
         const messages = [
             { by: "team", at: new Date().toISOString(), text: "A" }
@@ -6296,7 +6368,7 @@ describe("moving", () => {
                     .placed(pose)
                     .slice(2)
                     .map(({ origin, x }) =>
-                        origin.map((value, i) => value / 25.4 + x[i] * 0.47)
+                        origin.map((value, i) => value / 25.4 + x[i] * 0.75)
                     );
                 expect(middles).toHaveLength(20);
                 const gaps = middles
@@ -6307,9 +6379,10 @@ describe("moving", () => {
                 expect(Math.max(...gaps)).toBeCloseTo(1, 1);
                 expect(Math.min(...gaps)).toBeGreaterThan(0.95);
                 const [first, last] = [middles[0], middles[19]];
-                expect(first[2]).toBeCloseTo(1.5, 1);
+                // Its round end is on the connector, and its first pin half its height on
+                expect(first[2]).toBeCloseTo(1.75, 1);
                 expect(last[0]).toBeCloseTo(4, 3);
-                expect(last[2]).toBeCloseTo(pose === "Out" ? 9.5 : 1.5, 1);
+                expect(last[2]).toBeCloseTo(pose === "Out" ? 9.75 : 1.75, 1);
             }
         });
 
@@ -6331,12 +6404,131 @@ describe("moving", () => {
                 {
                     parts: ["Chain", "Base", "Mast"],
                     message: "Chain is too short in Out.",
-                    fix: "Add 2 links, or start it nearer the middle of the travel."
+                    fix: "Add 1 link, or start it nearer the middle of the travel."
                 }
             ]);
             expect(problems(chained(5, 8))).toMatchObject([
                 { message: "Chain's ends are too far apart for how it bends." }
             ]);
+        });
+
+        it("is known by its part number", () => {
+            const named = (chain: object) =>
+                load(
+                    {
+                        Base: {
+                            ...box,
+                            connectors: { top: { at: [0, 0, 1] } }
+                        },
+                        Mast: {
+                            ...slide(),
+                            at: [2.2047, 0, 0],
+                            connectors: { top: { at: [0, 0, 1] } }
+                        }
+                    },
+                    {
+                        energyChains: {
+                            Chain: {
+                                from: "Base.top",
+                                to: "Mast.top",
+                                links: 20,
+                                ...chain
+                            }
+                        }
+                    }
+                );
+            const assembly = named({ partNumber: "am-4695" });
+            expect(problems(assembly)).toEqual([]);
+            const [line] = billOfMaterials(assembly).cots;
+            expect(line).toMatchObject({
+                name: "igus E08-30-028-0 energy chain, 20 links",
+                vendor: "AndyMark",
+                massGramsEach: 112
+            });
+            const [, , { model }] = assembly.parts;
+            const [low, high] = model.geometry.bounds;
+            expect(high.map((each, i) => each - low[i])).toEqual([
+                expect.closeTo(39.3, 1),
+                expect.closeTo(38.2, 1),
+                expect.closeTo(19.3, 1)
+            ]);
+            expect(() => named({ partNumber: "E08-31-028-0" })).toThrow(
+                "no energy chain E08-31-028-0"
+            );
+            expect(() => named({ partNumber: "am-4695", pitch: 1 })).toThrow(
+                "either a partNumber"
+            );
+            expect(() => named({ pitch: 1 })).toThrow("either a partNumber");
+        });
+
+        it("is found where other CAD drew it as one solid", () => {
+            // An igus E08-30's height, with one side 12 in long and the other 4 in
+            const [bend, half] = [1.1024, 0.38];
+            const around = (radius: number) =>
+                Array.from({ length: 33 }, (_, i) => {
+                    const angle = (i * Math.PI) / 32;
+                    return [
+                        radius * Math.cos(angle),
+                        radius * Math.sin(angle)
+                    ] as [number, number];
+                });
+            const [outer, inner] = [bend + half, bend - half];
+            const loopWith = (width: number) => {
+                const solids = new Solids();
+                const { solid } = makeShape(
+                    solids,
+                    "Loop",
+                    {
+                        shape: "plate",
+                        thickness: width,
+                        outline: [
+                            [outer, -12],
+                            ...around(outer),
+                            [-outer, -4],
+                            [-inner, -4],
+                            ...around(inner).reverse(),
+                            [inner, -12]
+                        ]
+                    },
+                    "in"
+                );
+                save("Loop.step", solids.step(solid));
+                solids.dispose();
+                return load({
+                    Loop: { step: "Loop.step", at: [0, 0, 5] },
+                    Base: { ...box, at: [1, -13, 5] },
+                    Mast: { ...box, at: [-1, -5, 5] }
+                });
+            };
+            const drawn = loopWith(1.5);
+            expect(findEnergyChains(drawn, "Base,Mast")).toMatchObject({
+                energyChains: [
+                    {
+                        part: "Loop",
+                        partNumber: "E08-30-028-0",
+                        // 16 in of straight and 3.46 in around, but for its round ends
+                        links: 24,
+                        ends: [
+                            {
+                                part: "Base",
+                                connector: {
+                                    at: [
+                                        expect.closeTo(bend - 1, 2),
+                                        expect.closeTo(1, 2),
+                                        expect.closeTo(0.75, 2)
+                                    ],
+                                    zAxis: [0, 1, 0]
+                                }
+                            },
+                            { part: "Mast", connector: { zAxis: [0, 1, 0] } }
+                        ]
+                    }
+                ]
+            });
+            // No chain is sold this wide, so it's something else
+            expect(findEnergyChains(loopWith(0.25))).toMatchObject({
+                energyChains: []
+            });
         });
     });
 });

@@ -50,6 +50,9 @@ public/assets/
 public/aster-examples.json
 public/library-robots/
 
+# The agent plugin, for the app to serve (npm run skill:build)
+public/agent-plugin/
+
 # Carried between deploys by deploy.yml
 .own-assets/
 .release-assets/

@@ -15,6 +15,7 @@ import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
     addComment,
@@ -22,11 +23,13 @@ import {
     getComment,
     listComments,
     openPicture,
+    relinkComments,
     replyTo,
     saveUserName,
     workOn
 } from "./comments";
 import {
+    type CommentLinksIn,
     MAX_COMMENT_BYTES,
     type NewDesignComment,
     type DesignCommentsOut
@@ -36,9 +39,11 @@ import {
     requireViewerMiddleware,
     designRoute
 } from "./guards";
+import { noteRenames } from "./versions";
 
 /** All but its words and picture. */
 const MAX_ABOUT_LENGTH = 100_000;
+const MAX_RENAMED = 2000;
 
 const newDesignComment: z.ZodType<NewDesignComment> = newComment
     .extend({ file: z.string() })
@@ -48,6 +53,17 @@ const newDesignComment: z.ZodType<NewDesignComment> = newComment
             MAX_ABOUT_LENGTH,
         "It's about too much"
     );
+
+const partName = z.string().min(1).max(300);
+const fileName = z.string().min(1).max(300);
+
+export const renameType = z.object({
+    file: fileName,
+    toFile: fileName.optional(),
+    parts: z
+        .record(partName, partName)
+        .refine((parts) => Object.keys(parts).length <= MAX_RENAMED)
+}) satisfies z.ZodType<CommentLinksIn>;
 
 /** The same routes for people and their agents, who are told apart in what they write. */
 export function commentRoutes(
@@ -104,6 +120,7 @@ export function commentRoutes(
                 { by, userId }
             );
             await rememberName(c);
+            await pushDesignChanged(c.env, design.id);
             await track(c, design);
             return list(c, design);
         }
@@ -124,6 +141,7 @@ export function commentRoutes(
                 { by, userId }
             );
             await rememberName(c);
+            await pushDesignChanged(c.env, design.id);
             await track(c, design);
             return list(c, design);
         }
@@ -135,8 +153,25 @@ export function commentRoutes(
             const db = getDb(c.env.DB);
             const commentId = getRequiredParam(c, "commentId");
             await workOn(db, await getComment(db, design, commentId));
+            await pushDesignChanged(c.env, design.id);
             return list(c, design);
         });
+
+        routes.post(
+            `${base}/comment-links`,
+            guard,
+            validate("json", renameType),
+            async (c) => {
+                const design = await requireCommentedDesign(c);
+                const db = getDb(c.env.DB);
+                const rename = c.req.valid("json");
+                await relinkComments(db, design.id, [rename]);
+                await noteRenames(db, design.id, [rename]);
+                await pushDesignChanged(c.env, design.id);
+                await track(c, design);
+                return list(c, design);
+            }
+        );
     }
 
     routes.get(`${base}/comments/:commentId/picture`, guard, async (c) => {

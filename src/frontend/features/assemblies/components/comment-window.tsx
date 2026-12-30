@@ -4,18 +4,20 @@ import {
     Image,
     Pill,
     SegmentedControl,
+    Select,
     Stack,
     Text,
     Textarea
 } from "@mantine/core";
-import { PencilSimpleIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PolygonIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
 import {
     COMMENT_TYPES,
     type CommentType,
     type NewComment,
     PROPOSAL_DETAILS,
-    type ProposalDetail
+    type ProposalDetail,
+    type TaggedGeometry
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { showErrorToast } from "../../../lib/notifications";
@@ -27,9 +29,11 @@ import {
 import { m } from "../../../paraglide/messages";
 import {
     commentPrompt,
-    commentTypeName,
-    proposalDetailName
+    proposalDetailName,
+    responseHelp,
+    responseName
 } from "../comment-type-name";
+import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
 import styles from "./comment-window.module.css";
@@ -54,14 +58,21 @@ interface CommentWindowProps {
     canPropose: boolean;
     onSave: (draft: CommentDraft) => Promise<void>;
     onClose: () => void;
+    /** The edges and faces picked out so far. */
+    tagged: readonly TaggedGeometry[];
+    onUntag: (tag: TaggedGeometry) => void;
+    /** Whether a click tags what's under it. */
+    isTagging: boolean;
+    onTagging: (isTagging: boolean) => void;
 }
 
 /** Writes a comment, in a window that can be moved off what it's about. */
 export function CommentWindow(props: CommentWindowProps): ReactNode {
     const { names, onRemove, onCapture, mouse } = props;
     const { canPropose, onSave, onClose } = props;
+    const { tagged, onUntag, isTagging, onTagging } = props;
     const [text, setText] = useState("");
-    const [type, setType] = useState<CommentType>("change");
+    const [type, setType] = useState<CommentType>("auto");
     const [detail, setDetail] = useState<ProposalDetail>("blocks");
     const [screenshot, setScreenshot] = useState<Screenshot>();
     const [shapes, setShapes] = useState<Shape[]>([]);
@@ -115,16 +126,18 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 onClose={onClose}
             >
                 <Stack gap="sm" p="sm" pt={0}>
-                    <SegmentedControl
-                        fullWidth
+                    <Select
+                        label={m.assemblyViewerResponse()}
+                        description={responseHelp(type)}
                         value={type}
-                        onChange={setType}
+                        onChange={(value) => value !== null && setType(value)}
                         data={COMMENT_TYPES.filter(
                             (value) => canPropose || value !== "proposal"
                         ).map((value) => ({
                             value,
-                            label: commentTypeName(value)
+                            label: responseName(value)
                         }))}
+                        allowDeselect={false}
                     />
                     {type === "proposal" && (
                         <SegmentedControl
@@ -138,8 +151,17 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                             }))}
                         />
                     )}
-                    {names.length > 0 ? (
+                    {names.length > 0 || isTagging ? (
                         <Pill.Group mah="6rem" style={{ overflowY: "auto" }}>
+                            {tagged.map((tag, i) => (
+                                <Pill
+                                    key={i}
+                                    withRemoveButton
+                                    onRemove={() => onUntag(tag)}
+                                >
+                                    {tagName(tag)}
+                                </Pill>
+                            ))}
                             {names.map((name) => (
                                 <Pill
                                     key={name}
@@ -155,6 +177,16 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                             {m.assemblyViewerCommentHint()}
                         </Text>
                     )}
+                    <Button
+                        size="compact-sm"
+                        variant={isTagging ? "light" : "default"}
+                        leftSection={<PolygonIcon size={IconSize.SMALL} />}
+                        onClick={() => onTagging(!isTagging)}
+                    >
+                        {isTagging
+                            ? m.assemblyViewerTagging()
+                            : m.assemblyViewerTag()}
+                    </Button>
                     <Textarea
                         autoFocus
                         autosize

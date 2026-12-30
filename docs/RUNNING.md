@@ -46,7 +46,8 @@ To try Aster as somebody without Onshape, leave out `FORCE_SIGNED_IN` and sign
 in by email at `/aster`: the code is printed in the dev server's log.
 
 Aster's examples are missing until `npm run aster:examples`, which takes a few
-minutes.
+minutes. The plugin that **Connect AI** installs is missing until
+`npm run skill:build`.
 
 Local D1 starts empty, so a library renders "No groups found". Copy staging's
 in, as a new Preview's is, rather than reloading from Onshape, which spends the
