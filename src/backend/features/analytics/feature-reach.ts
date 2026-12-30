@@ -122,6 +122,7 @@ function sourceFeature(source: UseSource): AppFeature | undefined {
         case UseSource.AUTO_ASSEMBLY:
         case UseSource.FEATURESCRIPT_PARTS:
         case UseSource.UNKNOWN:
+        case UseSource.AGENT:
             return undefined;
     }
 }

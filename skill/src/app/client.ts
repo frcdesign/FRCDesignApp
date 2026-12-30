@@ -18,13 +18,14 @@ export function originOf(app: string): string {
     return origin;
 }
 
-export function senderTo(origin: string, key: string): Send {
+/** Without a key, for what anyone may ask. */
+export function senderTo(origin: string, key?: string): Send {
     return async (method, path, body, type = "application/json") => {
         const response = await fetch(`${origin}/api/${path}`, {
             method,
             body,
             headers: {
-                authorization: `Bearer ${key}`,
+                ...(key && { authorization: `Bearer ${key}` }),
                 ...(body !== undefined && { "content-type": type })
             }
         }).catch((error: Error) => {

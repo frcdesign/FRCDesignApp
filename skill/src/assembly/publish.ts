@@ -122,7 +122,7 @@ function apiOf({ app, robot, key }: PublishTo) {
             "Say which robot with --robot, by its id from `robots`"
         );
     }
-    const sendAs = robot ? agentSender(app) : senderTo(originOf(app), key!);
+    const sendAs = robot ? agentSender(app) : senderTo(originOf(app), key);
     const send: Send = (method, path, body, type) =>
         sendAs(method, `aster-upload/${path}${query}`, body, type);
     const sendJson = async <T>(path: string, body: unknown): Promise<T> => {

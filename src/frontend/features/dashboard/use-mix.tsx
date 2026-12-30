@@ -35,6 +35,8 @@ function sourceLabel(source: ListedUseSource): string {
             return m.dashboardSourceUnknown();
         case UseSource.EDIT:
             return m.dashboardSourceEdit();
+        case UseSource.AGENT:
+            return m.dashboardSourceAgent();
     }
 }
 
