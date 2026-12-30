@@ -10,7 +10,7 @@ import {
 } from "../../components/app-notice";
 import { HostedRobot } from "../../features/aster/components/hosted-robot";
 import { SignInNotice } from "../../features/aster/components/sign-in-notice";
-import { useDesignQuery } from "../../features/aster/queries";
+import { useDesignPushes, useDesignQuery } from "../../features/aster/queries";
 import { AppError } from "../../lib/errors";
 import { IconSize } from "../../lib/style-constants";
 import { parseSearch } from "../../lib/search-params";
@@ -41,6 +41,7 @@ function RobotPage(): ReactNode {
     const { designId } = Route.useParams();
     const { link, version, compare, changes, assembly } = Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
+    useDesignPushes(designId);
     if (designQuery.isPending) {
         return <PageLoading title={m.asterRobotLoading()} />;
     }

@@ -10,6 +10,7 @@ import {
     markedHoles,
     meshPart,
     meshSolids,
+    metadata,
     type PartMesh,
     tappedHoles
 } from "../../../fs/src/cli/part-mesh.ts";
@@ -17,7 +18,9 @@ import { byPartNumber } from "../find.ts";
 import { buildPart, partEvaluator } from "../get.ts";
 import {
     type Electrical,
+    type FeatureName,
     findPart,
+    type Part as LibraryChoice,
     type PartLibrary,
     PartsError
 } from "../library.ts";
@@ -38,7 +41,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
-import { type Geometry, geometryOf } from "./geometry.ts";
+import { type Geometry, geometryOf, LateGeometry } from "./geometry.ts";
 import { energyChainParts, isLink } from "./energy-chains.ts";
 import {
     framesOf,
@@ -54,7 +57,15 @@ import {
 } from "./motion.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { aroundNamed, eachFile } from "./names.ts";
-import { type Made, Operations, type Stock } from "./operations.ts";
+import type { Dialog, DialogSettings } from "../../../fs/src/cli/dialog.ts";
+import { featureOf, hasSettings, studioDialog } from "./dialogs.ts";
+import {
+    type BuiltModel,
+    type PublishedMesh,
+    type unpackBuilt
+} from "./built.ts";
+import type { SceneParameter } from "./scene.ts";
+import { isLength, type Made, Operations, type Stock } from "./operations.ts";
 import { middleOfPulley, type RunPart, runParts } from "./runs.ts";
 import {
     isOperation,
@@ -81,6 +92,10 @@ export interface Model {
     url?: string;
     material?: string;
     choices?: Record<string, string>;
+    /** The dialog that makes it, and what's set in it. */
+    made?: { dialog: Dialog; settings: DialogSettings; feature?: FeatureName };
+    /** In place of what its entry says. */
+    parameters?: SceneParameter[];
     /** The inputs nobody chose. */
     defaulted?: string[];
     massGrams?: number;
@@ -104,8 +119,12 @@ export interface Model {
 
 /** How a part looks, which takes longer to make than what a check needs. */
 interface Drawn {
-    mesh: PartMesh;
+    /** Absent for one that was built before, whose looks are where they were published. */
+    mesh?: PartMesh;
     page: PageMesh;
+    published?: PublishedMesh;
+    /** The published pack that has the part as it was built. */
+    builtIn?: string;
 }
 
 export function drawnOf({ key, drawn }: Pick<Model, "key" | "drawn">): Drawn {
@@ -155,6 +174,8 @@ export interface Assembly {
     checks: PartLibrary["checks"];
     /** Every file it was read from. */
     paths: string[];
+    /** All that was built for it. */
+    models: Model[];
     libraryVersion: string;
     parts: Part[];
     /** Those of `parts` that are belts and chains. */
@@ -233,12 +254,24 @@ interface LoaderOptions {
 }
 
 /** Loads assemblies, keeping each part built for the next time one is read. */
+function letGo({ geometry }: Model): void {
+    if (geometry instanceof LateGeometry) geometry.letGo();
+}
+
 export class Loader {
     private readonly models = new Map<string, Model>();
+    /** Those the assembly being loaded is made of. */
+    private readonly used = new Set<Model>();
+    /** Each library part's, by its id. */
+    private readonly dialogs = new Map<string, Dialog>();
     private readonly evaluator: Evaluator;
     readonly operations: Operations;
 
     private readonly isDrawn: boolean;
+    private isTrying = false;
+    /** What the last try built. */
+    private tried = new Set<Model>();
+    private readonly measuredLater = new WeakSet<Solids>();
 
     constructor(
         private readonly library: PartLibrary,
@@ -249,7 +282,84 @@ export class Loader {
         this.operations = new Operations(this.evaluator);
     }
 
+    /** Takes a published pack of parts built before, so that they aren't built again. */
+    keep(built: ReturnType<typeof unpackBuilt>, builtIn: string): void {
+        for (const { model, mesh } of built) {
+            const { looks, mesh: published, made, ...rest } = model;
+            this.models.set(model.key, {
+                ...rest,
+                geometry: { ...model.geometry, mesh },
+                connectors: new Map(model.connectors),
+                made: made && this.madeBefore(model.part, made),
+                drawn: {
+                    page: { ...looks, primitives: [], edges: "" },
+                    published,
+                    builtIn
+                }
+            });
+        }
+    }
+
+    private madeBefore(
+        part: string | undefined,
+        { feature, settings }: NonNullable<BuiltModel["made"]>
+    ): Model["made"] {
+        if (feature) {
+            const dialog = this.library.dialogs[feature];
+            return { dialog, settings, feature };
+        }
+        // A part taken out of the library since has no dialog
+        if (!part || !this.library.parts[part]) return undefined;
+        return {
+            dialog: this.studioDialog(findPart(this.library, part)),
+            settings
+        };
+    }
+
+    /**
+     * Loads an assembly to look at while a part is changed. What's built for it is only drawn, and is let go of at the
+     * next try unless that uses it too.
+     */
+    tryOut(path: string): Assembly {
+        const last = this.tried;
+        this.tried = new Set();
+        this.isTrying = true;
+        try {
+            return this.load(path);
+        } finally {
+            this.isTrying = false;
+            for (const model of last) {
+                if (this.used.has(model)) {
+                    this.tried.add(model);
+                    continue;
+                }
+                this.models.delete(model.key);
+                letGo(model);
+            }
+        }
+    }
+
+    /** Makes a part that's in it again, and lets go of that. */
+    makeAgain(path: string, id: string): void {
+        const { parts } = this.load(path);
+        const key = parts.find(({ entry }) => entry.id === id)?.model.key;
+        const model = key && this.models.get(key);
+        if (!model) return;
+        this.models.delete(key);
+        try {
+            this.tryOut(path);
+        } finally {
+            const again = this.models.get(key);
+            this.models.set(key, model);
+            if (again) {
+                this.tried.delete(again);
+                letGo(again);
+            }
+        }
+    }
+
     load(path: string): Assembly {
+        this.used.clear();
         const start = resolve(path);
         const entries = new Map<string, Entry>();
         const settings = readSettings(dirname(start));
@@ -348,6 +458,7 @@ export class Loader {
             settings,
             checks: this.library.checks,
             paths,
+            models: [...this.used],
             libraryVersion: this.library.version,
             parts,
             runs,
@@ -435,9 +546,11 @@ export class Loader {
         const model =
             "shape" in entry
                 ? this.shape(id, entry, units)
-                : "step" in entry
-                  ? this.step(id, entry, units, folder)
-                  : this.libraryPart(id, entry);
+                : "feature" in entry
+                  ? this.feature(id, entry, units)
+                  : "step" in entry
+                    ? this.step(id, entry, units, folder)
+                    : this.libraryPart(id, entry);
         const own =
             entry.massKg !== undefined
                 ? entry.massKg * 1000
@@ -468,8 +581,32 @@ export class Loader {
         if (model === undefined) {
             model = make();
             this.models.set(key, model);
+            if (this.isTrying) this.tried.add(model);
         }
+        this.used.add(model);
         return model;
+    }
+
+    private studioDialog({ id, studio }: LibraryChoice): Dialog {
+        const dialog =
+            this.dialogs.get(id) ?? studioDialog(studio.tabName, studio);
+        this.dialogs.set(id, dialog);
+        return dialog;
+    }
+
+    private dialogOf(
+        entry: Extract<PartEntry, { shape: string }>,
+        units: Units,
+        from: Parameters<typeof featureOf>[2]
+    ): Model["made"] {
+        const use = featureOf(entry, units, from);
+        return (
+            use && {
+                dialog: this.library.dialogs[use.feature],
+                settings: use.settings,
+                feature: use.feature
+            }
+        );
     }
 
     private libraryPart(
@@ -519,6 +656,10 @@ export class Loader {
                         url: info.url,
                         material: info.material,
                         choices: info.choices,
+                        made: {
+                            dialog: this.studioDialog(found),
+                            settings: info.choices
+                        },
                         defaulted: info.defaulted,
                         massGrams: info.massGrams,
                         fastener: fastenerKind(part),
@@ -568,7 +709,9 @@ export class Loader {
                     key,
                     entry,
                     explained(id, () =>
-                        operationShape(operations, entry, units)
+                        hasSettings(entry)
+                            ? this.featureShape(entry, units, { adapter: sold })
+                            : operationShape(operations, entry, units)
                     ),
                     id
                 );
@@ -576,6 +719,7 @@ export class Loader {
                 return {
                     ...model,
                     name: shapeName(entry, units),
+                    made: this.dialogOf(entry, units, { adapter: sold }),
                     vendor: sold?.vendor,
                     partNumber: sold?.partNumber,
                     url: sold?.url,
@@ -592,7 +736,17 @@ export class Loader {
                 entry.shape === "shaft" ||
                 entry.shape === "nutStrip"
                     ? explained(id, () =>
-                          blankOf(entry, this.operations, units)
+                          blankOf(
+                              entry,
+                              this.operations,
+                              units,
+                              hasSettings(entry)
+                                  ? (stock) =>
+                                        this.featureShape(entry, units, {
+                                            stock
+                                        })
+                                  : undefined
+                          )
                       )
                     : undefined;
             const stock = blank?.stock;
@@ -612,6 +766,7 @@ export class Loader {
                 return {
                     key,
                     name: shapeName(entry, units, stock),
+                    made: this.dialogOf(entry, units, { stock }),
                     vendor: stock?.vendor,
                     partNumber: stock?.partNumber,
                     url: stock?.url,
@@ -626,9 +781,86 @@ export class Loader {
                     taps: made.taps
                 };
             } finally {
-                solids.dispose();
+                this.release(solids);
             }
         });
+    }
+
+    /** A shape as its feature makes it, for settings its fields don't say. */
+    private featureShape(
+        entry: Extract<PartEntry, { shape: string }>,
+        units: Units,
+        from: Parameters<typeof featureOf>[2]
+    ): Made {
+        if (
+            ("adapter" in entry && entry.shape !== "printAdapter") ||
+            (entry.shape === "gear" && entry.holes)
+        ) {
+            throw new PartsError(
+                "settings can't go with an adapter, or a gear's holes"
+            );
+        }
+        const { feature, settings } = featureOf(entry, units, from)!;
+        const { solids, parts } = this.runFeature(feature, settings);
+        return { solids, handles: parts };
+    }
+
+    /** What a feature makes: every solid, but its first is what names it. */
+    private runFeature(name: FeatureName, settings: DialogSettings) {
+        const { parameters } = this.library.dialogs[name];
+        const unknown = Object.keys(settings).find(
+            (key) => !Object.hasOwn(parameters, key.replace(/\.\d+\./, ".#."))
+        );
+        if (unknown) throw new PartsError(`${name} has no setting ${unknown}`);
+        const model = this.operations.feature(name, settings);
+        const { solids } = model;
+        const parts = model.parts().map((body) => body.shape!.solid!);
+        if (parts.length) return { model, solids, parts };
+        solids.dispose();
+        throw new PartsError(`${name} made no parts with these settings`);
+    }
+
+    private feature(
+        id: string,
+        entry: Extract<PartEntry, { feature: string }>,
+        units: Units
+    ): Model {
+        const key = JSON.stringify([units, { ...entry, ...NOWHERE }]);
+        return this.kept(key, () =>
+            explained(id, () => {
+                const { feature, settings = {} } = entry;
+                const run = this.runFeature(feature, settings);
+                try {
+                    const [{ name, material, mass }] = metadata(run.model)
+                        .parts as {
+                        name?: string;
+                        material?: string;
+                        mass?: number;
+                    }[];
+                    const dialog = this.library.dialogs[feature];
+                    const made = this.madeOf(id, entry, run.solids, run.parts);
+                    const [low, high] = made.geometry.bounds;
+                    return {
+                        key,
+                        name: name ?? dialog.title,
+                        isStandIn: false,
+                        ...made,
+                        material: made.material ?? material,
+                        massGrams: made.massGrams ?? (mass && mass * 1000),
+                        ...(this.isDrawn &&
+                            !entry.color &&
+                            !entry.material && {
+                                drawn: drawnAs(meshPart(run.model))
+                            }),
+                        made: { dialog, settings, feature },
+                        connectors: endsOf(feature, low, high),
+                        taps: []
+                    };
+                } finally {
+                    this.release(run.solids);
+                }
+            })
+        );
     }
 
     private step(
@@ -668,6 +900,11 @@ export class Loader {
         });
     }
 
+    /** Frees solids, unless they're still to be measured. */
+    private release(solids: Solids): void {
+        if (!this.measuredLater.has(solids)) solids.dispose();
+    }
+
     /** A model of a solid made by one of the operations, which it's done with after. */
     private modelFrom(
         key: string,
@@ -685,7 +922,7 @@ export class Loader {
                 taps: []
             };
         } finally {
-            solids.dispose();
+            this.release(solids);
         }
     }
 
@@ -713,17 +950,32 @@ export class Loader {
               ? known.color
               : UNKNOWN_COLOR;
         const isMetal = known && known.density > 2500;
+        const drawn = this.isDrawn
+            ? drawnAs(meshSolids(solids, handles, looks, isMetal ? 0.55 : 0))
+            : undefined;
+        const isLater = this.isTrying && drawn?.mesh !== undefined;
+        if (isLater) this.measuredLater.add(solids);
         return {
             material,
             massGrams: known ? volume * known.density * 1000 : undefined,
-            geometry: geometryOf(solids, handles),
-            drawn: this.isDrawn
-                ? drawnAs(
-                      meshSolids(solids, handles, looks, isMetal ? 0.55 : 0)
-                  )
-                : undefined
+            geometry: isLater
+                ? new LateGeometry(solids, handles, drawn.mesh!.bounds)
+                : geometryOf(solids, handles),
+            drawn
         };
     }
+}
+
+/** The middle of each end of what a feature made, along its length. */
+function endsOf(feature: FeatureName, low: Vec3, high: Vec3) {
+    const axis = isLength(feature) ? 0 : 2;
+    const along: Vec3 = axis === 0 ? [1, 0, 0] : [0, 0, 1];
+    const across: Vec3 = axis === 0 ? [0, 1, 0] : [1, 0, 0];
+    const at = (end: number): Vec3 => along.map((each) => each * end) as Vec3;
+    return new Map([
+        ["start", [frame(at(low[axis]), scaled(along, -1), across)]],
+        ["end", [frame(at(high[axis]), along, across)]]
+    ]);
 }
 
 function ownConnectors(
@@ -784,18 +1036,23 @@ function explained<T>(id: string, make: () => T): T {
     }
 }
 
+/** Without the digits that converting its units leaves. */
+function plain(value: number): number {
+    return Number(value.toFixed(4));
+}
+
 function shapeName(
     entry: Extract<PartEntry, { shape: string }>,
     units: Units,
     stock?: Stock
 ): string {
     if (stock && "length" in entry) {
-        return `${stock.name}, ${entry.length} ${units} long`;
+        return `${stock.name}, ${plain(entry.length)} ${units} long`;
     }
     const of = entry.material ? ` ${entry.material}` : "";
     switch (entry.shape) {
         case "plate":
-            return `${entry.thickness} ${units}${of} plate`;
+            return `${plain(entry.thickness)} ${units}${of} plate`;
         case "tube":
             return `${entry.size?.join(" x ")} x ${entry.wall} ${units}${of} tube, ${entry.length} ${units} long`;
         case "shaft":

@@ -34,6 +34,7 @@ import {
     dragAction,
     wheelZoomsInToward
 } from "../mouse-controls";
+import type { PartEditor } from "../part-editor";
 import { AssemblyViewer } from "./assembly-viewer";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
@@ -57,7 +58,8 @@ function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
     rest?: Partial<Pick<AssemblyScene, "limits" | "poses" | "motion">>,
-    team?: Pick<Report, "off" | "guides">
+    team?: Pick<Report, "off" | "guides">,
+    editor?: Omit<PartEditor, "saved">
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
@@ -66,7 +68,24 @@ function show(
         units: "in",
         poses: ["start"],
         models: [
-            { name: "0.25 in aluminum plate", massGrams: 453.59237, mesh },
+            {
+                name: "0.25 in aluminum plate",
+                massGrams: 453.59237,
+                mesh,
+                parameters: [
+                    {
+                        field: "thickness",
+                        value: { meters: 0.00635 },
+                        at: "thickness"
+                    },
+                    {
+                        field: "pattern",
+                        value: { option: "truss" },
+                        group: "lightening"
+                    },
+                    { hole: { meters: 0.0040386, tap: "#10-32", count: 3 } }
+                ]
+            },
             { name: "Button Head Screw", partNumber: "WCP-0253", mesh }
         ],
         parts: [
@@ -126,6 +145,7 @@ function show(
             ]}
             onOpen={onOpen}
             comments={comments}
+            editor={editor && { ...editor, saved: scene }}
         />
     );
     return onOpen;
@@ -383,6 +403,122 @@ it("isolates a part, or the whole assembly around it", async () => {
     fireEvent.doubleClick(row("Arm"));
     expect(isHidden("Plate")).toBe(true);
     expect(isHidden("Arm")).toBe(false);
+});
+
+it("shows what a part was made with, where that's known", async () => {
+    show([]);
+    expand("Drivetrain");
+    await choose("Plate", "Show parameters");
+    const thickness = await screen.findByDisplayValue("0.25 in");
+    expect(thickness).toHaveProperty("readOnly", true);
+    expect(screen.getByDisplayValue("Truss")).toBeTruthy();
+    expect(screen.getByText("0.159 in, #10-32 tap")).toBeTruthy();
+    expect(screen.queryByText("Save")).toBeNull();
+    expand("Arm");
+    fireEvent.contextMenu(row("Screws"));
+    await screen.findByRole("menuitem", { name: "Isolate" });
+    expect(thickness.isConnected).toBe(false);
+    expect(
+        screen.queryByRole("menuitem", { name: "Show parameters" })
+    ).toBeNull();
+});
+
+it("edits a part, showing it as it's set until it's saved or let go of", async () => {
+    const editor = {
+        start: vi.fn(),
+        preview: vi.fn(),
+        isBuilding: false,
+        isSaving: false,
+        save: vi.fn(() => Promise.resolve(true))
+    };
+    show([], undefined, undefined, undefined, editor);
+    expand("Drivetrain");
+    await choose("Plate", "Edit parameters");
+    const place = { file: "robot.assembly.json", entry: "Plate" };
+    expect(editor.start).toHaveBeenCalledWith(place);
+    const type = async (text: string, over = "0.25 in") => {
+        const input = await screen.findByDisplayValue(over);
+        fireEvent.change(input, { target: { value: text } });
+        // It's shown as it's typed, before it's left
+        expect(editor.preview).toHaveBeenCalled();
+        fireEvent.blur(input);
+    };
+    const edit = {
+        ...place,
+        set: { "at:thickness": "0.375 in" }
+    };
+    await type("20");
+    expect(editor.preview).toHaveBeenLastCalledWith({
+        ...edit,
+        set: { "at:thickness": "20 in" }
+    });
+    await type("1/4 + 1/8", "20 in");
+    expect(editor.preview).toHaveBeenLastCalledWith(edit);
+    fireEvent.click(screen.getByText("Save"));
+    await waitFor(() => expect(screen.queryByText("Save")).toBeNull());
+    expect(editor.save).toHaveBeenCalledWith(edit);
+    // It stays as it was set until the saved robot has come
+    expect(editor.preview).toHaveBeenLastCalledWith(edit);
+
+    await choose("Plate", "Edit parameters");
+    await type("1/2");
+    fireEvent.keyDown(document.body, { key: " " });
+    expect(editor.preview).toHaveBeenLastCalledWith(undefined);
+});
+
+it("says what a part is mounted on, where its feature has it picked", async () => {
+    const pick = (label: string) => ({ kind: "query", name: label, label });
+    const dialog = {
+        title: "Robot shaft",
+        tree: ["location", "upTo"].map((k) => ({ t: "p", k })),
+        parameters: {
+            location: pick("Sketch point to place shaft"),
+            upTo: pick("Up to face")
+        }
+    };
+    const showOn = async (on?: object[]) => {
+        cleanup();
+        const [mesh] = [
+            {
+                primitives: [],
+                edges: "",
+                bounds: [
+                    [0, 0, 0],
+                    [1, 1, 1]
+                ]
+            }
+        ];
+        show([], undefined, {
+            dialogs: [dialog],
+            models: [
+                { name: "Hex Shaft", mesh, made: { dialog: 0, settings: {} } }
+            ],
+            parts: [
+                {
+                    id: "Shaft",
+                    entry: "Shaft",
+                    category: "stock",
+                    model: 0,
+                    placed: {},
+                    on
+                }
+            ],
+            assemblies: [],
+            folders: []
+        } as unknown as Partial<AssemblyScene>);
+        await choose("Shaft", "Show parameters");
+        await screen.findByText("Up to face");
+        expect(screen.getByText("None")).toBeDefined();
+    };
+    await showOn([{ part: "Back Plate", at: "pivot" }, { part: "Hub" }]);
+    expect(screen.getByText("Mounted on")).toBeDefined();
+    expect(screen.getByText("Back Plate, pivot")).toBeDefined();
+    expect(screen.getByText("Hub")).toBeDefined();
+    await showOn([]);
+    expect(screen.getByText("Origin")).toBeDefined();
+    // One an older command published doesn't say
+    await showOn(undefined);
+    expect(screen.queryByText("Mounted on")).toBeNull();
 });
 
 it("leaves out of its menu what there's nothing to do with", async () => {

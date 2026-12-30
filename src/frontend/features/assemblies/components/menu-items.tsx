@@ -9,7 +9,8 @@ import {
     EyeSlashIcon,
     MagnifyingGlassPlusIcon,
     SelectionForegroundIcon,
-    SelectionSlashIcon
+    SelectionSlashIcon,
+    SlidersHorizontalIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useRef, useState } from "react";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
@@ -34,6 +35,10 @@ interface PartMenuItemsProps {
     onHide: (ids: string[], isHidden: boolean) => void;
     onIsolate: (ids: string[]) => void;
     onZoom: () => void;
+    /** None where nothing's known of how they were made. */
+    onShowParameters?: () => void;
+    /** Whether those can be changed. */
+    canEdit: boolean;
     /** None where comments can't be kept. */
     onComment?: () => void;
 }
@@ -41,7 +46,8 @@ interface PartMenuItemsProps {
 /** What can be done with the parts that are picked, and with each assembly around them. */
 export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
     const { parts, picked, hidden, assemblies, onSelect } = props;
-    const { onHide, onIsolate, onZoom, onComment } = props;
+    const { onHide, onIsolate, onZoom } = props;
+    const { onShowParameters, canEdit, onComment } = props;
     const [openId, setOpenId] = useState<string>();
     const ids = [...picked];
     const around = assemblies
@@ -65,6 +71,18 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
             >
                 {m.assemblyViewerZoomToSelection()}
             </Menu.Item>
+            {onShowParameters && (
+                <Menu.Item
+                    leftSection={
+                        <SlidersHorizontalIcon size={IconSize.SMALL} />
+                    }
+                    onClick={onShowParameters}
+                >
+                    {canEdit
+                        ? m.assemblyViewerEditParameters()
+                        : m.assemblyViewerShowParameters()}
+                </Menu.Item>
+            )}
             {onComment && <CommentItem onComment={onComment} />}
             {around.length > 0 && <Menu.Divider />}
             {around.map(({ id, inside }) => (

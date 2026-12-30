@@ -7,6 +7,7 @@ import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
     MAX_VERSION_NAME_LENGTH,
@@ -119,6 +120,7 @@ export function versionRoutes(
                 name: name ?? kept ?? undefined,
                 userId
             });
+            await pushDesignChanged(c.env, design.id);
             await trackAster(c, EventType.ASTER_VERSION, userId, design.teamId);
             return list(c, design);
         }

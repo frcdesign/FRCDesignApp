@@ -10,6 +10,7 @@
 import type * as Brepkit from "brepkit-wasm";
 import { OffsetError, offsetFaces, type Brep } from "./offset-faces.ts";
 import { joinedThrough } from "./joined-through.ts";
+import { punched, type Drill } from "./punched.ts";
 import { boundFace, pointAt, reversed, type Piece, type Region, type RegionLoop } from "./regions.ts";
 import type { Point } from "./sketch.ts";
 import { revolvedStep } from "./revolved.ts";
@@ -30,6 +31,9 @@ const MASS_DEFLECTION = 0.01;
 
 /** The fewest edges a face has for solids to be joined through it (`seated`) */
 const MANY_EDGES = 24;
+
+/** The fewest holes that are quicker to punch than to cut (`punched`) */
+const FEWEST_PUNCHED = 4;
 
 let brepkit: typeof Brepkit | undefined;
 
@@ -105,6 +109,18 @@ function nearestOnArc({ center, axis, radius, start, sweep }: { center: Vec3; ax
     if ((turned < 0 ? turned + 2 * Math.PI : turned) <= sweep) return add(center, scale(out, radius));
     const end = rotated(start, [center, axis], sweep);
     return norm(sub(point, start)) < norm(sub(point, end)) ? start : end;
+}
+
+/** How far triangles, in meters, face along a normal: negative if against it. */
+function windingOf(positions: ArrayLike<number>, indices: ArrayLike<number>, normal: (p: Vec3) => Vec3): number {
+    const corner = (index: number): Vec3 => [positions[index * 3]!, positions[index * 3 + 1]!, positions[index * 3 + 2]!];
+    let agreement = 0;
+    for (let i = 0; i < indices.length; i += 3) {
+        const [a, b, c] = [corner(indices[i]!), corner(indices[i + 1]!), corner(indices[i + 2]!)];
+        // Its size is twice the triangle's area, which weighs the sum
+        agreement += dot(cross(sub(b, a), sub(c, a)), normal(scale(add(add(a, b), c), 1 / 3)));
+    }
+    return agreement;
 }
 
 function millimeters(p: Vec3): Vec3 {
@@ -551,8 +567,45 @@ export class Solids {
 
     /** A solid with every one of `tools` cut out of it at once, and what each of its faces came from, as `boolean`'s. */
     cutAll(solid: number, tools: readonly number[]): { solid: number; origins: Map<number, number> } {
-        const cut = this.exactly("subtraction", () => this.kernel.compoundCut(solid, [...tools]));
-        return { solid: cut, origins: this.origins(cut, [solid, ...tools]) };
+        const holes = this.punched(solid, tools);
+        const [from, left] = [holes?.solid ?? solid, holes?.left ?? tools];
+        if (holes !== undefined && left.length === 0) return holes;
+        const cut = this.exactly("subtraction", () => this.kernel.compoundCut(from, [...left]));
+        const origins = this.origins(cut, [from, ...left]);
+        if (holes !== undefined) for (const [face, origin] of origins) origins.set(face, holes.origins.get(origin) ?? origin);
+        return { solid: cut, origins };
+    }
+
+    /** A solid with those of `tools` cut that are holes straight through its flat faces, and the tools that are left. */
+    private punched(solid: number, tools: readonly number[]): { solid: number; origins: Map<number, number>; left: number[] } | undefined {
+        const drills = tools.flatMap((tool) => this.drillOf(tool) ?? []);
+        if (drills.length < FEWEST_PUNCHED) return undefined;
+        const found = punched(JSON.parse(this.kernel.toBrepJson(solid)) as Brep, drills);
+        if (found === undefined) return undefined;
+        const made = this.kernel.fromBREP(JSON.stringify(found.brep));
+        if (this.kernel.validateSolid(made) > 0) return undefined;
+        const from = [...this.kernel.getSolidFaces(solid), ...found.rounds.map((drill) => drills[drill]!.face)];
+        const left = new Set(found.left.map((drill) => drills[drill]!.tool));
+        const known = new Set(drills.map(({ tool }) => tool));
+        return {
+            solid: made,
+            origins: new Map(pairs(this.kernel.getSolidFaces(made), from)),
+            left: tools.filter((tool) => left.has(tool) || !known.has(tool))
+        };
+    }
+
+    /** What a whole cylinder takes as it's cut out, in millimeters, with its round face. Undefined for any other solid. */
+    private drillOf(tool: number): (Drill & { tool: number; face: number }) | undefined {
+        const faces = [...this.kernel.getSolidFaces(tool)];
+        if (faces.length !== 3) return undefined;
+        const surfaces = faces.map((face) => this.unsided(face));
+        const round = surfaces.findIndex(({ type }) => type === "cylinder");
+        const surface = surfaces[round];
+        if (surface?.type !== "cylinder") return undefined;
+        const { axis, radius } = surface;
+        const ends = surfaces.flatMap((each) => (each.type === "plane" && norm(cross(each.normal, axis)) < SAME ? [dot(sub(each.origin, surface.origin), axis) * MM] : []));
+        if (ends.length !== 2) return undefined;
+        return { tool, face: faces[round]!, origin: millimeters(surface.origin), axis, radius: radius * MM, from: Math.min(...ends), to: Math.max(...ends) };
     }
 
     /** The face of the solids `from` each of a solid's faces is (a piece of), where it's one of theirs. */
@@ -754,13 +807,7 @@ export class Solids {
         const mesh = this.kernel.tessellateFace(face, MASS_DEFLECTION, 0.2);
         const { positions, indices } = mesh;
         mesh.free();
-        let agreement = 0;
-        for (let i = 0; i < indices.length; i += 3) {
-            const [a, b, c] = [0, 1, 2].map((j) => meters(positions, indices[i + j]! * 3)) as [Vec3, Vec3, Vec3];
-            // Its size is twice the triangle's area, which weighs the sum
-            agreement += dot(cross(sub(b, a), sub(c, a)), normal(scale(add(add(a, b), c), 1 / 3)));
-        }
-        return agreement;
+        return windingOf(positions.map((each) => each / MM), indices, normal);
     }
 
     /** The nearest point of a face, edge or vertex. */
@@ -868,7 +915,7 @@ export class Solids {
         const found = this.kernel.boundingBox(solid);
         const box: Box = [meters(found), meters(found, 3)];
         const faces = [...this.kernel.getSolidFaces(solid)];
-        if (!faces.some((face) => this.surface(face).type === "other")) return box;
+        if (!faces.some((face) => this.unsided(face).type === "other")) return box;
         // brepkit's goes around all of a freeform surface, however much of it the face is trimmed to
         const drawn = boxAround(faces.flatMap((face) => this.faceTriangles(face).points));
         const side = (at: 0 | 1) => box[at].map((value, i) => (Math.abs(value - drawn[at][i]!) * MM > 2 * MASS_DEFLECTION ? drawn[at][i]! : value)) as Vec3;
@@ -891,13 +938,23 @@ export class Solids {
                 return renumbered.get(index)!;
             });
             const kept = [...renumbered.keys()];
-            found.set(face, {
+            const faceMesh = {
                 positions: Float64Array.from(kept.flatMap((index) => meters(positions, index * 3))),
                 normals: Float32Array.from(kept.flatMap((index) => [...normals.subarray(index * 3, index * 3 + 3)])),
                 indices: each
-            });
+            };
+            found.set(face, faceMesh);
+            this.keepSide(face, faceMesh);
         });
         return found;
+    }
+
+    /** Remembers which way a flat face's solid is from its triangles, which it's otherwise drawn again to find. */
+    private keepSide(face: number, { positions, indices }: FaceMesh): void {
+        if (this.surfaces.has(face) || !indices.length || this.kernel.getSurfaceType(face) !== "plane") return;
+        const plane = this.unsided(face);
+        if (plane.type !== "plane") return;
+        this.surfaces.set(face, { ...plane, normal: windingOf(positions, indices, () => plane.normal) >= 0 ? plane.normal : scale(plane.normal, -1) });
     }
 
     /** Points along an edge, within `deflection` of it and turning at most `angle` from one to the next. */

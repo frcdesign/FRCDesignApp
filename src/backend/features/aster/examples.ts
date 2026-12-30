@@ -6,12 +6,12 @@ import { DEFAULT_LIBRARY } from "../library/library-id";
 import { getRequiredParam } from "../teams/guards";
 import {
     exampleFilePath,
+    filesOf,
     EXAMPLES_PATH,
     type DesignExample,
     type DesignOut,
     type DesignSummary
 } from "./contract";
-import { filesOf } from "./files";
 import { publishedOf } from "./store";
 
 /** None in a build made without them, whose fallback answers with `index.html`. */

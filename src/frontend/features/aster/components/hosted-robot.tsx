@@ -6,7 +6,11 @@ import {
 } from "@phosphor-icons/react";
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
-import type { DesignOut } from "@backend/features/aster/contract";
+import type {
+    DesignDocument,
+    DesignOut
+} from "@backend/features/aster/contract";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import {
     PageError,
     PageLoading,
@@ -17,6 +21,8 @@ import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
+import type { Packs } from "../../assemblies/assembly-stage";
+import { usePartEditor } from "../editing/use-part-editor";
 import { ASTER_URL } from "../navigation";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
 import { ProposalNotice } from "./proposal-notice";
@@ -92,6 +98,7 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
         return (
             <PublishedRobot
                 design={design}
+                isNewest
                 link={link}
                 assembly={assembly}
                 onOpen={open}
@@ -149,7 +156,13 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
     return (
         <PublishedRobot
             // Comments are about the robot as it is now
-            design={{ ...design, documents, canComment: false }}
+            design={{
+                ...design,
+                documents,
+                checking: version.manifest.checking,
+                canComment: false
+            }}
+            isNewest={false}
             link={undefined}
             assembly={assembly}
             onOpen={onOpen}
@@ -177,19 +190,43 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
     );
 }
 
+/** An assembly with every part of it there to draw. */
+interface Drawn {
+    file: string;
+    scene: AssemblyScene;
+    packs: Packs;
+}
+
+/** How long a check could take. One that hasn't ended by now was left by whoever made the edit. */
+const MOST_CHECKING_MS = 5 * 60_000;
+
+function isCheckingNow(
+    { checking }: DesignOut,
+    { file }: DesignDocument
+): boolean {
+    return (
+        checking !== undefined &&
+        checking.files.includes(file) &&
+        Date.now() - new Date(checking.since).getTime() < MOST_CHECKING_MS
+    );
+}
+
 interface PublishedRobotProps {
     design: DesignOut;
     link: string | undefined;
     /** The file of the one to show: the whole robot without. */
     assembly: string | undefined;
     onOpen: (file: string) => void;
+    /** Whether it's the robot as it is now, and not an earlier version. */
+    isNewest: boolean;
     notice?: ReactNode;
     /** Shows what changed since a version; absent where there's no other to compare with. */
     onCompare?: (from: number) => void;
 }
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
-    const { design, link, assembly, onOpen, notice, onCompare } = props;
+    const { design, link, assembly, isNewest } = props;
+    const { onOpen, notice, onCompare } = props;
     const { id, documents, version } = design;
     const asked =
         documents.find((document) => document.file === assembly) ??
@@ -199,11 +236,26 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
     const [last, setLast] = useState<ShownDocument>();
     if (sceneQuery.data && sceneQuery.data !== last) setLast(sceneQuery.data);
     const shown = sceneQuery.data ?? last;
+    const { editor, preview } = usePartEditor(design, shown, isNewest);
+    const scene = preview ?? shown?.scene;
     const {
         packs,
         isError: isMissingParts,
         retry
-    } = usePackQueries(id, link, shown?.scene);
+    } = usePackQueries(id, link, scene);
+    // One that changes while it's shown stays as it was until all of it has come
+    const [whole, setWhole] = useState<Drawn>();
+    if (
+        shown &&
+        scene &&
+        whole?.scene !== scene &&
+        packs.every((pack) => pack !== undefined)
+    ) {
+        setWhole({ file: shown.document.file, scene, packs });
+    }
+    const isChanging =
+        whole !== undefined && whole.file === shown?.document.file;
+    const drawn = isChanging ? whole : { scene: scene!, packs };
     const reportQuery = useReportQuery(id, link, shown?.document ?? asked);
     const comments = useHostedComments(design, shown);
 
@@ -226,10 +278,12 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
     return (
         <AssemblyViewer
             key={shown.document.file}
-            scene={shown.scene}
-            packs={packs}
+            scene={drawn.scene}
+            packs={drawn.packs}
+            editor={editor}
             file={shown.document.file}
             report={reportQuery.data}
+            isChecking={isCheckingNow(design, shown.document)}
             documents={documents}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}

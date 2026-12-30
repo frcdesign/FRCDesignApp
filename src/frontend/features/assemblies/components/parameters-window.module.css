@@ -1,0 +1,64 @@
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mantine-spacing-xs);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+}
+
+/* What it grows to fill, with any button or short value beside it. */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.short {
+    flex: 0 1 7rem;
+    min-width: 0;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+}
+
+.label {
+    font-size: var(--mantine-font-size-sm);
+    overflow-wrap: anywhere;
+}
+
+.described {
+    text-decoration: underline dotted var(--mantine-color-dimmed);
+    text-underline-offset: 3px;
+}
+
+.group {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: var(--mantine-radius-sm);
+}
+
+.groupHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    min-height: 2.25rem;
+    padding-inline: var(--mantine-spacing-xs);
+}
+
+.groupName {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+}
+
+.groupRows {
+    padding: var(--mantine-spacing-xs);
+    border-top: 1px solid var(--mantine-color-default-border);
+}

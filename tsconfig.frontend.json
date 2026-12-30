@@ -2,7 +2,14 @@
     "compilerOptions": {
         "paths": {
             "@backend/*": ["./src/backend/*"],
-            "@frontend/*": ["./src/frontend/*"]
+            "@frontend/*": ["./src/frontend/*"],
+            // As `scripts/node-in-browser.ts` resolves them
+            "node:fs": ["./src/frontend/features/aster/editing/node/fs.ts"],
+            "node:crypto": [
+                "./src/frontend/features/aster/editing/node/crypto.ts"
+            ],
+            "node:zlib": ["./src/frontend/features/aster/editing/node/zlib.ts"],
+            "node:path": ["./node_modules/pathe/dist/index.d.ts"]
         },
         "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.frontend.tsbuildinfo",
         "target": "es2024",

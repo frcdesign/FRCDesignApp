@@ -13,6 +13,16 @@ import type { Project } from "../lsp/project.ts";
 import { PyMap, pyJson, pyStr, truthy } from "../util/py-values.ts";
 import { htmlEscape, jsonDumps } from "../util/text.ts";
 import { LIVE_DIALOG_RUNTIME } from "./assets.ts";
+import {
+    ANY_ITEM,
+    type Dialog,
+    type DialogGroup,
+    type DialogNode,
+    type DialogParameter,
+    type Expression,
+    type LookupTree,
+    type SetByNode
+} from "./dialog.ts";
 import { SetBy, type SetByLoader, type SetByTree } from "./set-by.ts";
 import { evaluatorSetBy } from "./set-by-eval.ts";
 import {
@@ -25,6 +35,7 @@ import {
     type Evaluator,
     type Feature,
     featureTitle,
+    FILTER_TEXT,
     isButton,
     itemName,
     loadFeature,
@@ -33,6 +44,7 @@ import {
     Renderer,
     type Scope,
     tooltip,
+    Unit,
     UNKNOWN,
     VALUE_CHECKS
 } from "./ui.ts";
@@ -41,8 +53,6 @@ import {
 export const VALUE_TOKEN = "@@fs-value@@";
 /** Where an array item's position, label and parameters go in its HTML, and in its array's, its items and next length */
 const ITEM_TOKENS = { index: "@@fs-index@@", label: "@@fs-label@@", contents: "@@fs-contents@@", next: "@@fs-next@@" };
-/** Stands for an item's position in its parameters' keys: `items.#.length` is every item's `items.0.length` */
-const ANY_ITEM = "#";
 
 /** A predicate's parameter whose argument depends on the definition: a JavaScript variable. */
 export class JsVar {
@@ -54,12 +64,12 @@ export type TreeNode =
     | { t: "p"; k: string }
     /** An array's items: each item's parameters, whose keys have `ANY_ITEM` for its position */
     | { t: "a"; k: string; c: TreeNode[] }
-    | { t: "g"; name: string; attr: string; drive: string | null; collapsed: boolean; c: TreeNode[] }
+    | { t: "g"; name: string; label: string; attr: string; drive: string | null; collapsed: boolean; c: TreeNode[] }
     | { t: "if"; c: number; a: TreeNode[]; b: TreeNode[]; dg: TreeNode[] };
 
 export class DialogCompiler {
     evaluator: Evaluator;
-    conditions: string[] = [];
+    conditions: Expression[] = [];
     variables = 0;
     /** The prefix of the keys of the parameters being declared, inside an array's item */
     prefix = "";
@@ -91,7 +101,7 @@ export class DialogCompiler {
             }
         } else if (kind === "if") {
             const index = this.conditions.length;
-            this.conditions.push(this.js(node.args[0], scope));
+            this.conditions.push(this.compile(node.args[0], scope));
             const then: TreeNode[] = [];
             const otherwise: TreeNode[] = [];
             this.walk(node.args[1], scope, then, new PyMap());
@@ -121,6 +131,7 @@ export class DialogCompiler {
         return {
             t: "g",
             name: htmlEscape(name),
+            label: name,
             attr: attribute(name),
             drive: driving === undefined || driving === null ? null : pyStr(driving),
             collapsed: annotation.get("Collapsed By Default") === true,
@@ -199,14 +210,18 @@ export class DialogCompiler {
         return node.args.some((arg) => this.dynamic(arg, scope));
     }
 
-    /** An expression, as JavaScript (see `RUNTIME`'s helpers), with what doesn't depend on the definition evaluated. */
-    js(node: Node, scope: Scope, seen: ReadonlySet<string> = new Set()): string {
-        if (!this.dynamic(node, scope)) return literal(this.evaluator.value(node, scope));
+    /** An expression, with what doesn't depend on the definition evaluated. */
+    compile(node: Node, scope: Scope, seen: ReadonlySet<string> = new Set()): Expression {
+        if (!this.dynamic(node, scope)) {
+            const value = convert(this.evaluator.value(node, scope));
+            if (value === UNKNOWN) return ["?"];
+            return value === undefined || value === null ? ["is"] : ["is", value];
+        }
         const args = node.args;
         switch (node.kind) {
             case "name": {
                 const value = scope.get(args[0]);
-                return value instanceof JsVar ? value.name : "U";
+                return value instanceof JsVar ? ["arg", value.name] : ["?"];
             }
             case "member":
             case "index": {
@@ -214,42 +229,40 @@ export class DialogCompiler {
                 if (target instanceof Definition) {
                     let key: unknown;
                     if (node.kind === "member") key = args[1];
-                    else if (this.dynamic(args[1], scope)) return "U";
+                    else if (this.dynamic(args[1], scope)) return ["?"];
                     else key = this.evaluator.value(args[1], scope);
-                    return typeof key === "string" ? `v(${jsonDumps(target.prefix + key)})` : "U";
+                    return typeof key === "string" ? ["v", target.prefix + key] : ["?"];
                 }
-                const key = node.kind === "member" ? jsonDumps(args[1]) : this.js(args[1], scope, seen);
-                return `get(${this.js(args[0], scope, seen)}, ${key})`;
+                const key: Expression = node.kind === "member" ? ["is", args[1]] : this.compile(args[1], scope, seen);
+                return ["get", this.compile(args[0], scope, seen), key];
             }
             case "unary": {
                 const [operator, operand] = args as [string, Node];
-                const inner = this.js(operand, scope, seen);
-                if (operator === "!") return `not(${inner})`;
-                if (operator === "-") return `neg(${inner})`;
-                return operator === "+" ? inner : "U";
+                const inner = this.compile(operand, scope, seen);
+                if (operator === "!") return ["!", inner];
+                if (operator === "-") return ["neg", inner];
+                return operator === "+" ? inner : ["?"];
             }
             case "binary": {
                 const [operator, left, right] = args as [string, Node, Node];
-                const a = this.js(left, scope, seen);
-                const b = this.js(right, scope, seen);
-                if (operator === "&&") return `and(${a}, () => ${b})`;
-                if (operator === "||") return `or(${a}, () => ${b})`;
-                return `op(${jsonDumps(operator)}, ${a}, ${b})`;
+                const a = this.compile(left, scope, seen);
+                const b = this.compile(right, scope, seen);
+                return operator === "&&" || operator === "||" ? [operator, a, b] : ["op", operator, a, b];
             }
             case "ternary": {
-                const [condition, then, otherwise] = (args as Node[]).map((arg) => this.js(arg, scope, seen));
-                return `tern(${condition}, () => ${then}, () => ${otherwise})`;
+                const [condition, then, otherwise] = (args as Node[]).map((arg) => this.compile(arg, scope, seen));
+                return ["if", condition!, then!, otherwise!];
             }
             case "as":
-                return this.js(args[0], scope, seen);
+                return this.compile(args[0], scope, seen);
             case "call": {
                 const [callee, callArgs] = args as [Node, Node[]];
                 const name = callee.kind === "name" ? (callee.args[0] as string) : null;
                 const predicate = name !== null ? this.declarations.predicates.get(name) : undefined;
-                if (predicate === undefined || seen.has(name!)) return "U";
+                if (predicate === undefined || seen.has(name!)) return ["?"];
                 const inner: Scope = new Map();
                 const names: string[] = [];
-                const values: string[] = [];
+                const values: Expression[] = [];
                 const count = Math.min(predicate.parameters.length, callArgs.length);
                 for (let index = 0; index < count; index++) {
                     const parameter = predicate.parameters[index]!;
@@ -262,44 +275,70 @@ export class DialogCompiler {
                         const variable = new JsVar(`a${this.variables}`);
                         inner.set(parameter, variable);
                         names.push(variable.name);
-                        values.push(this.js(argument, scope, seen));
+                        values.push(this.compile(argument, scope, seen));
                     } else {
                         inner.set(parameter, value);
                     }
                 }
-                const body = this.statements(predicate.body, inner, new Set([...seen, name!]));
-                return `((${names.join(", ")}) => ${body})(${values.join(", ")})`;
+                return ["call", names, values, this.statements(predicate.body, inner, new Set([...seen, name!]))];
             }
         }
         // `is`, maps and arrays of the definition's values, and anything else: unknown, as the evaluator has them
-        return "U";
+        return ["?"];
     }
 
     /** Whether a predicate's statements hold, as `Evaluator.statementsHold` decides: true, false, or unknown. */
-    statements(node: Node, scope: Scope, seen: ReadonlySet<string>): string {
+    statements(node: Node, scope: Scope, seen: ReadonlySet<string>): Expression {
         if (node.kind === "block") {
-            const parts = (node.args as Node[]).map((statement) => this.statements(statement, scope, seen));
-            return `all([${parts.map((part) => `() => ${part}`).join(", ")}])`;
+            return ["all", (node.args as Node[]).map((statement) => this.statements(statement, scope, seen))];
         }
-        if (node.kind === "expression") return this.js(node.args[0], scope, seen);
+        if (node.kind === "expression") return this.compile(node.args[0], scope, seen);
         if (node.kind === "annotated") return this.statements(node.args[1], scope, seen);
         if (node.kind === "if") {
-            const condition = this.js(node.args[0], scope, seen);
-            const then = node.args[1] === null ? "true" : this.statements(node.args[1], scope, seen);
-            const otherwise = node.args[2] === null ? "true" : this.statements(node.args[2], scope, seen);
-            return `held(${condition}, () => ${then}, () => ${otherwise})`;
+            const condition = this.compile(node.args[0], scope, seen);
+            const then: Expression = node.args[1] === null ? ["is", true] : this.statements(node.args[1], scope, seen);
+            const otherwise: Expression = node.args[2] === null ? ["is", true] : this.statements(node.args[2], scope, seen);
+            return ["held", condition, then, otherwise];
         }
-        return "true";
+        return ["is", true];
     }
 }
 
-/** A value the evaluator found, as JavaScript: enums as `Enum.VALUE`, and anything it can't be as unknown. */
-export function literal(value: unknown): string {
-    const converted = convert(value);
-    if (converted === UNKNOWN) return "U";
-    return converted === undefined || converted === null ? "undefined" : pyJson(converted, { floats: true });
+/** A condition, as JavaScript (see `RUNTIME`'s helpers). */
+export function script(expression: Expression): string {
+    switch (expression[0]) {
+        case "?":
+            return "U";
+        case "is":
+            return expression[1] === undefined ? "undefined" : pyJson(expression[1], { floats: true });
+        case "v":
+            return `v(${jsonDumps(expression[1])})`;
+        case "arg":
+            return expression[1];
+        case "get":
+            return `get(${script(expression[1])}, ${script(expression[2])})`;
+        case "!":
+            return `not(${script(expression[1])})`;
+        case "neg":
+            return `neg(${script(expression[1])})`;
+        case "&&":
+            return `and(${script(expression[1])}, () => ${script(expression[2])})`;
+        case "||":
+            return `or(${script(expression[1])}, () => ${script(expression[2])})`;
+        case "op":
+            return `op(${jsonDumps(expression[1])}, ${script(expression[2])}, ${script(expression[3])})`;
+        case "if":
+            return `tern(${script(expression[1])}, () => ${script(expression[2])}, () => ${script(expression[3])})`;
+        case "held":
+            return `held(${script(expression[1])}, () => ${script(expression[2])}, () => ${script(expression[3])})`;
+        case "all":
+            return `all([${expression[1].map((part) => `() => ${script(part)}`).join(", ")}])`;
+        case "call":
+            return `((${expression[1].join(", ")}) => ${script(expression[3])})(${expression[2].map(script).join(", ")})`;
+    }
 }
 
+/** A value the evaluator found, as JSON: enums as `Enum.VALUE`, and anything it can't be as unknown. */
 function convert(value: unknown): unknown {
     if (value === undefined || value === null || ["boolean", "number", "string"].includes(typeof value)) return value;
     if (value instanceof EnumValue) return `${value.type}.${value.value}`;
@@ -318,14 +357,6 @@ function convert(value: unknown): unknown {
         return items.some((item) => item === UNKNOWN || item === undefined || item === null) ? UNKNOWN : items;
     }
     return UNKNOWN;
-}
-
-/** A lookup table's levels, for the page's script (see `lookupTree`). */
-export interface LookupTree {
-    name: string;
-    label: string;
-    default: string | null;
-    entries: [string, LookupTree | null][];
 }
 
 /**
@@ -438,6 +469,109 @@ export interface DialogData {
     parameters: Map<string, ParameterData>;
 }
 
+function compileDialog(project: Project, stdDir: string, path: string, featureName: string | null, setBy?: SetByLoader) {
+    const [declarations, feature, name] = loadFeature(project, stdDir, path, featureName);
+    const builder = new DialogBuilder(declarations, new Map());
+    builder.build(feature);
+    const compiler = new DialogCompiler(declarations, builder);
+    const tree: TreeNode[] = [];
+    compiler.walk(feature.precondition, new Map([["definition", new Definition()]]), tree, new PyMap());
+    const parameters = new Map(builder.parameters);
+    for (const parameter of itemParameters(declarations, feature, builder)) parameters.set(parameter.key, parameter);
+    return {
+        title: featureTitle(builder.evaluator, feature, name),
+        tree,
+        compiler,
+        parameters,
+        setBy: setByTrees(path, builder, setBy ?? evaluatorSetBy(project.files))
+    };
+}
+
+/** A feature's dialog as data, for a page to draw in its own style (see dialog.ts). */
+export function featureDialog(project: Project, stdDir: string, path: string, featureName: string | null): Dialog {
+    const { title, tree, compiler, parameters, setBy } = compileDialog(project, stdDir, path, featureName);
+    const group = ({ label, drive, collapsed, c }: TreeNode & { t: "g" }): DialogGroup => ({
+        t: "g",
+        name: label,
+        drive,
+        collapsed,
+        c: nodes(c)
+    });
+    const nodes = (each: readonly TreeNode[]): DialogNode[] =>
+        each.map((node): DialogNode => {
+            if (node.t === "g") return group(node);
+            if (node.t === "a") return { ...node, c: nodes(node.c) };
+            if (node.t === "p") return node;
+            const { c, a, b, dg } = node;
+            return {
+                t: "if",
+                c: compiler.conditions[c]!,
+                a: nodes(a),
+                b: nodes(b),
+                dg: dg.flatMap((header) => (header.t === "g" ? [group(header)] : []))
+            };
+        });
+    const dialog = {
+        // Without the number of its place in a feature list
+        title: title.replace(/ 1$/, ""),
+        tree: nodes(tree),
+        parameters: new Map([...parameters].map(([key, parameter]) => [key, dialogParameter(parameter, setBy.get(key))]))
+    };
+    return JSON.parse(pyJson(dialog)) as Dialog;
+}
+
+function dialogParameter(parameter: Parameter, setBy: SetByTree | undefined): DialogParameter {
+    const { annotation, kind, hintNames } = parameter;
+    const textOf = (key: string): string | undefined => {
+        const value = annotation.get(key);
+        return typeof value === "string" && value !== "" ? value : undefined;
+    };
+    const tree = kind === "lookup" ? lookupTree(annotation.get("Lookup Table")) : null;
+    const template = textOf("Item label template");
+    const description = textOf("Description");
+    const filter = textOf(FILTER_TEXT);
+    const maxPicks = annotation.get("MaxNumberOfPicks");
+    return {
+        name: parameter.name,
+        label: parameter.label,
+        kind,
+        ...(hintNames.length > 0 && { hints: hintNames }),
+        ...(description !== undefined && { description }),
+        default: settingText(parameter),
+        ...(parameter.enum !== null && {
+            enum: parameter.enum.name,
+            options: [...parameter.enum.values].map(([value, label]) => ({ value, label }))
+        }),
+        ...(tree !== null && { tree }),
+        ...numberRange(kind, parameter.bounds),
+        ...(filter !== undefined && { filter }),
+        ...(typeof maxPicks === "number" && { maxPicks }),
+        ...(kind === "array" && { itemName: itemName(parameter) }),
+        ...(template !== undefined && { template }),
+        ...(annotation.get("Show labels only") === true && { labelsOnly: true }),
+        ...(setBy !== undefined && { setBy: setBy as unknown as SetByNode })
+    };
+}
+
+/** How many inches, degrees, or ones each unit a parameter's bounds can be in is */
+const RANGE_UNITS: Record<string, Record<string, number>> = {
+    length: { inch: 1, meter: 1 / 0.0254, centimeter: 1 / 2.54, millimeter: 1 / 25.4, foot: 12, yard: 36 },
+    angle: { degree: 1, radian: 180 / Math.PI },
+    integer: { unitless: 1 },
+    real: { unitless: 1 }
+};
+
+function numberRange(kind: string, bounds: unknown): { min?: number; max?: number } {
+    if (!(bounds instanceof PyMap)) return {};
+    for (const [unit, size] of Object.entries(RANGE_UNITS[kind] ?? {})) {
+        const range = bounds.get(new Unit(unit));
+        if (!Array.isArray(range) || range.length !== 3) continue;
+        const [min, , max] = range as unknown[];
+        if (typeof min === "number" && typeof max === "number") return { min: min * size, max: max * size };
+    }
+    return {};
+}
+
 /**
  * A feature's dialog, for `RUNTIME`: its title, structure (the tree), parameters (by key), and the JavaScript of its
  * conditions (`const CONDITIONS = [...]`).
@@ -450,24 +584,18 @@ export function dialogData(
     theme = "dark",
     setBy?: SetByLoader
 ): [DialogData, string] {
-    const [declarations, feature, name] = loadFeature(project, stdDir, path, featureName);
-    const builder = new DialogBuilder(declarations, new Map());
-    builder.build(feature);
-    const compiler = new DialogCompiler(declarations, builder);
-    const tree: TreeNode[] = [];
-    compiler.walk(feature.precondition, new Map([["definition", new Definition()]]), tree, new PyMap());
+    const compiled = compileDialog(project, stdDir, path, featureName, setBy);
+    const { title, tree, compiler } = compiled;
     const parameters = new Map<string, ParameterData>();
-    for (const [key, parameter] of builder.parameters) parameters.set(key, parameterData(parameter, theme));
-    for (const parameter of itemParameters(declarations, feature, builder)) {
-        parameters.set(parameter.key, parameterData(parameter, theme));
+    for (const [key, parameter] of compiled.parameters) {
+        const data = parameterData(parameter, theme);
+        const found = compiled.setBy.get(key);
+        if (found !== undefined) data.setBy = found;
+        parameters.set(key, data);
     }
-    for (const [key, found] of setByTrees(path, builder, setBy ?? evaluatorSetBy(project.files))) {
-        const data = parameters.get(key);
-        if (data !== undefined) data.setBy = found;
-    }
-    const data: DialogData = { title: featureTitle(builder.evaluator, feature, name), tree, parameters };
+    const data: DialogData = { title, tree, parameters };
     const conditions =
-        "const CONDITIONS = [\n" + compiler.conditions.map((condition) => `  (v) => ${condition},\n`).join("") + "];\n";
+        "const CONDITIONS = [\n" + compiler.conditions.map((condition) => `  (v) => ${script(condition)},\n`).join("") + "];\n";
     return [data, conditions];
 }
 

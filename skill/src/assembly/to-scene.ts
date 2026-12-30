@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { dirname, relative, resolve } from "node:path";
+import type { Dialog } from "../../../fs/src/cli/dialog.ts";
 import { isBattery } from "./electronics.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
@@ -11,8 +12,12 @@ import type {
     AssemblyDocument,
     AssemblyScene,
     SceneLimits,
+    SceneMount,
     SceneModel
 } from "./scene.ts";
+import type { PartEntry } from "./file.ts";
+import { parametersOf } from "./parameters.ts";
+import { labelOf } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
 
 /** Names files by their path from the top assembly's folder. */
@@ -41,11 +46,14 @@ export function documentsOf(
 /** `fileOf` names the file at a path, as its `AssemblyDocument` does. */
 export function toScene(
     assembly: Assembly,
-    fileOf: (path: string) => string
+    fileOf: (path: string) => string,
+    /** Worked out from every part of its frame, unless they're known. */
+    limits = limitsOf(assembly)
 ): AssemblyScene {
     const { file, parts, poses, placed, isLeftOut } = assembly;
     const { motion, places } = assembly;
     const models: SceneModel[] = [];
+    const dialogs: Dialog[] = [];
     const indices = new Map<string, number>();
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
     return {
@@ -53,6 +61,7 @@ export function toScene(
         units: file.units,
         poses,
         models,
+        dialogs,
         motion: {
             ...motion,
             poses: Object.fromEntries(
@@ -69,12 +78,18 @@ export function toScene(
                 : part.model;
             // Copies with connectors or a weight of their own are still one shape
             const key = JSON.stringify([model.key, model.massGrams]);
-            let index = indices.get(key);
+            const parameters = parametersOf(part);
+            const drawnAs = JSON.stringify([
+                key,
+                parameters,
+                model.made?.settings
+            ]);
+            let index = indices.get(drawnAs);
             if (index === undefined) {
                 index = models.length;
-                indices.set(key, index);
+                indices.set(drawnAs, index);
                 const { name, vendor, partNumber, url, material } = model;
-                const { massGrams } = model;
+                const { massGrams, made } = model;
                 const { page: mesh } = drawnOf(model);
                 models.push({
                     name,
@@ -87,6 +102,14 @@ export function toScene(
                     url,
                     material,
                     massGrams,
+                    ...(made && {
+                        made: {
+                            dialog: placeOf(dialogs, made.dialog),
+                            settings: made.settings,
+                            feature: made.feature
+                        }
+                    }),
+                    ...(parameters.length > 0 && { parameters }),
                     bounds: mesh.bounds,
                     mesh
                 });
@@ -97,6 +120,7 @@ export function toScene(
                 category: categoryOf(part),
                 ...(isBattery(part) && { isBattery: true }),
                 modified: modificationOf(part),
+                on: mountsOf(entry.entry),
                 model: index,
                 placed: Object.fromEntries(
                     frames.flatMap(({ pose, at }) => {
@@ -115,7 +139,7 @@ export function toScene(
                 entries: inside.map((entry) => folder + entry)
             }))
         ),
-        limits: limitsOf(assembly),
+        limits,
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,
             name,
@@ -124,11 +148,28 @@ export function toScene(
     };
 }
 
+/** Its copies are each on their own, such as `Plate.bearing#2`. */
+function mountsOf(entry: PartEntry): SceneMount[] {
+    const names = "on" in entry ? [entry.on ?? []].flat() : [];
+    return [...new Set(names.map((name) => name.split("#")[0]))].map((name) => {
+        const [part, ...at] = name.split(".");
+        return {
+            part: labelOf(part),
+            at: at.length > 0 ? at.join(".") : undefined
+        };
+    });
+}
+
+function placeOf(dialogs: Dialog[], dialog: Dialog): number {
+    const found = dialogs.indexOf(dialog);
+    return found < 0 ? dialogs.push(dialog) - 1 : found;
+}
+
 function isMoved(place: Place): boolean {
     return !("at" in place) || place.joint !== undefined;
 }
 
-function limitsOf(assembly: Assembly): SceneLimits | undefined {
+export function limitsOf(assembly: Assembly): SceneLimits | undefined {
     const { limits, units } = assembly.file;
     if (!limits?.reach) return undefined;
     const meters = MM_IN[units] / 1000;

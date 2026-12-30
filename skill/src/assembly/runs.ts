@@ -18,6 +18,7 @@ import type {
     Operations,
     Pulley
 } from "./operations.ts";
+import { bandParameters } from "./parameters.ts";
 import { PartsError } from "../library.ts";
 import { type Finding, labelOf } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
@@ -232,6 +233,12 @@ export function runParts(
                 vendor: run.buy?.vendor,
                 partNumber: run.buy?.partNumber,
                 url: run.buy?.url,
+                parameters: bandParameters({
+                    size,
+                    widthMm: width,
+                    count,
+                    isChain
+                }),
                 isStandIn: false,
                 connectors: new Map(),
                 taps: [],

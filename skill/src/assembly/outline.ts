@@ -585,13 +585,13 @@ function chained(sides: readonly Point[][]): Point[][] | undefined {
         const loop = [first[0]];
         let end = first[1];
         while (distance(end, loop[0]) > SAME * 5) {
-            const next = edges.reduce(
-                (best, edge, i) => {
-                    const away = distance(edge[0], end);
-                    return away < best.away ? { i, away } : best;
-                },
-                { i: -1, away: SAME * 5 }
-            );
+            const next = { i: -1, away: SAME * 5 };
+            for (let i = 0; i < edges.length; i++) {
+                const [from] = edges[i];
+                if (Math.abs(from[0] - end[0]) >= next.away) continue;
+                const away = distance(from, end);
+                if (away < next.away) Object.assign(next, { i, away });
+            }
             if (next.i < 0) return undefined;
             const [edge] = edges.splice(next.i, 1);
             loop.push(edge[0]);
@@ -778,8 +778,9 @@ function rolled(
 ): { loop: Point[]; behind: Point[]; across: [Point, Point] } | undefined {
     const sides = sidesOf(loop);
     const total = sides.reduce((sum, [a, b]) => sum + distance(a, b), 0);
-    const clear = (center: Point) =>
-        Math.min(...sides.map((side) => fromSide(center, side)));
+    const least = radius * (1 - 1e-6);
+    const isClear = (center: Point) =>
+        sides.every((side) => isFrom(center, side, least));
     /** A circle that touches the last sides `back` before the corner, on the outside. */
     const touching = (back: number) => {
         let left = back;
@@ -808,7 +809,7 @@ function rolled(
     ) {
         const { center } = touching(back) ?? {};
         if (!center) return undefined;
-        if (clear(center) > radius * (1 - 1e-6)) {
+        if (isClear(center)) {
             [near, far] = [back - step, back];
             break;
         }
@@ -816,7 +817,7 @@ function rolled(
     if (!far) return undefined;
     for (let i = 0; i < 40; i++) {
         const middle = (near + far) / 2;
-        if (clear(touching(middle)!.center) > radius * (1 - 1e-6)) far = middle;
+        if (isClear(touching(middle)!.center)) far = middle;
         else near = middle;
     }
     const { i: last, at: start, center } = touching(far)!;
@@ -866,6 +867,15 @@ export function nearestTo(loop: readonly Point[], point: Point): number {
 
 function fromSide(point: Point, side: [Point, Point]): number {
     return distance(point, nearestOn(point, side));
+}
+
+/** Whether a point is farther than this from a side. Written out, since filling corners asks it millions of times. */
+function isFrom([x, y]: Point, [a, b]: [Point, Point], by: number): boolean {
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const t = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy);
+    const at = Math.max(0, Math.min(1, t));
+    const [ex, ey] = [x - a[0] - dx * at, y - a[1] - dy * at];
+    return ex * ex + ey * ey > by * by;
 }
 
 interface Ribbed {

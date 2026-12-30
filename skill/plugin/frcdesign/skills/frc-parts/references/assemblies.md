@@ -340,6 +340,11 @@ Each entry in `parts` is one of:
   scores on is one too: put it where the robot would be up against it, and add a pose for each place to score.
 - **Another assembly**: `"assembly": "Intake.assembly.json"`. Its parts are then `Intake/Roller`.
 
+Teammates edit a hosted robot's parts in Aster too, so pull it before you change it. What they set that has no field above is in
+the part's `settings`, by the feature's own names: `{ "rootFillet": "THIRD" }`. A part with a `feature`, such as `robotGear`, in
+place of `shape` was set to something the shape can't be, such as an internal gear, and `settings` has all of it. Keep both as they are
+unless you're asked to change that part.
+
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
 
 `"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,

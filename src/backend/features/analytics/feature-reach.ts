@@ -55,6 +55,7 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         event.type === EventType.ASTER_PUBLISH ||
         event.type === EventType.ASTER_COMMENT ||
         event.type === EventType.ASTER_VERSION ||
+        event.type === EventType.ASTER_EDIT ||
         event.type === EventType.ASTER_COMPARE ||
         event.type === EventType.ASTER_PROPOSAL ||
         event.type === EventType.ASTER_MERGE

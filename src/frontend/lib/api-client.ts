@@ -58,6 +58,19 @@ export async function apiPut<T>(
     return handleResponse<T>(response, "PUT", path);
 }
 
+/** {@link apiPut} for bytes. */
+export async function apiPutBytes(
+    path: string,
+    body: Uint8Array<ArrayBuffer>
+): Promise<void> {
+    const response = await fetch(getUrl(path), {
+        method: "PUT",
+        headers: baseHeaders(),
+        body
+    });
+    return handleResponse(response, "PUT", path);
+}
+
 interface QueryOptionsWithCacheId extends QueryOptions {
     cacheId?: string | number;
 }
@@ -91,6 +104,14 @@ export async function apiGetGzipped(
     }
     const unzipped = response.body.pipeThrough(new DecompressionStream("gzip"));
     return new Response(unzipped).arrayBuffer();
+}
+
+/** {@link apiGet} for a file's bytes, which its url names. */
+export async function apiGetBytes(path: string): Promise<ArrayBuffer> {
+    const response = await fetch(getUrl(path), { headers: baseHeaders() });
+    return response.ok
+        ? response.arrayBuffer()
+        : handleResponse(response, "GET", path);
 }
 
 export async function apiGetText(

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PartsError } from "../library.ts";
+import { FEATURES, type FeatureName, PartsError } from "../library.ts";
 
 /**
  * An assembly file, `*.assembly.json`, which people and agents write by hand. Every length is in its `units`, and every
@@ -292,6 +292,9 @@ const plate = z.strictObject({
         .optional()
 });
 
+/** Its feature's settings that no field here says, by its parameters' names, each as its dialog takes it: `1/2 in`. */
+const settings = z.record(z.string(), z.string()).optional();
+
 /** What it's cut from, by its vendor's number: `stock` lists them. */
 const stock = z.string().optional();
 
@@ -301,6 +304,7 @@ const tube = z
         ...made,
         /** Prepunched, or without, custom tube with only the holes here. */
         stock,
+        settings,
         /** Custom tube's, across Y and Z. It's centered on X, which it runs along from 0. */
         size: point2.optional(),
         wall: positive.optional(),
@@ -332,6 +336,7 @@ const tube = z
 const nutStrip = z.strictObject({
     shape: z.literal("nutStrip"),
     ...made,
+    settings,
     stock: z.string(),
     length: positive,
     /** Holes drilled out of their threads, as `top1#2`, for screws to pass through. */
@@ -348,6 +353,7 @@ const shaft = z
         shape: z.literal("shaft"),
         ...made,
         stock,
+        settings,
         /** Without stock. */
         profile: z.enum(["round", "hex"]).optional(),
         /** Its diameter, or across its flats. */
@@ -392,6 +398,7 @@ const helix = z.number().min(-45).max(45).optional();
 const gear = z.strictObject({
     shape: z.literal("gear"),
     ...made,
+    settings,
     teeth: z.int().min(6),
     /** Its diametral pitch: teeth for each inch across. */
     pitch: positive,
@@ -432,6 +439,7 @@ const pulley = z
     .strictObject({
         shape: z.literal("pulley"),
         ...made,
+        settings,
         ...pulleyTeeth,
         bore,
         adapter
@@ -477,6 +485,7 @@ const hub = z.strictObject({
 const printAdapter = z.strictObject({
     shape: z.literal("printAdapter"),
     ...made,
+    settings,
     adapter: z.string()
 });
 
@@ -492,6 +501,13 @@ const cylinder = z.strictObject({
     ...made,
     diameter: positive,
     length: positive
+});
+
+/** What one of our features makes, as someone would with its dialog, up from Z 0 where it was placed at a point. */
+const feature = z.strictObject({
+    feature: z.enum(Object.keys(FEATURES) as [FeatureName, ...FeatureName[]]),
+    ...made,
+    settings
 });
 
 const step = z.strictObject({
@@ -522,14 +538,14 @@ const entry = z.unknown().transform((value, context) => {
         context.addIssue({
             code: "custom",
             message:
-                "needs one of: part, partNumber, shape (plate, tube, shaft, nutStrip, gear, pulley, hub, printAdapter, box or cylinder), step, assembly"
+                "needs one of: part, partNumber, feature, shape (plate, tube, shaft, nutStrip, gear, pulley, hub, printAdapter, box or cylinder), step, assembly"
         });
         return z.NEVER;
     }
     const parsed = KINDS[kind].safeParse(value);
     if (parsed.success) {
         const { data } = parsed;
-        if ("shape" in data || "step" in data) {
+        if ("shape" in data || "step" in data || "feature" in data) {
             const { buy, category, modified: change } = data;
             if (buy && category) {
                 context.addIssue({
@@ -567,6 +583,7 @@ const KINDS = {
     printAdapter,
     box,
     cylinder,
+    feature,
     step,
     library,
     assembly
@@ -575,6 +592,7 @@ const KINDS = {
 function kindOf(value: unknown): keyof typeof KINDS | undefined {
     if (typeof value !== "object" || value === null) return undefined;
     if ("part" in value || "partNumber" in value) return "library";
+    if ("feature" in value) return "feature";
     if ("step" in value) return "step";
     if ("assembly" in value) return "assembly";
     const shape = "shape" in value ? value.shape : undefined;

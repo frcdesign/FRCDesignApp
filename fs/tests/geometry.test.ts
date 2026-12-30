@@ -172,6 +172,28 @@ export const slotted = defineFeature(function(context is Context, id is Id, defi
                     "operationType" : BooleanOperationType.SUBTRACTION });
     });
 
+/** A block 40 by 10 by 5 mm drilled at once: four 2 mm holes through it, one only 3 mm deep, and one half off its end. */
+annotation { "Feature Type Name" : "Drilled" }
+export const drilled = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        fCuboid(context, id + "block", { "corner1" : vector(0, 0, 0) * millimeter, "corner2" : vector(40, 10, 5) * millimeter });
+        const holes = [[5, 0, 5], [10, -1, 5], [15, -1, 6], [20, 0, 6], [25, 2, 6], [40, -1, 6]];
+        for (var i = 0; i < size(holes); i += 1)
+        {
+            const hole = holes[i];
+            fCylinder(context, id + "hole" + i, { "bottomCenter" : vector(hole[0], 5, hole[1]) * millimeter,
+                        "topCenter" : vector(hole[0], 5, hole[2]) * millimeter, "radius" : 1 * millimeter });
+        }
+        opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "hole", EntityType.BODY), "targets" : qCreatedBy(id + "block", EntityType.BODY),
+                    "operationType" : BooleanOperationType.SUBTRACTION });
+        const rounds = qGeometry(qOwnedByBody(qCreatedBy(id + "block", EntityType.BODY), EntityType.FACE), GeometryType.CYLINDER);
+        reportFeatureInfo(context, id, size(evaluateQuery(context, rounds)) ~ " rounds, "
+                    ~ size(evaluateQuery(context, qCreatedBy(id + "cut", EntityType.FACE))) ~ " faces cut");
+    });
+
 /** A cog of many edges sitting on a disc, bored through both: \`teeth\` fits the disc, or hangs past it. */
 annotation { "Feature Type Name" : "Cog" }
 export const cog = defineFeature(function(context is Context, id is Id, definition is map)
@@ -885,6 +907,17 @@ it("builds a feature that warns, keeping its most severe status and what it high
     expect(highlightsOf(model, "refused")!.primitives).toHaveLength(2);
     // A thumbnail draws the part alone
     expect(meshPart(model).highlights).toBeUndefined();
+});
+
+it("drills many holes at once, whichever go straight through", async () => {
+    const model = buildFeature(evaluator, "parts.fs", "drilled", {});
+    const [part] = model.parts();
+    const expected = 40 * 10 * 5 - Math.PI * (4 * 5 + 3 + 5 / 2);
+    expect(volume(model, part!) * 1e9).toBeCloseTo(expected, 3);
+    expect(featureStatus(evaluator, model, "drilled")!.message).toBe("6 rounds, 7 faces cut");
+    const step = await readStep(stepFile(model));
+    expect(step.isValid).toBe(true);
+    expect(step.volume).toBeCloseTo(expected, 3);
 });
 
 it.each([

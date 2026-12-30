@@ -21,6 +21,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   generated parts' meshes are.
 - A check that can't tell says nothing, except that a missing mass is always
   named: a wrong finding sends an agent off to break a good design.
+- Every setting of a part's feature can be in its file: as a field, if one says it, or
+  else in `settings` by the feature's own parameter name. So a new parameter of any
+  feature can be shown and edited with nothing written for it here.
 - A finding's `message` and `fix` are for people, in plain words. What to change
   in the file is in `inFile`, which only an agent gets, so it names the field.
 - A robot's origin is the middle of its frame, on the floor, with its front toward
@@ -73,7 +76,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   connectors when a real part takes over, so what's on it stays put.
 - **Gears, belts and lightening are plain functions** in
   `featurescripts/operations/`, which a file's fields call. The features people
-  use have dialogs, queries and defaults an agent would have to guess at.
+  use have dialogs, queries and defaults an agent would have to guess at. `settings`
+  reaches the rest of a feature for what no field says, and `feature` one that has no
+  shape here. What picks geometry isn't in either: it needs a name that outlasts a rebuild.
 - **A model is shown before it's checked.** Checking a whole robot takes seconds,
   so it's a request of its own, and runs in a thread of its own to leave the
   server free to open another assembly meanwhile.
@@ -117,7 +122,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Parts mount on connectors.** Moving a part moves what's on it, and an agent
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails
-  on solids that touch, which bolted parts always do.
+  on solids that touch, which bolted parts always do. What's found of two meshes depends
+  only on them and where they are, so it's remembered by those and nothing else.
 - **Parts move one joint at a time, not by a mate solver.** Every part that moves
   says so, on what it's mounted on, so where it goes is worked out directly, and
   a drag can't pull anything apart. A drag moves the nearest joint, and a picked

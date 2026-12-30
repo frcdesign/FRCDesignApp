@@ -28,6 +28,9 @@ export function footprint(points: readonly Vec3[]): Point[] {
     return outline.length ? outline : sorted.slice(0, 1);
 }
 
+/** More than any part has copies on a robot. */
+const MOST_KEPT = 1000;
+
 const known = new WeakMap<Mesh, Float64Array>();
 
 /** A mesh's corners, each once: three numbers each, since a robot has millions. */
@@ -88,9 +91,26 @@ export function frameOutline({ file, parts, placed }: Assembly): Point[] {
             if (names && !names.includes(id) && !names.includes(entry.id)) {
                 return [];
             }
-            return cornersAt(model.geometry.mesh, frames[i]);
+            return outlineAt(model.geometry.mesh, frames[i]);
         })
     );
+}
+
+const outlines = new WeakMap<Mesh, Map<string, Vec3[]>>();
+
+/** A mesh's outline from above where it's placed, kept since all but what's edited stays where it was. */
+export function outlineAt(mesh: Mesh, at: Frame): Vec3[] {
+    const kept = outlines.get(mesh) ?? new Map<string, Vec3[]>();
+    outlines.set(mesh, kept);
+    const key = [at.origin, at.x, at.y].join();
+    let outline = kept.get(key);
+    if (!outline) {
+        outline = footprint(cornersAt(mesh, at)).map(([x, y]) => [x, y, 0]);
+        // A part being moved leaves one behind for each place it's been
+        if (kept.size >= MOST_KEPT) kept.clear();
+        kept.set(key, outline);
+    }
+    return outline;
 }
 
 function turn([ax, ay]: Point, [bx, by]: Point, [cx, cy]: Point): number {

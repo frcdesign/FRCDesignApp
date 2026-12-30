@@ -56,6 +56,8 @@ export interface DesignManifest {
     /** Whether some parts have no mass. */
     isMassPartial: boolean;
     units: "in" | "mm";
+    /** The documents whose reports are from before the last edit, until the browser that made it has checked them. */
+    checking?: { since: string; files: string[] };
 }
 
 /** The files a robot is designed in, which only its team can read. */
@@ -64,6 +66,23 @@ export interface DesignSource {
     top: string;
     /** Each file's hash, as gzipped, by its path in the folder that holds them all. See {@link isSourcePath}. */
     files: Record<string, string>;
+    /** Its parts as they were built, so that editing one builds only that one; see `built.ts`. Absent where an older command published it. */
+    built?: string[];
+}
+
+/** Every file a manifest names. */
+export function filesOf(manifest: DesignManifest | null): Set<string> {
+    if (!manifest) return new Set();
+    return new Set([
+        manifest.picture,
+        ...(manifest.packs ?? []),
+        ...manifest.documents.flatMap(({ scene, report }) => [scene, report])
+    ]);
+}
+
+/** Every file a source names. */
+export function filesOfSource({ files, built = [] }: DesignSource): string[] {
+    return [...Object.values(files), ...built];
 }
 
 /** Whether a path stays inside the folder it's put in, on every computer. */
@@ -116,6 +135,8 @@ export interface DesignVersionsOut {
 
 /** `GET /api/designs/:designId/versions/:number`. */
 export interface DesignVersionOut extends DesignVersion {
+    /** Its documents among it. */
+    manifest: DesignManifest;
     documents: DesignDocument[];
     /** Absent for one published before these were kept. */
     source?: DesignSource;
@@ -155,6 +176,9 @@ export interface DesignExample {
 /** Lists every {@link DesignExample}, among the app's static files. */
 export const EXAMPLES_PATH = "/aster-examples.json";
 
+/** The parts library that a browser builds an edited part with. */
+export const LIBRARY_PATH = "/assets/aster/library.json";
+
 export function exampleFilePath(hash: string): string {
     return `/assets/aster/${hash}.bin`;
 }
@@ -183,6 +207,7 @@ export interface DesignsOut {
 /** `GET /api/designs/:designId`. */
 export interface DesignOut extends DesignSummary {
     documents: DesignDocument[];
+    checking?: DesignManifest["checking"];
     /** Whether the caller is on its team, or an admin if it's an example, who alone read its comments and write them. */
     canComment: boolean;
     /** The number of the one that's shown, for its team alone. */
@@ -278,6 +303,19 @@ export interface MissingFilesIn extends PublishBase {
 
 export interface MissingFilesOut {
     missing: string[];
+}
+
+/** `POST /api/designs/:designId/edit/publish`: a version made by editing a part on the robot's page. */
+export interface EditIn extends DesignManifest {
+    base: number;
+    source: DesignSource;
+}
+
+/** `POST /api/designs/:designId/edit/reports`, once a version's edited documents are checked. */
+export interface CheckedIn {
+    version: number;
+    /** Each one's `Report`, by its file, as in {@link DesignDocument}. */
+    reports: Record<string, string>;
 }
 
 export interface PublishOut {

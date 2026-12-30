@@ -28,7 +28,9 @@ export interface PageMesh {
     metallic: number;
 }
 
-function base64(bytes: Uint8Array): string {
+function base64(bytes: Uint8Array & { toBase64?: () => string }): string {
+    // Far quicker, where the browser has it
+    if (bytes.toBase64) return bytes.toBase64();
     let binary = "";
     for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
     return btoa(binary);

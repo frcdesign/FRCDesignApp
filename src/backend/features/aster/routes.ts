@@ -113,7 +113,8 @@ asterRoutes.get(designRoute(), requireViewerOrExampleMiddleware, async (c) => {
     }
     const { design, access } = await requireDesign(c);
     const userId = await c.var.getUserId();
-    if (design.manifest) {
+    // A page that's open reads it again when it changes
+    if (design.manifest && c.req.query("again") === undefined) {
         await trackAster(c, EventType.ASTER_OPEN, userId, design.teamId);
     }
     return c.json(await toDesignOut(getDb(c.env.DB), design, userId, access));

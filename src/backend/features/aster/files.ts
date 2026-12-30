@@ -1,6 +1,5 @@
 /** Hosted robots' files in R2: `aster/<id>/<sha256>`, each written once, never changed, and shared by the versions that need it, the robot's and its proposals'. */
 import type { Db } from "../../db/client";
-import type { DesignManifest } from "./contract";
 import type { DesignRow } from "./store";
 import { usedFiles } from "./versions";
 
@@ -21,16 +20,6 @@ export function designPrefix(designId: string): string {
 
 export function designFileKey(designId: string, hash: string): string {
     return designPrefix(designId) + hash;
-}
-
-/** Every file a manifest names. */
-export function filesOf(manifest: DesignManifest | null): Set<string> {
-    if (!manifest) return new Set();
-    return new Set([
-        manifest.picture,
-        ...(manifest.packs ?? []),
-        ...manifest.documents.flatMap(({ scene, report }) => [scene, report])
-    ]);
 }
 
 /** Each stored file's object, by its hash. */

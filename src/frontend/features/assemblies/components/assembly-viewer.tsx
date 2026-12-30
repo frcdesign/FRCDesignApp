@@ -32,11 +32,13 @@ import type {
     CommentView,
     PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
-import type {
-    Finding,
-    Report
+import {
+    labelOf,
+    type Finding,
+    type Report
 } from "../../../../../skill/src/assembly/report.ts";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
+import { madeDialog } from "../made-dialog";
 import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type {
     AssemblyDocument,
@@ -60,6 +62,7 @@ import {
     instanceTree,
     rowsWithin
 } from "../instance-tree";
+import { type PartEditor, placeOf } from "../part-editor";
 import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
@@ -70,6 +73,7 @@ import { InstanceList } from "./instance-list";
 import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
 import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
+import { ParametersWindow } from "./parameters-window";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
 import { ViewOptions, type ViewShown } from "./view-options";
@@ -96,6 +100,8 @@ interface AssemblyViewerProps {
     comments?: CommentStore;
     /** None where there's nothing to compare it with. */
     versions?: VersionsShown;
+    /** None for whoever can only look. */
+    editor?: PartEditor;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -132,6 +138,7 @@ type Look =
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
+    const { editor } = props;
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
@@ -153,6 +160,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [touched, setTouched] = useState<Pin>();
     const [isCommenting, setIsCommenting] = useState(false);
     const [isMeasuring, setIsMeasuring] = useState(false);
+    const [isShowingParameters, setIsShowingParameters] = useState(false);
     /** Its ends, for as long as nothing they're on has moved. */
     const [measured, setMeasured] = useState({
         scene,
@@ -233,6 +241,22 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         guides
     } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
+    const isOneModel = new Set(picked.map(({ model }) => model)).size === 1;
+    const model = isOneModel ? scene.models[picked[0].model] : undefined;
+    // What's being edited is shown as it would be, and its dialog says what it is
+    const savedScene = editor?.saved ?? scene;
+    const savedPart =
+        isOneModel && savedScene.parts.find(({ id }) => id === picked[0].id);
+    const savedModel = savedPart && savedScene.models[savedPart.model];
+    const made = useMemo(
+        () =>
+            savedPart && savedModel
+                ? madeDialog(savedScene, savedModel, labelOf(savedPart.entry))
+                : undefined,
+        [savedScene, savedPart, savedModel]
+    );
+    const isOneEntry = new Set(picked.map(({ entry }) => entry)).size === 1;
+    const partEditor = isOneEntry ? editor : undefined;
     const ends =
         isMeasuring && measured.scene === scene && measured.pose === pose
             ? measured.ends
@@ -243,8 +267,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         setDraggedTo(undefined);
     };
     const select = (ids: Iterable<string>) => {
-        setSelected(new Set(ids));
+        const chosen = new Set(ids);
+        setSelected(chosen);
         setIsGhosted(false);
+        if (isShowingParameters) editor?.preview(undefined);
+        if (chosen.size === 0) setIsShowingParameters(false);
     };
     const toggle = (ids: string[]) => {
         const others = [...selected].filter((id) => !ids.includes(id));
@@ -454,6 +481,23 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             setMeasuring(false);
             setIsCommenting(true);
         });
+    const editedPlace = picked.length
+        ? placeOf(savedScene, file, picked[0])
+        : { file, entry: "" };
+    const showParameters = () => {
+        setMeasuring(false);
+        setIsShowingParameters(true);
+        partEditor?.start(editedPlace);
+    };
+    const closeParameters = () => {
+        setIsShowingParameters(false);
+        editor?.preview(undefined);
+    };
+    const hasParametersOpen =
+        isShowingParameters &&
+        !isMeasuring &&
+        !(isPhone && isCommenting) &&
+        made !== undefined;
     const partMenuItems = (
         assemblies: SceneAssembly[],
         onComment: (() => void) | undefined
@@ -467,6 +511,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             onHide={hide}
             onIsolate={isolate}
             onZoom={zoom}
+            onShowParameters={made && showParameters}
+            canEdit={partEditor !== undefined}
             onComment={onComment}
         />
     );
@@ -858,8 +904,43 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     onClose={() => setMeasuring(false)}
                                 />
                             )}
+                            {hasParametersOpen && (
+                                <ParametersWindow
+                                    // One part's choices aren't another's
+                                    key={picked[0].entry}
+                                    name={model!.name}
+                                    dialog={made.dialog}
+                                    made={made.settings}
+                                    units={units}
+                                    mounts={
+                                        savedPart ? savedPart.on : undefined
+                                    }
+                                    editing={
+                                        partEditor && {
+                                            ...partEditor,
+                                            onChange: (set) =>
+                                                partEditor.preview(
+                                                    set && {
+                                                        ...editedPlace,
+                                                        set
+                                                    }
+                                                ),
+                                            onSave: (set) =>
+                                                partEditor.save({
+                                                    ...editedPlace,
+                                                    set
+                                                })
+                                        }
+                                    }
+                                    onClose={closeParameters}
+                                    onSaved={() =>
+                                        setIsShowingParameters(false)
+                                    }
+                                />
+                            )}
                             {picked.length > 0 &&
                                 !isMeasuring &&
+                                !(isPhone && hasParametersOpen) &&
                                 !(isPhone && isCommenting) && (
                                     <PartDetails
                                         scene={scene}

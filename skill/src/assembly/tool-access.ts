@@ -17,10 +17,10 @@ import {
 } from "./frames.ts";
 import type { Assembly } from "./load.ts";
 import { bumperFolders } from "./names.ts";
-import { overlaps, placed, type Placed } from "./overlap.ts";
+import { laidOut, overlaps, Placed } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { isLink } from "./energy-chains.ts";
-import { boxOf, near, type World, worldsIn } from "./world.ts";
+import { near, type World, worldsIn } from "./world.ts";
 
 /** How far a driver or socket reaches back from its screw to a hand, in millimeters. */
 const DRIVER = 75;
@@ -32,6 +32,9 @@ const LEAN = 20;
 /** Clear of the face a tool sits on, so that touching it isn't in the way. */
 const CLEAR = 0.2;
 const AROUND = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
+
+/** Farther than any tool reaches from what it turns, past its own size. */
+const REACH = 2 * DRIVER;
 
 /** One way to turn a screw or nut, and all it needs clear. */
 type Way = { placed: Placed; box: [Vec3, Vec3] }[];
@@ -84,8 +87,9 @@ export function checkToolAccess(
             for (const pose of assembly.poses) {
                 const worlds = inPose(pose);
                 const at = (one: World) => worlds[indexOf.get(one)!];
+                const around = aroundOf(at(each));
                 const others = worlds.filter(
-                    (each, i) => !own.has(i) && !isOff(each)
+                    (one, i) => near(around, one) && !own.has(i) && !isOff(one)
                 );
                 const present = heldAt.map((i) => worlds[i]);
                 const least = (ways: Iterable<Way>, so?: Blocked) =>
@@ -227,6 +231,20 @@ function leastBlocked(
     return best;
 }
 
+/** A box no tool for it reaches out of. A short key's long arm is the longest, by the screw's size. */
+function aroundOf({ at, part }: World): Pick<World, "box"> {
+    const { bounds } = part.model.geometry;
+    const size = Math.max(...bounds.flat().map(Math.abs));
+    const reach = REACH + size * 20;
+    const { origin } = at;
+    return {
+        box: [
+            origin.map((value) => value - reach) as Vec3,
+            origin.map((value) => value + reach) as Vec3
+        ]
+    };
+}
+
 /** Ways to turn a screw with a driver, straight or leaning, each with room to put the screw in. */
 function* waysToDrive({ at, part }: World): Generator<Way> {
     const { key, from, entering } = socketOf({ at, part });
@@ -355,6 +373,21 @@ function bar(
 function prism(at: Frame, ring: readonly Vec3[], along: Vec3): Way[number] {
     const near = ring.map((point) => pointFrom(at, point));
     const far = ring.map((point) => pointFrom(at, add(point, along)));
+    const all = [...near, ...far];
+    const most = (way: 1 | -1) =>
+        [0, 1, 2].map(
+            (k) => way * Math.max(...all.map((point) => way * point[k]))
+        ) as Vec3;
+    const place = `tool ${[near[0], near[1], near[2], far[0]].join()}`;
+    return {
+        placed: new Placed(`${place} ${ring.length}`, () =>
+            prismBody(near, far)
+        ),
+        box: [most(-1), most(1)]
+    };
+}
+
+function prismBody(near: readonly Vec3[], far: readonly Vec3[]) {
     const middle = scale(
         [...near, ...far].reduce(add),
         1 / (near.length + far.length)
@@ -367,8 +400,8 @@ function prism(at: Frame, ring: readonly Vec3[], along: Vec3): Way[number] {
         triangles.push(...a, ...(isOut ? [...b, ...c] : [...c, ...b]));
         normals.push(...scale(normal, (isOut ? 1 : -1) / norm(normal)));
     };
-    ring.forEach((_, i) => {
-        const next = (i + 1) % ring.length;
+    near.forEach((_, i) => {
+        const next = (i + 1) % near.length;
         face(near[i], near[next], far[i]);
         face(near[next], far[next], far[i]);
         if (i > 0 && next > 0) {
@@ -376,12 +409,11 @@ function prism(at: Frame, ring: readonly Vec3[], along: Vec3): Way[number] {
             face(far[0], far[i], far[next]);
         }
     });
-    const body = placed(
+    return laidOut(
         {
             triangles: Float64Array.from(triangles),
             normals: Float64Array.from(normals)
         },
         WORLD
     );
-    return { placed: body, box: boxOf(body) };
 }

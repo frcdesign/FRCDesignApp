@@ -50,11 +50,12 @@ export async function renderSource(config: Config, partSet: PartSet, release: st
     return { release, ...packed(config, files), studios };
 }
 
-/** A module, from the repo root, and all it imports, to call it anywhere. */
-export async function sourcesOf(config: Config, module: string): Promise<Omit<RenderSource, "release" | "studios">> {
+/** Modules, from the repo root, and all they import, to call them anywhere. */
+export async function sourcesOf(config: Config, modules: readonly string[]): Promise<Omit<RenderSource, "release" | "studios">> {
     await loadGeometryKernel();
     const files = new RecordingFiles();
-    new Evaluator(files, config.root, { geometry: true }).eval("true", `${config.root}/${module}`);
+    const evaluator = new Evaluator(files, config.root, { geometry: true });
+    for (const module of modules) evaluator.eval("true", `${config.root}/${module}`);
     return packed(config, files);
 }
 

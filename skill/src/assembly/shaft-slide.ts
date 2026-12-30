@@ -237,8 +237,8 @@ export function slid(
             for (const distance of PLAY) {
                 const now = moved(each, scale(way, distance));
                 for (const other of worlds) {
-                    if (moving.has(other) || pushed.has(other)) continue;
                     if (!near(now, other)) continue;
+                    if (moving.has(other) || pushed.has(other)) continue;
                     if (!overlaps(now.placed, other.placed)) continue;
                     // Already in it, such as a shaft in a part drawn with a smaller bore
                     if (overlaps(each.placed, other.placed)) continue;

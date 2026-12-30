@@ -1,6 +1,7 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
 import type { Motion, Place } from "./motion.ts";
+import type { Dialog, DialogSettings } from "../../../fs/src/cli/dialog.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 
 /** How a part is got: bought, or how the team makes it. */
@@ -19,6 +20,71 @@ export type PartCategory =
     /** Held by the robot, and not part of it. */
     | "game-piece";
 
+/** What a made part's file says of it, named for people by the viewer. */
+export type ParameterField =
+    | "stock"
+    | "size"
+    | "height"
+    | "width"
+    | "depth"
+    | "wall"
+    | "length"
+    | "firstHole"
+    | "profile"
+    | "across"
+    | "boreProfile"
+    | "bore"
+    | "boreDepth"
+    | "tap"
+    | "teeth"
+    | "links"
+    | "pitch"
+    | "pressureAngle"
+    | "helix"
+    | "thickness"
+    | "adapter"
+    | "belt"
+    | "beltWidth"
+    | "flanges"
+    | "seat"
+    | "seatDepth"
+    | "corner"
+    | "pattern"
+    | "tab"
+    | "rib"
+    | "spacing"
+    | "diameter";
+
+export type ParameterOption =
+    | "round"
+    | "hex"
+    | "small"
+    | "medium"
+    | "large"
+    | "triangles"
+    | "squares"
+    | "truss";
+
+/** One thing a part was made with. */
+export type SceneParameter =
+    | {
+          field: ParameterField;
+          value: ParameterValue;
+          /** Where its part's entry says it, as `lighten.rib`. Absent where it's worked out, or an older command published it. */
+          at?: string;
+          /** What it's listed under: a hub's layers count from 1. */
+          group?: "lightening" | { layer: number };
+      }
+    /** Every hole of one size. */
+    | { hole: { meters: number; tap?: string; count: number } };
+
+export type ParameterValue =
+    | { meters: number }
+    | { degrees: number }
+    | { number: number }
+    | { text: string }
+    | { option: ParameterOption };
+
 export interface SceneModel {
     name: string;
     /** The same in every version for the same thing. Absent where an older command published it. */
@@ -28,6 +94,10 @@ export interface SceneModel {
     url?: string;
     material?: string;
     massGrams?: number;
+    /** The feature or configuration it was made with, by its place in `dialogs`, and what was set in it. */
+    made?: { dialog: number; settings: DialogSettings; feature?: string };
+    /** What else its file says of it. Absent, as `made` is, where there's none, or an older command published it. */
+    parameters?: SceneParameter[];
     /** Two opposite corners of the box around it, in meters. */
     bounds: PageMesh["bounds"];
     /** Absent where it's in one of the scene's `packs`. */
@@ -49,8 +119,17 @@ export interface ScenePart {
     model: number;
     /** By pose, its X, Y and Z axes, then its origin in meters. A pose it's left out of isn't there. */
     placed: Partial<Record<string, number[]>>;
+    /** What it's mounted on, once each: none for the origin. Absent where an older command published it. */
+    on?: SceneMount[];
     /** What moves it, in millimeters. Absent where nothing does. */
     place?: Place;
+}
+
+export interface SceneMount {
+    /** The part's or assembly's name, without what it's in. */
+    part: string;
+    /** Its hole or connector. */
+    at?: string;
 }
 
 /** What can be moved, and how far each pose moves it, by its id. */
@@ -93,6 +172,8 @@ export interface AssemblyScene {
     units: "in" | "mm";
     poses: string[];
     models: SceneModel[];
+    /** Those its models were made with. */
+    dialogs?: Dialog[];
     parts: ScenePart[];
     /** Absent from a robot published before parts could be dragged. */
     motion?: SceneMotion;
