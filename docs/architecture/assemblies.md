@@ -171,5 +171,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   built again. A kept part must check just as a new one does.
 - **Lookalikes are looked for within one assembly.** Each is put together from its own parts, and across a whole robot
   nearly every spacer is close to some other.
+- **`assembly joints` never picks how to hold a joint.** It answers with each way that works, and puts in only the one it's
+  told to, since a nut or threads is a student's choice.
 - **Symmetry is only asked about where it nearly holds.** What's far off is taken to be meant, since a motor or an encoder is
   often on one side, and a hint about each would hide the real mistakes.

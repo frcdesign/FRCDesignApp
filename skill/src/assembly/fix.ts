@@ -212,7 +212,7 @@ function lengthFor(
 }
 
 /** How long an option such as `IN_0_625` or `MM_12` is. */
-function millimeters(option: string): number | undefined {
+export function millimeters(option: string): number | undefined {
     const [, unit, whole, part] =
         /^(IN|MM)_(\d+)(?:_(\d+))?$/.exec(option) ?? [];
     if (!unit) return undefined;

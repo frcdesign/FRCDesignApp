@@ -24,7 +24,7 @@ import {
     type Point
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
-import { clearanceFor } from "./clearance.ts";
+import { clearanceFor, THREADED } from "./clearance.ts";
 import { accept } from "./accept.ts";
 import {
     checkArms,
@@ -109,8 +109,6 @@ const ON_AXIS = 0.3;
 const LOOSE_HOLE = 1.2;
 /** A hole this much wider than a screw isn't that screw's: it goes through the opening. */
 const NOT_ITS_HOLE = 2.5;
-/** A hole a screw threads into, tapped or not, by how wide it is beside the screw. */
-const THREADED: [number, number] = [0.7, 0.97];
 /** Tighter than a light press, or looser than a slip fit, across, in millimeters. */
 const BEARING_TIGHT = 0.05;
 const BEARING_LOOSE = 0.15;

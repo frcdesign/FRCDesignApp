@@ -1299,7 +1299,7 @@ function holeConnectors(
 }
 
 /** A connector's frames, by its name, and `#n` for one hole of a pattern. */
-function connectorOf(
+export function connectorOf(
     from: string,
     reference: string,
     connectors: Model["connectors"],

@@ -1,6 +1,9 @@
 /** How much bigger than a screw its hole usually is: 0.201 in for a 10-32. */
 const CLEARANCE = 1.055;
 
+/** A hole a screw threads into, tapped or not, by how wide it is beside the screw. */
+export const THREADED: [number, number] = [0.7, 0.97];
+
 /** The hole a screw this wide usually goes through. */
 export function clearanceFor(diameterMm: number): number {
     return Math.ceil(diameterMm * CLEARANCE * 100) / 100;

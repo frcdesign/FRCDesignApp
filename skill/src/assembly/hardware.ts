@@ -63,14 +63,14 @@ function along({ at }: World, z: number): World["at"]["origin"] {
     return at.origin.map((value, i) => value + at.z[i] * z) as typeof at.origin;
 }
 
-/** Whether a lock nut fits around a screw's axis, on from a distance along it. */
-function hasNutRoom(
+/** What's where a lock nut would go around a screw's axis, on from a distance along it. */
+export function inNutsPlace(
     worlds: readonly World[],
     at: World["at"],
     from: number,
     radius: number,
     around: readonly World[]
-): boolean {
+): World | undefined {
     const nut = rod(
         at,
         [0, 0, from + 0.1],
@@ -78,7 +78,7 @@ function hasNutRoom(
         radius * 2 * NUT_RADIUS,
         radius * 2 * NUT_HEIGHT
     );
-    return !worlds.some(
+    return worlds.find(
         (each) =>
             !around.includes(each) &&
             near(nut, each) &&
@@ -107,7 +107,8 @@ export function checkNutSides(
             (sum, i) => sum + (middle[i] - origin[i]) * z[i],
             0
         );
-        return away > MIDDLE && hasNutRoom(worlds, screw.at, 0, radius, [screw])
+        return away > MIDDLE &&
+            !inNutsPlace(worlds, screw.at, 0, radius, [screw])
             ? nuts
             : [];
     });
@@ -152,7 +153,7 @@ export function checkTapped(
             );
         if (!plate || hole?.to === undefined) return [];
         const behind = { ...screw.at, z: axis };
-        return hasNutRoom(worlds, behind, hole.to, radius, [screw, plate])
+        return !inNutsPlace(worlds, behind, hole.to, radius, [screw, plate])
             ? [{ screw, plate }]
             : [];
     });
