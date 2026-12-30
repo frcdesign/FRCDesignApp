@@ -1113,7 +1113,7 @@ export class AssemblyStage {
             (clientHeight * this.camera.zoom) / this.span / 1000;
         const amount = pulled({
             amount: start.amounts[driver.mover],
-            range: mover.range,
+            range: mechanism.rangeIn(driver.mover, start),
             seenAt: (amount) => {
                 const { position, isThere } = reach(amount);
                 return isThere ? heldAt(position) : undefined;
