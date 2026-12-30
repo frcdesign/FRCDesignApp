@@ -13,7 +13,13 @@
         // Route app + API paths through the Worker, and the build's assets so a
         // missing chunk is a 404 rather than the SPA's index.html (`lib/assets.ts`).
         // Every other path that misses gets index.html.
-        "run_worker_first": ["/init", "/api/*", "/auth/*", "/assets/*"]
+        "run_worker_first": [
+            "/init",
+            "/api/*",
+            "/auth/*",
+            "/assets/*",
+            "/.well-known/oauth-*"
+        ]
     },
     "observability": {
         "enabled": true

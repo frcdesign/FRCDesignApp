@@ -85,7 +85,7 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
   kept, for a day.
 - Asking for a code answers the same whether or not the address has an account.
 - A deleted account is signed out everywhere: its session is looked up in D1.
-- An AI agent's key is no session: it stands for a person only on the routes
+- An AI agent's key, or the token of one that signed in, is no session: it stands for a person only on the routes
   [aster.md](./aster.md) names, with no Onshape access, and on no
   library's routes.
 - The access level is a D1 read; no request calls Onshape to decide access.

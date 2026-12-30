@@ -99,6 +99,10 @@ a robot or a proposal for one a design.
 - The key is made on the agent's computer, or for one with nothing installed, in the browser of whoever connects it. The app is sent only its hash until a
   signed-in person connects it, and keeps only that. One unused for
   `AGENT_KEY_DAYS` stops working.
+- Claude and ChatGPT can sign in instead (`agents/oauth.ts`). Only the apps in `OAUTH_CLIENTS` can, each sent back to its own
+  address alone, once a signed-in person allows it. What they're given works on `/api/agent/mcp` and nowhere else, not even where
+  a key does. It's kept only as hashes, and ends when the agent is disconnected. A refresh token that comes back after it was
+  traded signs the agent out.
 - A proposal is a design of its own, whose first version is its robot's newest when it
   was made. It never changes the robot until it's merged, which makes its newest version
   the robot's. One made on an older version is refused until someone publishes it with
@@ -157,6 +161,9 @@ a robot or a proposal for one a design.
   code and ends, rather than waiting, since an agent only sees what a command
   says once it's done. The url holds the key's hash, so nothing is stored for an
   agent nobody connects.
+- **The apps that can sign in are a fixed list.** Their protocol lets any site describe itself as an app, or register as one.
+  Anybody could then send a student a link that asks for their robots under a familiar name, and we'd have to fetch whatever url it
+  gave. An app whose address changes needs a change here. Any other agent connects with a key.
 - **Aster keeps the design, so a team needs no repository.** Few teams have one, and
   an agent on any teammate's computer can pull the robot and carry on.
 - **Every publish is a version, and naming one is separate.** Nobody has to remember

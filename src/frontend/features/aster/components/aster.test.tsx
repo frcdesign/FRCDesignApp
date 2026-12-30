@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    onTestFinished,
+    vi
+} from "vitest";
 import { modals, ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import {
@@ -15,7 +23,7 @@ import {
 } from "@backend/features/auth/access-level";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
-import type { AgentsOut } from "@backend/features/agents/contract";
+import { type AgentsOut, allowPath } from "@backend/features/agents/contract";
 import type {
     OpenedProposal,
     DesignOut,
@@ -110,6 +118,7 @@ const { VersionList } = await import("./version-list");
 const { ProposalList } = await import("./proposal-list");
 const { SignInForm } = await import("../../accounts/components/sign-in-form");
 const { ConnectAgent } = await import("../../agents/components/connect-agent");
+const { AllowAgent } = await import("../../agents/components/allow-agent");
 
 afterEach(() => {
     vi.clearAllMocks();
@@ -1227,6 +1236,41 @@ it("connects an agent only once someone chooses to", async () => {
     await userEvent.click(screen.getByRole("button", { name: "Connect" }));
     expect(mocks.apiPost).toHaveBeenCalledWith("/agents", { body: agent });
     await screen.findByText("Agent connected.");
+});
+
+it("sends an app that asked to sign in back with its person's answer", async () => {
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+    onTestFinished(() => void vi.unstubAllGlobals());
+    const url = "https://claude.ai/api/mcp/auth_callback?code=1";
+    mocks.apiPost.mockResolvedValue({ url });
+    const query = new URLSearchParams({
+        client_id: "https://claude.ai/oauth/mcp-oauth-client-metadata",
+        redirect_uri: "https://claude.ai/api/mcp/auth_callback"
+    });
+    const requestOf = () =>
+        new URLSearchParams(allowPath(query.toString()).split("?")[1]).get(
+            "request"
+        )!;
+    const request = requestOf();
+    const { unmount } = renderWithProviders(
+        <AllowAgent request={request} />,
+        client()
+    );
+    screen.getByText("Connect Claude to Aster?");
+    screen.getByText("You'll go back to claude.ai.");
+    expect(mocks.apiPost).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents/sign-in", {
+        body: { request, isAllowed: false }
+    });
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(url));
+    unmount();
+
+    query.set("redirect_uri", "https://evil.example");
+    renderWithProviders(<AllowAgent request={requestOf()} />, client());
+    screen.getByText("This app can't connect to Aster.");
+    expect(screen.queryByRole("button", { name: "Connect" })).toBeNull();
 });
 
 it("keeps only a published part's links to websites", () => {

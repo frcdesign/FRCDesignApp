@@ -1,5 +1,5 @@
 /** Connecting AI agents to an account, and disconnecting them; see docs/architecture/aster.md. */
-import { and, count, desc, eq, gte, lt } from "drizzle-orm";
+import { and, desc, eq, gte } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb } from "../../db/client";
@@ -10,24 +10,16 @@ import { validate } from "../../lib/validate";
 import { requireViewerMiddleware } from "../aster/guards";
 import { getRequiredParam } from "../teams/guards";
 import {
-    AGENT_KEY_DAYS,
     AGENT_KEY_HASH,
     type AgentsOut,
     type ConnectAgentIn,
-    MAX_AGENT_NAME_LENGTH,
-    MAX_AGENTS
+    MAX_AGENT_NAME_LENGTH
 } from "./contract";
 import { bearerOf, requireAgentMiddleware } from "./guards";
 import { agentKeys } from "./schema";
+import { oldestWorking, requireRoomForAgent } from "./store";
 
 export const agentRoutes = getApp();
-
-/** When a key that still works was last used, at the earliest. */
-function oldestWorking(): Date {
-    const oldest = new Date();
-    oldest.setUTCDate(oldest.getUTCDate() - AGENT_KEY_DAYS);
-    return oldest;
-}
 
 agentRoutes.get("/agents", requireViewerMiddleware, async (c) => {
     const rows = await getDb(c.env.DB)
@@ -62,29 +54,10 @@ agentRoutes.post(
         const { keyHash, name } = c.req.valid("json");
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
-        const now = new Date();
-        await db
-            .delete(agentKeys)
-            .where(
-                and(
-                    eq(agentKeys.userId, userId),
-                    lt(agentKeys.lastUsedAt, oldestWorking())
-                )
-            );
-        const connected = await db
-            .select({ value: count() })
-            .from(agentKeys)
-            .where(eq(agentKeys.userId, userId))
-            .get();
-        if ((connected?.value ?? 0) >= MAX_AGENTS) {
-            throw handledError(
-                `You can connect ${MAX_AGENTS} agents. Disconnect one first.`,
-                HttpStatus.CONFLICT
-            );
-        }
+        await requireRoomForAgent(db, userId);
         await db
             .insert(agentKeys)
-            .values({ userId, keyHash, name, lastUsedAt: now })
+            .values({ userId, keyHash, name, lastUsedAt: new Date() })
             .onConflictDoNothing();
         const agent = await db
             .select({ userId: agentKeys.userId })
