@@ -10,6 +10,25 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
 const CLEAR = STANDARD_COLORS[StandardColor.CLEAR_POLYCARBONATE];
 const LABEL = STANDARD_COLORS[StandardColor.DARK_BLACK];
+const RED = STANDARD_COLORS[StandardColor.RED];
+const YELLOW = STANDARD_COLORS[StandardColor.CAN_HIGH];
+const GREEN = STANDARD_COLORS[StandardColor.CAN_LOW];
+
+/** A clear housing `reach` from its middle to its sides, its edges rounded. */
+function buildHousing(context is Context, id is Id, reach is array, radius is number, height is number) returns Query
+{
+    buildPiece(context, id + "body", CLEAR, [[prism(Z_DIRECTION, 0, height, [roundedRectangle([-reach[0], -reach[1]], reach, radius)])]], millimeter);
+    const body = qCreatedBy(id + "body", EntityType.BODY)->qBodyType(BodyType.SOLID);
+    for (var end in [0, height])
+    {
+        opFillet(context, id + ("fillet" ~ end), {
+                    "entities" : qOwnedByBody(body, EntityType.FACE)->qCoincidesWithPlane(plane(vector(0, 0, end) * millimeter, Z_DIRECTION))
+                        ->qAdjacent(AdjacencyType.EDGE, EntityType.EDGE),
+                    "radius" : 2.5 * millimeter
+                });
+    }
+    return body;
+}
 
 /** The CANivore, from CANivore.STEP: its label up, its terminals toward -Y and its USB-C port toward +Y. */
 export const buildCanivore = function(context is Context, id is Id)
@@ -20,16 +39,7 @@ export const buildCanivore = function(context is Context, id is Id)
                     [-16.5, -16.4], [-7.3, -16.4], [-7.3, -24.38], [16.5, -24.38], [16.5, 16.4], [7.3, 16.4], [7.3, 24.38], [-16.5, 24.38]
                 ], [2.5, 3, 2.5, 4, 2.5, 3, 2.5, 4]);
 
-        buildPiece(context, id + "housing", CLEAR, [[prism(Z_DIRECTION, 0, HEIGHT, [roundedRectangle([-19.69, -27.56], [19.69, 27.56], 7)])]], millimeter);
-        const housing = qCreatedBy(id + "housing", EntityType.BODY)->qBodyType(BodyType.SOLID);
-        for (var end in [0, HEIGHT])
-        {
-            opFillet(context, id + ("fillet" ~ end), {
-                        "entities" : qOwnedByBody(housing, EntityType.FACE)->qCoincidesWithPlane(plane(vector(0, 0, end) * millimeter, Z_DIRECTION))
-                            ->qAdjacent(AdjacencyType.EDGE, EntityType.EDGE),
-                        "radius" : 2.5 * millimeter
-                    });
-        }
+        const housing = buildHousing(context, id + "housing", [19.69, 27.56], 7, HEIGHT);
         const terminals = portAt([0, -27.56, 11.98], X_DIRECTION, -Y_DIRECTION);
         const usbC = portAt([0, 26.6, 9.39], -X_DIRECTION, Y_DIRECTION);
         cutPorts(context, id + "ports", housing, [
@@ -48,4 +58,62 @@ export const buildCanivore = function(context is Context, id is Id)
         buildUsbC(context, id + "usbC", usbC);
         buildPiece(context, id + "lights", STANDARD_COLORS[StandardColor.CAN_LOW],
             [[prism(Z_DIRECTION, HEIGHT - 1, HEIGHT - 0.45, mapArray([-7.62, -2.54, 2.54, 7.62], x => circle([x, 15.24], 2.03)))]], millimeter);
+    };
+
+/** The Pigeon 2.0, from Pigeon 2.STEP: its label up, and its wires toward +Y. */
+export const buildPigeon = function(context is Context, id is Id)
+    {
+        const HEIGHT = 12.954;
+        const LABEL_HEIGHT = HEIGHT - 0.12;
+        const housing = buildHousing(context, id + "housing", [22.479, 22.479], 7.5, HEIGHT);
+        // Notched at the two corners its screws go through
+        const label = roundedLoop([
+                    [-19.3, -19.3], [10.6, -19.3], [10.6, -10.6], [19.3, -10.6], [19.3, 19.3], [-10.6, 19.3], [-10.6, 10.6], [-19.3, 10.6]
+                ], [3.5, 2, 4, 2, 3.5, 2, 4, 2]);
+        cutPorts(context, id + "labels", housing, [
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 1, HEIGHT + 1, [label]) },
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, -1, 1, [label]) }
+                ]);
+        buildPiece(context, id + "label", LABEL, [[prism(Z_DIRECTION, HEIGHT - 1.2, LABEL_HEIGHT, [label])]], millimeter);
+        buildPiece(context, id + "lights", CLEAR, [[
+                    prism(Z_DIRECTION, HEIGHT - 1.2, HEIGHT - 0.05, [slot([-18.4, 0], [-16.5, 0], 2.1), slot([16.5, 0], [18.4, 0], 2.1)])
+                ]], millimeter);
+        // Its two cables leave through these, one's wires in each
+        const middle = 5.8;
+        buildPiece(context, id + "bushings", CLEAR, [[cylinder(Y_DIRECTION, [middle, -5.1], 7.4, 20, 23.9), cylinder(Y_DIRECTION, [middle, 5.15], 6, 20, 23.9)]], millimeter);
+        const wire = (x, z) => cylinder(Y_DIRECTION, [middle + z, x], 1.7, 21, 24.6);
+        const wires = { "red" : [wire(-6.1, 1), RED], "black" : [wire(-4.1, 1), LABEL], "yellow" : [wire(4.2, 0), YELLOW], "green" : [wire(6.1, 0), GREEN] };
+        for (var color, cable in wires)
+        {
+            buildPiece(context, id + color, cable[1], [[cable[0]]], millimeter);
+        }
+        buildPiece(context, id + "canOut", YELLOW, [[wire(-6.1, -1)]], millimeter);
+        buildPiece(context, id + "canOutLow", GREEN, [[wire(-4.1, -1)]], millimeter);
+    };
+
+/** The CANrange, from CANrange CAD.STEP: its window up, and its terminals toward -Y. */
+export const buildCanRange = function(context is Context, id is Id)
+    {
+        const HEIGHT = 18.034;
+        const SIDE = 17.272;
+        const housing = buildHousing(context, id + "housing", [SIDE, SIDE], 4.5, HEIGHT);
+        const label = roundedLoop([
+                    [-14.2, -14.2], [14.2, -14.2], [14.2, -3.7], [8.7, -3.7], [8.7, 3.7], [14.2, 3.7], [14.2, 14.2], [-14.2, 14.2],
+                    [-14.2, 3.7], [-8.7, 3.7], [-8.7, -3.7], [-14.2, -3.7]
+                ], [1.6, 1.6, 1, 3.6, 3.6, 1, 1.6, 1.6, 1, 3.6, 3.6, 1]);
+        const window = roundedRectangle([-4.9, -3.65], [4.9, 3.65], 0.9);
+        const terminals = portAt([0, -SIDE, 7.18], X_DIRECTION, -Y_DIRECTION);
+        cutPorts(context, id + "ports", housing, [
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 1.02, HEIGHT + 1, [label]) },
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, -1, 1.02, [label]) },
+                    { "at" : terminals, "solid" : portPocket(14.8, 8.45, 7) }
+                ]);
+        buildPiece(context, id + "label", LABEL, [[prism(Z_DIRECTION, HEIGHT - 1.2, HEIGHT - 0.25, [label])]], millimeter);
+        cutPorts(context, id + "window", qUnion([housing, qCreatedBy(id + "label", EntityType.BODY)->qBodyType(BodyType.SOLID)]),
+            [{ "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 3, HEIGHT + 1, [window]) }]);
+        buildPiece(context, id + "frame", CLEAR, [[prism(Z_DIRECTION, HEIGHT - 3.2, HEIGHT, [roundedRectangle([-4.95, -3.7], [4.95, 3.7], 1)])],
+                    [prism(Z_DIRECTION, HEIGHT - 2.5, HEIGHT + 1, [rectangle([-3.7, -2.4], [3.7, 2.4])])]], millimeter);
+        buildPiece(context, id + "sensor", STANDARD_COLORS[StandardColor.LIMELIGHT_LENS], [[prism(Z_DIRECTION, HEIGHT - 2.6, HEIGHT - 1.4, [rectangle([-3.8, -2.5], [3.8, 2.5])])]], millimeter);
+        buildPushTerminals(context, id + "terminals", terminals, 4, 3.5, 8.45, STANDARD_COLORS[StandardColor.LIGHTER_BLACK]);
+        buildLevers(context, id + "levers", terminals, 4, 3.5, 8.45, 2.286);
     };

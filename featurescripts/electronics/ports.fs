@@ -49,8 +49,12 @@ export const RJ45_WIDTH = 16;
 export const RJ45_HEIGHT = 13.6;
 export const RJ45_DEPTH = 14;
 
-/** An Ethernet jack, its latch toward -Y, its lights beside it, `height` tall with what's past `RJ45_HEIGHT` on +Y. */
-export function buildRj45(context is Context, id is Id, at is CoordSystem, width is number, height is number, shell is Color)
+/**
+ * An Ethernet jack, its latch toward -Y, its lights beside it, `height`
+ * tall with what's past `RJ45_HEIGHT` on +Y. `activity` gives it its
+ * second light.
+ */
+export function buildRj45(context is Context, id is Id, at is CoordSystem, width is number, height is number, shell is Color, activity is boolean)
 {
     const x = width / 2;
     const y = height / 2;
@@ -69,7 +73,10 @@ export function buildRj45(context is Context, id is Id, at is CoordSystem, width
     const contacts = mapArray(range(0, 7), i => low((i - 3.5) * 1.02 - 0.2, 0, (i - 3.5) * 1.02 + 0.2, 4.5));
     buildPiece(context, id + "contacts", GOLD, [[prism(Z_DIRECTION, 1.5 - RJ45_DEPTH, -6, contacts)]], millimeter);
     buildPiece(context, id + "link", STANDARD_COLORS[StandardColor.CAN_LOW], [[prism(Z_DIRECTION, -2, 0.1, [low(-7.3, -6.2, -4.3, -4)])]], millimeter);
-    buildPiece(context, id + "activity", STANDARD_COLORS[StandardColor.STATUS_LIGHT], [[prism(Z_DIRECTION, -2, 0.1, [low(4.3, -6.2, 7.3, -4)])]], millimeter);
+    if (activity)
+    {
+        buildPiece(context, id + "activity", STANDARD_COLORS[StandardColor.STATUS_LIGHT], [[prism(Z_DIRECTION, -2, 0.1, [low(4.3, -6.2, 7.3, -4)])]], millimeter);
+    }
     movePort(context, id, at);
 }
 
@@ -136,6 +143,14 @@ export function buildPushTerminals(context is Context, id is Id, at is CoordSyst
                     prism(Z_DIRECTION, -0.6, 2, mapArray(across, x => circle([x, 0.5 - y + side], 2 * hole)))
                 ]], millimeter);
     buildPiece(context, id + "holes", DARK, [[prism(Z_DIRECTION, -1, -0.5, mapArray(across, x => circle([x, 0.5 - y + side], 2 * hole + 0.1)))]], millimeter);
+    movePort(context, id, at);
+}
+
+/** Levers standing `reach` out over the wires' holes of push-in terminals built the same. */
+export function buildLevers(context is Context, id is Id, at is CoordSystem, wires is number, pitch is number, height is number, reach is number)
+{
+    const levers = mapArray(spread(0, wires, pitch), x => rectangle([x - 0.4 * pitch, 0], [x + 0.4 * pitch, 0.17 * height]));
+    buildPiece(context, id, WHITE, [[prism(Z_DIRECTION, 0.3, reach, levers)]], millimeter);
     movePort(context, id, at);
 }
 

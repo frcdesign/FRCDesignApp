@@ -120,7 +120,7 @@ export const buildRoboRio = function(context is Context, id is Id)
         buildUsbB(context, id + "usbB", usbB, 12.4, 11.9);
         buildUsbA(context, id + "usbA0", usbA[0], 13, 6.1, STANDARD_COLORS[StandardColor.STATUS_LIGHT]);
         buildUsbA(context, id + "usbA1", usbA[1], 13, 6.1, STANDARD_COLORS[StandardColor.STATUS_LIGHT]);
-        buildRj45(context, id + "ethernet", ethernet, 16.7, 17.4, LIGHT_GRAY);
+        buildRj45(context, id + "ethernet", ethernet, 16.7, 17.4, LIGHT_GRAY, true);
 
         buildPiece(context, id + "lights", LIGHT_GRAY, [[
                     prism(Y_DIRECTION, 20, 60, [[[16.8, 67.4], [20.5, 67.4], [20.5, 71], [18.2, 72.7], [16.8, 72.7]]])

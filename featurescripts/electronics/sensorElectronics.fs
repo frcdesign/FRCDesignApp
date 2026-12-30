@@ -21,24 +21,6 @@ function chamferedRectangle(x is number, y is number, cutX is number, cutY is nu
     return [[-x + cutX, -y], [x - cutX, -y], [x, -y + cutY], [x, y - cutY], [x - cutX, y], [-x + cutX, y], [-x, y - cutY], [-x, -y + cutY]];
 }
 
-/** CTRE's CANrange, from its user's guide: its window up, and its wires toward -Y. */
-export const buildCanRange = function(context is Context, id is Id)
-    {
-        // 1.36 by 1.36 by 0.71 in
-        const side = 17.272;
-        const top = 18.034;
-        const screws = [circle([-12.7, 0], 5.08), circle([12.7, 0], 5.08)];
-
-        buildPiece(context, id + "housing", BLACK, [[prism(Z_DIRECTION, 0, top, [roundedRectangle([-side, -side], [side, side], 4.5)])], [
-                    prism(Z_DIRECTION, -1, 3.302, screws),
-                    prism(Z_DIRECTION, top - 2.794, top + 1, screws)
-                ]], millimeter);
-        // TODO: assumed: how high its connectors stand, which its drawing doesn't say is from its back
-        buildPiece(context, id + "connectors", LIGHT_GRAY,
-            [[prism(Y_DIRECTION, -19.558, -side + 1, mapArray([-5.25, -1.75, 1.75, 5.25], x => rectangle([4.9, x - 1.43], [8.05, x + 1.43])))]], millimeter);
-        buildWindows(context, id + "window", top, [rectangle([-4.7, -3.43], [4.7, 3.43])]);
-    };
-
 /** Grapple Robotics' LaserCAN, its board without the case, from its drawing: its sensor up. */
 export const buildLaserCan = function(context is Context, id is Id)
     {
@@ -179,24 +161,4 @@ export const buildBreakBeamEmitter3 = function(context is Context, id is Id)
 export const buildBreakBeamReceiver3 = function(context is Context, id is Id)
     {
         buildBreakBeam(context, id, 3, 11.5, RECEIVER);
-    };
-
-/** CTRE's Pigeon 2.0, from its user's guide: its wires toward +Y. */
-export const buildPigeon = function(context is Context, id is Id)
-    {
-        const side = 22.479;
-        const top = 12.954;
-
-        buildPiece(context, id + "housing", BLACK, [[
-                    prism(Z_DIRECTION, 0, top - 0.05, [roundedRectangle([-side, -side], [side, side], 7.5)]),
-                    // TODO: assumed: how high its wires leave
-                    prism(Y_DIRECTION, 20, 24.6, [rectangle([2.5, -9.1], [6.5, -1.3]), rectangle([2.5, 1.9], [6.5, 8.2])])
-                ], [
-                    prism(Z_DIRECTION, 9.398, top + 1, [circle([-14.478, 14.478], 4.826), circle([14.478, -14.478], 4.826)])
-                ]], millimeter);
-        buildPiece(context, id + "label", STANDARD_COLORS[StandardColor.DARK_BLACK], [[
-                    prism(Z_DIRECTION, top - 1, top, [[
-                                    [-19.3, -19.3], [10.7, -19.3], [10.7, -10.7], [19.3, -10.7], [19.3, 19.3], [-10.7, 19.3], [-10.7, 10.7], [-19.3, 10.7]
-                                ]])
-                ]], millimeter);
     };

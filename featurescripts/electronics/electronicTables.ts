@@ -16,9 +16,11 @@ import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { listedPartNumber } from "../core/lib/pages.ts";
-import { CANIVORE_LABEL, PIGEON_LABEL } from "./lib/ctreArt.ts";
+import { CANIVORE_LABEL, CANRANGE_LABEL, PIGEON_LABEL } from "./lib/ctreArt.ts";
 import { LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
+import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
+import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
 import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 
@@ -109,6 +111,9 @@ const clearance = (diameter: number, size?: string) =>
 /** How far wires need to turn, in millimeters. TODO: assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest. */
 const HEAVY_BEND = 50.8;
 const BEND = 38.1;
+
+/** How far its reset lever is turned from the main breaker's length. */
+const RESET_TURN = -Math.atan2(4.7, 14.1);
 
 const POUND = 0.45359237;
 
@@ -246,7 +251,8 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "positive", name: "+, to the main breaker", at: [70, -24.6, 163.3], out: [0, 0, 1] },
             { id: "negative", name: "-, to the power distribution's -", at: [-70, -24.6, 163.3], out: [0, 0, 1] }
         ],
-        wireRoom: [{ name: "battery", from: [-90, -38, 168], to: [90, -10, 168 + HEAVY_BEND] }]
+        wireRoom: [{ name: "battery", from: [-90, -38, 168], to: [90, -10, 168 + HEAVY_BEND] }],
+        decals: { label: { art: BATTERY_LABEL, on: { origin: [0, -38, 0], across: [1, 0, 0], out: [0, -1, 0] }, pixelsPerMm: 14 } }
     },
     {
         id: "MAIN_BREAKER",
@@ -271,7 +277,11 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [
             { name: "battery", from: [3, 37, 11], to: [24, 37 + HEAVY_BEND, 24] },
             { name: "battery", from: [-24, -37 - HEAVY_BEND, 11], to: [-3, -37, 24] }
-        ]
+        ],
+        decals: {
+            labels: { art: MAIN_BREAKER_LABELS, on: 27.69, touching: [0, 12] },
+            reset: { art: MAIN_BREAKER_RESET, on: { origin: [-3, -8.5, 33], across: [Math.cos(RESET_TURN), Math.sin(RESET_TURN), 0], out: [0, 0, 1] } }
+        }
     },
     {
         id: "RADIO",
@@ -293,7 +303,12 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [
             { name: "power and Ethernet", from: [60, -20, 5], to: [60 + BEND, 18, 20] },
             { name: "Ethernet", from: [-58 - BEND, -15, 5], to: [-58, 15, 20] }
-        ]
+        ],
+        decals: {
+            ports: { art: RADIO_PORTS, on: { origin: [57.47, 0, 0], across: [0, 1, 0], out: [1, 0, 0] } },
+            lights: { art: RADIO_LIGHTS, on: { origin: [-2.4, -21.45, 29.9], across: [1, 0, 0], out: [0, 0, 1] } },
+            name: { art: RADIO_NAME, on: { origin: [53, 9.5, 30], across: [0, 1, 0], out: [0, 0, 1] } }
+        }
     },
     {
         id: "CANIVORE",
@@ -426,16 +441,16 @@ export const SENSORS: Device[] = [
         partNumber: "WCP-1699",
         url: "https://wcproducts.com/products/wcp-1699",
         builder: "buildCanRange",
-        // TODO: assumed
-        material: "ABS",
-        color: "BLACK",
+        material: "POLYCARBONATE",
+        color: "WHITE",
         // TODO: weigh one: CTRE's guide gives this without its enclosure or wires
         mass: 0.01701,
         role: "sensor",
         // CTRE's guide names them, but not their order
         terminals: [{ id: "wires", name: "CAN L, CAN H, V+ and V-", at: [0, -19.558, 6.5], out: [0, -1, 0] }],
         holes: { spec: clearance(3.302, "#4"), at: [[-12.7, 0], [12.7, 0]], from: 3.302, length: 11.938 },
-        beam: { from: [0, 0, 18.034], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 }
+        beam: { from: [0, 0, 18.034], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 },
+        decals: { label: { art: CANRANGE_LABEL, on: 17.784, touching: [0, 9] } }
     },
     {
         id: "LASERCAN",
@@ -610,13 +625,13 @@ export const SENSORS: Device[] = [
         builder: "buildPigeon",
         // CTRE's product page
         material: "POLYCARBONATE",
-        color: "BLACK",
+        color: "WHITE",
         // CTRE's guide, with its wires
         mass: 0.03039,
         role: "imu",
-        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 4.5], out: [0, 1, 0] }],
+        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 5.8], out: [0, 1, 0] }],
         holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 },
-        decals: { label: { art: PIGEON_LABEL, on: { origin: [0, 0, 12.95], across: [-1, 0, 0], out: [0, 0, 1] } } }
+        decals: { label: { art: PIGEON_LABEL, on: { origin: [0, 0, 12.834], across: [-1, 0, 0], out: [0, 0, 1] }, touching: [5, -5] } }
     }
 ];
 

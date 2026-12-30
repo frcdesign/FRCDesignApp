@@ -172,7 +172,7 @@ export const buildLimelight4 = function(context is Context, id is Id)
                     { "at" : power, "solid" : portPocket(7.8, 8.7, 7) },
                     { "at" : portAt([-16.82, -24.05, 14.3], X_DIRECTION, -Y_DIRECTION), "solid" : prism(Z_DIRECTION, -0.8, 1, [roundedRectangle([-2.45, -1.3], [2.45, 1.3], 0.6)]) }
                 ]);
-        buildRj45(context, id + "ethernet", ethernet, RJ45_WIDTH, RJ45_HEIGHT, BLACK);
+        buildRj45(context, id + "ethernet", ethernet, RJ45_WIDTH, RJ45_HEIGHT, BLACK, true);
         buildUsbC(context, id + "usbC", usbC);
         buildPushTerminals(context, id + "power", power, 2, 3.5, 8.7, STANDARD_COLORS[StandardColor.DARK_BLACK]);
     };
