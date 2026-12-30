@@ -10,6 +10,7 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
+import { useId } from "react";
 import type {
     ComparedVersionsOut,
     CreateDesignIn,
@@ -50,10 +51,24 @@ import {
     apiPost,
     apiPut
 } from "../../lib/api-client";
-import { AppError, showReportableErrorToast } from "../../lib/errors";
+import {
+    AppError,
+    handleAppError,
+    showReportableErrorToast
+} from "../../lib/errors";
+import {
+    renderNotification,
+    showLoadingToast,
+    showSuccessToast
+} from "../../lib/notifications";
 import { retryUnexpected } from "../../lib/query-client";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
+import {
+    type ImportFrom,
+    type ImportProgress,
+    importRobot
+} from "./import/import-robot";
 import { readMethodsFile } from "./methods-file";
 import type { CommentReply } from "../assemblies/comments";
 import { useAccessData } from "../auth/access-level";
@@ -320,6 +335,61 @@ export function useCreateDesignMutation() {
                 exact: true
             })
     });
+}
+
+interface ImportRobotIn {
+    from: ImportFrom;
+    robot: CreateDesignIn;
+}
+
+/** Goes on after its form closes, and says how far it is in a toast. */
+export function useImportRobotMutation(onOpen: (designId: string) => void) {
+    const queryClient = useQueryClient();
+    const toastId = useId();
+    return useMutation({
+        mutationFn: async ({ from, robot }: ImportRobotIn) => {
+            window.addEventListener("beforeunload", keepOpen);
+            try {
+                return await importRobot(from, robot, (progress) =>
+                    showLoadingToast(importProgress(progress), toastId)
+                );
+            } finally {
+                window.removeEventListener("beforeunload", keepOpen);
+            }
+        },
+        onSuccess: (id, { robot: { name } }) =>
+            showSuccessToast(
+                renderNotification(m.asterImported({ name }), {
+                    text: m.asterVersionOpen(),
+                    onClick: () => onOpen(id)
+                }),
+                toastId
+            ),
+        onError: (error) =>
+            handleAppError(error, m.asterImportFailed(), toastId),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: designsQueryKey })
+    });
+}
+
+/** Has the browser ask before the page is closed. */
+function keepOpen(event: BeforeUnloadEvent): void {
+    event.preventDefault();
+}
+
+function importProgress(progress: ImportProgress): string {
+    switch (progress) {
+        case "exporting":
+            return m.asterImportExporting();
+        case "reading":
+            return m.asterImportReading();
+        case "matching":
+            return m.asterImportMatching();
+        case "building":
+            return m.asterImportBuilding();
+        case "uploading":
+            return m.asterImportUploading();
+    }
 }
 
 export function useDesignSettingsMutation(

@@ -148,6 +148,7 @@ export function check(whole: Assembly): Report {
     const { file, parts, poses } = assembly;
     const scripts = scriptsFor(assembly);
     const findings = findingsWithout(scripts.without);
+    checkImported(assembly, findings);
     const worlds = parts.map((part, i) =>
         worldOf(part, assembly.placed("start")[i])
     );
@@ -246,6 +247,35 @@ export function check(whole: Assembly): Report {
         mockups: [
             ...new Set(parts.filter(isMockup).map(({ entry }) => entry.id))
         ],
+        sizeMm: Object.fromEntries(
+            poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
+        )
+    };
+}
+
+/** What's said of an import before anyone has cleaned it up, when every part would be loose and take minutes to check. */
+export function uncheckedReport(whole: Assembly): Report {
+    const assembly = withoutPieces(whole);
+    const { file, parts, poses } = assembly;
+    const findings: Finding[] = [
+        {
+            check: "imported",
+            severity: "warning",
+            parts: [],
+            message: `${file.name} was imported, and hasn't been checked yet.`
+        }
+    ];
+    const sizeMm = checkSizes(assembly, []);
+    const { massGrams, massUnknown } = checkMass(assembly, []);
+    return {
+        findings,
+        guidance: [],
+        accepted: [],
+        joints: [],
+        parts: parts.length,
+        massGrams: rounded(massGrams),
+        massUnknown,
+        mockups: [],
         sizeMm: Object.fromEntries(
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
@@ -1042,6 +1072,19 @@ function checkParts(
         }
         checkEdges(entry, motorScrewsIn(entry, worlds), units, findings);
     }
+}
+
+/** Another CAD program's assembly, until someone has gone through it. */
+function checkImported({ file }: Assembly, findings: Finding[]): void {
+    if (!file.imported) return;
+    findings.push({
+        check: "imported",
+        severity: "warning",
+        parts: [],
+        message: `${file.name} was imported, and still needs cleaning up.`,
+        fix: "Swap its parts for the library's, and name what's left.",
+        inFile: "`assembly swaps` lists what to swap. Then take out `imported`"
+    });
 }
 
 /** Each hole of a plate, in its own units. */

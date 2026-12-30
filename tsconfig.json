@@ -5,6 +5,9 @@
             "path": "./tsconfig.frontend.json"
         },
         {
+            "path": "./tsconfig.import-worker.json"
+        },
+        {
             "path": "./tsconfig.node.json"
         },
         {

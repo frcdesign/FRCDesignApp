@@ -532,6 +532,7 @@ export function trackAster(
     type:
         | EventType.ASTER_OPEN
         | EventType.ASTER_PUBLISH
+        | EventType.ASTER_IMPORT
         | EventType.ASTER_COMMENT
         | EventType.ASTER_VERSION
         | EventType.ASTER_COMPARE

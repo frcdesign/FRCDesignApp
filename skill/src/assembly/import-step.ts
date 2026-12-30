@@ -149,13 +149,13 @@ class Import {
     }
 
     whole(top: StepProduct): string {
-        const { path, parts, fromLibrary } = this.assembly(top);
+        const { path, parts, fromLibrary } = this.assembly(top, true);
         this.parts = parts;
         this.fromLibrary = fromLibrary;
         return path;
     }
 
-    private assembly(product: StepProduct) {
+    private assembly(product: StepProduct, isTop = false) {
         const known = this.assemblies.get(product.id);
         if (known) return known;
         // Named before what's in it, so that a robot's own file has the plainest name
@@ -194,6 +194,7 @@ class Import {
             format: 1,
             name: product.name || "Assembly",
             units: this.units,
+            ...(isTop && { imported: true }),
             parts
         };
         if (counted.parts) {

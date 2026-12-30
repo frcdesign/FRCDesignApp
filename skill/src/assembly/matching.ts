@@ -122,6 +122,8 @@ export class Matcher {
             isWhole &&=
                 words.some((word) => /\d/.test(word)) &&
                 found.total <= MOST_DESCRIBED;
+            // One word, such as `Plate`, says little of which
+            if (words.length < 2) break;
             return { named: named.slice(0, MOST_DESCRIBED), isWhole };
         }
         return { named: [], isWhole: false };

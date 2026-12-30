@@ -712,6 +712,8 @@ const assemblyFile = z.strictObject({
             massKg: positive.optional()
         })
         .optional(),
+    /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
+    imported: z.literal(true).optional(),
     parts: z.record(name, entry),
     /** Parts listed together, by what to call them. It moves and holds nothing. */
     folders: z.record(name, z.array(z.string()).min(1)).optional(),

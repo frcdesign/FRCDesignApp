@@ -57,6 +57,8 @@ export interface DesignManifest {
     /** Whether some parts have no mass. */
     isMassPartial: boolean;
     units: "in" | "mm";
+    /** Whether it's as another CAD program had it, still to be cleaned up. */
+    isImported?: boolean;
 }
 
 /** The files a robot is designed in, which only its team can read. */
@@ -157,6 +159,9 @@ export interface DesignExample {
 
 /** Lists every {@link DesignExample}, among the app's static files. */
 export const EXAMPLES_PATH = "/aster-examples.json";
+
+/** The generated parts' `PartLibrary`, among the app's static files, for a browser to build an imported robot with. */
+export const LIBRARY_PATH = "/aster-library.json";
 
 export function exampleFilePath(hash: string): string {
     return `/assets/aster/${hash}.bin`;
@@ -267,6 +272,19 @@ export interface CreateDesignIn {
     name: string;
     /** For a past robot. */
     record?: DesignRecord;
+}
+
+/** `POST /api/aster-import`: the Onshape assembly to make a STEP file of. */
+export interface OnshapeImportIn {
+    documentId: string;
+    instanceType: "w" | "v";
+    instanceId: string;
+    elementId: string;
+}
+
+export interface ImportStarted {
+    /** What `GET /api/aster-import/:translationId`, and `/file` under it once it's done, take. */
+    translationId: string;
 }
 
 export interface UploadKeyOut {

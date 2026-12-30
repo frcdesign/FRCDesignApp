@@ -147,6 +147,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   an arm isn't drawn.
 - **STEP both ways, not Onshape's API.** It works offline, for every CAD program, and takes none of
   anyone's API calls. What it costs is mates, configurations and part numbers.
+- **A device is known by its outline, and hardware by its exact shape.** CAD often has a block for a PDH or a motor, or an
+  assembly of its pieces, so those fit loosely (`Fitter`'s `isLoose`). A screw a little off is another screw.
 - **We write and take apart STEP's structure ourselves.** brepkit reads and writes solids, and places none. A file is
   indexed and read a part at a time, since a robot's is too large to take apart whole.
 - **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a

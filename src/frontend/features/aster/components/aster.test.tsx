@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { modals, ModalsProvider } from "@mantine/modals";
+import { Notifications } from "@mantine/notifications";
 import {
     act,
     fireEvent,
@@ -58,8 +59,11 @@ const mocks = vi.hoisted(() => ({
     apiGetGzipped: vi.fn(),
     navigate: vi.fn(),
     back: vi.fn(),
-    openUploadKey: vi.fn()
+    openUploadKey: vi.fn(),
+    importRobot: vi.fn()
 }));
+
+vi.mock("../import/import-robot", () => ({ importRobot: mocks.importRobot }));
 
 vi.mock("../../../lib/api-client", () => ({
     apiGet: mocks.apiGet,
@@ -300,6 +304,86 @@ it("makes a robot, then shows its key and page", async () => {
     expect(mocks.navigate).toHaveBeenCalledWith({
         to: "/aster/$designId",
         params: { designId: "new" }
+    });
+});
+
+describe("importing a robot", () => {
+    const choose = async (start: string) => {
+        renderWithProviders(
+            <>
+                <Notifications />
+                <NewRobotForm teams={[TEAM]} />
+            </>,
+            client()
+        );
+        await userEvent.type(screen.getByLabelText("Name"), "Old bot");
+        await userEvent.click(screen.getByRole("radio", { name: start }));
+    };
+    const importButton = () =>
+        screen.getByRole<HTMLButtonElement>("button", { name: "Import" });
+    const asked = { teamId: "team-1", name: "Old bot" };
+
+    it("makes one of a STEP file, then offers to open it", async () => {
+        mocks.importRobot.mockResolvedValue("new");
+        await choose("STEP file");
+        expect(importButton().disabled).toBe(true);
+        const step = new File(["ISO-10303-21;"], "robot.step");
+        const input =
+            document.querySelector<HTMLInputElement>("input[type=file]")!;
+        fireEvent.change(input, { target: { files: [step] } });
+        await userEvent.click(importButton());
+        expect(mocks.importRobot.mock.calls[0].slice(0, 2)).toEqual([
+            { step },
+            asked
+        ]);
+        // One for each corner toasts can be in, which jsdom can't hide
+        const [open] = await screen.findAllByRole("button", { name: "Open" });
+        await userEvent.click(open);
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: "/aster/$designId",
+            params: { designId: "new" }
+        });
+        expect(mocks.apiPost).not.toHaveBeenCalled();
+    });
+
+    it("makes one of an assembly in Onshape, by its tab's link", async () => {
+        mocks.importRobot.mockResolvedValue("new");
+        await choose("Onshape");
+        const link = screen.getByLabelText("Link to the assembly");
+        await userEvent.type(link, "https://cad.onshape.com/documents/d");
+        expect(importButton().disabled).toBe(true);
+        await userEvent.type(link, "/w/ws/e/el");
+        await userEvent.click(importButton());
+        const onshape = {
+            documentId: "d",
+            instanceType: "w",
+            instanceId: "ws",
+            elementId: "el"
+        };
+        expect(mocks.importRobot.mock.calls[0].slice(0, 2)).toEqual([
+            { onshape },
+            asked
+        ]);
+    });
+
+    it("says which still need cleaning up", () => {
+        const published = {
+            picture: "a",
+            parts: 3,
+            massGrams: 1,
+            isMassPartial: true,
+            units: "in" as const
+        };
+        renderList({
+            mine: [
+                robot("a", { published: { ...published, isImported: true } }),
+                robot("b", { published })
+            ],
+            examples: [],
+            library: [],
+            shared: []
+        });
+        expect(screen.getAllByText("Needs cleanup")).toHaveLength(1);
     });
 });
 

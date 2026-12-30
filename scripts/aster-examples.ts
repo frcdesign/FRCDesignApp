@@ -1,5 +1,5 @@
 /**
- * Builds Aster's example robots into `public/`, for the app to serve; see
+ * Builds Aster's example robots, and the parts its imports are built with, into `public/`, for the app to serve; see
  * docs/architecture/aster.md. Calls no Onshape.
  *
  *     npm run aster:examples
@@ -14,11 +14,12 @@ import {
     libraryPicturePath
 } from "../skill/src/assembly/library-robots.ts";
 import { Loader } from "../skill/src/assembly/load.ts";
-import { buildRobot } from "../skill/src/assembly/publish.ts";
+import { buildRobot } from "../skill/src/assembly/build-robot.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
+    LIBRARY_PATH,
     type DesignExample
 } from "../src/backend/features/aster/contract.ts";
 
@@ -55,12 +56,14 @@ const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
 async function build(id: string): Promise<DesignExample> {
     const { name, file, record } = all.find((each) => each.id === id)!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
-    const { files, manifest } = buildRobot(
+    const { files, manifest, source } = buildRobot(
         new Loader(await partLibrary(root, "examples")),
         join(root, file),
-        !record
+        { isChecked: !record }
     );
+    const sources = new Set(Object.values(source.files));
     for (const [hash, bytes] of files) {
+        if (sources.has(hash)) continue;
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
     return { id, name, record, manifest };
@@ -94,5 +97,9 @@ if (only) {
         }
     }
     writeFileSync(inPublic(EXAMPLES_PATH), JSON.stringify(examples));
+    writeFileSync(
+        inPublic(LIBRARY_PATH),
+        JSON.stringify(await partLibrary(root, "examples"))
+    );
     console.log(`Built ${examples.length} example robots`);
 }
