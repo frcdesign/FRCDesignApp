@@ -32,7 +32,9 @@ export function MethodLinks(props: MethodLinksProps): ReactNode {
                         title,
                         team:
                             robot.builtBy === undefined
-                                ? teamLabel(robot.team)
+                                ? robot.team
+                                    ? teamLabel(robot.team)
+                                    : robot.name
                                 : builtByLabel(robot.team, robot.builtBy),
                         season: String(robot.season)
                     })}
