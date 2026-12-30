@@ -12,6 +12,28 @@
       "Left Arm/Tube": -25
     }
   },
+  "linkages": {
+    "Right Arm Gas Spring": {
+      "joins": [
+        "Base/4138T525 Gas Spring 2.pin",
+        "Right Arm.spring"
+      ],
+      "solves": [
+        "Base/4138T525 Gas Spring",
+        "Base/4138T525 Gas Spring 2"
+      ]
+    },
+    "Left Arm Gas Spring": {
+      "joins": [
+        "Base/4138T525 Gas Spring 4.pin",
+        "Left Arm.spring"
+      ],
+      "solves": [
+        "Base/4138T525 Gas Spring 3",
+        "Base/4138T525 Gas Spring 4"
+      ]
+    }
+  },
   "parts": {
     "Base": {
       "assembly": "Climber Base.assembly.json"
@@ -28,8 +50,27 @@
         "axis": "y",
         "range": [
           0,
-          10
+          17
         ]
+      },
+      "connectors": {
+        "spring": {
+          "at": [
+            -0.62,
+            2.31815,
+            5.317
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
       }
     },
     "Right Arm": {
@@ -44,8 +85,27 @@
         "axis": "y",
         "range": [
           0,
-          10
+          17
         ]
+      },
+      "connectors": {
+        "spring": {
+          "at": [
+            -0.62,
+            -2.31815,
+            5.317
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
       }
     }
   }

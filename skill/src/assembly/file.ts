@@ -84,14 +84,27 @@ const place = {
                     "a range goes from 0 or less to 0 or more"
                 )
                 .optional(),
+            /** How far it can go while another part is in a range of its own, so the two don't hit. */
+            limits: z
+                .array(
+                    z.strictObject({
+                        while: z.strictObject({
+                            part: z.string(),
+                            range: z.tuple([z.number(), z.number()])
+                        }),
+                        range: z.tuple([z.number(), z.number()])
+                    })
+                )
+                .min(1)
+                .optional(),
             /** The part that takes it along, and how far it goes for each of that one's. */
             follows: z
                 .strictObject({ part: z.string(), ratio: z.number() })
                 .optional()
         })
         .refine(
-            ({ range, follows }) => !range || !follows,
-            "what it follows has the range"
+            ({ range, limits, follows }) => !(range || limits) || !follows,
+            "what it follows has the range and limits"
         )
         .optional(),
     /** For a gearbox: how many times what drives it turns for each turn of its output. */
