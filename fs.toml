@@ -369,6 +369,13 @@ folder = "spacers"
 definition = "spacerTables.ts"
 frontend = "frcdesignlib-spacers"
 
+# Custom spacers, the Custom vendor's: a round spacer of any size, with a round, hex or spline bore
+[parts.customSpacers]
+title = "Custom Spacers"
+folder = "customSpacers"
+definition = "customSpacerTables.ts"
+frontend = "frcdesignlib-spacers"
+
 # FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, each
 # one simplified part
 [parts.electronics]

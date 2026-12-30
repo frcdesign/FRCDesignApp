@@ -1,11 +1,13 @@
-/** What the spacers part set offers, and each part built offline as `fs render` builds it: one solid its store's size, its holes marked. */
+/** What the spacers and custom spacers part sets offer, and each part built offline as `fs render` builds it: one solid its store's size, its holes marked. */
 
 import { beforeAll, describe, expect, it } from "vitest";
+import * as CUSTOM from "../../../featurescripts/customSpacers/customSpacerTables.ts";
 import { type Part, RECORDS, STUDIOS } from "../../../featurescripts/spacers/spacerTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { inputShows, shows } from "../../src/cli/configured-studios.ts";
 import { metadata } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
+import { FeatureError } from "../../src/cli/render-part.ts";
 import { loadStore } from "../../src/cli/stores.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { toPlain } from "../../src/eval/geometry.ts";
@@ -98,5 +100,54 @@ describe("spacers", () => {
         const ids = new Set(holes.map((attribute) => JSON.stringify(attribute!.attributeId)));
         expect(ids.size).toBe(threadDepth === undefined ? 1 : 2);
         expect(holes.every((attribute) => attribute!.isTappedHole === (name === "standoff"))).toBe(true);
+    });
+});
+
+describe("custom spacers", () => {
+    let evaluator: Evaluator;
+    let studio: StudioRef;
+
+    beforeAll(async () => {
+        const config = loadConfig(nodeFiles, process.cwd());
+        await loadGeometryKernel();
+        evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
+        studio = (await partSetStudios(config, "customSpacers"))[0]!;
+    }, 60_000);
+
+    it("is a configuration Onshape takes", () => {
+        expect(CUSTOM.STUDIOS.customSpacer!.problems()).toEqual([]);
+    });
+
+    it.each(CUSTOM.RECORDS.customSpacer!.filter(({ values }) => values.material === "PLA"))("$name is one solid the size typed in", (record) => {
+        for (const fit of ["FREE", "CLOSE", "NONE"]) {
+            const model = build(evaluator, studio, configuration(studio.studio, { ...record.values, outside: "2 in", length: "0.7 in", fit }));
+            const bodies = model.parts();
+            expect(bodies).toHaveLength(1);
+            const solid = bodies[0]!.shape!.solid!;
+            const [lo, hi] = model.solids.bounds([solid]);
+            [2, 2, 0.7].forEach((size, i) => expect((hi[i]! - lo[i]!) / 0.0254).toBeCloseTo(size, 3));
+            expect(model.solids.holds(solid, [0, 0, 0.005], 1e-7)).toBe(false);
+            const { parts } = metadata(model) as { parts: Record<string, any>[] };
+            expect(parts[0]).toMatchObject({ name: record.name, vendor: "Custom", material: "PLA" });
+            model.solids.dispose();
+        }
+    }, 60_000);
+
+    it.each<[string, Record<string, string>, string, string[]]>([
+        ["a bore past its outside", { boreType: "ROUND", boreDiameter: "1 in" }, "Bore is bigger than the spacer, shrink it or widen the outside.", ["boreDiameter", "outside"]],
+        ["a spline past its outside", { boreType: "MAX_SPLINE" }, "Bore is bigger than the spacer, shrink it or widen the outside.", ["boreType", "outside"]],
+        ["a hex whose corners reach its outside", { outside: "0.58 in" }, "Bore is bigger than the spacer, shrink it or widen the outside.", ["boreType", "outside"]],
+        ["a spline with too much clearance", { boreType: "SPLINE_XS", fit: "CUSTOM", fitClearance: "0.05 in" }, "Clearance is too large for this spline.", ["fitClearance"]],
+        ["an unknown color", { color: "puce" }, "Unknown color, enter a hex code like 4DD188.", ["color"]]
+    ])("says why it can't make %s", (_, choices, message, parameters) => {
+        try {
+            build(evaluator, studio, configuration(studio.studio, choices));
+        } catch (caught) {
+            if (!(caught instanceof FeatureError)) throw caught;
+            expect(caught.status).toMatchObject({ message, parameters });
+            expect(caught.mesh!.highlights!.primitives.length).toBeGreaterThan(0);
+            return;
+        }
+        throw new Error("it was made");
     });
 });

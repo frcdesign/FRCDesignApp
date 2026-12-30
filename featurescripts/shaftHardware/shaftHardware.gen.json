@@ -66,6 +66,211 @@
         }
       ]
     },
+    "adapter": {
+      "name": "Shaft adapter",
+      "feature": "libraryShaftAdapter",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "SPLINE_XS"
+          },
+          "name": "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1118",
+          "material": "Steel",
+          "url": "https://wcproducts.com/products/wcp-1118"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "KEY_8MM"
+          },
+          "name": "8mm Keyed to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0794",
+          "material": "Steel",
+          "url": "https://wcproducts.com/products/wcp-0794"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_3_8"
+          },
+          "name": "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0063",
+          "material": "Steel",
+          "url": "https://wcproducts.com/products/wcp-0063"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "SPLINE_XS",
+            "length": "IN_1_2"
+          },
+          "name": "8mm SplineXS to 1/2\" Hex Adapter (1/2\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5687_short",
+          "material": "Steel",
+          "url": "https://andymark.com/products/kraken-spline-1-2-in-hex-shaft-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "SPLINE_XS",
+            "length": "IN_1"
+          },
+          "name": "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5687_long",
+          "material": "Steel",
+          "url": "https://andymark.com/products/kraken-spline-1-2-in-hex-shaft-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "KEY_8MM",
+            "length": "IN_1_2"
+          },
+          "name": "8mm Keyed to 1/2\" Hex Adapter (1/2\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-0588_short",
+          "material": "Steel",
+          "url": "https://andymark.com/products/8-mm-to-1-2-in-hex-shaft-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "KEY_8MM",
+            "length": "IN_1"
+          },
+          "name": "8mm Keyed to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-0588_long",
+          "material": "Steel",
+          "url": "https://andymark.com/products/8-mm-to-1-2-in-hex-shaft-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "FALCON",
+            "length": "IN_1_2"
+          },
+          "name": "Falcon Spline to 1/2\" Hex Adapter (1/2\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4187_short",
+          "material": "Steel",
+          "url": "https://andymark.com/products/falcon-500-spline-to-1-2-in-hex-shaft-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "FALCON",
+            "length": "IN_1"
+          },
+          "name": "Falcon Spline to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4187",
+          "material": "Steel",
+          "url": "https://andymark.com/products/falcon-500-spline-to-1-2-in-hex-shaft-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX_3_8",
+            "length": "IN_1_2"
+          },
+          "name": "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3832_short",
+          "material": "Steel",
+          "url": "https://andymark.com/products/0-500-in-hex-to-0-375-in-hex-adapter"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX_3_8",
+            "length": "IN_1"
+          },
+          "name": "3/8\" Hex to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3832_long",
+          "material": "Steel",
+          "url": "https://andymark.com/products/0-500-in-hex-to-0-375-in-hex-adapter"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "SPLINE_XS"
+          },
+          "name": "8mm SplineXS to 1/2\" Hex Adapter (20mm WD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-4484",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/rev-21-4484/"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "KEY_8MM"
+          },
+          "name": "8mm Keyed to 1/2\" Hex Adapter (20mm WD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1879",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/rev-21-1879/"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "bore": "SPLINE_XS"
+          },
+          "name": "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0130",
+          "material": "Stainless Steel",
+          "url": "https://www.thethriftybot.com/products/qty-4-kraken-spline-to-1-2-hex-adapter"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "bore": "KEY_8MM"
+          },
+          "name": "8mm Keyed to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0044",
+          "material": "Stainless Steel",
+          "url": "https://www.thethriftybot.com/products/qty-4-8mm-to-1-2-hex-adapter"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "bore": "FALCON"
+          },
+          "name": "Falcon Spline to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0043",
+          "material": "Stainless Steel",
+          "url": "https://www.thethriftybot.com/products/qty-4-spline-to-1-2-hex-adapter"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "bore": "HEX_7MM"
+          },
+          "name": "7mm Hex to 1/2\" Hex Adapter (1\" WD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0439",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/7mm-to-1-2-hex-aluminum-adapter"
+        }
+      ]
+    },
     "collar": {
       "name": "Shaft collar",
       "feature": "libraryShaftCollar",
@@ -131,6 +336,18 @@
     {
       "id": "WCP",
       "name": "WCP"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
     }
   ]
 }

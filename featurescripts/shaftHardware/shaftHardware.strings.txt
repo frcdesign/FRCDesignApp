@@ -24,6 +24,16 @@ Dialog
     Diameter: 1/2 in | 3/8 in
     Length: 1-3/4 in | 2-1/4 in | 2-3/4 in
 
+Shaft adapter
+=============
+An adapter from a motor's or smaller shaft to a 1/2 in hex.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Bore: SplineXS | 8 mm keyed | Falcon spline | 3/8 in hex | 7 mm hex
+    Length: 1/2 in | 20 mm | 1 in
+
 Shaft collar
 ============
 A shaft collar.

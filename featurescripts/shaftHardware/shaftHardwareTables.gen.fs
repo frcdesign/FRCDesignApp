@@ -105,6 +105,30 @@ export enum StubShaftLength
     IN_2_3_4
 }
 
+export enum AdapterBore
+{
+    annotation { "Name" : "SplineXS" }
+    SPLINE_XS,
+    annotation { "Name" : "8 mm keyed" }
+    KEY_8MM,
+    annotation { "Name" : "Falcon spline" }
+    FALCON,
+    annotation { "Name" : "3/8 in hex" }
+    HEX_3_8,
+    annotation { "Name" : "7 mm hex" }
+    HEX_7MM
+}
+
+export enum AdapterLength
+{
+    annotation { "Name" : "1/2 in" }
+    IN_1_2,
+    annotation { "Name" : "20 mm" }
+    MM_20,
+    annotation { "Name" : "1 in" }
+    IN_1
+}
+
 export enum CollarBore
 {
     annotation { "Name" : "HXL" }
@@ -320,6 +344,61 @@ export const STUB_SHAFTS = {
             StubShaftLength.IN_1_3_4 : { "diameter" : 0.374 * inch, "shoulderDiameter" : 0.4528 * inch, "shoulderWidth" : 0.0313 * inch, "grooveDiameter" : 0.352 * inch, "grooveWidth" : 0.03 * inch, "ringDiameter" : 0.4172 * inch, "ringWidth" : 0.025 * inch, "flats" : 0.3125 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 1.2462000000000002 * inch, "top" : 1.4062000000000001 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2502", "name" : "1-3/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2502" },
             StubShaftLength.IN_2_1_4 : { "diameter" : 0.374 * inch, "shoulderDiameter" : 0.4528 * inch, "shoulderWidth" : 0.0313 * inch, "grooveDiameter" : 0.352 * inch, "grooveWidth" : 0.03 * inch, "ringDiameter" : 0.4172 * inch, "ringWidth" : 0.025 * inch, "flats" : 0.3125 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 1.7462000000000002 * inch, "top" : 1.9062000000000001 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2503", "name" : "2-1/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2503" },
             StubShaftLength.IN_2_3_4 : { "diameter" : 0.374 * inch, "shoulderDiameter" : 0.4528 * inch, "shoulderWidth" : 0.0313 * inch, "grooveDiameter" : 0.352 * inch, "grooveWidth" : 0.03 * inch, "ringDiameter" : 0.4172 * inch, "ringWidth" : 0.025 * inch, "flats" : 0.3125 * inch, "headDiameter" : 0.6299 * inch, "headWidth" : 0.3438 * inch, "span" : 2.2462 * inch, "top" : 2.4062 * inch, "nutWidth" : 0.377 * inch, "nutDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2504", "name" : "2-3/4\" L x 3/8\" OD Stub Shaft (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2504" }
+        }
+    }
+};
+
+/** The shaft adapters each vendor sells, by the adapter feature's parameters in order. */
+export const SHAFT_ADAPTERS = {
+    ShaftHardwareVendor.WCP : {
+        AdapterBore.SPLINE_XS : {
+            AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-1118", "name" : "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-1118" }
+        },
+        AdapterBore.KEY_8MM : {
+            AdapterLength.IN_1 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-0794", "name" : "8mm Keyed to 1/2\" Hex Adapter (1\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-0794" }
+        },
+        AdapterBore.HEX_3_8 : {
+            AdapterLength.IN_1_2 : { "bore" : 0.376 * inch, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-0063", "name" : "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-0063" }
+        }
+    },
+    ShaftHardwareVendor.ANDYMARK : {
+        AdapterBore.SPLINE_XS : {
+            AdapterLength.IN_1_2 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/kraken-spline-1-2-in-hex-shaft-adapter", "name" : "8mm SplineXS to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "AndyMark", "partNumber" : "am-5687_short" },
+            AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/kraken-spline-1-2-in-hex-shaft-adapter", "name" : "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)", "vendor" : "AndyMark", "partNumber" : "am-5687_long" }
+        },
+        AdapterBore.KEY_8MM : {
+            AdapterLength.IN_1_2 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/8-mm-to-1-2-in-hex-shaft-adapter", "name" : "8mm Keyed to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "AndyMark", "partNumber" : "am-0588_short" },
+            AdapterLength.IN_1 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/8-mm-to-1-2-in-hex-shaft-adapter", "name" : "8mm Keyed to 1/2\" Hex Adapter (1\" WD)", "vendor" : "AndyMark", "partNumber" : "am-0588_long" }
+        },
+        AdapterBore.FALCON : {
+            AdapterLength.IN_1_2 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/falcon-500-spline-to-1-2-in-hex-shaft-adapter", "name" : "Falcon Spline to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "AndyMark", "partNumber" : "am-4187_short" },
+            AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/falcon-500-spline-to-1-2-in-hex-shaft-adapter", "name" : "Falcon Spline to 1/2\" Hex Adapter (1\" WD)", "vendor" : "AndyMark", "partNumber" : "am-4187" }
+        },
+        AdapterBore.HEX_3_8 : {
+            AdapterLength.IN_1_2 : { "bore" : 0.376 * inch, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/0-500-in-hex-to-0-375-in-hex-adapter", "name" : "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "AndyMark", "partNumber" : "am-3832_short" },
+            AdapterLength.IN_1 : { "bore" : 0.376 * inch, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://andymark.com/products/0-500-in-hex-to-0-375-in-hex-adapter", "name" : "3/8\" Hex to 1/2\" Hex Adapter (1\" WD)", "vendor" : "AndyMark", "partNumber" : "am-3832_long" }
+        }
+    },
+    ShaftHardwareVendor.REV : {
+        AdapterBore.SPLINE_XS : {
+            AdapterLength.MM_20 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 20 * millimeter, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.revrobotics.com/rev-21-4484/", "name" : "8mm SplineXS to 1/2\" Hex Adapter (20mm WD)", "vendor" : "REV Robotics", "partNumber" : "REV-21-4484" }
+        },
+        AdapterBore.KEY_8MM : {
+            AdapterLength.MM_20 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 20 * millimeter, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.revrobotics.com/rev-21-1879/", "name" : "8mm Keyed to 1/2\" Hex Adapter (20mm WD)", "vendor" : "REV Robotics", "partNumber" : "REV-21-1879" }
+        }
+    },
+    ShaftHardwareVendor.THRIFTYBOT : {
+        AdapterBore.SPLINE_XS : {
+            AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STAINLESS_STEEL", "url" : "https://www.thethriftybot.com/products/qty-4-kraken-spline-to-1-2-hex-adapter", "name" : "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0130" }
+        },
+        AdapterBore.KEY_8MM : {
+            AdapterLength.IN_1 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STAINLESS_STEEL", "url" : "https://www.thethriftybot.com/products/qty-4-8mm-to-1-2-hex-adapter", "name" : "8mm Keyed to 1/2\" Hex Adapter (1\" WD)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0044" }
+        },
+        AdapterBore.FALCON : {
+            AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STAINLESS_STEEL", "url" : "https://www.thethriftybot.com/products/qty-4-spline-to-1-2-hex-adapter", "name" : "Falcon Spline to 1/2\" Hex Adapter (1\" WD)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0043" }
+        },
+        AdapterBore.HEX_7MM : {
+            AdapterLength.IN_1 : { "bore" : 0.28 * inch, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/7mm-to-1-2-hex-aluminum-adapter", "name" : "7mm Hex to 1/2\" Hex Adapter (1\" WD)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0439" }
         }
     }
 };

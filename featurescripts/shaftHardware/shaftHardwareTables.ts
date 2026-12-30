@@ -62,6 +62,14 @@ export const StubShaftLength = new Enum("StubShaftLength", ["IN_1_3_4", "IN_2_1_
     IN_2_1_4: "2-1/4 in",
     IN_2_3_4: "2-3/4 in"
 });
+export const AdapterBore = new Enum("AdapterBore", ["SPLINE_XS", "KEY_8MM", "FALCON", "HEX_3_8", "HEX_7MM"], {
+    SPLINE_XS: "SplineXS",
+    KEY_8MM: "8 mm keyed",
+    FALCON: "Falcon spline",
+    HEX_3_8: "3/8 in hex",
+    HEX_7MM: "7 mm hex"
+});
+export const AdapterLength = new Enum("AdapterLength", ["IN_1_2", "MM_20", "IN_1"], { IN_1_2: "1/2 in", MM_20: "20 mm", IN_1: "1 in" });
 export const CollarBore = new Enum("CollarBore", ["HXL"], { HXL: "HXL" });
 export const CollarOutside = new Enum("CollarOutside", ["OD_2", "OD_2_1_2"], { OD_2: "2 in", OD_2_1_2: "2-1/2 in" });
 export const SpacerBore = new Enum("SpacerBore", ["HEX_1_2", "HEX_3_8", "ROUND_8MM", "SPLINE_XS", "MAX_SPLINE", "HXL"], {
@@ -111,7 +119,7 @@ export const ShaftBlockType = new Enum("ShaftBlockType", ["MOTION_BLOCK", "TUBE_
 });
 export const ShaftBlockBore = new Enum("ShaftBlockBore", ["HXL"], { HXL: "HXL" });
 
-export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC" | "ACETAL" | "POLYCARBONATE" | "STAINLESS_STEEL";
+export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC" | "ACETAL" | "POLYCARBONATE" | "STAINLESS_STEEL" | "STEEL";
 /** `core/robotProperties.fs`'s names. */
 const MATERIAL_NAMES: Record<Material, string> = {
     ALUMINUM: "Aluminum - 6061",
@@ -119,7 +127,8 @@ const MATERIAL_NAMES: Record<Material, string> = {
     SLS_PLASTIC: "Plastic - SLS",
     ACETAL: "Acetal",
     POLYCARBONATE: "Polycarbonate",
-    STAINLESS_STEEL: "Stainless Steel"
+    STAINLESS_STEEL: "Stainless Steel",
+    STEEL: "Steel"
 };
 
 /** #10 holes along a part's axis: the diameter of the circle they're on, and where on it, in degrees. */
@@ -379,6 +388,53 @@ const STUB_SHAFTS = table(
         ])
     )
 );
+
+type AdapterBoreId = "SPLINE_XS" | "KEY_8MM" | "FALCON" | "HEX_3_8" | "HEX_7MM";
+const ADAPTER_BORES: Record<AdapterBoreId, [name: string, dimensions: Record<string, number>]> = {
+    SPLINE_XS: ["8mm SplineXS", {}],
+    // WCP's 8 mm keyed pulleys'
+    KEY_8MM: ["8mm Keyed", { bore: 8.04 / 25.4, keyWidth: 2 / 25.4, keyHeight: 5.02 / 25.4 }], // TODO: assumed
+    FALCON: ["Falcon Spline", {}],
+    // AndyMark's page
+    HEX_3_8: ['3/8" Hex', { bore: 0.376 }],
+    HEX_7MM: ["7mm Hex", { bore: 0.28 }] // TODO: assumed
+};
+const ADAPTER_LENGTHS: Record<string, [string, number]> = { IN_1_2: ['1/2"', 1 / 2], MM_20: ["20mm", 20 / 25.4], IN_1: ['1"', 1] };
+
+/** What turns a motor's or smaller shaft into a 1/2 in hex: 0.499 in across its flats, its corners rounded to 13.75 mm. */
+function adapter(vendor: string, bore: AdapterBoreId, length: string, partNumber: string, material: Material): [Key, Part] {
+    const [boreName, dimensions] = ADAPTER_BORES[bore];
+    const [lengthName, inches] = ADAPTER_LENGTHS[length]!;
+    return [
+        [vendor, bore, length],
+        {
+            partNumber,
+            name: `${boreName} to 1/2" Hex Adapter (${lengthName} WD)`,
+            material,
+            dimensions: { ...dimensions, outside: 0.499, roundedDiameter: 13.75 / 25.4, length: inches }
+        }
+    ];
+}
+
+const ADAPTERS = table([
+    adapter("WCP", "SPLINE_XS", "IN_1", "WCP-1118", "STEEL"), // TODO: assumed steel, as WCP-0063 is
+    adapter("WCP", "KEY_8MM", "IN_1", "WCP-0794", "STEEL"), // TODO: assumed steel, as WCP-0063 is
+    adapter("WCP", "HEX_3_8", "IN_1_2", "WCP-0063", "STEEL"),
+    adapter("ANDYMARK", "SPLINE_XS", "IN_1_2", "am-5687_short", "STEEL"),
+    adapter("ANDYMARK", "SPLINE_XS", "IN_1", "am-5687_long", "STEEL"),
+    adapter("ANDYMARK", "KEY_8MM", "IN_1_2", "am-0588_short", "STEEL"),
+    adapter("ANDYMARK", "KEY_8MM", "IN_1", "am-0588_long", "STEEL"),
+    adapter("ANDYMARK", "FALCON", "IN_1_2", "am-4187_short", "STEEL"),
+    adapter("ANDYMARK", "FALCON", "IN_1", "am-4187", "STEEL"),
+    adapter("ANDYMARK", "HEX_3_8", "IN_1_2", "am-3832_short", "STEEL"),
+    adapter("ANDYMARK", "HEX_3_8", "IN_1", "am-3832_long", "STEEL"),
+    adapter("REV", "SPLINE_XS", "MM_20", "REV-21-4484", "ALUMINUM"),
+    adapter("REV", "KEY_8MM", "MM_20", "REV-21-1879", "ALUMINUM"),
+    adapter("THRIFTYBOT", "SPLINE_XS", "IN_1", "TTB-0130", "STAINLESS_STEEL"),
+    adapter("THRIFTYBOT", "KEY_8MM", "IN_1", "TTB-0044", "STAINLESS_STEEL"),
+    adapter("THRIFTYBOT", "FALCON", "IN_1", "TTB-0043", "STAINLESS_STEEL"),
+    adapter("THRIFTYBOT", "HEX_7MM", "IN_1", "TTB-0439", "ALUMINUM")
+]);
 
 /** A split clamping collar: two halves, held together by a #10 screw each side (Web-WCP-2207.pdf, Web-WCP-2208.pdf). */
 function collar(partNumber: string, od: string, outside: number, screwSpacing: number, holes: Holes): Part {
@@ -692,6 +748,16 @@ const SPECS: Record<string, StudioSpec> = {
             length: ["Length", StubShaftLength, "IN_1_3_4"]
         }
     },
+    adapter: {
+        feature: "libraryShaftAdapter",
+        tab: "Shaft adapter",
+        parts: ADAPTERS,
+        inputs: {
+            vendor: VENDOR_INPUT,
+            bore: ["Bore", AdapterBore, "SPLINE_XS"],
+            length: ["Length", AdapterLength, "IN_1"]
+        }
+    },
     collar: {
         feature: "libraryShaftCollar",
         tab: "Shaft collar",
@@ -780,7 +846,7 @@ export function studiosNamed(names: readonly string[]): { studios: typeof ALL_ST
     };
 }
 
-export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "collar", "block"]);
+export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "adapter", "collar", "block"]);
 
 // Where each studio was last released: `fs release shaftHardware` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -791,7 +857,7 @@ const holesFields = ({ circle, angles, tapped }: Holes): string =>
     `{ "circle" : ${inch(circle)}, "angles" : [${angles.join(", ")}], "tapped" : ${tapped} }`;
 
 /** Lengths given in millimeters, which stay in them. */
-const METRIC = [1.5, 8.4, 15, 35];
+const METRIC = [1.5, 2, 5.02, 8.04, 8.4, 13.75, 15, 20, 35];
 
 function lengthOf(value: number): string {
     const metric = METRIC.find((each) => each / 25.4 === value);
@@ -832,6 +898,8 @@ export const CONTENTS = [
     HubHoles,
     StubShaftDiameter,
     StubShaftLength,
+    AdapterBore,
+    AdapterLength,
     CollarBore,
     CollarOutside,
     SpacerBore,
@@ -841,6 +909,7 @@ export const CONTENTS = [
     ShaftBlockBore,
     partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub", HUBS),
     partsTable("STUB_SHAFTS", "The stub shafts each vendor sells, by the stub shaft feature's parameters in order.", "stubShaft"),
+    partsTable("SHAFT_ADAPTERS", "The shaft adapters each vendor sells, by the adapter feature's parameters in order.", "adapter"),
     partsTable("SHAFT_COLLARS", "The shaft collars each vendor sells, by the collar feature's parameters in order.", "collar"),
     partsTable("SHAFT_SPACERS", "The shaft spacers each vendor sells, by the spacer feature's parameters in order.", "spacer"),
     partsTable("SHAFT_BLOCKS", "The shaft blocks each vendor sells, by the block feature's parameters in order.", "block")

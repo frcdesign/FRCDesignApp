@@ -54,7 +54,7 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
 };
 
 /** How far along Z each studio's parts are bored through and nothing else, in inches: a stub hub's bore is its bearings'. */
-const BORED_AT: Record<string, number> = { hub: -0.2, rollerHub: -0.2, stubHub: -0.75, stubShaft: 0.5, collar: 0, spacer: 0, block: 0.2 };
+const BORED_AT: Record<string, number> = { hub: -0.2, rollerHub: -0.2, stubHub: -0.75, stubShaft: 0.5, adapter: 0, collar: 0, spacer: 0, block: 0.2 };
 
 /** Plain spacers' sizes, from their stores' pages. */
 const plain = (numbers: readonly string[], bore: number, outside: number, widths: readonly number[]) =>
@@ -70,7 +70,19 @@ const SPLINE_SPACERS = {
     ...plain(counted("WCP-", 1403, 3), 0, 0.625, WCP_WIDTHS.slice(1)),
     ...plain(counted("REV-21-", 2540, 4), 0, 1.5, WCP_WIDTHS.slice(1))
 };
-Object.assign(DRAWN, SPLINE_SPACERS, {
+/** Adapters to 1/2 in hex, 13.75 mm across their rounded corners, by their lengths and their hex bores' widths. */
+const adapters = (lengths: Record<string, number>, bore = 0) =>
+    Object.fromEntries(
+        Object.entries(lengths).map(([number, length]) => [number, [[13.75 / 25.4, 0.499, length], bore, 0, 0]])
+    ) as typeof DRAWN;
+/** Splined and keyed, so only their sizes are compared. */
+const SPLINE_ADAPTERS = adapters({
+    ...{ "WCP-1118": 1, "WCP-0794": 1, "REV-21-4484": 20 / 25.4, "REV-21-1879": 20 / 25.4, "TTB-0130": 1, "TTB-0044": 1, "TTB-0043": 1 },
+    ...{ "am-5687_short": 0.5, "am-5687_long": 1, "am-0588_short": 0.5, "am-0588_long": 1, "am-4187_short": 0.5, "am-4187": 1 }
+});
+Object.assign(DRAWN, SPLINE_SPACERS, SPLINE_ADAPTERS, {
+    ...adapters({ "WCP-0063": 0.5, "am-3832_short": 0.5, "am-3832_long": 1 }, 0.376),
+    ...adapters({ "TTB-0439": 1 }, 0.28),
     ...plain(counted("WCP-", 786, 7), 0.51, 0.75, WCP_WIDTHS),
     ...plain(counted("WCP-", 955, 7), 0.385, 0.625, WCP_WIDTHS),
     ...plain(counted("REV-21-", 2003, 4), 0.51, 0.72, WCP_WIDTHS.slice(1)),
@@ -81,8 +93,11 @@ Object.assign(DRAWN, SPLINE_SPACERS, {
     ...plain(["REV-21-4483"], 8.4 / 25.4, 15 / 25.4, [1.5 / 25.4]),
     ...plain(["REV-21-2078"], 8.4 / 25.4, 0.56, [1 / 8])
 });
-/** What REV's pages say theirs weigh, in grams. */
-const REV_WEIGHTS: Record<string, number> = { "REV-21-2006": 1.9, "REV-21-2543": 5.3 };
+/** What their stores' pages say some weigh, in grams. */
+const WEIGHTS: Record<string, number> = {
+    ...{ "REV-21-2006": 1.9, "REV-21-2543": 5.3 },
+    ...{ "am-3832_short": 5.67, "am-3832_long": 11.34, "TTB-0044": 15.9, "TTB-0130": 18.1, "TTB-0043": 18.6, "TTB-0439": 6.39 }
+};
 
 const PARTS = Object.entries(RECORDS).flatMap(([studio, records]) =>
     records.values().map((record) => [record.part.partNumber, studio, record] as const)
@@ -158,18 +173,17 @@ describe("shaft hardware", () => {
         const [lo, hi] = model.solids.bounds([solid]);
         size.forEach((length, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(length, 3));
 
-
         const { parts } = metadata(model) as { parts: Record<string, any>[] };
-        if (partNumber in REV_WEIGHTS) expect(Math.abs((parts[0]!.mass * 1000) / REV_WEIGHTS[partNumber]! - 1)).toBeLessThan(0.15);
+        if (partNumber in WEIGHTS) expect(Math.abs((parts[0]!.mass * 1000) / WEIGHTS[partNumber]! - 1)).toBeLessThan(0.15);
 
         // Empty just inside its bore's side, and solid just outside: across an HXL's flats is along Y, but the tube mount's
         const boredAt = BORED_AT[record.values.hubType === "STUB_ROLLER" ? "stubHub" : name]!;
         const beside = (distance: number): boolean => {
             const across = bore / 2 + distance;
-            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL || name === "spacer" ? [0, across, boredAt] : [across, 0, boredAt];
+            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL || ["spacer", "adapter"].includes(name) ? [0, across, boredAt] : [across, 0, boredAt];
             return model.solids.holds(solid, at.map((each) => each * INCH) as [number, number, number], 1e-7);
         };
-        if (!(partNumber in SPLINE_SPACERS)) expect([beside(-0.001), beside(0.001)]).toEqual([false, true]);
+        if (!(partNumber in SPLINE_SPACERS || partNumber in SPLINE_ADAPTERS)) expect([beside(-0.001), beside(0.001)]).toEqual([false, true]);
 
         const { name: title, vendor, material } = record.manifest();
         expect(parts[0]).toMatchObject({ name: title, vendor, material, partNumber });

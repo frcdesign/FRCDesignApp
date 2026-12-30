@@ -10,6 +10,8 @@ import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
+// Keyed bores' and the Falcon's spline's outlines
+import(path : "pulleys/pulleyBody.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 import(path : "released/shaft/robotShaftCommon.fs", version : "");
@@ -78,6 +80,38 @@ export const libraryStubShaft = defineFeature(function(context is Context, id is
         const body = buildStubShaft(context, id + "shaft", shaft);
         addEndConnectors(context, id, body, 0 * meter, -shaft.headWidth, shaft.top);
         finishPart(context, id, body, shaft);
+    });
+
+annotation { "Feature Type Name" : "Shaft adapter",
+        "Feature Type Description" : "An adapter from a motor's or smaller shaft to a 1/2 in hex." ~ CREDIT }
+export const libraryShaftAdapter = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is ShaftHardwareVendor;
+
+        annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.bore is AdapterBore;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.length is AdapterLength;
+    }
+    {
+        const chosen = chosenPart(SHAFT_ADAPTERS, definition, ["vendor", "bore", "length"]);
+        const adapter = chosen.made;
+        // A rounded hex bore's tool is a rounded hex
+        const body = boreTool(context, id + "adapter", {
+                        "shape" : BoreShape.HEX,
+                        "across" : adapter.outside,
+                        "clearance" : 0 * meter,
+                        "roundedDiameter" : adapter.roundedDiameter,
+                        "depth" : adapter.length / 2,
+                        "parameters" : [],
+                        "chamferParameters" : []
+                    } as Bore, XY_PLANE);
+        subtract(context, id + "cut", body, boreTool(context, id + "bore", adapterBore(chosen.definition.bore, adapter), XY_PLANE));
+        addEndConnectors(context, id, body, 0 * meter, -adapter.length / 2, adapter.length / 2);
+        finishPart(context, id, body, adapter);
     });
 
 annotation { "Feature Type Name" : "Shaft collar",
@@ -210,9 +244,10 @@ function finishPart(context is Context, id is Id, body is Query, part is map)
                 "SLS_PLASTIC" : SLS_PLASTIC,
                 "ACETAL" : ACETAL,
                 "POLYCARBONATE" : POLYCARBONATE,
-                "STAINLESS_STEEL" : STAINLESS_STEEL
+                "STAINLESS_STEEL" : STAINLESS_STEEL,
+                "STEEL" : STEEL
             };
-    setPartProperties(context, body, part, partMaterial, part.material == "STAINLESS_STEEL" ? STEEL_GRAY : BLACK);
+    setPartProperties(context, body, part, partMaterial, isIn(part.material, ["STAINLESS_STEEL", "STEEL"]) ? STEEL_GRAY : BLACK);
 }
 
 /**
@@ -766,6 +801,28 @@ function spacerBore(bore is SpacerBore, spacer is map) returns Bore
                 SpacerBore.ROUND_8MM : { "shape" : BoreShape.ROUND, "across" : spacer.bore, "clearance" : 0 * meter }
             } ?? { "shape" : BoreShape.HEX, "across" : spacer.bore, "clearance" : 0 * meter };
     return mergeMaps(own, { "parameters" : ["bore"], "chamferParameters" : [] }) as Bore;
+}
+
+/** An adapter's bore, a hex's flats lined up with its outside's. */
+function adapterBore(bore is AdapterBore, adapter is map) returns Bore
+{
+    if (bore == AdapterBore.SPLINE_XS)
+    {
+        return spacerBore(SpacerBore.SPLINE_XS, adapter);
+    }
+    const isHex = bore == AdapterBore.HEX_3_8 || bore == AdapterBore.HEX_7MM;
+    const outline = switch (bore) {
+                AdapterBore.KEY_8MM : keyedOutline({ "diameter" : adapter.bore, "keyWidth" : adapter.keyWidth, "keyHeight" : adapter.keyHeight }),
+                AdapterBore.FALCON : falconOutline()
+            };
+    return {
+                "shape" : isHex ? BoreShape.HEX : BoreShape.ROUND,
+                "across" : adapter.bore ?? 0 * meter,
+                "clearance" : 0 * meter,
+                "outline" : outline,
+                "parameters" : ["bore"],
+                "chamferParameters" : []
+            } as Bore;
 }
 
 // TODO: assumed: REV's page doesn't give it
