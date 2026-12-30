@@ -145,8 +145,23 @@
         ]
     },
     "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module": {
-      "step": "step/simplified 16 Amp AC-DC 2x12 Position Terminal Block Distribution Module'.step",
-      "color": "#9aa5af"
+        "part": "electronics/terminalBlock",
+        "choices": {},
+        "at": [
+            -8.583662,
+            3.213583,
+            3.749961
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            0,
+            1,
+            0
+        ]
     },
     "Simplified PDH": {
         "part": "electronics/powerDistributionHub",
@@ -1342,7 +1357,7 @@
       ]
     },
     "Back Right Swerve": {
-      "part": "blockSwerves/sdsMk4i",
+      "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
         "steerMotor": "FALCON_500_V1_V2"
@@ -1354,7 +1369,7 @@
       ]
     },
     "Front Left Swerve": {
-      "part": "blockSwerves/sdsMk4i",
+      "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
         "steerMotor": "FALCON_500_V1_V2"
@@ -1376,7 +1391,7 @@
       ]
     },
     "Front Right Swerve": {
-      "part": "blockSwerves/sdsMk4i",
+      "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
         "steerMotor": "FALCON_500_V1_V2"
@@ -1398,7 +1413,7 @@
       ]
     },
     "Back Left Swerve": {
-      "part": "blockSwerves/sdsMk4i",
+      "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
         "steerMotor": "FALCON_500_V1_V2"
