@@ -1314,6 +1314,11 @@ describe("an AI agent", () => {
             expect(JSON.parse((await publishing).text)).toMatchObject({
                 result: { version: 2 }
             });
+            const counted = loggedEvents().filter(
+                ({ type }) => type === EventType.ASTER_AGENT_CHECK
+            );
+            expect(counted).toMatchObject([{ userId: "maker", teamId: TEAM }]);
+            expect(JSON.stringify(counted)).not.toContain("longer");
         });
 
         it("gives work to nobody's tab but its person's, and to one of theirs", async () => {
@@ -1346,6 +1351,9 @@ describe("an AI agent", () => {
                 isError: true,
                 text: "No such part"
             });
+            expect(loggedEvents().map(({ type }) => type)).not.toContain(
+                EventType.ASTER_AGENT_PARTS
+            );
         });
 
         it("publishes from a tab only for a job that asks it, while it's under way", async () => {

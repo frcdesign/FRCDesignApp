@@ -89,6 +89,8 @@ a robot or a proposal for one a design.
   it to is under way, and only what its person could.
 - One job goes to one tab. A tab that goes quiet loses it to another, and one that stops its tab twice isn't handed
   out again. One nobody took in ten minutes is dropped, so opening a robot later does nothing unexpected.
+- A check or a part lookup a tab did for an agent is counted by account and team, like any other use of Aster, and
+  never with what was asked, designed or found.
 - An agent publishes only what a tab has built and checked, and a check publishes nothing.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/aster-upload`, and nowhere else. There it does what whoever connected it
