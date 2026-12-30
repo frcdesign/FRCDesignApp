@@ -1,5 +1,5 @@
 /**
- * Chain tensioners, generated for FRCDesignApp: WCP's Spartan tensioners and the turnbuckles WCP, REV and The Thrifty
+ * Chain tensioners, generated for FRCDesignApp: WCP's Spartan tensioners and cam, and the turnbuckles WCP, REV and The Thrifty
  * Bot sell, each built from a few dimensions measured once off its vendor's STEP file (see tensioners.md).
  *
  * The studio asks Vendor, then Tensioner, offering only what that vendor sells (`LookupTable`).
@@ -15,12 +15,13 @@ import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
 export const TensionerVendor = vendorEnum("TensionerVendor", ["WCP", "REV", "THRIFTYBOT"]);
-export const TensionerType = new Enum("TensionerType", ["SPARTAN_25", "SPARTAN_35", "TURNBUCKLE_25", "MINI_TURNBUCKLE_25", "TURNBUCKLE_35"], {
+export const TensionerType = new Enum("TensionerType", ["SPARTAN_25", "SPARTAN_35", "TURNBUCKLE_25", "MINI_TURNBUCKLE_25", "TURNBUCKLE_35", "CAM"], {
     SPARTAN_25: "#25 Spartan",
     SPARTAN_35: "#35 Spartan",
     TURNBUCKLE_25: "#25 Turnbuckle",
     MINI_TURNBUCKLE_25: "#25 Mini Turnbuckle",
-    TURNBUCKLE_35: "#35 Turnbuckle"
+    TURNBUCKLE_35: "#35 Turnbuckle",
+    CAM: "Cam"
 });
 
 export type Material = "ALUMINUM" | "STEEL";
@@ -83,7 +84,57 @@ export interface Turnbuckle extends Common {
     pinDiameter: number;
 }
 
-export type Tensioner = Spartan | Turnbuckle;
+/**
+ * A cam, in inches about its screw's hole: a spiral of notches, each rounded into the next, that bears on what it pushes,
+ * with a hex to turn it by.
+ */
+export interface Cam extends Common {
+    kind: "cam";
+    thickness: number;
+    height: number;
+    hexFlats: number;
+    /** Each arc along its edge, [x, y, midpoint x, midpoint y], and a straight run from the last back to the first */
+    outline: readonly (readonly number[])[];
+}
+
+export type Tensioner = Spartan | Turnbuckle | Cam;
+
+type XY = readonly [number, number];
+const NOTCH_RADIUS = 0.0937;
+const TOOTH_RADIUS = 0.0313;
+
+/** The centers of WCP-0882's notches and teeth in turn, clockwise from its smallest radius to its largest. */
+const CAM_CENTERS: readonly XY[] = [
+    [-0.3435, 0.0004], [-0.2295, 0.0524], [-0.3385, 0.1124], [-0.2145, 0.1234], [-0.2975, 0.2174], [-0.1755, 0.1874], [-0.2245, 0.3024], [-0.1175,
+    0.2374], [-0.1285, 0.3624], [-0.0455, 0.2684], [-0.0205, 0.3904], [0.0325, 0.2774], [0.0925, 0.3874], [0.1125, 0.2644], [0.1995, 0.3534], [0.1865,
+    0.2294], [0.2935, 0.2934], [0.2505, 0.1764], [0.3695, 0.2114], [0.2995, 0.1084], [0.4245, 0.1134], [0.3315, 0.0304], [0.4535, 0.0054], [0.3445,
+    -0.0546], [0.4575, -0.1056], [0.3375, -0.1406], [0.4375, -0.2156], [0.3125, -0.2236], [0.3945, -0.3186], [0.2705, -0.3006], [0.3305,
+    -0.4106], [0.2135, -0.3676], [0.2505, -0.4876], [0.1425, -0.4226], [0.1555, -0.5476], [0.0635, -0.4636], [0.0525, -0.5876], [-0.0235,
+    -0.4886], [-0.0575, -0.6086], [-0.1135, -0.4976], [-0.1685, -0.6096], [-0.2045, -0.4896], [-0.2785, -0.5906], [-0.2935, -0.4666], [-0.3835,
+    -0.5536], [-0.3785, -0.4286], [-0.4815, -0.4986], [-0.4545, -0.3766], [-0.5685, -0.4276], [-0.4865, -0.3336]
+];
+
+/** The edge through each notch and tooth, which meet on the line between their centers. */
+function camOutline(centers: readonly XY[]): number[][] {
+    const radius = (index: number) => (index % 2 === 0 ? NOTCH_RADIUS : TOOTH_RADIUS);
+    const toward = ([x, y]: XY, [toX, toY]: XY, distance: number): XY => {
+        const scale = distance / Math.hypot(toX - x, toY - y);
+        return [x + (toX - x) * scale, y + (toY - y) * scale];
+    };
+    const last = centers.length - 1;
+    // The straight run touches the first notch on one side and the last tooth on the other
+    const [first, end] = [centers[0]!, centers[last]!];
+    const lean = Math.atan2(end[1] - first[1], end[0] - first[0]) - Math.asin((NOTCH_RADIUS + TOOTH_RADIUS) / Math.hypot(end[0] - first[0], end[1] - first[1]));
+    const across: XY = [-Math.sin(lean), Math.cos(lean)];
+    const meetings = centers.slice(1).map((center, index) => toward(centers[index]!, center, radius(index)));
+    const starts: XY[] = [[first[0] + across[0] * NOTCH_RADIUS, first[1] + across[1] * NOTCH_RADIUS], ...meetings];
+    const ends: XY[] = [...meetings, [end[0] - across[0] * TOOTH_RADIUS, end[1] - across[1] * TOOTH_RADIUS]];
+    const arcs = centers.map((center, index) => {
+        const [start, stop] = [starts[index]!, ends[index]!];
+        return [...stop, ...toward(center, [(start[0] + stop[0]) / 2, (start[1] + stop[1]) / 2], radius(index))];
+    });
+    return [[...starts[0]!], ...arcs].map((point) => point.map((value) => Number(value.toFixed(5))));
+}
 
 /** (vendor, type) */
 export type Key = readonly [string, string];
@@ -211,6 +262,21 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             tabThickness: 7.29,
             tabLength: 9.182,
             pinDiameter: 3.69
+        }
+    ],
+    [
+        ["WCP", "CAM"],
+        {
+            kind: "cam",
+            partNumber: "WCP-0882",
+            // From its STEP file's volume, in aluminum
+            grams: 6,
+            name: "WCP Cam",
+            material: "ALUMINUM", // TODO: assumed
+            thickness: 0.25,
+            height: 0.4375,
+            hexFlats: 0.375,
+            outline: camOutline(CAM_CENTERS)
         }
     ],
     [
@@ -353,10 +419,12 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 // FeatureScript
 
 function tensionerFields(key: Key, tensioner: Tensioner): string {
-    // Lengths, but for these
+    // Lengths, but for these, and a cam's plain inches
     const { kind, partNumber, name, material, grams, ...rest } = tensioner;
     const dimensions = Object.entries(rest).map(([field, value]): [string, string] => {
         if (typeof value === "string") return [field, string(value)];
+        if (typeof value === "object") return [field, `[${value.map((point: readonly number[]) => `[${point.join(", ")}]`).join(", ")}]`];
+        if (kind === "cam") return [field, String(value)];
         return [field, field === "nuts" ? String(value) : mm(value)];
     });
     return fsFields({

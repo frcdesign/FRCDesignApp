@@ -6,17 +6,18 @@ import(path : "core/choices.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+blockShapes::import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "tensioners/tensionerTables.gen.fs", version : "");
 
 /**
- * Chain tensioners, generated for FRCDesignApp: WCP's Spartan tensioners and WCP's, REV's and The Thrifty Bot's
+ * Chain tensioners, generated for FRCDesignApp: WCP's Spartan tensioners and cam, and WCP's, REV's and The Thrifty Bot's
  * turnbuckles, in a Part Studio whose configuration sets every parameter and offers only what's sold (see
  * tensionerTables.ts).
  *
  * Each is one part, built from a few measured dimensions. The chain runs along X in the XY plane, its pins along Z. A
  * turnbuckle lies along X, centered on the origin. A Spartan's blocks sit either side of the origin along X, their teeth out along
- * the chain. A mate connector at the origin points up.
+ * the chain. A cam turns about Z, its flat side on the origin. A mate connector at the origin points up.
  */
 annotation { "Feature Type Name" : "Chain tensioner",
         "Feature Type Description" : "A chain tensioner." ~ CREDIT }
@@ -40,14 +41,21 @@ export const libraryTensioner = defineFeature(function(context is Context, id is
         {
             buildSpartan(context, id + "spartan", tensioner);
         }
+        else if (tensioner.kind == "cam")
+        {
+            buildCam(context, id + "cam", tensioner);
+        }
         else
         {
             buildTurnbuckle(context, id + "turnbuckle", tensioner);
         }
-        opBoolean(context, id + "union", {
-                    "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
-                    "operationType" : BooleanOperationType.UNION
-                });
+        if (tensioner.kind != "cam")
+        {
+            opBoolean(context, id + "union", {
+                        "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
+                        "operationType" : BooleanOperationType.UNION
+                    });
+        }
         const body = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
 
         opMateConnector(context, id + "mateConnector", {
@@ -160,6 +168,21 @@ function buildTab(context is Context, id is Id, turnbuckle is map, start is Valu
             skArc(sketch, "end", { "start" : vector(pin, -radius), "mid" : vector(side * tip, 0 * meter), "end" : vector(pin, radius) });
             skCircle(sketch, "pin", { "center" : vector(pin, 0 * meter), "radius" : turnbuckle.pinDiameter / 2 });
         });
+}
+
+/** A cam from the XY plane up, its hex on top, and the threaded hole it turns about, right through. */
+function buildCam(context is Context, id is Id, cam is map)
+{
+    const hole = blockShapes::tappedHole(Z_DIRECTION, [0, 0], cam.height, 0);
+    // The hex's flats are across Y, as its STEP file has them
+    blockShapes::buildPiece(context, id, BLACK, [
+                [
+                    blockShapes::prism(Z_DIRECTION, 0, cam.thickness, [cam.outline]),
+                    blockShapes::prism(Z_DIRECTION, cam.thickness / 2, cam.height, [blockShapes::hexagon([0, 0], cam.hexFlats)])
+                ],
+                [hole]
+            ]);
+    blockShapes::markHoles(context, id + "mark", qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), [hole]);
 }
 
 /** A hexagonal prism from `base` along its normal, `flats` across its flats, two of which face along `base`'s x axis. */

@@ -2096,6 +2096,36 @@
           "material": "Aluminum - 6061"
         }
       ]
+    },
+    "motorSpacer": {
+      "name": "Motor spacer",
+      "feature": "libraryMotorSpacer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "boltCircle": "CIRCLE_2"
+          },
+          "name": "Billet Motor Spacer for SDS MK4 Modules",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0286",
+          "url": "https://www.thethriftybot.com/products/qty-2-billet-motor-spacers-for-sds-mk4-modules",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boltCircle": "KRAKEN_X44"
+          },
+          "name": "Billet Motor Spacer for Kraken X44 Motor",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0293",
+          "url": "https://www.thethriftybot.com/products/billet-motor-spacer-for-kraken-x44-motor",
+          "material": "Aluminum - 6061"
+        }
+      ]
     }
   },
   "vendors": [
@@ -2118,6 +2148,10 @@
     {
       "id": "MCMASTER",
       "name": "McMaster-Carr"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
     }
   ]
 }

@@ -2,8 +2,8 @@
 
 ## Summary
 
-Chain tensioners, generated for FRCDesignApp: `libraryTensioner`, WCP's Spartan chain tensioners and WCP's, REV's and
-The Thrifty Bot's chain turnbuckles, each one part, built from a few dimensions measured off its vendor's STEP file.
+Chain tensioners, generated for FRCDesignApp: `libraryTensioner`, WCP's Spartan chain tensioners and cam, and WCP's, REV's
+and The Thrifty Bot's chain turnbuckles, each one part, built from a few dimensions measured off its vendor's STEP file.
 Files: `tensioners.fs` (the feature), `tensionerTables.ts` (the catalog and its dimensions: the enums and data in
 `tensionerTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `tensioners.gen.json`).
 
@@ -23,6 +23,7 @@ Its configuration only offers what's made, so its errors shouldn't show.
 | WCP #25 Turnbuckle | #25 Chain Turnbuckle | WCP-0247 | 15 g |
 | WCP #25 Mini Turnbuckle | #25 Chain Mini Turnbuckle | WCP-2027 | none (12 g estimated) |
 | WCP #35 Turnbuckle | #35 Chain Turnbuckle V2 | WCP-0963 | 29 g |
+| WCP Cam | WCP Cam | WCP-0882 | none (6 g from its volume) |
 | REV #25 Turnbuckle | #25 Chain Turnbuckle | REV-21-2617 | 14 g |
 | REV #35 Turnbuckle | #35 Chain Turnbuckle | REV-21-3705 | 33 g |
 | The Thrifty Bot #25 Turnbuckle | #25 Chain Tensioner | ELEV-DRIVE-007 | 45 g |
@@ -67,6 +68,10 @@ A turnbuckle (`buildTurnbuckle`) lies along X, centered on the origin:
 3. One rod, right through the body and nuts, to both tabs.
 4. A tab on each end, with a round end and a pin hole through Z, which takes a chain link's place (`buildTab`).
 
+A cam (`buildCam`) turns about Z on the thread through it, its face on the XY plane and its hex on top. Its edge is 25
+notches and 25 teeth, each arc running into the next, out from 0.27 in to 0.62 in, and a straight run back. The Chain
+feature doesn't offer it, as it takes none of the chain's place.
+
 These details are left out, as too fine to matter in a robot model:
 
 - The step in a Spartan's tooth, 0.3 to 0.4 mm a side, and the clearance round its screws.
@@ -92,6 +97,7 @@ STEP file's solids summed:
 | WCP #25 Turnbuckle | 3219 | 3226 |
 | WCP #25 Mini Turnbuckle | 2090 | 2190 |
 | WCP #35 Turnbuckle | 6549 | 6528 |
+| WCP Cam | 2255 | 2255 |
 | REV #25 Turnbuckle | 3116 | 3168 |
 | REV #35 Turnbuckle | 4251 | 4024 |
 | The Thrifty Bot #25 Turnbuckle | 3210 | 2873 |
@@ -108,6 +114,7 @@ twice, counted once here. `fs/tests/featurescript/tensioners-geometry.test.ts` c
 - A turnbuckle is built at its STEP file's length. FRCDesignLib's offers extended and retracted positions; this doesn't.
 - WCP publishes no weight for its Mini Turnbuckle (WCP-2027), and its #35 Turnbuckle's 29 g is less than its STEP
   file's parts weigh in aluminum and steel (about 35 g).
+- The cam's material isn't published: aluminum here, black (`TODO: assumed`).
 - No vendor publishes the Spartan blocks' material. They're aluminum here, as WCP's listed weights suggest.
 - A tab's round end is assumed on REV's #35 and
   WCP's #35, whose STEP files weren't read across it.

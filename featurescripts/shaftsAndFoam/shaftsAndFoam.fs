@@ -1,0 +1,120 @@
+FeatureScript 2960;
+import(path : "onshape/std/common.fs", version : "2960.0");
+
+import(path : "core/choices.fs", version : "");
+import(path : "core/coreUtils.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
+// Also exports the enums used as parameter types
+export import(path : "shaftsAndFoam/shaftsAndFoamTables.gen.fs", version : "");
+
+const FOAM_LENGTH_BOUNDS = { (inch) : [0.1, 30, 36], (millimeter) : 762 } as LengthBoundSpec;
+
+/** WCP's output shafts, generated for FRCDesignApp (see shaftsAndFoam.md): from the origin up along Z, the turned end on top. */
+annotation { "Feature Type Name" : "Output shaft",
+        "Feature Type Description" : "A 1/2 in rounded hex shaft with a snap ring groove." ~ CREDIT }
+export const libraryOutputShaft = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is OutputShaftVendor;
+
+        annotation { "Name" : "End", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.end is OutputShaftEnd;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.length is OutputShaftLength;
+    }
+    {
+        const shaft = chosenPart(OUTPUT_SHAFTS, definition, ["vendor", "end", "length"]);
+
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        const center = vector(0, 0) * inch;
+        skRegularPolygon(sketch, "hex", { "center" : center, "firstVertex" : vector(HEX / sqrt(3), 0 * inch), "sides" : 6 });
+        skCircle(sketch, "rounded", { "center" : center, "radius" : ROUNDED / 2 });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch")->qContainsPoint(WORLD_ORIGIN),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : shaft.length
+                });
+        const body = qCreatedBy(id + "extrude", EntityType.BODY);
+
+        // Down from its top: outside it, then its bore
+        const down = function(points is array) returns array
+            {
+                return mapArray(points, point => vector(point[0] * inch, shaft.length - point[1] * inch));
+            };
+        const turned = shaft.turned / inch;
+        var lathed = [[0.2295 - OVERRUN, -OVERRUN], [0.2295, 0], [0.2495, 0.02], [0.2495, GROOVE_FROM], [0.234, GROOVE_FROM], [0.234, GROOVE_TO]];
+        lathed = concatenateArrays([lathed, turned > GROOVE_TO ? [[0.2495, GROOVE_TO], [0.2495, turned]] : [], [[0.4, turned], [0.4, -OVERRUN]]]);
+        subtract(context, id + "turn", body, revolvePolygons(context, id + "lathed", [down(lathed)]));
+        const wide = 0.625;
+        const bore = [[0, -OVERRUN], [0.125, -OVERRUN], [0.125, wide], [0.0795, wide + 0.0273], [0.0795, shaft.length / inch + OVERRUN], [0, shaft.length / inch + OVERRUN]];
+        subtract(context, id + "drill", body, revolvePolygons(context, id + "bore", [down(bore)]));
+        markHolesAt(context, id + "mark", body, [{ "start" : WORLD_ORIGIN, "direction" : Z_DIRECTION, "length" : shaft.length - (wide + 0.0273) * inch, "blind" : true }],
+            TAPPED_HOLE_10_32);
+
+        finishPart(context, id, body, shaft, shaft.length, ALUMINUM_7075, BLACK);
+    });
+
+/** Bumper foam, generated for FRCDesignApp: from the origin up along Z, its thickness along X and its height along Y. */
+annotation { "Feature Type Name" : "Bumper foam",
+        "Feature Type Description" : "Foam for a bumper, cut to length." ~ CREDIT }
+export const libraryBumperFoam = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is BumperFoamVendor;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isLength(definition.length, FOAM_LENGTH_BOUNDS);
+    }
+    {
+        const foam = chosenPart(BUMPER_FOAM, definition, ["vendor"]);
+        const corner = vector(foam.thickness, foam.height) / 2;
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRectangle(sketch, "rectangle", { "firstCorner" : -corner, "secondCorner" : corner });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : definition.length
+                });
+        finishPart(context, id, qCreatedBy(id + "extrude", EntityType.BODY), foam, definition.length, FOAM, CHARCOAL);
+    });
+
+/** What `parameters` pick from `sold` (see `resolveChoices`). */
+function chosenPart(sold is map, definition is map, parameters is array) returns map
+{
+    const choices = resolveChoices(sold, definition, parameters);
+    if (choices.unmade != undefined)
+    {
+        throw regenError("Selected vendor does not sell this combination, change the highlighted input.", [choices.unmade]);
+    }
+    return choices.made;
+}
+
+function finishPart(context is Context, id is Id, body is Query, part is map, length is ValueWithUnits, made is Material, appearance is Color)
+{
+    addEndConnectors(context, id, body, 0 * meter, 0 * meter, length);
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    setPartProperties(context, body, part, made, appearance);
+}
+
+const HEX = 0.5 * inch;
+// Across its corners
+const ROUNDED = 0.541 * inch;
+// The snap ring groove, in inches from the end
+const GROOVE_FROM = 0.085;
+const GROOVE_TO = 0.125;
+// How far a cut runs past what it cuts, in inches
+const OVERRUN = 0.1;
+
+// The Thrifty Bot's 36 in piece weighs 0.80 lb
+const FOAM = material("Cross-linked polyethylene foam", 0.8 * pound / (3 * 4.5 * 36 * inch ^ 3));
+const CHARCOAL = color(0.23, 0.24, 0.25);

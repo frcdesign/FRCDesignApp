@@ -1,0 +1,20 @@
+Generated from shaftsAndFoam.fs by `fs gen` -- DO NOT EDIT
+
+Output shaft
+============
+A 1/2 in rounded hex shaft with a snap ring groove.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    End: Hex | 1/2 in round
+    Length: 4 in | 6 in | 8 in
+
+Bumper foam
+===========
+Foam for a bumper, cut to length.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: ThriftyBot | WCP
+    Length

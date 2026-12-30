@@ -11,10 +11,11 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 export import(path : "gussets/gussetTables.gen.fs", version : "");
 
 /**
- * Gussets and corner brackets, generated for FRCDesignApp, each in a Part Studio whose configuration sets every parameter
+ * Gussets, motor plates and corner brackets, generated for FRCDesignApp, each in a Part Studio whose configuration sets every parameter
  * and offers only what's sold (see gussetTables.ts).
  *
- * A gusset lies on its tubes' faces at the origin, up along Z, the hole at its corner on the origin. A bracket's outer
+ * A gusset lies on its tubes' faces at the origin, up along Z, the hole at its corner on the origin. A motor plate lies the
+ * same way, its motor's axis on Z and its rows of holes toward -Y. A bracket's outer
  * corner is at the origin, one leg along X and the other up Z.
  */
 annotation { "Feature Type Name" : "Gusset",
@@ -41,6 +42,30 @@ export const libraryGusset = defineFeature(function(context is Context, id is Id
         }
         buildPiece(context, id + "piece", LIGHT_GRAY, [[prism(Z_DIRECTION, 0, gusset.thickness, [roundedLoop(gusset.corners, gusset.radii)])], cuts]);
         finishPart(context, id, gusset, holes);
+    });
+
+annotation { "Feature Type Name" : "Motor plate",
+        "Feature Type Description" : "A flat plate that mounts a motor on box tube." ~ CREDIT }
+export const libraryMotorPlate = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is GussetVendor;
+    }
+    {
+        const motorPlate = chosenPart(MOTOR_PLATES, definition, ["vendor"]);
+        var holes = mapArray(motorPlate.holes, point => clearanceHole(motorPlate, Z_DIRECTION, point, motorPlate.thickness, 0));
+        for (var each in motorPlate.metricHoles)
+        {
+            holes = concatenateArrays([holes, mapArray(each.at, point => clearanceHole(each, Z_DIRECTION, point, motorPlate.thickness, 0))]);
+        }
+        const open = mapArray(motorPlate.openHoles.at, point => cylinder(Z_DIRECTION, point, motorPlate.openHoles.hole, 0, motorPlate.thickness));
+        const center = cylinder(Z_DIRECTION, [0, 0], motorPlate.center, -OVERRUN, motorPlate.thickness + OVERRUN);
+        buildPiece(context, id + "piece", LIGHT_GRAY, [
+                    [prism(Z_DIRECTION, 0, motorPlate.thickness, [roundedLoop(motorPlate.corners, motorPlate.radii)])],
+                    append(through(concatenateArrays([holes, open])), center)
+                ]);
+        finishPart(context, id, motorPlate, holes);
     });
 
 annotation { "Feature Type Name" : "Corner bracket",

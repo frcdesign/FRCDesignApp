@@ -497,6 +497,22 @@
         }
       ]
     },
+    "motorPlate": {
+      "name": "Motor plate",
+      "feature": "libraryMotorPlate",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Universal Motor Plate (#10, 0.118\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1410",
+          "url": "https://wcproducts.com/products/wcp-1410",
+          "material": "Aluminum - 5052"
+        }
+      ]
+    },
     "bracket": {
       "name": "Corner bracket",
       "feature": "libraryBracket",

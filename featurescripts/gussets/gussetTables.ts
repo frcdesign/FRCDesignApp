@@ -1,8 +1,8 @@
 /**
- * Gussets and corner brackets, generated for FRCDesignApp: the flat plates that join box tubes, and the bent and extruded
- * brackets that go in a corner (see gussets.md). Run `npm run fs -- gen` after editing it.
+ * Gussets and corner brackets, generated for FRCDesignApp: the flat plates that join box tubes or hold a motor, and the
+ * bent and extruded brackets that go in a corner (see gussets.md). Run `npm run fs -- gen` after editing it.
  *
- * Each is its vendor's CAD, measured. Both studios ask Vendor first, then what tells its parts apart, offering only what
+ * Each is its vendor's CAD, measured. The studios ask Vendor first, then what tells its parts apart, offering only what
  * that vendor sells (`LookupTable`).
  */
 
@@ -75,6 +75,13 @@ export interface Gusset extends Part {
     holes: readonly Point[];
     /** A slot along an arc about the corner hole, for a second screw at any angle in between, in degrees */
     slot?: { radius: number; from: number; to: number };
+}
+/** Its motor's center is its corner hole, `center` across. */
+export interface MotorPlate extends Gusset {
+    center: number;
+    /** Holes that open into it, so take no mark */
+    openHoles: { hole: number; at: readonly Point[] };
+    metricHoles: readonly { size: "M3" | "M4"; hole: number; at: readonly Point[] }[];
 }
 export interface Bracket extends Part {
     type: "LIGHT_DUTY" | "INSIDE_CORNER" | "CONE_MOUNT";
@@ -227,6 +234,34 @@ const GUSSETS = [
     thrifty("DEG_135", "NO_10", "TTB-0085", "135 Degree", [[-0.2071, -0.5], [2.25, -0.5], [2.25, 0.5], [-1.2374, 1.9445], [-1.9445, 1.2374]], [...row(0, 5), ...row(135, 4, 1)])
 ];
 
+// Motor plates
+
+/** Holes on a circle `diameter` across, in inches, at each of `angles` in degrees. */
+const onCircle = (diameter: number, angles: readonly number[]): Point[] =>
+    angles.map((angle) => at((diameter / 2) * Math.cos((angle * Math.PI) / 180), (diameter / 2) * Math.sin((angle * Math.PI) / 180)));
+
+const MOTOR_PLATES: { key: Key; part: MotorPlate }[] = [
+    {
+        key: ["WCP"],
+        part: {
+            partNumber: "WCP-1410",
+            name: 'Universal Motor Plate (#10, 0.118" Thick)',
+            material: "ALUMINUM_5052",
+            screw: "NO_10",
+            hole: 0.196,
+            thickness: 3 / 25.4,
+            corners: [[-1.25, -2.25, 0.125], [1.25, -2.25, 0.125], [1.25, 1.25, 0.125], [-1.25, 1.25, 0.125]],
+            holes: [...onCircle(2, [0, 45, 90, 135, 180, 225, 270, 315]), ...onCircle(1.5, [0, 180]), ...rows([-1, 1], [-1, 1]).map(([x, y]) => at(x, y - 1.75))],
+            center: 0.875,
+            openHoles: { hole: 0.134, at: onCircle(25 / 25.4, [0, 180]) },
+            metricHoles: [
+                { size: "M3", hole: 0.134, at: onCircle(32 / 25.4, [30, 90, 150, 210, 270, 330]) },
+                { size: "M4", hole: 0.177, at: onCircle(29 / 25.4, [60, 120, 240, 300]) }
+            ]
+        }
+    }
+];
+
 // Brackets
 
 const lightDuty = (vendor: VendorId, screw: Screw, partNumber: string, hole: number, rest: Partial<Bracket> & Pick<Bracket, "bent">): { key: Key; part: Bracket } => ({
@@ -276,6 +311,12 @@ const SPECS = {
             shape: ["Shape", GussetShape, "DEG_90_SHARP"],
             screw: ["Screw", GussetScrew, "NO_10"]
         }
+    },
+    motorPlate: {
+        feature: "libraryMotorPlate",
+        tab: "Motor plate",
+        parts: table<MotorPlate>(MOTOR_PLATES),
+        inputs: { vendor: ["Vendor", GussetVendor, "WCP"] }
     },
     bracket: {
         feature: "libraryBracket",
@@ -329,9 +370,9 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-const BUILT = { gusset: studioOf("gusset"), bracket: studioOf("bracket") };
-export const STUDIOS: Record<string, ConfiguredStudio> = { gusset: BUILT.gusset.studio, bracket: BUILT.bracket.studio };
-export const RECORDS: Record<string, KeyMap<Key, Record_>> = { gusset: BUILT.gusset.records, bracket: BUILT.bracket.records };
+const BUILT = (Object.keys(SPECS) as (keyof typeof SPECS)[]).map((name) => [name, studioOf(name)] as const);
+export const STUDIOS: Record<string, ConfiguredStudio> = Object.fromEntries(BUILT.map(([name, { studio }]) => [name, studio]));
+export const RECORDS: Record<string, KeyMap<Key, Record_>> = Object.fromEntries(BUILT.map(([name, { records }]) => [name, records]));
 
 // Where each studio was last released: `fs release gussets` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -353,14 +394,22 @@ const shared = (key: Key, part: Part): Record<string, string> => {
     };
 };
 
-const gussetFields = (key: Key, part: Gusset): string =>
+const gussetFields = (key: Key, part: Gusset, others: Record<string, string> = {}): string =>
     fsFields({
+        ...others,
         thickness: String(part.thickness),
         corners: list(part.corners.map(([x, y]) => list([x, y]))),
         radii: list(part.corners.map(([, , radius]) => Number(radius.toFixed(4)))),
         holes: list(part.holes.map(list)),
         ...(part.slot === undefined ? {} : { slot: fsFields({ radius: String(part.slot.radius), from: String(part.slot.from), to: String(part.slot.to) }) }),
         ...shared(key, part)
+    });
+
+const motorPlateFields = (key: Key, part: MotorPlate): string =>
+    gussetFields(key, part, {
+        center: String(part.center),
+        openHoles: fsFields({ hole: String(part.openHoles.hole), at: list(part.openHoles.at.map(list)) }),
+        metricHoles: list(part.metricHoles.map((each) => fsFields({ size: string(each.size), hole: String(each.hole), at: list(each.at.map(list)) })))
     });
 
 const bracketFields = (key: Key, part: Bracket): string =>
@@ -383,7 +432,8 @@ export const CONTENTS = [
     GussetShape,
     GussetScrew,
     BracketType,
-    partsTable("GUSSETS", "The gussets each vendor sells, by the gusset feature's parameters in order, in inches.", SPECS.gusset, gussetFields),
+    partsTable("GUSSETS", "The gussets each vendor sells, by the gusset feature's parameters in order, in inches.", SPECS.gusset, (key, part) => gussetFields(key, part)),
+    partsTable("MOTOR_PLATES", "The motor plates each vendor sells, in inches.", SPECS.motorPlate, motorPlateFields),
     partsTable("BRACKETS", "The corner brackets each vendor sells, by the bracket feature's parameters in order, in inches.", SPECS.bracket, bracketFields)
 ];
 
