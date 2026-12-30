@@ -1,286 +1,286 @@
 {
-  "version": "7",
-  "dialect": "sqlite",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "6",
-      "when": 1789005587221,
-      "tag": "0000_init",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "6",
-      "when": 1789095381551,
-      "tag": "0001_event_schema_version_and_configurations_key",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "6",
-      "when": 1789271293083,
-      "tag": "0002_build_issues_and_version_date",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "6",
-      "when": 1790053337692,
-      "tag": "0003_user_tab",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "6",
-      "when": 1790116094276,
-      "tag": "0004_configuration_instance_key",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "6",
-      "when": 1791899151528,
-      "tag": "0005_teams_webhooks_and_version_manager",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "6",
-      "when": 1793242556117,
-      "tag": "0006_store_no_unhidden_insertables",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "6",
-      "when": 1793248115850,
-      "tag": "0007_hold_new_versions",
-      "breakpoints": true
-    },
-    {
-      "idx": 8,
-      "version": "6",
-      "when": 1793499749745,
-      "tag": "0008_recent_inserts",
-      "breakpoints": true
-    },
-    {
-      "idx": 9,
-      "version": "6",
-      "when": 1793657834651,
-      "tag": "0009_feedback_reports",
-      "breakpoints": true
-    },
-    {
-      "idx": 10,
-      "version": "6",
-      "when": 1793842489204,
-      "tag": "0010_report_team_number",
-      "breakpoints": true
-    },
-    {
-      "idx": 11,
-      "version": "6",
-      "when": 1794025060966,
-      "tag": "0011_dashboard_indexes",
-      "breakpoints": true
-    },
-    {
-      "idx": 12,
-      "version": "6",
-      "when": 1794500037215,
-      "tag": "0012_featurescripts",
-      "breakpoints": true
-    },
-    {
-      "idx": 13,
-      "version": "6",
-      "when": 1794722492435,
-      "tag": "0013_featurescripts_workspace",
-      "breakpoints": true
-    },
-    {
-      "idx": 14,
-      "version": "6",
-      "when": 1794853913976,
-      "tag": "0014_generated_parts",
-      "breakpoints": true
-    },
-    {
-      "idx": 15,
-      "version": "6",
-      "when": 1794962645963,
-      "tag": "0015_feature_reach",
-      "breakpoints": true
-    },
-    {
-      "idx": 16,
-      "version": "6",
-      "when": 1795408601008,
-      "tag": "0016_drop_events",
-      "breakpoints": true
-    },
-    {
-      "idx": 17,
-      "version": "6",
-      "when": 1795477213309,
-      "tag": "0017_feature_times",
-      "breakpoints": true
-    },
-    {
-      "idx": 18,
-      "version": "6",
-      "when": 1795934204074,
-      "tag": "0018_auto_assembly_analytics",
-      "breakpoints": true
-    },
-    {
-      "idx": 19,
-      "version": "6",
-      "when": 1796069193847,
-      "tag": "0019_environments",
-      "breakpoints": true
-    },
-    {
-      "idx": 20,
-      "version": "6",
-      "when": 1796280720279,
-      "tag": "0020_releases",
-      "breakpoints": true
-    },
-    {
-      "idx": 21,
-      "version": "6",
-      "when": 1796354969480,
-      "tag": "0021_remove_old_path",
-      "breakpoints": true
-    },
-    {
-      "idx": 22,
-      "version": "6",
-      "when": 1796614562391,
-      "tag": "0022_featurescript-records",
-      "breakpoints": true
-    },
-    {
-      "idx": 23,
-      "version": "6",
-      "when": 1796659388538,
-      "tag": "0023_group_folders",
-      "breakpoints": true
-    },
-    {
-      "idx": 24,
-      "version": "6",
-      "when": 1797184519532,
-      "tag": "0024_saved_parts",
-      "breakpoints": true
-    },
-    {
-      "idx": 25,
-      "version": "6",
-      "when": 1797884310323,
-      "tag": "0025_featurescript-suggestions",
-      "breakpoints": true
-    },
-    {
-      "idx": 26,
-      "version": "6",
-      "when": 1797903211519,
-      "tag": "0026_list-uses",
-      "breakpoints": true
-    },
-    {
-      "idx": 27,
-      "version": "6",
-      "when": 1797961876509,
-      "tag": "0027_replaced-parts",
-      "breakpoints": true
-    },
-    {
-      "idx": 28,
-      "version": "6",
-      "when": 1798077503468,
-      "tag": "0028_featurescript-auto-assembly",
-      "breakpoints": true
-    },
-    {
-      "idx": 29,
-      "version": "6",
-      "when": 1798338218483,
-      "tag": "0029_studio",
-      "breakpoints": true
-    },
-    {
-      "idx": 30,
-      "version": "6",
-      "when": 1798352399850,
-      "tag": "0030_studio-comments",
-      "breakpoints": true
-    },
-    {
-      "idx": 31,
-      "version": "6",
-      "when": 1798354605823,
-      "tag": "0031_studio-versions",
-      "breakpoints": true
-    },
-    {
-      "idx": 32,
-      "version": "6",
-      "when": 1798358425050,
-      "tag": "0032_studio-comment-types",
-      "breakpoints": true
-    },
-    {
-      "idx": 33,
-      "version": "6",
-      "when": 1798392753533,
-      "tag": "0033_studio-proposals",
-      "breakpoints": true
-    },
-    {
-      "idx": 34,
-      "version": "6",
-      "when": 1798408490153,
-      "tag": "0034_comment-names",
-      "breakpoints": true
-    },
-    {
-      "idx": 35,
-      "version": "6",
-      "when": 1798502578092,
-      "tag": "0035_aster",
-      "breakpoints": true
-    },
-    {
-      "idx": 36,
-      "version": "6",
-      "when": 1798605323173,
-      "tag": "0036_comment-working",
-      "breakpoints": true
-    },
-    {
-      "idx": 37,
-      "version": "6",
-      "when": 1798622861027,
-      "tag": "0037_proven_methods",
-      "breakpoints": true
-    },
-    {
-      "idx": 38,
-      "version": "6",
-      "when": 1798640138012,
-      "tag": "0038_accounts",
-      "breakpoints": true
-    },
-    {
-      "idx": 39,
-      "version": "6",
-      "when": 1798646532995,
-      "tag": "0039_version_reviews",
-      "breakpoints": true
-    }
-  ]
+    "version": "7",
+    "dialect": "sqlite",
+    "entries": [
+        {
+            "idx": 0,
+            "version": "6",
+            "when": 1789005587221,
+            "tag": "0000_init",
+            "breakpoints": true
+        },
+        {
+            "idx": 1,
+            "version": "6",
+            "when": 1789095381551,
+            "tag": "0001_event_schema_version_and_configurations_key",
+            "breakpoints": true
+        },
+        {
+            "idx": 2,
+            "version": "6",
+            "when": 1789271293083,
+            "tag": "0002_build_issues_and_version_date",
+            "breakpoints": true
+        },
+        {
+            "idx": 3,
+            "version": "6",
+            "when": 1790053337692,
+            "tag": "0003_user_tab",
+            "breakpoints": true
+        },
+        {
+            "idx": 4,
+            "version": "6",
+            "when": 1790116094276,
+            "tag": "0004_configuration_instance_key",
+            "breakpoints": true
+        },
+        {
+            "idx": 5,
+            "version": "6",
+            "when": 1791899151528,
+            "tag": "0005_teams_webhooks_and_version_manager",
+            "breakpoints": true
+        },
+        {
+            "idx": 6,
+            "version": "6",
+            "when": 1793242556117,
+            "tag": "0006_store_no_unhidden_insertables",
+            "breakpoints": true
+        },
+        {
+            "idx": 7,
+            "version": "6",
+            "when": 1793248115850,
+            "tag": "0007_hold_new_versions",
+            "breakpoints": true
+        },
+        {
+            "idx": 8,
+            "version": "6",
+            "when": 1793499749745,
+            "tag": "0008_recent_inserts",
+            "breakpoints": true
+        },
+        {
+            "idx": 9,
+            "version": "6",
+            "when": 1793657834651,
+            "tag": "0009_feedback_reports",
+            "breakpoints": true
+        },
+        {
+            "idx": 10,
+            "version": "6",
+            "when": 1793842489204,
+            "tag": "0010_report_team_number",
+            "breakpoints": true
+        },
+        {
+            "idx": 11,
+            "version": "6",
+            "when": 1794025060966,
+            "tag": "0011_dashboard_indexes",
+            "breakpoints": true
+        },
+        {
+            "idx": 12,
+            "version": "6",
+            "when": 1794500037215,
+            "tag": "0012_featurescripts",
+            "breakpoints": true
+        },
+        {
+            "idx": 13,
+            "version": "6",
+            "when": 1794722492435,
+            "tag": "0013_featurescripts_workspace",
+            "breakpoints": true
+        },
+        {
+            "idx": 14,
+            "version": "6",
+            "when": 1794853913976,
+            "tag": "0014_generated_parts",
+            "breakpoints": true
+        },
+        {
+            "idx": 15,
+            "version": "6",
+            "when": 1794962645963,
+            "tag": "0015_feature_reach",
+            "breakpoints": true
+        },
+        {
+            "idx": 16,
+            "version": "6",
+            "when": 1795408601008,
+            "tag": "0016_drop_events",
+            "breakpoints": true
+        },
+        {
+            "idx": 17,
+            "version": "6",
+            "when": 1795477213309,
+            "tag": "0017_feature_times",
+            "breakpoints": true
+        },
+        {
+            "idx": 18,
+            "version": "6",
+            "when": 1795934204074,
+            "tag": "0018_auto_assembly_analytics",
+            "breakpoints": true
+        },
+        {
+            "idx": 19,
+            "version": "6",
+            "when": 1796069193847,
+            "tag": "0019_environments",
+            "breakpoints": true
+        },
+        {
+            "idx": 20,
+            "version": "6",
+            "when": 1796280720279,
+            "tag": "0020_releases",
+            "breakpoints": true
+        },
+        {
+            "idx": 21,
+            "version": "6",
+            "when": 1796354969480,
+            "tag": "0021_remove_old_path",
+            "breakpoints": true
+        },
+        {
+            "idx": 22,
+            "version": "6",
+            "when": 1796614562391,
+            "tag": "0022_featurescript-records",
+            "breakpoints": true
+        },
+        {
+            "idx": 23,
+            "version": "6",
+            "when": 1796659388538,
+            "tag": "0023_group_folders",
+            "breakpoints": true
+        },
+        {
+            "idx": 24,
+            "version": "6",
+            "when": 1797184519532,
+            "tag": "0024_saved_parts",
+            "breakpoints": true
+        },
+        {
+            "idx": 25,
+            "version": "6",
+            "when": 1797884310323,
+            "tag": "0025_featurescript-suggestions",
+            "breakpoints": true
+        },
+        {
+            "idx": 26,
+            "version": "6",
+            "when": 1797903211519,
+            "tag": "0026_list-uses",
+            "breakpoints": true
+        },
+        {
+            "idx": 27,
+            "version": "6",
+            "when": 1797961876509,
+            "tag": "0027_replaced-parts",
+            "breakpoints": true
+        },
+        {
+            "idx": 28,
+            "version": "6",
+            "when": 1798077503468,
+            "tag": "0028_featurescript-auto-assembly",
+            "breakpoints": true
+        },
+        {
+            "idx": 29,
+            "version": "6",
+            "when": 1798338218483,
+            "tag": "0029_studio",
+            "breakpoints": true
+        },
+        {
+            "idx": 30,
+            "version": "6",
+            "when": 1798352399850,
+            "tag": "0030_studio-comments",
+            "breakpoints": true
+        },
+        {
+            "idx": 31,
+            "version": "6",
+            "when": 1798354605823,
+            "tag": "0031_studio-versions",
+            "breakpoints": true
+        },
+        {
+            "idx": 32,
+            "version": "6",
+            "when": 1798358425050,
+            "tag": "0032_studio-comment-types",
+            "breakpoints": true
+        },
+        {
+            "idx": 33,
+            "version": "6",
+            "when": 1798392753533,
+            "tag": "0033_studio-proposals",
+            "breakpoints": true
+        },
+        {
+            "idx": 34,
+            "version": "6",
+            "when": 1798408490153,
+            "tag": "0034_comment-names",
+            "breakpoints": true
+        },
+        {
+            "idx": 35,
+            "version": "6",
+            "when": 1798502578092,
+            "tag": "0035_aster",
+            "breakpoints": true
+        },
+        {
+            "idx": 36,
+            "version": "6",
+            "when": 1798605323173,
+            "tag": "0036_comment-working",
+            "breakpoints": true
+        },
+        {
+            "idx": 37,
+            "version": "6",
+            "when": 1798622861027,
+            "tag": "0037_proven_methods",
+            "breakpoints": true
+        },
+        {
+            "idx": 38,
+            "version": "6",
+            "when": 1798640138012,
+            "tag": "0038_accounts",
+            "breakpoints": true
+        },
+        {
+            "idx": 39,
+            "version": "6",
+            "when": 1798646532995,
+            "tag": "0039_version_reviews",
+            "breakpoints": true
+        }
+    ]
 }

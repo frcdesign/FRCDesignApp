@@ -24,6 +24,7 @@ export const CHECK_IDS = [
     "gear-spacing",
     "hole-edge",
     "hole-size",
+    "imported",
     "imu",
     "long-shaft",
     "lookalike",

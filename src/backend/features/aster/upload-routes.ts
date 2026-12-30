@@ -137,6 +137,7 @@ const publishType: z.ZodType<PublishIn> = z.object({
     massGrams: z.number().nonnegative(),
     isMassPartial: z.boolean(),
     units: z.enum(["in", "mm"]),
+    isImported: z.boolean().optional(),
     source: sourceType,
     name: versionName.optional(),
     note: z.string().trim().min(1).max(MAX_VERSION_NOTE_LENGTH).optional(),
@@ -198,7 +199,14 @@ asterUploadRoutes.post(
         await relinkComments(db, design.id, renames ?? []);
         await updateProposal(db, design, { onto, about });
         await pushDesignChanged(c.env, design.id);
-        await trackAster(c, EventType.ASTER_PUBLISH, userId, design.teamId);
+        await trackAster(
+            c,
+            manifest.isImported && version === 1
+                ? EventType.ASTER_IMPORT
+                : EventType.ASTER_PUBLISH,
+            userId,
+            design.teamId
+        );
         return c.json({
             url: `${c.env.APP_URL}/aster/${design.id}`,
             version

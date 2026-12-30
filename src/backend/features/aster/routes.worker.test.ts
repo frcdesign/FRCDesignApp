@@ -8,6 +8,10 @@ import {
 } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
+import { OnshapeApiError } from "../../lib/onshape/client";
+import { ElementType } from "../../lib/onshape/element-type";
+import * as TranslationEndpoints from "../../lib/onshape/endpoints/translations";
+import { OnshapeTranslationState } from "../../lib/onshape/endpoints/translations";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
 import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
@@ -1804,6 +1808,82 @@ describe("a proven method", () => {
         await decide((await listed(admin))[0]);
         expect(await asked()).toHaveLength(1);
     });
+});
+
+describe("importing from Onshape", () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    const ID = "0123456789abcdef01234567";
+    const assembly = {
+        documentId: ID,
+        instanceType: "w",
+        instanceId: ID,
+        elementId: ID
+    };
+    const start = (body: object) =>
+        createTestApp().request(
+            "/api/aster-import",
+            jsonRequest("POST", body),
+            env
+        );
+    const translation = (requestState: OnshapeTranslationState) => ({
+        id: "tr",
+        requestState,
+        documentId: ID,
+        resultExternalDataIds: ["file"]
+    });
+
+    it("exports the assembly, then hands over its file", async () => {
+        const begin = vi
+            .spyOn(TranslationEndpoints, "startStepExport")
+            .mockResolvedValue(translation(OnshapeTranslationState.ACTIVE));
+        expect(await (await start(assembly)).json()).toEqual({
+            translationId: "tr"
+        });
+        expect(begin.mock.calls[0].slice(1, 3)).toEqual([
+            assembly,
+            ElementType.ASSEMBLY
+        ]);
+
+        const look = vi
+            .spyOn(TranslationEndpoints, "getTranslation")
+            .mockResolvedValue(translation(OnshapeTranslationState.ACTIVE));
+        const get = (path: string) =>
+            createTestApp().request(`/api/aster-import/tr${path}`, {}, env);
+        expect((await get("/file")).status).toBe(409);
+        look.mockResolvedValue(translation(OnshapeTranslationState.DONE));
+        vi.spyOn(
+            TranslationEndpoints,
+            "downloadExternalData"
+        ).mockResolvedValue(new Response("ISO-10303-21;"));
+        expect(await (await get("")).json()).toEqual({ state: "done" });
+        expect(await (await get("/file")).text()).toBe("ISO-10303-21;");
+    });
+
+    it("says so when the link isn't to an assembly", async () => {
+        vi.spyOn(TranslationEndpoints, "startStepExport").mockRejectedValue(
+            new OnshapeApiError("Not found", 404)
+        );
+        const response = await start(assembly);
+        expect(response.status).toBe(400);
+        expect(await response.json()).toMatchObject({
+            message: "Onshape has no assembly at that link that you can open."
+        });
+    });
+});
+
+it("says which robots were imported, and counts one as an import once", async () => {
+    const { id, uploadKey } = await create();
+    await publish(uploadKey, "scene", { isImported: true });
+    await publish(uploadKey, "scene two", { isImported: true });
+    const response = await as("maker").request(`/api/designs/${id}`, {}, env);
+    const { published }: DesignOut = await response.json();
+    expect(published?.isImported).toBe(true);
+    expect(loggedEvents().map(({ type }) => type)).toEqual([
+        EventType.ASTER_IMPORT,
+        EventType.ASTER_PUBLISH,
+        EventType.ASTER_OPEN
+    ]);
 });
 
 it("lists the plugin for anyone to install, at the site they asked", async () => {

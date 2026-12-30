@@ -20,6 +20,7 @@ import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
 import type { Packs } from "../../assemblies/assembly-stage";
 import { ASTER_URL } from "../navigation";
+import { CleanupNotice } from "./cleanup-notice";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
 import { MethodLinks } from "./method-links";
 import { ProposalNotice } from "./proposal-notice";
@@ -113,11 +114,16 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 onOpen={open}
                 onCompare={(from) => show({ compare: from })}
                 notice={
-                    design.proposal && (
+                    design.proposal ? (
                         <ProposalNotice
                             proposal={design.proposal}
                             onSeeChanges={() => show({ changes: true })}
                         />
+                    ) : (
+                        design.manage &&
+                        design.published?.isImported && (
+                            <CleanupNotice design={design} />
+                        )
                     )
                 }
             />

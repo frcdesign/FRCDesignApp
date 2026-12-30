@@ -33,6 +33,8 @@ import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check, drives, sweep } from "./checks.ts";
 import { entryName, importStep } from "./import-step.ts";
+import { swapFor, swaps } from "./swaps.ts";
+import { buildRobot } from "./build-robot.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { findEnergyChains } from "./energy-chain-finder.ts";
@@ -6751,6 +6753,108 @@ describe("a STEP file of a whole assembly", () => {
             middles(path).filter((each) => !isPiece(each))
         );
         expect(() => imported(answer.file, "back")).toThrow("already there");
+    });
+
+    it("says it was imported until that's taken out, and is published unchecked", () => {
+        const back = imported(
+            exported(saveAs("Fresh", { Plate })).file,
+            "fresh"
+        );
+        const { findings } = check(loader.load(back.file));
+        expect(findings.map((finding) => finding.check)).toContain("imported");
+        const { manifest } = buildRobot(new Loader(library), back.file, {
+            isChecked: false
+        });
+        expect(manifest.isImported).toBe(true);
+    });
+
+    it("knows a device by its outline, or as an assembly of its pieces", () => {
+        const motor = loader.modelOf({
+            part: "blockMotors/blockMotor",
+            choices: { motor: "FALCON_500_V1_V2" }
+        })!;
+        const [low, high] = motor.geometry.bounds.map((corner) =>
+            corner.map((each) => each / 25.4)
+        );
+        const across = high[1] - low[1];
+        const size = (from: number, to: number) => ({
+            shape: "cylinder",
+            diameter: across,
+            length: to - from
+        });
+        const middle = (low[2] + high[2]) / 2;
+        saveAs("Falcon 500 Motor 217-6515", {
+            Back: size(low[2], middle),
+            Front: { ...size(middle, high[2]), at: [0, 0, middle - low[2]] }
+        });
+        const path = saveAs("Drive", {
+            "Simplified Falcon 500 Motor": size(low[2], high[2]),
+            Motor: {
+                assembly: "Falcon 500 Motor 217-6515.assembly.json",
+                at: [9, 0, 0]
+            }
+        });
+        const back = imported(exported(path).file, "motors");
+        expect(back).toMatchObject({ parts: 2, fromLibrary: 2 });
+    });
+
+    it("lists the parts to swap, and swaps them where they are", () => {
+        const from = saveAs("Kit", {
+            Plate,
+            Screw: { ...SCREW, on: "Plate", at: [1, 1, 0.25] }
+        });
+        const { file } = exported(from);
+        const text = readFileSync(file, "utf-8");
+        const [, called] = /=PRODUCT\('([^']*10-32[^']*)'/.exec(text)!;
+        // One a library doesn't know by name comes in as only a shape
+        writeFileSync(file, text.replaceAll(called, "Fastener A"));
+        const back = imported(file, "kit");
+        expect(back.fromLibrary).toBe(0);
+        const before = middles(back.file);
+        expect(
+            swaps(loader, library, back.file, { isApplied: false })
+        ).toMatchObject({ fits: [], maybe: [] });
+
+        const answer = swapFor(loader, back.file, "Fastener A", SCREW);
+        expect(answer).toEqual({
+            swapped: ["Fastener A"],
+            left: [],
+            isPlacedByShape: true
+        });
+        expect(middles(back.file)).toEqual(before);
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(parts["Fastener A"]).toMatchObject(SCREW);
+        expect(parts["Fastener A"]).not.toHaveProperty("step");
+
+        // An older import has shapes whose names the library does know
+        const named = join(folder, "kit/step/Named.step");
+        writeFileSync(
+            named,
+            readFileSync(
+                join(folder, "kit/step/Fastener A.step"),
+                "utf-8"
+            ).replaceAll("Fastener A", "BOLT BHCS 10-32 0.5")
+        );
+        const old = saveAs("kit/Old", {
+            Bolt: { step: "step/Named.step", at: [1, 2, 3] },
+            Post: { shape: "box", size: [1, 1, 1], at: [4, 0, 0] }
+        });
+        const placed = middles(old);
+        const { fits } = swaps(loader, library, old, { isApplied: true });
+        expect(fits).toMatchObject([
+            { parts: ["Bolt"], to: { part: "fasteners/screw" } }
+        ]);
+        expect(middles(old)).toEqual(placed);
+
+        const mounted = saveAs("kit/Mounted", {
+            Bolt: { step: "step/Named.step" },
+            Post: { shape: "box", size: [1, 1, 1], on: "Bolt" }
+        });
+        expect(
+            swaps(loader, library, mounted, { isApplied: true }).left
+        ).toEqual(["Bolt"]);
     });
 
     it("is of the pose asked for", () => {
