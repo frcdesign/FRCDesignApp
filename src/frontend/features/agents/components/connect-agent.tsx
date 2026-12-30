@@ -13,10 +13,15 @@ import {
     agentCode,
     type ConnectAgentIn
 } from "@backend/features/agents/contract";
+import {
+    AccessLevel,
+    isWithinAccessLevel
+} from "@backend/features/auth/access-level";
+import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import { SectionNotice } from "../../../components/app-notice";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { useIsSignedIn } from "../../auth/access-level";
+import { useEveryLibraryAccess } from "../../auth/access-level";
 import { useConnectAgentMutation } from "../queries";
 
 interface ConnectAgentProps {
@@ -27,7 +32,7 @@ interface ConnectAgentProps {
 export function ConnectAgent(props: ConnectAgentProps): ReactNode {
     const { agent } = props;
     const connect = useConnectAgentMutation();
-    const isSignedIn = useIsSignedIn();
+    const { maxAccessLevel } = useEveryLibraryAccess()[DEFAULT_LIBRARY];
     const [canDownload, setCanDownload] = useState(false);
     if (connect.isSuccess) {
         return (
@@ -55,7 +60,7 @@ export function ConnectAgent(props: ConnectAgentProps): ReactNode {
                     <Text c={StatusColor.DIMMED}>{agent.name}</Text>
                 </div>
                 <Text>{m.asterConnectAgentCode()}</Text>
-                {isSignedIn && (
+                {isWithinAccessLevel(AccessLevel.ADMIN, maxAccessLevel) && (
                     <Checkbox
                         label={m.asterConnectDownload()}
                         description={m.asterConnectDownloadDescription()}

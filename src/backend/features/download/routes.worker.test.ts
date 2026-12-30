@@ -39,6 +39,7 @@ import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 import { OAuthApi, OnshapeApiError } from "../../lib/onshape/client";
 import { sha256Hex } from "../../lib/sha256";
 import { agentKeys } from "../agents/schema";
+import { AccessLevel } from "../auth/access-level";
 import { saveSession } from "../auth/session";
 import { installUserId, SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import {
@@ -440,13 +441,16 @@ describe("step export routes", () => {
             });
         });
 
-        const connect = async (canDownload: boolean) => {
+        const connect = async (
+            canDownload: boolean,
+            accessLevel = AccessLevel.ADMIN
+        ) => {
             const { headers, ...request } = jsonRequest("POST", {
                 keyHash: await sha256Hex(KEY),
                 name: "Laptop",
                 canDownload
             });
-            return createTestApp({ userId: "member" }).request(
+            return createTestApp({ userId: "admin", accessLevel }).request(
                 "/api/agents",
                 {
                     ...request,
@@ -458,7 +462,7 @@ describe("step export routes", () => {
                 env
             );
         };
-        const ask = (path: string, body?: object) => {
+        const ask = (path: string, body?: object, owner = "admin") => {
             const request = jsonRequest(body ? "POST" : "GET", body);
             return createTestApp({ signedIn: false }).request(
                 path,
@@ -469,7 +473,7 @@ describe("step export routes", () => {
                         Authorization: `Bearer ${KEY}`
                     }
                 },
-                env
+                { ...env, OWNER_USER_ID: owner }
             );
         };
         const mockStart = () =>
@@ -495,7 +499,7 @@ describe("step export routes", () => {
             expect(loggedEvents()).toMatchObject([
                 {
                     type: EventType.DOWNLOAD,
-                    userId: "member",
+                    userId: "admin",
                     source: UseSource.AGENT
                 }
             ]);
@@ -541,6 +545,23 @@ describe("step export routes", () => {
             await connect(false);
             expect((await ask(PART, {})).status).toBe(401);
             expect(start).toHaveBeenCalledTimes(1);
+        });
+
+        it("is refused for anyone but an admin, and once they no longer are one", async () => {
+            const start = mockStart();
+            expect((await connect(true, AccessLevel.EDITOR)).status).toBe(403);
+            expect(await db.select().from(agentKeys)).toEqual([]);
+
+            await connect(true);
+            const get = vi.spyOn(TranslationEndpoints, "getTranslation");
+            const statuses = [
+                (await ask(PART, {}, "another")).status,
+                (await ask(`${EXPORT}/tr-1`, undefined, "another")).status,
+                (await ask(`${EXPORT}/tr-1/file`, undefined, "another")).status
+            ];
+            expect(statuses).toEqual([403, 403, 403]);
+            expect(start).not.toHaveBeenCalled();
+            expect(get).not.toHaveBeenCalled();
         });
 
         it("is told to build a generated part itself", async () => {

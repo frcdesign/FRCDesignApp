@@ -9,7 +9,7 @@ connectors on the person's own computer. `skill/` holds it, and
 install and update it from.
 
 It holds only generated parts ([generated-parts.md](./generated-parts.md)). A
-part modeled by hand needs Onshape to export it, so it isn't there: `library download` gets one through the app
+part modeled by hand needs Onshape to export it, so it isn't there: for an admin building the library, `library download` gets one through the app
 ([download.md](./download.md)).
 
 ## Invariants

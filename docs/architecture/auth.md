@@ -87,7 +87,7 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
 - A deleted account is signed out everywhere: its session is looked up in D1.
 - An AI agent's key is no session: it stands for a person only on the routes
   [aster.md](./aster.md) names. It reaches Onshape only to download a library's
-  part, under the session its person allowed that from
+  part, for an admin, under the session they allowed that from
   (`agents/onshape-access.ts`), which it's never sent.
 - The access level is a D1 read; no request calls Onshape to decide access.
 

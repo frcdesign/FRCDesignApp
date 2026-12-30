@@ -8,7 +8,6 @@ import { getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
 import { requireViewerMiddleware } from "../aster/guards";
-import { requireSignIn } from "../auth/guards";
 import { getRequiredParam } from "../teams/guards";
 import {
     AGENT_KEY_DAYS,
@@ -19,7 +18,7 @@ import {
     MAX_AGENTS
 } from "./contract";
 import { bearerOf, requireAgentMiddleware } from "./guards";
-import { setOnshapeAccess } from "./onshape-access";
+import { requireCanAllow, setOnshapeAccess } from "./onshape-access";
 import { agentKeys } from "./schema";
 
 export const agentRoutes = getApp();
@@ -63,7 +62,7 @@ agentRoutes.post(
     validate("json", connectType),
     async (c) => {
         const { keyHash, name, canDownload = false } = c.req.valid("json");
-        if (canDownload) await requireSignIn(c);
+        if (canDownload) await requireCanAllow(c);
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
         const now = new Date();

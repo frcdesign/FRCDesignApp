@@ -130,11 +130,11 @@ function robot(id: string, over: Partial<DesignSummary> = {}): DesignSummary {
     return { id, name: `Robot ${id}`, team: FIRST, isPublic: false, ...over };
 }
 
-function client(signedIn = true) {
+function client(signedIn = true, maxAccessLevel = AccessLevel.USER) {
     const queryClient = createTestQueryClient();
     for (const libraryId of Object.values(LibraryId)) {
         queryClient.setQueryData<AccessData>(accessDataQueryKey(libraryId), {
-            maxAccessLevel: AccessLevel.USER,
+            maxAccessLevel,
             signedIn,
             seenHints: []
         });
@@ -1231,10 +1231,19 @@ it("connects an agent only once someone chooses to", async () => {
     await screen.findByText("Agent connected.");
 });
 
-it("lets an agent download from Onshape only when someone turns it on", async () => {
+it("lets an agent download from Onshape only when an admin turns it on", async () => {
     mocks.apiPost.mockResolvedValue(undefined);
     const agent = { keyHash: "0".repeat(64), name: "Laptop" };
-    renderWithProviders(<ConnectAgent agent={agent} />, client());
+    const { unmount } = renderWithProviders(
+        <ConnectAgent agent={agent} />,
+        client()
+    );
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    unmount();
+    renderWithProviders(
+        <ConnectAgent agent={agent} />,
+        client(true, AccessLevel.ADMIN)
+    );
     await userEvent.click(
         screen.getByLabelText("Let it download parts from Onshape")
     );

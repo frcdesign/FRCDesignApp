@@ -1,4 +1,4 @@
-/** The library's parts modeled in Onshape, whose STEP files Onshape exports for whoever connected the agent. */
+/** The library's parts modeled in Onshape, whose STEP files Onshape exports for an admin who connected the agent. */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -43,7 +43,7 @@ const LAST_LOOK_MS = 30_000;
 const EXPORT_TIMEOUT_MS = 10 * 60 * 1000;
 
 const ALLOW =
-    "Have the person open the url, check that it shows this code, turn on Let it download parts from Onshape, and choose Connect. Then run this again. If it still asks, wait a minute.";
+    "Only an admin of FRCDesignLib can allow this. Have them open the url, check that it shows this code, turn on Let it download parts from Onshape, and choose Connect. Then run this again. If it still asks, wait a minute.";
 
 export interface From {
     app: string;

@@ -25,7 +25,7 @@ export interface ConnectAgentIn {
     keyHash: string;
     /** The computer it's on. */
     name: string;
-    /** Whether it may download library parts from Onshape as them. */
+    /** Whether it may download library parts from Onshape as them, which takes an admin of the main library. */
     canDownload?: boolean;
 }
 

@@ -93,7 +93,7 @@ a robot or a proposal for one a design.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/aster-upload`, and nowhere else. There it does what whoever connected it
   could, asked again each time, so leaving the team ends it. It reaches Onshape only to
-  download a library's part, on `/api/agent/step-export`, and only if they allowed it
+  download a library's part, on `/api/agent/step-export`, and only for an admin who allowed it
   ([download.md](./download.md)). It changes nothing in a library.
 - The key is made on the agent's computer, or for one with nothing installed, in the browser of whoever connects it. The app is sent only its hash until a
   signed-in person connects it, and keeps only that. One unused for
