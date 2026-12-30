@@ -2,8 +2,8 @@
 
 ## Summary
 
-Round spacers for #10 and 1/4 in screws, and #10-32 standoffs, generated for FRCDesignApp from what WCP, AndyMark, REV,
-SWYFT and McMaster-Carr sell, each one part. Files: `spacers.fs` (the features), `spacerTables.ts` (the catalog: the enums and data in
+Round spacers for #10 and 1/4 in screws, #10-32 standoffs, and motor spacers, generated for FRCDesignApp from what WCP, AndyMark,
+REV, SWYFT, McMaster-Carr and The Thrifty Bot sell, each one part. Files: `spacers.fs` (the features), `spacerTables.ts` (the catalog: the enums and data in
 `spacerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `spacers.gen.json`).
 
 Unreleased. It's a part set (`[parts.spacers]`, see docs/featurescripts/parts.md), for FRCDesignLib's Spacers &
@@ -13,6 +13,7 @@ Standoffs. Spacers for shafts are the `shaftSpacers` set's (`featurescripts/shaf
 | --- | --- | --- |
 | `spacer` | `librarySpacer` | Screw, Material, Outside, Length |
 | `standoff` | `libraryStandoff` | Shape, Outside, Length |
+| `motorSpacer` | `libraryMotorSpacer` | Bolt circle |
 
 ## Strings
 
@@ -34,6 +35,9 @@ The configurations only offer what's sold, so this shows only in the features' o
 | SWYFT | | 9 of 7 mm round |
 | McMaster-Carr | 38, aluminum, 0.192 in hole | 33 of 3/8 in hex |
 
+The motor spacers are The Thrifty Bot's: TTB-0286, 1-1/8 in long on a 2 in bolt circle, and TTB-0293, 1 in long on a Kraken
+X44's. TTB-0286 comes in pairs, and it's one here.
+
 A size a store rounds to three places is the 32nd it's nearest. Parts their stores mark discontinued are left out, and
 `spacerTables.ts` refuses one that becomes so.
 
@@ -42,6 +46,9 @@ A size a store rounds to three places is the 32nd it's nearest. Parts their stor
 Each part runs from the origin up along Z, with a `mateConnector` at the origin, and a `topMateConnector` and
 `bottomMateConnector` at its ends, pointing out of it. A hex's corner is on X. Its holes are marked with their sizes
 (`markHolesAt`).
+
+A motor spacer is half a ring, 1/8 in thick, with a post at each end and in its middle, on the bolt circle about Z. Its STEP
+file's fillets at the posts' feet are left out, and the X44's reliefs for its screws' heads.
 
 REV's 1/2 in rounded hex ones are its shafts with tapped ends, in Aluminum - 7075, their corners rounded to 13.75 mm. It
 taps them 1/2 in deep; they're shown threaded right through, like its others.

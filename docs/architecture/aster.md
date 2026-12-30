@@ -14,7 +14,12 @@ a robot or a proposal for one a design.
 
 - The server never builds, draws or checks an assembly, or opens a published
   file. The command does all of it on the computer it runs on, and sends the
-  finished scenes, reports and picture, with the files they were made from.
+  finished scenes, reports and picture, with the files they were made from. For a
+  robot that's imported on the website, the browser does it, with the same code.
+- An imported robot says that it needs cleaning up until `imported` is taken out of its
+  file, which only happens in the files, by whoever cleaned it up. Until then the browser's reports say
+  it wasn't checked, and never that nothing was found.
+- An import adds its robot only once it's built, so one that fails leaves none behind.
 - Anyone signed in adds a robot of their own, and a member of a team
   ([teams.md](./teams.md)) adds one that's the team's. Its creator, while on the team, and the team's admins change it.
 - The example robots come with the app: `npm run build` makes them from the
@@ -43,6 +48,12 @@ a robot or a proposal for one a design.
   one. A robot with too many, or too much in them, is refused a new one.
 - A publish by an agent names the version its files came from, and is refused if a
   newer one was made from other files, so nobody's work is replaced unseen.
+- A new version, or a comment, is told to every open page of its robot by the robot's id
+  alone, and each asks for it as itself, so a push never says more than its viewer can see.
+- What was renamed is kept with the version that renamed it, so restoring an earlier one
+  or merging a proposal moves the links on comments too.
+- An agent's own comment waits for nobody's agent. Only what a person writes does, and not
+  a note they left themselves (`needsReply`, and `getOpenComments` for the server).
 - A robot's versions, and the files it's designed in, are its team's alone, however
   the robot is shared. Only what's drawn is public, and only the newest.
 - A design file's path stays inside the folder it's pulled to. Both the server and
@@ -63,7 +74,8 @@ a robot or a proposal for one a design.
 - A robot's comments are read and written by its team alone, and by their agents,
   even while it's public or opened by its link. An example's are the owner's and the
   main library's admins', since it has no team, and each environment has its own.
-- Publishing never changes or deletes a comment. One on an assembly or a part
+- Publishing never deletes a comment, and changes only the names it links to, where the
+  same thing is called something else. One on an assembly or a part
   that's gone is still listed. Their pictures are in R2 apart from the robot's
   files, since publishing clears those.
 - A comment is under the name of whoever wrote it, or whose agent did, as Onshape
@@ -118,6 +130,10 @@ a robot or a proposal for one a design.
 - **Published by a command.** What builds an assembly is the plugin that wrote it.
   An agent someone connected publishes as them. An upload key needs nobody signed
   in, so a team's CI can publish too.
+- **Imports are built in the browser.** A whole robot is over 100 MB of STEP and minutes of work, more than a Worker
+  has, and the plugin's importer already runs wherever brepkit does. `scripts/node-in-browser.ts` gives it the few of Node's modules it uses.
+- **From Onshape by its STEP export, not its API.** One call starts it, a few look whether it's done, and one downloads it,
+  however many parts there are. They're the person's own, so the looks are spaced further and further apart.
 - **Agents sign in through the website.** The person is already signed in
   there, and their team is known from it. The command shows a url and a
   code and ends, rather than waiting, since an agent only sees what a command
@@ -128,6 +144,14 @@ a robot or a proposal for one a design.
 - **Every publish is a version, and naming one is separate.** Nobody has to remember
   to save. Refusing a new version when the space is used, rather than deleting the
   oldest, is so that no design goes without someone deciding it.
+- **Agents publish without asking, and people review after.** A comment shows the version made for
+  it, with what changed and a way to undo it. Waiting for a yes left finished fixes where nobody
+  could see them. A redesign is still a proposal, since undoing one wastes more than it teaches.
+- **What a comment is after says how far an agent goes.** `auto` leaves it to the agent, `change` asks
+  for the fix outright, `proposal` never touches the robot, and `note` asks for nothing.
+- **The command works out what was renamed**, since the server opens no files: only the same shape,
+  in the same place or the only one like it. An agent says the rest.
+- **Someone who was away is told once they're back**, by the newest version their browser has seen.
 - **A late publish is refused, not merged.** Two changes to one mechanism can each
   be right and not fit together, which only building it again finds.
 - **A file no version needs is kept for an hour**, so a publish under way keeps what

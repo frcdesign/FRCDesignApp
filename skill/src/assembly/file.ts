@@ -7,6 +7,7 @@ import { PartsError } from "../library.ts";
  */
 export type AssemblyFile = z.infer<typeof assemblyFile>;
 export type PartEntry = AssemblyFile["parts"][string];
+export type Bought = NonNullable<z.infer<typeof buy>>;
 export type Limits = NonNullable<AssemblyFile["limits"]>;
 export type Units = AssemblyFile["units"];
 export type Run = NonNullable<AssemblyFile["runs"]>[string];
@@ -666,22 +667,32 @@ const run = z.strictObject({
     buy
 });
 
-const energyChain = z.strictObject({
-    /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
-    from: z.string(),
-    to: z.string(),
-    links: z.int().min(4),
-    /** From one link to the next. */
-    pitch: positive,
-    /** Its bend radius, to the middle of its links. */
-    bend: positive,
-    /** Across a link, then its height, from outside. */
-    size: z.tuple([positive, positive]),
-    /** The whole chain's. */
-    massLb: positive.optional(),
-    massKg: positive.optional(),
-    buy
-});
+const energyChain = z
+    .strictObject({
+        /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
+        from: z.string(),
+        to: z.string(),
+        links: z.int().min(4),
+        /** One that's sold, whose sizes, weight and page are known. */
+        partNumber: z.string().optional(),
+        /** From one link to the next. */
+        pitch: positive.optional(),
+        /** Its bend radius, to the middle of its links. */
+        bend: positive.optional(),
+        /** Across a link, then its height, from outside. */
+        size: z.tuple([positive, positive]).optional(),
+        /** The whole chain's. */
+        massLb: positive.optional(),
+        massKg: positive.optional(),
+        buy
+    })
+    .refine(
+        ({ partNumber, pitch, bend, size, buy }) =>
+            partNumber
+                ? !(pitch || bend || size || buy)
+                : pitch && bend && size,
+        "an energy chain has either a partNumber from `stock energy chain`, or its own pitch, bend and size"
+    );
 
 const linkage = z.strictObject({
     /** Two connectors that share an axis, such as those of a four bar's last pivot. */
@@ -702,7 +713,7 @@ const assemblyFile = z.strictObject({
             /** The parts whose outline is the frame perimeter; all of them without. */
             frame: z.array(z.string()).optional(),
             perimeter: positive.optional(),
-            /** The box it starts in: X, Y and Z, turned either way around Z. */
+            /** What it may be in its starting configuration: the box it starts in, X, Y and Z, turned either way around Z. */
             startSize: point3.optional(),
             startHeight: positive.optional(),
             /** The most it's ever past its frame perimeter, and tall. */
@@ -712,6 +723,8 @@ const assemblyFile = z.strictObject({
             massKg: positive.optional()
         })
         .optional(),
+    /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
+    imported: z.literal(true).optional(),
     parts: z.record(name, entry),
     /** Parts listed together, by what to call them. It moves and holds nothing. */
     folders: z.record(name, z.array(z.string()).min(1)).optional(),
@@ -725,6 +738,8 @@ const assemblyFile = z.strictObject({
             z.record(z.string(), z.union([z.number(), z.literal(false)]))
         )
         .optional(),
+    /** The pose a robot starts a match in, its starting configuration: `start` without. */
+    startingPose: poseName.optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** Each chain that holds wires between two parts as one slides past the other. */

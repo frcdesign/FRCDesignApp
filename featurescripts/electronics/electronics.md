@@ -57,6 +57,9 @@ messages of its own.
 | Through Bore Encoder | Through Bore Encoder | REV | REV-11-1271 | 23 g | [REV's drawing](https://www.revrobotics.com/content/docs/REV-11-1271-DR.pdf) and STEP file |
 | WCP ThroughBore | WCP ThroughBore Powered by CANcoder (1/2" Hex) | WCP | WCP-1655 | 26.5 g, assumed | WCP's drawing and STEP file, from [its page](https://wcproducts.com/products/wcp-1655) |
 | Pigeon 2.0 | Pigeon 2.0 IMU | WCP | WCP-1521 | 30 g | [CTRE's guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) |
+| Talon FXS | Talon FXS Motor Controller | WCP | WCP-1692 | 136 g, with its mounting plate | CTRE's guide, and WCP's STEP file |
+| CANcoder | CANcoder Magnetic Encoder | WCP | WCP-1484 | 32 g, with its wires and magnet | WCP's STEP file, from [its page](https://wcproducts.com/products/wcp-1484) |
+| Magnetic Limit Switch, Limit Switch Magnet | Magnetic Limit Switch, Magnetic Limit Switch Magnet | REV | REV-31-1462 | 7 g and 1.4 g, assumed | REV's drawing and STEP file, from [its page](https://www.revrobotics.com/rev-31-1462/) |
 
 Names are FRCDesignLib's, but for the sensors', and each Description is its product page. The mass is always an override: a
 simplified device's volume doesn't give its weight.
@@ -122,7 +125,10 @@ number, so a robot's parts list counts it twice for a pair.
   - 2m Distance Sensor: only its size, and its holes' size and spacing, are published. Its windows are from its picture, and the
     rest is the Color Sensor V3's.
   - Break beams: how far their lights stand out is assumed.
-- **Sensors left out:** the Canandcolor, as Redux Robotics is closing, with no new hardware, and gives no part number for it.
+- **Sensors left out:** the Canandcolor and Canandgyro, as Redux Robotics is closing, with no new hardware, and gives no part number
+  for them.
+- Assumed: the order of the CANcoder's wires, and where the Talon FXS's motor sensor port is, which is from CTRE's picture.
+- REV sells the magnetic limit switch and its magnet as one part number, so a robot's parts list counts it twice for a pair.
 - No sensor has room for its wires in the manifest, since no maker says how far they need to bend.
 
 - Not yet tried in Onshape: none of it has regenerated there.

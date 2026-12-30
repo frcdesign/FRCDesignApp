@@ -253,7 +253,9 @@ async function readLibraryTranslation(
     return translation;
 }
 
-function toExportState(translation: OnshapeTranslation): StepExportState {
+export function toExportState(
+    translation: OnshapeTranslation
+): StepExportState {
     switch (translation.requestState) {
         case OnshapeTranslationState.ACTIVE:
             return StepExportState.ACTIVE;

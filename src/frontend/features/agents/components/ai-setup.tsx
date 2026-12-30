@@ -1,5 +1,9 @@
 import { SegmentedControl, Stack, Text, Title } from "@mantine/core";
 import { type ReactNode, useState } from "react";
+import {
+    PLUGIN_MARKETPLACE_PATH,
+    PLUGIN_ZIP_PATH
+} from "@backend/features/agents/contract";
 import { AppModalBody } from "../../../components/app-modal";
 import { m } from "../../../paraglide/messages";
 import { CopyField } from "../../../components/copy-field";
@@ -8,17 +12,14 @@ import { AgentList } from "./agent-list";
 
 /** What `parts login` signs in to unless it's told otherwise. */
 const DEFAULT_APP = "https://app.frcdesign.org";
-const PLUGIN = "frcdesign/agent-plugin";
 
-const AGENTS = ["claude", "codex", "other"] as const;
+const AGENTS = ["claude", "other"] as const;
 type AgentKind = (typeof AGENTS)[number];
 
 function agentName(kind: AgentKind): string {
     switch (kind) {
         case "claude":
             return "Claude Code";
-        case "codex":
-            return "Codex";
         case "other":
             return m.asterAiOther();
     }
@@ -28,24 +29,20 @@ function installHelp(kind: AgentKind): string {
     switch (kind) {
         case "claude":
             return m.asterAiInstall();
-        case "codex":
-            return m.asterAiInstallCodex();
         case "other":
             return m.asterAiInstallOther();
     }
 }
 
-function installSteps(kind: AgentKind): string[] {
+function installSteps(kind: AgentKind, origin: string): string[] {
     switch (kind) {
         case "claude":
             return [
-                `/plugin marketplace add ${PLUGIN}`,
+                `/plugin marketplace add ${origin}${PLUGIN_MARKETPLACE_PATH}`,
                 "/plugin install frcdesign@frcdesign"
             ];
-        case "codex":
-            return [`codex plugin marketplace add ${PLUGIN}`];
         case "other":
-            return [`https://github.com/${PLUGIN}`];
+            return [m.asterAiInstallPrompt({ url: origin + PLUGIN_ZIP_PATH })];
     }
 }
 
@@ -78,7 +75,7 @@ export function AiSetup(): ReactNode {
                 />
                 <Step
                     text={`1. ${installHelp(kind)}`}
-                    copied={installSteps(kind)}
+                    copied={installSteps(kind, origin)}
                 />
                 <Step text={`2. ${m.asterAiAsk()}`} copied={[signIn]} />
                 <Step text={`3. ${m.asterAiOpenLink()}`} />

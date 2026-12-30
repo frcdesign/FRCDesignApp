@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { modals, ModalsProvider } from "@mantine/modals";
+import { Notifications } from "@mantine/notifications";
 import {
     act,
     fireEvent,
@@ -58,8 +59,11 @@ const mocks = vi.hoisted(() => ({
     apiGetGzipped: vi.fn(),
     navigate: vi.fn(),
     back: vi.fn(),
-    openUploadKey: vi.fn()
+    openUploadKey: vi.fn(),
+    importRobot: vi.fn()
 }));
+
+vi.mock("../import/import-robot", () => ({ importRobot: mocks.importRobot }));
 
 vi.mock("../../../lib/api-client", () => ({
     apiGet: mocks.apiGet,
@@ -101,6 +105,7 @@ const { NewRobotForm } = await import("./new-robot-form");
 const { AsterNavbar } = await import("./aster-navbar");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
+const { useAiChanges } = await import("../use-ai-changes");
 const { VersionList } = await import("./version-list");
 const { ProposalList } = await import("./proposal-list");
 const { SignInForm } = await import("../../accounts/components/sign-in-form");
@@ -266,8 +271,11 @@ describe("the navbar's AI button", () => {
         screen.getByDisplayValue(
             `Sign in to FRCDesignApp with --app ${window.location.origin}`
         );
-        await userEvent.click(screen.getByText("Codex"));
-        screen.getByDisplayValue(/^codex plugin/);
+        screen.getByDisplayValue(
+            `/plugin marketplace add ${window.location.origin}/api/agent-plugin/marketplace.json`
+        );
+        await userEvent.click(screen.getByText("Codex or other"));
+        screen.getByDisplayValue(/\/agent-plugin\/frcdesign\.zip/);
     });
 
     it("says when one is connected, and lists it", async () => {
@@ -300,6 +308,86 @@ it("makes a robot, then shows its key and page", async () => {
     expect(mocks.navigate).toHaveBeenCalledWith({
         to: "/aster/$designId",
         params: { designId: "new" }
+    });
+});
+
+describe("importing a robot", () => {
+    const choose = async (start: string) => {
+        renderWithProviders(
+            <>
+                <Notifications />
+                <NewRobotForm teams={[TEAM]} />
+            </>,
+            client()
+        );
+        await userEvent.type(screen.getByLabelText("Name"), "Old bot");
+        await userEvent.click(screen.getByRole("radio", { name: start }));
+    };
+    const importButton = () =>
+        screen.getByRole<HTMLButtonElement>("button", { name: "Import" });
+    const asked = { teamId: "team-1", name: "Old bot" };
+
+    it("makes one of a STEP file, then offers to open it", async () => {
+        mocks.importRobot.mockResolvedValue("new");
+        await choose("STEP file");
+        expect(importButton().disabled).toBe(true);
+        const step = new File(["ISO-10303-21;"], "robot.step");
+        const input =
+            document.querySelector<HTMLInputElement>("input[type=file]")!;
+        fireEvent.change(input, { target: { files: [step] } });
+        await userEvent.click(importButton());
+        expect(mocks.importRobot.mock.calls[0].slice(0, 2)).toEqual([
+            { step },
+            asked
+        ]);
+        // One for each corner toasts can be in, which jsdom can't hide
+        const [open] = await screen.findAllByRole("button", { name: "Open" });
+        await userEvent.click(open);
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: "/aster/$designId",
+            params: { designId: "new" }
+        });
+        expect(mocks.apiPost).not.toHaveBeenCalled();
+    });
+
+    it("makes one of an assembly in Onshape, by its tab's link", async () => {
+        mocks.importRobot.mockResolvedValue("new");
+        await choose("Onshape");
+        const link = screen.getByLabelText("Link to the assembly");
+        await userEvent.type(link, "https://cad.onshape.com/documents/d");
+        expect(importButton().disabled).toBe(true);
+        await userEvent.type(link, "/w/ws/e/el");
+        await userEvent.click(importButton());
+        const onshape = {
+            documentId: "d",
+            instanceType: "w",
+            instanceId: "ws",
+            elementId: "el"
+        };
+        expect(mocks.importRobot.mock.calls[0].slice(0, 2)).toEqual([
+            { onshape },
+            asked
+        ]);
+    });
+
+    it("says which still need cleaning up", () => {
+        const published = {
+            picture: "a",
+            parts: 3,
+            massGrams: 1,
+            isMassPartial: true,
+            units: "in" as const
+        };
+        renderList({
+            mine: [
+                robot("a", { published: { ...published, isImported: true } }),
+                robot("b", { published })
+            ],
+            examples: [],
+            library: [],
+            shared: []
+        });
+        expect(screen.getAllByText("Needs cleanup")).toHaveLength(1);
     });
 });
 
@@ -560,6 +648,124 @@ it("replies to a comment on a hosted robot, for its team alone", async () => {
         body: { text: "Done", status: "resolved" }
     });
     await screen.findByText("Resolved");
+});
+
+describe("what an AI changed", () => {
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [],
+        parts: [],
+        assemblies: [],
+        folders: [],
+        packs: []
+    };
+    const versions = [
+        {
+            number: 3,
+            at: "2026-03-01T00:00:00Z",
+            by: "ai",
+            note: "Now 1/4 in",
+            comments: ["one"]
+        },
+        { number: 2, at: "2026-02-01T00:00:00Z" }
+    ];
+    const document = { file: "a.json", name: "Robot", scene: "s", report: "r" };
+    const design: DesignOut = {
+        ...robot("one"),
+        documents: [document],
+        canComment: true,
+        version: 3,
+        manage: {}
+    };
+    const comments = [
+        comment({ file: "a.json", parts: [], status: "resolved" })
+    ];
+    beforeEach(() => {
+        mocks.apiGet.mockImplementation((path) => {
+            if (path.endsWith("/files/s")) return Promise.resolve(scene);
+            if (path.endsWith("/comments")) {
+                return Promise.resolve({ comments });
+            }
+            if (path.endsWith("/proposals")) {
+                return Promise.resolve({ proposals: [] });
+            }
+            if (path.endsWith("/versions")) {
+                return Promise.resolve({ versions });
+            }
+            if (path.endsWith("/compare")) {
+                const [to, from] = versions;
+                return Promise.resolve({
+                    from: { ...from, document },
+                    to: { ...to, document }
+                });
+            }
+            return new Promise(() => undefined);
+        });
+    });
+    afterEach(() => {
+        localStorage.clear();
+    });
+
+    it("for a comment is opened from it", async () => {
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} />,
+            client()
+        );
+        await userEvent.click(await screen.findByText("Comments"));
+        await userEvent.click(await screen.findByText("Thicker"));
+        await screen.findByText("Changed in version 3");
+        screen.getByText("Now 1/4 in");
+        await userEvent.click(screen.getByText("See changes"));
+        expect(mocks.navigate).toHaveBeenCalledWith(
+            expect.objectContaining({ search: { compare: 2, to: 3 } })
+        );
+    });
+
+    it("is undone beside the comment, which is open again", async () => {
+        mocks.apiPost.mockImplementation((path: string) =>
+            Promise.resolve(
+                path.endsWith("/versions") ? { versions } : { comments }
+            )
+        );
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} compare={2} to={3} />,
+            client()
+        );
+        await screen.findByText("Thicker");
+        await userEvent.click(await screen.findByText("Undo this change"));
+        await waitFor(() => expect(mocks.back).toHaveBeenCalled());
+        expect(mocks.apiPost.mock.calls).toEqual([
+            ["/designs/one/versions", { body: { from: 2 } }],
+            ["/designs/one/comments/one", { body: { status: "open" } }]
+        ]);
+    });
+
+    it("is told once to whoever has seen the robot before", async () => {
+        const Told = () => {
+            useAiChanges("one", true);
+            return <Notifications />;
+        };
+        const show = () => renderWithProviders(<Told />, client());
+        const settled = () =>
+            waitFor(() =>
+                expect(localStorage.getItem("aster-seen-one")).toBe("3")
+            );
+        show().unmount();
+        const first = show();
+        await settled();
+        expect(screen.queryByText("AI changed this robot")).toBeNull();
+        first.unmount();
+
+        localStorage.setItem("aster-seen-one", "2");
+        show();
+        await screen.findByText("AI changed this robot");
+        await userEvent.click(screen.getByText("See changes"));
+        expect(mocks.navigate).toHaveBeenCalledWith(
+            expect.objectContaining({ search: { compare: 2, to: 3 } })
+        );
+    });
 });
 
 describe("versions", () => {

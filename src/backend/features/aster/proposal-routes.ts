@@ -6,6 +6,7 @@ import { validate } from "../../lib/validate";
 import { requireAgentMiddleware } from "../agents/guards";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { pushDesignChanged } from "../push/notify";
 import {
     MAX_DESIGN_NAME_LENGTH,
     MAX_VERSION_NOTE_LENGTH,
@@ -89,6 +90,8 @@ asterProposalRoutes.post(
             design,
             await c.var.getUserId()
         );
+        await pushDesignChanged(c.env, robot.id);
+        await pushDesignChanged(c.env, design.id);
         await track(c, EventType.ASTER_MERGE, robot);
         return list(c, robot.id);
     }

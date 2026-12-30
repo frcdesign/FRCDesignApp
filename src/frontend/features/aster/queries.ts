@@ -10,6 +10,7 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
+import { useEffect, useId } from "react";
 import type {
     ComparedVersionsOut,
     CreateDesignIn,
@@ -27,6 +28,7 @@ import type {
     UploadKeyOut,
     VersionNameIn
 } from "@backend/features/aster/contract";
+import { PushType } from "@backend/features/push/contract";
 import {
     KEEP_PICTURE,
     type DesignRecord,
@@ -50,10 +52,29 @@ import {
     apiPost,
     apiPut
 } from "../../lib/api-client";
-import { AppError, showReportableErrorToast } from "../../lib/errors";
+import {
+    AppError,
+    handleAppError,
+    showReportableErrorToast
+} from "../../lib/errors";
+import {
+    renderNotification,
+    showLoadingToast,
+    showSuccessToast
+} from "../../lib/notifications";
+import {
+    connectPushes,
+    subscribePushConnection,
+    subscribePushes
+} from "../../lib/push-socket";
 import { retryUnexpected } from "../../lib/query-client";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
+import {
+    type ImportFrom,
+    type ImportProgress,
+    importRobot
+} from "./import/import-robot";
 import { readMethodsFile } from "./methods-file";
 import type { CommentReply } from "../assemblies/comments";
 import { useAccessData } from "../auth/access-level";
@@ -67,7 +88,10 @@ export function designQueryKey(designId: string, link: string | undefined) {
     return [DESIGNS_KEY, designId, link ?? ""];
 }
 
-function toDesignPath(designId: string): string {
+/** What the keys of a robot's files' queries have after its id. */
+const FILE_KEYS = ["scene", "pack", "report", "compare"];
+
+export function toDesignPath(designId: string): string {
     return `/designs/${encodeURIComponent(designId)}`;
 }
 
@@ -90,18 +114,55 @@ export function useDesignsQuery() {
     });
 }
 
-/** Read once a visit, unless a file it names is gone, since each read is counted as an opening. */
+/** Read once a visit, and again only when it changes or a file it names is gone. */
 export function useDesignQuery(designId: string, link: string | undefined) {
     const { isPending } = useAccessData();
     return useQuery({
         queryKey: designQueryKey(designId, link),
-        queryFn: () =>
-            apiGet<DesignOut>(toDesignPath(designId), {
-                query: linkQuery(link)
-            }),
+        queryFn: ({ client, queryKey }) => {
+            const isOpen = client.getQueryData(queryKey) !== undefined;
+            return apiGet<DesignOut>(toDesignPath(designId), {
+                query: {
+                    ...linkQuery(link),
+                    // Counted as an opening without it
+                    ...(isOpen && { again: "" })
+                }
+            });
+        },
         enabled: !isPending,
         staleTime: Infinity
     });
+}
+
+/** Keeps a robot's page as the robot now is, for as long as it's open. */
+export function useDesignPushes(designId: string): void {
+    const queryClient = useQueryClient();
+    useEffect(() => {
+        // One under way when it changes could have read it from before
+        const readAgain = () =>
+            void queryClient.invalidateQueries({
+                queryKey: [DESIGNS_KEY, designId],
+                // A file's never changes
+                predicate: ({ queryKey: [, , what] }) =>
+                    !FILE_KEYS.includes(what as string)
+            });
+        const stops = [
+            subscribePushes((message) => {
+                if (
+                    message.type === PushType.DESIGN &&
+                    message.designId === designId
+                ) {
+                    readAgain();
+                }
+            }),
+            // It could have changed before this was listening
+            subscribePushConnection((isConnected) => {
+                if (isConnected) readAgain();
+            }),
+            connectPushes({ designId })
+        ];
+        return () => stops.forEach((stop) => stop());
+    }, [queryClient, designId]);
 }
 
 function isGone(error: unknown): boolean {
@@ -322,6 +383,61 @@ export function useCreateDesignMutation() {
     });
 }
 
+interface ImportRobotIn {
+    from: ImportFrom;
+    robot: CreateDesignIn;
+}
+
+/** Goes on after its form closes, and says how far it is in a toast. */
+export function useImportRobotMutation(onOpen: (designId: string) => void) {
+    const queryClient = useQueryClient();
+    const toastId = useId();
+    return useMutation({
+        mutationFn: async ({ from, robot }: ImportRobotIn) => {
+            window.addEventListener("beforeunload", keepOpen);
+            try {
+                return await importRobot(from, robot, (progress) =>
+                    showLoadingToast(importProgress(progress), toastId)
+                );
+            } finally {
+                window.removeEventListener("beforeunload", keepOpen);
+            }
+        },
+        onSuccess: (id, { robot: { name } }) =>
+            showSuccessToast(
+                renderNotification(m.asterImported({ name }), {
+                    text: m.asterVersionOpen(),
+                    onClick: () => onOpen(id)
+                }),
+                toastId
+            ),
+        onError: (error) =>
+            handleAppError(error, m.asterImportFailed(), toastId),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: designsQueryKey })
+    });
+}
+
+/** Has the browser ask before the page is closed. */
+function keepOpen(event: BeforeUnloadEvent): void {
+    event.preventDefault();
+}
+
+function importProgress(progress: ImportProgress): string {
+    switch (progress) {
+        case "exporting":
+            return m.asterImportExporting();
+        case "reading":
+            return m.asterImportReading();
+        case "matching":
+            return m.asterImportMatching();
+        case "building":
+            return m.asterImportBuilding();
+        case "uploading":
+            return m.asterImportUploading();
+    }
+}
+
 export function useDesignSettingsMutation(
     designId: string,
     link: string | undefined
@@ -373,10 +489,11 @@ function toVersionsPath(designId: string): string {
 }
 
 /** For the robot's team alone. */
-export function useVersionsQuery(designId: string) {
+export function useVersionsQuery(designId: string, isEnabled = true) {
     return useQuery({
         queryKey: versionsQueryKey(designId),
-        queryFn: () => apiGet<DesignVersionsOut>(toVersionsPath(designId))
+        queryFn: () => apiGet<DesignVersionsOut>(toVersionsPath(designId)),
+        enabled: isEnabled
     });
 }
 

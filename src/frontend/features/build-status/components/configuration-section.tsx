@@ -103,11 +103,7 @@ interface UnsavedBadgeProps {
 /** In the header, so unsaved edits are noticed with the section closed. */
 function UnsavedBadge(props: UnsavedBadgeProps): ReactNode {
     if (!props.isUnsaved) return null;
-    return (
-        <Badge color={StatusColor.WARNING} className={styles.noShrink}>
-            {m.adminCardUnsaved()}
-        </Badge>
-    );
+    return <Badge color={StatusColor.WARNING}>{m.adminCardUnsaved()}</Badge>;
 }
 
 interface ConfigurationEditorProps extends ConfigurationSectionProps {

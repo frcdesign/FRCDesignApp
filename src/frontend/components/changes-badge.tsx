@@ -1,6 +1,5 @@
 import { Badge, Tooltip } from "@mantine/core";
 import { type ReactNode } from "react";
-import styles from "../lib/styles.module.css";
 import { m } from "../paraglide/messages";
 
 interface ChangesBadgeProps {
@@ -12,7 +11,7 @@ interface ChangesBadgeProps {
 export function ChangesBadge(props: ChangesBadgeProps): ReactNode {
     const { changes } = props;
     const badge = (
-        <Badge className={styles.noShrink}>
+        <Badge>
             {changes === undefined
                 ? m.changesBadgeChanged()
                 : m.changesBadge({ count: changes })}

@@ -5,10 +5,10 @@ import { LibraryId } from "../library/library-id";
 import { PUSH_ROUTE, type PushMessage, PushType } from "./contract";
 import { getClientRelay } from "./client-relay";
 
-/** A client connected for `libraryId`, collecting what it is sent. */
-async function connect(libraryId: LibraryId) {
+/** A client connected for what it shows, collecting what it is sent. */
+async function connect(shown: Record<string, string>) {
     const res = await createTestApp().request(
-        `/api${PUSH_ROUTE}?library=${libraryId}`,
+        `/api${PUSH_ROUTE}?${new URLSearchParams(shown)}`,
         { headers: { Upgrade: "websocket" } },
         env
     );
@@ -35,8 +35,8 @@ describe("the push hub", () => {
     });
 
     it("sends a library's messages to its viewers alone", async () => {
-        const frc = await connect(LibraryId.FRC_DESIGN_LIB);
-        const ftc = await connect(LibraryId.CONFIG_LIB);
+        const frc = await connect({ library: LibraryId.FRC_DESIGN_LIB });
+        const ftc = await connect({ library: LibraryId.CONFIG_LIB });
         const message: PushMessage = {
             type: PushType.LIBRARY,
             libraryId: LibraryId.FRC_DESIGN_LIB,
@@ -52,9 +52,23 @@ describe("the push hub", () => {
         ftc.socket.close();
     });
 
+    it("sends a robot's changes to whoever has it open", async () => {
+        const one = await connect({ design: "one" });
+        const two = await connect({ design: "two" });
+        const message: PushMessage = { type: PushType.DESIGN, designId: "one" };
+
+        await getClientRelay(env).broadcast(message);
+        await settle();
+
+        expect(one.received).toEqual([message]);
+        expect(two.received).toEqual([]);
+        one.socket.close();
+        two.socket.close();
+    });
+
     it("sends a message for no library to everyone", async () => {
-        const frc = await connect(LibraryId.FRC_DESIGN_LIB);
-        const ftc = await connect(LibraryId.CONFIG_LIB);
+        const frc = await connect({ library: LibraryId.FRC_DESIGN_LIB });
+        const ftc = await connect({ library: LibraryId.CONFIG_LIB });
 
         const message: PushMessage = {
             type: PushType.THUMBNAIL,

@@ -34,6 +34,7 @@ const MEASURED: [string, string, number, number | undefined, number][] = [
     ["WCP", "TURNBUCKLE_25", 50.8, undefined, 3219],
     ["WCP", "MINI_TURNBUCKLE_25", 42.546, undefined, 2090],
     ["WCP", "TURNBUCKLE_35", 59.64, undefined, 6549],
+    ["WCP", "CAM", 22.7, undefined, 2255],
     ["REV", "TURNBUCKLE_25", 56.693, undefined, 3116],
     ["REV", "TURNBUCKLE_35", 58.813, undefined, 4251],
     ["THRIFTYBOT", "TURNBUCKLE_25", 46.038, undefined, 3210]

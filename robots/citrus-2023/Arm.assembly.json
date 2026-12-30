@@ -4,10 +4,19 @@
   "units": "in",
   "kind": "mechanism",
   "poses": {
+    "Stowed": {
+      "Outer Stage": 45,
+      "Wrist": -115
+    },
     "Low": {
       "Outer Stage": 56,
       "Middle Stage": 3,
       "Wrist": 35
+    },
+    "Climbing": {
+      "Outer Stage": -56,
+      "Middle Stage": 3,
+      "Wrist": -20
     },
     "Reaching": {
       "Outer Stage": 18,
@@ -30,8 +39,8 @@
         "type": "turn",
         "axis": "x",
         "range": [
-          0,
-          65
+          -56,
+          60
         ]
       }
     },
@@ -86,10 +95,18 @@
         "type": "turn",
         "axis": "x",
         "range": [
-          -20,
-          150
+          -120,
+          100
         ]
       }
+    }
+  },
+  "energyChains": {
+    "Energy Chain": {
+      "from": "Outer Stage/Part 91.echain",
+      "to": "Inner Stage/1678 23 P 0909.echain",
+      "links": 32,
+      "partNumber": "E08-30-028-0"
     }
   }
 }

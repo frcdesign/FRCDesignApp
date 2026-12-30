@@ -56,7 +56,16 @@ function spartanPieces(spartan: Spartan): Piece[] {
     ];
 }
 
-const piecesOf = (tensioner: Tensioner): Piece[] => (tensioner.kind === "spartan" ? spartanPieces(tensioner) : turnbucklePieces(tensioner));
+function piecesOf(tensioner: Tensioner): Piece[] {
+    switch (tensioner.kind) {
+        case "spartan":
+            return spartanPieces(tensioner);
+        case "turnbuckle":
+            return turnbucklePieces(tensioner);
+        case "cam":
+            throw new Error("A cam pushes on a chain, and takes none of its links' place");
+    }
+}
 
 function product(vendor: string, type: string): string {
     const record = tensionerSet.RECORDS.tensioner!.get([vendor, type])!;

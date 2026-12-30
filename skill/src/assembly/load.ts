@@ -59,7 +59,9 @@ import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
 import { middleOfPulley, type RunPart, runParts } from "./runs.ts";
 import {
+    chainLink,
     isOperation,
+    type LinkSize,
     makeShape,
     operationConnectors,
     operationShape,
@@ -294,6 +296,11 @@ export class Loader {
             ...Object.keys(file.poses ?? {}).filter((name) => name !== "start")
         ];
         checkPoses(file, entries);
+        if (!poses.includes(startingPoseOf(file))) {
+            throw new PartsError(
+                `startingPose is ${file.startingPose}, which isn't one of its poses`
+            );
+        }
         const made: Part[] = [];
         const { held, joints, movers, heldBy } = placements(file, entries);
         for (const entry of entries.values()) {
@@ -324,12 +331,7 @@ export class Loader {
         const links = energyChainParts(
             { file, assemblies },
             heldBy,
-            (id, size, wall, length, units) =>
-                this.shape(
-                    id,
-                    { shape: "tube", size, wall, length, color: "#26282b" },
-                    units
-                )
+            (id, size) => this.chainLink(id, size)
         );
         const parts = [...made, ...runs, ...links];
         const places = [...ownPlaces, ...runs.map(placeOfRun(heldOf))];
@@ -688,6 +690,30 @@ export class Loader {
         });
     }
 
+    private chainLink(id: string, size: LinkSize): Model {
+        const key = JSON.stringify(["energy chain link", size]);
+        return this.kept(key, () => {
+            const solids = new Solids();
+            try {
+                return {
+                    key,
+                    name: "Energy chain",
+                    isStandIn: false,
+                    ...this.madeOf(
+                        id,
+                        { color: "#26282b" },
+                        solids,
+                        chainLink(solids, size)
+                    ),
+                    connectors: new Map(),
+                    taps: []
+                };
+            } finally {
+                solids.dispose();
+            }
+        });
+    }
+
     private step(
         id: string,
         entry: Extract<PartEntry, { step: string }>,
@@ -929,6 +955,13 @@ export function movedIn(
             amount === false ? [] : [[id, amount]]
         )
     );
+}
+
+/** The pose that's its starting configuration: how it is when a match starts. */
+export function startingPoseOf({
+    startingPose = "start"
+}: Pick<AssemblyFile, "startingPose">): string {
+    return startingPose;
 }
 
 function checkPoses(file: AssemblyFile, entries: Map<string, Entry>): void {

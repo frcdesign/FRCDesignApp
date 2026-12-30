@@ -24,7 +24,7 @@
     },
     "Wrench": {
       "step": "step/Wrench.step",
-      "color": "#dde8ff",
+      "color": "#8c9199",
       "at": [
         0,
         -12.77354,
@@ -90,7 +90,7 @@
     },
     "WCP 0498 Rev1 3": {
       "step": "step/WCP-0498 Rev1.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         2.25,
         0.01433,
@@ -132,7 +132,7 @@
     },
     "WCP 0498 Rev1 5": {
       "step": "step/WCP-0498 Rev1.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         -2.25,
         0.01433,
@@ -240,7 +240,7 @@
     },
     "WCP 0498 Rev1 8": {
       "step": "step/WCP-0498 Rev1 2.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         -2.25,
         0.01433,
@@ -259,7 +259,7 @@
     },
     "1678 23 P 0276": {
       "step": "step/1678-23-P-0276.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         2.375,
         -9.98567,
@@ -278,7 +278,7 @@
     },
     "1678 23 P 0239": {
       "step": "step/1678-23-P-0239.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         3.5,
         -9.98567,
@@ -362,7 +362,7 @@
     },
     "WCP 0897 002 Rev1": {
       "step": "step/WCP-0897-002 Rev1.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         2.25,
         0.01433,
@@ -404,7 +404,7 @@
     },
     "WCP 0498 Rev1 13": {
       "step": "step/WCP-0498 Rev1 2.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         2.25,
         0.01433,
@@ -423,7 +423,7 @@
     },
     "1678 23 P 0234": {
       "step": "step/1678-23-P-0234.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -9.98567,
@@ -442,7 +442,7 @@
     },
     "WCP 0897 001 Rev1 4": {
       "step": "step/WCP-0897-001 Rev1.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         -2.25,
         0.01433,
@@ -461,7 +461,7 @@
     },
     "1678 23 P 0276 2": {
       "step": "step/1678-23-P-0276.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -9.98567,
@@ -569,7 +569,7 @@
     },
     "1678 23 P 0218": {
       "step": "step/1678-23-P-0218.step",
-      "color": "#e6e6e6",
+      "color": "#adb3ba",
       "at": [
         3.5,
         -9.98567,
@@ -658,7 +658,7 @@
     },
     "WCP 0897 001 Rev1 7": {
       "step": "step/WCP-0897-001 Rev1.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         2.25,
         0.01433,
@@ -677,7 +677,7 @@
     },
     "1678 23 P 0234 2": {
       "step": "step/1678-23-P-0234.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         3.5,
         -9.98567,
@@ -762,7 +762,7 @@
     },
     "1678 23 P 0239 2": {
       "step": "step/1678-23-P-0239.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -9.98567,
@@ -781,7 +781,7 @@
     },
     "WCP 0897 002 Rev1 8": {
       "step": "step/WCP-0897-002 Rev1.step",
-      "color": "#dde8ff",
+      "color": "#adb3ba",
       "at": [
         -2.25,
         0.01433,
@@ -800,7 +800,7 @@
     },
     "1678 23 P 0218 2": {
       "step": "step/1678-23-P-0218.step",
-      "color": "#e6e6e6",
+      "color": "#adb3ba",
       "at": [
         0,
         -9.98567,
@@ -819,7 +819,7 @@
     },
     "Part 4": {
       "step": "step/Part 4.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -862,7 +862,7 @@
     },
     "1678 23 P 0910": {
       "step": "step/1678-23-P-0910.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -905,7 +905,7 @@
     },
     "Part 2": {
       "step": "step/Part 2.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -924,7 +924,7 @@
     },
     "Part 6": {
       "step": "step/Part 6.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -943,9 +943,9 @@
     },
     "Part 38": {
       "step": "step/Part 38.step",
-      "color": "#7f7f7f",
+      "color": "#8c9199",
       "at": [
-        0,
+        -0.073,
         -12.77354,
         -14.18624
       ],
@@ -962,7 +962,7 @@
     },
     "1678 23 P 0909": {
       "step": "step/1678-23-P-0909.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -977,11 +977,30 @@
         1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "echain": {
+          "at": [
+            -4.34,
+            12.9206,
+            12.9584
+          ],
+          "zAxis": [
+            0,
+            0.455965,
+            -0.889998
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "1678 23 P 0912": {
       "step": "step/1678-23-P-0912.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -1024,7 +1043,7 @@
     },
     "Part 1": {
       "step": "step/Part 1.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -1062,7 +1081,7 @@
     },
     "1678 23 P 0901": {
       "step": "step/1678-23-P-0901.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -1081,7 +1100,7 @@
     },
     "Part 5": {
       "step": "step/Part 5.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.77354,
@@ -1143,7 +1162,7 @@
     },
     "Part 3": {
       "step": "step/Part 3.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         -0.8735,
         0.83367,
@@ -1210,7 +1229,7 @@
     },
     "1786 23 P 0904": {
       "step": "step/1786-23-P-0904.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -14.2885,
         -3.06914,
@@ -1229,7 +1248,7 @@
     },
     "1678 23 P 0911": {
       "step": "step/1678-23-P-0911.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -1.2485,
         0.00456,
@@ -1248,7 +1267,7 @@
     },
     "1678 23 P 0815": {
       "step": "step/1678-23-P-0815.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         4.1407,
         1.08534,
@@ -1310,7 +1329,7 @@
     },
     "1678 23 P 0815 2": {
       "step": "step/1678-23-P-0815.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -4.1392,
         -0.92317,
@@ -1401,7 +1420,7 @@
     },
     "Part 3 2": {
       "step": "step/Part 3.step",
-      "color": "#9dcfed",
+      "color": "#adb3ba",
       "at": [
         -0.9325,
         3.56456,
@@ -1439,7 +1458,7 @@
     },
     "1678 23 P 0911 2": {
       "step": "step/1678-23-P-0911.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -1.2485,
         -0.6626,
@@ -1458,7 +1477,7 @@
     },
     "1786 23 P 0904 2": {
       "step": "step/1786-23-P-0904.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -11.585,
         -3.07765,

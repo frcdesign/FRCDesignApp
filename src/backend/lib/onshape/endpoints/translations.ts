@@ -68,6 +68,9 @@ export function getTranslation(
     return client.get(`/translations/${translationId}`);
 }
 
+/** A whole robot's file is over 100 MB, and the timeout covers reading it. */
+const DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000;
+
 /** The finished export's bytes, unread, so they can be streamed on. */
 export function downloadExternalData(
     client: OnshapeApi,
@@ -76,6 +79,6 @@ export function downloadExternalData(
 ): Promise<Response> {
     return client.getRaw(
         `/documents/d/${documentId}/externaldata/${externalDataId}`,
-        { accept: "*/*" }
+        { accept: "*/*", timeoutMs: DOWNLOAD_TIMEOUT_MS }
     );
 }

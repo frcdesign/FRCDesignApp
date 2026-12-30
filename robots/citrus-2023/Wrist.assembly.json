@@ -6,7 +6,7 @@
   "parts": {
     "1678 23 P 1005": {
       "step": "step/1678-23-P-1005.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         0,
         -13.29967,
@@ -25,7 +25,7 @@
     },
     "60T HTD Belt": {
       "step": "step/60T HTD Belt.step",
-      "color": "#878787",
+      "color": "#212124",
       "at": [
         0,
         -13.29967,
@@ -40,7 +40,11 @@
         1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "12t 3mm GT2 500 Motor Pinion REV 21 1908": {
       "part": "pulleys/pulley",
@@ -66,7 +70,7 @@
     },
     "Tube 1 X1 X25": {
       "step": "step/Tube 1-x1-x25-.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -85,7 +89,7 @@
     },
     "Tube 2 X1 X25": {
       "step": "step/Tube 2-x1-x25-.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -104,7 +108,7 @@
     },
     "Small Plug": {
       "step": "step/small plug.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         0,
         -13.29967,
@@ -123,7 +127,7 @@
     },
     "Tube 2 X1 X5 5": {
       "step": "step/Tube 2-x1-x5.5-.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -142,7 +146,7 @@
     },
     "1678 23 P 1002": {
       "step": "step/1678-23-P-1002.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -180,7 +184,7 @@
     },
     "Part 43": {
       "step": "step/Part 43.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -199,7 +203,7 @@
     },
     "1678 23 P 1008": {
       "step": "step/1678-23-P-1008.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -237,7 +241,7 @@
     },
     "60T HTD Belt 2": {
       "step": "step/60T HTD Belt 2.step",
-      "color": "#878787",
+      "color": "#212124",
       "at": [
         0,
         -13.29967,
@@ -252,11 +256,15 @@
         1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 23 P 1003": {
       "step": "step/1678-23-P-1003.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -275,7 +283,7 @@
     },
     "1678 23 P 1004": {
       "step": "step/1678-23-P-1004.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         0,
         -13.29967,
@@ -294,7 +302,7 @@
     },
     "Wrist Spacer": {
       "step": "step/Wrist Spacer.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         0,
         -13.29967,
@@ -313,7 +321,7 @@
     },
     "Part 32": {
       "step": "step/Part 32.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.0015,
         1.37136,
@@ -332,7 +340,7 @@
     },
     "Small Sleeve": {
       "step": "step/small sleeve.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         -12.5185,
         -3.39786,
@@ -433,7 +441,7 @@
     },
     "Part 32 2": {
       "step": "step/Part 32.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         23.7515,
         -14.99359,
@@ -490,7 +498,7 @@
     },
     "Big Sleeve": {
       "step": "step/big sleeve.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         -11.6235,
         2.81892,
@@ -534,7 +542,7 @@
     },
     "Big Sleeve 2": {
       "step": "step/big sleeve.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         11.6265,
         2.81892,
@@ -591,7 +599,7 @@
     },
     "30T HTD Pulley 22mm Wide": {
       "step": "step/30T HTD Pulley 22mm Wide.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         12.314,
         5.46117,
@@ -610,7 +618,7 @@
     },
     "1678 23 P 1001": {
       "step": "step/1678-23-P-1001.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.0015,
         -9.21158,
@@ -629,7 +637,7 @@
     },
     "Big Plug": {
       "step": "step/big plug.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         12.5015,
         2.72919,
@@ -736,7 +744,7 @@
     },
     "1678 23 P 1009": {
       "step": "step/1678-23-P-1009.step",
-      "color": "#eaeaea",
+      "material": "polycarbonate",
       "at": [
         -2.186,
         -9.21158,
@@ -812,7 +820,7 @@
     },
     "1678 23 P 1001 2": {
       "step": "step/1678-23-P-1001.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.0015,
         -8.19279,
@@ -831,7 +839,7 @@
     },
     "Big Plug 2": {
       "step": "step/big plug.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         -12.4985,
         2.72919,
@@ -850,7 +858,7 @@
     },
     "Part 32 3": {
       "step": "step/Part 32.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         23.7515,
         -14.25839,
@@ -888,7 +896,7 @@
     },
     "Small Sleeve 2": {
       "step": "step/small sleeve.step",
-      "color": "#43484d",
+      "color": "#666b75",
       "at": [
         12.5215,
         -7.23333,
@@ -907,7 +915,7 @@
     },
     "Part 32 4": {
       "step": "step/Part 32.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         23.7515,
         -14.88175,
@@ -970,7 +978,7 @@
     },
     "30T HTD Pulley 22mm Wide 2": {
       "step": "step/30T HTD Pulley 22mm Wide.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         12.314,
         2.54068,
@@ -989,7 +997,7 @@
     },
     "1678 23 P 1009 2": {
       "step": "step/1678-23-P-1009.step",
-      "color": "#eaeaea",
+      "material": "polycarbonate",
       "at": [
         0.0015,
         -9.21158,

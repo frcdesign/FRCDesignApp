@@ -1058,6 +1058,7 @@
       "records": [
         {
           "values": {
+            "vendor": "WCP",
             "blockType": "MOTION_BLOCK"
           },
           "name": "2\" HXL Bore Motion Block (Centered)",
@@ -1068,6 +1069,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "blockType": "TUBE_MOUNT"
           },
           "name": "HXL Bore to 2\" x 1\" x 0.125\" Box Tube (#10-32 Tapped)",
@@ -1075,6 +1077,82 @@
           "partNumber": "WCP-2392",
           "material": "Aluminum - 6061",
           "url": "https://wcproducts.com/products/wcp-2392"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "BEARING_BLOCK_1X1"
+          },
+          "name": "MAXSpline 1x1 Bearing Block",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2551",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/MAXSpline-Bearing-Blocks/"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "BEARING_BLOCK_2X1"
+          },
+          "name": "MAXSpline 2x1 Bearing Block",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2550",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/MAXSpline-Bearing-Blocks/"
+        }
+      ]
+    },
+    "coupler": {
+      "name": "Shaft coupler",
+      "feature": "libraryShaftCoupler",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2"
+          },
+          "name": "1/2\" Hex Shaft Coupler",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0801",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-0801"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND_1_4"
+          },
+          "name": "1/4\" ID to 1/4\" ID Helical Beam Coupler",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0043",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-0043"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX_1_2"
+          },
+          "name": "0.5 in. Hex and Keyed Shaft Coupling",
+          "vendor": "AndyMark",
+          "partNumber": "am-1560",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/0-5-in-hex-and-keyed-shaft-coupling"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX_3_8"
+          },
+          "name": "0.375 in. Hex Shaft Coupling",
+          "vendor": "AndyMark",
+          "partNumber": "am-1716",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/0-375-in-hex-shaft-coupling"
         }
       ]
     }

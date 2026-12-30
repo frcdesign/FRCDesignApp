@@ -117,7 +117,9 @@ export enum HubEnd
     annotation { "Name" : "HXL" }
     HXL,
     annotation { "Name" : "20t pulley (HTD 5mm)" }
-    PULLEY_20T
+    PULLEY_20T,
+    annotation { "Name" : "24t pulley (HTD 5mm)" }
+    PULLEY_24T
 }
 
 export enum HubHoles
@@ -317,13 +319,29 @@ export enum ShaftBlockType
     annotation { "Name" : "Motion block" }
     MOTION_BLOCK,
     annotation { "Name" : "Box tube mount" }
-    TUBE_MOUNT
+    TUBE_MOUNT,
+    annotation { "Name" : "1x1 bearing block" }
+    BEARING_BLOCK_1X1,
+    annotation { "Name" : "2x1 bearing block" }
+    BEARING_BLOCK_2X1
 }
 
 export enum ShaftBlockBore
 {
     annotation { "Name" : "HXL" }
-    HXL
+    HXL,
+    annotation { "Name" : "MAXSpline" }
+    MAX_SPLINE
+}
+
+export enum CouplerBore
+{
+    annotation { "Name" : "1/2 in hex" }
+    HEX_1_2,
+    annotation { "Name" : "3/8 in hex" }
+    HEX_3_8,
+    annotation { "Name" : "1/4 in round" }
+    ROUND_1_4
 }
 
 /** The hubs each vendor sells, by the hub feature's parameters in order. */
@@ -552,6 +570,26 @@ export const ROLLER_HUBS = {
                     HubOutside.HEX_1 : {
                         HubEnd.FLANGE : {
                             HubHoles.TAPPED : { "flangeDiameter" : 1.377 * inch, "flangeWidth" : 0.375 * inch, "length" : 0.438 * inch, "recessDiameter" : 1.25 * inch, "recessDepth" : 0.063 * inch, "seatDiameter" : 1.125 * inch, "seatDepth" : 0.25 * inch, "bore" : 0.635 * inch, "sideHoleDepth" : 0.25 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2100", "name" : "1-1/8\" ID x 1\" Hex OD Aluminum Roller Sleeve", "vendor" : "West Coast Products", "partNumber" : "WCP-2100" }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    ShaftHardwareVendor.THRIFTYBOT : {
+        RollerHubType.ROLLER : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.ROUND_1_1_8 : {
+                        HubEnd.FLANGE : {
+                            HubHoles.TAPPED : { "bore" : 0.504 * inch, "flangeWidth" : 0.0825 * inch, "flangeDiameter" : 1.25 * inch, "length" : 0.625 * inch, "top" : 0.1138 * inch, "sideHoleDepth" : 0.375 * inch, "sideHoleFrom" : 1.123 * inch, "holes" : [], "steps" : [[1.123 * inch, -0.625 * inch, 0.04 * inch], [0.75 * inch, 0.04 * inch, 0.1138 * inch]], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/thrifty-live-axle-tube-roller-kit", "name" : "Thrifty Live Axle Tube Roller Hub (1/2\" Hex)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0097" }
+                        }
+                    }
+                },
+                HubBore.ROUND_1_1_8 : {
+                    HubOutside.ROUND_1_1_8 : {
+                        HubEnd.PULLEY_24T : {
+                            HubHoles.TAPPED : { "flangeWidth" : 0.0825 * inch, "flangeDiameter" : 1.6163 * inch, "length" : 0.875 * inch, "top" : 0.8933 * inch, "sideHoleDepth" : 0.375 * inch, "sideHoleFrom" : 1.1225 * inch, "sideHoleTo" : 0.76 * inch, "teeth" : 24, "rootDiameter" : 1.3008 * inch, "teethTop" : 0.8108 * inch, "holes" : [], "steps" : [[1.1225 * inch, -0.875 * inch, 0.04 * inch], [1.2811 * inch, 0.04 * inch, 0.85 * inch], [1.6163 * inch, 0.8108 * inch, 0.8933 * inch]], "seats" : [[0.76 * inch, -1 * inch, 1 * inch], [0.876 * inch, -1 * inch, -0.594 * inch], [1.01 * inch, 0.1413 * inch, 1 * inch], [1.126 * inch, 0.5173 * inch, 1 * inch], [1.228 * inch, 0.8183 * inch, 1 * inch]], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/thrifty-dead-axle-tube-roller-kit", "name" : "Thrifty Metahub (1-1/8\" OD, 24t HTD 5mm Pulley)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0098" }
                         }
                     }
                 }
@@ -903,5 +941,25 @@ export const SHAFT_BLOCKS = {
         ShaftBlockType.TUBE_MOUNT : {
             ShaftBlockBore.HXL : { "width" : 2 * inch, "thickness" : 1 * inch, "boreHeight" : 1 * inch, "plugWidth" : 1.74 * inch, "plugThickness" : 0.74 * inch, "plugLength" : 1.25 * inch, "hollowWidth" : 1.38 * inch, "hollowThickness" : 0.38 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2392", "name" : "HXL Bore to 2\" x 1\" x 0.125\" Box Tube (#10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2392" }
         }
+    },
+    ShaftHardwareVendor.REV : {
+        ShaftBlockType.BEARING_BLOCK_1X1 : {
+            ShaftBlockBore.MAX_SPLINE : { "thickness" : 1.5 * inch, "plateWidth" : 0.25 * inch, "lip" : 0.125 * inch, "cornerRadius" : 0.1875 * inch, "filletRadius" : 0.375 * inch, "cornerY" : 0.6875 * inch, "tubeY" : 0.5 * inch, "edgeX" : 0.75 * inch, "edgeY" : 0.75 * inch, "cornerX" : 0.6875 * inch, "tubeX" : 0.5 * inch, "offset" : 0 * inch, "screws" : 2, "holes" : [], "material" : "ALUMINUM", "mass" : 41.5 * gram, "url" : "https://www.revrobotics.com/MAXSpline-Bearing-Blocks/", "name" : "MAXSpline 1x1 Bearing Block", "vendor" : "REV Robotics", "partNumber" : "REV-21-2551" }
+        },
+        ShaftBlockType.BEARING_BLOCK_2X1 : {
+            ShaftBlockBore.MAX_SPLINE : { "thickness" : 1.5 * inch, "plateWidth" : 0.25 * inch, "lip" : 0.125 * inch, "cornerRadius" : 0.1875 * inch, "filletRadius" : 0.375 * inch, "cornerY" : 0.6875 * inch, "tubeY" : 0.5 * inch, "edgeX" : 1.25 * inch, "edgeY" : 0.8125 * inch, "cornerX" : 1.1875 * inch, "tubeX" : 1 * inch, "offset" : 0.0625 * inch, "screws" : 4, "tubeHole" : 1 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 84 * gram, "url" : "https://www.revrobotics.com/MAXSpline-Bearing-Blocks/", "name" : "MAXSpline 2x1 Bearing Block", "vendor" : "REV Robotics", "partNumber" : "REV-21-2550" }
+        }
+    }
+};
+
+/** The shaft couplers each vendor sells, by the coupler feature's parameters in order. */
+export const SHAFT_COUPLERS = {
+    ShaftHardwareVendor.WCP : {
+        CouplerBore.HEX_1_2 : { "outside" : 1 * inch, "flats" : 0.8788 * inch, "width" : 1.5 * inch, "gap" : 0.0394 * inch, "bore" : 0.505 * inch, "screwSpacing" : 0.772 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.2104 * inch, "screwKey" : 0.0938 * inch, "screwEnd" : 0.2766 * inch, "screwHoleDiameter" : 0.089 * inch, "crossHole" : 0.165 * inch, "crossHoleAt" : 0.375 * inch, "holes" : [], "screwRows" : [-0.5625 * inch, -0.1875 * inch, 0.1875 * inch, 0.5625 * inch], "screwsFace" : "BY_END", "material" : "ALUMINUM", "mass" : 33.6 * gram, "url" : "https://wcproducts.com/products/wcp-0801", "name" : "1/2\" Hex Shaft Coupler", "vendor" : "West Coast Products", "partNumber" : "WCP-0801" },
+        CouplerBore.ROUND_1_4 : { "outside" : 1 * inch, "width" : 1 * inch, "gap" : 0.04 * inch, "gapEnd" : 0.255 * inch, "bore" : 0.25 * inch, "screwSpacing" : 0.66 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1908 * inch, "screwHeadEnd" : 0.247 * inch, "screwKey" : 0.0938 * inch, "screwEnd" : 0.236 * inch, "screwHoleDiameter" : 0.12 * inch, "beamSlot" : 0.015 * inch, "beamWall" : 0.1 * inch, "holes" : [], "screwRows" : [-0.3775 * inch, 0.3775 * inch], "screwsFace" : "ONE_SIDE", "material" : "ALUMINUM", "mass" : 30.4 * gram, "url" : "https://wcproducts.com/products/wcp-0043", "name" : "1/4\" ID to 1/4\" ID Helical Beam Coupler", "vendor" : "West Coast Products", "partNumber" : "WCP-0043" }
+    },
+    ShaftHardwareVendor.ANDYMARK : {
+        CouplerBore.HEX_1_2 : { "outside" : 1.25 * inch, "width" : 1.5 * inch, "gap" : 0.08 * inch, "bossHeight" : 0.03 * inch, "bossDiameter" : 0.75 * inch, "bore" : 0.515 * inch, "keyWidth" : 0.129 * inch, "keyReach" : 0.632 * inch, "screwSpacing" : 0.876 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.355 * inch, "screwKey" : 0.1563 * inch, "screwEnd" : 0.335 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "screwRows" : [-0.375 * inch, 0.375 * inch], "screwsFace" : "BY_SIDE", "silver" : true, "material" : "ALUMINUM", "mass" : 63 * gram, "url" : "https://andymark.com/products/0-5-in-hex-and-keyed-shaft-coupling", "name" : "0.5 in. Hex and Keyed Shaft Coupling", "vendor" : "AndyMark", "partNumber" : "am-1560" },
+        CouplerBore.HEX_3_8 : { "outside" : 1 * inch, "width" : 1 * inch, "gap" : 0.08 * inch, "bossHeight" : 0.03 * inch, "bossDiameter" : 0.53 * inch, "bore" : 0.385 * inch, "screwSpacing" : 0.7 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.36 * inch, "screwKey" : 0.1563 * inch, "screwEnd" : 0.33 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "screwRows" : [-0.25 * inch, 0.25 * inch], "screwsFace" : "BY_SIDE", "silver" : true, "material" : "ALUMINUM", "mass" : 33 * gram, "url" : "https://andymark.com/products/0-375-in-hex-shaft-coupling", "name" : "0.375 in. Hex Shaft Coupling", "vendor" : "AndyMark", "partNumber" : "am-1716" }
     }
 };

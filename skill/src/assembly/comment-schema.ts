@@ -9,6 +9,18 @@ export const about = {
     parts: z.array(z.string()),
     drawnOn: z.array(z.string()).optional(),
     pin: point.optional(),
+    tagged: z
+        .array(
+            z.strictObject({
+                part: z.string(),
+                kind: z.enum(["edge", "circle", "face"]),
+                at: point,
+                normal: point.optional(),
+                radius: z.number().positive().optional()
+            })
+        )
+        .max(50)
+        .optional(),
     pose: z.string().optional(),
     moved: z.record(z.string(), z.number()).optional(),
     view: z

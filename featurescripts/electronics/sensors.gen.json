@@ -188,6 +188,57 @@
         }
       ]
     },
+    "canCoder": {
+      "name": "CANcoder",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANcoder Magnetic Encoder",
+          "vendor": "WCP",
+          "partNumber": "WCP-1484",
+          "material": "ABS",
+          "mass": 0.031751465900000005,
+          "url": "https://wcproducts.com/products/wcp-1484"
+        }
+      ]
+    },
+    "magneticLimitSwitch": {
+      "name": "Magnetic Limit Switch",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Magnetic Limit Switch",
+          "vendor": "REV",
+          "partNumber": "REV-31-1462",
+          "material": "ABS",
+          "mass": 0.007,
+          "url": "https://www.revrobotics.com/rev-31-1462/"
+        }
+      ]
+    },
+    "limitSwitchMagnet": {
+      "name": "Limit Switch Magnet",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Magnetic Limit Switch Magnet",
+          "vendor": "REV",
+          "partNumber": "REV-31-1462",
+          "material": "ABS",
+          "mass": 0.0014,
+          "url": "https://www.revrobotics.com/rev-31-1462/"
+        }
+      ]
+    },
     "breakBeamEmitter5": {
       "name": "5mm Break Beam Emitter",
       "feature": "libraryElectronicDevice",
@@ -608,6 +659,46 @@
           "name": "Power, and CAN in and out"
         }
       ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "CANCODER",
+      "studio": "canCoder",
+      "vendor": "WCP",
+      "partNumber": "WCP-1484",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Power, and CAN in and out"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "MAGNETIC_LIMIT_SWITCH",
+      "studio": "magneticLimitSwitch",
+      "vendor": "REV",
+      "partNumber": "REV-31-1462",
+      "role": null,
+      "terminals": [
+        {
+          "id": "plug",
+          "name": "Power, ground and signal"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "LIMIT_SWITCH_MAGNET",
+      "studio": "limitSwitchMagnet",
+      "vendor": "REV",
+      "partNumber": "REV-31-1462",
+      "role": null,
+      "terminals": null,
       "wireRoom": null,
       "beam": null
     },

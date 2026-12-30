@@ -14,7 +14,9 @@ export enum SpacerVendor
     annotation { "Name" : "Swyft" }
     SWYFT,
     annotation { "Name" : "McMaster-Carr" }
-    MCMASTER
+    MCMASTER,
+    annotation { "Name" : "ThriftyBot" }
+    THRIFTYBOT
 }
 
 export enum SpacerMaterial
@@ -233,6 +235,14 @@ export enum StandoffLength
     IN_10,
     annotation { "Name" : "12 in" }
     IN_12
+}
+
+export enum MotorSpacerPattern
+{
+    annotation { "Name" : "2 in" }
+    CIRCLE_2,
+    annotation { "Name" : "1.375 in (Kraken X44)" }
+    KRAKEN_X44
 }
 
 /** The spacers each vendor sells, by the spacer feature's parameters in order. */
@@ -525,5 +535,13 @@ export const STANDOFFS = {
                 StandoffLength.IN_6 : { "length" : 6 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A094/", "name" : "6\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A094" }
             }
         }
+    }
+};
+
+/** The motor spacers each vendor sells, by the motor spacer feature's parameters in order. */
+export const MOTOR_SPACERS = {
+    SpacerVendor.THRIFTYBOT : {
+        MotorSpacerPattern.CIRCLE_2 : { "length" : 1.125 * inch, "outside" : 2.3125 * inch, "bore" : 0.196 * inch, "boltRadius" : 1 * inch, "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/qty-2-billet-motor-spacers-for-sds-mk4-modules", "name" : "Billet Motor Spacer for SDS MK4 Modules", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0286" },
+        MotorSpacerPattern.KRAKEN_X44 : { "length" : 1 * inch, "outside" : 1.6875 * inch, "bore" : 0.196 * inch, "boltRadius" : 0.6875 * inch, "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/billet-motor-spacer-for-kraken-x44-motor", "name" : "Billet Motor Spacer for Kraken X44 Motor", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0293" }
     }
 };

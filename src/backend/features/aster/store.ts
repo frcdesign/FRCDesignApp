@@ -152,7 +152,9 @@ export async function getOpenComments(
             and(
                 // One parameter, since a statement takes at most 100
                 sql`${designComments.designId} in (select value from json_each(${JSON.stringify(designIds)}))`,
-                eq(designComments.status, "open")
+                eq(designComments.status, "open"),
+                // A note the team left itself waits for nobody
+                sql`not (${designComments.type} = 'note' and (select by from design_comment_messages where comment_id = ${designComments.id} order by id limit 1) = 'team')`
             )
         )
         .groupBy(designComments.designId);
@@ -168,8 +170,9 @@ export async function getOpenComments(
 export function publishedOf(
     manifest: DesignManifest
 ): NonNullable<DesignSummary["published"]> {
-    const { picture, parts, massGrams, isMassPartial, units } = manifest;
-    return { picture, parts, massGrams, isMassPartial, units };
+    const { picture, parts, massGrams, isMassPartial, units, isImported } =
+        manifest;
+    return { picture, parts, massGrams, isMassPartial, units, isImported };
 }
 
 export function toSummary(

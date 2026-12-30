@@ -3,8 +3,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { format } from "../format.ts";
-import { type PartLibrary, type PartRecord, PartsError } from "../library.ts";
-import { type AssemblyFile, type PartEntry, type Units } from "./file.ts";
+import { type PartLibrary, PartsError } from "../library.ts";
+import {
+    type AssemblyFile,
+    type Bought,
+    type PartEntry,
+    type Units
+} from "./file.ts";
 import {
     type Frame,
     norm,
@@ -14,14 +19,15 @@ import {
     within,
     WORLD
 } from "./frames.ts";
-import { Fitter } from "./fit.ts";
-import { type Geometry, geometryOf } from "./geometry.ts";
+import { type Geometry, geometryOf, together } from "./geometry.ts";
 import type { Loader } from "./load.ts";
-import { RENUMBERED } from "./renumbered.ts";
+import { boughtBelt } from "./made-to-size.ts";
+import { Recognizer } from "./recognize.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     readable,
     StepFile,
+    type StepPlacement,
     type StepProduct,
     StepWriter
 } from "./step-file.ts";
@@ -86,8 +92,10 @@ export function importStep(
 }
 
 /** Near enough to find where a part is, and many times quicker. */
-const ROUGHLY = { deflection: 0.1, turn: 0.5 };
-const SUFFIX = ".assembly.json";
+export const ROUGHLY = { deflection: 0.1, turn: 0.5 };
+export const SUFFIX = ".assembly.json";
+/** More than are in any one device. */
+export const MOST_PIECES = 80;
 
 function readFile(path: string): { file: StepFile; roots: StepProduct[] } {
     let text: string;
@@ -134,24 +142,26 @@ class Import {
     >();
     private readonly made = new Map<number, Made | undefined>();
     private readonly taken = new Set<string>();
-    private numbered?: Numbered;
+    private readonly recognizer: Recognizer;
 
     constructor(
-        private readonly loader: Loader,
-        private readonly library: PartLibrary,
+        loader: Loader,
+        library: PartLibrary,
         private readonly step: StepFile,
         private readonly folder: string,
         private readonly units: Units
-    ) {}
+    ) {
+        this.recognizer = new Recognizer(loader, library);
+    }
 
     whole(top: StepProduct): string {
-        const { path, parts, fromLibrary } = this.assembly(top);
+        const { path, parts, fromLibrary } = this.assembly(top, true);
         this.parts = parts;
         this.fromLibrary = fromLibrary;
         return path;
     }
 
-    private assembly(product: StepProduct) {
+    private assembly(product: StepProduct, isTop = false) {
         const known = this.assemblies.get(product.id);
         if (known) return known;
         // Named before what's in it, so that a robot's own file has the plainest name
@@ -165,6 +175,13 @@ class Import {
             };
         };
         for (const { product: child, at } of product.children) {
+            const device = child.children.length && this.device(child);
+            if (device) {
+                counted.parts++;
+                counted.fromLibrary++;
+                add(child.name, device.entry, within(at, device.by));
+                continue;
+            }
             if (child.children.length) {
                 const inner = this.assembly(child);
                 counted.parts += inner.parts;
@@ -183,6 +200,7 @@ class Import {
             format: 1,
             name: product.name || "Assembly",
             units: this.units,
+            ...(isTop && { imported: true }),
             parts
         };
         if (counted.parts) {
@@ -205,19 +223,19 @@ class Import {
             return undefined;
         }
         const text = this.fileOf(product);
-        const named = this.named(name);
         const solids = new Solids();
+        let buy: Bought | undefined;
         try {
             const handles = solids.fromStep(readable(text));
             if (!handles.every((handle) => isDrawable(solids, handle))) {
                 throw new Error(`${name} has no surface`);
             }
-            const own =
-                named.length > 0 &&
-                libraryPart(this.loader, named, product, () =>
-                    geometryOf(solids, handles, ROUGHLY)
-                );
-            if (own) return own;
+            let known: Geometry | undefined;
+            const shape = () =>
+                (known ??= geometryOf(solids, handles, ROUGHLY));
+            const own = this.recognizer.part(name, color, shape);
+            if (own) return { ...own, isLibrary: true };
+            buy = boughtBelt(name, shape());
         } catch {
             this.asBoxes.push(name);
             const mm = this.step.millimeters(context!);
@@ -227,8 +245,42 @@ class Import {
         }
         const path = this.pathFor("step", name || "Part", ".step");
         this.files.set(path, text);
-        const entry = { step: `step/${basename(path)}`, color };
+        const entry = { step: `step/${basename(path)}`, color, buy };
         return { entry, by: WORLD, isLibrary: false };
+    }
+
+    /** An assembly that's one thing to buy, such as a motor with everything in it. */
+    private device(product: StepProduct): Made | undefined {
+        const { id, name } = product;
+        if (!this.made.has(id)) {
+            const own = this.recognizer.device(name, () =>
+                this.shapeOf(product)
+            );
+            this.made.set(id, own && { ...own, isLibrary: true });
+        }
+        return this.made.get(id);
+    }
+
+    /** Everything in an assembly, roughly, unless it's too much to be one thing. */
+    private shapeOf(product: StepProduct): Geometry | undefined {
+        const solids = new Solids();
+        try {
+            const shapes = leavesOf(product).map(({ product: leaf, at }) => ({
+                at,
+                geometry: geometryOf(
+                    solids,
+                    solids.fromStep(readable(this.fileOf(leaf))),
+                    ROUGHLY
+                )
+            }));
+            return shapes.length && shapes.length <= MOST_PIECES
+                ? together(shapes)
+                : undefined;
+        } catch {
+            return undefined;
+        } finally {
+            solids.dispose();
+        }
     }
 
     /** The part by itself, as a file any CAD program can open. */
@@ -256,17 +308,6 @@ class Import {
         };
     }
 
-    /** The library's parts of this name, or of a part number in it. */
-    private named(name: string): Named[] {
-        const found = (this.numbered ??= numbersIn(this.library));
-        const words = name.toLowerCase().split(/[^a-z0-9-]+/);
-        const now = words.flatMap((word) => RENUMBERED[word] ?? []);
-        const all = [plain(name), ...words, ...now].flatMap(
-            (each) => found.get(each.toLowerCase()) ?? []
-        );
-        return [...new Set(all)];
-    }
-
     private pathFor(folder: string, name: string, end: string): string {
         const safe =
             name
@@ -292,86 +333,16 @@ function isDrawable(solids: Solids, handle: number): boolean {
     return faces.some(({ indices }) => indices.length > 0);
 }
 
-/** Whichever of the library's parts is the shape in the file, turned to be where it is. */
-function libraryPart(
-    loader: Loader,
-    named: readonly Named[],
-    { name, color }: StepProduct,
-    shape: () => Geometry
-): Made | undefined {
-    const fitter = new Fitter(shape());
-    let best: { made: Made; score: number } | undefined;
-    for (const { part, record } of named) {
-        const entry = { part, choices: record.values };
-        const model = loader.modelOf(entry);
-        const fit = model && fitter.fit(model.geometry);
-        if (!fit) continue;
-        const score = fit.volume + durometerOff(name, color, record);
-        if (best && best.score <= score) continue;
-        const [by] = model.connectors.get("main") ?? [WORLD];
-        best = {
-            made: { entry, by: within(fit.at, by), isLibrary: true },
-            score
-        };
-    }
-    return best?.made;
-}
-
-interface Named {
-    part: string;
-    record: PartRecord;
-}
-
-type Numbered = Map<string, Named[]>;
-
-/** The library's parts by name and by part number, in lower case. */
-function numbersIn(library: PartLibrary): Numbered {
-    const found: Numbered = new Map();
-    for (const [part, { records }] of Object.entries(library.parts)) {
-        for (const record of records) {
-            // AndyMark's end in a color their CAD leaves out, and some in a note
-            const number = record.partNumber
-                ?.toLowerCase()
-                .replace(/(_[a-z]+| \(.*\))$/, "");
-            for (const key of [plain(record.name), number]) {
-                if (!key) continue;
-                const known = found.get(key);
-                if (known) known.push({ part, record });
-                else found.set(key, [{ part, record }]);
-            }
-        }
-    }
-    return found;
-}
-
-/** AndyMark's durometers, by how their part numbers end. */
-const DUROMETERS: Record<string, Vec3> = {
-    green: [40, 160, 70],
-    orange: [240, 130, 40],
-    blue: [30, 90, 190],
-    black: [30, 30, 30],
-    gray: [140, 140, 140]
-};
-
-/** How unlikely a record's durometer is a part's, going by its name and then by its color. */
-function durometerOff(
-    name: string,
-    color: string | undefined,
-    { partNumber, name: recordName }: PartRecord
-): number {
-    const wanted = DUROMETERS[partNumber?.split("_").at(-1) ?? ""];
-    if (!wanted) return 0;
-    const [said] = /\b\d\dA\b/i.exec(name) ?? [];
-    if (said) return recordName.includes(said.toUpperCase()) ? 0 : 1;
-    if (!color) return 0;
-    const own = [1, 3, 5].map((at) =>
-        parseInt(color.slice(at, at + 2), 16)
-    ) as Vec3;
-    return norm(sub(own, wanted)) / 1000;
-}
-
-function plain(name: string): string {
-    return name.toLowerCase().replace(/\s+/g, " ").trim();
+/** The parts in an assembly, however deep, in its axes. */
+function leavesOf(product: StepProduct, at = WORLD): StepPlacement[] {
+    return product.children.flatMap((child) => {
+        const inner = within(at, child.at);
+        return child.product.children.length
+            ? leavesOf(child.product, inner)
+            : child.product.solids.length
+              ? [{ product: child.product, at: inner }]
+              : [];
+    });
 }
 
 /** A name as an assembly file takes it: capitalized words, with nothing between them but spaces. */
@@ -396,7 +367,7 @@ function rounded(value: number, places: number): number {
     return Number(value.toFixed(places)) + 0;
 }
 
-function placeOf(
+export function placeOf(
     { origin, x, z }: Frame,
     units: Units
 ): Pick<PartEntry, "at" | "zAxis" | "xAxis"> {

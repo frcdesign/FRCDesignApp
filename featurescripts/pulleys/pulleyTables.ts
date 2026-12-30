@@ -39,7 +39,7 @@ const BELTS: Record<string, { pitch: number; land: number; tipDepth: number; tip
     GT2_3MM: { pitch: 3, land: 0.381, tipDepth: 0.29, tipSpread: 0, tipRadius: 0.925 },
     RT25: { pitch: 6.35, land: 0.5588, tipDepth: 0.6113, tipSpread: 0, tipRadius: 1.8017 }
 };
-export const PulleyBore = boreEnum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"]);
+export const PulleyBore = boreEnum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "MAX_SPLINE", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"]);
 export const PulleyMaterial = new Enum("PulleyMaterial", ["ALUMINUM", "PLASTIC"], { ALUMINUM: "Aluminum", PLASTIC: "Plastic" });
 export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "MM_18", "MM_18_5", "MM_15_X2", "IN_5_16", "IN_1_2", "IN_1"], {
     MM_9: "9 mm",
@@ -67,6 +67,9 @@ interface Holes {
     radius: number;
     diameter: number;
     angles: readonly number[];
+    // A hex pocket for a nut in each end, a corner toward +X, down to `nutFloor` from the pulley's middle
+    nutAcross?: number;
+    nutFloor?: number;
 }
 
 /** Windows, each a sector of the annulus from `inner` to `outer`: cut through, or from each side down to `floor`. */
@@ -247,6 +250,26 @@ const revRt25Shape = (teethWidth: number): Shape => ({
     bore: { across: 12.7 }
 });
 
+// The bolt circles REV's plastic pulleys have by tooth count, and the holes 0.5 in. either side of two of the 2 in. one's.
+// All are turned 30 degrees from its drawings, so the bore is as every MAXSpline part's
+const MAX_SPLINE_CIRCLES: Record<number, readonly number[]> = { 24: [], 32: [25.4], 40: [25.4], 48: [25.4, 38.1], 56: [25.4, 38.1], 64: [25.4, 38.1, 50.8] };
+const ROW_ANGLES = [33.4349, 86.5651, 213.4349, 266.5651];
+const RT25_WIDTHS: Record<string, { teeth: number; overall: number }> = {
+    IN_1_2: { teeth: 14.2875, overall: 17.4625 },
+    IN_1: { teeth: 26.9875, overall: 30.1625 }
+};
+const RT25_FLANGES: Record<number, number> = { 24: 50.439, 32: 66.609, 40: 82.779, 48: 98.95, 56: 115.12, 64: 131.29 };
+
+/** One of REV's RT25 plastic pulleys: two molded halves, with a spacer between them in the wide one. */
+function maxSplineShape(teeth: number, width: string): Shape {
+    const { teeth: teethWidth, overall } = RT25_WIDTHS[width]!;
+    // The 32T has no room for nuts
+    const nuts = teeth === 32 ? {} : { nutAcross: 9.8, nutFloor: overall / 2 - 5.08 };
+    const holes = MAX_SPLINE_CIRCLES[teeth]!.map((radius): Holes => ({ radius, diameter: 5, angles: every(60), ...nuts }));
+    if (teeth >= 40) holes.push({ radius: 28.398, diameter: 5, angles: ROW_ANGLES, ...nuts });
+    return { teethWidth, flange: { diameter: RT25_FLANGES[teeth]!, thickness: (overall - teethWidth) / 2 }, holes };
+}
+
 /** Every other pulley's shape, by part number, from its STEP file. */
 const SHAPES: Record<string, Shape> = {
     "WCP-1017": { teethWidth: 14.94, flange: WCP_12T_FLANGE, faces: [[14, 9.525]] },
@@ -386,6 +409,8 @@ interface Spec {
     url: string;
     // Where a vendor makes two of the same teeth, bore and width: the other
     variant?: keyof typeof VARIANT_NAMES;
+    // In grams, where its vendor publishes none and the real one is hollow, where its solid isn't
+    estimatedMass?: number;
 }
 
 const WCP_GT2 = "https://wcproducts.com/products/gt2-timing-pulleys-belts";
@@ -531,6 +556,18 @@ const HXL_PART_NUMBERS: [number, string, string][] = [
     [72, "WCP-2046", "WCP-2047"]
 ];
 
+// Each tooth count's kit, which makes either width, and its halves' and spacer's volumes in its STEP file, in cubic inches
+const MAX_SPLINE_KITS: [teeth: number, partNumber: string, half: number, spacer: number][] = [
+    [24, "REV-25-2224", 0.3939, 0.5815],
+    [32, "REV-25-2236", 0.8497, 1.1907],
+    [40, "REV-25-2248", 1.3921, 1.9926],
+    [48, "REV-25-2260", 1.9233, 2.6296],
+    [56, "REV-25-2272", 2.4148, 3.1679],
+    [64, "REV-25-2284", 3.0081, 4.0647]
+];
+// TODO: weigh one: 30% glass-filled nylon's usual density, in grams per cubic inch, its screws left out
+const GLASS_FILLED_NYLON = 1.36 * 16.387;
+
 const FAMILIES = [
     { bore: "SPLINE_XS", rows: SPLINE_XS_PART_NUMBERS, wide: "MM_15", boreName: "8mm SplineXS Bore", url: "https://wcproducts.com/products/splinexs-htd-timing-pulleys" },
     { bore: "HEX_1_2", rows: HEX_PART_NUMBERS, wide: "MM_15", boreName: '1/2" Hex Bore', url: WCP_HTD },
@@ -549,6 +586,14 @@ const ALL_PULLEYS: Pulley[] = [
                 return new Pulley(spec, molded ? hxlShape(teeth, width) : htdShape(teeth, bore, width));
             })
         )
+    ),
+    ...MAX_SPLINE_KITS.flatMap(([teeth, partNumber, half, spacer]) =>
+        Object.keys(RT25_WIDTHS).map((width) => {
+            const estimatedMass = pyRound((2 * half + (width === "IN_1" ? spacer : 0)) * GLASS_FILLED_NYLON, 0);
+            const name = `RT25 Plastic Pulley Kit - MAXSpline - ${teeth} Tooth`;
+            const spec = { vendor: "REV", belt: "RT25", bore: "MAX_SPLINE", teeth, material: "PLASTIC", width, partNumber, name, url: "https://www.revrobotics.com/RT25-Pulleys/", estimatedMass };
+            return new Pulley(spec, maxSplineShape(teeth, width));
+        })
     ),
     ...OTHER_PULLEYS.map((spec) => new Pulley(spec, SHAPES[spec.partNumber]!))
 ];
@@ -650,12 +695,12 @@ const PUBLISHED_WEIGHTS: Record<string, string> = {
     "WCP-2577": "0.021 * pound"
 };
 
-const MATERIALS: Record<string, string> = { aluminum: "Aluminum - 6061", polycarbonate: "Polycarbonate", nylon12: "Nylon 12" };
+const MATERIALS: Record<string, string> = { aluminum: "Aluminum - 6061", polycarbonate: "Polycarbonate", nylon12: "Nylon 12", nylon: "Nylon 6/6" };
 
-/** What it's made of: aluminum, AndyMark's black polycarbonate, or WCP's laser sintered nylon. */
+/** What it's made of: aluminum, AndyMark's black polycarbonate, REV's nylon, or WCP's laser sintered nylon. */
 function materialOf({ spec }: Pulley): string {
     if (spec.material !== "PLASTIC") return "aluminum";
-    return spec.vendor === "AM" ? "polycarbonate" : "nylon12";
+    return { AM: "polycarbonate", REV: "nylon" }[spec.vendor] ?? "nylon12";
 }
 
 /** One configuration of the studio: its inputs' options, and the pulley it makes. */
@@ -847,6 +892,7 @@ const BORE_SHAPES: Record<string, string> = {
     HEX_1_2: "hex",
     HEX_3_8: "hex",
     HXL: "hxl",
+    MAX_SPLINE: "maxSpline",
     FALCON: "falcon",
     KEY_8MM: "keyed",
     RS550: "round",
@@ -858,7 +904,7 @@ const BORE_SHAPES: Record<string, string> = {
 function pulleyFields(pulley: Pulley): string {
     const { spec, shape } = pulley;
     const { flange, faces = [], holes = [], windows = [] } = shape;
-    const mass = PUBLISHED_WEIGHTS[spec.partNumber];
+    const mass = PUBLISHED_WEIGHTS[spec.partNumber] ?? (spec.estimatedMass === undefined ? undefined : `${number(spec.estimatedMass)} * gram`);
     return fsFields({
         teeth: number(spec.teeth),
         belt: PulleyBelt.get(spec.belt),

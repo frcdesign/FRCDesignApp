@@ -22,11 +22,15 @@
     },
     "FixedCase": {
       "step": "step/FixedCase.step",
-      "color": "#363636"
+    "color": "#363636",
+    "buy": {
+        "name": "Limelight 2 Camera",
+        "vendor": "Limelight"
+    }
     },
     "1678 21o P 0319": {
       "step": "step/1678-21o-P-0319.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "SDS 4in Flywheel": {
         "part": "wheels/wheel",
@@ -52,30 +56,62 @@
         ]
     },
     "2 25 In Spacer For Flywheel": {
-      "step": "step/2.25 in spacer for flywheel.step",
-      "color": "#707980",
-      "at": [
-        2.76332,
-        2.55162,
-        31.2063
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "2.25 in",
+            "color": "666b75"
+        },
+        "at": [
+            5.01332,
+            0.000457,
+            29.968602
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -1,
+            0.000002947
+        ]
     },
     "1678 22 P 0835": {
       "step": "step/1678-22-P-0835.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "1678 22 P 0834": {
       "step": "step/1678-22-P-0834.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "2 25 In Spacer For Flywheel 2": {
-      "step": "step/2.25 in spacer for flywheel.step",
-      "color": "#707980",
-      "at": [
-        -4.98667,
-        2.55162,
-        31.2063
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "2.25 in",
+            "color": "666b75"
+        },
+        "at": [
+            -2.73667,
+            0.000457,
+            29.968602
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -1,
+            0.000002947
+        ]
     },
     "SDS 4in Flywheel 2": {
         "part": "wheels/wheel",
@@ -101,24 +137,69 @@
         ]
     },
     "58t 9mm HTD5": {
-      "step": "step/58t - 9mm - HTD5.step",
-      "color": "#4d4d4d"
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "58",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1365 in",
+            "flangeWidth": "0.0918 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            4.70304,
+            9.500368,
+            16.954272
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.000043538,
+            0.999999999
+        ]
     },
     "1678 22 P 0841": {
       "step": "step/1678-22-P-0841.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "Part 11": {
       "step": "step/Part 11.step",
-      "color": "#f3f3f3"
+      "material": "polycarbonate"
     },
     "1 264 Spacer": {
-      "step": "step/1.264- Spacer.step",
-      "color": "#e6e6e6"
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.264 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.065971,
+            11.90033,
+            15.36239
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.499997434,
+            0.866026885
+        ]
     },
     "1678 22 P 0829": {
       "step": "step/1678-22-P-0829.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "REV 31 1154 2 Color Sensor Case Top V1": {
       "step": "step/REV-31-1154-2 Color Sensor case top v1.step",
@@ -126,47 +207,79 @@
     },
     "1678 22 P 0828": {
       "step": "step/1678-22-P-0828.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "223t HTD 5mm": {
       "step": "step/223t HTD 5mm.step",
-      "color": "#4d4d4d"
+    "color": "#212124",
+    "buy": {
+        "name": "223T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 22 P 0808": {
       "step": "step/1678-22-P-0808.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 21o P 0326": {
       "step": "step/1678-21o-P-0326.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "1678 22 P 0825": {
       "step": "step/1678-22-P-0825.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0845": {
       "step": "step/1678-22-P-0845.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "1678 22 P 0801": {
       "step": "step/1678-22-P-0801.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0813": {
       "step": "step/1678-22-P-0813.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "1678 22 P 0844": {
       "step": "step/1678-22-P-0844.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "70t HTD 5mm": {
       "step": "step/70t HTD 5mm.step",
-      "color": "#4d4d4d"
+    "color": "#212124",
+    "buy": {
+        "name": "70T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "27t 9mm HTD5": {
-      "step": "step/27t - 9mm - HTD5.step",
-      "color": "#4d4d4d"
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "27",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1365 in",
+            "flangeWidth": "0.0918 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            -5.60946,
+            9.497519,
+            16.9544
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.499995491,
+            0.866028007
+        ]
     },
     "Part 1": {
       "step": "step/Part 1 5.step",
@@ -174,71 +287,75 @@
     },
     "1678 22 P 0826": {
       "step": "step/1678-22-P-0826.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0912": {
       "step": "step/1678-22-P-0912.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0823": {
       "step": "step/1678-22-P-0823.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0824": {
       "step": "step/1678-22-P-0824.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0803": {
       "step": "step/1678-22-P-0803.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0852": {
       "step": "step/1678-22-P-0852.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "1600t HTD 5mm": {
       "step": "step/1600t HTD 5mm.step",
-      "color": "#4d4d4d"
+    "color": "#212124",
+    "buy": {
+        "name": "320T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 22 P 0827": {
       "step": "step/1678-22-P-0827.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0805": {
       "step": "step/1678-22-P-0805.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0830": {
       "step": "step/1678-22-P-0830.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Part 12": {
       "step": "step/Part 12.step",
-      "color": "#f3f3f3"
+      "material": "polycarbonate"
     },
     "1678 22 P 0911": {
       "step": "step/1678-22-P-0911.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0814": {
       "step": "step/1678-22-P-0814.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "1678 22 P 0833": {
       "step": "step/1678-22-P-0833.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "1678 22 P 0820": {
       "step": "step/1678-22-P-0820.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "1678 22 P 0822": {
       "step": "step/1678-22-P-0822.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0819": {
       "step": "step/1678-22-P-0819.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "1678 22 P 0839": {
       "step": "step/1678-22-P-0839.step",
@@ -250,19 +367,19 @@
     },
     "1678 22 P 0811": {
       "step": "step/1678-22-P-0811.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0802": {
       "step": "step/1678-22-P-0802.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0812": {
       "step": "step/1678-22-P-0812.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0804": {
       "step": "step/1678-22-P-0804.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "14T 20DP Steel Falcon Pinion 217 6922": {
       "part": "gears/gear",
@@ -294,7 +411,7 @@
     },
     "1678 22 P 0840": {
       "step": "step/1678-22-P-0840.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "1678 22 P 0851": {
       "step": "step/1678-22-P-0851.step",
@@ -326,11 +443,15 @@
     },
     "140t HTD 5mm": {
       "step": "step/140t HTD 5mm.step",
-      "color": "#4d4d4d"
+    "color": "#212124",
+    "buy": {
+        "name": "140T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+    }
     },
     "Color Sensor Mount Side": {
       "step": "step/Color Sensor Mount (Side).step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "1678 22 P 0840 2": {
       "step": "step/1678-22-P-0840 2.step",
@@ -342,15 +463,43 @@
     },
     "190t HTD 5mm": {
       "step": "step/190t HTD 5mm.step",
-      "color": "#4d4d4d"
+    "color": "#212124",
+    "buy": {
+        "name": "190T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "43t 9mm HTD5": {
-      "step": "step/43t - 9mm - HTD5.step",
-      "color": "#4d4d4d"
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "43",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1365 in",
+            "flangeWidth": "0.0918 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            5.63611,
+            -4.152516,
+            19.783835
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.000219999,
+            -0.999999976
+        ]
     },
     "Color Sensor Mount": {
       "step": "step/Color Sensor Mount.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "WCP 0076 Rev1": {
       "part": "pulleys/pulley",
@@ -378,17 +527,33 @@
       ]
     },
     "Part 53": {
-      "step": "step/Part 53.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.11167,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.25 in",
+            "color": "666b75"
+        },
+        "at": [
+            1.76333,
+            3.845459,
+            6.370293
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
     },
     "1678 21o P 0211": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0.75333,
         24.39711,
@@ -407,7 +572,7 @@
     },
     "1678 22 P 0815": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -8.28786,
@@ -426,7 +591,7 @@
     },
     "1678 22 P 0817": {
       "step": "step/1678-22-P-0817.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -435,7 +600,7 @@
     },
     "1678 22 P 0916": {
       "step": "step/1678-22-P-0916.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         6.31332,
         0.00017,
@@ -493,23 +658,29 @@
       ]
     },
     "Shooter Pinion Spacer": {
-      "step": "step/Shooter Pinion spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.11167,
-        0.00017,
-        46.33523
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.85 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.16333,
+            -9.531089,
+            23.178058
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.000002947,
+            -1
+        ]
     },
     "2 Spacer": {
         "part": "shaftSpacers/spacer",
@@ -582,7 +753,7 @@
     },
     "1678 22 P 0831": {
       "step": "step/1678-22-P-0831.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         28.36548,
@@ -668,7 +839,7 @@
     },
     "1678 22 P 0807": {
       "step": "step/1678-22-P-0807.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -0.37483,
@@ -870,7 +1041,7 @@
     },
     "1678 22 P 0815 2": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.69916,
@@ -951,7 +1122,7 @@
     },
     "1678 22 P 0806": {
       "step": "step/1678-22-P-0806.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01383,
         -2.49943,
@@ -985,7 +1156,7 @@
     },
     "1678 22 P 0815 3": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -9.3861,
@@ -1004,7 +1175,7 @@
     },
     "1678 22 P 0842": {
       "step": "step/1678-22-P-0842.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         2.09017,
@@ -1023,7 +1194,7 @@
     },
     "1678 22 P 0806 2": {
       "step": "step/1678-22-P-0806.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -11.67918,
         0.00017,
@@ -1067,7 +1238,7 @@
     },
     "1678 22 P 0815 4": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -9.66342,
@@ -1086,7 +1257,7 @@
     },
     "120t HTD 5mm": {
       "step": "step/120t HTD 5mm.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         -0.6413,
         -0.15281,
@@ -1101,11 +1272,15 @@
         1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "120T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 22 P 0815 5": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         9.90045,
@@ -1123,27 +1298,33 @@
       ]
     },
     "WCP 0338": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        1.51333,
-        3.84575,
-        6.37031
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            1.51333,
+            3.845639,
+            6.370396
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "1678 22 P 0832": {
       "step": "step/1678-22-P-0832.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -1177,7 +1358,7 @@
     },
     "1678 21o P 0211 2": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.85167,
         10.16304,
@@ -1195,17 +1376,33 @@
       ]
     },
     "Shooter Pinion Spacer 2": {
-      "step": "step/Shooter Pinion spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.13833,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.85 in",
+            "color": "666b75"
+        },
+        "at": [
+            -3.13667,
+            -9.531089,
+            23.177482
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.000002947,
+            1
+        ]
     },
     "1678 22 P 0837": {
       "step": "step/1678-22-P-0837.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -2.08983,
@@ -1224,7 +1421,7 @@
     },
     "Part 68": {
       "step": "step/Part 68.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -10.36167,
         0.00017,
@@ -1232,23 +1429,29 @@
       ]
     },
     "WCP 0338 2": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        1.71332,
-        9.50017,
-        16.95461
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            1.71332,
+            9.500059,
+            16.954696
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "56t 20dp Aluminum 1 2 Hex Bore Gear 217 5474 2": {
       "part": "gears/gear",
@@ -1276,7 +1479,7 @@
     },
     "Part 68 2": {
       "step": "step/Part 68.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -0.20167,
         0.00017,
@@ -1285,7 +1488,7 @@
     },
     "1678 22 P 0832 2": {
       "step": "step/1678-22-P-0832.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         23.91017,
@@ -1303,13 +1506,29 @@
       ]
     },
     "1 050 Spacer": {
-      "step": "step/1.050- Spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        -7.06168,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.05 in",
+            "color": "666b75"
+        },
+        "at": [
+            -2.98668,
+            -2.49316,
+            16.559097
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.499997434,
+            0.866026885
+        ]
     },
     "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 6": {
       "part": "bearings/bearing",
@@ -1338,7 +1557,7 @@
     },
     "1678 21o P 0211 3": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0.87833,
         1.6873,
@@ -1400,7 +1619,7 @@
     },
     "1678 22 P 0810": {
       "step": "step/1678-22-P-0810.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -1434,7 +1653,7 @@
     },
     "1678 22 P 0815 6": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -7.05155,
@@ -1451,13 +1670,9 @@
         0
       ]
     },
-    "1678 22 P 2": {
-      "step": "step/1678-22-P-0834.step",
-      "color": "#e6e6e6"
-    },
     "1678 22 P 0815 7": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -10.32251,
@@ -1476,7 +1691,7 @@
     },
     "1678 22 P 0818": {
       "step": "step/1678-22-P-0818.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -12.61167,
         0.00017,
@@ -1485,7 +1700,7 @@
     },
     "1678 22 P 0810 2": {
       "step": "step/1678-22-P-0810.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -11.48667,
         0.00017,
@@ -1542,42 +1757,54 @@
       ]
     },
     "WCP 0338 3": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        1.71332,
-        -2.49332,
-        16.55933
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            1.71332,
+            -2.493431,
+            16.559416
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "Part 53 2": {
-      "step": "step/Part 53.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.13833,
-        0.00017,
-        12.72031
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.25 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.73667,
+            3.845459,
+            6.370327
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            -0.000002947
+        ]
     },
     "1 Spacer": {
         "part": "shaftSpacers/spacer",
@@ -1604,7 +1831,7 @@
     },
     "1678 22 P 0817 2": {
       "step": "step/1678-22-P-0817.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         26.12517,
@@ -1715,7 +1942,7 @@
     },
     "3 16 Rivet": {
       "step": "step/3-16 Rivet.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         6.01333,
         12.18517,
@@ -1759,7 +1986,7 @@
     },
     "1678 22 P 0809": {
       "step": "step/1678-22-P-0809.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -9.23667,
         0.00017,
@@ -1843,7 +2070,7 @@
     },
     "1678 22 P 0818 2": {
       "step": "step/1678-22-P-0818.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -1875,7 +2102,7 @@
     },
     "1678 22 P 0831 2": {
       "step": "step/1678-22-P-0831.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -2033,27 +2260,33 @@
       ]
     },
     "1 2 Spacer For Star Rollers": {
-      "step": "step/1.2- spacer for star rollers.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.07711,
-        -11.99332,
-        33.49364
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.2 in",
+            "color": "666b75"
+        },
+        "at": [
+            1.463323,
+            -2.49356,
+            16.559495
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.866026885,
+            -0.499997434
+        ]
     },
     "1678 22 P 0815 8": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         4.923,
@@ -2072,7 +2305,7 @@
     },
     "1678 22 P 0815 9": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         7.8985,
@@ -2141,7 +2374,7 @@
     },
     "1678 22 P 0916 2": {
       "step": "step/1678-22-P-0916.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0.13833,
         0.00017,
@@ -2150,7 +2383,7 @@
     },
     "1678 22 P 0807 2": {
       "step": "step/1678-22-P-0807.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -2183,31 +2416,33 @@
       ]
     },
     "WCP 0338 4": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        -1.68667,
-        9.50017,
-        16.95461
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "1678 22 P 3": {
-      "step": "step/1678-22-P-0835.step",
-      "color": "#e6e6e6"
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            -1.68667,
+            9.500059,
+            16.954696
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "1678 22 P 0815 10": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         -1.41342,
@@ -2276,7 +2511,7 @@
     },
     "Part 65": {
       "step": "step/Part 65.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -19.46513,
         0.00017,
@@ -2295,7 +2530,7 @@
     },
     "1678 21o P 0211 4": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0.87833,
         -5.0615,
@@ -2313,13 +2548,29 @@
       ]
     },
     "1 2 Spacer For Star Rollers 2": {
-      "step": "step/1.2- spacer for star rollers.step",
-      "color": "#e6e6e6",
-      "at": [
-        1.80376,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.2 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.263327,
+            9.49993,
+            16.954455
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.866026885,
+            0.499997434
+        ]
     },
     "2 Spacer 8": {
         "part": "shaftSpacers/spacer",
@@ -2370,27 +2621,33 @@
       ]
     },
     "WCP 0338 5": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.01333,
-        -2.49332,
-        16.55933
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            0.01333,
+            -2.493431,
+            16.559416
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "1678 22 P 0807 3": {
       "step": "step/1678-22-P-0807.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         3.58498,
@@ -2398,27 +2655,33 @@
       ]
     },
     "WCP 0338 6": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.01333,
-        9.50017,
-        16.95461
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            0.01333,
+            9.500059,
+            16.954696
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "1678 21o P 0211 5": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.72668,
         25.25044,
@@ -2436,13 +2699,29 @@
       ]
     },
     "Part 54": {
-      "step": "step/Part 54.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.11167,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.26333,
+            3.845459,
+            6.370293
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
     },
     "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 11": {
       "part": "bearings/bearing",
@@ -2495,17 +2774,33 @@
       ]
     },
     "1 2 Spacer For Star Rollers 3": {
-      "step": "step/1.2- spacer for star rollers.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.10376,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.2 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.436673,
+            9.49993,
+            16.954455
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.866026885,
+            0.499997434
+        ]
     },
     "Part 65 2": {
       "step": "step/Part 65.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         7.99178,
         0.00017,
@@ -2548,23 +2843,29 @@
       ]
     },
     "WCP 0338 7": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        -1.68667,
-        -2.49332,
-        16.55933
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            -1.68667,
+            -2.493431,
+            16.559416
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "9T 10T Center Distance 20DP Steel Falcon Pinion 217 6916 2": {
       "part": "gears/gear",
@@ -2592,16 +2893,32 @@
     },
     "1678 22 P 0837 2": {
       "step": "step/1678-22-P-0837.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1 2 Spacer For Star Rollers 4": {
-      "step": "step/1.2- spacer for star rollers.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.10376,
-        -11.99332,
-        -0.37497
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.2 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.436673,
+            -2.49356,
+            16.559175
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.866026885,
+            0.499997434
+        ]
     },
     "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 13": {
       "part": "bearings/bearing",
@@ -2629,46 +2946,58 @@
       ]
     },
     "WCP 0338 8": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        -1.48667,
-        3.84575,
-        6.37031
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            -1.48667,
+            3.845639,
+            6.370396
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "1 050 Spacer 2": {
-      "step": "step/1.050- Spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        7.08833,
-        0.00017,
-        33.09836
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.05 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.01333,
+            -2.49316,
+            16.559573
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.499997434,
+            -0.866026885
+        ]
     },
     "3 16 Rivet 2": {
       "step": "step/3-16 Rivet.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         6.01333,
         12.18517,
@@ -2687,24 +3016,28 @@
     },
     "120t HTD 5mm 2": {
       "step": "step/120t HTD 5mm.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         -0.64917,
         0.00017,
         0.02031
-      ]
+    ],
+    "buy": {
+        "name": "120T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 22 P 0809 2": {
       "step": "step/1678-22-P-0809.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0842 2": {
       "step": "step/1678-22-P-0842.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "3 16 Rivet 3": {
       "step": "step/3-16 Rivet.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         6.01333,
         12.18517,
@@ -2748,7 +3081,7 @@
     },
     "1678 22 P 0815 11": {
       "step": "step/1678-22-P-0815.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01333,
         0.00017,
@@ -2764,7 +3097,7 @@
     },
     "Brass Insert 94459A230": {
       "step": "step/Brass Insert_94459A230.step",
-      "color": "#808000",
+      "color": "#c9a85e",
       "at": [
         -5.73667,
         11.09017,
@@ -2897,7 +3230,7 @@
     },
     "Brass Insert 94459A230 2": {
       "step": "step/Brass Insert_94459A230.step",
-      "color": "#808000",
+      "color": "#c9a85e",
       "at": [
         -5.73667,
         11.09017,
@@ -2941,7 +3274,7 @@
     },
     "1678 21o P 0211 6": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.87971,
         3.41424,
@@ -2984,13 +3317,29 @@
       ]
     },
     "Part 54 2": {
-      "step": "step/Part 54.step",
-      "color": "#e6e6e6",
-      "at": [
-        -1.61167,
-        0.00017,
-        0.02031
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.23667,
+            3.845459,
+            6.370293
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
     },
     "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 16": {
       "part": "bearings/bearing",
@@ -3042,23 +3391,29 @@
       ]
     },
     "WCP 0338 9": {
-      "step": "step/WCP-0338.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.01333,
-        3.84575,
-        6.37031
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+        },
+        "at": [
+            0.01333,
+            3.845639,
+            6.370396
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.642768735,
+            -0.76606028
+        ]
     },
     "1 Spacer 2": {
         "part": "shaftSpacers/spacer",

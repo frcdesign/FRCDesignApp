@@ -21,7 +21,6 @@ export function VendorBadge(props: VendorBadgeProps): ReactNode {
             color={StatusColor.INFO}
             title={known ? getVendorName(known) : vendor}
             // Its label ellipsizes, which otherwise lets a narrow grid squeeze its column.
-            miw="max-content"
         >
             {vendorLabel(vendor)}
         </Badge>

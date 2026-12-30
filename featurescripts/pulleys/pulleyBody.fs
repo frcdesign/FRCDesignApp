@@ -148,7 +148,7 @@ export function hubProfile(pulley is map) returns array
                 })]);
 }
 
-/** A ring of holes' tools, out to `past` each way. */
+/** A ring of holes' tools, out to `past` each way, with any nuts' pockets. */
 function holeTools(context is Context, id is Id, holes is map, past is ValueWithUnits) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
@@ -157,7 +157,20 @@ function holeTools(context is Context, id is Id, holes is map, past is ValueWith
         skCircle(sketch, "hole" ~ i, { "center" : vector(cos(angle), sin(angle)) * holes.radius, "radius" : holes.diameter / 2 });
     }
     skSolve(sketch);
-    return extrudeBothWays(context, id + "extrude", qSketchRegion(id + "sketch"), 0 * meter, past);
+    const through = extrudeBothWays(context, id + "extrude", qSketchRegion(id + "sketch"), 0 * meter, past);
+    if (holes.nutAcross == undefined)
+    {
+        return through;
+    }
+    const nuts = newSketchOnPlane(context, id + "nutSketch", { "sketchPlane" : XY_PLANE });
+    const corner = vector(holes.nutAcross / 2 / cos(30 * degree), 0 * meter);
+    for (var i, angle in holes.angles)
+    {
+        const center = vector(cos(angle), sin(angle)) * holes.radius;
+        skRegularPolygon(nuts, "nut" ~ i, { "center" : center, "firstVertex" : center + corner, "sides" : 6 });
+    }
+    skSolve(nuts);
+    return qUnion([through, extrudeBothWays(context, id + "nuts", qSketchRegion(id + "nutSketch"), holes.nutFloor, past)]);
 }
 
 /** A ring of windows' tools: through, or on each side from `floor` out to `past`. */
@@ -215,6 +228,10 @@ function pulleyBoreTool(context is Context, id is Id, bore is map, past is Value
     else if (bore.shape == "splineXs")
     {
         skSplineProfile(sketch, "spline", { "splineType" : SplineType.SPLINE_XS });
+    }
+    else if (bore.shape == "maxSpline")
+    {
+        skSplineProfile(sketch, "spline", { "splineType" : SplineType.MAX_SPLINE });
     }
     else if (bore.shape == "falcon")
     {

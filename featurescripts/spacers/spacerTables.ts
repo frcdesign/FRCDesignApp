@@ -1,9 +1,9 @@
 /**
- * Spacers and standoffs, generated for FRCDesignApp: the round spacers which go on a screw, and the threaded standoffs
- * which screws go in each end of (see spacers.md). Run `npm run fs -- gen` after editing it. The spacers which go on a
+ * Spacers and standoffs, generated for FRCDesignApp: the round spacers which go on a screw, the threaded standoffs which
+ * screws go in each end of, and the spacers a motor stands off on (see spacers.md). Run `npm run fs -- gen` after editing it. The spacers which go on a
  * shaft are shaftHardwareTables.ts's.
  *
- * Each is what its vendor's store lists. Both studios ask Vendor first, then what tells its parts apart, offering only
+ * Each is what its vendor's store lists. The studios ask Vendor first, then what tells its parts apart, offering only
  * what that vendor sells (`LookupTable`). Documents store configurations of these option ids once it's released: never
  * rename or remove one.
  */
@@ -23,7 +23,7 @@ const CODE_FOLDER = dirname(dirname(modulePath(import.meta.url)));
 const productPage = productPages(definitionFiles(), CODE_FOLDER);
 const isDiscontinued = discontinuedParts(definitionFiles(), CODE_FOLDER);
 
-export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV", "SWYFT", "MCMASTER"]);
+export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV", "SWYFT", "MCMASTER", "THRIFTYBOT"]);
 
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_7075: "Aluminum - 7075", NYLON: "Nylon 6/6", STEEL: "Steel", BRASS: "Brass" };
@@ -50,6 +50,8 @@ export interface Part {
     roundedDiameter?: number;
     /** How deep each end of a standoff is tapped, where it isn't right through */
     threadDepth?: number;
+    /** A motor spacer's bolt circle's radius */
+    boltRadius?: number;
     /** Anodized black, where aluminum is otherwise bare */
     isBlack?: boolean;
 }
@@ -349,7 +351,26 @@ const STANDOFF_LIST: Standoff[] = [
 export const StandoffOutside = sizeEnum("StandoffOutside", STANDOFF_LIST.map(({ outside }) => outside));
 export const StandoffLength = sizeEnum("StandoffLength", STANDOFF_LIST.map(({ length }) => length));
 
-for (const { vendor, partNumber } of [...SPACER_LIST, ...STANDOFF_LIST]) {
+// Motor spacers: half rings on 1/8 in plates, measured from their STEP files
+
+export const MotorSpacerPattern = new Enum("MotorSpacerPattern", ["CIRCLE_2", "KRAKEN_X44"], { CIRCLE_2: "2 in", KRAKEN_X44: "1.375 in (Kraken X44)" });
+
+const motorSpacer = (partNumber: string, name: string, length: number, boltCircle: number) => ({
+    vendor: "THRIFTYBOT" as VendorId,
+    partNumber,
+    name,
+    material: "ALUMINUM" as Material,
+    length,
+    outside: boltCircle + 5 / 16,
+    boltRadius: boltCircle / 2,
+    bore: 0.196
+});
+const MOTOR_SPACERS: Record<string, ReturnType<typeof motorSpacer>> = {
+    CIRCLE_2: motorSpacer("TTB-0286", "Billet Motor Spacer for SDS MK4 Modules", 1.125, 2),
+    KRAKEN_X44: motorSpacer("TTB-0293", "Billet Motor Spacer for Kraken X44 Motor", 1, 1.375)
+};
+
+for (const { vendor, partNumber } of [...SPACER_LIST, ...STANDOFF_LIST, ...Object.values(MOTOR_SPACERS)]) {
     if (isDiscontinued(vendor, partNumber)) throw new Error(`${partNumber} is discontinued`);
 }
 
@@ -391,6 +412,15 @@ const SPECS: Record<string, StudioSpec> = {
             shape: ["Shape", StandoffShape, "HEX"],
             outside: ["Outside", StandoffOutside, idOf(3 / 8)],
             length: ["Length", StandoffLength, idOf(2)]
+        }
+    },
+    motorSpacer: {
+        feature: "libraryMotorSpacer",
+        tab: "Motor spacer",
+        parts: new KeyMap<Key, Part>(keyOf, Object.entries(MOTOR_SPACERS).map(([pattern, part]): [Key, Part] => [[part.vendor, pattern], part])),
+        inputs: {
+            vendor: ["Vendor", SpacerVendor, "THRIFTYBOT"],
+            boltCircle: ["Bolt circle", MotorSpacerPattern, "CIRCLE_2"]
         }
     }
 };
@@ -456,13 +486,14 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 function partFields(key: Key, part: Part): string {
     const { name, vendor, partNumber, url } = propertiesOf(key, part);
-    const { length, outside, bore, roundedDiameter, threadDepth, isBlack, material } = part;
+    const { length, outside, bore, roundedDiameter, threadDepth, boltRadius, isBlack, material } = part;
     return fsFields({
         length: inch(length),
         outside: outside === MM_7 ? mm(7) : inch(outside),
         ...(bore === undefined ? {} : { bore: inch(bore) }),
         ...(roundedDiameter === undefined ? {} : { roundedDiameter: mm(13.75) }),
         ...(threadDepth === undefined ? {} : { threadDepth: inch(threadDepth) }),
+        ...(boltRadius === undefined ? {} : { boltRadius: inch(boltRadius) }),
         ...(isBlack ? { isBlack: "true" } : {}),
         material: string(material),
         url: string(url),
@@ -488,8 +519,10 @@ export const CONTENTS = [
     StandoffShape,
     StandoffOutside,
     StandoffLength,
+    MotorSpacerPattern,
     partsTable("SPACERS", "The spacers each vendor sells, by the spacer feature's parameters in order.", "spacer"),
-    partsTable("STANDOFFS", "The standoffs each vendor sells, by the standoff feature's parameters in order.", "standoff")
+    partsTable("STANDOFFS", "The standoffs each vendor sells, by the standoff feature's parameters in order.", "standoff"),
+    partsTable("MOTOR_SPACERS", "The motor spacers each vendor sells, by the motor spacer feature's parameters in order.", "motorSpacer")
 ];
 
 // FRCDesign's manifest

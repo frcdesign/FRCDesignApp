@@ -49,6 +49,10 @@ project.inlang/*
 public/assets/
 public/aster-examples.json
 public/library-robots/
+public/aster-library.json
+
+# The agent plugin, for the app to serve (npm run skill:build)
+public/agent-plugin/
 
 # Carried between deploys by deploy.yml
 .own-assets/

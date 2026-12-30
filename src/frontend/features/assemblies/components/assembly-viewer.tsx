@@ -31,7 +31,8 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
 import type {
     CommentView,
-    PlacedComment
+    PlacedComment,
+    TaggedGeometry
 } from "../../../../../skill/src/assembly/comment.ts";
 import type {
     Finding,
@@ -64,6 +65,7 @@ import {
 import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
+import { isSameTag } from "../tag-name";
 import { type CommentDraft, CommentWindow } from "./comment-window";
 import { CommentsList } from "./comments-list";
 import { FindingsList } from "./findings-list";
@@ -145,7 +147,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
     const dockRef = useRef<HTMLDivElement>(null);
-    const [chosenPose, setChosenPose] = useState(scene.poses[0]);
+    const firstPose = scene.startingPose ?? scene.poses[0];
+    const [chosenPose, setChosenPose] = useState(firstPose);
     const [draggedTo, setDraggedTo] = useState<Moved>();
     const [selected, setSelected] = useState<ReadonlySet<string>>(
         () =>
@@ -163,6 +166,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     /** What was last clicked, and where on it. */
     const [touched, setTouched] = useState<Pin>();
     const [isCommenting, setIsCommenting] = useState(false);
+    const [isTagging, setIsTagging] = useState(false);
+    const [tagged, setTagged] = useState<TaggedGeometry[]>([]);
     const [isMeasuring, setIsMeasuring] = useState(false);
     /** Its ends, for as long as nothing they're on has moved. */
     const [measured, setMeasured] = useState({
@@ -222,8 +227,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     });
 
     // A saved file can lose the pose being shown
-    const pose = scene.poses.includes(chosenPose) ? chosenPose : scene.poses[0];
+    const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
+    const activeTags = comments?.comments.find(
+        ({ id }) => id === activeComment
+    )?.tagged;
+    // Only while its part is still picked, as the comment is about that
+    const draftTags = useMemo(
+        () => tagged.filter(({ part }) => selected.has(part)),
+        [tagged, selected]
+    );
     const shown = useMemo(
         () => ({
             pose,
@@ -232,9 +245,10 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             hidden,
             isGhosted,
             isFixed: isMeasuring,
-            isMeasuring
+            isMeasuring,
+            isTagging
         }),
-        [pose, moved, selected, hidden, isGhosted, isMeasuring]
+        [pose, moved, selected, hidden, isGhosted, isMeasuring, isTagging]
     );
     const { parts, units } = scene;
     const { count, grams, isPartial } = massOf(scene);
@@ -406,6 +420,19 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             showErrorToast(m.assemblyViewerCommentFailed());
         }
     };
+    const tag = (next: TaggedGeometry) => {
+        const others = draftTags.filter((each) => !isSameTag(each, next));
+        const isAlready = others.length < draftTags.length;
+        setTagged(isAlready ? others : [...others, next]);
+        if (selected.has(next.part)) return;
+        setTouched({ part: next.part, at: next.at });
+        select([...selected, next.part]);
+    };
+    const stopCommenting = () => {
+        setIsCommenting(false);
+        setIsTagging(false);
+        setTagged([]);
+    };
     const saveComment = async (draft: CommentDraft) => {
         const names = namesOf(parts, selected);
         const isPinned = touched && names.includes(touched.part);
@@ -419,11 +446,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                   ]
                 : names,
             pin: isPinned ? touched.at : undefined,
+            tagged: draftTags.length ? draftTags : undefined,
             pose: draft.pose ?? pose,
             moved: draft.pose ? draft.moved : moved,
             view: draft.view ?? canvasRef.current?.view()
         });
-        setIsCommenting(false);
+        stopCommenting();
         setTab("comments");
     };
     const hide = (ids: string[], isHidden: boolean) => {
@@ -579,7 +607,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             ) : (
                                                 findings.length > 0 && (
                                                     <Badge
-                                                        miw="fit-content"
                                                         size={
                                                             isPhone
                                                                 ? "xs"
@@ -608,7 +635,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             guidance.length > 0 && (
                                                 <Badge
                                                     color={StatusColor.INFO}
-                                                    miw="fit-content"
                                                     size={
                                                         isPhone
                                                             ? "xs"
@@ -631,7 +657,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         openOf(comments).length > 0 && (
                                             <Badge
                                                 color={StatusColor.INFO}
-                                                miw="fit-content"
                                                 size={
                                                     isPhone ? "xs" : undefined
                                                 }
@@ -762,6 +787,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             onMove={setDraggedTo}
                             onMeasure={measure}
                             ruler={ends}
+                            onTag={tag}
+                            tags={isCommenting ? draftTags : activeTags}
                             pins={pins}
                             onPin={openPin}
                             onPinMenu={(id) => openCommentMenu(commentOf(id))}
@@ -770,6 +797,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                     <div className={styles.controls}>
                         <PosePicker
                             poses={scene.poses}
+                            startingPose={scene.startingPose}
                             pose={moved ? undefined : pose}
                             onChange={showPose}
                         />
@@ -885,7 +913,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     mouse={mouse}
                                     canPropose={comments?.canPropose ?? false}
                                     onSave={saveComment}
-                                    onClose={() => setIsCommenting(false)}
+                                    onClose={stopCommenting}
+                                    tagged={draftTags}
+                                    onUntag={tag}
+                                    isTagging={isTagging}
+                                    onTagging={setIsTagging}
                                 />
                             )}
                             {isMeasuring && (

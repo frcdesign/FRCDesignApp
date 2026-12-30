@@ -15,6 +15,7 @@ import {
     workOnRobotComment
 } from "./app/robots.ts";
 import { libraryMethodsOn } from "./assembly/library-robots.ts";
+import { relinkRobot, renamesFrom } from "./app/links.ts";
 import { listTopics, modelsOn, modelUrl, provenMethods } from "./app/proven.ts";
 import { agentSender, agentSenderIfAny, login, logout } from "./app/session.ts";
 import {
@@ -26,7 +27,7 @@ import {
     robotDiff,
     saveVersion
 } from "./app/versions.ts";
-import { answerOf, listen, lookAt } from "./assembly/answering.ts";
+import { answerOf, listen, lookAt, taggedOf } from "./assembly/answering.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
@@ -39,9 +40,11 @@ import {
     checkParts,
     commentsIn,
     picturePath,
+    relinkComments,
     replyTo,
     workOn
 } from "./assembly/comments.ts";
+import { findEnergyChains } from "./assembly/energy-chain-finder.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { copyCheck, listChecks } from "./assembly/copy-check.ts";
 import { exportStep } from "./assembly/export-step.ts";
@@ -50,6 +53,7 @@ import { fix } from "./assembly/fix.ts";
 import { importStep } from "./assembly/import-step.ts";
 import { arcFrom, drawPlate } from "./assembly/plate.ts";
 import { Loader } from "./assembly/load.ts";
+import { swapFor, swaps } from "./assembly/swaps.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
 import { type GuideId, GUIDES } from "./assembly/guides.ts";
@@ -64,6 +68,7 @@ import {
     parseChoices,
     type PartLibrary,
     PartsError,
+    type Row,
     rowsOf
 } from "./library.ts";
 import { options } from "./options.ts";
@@ -84,6 +89,7 @@ const USAGE = `Usage:
   parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
+  parts assembly energy-chains <file> [--on PART,PART]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts proven [topic]
@@ -93,11 +99,14 @@ const USAGE = `Usage:
   parts assembly view <file> [--port 4310]
   parts assembly export <file> [--pose start] [--out DIR]
   parts assembly import <STEP file> [--units in] [--out DIR] [--force]
-  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--force]
+  parts assembly swaps <file> [--apply]
+  parts assembly swap <file> <part> <library part or part number> [INPUT=OPTION...] [--with PART]...
+  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--for COMMENT,COMMENT] [--force]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts assembly work-on <file> <comment>
+  parts assembly relink <file> "Old Name=New Name"...
   parts assembly listen <file> [--after TIME] [--minutes 60]
   parts login
   parts logout
@@ -114,6 +123,7 @@ const USAGE = `Usage:
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts robot work-on <robot> <comment>
+  parts robot relink <robot> "Old Name=New Name"... [--file FILE] [--to FILE]
   parts robot listen <robot> [--after TIME] [--minutes 60] [--out DIR]
   parts robot diff <robot> [--from 1] [--to 2]`;
 
@@ -194,12 +204,15 @@ function guideNamed(name: string | undefined, app: string): unknown {
 const MEASURING = [
     "check",
     "fix",
+    "swaps",
+    "swap",
     "plate",
     "drives",
     "sweep",
     "shafts",
     "joints",
     "gearing",
+    "energy-chains",
     "bom",
     "export",
     "import",
@@ -207,6 +220,7 @@ const MEASURING = [
     "comment",
     "reply",
     "work-on",
+    "relink",
     "listen"
 ];
 
@@ -296,14 +310,11 @@ export async function command(
         case "get": {
             const [target, ...choices] = rest;
             if (!target) throw new PartsError(USAGE);
-            let id = target;
-            let picked = parseChoices(choices);
-            if (!(target in library.parts)) {
-                if (choices.length) findPart(library, target);
-                const named = byPartNumber(library, target);
-                id = named.part;
-                picked = named.choices;
-            }
+            const { part: id, choices: picked } = partChosen(
+                library,
+                target,
+                choices
+            );
             const part = findPart(library, id);
             await loadKernel();
             const built = getPart(library, part, picked, values.view);
@@ -427,6 +438,11 @@ export async function command(
                 case "work-on":
                     if (!first) throw new PartsError(USAGE);
                     return workOnRobotComment(send, robot, first);
+                case "relink":
+                    return relinkRobot(send, robot, rest.slice(2), {
+                        file: values.file,
+                        toFile: values.to
+                    });
                 default:
                     throw new PartsError(USAGE);
             }
@@ -480,10 +496,26 @@ export async function command(
                     note: values.note,
                     onto: numberIfGiven(values.onto),
                     about: values.about,
+                    comments: values.for?.split(","),
                     isForced: values.force
                 });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "swaps") {
+                return swaps(loader, library, path, {
+                    isApplied: values.apply
+                });
+            }
+            if (action === "swap") {
+                if (!only || !text) throw new PartsError(USAGE);
+                return swapFor(
+                    loader,
+                    path,
+                    only,
+                    partChosen(library, text, rest.slice(4)),
+                    values.with
+                );
+            }
             if (action === "plate") {
                 if (!only) throw new PartsError(USAGE);
                 return drawPlate(loader, resolve(path), only, {
@@ -528,6 +560,8 @@ export async function command(
                     return gearingIn(assembly, loader.operations);
                 case "shafts":
                     return shaftLayouts(assembly, only);
+                case "energy-chains":
+                    return findEnergyChains(assembly, values.on);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "export":
@@ -593,6 +627,16 @@ export async function command(
                     );
                     return workOn(on?.path ?? resolve(path), only);
                 }
+                case "relink": {
+                    const renamed = renamesFrom(rest.slice(2));
+                    return {
+                        relinked: relinkComments(
+                            assembly,
+                            resolve(path),
+                            renamed
+                        )
+                    };
+                }
                 case "show": {
                     const shown = describe(assembly, values.pose, only);
                     const folder = resolve(values.out ?? PARTS_FOLDER);
@@ -616,6 +660,19 @@ export async function command(
     }
 }
 
+/** A part by its id and choices, or by its part number. */
+function partChosen(
+    library: PartLibrary,
+    target: string,
+    choices: readonly string[]
+): { part: string; choices: Row } {
+    if (target in library.parts) {
+        return { part: target, choices: parseChoices(choices) };
+    }
+    if (choices.length) findPart(library, target);
+    return byPartNumber(library, target);
+}
+
 /** An assembly's comments as a command answers them, with where their pictures are. */
 function shownOf(
     all: ReturnType<typeof commentsIn>,
@@ -628,6 +685,7 @@ function shownOf(
             const { path, id, type, detail, status, needsReply } = comment;
             const { parts, drawnOn, pose, moved, messages, isWorking } =
                 comment;
+            const { gone } = comment;
             return {
                 id,
                 file: path,
@@ -637,7 +695,9 @@ function shownOf(
                 needsReply,
                 isWorking,
                 parts,
+                gone,
                 drawnOn,
+                tagged: taggedOf(comment),
                 pose,
                 moved,
                 picture: picturePath(path, id),
@@ -682,12 +742,14 @@ function parse(argv: readonly string[]) {
                 option: { type: "string", multiple: true },
                 wall: { type: "string" },
                 arc: { type: "string", multiple: true },
+                with: { type: "string", multiple: true },
                 lighten: { type: "boolean", default: false },
                 note: { type: "string" },
                 after: { type: "string" },
                 minutes: { type: "string", default: "60" },
                 from: { type: "string" },
                 to: { type: "string" },
+                apply: { type: "boolean", default: false },
                 all: { type: "boolean", default: false },
                 resolve: { type: "boolean", default: false }
             }

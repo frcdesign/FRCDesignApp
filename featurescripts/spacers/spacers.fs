@@ -11,7 +11,7 @@ import(path : "core/tappedHole.fs", version : "");
 export import(path : "spacers/spacerTables.gen.fs", version : "");
 
 /**
- * Spacers and standoffs, generated for FRCDesignApp, each in a Part Studio whose configuration sets every parameter and
+ * Spacers, standoffs and motor spacers, generated for FRCDesignApp, each in a Part Studio whose configuration sets every parameter and
  * offers only what's sold (see spacerTables.ts).
  *
  * Each is one part, from the origin up along Z.
@@ -84,6 +84,84 @@ export const libraryStandoff = defineFeature(function(context is Context, id is 
         markHolesAt(context, id + "mark", body, holes, TAPPED_HOLE_10_32);
         finishPart(context, id, body, standoff);
     });
+
+annotation { "Feature Type Name" : "Motor spacer",
+        "Feature Type Description" : "A spacer that holds a motor off what it's screwed to." ~ CREDIT }
+export const libraryMotorSpacer = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is SpacerVendor;
+
+        annotation { "Name" : "Bolt circle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.boltCircle is MotorSpacerPattern;
+    }
+    {
+        const spacer = chosenPart(MOTOR_SPACERS, definition, ["vendor", "boltCircle"]).made;
+        // The posts are at each end of the half ring and its middle, as wide as it is
+        const at = degrees => spacer.boltRadius * vector(cos(degrees * degree), sin(degrees * degree));
+        const postRadius = spacer.outside / 2 - spacer.boltRadius;
+        const innerRadius = spacer.boltRadius - postRadius;
+
+        const plateSketch = newSketchOnPlane(context, id + "plateSketch", { "sketchPlane" : XY_PLANE });
+        const arc = function(name is string, center is Vector, radius is ValueWithUnits, start is ValueWithUnits, turn is ValueWithUnits)
+            {
+                const point = angle => center + radius * vector(cos(angle), sin(angle));
+                skArc(plateSketch, name, { "start" : point(start), "mid" : point(start + turn / 2), "end" : point(start + turn) });
+            };
+        const center = vector(0, 0) * meter;
+        arc("outside", center, spacer.outside / 2, 180 * degree, 180 * degree);
+        arc("inside", center, innerRadius, 180 * degree, 180 * degree);
+        arc("rightEnd", at(0), postRadius, 0 * degree, 180 * degree);
+        arc("leftEnd", at(180), postRadius, 0 * degree, 180 * degree);
+        skSolve(plateSketch);
+        opExtrude(context, id + "plate", {
+                    "entities" : qSketchRegion(id + "plateSketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : MOTOR_SPACER_PLATE
+                });
+        const body = qCreatedBy(id + "plate", EntityType.BODY);
+
+        const posts = [180, 270, 360];
+        extrudeCircles(context, id + "posts", mapArray(posts, at), postRadius - POST_INSET, MOTOR_SPACER_PLATE / 2, spacer.length);
+        opBoolean(context, id + "union", {
+                    "tools" : qUnion(body, qCreatedBy(id + "posts", EntityType.BODY)->qBodyType(BodyType.SOLID)),
+                    "operationType" : BooleanOperationType.UNION
+                });
+        const angles = definition.boltCircle == MotorSpacerPattern.KRAKEN_X44 ? [180, 210, 240, 270, 300, 330, 360] : [180, 210, 225, 240, 270, 300, 315, 330, 360];
+        extrudeCircles(context, id + "holes", mapArray(angles, at), spacer.bore / 2, -OVERRUN, spacer.length + OVERRUN);
+        subtract(context, id + "cut", body, qCreatedBy(id + "holes", EntityType.BODY)->qBodyType(BodyType.SOLID));
+
+        const marks = mapArray(angles, function(angle is number) returns map
+            {
+                const point = at(angle);
+                return { "start" : vector(point[0], point[1], 0 * meter), "direction" : Z_DIRECTION, "length" : isIn(angle, posts) ? spacer.length : MOTOR_SPACER_PLATE };
+            });
+        markHolesAt(context, id + "mark", body, marks, { "holeDiameter" : spacer.bore, "size" : "#10" });
+        finishPart(context, id, body, spacer);
+    });
+
+const MOTOR_SPACER_PLATE = 0.125 * inch;
+// fs check: ignore small-constant: keeps a post's side off the plate's edges, which it would only just touch
+const POST_INSET = 0.001 * inch;
+
+/** A cylinder along Z at each of `centers`. */
+function extrudeCircles(context is Context, id is Id, centers is array, radius is ValueWithUnits, from is ValueWithUnits, to is ValueWithUnits)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(from * Z_DIRECTION, Z_DIRECTION) });
+    for (var i, center in centers)
+    {
+        skCircle(sketch, "circle" ~ i, { "center" : center, "radius" : radius });
+    }
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : to - from
+            });
+}
 
 /**
  * What `parameters` pick from `sold`, and the definition with each set to the option it stands for (see

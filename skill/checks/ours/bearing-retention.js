@@ -9,11 +9,13 @@ const OUT = 1.5;
 const SAME_SHAFT = 0.5;
 /** How far apart a shaft's bearings can be and still have plates too stiff to spread, in millimeters: 6 in. Assumed. */
 const CLOSE = 152.4;
+/** How far from a bearing's edge a screw's middle can be and still be meant to hold it, in millimeters. Assumed. */
+const BESIDE = 6;
 
 export default {
     api: 1,
     guide: "bearings",
-    check({ bearings, hits, canSlide, listed, report }) {
+    check({ bearings, fasteners, hits, canSlide, listed, report }) {
         const loose = bearings.filter((bearing) => {
             if (!bearing.seat) return false;
             const holds = bearing.seat.joined;
@@ -34,6 +36,35 @@ export default {
                 return isApart || canSlide(bearing, push, holds);
             });
         });
+        const missed = loose.flatMap((bearing) => {
+            const screws = fasteners.filter((each) => isBeside(each, bearing));
+            // Where its plate stops it one way, the screws were for the other
+            const isStopped = [-1, 1].some(
+                (way) =>
+                    hits(
+                        bearing,
+                        [bearing.seat],
+                        times(bearing.at.z, way * OUT)
+                    ).length
+            );
+            return screws.length && isStopped ? [{ bearing, screws }] : [];
+        });
+        for (const entry of new Set(
+            missed.map(({ bearing }) => bearing.entry)
+        )) {
+            const some = missed.filter(
+                ({ bearing }) => bearing.entry === entry
+            );
+            const parts = some.map(({ bearing }) => bearing);
+            const screws = [...new Set(some.flatMap((each) => each.screws))];
+            report({
+                severity: "warning",
+                parts: [...parts, ...screws],
+                message: `${listed(screws)} ${screws.length > 1 ? "don't" : "doesn't"} hold ${listed(parts)} in.`,
+                fix: "Put the screws in from the side the bearing can come out of, with their heads over its edge. The plate already stops its flange from going the other way."
+            });
+            for (const each of parts) loose.splice(loose.indexOf(each), 1);
+        }
         for (const entry of new Set(loose.map((each) => each.entry))) {
             const parts = loose.filter((each) => each.entry === entry);
             const isOut = parts.some((each) => each.isOutsideFrame);
@@ -50,6 +81,23 @@ export default {
         }
     }
 };
+
+/** Whether a screw is right at a bearing's edge and along it, as one that holds it in is. */
+function isBeside(screw, bearing) {
+    if (screw.fastener !== "screw") return false;
+    const { at } = bearing;
+    const isAlong =
+        Math.abs(screw.at.z.reduce((sum, each, i) => sum + each * at.z[i], 0)) >
+        0.99;
+    if (!isAlong) return false;
+    const way = minus(screw.at.originMm, at.originMm);
+    const distance = way.reduce((sum, each, i) => sum + each * at.z[i], 0);
+    const off = Math.hypot(...minus(way, times(at.z, distance)));
+    const edge = bearing.sizeMm[0] / 2;
+    return (
+        off > edge - BESIDE && off < edge + BESIDE && Math.abs(distance) < 13
+    );
+}
 
 /** How far along its shaft another bearing is, if they share one. */
 function alongShaft({ at }, other) {

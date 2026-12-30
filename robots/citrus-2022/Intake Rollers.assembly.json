@@ -5,7 +5,7 @@
   "parts": {
     "1678 22 P 1004": {
       "step": "step/1678-22-P-1004.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         16.94,
@@ -14,7 +14,7 @@
     },
     "1678 22 P 1018": {
       "step": "step/1678-22-P-1018.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         16.94,
@@ -32,7 +32,7 @@
     },
     "1678 22 P 1003": {
       "step": "step/1678-22-P-1003.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         16.94,
@@ -41,7 +41,7 @@
     },
     "Belt 2": {
       "step": "step/belt 3.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         0,
         16.94,
@@ -282,23 +282,32 @@
       ]
     },
     "28t 9mm HTD5": {
-      "step": "step/28t - 9mm - HTD5.step",
-      "color": "#4d4d4d",
-      "at": [
-        12.04597,
-        -3.33402,
-        -1.36033
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.76854611,
-        -0.6397944
-      ]
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "28",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1228 in",
+            "flangeWidth": "0.123 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            12.04597,
+            -3.33402,
+            -1.36033
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.768546111,
+            0.639794401
+        ]
     },
     "1 2 Hex Bore Plastic Versahub 217 4009 7": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -572,7 +581,7 @@
     },
     "1678 22 P 1015": {
       "step": "step/1678-22-P-1015.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -25.575,
         -5.9344,
@@ -1381,23 +1390,32 @@
       ]
     },
     "28t 9mm HTD5 2": {
-      "step": "step/28t - 9mm - HTD5.step",
-      "color": "#4d4d4d",
-      "at": [
-        -12.22096,
-        -3.33402,
-        -1.36033
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.76854611,
-        0.6397944
-      ]
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "28",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1228 in",
+            "flangeWidth": "0.123 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            -12.22096,
+            -3.33402,
+            -1.36033
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.768546111,
+            -0.639794401
+        ]
     },
     "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 9": {
       "part": "wheels/wheel",
@@ -1425,23 +1443,32 @@
       ]
     },
     "28t 9mm HTD5 3": {
-      "step": "step/28t - 9mm - HTD5.step",
-      "color": "#4d4d4d",
-      "at": [
-        -12.22096,
-        -7.23805,
-        -6.05
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.76854611,
-        0.6397944
-      ]
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "28",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1228 in",
+            "flangeWidth": "0.123 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            -12.22096,
+            -7.23805,
+            -6.05
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.768546111,
+            -0.639794401
+        ]
     },
     "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 16": {
       "part": "wheels/wheel",
@@ -1564,7 +1591,7 @@
     },
     "1678 22 P 1001": {
       "step": "step/1678-22-P-1001.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         -26.25,
         -5.9344,
@@ -1608,7 +1635,7 @@
     },
     "1678 22 P 1015 2": {
       "step": "step/1678-22-P-1015.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -0.125,
         -5.9344,
@@ -1626,23 +1653,32 @@
       ]
     },
     "28t 9mm HTD5 4": {
-      "step": "step/28t - 9mm - HTD5.step",
-      "color": "#4d4d4d",
-      "at": [
-        12.04597,
-        -7.23805,
-        -6.05
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.76854611,
-        -0.6397944
-      ]
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "28",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.1228 in",
+            "flangeWidth": "0.123 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            12.04597,
+            -7.23805,
+            -6.05
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.768546111,
+            0.639794401
+        ]
     },
     "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 13": {
       "part": "wheels/wheel",
@@ -1746,7 +1782,7 @@
     },
     "1678 22 P 1001 2": {
       "step": "step/1678-22-P-1001.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         -0.125,
         -5.9344,

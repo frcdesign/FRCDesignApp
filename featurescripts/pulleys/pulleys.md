@@ -38,7 +38,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | Pulley | Its vendor's name for it: WCP's `24t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2" Hex Bore)`, REV's `GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T`, AndyMark's `24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley` |
 
 An aluminum one is Aluminum - 6061 (`ALUMINUM`). AndyMark's plastic ones are Polycarbonate (`POLYCARBONATE`), as its
-pages say, and WCP's HXL ones Nylon 12 (`NYLON_12`): WCP lists them as 3D printed (SLS). Each is black (`BLACK`) but
+pages say, REV's Nylon 6/6 (`NYLON`), and WCP's HXL ones Nylon 12 (`NYLON_12`): WCP lists them as 3D printed (SLS). Each is black (`BLACK`) but
 AndyMark's aluminum ones, which are clear anodized (`MEDIUM_GRAY`).
 
 Where its vendor publishes its weight, that is its mass override (`PUBLISHED_WEIGHTS`), exactly as published: WCP's and
@@ -65,7 +65,8 @@ What each vendor makes:
   bore taking AndyMark's hubs (Hub); 3/8 in hex 14T plastic, 9 mm.
 - Last Anvil (LAI), HTD 5mm: 1/2 in hex 18T to 36T, 9 mm, and reinforced (thicker flanges) 24T to 36T, 9 mm.
 - REV, GT2 3mm: 550 motor 12T, 9 mm; 8 mm keyed 16T, 15 mm.
-- REV, RT25: 1/2 in hex 12T, 1/2 in wide, and 16T, 1/2 in and 1 in wide.
+- REV, RT25: 1/2 in hex 12T, 1/2 in wide, and 16T, 1/2 in and 1 in wide; its MAXSpline plastic kits, 24T to 64T, each of which
+  makes a 1/2 in or 1 in wide pulley under one part number.
 - The Thrifty Bot, HTD 5mm: 11T 8 mm keyed, Falcon spline and SplineXS, and 48T with a 1.125 in bearing bore, each
   18.5 mm.
 
@@ -77,11 +78,12 @@ Each pulley is centered on the origin, along Z, and the same each side of its mi
    by `rise` from `flatDiameter` to its rim.
 2. Its bore is cut through:
    - a hex across its flats, or WCP's HXL (`hxlBore`);
-   - a SplineXS shaft's profile;
+   - a SplineXS or MAXSpline shaft's profile;
    - the Falcon's spline, its 14 teeth drawn with straight flanks (`falconOutline`);
    - a round bore, with a keyway toward +Y where it has one (`keyedOutline`).
 3. Its `holes` (rings of a bolt circle's clearance holes) and `windows` (sectors of an annulus) are cut, windows
-   through or from each side down to `floor`.
+   through or from each side down to `floor`. A hole may have a
+   hex pocket for a nut in each end, down to `nutFloor`.
 4. Its teeth are Robot pulley's grooves for its belt, without the clearance it adds for printing
    (`sketchPulleyGrooves`), as a ring united with the hub. The ring
    reaches 0.25 mm into the hub and halfway into each flange, so they overlap rather than meet face to face, which
@@ -133,4 +135,9 @@ slice without. Every other pulley has its own entry in `SHAPES`.
   third of its 36T, and its 30T SplineXS ones less than its 24T (pocketed, so maybe so). They're used as published.
 - WCP-1017's and WCP-1018's names follow WCP's pattern: its page couldn't be read when they were added. Check them
   against it.
+- REV's plastic pulleys (REV-25-2224 to REV-25-2284) are its drawings' size, and solid, where the real ones are two hollow halves:
+  - Their mass is estimated: their halves' and spacer's volume in REV's models, at 1.36 g/cm³ for glass-filled nylon, without screws.
+    Weigh one to confirm it.
+  - Left out: their screws, the two notches in each face, and the seams between their pieces.
+  - Their holes are turned 30° from REV's drawings, so their bore is placed as other MAXSpline parts' are.
 - None of the geometry has run in Onshape.

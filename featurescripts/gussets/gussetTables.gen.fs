@@ -213,6 +213,11 @@ export const GUSSETS = {
     }
 };
 
+/** The motor plates each vendor sells, in inches. */
+export const MOTOR_PLATES = {
+    GussetVendor.WCP : { "center" : 0.875, "openHoles" : { "hole" : 0.134, "at" : [[0.4921, 0], [-0.4921, 0]] }, "metricHoles" : [{ "size" : "M3", "hole" : 0.134, "at" : [[0.5455, 0.315], [0, 0.6299], [-0.5455, 0.315], [-0.5455, -0.315], [0, -0.6299], [0.5455, -0.315]] }, { "size" : "M4", "hole" : 0.177, "at" : [[0.2854, 0.4944], [-0.2854, 0.4944], [-0.2854, -0.4944], [0.2854, -0.4944]] }], "thickness" : 0.11811023622047245, "corners" : [[-1.25, -2.25], [1.25, -2.25], [1.25, 1.25], [-1.25, 1.25]], "radii" : [0.125, 0.125, 0.125, 0.125], "holes" : [[1, 0], [0.7071, 0.7071], [0, 1], [-0.7071, 0.7071], [-1, 0], [-0.7071, -0.7071], [0, -1], [0.7071, -0.7071], [0.75, 0], [-0.75, 0], [-1, -1.75], [-0.5, -1.75], [0, -1.75], [0.5, -1.75], [1, -1.75], [-1, -1.25], [-0.5, -1.25], [0, -1.25], [0.5, -1.25], [1, -1.25]], "hole" : 0.196, "size" : "#10", "material" : "ALUMINUM_5052", "url" : "https://wcproducts.com/products/wcp-1410", "name" : "Universal Motor Plate (#10, 0.118\" Thick)", "vendor" : "West Coast Products", "partNumber" : "WCP-1410" }
+};
+
 /** The corner brackets each vendor sells, by the bracket feature's parameters in order, in inches. */
 export const BRACKETS = {
     GussetVendor.WCP : {

@@ -154,6 +154,23 @@
         }
       ]
     },
+    "talonFxs": {
+      "name": "Talon FXS",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Talon FXS Motor Controller",
+          "vendor": "WCP",
+          "partNumber": "WCP-1692",
+          "material": "Aluminum - 6061",
+          "mass": 0.136077711,
+          "url": "https://wcproducts.com/products/wcp-1692"
+        }
+      ]
+    },
     "miniPowerModule": {
       "name": "Mini Power Module",
       "feature": "libraryElectronicDevice",
@@ -587,6 +604,59 @@
             79.1,
             13,
             13
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "TALON_FXS",
+      "studio": "talonFxs",
+      "vendor": "WCP",
+      "partNumber": "WCP-1692",
+      "role": "motor-controller",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        },
+        {
+          "id": "motorA",
+          "name": "Motor phase A"
+        },
+        {
+          "id": "motorB",
+          "name": "Motor phase B"
+        },
+        {
+          "id": "motorC",
+          "name": "Motor phase C"
+        },
+        {
+          "id": "canHigh",
+          "name": "CAN H"
+        },
+        {
+          "id": "canLow",
+          "name": "CAN L"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            -77,
+            -14,
+            21
+          ],
+          "to": [
+            -38.9,
+            14,
+            33
           ]
         }
       ],

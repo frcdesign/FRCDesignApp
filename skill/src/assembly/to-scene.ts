@@ -115,6 +115,7 @@ export function toScene(
                 entries: inside.map((entry) => folder + entry)
             }))
         ),
+        startingPose: assembly.file.startingPose,
         limits: limitsOf(assembly),
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,

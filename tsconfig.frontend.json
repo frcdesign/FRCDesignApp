@@ -25,5 +25,9 @@
         "noFallthroughCasesInSwitch": true
     },
     "include": ["src/frontend"],
-    "exclude": ["src/frontend/**/*.test.ts", "src/frontend/**/*.test.tsx"]
+    "exclude": [
+        "src/frontend/**/*.test.ts",
+        "src/frontend/**/*.test.tsx",
+        "src/frontend/features/aster/import/import-worker.ts"
+    ]
 }

@@ -61,7 +61,7 @@ export interface ChainPath {
     pitch: number;
     /** From the middle of its bend to the middle of its links. */
     bend: number;
-    /** How much of its pitch each link takes up. */
+    /** How long a link is, with its pins as far from its middle as each other. */
     link: number;
 }
 
@@ -381,8 +381,14 @@ export function lanesOf(from: Frame, to: Frame) {
 }
 
 /** What's left for a chain's straight parts once it's around its bend. */
-export function straightOf({ links, pitch, bend }: ChainPath): number {
-    return links * pitch - Math.PI * bend;
+export function straightOf(path: ChainPath): number {
+    const { links, pitch, bend } = path;
+    return links * pitch + 2 * pastPin(path) - Math.PI * bend;
+}
+
+/** How far a link goes on past its pin, which is all that's between a chain's end and its first. */
+function pastPin({ link, pitch }: ChainPath): number {
+    return (link - pitch) / 2;
 }
 
 /**
@@ -391,9 +397,10 @@ export function straightOf({ links, pitch, bend }: ChainPath): number {
  */
 export function linksAlong(from: Frame, to: Frame, path: ChainPath): Frame[] {
     const { links, link } = path;
-    const { ahead, side, apart } = lanesOf(from, to);
+    const past = pastPin(path);
+    const { ahead, side: toSide, apart } = lanesOf(from, to);
     const out = from.z;
-    const across = apart > 1e-6 ? unit(side) : from.x;
+    const across = apart > 1e-6 ? unit(toSide) : from.x;
     const radius = apart / 2;
     const reach = Math.max((ahead + straightOf(path)) / 2, ahead, 0);
     const around = Math.PI * radius;
@@ -402,48 +409,34 @@ export function linksAlong(from: Frame, to: Frame, path: ChainPath): Frame[] {
         { origin: from.origin, x: across, y: out, z: cross(across, out) },
         [radius, reach, 0]
     );
-    const middles = Array.from({ length: links }, (_, i) => {
-        // Drawn from end to end, even where it's a little too long or short
-        const along = ((i + 0.5) / links) * total;
-        if (along < reach) {
-            const origin = pointFrom({ ...from, x: across, y: out }, [
-                0,
-                along,
-                0
-            ]);
-            return frame(origin, scale(across, -1), out);
-        }
-        const past = along - reach - around;
-        if (past > 0) {
-            const origin = pointFrom({ ...from, x: across, y: out }, [
-                apart,
-                reach - past,
-                0
-            ]);
-            return frame(origin, across, scale(out, -1));
-        }
+    const side = cross(out, across);
+    /** The pin that far along it. */
+    const pinAt = (along: number): Vec3 => {
+        const lane = { ...from, x: across, y: out };
+        if (along <= reach) return pointFrom(lane, [0, along, 0]);
+        const down = along - reach - around;
+        if (down >= 0) return pointFrom(lane, [apart, reach - down, 0]);
         const angle = (along - reach) / radius;
-        const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-        const outward = pointFrom({ ...WORLD, x: across, y: out }, [
-            -cos,
-            sin,
+        return pointFrom({ ...lane, origin: middle }, [
+            -radius * Math.cos(angle),
+            radius * Math.sin(angle),
             0
         ]);
-        const forward = pointFrom({ ...WORLD, x: across, y: out }, [
-            sin,
-            cos,
-            0
-        ]);
-        const origin = pointFrom(
-            { origin: middle, x: outward, y: forward, z: WORLD.z },
-            [radius, 0, 0]
-        );
-        return frame(origin, outward, forward);
+    };
+    // Drawn from end to end, even where it's a little too long or short
+    const pins = Array.from({ length: links + 1 }, (_, i) =>
+        pinAt(past + (i / links) * (total - 2 * past))
+    );
+    return pins.slice(1).map((next, i) => {
+        const x = unit(sub(next, pins[i]));
+        const middle = scale(add(pins[i], next), 0.5);
+        return {
+            origin: add(middle, scale(x, -link / 2)),
+            x,
+            y: side,
+            z: cross(x, side)
+        };
     });
-    return middles.map((at) => ({
-        ...at,
-        origin: pointFrom(at, [-link / 2, 0, 0])
-    }));
 }
 
 function movedBy(

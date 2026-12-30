@@ -23,6 +23,7 @@ import {
 import { about, commentType, extras, type Reply } from "./comment-schema.ts";
 import type { Assembly } from "./load.ts";
 import { partsNamed } from "./names.ts";
+import { relinkAbout, relinkExtras, type Rename } from "./relink.ts";
 
 const ID = /^[a-z0-9]{8}$/;
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -71,11 +72,12 @@ export function addComment(
     path: string,
     {
         text,
-        type = "change",
+        type = "auto",
         detail,
         parts,
         drawnOn,
         pin,
+        tagged,
         pose,
         moved,
         view
@@ -97,6 +99,7 @@ export function addComment(
         parts,
         drawnOn,
         pin,
+        tagged,
         pose,
         moved,
         view,
@@ -164,7 +167,7 @@ function isWorkingOn(path: string, id: string): boolean {
 export function commentsIn(
     assembly: Assembly,
     path: string
-): (Comment & { path: string; folder: string })[] {
+): (Comment & { path: string; folder: string; gone?: string[] })[] {
     const seen = new Set<string>();
     const files = [
         { path, folder: "" },
@@ -178,8 +181,17 @@ export function commentsIn(
             ...comment,
             path,
             folder,
+            gone: noneIfEmpty(
+                comment.parts
+                    .map((id) => folder + id)
+                    .filter((id) => !isThere(assembly, id))
+            ),
             parts: comment.parts.map((id) => folder + id),
             drawnOn: comment.drawnOn?.map((id) => folder + id),
+            tagged: comment.tagged?.map((each) => ({
+                ...each,
+                part: folder + each.part
+            })),
             moved:
                 comment.moved &&
                 Object.fromEntries(
@@ -196,17 +208,68 @@ export function commentsIn(
     );
 }
 
+/** Points comments, on an assembly or any inside it, at what some parts are called now. Answers which changed. */
+export function relinkComments(
+    assembly: Assembly,
+    path: string,
+    renamed: Record<string, string>
+): string[] {
+    checkParts(assembly, Object.values(renamed));
+    const changed = new Set<string>();
+    for (const { id, path: file, folder } of commentsIn(assembly, path)) {
+        const inside = Object.entries(renamed).filter(
+            (names) =>
+                names.every((name) => name.startsWith(folder)) &&
+                !names.includes(folder)
+        );
+        const rename: Rename = {
+            file,
+            parts: Object.fromEntries(
+                inside.map(([old, now]) => [
+                    old.slice(folder.length),
+                    now.slice(folder.length)
+                ])
+            )
+        };
+        const before = readSaved(file, id);
+        const about = relinkAbout(before, rename) ?? before;
+        const messages = before.messages.map(
+            (message) => relinkExtras(message, rename) ?? message
+        );
+        if (
+            about === before &&
+            messages.every((message, i) => message === before.messages[i])
+        ) {
+            continue;
+        }
+        save(file, id, { ...about, messages });
+        changed.add(id);
+    }
+    return [...changed];
+}
+
+function isThere(assembly: Assembly, name: string): boolean {
+    return (
+        partsNamed(assembly, name).length > 0 ||
+        assembly.parts.some(({ entry }) => entry.id.startsWith(`${name}/`))
+    );
+}
+
+function noneIfEmpty(names: string[]): string[] | undefined {
+    return names.length ? names : undefined;
+}
+
 /** That each part a new comment names is one. */
 export function checkParts(assembly: Assembly, parts: readonly string[]): void {
     for (const id of parts) {
-        if (partsNamed(assembly, id).length) continue;
+        if (isThere(assembly, id)) continue;
         throw new PartsError(`No part ${id}`);
     }
 }
 
 function withId(path: string, id: string, comment: Saved): Comment {
     const { messages, status, type, detail } = comment;
-    const { parts, drawnOn, pin, pose, moved, view } = comment;
+    const { parts, drawnOn, pin, tagged, pose, moved, view } = comment;
     const hasPicture = picturePath(path, id) !== undefined;
     return {
         id,
@@ -216,6 +279,7 @@ function withId(path: string, id: string, comment: Saved): Comment {
         parts,
         drawnOn,
         pin,
+        tagged,
         pose,
         moved,
         view,

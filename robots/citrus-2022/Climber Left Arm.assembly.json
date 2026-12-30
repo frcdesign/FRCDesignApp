@@ -282,13 +282,29 @@
         ]
     },
     "Part 29": {
-      "step": "step/Part 29.step",
-      "color": "#eaeaea",
-      "at": [
-        -7.12,
-        4.13756,
-        -2.75
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "0.427 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.030158,
+            0.94956,
+            1.418442
+        ],
+        "zAxis": [
+            0,
+            -1,
+            0
+        ],
+        "xAxis": [
+            -0.499997434,
+            0,
+            0.866026885
+        ]
     },
     "WCP 0207 Rev1 3": {
         "part": "spacers/spacer",
@@ -340,7 +356,7 @@
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#eaeaea",
+      "color": "#a9824c",
       "at": [
         0.005,
         1.3775,
@@ -382,13 +398,29 @@
       ]
     },
     "Part 28": {
-      "step": "step/Part 28.step",
-      "color": "#eaeaea",
-      "at": [
-        -7.14566,
-        2.7275,
-        -4.45281
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "0.869 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.029709,
+            -0.427,
+            3.221695
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            1,
+            0,
+            -0.000002947
+        ]
     },
     "5 Round ID 1 125 OD Flanged Bearing 217 2731 4": {
       "part": "bearings/bearing",
@@ -416,7 +448,7 @@
     },
     "1678 22 P 0622": {
       "step": "step/1678-22-P-0622.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.75906,
@@ -491,7 +523,7 @@
     },
     "1678 22 P 0601": {
       "step": "step/1678-22-P-0601.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -500,7 +532,7 @@
     },
     "1678 22 P 0606": {
       "step": "step/1678-22-P-0606.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -534,7 +566,7 @@
     },
     "1678 22 P 0624": {
       "step": "step/1678-22-P-0624.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.11908,
         2.69,
@@ -553,7 +585,7 @@
     },
     "1678 22 P 0633": {
       "step": "step/1678-22-P-0633.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -9.245,
         2.69,
@@ -562,7 +594,7 @@
     },
     "1678 22 P 0602": {
       "step": "step/1678-22-P-0602.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -570,23 +602,27 @@
       ]
     },
     "217 3239 0 375 Radial Bearing 3": {
-      "step": "step/217-3239_0_375_radial_bearing.step",
-      "color": "#999999",
-      "at": [
-        -0.57123,
-        0.7575,
-        33.64856
-      ],
-      "zAxis": [
-        0.99999994,
-        0,
-        0.00033389
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
+        "part": "bearings/bearing",
+        "choices": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "IN_3_8"
+        },
+        "at": [
+            -0.570932,
+            0.47637,
+            33.648851
+        ],
+        "zAxis": [
+            0,
+            -1,
+            0
+        ],
+        "xAxis": [
+            0.256693018,
+            0,
+            0.966492987
+        ]
     },
     "10 32 Hex Nut 2": {
         "part": "fasteners/nut",
@@ -613,7 +649,7 @@
     },
     "1678 22 P 0611": {
       "step": "step/1678-22-P-0611.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -7.12,
         2.69,
@@ -644,42 +680,50 @@
         ]
     },
     "217 3239 0 375 Radial Bearing 4": {
-      "step": "step/217-3239_0_375_radial_bearing.step",
-      "color": "#999999",
-      "at": [
-        1.80877,
-        0.47624,
-        33.64935
-      ],
-      "zAxis": [
-        -0.99999994,
-        0,
-        -0.00033389
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
+        "part": "bearings/bearing",
+        "choices": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "IN_3_8"
+        },
+        "at": [
+            1.808472,
+            0.75737,
+            33.64964
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            -0.257338365,
+            0,
+            0.966321357
+        ]
     },
     "217 3239 0 375 Radial Bearing 5": {
-      "step": "step/217-3239_0_375_radial_bearing.step",
-      "color": "#999999",
-      "at": [
-        1.80877,
-        -0.47124,
-        33.64935
-      ],
-      "zAxis": [
-        0.99999994,
-        0,
-        0.00033389
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
+        "part": "bearings/bearing",
+        "choices": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "IN_3_8"
+        },
+        "at": [
+            1.809068,
+            -0.75237,
+            33.649641
+        ],
+        "zAxis": [
+            0,
+            -1,
+            0
+        ],
+        "xAxis": [
+            0.256693018,
+            0,
+            0.966492987
+        ]
     },
     "1678 22 P 0636 2": {
       "step": "step/1678-22-P-0636.step",
@@ -727,7 +771,7 @@
     },
     "1678 22 P 0604 2": {
       "step": "step/1678-22-P-0604.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -9.62,
         2.69,
@@ -736,7 +780,7 @@
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 3": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#eaeaea",
+      "color": "#a9824c",
       "at": [
         0.005,
         -1.3625,
@@ -843,7 +887,7 @@
     },
     "1678 22 P 0611 2": {
       "step": "step/1678-22-P-0611.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -7.12,
         4.6175,
@@ -852,7 +896,7 @@
     },
     "1678 22 P 0609": {
       "step": "step/1678-22-P-0609.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.14566,
         2.69,
@@ -928,7 +972,7 @@
     },
     "1678 22 P 0609 3": {
       "step": "step/1678-22-P-0609.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.14566,
         2.69,
@@ -956,7 +1000,7 @@
     },
     "1678 22 P 0605": {
       "step": "step/1678-22-P-0605.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -989,7 +1033,7 @@
     },
     "1678 22 P 0607 2": {
       "step": "step/1678-22-P-0607.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -1045,27 +1089,31 @@
       ]
     },
     "217 3239 0 375 Radial Bearing 7": {
-      "step": "step/217-3239_0_375_radial_bearing.step",
-      "color": "#999999",
-      "at": [
-        -0.57123,
-        -0.7525,
-        33.64856
-      ],
-      "zAxis": [
-        -0.99999994,
-        0,
-        -0.00033389
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
+        "part": "bearings/bearing",
+        "choices": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "IN_3_8"
+        },
+        "at": [
+            -0.571528,
+            -0.47137,
+            33.64885
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            -0.257338365,
+            0,
+            0.966321357
+        ]
     },
     "1678 22 P 0628 3": {
       "step": "step/1678-22-P-0628.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -1146,13 +1194,29 @@
       ]
     },
     "Part 28 3": {
-      "step": "step/Part 28.step",
-      "color": "#eaeaea",
-      "at": [
-        -7.12,
-        2.7275,
-        -2.75
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "0.869 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.055369,
+            -0.427,
+            4.924505
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            1,
+            0,
+            -0.000002947
+        ]
     },
     "10 32 Hex Nut 8": {
         "part": "fasteners/nut",
@@ -1179,7 +1243,7 @@
     },
     "1678 22 P 0604 5": {
       "step": "step/1678-22-P-0604.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -9.62,
         2.69,
@@ -1213,7 +1277,7 @@
     },
     "1678 22 P 0628 4": {
       "step": "step/1678-22-P-0628.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -1290,7 +1354,7 @@
     },
     "1678 22 P 0604 6": {
       "step": "step/1678-22-P-0604.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -9.62,
         2.69,
@@ -1323,7 +1387,7 @@
     },
     "1678 22 P 0633 4": {
       "step": "step/1678-22-P-0633.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
