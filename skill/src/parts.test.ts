@@ -576,6 +576,13 @@ describe("the library's parts in Onshape", () => {
             min: 1,
             max: 50,
             unit: "millimeter"
+        },
+        {
+            id: "simple",
+            name: "Simplified Model",
+            type: "boolean",
+            default: "false",
+            condition: { type: "equal", id: "teeth", value: "t18" }
         }
     ];
     let folder: string;
@@ -600,9 +607,10 @@ describe("the library's parts in Onshape", () => {
                     name: "Screw",
                     isGenerated: true
                 };
+                const hidden = { ...pulley, id: "old", isVisible: false };
                 return Response.json({
                     groups: { pulleys: { name: "Pulleys" } },
-                    insertables: { pulley, screw }
+                    insertables: { old: hidden, pulley, screw }
                 });
             }
             if (path.startsWith("configuration/")) {
@@ -650,8 +658,11 @@ describe("the library's parts in Onshape", () => {
 
     it("finds parts, and what's left to choose", async () => {
         expect(await run("find", "htd", "am")).toMatchObject({
-            found: 1,
-            parts: [{ part: "pulley", isInPlugin: false }]
+            found: 2,
+            parts: [
+                { part: "pulley", isInPlugin: false, isHidden: false },
+                { part: "old", isHidden: true }
+            ]
         });
         expect(
             await run("options", "htd pulley", "tooth count=24t")
@@ -666,6 +677,10 @@ describe("the library's parts in Onshape", () => {
         await expect(run("options", "pulley", "bore=1")).rejects.toThrow(
             "no input bore"
         );
+        await expect(
+            run("options", "pulley", "teeth=24T", "simple=yes")
+        ).rejects.toThrow("Simplified Model isn't an input");
+        expect((await run("options", "old")).part).toBe("old");
         expect(sent).toEqual([]);
     });
 
@@ -680,7 +695,7 @@ describe("the library's parts in Onshape", () => {
             "agent/step-export/tr/file"
         ]);
         expect(sent[0][1]).toEqual({
-            selection: { teeth: "t24", width: "9 mm" }
+            selection: { teeth: "t24", width: "9 mm", simple: "false" }
         });
         const again = await run("download", "pulley", "teeth=24T");
         expect(again).toMatchObject({ files: first.files, onshapeCalls: 0 });
