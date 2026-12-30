@@ -1,0 +1,565 @@
+{
+  "source": "featurescripts/gussets/gussetTables.ts",
+  "studios": {
+    "gusset": {
+      "name": "Gusset",
+      "feature": "libraryGusset",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_90_SHARP"
+          },
+          "name": "90 Degree Sharp Corner Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1060",
+          "url": "https://wcproducts.com/products/wcp-1060",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_90"
+          },
+          "name": "90 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1061",
+          "url": "https://wcproducts.com/products/wcp-1061",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_90_ELEVATOR"
+          },
+          "name": "90 Degree Elevator Corner Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1409",
+          "url": "https://wcproducts.com/products/wcp-1409",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "T_SHARP"
+          },
+          "name": "T Sharp Corner Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1069",
+          "url": "https://wcproducts.com/products/wcp-1069",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "T"
+          },
+          "name": "T Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1070",
+          "url": "https://wcproducts.com/products/wcp-1070",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "T_LARGE"
+          },
+          "name": "2\" T Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1562",
+          "url": "https://wcproducts.com/products/wcp-1562",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "PLUS"
+          },
+          "name": "Plus Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1071",
+          "url": "https://wcproducts.com/products/wcp-1071",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "STRAIGHT"
+          },
+          "name": "Straight Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1072",
+          "url": "https://wcproducts.com/products/wcp-1072",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "JOINER"
+          },
+          "name": "Joiner Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1256",
+          "url": "https://wcproducts.com/products/wcp-1256",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_30"
+          },
+          "name": "30 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1057",
+          "url": "https://wcproducts.com/products/wcp-1057",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_45"
+          },
+          "name": "45 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1058",
+          "url": "https://wcproducts.com/products/wcp-1058",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_60"
+          },
+          "name": "60 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1059",
+          "url": "https://wcproducts.com/products/wcp-1059",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_120"
+          },
+          "name": "120 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1062",
+          "url": "https://wcproducts.com/products/wcp-1062",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_135"
+          },
+          "name": "135 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1063",
+          "url": "https://wcproducts.com/products/wcp-1063",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "DEG_150"
+          },
+          "name": "150 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1064",
+          "url": "https://wcproducts.com/products/wcp-1064",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "INTERNAL_SHALLOW"
+          },
+          "name": "Internal 3-4-5 Shallow Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1065",
+          "url": "https://wcproducts.com/products/wcp-1065",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "INTERNAL_STEEP"
+          },
+          "name": "Internal 3-4-5 Steep Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1066",
+          "url": "https://wcproducts.com/products/wcp-1066",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "EXTERNAL_SHALLOW"
+          },
+          "name": "External 3-4-5 Shallow Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1067",
+          "url": "https://wcproducts.com/products/wcp-1067",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "shape": "EXTERNAL_STEEP"
+          },
+          "name": "External 3-4-5 Steep Gusset (#10, 0.098\" Thick)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1068",
+          "url": "https://wcproducts.com/products/wcp-1068",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_90_SHARP"
+          },
+          "name": "90 Degree Sharp Corner Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2295",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_90"
+          },
+          "name": "90 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2296",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "T_SHARP"
+          },
+          "name": "T Sharp Corner Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2328",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "T"
+          },
+          "name": "T Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2329",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "STRAIGHT"
+          },
+          "name": "180 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2302",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_30"
+          },
+          "name": "30 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2291",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_45"
+          },
+          "name": "45 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2292",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_60"
+          },
+          "name": "60 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2293",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_120"
+          },
+          "name": "120 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2298",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_135"
+          },
+          "name": "135 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2299",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "DEG_150"
+          },
+          "name": "150 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2300",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "INTERNAL_SHALLOW"
+          },
+          "name": "Internal 3-4-5 Shallow Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2316",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "INTERNAL_STEEP"
+          },
+          "name": "Internal 3-4-5 Steep Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2317",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "EXTERNAL_SHALLOW"
+          },
+          "name": "External 3-4-5 Shallow Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2320",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "shape": "EXTERNAL_STEEP"
+          },
+          "name": "External 3-4-5 Steep Gusset (#10, 0.098\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2319",
+          "url": "https://www.revrobotics.com/1in-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "T_SHARP",
+            "screw": "NO_10"
+          },
+          "name": "T Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0083",
+          "url": "https://www.thethriftybot.com/products/qty-8-aluminum-t-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "T_SHARP",
+            "screw": "NO_8"
+          },
+          "name": "T Gusset (#8, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0012",
+          "url": "https://www.thethriftybot.com/products/qty-8-aluminum-t-gussets",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "DEG_90_SHARP",
+            "screw": "NO_10"
+          },
+          "name": "L Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0082",
+          "url": "https://www.thethriftybot.com/products/qty-8-aluminum-l-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "DEG_90_SHARP",
+            "screw": "NO_8"
+          },
+          "name": "L Gusset (#8, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0007",
+          "url": "https://www.thethriftybot.com/products/qty-8-aluminum-l-gussets",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "DEG_90_ELEVATOR"
+          },
+          "name": "90 Degree Elevator Gusset (#8, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0041",
+          "url": "https://www.thethriftybot.com/products/qty-8-90-degree-elevator-gussets",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "DEG_90_LARGE"
+          },
+          "name": "Big L Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0088",
+          "url": "https://www.thethriftybot.com/products/qty-2-aluminum-big-l-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "T_LARGE"
+          },
+          "name": "Big T Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0089",
+          "url": "https://www.thethriftybot.com/products/qty-2-aluminum-big-t-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "JOINER"
+          },
+          "name": "Joiner Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0086",
+          "url": "https://www.thethriftybot.com/products/qty-2-aluminum-180-degree-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "DEG_45"
+          },
+          "name": "45 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0084",
+          "url": "https://www.thethriftybot.com/products/qty-2-aluminum-45-degree-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "shape": "DEG_135"
+          },
+          "name": "135 Degree Gusset (#10, 0.098\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0085",
+          "url": "https://www.thethriftybot.com/products/qty-2-aluminum-135-degree-gussets-5mm-hole-size",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    },
+    "bracket": {
+      "name": "Corner bracket",
+      "feature": "libraryBracket",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "screw": "NO_10"
+          },
+          "name": "90 Degree Mounting Bracket (#10)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0697",
+          "url": "https://wcproducts.com/products/wcp-0697",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "screw": "NO_8"
+          },
+          "name": "90 Degree Mounting Bracket (#8)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0340",
+          "url": "https://wcproducts.com/products/wcp-0340",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT"
+          },
+          "name": "90 Degree Mounting Bracket (#8)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0019",
+          "url": "https://www.thethriftybot.com/products/qty-10-light-duty-90-degree-bracket",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV"
+          },
+          "name": "1\" Inside Corner Bracket",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1203",
+          "url": "https://www.revrobotics.com/REV-21-1203/",
+          "material": "Aluminum - 6063"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    }
+  ]
+}

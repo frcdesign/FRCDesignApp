@@ -1,0 +1,64 @@
+# Spacers
+
+## Summary
+
+Round spacers for #10 and 1/4 in screws, and #10-32 standoffs, generated for FRCDesignApp from what WCP, AndyMark, REV
+and SWYFT sell, each one part. Files: `spacers.fs` (the features), `spacerTables.ts` (the catalog: the enums and data in
+`spacerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `spacers.gen.json`).
+
+Unreleased. It's a part set (`[parts.spacers]`, see docs/featurescripts/parts.md), for FRCDesignLib's Spacers &
+Standoffs. Spacers for shafts are the `shaftSpacers` set's (`featurescripts/shaftHardware/`).
+
+| Studio | Feature | Inputs after Vendor |
+| --- | --- | --- |
+| `spacer` | `librarySpacer` | Screw, Material, Outside, Length |
+| `standoff` | `libraryStandoff` | Shape, Outside, Length |
+
+## Strings
+
+Its labels, descriptions and messages are in [spacers.strings.txt](spacers.strings.txt), which `fs gen` writes.
+
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Selected vendor does not sell this combination, change the highlighted input. | The vendor sells no such part | The first input nothing is sold with | none |
+
+The configurations only offer what's sold, so this shows only in the features' own dialogs.
+
+## Parts
+
+| Vendor | Spacers | Standoffs |
+| --- | --- | --- |
+| WCP | 20, aluminum, 0.196 in hole | 7 of 3/8 in hex, 4 of 1/2 in hex |
+| AndyMark | 26, aluminum, nylon, steel or brass: 21 for #10, 5 for 1/4 in | 2 hex, 4 round |
+| REV | 8, nylon | 14 of 3/8 in hex, 12 of 1/2 in rounded hex |
+| SWYFT | | 9 of 7 mm round |
+
+A size a store rounds to three places is the 32nd it's nearest. Parts their stores mark discontinued are left out, and
+`spacerTables.ts` refuses one that becomes so.
+
+## How it works
+
+Each part runs from the origin up along Z, with a `mateConnector` at the origin, and a `topMateConnector` and
+`bottomMateConnector` at its ends, pointing out of it. A hex's corner is on X. Its holes are marked with their sizes
+(`markHolesAt`).
+
+REV's 1/2 in rounded hex ones are its shafts with tapped ends, in Aluminum - 7075, their corners rounded to 13.75 mm. It
+taps them 1/2 in deep; they're shown threaded right through, like its others.
+
+A standoff is drilled and tapped right through, or from each end (`threadDepth`), ending in a drill point. REV's are
+drilled through: at its longer lengths, only that has the weights its page gives, within 3%.
+
+## Issues found
+
+Assumed (`TODO: assumed` in the source):
+
+- REV's spacers' hole, 0.196 in. Its page gives only their outside, and their weights agree with it.
+- REV's standoffs are shown threaded as far as they're drilled. How deep they're really tapped isn't given.
+- WCP's 3/8 in standoffs are tapped 3/4 in deep, as CTRE's page says WCP-0573 is at least.
+- SWYFT's standoffs are tapped 3/8 in deep, the least its drawing allows. Its 3/4 in one is threaded right through.
+- AndyMark's am-1613, am-1701, am-1702 and am-1704 are round: their titles give a diameter, where others say hex.
+
+Left out: AndyMark's spacers for other screws, its Churro spacers, REV's 36 in standoff stock, and what only
+FRCDesignLib has (McMaster-Carr's, and custom spacers).
+
+None of the geometry has run in Onshape.

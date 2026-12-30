@@ -1,0 +1,41 @@
+{
+  "source": "featurescripts/gearRacks/gearRackTables.ts",
+  "studios": {
+    "gearRack": {
+      "name": "Gear rack",
+      "feature": "libraryGearRack",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "pitch": "DP_20"
+          },
+          "name": "20DP Gear Rack (35.5\" L, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0291",
+          "url": "https://wcproducts.com/products/20dp-gear-rack-35-5-l-10-32-clearance",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "pitch": "DP_10"
+          },
+          "name": "10DP Gear Rack (35.5\" L, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0543",
+          "url": "https://wcproducts.com/products/wcp-0543",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}
