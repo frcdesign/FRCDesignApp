@@ -86,6 +86,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **A truss's ribs are searched for, not trained.** A search tries ribs for the layout that's stiffest between holes, for
   pockets of a fair size, so each rib has a reason a student can be told. What it's compared by is a frame pinned at its
   joints, which leads to triangles. It isn't a strength check.
+- **A truss's ribs end at holes.** One ends at a made-up point along an edge only where no hole is near, or back and forth
+  along a narrow arm, and never in open plate, even where that would be stiffer.
 - **A plate is drawn as a person draws one**: its holes, a circle around each, then lines that touch them. Arcs in place of
   lines are an optional last step, so nothing adds them unless asked. `assembly plate` answers with each step, for a student to follow.
 - **A pocket's sides are straight, and touch the circles around holes**, unless that would take much of the pocket, as beside

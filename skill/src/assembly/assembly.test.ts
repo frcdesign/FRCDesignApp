@@ -1931,32 +1931,28 @@ describe("considering how it's made and put together", () => {
         expect(long(0.5)).toBeLessThan(2);
     });
 
-    it("has ribs meet where a big plate has nothing in the middle", () => {
-        const holes = [0, 10].flatMap((x) =>
-            [0, 8].map((y) => ({ center: [x, y] as Point, radius: 0.1 }))
+    it("ends ribs at holes, however big the plate is", () => {
+        const holes = [0, 7, 14].flatMap((x) =>
+            [0, 9].map((y) => ({ center: [x, y] as Point, radius: 0.1 }))
         );
-        const outline: Point[] = [
-            [-0.4, -0.4],
-            [10.4, -0.4],
-            [10.4, 8.4],
-            [-0.4, 8.4]
-        ];
         const { ribs, pockets } = trussOf({
-            loops: [outline],
+            loops: [
+                [
+                    [-0.4, -0.4],
+                    [14.4, -0.4],
+                    [14.4, 9.4],
+                    [-0.4, 9.4]
+                ]
+            ],
             holes,
             wall: 0.25,
             tab: 0.2,
             rib: 0.25,
             corner: 0.125
         });
-        const ends = ribs.flat().filter((at) => nearestTo(outline, at) > 0.5);
-        expect(ends.length).toBeGreaterThan(0);
-        for (const at of ends) {
-            const met = ends.filter(
-                (other) => Math.hypot(other[0] - at[0], other[1] - at[1]) < 0.01
-            );
-            expect(met.length).toBeGreaterThan(2);
-        }
+        expect(ribs.length).toBeGreaterThan(2);
+        const centers = holes.map(({ center }) => center);
+        for (const end of ribs.flat()) expect(centers).toContainEqual(end);
         // Straight along each side, with no bump at a hole
         for (const pocket of pockets) {
             pocket.forEach((b, i) => {

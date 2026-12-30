@@ -23,8 +23,6 @@ const POCKET_SIZE = 1.1;
 const TOO_SMALL = 0.3;
 /** What a pocket costs for each time over the best size it is. */
 const TOO_OPEN = 1.6;
-/** How many times the best size a rib can be long. */
-const LONGEST = 3.6;
 /** Cells across a rib, and the most of them along a plate. */
 const RIB_CELLS = 3;
 const MOST_CELLS = 100;
@@ -38,6 +36,8 @@ const HOLE_GAP = 19;
 const MOST_PASSES = 12;
 /** What a layout that isn't the same on both sides of a plate that is costs. */
 const LOPSIDED = 20;
+/** And one that's the same across but not up, or up but not across, on a plate that's both. */
+const HALF_EVEN = 0.5;
 /** What a rib that ends by itself along a straight edge costs. */
 const LONE_END = 0.4;
 /** How many times as long as wide an arm is, whose ribs go back and forth and so aren't the same on both sides. */
@@ -49,13 +49,12 @@ const SCREWED = 0.02;
 const LOOSE = 0.001;
 /** What bending costs next to pockets of the wrong size. */
 const BENDS = 0.9;
-/** A pocket this many times the best size is worth ribs that meet in the middle of it. */
-const OPEN = 1.5;
-const MOST_MEETINGS = 12;
-/** What ribs that meet in open plate cost when they leave this many ways to one side with nothing: they'd fold there. */
-const UNHELD = 6;
-const FOLDS = 17;
-
+/** How far from every hole a rib can end on an edge, in pockets. Nearer ones end at the hole. */
+const ALONE = 2;
+/** What each such end costs. */
+const MADE_UP = 1.2;
+/** How many times as long as wide a plate is, on average, that has ribs back and forth between its edges. */
+const NARROW = 5;
 interface Rib {
     pair: Pair;
     /** What it fills of the grid. */
@@ -78,7 +77,6 @@ export function layOutRibs(plate: Ribbed): Pair[] {
         ) ?? { kind: "circle", at, radius: 0, holes: [] };
     const grid = gridOf(plate);
     const best = bestPocket(plate);
-    const longest = LONGEST * Math.sqrt(best);
     const asRib = (pair: Pair): Rib => ({
         pair,
         cells: grid.under(pair[0].at, pair[1].at),
@@ -88,25 +86,31 @@ export function layOutRibs(plate: Ribbed): Pair[] {
         named.map(([from, to]) => asRib([placeAt(from), placeAt(to)]))
     );
     const isFixed = new Set(kept);
+    const standard = places.filter(({ kind }) => kind !== "line");
+    const isAlone = ({ kind, at }: Connection) =>
+        kind !== "line" ||
+        isNarrow(plate) ||
+        standard.every(
+            (each) =>
+                distance(each.at, at) - each.radius > ALONE * Math.sqrt(best)
+        );
     const ribs = candidates(plate, places)
-        .filter((pair) => gapOf(pair) < longest)
+        .filter((pair) => pair.every(isAlone))
         .sort((a, b) => gapOf(a) - gapOf(b))
         .map(asRib);
     const against = new Map<Rib, Rib[]>();
-    const compare = (added: readonly Rib[]) => {
-        for (const rib of added) {
-            const others = [...against.keys()].filter((other) =>
-                isAgainst(rib.pair, other.pair)
-            );
-            others.forEach((other) => against.get(other)!.push(rib));
-            against.set(rib, others);
-        }
-    };
-    compare([...kept, ...ribs]);
+    for (const rib of [...kept, ...ribs]) {
+        const others = [...against.keys()].filter((other) =>
+            isAgainst(rib.pair, other.pair)
+        );
+        others.forEach((other) => against.get(other)!.push(rib));
+        against.set(rib, others);
+    }
     const held = circles
         .filter(({ holes }) => holes.length)
         .map((place) => ({ place, ways: waysHeld(plate, place, circles) }));
 
+    const madeUp = isNarrow(plate) ? 0 : MADE_UP;
     const frame = frameOf(plate, circles, Math.sqrt(best));
 
     const costOf = () => {
@@ -123,11 +127,9 @@ export function layOutRibs(plate: Ribbed): Pair[] {
         }
         // It would only push on the weak middle of a wall
         for (const [place, others] of ends) {
-            if (place.kind === "line" && others.length < 2) cost += LONE_END;
-            if (place.kind !== "free") continue;
-            const all = Array.from({ length: WAYS }, () => false);
-            for (const { at } of others) all[wayTo(place.at, at)] = true;
-            if (longestGap(all) > FOLDS) cost += UNHELD;
+            if (place.kind !== "line") continue;
+            cost += madeUp;
+            if (others.length < 2) cost += LONE_END;
         }
         const reached = new Set<Connection>();
         const reach = (place: Connection) => {
@@ -137,8 +139,7 @@ export function layOutRibs(plate: Ribbed): Pair[] {
         };
         for (const { place, ways } of held)
             if (ways.some(Boolean)) reach(place);
-        for (const place of ends.keys())
-            if (!place.holes.length && place.kind !== "free") reach(place);
+        for (const place of ends.keys()) if (!place.holes.length) reach(place);
         for (const { place, ways } of held) {
             const others = ends.get(place) ?? [];
             const all = [...ways];
@@ -259,52 +260,6 @@ export function layOutRibs(plate: Ribbed): Pair[] {
             groups.flatMap((group) => group.map((rib) => [rib, group] as const))
         );
     };
-    /** Has ribs meet in the middle of what's still too open, as when no holes are near each other. */
-    const meet = (way: readonly Mirror[]) => {
-        const all = [...ribs];
-        const tried: Point[] = [];
-        for (let i = 0; i < MOST_MEETINGS; i++) {
-            const middle = grid
-                .middles(OPEN * best)
-                .find((at) =>
-                    tried.every((other) => distance(other, at) > 2 * plate.rib)
-                );
-            if (!middle) break;
-            const spots = mirrored(middle, way, Math.sqrt(best) / 3);
-            tried.push(middle, ...spots);
-            const added = spots
-                .map(
-                    (at): Connection => ({
-                        kind: "free",
-                        at,
-                        radius: 0,
-                        holes: []
-                    })
-                )
-                .flatMap((free) => spokes(plate, places, all, free))
-                .filter((pair) => gapOf(pair) < longest)
-                .map(asRib);
-            compare(added);
-            setGroups([...all, ...added], way);
-            const stars = groups
-                .filter(([rib]) => added.includes(rib))
-                .sort(([a], [b]) => a.length - b.length);
-            const before = { cost, ribs: [...kept] };
-            const star: Rib[] = [];
-            for (const group of stars)
-                if (isFree(group, [...kept, ...star])) star.push(...group);
-            star.forEach((rib) => put(rib, true));
-            cost = costOf();
-            improve();
-            if (cost < before.cost - 1e-6) {
-                all.push(...added);
-                continue;
-            }
-            for (const rib of [...kept]) put(rib, false);
-            before.ribs.forEach((rib) => put(rib, true));
-            cost = before.cost;
-        }
-    };
     const mirrors = mirrorsOf(plate, circles);
     // What mirrors each other goes in and out together, unless going without is much better
     const ways = [
@@ -319,7 +274,12 @@ export function layOutRibs(plate: Ribbed): Pair[] {
         for (const group of groups) {
             if (isFree(group, full)) full.push(...group);
         }
-        const uneven = LOPSIDED * (mirrors.length - way.length);
+        const uneven =
+            way.length === mirrors.length
+                ? 0
+                : way.length
+                  ? HALF_EVEN
+                  : LOPSIDED;
         // Back and forth, as along an arm
         const zigzag: Rib[] = [];
         const slopes = groups
@@ -332,7 +292,6 @@ export function layOutRibs(plate: Ribbed): Pair[] {
             .map(settle)
             .sort((a, b) => a.cost - b.cost);
         settle(settled[0].ribs);
-        meet(way);
         return [{ cost: cost + uneven, ribs: [...kept] }];
     });
     const [chosen] = found.sort((a, b) => a.cost - b.cost);
@@ -379,44 +338,6 @@ function candidates(plate: Ribbed, places: readonly Connection[]): Pair[] {
     return [...between, ...toMiddles, ...toEdges, ...across].filter((pair) =>
         canJoin(plate, circles, pair)
     );
-}
-
-/** Every rib to a place in open plate, from the holes and from where others already end along the edges. */
-function spokes(
-    plate: Ribbed,
-    places: readonly Connection[],
-    ribs: readonly Rib[],
-    free: Connection
-): Pair[] {
-    const circles = places.filter(({ kind }) => kind === "circle");
-    const others = new Set([...circles, ...ribs.flatMap(({ pair }) => pair)]);
-    return [...others]
-        .filter((to) => to.kind !== "line" || isSquare(free.at, to))
-        .map((to): Pair => [free, to])
-        .filter((pair) => canJoin(plate, circles, pair));
-}
-
-/** A place and its mirror images, or the one between them where they'd be too close. */
-function mirrored(
-    at: Point,
-    mirrors: readonly Mirror[],
-    near: number
-): Point[] {
-    let middle = at;
-    for (const mirror of mirrors) {
-        const other = mirror(middle);
-        if (distance(middle, other) < 2 * near)
-            middle = along([middle, other], 0.5);
-    }
-    const found = [middle];
-    for (const each of found) {
-        for (const mirror of mirrors) {
-            const other = mirror(each);
-            if (found.every((one) => distance(one, other) > 1e-6))
-                found.push(other);
-        }
-    }
-    return found;
 }
 
 /** Where ribs can end along a straight edge: square across from each hole, and evenly along what's left. */
@@ -585,6 +506,13 @@ function isAgainst([a, b]: Pair, [c, d]: Pair): boolean {
 }
 
 type Mirror = (at: Point) => Point;
+
+function isNarrow({ loops: [outline] }: Ribbed): boolean {
+    const long = Math.max(
+        ...outline.map((a) => Math.max(...outline.map((b) => distance(a, b))))
+    );
+    return long ** 2 / areaOf(outline) > NARROW;
+}
 
 /** The ways a plate is the same on both sides, across or up. */
 function mirrorsOf(
@@ -924,34 +852,6 @@ function gridOf({ loops, holes, wall, tab, rib }: Ribbed) {
         },
         fill(cells: readonly number[], by: 1 | -1) {
             for (const i of cells) solid[i] += by;
-        },
-        /** The middle of each pocket larger than this, the largest first: as far as can be from what's around it. */
-        middles(least: number): Point[] {
-            const left = new Set(open.filter((i) => !solid[i]));
-            const found: { at: Point; size: number }[] = [];
-            for (const start of left) {
-                const pocket = [start];
-                left.delete(start);
-                for (const i of pocket) {
-                    for (const j of [i - 1, i + 1, i - across, i + across])
-                        if (left.delete(j)) pocket.push(j);
-                }
-                if (pocket.length * cell ** 2 < least) continue;
-                let inner = new Set(pocket);
-                for (;;) {
-                    const next = [...inner].filter((i) =>
-                        [i - 1, i + 1, i - across, i + across].every((j) =>
-                            inner.has(j)
-                        )
-                    );
-                    if (!next.length) break;
-                    inner = new Set(next);
-                }
-                const last = [...inner];
-                const at = middleOf(last[Math.floor(last.length / 2)]);
-                found.push({ at, size: pocket.length });
-            }
-            return found.sort((a, b) => b.size - a.size).map(({ at }) => at);
         },
         pockets(): { area: number; around: number }[] {
             round++;

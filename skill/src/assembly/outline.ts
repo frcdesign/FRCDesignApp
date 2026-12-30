@@ -1090,10 +1090,9 @@ const LONG_LINE = 4;
 /** Somewhere in a plate that a rib can end. */
 export interface Connection {
     /**
-     * A circle is a hole, or an arc by its center. A midpoint is an arc's own, where its center is no place for a rib. A
-     * free one is in open plate, where only ribs meet.
+     * A circle is a hole, or an arc by its center. A midpoint is an arc's own, where its center is no place for a rib.
      */
-    kind: "circle" | "midpoint" | "line" | "free";
+    kind: "circle" | "midpoint" | "line";
     at: Point;
     radius: number;
     /** The ends of a line, which a rib can meet square anywhere between. */
