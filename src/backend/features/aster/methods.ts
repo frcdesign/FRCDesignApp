@@ -5,7 +5,7 @@ import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import type { Db } from "../../db/client";
 import { type ApiError, handledError } from "../../lib/api-error";
 import { sha256Hex } from "../../lib/sha256";
-import { getMemberships, getTeamsById } from "../teams/store";
+import { getRobotTeamIds, getTeamsById, shownTeam } from "../teams/store";
 import { deleteWithPrefix } from "./files";
 import {
     KEEP_PICTURE,
@@ -109,8 +109,7 @@ async function readableBy(
     { userId, canApprove }: MethodReader,
     isRobotShown: SQL
 ): Promise<SQL | undefined> {
-    const memberships = await getMemberships(db, userId);
-    const teamIds = JSON.stringify(memberships.map(({ teamId }) => teamId));
+    const teamIds = JSON.stringify(await getRobotTeamIds(db, userId));
     return or(
         sql`${designs.teamId} in (select value from json_each(${teamIds}))`,
         and(
@@ -195,7 +194,7 @@ async function selectMethods(
                 robot: {
                     id: method.designId,
                     name,
-                    team: team.first,
+                    team: shownTeam(team),
                     isPublic,
                     ...toRecord(record)
                 },

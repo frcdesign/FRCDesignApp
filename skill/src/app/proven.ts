@@ -27,9 +27,11 @@ export async function provenMethods(topic: string, sender: () => Send) {
             title,
             works,
             change,
-            team: robot.builtBy ?? robot.team.number,
+            team: robot.builtBy ?? robot.team?.number,
             readFromCadBy:
-                robot.builtBy === undefined ? undefined : robot.team.number,
+                robot.builtBy === undefined
+                    ? undefined
+                    : (robot.team?.number ?? "someone on no team"),
             robot: robot.name,
             robotId: robot.id,
             assembly: file,

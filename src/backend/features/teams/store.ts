@@ -1,8 +1,9 @@
 /** Reads and writes of who is on which team, and what each document's organization is. */
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import {
     firstTeams,
+    teamInvitedMembers,
     teamMembers,
     teamOrganizations,
     teams
@@ -37,6 +38,17 @@ export const chosenTeamStore = kvStore<string>("chosen-team");
 
 type TeamRow = typeof teams.$inferSelect;
 type FirstTeamRow = typeof firstTeams.$inferSelect;
+
+/** What a robot says of its team: nothing for someone on their own. */
+export function shownTeam({
+    team,
+    first
+}: {
+    team: TeamRow;
+    first: FirstTeam;
+}): FirstTeam | undefined {
+    return team.soloUserId === null ? first : undefined;
+}
 
 /** Falls back to the number alone for a team FIRST hasn't listed. */
 export function toFirstTeam(
@@ -103,6 +115,7 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
                       id: found.team.id,
                       first: found.first,
                       role: membership.role,
+                      isInvited: membership.isInvited,
                       settings: toSettings(found.team)
                   }
               ]
@@ -110,13 +123,41 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
     });
 }
 
+/** Every team of theirs but the hidden one that holds their own robots. */
 export function getMemberships(db: Db, userId: string) {
     return db
-        .select({ teamId: teamMembers.teamId, role: teamMembers.role })
+        .select({
+            teamId: teamMembers.teamId,
+            role: teamMembers.role,
+            isInvited:
+                sql<boolean>`${teamInvitedMembers.userId} is not null`.mapWith(
+                    Boolean
+                )
+        })
         .from(teamMembers)
-        .where(eq(teamMembers.userId, userId))
+        .innerJoin(teams, eq(teams.id, teamMembers.teamId))
+        .leftJoin(
+            teamInvitedMembers,
+            and(
+                eq(teamInvitedMembers.teamId, teamMembers.teamId),
+                eq(teamInvitedMembers.userId, teamMembers.userId)
+            )
+        )
+        .where(and(eq(teamMembers.userId, userId), isNull(teams.soloUserId)))
         .orderBy(desc(teamMembers.lastSeenAt))
         .all();
+}
+
+/** Every team whose robots are theirs, with the hidden one that holds their own. */
+export async function getRobotTeamIds(
+    db: Db,
+    userId: string
+): Promise<string[]> {
+    const rows = await db
+        .select({ teamId: teamMembers.teamId })
+        .from(teamMembers)
+        .where(eq(teamMembers.userId, userId));
+    return rows.map(({ teamId }) => teamId);
 }
 
 export async function getRole(

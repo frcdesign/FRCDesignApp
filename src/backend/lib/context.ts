@@ -6,6 +6,7 @@ import type { VersionJobParams } from "../features/version-manager/workflow";
 import type { AssemblyJobParams } from "../features/auto-assembly/workflow";
 import type { PushBranchParams } from "../features/featurescript-push/workflow";
 import { type AccessLevel } from "../features/auth/access-level";
+import type { Account } from "../features/accounts/contract";
 import type { LibraryId } from "../features/library/library-id";
 import { type OAuthApi } from "./onshape/client";
 import type { EventLog } from "../features/analytics/event-log";
@@ -45,6 +46,8 @@ export interface AppBindings {
     CLIENT_RELAY: DurableObjectNamespace<ClientRelay>;
     /** Renders the parts cache's gaps in a Container; unbound in Previews. See `generated-parts/renderer-container.ts`. */
     PART_RENDERER?: DurableObjectNamespace<PartRenderer>;
+    /** Sends sign-in codes; unbound, nobody signs in by email. See `accounts/email.ts`. */
+    EMAIL?: SendEmail;
     /** Where the app is served, without a trailing slash; see `wrangler.jsonc`. */
     APP_URL: string;
     /** Which deployment this is; see `features/environments/environment.ts`. Unset in dev. */
@@ -87,6 +90,7 @@ interface AppVariables {
     getOnshapeApi: () => Promise<OAuthApi>;
     getUserId: () => Promise<string>;
     getUserName: () => Promise<string | undefined>;
+    getAccount: () => Promise<Account | undefined>;
     getAccessLevel: (libraryId: LibraryId) => Promise<AccessLevel>;
     isAuthenticated: () => Promise<boolean>;
 }
@@ -102,8 +106,10 @@ export type AppContext = Context<AppContextEnv>;
 interface RequestAuth {
     getOnshapeApi: () => Promise<OAuthApi>;
     getUserId: () => Promise<string>;
-    /** Their full name in Onshape, or undefined where it can't be had. */
+    /** Their full name in Onshape, or their account's; undefined where it can't be had. */
     getUserName: () => Promise<string | undefined>;
+    /** Who is signed in by email; undefined for anyone signed in to Onshape. */
+    getAccount: () => Promise<Account | undefined>;
     /** The caller's access to one library; the owner's is the same in all. */
     getAccessLevel: (libraryId: LibraryId) => Promise<AccessLevel>;
     isAuthenticated: () => Promise<boolean>;
@@ -121,6 +127,7 @@ export function bindAuth(
         c.set("getOnshapeApi", auth.getOnshapeApi);
         c.set("getUserId", auth.getUserId);
         c.set("getUserName", auth.getUserName);
+        c.set("getAccount", auth.getAccount);
         c.set("getAccessLevel", auth.getAccessLevel);
         c.set("isAuthenticated", auth.isAuthenticated);
         await next();

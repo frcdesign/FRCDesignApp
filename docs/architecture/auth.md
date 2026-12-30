@@ -3,8 +3,9 @@
 ## Purpose
 
 Who is calling, what they may do, and how the server reaches Onshape on their
-behalf. Everyone signs in with their own Onshape account through OAuth; there
-are no app accounts. Access beyond browsing comes from a library's Onshape admin
+behalf. Everyone signs in with their own Onshape account through OAuth. Aster and teams
+also take an **account**, for whoever has none in Onshape: an email address,
+signed in to with a code sent there (`features/accounts/`). Access beyond browsing comes from a library's Onshape admin
 team, plus one owner set by configuration.
 
 ## Environment variables
@@ -20,12 +21,28 @@ team, plus one owner set by configuration.
 | `ENVIRONMENT`, `PREVIEW_NAME`                                                                    | `wrangler.jsonc` vars; a Preview's from CI       | `environments/choice.ts`, `preview-auth/routes.ts` | Which deployment this is; a Preview signs in through staging ([environments.md](./environments.md))                                                                                                                     |
 | `GITHUB_TOKEN`                                                                                   | Staging's secret, optional                       | `environments/previews.ts`                         | A read-only token the picker lists pull requests with; unset asks GitHub without one                                                                                                                                    |
 | `RELEASE_TOKEN`                                                                                  | Secret per environment; `.dev.vars` locally      | `releases/routes.ts`                               | What `POST /api/releases` takes a release record with, and grants nothing else; unset takes none. `fs` sends it from `RELEASE_TOKEN_STAGING` or `RELEASE_TOKEN_PRODUCTION`, in `.env` or the Onshape workflow's secrets |
-| `FIRST_FRC_API_USERNAME`, `FIRST_FRC_API_TOKEN`, `FIRST_FTC_API_USERNAME`, `FIRST_FTC_API_TOKEN` | Secrets per environment, optional                | `teams/first-teams.ts`                             | What each program's team list is read with weekly; unset leaves it as it was, and a team not listed can't register                                                                                                      |
+| `FIRST_FRC_API_USERNAME`, `FIRST_FRC_API_TOKEN`, `FIRST_FTC_API_USERNAME`, `FIRST_FTC_API_TOKEN` | Secrets per environment, optional                | `teams/first-teams.ts`                             | What each program's team list is read with weekly; unset leaves it as it was, and a team not listed is known by its number                                                                                              |
 | `FEATURESCRIPTS_DOCUMENT_ID`                                                                     | `wrangler.jsonc` vars                            | `releases/routes.ts`                               | The frontend document FeatureScript records are taken for; unset takes none                                                                                                                                             |
 | `DISCORD_APP_WEBHOOK_URL`                                                                        | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | Discord webhook for reports about the app and the Version Manager; unset refuses them                                                                                                                                   |
 | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL`                                                             | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | The same, for FRCDesignLib and MKCad                                                                                                                                                                                    |
 | `DISCORD_CONFIG_LIB_WEBHOOK_URL`                                                                 | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | The same, for ConfigLib                                                                                                                                                                                                 |
 | `DISCORD_FEATURESCRIPTS_WEBHOOK_URL`                                                             | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | The same, for FeatureScripts                                                                                                                                                                                            |
+
+### Turning on email sign-in
+
+Without an `EMAIL` binding, nobody is offered email sign-in. In development the
+code is logged instead of sent. To turn it on, onboard `frcdesign.org` under
+Email Sending in Cloudflare's dashboard, then add this to the environment in
+`wrangler.jsonc`:
+
+```jsonc
+"send_email": [
+    {
+        "name": "EMAIL",
+        "allowed_sender_addresses": ["aster@frcdesign.org"]
+    }
+]
+```
 
 `README.md` also lists `API_ACCESS_KEY` and `API_SECRET_KEY`, which no code
 reads.
@@ -58,6 +75,16 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
   still requires a session, real or sessionless, to pass a guard.
 - Production has no sessionless caller: `EMULATION_HEADER` is ignored there,
   and `NODE_ENV` turns `FORCE_SIGNED_IN` off.
+- An account is never an Onshape session: `isSignedIn` is false for one, so a
+  route refuses it unless it asks with `requireIdentified`. Only Aster, agents
+  and teams do. It has no library access beyond a user's.
+- An account's id stands wherever an Onshape user id does. It's a UUID, and an
+  Onshape id is 24 hex digits, so neither is ever taken for the other.
+- An emailed code works once, for ten minutes and five guesses, and only the
+  newest does. Its limits are in D1, since KV's would lag. Only its hash is
+  kept, for a day.
+- Asking for a code answers the same whether or not the address has an account.
+- A deleted account is signed out everywhere: its session is looked up in D1.
 - An AI agent's key is no session: it stands for a person only on the routes
   [aster.md](./aster.md) names, with no Onshape access, and on no
   library's routes.
@@ -65,6 +92,11 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
 
 ## Decisions
 
+- **A code, not a password or Google.** Nobody has one to choose, reuse or
+  reset. Google blocks an app its admin hasn't approved for students under 18
+  on a school's account.
+- **An account isn't joined to an Onshape one.** Someone with both is two
+  people here. Joining them would move every row keyed by user.
 - **Access reads the admin team from KV, not D1.** Every `/api/access-data` and
   every guard asks for it, and D1 failing made each of them fail with it. KV
   lags a write by up to a minute, so someone removed from a team keeps their

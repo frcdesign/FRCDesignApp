@@ -159,18 +159,6 @@
             ],
             "why": "It goes on before the gearbox",
             "state": "d4df8460"
-        },
-        {
-            "check": "outside-frame",
-            "parts": ["Intake/Left Pivot Plate"],
-            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "9690d56a"
-        },
-        {
-            "check": "outside-frame",
-            "parts": ["Intake/Right Pivot Plate"],
-            "why": "It's bolted flat to the frame's side, behind the bumpers, so nothing bends it",
-            "state": "bbc9469e"
         }
     ]
 }

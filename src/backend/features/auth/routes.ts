@@ -1,6 +1,7 @@
 import { getApp } from "../../lib/context";
 import { cacheMiddleware } from "../../lib/cache";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
+import { canEmailCodes } from "../accounts/email";
 import { type AccessData } from "./access-level";
 import { isSignedIn } from "./request-auth";
 import { getSeenHints } from "../hints/store";
@@ -22,9 +23,12 @@ accessRoutes.get(
     cacheMiddleware(),
     async (c) => {
         const signedIn = await isSignedIn(c);
+        const account = await c.var.getAccount();
         return c.json({
             maxAccessLevel: await c.var.getAccessLevel(getLibraryParam(c)),
             signedIn,
+            account: account && { email: account.email, name: account.name },
+            canSignInByEmail: canEmailCodes(c),
             // Carried here so the app learns them without a request of their own.
             seenHints: signedIn
                 ? await getSeenHints(c.env.KV, await c.var.getUserId())

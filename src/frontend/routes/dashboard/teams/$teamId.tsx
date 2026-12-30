@@ -20,8 +20,8 @@ import {
     type TeamStanding
 } from "@backend/features/teams/contract";
 import { useTeamReportQuery } from "../../../features/teams/queries";
-import { useNeedsSignIn } from "../../../features/auth/access-level";
-import { startSignIn } from "../../../features/auth/sign-in";
+import { useNeedsIdentity } from "../../../features/auth/access-level";
+import { useSignIn } from "../../../features/accounts/use-sign-in";
 import { featureLabel } from "../../../features/dashboard/feature-reach";
 import { StatTile } from "../../../features/dashboard/stat-tiles";
 import { DistributionChart } from "../../../features/dashboard/distribution-chart";
@@ -40,7 +40,8 @@ export const Route = createFileRoute("/dashboard/teams/$teamId")({
 /** Members only: a team sees its own numbers, and only where it stands among the others. */
 function TeamDashboard(): ReactNode {
     const { teamId } = Route.useParams();
-    const needsSignIn = useNeedsSignIn();
+    const needsSignIn = useNeedsIdentity();
+    const signIn = useSignIn();
     const reportQuery = useTeamReportQuery(teamId);
 
     if (needsSignIn) {
@@ -49,7 +50,7 @@ function TeamDashboard(): ReactNode {
                 icon={<UsersThreeIcon size={IconSize.SECTION} />}
                 title={m.teamDashboardSignIn()}
                 action={
-                    <Button leftSection={<SignInIcon />} onClick={startSignIn}>
+                    <Button leftSection={<SignInIcon />} onClick={signIn}>
                         {m.teamDashboardSignInButton()}
                     </Button>
                 }

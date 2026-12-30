@@ -1,5 +1,5 @@
 import { m } from "../../paraglide/messages";
-import { useIsSignedIn } from "../auth/access-level";
+import { useIsIdentified } from "../auth/access-level";
 import { useAgentsQuery } from "./queries";
 
 interface AiStatus {
@@ -9,9 +9,9 @@ interface AiStatus {
 
 /** Whether an agent acts for whoever is signed in; undefined until that's known. */
 export function useAiStatus(): AiStatus | undefined {
-    const isSignedIn = useIsSignedIn();
-    const { data } = useAgentsQuery(isSignedIn);
-    if (!isSignedIn || !data) return undefined;
+    const isIdentified = useIsIdentified();
+    const { data } = useAgentsQuery(isIdentified);
+    if (!isIdentified || !data) return undefined;
     const isConnected = data.agents.length > 0;
     return {
         isConnected,

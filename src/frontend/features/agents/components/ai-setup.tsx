@@ -2,7 +2,7 @@ import { SegmentedControl, Stack, Text, Title } from "@mantine/core";
 import { type ReactNode, useState } from "react";
 import { AppModalBody } from "../../../components/app-modal";
 import { m } from "../../../paraglide/messages";
-import { CopyField } from "../../aster/components/copy-field";
+import { CopyField } from "../../../components/copy-field";
 import { useAiStatus } from "../use-ai-status";
 import { AgentList } from "./agent-list";
 

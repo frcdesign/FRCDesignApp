@@ -57,7 +57,8 @@ export interface ProvenMethod extends Omit<MethodIn, "picture"> {
     robot: {
         id: string;
         name: string;
-        team: FirstTeam;
+        /** Absent for the robot of someone on their own. */
+        team?: FirstTeam;
         isPublic: boolean;
     } & DesignRecord;
     /** Whether an admin has let every team see it. */

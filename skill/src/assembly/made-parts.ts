@@ -146,11 +146,12 @@ export function checkTubes({ parts }: Assembly, findings: Finding[]): void {
         const { entry: made, id } = entry;
         if (!("shape" in made) || made.shape !== "tube") continue;
         if (made.stock || made.buy || made.mockup) continue;
+        if (!Object.keys(made.holes ?? {}).length) continue;
         findings.push({
             check: "custom-tube",
             severity: "consideration",
             parts: [id],
-            message: `${labelOf(id)} is custom tube.`,
+            message: `${labelOf(id)} has holes of its own to drill.`,
             fix: "Consider prepunched tube, whose holes fit most parts, or a plate if it's short.",
             inFile: "Give it stock instead of size and wall. parts stock lists them"
         });

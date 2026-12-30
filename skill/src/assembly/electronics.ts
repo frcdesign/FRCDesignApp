@@ -35,8 +35,11 @@ const CONTROLLERS: Record<string, string | undefined> = {
     THRIFTY_PULSAR: "a brushless motor controller"
 };
 
-/** How far an IMU can be from the middle and still count as there, in millimeters: 2 in. Assumed. */
-const MIDDLE = 51;
+/**
+ * How far an IMU can be from the middle, in millimeters: 8 in. It reads which way a robot faces as well anywhere, but this
+ * far out, a robot spinning twice a second is 3 g to its accelerometer.
+ */
+const MIDDLE = 203;
 
 export function roleOf({ entry: { entry }, model }: Part): string | undefined {
     return (
@@ -254,8 +257,8 @@ function checkMounting(
         consider(
             "imu",
             imu,
-            "isn't in the middle of the robot.",
-            "Consider putting it there, where turning doesn't throw off what it measures."
+            "is far from the middle of the robot.",
+            "Consider moving it closer. It knows which way the robot faces from anywhere, but spinning throws off the acceleration it measures."
         );
     }
 }
