@@ -89,6 +89,7 @@ const BUILDERS = {
         "buildTalonFxs" : buildTalonFxs,
         "buildBattery" : buildBattery,
         "buildMainBreaker" : buildMainBreaker,
+        "buildTerminalBlock" : buildTerminalBlock,
         "buildRadio" : buildRadio,
         "buildSignalLight" : buildSignalLight,
         "buildCanRange" : buildCanRange,

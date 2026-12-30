@@ -18,6 +18,7 @@ Dialog
         | SPARK MAX Brushless Motor Controller
         | Talon FXS Motor Controller
         | Mini Power Module (MPM)
+        | 2x12 Position Terminal Block (16A)
         | Voltage Regulator Module (VRM)
         | Limelight 4 Camera
         | Limelight 3G Camera

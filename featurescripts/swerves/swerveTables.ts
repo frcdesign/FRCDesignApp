@@ -1,6 +1,6 @@
 /**
  * FRCDesign's library swerve modules, generated for FRCDesignApp: vendors' modules in full detail, each built by its own
- * function in FeatureScript (`mk5n.fs`), with its logo as a decal, drawn here from its outlines (`lib/`).
+ * function in FeatureScript (`mk4i.fs`, `mk5n.fs`), with its logo as a decal, drawn here from its outlines (`lib/`).
  *
  * Each configures as its block swerve does, but for its motors, which are the shared choice (`motors/lib/motorInputs.ts`).
  */
@@ -11,16 +11,28 @@ import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
+import { lPlateInputs } from "../blockSwerves/lib/sdsAccessories.ts";
 import { enumInput, L_PLATE_INPUTS } from "../blockSwerves/lib/sdsMk5.ts";
 import { SdsMk5nType } from "../blockSwerves/lib/sdsMk5n.ts";
 import { motorInputs, motorsOnCircle } from "../motors/lib/motorInputs.ts";
 import { LOGO } from "./lib/mk5nArt.ts";
 
-// The motors that bolt on: SDS supplies pinions for the Kraken X60, NEO Vortex and NEO on its drive, and the X44 on its steer
+// The motors that bolt on: SDS's pinions for the MK4i fit a Falcon 500, Kraken X60 and NEO. For the MK5n, SDS supplies pinions for the Kraken X60, NEO Vortex and NEO on its drive, and the X44 on its steer
 const DRIVE_MOTORS = motorsOnCircle(2).filter((id) => id !== "NEO_1_0");
 const STEER_MOTORS = motorsOnCircle(1.375);
 
 export const STUDIOS = {
+    mk4i: new ConfiguredStudio({
+        name: "mk4i",
+        feature: "mk4iSwerve",
+        inputs: [
+            ...motorInputs({ motor: ["driveMotor", "Drive motor"], wiring: ["driveWiring", "Drive wiring"], options: [...DRIVE_MOTORS, "NONE"] }),
+            ...motorInputs({ motor: ["steerMotor", "Steer motor"], wiring: ["steerWiring", "Steer wiring"], options: [...DRIVE_MOTORS, "NONE"] }),
+            ...lPlateInputs()
+        ],
+        tab: "MK4i",
+        mateConnector: "mateConnector"
+    }),
     mk5n: new ConfiguredStudio({
         name: "mk5n",
         feature: "mk5nSwerve",

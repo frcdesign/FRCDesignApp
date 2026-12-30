@@ -37,6 +37,7 @@ messages of its own.
 | Power Distribution Hub | Power Distribution Hub (PDH) | REV | REV-11-1850 | 517 g | REV's STEP file |
 | Robot Battery | Robot Battery | MK Battery | ES17-12 | 5.86 kg | MK's data sheet |
 | 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet, and AndyMark's STEP file of the 185 |
+| Terminal Block | 2x12 Position Terminal Block (16A) | CZH-LABS | B091F9CGQF, Amazon's | 38 g, assumed | The CAD of it in Citrus Circuits' 2022 robot, and [its listing](https://www.amazon.com/dp/B091F9CGQF) |
 | Robot Radio | Robot Radio (VH-109) | WCP | WCP-1538 | 181 g | Vivid-Hosting's drawing |
 | CANivore | CANivore CAN FD Adapter | WCP | WCP-1522 | 45 g, estimated | CTRE's STEP file |
 | Robot Signal Light | Robot Signal Light (RSL) | AndyMark | am-3583 | 49 g | Werma's data sheet and STEP file |
@@ -147,6 +148,8 @@ number, so a robot's parts list counts it twice for a pair.
 - **Terminals nobody has labeled:** which of the main breaker's studs is the battery's. The SystemCore's and the radio's are
   as the pictures of them show.
 - The radio's two Ethernet ports on its other end have no labels here, as no picture found shows them.
+- **The Terminal Block's labels, colors and terminals' insides are assumed.** Its size, holes and pins are from Citrus's CAD, which
+  is only boxes, and its listing gives its terminals' kind and spacing. That its outputs alternate A and B is a guess.
 - The room wires need is assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest.
 - Left out: breakers and fuses in their slots, wires past their first few millimeters, and most of the battery's small print.
   The SPARK MAX's data port is open, without its plug.

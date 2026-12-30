@@ -2,19 +2,24 @@
 
 ## Summary
 
-Swerve modules in full detail, generated for FRCDesignApp: `mk5nSwerve`, SDS's MK5n, sides A and B. Each is one part, each
-piece in its own color, with SDS's logo on its cap and its motors' own decals. Each sits where its block swerve
+Swerve modules in full detail, generated for FRCDesignApp: `mk5nSwerve`, SDS's MK5n, sides A and B, and `mk4iSwerve`,
+SDS's MK4i. Each is one part, each piece in its own color, with its motors' own decals and the logo on the MK5n's cap. Each sits where its block swerve
 (`blockSwerves/`) does, and has the same mate connectors, so one can stand in for the other.
 
 | File | Holds |
 | --- | --- |
-| `swerves.fs` | The feature: its dialog, mate connectors and properties |
+| `swerves.fs` | The features: their dialogs, mate connectors and properties |
 | `mk5n.fs` | `buildMk5n`, which builds the module from its dimensions |
+| `mk4i.fs` | `buildMk4i`, which builds the MK4i |
+| `mk4iOutlines.fs` | The outlines of its plates, forks and wheel |
+| `moduleParts.fs` | What the two share: placing their motors, and their screws |
 | `swerveTables.ts` | Its studios, from the block swerve's. It generates `swerveTables.gen.fs`, the manifest `swerves.gen.json` and the logo's PNG |
 | `lib/mk5nArt.ts` | The outlines the logo is drawn from |
 
-The dimensions and the logo's outlines are read from SDS's own `MK5n-Layout-A.x_t`, from
-<https://www.swervedrivespecialties.com/products/mk5n-swerve-module>. The logo is SDS's. Its accessories, such as its L
+The MK5n's dimensions and logo are read from SDS's own `MK5n-Layout-A.x_t`, from
+<https://www.swervedrivespecialties.com/products/mk5n-swerve-module>. The logo is SDS's. The
+MK4i's are read from the SDS CAD in Citrus Circuits' 2022 robot (`1678-22-A-0000.step`, "SDS MK4i Swerve Module, Falcons"),
+linked from <https://www.citruscircuits.org/our-robots>. Their accessories, such as its L
 plates, are the block swerve's (`blockSwerves/sdsAccessories.fs`).
 
 Unreleased. It's a part set (`[parts.swerves]`, see docs/featurescripts/parts.md).
@@ -32,13 +37,18 @@ The motors are `motors/`' own, built `mounted`, and offered by its shared choice
 a Kraken X44 or Thrifty Pulsar to steer. SDS sells the MK5n's pinions for a Kraken X60, NEO Vortex or NEO to drive and a
 Kraken X44 to steer. The rest are there for teams that make their own. A Falcon 500 and a Thrifty Pulsar are block motors.
 
+The MK4i's motors are offered as the block one's are: any that bolts on a 2 in circle, to drive or to steer. From its CAD's
+gears, the motor along the frame's X side drives, and the one along its Y side steers.
+
 Every piece runs into the next rather than only touching it. Faces that only touch, such as the turret's on its plate, made
 uniting the module take minutes.
 
-A module takes about 15 seconds to build where a block one takes two, so lay a robot out with `blockSwerves/`.
+An MK5n takes about 10 seconds to build and an MK4i about 35, a third of it its tread, where a block one takes two, so lay a robot out with `blockSwerves/`.
 
 ## Issues found
 
-- Its gears are only where they can be seen from outside.
-- Its weight is unknown, as the block swerve's is.
+- The MK5n's gears are only where they can be seen from outside.
+- The MK4i's gears are an L2's, 6.75 to 1, as Citrus's are. SDS's other ratios differ only in a few gears' sizes.
+- Their weights are unknown, as the block swerves' are.
+- The MK4i has no decals but its motors': its CAD has no markings.
 - Not tried in Onshape.
