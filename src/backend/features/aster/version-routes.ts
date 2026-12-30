@@ -1,12 +1,14 @@
 /** A hosted robot's versions, which its team sees, and its managers and their agents change. */
 import type { MiddlewareHandler } from "hono";
 import z from "zod";
+import { undoRenames } from "../../../../skill/src/assembly/relink.ts";
 import { getDb } from "../../db/client";
 import { runInBackground } from "../../lib/background";
 import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
     MAX_VERSION_NAME_LENGTH,
@@ -15,6 +17,7 @@ import {
     type DesignVersionsOut,
     type VersionNameIn
 } from "./contract";
+import { relinkComments } from "./comments";
 import { deleteStaleFiles, filesId } from "./files";
 import {
     requireManagedDesign,
@@ -30,6 +33,7 @@ import {
     getVersion,
     listVersions,
     nameVersion,
+    renamesSince,
     toComparedVersion,
     toVersionOut
 } from "./versions";
@@ -112,13 +116,19 @@ export function versionRoutes(
             const copied = await getVersion(db, design.id, from);
             const { manifest, source, files } = copied;
             const kept = from === undefined ? undefined : copied.name;
+            const renames = undoRenames(
+                await renamesSince(db, design.id, copied.number)
+            );
             await addVersion(db, design.id, {
                 manifest,
                 source,
                 files,
                 name: name ?? kept ?? undefined,
-                userId
+                userId,
+                renames
             });
+            await relinkComments(db, design.id, renames);
+            await pushDesignChanged(c.env, design.id);
             await trackAster(c, EventType.ASTER_VERSION, userId, design.teamId);
             return list(c, design);
         }

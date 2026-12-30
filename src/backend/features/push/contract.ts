@@ -9,7 +9,8 @@ export enum PushType {
     THUMBNAIL = "thumbnail",
     VERSION_JOB = "version-job",
     ASSEMBLY_JOB = "assembly-job",
-    FEATURESCRIPTS = "featurescripts"
+    FEATURESCRIPTS = "featurescripts",
+    DESIGN = "design"
 }
 
 /** A library's load jobs started or finished. */
@@ -54,7 +55,14 @@ export interface FeatureScriptsPush {
     version: number;
 }
 
+/** A robot hosted in Aster changed: it has a new version, or its checks finished. */
+export interface DesignPush {
+    type: PushType.DESIGN;
+    designId: string;
+}
+
 export type PushMessage =
+    | DesignPush
     | FeatureScriptsPush
     | JobsPush
     | LibraryPush
@@ -62,8 +70,10 @@ export type PushMessage =
     | VersionJobPush
     | AssemblyJobPush;
 
-/** Under `/api`. A client connects here naming the library it is showing. */
+/** Under `/api`. A client connects here naming what it is showing. */
 export const PUSH_ROUTE = "/push";
 export const PUSH_LIBRARY_PARAM = "library";
 /** The workspace the client was launched in, as `workspaceKey` spells it. */
 export const PUSH_WORKSPACE_PARAM = "workspace";
+/** The hosted robot, or proposal for one, that the client is showing. */
+export const PUSH_DESIGN_PARAM = "design";

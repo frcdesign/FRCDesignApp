@@ -11,7 +11,12 @@ import { teamMembers, teams } from "../../db/schema";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
 import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
-import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
+import {
+    AGENT_KEY_DAYS,
+    type AgentsOut,
+    PLUGIN_MARKETPLACE_PATH,
+    PLUGIN_RELEASE_PATH
+} from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
     type AgentRobotsOut,
@@ -947,6 +952,28 @@ describe("an AI agent", () => {
         expect(await askedAt()).toBeUndefined();
     });
 
+    it("isn't asked anything by a note, or by an agent's own comment, until someone answers that", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        const about = { file: "Robot.yaml", text: "Hm", parts: [] };
+        const path = `/designs/${id}/comments`;
+        await post("maker", path, { ...about, type: "note" });
+        const mine = `agent/robots/${id}/comments`;
+        await ask("key", mine, jsonRequest("POST", about));
+        const [note, flagged] = await commentsFor("maker", id);
+        await post("maker", `${path}/${note.id}`, { text: "Still" });
+        const waiting = async () => (await robotsOf("key")).robots[0];
+        expect(await waiting()).toMatchObject({ openComments: 1 });
+        expect((await waiting()).askedAt).toBeUndefined();
+        expect(flagged).toMatchObject({
+            type: "auto",
+            messages: [{ by: "ai" }]
+        });
+        await post("maker", `${path}/${flagged.id}`, { text: "Fix it" });
+        expect((await waiting()).askedAt).toBeDefined();
+    });
+
     it("shows which comment it's on until it answers, or has long said nothing", async () => {
         const { id, uploadKey } = await create();
         await publish(uploadKey);
@@ -1278,6 +1305,67 @@ describe("proposals", () => {
         );
         expect(revisions.from.number).toBe(2);
         expect(await status("member", `/designs/${robot}/compare`)).toBe(400);
+    });
+
+    it("move comments to what they rename once merged, and back when that's undone", async () => {
+        const { id: robot } = await setUp();
+        await post("member", `/designs/${robot}/comments`, {
+            file: "Robot.yaml",
+            text: "Thicker",
+            parts: ["Arm/Plate#2", "Base"],
+            pin: [0, 0, 1],
+            tagged: [{ part: "Arm/Plate#2", kind: "face", at: [0, 0, 1] }]
+        });
+        const seen = async () => {
+            const [{ file, parts, pin }] = await commentsFor("member", robot);
+            return { file, parts, pin };
+        };
+        const was = await seen();
+        const id = await propose(robot);
+        const renames = [
+            {
+                file: "Robot.yaml",
+                parts: { Arm: "Lift", "Arm/Plate": "Lift/Rib" },
+                isSameShape: true
+            }
+        ];
+        await model(id, "renamed", { renames });
+        expect(await seen()).toEqual(was);
+        await merge("maker", id);
+        const now = { ...was, parts: ["Lift/Rib#2", "Base"] };
+        expect(await seen()).toEqual(now);
+        const [{ tagged }] = await commentsFor("member", robot);
+        expect(tagged?.[0].part).toBe("Lift/Rib#2");
+
+        // What only an agent could tell goes back too
+        const links = `agent/robots/${robot}/comment-links`;
+        const said = { file: "Robot.yaml", parts: { Base: "Foot" } };
+        await ask(links, jsonRequest("POST", said));
+        expect((await seen()).parts).toEqual(["Lift/Rib#2", "Foot"]);
+        await post("maker", `/designs/${robot}/versions`, { from: 1 });
+        expect(await seen()).toEqual(was);
+    });
+
+    it("say which comments a version answers, and that an agent made it", async () => {
+        const { id: robot } = await setUp();
+        const other = await create();
+        await publish(other.uploadKey);
+        await db.delete(agentKeys);
+        await connect("maker");
+        for (const id of [robot, other.id]) {
+            await post("member", `/designs/${id}/comments`, {
+                file: "Robot.yaml",
+                text: "Thicker",
+                parts: []
+            });
+        }
+        const [{ id: mine }] = await commentsFor("member", robot);
+        const [{ id: theirs }] = await commentsFor("member", other.id);
+        expect(await model(robot, "two", { comments: [theirs] })).toBe(404);
+        expect(await model(robot, "two", { comments: [mine] })).toBe(200);
+        const { versions } = await see<DesignVersionsOut>(`${robot}/versions`);
+        expect(versions[0]).toMatchObject({ by: "ai", comments: [mine] });
+        expect(versions[1].by).toBeUndefined();
     });
 
     it("answer a comment, which merging resolves", async () => {
@@ -1715,5 +1803,32 @@ describe("a proven method", () => {
         expect(await asked()).toEqual([]);
         await decide((await listed(admin))[0]);
         expect(await asked()).toHaveLength(1);
+    });
+});
+
+it("lists the plugin for anyone to install, at the site they asked", async () => {
+    const list = () =>
+        createTestApp({}).request(
+            `https://app.test${PLUGIN_MARKETPLACE_PATH}`,
+            {},
+            env
+        );
+    expect((await list()).status).toBe(404);
+    assets[PLUGIN_RELEASE_PATH] = Response.json({ version: "abc" });
+    const listed = await list();
+    delete assets[PLUGIN_RELEASE_PATH];
+    // Installs hold these, so a change here strands them
+    expect(await listed.json()).toMatchObject({
+        name: "frcdesign",
+        plugins: [
+            {
+                name: "frcdesign",
+                version: "abc",
+                source: {
+                    source: "archive",
+                    url: "https://app.test/agent-plugin/frcdesign.zip"
+                }
+            }
+        ]
     });
 });

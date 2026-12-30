@@ -11,13 +11,19 @@ import type {
     DesignOut,
     DesignProposalsOut
 } from "../../../src/backend/features/aster/contract.ts";
-import { answerOf, isAskedAfter } from "../assembly/answering.ts";
+import {
+    answerOf,
+    isAskedAfter,
+    PUBLISH_CHANGES,
+    taggedOf
+} from "../assembly/answering.ts";
 import type {
     CommentType,
     PlacedComment,
     ProposalDetail,
     ReplyExtras
 } from "../assembly/comment.ts";
+import { goneNames } from "../assembly/relink.ts";
 import type { AssemblyScene } from "../assembly/scene.ts";
 import { PartsError } from "../library.ts";
 import { ask, type Send } from "./client.ts";
@@ -59,6 +65,7 @@ export async function robotComments(
     const answer = answerOf(comments, comments.filter(isShown));
     return {
         ...answer,
+        publishing: answer.howToAnswer && PUBLISH_CHANGES,
         comments: await Promise.all(
             answer.comments.map(async (comment) => {
                 const { id, file, status, type, parts, drawnOn } = comment;
@@ -85,6 +92,7 @@ export async function robotComments(
                     isWorking,
                     parts,
                     drawnOn,
+                    tagged: taggedOf(comment),
                     pose,
                     moved,
                     picture,
@@ -127,6 +135,7 @@ export async function lookAtRobot(
         open: sum("open"),
         needReply: sum("needReply"),
         beforeAnswering: answers[0].beforeAnswering,
+        publishing: answers[0].publishing,
         howToAnswer: Object.assign(
             {},
             ...answers.map(({ howToAnswer }) => howToAnswer)
@@ -185,21 +194,16 @@ export async function commentOnRobot(
 }
 
 /** That each part named is in a published scene. */
-async function checkNames(
+export async function checkNames(
     send: Send,
     robot: string,
-    scene: string,
+    hash: string,
     names: string[]
 ): Promise<void> {
     if (!names.length) return;
-    const { parts } = await readScene(send, robot, scene);
-    for (const name of names) {
-        const isThere = parts.some(
-            ({ id, entry }) =>
-                id === name || entry === name || entry.startsWith(`${name}/`)
-        );
-        if (!isThere) throw new PartsError(`No part ${name}`);
-    }
+    const scene = await readScene(send, robot, hash);
+    const [gone] = goneNames(scene, names);
+    if (gone !== undefined) throw new PartsError(`No part ${gone}`);
 }
 
 export function readScene(
@@ -261,6 +265,13 @@ export async function workOnRobotComment(
     return brief(comments.find((each) => each.id === id)!);
 }
 
-function brief({ id, file, type, status, parts, messages }: PlacedComment) {
+export function brief({
+    id,
+    file,
+    type,
+    status,
+    parts,
+    messages
+}: PlacedComment) {
     return { id, file, type, status, parts, messages };
 }

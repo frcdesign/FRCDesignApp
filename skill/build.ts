@@ -1,10 +1,12 @@
 /**
  * Builds the FRCDesign plugin for AI agents, whole, into a folder: `skill/plugin`,
- * the parts command, its geometry kernel, the assembly viewer and the library.
+ * the parts command, its geometry kernel, the assembly viewer and the library. Then
+ * zips it into `public/`, for the app to serve; see docs/architecture/agent-plugin.md.
  *
- *     npm run skill:build -- [folder]
+ *     npm run skill:build
  */
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
     appendFileSync,
     cpSync,
@@ -15,33 +17,29 @@ import {
     writeFileSync
 } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
+import { zipSync } from "fflate";
 import { build } from "vite";
 import { appPage } from "../fs/src/cli/app-preview.ts";
+import {
+    PLUGIN_RELEASE_PATH,
+    PLUGIN_ZIP_PATH,
+    type PluginRelease
+} from "../src/backend/features/agents/contract.ts";
 import { partLibrary } from "./part-library.ts";
 
 const root = resolve(import.meta.dirname, "..");
-const output = resolve(process.argv[2] ?? join(root, ".agent-plugin"));
-const scripts = join(output, "frcdesign/skills/frc-parts/scripts");
+const plugin = join(root, ".agent-plugin/frcdesign");
+const scripts = join(plugin, "skills/frc-parts/scripts");
 
 const commit = spawnSync("git", ["rev-parse", "--short=12", "HEAD"], {
     cwd: root,
     encoding: "utf-8"
 }).stdout.trim();
 
-// All but `.git`, so the folder can be a checkout of the plugin's repository
-for (const name of [
-    ".agents",
-    ".claude-plugin",
-    "frcdesign",
-    "README.md",
-    "LICENSE",
-    "NOTICE.md"
-]) {
-    rmSync(join(output, name), { recursive: true, force: true });
-}
+rmSync(plugin, { recursive: true, force: true });
 mkdirSync(scripts, { recursive: true });
-cpSync(join(root, "skill/plugin"), output, { recursive: true });
+cpSync(join(root, "skill/plugin/frcdesign"), plugin, { recursive: true });
 
 const command = await build({
     root,
@@ -95,7 +93,7 @@ for (const [name, path] of notices) {
         ? `${(JSON.parse(text) as { license: string }).license} license`
         : text;
     appendFileSync(
-        join(output, "NOTICE.md"),
+        join(plugin, "NOTICE.md"),
         `\n## ${name}\n\n\`\`\`\n${license}\n\`\`\`\n`
     );
 }
@@ -104,8 +102,35 @@ const brepkit = dirname(createRequire(import.meta.url).resolve("brepkit-wasm"));
 for (const name of ["brepkit_wasm_node.cjs", "brepkit_wasm_bg.wasm"]) {
     cpSync(join(brepkit, name), join(scripts, name));
 }
-writeFileSync(
-    join(scripts, "library.json"),
-    JSON.stringify(await partLibrary(root, commit))
+const library = await partLibrary(root, commit);
+writeFileSync(join(scripts, "library.json"), JSON.stringify(library));
+
+const paths = readdirSync(plugin, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name))
+    .sort();
+// All but the commit, so a deploy that changes nothing in the plugin updates nobody's
+const hash = createHash("sha256");
+for (const path of paths) {
+    hash.update(relative(plugin, path)).update(
+        path.endsWith("library.json")
+            ? JSON.stringify({ ...library, version: undefined })
+            : readFileSync(path)
+    );
+}
+const files = Object.fromEntries(
+    paths.map((path) => [
+        relative(plugin, path).split(sep).join("/"),
+        readFileSync(path)
+    ])
 );
-console.log(`Built the plugin in ${output}`);
+const inPublic = (path: string) => join(root, "public", path);
+mkdirSync(dirname(inPublic(PLUGIN_ZIP_PATH)), { recursive: true });
+writeFileSync(inPublic(PLUGIN_ZIP_PATH), zipSync(files));
+writeFileSync(
+    inPublic(PLUGIN_RELEASE_PATH),
+    JSON.stringify({
+        version: hash.digest("hex").slice(0, 12)
+    } satisfies PluginRelease)
+);
+console.log(`Built the plugin in ${plugin}`);

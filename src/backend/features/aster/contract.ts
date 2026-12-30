@@ -1,8 +1,10 @@
 /** What the frontend and the command share with hosted robots: a leaf, so it lands in either bundle alone. */
 import type {
+    Author,
     NewComment,
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
+import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { FirstTeam } from "../teams/contract";
 import type { DesignRecord } from "./methods-contract";
 
@@ -25,6 +27,8 @@ export const MAX_DESIGN_PROPOSALS = 100;
 
 export const MAX_DESIGN_COMMENTS = 1000;
 export const MAX_COMMENT_MESSAGES = 200;
+/** How many comments one version can be made for. */
+export const MAX_VERSION_COMMENTS = 50;
 /** A comment as it's sent, with its picture in base 64. */
 export const MAX_COMMENT_BYTES = 15_000_000;
 
@@ -96,7 +100,14 @@ export interface PublishIn extends DesignManifest, PublishBase {
     onto?: number;
     /** What a proposal is for, now that it's changed. */
     about?: string;
+    /** The robot's comments it's an answer to, by id. */
+    comments?: string[];
+    /** What's called something else since the last version, so that comments on it still point at it. */
+    renames?: Rename[];
 }
+
+/** `POST /api/agent/robots/:designId/comment-links`, for what a publish couldn't tell. */
+export type CommentLinksIn = Omit<Rename, "isSameShape">;
 
 /** One of a robot's versions. */
 export interface DesignVersion {
@@ -107,6 +118,10 @@ export interface DesignVersion {
     at: string;
     /** What changed in it and why, in the words of whoever published it. */
     note?: string;
+    /** `ai` for one an agent published by itself. */
+    by?: Author;
+    /** The comments it's an answer to, by id. */
+    comments?: string[];
 }
 
 /** `GET /api/designs/:designId/versions`, and what each change to them answers. */

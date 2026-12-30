@@ -5,11 +5,11 @@
   "parts": {
     "1678 22 P 1005": {
       "step": "step/1678-22-P-1005.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 1006": {
       "step": "step/1678-22-P-1006.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "60t 20dp Aluminum 1 2 Hex Bore Gear 217 3574": {
       "part": "gears/gear",
@@ -37,19 +37,19 @@
     },
     "1678 22 P 1002": {
       "step": "step/1678-22-P-1002.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 1010": {
       "step": "step/1678-22-P-1010.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 1007": {
       "step": "step/1678-22-P-1007.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Chain": {
       "step": "step/chain.step",
-      "color": "#4d4d4d",
+      "color": "#8c9199",
       "at": [
         0.3175,
         0,
@@ -82,7 +82,7 @@
     },
     "1678 22 P 1014": {
       "step": "step/1678-22-P-1014.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -25.56,
         0,
@@ -91,7 +91,7 @@
     },
     "1678 22 P 1011": {
       "step": "step/1678-22-P-1011.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         0.51764,
@@ -119,7 +119,7 @@
     },
     "1678 22 P 1013": {
       "step": "step/1678-22-P-1013.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -25.34,
         0,
@@ -128,7 +128,7 @@
     },
     "1678 22 P 1011 2": {
       "step": "step/1678-22-P-1011.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -1.31258,
@@ -137,15 +137,15 @@
     },
     "1678 22 P 1011 3": {
       "step": "step/1678-22-P-1011.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 1014 2": {
       "step": "step/1678-22-P-1014.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 1011 4": {
       "step": "step/1678-22-P-1011.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -1.78896,
@@ -154,7 +154,7 @@
     },
     "1678 22 P 1011 5": {
       "step": "step/1678-22-P-1011.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         1.22474,
@@ -163,7 +163,7 @@
     },
     "1678 22 P 1011 6": {
       "step": "step/1678-22-P-1011.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         0.96593,
@@ -172,11 +172,11 @@
     },
     "1678 22 P 1013 2": {
       "step": "step/1678-22-P-1013.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "Chain 2": {
       "step": "step/chain.step",
-      "color": "#4d4d4d",
+      "color": "#8c9199",
       "at": [
         25.2925,
         0,
