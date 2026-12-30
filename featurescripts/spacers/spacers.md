@@ -30,7 +30,7 @@ The configurations only offer what's sold, so this shows only in the features' o
 | --- | --- | --- |
 | WCP | 20, aluminum, 0.196 in hole | 7 of 3/8 in hex, 4 of 1/2 in hex |
 | AndyMark | 26, aluminum, nylon, steel or brass: 21 for #10, 5 for 1/4 in | 2 hex, 4 round |
-| REV | 8, nylon | 14 of 3/8 in hex |
+| REV | 8, nylon | 14 of 3/8 in hex, 12 of 1/2 in rounded hex |
 
 A size a store rounds to three places is the 32nd it's nearest. Parts their stores mark discontinued are left out, and
 `spacerTables.ts` refuses one that becomes so.
@@ -40,6 +40,9 @@ A size a store rounds to three places is the 32nd it's nearest. Parts their stor
 Each part runs from the origin up along Z, with a `mateConnector` at the origin, and a `topMateConnector` and
 `bottomMateConnector` at its ends, pointing out of it. A hex's corner is on X. Its holes are marked with their sizes
 (`markHolesAt`).
+
+REV's 1/2 in rounded hex ones are its shafts with tapped ends, in Aluminum - 7075, their corners rounded to 13.75 mm. It
+taps them 1/2 in deep; they're shown threaded right through, like its others.
 
 A standoff is drilled and tapped right through, or from each end (`threadDepth`), ending in a drill point. REV's are
 drilled through: at its longer lengths, only that has the weights its page gives, within 3%.
@@ -54,7 +57,6 @@ Assumed (`TODO: assumed` in the source):
 - AndyMark's am-1613, am-1701, am-1702 and am-1704 are round: their titles give a diameter, where others say hex.
 
 Left out: AndyMark's spacers for other screws, its Churro spacers, REV's 36 in standoff stock, and what only
-FRCDesignLib has (1/2 in hex REV standoffs REV-21-2809 to REV-21-2825, which REV's store doesn't list, McMaster-Carr's,
-Swyft's, and custom spacers).
+FRCDesignLib has (McMaster-Carr's, Swyft's, and custom spacers).
 
 None of the geometry has run in Onshape.

@@ -64,3 +64,5 @@ Dialog
         | 6 in
         | 7 in
         | 8 in
+        | 10 in
+        | 12 in

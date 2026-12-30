@@ -105,6 +105,7 @@ function finishPart(context is Context, id is Id, body is Query, part is map)
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     const finish = switch (part.material) {
                 "ALUMINUM" : { "material" : ALUMINUM, "appearance" : LIGHT_GRAY },
+                "ALUMINUM_7075" : { "material" : ALUMINUM_7075, "appearance" : BLACK },
                 "NYLON" : { "material" : NYLON, "appearance" : WHITE },
                 "STEEL" : { "material" : STEEL, "appearance" : STEEL_GRAY },
                 "BRASS" : { "material" : BRASS, "appearance" : BRASS_YELLOW }
@@ -112,14 +113,20 @@ function finishPart(context is Context, id is Id, body is Query, part is map)
     setPartProperties(context, body, part, finish.material, finish.appearance);
 }
 
-/** A standoff before its holes: a hex, a corner of it on X, or a cylinder. */
+/** A standoff before its holes: a hex, a corner of it on X, its corners rounded on some, or a cylinder. */
 function buildOutside(context is Context, id is Id, standoff is map, shape is StandoffShape) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
     const center = vector(0, 0) * meter;
+    var region = qSketchRegion(id + "sketch");
     if (shape == StandoffShape.HEX)
     {
         skRegularPolygon(sketch, "hex", { "center" : center, "firstVertex" : vector(standoff.outside / sqrt(3), 0 * meter), "sides" : 6 });
+        if (standoff.roundedDiameter != undefined)
+        {
+            skCircle(sketch, "rounded", { "center" : center, "radius" : standoff.roundedDiameter / 2 });
+            region = region->qContainsPoint(WORLD_ORIGIN);
+        }
     }
     else
     {
@@ -127,7 +134,7 @@ function buildOutside(context is Context, id is Id, standoff is map, shape is St
     }
     skSolve(sketch);
     opExtrude(context, id + "extrude", {
-                "entities" : qSketchRegion(id + "sketch"),
+                "entities" : region,
                 "direction" : Z_DIRECTION,
                 "endBound" : BoundingType.BLIND,
                 "endDepth" : standoff.length

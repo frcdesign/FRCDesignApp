@@ -13,7 +13,7 @@ import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, type Key, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { discontinuedParts, productPages } from "../../fs/src/cli/stores.ts";
-import { Enum, inch, string } from "../../fs/src/cli/tables.ts";
+import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, type VendorId, VENDORS } from "../../fs/src/cli/vendors.ts";
 import { dirname } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
@@ -26,7 +26,7 @@ const isDiscontinued = discontinuedParts(definitionFiles(), CODE_FOLDER);
 export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV"]);
 
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
-const MATERIALS = { ALUMINUM: "Aluminum - 6061", NYLON: "Nylon 6/6", STEEL: "Steel", BRASS: "Brass" };
+const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_7075: "Aluminum - 7075", NYLON: "Nylon 6/6", STEEL: "Steel", BRASS: "Brass" };
 export type Material = keyof typeof MATERIALS;
 export const SpacerMaterial = new Enum("SpacerMaterial", ["ALUMINUM", "NYLON", "STEEL", "BRASS"], {
     ALUMINUM: "Aluminum",
@@ -46,6 +46,8 @@ export interface Part {
     /** A spacer's hole */
     bore?: number;
     isHex?: boolean;
+    /** The diameter a hex's corners are rounded to */
+    roundedDiameter?: number;
     /** How deep each end of a standoff is tapped, where it isn't right through */
     threadDepth?: number;
 }
@@ -210,6 +212,22 @@ const REV_STANDOFFS: [length: number, partNumber: string][] = [
     [8, "REV-21-2553"]
 ];
 
+// Its 1/2 in rounded hex shafts, their ends tapped
+const REV_SHAFTS: [length: number, partNumber: string][] = [
+    [1, "REV-21-2809"],
+    [1.5, "REV-21-2810"],
+    [2, "REV-21-2811"],
+    [2.5, "REV-21-2812"],
+    [3, "REV-21-2813"],
+    [4, "REV-21-2815"],
+    [5, "REV-21-2817"],
+    [6, "REV-21-2819"],
+    [7, "REV-21-2821"],
+    [8, "REV-21-2823"],
+    [10, "REV-21-2824"],
+    [12, "REV-21-2825"]
+];
+
 const STANDOFF_LIST: Standoff[] = [
     ...["WCP-0230", "WCP-0312", "WCP-0313", "WCP-0314", "WCP-0315", "WCP-0316", "WCP-0317"].map((partNumber, index) =>
         standoff("WCP", partNumber, index + 2, 3 / 8)
@@ -225,7 +243,10 @@ const STANDOFF_LIST: Standoff[] = [
     standoff("ANDYMARK", "am-1701", 1, 3 / 8, false), // TODO: assumed round
     standoff("ANDYMARK", "am-1702", 2, 3 / 8, false), // TODO: assumed round
     standoff("ANDYMARK", "am-1704", 4, 3 / 8, false), // TODO: assumed round
-    ...REV_STANDOFFS.map(([length, partNumber]) => standoff("REV", partNumber, length, 3 / 8))
+    ...REV_STANDOFFS.map(([length, partNumber]) => standoff("REV", partNumber, length, 3 / 8)),
+    ...REV_SHAFTS.map(
+        ([length, partNumber]): Standoff => ({ ...standoff("REV", partNumber, length, 1 / 2), material: "ALUMINUM_7075", roundedDiameter: 13.75 / 25.4 })
+    )
 ];
 export const StandoffOutside = sizeEnum("StandoffOutside", STANDOFF_LIST.map(({ outside }) => outside));
 export const StandoffLength = sizeEnum("StandoffLength", STANDOFF_LIST.map(({ length }) => length));
@@ -337,11 +358,12 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 function partFields(key: Key, part: Part): string {
     const { name, vendor, partNumber, url } = propertiesOf(key, part);
-    const { length, outside, bore, threadDepth, material } = part;
+    const { length, outside, bore, roundedDiameter, threadDepth, material } = part;
     return fsFields({
         length: inch(length),
         outside: inch(outside),
         ...(bore === undefined ? {} : { bore: inch(bore) }),
+        ...(roundedDiameter === undefined ? {} : { roundedDiameter: mm(13.75) }),
         ...(threadDepth === undefined ? {} : { threadDepth: inch(threadDepth) }),
         material: string(material),
         url: string(url),

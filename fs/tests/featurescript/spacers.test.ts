@@ -77,9 +77,9 @@ describe("spacers", () => {
         const solid = bodies[0]!.shape!.solid!;
         expect(model.solids.pieces(solid)).toHaveLength(1);
 
-        const { length, outside, bore, isHex, threadDepth } = record.part;
+        const { length, outside, bore, isHex, roundedDiameter, threadDepth } = record.part;
         const [lo, hi] = model.solids.bounds([solid]);
-        const size = [isHex ? (outside * 2) / Math.sqrt(3) : outside, outside, length];
+        const size = [roundedDiameter ?? (isHex ? (outside * 2) / Math.sqrt(3) : outside), outside, length];
         size.forEach((each, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(each, 3));
         expect(lo[2]).toBeCloseTo(0, 6);
 

@@ -906,6 +906,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_0_75"
           },
           "name": "3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -917,6 +918,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_1"
           },
           "name": "1\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -928,6 +930,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_1_25"
           },
           "name": "1-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -939,6 +942,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_1_5"
           },
           "name": "1-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -950,6 +954,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_1_75"
           },
           "name": "1-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -961,6 +966,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_2"
           },
           "name": "2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -972,6 +978,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_2_25"
           },
           "name": "2-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -983,6 +990,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_2_5"
           },
           "name": "2-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -994,6 +1002,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_2_75"
           },
           "name": "2-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -1005,6 +1014,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_3"
           },
           "name": "3\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -1016,6 +1026,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_4"
           },
           "name": "4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -1027,6 +1038,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_5"
           },
           "name": "5\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -1038,6 +1050,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_6"
           },
           "name": "6\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -1049,6 +1062,7 @@
         {
           "values": {
             "vendor": "REV",
+            "outside": "IN_0_375",
             "length": "IN_8"
           },
           "name": "8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
@@ -1056,6 +1070,150 @@
           "partNumber": "REV-21-2553",
           "url": "https://www.revrobotics.com/10-32-Standoffs/",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2809",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2810",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2811",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2812",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2813",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2815",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_5"
+          },
+          "name": "5\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2817",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_6"
+          },
+          "name": "6\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2819",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_7"
+          },
+          "name": "7\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2821",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_8"
+          },
+          "name": "8\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2823",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_10"
+          },
+          "name": "10\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2824",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_12"
+          },
+          "name": "12\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2825",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
         }
       ]
     }
