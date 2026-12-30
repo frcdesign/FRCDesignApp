@@ -84,8 +84,23 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (use.fasten) features.push(AppFeature.FASTEN);
     if (use.preselected) features.push(AppFeature.PRESELECTION);
     if (use.atInsertLocation) features.push(AppFeature.INSERT_LOCATION);
-    if (use.target === UseTarget.DOWNLOAD) features.push(AppFeature.DOWNLOAD);
+    const toTarget = targetFeature(use.target);
+    if (toTarget) features.push(toTarget);
     return features;
+}
+
+function targetFeature(target: UseTarget): AppFeature | undefined {
+    switch (target) {
+        case UseTarget.DOWNLOAD:
+            return AppFeature.DOWNLOAD;
+        case UseTarget.SOLIDWORKS:
+            return AppFeature.SOLIDWORKS;
+        case UseTarget.FUSION:
+            return AppFeature.FUSION;
+        case UseTarget.PART_STUDIO:
+        case UseTarget.ASSEMBLY:
+            return undefined;
+    }
 }
 
 function sourceFeature(source: UseSource): AppFeature | undefined {

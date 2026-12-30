@@ -26,11 +26,13 @@ import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
 import { Route as PagesVersionErrorRouteImport } from './routes/_pages/version-error'
+import { Route as PagesSolidworksRouteImport } from './routes/_pages/solidworks'
 import { Route as PagesSignInErrorRouteImport } from './routes/_pages/sign-in-error'
 import { Route as PagesSetupRouteImport } from './routes/_pages/setup'
 import { Route as PagesSafariErrorRouteImport } from './routes/_pages/safari-error'
 import { Route as PagesLicenseRouteImport } from './routes/_pages/license'
 import { Route as PagesGrantDeniedRouteImport } from './routes/_pages/grant-denied'
+import { Route as PagesFusionRouteImport } from './routes/_pages/fusion'
 import { Route as PagesDocumentAccessRouteImport } from './routes/_pages/document-access'
 import { Route as PagesCookieErrorRouteImport } from './routes/_pages/cookie-error'
 import { Route as PagesBetaCompleteRouteImport } from './routes/_pages/beta-complete'
@@ -130,6 +132,11 @@ const PagesVersionErrorRoute = PagesVersionErrorRouteImport.update({
   path: '/version-error',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesSolidworksRoute = PagesSolidworksRouteImport.update({
+  id: '/_pages/solidworks',
+  path: '/solidworks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesSignInErrorRoute = PagesSignInErrorRouteImport.update({
   id: '/_pages/sign-in-error',
   path: '/sign-in-error',
@@ -153,6 +160,11 @@ const PagesLicenseRoute = PagesLicenseRouteImport.update({
 const PagesGrantDeniedRoute = PagesGrantDeniedRouteImport.update({
   id: '/_pages/grant-denied',
   path: '/grant-denied',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesFusionRoute = PagesFusionRouteImport.update({
+  id: '/_pages/fusion',
+  path: '/fusion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesDocumentAccessRoute = PagesDocumentAccessRouteImport.update({
@@ -238,11 +250,13 @@ export interface FileRoutesByFullPath {
   '/beta-complete': typeof PagesBetaCompleteRoute
   '/cookie-error': typeof PagesCookieErrorRoute
   '/document-access': typeof PagesDocumentAccessRoute
+  '/fusion': typeof PagesFusionRoute
   '/grant-denied': typeof PagesGrantDeniedRoute
   '/license': typeof PagesLicenseRoute
   '/safari-error': typeof PagesSafariErrorRoute
   '/setup': typeof PagesSetupRoute
   '/sign-in-error': typeof PagesSignInErrorRoute
+  '/solidworks': typeof PagesSolidworksRoute
   '/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
@@ -272,11 +286,13 @@ export interface FileRoutesByTo {
   '/beta-complete': typeof PagesBetaCompleteRoute
   '/cookie-error': typeof PagesCookieErrorRoute
   '/document-access': typeof PagesDocumentAccessRoute
+  '/fusion': typeof PagesFusionRoute
   '/grant-denied': typeof PagesGrantDeniedRoute
   '/license': typeof PagesLicenseRoute
   '/safari-error': typeof PagesSafariErrorRoute
   '/setup': typeof PagesSetupRoute
   '/sign-in-error': typeof PagesSignInErrorRoute
+  '/solidworks': typeof PagesSolidworksRoute
   '/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
@@ -308,11 +324,13 @@ export interface FileRoutesById {
   '/_pages/beta-complete': typeof PagesBetaCompleteRoute
   '/_pages/cookie-error': typeof PagesCookieErrorRoute
   '/_pages/document-access': typeof PagesDocumentAccessRoute
+  '/_pages/fusion': typeof PagesFusionRoute
   '/_pages/grant-denied': typeof PagesGrantDeniedRoute
   '/_pages/license': typeof PagesLicenseRoute
   '/_pages/safari-error': typeof PagesSafariErrorRoute
   '/_pages/setup': typeof PagesSetupRoute
   '/_pages/sign-in-error': typeof PagesSignInErrorRoute
+  '/_pages/solidworks': typeof PagesSolidworksRoute
   '/_pages/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
@@ -347,11 +365,13 @@ export interface FileRouteTypes {
     | '/beta-complete'
     | '/cookie-error'
     | '/document-access'
+    | '/fusion'
     | '/grant-denied'
     | '/license'
     | '/safari-error'
     | '/setup'
     | '/sign-in-error'
+    | '/solidworks'
     | '/version-error'
     | '/app/auto-assembly'
     | '/app/frcshaper'
@@ -381,11 +401,13 @@ export interface FileRouteTypes {
     | '/beta-complete'
     | '/cookie-error'
     | '/document-access'
+    | '/fusion'
     | '/grant-denied'
     | '/license'
     | '/safari-error'
     | '/setup'
     | '/sign-in-error'
+    | '/solidworks'
     | '/version-error'
     | '/app/auto-assembly'
     | '/app/frcshaper'
@@ -416,11 +438,13 @@ export interface FileRouteTypes {
     | '/_pages/beta-complete'
     | '/_pages/cookie-error'
     | '/_pages/document-access'
+    | '/_pages/fusion'
     | '/_pages/grant-denied'
     | '/_pages/license'
     | '/_pages/safari-error'
     | '/_pages/setup'
     | '/_pages/sign-in-error'
+    | '/_pages/solidworks'
     | '/_pages/version-error'
     | '/app/auto-assembly'
     | '/app/frcshaper'
@@ -453,11 +477,13 @@ export interface RootRouteChildren {
   PagesBetaCompleteRoute: typeof PagesBetaCompleteRoute
   PagesCookieErrorRoute: typeof PagesCookieErrorRoute
   PagesDocumentAccessRoute: typeof PagesDocumentAccessRoute
+  PagesFusionRoute: typeof PagesFusionRoute
   PagesGrantDeniedRoute: typeof PagesGrantDeniedRoute
   PagesLicenseRoute: typeof PagesLicenseRoute
   PagesSafariErrorRoute: typeof PagesSafariErrorRoute
   PagesSetupRoute: typeof PagesSetupRoute
   PagesSignInErrorRoute: typeof PagesSignInErrorRoute
+  PagesSolidworksRoute: typeof PagesSolidworksRoute
   PagesVersionErrorRoute: typeof PagesVersionErrorRoute
 }
 
@@ -582,6 +608,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesVersionErrorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_pages/solidworks': {
+      id: '/_pages/solidworks'
+      path: '/solidworks'
+      fullPath: '/solidworks'
+      preLoaderRoute: typeof PagesSolidworksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_pages/sign-in-error': {
       id: '/_pages/sign-in-error'
       path: '/sign-in-error'
@@ -615,6 +648,13 @@ declare module '@tanstack/react-router' {
       path: '/grant-denied'
       fullPath: '/grant-denied'
       preLoaderRoute: typeof PagesGrantDeniedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pages/fusion': {
+      id: '/_pages/fusion'
+      path: '/fusion'
+      fullPath: '/fusion'
+      preLoaderRoute: typeof PagesFusionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_pages/document-access': {
@@ -829,11 +869,13 @@ const rootRouteChildren: RootRouteChildren = {
   PagesBetaCompleteRoute: PagesBetaCompleteRoute,
   PagesCookieErrorRoute: PagesCookieErrorRoute,
   PagesDocumentAccessRoute: PagesDocumentAccessRoute,
+  PagesFusionRoute: PagesFusionRoute,
   PagesGrantDeniedRoute: PagesGrantDeniedRoute,
   PagesLicenseRoute: PagesLicenseRoute,
   PagesSafariErrorRoute: PagesSafariErrorRoute,
   PagesSetupRoute: PagesSetupRoute,
   PagesSignInErrorRoute: PagesSignInErrorRoute,
+  PagesSolidworksRoute: PagesSolidworksRoute,
   PagesVersionErrorRoute: PagesVersionErrorRoute,
 }
 export const routeTree = rootRouteImport

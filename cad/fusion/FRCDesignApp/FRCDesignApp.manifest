@@ -1,0 +1,13 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "addin",
+    "id": "",
+    "author": "FRCDesign.org",
+    "description": {
+        "": "Insert FRCDesignLib parts without leaving Fusion."
+    },
+    "version": "1.0.0",
+    "runOnStartup": true,
+    "supportedOS": "windows|mac",
+    "editEnabled": false
+}

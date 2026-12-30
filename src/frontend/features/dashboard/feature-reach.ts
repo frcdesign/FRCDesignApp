@@ -338,5 +338,9 @@ export function featureLabel(feature: AppFeature): string {
             return m.dashboardFeatureTeamRecents();
         case AppFeature.ASTER:
             return m.dashboardFeatureAster();
+        case AppFeature.SOLIDWORKS:
+            return m.cadSolidworks();
+        case AppFeature.FUSION:
+            return m.cadFusion();
     }
 }

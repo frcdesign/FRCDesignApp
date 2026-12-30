@@ -4,7 +4,7 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 7;
+export const EVENT_SCHEMA_VERSION = 8;
 
 /** Rows imported from the legacy app's log; see analytics.md, "Imported history". */
 export const LEGACY_SCHEMA_VERSION = 0;
@@ -13,6 +13,8 @@ export enum EventType {
     INSERT = "insert",
     /** A part exported to a STEP file; see `features/download`. */
     DOWNLOAD = "download",
+    /** A part inserted into SOLIDWORKS or Fusion; see `features/cad`. */
+    CAD_INSERT = "cad_insert",
     APP_OPEN = "app_open",
     /** One finished push or pull; see `features/version-manager`. */
     VERSION_RUN = "version_run",
@@ -56,8 +58,12 @@ export enum EventType {
     ASTER_METHOD = "aster_method"
 }
 
-/** A use is an insert or a download: each counts toward a part's usage. */
-export const USE_EVENT_TYPES = [EventType.INSERT, EventType.DOWNLOAD] as const;
+/** A use is an insert, into Onshape or another CAD program, or a download: each counts toward a part's usage. */
+export const USE_EVENT_TYPES = [
+    EventType.INSERT,
+    EventType.DOWNLOAD,
+    EventType.CAD_INSERT
+] as const;
 
 /**
  * Where a used part went. An insert's is the kind of tab it landed in, which
@@ -66,7 +72,9 @@ export const USE_EVENT_TYPES = [EventType.INSERT, EventType.DOWNLOAD] as const;
 export enum UseTarget {
     PART_STUDIO = "PARTSTUDIO",
     ASSEMBLY = "ASSEMBLY",
-    DOWNLOAD = "DOWNLOAD"
+    DOWNLOAD = "DOWNLOAD",
+    SOLIDWORKS = "SOLIDWORKS",
+    FUSION = "FUSION"
 }
 
 /** Where the use started, not whether the part is saved. */
@@ -134,5 +142,9 @@ export enum AppFeature {
     /** A use started from what the team inserted lately. */
     TEAM_RECENTS = "team_recents",
     /** A hosted robot opened, published or commented on. */
-    ASTER = "aster"
+    ASTER = "aster",
+    /** A part inserted into SOLIDWORKS. */
+    SOLIDWORKS = "solidworks",
+    /** A part inserted into Fusion. */
+    FUSION = "fusion"
 }

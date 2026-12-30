@@ -17,9 +17,9 @@ export function QuickInsertButton(props: QuickInsertOptions): ReactNode {
     return (
         <RowActionButton
             label={
-                targetElementType === ElementType.ASSEMBLY
-                    ? m.insertQuickInsert()
-                    : m.insertQuickDerive()
+                targetElementType === ElementType.PART_STUDIO
+                    ? m.insertQuickDerive()
+                    : m.insertQuickInsert()
             }
             icon={<PlusIcon />}
             loading={quickInsert.isPending}

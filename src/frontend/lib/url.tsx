@@ -11,6 +11,8 @@ import { notifications } from "@mantine/notifications";
 import { LinkIcon } from "@phosphor-icons/react";
 import { IconSize } from "./style-constants";
 import { parseUrl } from "@backend/lib/parse-url";
+import { openUrlFromCad } from "../features/cad/bridge";
+import { getCadHost } from "./cad-host";
 
 /** Onshape for anyone outside a company, and for a caller who never launched. */
 export const DEFAULT_ONSHAPE_ORIGIN = "https://cad.onshape.com";
@@ -60,6 +62,11 @@ export function makeUrl(
 }
 
 export function openUrlInNewTab(url: string) {
+    const cadHost = getCadHost();
+    if (cadHost) {
+        openUrlFromCad(cadHost, url);
+        return;
+    }
     window.open(url, "_blank");
 }
 

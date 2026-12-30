@@ -33,6 +33,8 @@ import {
     useSetGroupOrderMutation
 } from "../../../../features/library/queries";
 import { getLibraryName, useLibraryId } from "../../../../lib/library";
+import { useCadHost } from "../../../../lib/cad-host";
+import { getCadName } from "../../../../features/cad/names";
 import {
     SectionId,
     setSectionOpened,
@@ -195,6 +197,7 @@ function LibraryList() {
     const libraryQuery = useLibraryQuery();
     const isReordering = useIsReordering(SortableListId.GROUPS);
     const setGroupOrderMutation = useSetGroupOrderMutation();
+    const cadHost = useCadHost();
 
     if (libraryQuery.isPending) {
         return <SectionLoading title={m.libraryGroupsLoading()} />;
@@ -214,7 +217,11 @@ function LibraryList() {
         return (
             <SectionNotice
                 icon={<AppIcon icon={BooksIcon} size={IconSize.SECTION} />}
-                title={m.libraryNoGroups()}
+                title={
+                    cadHost
+                        ? m.cadLibraryEmpty({ program: getCadName(cadHost) })
+                        : m.libraryNoGroups()
+                }
                 action={
                     <RequireAccessLevel>
                         <AddGroupButton />
