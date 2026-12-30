@@ -31,13 +31,19 @@ namespace FRCDesignApp.SolidWorks
                 const id = crypto.randomUUID();
                 const text = ['ISO-10303-21;', fileKey];
                 const part = { name: 'Bearing 1/2"" hex', partNumber: 'WCP-0027', mass: 0.012 };
+                const decal = (z) => ({
+                    image: btoa(`image ${z}`), point: [0, 0, z], across: [1, 0, 0], up: [0, 1, 0],
+                    width: 0.03, height: 0.02, mapping: 1
+                });
+                const decals = JSON.stringify([decal(0.01), decal(0.5)]);
                 const send = (message) => webview.postMessage(JSON.stringify(message));
-                send({ type: 'insert', id, fileKey, part, chunks: text.length });
+                send({ type: 'insert', id, fileKey, part, chunks: text.length, decalChunks: 2 });
+                [decals.slice(0, 20), decals.slice(20)].forEach((text, index) => send({ type: 'decals', id, index, text }));
                 text.forEach((text, index) => send({ type: 'step', id, index, text }));
             };
             webview.addEventListener('message', (event) => {
                 const answer = JSON.parse(event.data);
-                answers.push(answer.problem ? `${answer.problem} ${answer.detail ?? ''}`.trim() : answer.type);
+                answers.push(answer.problem ? `${answer.problem} ${answer.detail ?? ''}`.trim() : answer.decalProblem ?? answer.type);
                 if (answers.length < keys.length) insert(keys[answers.length]);
                 else fetch('/answers', { method: 'POST', body: location.search + '\n' + answers.join('\n') });
             });
@@ -84,7 +90,18 @@ namespace FRCDesignApp.SolidWorks
             bool passed = Check("the page got an install id", Guid.TryParse(lines[0].Replace("?install=", ""), out _));
             passed &= Check(
                 "each insert got its answer",
-                lines.Skip(1).SequenceEqual(new[] { "inserted", "inserted", "inserted", "unsaved", "no-document" })
+                lines
+                    .Skip(1)
+                    .SequenceEqual(
+                        new[]
+                        {
+                            "No face is where it goes.",
+                            "inserted",
+                            "No face is where it goes.",
+                            "unsaved",
+                            "no-document"
+                        }
+                    )
             );
             passed &= Check(
                 "each configuration has one file, whose name Windows takes",
@@ -93,6 +110,12 @@ namespace FRCDesignApp.SolidWorks
             passed &= Check(
                 "each file holds the whole STEP file",
                 File.ReadAllText(Path.Combine(folder, "FRCDesignApp", "Bearing 1 2 hex abc.SLDPRT")) == "ISO-10303-21;abc"
+            );
+            passed &= Check(
+                "each part has the decal with a face to go on, with its image beside it",
+                solidworks.Decals.SequenceEqual(
+                    new[] { "abc 1.png = image 0.01, 0.03 wide, on 0.01", "def 1.png = image 0.01, 0.03 wide, on 0.01" }
+                )
             );
             passed &= Check("the assembly has all three", solidworks.Placed.Count == 3);
             passed &= Check("3D Interconnect is on again", solidworks.HasInterconnect);
@@ -134,6 +157,7 @@ namespace FRCDesignApp.SolidWorks
 
             public ISldWorks App { get; }
             public List<string> Placed { get; } = new();
+            public List<string> Decals { get; } = new();
             public bool HasInterconnect { get; private set; } = true;
             public double Density { get; private set; } = 1000;
 
@@ -210,6 +234,31 @@ namespace FRCDesignApp.SolidWorks
                 );
                 var properties = Fake<CustomPropertyManager>((_, _) => 0);
                 var configuration = Fake<Configuration>((_, _) => null);
+                var faces = new[] { Face(0), Face(0.01), Face(0.02) };
+                var body = Fake<Body2>((_, _) => faces);
+                string image = "";
+                double width = 0;
+                object? decalFace = null;
+                var decal = Fake<RenderMaterial>(
+                    (method, args) =>
+                    {
+                        switch (method)
+                        {
+                            case "set_TextureFilename":
+                                image = (string)args[0];
+                                return null;
+                            case "set_Width":
+                                width = (double)args[0];
+                                return null;
+                            case "AddEntity":
+                                decalFace = args[0];
+                                return true;
+                            default:
+                                return null;
+                        }
+                    },
+                    typeof(Decal)
+                );
                 var extension = Fake<ModelDocExtension>(
                     (method, args) =>
                     {
@@ -220,6 +269,15 @@ namespace FRCDesignApp.SolidWorks
                                 return true;
                             case "get_CustomPropertyManager":
                                 return properties;
+                            case "CreateDecal":
+                                return decal;
+                            case "AddDecal":
+                                double[] on = ((IFace2)decalFace!).GetClosestPointOn(0, 0, 0) as double[] ?? [];
+                                Decals.Add(
+                                    $"{Path.GetFileName(image)} = {File.ReadAllText(image)}, {width} wide, on {on[2]}"
+                                );
+                                args[1] = 1;
+                                return true;
                             case "CreateMassProperty":
                                 return mass;
                             case "GetUserPreferenceDouble":
@@ -240,10 +298,16 @@ namespace FRCDesignApp.SolidWorks
                             "IGetActiveConfiguration" => configuration,
                             "GetTitle" => "Imported",
                             "Save3" => true,
+                            "GetBodies2" => new object[] { body },
                             _ => null
-                        }
+                        },
+                    typeof(IPartDoc)
                 );
             }
+
+            /// <summary>Level with one height, and endless.</summary>
+            private static object Face(double height) =>
+                Fake<Face2>((_, args) => new[] { (double)args[0], (double)args[1], height, 0, 0 });
         }
 
         private static T Fake<T>(Func<string, object[], object?> answer, params Type[] alsoA) =>

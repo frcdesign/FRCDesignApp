@@ -47,6 +47,13 @@ export function toCadPartInfo(metadata: unknown): CadPartInfo {
     };
 }
 
+/** A part with flat and round decals, in staging's static files, for trying a change to an add-in. */
+export const CAD_TEST_PART = {
+    step: "/cad/test-part.step",
+    metadata: "/cad/test-part.json",
+    mesh: "/cad/test-part-mesh.json"
+};
+
 /** Each add-in, among the app's static files (`scripts/cad-addins.ts`). */
 export const CAD_DOWNLOADS: Record<CadHost, string> = {
     [CadHost.SOLIDWORKS]: "/cad/FRCDesignApp-SOLIDWORKS.exe",

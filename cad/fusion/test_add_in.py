@@ -1,6 +1,8 @@
 """The Fusion add-in against a stand-in for Fusion's API. Run with `npm run test:cad`."""
 
+import base64
 import json
+import math
 import os
 import sys
 import tempfile
@@ -9,6 +11,19 @@ import unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class Matrix:
+    def setWithArray(self, values):
+        self.values = values
+
+
+class Point:
+    def __init__(self, at):
+        self.at = at
+
+    def distanceTo(self, other):
+        return math.dist(self.at, other.at)
 
 
 def fake_adsk():
@@ -26,7 +41,8 @@ def fake_adsk():
         "CommandEventHandler",
     ):
         setattr(core, name, Handler)
-    core.Matrix3D = mock.Mock()
+    core.Matrix3D = types.SimpleNamespace(create=Matrix)
+    core.Point3D = types.SimpleNamespace(create=lambda *at: Point(at))
     core.Application = mock.Mock()
     core.PaletteDockingStates = mock.Mock()
 
@@ -66,11 +82,42 @@ class Attributes:
         self.design.attributes.append(attribute)
 
 
+class Face:
+    """A square of 2 cm, level with one height."""
+
+    def __init__(self, height):
+        self.height = height
+        self.evaluator = self
+
+    def getParameterAtPoint(self, point):
+        return True, point.at[:2]
+
+    def isParameterOnFace(self, parameter):
+        return all(abs(value) <= 1 for value in parameter)
+
+    def getPointAtParameter(self, parameter):
+        return True, Point((*parameter, self.height))
+
+
+class Decals:
+    def __init__(self):
+        self.added = []
+
+    def createInput(self, path, faces, _point):
+        with open(path, "rb") as file:
+            return types.SimpleNamespace(image=file.read(), faces=faces)
+
+    def add(self, options):
+        self.added.append(options)
+        return options
+
+
 class Body:
     def __init__(self, volume, density):
         self.volume = volume
         self.material = Material("Steel", density)
         self.appearance = "Red"
+        self.faces = [Face(0), Face(1), Face(1.5)]
 
 
 class Material:
@@ -90,6 +137,7 @@ class Component:
         self.name = self.partNumber = self.description = ""
         self.attributes = Attributes(design, self)
         self.occurrences = Occurrences()
+        self.decals = Decals()
         self.bRepBodies = [Body(volume, 7850)] if volume else []
 
     @property
@@ -196,7 +244,7 @@ class AddInTest(unittest.TestCase):
         self.app = Fusion()
         add_in.arriving.clear()
 
-    def send(self, message_id="1", file_key="abc", chunks=("ISO-", "10303")):
+    def send(self, message_id="1", file_key="abc", chunks=("ISO-", "10303"), decals=()):
         messages = [
             {
                 "type": "insert",
@@ -204,7 +252,12 @@ class AddInTest(unittest.TestCase):
                 "fileKey": file_key,
                 "part": PART,
                 "chunks": len(chunks),
+                "decalChunks": len(decals),
             },
+            *(
+                {"type": "decals", "id": message_id, "index": index, "text": text}
+                for index, text in enumerate(decals)
+            ),
             *(
                 {"type": "step", "id": message_id, "index": index, "text": text}
                 for index, text in enumerate(chunks)
@@ -227,6 +280,39 @@ class AddInTest(unittest.TestCase):
         self.assertEqual(component.partNumber, "WCP-0027")
         self.assertAlmostEqual(component.physicalProperties.mass, 0.012)
         self.assertEqual(component.bRepBodies[0].appearance, "Red")
+
+    def test_puts_each_decal_on_its_own_face(self):
+        decals = [
+            {
+                "image": base64.b64encode(image).decode(),
+                "point": point,
+                "transform": list(range(16)),
+            }
+            for image, point in [
+                (b"top", [0.5, 0, 1.0001]),
+                (b"nowhere", [5, 0, 1]),
+                (b"bottom", [0, 0, 0]),
+            ]
+        ]
+        text = json.dumps(decals)
+        self.send(decals=(text[:50], text[50:]))
+
+        component = self.app.design.rootComponent.occurrences.item(0).component
+        added = component.decals.added
+        self.assertEqual([decal.image for decal in added], [b"top", b"bottom"])
+        self.assertEqual([decal.faces[0].height for decal in added], [1, 0])
+        self.assertEqual(added[0].transform.values, list(range(16)))
+        self.assertFalse(added[0].isChainFaces)
+        self.assertEqual(
+            self.app.answers,
+            [
+                {
+                    "type": "inserted",
+                    "id": "1",
+                    "decalProblem": "No face is where it goes.",
+                }
+            ],
+        )
 
     def test_waits_for_the_whole_file(self):
         add_in.receive(
