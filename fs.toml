@@ -376,6 +376,13 @@ folder = "gussets"
 definition = "gussetTables.ts"
 frontend = "frcdesignlib-structure"
 
+# 80/20's 10 series corner brackets, for its T-slot extrusion
+[parts.tslotBrackets]
+title = "T-Slot Brackets"
+folder = "tslotBrackets"
+definition = "tslotBracketTables.ts"
+frontend = "frcdesignlib-structure"
+
 # Custom crush blocks, the Custom vendor's: a block that fills box tube so its bolts don't crush it
 [parts.crushBlocks]
 title = "Crush Blocks"
