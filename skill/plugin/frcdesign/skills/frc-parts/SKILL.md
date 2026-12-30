@@ -44,6 +44,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
+| `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
 | `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one       |
 | `assembly show <file>`             | A picture of it, and where each part is                           |

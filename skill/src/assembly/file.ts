@@ -175,6 +175,19 @@ const plate = z.strictObject({
                 wall: positive,
                 /** Whether it dips in between them, in a long arc wherever that leaves out much of the plate. */
                 tight: z.boolean().optional(),
+                /**
+                 * Straight parts of it to bend, by the two holes each runs between: in `by` this much, or out where it's
+                 * less than 0. Without `by`, it goes in as far as fits.
+                 */
+                arcs: z
+                    .array(
+                        z.strictObject({
+                            between: z.tuple([z.string(), z.string()]),
+                            by: z.number().optional()
+                        })
+                    )
+                    .min(1)
+                    .optional(),
                 /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
                 links: z
                     .array(
@@ -192,11 +205,15 @@ const plate = z.strictObject({
                     .optional()
             })
             .refine(
-                ({ tight, links }) =>
-                    !tight ||
+                ({ tight, arcs, links }) =>
+                    (!tight && !arcs) ||
                     !links ||
                     (links.length === 1 && Array.isArray(links[0])),
-                "a tight one goes around one link of holes, or all of them"
+                "a tight one, or one with arcs, goes around one link of holes, or all of them"
+            )
+            .refine(
+                ({ tight, arcs }) => !tight || !arcs,
+                "a tight one picks its own arcs"
             )
     ]),
     corner: positive.optional(),

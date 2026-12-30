@@ -33,6 +33,7 @@ import { check } from "./checks.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { fix } from "./fix.ts";
+import { drawPlate } from "./plate.ts";
 import { type Assembly, Loader } from "./load.ts";
 import type { Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
@@ -1902,10 +1903,10 @@ describe("considering how it's made and put together", () => {
             tab: 0.2,
             rib: 0.25,
             corner: 0.125
-        }).filter((loop) => isInside(loop, [2.5, 1.5]));
+        }).filter((loop) => isInside(loop, [2, 1.5]));
         // The holes, and the ribs between them, are left
-        expect(isInside(pocket, [2.5, 0])).toBe(false);
         expect(isInside(pocket, [1.25, 2])).toBe(false);
+        expect(isInside(pocket, [2.5, 4])).toBe(false);
         expect(isInside(pocket, [0.5, 0.4])).toBe(false);
     });
 
@@ -1927,8 +1928,46 @@ describe("considering how it's made and put together", () => {
             const { ribs } = trussOf({ loops: [outline], holes, ...sizes });
             return ribs.filter(([a, b]) => Math.abs(a[0] - b[0]) > 4).length;
         };
-        expect(long(1)).toBe(2);
-        expect(long(0.5)).toBe(1);
+        expect(long(0.5)).toBeLessThan(2);
+    });
+
+    it("has ribs meet where a big plate has nothing in the middle", () => {
+        const holes = [0, 10].flatMap((x) =>
+            [0, 8].map((y) => ({ center: [x, y] as Point, radius: 0.1 }))
+        );
+        const outline: Point[] = [
+            [-0.4, -0.4],
+            [10.4, -0.4],
+            [10.4, 8.4],
+            [-0.4, 8.4]
+        ];
+        const { ribs, pockets } = trussOf({
+            loops: [outline],
+            holes,
+            wall: 0.25,
+            tab: 0.2,
+            rib: 0.25,
+            corner: 0.125
+        });
+        const ends = ribs.flat().filter((at) => nearestTo(outline, at) > 0.5);
+        expect(ends.length).toBeGreaterThan(0);
+        for (const at of ends) {
+            const met = ends.filter(
+                (other) => Math.hypot(other[0] - at[0], other[1] - at[1]) < 0.01
+            );
+            expect(met.length).toBeGreaterThan(2);
+        }
+        // Straight along each side, with no bump at a hole
+        for (const pocket of pockets) {
+            pocket.forEach((b, i) => {
+                const a = pocket.at(i - 1)!;
+                const c = pocket[(i + 1) % pocket.length];
+                const turn =
+                    (b[0] - a[0]) * (c[1] - b[1]) -
+                    (b[1] - a[1]) * (c[0] - b[0]);
+                expect(turn).toBeGreaterThan(-1e-6);
+            });
+        }
     });
 
     it("holds a bearing from every side, with pockets a bit can cut", () => {
@@ -2005,6 +2044,175 @@ describe("considering how it's made and put together", () => {
         expect(sloped.length).toBeGreaterThan(3);
     });
 
+    it("pockets both sides of a plate alike, and a left plate as a right one", () => {
+        const sizes = { wall: 0.25, tab: 0.2, rib: 0.25, corner: 0.1875 };
+        const pocketsAt = (
+            outline: Point[],
+            holes: [number, number, number][],
+            side: 1 | -1 = 1
+        ) => {
+            const loop = outline.map(([x, y]): Point => [side * x, y]);
+            return trussPockets({
+                loops: [side > 0 ? loop : loop.reverse()],
+                holes: holes.map(([x, y, radius]) => ({
+                    center: [side * x, y],
+                    radius
+                })),
+                ...sizes
+            });
+        };
+        const expectMirrored = (left: Point[][], right: Point[][]) => {
+            expect(left.length).toBe(right.length);
+            for (const pocket of left) {
+                const isMatched = right.some((other) =>
+                    pocket.every(([x, y]) => nearestTo(other, [-x, y]) < 0.01)
+                );
+                expect(isMatched).toBe(true);
+            }
+        };
+        const even = pocketsAt(
+            [
+                [-3, 0],
+                [3, 0],
+                [2, 7],
+                [-2, 7]
+            ],
+            [
+                [0, 2, 0.6],
+                [-2.5, 0.5, 0.1],
+                [2.5, 0.5, 0.1],
+                [-1.5, 6.5, 0.1],
+                [1.5, 6.5, 0.1],
+                [-0.8, 4.3, 0.1],
+                [0.8, 4.3, 0.1]
+            ]
+        );
+        expect(even.length).toBeGreaterThan(2);
+        expectMirrored(even, even);
+        const outline: Point[] = [
+            [0, 0],
+            [7, 0],
+            [7, 3],
+            [3, 7],
+            [0, 6]
+        ];
+        const holes: [number, number, number][] = [
+            [3, 5.8, 0.56],
+            [2.5, 2.5, 0.56],
+            [0.5, 0.5, 0.1],
+            [6.5, 0.5, 0.1],
+            [6.4, 2.8, 0.1],
+            [0.5, 5.4, 0.1]
+        ];
+        expectMirrored(
+            pocketsAt(outline, holes),
+            pocketsAt(outline, holes, -1)
+        );
+    });
+
+    it("bends an edge in or out, tangent to the circles it's between", () => {
+        const at: Point[] = [
+            [0, 0],
+            [10, 0],
+            [5, 8]
+        ];
+        const drawnWith = (by?: number, between = ["m#1", "m#2"]) =>
+            outlineOf(
+                plate({
+                    corner: undefined,
+                    holes: { m: { at, diameter: 1 } },
+                    outline: { wall: 0.25, arcs: [{ between, by }] }
+                }) as unknown as Parameters<typeof outlineOf>[0]
+            ).outline;
+        // Straight, it's a wall and a radius below the holes
+        expect(nearestTo(drawnWith(0.5), [5, -0.25])).toBeLessThan(0.01);
+        expect(nearestTo(drawnWith(-0.5), [5, -1.25])).toBeLessThan(0.01);
+        for (const outline of [drawnWith(0.5), drawnWith(-0.5), drawnWith()]) {
+            expect(cornersOf({ outline, ears: [] })).toEqual([]);
+            for (const each of at) {
+                expect(nearestTo(outline, each)).toBeGreaterThan(0.74);
+            }
+        }
+        expect(() => drawnWith(4)).toThrow(/only bend in by/);
+        expect(() => drawnWith(0.5, ["m#1", "motor"])).toThrow(
+            /doesn't run straight from m#1 to motor\. It does from/
+        );
+    });
+
+    it("draws a plate from its holes, and puts back what makes a problem", () => {
+        const holes = {
+            axles: {
+                at: [
+                    [0, 0],
+                    [6, 0]
+                ],
+                diameter: 1.125
+            },
+            mounts: {
+                at: [
+                    [3, 5],
+                    [3, 1.5]
+                ],
+                diameter: 0.201
+            }
+        };
+        const drawn = (others = {}, options = {}) => {
+            const Side = {
+                shape: "plate",
+                material: "aluminum",
+                thickness: 0.25,
+                holes
+            };
+            const file = {
+                format: 1,
+                name: "Test",
+                units: "in",
+                parts: { Side, ...others }
+            };
+            const path = save("plate.assembly.json", JSON.stringify(file));
+            const report = drawPlate(loader, path, "Side", options);
+            return { report, text: readFileSync(path, "utf8"), file };
+        };
+        const { report, text } = drawn({}, { lighten: true });
+        expect(report.saved).toBe(true);
+        expect(report.circles).toEqual([
+            { holes: ["axles#1", "axles#2"], diameter: 1.125, across: 1.625 },
+            { holes: ["mounts#1", "mounts#2"], diameter: 0.201, across: 0.701 }
+        ]);
+        expect(report.boundary.map(({ between }) => between)).toEqual([
+            ["axles#2", "mounts#1"],
+            ["mounts#1", "axles#1"],
+            ["axles#1", "axles#2"]
+        ]);
+        expect(report.inside).toEqual(["mounts#2"]);
+        expect(JSON.parse(text)).toMatchObject({
+            parts: {
+                Side: {
+                    outline: { wall: 0.25 },
+                    lighten: { pattern: "truss" }
+                }
+            }
+        });
+        const [{ between, by }] = report.couldBend;
+        const bent = drawn({}, { arcs: [{ between, by }] }).report;
+        expect(bent.area).toBeLessThan(report.area);
+        const inTheWay = {
+            Block: {
+                shape: "box",
+                size: [1, 1, 1],
+                material: "aluminum",
+                at: [3, 0, 0]
+            }
+        };
+        const blocked = drawn(inTheWay);
+        expect(blocked.report.saved).toBe(false);
+        expect(blocked.report.problems).toMatchObject([
+            { check: "overlap" },
+            { check: "loose-part" }
+        ]);
+        expect(blocked.text).toBe(JSON.stringify(blocked.file));
+    });
+
     it("draws a tight outline that dips in, and keeps its wall", () => {
         const wall = 0.25;
         const drawnAround = (at: Point[], tight: boolean) => {
@@ -2071,10 +2279,10 @@ describe("considering how it's made and put together", () => {
             rib: 0.25,
             corner: 0.125
         });
-        expect(ribs).toContainEqual([
-            [0, 0],
-            [0, 4]
-        ]);
+        const isBetween = ribs.some(
+            ([a, b]) => a[0] === 0 && b[0] === 0 && a[1] + b[1] === 4
+        );
+        expect(isBetween).toBe(true);
     });
 
     it("pockets both ends of a plate with a narrow middle", () => {

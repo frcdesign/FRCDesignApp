@@ -10,6 +10,7 @@ import {
     areaOf,
     cornersOf,
     flatsAround,
+    pocketedAs,
     ribbedOf,
     trussPockets,
     NEARLY_ROUND,
@@ -56,8 +57,6 @@ const WORTH_POCKETS = 0.15;
 const WORTH_GRAMS = 40;
 /** Grams in a cubic millimeter. */
 const ALUMINUM = 0.0027;
-/** What pockets usually leave, in millimeters: 1/4 in walls and ribs, 0.2 in around holes, and 3/16 in corners. */
-const POCKETED = { wall: 6.35, tab: 5.08, rib: 6.35, corner: 4.7625 };
 /** Printed gear teeth finer than this, in teeth for each inch across, break off. */
 const PRINTED_PITCH = 10;
 /** How many times its corner to try to blend a plate's links with, and how much of its size that can add. */
@@ -308,22 +307,13 @@ export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
                 }))
             );
             if (covered < joining * SPREAD) continue;
-            const tight = { ...entry.outline, tight: true as const };
-            const canBeTight =
-                !entry.outline.tight &&
-                !entry.outline.links &&
-                areaOf(outlineOf({ ...entry, outline: tight }).outline) <
-                    joining * SPREAD;
             findings.push({
                 check: "plate-size",
                 severity: "consideration",
                 parts: [id],
                 message: `${labelOf(id)} has a lot of plate between its holes.`,
                 fix: `Consider arms from one to the next. It covers ${size(covered)}, and joining them takes about ${size(joining)}.`,
-                inFile: "Give its outline links of only the holes next to each other",
-                ...(canBeTight && {
-                    changes: [changeTo(part, ["outline", "tight"], true)]
-                })
+                inFile: "Give its outline links of only the holes next to each other, or bend its long edges in with arcs"
             });
             continue;
         }
@@ -345,7 +335,10 @@ export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
             parts: [id],
             message: `${labelOf(id)} reaches well past its holes.`,
             fix: `Consider drawing its outline around them. It covers ${size(own)}, and they need about ${size(needed)}.`,
-            inFile: 'Give its outline as { "wall": 0.25, "tight": true }, or with links for the holes to join'
+            inFile: "assembly plate draws it, and says which edges could bend in",
+            changes: [
+                changeTo(part, ["outline"], { wall: pocketedAs(mm).wall })
+            ]
         });
     }
 }
@@ -479,14 +472,7 @@ export function checkPockets(assembly: Assembly, findings: Finding[]): void {
         );
         if (isMisshapen) continue;
         const { outline, cutouts } = edgeOf(plate);
-        const inUnits = (size: number) => Number((size / mm).toFixed(3));
-        const lighten = {
-            pattern: "truss",
-            wall: inUnits(POCKETED.wall),
-            tab: inUnits(POCKETED.tab),
-            rib: inUnits(POCKETED.rib),
-            corner: inUnits(POCKETED.corner)
-        };
+        const lighten = pocketedAs(mm);
         const whole = Math.abs(areaOf(outline));
         const saved =
             trussPockets(ribbedOf(plate, lighten, cutouts)).reduce(

@@ -12,18 +12,19 @@ elevator kit, with its chains and cables.
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 ```
 
-| Command                                            | Gives                                                                              |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `assembly check <file>`                            | The problems found, screws between each pair of parts, mass, and size in each pose |
-| `assembly fix <file>`                              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check  |
-| `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
-| `assembly bom <file>`                              | What to order, cut, print and make, counted                                        |
-| `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save              |
-| `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                    |
-| `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                     |
-| `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too    |
-| `assembly comment <file> <text>`                   | A comment of your own. `--on PART,PART` and `--type question` too                  |
-| `assembly listen <file> [--after TIME]`            | Waits until there's a comment for you to answer                                    |
+| Command                                            | Gives                                                                               |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `assembly check <file>`                            | The problems found, screws between each pair of parts, mass, and size in each pose  |
+| `assembly fix <file>`                              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check   |
+| `assembly plate <file> <plate>`                    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too |
+| `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too     |
+| `assembly bom <file>`                              | What to order, cut, print and make, counted                                         |
+| `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save               |
+| `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                     |
+| `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                      |
+| `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too     |
+| `assembly comment <file> <text>`                   | A comment of your own. `--on PART,PART` and `--type question` too                   |
+| `assembly listen <file> [--after TIME]`            | Waits until there's a comment for you to answer                                     |
 
 ## Working on one
 
@@ -300,8 +301,10 @@ Each entry in `parts` is one of:
 - **A shape to make**: `"shape"`, with a `material`, or for a tube, shaft or nut strip, `stock`, the part number of what it's
   cut from. `parts stock 2x1` lists it, prepunched tube included:
     - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
-      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. Add `"tight": true` to
-      have it dip in, in one long arc, wherever that leaves out much of the plate. It doesn't know what's beside the plate, so look at it after.
+      `{ "wall": 0.25 }`: a circle that much bigger around each, and straight lines that just touch the outermost ones. That's
+      right for most plates, and [`assembly plate`](#drawing-a-plate) does it. As a last step, for looks, `arcs` bends some of those lines:
+      `{ "wall": 0.25, "arcs": [{ "between": ["motor", "pivot"], "by": 0.5 }] }` goes in by 0.5, and `-0.5` would go out. Without `by`,
+      it goes in as far as fits. `"tight": true` bends in every line where that leaves out much of the plate.
       Where it has to go a way of its own, `links` pulls a string around each group
       instead, and joins them: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
       Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
@@ -341,7 +344,7 @@ Each entry in `parts` is one of:
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
 
 `"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
-with straight ribs from hole to hole and to its edge. They're where they hold the holes stiffest against each other, for a few pockets of about one size
+with straight ribs from hole to hole and to its edge, and on a big plate, some that meet between. They're where they hold the holes stiffest against each other, for a few pockets of about one size
 that a bit with the `corner` radius can cut. Say which holes they join, and why, when you show it. It keeps `wall` along its
 edges, and `tab` around its holes. It isn't a strength check, so say so. A big plate can have a pattern instead, with a `spacing`
 from rib to rib: `"squares"` on their corners, such as for a belly pan, or `"triangles"`. Where a truss leaves out a rib
@@ -360,6 +363,21 @@ clears each corner, such as `0.1875`.
 also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goes through both walls unless `through` is
 `false`. `tap` names a tapped hole's thread, such as `#10-32`. A plate's hole can have a `countersink` diameter, and a `wall` of its own,
 such as less around a small screw beside a bearing.
+
+### Drawing a plate
+
+Draw plates in this order, and show the person each step, since it's how they'd do it in CAD:
+
+1. Place its `holes` and `motors`, and leave its `outline` out.
+2. `parts assembly plate arm.assembly.json "Side Plate"` draws the circles and the lines. It answers with the size of circle around
+   each size of hole (`circles`), which two holes each line runs between (`boundary`), which holes no line touches (`inside`), and
+   its `area`. Ask if any hole on the edge could move in: that's what makes a plate smaller.
+3. `--lighten` pockets it too. Leave plastic and small plates whole.
+4. `couldBend` lists the lines that could be arcs, how far, and what each saves. Offer those, and don't pick them yourself. For one they want:
+   `--arc "motor,pivot"`, or `--arc "motor,pivot,0.5"` for how far in. Each time, give every arc it should have.
+
+It keeps the file as it was where the new outline would cause an error, such as when the plate would hit something, and `problems`
+says what. Then give it another `--wall`, or `links` around what's in the way.
 
 ## Placing parts
 

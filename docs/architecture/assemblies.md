@@ -86,6 +86,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **A truss's ribs are searched for, not trained.** A search tries ribs for the layout that's stiffest between holes, for
   pockets of a fair size, so each rib has a reason a student can be told. What it's compared by is a frame pinned at its
   joints, which leads to triangles. It isn't a strength check.
+- **A plate is drawn as a person draws one**: its holes, a circle around each, then lines that touch them. Arcs in place of
+  lines are an optional last step, so nothing adds them unless asked. `assembly plate` answers with each step, for a student to follow.
+- **A pocket's sides are straight, and touch the circles around holes**, unless that would take much of the pocket, as beside
+  a bearing. It's the plate's outline from the inside.
+- **A plate that's the same on both sides gets pockets that are**, and a left plate gets its right one's. The search
+  starts from one way around, so neither depends on which hand it is. Only a long arm's ribs, which go back and forth, don't match.
 - **A tight outline doesn't look at what's around the plate**, only at its holes, so the same plate is the same shape
   wherever it's used.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as

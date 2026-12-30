@@ -2,7 +2,7 @@ import { PartsError } from "../library.ts";
 import type { PartEntry } from "./file.ts";
 import { footprint, type Point } from "./footprint.ts";
 import { layOutRibs } from "./ribs.ts";
-import { tightAround } from "./tight.ts";
+import { bentAround, type Disc, tightAround } from "./tight.ts";
 
 export type { Point };
 
@@ -49,15 +49,10 @@ export function holesOf({ holes }: Pick<Plate, "holes">): PlateHole[] {
 
 const drawn = new WeakMap<object, Drawn>();
 
-/** A plate's outline, drawn around its holes where the file leaves it to them. */
-export function outlineOf(plate: Plate): Drawn {
-    const { outline } = plate;
-    if (Array.isArray(outline)) return { outline, windows: [] };
-    const known = drawn.get(plate);
-    if (known) return known;
-    const { wall, links } = outline;
+/** What a plate's outline goes around: its holes, and its bosses. */
+function aroundOf(plate: Plate): PlateHole[] {
     // It has all of a boss under it, and little more
-    const holes = holesOf({
+    return holesOf({
         holes: {
             ...plate.holes,
             ...Object.fromEntries(
@@ -70,6 +65,29 @@ export function outlineOf(plate: Plate): Drawn {
             )
         }
     });
+}
+
+/** The circle around each hole that its outline touches, with the hole's own radius. */
+export function discsOf(
+    plate: Plate
+): (Disc & { name: string; hole: number })[] {
+    const wall = Array.isArray(plate.outline) ? 0 : plate.outline.wall;
+    return aroundOf(plate).map(({ name, at, radius, wall: own = wall }) => ({
+        name,
+        at,
+        hole: radius,
+        radius: radius + own
+    }));
+}
+
+/** A plate's outline, drawn around its holes where the file leaves it to them. */
+export function outlineOf(plate: Plate): Drawn {
+    const { outline } = plate;
+    if (Array.isArray(outline)) return { outline, windows: [] };
+    const known = drawn.get(plate);
+    if (known) return known;
+    const { wall, links } = outline;
+    const holes = aroundOf(plate);
     const isIn = (name: string, each: PlateHole) =>
         each.name === name || each.name.startsWith(`${name}#`);
     const named = (link: readonly (string | [number, number, number])[]) =>
@@ -99,11 +117,20 @@ export function outlineOf(plate: Plate): Drawn {
             `no link of its outline has its hole ${missed.name}`
         );
     }
-    if (outline.tight) {
-        const discs = groups
-            .flat()
-            .map((hole) => ({ at: hole.at, radius: reach(hole) }));
-        const tight = { outline: tightAround(discs, wall), windows: [] };
+    if (outline.tight || outline.arcs) {
+        const discs = groups.flat().map(
+            (hole): Disc => ({
+                name: hole.name,
+                at: hole.at,
+                radius: reach(hole)
+            })
+        );
+        const tight = {
+            outline: outline.arcs
+                ? bentAround(discs, wall, outline.arcs)
+                : tightAround(discs, wall),
+            windows: []
+        };
         drawn.set(plate, tight);
         return tight;
     }
@@ -883,6 +910,21 @@ export interface Ribbed {
     named?: [Point, Point][];
 }
 
+/** What pockets usually leave, in millimeters: 1/4 in walls and ribs, 0.2 in around holes, and 3/16 in corners. */
+const POCKETED = { wall: 6.35, tab: 5.08, rib: 6.35, corner: 4.7625 };
+
+/** How a plate is usually pocketed, in units this many millimeters long. */
+export function pocketedAs(mm: number) {
+    const inUnits = (size: number) => Number((size / mm).toFixed(3));
+    return {
+        pattern: "truss" as const,
+        wall: inUnits(POCKETED.wall),
+        tab: inUnits(POCKETED.tab),
+        rib: inUnits(POCKETED.rib),
+        corner: inUnits(POCKETED.corner)
+    };
+}
+
 /** What pockets a plate leaves room for: its edges, and what's around its holes and under its motors. */
 export function ribbedOf(
     plate: Plate,
@@ -1033,6 +1075,11 @@ export function squarePockets(plate: Ribbed & { spacing: number }): Point[][] {
 
 /** Pockets smaller than this many times their corner's square aren't worth cutting. */
 const SMALL_POCKET = 10;
+/** How near something is to being the same on both sides to be drawn so. */
+const MIRRORED = 1e-2;
+/** How much of a pocket straight sides can take, for each bump and for all of them. */
+const STRAIGHTER = 0.12;
+const STRAIGHTEST = 0.25;
 /** An arc that turns this far, in degrees, has a middle for ribs to meet at. */
 const TURNS = 10;
 /** An arc given as points can turn this far at each, in degrees. */
@@ -1042,8 +1089,11 @@ const LONG_LINE = 4;
 
 /** Somewhere in a plate that a rib can end. */
 export interface Connection {
-    /** A circle is a hole, or an arc by its center. A midpoint is an arc's own, where its center is no place for a rib. */
-    kind: "circle" | "midpoint" | "line";
+    /**
+     * A circle is a hole, or an arc by its center. A midpoint is an arc's own, where its center is no place for a rib. A
+     * free one is in open plate, where only ribs meet.
+     */
+    kind: "circle" | "midpoint" | "line" | "free";
     at: Point;
     radius: number;
     /** The ends of a line, which a rib can meet square anywhere between. */
@@ -1193,15 +1243,29 @@ export function trussOf(plate: Ribbed): {
     ribs: [Point, Point][];
     pockets: Point[][];
 } {
-    const ribs = layOutRibs(plate).map(([from, to]): [Point, Point] => [
+    // Turned one way, so that a left plate's are a right one's mirrored
+    const { turned, back } = turnedAlike(plate);
+    const ribs = layOutRibs(turned).map(([from, to]): [Point, Point] => [
         from.at,
         to.at
     ]);
     const pockets = between(
-        plate,
-        ribs.map(([from, to]) => strapped(from, to, plate.rib / 2))
+        turned,
+        ribs.map(([from, to]) => strapped(from, to, plate.rib / 2)),
+        (loops) => straightenedAlike(loops, middlesOf(turned.loops[0]))
     ).filter((pocket) => areaOf(pocket) > SMALL_POCKET * plate.corner ** 2);
-    return { ribs, pockets };
+    // A hole's own middle, without what turning it rounded off
+    const endOf = (at: Point) => {
+        const end = back(at);
+        const hole = plate.holes.find(
+            ({ center }) => distance(center, end) < SAME
+        );
+        return hole?.center ?? end;
+    };
+    return {
+        ribs: ribs.map(([from, to]) => [endOf(from), endOf(to)]),
+        pockets: pockets.map((pocket) => leftward(pocket.map(back)))
+    };
 }
 
 /**
@@ -1217,7 +1281,8 @@ function between(
         corner,
         tabs = holes.map(({ center, radius }) => coarse(center, radius + tab))
     }: Ribbed,
-    ribs: readonly Point[][]
+    ribs: readonly Point[][],
+    shaped = (loops: Point[][]) => loops
 ): Point[][] {
     const [outline, ...cutouts] = loops;
     const walls = loops.flatMap((loop) =>
@@ -1225,12 +1290,230 @@ function between(
     );
     const others = [...ribs, ...tabs].map((shape) => grown(shape, corner));
     // Where the middle of the bit can go
-    return union([...walls, ...others])
+    const middles = union([...walls, ...others])
         .filter((loop) => {
             const inside = (each: readonly Point[]) => isInside(each, loop[0]);
             return areaOf(loop) < 0 && inside(outline) && !cutouts.some(inside);
         })
-        .map((loop) => swept([...loop].reverse(), corner));
+        .map((loop) => [...loop].reverse());
+    return shaped(middles).map((loop) => swept(loop, corner));
+}
+
+/**
+ * A pocket with straight sides that just touch the circles around holes, as a plate's outline does, instead of a bump at
+ * each. One that would take too much of the pocket stays, as a bearing's does.
+ */
+function straightened(loop: Point[], mirrors: readonly Mirror[]): Point[] {
+    const most = areaOf(loop) * (1 - STRAIGHTEST);
+    let left = loop;
+    for (;;) {
+        const now = areaOf(left);
+        const next = bumpsOf(left)
+            .flatMap((bump) => {
+                const [best] = linesBy(left, bump)
+                    .flatMap((line) => {
+                        const lines = mirrors.reduce(
+                            (all, mirror) => [
+                                ...all,
+                                ...all.map(([a, b]): [Point, Point] => [
+                                    mirror(b),
+                                    mirror(a)
+                                ])
+                            ],
+                            [line]
+                        );
+                        // Where the second no longer cuts anything, the first already did
+                        const cut = lines.reduce<Point[] | undefined>(
+                            (rest, each) =>
+                                rest &&
+                                (rest.every(
+                                    (at) => leftOf(each, at) > -SAME / 10
+                                )
+                                    ? rest
+                                    : cutAlong(rest, each)),
+                            left
+                        );
+                        return cut && cut !== left
+                            ? [{ cut, size: areaOf(cut) }]
+                            : [];
+                    })
+                    .sort((a, b) => b.size - a.size);
+                return best ? [best] : [];
+            })
+            .sort((a, b) => b.size - a.size)[0];
+        if (!next || next.size < most || next.size < now * (1 - STRAIGHTER)) {
+            return left;
+        }
+        left = next.cut;
+    }
+}
+
+type Mirror = (at: Point) => Point;
+
+/** A plate mirrored so that most of it is always to the same side, and how to get back from there. */
+function turnedAlike(plate: Ribbed): { turned: Ribbed; back: Mirror } {
+    const { loops, holes, named } = plate;
+    const mirrors = middlesOf(loops[0]).filter((mirror, axis) => {
+        const lean = (at: Point, size: number) =>
+            size * (at[axis] - mirror(at)[axis]) ** 3;
+        const sides = loops.flatMap(sidesOf);
+        const [low, high] = boxOf(loops[0]).slice(2 * axis);
+        const all =
+            sides.reduce(
+                (sum, side) => sum + lean(along(side, 0.5), distance(...side)),
+                0
+            ) +
+            holes.reduce(
+                (sum, { center, radius }) => sum + lean(center, radius),
+                0
+            );
+        return all < -1e-6 * (high - low) ** 4;
+    });
+    const back: Mirror = (at) =>
+        mirrors.reduce((moved, mirror) => mirror(moved), at);
+    // Exactly the same from either side, as what's least by a hair can decide where a rib goes
+    const there = (at: Point) =>
+        back(at).map((value) => Number(value.toFixed(6))) as Point;
+    const firstOf = (loop: readonly Point[]) =>
+        loop.reduce(
+            (first, [x, y], i) =>
+                x - loop[first][0] < -SAME ||
+                (x - loop[first][0] < SAME && y < loop[first][1])
+                    ? i
+                    : first,
+            0
+        );
+    const isFlipped = mirrors.length === 1;
+    return {
+        back,
+        turned: {
+            ...plate,
+            loops: loops.map((loop) => {
+                const moved = loop.map(there);
+                if (isFlipped) moved.reverse();
+                const first = firstOf(moved);
+                return [...moved.slice(first), ...moved.slice(0, first)];
+            }),
+            holes: holes
+                .map((hole) => ({ ...hole, center: there(hole.center) }))
+                .sort(
+                    ({ center: a }, { center: b }) =>
+                        Math.round((a[0] - b[0]) / SAME) || a[1] - b[1]
+                ),
+            named: named?.map(([from, to]) => [there(from), there(to)])
+        }
+    };
+}
+
+/** Across the middle of a plate, and up it. */
+function middlesOf(outline: readonly Point[]): Mirror[] {
+    const [left, right, low, high] = boxOf(outline);
+    return [([x, y]) => [left + right - x, y], ([x, y]) => [x, low + high - y]];
+}
+
+/** Pockets with straight sides. Those that mirror each other, or themselves, still do. */
+function straightenedAlike(
+    loops: readonly Point[][],
+    mirrors: readonly Mirror[]
+): Point[][] {
+    const done: { loop: Point[]; shaped: Point[] }[] = [];
+    for (const loop of loops) {
+        const isLike = (other: readonly Point[], mirror: Mirror) =>
+            Math.abs(areaOf(other) - areaOf(loop)) < MIRRORED &&
+            loop.every((at) => nearestTo(other, mirror(at)) < MIRRORED);
+        const [twin] = done.flatMap((each) =>
+            mirrors
+                .filter((mirror) => isLike(each.loop, mirror))
+                .map((mirror) => each.shaped.map(mirror).reverse())
+        );
+        const own = mirrors.filter((mirror) => isLike(loop, mirror));
+        done.push({ loop, shaped: twin ?? straightened(loop, own) });
+    }
+    return done.map(({ shaped }) => shaped);
+}
+
+/** Each run of a loop's points where it bulges in, by their indexes. */
+function bumpsOf(loop: readonly Point[]): number[][] {
+    const isIn = loop.map((b, i) => {
+        const [a, c] = [loop.at(i - 1)!, loop[(i + 1) % loop.length]];
+        return turnAt(a, b, c) < -1e-3;
+    });
+    const start = isIn.indexOf(false);
+    const bumps: number[][] = [];
+    for (let k = 0; k < loop.length; k++) {
+        const i = (start + k) % loop.length;
+        if (!isIn[i]) continue;
+        if (k && isIn.at(i - 1)) bumps.at(-1)!.push(i);
+        else bumps.push([i]);
+    }
+    return bumps;
+}
+
+/** Lines that touch a bump: along each of its sides, and to each other point that bulges in. */
+function linesBy(
+    loop: readonly Point[],
+    bump: readonly number[]
+): [Point, Point][] {
+    const sides = [bump[0] - 1, ...bump].map((i): [Point, Point] => [
+        loop.at(i)!,
+        loop[(i + 1) % loop.length]
+    ]);
+    const others = bumpsOf(loop)
+        .filter((each) => each[0] !== bump[0])
+        .flat();
+    const between = bump.flatMap((i) =>
+        others.flatMap((j): [Point, Point][] => [
+            [loop[i], loop[j]],
+            [loop[j], loop[i]]
+        ])
+    );
+    const own = bump.map((i) => loop[i]);
+    return [...sides, ...between].filter(
+        ([a, b]) =>
+            distance(a, b) > SAME &&
+            own.every((point) => leftOf([a, b], point) < SAME)
+    );
+}
+
+/** The largest piece of a loop to the left of a line. */
+function cutAlong(
+    loop: readonly Point[],
+    line: [Point, Point]
+): Point[] | undefined {
+    const far = loop.map((point) => leftOf(line, point));
+    const isKept = far.map((each) => each > -SAME / 10);
+    const start = isKept.indexOf(false);
+    if (start < 0) return undefined;
+    const pieces: Point[][] = [];
+    for (let k = 0; k < loop.length; k++) {
+        const i = (start + k) % loop.length;
+        const j = (i + 1) % loop.length;
+        if (isKept[i]) pieces.at(-1)!.push(loop[i]);
+        if (isKept[i] === isKept[j]) continue;
+        const at = along(
+            [loop[i], loop[j]],
+            Math.max(0, Math.min(1, far[i] / (far[i] - far[j])))
+        );
+        if (isKept[j]) pieces.push([at]);
+        else pieces.at(-1)!.push(at);
+    }
+    // Something else still bulges past the line, and closing along it would go through that
+    if (pieces.some((piece) => areaOf(piece) < -(SAME ** 2))) return undefined;
+    const [largest] = pieces.sort((a, b) => areaOf(b) - areaOf(a));
+    if (!largest) return undefined;
+    return largest.filter(
+        (point, i) => distance(point, largest.at(i - 1)!) > SAME
+    );
+}
+
+function leftOf([a, b]: [Point, Point], [x, y]: Point): number {
+    const cross = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+    return cross / distance(a, b);
+}
+
+/** How far a path turns left at its second point, as a sine. */
+function turnAt(a: Point, b: Point, c: Point): number {
+    return leftOf([a, b], c) / distance(b, c);
 }
 
 /** A convex shape with this much more all around it. */

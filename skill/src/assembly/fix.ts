@@ -113,7 +113,7 @@ function checked(loader: Loader, path: string): Report | undefined {
     }
 }
 
-function nameOf({ check, parts, pose, inFile }: Finding): string {
+export function nameOf({ check, parts, pose, inFile }: Finding): string {
     // Those have no parts to tell them apart by
     const own = check === "accept" ? inFile : undefined;
     return JSON.stringify([check, parts, pose, own]);
@@ -129,7 +129,10 @@ function told({ path, at, to, finding }: Edit): Fixed {
 }
 
 /** A file's text with only these fields changed. */
-function changed(text: string, edits: readonly Edit[]): string {
+export function changed(
+    text: string,
+    edits: readonly Pick<Edit, "at" | "to">[]
+): string {
     // From the end of a list, so that taking one out doesn't move the rest
     const inOrder = [...edits].sort(
         (a, b) => Number(b.at.at(-1)) - Number(a.at.at(-1)) || 0

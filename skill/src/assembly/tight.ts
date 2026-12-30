@@ -1,9 +1,17 @@
+import { PartsError } from "../library.ts";
 import type { Point } from "./footprint.ts";
 
 /** Something round that a plate goes around, with what it leaves around it. */
 export interface Disc {
     at: Point;
     radius: number;
+    name?: string;
+}
+
+/** A straight part of the edge to bend: in by this much, or out where it's less than 0. As deep as fits, if it doesn't say. */
+export interface EdgeArc {
+    between: readonly [string, string];
+    by?: number;
 }
 
 /** Shorter than any edge a plate has, in the file's units. */
@@ -23,7 +31,172 @@ const NECK_OF_SPAN = 1 / 8;
  * one long arc, tangent to what it goes between, as if a big ball were pushed in from outside.
  */
 export function tightAround(all: readonly Disc[], wall: number): Point[] {
-    const discs = all.filter(
+    const discs = outermost(all);
+    const straight = pulledAround(discs);
+    if (!straight.length) return arc(discs[0], 0, 2 * Math.PI);
+    const edge = isEven(discs)
+        ? evenly(discs, straight, wall)
+        : deepest(discs, straight, wall);
+    return drawn(discs, edge);
+}
+
+/** A string pulled around round things, with only these parts of it bent. Each arc is tangent to what it goes between. */
+export function bentAround(
+    all: readonly Disc[],
+    wall: number,
+    arcs: readonly EdgeArc[]
+): Point[] {
+    const discs = outermost(all);
+    const straight = pulledAround(discs);
+    let edge = straight;
+    for (const { between, by } of arcs) {
+        const i = straight.findIndex(({ from, to }) => {
+            const ends = [discs[from].name, discs[to].name];
+            return between.every((name) => ends.includes(name));
+        });
+        const label = between.join(" to ");
+        if (i < 0) {
+            const edges = straight.map(({ from, to }) =>
+                [discs[from].name, discs[to].name].join(" to ")
+            );
+            throw new PartsError(
+                `its edge doesn't run straight from ${label}. It does from ${edges.join(", ")}`
+            );
+        }
+        const bent = bend(discs, straight, i, wall, by);
+        if (!bent) {
+            const most = deepestDip(discs, straight, i, wall);
+            throw new PartsError(
+                by !== undefined && by < 0
+                    ? `its edge from ${label} can't bend out that far`
+                    : most
+                      ? `its edge from ${label} can only bend in by ${Math.floor(most.depth * 1000) / 1000}`
+                      : `its edge from ${label} has no room to bend in`
+            );
+        }
+        edge = edge.with(i, bent);
+    }
+    return drawn(discs, edge);
+}
+
+/** The straight parts of a string pulled around round things, and how far each could bend in, if at all. */
+export function edgesAround(
+    all: readonly Disc[],
+    wall: number
+): { between: [string, string]; length: number; deepest?: number }[] {
+    const discs = outermost(all);
+    const straight = pulledAround(discs);
+    return straight.map(({ from, to }, i) => {
+        const [a, b] = [discs[from], discs[to]];
+        return {
+            between: [a.name ?? "", b.name ?? ""],
+            length: Math.sqrt(
+                Math.max(0, apart(a.at, b.at) ** 2 - (a.radius - b.radius) ** 2)
+            ),
+            deepest: deepestDip(discs, straight, i, wall)?.depth
+        };
+    });
+}
+
+function deepestDip(
+    discs: readonly Disc[],
+    straight: readonly Stretch[],
+    i: number,
+    wall: number
+): { dip: Stretch; depth: number } | undefined {
+    return ARCS.flatMap((share) => {
+        const dip = dipIn(discs, straight[i], share);
+        if (!dip || !isWide(discs, straight.with(i, dip), i, wall)) return [];
+        return [{ dip, depth: depthOf(discs, dip) }];
+    }).at(-1);
+}
+
+/** The arc that goes this far in or out of a straight edge, if there's one that fits. */
+function bend(
+    discs: readonly Disc[],
+    straight: readonly Stretch[],
+    i: number,
+    wall: number,
+    by?: number
+): Stretch | undefined {
+    if (by === undefined) return deepestDip(discs, straight, i, wall)?.dip;
+    const isOut = by < 0;
+    const { from, to } = straight[i];
+    const span = apart(discs[from].at, discs[to].at);
+    const at = (share: number) =>
+        isOut
+            ? bulgeOut(discs, straight[i], span * share)
+            : dipIn(discs, straight[i], share);
+    let [flat, round] = [1000, isOut ? 0.5 : ARCS.at(-1)!];
+    for (let k = 0; k < 50; k++) {
+        const middle = Math.sqrt(flat * round);
+        const found = at(middle);
+        if (found && depthOf(discs, found) < Math.abs(by)) flat = middle;
+        else round = middle;
+    }
+    const found = at(flat);
+    if (!found || depthOf(discs, found) < Math.abs(by) * 0.99) return undefined;
+    if (!isOut) {
+        return isWide(discs, straight.with(i, found), i, wall)
+            ? found
+            : undefined;
+    }
+    // Where it touches each has to be on the edge still
+    const before = turned(straight.at(i - 1)!.meets, straight[i].leaves);
+    const after = turned(
+        straight[i].meets,
+        straight[(i + 1) % straight.length].leaves
+    );
+    const fits =
+        turned(found.leaves, straight[i].leaves) <= before + 1e-9 &&
+        turned(straight[i].meets, found.meets) <= after + 1e-9;
+    return fits ? found : undefined;
+}
+
+/** An edge that bulges out along a big circle around both of what it goes between. */
+function bulgeOut(
+    discs: readonly Disc[],
+    { from, to }: Stretch,
+    radius: number
+): Stretch | undefined {
+    const [a, b] = [discs[from], discs[to]];
+    const [own, other] = [radius - a.radius, radius - b.radius];
+    const size = apart(a.at, b.at);
+    const lean = (own ** 2 + size ** 2 - other ** 2) / (2 * own * size);
+    if (own <= 0 || other <= 0 || Math.abs(lean) > 1) return undefined;
+    const along = Math.atan2(b.at[1] - a.at[1], b.at[0] - a.at[0]);
+    // Its middle is on the plate's side, to the left
+    const way = along + Math.acos(lean);
+    const center: Point = [
+        a.at[0] + own * Math.cos(way),
+        a.at[1] + own * Math.sin(way)
+    ];
+    const out = ({ at }: Disc) =>
+        Math.atan2(at[1] - center[1], at[0] - center[0]);
+    const [leaves, meets] = [out(a), out(b)];
+    const between = arc({ at: center, radius }, leaves, meets).slice(1, -1);
+    return { from, to, leaves, meets, between };
+}
+
+/** How far a stretch goes from the straight line that touches both of its ends. */
+function depthOf(discs: readonly Disc[], { from, to, between }: Stretch) {
+    const way = tangent(discs[from], discs[to]);
+    const { at, radius } = discs[from];
+    return Math.max(
+        0,
+        ...between.map(([x, y]) =>
+            Math.abs(
+                (x - at[0]) * Math.cos(way) +
+                    (y - at[1]) * Math.sin(way) -
+                    radius
+            )
+        )
+    );
+}
+
+/** What isn't inside something else. */
+function outermost(all: readonly Disc[]): Disc[] {
+    return all.filter(
         (disc, i) =>
             !all.some(
                 (other, k) =>
@@ -32,17 +205,17 @@ export function tightAround(all: readonly Disc[], wall: number): Point[] {
                         other.radius + (k < i ? 1e-9 : -1e-9)
             )
     );
+}
+
+/** The straight parts of a string pulled around them, counterclockwise: none if there's only one. */
+function pulledAround(discs: readonly Disc[]): Stretch[] {
     const around = hullOrder(discs);
-    if (around.length < 2) return arc(discs[around[0]], 0, 2 * Math.PI);
-    const straight = around.map((from, i): Stretch => {
+    if (around.length < 2) return [];
+    return around.map((from, i) => {
         const to = around[(i + 1) % around.length];
         const way = tangent(discs[from], discs[to]);
         return { from, to, leaves: way, meets: way, between: [] };
     });
-    const edge = isEven(discs)
-        ? evenly(discs, straight, wall)
-        : deepest(discs, straight, wall);
-    return drawn(discs, edge);
 }
 
 /** Dips as deep as they can be, the one that leaves out the most first. */
