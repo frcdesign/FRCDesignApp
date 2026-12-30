@@ -1395,12 +1395,7 @@
       ]
     },
     "Falcon 1": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         2.30493,
         -1.2375,

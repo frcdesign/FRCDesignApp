@@ -40,11 +40,11 @@
         1,
         0,
         0
-    ],
-    "buy": {
+      ],
+      "buy": {
         "name": "60T 5mm HTD Belt, 9 mm wide",
         "vendor": "Any"
-    }
+      }
     },
     "12t 3mm GT2 500 Motor Pinion REV 21 1908": {
       "part": "pulleys/pulley",
@@ -256,11 +256,11 @@
         1,
         0,
         0
-    ],
-    "buy": {
+      ],
+      "buy": {
         "name": "60T 5mm HTD Belt, 9 mm wide",
         "vendor": "Any"
-    }
+      }
     },
     "1678 23 P 1003": {
       "step": "step/1678-23-P-1003.step",
@@ -1015,12 +1015,7 @@
       ]
     },
     "Falcon 1": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         11.3765,
         5.6519,
