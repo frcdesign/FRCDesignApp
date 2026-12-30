@@ -65,6 +65,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `robot pull <robot>`               | The files one is designed in, to change and publish               |
 | `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on      |
 | `robot comments <robot>`           | What the team asked on one, with any screenshots                  |
+| `robot comment <robot> <text>`     | Points something out on one, for the team to look at              |
 | `robot listen <robot>`             | Waits for the team's next comment on it, for you to answer        |
 | `robot diff <robot>`               | What changed between two of its versions                          |
 
@@ -106,6 +107,13 @@ sizes as measured, its reasons as guesses, and never as what `team` said.
 
 A team can write checks of its own, change ours and turn them off: read [references/checks.md](references/checks.md) before you
 touch one. That's the team's decision, never a way to make a finding go away.
+
+**Leave comments where they should look.** When you review a design, or make a guess while you design, put a comment on the part
+with `assembly comment`, or `robot comment` for one in Aster: what could go wrong, why, and how they could check. Then leave the
+decision to them. The reference says when, under Leaving your own.
+
+**Publish what you change on a robot in Aster as you go**, without asking each time. Its team is told, sees what changed, and can
+undo it. Only the first publish of a design, and merging a proposal, need a person to say so.
 
 ### Propose major work first
 

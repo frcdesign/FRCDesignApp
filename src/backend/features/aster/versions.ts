@@ -1,6 +1,8 @@
 /** A hosted robot's versions. Its row in `designs` always shows the newest. */
-import { and, count, desc, eq, type SQL, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, type SQL, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
+import type { Author } from "../../../../skill/src/assembly/comment.ts";
+import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { Db } from "../../db/client";
 import { type ApiError, handledError } from "../../lib/api-error";
 import {
@@ -25,9 +27,9 @@ export async function listVersions(
     db: Db,
     designId: string
 ): Promise<DesignVersion[]> {
-    const { number, name, note, createdAt } = designVersions;
+    const { number, name, note, createdAt, by, comments } = designVersions;
     const rows = await db
-        .select({ number, name, note, createdAt })
+        .select({ number, name, note, createdAt, by, comments })
         .from(designVersions)
         .where(eq(designVersions.designId, designId))
         .orderBy(desc(number));
@@ -38,13 +40,20 @@ function toVersion({
     number,
     name,
     note,
-    createdAt
-}: Pick<VersionRow, "number" | "name" | "note" | "createdAt">): DesignVersion {
+    createdAt,
+    by,
+    comments
+}: Pick<
+    VersionRow,
+    "number" | "name" | "note" | "createdAt" | "by" | "comments"
+>): DesignVersion {
     return {
         number,
         name: name ?? undefined,
         at: createdAt.toISOString(),
-        note: note ?? undefined
+        note: note ?? undefined,
+        by: by ?? undefined,
+        comments: comments ?? undefined
     };
 }
 
@@ -139,13 +148,35 @@ interface NewVersion {
     name: string | undefined;
     note?: string;
     userId: string;
+    by?: Author;
+    comments?: string[];
+    renames?: Rename[];
+}
+
+/** What was renamed after a version, in order. */
+export async function renamesSince(
+    db: Db,
+    designId: string,
+    number: number
+): Promise<Rename[]> {
+    const rows = await db
+        .select({ renames: designVersions.renames })
+        .from(designVersions)
+        .where(
+            and(
+                eq(designVersions.designId, designId),
+                gt(designVersions.number, number)
+            )
+        )
+        .orderBy(designVersions.number);
+    return rows.flatMap(({ renames }) => renames ?? []);
 }
 
 /** Makes the robot's newest version, and answers its number. */
 export async function addVersion(
     db: Db,
     designId: string,
-    { manifest, source, files, name, note, userId }: NewVersion
+    { userId, ...version }: NewVersion
 ): Promise<number> {
     const kept = await db
         .select({ value: count() })
@@ -168,13 +199,9 @@ export async function addVersion(
             .values({
                 designId,
                 number,
-                name,
-                note,
                 createdBy: userId,
                 createdAt,
-                manifest,
-                source,
-                files
+                ...version
             })
             .onConflictDoNothing()
             .returning({ number: designVersions.number }),
@@ -188,6 +215,25 @@ export async function addVersion(
     ]);
     if (!added.length) throw staleError(number);
     return number;
+}
+
+/** Keeps what's found to have been renamed with the newest version, so that restoring an earlier one takes it back. */
+export async function noteRenames(
+    db: Db,
+    designId: string,
+    renames: Rename[]
+): Promise<void> {
+    const newest = await findVersion(db, designId);
+    if (!newest) return;
+    await db
+        .update(designVersions)
+        .set({ renames: [...(newest.renames ?? []), ...renames] })
+        .where(
+            and(
+                eq(designVersions.designId, designId),
+                eq(designVersions.number, newest.number)
+            )
+        );
 }
 
 export async function nameVersion(

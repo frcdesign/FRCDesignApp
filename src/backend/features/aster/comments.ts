@@ -1,5 +1,6 @@
 /** What's said about hosted robots and the examples: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
-import { and, asc, count, eq, ne } from "drizzle-orm";
+import { and, asc, count, eq, isNotNull, ne } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
 import { HttpStatus } from "http-status-ts";
 import {
     type Author,
@@ -11,6 +12,11 @@ import {
     TEAMS_TO_RESOLVE
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Reply } from "../../../../skill/src/assembly/comment-schema.ts";
+import {
+    relinkAbout,
+    relinkExtras,
+    type Rename
+} from "../../../../skill/src/assembly/relink.ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import {
@@ -23,7 +29,8 @@ import { deleteWithPrefix } from "./files";
 import {
     designCommenters,
     designCommentMessages,
-    designComments
+    designComments,
+    designMethods
 } from "./schema";
 import { newestNumber } from "./versions";
 
@@ -170,7 +177,7 @@ export async function addComment(
             designId: design.id,
             file,
             status: "open",
-            type,
+            type: type ?? "auto",
             about,
             hasPicture: picture !== undefined
         }),
@@ -247,6 +254,84 @@ export async function workOn(db: Db, { id }: CommentRow): Promise<void> {
         )
         .returning({ id: designComments.id });
     if (!working.length) throw handledError(NOT_OPEN, HttpStatus.CONFLICT);
+}
+
+/** Points a robot's comments, and what links to its assemblies, at what's been renamed. */
+export async function relinkComments(
+    db: Db,
+    designId: string,
+    renames: readonly Rename[]
+): Promise<void> {
+    if (!renames.length) return;
+    const isOn = eq(designComments.designId, designId);
+    const [comments, replies] = await db.batch([
+        db.select().from(designComments).where(isOn),
+        db
+            .select({
+                id: designCommentMessages.id,
+                commentId: designCommentMessages.commentId,
+                extras: designCommentMessages.extras
+            })
+            .from(designCommentMessages)
+            .innerJoin(
+                designComments,
+                eq(designComments.id, designCommentMessages.commentId)
+            )
+            .where(and(isOn, isNotNull(designCommentMessages.extras)))
+    ]);
+    const writes: BatchItem<"sqlite">[] = [];
+    for (const { id, file: was, about: old } of comments) {
+        let [file, about] = [was, old];
+        const extras = new Map(
+            replies
+                .filter(({ commentId }) => commentId === id)
+                .map((reply) => [reply.id, reply.extras!])
+        );
+        const changed = new Set<number>();
+        for (const rename of renames) {
+            if (rename.file !== file) continue;
+            about = relinkAbout(about, rename) ?? about;
+            for (const [reply, each] of extras) {
+                const next = relinkExtras(each, rename);
+                if (!next) continue;
+                extras.set(reply, next);
+                changed.add(reply);
+            }
+            file = rename.toFile ?? file;
+        }
+        if (file !== was || about !== old) {
+            writes.push(
+                db
+                    .update(designComments)
+                    .set({ file, about })
+                    .where(eq(designComments.id, id))
+            );
+        }
+        for (const reply of changed) {
+            writes.push(
+                db
+                    .update(designCommentMessages)
+                    .set({ extras: extras.get(reply) })
+                    .where(eq(designCommentMessages.id, reply))
+            );
+        }
+    }
+    for (const { file, toFile } of renames) {
+        if (toFile === undefined) continue;
+        writes.push(
+            db
+                .update(designMethods)
+                .set({ file: toFile })
+                .where(
+                    and(
+                        eq(designMethods.designId, designId),
+                        eq(designMethods.file, file)
+                    )
+                )
+        );
+    }
+    const [first, ...rest] = writes;
+    if (first) await db.batch([first, ...rest]);
 }
 
 export async function openPicture(
