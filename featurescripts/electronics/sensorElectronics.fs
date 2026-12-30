@@ -88,6 +88,28 @@ export const buildColorSensor = function(context is Context, id is Id)
         buildRevSensor(context, id, 41.5, 16.8, [hull([[-2.45, 1.4, 1.4], [-2.45, -3.5, 1.8]])]);
     };
 
+/** REV's Magnetic Limit Switch, from its drawing. */
+export const buildMagneticLimitSwitch = function(context is Context, id is Id)
+    {
+        const TOP = 17;
+        buildRevSensor(context, id, 41.5, TOP, [circle([0, 0], 1.6)]);
+        // The ring round its light
+        buildPiece(context, id + "ring", STANDARD_COLORS[StandardColor.LIGHTER_BLACK], [[prism(Z_DIRECTION, TOP - 0.5, TOP + 0.02, [circle([0, 0], 4.9), circle([0, 0], 1.7)])]], millimeter);
+    };
+
+/** The magnet it senses, in its housing, from REV-31-1462.STEP: its face up. */
+export const buildLimitSwitchMagnet = function(context is Context, id is Id)
+    {
+        // Its middle is cut in round its screws' heads
+        const middle = [[-4.6, -4.5], [4.6, -4.5], [4.2, 0], [4.6, 4.5], [-4.6, 4.5], [-4.2, 0]];
+        buildPiece(context, id + "housing", BLACK, [[
+                    prism(Z_DIRECTION, 0, 1.9, [chamferedRectangle(11.3, 4.55, 2.2, 2.2)]),
+                    prism(Z_DIRECTION, 1, 3.5, [middle]),
+                    prism(Z_DIRECTION, 3, 6.1, [circle([0, 0], 8.9)])
+                ]], millimeter);
+        buildPiece(context, id + "magnet", STEEL_GRAY, [[prism(Z_DIRECTION, 4, 6.15, [circle([0, 0], 6)])], [prism(Z_DIRECTION, 5, 7, [circle([0, 0], 3)])]], millimeter);
+    };
+
 /** REV's 2m Distance Sensor: its length, height and holes from its product page, and the rest as the Color Sensor V3's. */
 export const buildRevDistanceSensor = function(context is Context, id is Id)
     {

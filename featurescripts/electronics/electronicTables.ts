@@ -16,7 +16,17 @@ import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { listedPartNumber } from "../core/lib/pages.ts";
-import { CANIVORE_LABEL, CANRANGE_LABEL, PIGEON_LABEL, THROUGH_BORE_LABEL } from "./lib/ctreArt.ts";
+import {
+    CANCODER_LABEL,
+    CANIVORE_LABEL,
+    CANRANGE_LABEL,
+    PIGEON_LABEL,
+    TALON_FXS_COVER,
+    TALON_FXS_LABEL,
+    TALON_FXS_PLATE,
+    TALON_FXS_SIDE,
+    THROUGH_BORE_LABEL
+} from "./lib/ctreArt.ts";
 import { LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
@@ -388,6 +398,39 @@ export const CONTROL_DEVICES: Device[] = [
         }
     },
     {
+        id: "TALON_FXS",
+        studio: "talonFxs",
+        tab: "Talon FXS",
+        name: "Talon FXS Motor Controller",
+        vendor: "WCP",
+        partNumber: "WCP-1692",
+        url: "https://wcproducts.com/products/wcp-1692",
+        builder: "buildTalonFxs",
+        material: "ALUMINUM",
+        color: "BLACK",
+        // CTRE's guide, with its mounting plate
+        mass: 0.3 * POUND,
+        role: "motor-controller",
+        terminals: [
+            { id: "positive", name: "Power +", at: [-24.384, -10.16, 27.14], out: [-1, 0, 0] },
+            { id: "negative", name: "Power -", at: [-24.384, 10.16, 27.14], out: [-1, 0, 0] },
+            { id: "motorA", name: "Motor phase A", at: [3.556, 10.16, 27.14], out: [0, 1, 0] },
+            { id: "motorB", name: "Motor phase B", at: [3.556, 0, 27.14], out: [0, 1, 0] },
+            { id: "motorC", name: "Motor phase C", at: [3.556, -10.16, 27.14], out: [0, -1, 0] },
+            { id: "canHigh", name: "CAN H", at: [-32.004, 3.81, 23.57], out: [-1, 0, 0] },
+            { id: "canLow", name: "CAN L", at: [-32.004, -3.81, 23.57], out: [-1, 0, 0] }
+        ],
+        wireRoom: [{ name: "power", from: [-38.9 - BEND, -14, 21], to: [-38.9, 14, 33] }],
+        holes: { spec: clearance(5.334, "#10"), at: [[-50.8, 0], [50.8, 0]], from: 0, length: 3.2004 },
+        decals: {
+            label: { art: TALON_FXS_LABEL, on: { origin: [0, 0, 24.7904], across: [0, -1, 0], out: [0, 0, 1] }, touching: [5, 12] },
+            cover: { art: TALON_FXS_COVER, on: { origin: [0, 0, 26.543], across: [0, -1, 0], out: [0, 0, 1] } },
+            side: { art: TALON_FXS_SIDE, on: { origin: [0, 18.0594, 0], across: [-1, 0, 0], out: [0, 1, 0] } },
+            frontPlate: { art: TALON_FXS_PLATE, on: { origin: [43.4, 0, 3.2004], across: [0, 1, 0], out: [0, 0, 1] } },
+            backPlate: { art: TALON_FXS_PLATE, on: { origin: [-43.4, 0, 3.2004], across: [0, -1, 0], out: [0, 0, 1] } }
+        }
+    },
+    {
         id: "MINI_POWER_MODULE",
         studio: "miniPowerModule",
         tab: "Mini Power Module",
@@ -638,6 +681,56 @@ export const SENSORS: Device[] = [
         // Between its hex pockets
         holes: { spec: clearance(4.978, "#10"), at: [[25.4, 0]], from: 4.763, length: 4.763 },
         decals: { label: { art: THROUGH_BORE_LABEL, on: { origin: [0, 12.7, 7.938], across: [-1, 0, 0], out: [0, 1, 0] } } }
+    },
+    {
+        id: "CANCODER",
+        studio: "canCoder",
+        tab: "CANcoder",
+        name: "CANcoder Magnetic Encoder",
+        vendor: "WCP",
+        partNumber: "WCP-1484",
+        url: "https://wcproducts.com/products/wcp-1484",
+        builder: "buildCanCoder",
+        // CTRE's guide
+        material: "ABS",
+        color: "WHITE",
+        // WCP's store, with its wires and magnet
+        mass: 0.07 * POUND,
+        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, -18.6, 4.9], out: [0, -1, 0] }],
+        // Its screws' heads are inside it
+        holes: { spec: clearance(2.642, "#3"), at: [[-6.452, -3.713], [6.452, 3.713]], from: 0, length: 3.2 },
+        decals: { label: { art: CANCODER_LABEL, on: 12.87 } }
+    },
+    {
+        id: "MAGNETIC_LIMIT_SWITCH",
+        studio: "magneticLimitSwitch",
+        tab: "Magnetic Limit Switch",
+        name: "Magnetic Limit Switch",
+        vendor: "REV",
+        partNumber: "REV-31-1462",
+        url: "https://www.revrobotics.com/rev-31-1462/",
+        builder: "buildMagneticLimitSwitch",
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: the Color Sensor V3's, whose housing it shares
+        mass: 0.007,
+        terminals: [{ id: "plug", name: "Power, ground and signal", at: [11.05, 0, 9.5], out: [1, 0, 0] }],
+        holes: { spec: clearance(3.4, "M3"), at: [[-16, 0], [16, 0]], from: 0, length: 3 }
+    },
+    {
+        id: "LIMIT_SWITCH_MAGNET",
+        studio: "limitSwitchMagnet",
+        tab: "Limit Switch Magnet",
+        name: "Magnetic Limit Switch Magnet",
+        vendor: "REV",
+        partNumber: "REV-31-1462",
+        url: "https://www.revrobotics.com/rev-31-1462/",
+        builder: "buildLimitSwitchMagnet",
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: estimated from its volume
+        mass: 0.0014,
+        holes: { spec: clearance(3.4, "M3"), at: [[-8, 0], [8, 0]], from: 0, length: 1.9 }
     },
     ...breakBeam(5, "2168", 500, 12.5),
     ...breakBeam(3, "2167", 250, 11.5),
