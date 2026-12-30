@@ -176,7 +176,7 @@ function drawnAs(
             .filter((name) => !onEdge.has(name)),
         area: round(area),
         couldBend,
-        pocketed: cut && `${Math.round((100 * cut) / area)}%`
+        pocketed: cut ? `${Math.round((100 * cut) / area)}%` : undefined
     };
 }
 

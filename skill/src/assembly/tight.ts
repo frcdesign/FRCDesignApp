@@ -10,7 +10,7 @@ export interface Disc {
 
 /** A straight part of the edge to bend: in by this much, or out where it's less than 0. As deep as fits, if it doesn't say. */
 export interface EdgeArc {
-    between: readonly [string, string];
+    between: [string, string];
     by?: number;
 }
 
