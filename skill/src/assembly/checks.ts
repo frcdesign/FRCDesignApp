@@ -84,6 +84,7 @@ import { checkMotors, motorScrewsIn } from "./motors.ts";
 import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
+import { checkLookalikes } from "./lookalikes.ts";
 import { checkSymmetry } from "./symmetry.ts";
 import { Power, powerReport } from "./power.ts";
 import { checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
@@ -197,6 +198,7 @@ export function check(whole: Assembly): Report {
     checkPrintedGearboxes(worlds, findings);
     checkPockets(assembly, findings);
     checkSymmetry(assembly, worlds, file.units, findings);
+    checkLookalikes(assembly, file.units, findings);
     checkPocketed(worlds, findings);
     checkStandoffs(fastened, turning, findings);
     settleOthers(assembly, worlds, turning, settled);

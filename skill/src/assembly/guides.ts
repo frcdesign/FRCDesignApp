@@ -244,12 +244,14 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "print-teeth": "prints",
     "through-screw": "simple",
     "thin-jackshaft": "arm-drives",
+    lookalike: "symmetry",
     "loose-plug": "tubes",
     "tube-plug": "tubes",
     "uneven-pair": "symmetry",
     "uneven-sides": "symmetry",
     "upright-electronics": "electronics",
-    "wire-room": "electronics"
+    "wire-room": "electronics",
+    "wrong-way": "symmetry"
 };
 
 export function guideFor(check: CheckId): GuideId | undefined {

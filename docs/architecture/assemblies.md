@@ -153,5 +153,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   that accepts a single copy still means the same.
 - **Spacers are filled by a command, not worked out as the file loads.** Their lengths stay in the file, so it says what to
   cut, and a changed gear shows up as a gap rather than quietly changing a part that's already made.
+- **Built parts are kept on disk between commands**, since building them is most of what a check takes. They're in the
+  computer's own cache folder and can be lost: another version of the plugin starts over, and what can't be read is
+  built again. A kept part must check just as a new one does.
+- **Lookalikes are looked for within one assembly.** Each is put together from its own parts, and across a whole robot
+  nearly every spacer is close to some other.
 - **Symmetry is only asked about where it nearly holds.** What's far off is taken to be meant, since a motor or an encoder is
   often on one side, and a hint about each would hide the real mistakes.
