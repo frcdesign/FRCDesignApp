@@ -58,7 +58,9 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         event.type === EventType.ASTER_EDIT ||
         event.type === EventType.ASTER_COMPARE ||
         event.type === EventType.ASTER_PROPOSAL ||
-        event.type === EventType.ASTER_MERGE
+        event.type === EventType.ASTER_MERGE ||
+        event.type === EventType.ASTER_LOOKUP ||
+        event.type === EventType.ASTER_METHOD
     ) {
         return [AppFeature.ASTER];
     }

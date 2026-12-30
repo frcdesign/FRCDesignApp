@@ -14,6 +14,7 @@ import {
     type PartMesh,
     tappedHoles
 } from "../../../fs/src/cli/part-mesh.ts";
+import { stepFile } from "../../../fs/src/cli/part-step.ts";
 import { byPartNumber } from "../find.ts";
 import { buildPart, partEvaluator } from "../get.ts";
 import {
@@ -37,6 +38,7 @@ import {
     frame,
     inverse,
     turnedAbout,
+    scale,
     type Vec3,
     within,
     WORLD
@@ -76,6 +78,7 @@ import {
     MM_IN,
     blankOf
 } from "./shapes.ts";
+import { readable } from "./step-file.ts";
 import { length } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -115,6 +118,15 @@ export interface Model {
     taps: { at: Frame; thread: string }[];
     /** Without, its loader only measures. */
     drawn?: Drawn;
+    /** Only where its loader exports. */
+    exact?: Exact;
+}
+
+/** A part's exact surfaces, as STEP files of a solid each. */
+export interface Exact {
+    solids: string[];
+    /** `#rrggbb`, where the files don't say themselves. */
+    color?: string;
 }
 
 /** How a part looks, which takes longer to make than what a check needs. */
@@ -190,15 +202,19 @@ export interface Assembly {
     isLeftOut: (part: Part, pose: string) => boolean;
     /** Where they are with entries moved this far, and nothing else. */
     placedAt: (amounts: Record<string, number>) => Frame[];
+    /** The same, taking along what follows them and their linkages. None where a linkage can't go. */
+    movedTo: (amounts: Record<string, number>) => Frame[] | undefined;
     motion: Motion;
     /** What puts each of `parts` where it is, wherever the assembly has moved to. */
     places: Place[];
     positionIn: (pose: string) => Position;
+    /** Where each of `assemblies` is in a pose. */
+    placedAssemblies: (pose: string) => Frame[];
 }
 
 /** An assembly as it's built, without the game pieces shown in it. */
 export function withoutPieces(assembly: Assembly): Assembly {
-    const { parts, places, placed, placedAt } = assembly;
+    const { parts, places, placed, placedAt, movedTo } = assembly;
     const isKept = parts.map((part) => !isGamePiece(part));
     if (isKept.every(Boolean)) return assembly;
     const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
@@ -207,7 +223,11 @@ export function withoutPieces(assembly: Assembly): Assembly {
         parts: kept(parts),
         places: kept(places),
         placed: (pose) => kept(placed(pose)),
-        placedAt: (amounts) => kept(placedAt(amounts))
+        placedAt: (amounts) => kept(placedAt(amounts)),
+        movedTo: (amounts) => {
+            const frames = movedTo(amounts);
+            return frames && kept(frames);
+        }
     };
 }
 
@@ -245,19 +265,23 @@ const MATERIALS: Record<string, { density: number; color: Color }> = {
 const UNKNOWN_COLOR: Color = [0.69, 0.72, 0.78, 1];
 const LB = 453.59237;
 
+type LibraryEntry = Extract<PartEntry, { part?: string; partNumber?: string }>;
+
 /** What a library part's connectors are for, by which it can be mounted. */
 const MAIN = "main";
 
 interface LoaderOptions {
     /** Off, its parts can be checked but not shown, and load faster. */
     isDrawn?: boolean;
+    /** Whether it keeps each part's exact surfaces, which few need. */
+    isExact?: boolean;
 }
 
-/** Loads assemblies, keeping each part built for the next time one is read. */
 function letGo({ geometry }: Model): void {
     if (geometry instanceof LateGeometry) geometry.letGo();
 }
 
+/** Loads assemblies, keeping each part built for the next time one is read. */
 export class Loader {
     private readonly models = new Map<string, Model>();
     /** Those the assembly being loaded is made of. */
@@ -272,12 +296,14 @@ export class Loader {
     /** What the last try built. */
     private tried = new Set<Model>();
     private readonly measuredLater = new WeakSet<Solids>();
+    private readonly isExact: boolean;
 
     constructor(
         private readonly library: PartLibrary,
-        { isDrawn = true }: LoaderOptions = {}
+        { isDrawn = true, isExact = false }: LoaderOptions = {}
     ) {
         this.isDrawn = isDrawn;
+        this.isExact = isExact;
         this.evaluator = partEvaluator(library);
         this.operations = new Operations(this.evaluator);
     }
@@ -475,10 +501,27 @@ export class Loader {
                         movers.map(({ id }) => amounts[id] ?? 0)
                     )
                 ),
+            movedTo: (amounts) => {
+                const { position, isThere } = mechanism.moveTo(amounts);
+                return isThere ? framesAt(position) : undefined;
+            },
             motion,
             places,
-            positionIn
+            positionIn,
+            placedAssemblies: (pose) =>
+                assemblies.map(
+                    ({ id }) => framesOf(held.get(id)![0], positionIn(pose))[0]
+                )
         };
+    }
+
+    /** A library part, or nothing where its choices don't make one. */
+    modelOf(entry: LibraryEntry): Model | undefined {
+        try {
+            return this.libraryPart(entry.part!, entry);
+        } catch {
+            return undefined;
+        }
     }
 
     private read(
@@ -609,10 +652,7 @@ export class Loader {
         );
     }
 
-    private libraryPart(
-        id: string,
-        entry: Extract<PartEntry, { part?: string; partNumber?: string }>
-    ): Model {
+    private libraryPart(id: string, entry: LibraryEntry): Model {
         const { library } = this;
         const fromNumber =
             entry.partNumber === undefined || entry.part !== undefined
@@ -681,6 +721,13 @@ export class Loader {
                         })),
                         drawn: this.isDrawn
                             ? drawnAs(meshPart(model))
+                            : undefined,
+                        exact: this.isExact
+                            ? {
+                                  solids: [
+                                      new TextDecoder().decode(stepFile(model))
+                                  ]
+                              }
                             : undefined
                     };
                 } finally {
@@ -877,7 +924,7 @@ export class Loader {
             try {
                 let handles: number[];
                 try {
-                    handles = solids.fromStep(text);
+                    handles = solids.fromStep(readable(text));
                 } catch (error) {
                     throw new PartsError(
                         `${id}: ${entry.step} can't be read: ${String(error)}`
@@ -938,10 +985,11 @@ export class Loader {
                 `${id}: no density for ${material}. There are: ${Object.keys(MATERIALS).join(", ")}. For another, leave material out and give massLb or massKg`
             );
         }
-        const volume = handles.reduce(
-            (sum, handle) => sum + solids.volume(handle).volume,
-            0
-        );
+        const volume = () =>
+            handles.reduce(
+                (sum, handle) => sum + solids.volume(handle).volume,
+                0
+            );
         const looks: Color = color
             ? ([1, 3, 5]
                   .map((at) => parseInt(color.slice(at, at + 2), 16) / 255)
@@ -950,20 +998,46 @@ export class Loader {
               ? known.color
               : UNKNOWN_COLOR;
         const isMetal = known && known.density > 2500;
+        const isLater = this.isTrying && this.isDrawn;
+        const geometry = isLater ? undefined : geometryOf(solids, handles);
         const drawn = this.isDrawn
-            ? drawnAs(meshSolids(solids, handles, looks, isMetal ? 0.55 : 0))
+            ? drawnAs(
+                  meshSolids(
+                      solids,
+                      handles,
+                      looks,
+                      isMetal ? 0.55 : 0,
+                      geometry?.bounds.map((each) => scale(each, 1 / 1000)) as
+                          | [Vec3, Vec3]
+                          | undefined
+                  )
+              )
             : undefined;
-        const isLater = this.isTrying && drawn?.mesh !== undefined;
         if (isLater) this.measuredLater.add(solids);
         return {
             material,
-            massGrams: known ? volume * known.density * 1000 : undefined,
-            geometry: isLater
-                ? new LateGeometry(solids, handles, drawn.mesh!.bounds)
-                : geometryOf(solids, handles),
-            drawn
+            massGrams: known ? volume() * known.density * 1000 : undefined,
+            geometry:
+                geometry ??
+                new LateGeometry(solids, handles, drawn!.mesh!.bounds),
+            drawn,
+            exact: this.isExact
+                ? {
+                      solids: handles.map((handle) => solids.step(handle)),
+                      color: hexOf(looks)
+                  }
+                : undefined
         };
     }
+}
+
+function hexOf(color: Color): string {
+    const channels = color.slice(0, 3).map((each) =>
+        Math.round(each * 255)
+            .toString(16)
+            .padStart(2, "0")
+    );
+    return `#${channels.join("")}`;
 }
 
 /** The middle of each end of what a feature made, along its length. */

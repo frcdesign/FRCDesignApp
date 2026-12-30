@@ -1,7 +1,7 @@
 import type { Part } from "./load.ts";
 import type { RunPart } from "./runs.ts";
 import type { Fastened } from "./fastened.ts";
-import { dot, scale, sub, type Vec3 } from "./frames.ts";
+import { add, dot, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
@@ -163,6 +163,40 @@ export function shaftsInBearings(worlds: readonly World[]): [World, World][] {
 export function isShaft({ part }: World): boolean {
     const { entry } = part.entry;
     return "shape" in entry && entry.shape === "shaft";
+}
+
+/** The parts of some sets that turn with a shaft, and how far along it each is. */
+export function turnedBy(
+    shaft: World,
+    worlds: readonly World[],
+    sets: RegExp
+): { part: Part; at: number }[] {
+    const { origin, z } = shaft.at;
+    const long = shaft.part.model.geometry.bounds[1][2];
+    return worlds.flatMap((world) => {
+        const {
+            model,
+            entry: { entry }
+        } = world.part;
+        const made = "shape" in entry ? `${entry.shape}s/` : "";
+        if (!sets.test(model.part ?? made)) return [];
+        const at = besideAxis(
+            {
+                radius: 0,
+                start: world.at.origin,
+                end: add(world.at.origin, world.at.z)
+            },
+            origin,
+            z
+        );
+        if (!at || at.offset > 0.5 || at.to < 0 || at.from > long) return [];
+        // One with a round bore turns on a bearing, not with the shaft
+        const isLoose = world.holes.some((hole) => {
+            const beside = besideAxis(hole, origin, z);
+            return beside !== undefined && beside.offset < 0.5;
+        });
+        return isLoose ? [] : [{ part: world.part, at: at.from }];
+    });
 }
 
 /** Whether a shaft goes through a part: a bearing's bore can be hex, so its own axis tells. */

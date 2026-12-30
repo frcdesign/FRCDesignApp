@@ -19,6 +19,8 @@ export interface Drill {
     origin: Vec3;
     axis: Vec3;
     radius: number;
+    /** Any point on its seam. A hole's is there too, as a cut's is: brepkit can hang joining what touches one with another. */
+    seam: Vec3;
     from: number;
     to: number;
 }
@@ -107,7 +109,8 @@ export function punched(brep: Brep, drills: readonly Drill[]): Punched | undefin
             made.left.push(index);
             return;
         }
-        const x = perpendicular(drill.axis);
+        const out = sub(drill.seam, drill.origin);
+        const x = unit(sub(out, scale(drill.axis, dot(out, drill.axis))));
         const rims = crossed.map(({ at, face: { plane, face: flat } }) => {
             const center = add(drill.origin, scale(drill.axis, at));
             const id = vertex++;
@@ -132,7 +135,7 @@ export function punched(brep: Brep, drills: readonly Drill[]): Punched | undefin
                 innerWires: [],
                 reversed: true,
                 surfaceType: "cylinder",
-                surfaceParams: { origin: drill.origin, axis: drill.axis, radius: drill.radius, refDir: x } as { origin: Vec3; axis: Vec3; radius: number }
+                surfaceParams: { origin: drill.origin, axis: drill.axis, radius: drill.radius, refDir: perpendicular(drill.axis) } as { origin: Vec3; axis: Vec3; radius: number }
             };
             faces.push({ face: round, box: around({ ...drill, from: start.at, to: end.at }) });
             made.rounds.push(index);

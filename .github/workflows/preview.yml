@@ -104,6 +104,7 @@ jobs:
               if: steps.resources.outputs.fresh == 'true'
               run: |
                   $WRANGLER d1 export DB --env staging --remote --output staging.sql -y
+                  npx tsx scripts/environments/copyable-dump.ts staging.sql
                   $WRANGLER d1 execute DB --remote --file staging.sql -y -c wrangler.preview-migrations.jsonc
                   $WRANGLER d1 execute DB --remote --file scripts/environments/strip-staging.sql -y \
                       -c wrangler.preview-migrations.jsonc

@@ -465,6 +465,27 @@ errors.
   Assembly's FeatureScript parts rely on all of these
   ([auto-assembly.md](./architecture/auto-assembly.md)).
 
+## STEP files
+
+- **A Part Studio's export** is AP242, written by ST-Developer. Lengths are in
+  meters. A part's name is its `PRODUCT`'s, its solid is in an
+  `ADVANCED_BREP_SHAPE_REPRESENTATION` tied to the product's own by a
+  `SHAPE_REPRESENTATION_RELATIONSHIP`, and there's no material or part number —
+  _observed_ in the vendors' files kept in `featurescripts/`.
+- **An assembly's export** is AP242, written by HOOPS Exchange, in millimeters and
+  degrees, all _observed_ in two whole robots' exports. Other programs' differ in each of these:
+    - Every `PRODUCT` is named `0`. A part's name is on its
+      `NEXT_ASSEMBLY_USAGE_OCCURRENCE`, with ` <1>` after it, and on its solids.
+    - A part used once isn't a product: its solid is in the assembly's own
+      representation.
+    - A part of several bodies is several solids, named `NAME`, `NAME_1` and so on.
+    - An `ITEM_DEFINED_TRANSFORMATION` gives the assembly's place first and the
+      part's second, the reverse of other programs'.
+    - A cone's angle is in degrees, as the file's units say.
+    - Part numbers, materials and mates aren't in it.
+- **Importing a STEP assembly** makes an assembly of it, with the subassemblies
+  and names in the file — _unverified_. `assembly export` relies on it.
+
 ## Selection messages
 
 What the panel's window messages say about what's picked, in `SELECTION` and

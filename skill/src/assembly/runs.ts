@@ -68,6 +68,8 @@ export interface RunPart extends Part {
     /** The parts it's around, in the file's order. */
     around: Around[];
     band: Band;
+    /** Only a belt's or chain's: each of `around`, in the run's own plane. */
+    pulleys?: Pulley[];
     /** Of its pitch line, in millimeters. */
     length: number;
     /** Only a constant force spring's. */
@@ -115,20 +117,26 @@ function beltWidthOf(around: Around): number {
     return BELT_WIDTHS[wide ?? ""] ?? 15;
 }
 
+/** How many teeth a pulley or sprocket has. None for an idler. */
+export function teethOf(around: Around): number | undefined {
+    const { choices } = around.part.model;
+    const teeth = printedPulley(around)?.teeth ?? choices?.teeth;
+    const [, count] = /^T?(\d+)/.exec(`${teeth ?? ""}`) ?? [];
+    return count ? Number(count) : undefined;
+}
+
 function radiusOf(
     around: Around,
     band: Band,
     size: BeltSize
 ): number | undefined {
-    const { model, entry } = around.part;
-    const teeth = printedPulley(around)?.teeth ?? model.choices?.teeth;
-    const [, count] = /^T?(\d+)/.exec(`${teeth ?? ""}`) ?? [];
+    const count = teethOf(around);
     if (count) {
         return size.startsWith("#")
-            ? band.pitch / 2 / Math.sin(Math.PI / Number(count))
-            : (Number(count) * band.pitch) / (2 * Math.PI);
+            ? band.pitch / 2 / Math.sin(Math.PI / count)
+            : (count * band.pitch) / (2 * Math.PI);
     }
-    const { entry: made, units } = entry;
+    const { entry: made, units } = around.part.entry;
     if (!("shape" in made) || made.shape !== "cylinder") return undefined;
     return (made.diameter / 2) * MM_IN[units] + band.inside;
 }
@@ -260,6 +268,7 @@ export function runParts(
                     run,
                     around,
                     band,
+                    pulleys,
                     length: needed
                 }
             ];
@@ -551,6 +560,51 @@ export function checkTensioners(
             parts: [inline.part.id, id],
             message: `${labelOf(inline.part.id)} is near the middle of ${labelOf(id)}.`,
             fix: "Consider putting it near one end, on the side where it moves away from that sprocket. It goes along with the chain, and can't go around a sprocket."
+        });
+    }
+}
+
+/**
+ * How many teeth of a loaded pulley a belt should be on. Gates asks for 6, and takes a fifth off what it carries for each
+ * fewer, but a 12 tooth one on a motor never has more than 5.
+ */
+const LEAST_TEETH = 5;
+/** The least of its small sprocket a chain has to go around, in degrees, as Tsubaki asks. */
+const LEAST_WRAP = 120;
+
+/** Belts and chains that are on too few of a small pulley's teeth, so they skip under load. */
+export function checkWrap(assembly: Assembly, findings: Finding[]): void {
+    for (const { id, entry, run, around, pulleys } of assembly.runs) {
+        // Around more, which way it bends at each isn't known
+        if (pulleys?.length !== 2 || !around.every(teethOf)) continue;
+        // One that presses on it puts it further around
+        const isPressed =
+            run.tensioner !== undefined &&
+            !partsNamed(assembly, entry.folder + run.tensioner).some((part) =>
+                part.model.part?.startsWith("tensioners/")
+            );
+        if (isPressed) continue;
+        const [small, big] =
+            pulleys[0].radius <= pulleys[1].radius ? [0, 1] : [1, 0];
+        const [from, to] = [pulleys[small], pulleys[big]];
+        const apart = Math.hypot(
+            to.center[0] - from.center[0],
+            to.center[1] - from.center[1]
+        );
+        const lean = Math.asin(Math.min(1, (to.radius - from.radius) / apart));
+        const wrap = 180 - (2 * lean * 180) / Math.PI;
+        const teeth = Math.floor((teethOf(around[small])! * wrap) / 360);
+        const isChain = run.type === "chain";
+        if (isChain ? wrap >= LEAST_WRAP - 0.5 : teeth >= LEAST_TEETH) continue;
+        const own = around[small].part.id;
+        findings.push({
+            check: "run-wrap",
+            severity: "consideration",
+            parts: [id, own],
+            message: `${labelOf(id)} is on only ${teeth} ${teeth === 1 ? "tooth" : "teeth"} of ${labelOf(own)}.`,
+            fix: isChain
+                ? `Consider moving them further apart, a smaller reduction, or an idler that pushes the chain further around. It goes ${Math.round(wrap)}° around, and ${LEAST_WRAP}° or more keeps it from skipping.`
+                : `Consider a larger pulley there, or moving them further apart. A belt on fewer than ${LEAST_TEETH} teeth skips more easily.`
         });
     }
 }

@@ -8,7 +8,7 @@ import {
 import * as z from "zod";
 import { AgentList } from "../../features/agents/components/agent-list";
 import { ConnectAgent } from "../../features/agents/components/connect-agent";
-import { useNeedsSignIn } from "../../features/auth/access-level";
+import { useNeedsIdentity } from "../../features/auth/access-level";
 import { SignInNotice } from "../../features/aster/components/sign-in-notice";
 import { parseSearch } from "../../lib/search-params";
 import { m } from "../../paraglide/messages";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/aster/connect")({
 
 function ConnectPage(): ReactNode {
     const { key, name } = Route.useSearch();
-    const needsSignIn = useNeedsSignIn();
+    const needsSignIn = useNeedsIdentity();
     const shownName = name?.trim().slice(0, MAX_AGENT_NAME_LENGTH);
     if (needsSignIn) return <SignInNotice title={m.asterSignIn()} isPage />;
     return (

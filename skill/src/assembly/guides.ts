@@ -16,8 +16,10 @@ export type GuideId =
     | "outside-frame"
     | "plates"
     | "prints"
+    | "ratios"
     | "sensing"
     | "simple"
+    | "symmetry"
     | "tubes";
 
 export const GUIDES: Record<GuideId, Guide> = {
@@ -31,8 +33,12 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Clamp a pivot tube, its spacers and the arm's plates together with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off.",
             "Drive a wide arm on both sides, or by one stiff shaft across. A thin one winds up and bends over a long span.",
             "Put the biggest reduction last, so what's before it carries less. Chain suits it, with a way to take up its slack.",
+            "A short chain can do without a tensioner if its sprockets are spaced for a whole, even number of links. Work that out before cutting the plates, as nothing takes up its wear.",
+            "Two flanged bearings side by side on one standoff, flanges outward, make an idler for small chain from parts you already have.",
+            "On an arm that extends, put a joint's motor on the stage the joint is on, at its far end. The weight stays low, and the chain stays the same length.",
             "To tighten a chain or belt, slide an idler along slots in both plates. Push it at both ends, each with a screw through a short piece of nut strip on the plate's inside, so it can't tilt.",
             "Put a tensioner that's part of the chain near one end of it, where a tool gets to it, and never where it would meet a sprocket.",
+            "Where two motors share a belt, put an idler between them that presses it back. It goes further around each pulley, so it slips less.",
             "Make an idler about twice as wide as its chain, so that the chain stays on when something shifts.",
             "Gear it for the speed it needs. Too much gearing is slow, and harder to push back when it's hit.",
             "Give it solid stops at each end of its travel, on the robot's structure rather than something soft, such as a bumper.",
@@ -47,7 +53,8 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Where there's no room behind the plate for a nut, tap the plate. Bearing hats you buy or print work too.",
             "A thin bearing with no flange needs an edge on each side. Put screws with washers over its outer ring on one, and a spacer against its inner ring on the other.",
             "A short shaft between two plates bolted together needs nothing more: each plate traps its own bearing.",
-            "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate."
+            "Plates far apart outside the frame get hit and spread, so hold each bearing there to its own plate.",
+            "Put a gear, sprocket or pulley between its shaft's two bearings. Hung out past them, it's a lever: twice as far out as they are apart, the nearest bearing takes three times the load."
         ]
     },
     electronics: {
@@ -109,12 +116,14 @@ export const GUIDES: Record<GuideId, Guide> = {
         title: "Drawing a plate",
         points: [
             "Place every hole it needs first: bearings, motors, spacers and what mounts it. Only then draw its outline.",
-            "Draw the outline as a string pulled around all of those holes, with the same wall around each. Let it dip in only to clear something, or where a whole side has nothing in it.",
+            "Then draw a larger circle around each, the same size for every hole of one size.",
+            "Then join the outermost circles with straight lines that just touch them. Where a hole ends up too near a line, give it a circle too, and draw the line again around that.",
+            "That's all most plates need. `assembly plate` does it, and says which holes are on the edge.",
             "Go around the whole of a motor in one circle, and run straight lines from it that just touch the circle. Don't pull the edge around its screws. Do the same for anything else that's round, such as a collar.",
             "Join holes that are far apart with arms, rather than one sheet over everything between them.",
             "Give a plate only what it has to hold. One that reaches over to something else may be better as two, or not there at all.",
             "Then push the holes closer together. Turn the motor, fold the gears back over each other, and share spacers. A smaller plate is lighter, stiffer and easier to fit.",
-            "Where it has to dip in, do it once, in a long arc. Several small dips look lumpy, and are weaker.",
+            "Last, and only if you want to, bend a long line into an arc that still just touches both of its circles. It's mostly for looks, and saves a little weight. One long arc looks better than several small dips.",
             "Round every corner on the edge, and where an arc meets a circle or a straight edge, make them tangent.",
             "Leave no sharp points or thin hooks, which cut hands. End each in a round nub.",
             "Make two plates that do the same job the same plate, even if one has holes it doesn't use.",
@@ -123,8 +132,12 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Pocket a gearbox's plates, and any other aluminum ones that aren't small.",
             "Leave plastic plates whole. Pockets save little there, and make them bend far more.",
             "Run at least two ribs, from different sides, to each hole that isn't at the edge. On one rib, it bends with every load.",
-            "Run ribs from hole to hole, or to the middle of an arc on the edge. Where that middle is somewhere odd, end one halfway along the arc, or square to a straight edge. Ribs that meet at a point with nothing there look wrong.",
-            "Keep ribs short. Join what's next to each other, and don't cross a plate with one long rib.",
+            "Run ribs from hole to hole, or to the middle of an arc on the edge.",
+            "Don't make up a point for a rib to end at, in open plate or along an edge, unless there's no hole near. A long, narrow arm needs some along its edges, for ribs that go back and forth.",
+            "Give pockets straight sides that just touch the circles around holes, as the outline does, and one size of round corner. A side that wraps around each screw looks lumpy.",
+            "Make triangles. A pocket with four sides leans over when it's pushed on, and one with three can't.",
+            "Ask what each rib holds still. A truss's are placed so that no two holes move much against each other when one is pushed on, so take away any that wouldn't change that.",
+            "Cut what's outside the holes before you pocket what's inside. It saves more weight, for less strength.",
             "Go by how the ribs look first, and the load second. Each rib divides two pockets. One too close to a wall or another rib only leaves a solid patch between them, so leave it out. Leave nothing much bigger than the rest.",
             "Run a belly pan's edges square to the frame, and cut square notches for the swerve modules.",
             "Only a big plate needs a pattern, such as squares on their corners for a belly pan, ribs side by side, or arcs around a shooter's pivot. Give each hole a round tab no bigger than its screw needs."
@@ -142,6 +155,18 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Use metal gears and pulleys where the load is high, such as in a claw that squeezes hard, and wheels with a hex bore on hex shaft.",
             "Printed gears need big teeth, such as 10 DP, an adapter, and more width than metal ones.",
             "Printed hubs in the ends of a tube, on bearings, make a roller that turns on a shaft that doesn't."
+        ]
+    },
+    ratios: {
+        title: "Choosing a gear ratio",
+        points: [
+            "Gearing trades speed for strength. Twice the reduction holds twice as much, and takes twice as long to move.",
+            "Start with how long the move should take, then see if the motor can hold the weight at that ratio. If it can't do both, it needs another motor or less weight, not another ratio.",
+            "Work out the weight where it's hardest to hold: for an arm, straight out to its side.",
+            "A motor that pushes without turning makes only heat. Keep what it takes to hold still well under what it could give, or let a spring or counterweight take the load.",
+            "Plan for well under the free speed, and leave plenty of strength over what holding takes, since speeding up and friction need some too.",
+            "Split a big reduction into stages. One small pulley or sprocket beside a huge one has few teeth doing the work, and they skip.",
+            "Try the numbers yourself: multiply driven teeth over driving teeth for each stage."
         ]
     },
     sensing: {
@@ -163,6 +188,17 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Give each part only the material that what it holds needs.",
             "Put what's heavy low and near the middle, motors and the battery first. A belt or chain can reach what has to be high or far out.",
             "Weight that moves costs the most. On an arm or a lift, it needs more motor as well."
+        ]
+    },
+    symmetry: {
+        title: "Making both sides the same",
+        points: [
+            "Most mechanisms do the same thing on both sides, so start from the middle and mirror what you put on one side.",
+            "Plates that are the same are quicker to draw and cut, and one spare fits either side.",
+            "A plate that's nearly the same both ways around will be put in the wrong way around. Make it fully the same, or so different that it only goes in one way.",
+            "What goes across between two sides, such as a shaft or a roller, binds if its holes don't line up.",
+            "Not everything should match. A motor, a gearbox or an encoder often goes on one side only. If its holes are in both plates, they can still be the same part.",
+            "Where one side has to differ, know why, so that you can tell a choice from a mistake."
         ]
     },
     tubes: {
@@ -198,12 +234,15 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "plate-flimsy": "plates",
     "plate-rib": "plates",
     "nut-side": "fastening",
+    "run-wrap": "ratios",
+    "shaft-overhang": "bearings",
     "no-mechanism": "mechanisms",
     "paired-collars": "simple",
     "strip-thread": "fastening",
     "tapped-plate": "fastening",
     "tensioner-place": "arm-drives",
     "motor-bore": "motors",
+    "motor-load": "ratios",
     "motor-spacer": "prints",
     "print-bore": "prints",
     "print-flange": "prints",
@@ -213,6 +252,8 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "thin-jackshaft": "arm-drives",
     "loose-plug": "tubes",
     "tube-plug": "tubes",
+    "uneven-pair": "symmetry",
+    "uneven-sides": "symmetry",
     "upright-electronics": "electronics",
     "wire-room": "electronics"
 };

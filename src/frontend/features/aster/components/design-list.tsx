@@ -1,4 +1,5 @@
 import {
+    ActionIcon,
     Badge,
     Button,
     Card,
@@ -9,7 +10,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { PlusIcon, RobotIcon } from "@phosphor-icons/react";
+import { LightbulbIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { DesignSummary } from "@backend/features/aster/contract";
@@ -19,6 +20,7 @@ import {
     PageLoading,
     SectionNotice
 } from "../../../components/app-notice";
+import { useIsNarrow } from "../../../lib/layout";
 import {
     FontWeight,
     IconSize,
@@ -27,8 +29,10 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
-import { useNeedsSignIn } from "../../auth/access-level";
+import { useNeedsIdentity } from "../../auth/access-level";
+import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
+import { PROVEN_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useDesignsQuery } from "../queries";
 import { SignInNotice } from "./sign-in-notice";
@@ -37,7 +41,7 @@ const PICTURE_HEIGHT = 200;
 
 /** Your teams' robots, then the examples, then everyone's public ones. Signed out, only the examples. */
 export function DesignList(): ReactNode {
-    const needsSignIn = useNeedsSignIn();
+    const needsSignIn = useNeedsIdentity();
     const designsQuery = useDesignsQuery();
     const teamsQuery = useTeamContextQuery();
     if (designsQuery.isPending || (teamsQuery.isPending && !needsSignIn)) {
@@ -60,21 +64,39 @@ export function DesignList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.asterYours()}</Title>
-                    {teams.length > 0 && mine.length > 0 && newRobot}
+                    {!needsSignIn && (
+                        <Group gap="xs">
+                            <MethodsButton />
+                            {mine.length > 0 && newRobot}
+                        </Group>
+                    )}
                 </Group>
                 {needsSignIn ? (
                     <SignInNotice title={m.asterSignIn()} />
-                ) : teams.length === 0 ? (
-                    <SectionNotice
-                        icon={<RobotIcon size={IconSize.SECTION} />}
-                        title={m.asterNoTeam()}
-                        description={m.asterNoTeamDescription()}
-                    />
                 ) : mine.length === 0 ? (
                     <SectionNotice
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.asterNoRobots()}
-                        action={newRobot}
+                        description={
+                            teams.length === 0
+                                ? m.asterNoTeamDescription()
+                                : undefined
+                        }
+                        action={
+                            teams.length === 0 ? (
+                                <Group gap="xs">
+                                    {newRobot}
+                                    <Button
+                                        variant="default"
+                                        onClick={openCreateTeam}
+                                    >
+                                        {m.teamCreate()}
+                                    </Button>
+                                </Group>
+                            ) : (
+                                newRobot
+                            )
+                        }
                     />
                 ) : (
                     <DesignCards designs={mine} isOwn />
@@ -93,6 +115,32 @@ export function DesignList(): ReactNode {
                 </Stack>
             )}
         </Stack>
+    );
+}
+
+function MethodsButton(): ReactNode {
+    const isNarrow = useIsNarrow();
+    // Its words would wrap the title beside it
+    if (isNarrow) {
+        return (
+            <ActionIcon
+                title={m.asterMethods()}
+                variant="default"
+                size="input-sm"
+                renderRoot={(others) => <Link to={PROVEN_URL} {...others} />}
+            >
+                <LightbulbIcon size={IconSize.CONTROL} />
+            </ActionIcon>
+        );
+    }
+    return (
+        <Button
+            variant="default"
+            leftSection={<LightbulbIcon />}
+            renderRoot={(others) => <Link to={PROVEN_URL} {...others} />}
+        >
+            {m.asterMethods()}
+        </Button>
     );
 }
 
@@ -124,7 +172,7 @@ interface DesignCardProps {
 
 function DesignCard(props: DesignCardProps): ReactNode {
     const { design, isPublicShown } = props;
-    const { id, name, team, published } = design;
+    const { id, name, team, record, published } = design;
     return (
         <Card
             c="inherit"
@@ -155,9 +203,16 @@ function DesignCard(props: DesignCardProps): ReactNode {
                 )}
             </Group>
             {team && <Text c={StatusColor.DIMMED}>{teamLabel(team)}</Text>}
-            <Text c={StatusColor.DIMMED}>
-                {published ? factsOf(published) : m.asterNotPublished()}
-            </Text>
+            {record && (
+                <Text c={StatusColor.DIMMED}>
+                    {m.asterSeasonOf({ season: String(record.season) })}
+                </Text>
+            )}
+            {(published || !record) && (
+                <Text c={StatusColor.DIMMED}>
+                    {published ? factsOf(published) : m.asterNotPublished()}
+                </Text>
+            )}
         </Card>
     );
 }

@@ -1,0 +1,20 @@
+Generated from customSpacer.fs by `fs gen` -- DO NOT EDIT
+
+Custom spacer
+=============
+A round spacer of any size.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Bore type: 1/2 in. hex | Round | 3/8 in. hex | SplineXS | SplineXL | MAXSpline | Falcon spline | Custom hex
+    Bore diameter
+    Hex width
+        "Across the hex's flats."
+    Fit: Free | Close | None | Custom
+    Clearance
+    Outside
+    Length
+    Snap-on gap
+        "An opening in its side, so it snaps onto a shaft."
+    Material: PLA | PETG | ABS | Onyx | Acetal | Aluminum
+    Color

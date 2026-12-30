@@ -99,11 +99,13 @@ export interface TeamFavoritesData {
     favoriteOrder: string[];
 }
 
-/** A team as FIRST lists it. */
+export const MAX_TEAM_NUMBER = 99_999;
+
+/** A team as FIRST lists it, or its number alone while it doesn't. */
 export interface FirstTeam {
     program: Program;
     number: number;
-    /** FIRST's short name, such as "The Cheesy Poofs". */
+    /** FIRST's short name, such as "The Cheesy Poofs"; empty for a team not listed. */
     name: string;
     city?: string;
     stateProvince?: string;
@@ -141,6 +143,8 @@ export interface MyTeam {
     id: string;
     first: FirstTeam;
     role: TeamRole;
+    /** Joined by a link or created the team, and so can leave it. */
+    isInvited: boolean;
     settings: TeamSettings;
 }
 
@@ -165,6 +169,45 @@ export interface TeamContextOut {
     chosen?: string;
     /** Set when the document belongs to a company; undefined for a personal one or none. */
     organization?: DocumentOrganization;
+}
+
+/** `POST /api/teams`: a team of its own, whose people are invited. */
+export interface CreateTeamIn {
+    first: { program: Program; number: number };
+}
+
+/** Someone who joined by a link. */
+export interface InvitedMember {
+    userId: string;
+    /** Undefined where it isn't known. */
+    name?: string;
+    role: TeamRole;
+    isYou: boolean;
+}
+
+/** `GET /api/teams/:teamId/members`: only those invited, since Onshape has the rest. */
+export interface TeamMembersOut {
+    members: InvitedMember[];
+    /** Undefined while no link works. */
+    invite?: { token: string; expiresAt: number };
+}
+
+/** `GET /api/invites/:token`. */
+export interface InviteOut {
+    teamId: string;
+    first: FirstTeam;
+    /** Whether the caller is on the team already. */
+    isMember: boolean;
+}
+
+export const INVITE_DAYS = 14;
+export const MAX_INVITED_MEMBERS = 250;
+/** How many teams one person can create. */
+export const MAX_CREATED_TEAMS = 5;
+
+/** The page a link opens, under the app's own url. */
+export function joinPath(token: string): string {
+    return `/aster/join/${token}`;
 }
 
 export interface RegisterTeamIn {
@@ -258,5 +301,11 @@ export interface TeamReportOut {
 }
 
 export function teamLabel(first: FirstTeam): string {
-    return `${first.program} ${first.number} ${first.name}`;
+    return `${first.program} ${first.number} ${first.name}`.trimEnd();
+}
+
+/** `POST /api/teams/refresh-first`: the programs whose list couldn't be read, and why. */
+export interface FirstRefreshOut {
+    withoutKey: Program[];
+    failed: Program[];
 }

@@ -113,10 +113,12 @@ function checked(loader: Loader, path: string): Report | undefined {
     }
 }
 
-function nameOf({ check, parts, pose, inFile }: Finding): string {
+export function nameOf({ check, parts, pose, inFile }: Finding): string {
     // Those have no parts to tell them apart by
     const own = check === "accept" ? inFile : undefined;
-    return JSON.stringify([check, parts, pose, own]);
+    // Fixing some of an entry's copies leaves the rest named apart
+    const entries = parts.map((id) => id.replace(/#\d+$/, ""));
+    return JSON.stringify([check, entries, pose, own]);
 }
 
 function told({ path, at, to, finding }: Edit): Fixed {
@@ -131,7 +133,7 @@ function told({ path, at, to, finding }: Edit): Fixed {
 /** A file's text with only these fields changed. */
 export function changed(
     text: string,
-    edits: readonly Pick<Edit, "at" | "to">[]
+    edits: readonly { at: JSONPath; to?: unknown }[]
 ): string {
     // From the end of a list, so that taking one out doesn't move the rest
     const inOrder = [...edits].sort(

@@ -7,13 +7,25 @@ import {
     isNotNull,
     isNull,
     notInArray,
+    or,
     sql
 } from "drizzle-orm";
 import type { Db } from "../../db/client";
 import { TeamRole } from "../teams/contract";
-import { getMemberships, getRole, getTeamsById } from "../teams/store";
+import {
+    getRobotTeamIds,
+    getRole,
+    getTeamsById,
+    shownTeam
+} from "../teams/store";
 import type { DesignManifest, DesignsOut, DesignSummary } from "./contract";
-import { designCommentMessages, designComments, designs } from "./schema";
+import { getRecords } from "./methods";
+import {
+    designCommentMessages,
+    designComments,
+    designRecords,
+    designs
+} from "./schema";
 
 export type DesignRow = typeof designs.$inferSelect;
 
@@ -69,8 +81,7 @@ export async function listDesigns(
     db: Db,
     userId: string
 ): Promise<Omit<DesignsOut, "examples">> {
-    const memberships = await getMemberships(db, userId);
-    const teamIds = memberships.map(({ teamId }) => teamId);
+    const teamIds = await getRobotTeamIds(db, userId);
     const mine = await db
         .select()
         .from(designs)
@@ -85,7 +96,10 @@ export async function listDesigns(
         .where(
             and(
                 eq(designs.isPublic, true),
-                isNotNull(designs.publishedAt),
+                or(
+                    isNotNull(designs.publishedAt),
+                    sql`${designs.id} in (select design_id from ${designRecords})`
+                ),
                 notInArray(designs.teamId, teamIds)
             )
         )
@@ -94,10 +108,15 @@ export async function listDesigns(
     const teams = await getTeamsById(db, [
         ...new Set([...mine, ...shared].map(({ teamId }) => teamId))
     ]);
+    const records = await getRecords(
+        db,
+        [...mine, ...shared].map(({ id }) => id)
+    );
     const summaries = (rows: DesignRow[]) =>
         rows.flatMap((row) => {
             const team = teams.get(row.teamId);
-            return team ? [toSummary(row, team.first)] : [];
+            const record = records.get(row.id);
+            return team ? [{ ...toSummary(row, shownTeam(team)), record }] : [];
         });
     return { mine: summaries(mine), shared: summaries(shared) };
 }

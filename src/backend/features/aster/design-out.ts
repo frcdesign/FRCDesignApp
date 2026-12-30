@@ -1,6 +1,7 @@
 import type { Db } from "../../db/client";
-import { getTeamsById } from "../teams/store";
+import { getTeamsById, shownTeam } from "../teams/store";
 import type { DesignOut } from "./contract";
+import { getRecords } from "./methods";
 import { openedProposal } from "./proposals";
 import { type DesignAccess, type DesignRow, toSummary } from "./store";
 import { findVersion } from "./versions";
@@ -15,7 +16,8 @@ export async function toDesignOut(
     const team = (await getTeamsById(db, [design.teamId])).get(design.teamId);
     if (!team) throw new Error(`Design ${design.id} has no team`);
     return {
-        ...toSummary(design, team.first),
+        ...toSummary(design, shownTeam(team)),
+        record: (await getRecords(db, [design.id])).get(design.id),
         documents: design.manifest?.documents ?? [],
         checking: design.manifest?.checking,
         canComment: isMember,

@@ -1,4 +1,4 @@
-import { Button, Select, TextInput } from "@mantine/core";
+import { Button, Select, Switch, TextInput } from "@mantine/core";
 import { useNavigate } from "@tanstack/react-router";
 import { type SubmitEvent, type ReactNode, useState } from "react";
 import { MAX_DESIGN_NAME_LENGTH } from "@backend/features/aster/contract";
@@ -8,9 +8,13 @@ import { useAppModal } from "../../../components/open-app-modal";
 import { m } from "../../../paraglide/messages";
 import { openUploadKey } from "../open-upload-key";
 import { useCreateDesignMutation } from "../queries";
+import { fromRecordValues, toRecordValues } from "../record-values";
+import { RecordFields } from "./record-fields";
+
+/** Picks no team. */
+const SOLO = "solo";
 
 interface NewRobotFormProps {
-    /** At least one. */
     teams: MyTeam[];
 }
 
@@ -20,16 +24,25 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
     const navigate = useNavigate();
     const create = useCreateDesignMutation();
     const [name, setName] = useState("");
-    const [teamId, setTeamId] = useState(teams[0].id);
+    const [teamId, setTeamId] = useState(teams[0]?.id ?? SOLO);
+
+    const [isPast, setIsPast] = useState(false);
+    const [values, setValues] = useState(toRecordValues);
+    const record = isPast ? fromRecordValues(values) : undefined;
 
     const submit = (event: SubmitEvent) => {
         event.preventDefault();
         create.mutate(
-            { teamId, name: name.trim() },
+            {
+                teamId: teamId === SOLO ? undefined : teamId,
+                name: name.trim(),
+                record
+            },
             {
                 onSuccess: ({ id, uploadKey }) => {
                     modal.close();
-                    openUploadKey(uploadKey);
+                    // One entered by hand may never be published
+                    if (!record) openUploadKey(uploadKey);
                     void navigate({
                         to: "/aster/$designId",
                         params: { designId: id }
@@ -49,17 +62,29 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                     onChange={(event) => setName(event.currentTarget.value)}
                     data-autofocus
                 />
-                {teams.length > 1 && (
+                {teams.length > 0 && (
                     <Select
                         label={m.asterTeam()}
                         value={teamId}
                         onChange={(value) => value && setTeamId(value)}
-                        data={teams.map(({ id, first }) => ({
-                            value: id,
-                            label: teamLabel(first)
-                        }))}
+                        data={[
+                            ...teams.map(({ id, first }) => ({
+                                value: id,
+                                label: teamLabel(first)
+                            })),
+                            { value: SOLO, label: m.asterSolo() }
+                        ]}
                         allowDeselect={false}
                     />
+                )}
+                <Switch
+                    label={m.asterPastRobot()}
+                    description={m.asterPastRobotDescription()}
+                    checked={isPast}
+                    onChange={(event) => setIsPast(event.currentTarget.checked)}
+                />
+                {isPast && (
+                    <RecordFields values={values} onChange={setValues} />
                 )}
             </AppModalBody>
             <AppModalFooter>
@@ -67,7 +92,7 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                     type="submit"
                     ml="auto"
                     loading={create.isPending}
-                    disabled={!name.trim()}
+                    disabled={!name.trim() || (isPast && !record)}
                 >
                     {m.asterCreate()}
                 </Button>

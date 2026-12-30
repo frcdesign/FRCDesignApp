@@ -18,8 +18,8 @@ a robot or a proposal for one a design.
   files they were made from.
 - The browser makes what the command would from the same files, with the same engine
   (`skill/src/assembly/robot-files.ts` is both's), so either can go on from the other.
-- Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
-  team's. Its creator, while on the team, and the team's admins change it.
+- Anyone signed in adds a robot of their own, and a member of a team
+  ([teams.md](./teams.md)) adds one that's the team's. Its creator, while on the team, and the team's admins change it.
 - The example robots come with the app: `npm run build` makes them from the
   repository's own assemblies, listed in `scripts/aster-examples.ts`, and they're
   served as static files. Nobody's account or key is behind one, and nobody
@@ -28,7 +28,7 @@ a robot or a proposal for one a design.
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.
 - An example is seen by anyone, signed in or not, but only seen. Everything else asks for
-  an Onshape sign-in, public robots included. `guards.ts` alone says which, and a robot
+  a sign-in, to Onshape or by email, public robots included. `guards.ts` alone says which, and a robot
   that isn't an example is refused the same whether or not it exists.
 - An upload key publishes to its one robot and does nothing else: it reads
   nothing back, and changes neither name nor sharing. Only its hash is kept.
@@ -70,7 +70,7 @@ a robot or a proposal for one a design.
   that's gone is still listed. Their pictures are in R2 apart from the robot's
   files, since publishing clears those.
 - A comment is under the name of whoever wrote it, or whose agent did, as Onshape
-  last gave it when they opened the robot's comments. Only its team is sent
+  or their account last gave it when they opened the robot's comments. Only its team is sent
   names: an agent is told only whether a person or an AI wrote it.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/aster-upload`, and nowhere else. There it does what whoever connected it
@@ -90,7 +90,23 @@ a robot or a proposal for one a design.
 - A proposal's files are among its robot's, so that merging copies none. A file is deleted
   only once no version of the robot or of any of its proposals needs it.
 - Merging a proposal resolves the comment that asked for it, since a person decided.
-- Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
+- A past robot is a robot with a record: the season it played in. Only one with a record has
+  proven methods, and it can have them with nothing published.
+- Only a person adds a method, on the website, one at a time or from a file. Each says what its
+  team would change, as well as why it worked.
+- A robot's record says when another team built it (`builtBy`). Its methods are then read from
+  its CAD, so people and agents are told they're not that team's words. Such a file is written
+  outside the repository, which is public, and nothing that reveals a team's CAD goes in it.
+- Another team's method is seen only while its robot is public and an admin of the main
+  library has approved it as it's written now. Changing it, or its robot's record, asks again.
+  A robot's own team and those admins see it before.
+- An agent is given a team's methods as that team's words, but for those read from CAD, and never one still to be approved,
+  whoever connected it, unless it's their own team's.
+- A picture chosen for a method is drawn again in the browser that sends it, so that where it was
+  taken doesn't go with it.
+- A topic's id is in urls and with every method, so it's never renamed
+  (`skill/src/assembly/topics.ts`).
+- Deleting a robot deletes its proposals, methods, files and comments. Its team can't be deleted before it.
 
 ## Decisions
 
@@ -106,8 +122,8 @@ a robot or a proposal for one a design.
 - **Published by a command.** What builds an assembly is the plugin that wrote it.
   An agent someone connected publishes as them. An upload key needs nobody signed
   in, so a team's CI can publish too.
-- **Agents sign in through the website.** The person is already signed in to
-  Onshape there, and their team is known from it. The command shows a url and a
+- **Agents sign in through the website.** The person is already signed in
+  there, and their team is known from it. The command shows a url and a
   code and ends, rather than waiting, since an agent only sees what a command
   says once it's done. The url holds the key's hash, so nothing is stored for an
   agent nobody connects.
@@ -150,3 +166,10 @@ a robot or a proposal for one a design.
   was given, since it answers them one at a time. That ends when it replies, or by itself
   after `WORKING_MINUTES`, as one that's stopped says nothing.
 - **An opening is counted for the team only from its members**, as any use is.
+- **A past robot needs no model.** Most teams' old robots are CAD in Onshape or elsewhere, and
+  a picture, a reason and a link are what the next team needs. A model published to it later
+  joins what's there.
+- **Methods are kept by topic, and guides name topics, not methods.** What's in the library
+  changes by the day, and the guides ship with the plugin.
+- **Approved by the library's admins.** Students read these as proven, from teams they don't
+  know, so somebody reads each one first.

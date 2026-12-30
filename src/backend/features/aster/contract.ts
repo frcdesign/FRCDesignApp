@@ -4,6 +4,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { FirstTeam } from "../teams/contract";
+import type { DesignRecord } from "./methods-contract";
 
 export const MAX_DESIGN_NAME_LENGTH = 80;
 export const MAX_TEAM_DESIGNS = 50;
@@ -187,9 +188,12 @@ export function exampleFilePath(hash: string): string {
 export interface DesignSummary {
     id: string;
     name: string;
-    /** Absent for an example, which is nobody's. */
+    /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
+    isExample?: true;
     isPublic: boolean;
+    /** Absent for one that hasn't played. */
+    record?: DesignRecord;
     /** Absent until it's first published. */
     published?: Omit<DesignManifest, "documents">;
 }
@@ -279,8 +283,11 @@ export interface ProposalStatusIn {
 }
 
 export interface CreateDesignIn {
-    teamId: string;
+    /** Absent for someone on their own. */
+    teamId?: string;
     name: string;
+    /** For a past robot. */
+    record?: DesignRecord;
 }
 
 export interface UploadKeyOut {
@@ -343,7 +350,7 @@ export interface AgentRobotsOut {
 }
 
 export interface AgentRobot extends AgentProposal {
-    /** Absent for an example. */
+    /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
     isPublished: boolean;
     /** The open ones. */

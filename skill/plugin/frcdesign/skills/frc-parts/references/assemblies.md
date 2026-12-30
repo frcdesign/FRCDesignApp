@@ -12,19 +12,22 @@ elevator kit, with its chains and cables.
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 ```
 
-| Command                                            | Gives                                                                              |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `assembly check <file>`                            | The problems found, screws between each pair of parts, mass, and size in each pose |
-| `assembly fix <file>`                              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check  |
-| `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
-| `assembly bom <file>`                              | What to order, cut, print and make, counted                                        |
-| `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save              |
-| `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                    |
-| `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                     |
-| `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too    |
-| `assembly comment <file> <text>`                   | A comment of your own. `--on PART,PART` and `--type question` too                  |
-| `assembly work-on <file> <id>`                     | Shows that you're on a comment, until you reply                                    |
-| `assembly listen <file> [--after TIME]`            | Waits until there's a comment for you to answer                                    |
+| Command                                            | Gives                                                                               |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `assembly check <file>`                            | The problems found, screws between each pair of parts, mass, and size in each pose  |
+| `assembly fix <file>`                              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check   |
+| `assembly plate <file> <plate>`                    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too |
+| `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too     |
+| `assembly bom <file>`                              | What to order, cut, print and make, counted                                         |
+| `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save               |
+| `assembly export <file> [--pose start]`            | One STEP file of the whole assembly, for Onshape or any other CAD program           |
+| `assembly import <STEP file> [--out DIR]`          | Assembly files from one, and which parts are the library's                          |
+| `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                     |
+| `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                      |
+| `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too     |
+| `assembly comment <file> <text>`                   | A comment of your own. `--on PART,PART` and `--type question` too                   |
+| `assembly work-on <file> <id>`                     | Shows that you're on a comment, until you reply                                     |
+| `assembly listen <file> [--after TIME]`            | Waits until there's a comment for you to answer                                     |
 
 ## Working on one
 
@@ -80,6 +83,37 @@ Each holds all that's part of it:
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
 
 Settle this with the person while the robot is still blocks. It's how the work gets shared out, too.
+
+## To and from Onshape and other CAD
+
+STEP files carry an assembly both ways. Neither command signs in to anything.
+
+**Out:** `assembly export <file>` writes `parts/NAME.step`. The person imports it in Onshape, from their Documents page or
+inside a document, without the option to import to Part Studios only. It should open as an assembly, with the same assemblies inside, and
+each part under its name. The parts are plain solids: they have no mates, no configuration, and no mass until someone gives them a material. Game pieces are left
+out. A spring in `notToLength` is only as long as it's drawn, so say so.
+
+**In:** the person exports the assembly's tab from Onshape as STEP. Then `assembly import <STEP file> --out <folder>`
+writes a file for each assembly, and each part's shape in `step/`. SolidWorks and Fusion exports work too. Then:
+
+1. Tell the person what it found: `parts`, how many are `fromLibrary`, any in `asBoxes`, whose shape couldn't be read, so that each is a box of
+   about its size, and any in `leftOut`, which had no solid.
+2. `show` it, so that they can see it's all there.
+3. If it's a robot, its origin is wherever the CAD had it. The limits need it in the middle of the frame, on the floor, with its front
+   toward -Y. Make a file with it as one part, moved and turned to there.
+
+**To make an import move,** work out its joints from its shape, and have the person confirm them:
+
+1. Find each pivot from the bearings, sprocket or shaft that share an axis, and each slide from the tubes that run along each other.
+2. Split the file into one assembly for what stays put, and one for each group that moves together. A roller bearing goes with
+   the tube it's bolted to, not the one it rolls on. Put each group's origin on its joint, then give it `moves`.
+3. Find how far it goes from its own hard stops: where two blocks meet, or a rack ends. Say which limits you measured and which you guessed.
+4. `show` each pose. A part left behind, or dragged along, is in the wrong group.
+
+**An import knows where parts are, and not why.** A STEP file has no mates, materials or part numbers, so nothing is mounted on
+anything, most masses are unknown, and `check` says a lot is loose. It's for looking at, measuring and learning from. To design from one, rebuild
+the mechanism you want with real parts beside it, and ask the person how theirs worked: that's what the file can't say. If
+it's another team's robot, name them, and check with the person that it's theirs to share before you publish it.
 
 ## Publishing
 
@@ -304,7 +338,11 @@ Each entry in `parts` is one of:
 - **A shape to make**: `"shape"`, with a `material`, or for a tube, shaft or nut strip, `stock`, the part number of what it's
   cut from. `parts stock 2x1` lists it, prepunched tube included:
     - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
-      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. Where it has to dip in, `links` pulls one around each group
+      `{ "wall": 0.25 }`: a circle that much bigger around each, and straight lines that just touch the outermost ones. That's
+      right for most plates, and [`assembly plate`](#drawing-a-plate) does it. As a last step, for looks, `arcs` bends some of those lines:
+      `{ "wall": 0.25, "arcs": [{ "between": ["motor", "pivot"], "by": 0.5 }] }` goes in by 0.5, and `-0.5` would go out. Without `by`,
+      it goes in as far as fits. `"tight": true` bends in every line where that leaves out much of the plate.
+      Where it has to go a way of its own, `links` pulls a string around each group
       instead, and joins them: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
       Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
       through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. It's tangent to the circles around all three. `corner` then rounds where links meet, so a large one
@@ -348,7 +386,8 @@ unless you're asked to change that part.
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
 
 `"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
-with short straight ribs from each hole to those near it, and to its edge where a pocket would be too big. A rib too close to a wall or another rib is left out. It keeps `wall` along its
+with straight ribs from hole to hole. They only end along an edge where no hole is near, or on a long, narrow arm. They're where they hold the holes stiffest against each other, for a few pockets of about one size
+that a bit with the `corner` radius can cut. Say which holes they join, and why, when you show it. It keeps `wall` along its
 edges, and `tab` around its holes. It isn't a strength check, so say so. A big plate can have a pattern instead, with a `spacing`
 from rib to rib: `"squares"` on their corners, such as for a belly pan, or `"triangles"`. Where a truss leaves out a rib
 that a hole needs, `ribs` names pairs of holes to have one between: `[["standoffs#2", "axle"]]`.
@@ -366,6 +405,21 @@ clears each corner, such as `0.1875`.
 also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goes through both walls unless `through` is
 `false`. `tap` names a tapped hole's thread, such as `#10-32`. A plate's hole can have a `countersink` diameter, and a `wall` of its own,
 such as less around a small screw beside a bearing.
+
+### Drawing a plate
+
+Draw plates in this order, and show the person each step, since it's how they'd do it in CAD:
+
+1. Place its `holes` and `motors`, and leave its `outline` out.
+2. `parts assembly plate arm.assembly.json "Side Plate"` draws the circles and the lines. It answers with the size of circle around
+   each size of hole (`circles`), which two holes each line runs between (`boundary`), which holes no line touches (`inside`), and
+   its `area`. Ask if any hole on the edge could move in: that's what makes a plate smaller.
+3. `--lighten` pockets it too. Leave plastic and small plates whole.
+4. `couldBend` lists the lines that could be arcs, how far, and what each saves. Offer those, and don't pick them yourself. For one they want:
+   `--arc "motor,pivot"`, or `--arc "motor,pivot,0.5"` for how far in. Each time, give every arc it should have.
+
+It keeps the file as it was where the new outline would cause an error, such as when the plate would hit something, and `problems`
+says what. Then give it another `--wall`, or `links` around what's in the way.
 
 ## Placing parts
 
@@ -410,7 +464,11 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
 - `joins`: the two connectors that share the last pivot's axis. They have to be together at the start.
 - `solves`: the two parts that go wherever keeps them together. Poses, `range` and `follows` move only the others, here the crank.
 
-`fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
+`fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it. List what each gear, pulley and
+sprocket is keyed to, since that's also how `check` follows a motor to what it moves.
+
+`reduction` on a gearbox, such as a planetary, is how many times its motor turns for each turn of its output: `"reduction": 12`.
+The library's don't say, since it depends on the stages in it. Without one, nothing past the gearbox can be worked out.
 
 ## Chains, encoders and wiring
 
@@ -440,7 +498,8 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
   bumpers', which come off to get a tool to what's behind them. A robot or drivetrain has to have
   its electronics, and so does any file with swerve modules in it that doesn't say.
 - `runs`: each chain or belt, by the sprockets or pulleys it's `around`. For a pulley in a `hub`, that's `Hub.name`. `tensioner` is the part that takes up its slack: a
-  tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, and a belt on the right spacing doesn't.
+  tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, though
+  a short one can do without if its sprockets are spaced for a whole, even number of links. A belt on the right spacing doesn't.
   An inline tensioner is part of the chain, which is drawn to its two ends.
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
@@ -530,7 +589,8 @@ lasts is there, not here, and much of it is about choices to make early, such as
 goes. So `check` a rough layout too, and act on its guidance before adding detail.
 
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
-`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. A team's own check has its
+`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its
+`proven` names topics to look up with `proven <topic>`, for how other teams did it. A team's own check has its
 guide in the answer's `guides`, by its name, starting with why the team has it.
 
 `off` lists the checks the team turned off, and why. A `check-script` finding is about a check itself: [checks.md](checks.md) says
@@ -564,6 +624,45 @@ think again, and copy the new `state` only if the reason still holds.
 screws that thread into the frame, or a shaft that another mechanism's bearing holds. On the robot it's found again if
 nothing does.
 
+One finding stands for all of an entry's copies with the same problem, and names the entry. `inFile` says which copies.
+
+### Whether it can move
+
+`assembly drives <file>` follows each motor through its gears, belts, chains and gearboxes, and answers with the numbers:
+
+- `moves`: each arm or lift, with its `reduction` and the `steps` that make it, the most that `holdingTakes`, the
+  `ampsToHold` it for each motor, and `secondsAtFreeSpeed` for its whole travel.
+- `rolls`: each other motor, with the wheels it turns, their `freeRpm` and their `surfaceSpeed`.
+- `notes`: what it couldn't tell.
+
+`check` uses the same numbers for `motor-load`. Go through them with the person as they choose a gear ratio, since more gearing
+holds more and moves slower: that's the trade-off to decide. A real mechanism is slower than at free speed, and needs more than
+it takes to hold still. Masses nobody knows are left out, so the load is at least this much.
+
+`assembly sweep <file>` looks for what hits on the way from the start to each pose, with everything moving at once. `check`
+only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
+whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
+
+### Laying out a shaft
+
+`assembly shafts <file> [shaft]` lists what's on each shaft, or on a screw that something turns on, from its start to its end:
+
+- `order`: each part, and where it starts and ends along the shaft.
+- `spaces`: the `room` between two parts, the `spacers` in it, and what they leave (`left`). Less than nothing is how much too
+  long they are. Where there's no spacer and something can slide, add one: `from` is where it starts.
+- `flushLength`: how long the shaft would be to end where its parts do, and how far it goes past them now.
+
+Lay out a shaft with the person in this order, since each step decides the next:
+
+1. What has a place already: its bearings, in their plates, and each gear, pulley or sprocket that lines up with one on another shaft.
+2. The order of the rest. What carries the most load goes beside a bearing, and the bearings go far apart.
+3. The spacers. Give each one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
+   after a gear, bearing or plate changes.
+4. The shaft's length, from `flushLength`, and what stops it at each end.
+
+`--fill` needs the shaft's bearings, so use the file of the assembly that has them. `notFilled` lists spacers it left alone, such
+as two that share a room: which one to change is a choice.
+
 ### Getting to fasteners
 
 An assembly is taken to be built by itself, then put on what it's in. So for `tool-access`:
@@ -578,5 +677,5 @@ A nut in a printed part's pocket needs no tool.
 
 ### What it can't see
 
-`joints` counts the screws between each pair of parts. Poses are checked where they end, not on the way there: for a move
-that could hit something, add poses partway.
+`joints` counts the screws between each pair of parts. Poses are checked where they end, not on the way there: use
+`assembly sweep` for that. Nothing here says whether a part is strong enough, so say so when it matters.

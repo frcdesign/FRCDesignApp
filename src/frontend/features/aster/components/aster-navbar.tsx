@@ -6,6 +6,7 @@ import {
     GearIcon,
     GitBranchIcon,
     type Icon,
+    LightbulbIcon,
     MoonIcon,
     ShareNetworkIcon,
     SignInIcon,
@@ -17,24 +18,26 @@ import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { OpenedProposal } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
-import {
-    NavbarRow,
-    SettingsControls,
-    SignInButton
-} from "../../../components/app-navbar";
+import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
 import { useIsNarrow } from "../../../lib/layout";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
 import { useThemeToggle } from "../../../lib/theme-toggle";
 import { m } from "../../../paraglide/messages";
+import { useIsIdentified, useNeedsIdentity } from "../../auth/access-level";
+import { SignInButton } from "../../accounts/components/sign-in-button";
+import { useSignIn } from "../../accounts/use-sign-in";
 import { openAiSetup } from "../../agents/open-ai-setup";
 import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
-import { useIsSignedIn, useNeedsSignIn } from "../../auth/access-level";
-import { startSignIn } from "../../auth/sign-in";
 import { openSettingsMenu } from "../../settings/open-settings-menu";
 import { openTeamPanel } from "../../teams/open-team-panel";
-import { openProposals, openShare, openVersions } from "../open-modals";
+import {
+    openMethods,
+    openProposals,
+    openShare,
+    openVersions
+} from "../open-modals";
 import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
 
@@ -93,7 +96,9 @@ function RobotName(props: RobotProps): ReactNode {
             {!isNarrow && (
                 <Text span inherit c={StatusColor.DIMMED}>
                     {" "}
-                    {design.team ? teamLabel(design.team) : m.asterExample()}
+                    {design.isExample
+                        ? m.asterExample()
+                        : design.team && teamLabel(design.team)}
                 </Text>
             )}
         </Text>
@@ -151,11 +156,20 @@ function useRobotActions(designId: string): NavbarAction[] {
     const { link } = useSearch({ strict: false });
     const { data: design } = useDesignQuery(designId, link);
     if (!design) return [];
-    const { team, canComment, published, proposal, manage } = design;
+    const { isExample, canComment, published, proposal, manage, record } =
+        design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
+    // One with nothing published has them on its page
+    if (!isExample && published && !proposal && (record || canManage)) {
+        actions.push({
+            label: m.asterMethods(),
+            icon: LightbulbIcon,
+            onClick: () => openMethods(designId, link)
+        });
+    }
     // For the robot's team, once there's something to change
-    const isTeams = team && canComment && published;
+    const isTeams = !isExample && canComment && published;
     if (isTeams && !proposal) {
         actions.push({
             label: m.asterProposals(),
@@ -211,8 +225,9 @@ function RobotMenu(props: RobotProps): ReactNode {
     const { data: design } = useDesignQuery(designId, link);
     const robotActions = useRobotActions(designId);
     const themeToggle = useThemeToggle();
-    const isSignedIn = useIsSignedIn();
-    const needsSignIn = useNeedsSignIn();
+    const isIdentified = useIsIdentified();
+    const needsIdentity = useNeedsIdentity();
+    const signIn = useSignIn();
     const aiStatus = useAiStatus();
     const appActions: NavbarAction[] = [
         ...(aiStatus
@@ -224,12 +239,12 @@ function RobotMenu(props: RobotProps): ReactNode {
                   }
               ]
             : []),
-        ...(design && needsSignIn
+        ...(design && needsIdentity
             ? [
                   {
                       label: m.asterSignInButton(),
                       icon: SignInIcon,
-                      onClick: startSignIn
+                      onClick: signIn
                   }
               ]
             : []),
@@ -238,7 +253,7 @@ function RobotMenu(props: RobotProps): ReactNode {
             icon: themeToggle.isDark ? SunIcon : MoonIcon,
             onClick: themeToggle.onClick
         },
-        ...(isSignedIn
+        ...(isIdentified
             ? [
                   {
                       label: m.teamButton(),

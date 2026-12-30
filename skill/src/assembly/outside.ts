@@ -15,6 +15,8 @@ import { byEntry, length, type World, worldsIn } from "./world.ts";
 
 /** What a screw's head can stick out past the frame, in millimeters: 1/4 in, and a little for a curve's flats. */
 const MINOR = 6.5;
+/** Metal no further out than this is flat against the frame, which keeps it from bending, in millimeters: 1/2 in. Assumed. */
+const AGAINST = 12.7;
 /** The least between the bumpers and the frame, in millimeters: a 1/4 in plate. */
 const BUMPER_GAP = 6.35;
 const STIFF =
@@ -34,13 +36,24 @@ export function checkOutside(
     checkBumperGap(assembly, start, frame, findings);
 
     const outside = new Set<string>();
+    const isFlat = new Map<string, boolean>();
     for (const pose of poses) {
         for (const world of worldsIn(assembly, start, pose)) {
-            if (isPast(frame, world)) outside.add(world.part.id);
+            const { id } = world.part;
+            if (!isPast(frame, world, MINOR)) continue;
+            outside.add(id);
+            isFlat.set(
+                id,
+                isFlat.get(id) !== false && !isPast(frame, world, AGAINST)
+            );
         }
     }
     const out = start.filter(({ part }) => outside.has(part.id));
-    checkStiff(out, fastened, findings);
+    checkStiff(
+        out.filter(({ part }) => !isFlat.get(part.id)),
+        fastened,
+        findings
+    );
     const wheels = out.filter(({ part }) =>
         part.model.part?.startsWith("wheels/")
     );
@@ -58,17 +71,21 @@ export function checkOutside(
     return outside;
 }
 
-function isPast(frame: readonly Point[], { part, at, box }: World): boolean {
+function isPast(
+    frame: readonly Point[],
+    { part, at, box }: World,
+    most: number
+): boolean {
     const [[x0, y0], [x1, y1]] = box;
     const isNear = [
         [x0, y0],
         [x1, y0],
         [x1, y1],
         [x0, y1]
-    ].every(([x, y]) => outsideBy(frame, [x, y]) <= MINOR);
+    ].every(([x, y]) => outsideBy(frame, [x, y]) <= most);
     if (isNear) return false;
     return outlineAt(part.model.geometry.mesh, at).some(
-        ([x, y]) => outsideBy(frame, [x, y]) > MINOR
+        ([x, y]) => outsideBy(frame, [x, y]) > most
     );
 }
 

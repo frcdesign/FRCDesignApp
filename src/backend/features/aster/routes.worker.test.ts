@@ -10,7 +10,7 @@ import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
-import { Program, TeamRole } from "../teams/contract";
+import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
 import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
@@ -36,6 +36,7 @@ import {
     type UploadKeyOut
 } from "./contract";
 import { listComments } from "./comments";
+import type { MethodIn, MethodsOut, ProvenMethod } from "./methods-contract";
 import { listFiles } from "./files";
 import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
 import { designCommentMessages, designComments, designs } from "./schema";
@@ -80,7 +81,14 @@ async function seedTeam(id: string, members: Record<string, TeamRole>) {
     );
 }
 
-async function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+    return createFor(userId, teamId);
+}
+
+async function createFor(
+    userId: string,
+    teamId: string | undefined
+): Promise<UploadKeyOut> {
     const response = await as(userId).request(
         "/api/designs",
         jsonRequest("POST", { teamId, name: "Robot" }),
@@ -294,6 +302,35 @@ describe("a robot", () => {
 
         await settings("maker", id, { isPublic: false });
         expect((await listFor("outsider")).shared).toEqual([]);
+    });
+
+    it("needs no team, and then is its maker's alone and counts for none", async () => {
+        const { id, uploadKey } = await createFor("loner", undefined);
+        await publish(uploadKey);
+        const { id: second } = await createFor("loner", undefined);
+        const listFor = async (userId: string): Promise<DesignsOut> =>
+            (await as(userId).request("/api/designs", {}, env)).json();
+        const { mine } = await listFor("loner");
+        expect(mine.map((each) => each.id)).toEqual([id, second]);
+        expect(await status("loner", `/designs/${id}`)).toBe(200);
+        expect(await status("member", `/designs/${id}`)).toBe(404);
+
+        const context: TeamContextOut = await (
+            await as("loner").request("/api/teams/context", {}, env)
+        ).json();
+        expect(context.teams).toEqual([]);
+        expect(context.current).toBeUndefined();
+        expect(loggedEvents().map(({ teamId }) => teamId)).toEqual([
+            null,
+            null
+        ]);
+
+        // Shared, it names nobody
+        await settings("loner", id, { isPublic: true });
+        const [shown] = (await listFor("member")).shared;
+        expect(shown).toMatchObject({ id, name: "Robot" });
+        expect(shown.team).toBeUndefined();
+        expect(shown.isExample).toBeUndefined();
     });
 
     it("is changed only by whoever made it and the team's admins", async () => {
@@ -1550,5 +1587,207 @@ describe("an example", () => {
         const { examples }: DesignsOut = await (await get("/designs")).json();
         expect(examples).toEqual([]);
         expect((await get("/designs/reefscape")).status).toBe(404);
+    });
+});
+
+describe("a proven method", () => {
+    const JPEG = btoa("\xff\xd8\xff picture");
+    const method: MethodIn = {
+        topic: "chain-tension",
+        title: "Sliding idler",
+        works: "Both plates have slots, so it can't tilt.",
+        change: "Put the screws where a tool reaches."
+    };
+    const admin = createTestApp({
+        userId: "librarian",
+        accessLevel: AccessLevel.ADMIN
+    });
+    const reader = (userId: string) =>
+        createTestApp({ userId, accessLevel: AccessLevel.USER });
+    const makePast = async () => {
+        const response = await post("maker", "/designs", {
+            teamId: TEAM,
+            name: "Old robot",
+            record: { season: 2024, results: "Winner" }
+        });
+        const { id }: UploadKeyOut = await response.json();
+        return id;
+    };
+    const add = (id: string, over: Partial<MethodIn> = {}, by = "maker") =>
+        post(by, `/designs/${id}/methods`, { ...method, ...over });
+    const listed = async (app: ReturnType<typeof as>, query = "") => {
+        const response = await app.request(`/api/methods${query}`, {}, env);
+        const { methods }: MethodsOut = await response.json();
+        return methods;
+    };
+    const decide = ({ id, at }: ProvenMethod, app = admin) =>
+        app.request(
+            `/api/methods/${id}/approval`,
+            jsonRequest("POST", { isApproved: true, at }),
+            env
+        );
+
+    it("needs a robot that played, and someone who can change it", async () => {
+        const { id } = await create();
+        expect((await add(id)).status).toBe(409);
+        const record = (by: string) =>
+            as(by).request(
+                `/api/designs/${id}/record`,
+                jsonRequest("PUT", { season: 2023 }),
+                env
+            );
+        expect((await record("member")).status).toBe(403);
+        expect((await record("maker")).status).toBe(200);
+        expect((await add(id, {}, "member")).status).toBe(403);
+        expect((await add(id)).status).toBe(200);
+        const event = expect.objectContaining({
+            type: EventType.ASTER_METHOD
+        }) as unknown;
+        expect(loggedEvents()).toContainEqual(event);
+    });
+
+    it("is another team's to see only once approved, while its robot is public", async () => {
+        const id = await makePast();
+        await add(id);
+        const [written] = await listed(reader("member"));
+        expect(written).toMatchObject({
+            ...method,
+            isApproved: false,
+            robot: { id, name: "Old robot", season: 2024, results: "Winner" }
+        });
+        expect(await listed(admin)).toEqual([]);
+        expect((await decide(written)).status).toBe(404);
+
+        await settings("maker", id, { isPublic: true });
+        expect(await listed(reader("outsider"))).toEqual([]);
+        expect(await listed(admin)).toHaveLength(1);
+        expect((await decide(written, reader("maker"))).status).toBe(403);
+        expect((await decide(written)).status).toBe(204);
+        expect(await listed(reader("outsider"))).toHaveLength(1);
+        expect(
+            await listed(reader("outsider"), "?topic=chain-tension")
+        ).toHaveLength(1);
+        expect(await listed(reader("outsider"), "?topic=elevator")).toEqual([]);
+
+        await settings("maker", id, { isPublic: false });
+        expect(await listed(reader("outsider"))).toEqual([]);
+    });
+
+    it("on the robot of someone on no team is theirs alone, and names no team", async () => {
+        const response = await post("loner", "/designs", {
+            name: "Old robot",
+            record: { season: 2024 }
+        });
+        const { id }: UploadKeyOut = await response.json();
+        expect((await add(id, {}, "loner")).status).toBe(200);
+        const [{ robot }] = await listed(reader("loner"));
+        expect(robot.id).toBe(id);
+        expect(robot.team).toBeUndefined();
+        expect(await listed(reader("outsider"))).toEqual([]);
+    });
+
+    it("says when another team built its robot", async () => {
+        const id = await makePast();
+        await add(id);
+        const record = (builtBy: number) =>
+            as("maker").request(
+                `/api/designs/${id}/record`,
+                jsonRequest("PUT", { season: 2024, builtBy }),
+                env
+            );
+        expect((await record(0)).status).toBe(400);
+        expect((await record(9999)).status).toBe(200);
+        const [{ robot }] = await listed(as("maker"));
+        expect(robot.builtBy).toBe(9999);
+        expect(await listed(reader("outsider"))).toEqual([]);
+    });
+
+    it("has to be approved again once it or its robot's record changes", async () => {
+        const id = await makePast();
+        await settings("maker", id, { isPublic: true });
+        await add(id);
+        const [first] = await listed(admin);
+        await decide(first);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        await as("maker").request(
+            `/api/designs/${id}/methods/${first.id}`,
+            jsonRequest("PUT", { ...method, title: "Swapped" }),
+            env
+        );
+        expect(await listed(reader("outsider"))).toEqual([]);
+        expect((await decide(first)).status).toBe(409);
+        const [second] = await listed(admin);
+        expect((await decide(second)).status).toBe(204);
+        expect(await listed(reader("outsider"))).toHaveLength(1);
+        await as("maker").request(
+            `/api/designs/${id}/record`,
+            jsonRequest("PUT", { season: 2024, cadUrl: "https://a.com" }),
+            env
+        );
+        expect(await listed(reader("outsider"))).toEqual([]);
+    });
+
+    it("shows its picture to whoever can read it, and deletes it after", async () => {
+        const id = await makePast();
+        await settings("maker", id, { isPublic: true });
+        expect((await add(id, { picture: btoa("<html>") })).status).toBe(400);
+        await add(id, { picture: JPEG });
+        const [{ id: methodId, picture }] = await listed(as("maker"));
+        const path = `/designs/${id}/method-pictures/${picture}`;
+        expect(await status("maker", path)).toBe(200);
+        expect(
+            (await reader("outsider").request(`/api${path}`, {}, env)).status
+        ).toBe(404);
+
+        const change = (picture?: string) =>
+            as("maker").request(
+                `/api/designs/${id}/methods/${methodId}`,
+                jsonRequest("PUT", { ...method, picture }),
+                env
+            );
+        const stored = async () =>
+            (await env.BLOB.list({ prefix: `aster-methods/${id}/` })).objects
+                .length;
+        await change("keep");
+        expect(await status("maker", path)).toBe(200);
+        await change();
+        expect(await stored()).toBe(0);
+        await change(JPEG);
+        expect(await stored()).toBe(1);
+        await as("maker").request(
+            `/api/designs/${id}`,
+            { method: "DELETE" },
+            env
+        );
+        await vi.waitFor(async () => expect(await stored()).toBe(0));
+        expect(await listed(as("maker"))).toEqual([]);
+    });
+
+    it("takes only links to websites", async () => {
+        const id = await makePast();
+        for (const url of ["javascript:alert(1)", "http://a.com", "a.com"]) {
+            expect((await add(id, { url })).status).toBe(400);
+        }
+        expect((await add(id, { url: "https://a.com/x" })).status).toBe(200);
+    });
+
+    it("is given to an admin's agent only once approved", async () => {
+        const id = await makePast();
+        await settings("maker", id, { isPublic: true });
+        await add(id);
+        const keyHash = await hashOf(bytesOf("key"));
+        await post("owner", "/agents", { keyHash, name: "Laptop" });
+        const asked = async () => {
+            const response = await as("nobody").request(
+                "/api/agent/methods?topic=chain-tension",
+                { headers: { Authorization: "Bearer key" } },
+                { ...env, OWNER_USER_ID: "owner" }
+            );
+            const { methods }: MethodsOut = await response.json();
+            return methods;
+        };
+        expect(await asked()).toEqual([]);
+        await decide((await listed(admin))[0]);
+        expect(await asked()).toHaveLength(1);
     });
 });

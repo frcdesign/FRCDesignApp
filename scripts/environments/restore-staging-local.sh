@@ -7,6 +7,7 @@ cd "$(dirname "$0")/../.."
 mkdir -p .wrangler
 # The export blocks staging's D1 while it runs.
 npx wrangler d1 export DB --env staging --remote --output .wrangler/staging.sql -y
+npx tsx scripts/environments/copyable-dump.ts .wrangler/staging.sql
 # Local D1 is replaced, not merged into: the export creates every table.
 rm -rf .wrangler/state/v3/d1
 npx wrangler d1 execute DB --local --file .wrangler/staging.sql

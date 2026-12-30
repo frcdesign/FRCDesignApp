@@ -67,6 +67,7 @@ const app = createApp(() => ({
     getOnshapeApi: () => Promise.resolve(onshapeApi),
     getUserId: () => Promise.resolve("test-user"),
     getUserName: () => Promise.resolve(undefined),
+    getAccount: () => Promise.resolve(undefined),
     getAccessLevel: () => Promise.resolve(AccessLevel.ADMIN),
     isAuthenticated: () => Promise.resolve(true)
 }));

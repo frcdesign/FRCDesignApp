@@ -52,6 +52,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it's kept. Whoever asked decides if they understand, or what to do.
 - One module, `motion.ts`, says where everything goes as it moves. The checks and the
   viewer both use it, so a part is dragged to where its pose would be checked.
+- An import never guesses: a part is the library's only if its name, size, place and volume are, a
+  shape that can't be read is a box that's named in the answer, and one left out is named too.
+- A part or assembly that's in a STEP file many times is in it once, and is one file when it's imported.
+  Importing the same export again gives the same file names, since other things refer to an assembly by its own.
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
@@ -88,6 +92,19 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **A sub-assembly is isolated in place**, so it's seen where it is on the robot.
   Only the list of files opens one by itself, for its own origin, poses, limits
   and checks.
+- **A truss's ribs are searched for, not trained.** A search tries ribs for the layout that's stiffest between holes, for
+  pockets of a fair size, so each rib has a reason a student can be told. What it's compared by is a frame pinned at its
+  joints, which leads to triangles. It isn't a strength check.
+- **A truss's ribs end at holes.** One ends at a made-up point along an edge only where no hole is near, or back and forth
+  along a narrow arm, and never in open plate, even where that would be stiffer.
+- **A plate is drawn as a person draws one**: its holes, a circle around each, then lines that touch them. Arcs in place of
+  lines are an optional last step, so nothing adds them unless asked. `assembly plate` answers with each step, for a student to follow.
+- **A pocket's sides are straight, and touch the circles around holes**, unless that would take much of the pocket, as beside
+  a bearing. It's the plate's outline from the inside.
+- **A plate that's the same on both sides gets pockets that are**, and a left plate gets its right one's. The search
+  starts from one way around, so neither depends on which hand it is. Only a long arm's ribs, which go back and forth, don't match.
+- **A tight outline doesn't look at what's around the plate**, only at its holes, so the same plate is the same shape
+  wherever it's used.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as
   the change to the robot, and it can be opened without running anyone's code. Checking
   it does run its team's checks.
@@ -134,5 +151,26 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An energy chain is laid out, not simulated**: straight, half a turn, and
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
+- **STEP both ways, not Onshape's API.** It works offline, for every CAD program, and takes none of
+  anyone's API calls. What it costs is mates, configurations and part numbers.
+- **We write and take apart STEP's structure ourselves.** brepkit reads and writes solids, and places none. A file is
+  indexed and read a part at a time, since a robot's is too large to take apart whole.
+- **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a
+  number with a space after it, as SolidWorks writes every one. It takes angles for radians, so Onshape's degrees are converted.
+- **An imported part is the library's when its name or part number is, and its shape fits.** Other CAD draws the same part in its
+  own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
+  guess. One that doesn't fit stays as it was drawn.
 - **Poses are checked where they end**, not on the way, which would take many
-  times as long.
+  times as long. `assembly sweep` looks on the way, when someone asks.
+- **A motor is checked by its weight alone.** What holding something up takes is
+  known from the file, but not friction, acceleration or what a spring gives, so
+  the check only speaks up where the weight by itself is too much. `assembly drives`
+  shows the numbers, so that students choose a ratio rather than being given one.
+- **What drives what is worked out from the parts**: gears that mesh, runs, and what
+  turns on one axis. Only a gearbox has to say its `reduction`.
+- **Copies with one problem are one finding**, put together after `accept`, so a file
+  that accepts a single copy still means the same.
+- **Spacers are filled by a command, not worked out as the file loads.** Their lengths stay in the file, so it says what to
+  cut, and a changed gear shows up as a gap rather than quietly changing a part that's already made.
+- **Symmetry is only asked about where it nearly holds.** What's far off is taken to be meant, since a motor or an encoder is
+  often on one side, and a hint about each would hide the real mistakes.

@@ -35,7 +35,11 @@ It is not a way to try a fork's pull request: forks get no Preview.
 
 - A Preview writes only its own D1, KV and R2. No two Previews bind the same
   one. It reads staging's buckets, and never writes them.
-- A new Preview's D1 is staging's, less its webhooks and `preview_settings`.
+- A new Preview's D1 is staging's, less its webhooks,
+  `preview_settings`, accounts and invite links.
+- Every statement of that copy stands alone: under D1's 100 KB, and after the
+  rows it references. A D1 import commits part-way, checking foreign keys each
+  time, and D1's own export heeds neither.
 - A Preview whose pull request isn't open is deleted by the next cleanup, at
   most a day later.
 - Only jobs running from the default branch can read the Cloudflare token: the
@@ -86,7 +90,9 @@ It is not a way to try a fork's pull request: forks get no Preview.
   archive.
 - **The copy keeps staging's users, favorites, recents and analytics.**
   Staging holds contributors' test data, and a person sees their own in a
-  Preview. Only staging's webhooks and `preview_settings` go: the webhooks
+  Preview. Accounts and invite links go, since an account is
+  somebody's email address and nobody signs in to a Preview with one.
+  Staging's webhooks and `preview_settings` go too: the webhooks
   are registered to staging with its tokens, and staging grants each Preview
   session its FeatureScript document.
 - **A Preview reads staging's buckets; it doesn't copy them.** Copying every

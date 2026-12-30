@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
 import { RenderError } from "../../fs/src/cli/render-part.ts";
 import { byPartNumber, find } from "./find.ts";
+import { format } from "./format.ts";
 import {
     commentOnRobot,
     listProposals,
@@ -13,6 +14,7 @@ import {
     robotComments,
     workOnRobotComment
 } from "./app/robots.ts";
+import { listTopics, provenMethods } from "./app/proven.ts";
 import { agentSender, login, logout } from "./app/session.ts";
 import {
     deleteVersion,
@@ -24,7 +26,8 @@ import {
     saveVersion
 } from "./app/versions.ts";
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
-import { check } from "./assembly/checks.ts";
+import { check, drives, sweep } from "./assembly/checks.ts";
+import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
 import {
@@ -37,7 +40,11 @@ import {
 } from "./assembly/comments.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { copyCheck, listChecks } from "./assembly/copy-check.ts";
+import { exportStep } from "./assembly/export-step.ts";
+import type { Units } from "./assembly/file.ts";
 import { fix } from "./assembly/fix.ts";
+import { importStep } from "./assembly/import-step.ts";
+import { arcFrom, drawPlate } from "./assembly/plate.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
@@ -45,6 +52,7 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
+import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -65,12 +73,19 @@ const USAGE = `Usage:
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
   parts assembly fix <file>
+  parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
+  parts assembly drives <file>
+  parts assembly sweep <file>
+  parts assembly shafts <file> [shaft] [--fill]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
+  parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
+  parts assembly export <file> [--pose start] [--out DIR]
+  parts assembly import <STEP file> [--units in] [--out DIR] [--force]
   parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--force]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
@@ -123,6 +138,13 @@ function numberIfGiven(text: string | undefined): number | undefined {
     return text === undefined ? undefined : versionNumber(text);
 }
 
+function sizeIfGiven(text: string | undefined): number | undefined {
+    if (text === undefined) return undefined;
+    const size = Number(text);
+    if (size > 0) return size;
+    throw new PartsError(`--wall is a size, such as 0.25, not ${text}`);
+}
+
 function guideNamed(name: string | undefined): unknown {
     if (name === undefined) {
         return Object.entries(GUIDES).map(([guide, { title }]) => ({
@@ -135,20 +157,31 @@ function guideNamed(name: string | undefined): unknown {
             `There's no guide ${name}. There are: ${Object.keys(GUIDES).join(", ")}`
         );
     }
-    return GUIDES[name as GuideId];
+    return { ...GUIDES[name as GuideId], proven: topicsOfGuide(name) };
 }
 
 /** What an assembly is only measured for, which loads it faster. */
 const MEASURING = [
     "check",
     "fix",
+    "plate",
+    "drives",
+    "sweep",
+    "shafts",
     "bom",
+    "export",
+    "import",
     "comments",
     "comment",
     "reply",
     "work-on",
     "listen"
 ];
+
+function unitsNamed(name: string): Units {
+    if (name === "in" || name === "mm") return name;
+    throw new PartsError(`--units is in or mm, not ${name}`);
+}
 
 function typeNamed(name: string | undefined) {
     const parsed = commentType.optional().safeParse(name);
@@ -254,6 +287,11 @@ export async function command(
             return login(values.app);
         case "logout":
             return logout(values.app);
+        case "proven": {
+            const [topic] = rest;
+            if (topic === undefined) return listTopics();
+            return provenMethods(topic, () => agentSender(values.app));
+        }
         case "robots":
             return listRobots(agentSender(values.app));
         case "robot": {
@@ -367,7 +405,15 @@ export async function command(
             checkView(values.view);
             await Promise.all([loadKernel(), loadSandbox()]);
             const isDrawn = !MEASURING.includes(action);
-            const loader = new Loader(library, { isDrawn });
+            const isExact = action === "export";
+            const loader = new Loader(library, { isDrawn, isExact });
+            if (action === "import") {
+                return importStep(loader, library, path, {
+                    out: values.out ?? ".",
+                    units: unitsNamed(values.units),
+                    isForced: values.force
+                });
+            }
             if (action === "view") {
                 const { url } = await serveViewer(
                     loader,
@@ -391,6 +437,17 @@ export async function command(
                 });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "plate") {
+                if (!only) throw new PartsError(USAGE);
+                return drawPlate(loader, resolve(path), only, {
+                    wall: sizeIfGiven(values.wall),
+                    arcs: values.arc?.map(arcFrom),
+                    lighten: values.lighten
+                });
+            }
+            if (action === "shafts" && values.fill) {
+                return fillShaft(loader, resolve(path), only);
+            }
             if (action === "listen") {
                 const look = lookAt(loader, resolve(path));
                 return listen(
@@ -413,8 +470,19 @@ export async function command(
                         needReply: comments.filter(needsReply).length
                     };
                 }
+                case "drives":
+                    return drives(assembly);
+                case "sweep":
+                    return sweep(assembly);
+                case "shafts":
+                    return shaftLayouts(assembly, only);
                 case "bom":
                     return billOfMaterials(assembly);
+                case "export":
+                    return exportStep(assembly, path, {
+                        pose: values.pose,
+                        out: values.out ?? PARTS_FOLDER
+                    });
                 case "comments": {
                     const all = commentsIn(assembly, resolve(path));
                     return shownOf(
@@ -540,6 +608,7 @@ function parse(argv: readonly string[]) {
                 view: { type: "string", default: "iso" },
                 pose: { type: "string", default: "start" },
                 port: { type: "string", default: "4310" },
+                units: { type: "string", default: "in" },
                 app: { type: "string", default: "https://app.frcdesign.org" },
                 robot: { type: "string" },
                 file: { type: "string" },
@@ -547,12 +616,16 @@ function parse(argv: readonly string[]) {
                 name: { type: "string" },
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
+                fill: { type: "boolean", default: false },
                 type: { type: "string" },
                 detail: { type: "string" },
                 for: { type: "string" },
                 onto: { type: "string" },
                 about: { type: "string" },
                 option: { type: "string", multiple: true },
+                wall: { type: "string" },
+                arc: { type: "string", multiple: true },
+                lighten: { type: "boolean", default: false },
                 note: { type: "string" },
                 after: { type: "string" },
                 minutes: { type: "string", default: "60" },
@@ -565,27 +638,6 @@ function parse(argv: readonly string[]) {
     } catch (error) {
         throw new PartsError(`${(error as Error).message}\n\n${USAGE}`);
     }
-}
-
-const LINE = 160;
-
-/** JSON with whatever fits a line on one, since an agent reads it. */
-export function format(value: unknown, indent = ""): string {
-    const line = JSON.stringify(value);
-    const isOpen = typeof value === "object" && value !== null;
-    if (!isOpen || line.length <= LINE) return line;
-    const inner = `${indent}  `;
-    const isList = Array.isArray(value);
-    const entries = isList
-        ? value.map((each) => format(each, inner))
-        : Object.entries(value)
-              .filter(([, each]) => each !== undefined)
-              .map(
-                  ([key, each]) =>
-                      `${JSON.stringify(key)}: ${format(each, inner)}`
-              );
-    const [open, close] = isList ? "[]" : "{}";
-    return `${open}\n${inner}${entries.join(`,\n${inner}`)}\n${indent}${close}`;
 }
 
 /** Runs a command, printing its answer, and returns the exit code. */
