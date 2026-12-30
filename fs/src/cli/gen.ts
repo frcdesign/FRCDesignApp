@@ -141,7 +141,7 @@ export async function generate(files: Files, codeDir: string, defaultVersion: st
             throw new GenerateError(`${source} doesn't define CONTENTS, STUDIOS, or ICON.`);
         }
         checkGeneric(source, definition);
-        if (contents !== undefined) results.push(featureStudio(files, source, contents, defaultVersion));
+        if (contents !== undefined) results.push(featureStudio(files, source, contents, defaultVersion, exportsOf(definition).map(([name]) => name)));
         for (const [name, text] of exportsOf(definition)) {
             const exported = join(dirname(source), name);
             if (exported.endsWith(".fs")) {
@@ -192,7 +192,8 @@ function featureStudio(
     files: Files,
     source: string,
     contents: (Item | Import)[],
-    defaultVersion: string | null
+    defaultVersion: string | null,
+    exported: string[]
 ): Generated {
     const output = join(dirname(source), stem(source) + GENERATED_SUFFIX);
     const old = readIfFile(files, output);
@@ -202,13 +203,14 @@ function featureStudio(
             `Can't tell which FeatureScript version ${basename(output)} should use; run \`fs pull-std\` first.`
         );
     }
-    const code = render(contents, version, basename(source), resolver(files, source));
+    const code = render(contents, version, basename(source), resolver(files, source, exported));
     return { source, output, code, changed: code !== old };
 }
 
-function resolver(files: Files, source: string): Resolver {
+function resolver(files: Files, source: string, exported: string[]): Resolver {
     return (path) => {
-        if (!files.stat(join(dirname(source), path))?.isFile && !codeDirHas(files, source, path)) {
+        // An image it draws itself is written after
+        if (!exported.includes(basename(path)) && !files.stat(join(dirname(source), path))?.isFile && !codeDirHas(files, source, path)) {
             throw new GenerateError(`${basename(source)} imports ${path}, which doesn't exist.`);
         }
         return path;

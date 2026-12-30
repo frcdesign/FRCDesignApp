@@ -1,6 +1,23 @@
 {
   "source": "featurescripts/electronics/electronicTables.ts",
   "studios": {
+    "roboRio": {
+      "name": "roboRIO 2.0",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "roboRIO 2.0",
+          "vendor": "AndyMark",
+          "partNumber": "am-3000a (Discontinued)",
+          "material": "ABS",
+          "mass": 0.33,
+          "url": "https://andymark.com/products/ni-roborio-2-0"
+        }
+      ]
+    },
     "systemCore": {
       "name": "SystemCore",
       "feature": "libraryElectronicDevice",
@@ -83,6 +100,23 @@
           "material": "ABS",
           "mass": 0.18143694800000001,
           "url": "https://wcproducts.com/products/frc-radio"
+        }
+      ]
+    },
+    "canivore": {
+      "name": "CANivore",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANivore CAN FD Adapter",
+          "vendor": "WCP",
+          "partNumber": "WCP-1522",
+          "material": "Polycarbonate",
+          "mass": 0.045,
+          "url": "https://wcproducts.com/products/wcp-1522"
         }
       ]
     },
@@ -170,12 +204,88 @@
   ],
   "electronics": [
     {
+      "device": "ROBORIO",
+      "studio": "roboRio",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-3000a (Discontinued)",
+      "role": "robot-controller",
+      "terminals": [
+        {
+          "id": "powerPositive",
+          "name": "V, power +"
+        },
+        {
+          "id": "powerNegative",
+          "name": "C, power -"
+        },
+        {
+          "id": "canLow",
+          "name": "CAN L, green"
+        },
+        {
+          "id": "canHigh",
+          "name": "CAN H, yellow"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "PWM and DIO",
+          "from": [
+            -70,
+            -56,
+            21
+          ],
+          "to": [
+            -60,
+            21,
+            59.1
+          ]
+        },
+        {
+          "name": "PWM and DIO",
+          "from": [
+            60,
+            -55,
+            21
+          ],
+          "to": [
+            70,
+            22,
+            59.1
+          ]
+        },
+        {
+          "name": "USB and Ethernet",
+          "from": [
+            -32,
+            47,
+            35
+          ],
+          "to": [
+            32,
+            70,
+            73.1
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
       "device": "SYSTEM_CORE",
       "studio": "systemCore",
       "vendor": "ANDYMARK",
       "partNumber": "am-6000",
       "role": "robot-controller",
-      "terminals": null,
+      "terminals": [
+        {
+          "id": "powerNegative",
+          "name": "Power -, black"
+        },
+        {
+          "id": "powerPositive",
+          "name": "Power +, red"
+        }
+      ],
       "wireRoom": null,
       "beam": null
     },
@@ -354,6 +464,48 @@
             -58,
             15,
             20
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "CANIVORE",
+      "studio": "canivore",
+      "vendor": "WCP",
+      "partNumber": "WCP-1522",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "CAN L, CAN H, V+ and V-"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power and CAN",
+          "from": [
+            -8,
+            -66.1,
+            7
+          ],
+          "to": [
+            8,
+            -28,
+            17
+          ]
+        },
+        {
+          "name": "USB",
+          "from": [
+            -6,
+            28,
+            5
+          ],
+          "to": [
+            6,
+            66.1,
+            14
           ]
         }
       ],

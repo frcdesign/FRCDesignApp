@@ -2,10 +2,13 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/decals.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
+import(path : "electronics/ctreElectronics.fs", version : "");
 import(path : "electronics/limelightElectronics.fs", version : "");
+import(path : "electronics/niElectronics.fs", version : "");
 import(path : "electronics/powerElectronics.fs", version : "");
 import(path : "electronics/revElectronics.fs", version : "");
 import(path : "electronics/sensorElectronics.fs", version : "");
@@ -59,10 +62,17 @@ export const libraryElectronicDevice = defineFeature(function(context is Context
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
         setDeviceProperties(context, body, device);
+        for (var i, decal in device.decals == undefined ? [] : device.decals)
+        {
+            printFlat(context, id + "decal" + i, body, decal.on, decal.image, decal.size, decal.system);
+        }
     });
 
 const BUILDERS = {
+        "buildRoboRio" : buildRoboRio,
         "buildSystemCore" : buildSystemCore,
+        "buildLimelight4" : buildLimelight4,
+        "buildCanivore" : buildCanivore,
         "buildPowerDistributionHub" : buildPowerDistributionHub,
         "buildMiniPowerModule" : buildMiniPowerModule,
         "buildSparkMax" : buildSparkMax,
