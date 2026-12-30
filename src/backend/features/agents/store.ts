@@ -1,4 +1,4 @@
-import { and, count, eq, lt } from "drizzle-orm";
+import { and, count, eq, lt, ne } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
@@ -12,10 +12,11 @@ export function oldestWorking(): Date {
     return oldest;
 }
 
-/** Forgets whoever's agents went unused, and refuses another where they have too many left. */
+/** Forgets whoever's agents went unused, and refuses another where they have too many left. One with this key is no other. */
 export async function requireRoomForAgent(
     db: Db,
-    userId: string
+    userId: string,
+    keyHash = ""
 ): Promise<void> {
     await db
         .delete(agentKeys)
@@ -28,7 +29,9 @@ export async function requireRoomForAgent(
     const connected = await db
         .select({ value: count() })
         .from(agentKeys)
-        .where(eq(agentKeys.userId, userId))
+        .where(
+            and(eq(agentKeys.userId, userId), ne(agentKeys.keyHash, keyHash))
+        )
         .get();
     if ((connected?.value ?? 0) >= MAX_AGENTS) {
         throw handledError(

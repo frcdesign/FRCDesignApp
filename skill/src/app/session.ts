@@ -18,7 +18,7 @@ import {
     senderTo
 } from "./client.ts";
 
-/** How often to look whether someone has chosen Connect. */
+/** How often to look whether someone has allowed it. */
 const CONNECT_POLL_MS = 3000;
 
 /** Each app's key, by its address. */
@@ -63,8 +63,8 @@ export function agentSenderIfAny(app: string): Send | undefined {
     return key ? senderTo(origin, key) : undefined;
 }
 
-interface LoginOptions {
-    /** Whether to end only once a person has connected it, or the minutes are up. */
+export interface WaitOptions {
+    /** Whether to end only once a person has allowed it, or the minutes are up. */
     wait: boolean;
     minutes: string;
 }
@@ -72,40 +72,102 @@ interface LoginOptions {
 /** Says who's signed in, or where a person signs this computer's agents in. */
 export async function login(
     app: string,
-    { wait, minutes }: LoginOptions = { wait: false, minutes: "1" }
+    waiting: WaitOptions = { wait: false, minutes: "1" }
 ): Promise<unknown> {
     const origin = originOf(app);
-    const keys = readKeys();
-    let key = keys[origin];
-    if (!key) {
-        key = randomBytes(32).toString("base64url");
-        saveKeys({ ...keys, [origin]: key });
-    }
-    const send = senderTo(origin, key);
-    const end = minutesFrom(minutes);
-    let signedIn = await isConnected(send);
-    while (!signedIn && wait && Date.now() < end) {
-        await sleep(CONNECT_POLL_MS);
-        signedIn = (await isConnected(send).catch(passing)) ?? false;
-    }
+    const key = ownKey(origin);
+    const signedIn = await untilAllowed(
+        async () => {
+            await senderTo(origin, key)("GET", "agent/robots");
+            return true;
+        },
+        waiting,
+        passing
+    );
     if (signedIn) return { signedIn };
-    const keyHash = createHash("sha256").update(key).digest("hex");
     return {
-        signedIn,
-        url: origin + connectPath(keyHash, hostname().slice(0, 60)),
-        code: agentCode(keyHash),
-        next: "Have the person open the url, check that it shows this code, and choose Connect. As soon as you've told them, run login --wait, in the background if you can: it ends once they have, so go on then without being told. If you can only wait briefly, add --minutes 1 and run it again."
+        signedIn: false,
+        ...connecting(origin, key),
+        next: `Have the person open the url, check that it shows this code, and choose Connect. ${waitHelp("login --wait")}`
     };
 }
 
-async function isConnected(send: Send): Promise<boolean> {
-    try {
-        await send("GET", "agent/robots");
-        return true;
-    } catch (error) {
-        if (error instanceof AppRefusal && error.status === 401) return false;
+/** What tells an agent to find out by itself that a person has answered. */
+export function waitHelp(command: string): string {
+    return `As soon as you've told them, run ${command}, in the background if you can: it ends once they have, so go on then without being told. If you can only wait briefly, add --minutes 1 and run it again.`;
+}
+
+/** Undefined if a person hasn't allowed it, or doesn't while there's time to wait. */
+async function untilAllowed<T>(
+    work: () => Promise<T>,
+    { wait, minutes }: WaitOptions,
+    /** What goes wrong while waiting, which ends it unless this makes nothing of it. */
+    onError = (error: unknown): undefined => {
         throw error;
     }
+): Promise<T | undefined> {
+    const end = minutesFrom(minutes);
+    const tryWork = async () => {
+        try {
+            return await work();
+        } catch (error) {
+            if (error instanceof AppRefusal && error.status === 401) {
+                return undefined;
+            }
+            throw error;
+        }
+    };
+    let result = await tryWork();
+    while (result === undefined && wait && Date.now() < end) {
+        await sleep(CONNECT_POLL_MS);
+        result = await tryWork().catch(onError);
+    }
+    return result;
+}
+
+/** This computer's key to an app, made the first time. */
+function ownKey(origin: string): string {
+    const keys = readKeys();
+    if (keys[origin]) return keys[origin];
+    const key = randomBytes(32).toString("base64url");
+    saveKeys({ ...keys, [origin]: key });
+    return key;
+}
+
+/** Where a person connects this computer's agents, or changes what they're allowed. */
+function connecting(origin: string, key: string) {
+    const keyHash = createHash("sha256").update(key).digest("hex");
+    return {
+        url: origin + connectPath(keyHash, hostname().slice(0, 60)),
+        code: agentCode(keyHash)
+    };
+}
+
+/** Does something as whoever connected this computer's agents, or says how a person allows it. */
+export async function ifAllowed<T extends object>(
+    app: string,
+    work: (send: Send) => Promise<T>,
+    next: string,
+    waiting: WaitOptions
+): Promise<T | { allowed: false; url: string; code: string; next: string }> {
+    const origin = originOf(app);
+    const key = ownKey(origin);
+    let isStarted = false;
+    const send: Send = async (...request) => {
+        try {
+            const response = await senderTo(origin, key)(...request);
+            isStarted = true;
+            return response;
+        } catch (error) {
+            // Refused halfway, trying again would spend Onshape calls each time
+            if (isStarted && error instanceof AppRefusal) {
+                throw new PartsError(error.message);
+            }
+            throw error;
+        }
+    };
+    const done = await untilAllowed(() => work(send), waiting);
+    return done ?? { allowed: false, ...connecting(origin, key), next };
 }
 
 export async function logout(app: string): Promise<unknown> {

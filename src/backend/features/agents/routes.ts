@@ -16,6 +16,7 @@ import {
     MAX_AGENT_NAME_LENGTH
 } from "./contract";
 import { bearerOf, requireAgentMiddleware } from "./guards";
+import { requireCanAllow, setOnshapeAccess } from "./onshape-access";
 import { agentKeys } from "./schema";
 import { oldestWorking, requireRoomForAgent } from "./store";
 
@@ -43,7 +44,8 @@ agentRoutes.get("/agents", requireViewerMiddleware, async (c) => {
 
 const connectType: z.ZodType<ConnectAgentIn> = z.object({
     keyHash: z.string().regex(AGENT_KEY_HASH),
-    name: z.string().trim().min(1).max(MAX_AGENT_NAME_LENGTH)
+    name: z.string().trim().min(1).max(MAX_AGENT_NAME_LENGTH),
+    canDownload: z.boolean().optional()
 });
 
 agentRoutes.post(
@@ -51,10 +53,11 @@ agentRoutes.post(
     requireViewerMiddleware,
     validate("json", connectType),
     async (c) => {
-        const { keyHash, name } = c.req.valid("json");
+        const { keyHash, name, canDownload = false } = c.req.valid("json");
+        if (canDownload) await requireCanAllow(c);
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
-        await requireRoomForAgent(db, userId);
+        await requireRoomForAgent(db, userId, keyHash);
         await db
             .insert(agentKeys)
             .values({ userId, keyHash, name, lastUsedAt: new Date() })
@@ -70,6 +73,7 @@ agentRoutes.post(
                 HttpStatus.CONFLICT
             );
         }
+        await setOnshapeAccess(c, keyHash, canDownload);
         return c.body(null, 204);
     }
 );
