@@ -35,7 +35,7 @@ motor would have its logos backward.
 
 The motors are `motors/`' own, built `mounted`, and offered by its shared choice: any that bolts on a 2 in circle to drive, and
 a Kraken X44 or Thrifty Pulsar to steer. SDS sells the MK5n's pinions for a Kraken X60, NEO Vortex or NEO to drive and a
-Kraken X44 to steer. The rest are there for teams that make their own. A Falcon 500 and a Thrifty Pulsar are block motors.
+Kraken X44 to steer. The rest are there for teams that make their own. A Thrifty Pulsar is a block motor.
 
 The MK4i's motors are offered as the block one's are: any that bolts on a 2 in circle, to drive or to steer. From its CAD's
 gears, the motor along the frame's X side drives, and the one along its Y side steers.

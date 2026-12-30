@@ -90,6 +90,36 @@
           "url": "https://www.revrobotics.com/rev-21-1651/"
         }
       ]
+    },
+    "falcon500V3": {
+      "name": "Falcon 500 V3",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Falcon 500 Brushless Motor (V3)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515 (Discontinued)",
+          "url": "https://wcproducts.com/products/brushless-motors"
+        }
+      ]
+    },
+    "falcon500V1V2": {
+      "name": "Falcon 500 V1/2",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515 (Discontinued)",
+          "url": "https://wcproducts.com/products/brushless-motors"
+        }
+      ]
     }
   }
 }
