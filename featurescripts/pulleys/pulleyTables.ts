@@ -274,7 +274,7 @@ function maxSplineShape(teeth: number, width: string): Shape {
 const AM_24T: Shape = {
     teethWidth: 10,
     flange: { diameter: 42, thickness: 1.27 },
-    faces: [[22.8, 7.0025]],
+    faces: [[22.8, 7]],
     windows: [{ inner: 11.5, outer: 15, sweep: 38, angles: every(45), floor: 2.032 }]
 };
 // The 42T extension's windows are scaled off its page's photos

@@ -177,7 +177,7 @@ const COLLARS: Record<string, [outside: number, width: number, gap: number, isSp
     "SHC-0005": [0.87, 0.34, 0.09, false, 0, 0.1465]
 };
 /** SWYFT's that aren't round: what they measure, and their volumes with their screws. */
-const SWYFT_COLLARS: Record<string, [size: Triple, volume: number]> = {
+const SWYFT_COLLARS: Record<string, [size: [number, number, number], volume: number]> = {
     "SR-HUB-03": [[0.9113, 0.8412, 0.2362], 0.0889],
     "SR-COLLAR-HEXSPLINE-CLAMP-01": [[0.6514, 0.5217, 0.2559], 0.0463],
     "SR-COLLAR-8mm-SETSCREW": [[0.5901, 0.5901, 0.315], 0.0467]
