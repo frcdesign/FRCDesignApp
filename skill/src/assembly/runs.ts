@@ -561,9 +561,56 @@ export function checkTensioners(
  * How many teeth of a loaded pulley a belt should be on. Gates asks for 6, and takes a fifth off what it carries for each
  * fewer, but a 12 tooth one on a motor never has more than 5.
  */
-const LEAST_TEETH = 5;
+export const LEAST_TEETH = 5;
 /** The least of its small sprocket a chain has to go around, in degrees, as Tsubaki asks. */
-const LEAST_WRAP = 120;
+export const LEAST_WRAP = 120;
+
+/** How far a belt goes around the smaller of two pulleys, in degrees. */
+export function wrapOn(least: number, most: number, apart: number): number {
+    const lean = Math.asin(Math.min(1, (most - least) / apart));
+    return 180 - (2 * lean * 180) / Math.PI;
+}
+
+/** Two pulleys or sprockets, the smaller first, by where the middle of their belt or chain is, in millimeters. */
+export interface Loop {
+    radii: [number, number];
+    /** How much of a belt or chain a whole turn takes: a chain's links go straight between its pins, so it's less. */
+    turns: [number, number];
+}
+
+export function loopOf(
+    teeth: [number, number],
+    pitch: number,
+    isChain: boolean
+): Loop {
+    const [a, b] = teeth;
+    const radius = (count: number) =>
+        isChain
+            ? pitch / 2 / Math.sin(Math.PI / count)
+            : (count * pitch) / (2 * Math.PI);
+    return { radii: [radius(a), radius(b)], turns: [a * pitch, b * pitch] };
+}
+
+/** How long a belt or chain is, tight around two this far apart. */
+export function loopLength({ radii, turns }: Loop, apart: number): number {
+    const [least, most] = radii;
+    const share = wrapOn(least, most, apart) / 360;
+    const straight = Math.sqrt(apart ** 2 - (most - least) ** 2);
+    return 2 * straight + turns[0] * share + turns[1] * (1 - share);
+}
+
+/** How many teeth or links a run's spacing suits, which isn't whole where nothing takes up the rest. */
+export function pitchesIn({ run, around, pulleys, band, length }: RunPart) {
+    const teeth = around.map(teethOf);
+    const [one, other] = teeth;
+    if (run.type !== "chain" || teeth.length !== 2 || !one || !other) {
+        return length / band.pitch;
+    }
+    const [{ center: a }, { center: b }] = pulleys!;
+    const pair: [number, number] = [Math.min(one, other), Math.max(one, other)];
+    const apart = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return loopLength(loopOf(pair, band.pitch, true), apart) / band.pitch;
+}
 
 /** Belts and chains that are on too few of a small pulley's teeth, so they skip under load. */
 export function checkWrap(assembly: Assembly, findings: Finding[]): void {
@@ -584,8 +631,7 @@ export function checkWrap(assembly: Assembly, findings: Finding[]): void {
             to.center[0] - from.center[0],
             to.center[1] - from.center[1]
         );
-        const lean = Math.asin(Math.min(1, (to.radius - from.radius) / apart));
-        const wrap = 180 - (2 * lean * 180) / Math.PI;
+        const wrap = wrapOn(from.radius, to.radius, apart);
         const teeth = Math.floor((teethOf(around[small])! * wrap) / 360);
         const isChain = run.type === "chain";
         if (isChain ? wrap >= LEAST_WRAP - 0.5 : teeth >= LEAST_TEETH) continue;

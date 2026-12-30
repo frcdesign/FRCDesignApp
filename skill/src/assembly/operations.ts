@@ -183,9 +183,20 @@ export interface Lightening {
     corner: number;
 }
 
+/** A length of belt a vendor sells. */
+export interface SoldBelt {
+    vendor: string;
+    /** As `5mm HTD`. */
+    size: string;
+    /** As `9 mm`. */
+    width: string;
+    teeth: number;
+}
+
 /** What the features build, by plain numbers. */
 export class Operations {
     private stocks?: Stock[];
+    private soldBelts?: SoldBelt[];
 
     constructor(private readonly evaluator: Evaluator) {}
 
@@ -197,6 +208,35 @@ export class Operations {
             ...this.soldIn("nutStrip", "frcNutStripTable")
         ];
         return this.stocks;
+    }
+
+    /** Every belt Robot belt lists as sold. */
+    belts(): readonly SoldBelt[] {
+        if (this.soldBelts) return this.soldBelts;
+        const found: SoldBelt[] = [];
+        const walk = (node: unknown, path: Record<string, string>) => {
+            const { name, entries, beltTeeth } = node as {
+                name?: string;
+                entries?: Record<string, unknown>;
+                beltTeeth?: number;
+            };
+            if (name && entries) {
+                for (const [option, next] of Object.entries(entries)) {
+                    walk(next, { ...path, [name]: option });
+                }
+            } else if (beltTeeth) {
+                const { supplier, beltType, width } = path;
+                found.push({
+                    vendor: supplier,
+                    size: beltType,
+                    width,
+                    teeth: beltTeeth
+                });
+            }
+        };
+        walk(toPython(this.eval("frcBeltTable"), "millimeter"), {});
+        this.soldBelts = found;
+        return found;
     }
 
     /** A length of it: a tube or nut strip along X from 0, or a shaft up from the XY plane. */
