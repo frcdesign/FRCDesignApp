@@ -55,8 +55,6 @@ It is not:
 - An example's thumbnail is stored under the example's element and
   microversion, or for one in code the feature's own element and the pictures'
   hash, and is live while a `featurescripts` row names it.
-- A feature's dialog is only ever shown in a sandboxed frame, as its page has a
-  script and Onshape's styles. It sets nothing in Onshape.
 - A feature add is never a use: it writes no library rollup, and a use never
   writes a FeatureScripts rollup.
 - A feature add is recorded once, in the background, after Onshape accepted
@@ -93,11 +91,6 @@ It is not:
   `npm run tips` draws from the features themselves, as it does the dialog a
   parameter named in one shows on hover. They describe the latest release, so
   one about a new option waits for it.
-- **Dialogs are built with the app, not in the record.** `fs audit`'s page
-  already draws a feature's dialog from its source, so the build draws each
-  released feature's (`scripts/featurescript-dialogs.ts`), with no release to
-  wait for. It's of the source the app was built from, so like a tip, it can be
-  ahead of a release not made yet.
 - **The example in the record.** `fs` already reads the frontend to find the
   example, so it renders the thumbnails and posts them. The app calls Onshape
   for nothing, and has no load to run, claim or report.

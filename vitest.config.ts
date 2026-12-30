@@ -7,7 +7,6 @@ import { join } from "node:path";
 import { type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { alias } from "./vite.config";
-import { featureScriptDialogs } from "./scripts/featurescript-dialogs";
 import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
 // `.env` is for driving the app locally (see docs/RUNNING.md); letting it reach the
@@ -95,11 +94,7 @@ export default defineConfig({
             {
                 // Components, rendered into a DOM the way the app renders them.
                 resolve: { alias },
-                plugins: [
-                    phosphorIconPerModule(),
-                    publicAssets(),
-                    featureScriptDialogs({ empty: true })
-                ],
+                plugins: [phosphorIconPerModule(), publicAssets()],
                 test: {
                     name: "dom",
                     environment: "jsdom",

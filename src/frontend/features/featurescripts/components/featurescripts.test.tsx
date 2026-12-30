@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { onlineManager } from "@tanstack/react-query";
 import {
@@ -52,15 +52,6 @@ vi.mock("../../../lib/tabs", async (importOriginal) => ({
 // Opened through Mantine's modals, which these renders have no provider for.
 const openFeatureScriptMenu = vi.hoisted(() => vi.fn());
 vi.mock("../open-featurescript-menu", () => ({ openFeatureScriptMenu }));
-// Stands for the build's, which `scripts/featurescript-dialogs.test.ts` checks.
-vi.mock("virtual:featurescript-dialogs", () => ({
-    default: {
-        robotFrame: () =>
-            Promise.resolve({
-                default: "<html data-os-theme='light'>Selection type</html>"
-            })
-    }
-}));
 const { FeatureScriptMenu } = await import("./featurescript-menu");
 const { FeatureScriptList } = await import("./featurescript-list");
 const { FeatureScriptSearchBar } = await import("./featurescript-search-bar");
@@ -210,31 +201,6 @@ describe("FeatureScriptMenu", () => {
         cleanup();
         renderMenu({ ...FRAME, featureType: "robotSpacer" });
         expect(screen.queryByText("Tips")).toBeNull();
-    });
-
-    it("shows a feature's dialog, as tall as it says it is, and none for a feature without one", async () => {
-        renderMenu(FRAME);
-        const frame = await screen.findByTitle<HTMLIFrameElement>("Parameters");
-        expect(frame.srcdoc).toContain("Selection type");
-        // Its script never reaches the app.
-        expect(frame.getAttribute("sandbox")).toBe("allow-scripts");
-
-        const say = (source: Window | null, fsAuditHeight: number) =>
-            fireEvent(
-                window,
-                new MessageEvent("message", {
-                    source,
-                    data: { fsAuditHeight }
-                })
-            );
-        say(frame.contentWindow, 640);
-        expect(frame.style.height).toBe("640px");
-        say(window, 10);
-        expect(frame.style.height).toBe("640px");
-
-        cleanup();
-        renderMenu({ ...FRAME, featureType: "robotSpacer" });
-        expect(screen.queryByText("Parameters")).toBeNull();
     });
 
     it("explains Auto Assembly where it places a feature's parts, and opens it from an assembly", async () => {

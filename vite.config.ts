@@ -5,7 +5,6 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { fileURLToPath } from "url";
-import { featureScriptDialogs } from "./scripts/featurescript-dialogs";
 import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
 const srcPath = (dir: string) =>
@@ -53,7 +52,6 @@ export default defineConfig(({ mode }) => ({
         }),
         react(),
         featureScriptsBundle(),
-        featureScriptDialogs(),
         cloudflare()
     ],
     server: {
