@@ -1,0 +1,11 @@
+Generated from gearRacks.fs by `fs gen` -- DO NOT EDIT
+
+Gear rack
+=========
+A gear rack, whole or cut to length.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Pitch: 20 DP | 10 DP
+    Length
