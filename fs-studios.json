@@ -69,6 +69,7 @@
     "3ed15e1731cc76c0edb6d40a": "pulleys/pulleys.fs",
     "3f4d7ba701aa8ac59cf992e6": "color/colors.fs",
     "3fbab5390d568dd957697627": "customSprockets/customSprocketTables.gen.fs",
+    "4248c79c709ec3beaef96820": "motors/falcon500.fs",
     "426ba4b40d99550ed891d199": "released/bushing/robotBushing.fs",
     "432048474b49c72e882ebddd": "released/belt/pulleyProducts.gen.fs",
     "452d43a015d17145ad7775e4": "core/boundary.fs",
@@ -328,8 +329,10 @@
     "e4dd2771f6ee924d601486f7": "released/spacer/robotSpacerIcon.svg",
     "eb829f3aff30f1841cd40cdf": "motors/krakenX60Cover.png",
     "ed60bdf7bbaff57c57a42643": "planetaries/maxPlanetary2.png",
+    "edf591ed3541cb21ea9f76ad": "motors/falcon500Talon.png",
     "f4499b93a8838a7034e96418": "plate/Plate_v2.svg",
     "f7208b20c64f74041af4afa2": "released/belt/beltIcon.svg",
+    "f9a95c266b0a2cf94bedbfeb": "motors/falcon500Cover.png",
     "f9fda209a03cf7514da2a818": "released/lighten/quickRibIcon.svg"
   }
 }
