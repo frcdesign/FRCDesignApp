@@ -5,6 +5,7 @@ import {
     Card,
     Center,
     Chip,
+    Flex,
     Group,
     Input,
     Loader,
@@ -607,7 +608,12 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
                 header: "",
                 size: PREVIEW_COLUMN_WIDTH,
                 cell: ({ row }) => (
-                    <RowPreview insertable={insertable} row={row.original} />
+                    <Flex align="center">
+                        <RowPreview
+                            insertable={insertable}
+                            row={row.original}
+                        />
+                    </Flex>
                 )
             },
             ...catalog.columns.map((column): DataGridColumnDef<CatalogRow> => {
@@ -633,7 +639,13 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
                 if (isVendorColumn(column)) {
                     definition.cell = ({ row }) => {
                         const name = row.original.cells[column.id];
-                        return name && <VendorBadge vendor={name} />;
+                        return (
+                            name && (
+                                <Flex align="center">
+                                    <VendorBadge vendor={name} />
+                                </Flex>
+                            )
+                        );
                     };
                 }
                 return definition;
@@ -692,7 +704,11 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
     return (
         <DataGrid
             store={store}
-            classNames={{ tr: classes.row, virtualRow: classes.row }}
+            classNames={{
+                root: classes.grid,
+                tr: classes.row,
+                virtualRow: classes.row
+            }}
             virtualize={rows.length > VIRTUALIZED_ROWS ? "rows" : undefined}
             tableLayout="auto"
             height={height}
