@@ -3,12 +3,14 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/choices.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/decals.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "gussets/gussetTables.gen.fs", version : "");
+PillowBlock::import(path : "gussets/pillowBlock.png", version : "");
 
 /**
  * Gussets, motor plates and corner brackets, generated for FRCDesignApp, each in a Part Studio whose configuration sets every parameter
@@ -61,11 +63,65 @@ export const libraryMotorPlate = defineFeature(function(context is Context, id i
         }
         const open = mapArray(motorPlate.openHoles.at, point => cylinder(Z_DIRECTION, point, motorPlate.openHoles.hole, 0, motorPlate.thickness));
         const center = cylinder(Z_DIRECTION, [0, 0], motorPlate.center, -OVERRUN, motorPlate.thickness + OVERRUN);
-        buildPiece(context, id + "piece", LIGHT_GRAY, [
+        buildPiece(context, id + "piece", finish(motorPlate), [
                     [prism(Z_DIRECTION, 0, motorPlate.thickness, [roundedLoop(motorPlate.corners, motorPlate.radii)])],
                     append(through(concatenateArrays([holes, open])), center)
                 ]);
         finishPart(context, id, motorPlate, holes);
+    });
+
+annotation { "Feature Type Name" : "MAX Pattern plate",
+        "Feature Type Description" : "A flat plate with a row of MAXSpline cutouts." ~ CREDIT }
+export const libraryMaxPatternPlate = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is GussetVendor;
+
+        annotation { "Name" : "Positions", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.positions is MaxPatternPositions;
+    }
+    {
+        const made = chosenPart(MAX_PATTERN_PLATES, definition, ["vendor", "positions"]);
+        finishPart(context, id, made, buildSplinePlate(context, id + "piece", made));
+    });
+
+annotation { "Feature Type Name" : "MAXSpline bracket",
+        "Feature Type Description" : "A bracket that holds a MAXSpline shaft, gearbox or motor." ~ CREDIT }
+export const librarySplineBracket = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is GussetVendor;
+
+        annotation { "Name" : "Type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.bracketType is SplineBracketType;
+    }
+    {
+        const bracket = chosenPart(SPLINE_BRACKETS, definition, ["vendor", "bracketType"]);
+        const pieceId = id + "piece";
+        var holes;
+        if (bracket.kind == "MOTOR_BENT")
+        {
+            holes = buildBentMotorMount(context, pieceId, bracket);
+        }
+        else if (bracket.kind == "OFFSET")
+        {
+            holes = buildOffsetMount(context, pieceId, bracket);
+        }
+        else if (bracket.kind == "PARALLEL")
+        {
+            holes = buildParallelMount(context, pieceId, bracket);
+        }
+        else if (bracket.kind == "PILLOW_BLOCK")
+        {
+            holes = buildPillowBlock(context, pieceId, bracket);
+        }
+        else
+        {
+            holes = buildSplinePlate(context, pieceId, bracket);
+        }
+        finishPart(context, id, bracket, holes);
     });
 
 annotation { "Feature Type Name" : "Corner bracket",
@@ -122,7 +178,12 @@ function finishPart(context is Context, id is Id, part is map, holes is array)
                 "ALUMINUM_5052" : ALUMINUM_5052,
                 "ALUMINUM_6063" : ALUMINUM_6063
             };
-    setPartProperties(context, body, part, material, LIGHT_GRAY);
+    setPartProperties(context, body, part, material, finish(part));
+}
+
+function finish(part is map) returns Color
+{
+    return (part.black ?? false) ? BLACK : LIGHT_GRAY;
 }
 
 /** One of `part`'s holes, its screw's head at `from`. */
@@ -140,6 +201,258 @@ function through(holes is array) returns array
             hole.to += OVERRUN;
             return hole;
         });
+}
+
+/** The MAXSpline cutouts through a plate from `from` to `to`. */
+function splineCuts(part is map, from is number, to is number) returns array
+{
+    return mapArray(part.splines, function(spline is map) returns map
+        {
+            const x = cos(spline.turn * degree);
+            const y = sin(spline.turn * degree);
+            return prism(Z_DIRECTION, from - OVERRUN, to + OVERRUN, [mapArray(MAX_SPLINE, function(point is array) returns array
+                            {
+                                var turned = [];
+                                for (var i = 0; i < size(point); i += 2)
+                                {
+                                    turned = concatenateArrays([turned, [
+                                                    spline.at[0] + point[i] * x - point[i + 1] * y,
+                                                    spline.at[1] + point[i] * y + point[i + 1] * x
+                                                ]]);
+                                }
+                                return turned;
+                            })]);
+        });
+}
+
+function buildSplinePlate(context is Context, id is Id, part is map) returns array
+{
+    const top = part.thickness;
+    const seat = top / 2;
+    const holes = concatenateArrays([
+                mapArray(part.holes, point => clearanceHole(part, Z_DIRECTION, point, top, 0)),
+                mapArray(part.counterbored, point => clearanceHole(part, Z_DIRECTION, point, seat, 0)),
+                mapArray(part.tappedHoles, point => tappedHole(Z_DIRECTION, point, top, 0))
+            ]);
+    const heads = mapArray(part.counterbored, point => cylinder(Z_DIRECTION, point, 0.375, seat, top + OVERRUN));
+    buildPiece(context, id, finish(part), [
+                [prism(Z_DIRECTION, 0, top, [roundedLoop(part.corners, part.radii)])],
+                concatenateArrays([through(holes), heads, splineCuts(part, 0, top)])
+            ]);
+    return holes;
+}
+
+/** A sheet's section bent up Z at each end of its width, `half` out from the middle. */
+function channel(half is number, thickness is number, height is number) returns array
+{
+    // Across Y, a point is [z, x]
+    return roundedLoop([
+                [0, -half],
+                [height, -half],
+                [height, thickness - half],
+                [thickness, thickness - half],
+                [thickness, half - thickness],
+                [height, half - thickness],
+                [height, half],
+                [0, half]
+            ], [thickness + BEND, 0, 0, BEND, BEND, 0, 0, thickness + BEND]);
+}
+
+/** REV-21-2361: its face lies on the origin, and its feet turn up Z from its bottom edge. */
+function buildBentMotorMount(context is Context, id is Id, part is map) returns array
+{
+    const thickness = part.thickness;
+    const bend = 0.0394;
+    const bottom = -1;
+    const reach = 1;
+    const holes = concatenateArrays([
+                mapArray(part.holes, point => clearanceHole(part, Z_DIRECTION, point, thickness, 0)),
+                // Across Y, a point is [z, x]
+                mapArray([-1.5, -1, 1, 1.5], x => clearanceHole(part, Y_DIRECTION, [0.5, x], bottom + thickness, bottom))
+            ]);
+    // Across X, a point is [y, z]
+    const section = roundedLoop([
+                    [bottom, 0],
+                    [1.24, 0],
+                    [1.24, thickness],
+                    [bottom + thickness, thickness],
+                    [bottom + thickness, reach],
+                    [bottom, reach]
+                ], [thickness + bend, 0, 0, bend, 0, 0]);
+    // Between the feet, and a relief beside each one's bend
+    const between = [
+            [-0.8055, bottom - OVERRUN],
+            [0.8055, bottom - OVERRUN],
+            [0.8055, -0.7071],
+            [0.6219, -0.6579, 0.7326, -0.612],
+            [0.4812, -0.9016],
+            [-0.4812, -0.9016],
+            [-0.6219, -0.6579],
+            [-0.8055, -0.7071, -0.7326, -0.612]
+        ];
+    const corners = mapArray([-1, 1], side => [
+                    [reach + OVERRUN, side * (1.74 + OVERRUN)],
+                    [0.75 - OVERRUN, side * (1.74 + OVERRUN)],
+                    [reach + OVERRUN, side * (1.49 - OVERRUN)]
+                ]);
+    const inner = mapArray([-1, 1], side => [
+                    [0.75, side * 0.8055],
+                    [reach, side * 1.0555],
+                    [reach + OVERRUN, side * 1.0555],
+                    [reach + OVERRUN, side * (0.8055 - OVERRUN)],
+                    [0.75, side * (0.8055 - OVERRUN)]
+                ]);
+    buildPiece(context, id, finish(part), [
+                [prism(X_DIRECTION, -1.74, 1.74, [section])],
+                concatenateArrays([
+                            through(holes),
+                            splineCuts(part, 0, thickness),
+                            [
+                                prism(Z_DIRECTION, -OVERRUN, reach + OVERRUN, outside(roundedLoop(part.corners, part.radii), 4)),
+                                prism(Z_DIRECTION, -OVERRUN, reach + OVERRUN, [between]),
+                                prism(Z_DIRECTION, thickness, reach + OVERRUN, [rectangle([-0.8055, bottom - OVERRUN], [0.8055, -0.75])])
+                            ],
+                            mapArray(concatenateArrays([corners, inner]), loop => prism(Y_DIRECTION, bottom - OVERRUN, bottom + thickness + OVERRUN, [loop]))
+                        ])
+            ]);
+    return holes;
+}
+
+/** REV-21-2351: a channel, its cutout's face on the origin and its legs up Z, reaching past it toward -Y. */
+function buildOffsetMount(context is Context, id is Id, part is map) returns array
+{
+    const thickness = part.thickness;
+    const half = 1 + thickness;
+    const height = 2.8581;
+    const first = 0.6181;
+    // Across X, a point is [y, z]
+    var legHoles = [];
+    for (var i, top in [1, 0, -1, -1.5, -2])
+    {
+        for (var y = top; y >= -2; y -= 0.5)
+        {
+            legHoles = append(legHoles, [y, first + i * 0.5]);
+        }
+    }
+    const holes = concatenateArrays([
+                mapArray(part.holes, point => clearanceHole(part, Z_DIRECTION, point, thickness, 0)),
+                bothLegs(part, legHoles, half)
+            ]);
+    const leg = roundedLoop([
+                    [-1.5, 0],
+                    [1.24, 0],
+                    [1.24, 0.8687],
+                    [-1.748, height],
+                    [-2.25, height],
+                    [-2.5, height - 0.25],
+                    [-2.5, 0.51],
+                    [-2.25, 0.26],
+                    [-1.5, 0.26]
+                ], [0, 0, 0, 0, 0, 0, 0, 0, 0.0625]);
+    buildPiece(context, id, finish(part), [
+                [prism(Y_DIRECTION, -2.5 - OVERRUN, 1.24 + OVERRUN, [channel(half, thickness, height)])],
+                concatenateArrays([
+                            through(holes),
+                            splineCuts(part, 0, thickness),
+                            [prism(X_DIRECTION, -half - OVERRUN, half + OVERRUN, outside(leg, 5))]
+                        ])
+            ]);
+    return holes;
+}
+
+/** REV-21-2352: a channel, its cutout's face on the origin and its legs up Z, each with a foot turned in under it at -Y. */
+function buildParallelMount(context is Context, id is Id, part is map) returns array
+{
+    const thickness = part.thickness;
+    const height = 1.74;
+    // Above the face's bends, where the feet start
+    const foot = thickness + BEND;
+    const inside = 0.0138;
+    const holes = concatenateArrays([
+                bothLegs(part, [[-0.5, 0.5], [0, 0.5], [0.5, 0.5], [-0.5, 1], [0, 1], [-0.5, 1.5]], 1),
+                // Across Y, a point is [z, x]
+                concatenateArrays(mapArray([-0.5, 0.5], x => mapArray([0.5, 1, 1.5], z => clearanceHole(part, Y_DIRECTION, [z, x], thickness - 1, -1))))
+            ]);
+    const leg = [[-1, 0], [1, 0], [1, 0.75], [-0.25, height], [-1, height]];
+    const feet = mapArray([-1, 1], side => prism(Z_DIRECTION, foot, height, [roundedLoop(side < 0 ?
+                            [[-1, -1], [-0.0625, -1], [-0.0625, thickness - 1], [thickness - 1, thickness - 1], [thickness - 1, -0.5], [-1, -0.5]] :
+                            [[1, -0.5], [1 - thickness, -0.5], [1 - thickness, thickness - 1], [0.0625, thickness - 1], [0.0625, -1], [1, -1]],
+                        side < 0 ? [thickness + inside, 0, 0, inside, 0, 0] : [0, 0, inside, 0, 0, thickness + inside])]));
+    const corners = concatenateArrays(mapArray([-1, 1], side => concatenateArrays([
+                            // The feet's
+                            mapArray([[foot, 0.4271, -1], [height, height - 0.25, 1]], function(end is array) returns map
+                                {
+                                    const past = end[0] + end[2] * OVERRUN;
+                                    const slant = 0.0625 + abs(end[0] - end[1]);
+                                    return prism(Y_DIRECTION, -1 - OVERRUN, thickness - 1 + OVERRUN, [[
+                                                    [end[1], side * 0.0625],
+                                                    [end[1], 0],
+                                                    [past, 0],
+                                                    [past, side * slant],
+                                                    [end[0], side * slant]
+                                                ]]);
+                                }),
+                            // Where the bends would meet
+                            [prism(Z_DIRECTION, -OVERRUN, foot, [[
+                                                [side * (1 + OVERRUN), -1 - OVERRUN],
+                                                [side * (1 + OVERRUN), OVERRUN - 0.691],
+                                                [side * (0.691 - OVERRUN), -1 - OVERRUN]
+                                            ]]),
+                                prism(Z_DIRECTION, foot, height + OVERRUN, [roundingCut([side * (1 - thickness - inside), thickness + inside - 1], [side, -1], thickness + inside)])]
+                        ])));
+    buildPiece(context, id, finish(part), [
+                concatenateArrays([[prism(Y_DIRECTION, -1, 1, [channel(1, thickness, height)])], feet]),
+                concatenateArrays([
+                            through(holes),
+                            splineCuts(part, 0, thickness),
+                            corners,
+                            [prism(X_DIRECTION, -1 - OVERRUN, 1 + OVERRUN, outside(leg, 4))]
+                        ])
+            ]);
+    return holes;
+}
+
+/** The same holes, each [y, z], through both legs of a channel `half` out, their screws' heads outside. */
+function bothLegs(part is map, points is array, half is number) returns array
+{
+    return concatenateArrays(mapArray([-1, 1], side => mapArray(points, point => clearanceHole(part, X_DIRECTION, point, side * half, side * (half - part.thickness)))));
+}
+
+/** REV-21-2750: its cutout is on the origin, half its thickness either side, and its feet's holes run along Y. */
+function buildPillowBlock(context is Context, id is Id, part is map) returns array
+{
+    const half = part.thickness / 2;
+    const radius = 0.8125;
+    // Across Y, a point is [z, x]
+    const holes = mapArray([-1, 1], x => clearanceHole(part, Y_DIRECTION, [0, x], -0.75, -1));
+    const outline = concatenateArrays([
+                roundedLoop([[-1.1875, -1], [-0.5, -1], [-0.5, -0.75], [0.5, -0.75], [0.5, -1], [1.1875, -1], [1.1875, -0.75], [radius, -0.75]],
+                    [0, 0.125, 0.125, 0.125, 0.125, 0, 0, 0]),
+                [
+                    [radius, 0],
+                    [0.3381, 0.7388, 0.6842, 0.4382],
+                    // Rounded into its flat top
+                    [0.2864, 0.75, 0.3128, 0.7472],
+                    [-0.2864, 0.75],
+                    [-0.3381, 0.7388, -0.3128, 0.7472],
+                    [-radius, 0, -0.6842, 0.4382],
+                    [-radius, -0.75],
+                    [-1.1875, -0.75]
+                ]
+            ]);
+    const corners = concatenateArrays(mapArray([-1, 1], x => mapArray([-1, 1], z => prism(Y_DIRECTION, -1 - OVERRUN, -0.75 + OVERRUN, [[
+                                [z * (half + OVERRUN), x * (1.0625 - OVERRUN)],
+                                [z * (half + OVERRUN), x * (1.1875 + OVERRUN)],
+                                [z * (half - 0.125 - OVERRUN), x * (1.1875 + OVERRUN)]
+                            ]]))));
+    buildPiece(context, id, finish(part), [
+                [prism(Z_DIRECTION, -half, half, [outline])],
+                concatenateArrays([through(holes), splineCuts(part, -half, half), corners])
+            ]);
+    const face = coordSystem(vector(0, 0, half) * inch, X_DIRECTION, Z_DIRECTION);
+    const beside = vector(-0.7, -0.7, half) * inch;
+    printFlat(context, id + "label", qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), beside, PillowBlock::BLOB_DATA, PILLOW_BLOCK_LABEL, face);
+    return holes;
 }
 
 /** A slot `width` across along an arc about the origin, its ends round. */
@@ -299,3 +612,6 @@ function cutHeadRoom(context is Context, id is Id)
 
 // How far a cut runs past what it cuts, in inches
 const OVERRUN = 0.05;
+
+// A sheet's inside bend radius on REV's MAXSpline brackets, in inches
+const BEND = 0.0591;

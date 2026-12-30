@@ -7,15 +7,19 @@
  */
 
 import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { Decal } from "../../fs/src/cli/decal-art.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, type Key, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { productPages } from "../../fs/src/cli/stores.ts";
+import { Arc } from "../../fs/src/cli/sketches.ts";
 import { Enum, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, type VendorId, VENDORS } from "../../fs/src/cli/vendors.ts";
 import { dirname } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { maxSpline } from "../released/splineProfile/splineProfiles.ts";
+import { PILLOW_BLOCK } from "./lib/pillowBlockArt.ts";
 
 const productPage = productPages(definitionFiles(), dirname(dirname(modulePath(import.meta.url))));
 
@@ -52,6 +56,23 @@ export const BracketType = new Enum("BracketType", ["LIGHT_DUTY", "INSIDE_CORNER
     INSIDE_CORNER: "Inside corner",
     CONE_MOUNT: "Cone bumper mount"
 });
+const POSITIONS = [1, 2, 3, 7, 11, 15];
+export const MaxPatternPositions = new Enum(
+    "MaxPatternPositions",
+    POSITIONS.map((count) => `POSITIONS_${count}`),
+    Object.fromEntries(POSITIONS.map((count) => [`POSITIONS_${count}`, String(count)]))
+);
+const SPLINE_BRACKETS = {
+    STACKED: "Stacked",
+    T: "T",
+    OFFSET: "Offset mount",
+    PARALLEL: "Parallel top mount",
+    MOTOR_FLAT: "Flat motor mount",
+    MOTOR_BENT: "Bent motor mount",
+    DOUBLE: "Double mount adapter",
+    PILLOW_BLOCK: "Pillow block"
+};
+export const SplineBracketType = new Enum("SplineBracketType", Object.keys(SPLINE_BRACKETS), SPLINE_BRACKETS);
 
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_5052: "Aluminum - 5052", ALUMINUM_6063: "Aluminum - 6063" };
@@ -68,6 +89,8 @@ interface Part {
     screw: Screw;
     /** Its holes' diameter, in inches */
     hole: number;
+    /** Anodized black, not left bare */
+    black?: boolean;
 }
 export interface Gusset extends Part {
     thickness: number;
@@ -82,6 +105,16 @@ export interface MotorPlate extends Gusset {
     /** Holes that open into it, so take no mark */
     openHoles: { hole: number; at: readonly Point[] };
     metricHoles: readonly { size: "M3" | "M4"; hole: number; at: readonly Point[] }[];
+}
+/** A plate cut out for REV's MAXSpline, by itself or bent as `type` is in gussets.fs. */
+export interface SplinePlate extends Gusset {
+    type: "PLATE" | "OFFSET" | "PARALLEL" | "MOTOR_BENT" | "PILLOW_BLOCK";
+    /** Each cutout's center, and how far round from X its first tooth points, in degrees */
+    splines: readonly { at: Point; turn: number }[];
+    /** #10-32 */
+    tappedHoles?: readonly Point[];
+    /** Counterbored from the top, with a #10 screw's head flush */
+    counterbored?: readonly Point[];
 }
 export interface Bracket extends Part {
     type: "LIGHT_DUTY" | "INSIDE_CORNER" | "CONE_MOUNT";
@@ -259,8 +292,148 @@ const MOTOR_PLATES: { key: Key; part: MotorPlate }[] = [
                 { size: "M4", hole: 0.177, at: onCircle(29 / 25.4, [60, 120, 240, 300]) }
             ]
         }
+    },
+    {
+        key: ["REV"],
+        part: {
+            partNumber: "REV-21-2804",
+            name: 'Universal Motor Bracket (#10, 0.188" Thick)',
+            material: "ALUMINUM",
+            black: true,
+            screw: "NO_10",
+            hole: 0.196,
+            thickness: 0.1875,
+            corners: ([[-1, -3], [1, -3], [1.25, -2.75], [1.25, 1], [1, 1.25], [-1, 1.25], [-1.25, 1], [-1.25, -2.75]] as const).map(([x, y]): Corner => [x, y, 3 / 25.4]),
+            holes: [
+                ...onCircle(2, [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330]),
+                ...onCircle(1.375, [120, 300]),
+                ...[-2.5, -2, -1.5].flatMap((y) => Array.from({ length: 9 }, (_, index) => at(index / 4 - 1, y)))
+            ],
+            center: 23.5 / 25.4,
+            openHoles: { hole: 3.4 / 25.4, at: onCircle(25 / 25.4, [0, 180]) },
+            metricHoles: [
+                { size: "M3", hole: 3.4 / 25.4, at: onCircle(32 / 25.4, [30, 90, 150, 210, 270, 330]) },
+                { size: "M4", hole: 4.5 / 25.4, at: onCircle(29 / 25.4, [60, 240]) }
+            ]
+        }
     }
 ];
+
+// REV's MAXSpline plates and brackets: the first cutout is at the origin
+
+/** 3 mm */
+const SPLINE_THICKNESS = 3 / 25.4;
+const SPLINE_HOLE = 5 / 25.4;
+/** How far a MAX Pattern plate's holes are from its edge */
+const EDGE = 0.24;
+
+const sharp = (corners: Corners): Corner[] => corners.map(([x, y]): Corner => [x, y, 0]);
+const column = (x: number, ys: readonly number[]): Point[] => ys.map((y) => at(x, y));
+const across = (y: number, xs: readonly number[]): Point[] => xs.map((x) => at(x, y));
+
+const splinePlate = (partNumber: string, name: string, part: Partial<SplinePlate> & Pick<SplinePlate, "corners" | "holes">): SplinePlate => ({
+    partNumber,
+    name,
+    material: "ALUMINUM_5052",
+    screw: "NO_10",
+    hole: SPLINE_HOLE,
+    thickness: SPLINE_THICKNESS,
+    type: "PLATE",
+    splines: [{ at: [0, 0], turn: 0 }],
+    ...part
+});
+
+const MAX_PATTERN_NUMBERS: Record<number, string> = { 1: "REV-21-2860", 2: "REV-21-2861", 3: "REV-21-2862", 7: "REV-21-2866", 11: "REV-21-2870", 15: "REV-21-2874" };
+const MAX_PATTERN_PLATES = POSITIONS.map((count): { key: Key; part: SplinePlate } => {
+    const start = -1 - EDGE;
+    const end = 2 * count - 1 + EDGE;
+    const centers = Array.from({ length: count }, (_, index) => 2 * index);
+    return {
+        key: ["REV", `POSITIONS_${count}`],
+        part: splinePlate(MAX_PATTERN_NUMBERS[count]!, `MAX Pattern Plate (${count} Position${count === 1 ? "" : "s"}, 0.118" Thick)`, {
+            material: "ALUMINUM",
+            corners: sharp([[start + 0.25, -1], [end - 0.25, -1], [end, -0.75], [end, 0.75], [end - 0.25, 1], [start + 0.25, 1], [start, 0.75], [start, -0.75]]),
+            holes: [-1, ...centers.map((x) => x + 1)].flatMap((x) => column(x, [-0.5, 0, 0.5])),
+            splines: centers.map((x) => ({ at: at(x, 0), turn: 0 }))
+        })
+    };
+});
+
+/** The corners at +x, from the bottom up, and their mirror image. */
+const mirrored = (right: Corners, radii: Radii = {}): Corner[] => {
+    const rounded = right.map(([x, y], index): Corner => [x, y, radii[index] ?? 0]);
+    return [...rounded, ...rounded.map(([x, y, radius]): Corner => [-x, y, radius]).reverse()];
+};
+/** An ear of REV-21-2859's, over a cutout at `x`, its corners in the order they're met leaving `side`'s right. */
+const ear = (x: number, side: 1 | -1): Corner[] =>
+    ([[0.4004, 1, 5 / 25.4], [0.2515, 1.2574, 0], [0.1777, 1.3, 0], [-0.1777, 1.3, 0], [-0.2515, 1.2574, 0], [-0.4004, 1, 5 / 25.4]] as const).map(([dx, y, radius]): Corner => [x + side * dx, side * y, radius]);
+
+const MAX_PATTERN_T_HOLES = [...[-1, 1].flatMap((x) => column(x, [-0.5, 0, 0.5])), ...[1.5, 3.5].flatMap((y) => across(y, [-0.5, 0, 0.5]))];
+const SPLINE_BRACKET_PARTS: { key: Key; part: SplinePlate }[] = (
+    [
+        [
+            "STACKED",
+            splinePlate("REV-21-2350", "MAXSpline Bracket (Stacked)", {
+                corners: mirrored([[0.99, -1], [1.24, -0.75], [1.24, 2.75], [0.99, 3]]),
+                holes: [...[-1, 1].flatMap((x) => column(x, [-0.5, 0, 0.5, 1, 1.5, 2, 2.5])), ...across(1, [-0.5, 0, 0.5])],
+                splines: [{ at: [0, 0], turn: 0 }, { at: [0, 2], turn: 0 }]
+            })
+        ],
+        [
+            "T",
+            splinePlate("REV-21-2353", "MAXSpline Bracket (MAX Pattern T)", {
+                corners: mirrored([[0.99, -1], [1.24, -0.75], [1.24, 0.75], [1, 1.5], [1, 3.49], [0.75, 3.74]]),
+                holes: MAX_PATTERN_T_HOLES,
+                splines: [{ at: [0, 0], turn: 0 }, { at: [0, 2.5], turn: 30 }]
+            })
+        ],
+        [
+            "MOTOR_FLAT",
+            splinePlate("REV-21-2360", "MAXSpline Bracket (Motor Mount - Flat)", {
+                corners: mirrored([[0.3148, -1.24], [1.0748, -2], [1.49, -2], [1.74, -1.75], [1.74, -0.7612], [1.0244, 0.7292], [0.5136, 1.24]], { 0: 0.1201 }),
+                holes: [...onCircle(2, [0, 45, 90, 135, 180, 225, 270, 315]), ...across(-1.5, [-1.5, -1, 1, 1.5])]
+            })
+        ],
+        [
+            "MOTOR_BENT",
+            splinePlate("REV-21-2361", "MAXSpline Bracket (Motor Mount - Bent)", {
+                type: "MOTOR_BENT",
+                corners: mirrored([[1.74, -1], [1.74, -0.7612], [1.0244, 0.7292], [0.5136, 1.24]]),
+                holes: onCircle(2, [0, 45, 90, 135, 180])
+            })
+        ],
+        [
+            "OFFSET",
+            splinePlate("REV-21-2351", "MAXSpline Bracket (Offset Mount)", { type: "OFFSET", corners: [], holes: [-1, 1].flatMap((y) => across(y, [-0.5, 0, 0.5])), splines: [{ at: [0, 0], turn: 30 }] })
+        ],
+        ["PARALLEL", splinePlate("REV-21-2352", "MAXSpline Bracket (Parallel Top Mount)", { type: "PARALLEL", corners: [], holes: [] })],
+        [
+            "DOUBLE",
+            splinePlate("REV-21-2859", "MAX Pattern Double Mount Adapter", {
+                material: "ALUMINUM",
+                black: true,
+                thickness: 0.25,
+                corners: [
+                    ...sharp([[-1.24, 0.95], [-1.24, -0.95], [-1.19, -1]]),
+                    ...ear(0, -1),
+                    ...ear(2, -1),
+                    ...sharp([[3.19, -1], [3.24, -0.95], [3.24, 0.95], [3.19, 1]]),
+                    ...ear(2, 1),
+                    ...ear(0, 1),
+                    ...sharp([[-1.19, 1]])
+                ],
+                holes: [],
+                tappedHoles: [-1, 1, 3].flatMap((x) => column(x, [-0.5, 0, 0.5])),
+                counterbored: [0, 2].flatMap((x) => column(x, [-1, 1])),
+                splines: [{ at: [0, 0], turn: 0 }, { at: [2, 0], turn: 0 }]
+            })
+        ],
+        [
+            "PILLOW_BLOCK",
+            splinePlate("REV-21-2750", "MAXSpline Pillow Block", { type: "PILLOW_BLOCK", material: "ALUMINUM", black: true, thickness: 0.5, corners: [], holes: [] })
+        ]
+    ] as const
+).map(([type, part]) => ({ key: ["REV", type], part }));
 
 // Brackets
 
@@ -317,6 +490,18 @@ const SPECS = {
         tab: "Motor plate",
         parts: table<MotorPlate>(MOTOR_PLATES),
         inputs: { vendor: ["Vendor", GussetVendor, "WCP"] }
+    },
+    maxPatternPlate: {
+        feature: "libraryMaxPatternPlate",
+        tab: "MAX Pattern plate",
+        parts: table<SplinePlate>(MAX_PATTERN_PLATES),
+        inputs: { vendor: ["Vendor", GussetVendor, "REV"], positions: ["Positions", MaxPatternPositions, "POSITIONS_3"] }
+    },
+    splineBracket: {
+        feature: "librarySplineBracket",
+        tab: "MAXSpline bracket",
+        parts: table<SplinePlate>(SPLINE_BRACKET_PARTS),
+        inputs: { vendor: ["Vendor", GussetVendor, "REV"], bracketType: ["Type", SplineBracketType, "STACKED"] }
     },
     bracket: {
         feature: "libraryBracket",
@@ -387,6 +572,7 @@ const shared = (key: Key, part: Part): Record<string, string> => {
         hole: String(part.hole),
         size: string(part.screw === "NO_10" ? "#10" : "#8"),
         material: string(part.material),
+        ...(part.black ? { black: "true" } : {}),
         url: string(url),
         name: string(name),
         vendor: string(vendor),
@@ -412,6 +598,29 @@ const motorPlateFields = (key: Key, part: MotorPlate): string =>
         metricHoles: list(part.metricHoles.map((each) => fsFields({ size: string(each.size), hole: String(each.hole), at: list(each.at.map(list)) })))
     });
 
+const splinePlateFields = (key: Key, part: SplinePlate): string =>
+    gussetFields(key, part, {
+        kind: string(part.type),
+        splines: list(part.splines.map(({ at: center, turn }) => fsFields({ at: list(center), turn: String(turn) }))),
+        tappedHoles: list((part.tappedHoles ?? []).map(list)),
+        counterbored: list((part.counterbored ?? []).map(list))
+    });
+
+/** The MAXSpline cutout about the origin, a tooth on X, as blockShapes.fs takes a loop. */
+function splineLoop(): string {
+    const EPSILON = 1e-6;
+    const left = maxSpline(0) as Arc[];
+    // Its arcs, one after another counterclockwise, each reached from the last one's end
+    const loop: Arc[] = [left.shift()!];
+    while (left.length > 0) {
+        const { end } = loop.at(-1)!;
+        const next = left.findIndex((arc) => [arc.start, arc.end].some((point) => point.sub(end).length < EPSILON));
+        const [arc] = left.splice(next, 1);
+        loop.push(arc!.start.sub(end).length < EPSILON ? arc! : arc!.reversed());
+    }
+    return list(loop.map(({ mid, end }) => list([end.x, end.y, mid.x, mid.y].map((value) => Number(value.toFixed(6)) + 0))));
+}
+
 const bracketFields = (key: Key, part: Bracket): string =>
     fsFields({
         kind: string(part.type),
@@ -427,13 +636,22 @@ const partsTable = <T extends Part>(constant: string, doc: string, spec: { parts
         )};`
     );
 
+// Its lettering reads up it
+const PILLOW_BLOCK_DECAL = new Decal(PILLOW_BLOCK, { place: ([across, up]) => [-up, across] });
+
 export const CONTENTS = [
     GussetVendor,
     GussetShape,
     GussetScrew,
     BracketType,
+    MaxPatternPositions,
+    SplineBracketType,
+    new Code(`/** The pillow block's lettering, from its cutout's middle. */\nexport const PILLOW_BLOCK_LABEL = ${PILLOW_BLOCK_DECAL.placement()};`),
+    new Code(`/** REV's MAXSpline cutout, a tooth along X, in inches. */\nexport const MAX_SPLINE = ${splineLoop()};`),
     partsTable("GUSSETS", "The gussets each vendor sells, by the gusset feature's parameters in order, in inches.", SPECS.gusset, (key, part) => gussetFields(key, part)),
     partsTable("MOTOR_PLATES", "The motor plates each vendor sells, in inches.", SPECS.motorPlate, motorPlateFields),
+    partsTable("MAX_PATTERN_PLATES", "The MAX Pattern plates each vendor sells, by the feature's parameters in order, in inches.", SPECS.maxPatternPlate, splinePlateFields),
+    partsTable("SPLINE_BRACKETS", "The MAXSpline brackets each vendor sells, by the feature's parameters in order, in inches.", SPECS.splineBracket, splinePlateFields),
     partsTable("BRACKETS", "The corner brackets each vendor sells, by the bracket feature's parameters in order, in inches.", SPECS.bracket, bracketFields)
 ];
 
@@ -448,5 +666,6 @@ export const EXPORTS = {
                 vendors: vendorsManifest(GussetVendor)
             },
             2
-        ) + "\n"
+        ) + "\n",
+    "pillowBlock.png": PILLOW_BLOCK_DECAL.png
 };

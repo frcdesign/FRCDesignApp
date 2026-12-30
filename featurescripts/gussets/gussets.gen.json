@@ -504,12 +504,180 @@
       "location": null,
       "records": [
         {
-          "values": {},
+          "values": {
+            "vendor": "WCP"
+          },
           "name": "Universal Motor Plate (#10, 0.118\" Thick)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-1410",
           "url": "https://wcproducts.com/products/wcp-1410",
           "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV"
+          },
+          "name": "Universal Motor Bracket (#10, 0.188\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2804",
+          "url": "https://www.revrobotics.com/ION-Motor-Brackets/",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    },
+    "maxPatternPlate": {
+      "name": "MAX Pattern plate",
+      "feature": "libraryMaxPatternPlate",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "positions": "POSITIONS_1"
+          },
+          "name": "MAX Pattern Plate (1 Position, 0.118\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2860",
+          "url": "https://www.revrobotics.com/MAX-Pattern-Plates/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "positions": "POSITIONS_2"
+          },
+          "name": "MAX Pattern Plate (2 Positions, 0.118\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2861",
+          "url": "https://www.revrobotics.com/MAX-Pattern-Plates/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "positions": "POSITIONS_3"
+          },
+          "name": "MAX Pattern Plate (3 Positions, 0.118\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2862",
+          "url": "https://www.revrobotics.com/MAX-Pattern-Plates/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "positions": "POSITIONS_7"
+          },
+          "name": "MAX Pattern Plate (7 Positions, 0.118\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2866",
+          "url": "https://www.revrobotics.com/MAX-Pattern-Plates/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "positions": "POSITIONS_11"
+          },
+          "name": "MAX Pattern Plate (11 Positions, 0.118\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2870",
+          "url": "https://www.revrobotics.com/MAX-Pattern-Plates/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "positions": "POSITIONS_15"
+          },
+          "name": "MAX Pattern Plate (15 Positions, 0.118\" Thick)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2874",
+          "url": "https://www.revrobotics.com/MAX-Pattern-Plates/",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    },
+    "splineBracket": {
+      "name": "MAXSpline bracket",
+      "feature": "librarySplineBracket",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "bracketType": "STACKED"
+          },
+          "name": "MAXSpline Bracket (Stacked)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2350",
+          "url": "https://www.revrobotics.com/MAXSpline-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "bracketType": "T"
+          },
+          "name": "MAXSpline Bracket (MAX Pattern T)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2353",
+          "url": "https://www.revrobotics.com/MAXSpline-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "bracketType": "MOTOR_FLAT"
+          },
+          "name": "MAXSpline Bracket (Motor Mount - Flat)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2360",
+          "url": "https://www.revrobotics.com/ION-Motor-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "bracketType": "MOTOR_BENT"
+          },
+          "name": "MAXSpline Bracket (Motor Mount - Bent)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2361",
+          "url": "https://www.revrobotics.com/ION-Motor-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "bracketType": "OFFSET"
+          },
+          "name": "MAXSpline Bracket (Offset Mount)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2351",
+          "url": "https://www.revrobotics.com/MAXSpline-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "bracketType": "PARALLEL"
+          },
+          "name": "MAXSpline Bracket (Parallel Top Mount)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2352",
+          "url": "https://www.revrobotics.com/MAXSpline-Brackets/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "bracketType": "DOUBLE"
+          },
+          "name": "MAX Pattern Double Mount Adapter",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2859",
+          "url": "https://www.revrobotics.com/rev-21-2859-pk2/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "bracketType": "PILLOW_BLOCK"
+          },
+          "name": "MAXSpline Pillow Block",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2750",
+          "url": "https://www.revrobotics.com/rev-21-2750/",
+          "material": "Aluminum - 6061"
         }
       ]
     },

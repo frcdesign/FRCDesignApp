@@ -1,7 +1,7 @@
 /** The gussets part set, each part built offline as `fs render` builds it: one solid, its vendor's volume, its holes marked. */
 
 import { beforeAll, expect, it } from "vitest";
-import { type Bracket, type Gusset, type MotorPlate, RECORDS } from "../../../featurescripts/gussets/gussetTables.ts";
+import { type Bracket, type Gusset, type MotorPlate, RECORDS, type SplinePlate } from "../../../featurescripts/gussets/gussetTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { markedHoles, metadata } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
@@ -17,6 +17,10 @@ const VOLUMES: Record<string, number> = {
     ...{ "REV-21-2291": 0.6863, "REV-21-2292": 0.5726, "REV-21-2293": 0.483, "REV-21-2295": 0.3986, "REV-21-2296": 0.4899, "REV-21-2298": 0.524 },
     ...{ "REV-21-2299": 0.5119, "REV-21-2300": 0.4863, "REV-21-2302": 0.3092, "REV-21-2316": 0.5432, "REV-21-2317": 0.4714, "REV-21-2319": 0.5202 },
     ...{ "REV-21-2320": 0.4996, "REV-21-2328": 0.4624, "REV-21-2329": 0.5409, "REV-21-1203": 0.8939 },
+    ...{ "REV-21-2804": 1.5571, "REV-21-2860": 0.4042, "REV-21-2861": 0.7206, "REV-21-2862": 1.037, "REV-21-2866": 2.3026, "REV-21-2870": 3.5682, "REV-21-2874": 4.8338 },
+    ...{ "REV-21-2350": 0.8053, "REV-21-2351": 2.0645, "REV-21-2352": 1.127, "REV-21-2353": 0.8917, "REV-21-2360": 0.7665, "REV-21-2361": 0.6342 },
+    // The double mount adapter's STEP file has its tapped holes at their drill's size, as here
+    ...{ "REV-21-2859": 1.6905, "REV-21-2750": 0.6403 },
     ...{ "TTB-0007": 0.4244, "TTB-0012": 0.5413, "TTB-0041": 0.2633, "TTB-0082": 0.4193, "TTB-0083": 0.5299, "TTB-0084": 0.4691, "TTB-0085": 0.5597 },
     ...{ "TTB-0086": 0.7197, "TTB-0088": 0.535, "TTB-0089": 0.8169, "TTB-0019": 0.0972 }
 };
@@ -51,11 +55,19 @@ it.each(PARTS)("%s (%s) is one solid of its vendor's volume, its holes marked", 
         const { name: title, vendor, material } = record.manifest();
         expect(parts[0]).toMatchObject({ name: title, vendor, material, partNumber });
         const volume = parts[0]!.mass / 0.45359237 / DENSITY[record.part.material];
-        expect(Math.abs(volume / VOLUMES[partNumber]! - 1)).toBeLessThan(name === "bracket" ? 0.01 : 0.002);
+        // REV's thicker MAXSpline parts are cut a little looser than its shaft, as they aren't here
+        const allowed = name === "splineBracket" ? 0.015 : name === "bracket" ? 0.01 : 0.002;
+        expect(Math.abs(volume / VOLUMES[partNumber]! - 1)).toBeLessThan(allowed);
 
         if (name === "motorPlate") {
             const { holes, metricHoles } = record.part as MotorPlate;
             expect(markedHoles(model)).toHaveLength(holes.length + metricHoles.flatMap((each) => each.at).length);
+            return;
+        }
+        if (name === "splineBracket" || name === "maxPatternPlate") {
+            const { type, holes, tappedHoles = [], counterbored = [] } = record.part as SplinePlate;
+            const own = { PLATE: 0, MOTOR_BENT: 4, OFFSET: 36, PARALLEL: 18, PILLOW_BLOCK: 2 }[type];
+            expect(markedHoles(model)).toHaveLength(holes.length + tappedHoles.length + counterbored.length + own);
             return;
         }
         const holes = name === "gusset" ? (record.part as Gusset).holes.length : { LIGHT_DUTY: 2, INSIDE_CORNER: 4, CONE_MOUNT: 11 }[(record.part as Bracket).type];

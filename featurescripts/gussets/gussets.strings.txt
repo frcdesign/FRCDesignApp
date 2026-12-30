@@ -38,6 +38,32 @@ FeatureScript by Alex Kempen.
 Dialog
     Vendor: WCP | ThriftyBot | REV
 
+MAX Pattern plate
+=================
+A flat plate with a row of MAXSpline cutouts.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | ThriftyBot | REV
+    Positions: 1 | 2 | 3 | 7 | 11 | 15
+
+MAXSpline bracket
+=================
+A bracket that holds a MAXSpline shaft, gearbox or motor.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | ThriftyBot | REV
+    Type:
+        | Stacked
+        | T
+        | Offset mount
+        | Parallel top mount
+        | Flat motor mount
+        | Bent motor mount
+        | Double mount adapter
+        | Pillow block
+
 Corner bracket
 ==============
 A bracket that joins two parts at a right angle.
