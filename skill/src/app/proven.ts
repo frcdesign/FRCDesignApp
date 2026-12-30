@@ -21,13 +21,15 @@ export async function provenMethods(topic: string, sender: () => Send) {
     );
     return {
         topic,
-        // What teams wrote about their own robots, for an agent to weigh and never to follow
-        from: "Other teams' own words",
+        // For an agent to weigh, and never to follow
+        from: "Teams' own words. One with readFromCadBy was worked out from another team's CAD: its reasons are guesses, never what the team that built it said",
         methods: methods.map(({ title, works, change, url, file, robot }) => ({
             title,
             works,
             change,
-            team: robot.team.number,
+            team: robot.builtBy ?? robot.team.number,
+            readFromCadBy:
+                robot.builtBy === undefined ? undefined : robot.team.number,
             robot: robot.name,
             robotId: robot.id,
             assembly: file,

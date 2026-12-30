@@ -242,6 +242,12 @@ describe("a hosted robot", () => {
             cadUrl: "https://a.com"
         }
     };
+    const readFromCad = {
+        title: "Fixed spacing",
+        works: "64 links",
+        change: "It can't be moved",
+        robot: { ...method.robot, builtBy: 9999 }
+    };
 
     beforeEach(() => {
         config = mkdtempSync(join(tmpdir(), "frcdesign-"));
@@ -313,7 +319,7 @@ describe("a hosted robot", () => {
                                 ]
                             })
                           : path.includes("/methods")
-                            ? Response.json({ methods: [method] })
+                            ? Response.json({ methods: [method, readFromCad] })
                             : path.includes("/comments")
                               ? Response.json({ comments })
                               : Response.json({
@@ -390,6 +396,17 @@ describe("a hosted robot", () => {
                 works: "It can't tilt",
                 change: "Easier to reach",
                 team: 254,
+                robot: "Lockdown",
+                robotId: "old",
+                season: 2024,
+                cad: "https://a.com"
+            },
+            {
+                title: "Fixed spacing",
+                works: "64 links",
+                change: "It can't be moved",
+                team: 9999,
+                readFromCadBy: 254,
                 robot: "Lockdown",
                 robotId: "old",
                 season: 2024,

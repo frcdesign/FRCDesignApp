@@ -37,6 +37,7 @@ import {
     useApproveMethodMutation,
     useDeleteMethodMutation
 } from "../queries";
+import { builtByLabel, changeLabel, worksLabel } from "../record-values";
 
 const PICTURE_HEIGHT = 220;
 
@@ -107,6 +108,15 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                 </Group>
                 <Group gap="xs" wrap="wrap">
                     <Badge color={CATEGORY_COLOR}>{TOPICS[topic]}</Badge>
+                    {robot.builtBy !== undefined && (
+                        <Tooltip
+                            label={m.asterMethodInferredHelp({
+                                team: teamLabel(robot.team)
+                            })}
+                        >
+                            <Badge>{m.asterMethodInferred()}</Badge>
+                        </Tooltip>
+                    )}
                     {!robot.isPublic && (
                         <Tooltip label={m.asterMethodTeamOnlyHelp()}>
                             <Badge>{m.asterMethodTeamOnly()}</Badge>
@@ -123,7 +133,9 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                 {!isOnRobot && (
                     <Text c={StatusColor.DIMMED}>
                         {[
-                            teamLabel(robot.team),
+                            robot.builtBy !== undefined
+                                ? builtByLabel(robot.team, robot.builtBy)
+                                : teamLabel(robot.team),
                             robot.name,
                             m.asterSeasonOf({ season: String(robot.season) }),
                             robot.results
@@ -132,8 +144,8 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                             .join(" · ")}
                     </Text>
                 )}
-                <Said label={m.asterMethodWorks()}>{works}</Said>
-                <Said label={m.asterMethodChange()}>{change}</Said>
+                <Said label={worksLabel(robot)}>{works}</Said>
+                <Said label={changeLabel(robot)}>{change}</Said>
                 <Group gap="xs" wrap="wrap" mt="auto">
                     {(!isOnRobot || file) && (
                         <Button

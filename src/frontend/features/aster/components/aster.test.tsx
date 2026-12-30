@@ -93,6 +93,7 @@ const { designQueryKey, designsQueryKey, methodsQueryKey } =
 const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
 const { MethodLibrary } = await import("./method-library");
+const { RobotMethods } = await import("./robot-methods");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
@@ -1005,12 +1006,12 @@ describe("proven methods", () => {
         isApproved: false,
         at: "2026-01-01T00:00:00.000Z"
     };
-    const renderLibrary = (canApprove: boolean) => {
+    const renderLibrary = (canApprove: boolean, robot = method.robot) => {
         // Read again after a change, which another test's answers would break
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const queryClient = client();
         queryClient.setQueryData<MethodsOut>(methodsQueryKey(undefined), {
-            methods: [method],
+            methods: [{ ...method, robot }],
             canApprove
         });
         renderWithProviders(
@@ -1028,6 +1029,49 @@ describe("proven methods", () => {
         expect(screen.queryByText("Approve")).toBeNull();
     });
 
+    it("aren't passed off as the words of a team whose CAD they're from", () => {
+        renderLibrary(false, { ...method.robot, builtBy: 9999 });
+        screen.getByText("Read from CAD");
+        screen.getByText(new RegExp(`${FIRST.program} 9999 · Lockdown`));
+        screen.getByText("What it is");
+        screen.getByText("What to weigh");
+        expect(screen.queryByText("Why it worked")).toBeNull();
+    });
+
+    it("are added from a file, but for those already there", async () => {
+        mocks.apiGet.mockResolvedValue({
+            methods: [method],
+            canApprove: false
+        });
+        mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
+        const { container } = renderWithProviders(
+            <RobotMethods
+                design={{
+                    ...robot("one"),
+                    record: { season: 2024 },
+                    documents: [],
+                    canComment: true,
+                    manage: {}
+                }}
+                link={undefined}
+            />,
+            client()
+        );
+        const { topic, title, works, change } = method;
+        const written = { topic, title, works, change };
+        const added = { ...written, title: "Fixed spacing" };
+        const file = new File(
+            [JSON.stringify({ methods: [written, added] })],
+            "methods.json",
+            { type: "application/json" }
+        );
+        await userEvent.upload(container.querySelector("input")!, file);
+        await waitFor(() => expect(mocks.apiPost).toHaveBeenCalledTimes(1));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/methods", {
+            body: added
+        });
+    });
+
     it("are approved as they were read", async () => {
         mocks.apiPost.mockResolvedValue(undefined);
         renderLibrary(true);
@@ -1042,6 +1086,7 @@ describe("proven methods", () => {
         renderWithProviders(
             <MethodForm
                 designId="one"
+                record={method.robot}
                 documents={[]}
                 method={{ ...method, change: "" }}
             />,
@@ -1062,7 +1107,9 @@ describe("proven methods", () => {
     it("start empty after another is saved", async () => {
         mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
         const Open = () => (
-            <button onClick={() => openMethodForm("one", [])}>Open</button>
+            <button onClick={() => openMethodForm("one", { season: 2024 }, [])}>
+                Open
+            </button>
         );
         renderWithProviders(
             <ModalsProvider>

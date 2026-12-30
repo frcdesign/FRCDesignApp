@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "086d8a82-5a20-49e0-9dce-651abff9af0d",
+    "id": "b3102cea-e94c-4954-b836-d32eb22bf523",
     "prevId": "511e9a83-7818-4b14-a8a7-3da13df6ef67",
     "tables": {
         "configurations": {
@@ -3322,6 +3322,13 @@
                     "type": "integer",
                     "primaryKey": false,
                     "notNull": true,
+                    "autoincrement": false
+                },
+                "built_by": {
+                    "name": "built_by",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": false,
                     "autoincrement": false
                 },
                 "results": {

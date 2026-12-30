@@ -435,7 +435,8 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
   bumpers', which come off to get a tool to what's behind them. A robot or drivetrain has to have
   its electronics, and so does any file with swerve modules in it that doesn't say.
 - `runs`: each chain or belt, by the sprockets or pulleys it's `around`. For a pulley in a `hub`, that's `Hub.name`. `tensioner` is the part that takes up its slack: a
-  tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, and a belt on the right spacing doesn't.
+  tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, though
+  a short one can do without if its sprockets are spaced for a whole, even number of links. A belt on the right spacing doesn't.
   An inline tensioner is part of the chain, which is drawn to its two ends.
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`

@@ -1,12 +1,15 @@
 import {
     type DesignRecord,
-    FIRST_SEASON
+    FIRST_SEASON,
+    MAX_TEAM_NUMBER
 } from "@backend/features/aster/methods-contract";
+import type { FirstTeam } from "@backend/features/teams/contract";
 import { m } from "../../paraglide/messages";
 
 /** A record as it's typed. */
 export interface RecordValues {
     season: number | string;
+    builtBy: number | string;
     results: string;
     cadUrl: string;
 }
@@ -18,6 +21,7 @@ export function latestSeason(): number {
 export function toRecordValues(record?: DesignRecord): RecordValues {
     return {
         season: record?.season ?? new Date().getFullYear(),
+        builtBy: record?.builtBy ?? "",
         results: record?.results ?? "",
         cadUrl: record?.cadUrl ?? ""
     };
@@ -32,9 +36,13 @@ export function fromRecordValues(
         Number.isInteger(season) &&
         season >= FIRST_SEASON &&
         season <= latestSeason();
-    if (!isSeason || urlProblem(values.cadUrl)) return undefined;
+    const builtBy = Number(values.builtBy);
+    const isTeam =
+        Number.isInteger(builtBy) && builtBy >= 0 && builtBy <= MAX_TEAM_NUMBER;
+    if (!isSeason || !isTeam || urlProblem(values.cadUrl)) return undefined;
     return {
         season,
+        builtBy: builtBy || undefined,
         results: values.results.trim() || undefined,
         cadUrl: values.cadUrl.trim() || undefined
     };
@@ -47,4 +55,23 @@ export function urlProblem(text: string): string | undefined {
         return undefined;
     }
     return m.asterUrlInvalid();
+}
+
+/** The team that built another's robot, which plays in the same program. */
+export function builtByLabel(
+    team: FirstTeam | undefined,
+    builtBy: number
+): string {
+    return team ? `${team.program} ${builtBy}` : String(builtBy);
+}
+
+/** Only a robot's own team can say why something worked. */
+export function worksLabel({ builtBy }: Pick<DesignRecord, "builtBy">): string {
+    return builtBy === undefined ? m.asterMethodWorks() : m.asterMethodWhat();
+}
+
+export function changeLabel({
+    builtBy
+}: Pick<DesignRecord, "builtBy">): string {
+    return builtBy === undefined ? m.asterMethodChange() : m.asterMethodWeigh();
 }

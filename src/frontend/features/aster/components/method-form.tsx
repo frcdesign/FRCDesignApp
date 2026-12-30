@@ -7,6 +7,7 @@ import {
     MAX_METHOD_TEXT_LENGTH,
     MAX_METHOD_TITLE_LENGTH,
     MAX_URL_LENGTH,
+    type DesignRecord,
     type ProvenMethod
 } from "@backend/features/aster/methods-contract";
 import {
@@ -20,7 +21,7 @@ import { showReportableErrorToast } from "../../../lib/errors";
 import { m } from "../../../paraglide/messages";
 import { toJpeg } from "../jpeg";
 import { useSaveMethodMutation } from "../queries";
-import { urlProblem } from "../record-values";
+import { changeLabel, urlProblem, worksLabel } from "../record-values";
 
 const TOPIC_OPTIONS = TOPIC_IDS.map((value) => ({
     value,
@@ -29,6 +30,7 @@ const TOPIC_OPTIONS = TOPIC_IDS.map((value) => ({
 
 interface MethodFormProps {
     designId: string;
+    record: DesignRecord;
     /** The robot's assemblies, one of which can show it. */
     documents: DesignDocument[];
     /** The one to change; a new one without. */
@@ -37,7 +39,7 @@ interface MethodFormProps {
 
 /** What worked on a past robot, why, and what its team would change. */
 export function MethodForm(props: MethodFormProps): ReactNode {
-    const { designId, documents, method } = props;
+    const { designId, record, documents, method } = props;
     const modal = useAppModal();
     const save = useSaveMethodMutation(designId);
     const [topic, setTopic] = useState<TopicId | null>(method?.topic ?? null);
@@ -113,7 +115,7 @@ export function MethodForm(props: MethodFormProps): ReactNode {
                     onChange={(event) => setTitle(event.currentTarget.value)}
                 />
                 <Textarea
-                    label={m.asterMethodWorks()}
+                    label={worksLabel(record)}
                     value={works}
                     maxLength={MAX_METHOD_TEXT_LENGTH}
                     autosize
@@ -121,7 +123,7 @@ export function MethodForm(props: MethodFormProps): ReactNode {
                     onChange={(event) => setWorks(event.currentTarget.value)}
                 />
                 <Textarea
-                    label={m.asterMethodChange()}
+                    label={changeLabel(record)}
                     value={change}
                     maxLength={MAX_METHOD_TEXT_LENGTH}
                     autosize

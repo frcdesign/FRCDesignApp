@@ -52,6 +52,7 @@ import { AppError, showReportableErrorToast } from "../../lib/errors";
 import { retryUnexpected } from "../../lib/query-client";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
+import { readMethodsFile } from "./methods-file";
 import type { CommentReply } from "../assemblies/comments";
 import { useAccessData } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
@@ -565,6 +566,28 @@ export function useSaveMethodMutation(designId: string) {
                   }),
         onError: (error) =>
             showReportableErrorToast(m.asterSaveFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: [METHODS_KEY] })
+    });
+}
+
+/** Adds a file's methods one after another. Those already there, by title, are left, so a file can be added again. */
+export function useAddMethodsMutation(designId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async (file: File) => {
+            const added = readMethodsFile(await file.text());
+            const path = toMethodsPath(designId);
+            const { methods } = await apiGet<MethodsOut>(path);
+            const titles = new Set(methods.map(({ title }) => title));
+            for (const body of added) {
+                if (titles.has(body.title)) continue;
+                titles.add(body.title);
+                await apiPost<MethodsOut>(path, { body });
+            }
+        },
+        onError: (error) =>
+            showReportableErrorToast(m.asterMethodsAddFileFailed(), error),
         onSettled: () =>
             queryClient.invalidateQueries({ queryKey: [METHODS_KEY] })
     });

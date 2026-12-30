@@ -4,6 +4,7 @@ import type { FirstTeam } from "../teams/contract";
 
 /** FIRST's first. */
 export const FIRST_SEASON = 1992;
+export const MAX_TEAM_NUMBER = 99_999;
 export const MAX_RESULTS_LENGTH = 200;
 export const MAX_ROBOT_METHODS = 50;
 export const MAX_METHOD_TITLE_LENGTH = 80;
@@ -17,7 +18,9 @@ export const MAX_LISTED_METHODS = 200;
 export interface DesignRecord {
     /** The year it played in. */
     season: number;
-    /** How it did, in its team's words. */
+    /** The number of the team that built it, when it isn't the robot's own. Its methods are then read from its CAD. */
+    builtBy?: number;
+    /** How it did. */
     results?: string;
     /** Where its CAD is. */
     cadUrl?: string;
@@ -27,9 +30,9 @@ export interface DesignRecord {
 export interface MethodIn {
     topic: TopicId;
     title: string;
-    /** What it is, and why it held up. */
+    /** What it is, and why it held up. On another team's robot, what its CAD shows. */
     works: string;
-    /** What it cost them, or what they'd do differently. */
+    /** What it cost them, or what they'd do differently. On another team's robot, what to weigh. */
     change: string;
     /** Where it is in their CAD. */
     url?: string;
@@ -40,6 +43,11 @@ export interface MethodIn {
 }
 
 export const KEEP_PICTURE = "keep";
+
+/** Methods written up elsewhere, to add to a robot at once. Each is sent as it is. */
+export interface MethodsFile {
+    methods: MethodIn[];
+}
 
 /** One way a team solved something on a robot that played. */
 export interface ProvenMethod extends Omit<MethodIn, "picture"> {

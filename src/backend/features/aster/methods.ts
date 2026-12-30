@@ -27,9 +27,15 @@ function picturePrefix(designId: string): string {
     return `aster-methods/${designId}/`;
 }
 
-function toRecord({ season, results, cadUrl }: RecordRow): DesignRecord {
+function toRecord({
+    season,
+    builtBy,
+    results,
+    cadUrl
+}: RecordRow): DesignRecord {
     return {
         season,
+        builtBy: builtBy ?? undefined,
         results: results ?? undefined,
         cadUrl: cadUrl ?? undefined
     };
@@ -54,10 +60,11 @@ export async function getRecords(
 export async function saveRecord(
     db: Db,
     designId: string,
-    { season, results, cadUrl }: DesignRecord
+    { season, builtBy, results, cadUrl }: DesignRecord
 ): Promise<void> {
     const row = {
         season,
+        builtBy: builtBy ?? null,
         results: results ?? null,
         cadUrl: cadUrl ?? null
     };

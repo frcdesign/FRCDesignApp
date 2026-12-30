@@ -15,6 +15,7 @@ import { MODAL_SIZE } from "./open-upload-key";
 
 export function openMethodForm(
     designId: string,
+    record: DesignRecord,
     documents: DesignDocument[],
     method?: ProvenMethod
 ): void {
@@ -29,6 +30,7 @@ export function openMethodForm(
         children: (
             <MethodForm
                 designId={designId}
+                record={record}
                 documents={documents}
                 method={method}
             />

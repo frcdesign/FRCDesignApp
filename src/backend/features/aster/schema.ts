@@ -151,6 +151,8 @@ export const designRecords = sqliteTable("design_records", {
         .primaryKey()
         .references(() => designs.id, { onDelete: "cascade" }),
     season: integer("season").notNull(),
+    // Null for the robot's own team.
+    builtBy: integer("built_by"),
     results: text("results"),
     cadUrl: text("cad_url")
 });

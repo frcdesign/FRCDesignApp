@@ -1,6 +1,14 @@
-import { Button, Group, SimpleGrid, Stack, Text } from "@mantine/core";
+import {
+    Button,
+    FileButton,
+    Group,
+    SimpleGrid,
+    Stack,
+    Text
+} from "@mantine/core";
 import {
     ArrowSquareOutIcon,
+    FileArrowUpIcon,
     LightbulbIcon,
     PencilSimpleIcon,
     PlusIcon
@@ -16,7 +24,8 @@ import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { openMethodForm, openRecordForm } from "../open-method-forms";
-import { useRobotMethodsQuery } from "../queries";
+import { useAddMethodsMutation, useRobotMethodsQuery } from "../queries";
+import { builtByLabel } from "../record-values";
 import { MethodCard } from "./method-card";
 
 interface RobotMethodsProps {
@@ -27,8 +36,9 @@ interface RobotMethodsProps {
 /** When a robot played, and what worked on it. Whoever can change the robot changes them here. */
 export function RobotMethods(props: RobotMethodsProps): ReactNode {
     const { design, link } = props;
-    const { id, record, documents, manage } = design;
+    const { id, team, record, documents, manage } = design;
     const methodsQuery = useRobotMethodsQuery(id, link);
+    const addFile = useAddMethodsMutation(id);
     const cadUrl = record?.cadUrl;
     if (!record) {
         return (
@@ -49,7 +59,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
     const add = manage && (
         <Button
             leftSection={<PlusIcon />}
-            onClick={() => openMethodForm(id, documents)}
+            onClick={() => openMethodForm(id, record, documents)}
         >
             {m.asterMethodAdd()}
         </Button>
@@ -59,6 +69,10 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
             <Group justify="space-between" wrap="wrap">
                 <Text c={StatusColor.DIMMED}>
                     {[
+                        record.builtBy !== undefined &&
+                            m.asterBuiltByTeam({
+                                team: builtByLabel(team, record.builtBy)
+                            }),
                         m.asterSeasonOf({ season: String(record.season) }),
                         record.results
                     ]
@@ -83,6 +97,23 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                         >
                             {m.asterRecordEdit()}
                         </Button>
+                    )}
+                    {manage && (
+                        <FileButton
+                            accept="application/json"
+                            onChange={(file) => file && addFile.mutate(file)}
+                        >
+                            {(props) => (
+                                <Button
+                                    {...props}
+                                    variant="default"
+                                    leftSection={<FileArrowUpIcon />}
+                                    loading={addFile.isPending}
+                                >
+                                    {m.asterMethodsAddFile()}
+                                </Button>
+                            )}
+                        </FileButton>
                     )}
                     {add}
                 </Group>
@@ -110,7 +141,13 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                             isOnRobot
                             onEdit={
                                 manage &&
-                                (() => openMethodForm(id, documents, method))
+                                (() =>
+                                    openMethodForm(
+                                        id,
+                                        record,
+                                        documents,
+                                        method
+                                    ))
                             }
                         />
                     ))}

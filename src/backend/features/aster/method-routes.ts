@@ -44,6 +44,7 @@ import {
     MAX_METHOD_TEXT_LENGTH,
     MAX_METHOD_TITLE_LENGTH,
     MAX_RESULTS_LENGTH,
+    MAX_TEAM_NUMBER,
     MAX_URL_LENGTH,
     type DesignRecord,
     type MethodApprovalIn,
@@ -64,6 +65,7 @@ export const designRecord: z.ZodType<DesignRecord> = z.object({
             (season) => season <= new Date().getFullYear() + 1,
             "That season hasn't been"
         ),
+    builtBy: z.int().min(1).max(MAX_TEAM_NUMBER).optional(),
     results: z.string().trim().min(1).max(MAX_RESULTS_LENGTH).optional(),
     cadUrl: webUrl.optional()
 });

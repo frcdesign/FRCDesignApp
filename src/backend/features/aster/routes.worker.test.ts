@@ -1546,6 +1546,22 @@ describe("a proven method", () => {
         expect(await listed(reader("outsider"))).toEqual([]);
     });
 
+    it("says when another team built its robot", async () => {
+        const id = await makePast();
+        await add(id);
+        const record = (builtBy: number) =>
+            as("maker").request(
+                `/api/designs/${id}/record`,
+                jsonRequest("PUT", { season: 2024, builtBy }),
+                env
+            );
+        expect((await record(0)).status).toBe(400);
+        expect((await record(9999)).status).toBe(200);
+        const [{ robot }] = await listed(as("maker"));
+        expect(robot.builtBy).toBe(9999);
+        expect(await listed(reader("outsider"))).toEqual([]);
+    });
+
     it("has to be approved again once it or its robot's record changes", async () => {
         const id = await makePast();
         await settings("maker", id, { isPublic: true });

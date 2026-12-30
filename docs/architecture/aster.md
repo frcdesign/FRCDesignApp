@@ -82,14 +82,17 @@ a robot or a proposal for one a design.
 - Merging a proposal resolves the comment that asked for it, since a person decided.
 - A past robot is a robot with a record: the season it played in. Only one with a record has
   proven methods, and it can have them with nothing published.
-- Only a person writes a method, on the website: that something worked is a team's own word,
-  never an agent's. Each says what its team would change, as well as why it worked.
+- Only a person adds a method, on the website, one at a time or from a file. Each says what its
+  team would change, as well as why it worked.
+- A robot's record says when another team built it (`builtBy`). Its methods are then read from
+  its CAD, so people and agents are told they're not that team's words. Such a file is written
+  outside the repository, which is public, and nothing that reveals a team's CAD goes in it.
 - Another team's method is seen only while its robot is public and an admin of the main
   library has approved it as it's written now. Changing it, or its robot's record, asks again.
   A robot's own team and those admins see it before.
-- An agent is given a team's methods as that team's words, and never one still to be approved,
+- An agent is given a team's methods as that team's words, but for those read from CAD, and never one still to be approved,
   whoever connected it, unless it's their own team's.
-- A picture on a method is drawn again in the browser that sends it, so that where it was
+- A picture chosen for a method is drawn again in the browser that sends it, so that where it was
   taken doesn't go with it.
 - A topic's id is in urls and with every method, so it's never renamed
   (`skill/src/assembly/topics.ts`).
