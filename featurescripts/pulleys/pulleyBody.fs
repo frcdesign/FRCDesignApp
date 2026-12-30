@@ -10,7 +10,7 @@ import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 
 // Each belt's teeth, as vendors cut them
-const BELT_TYPES = {
+export const BELT_TYPES = {
         PulleyBelt.HTD_5MM : BeltType._5_MM_HTD,
         PulleyBelt.GT2_3MM : BeltType._3_MM_GT2,
         PulleyBelt.RT25 : BeltType.RT25
