@@ -994,6 +994,7 @@ describe("publishing", () => {
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
+        rmSync(join(folder, ".frcdesign-robots.json"), { force: true });
     });
 
     const write = (name: string, parts: object) =>
