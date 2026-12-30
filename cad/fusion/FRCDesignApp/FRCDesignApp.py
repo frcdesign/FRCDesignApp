@@ -3,6 +3,7 @@
 What the page and this say to each other is in src/frontend/features/cad/bridge.ts.
 """
 
+import base64
 import json
 import os
 import re
@@ -25,6 +26,9 @@ PANEL_IDS = ("InsertPanel", "SolidScriptsAddinsPanel")
 # Marks a component this made, with the configuration it holds
 ATTRIBUTE_GROUP = "FRCDesignApp"
 ATTRIBUTE_NAME = "part"
+
+# In cm. The page works from a mesh, which strays this far from the part
+ON_FACE = 0.01
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 
@@ -178,6 +182,49 @@ def set_mass(design, component, part):
             body.appearance = appearance
 
 
+def face_at(component, point):
+    nearest, distance = None, ON_FACE
+    for body in component.bRepBodies:
+        for face in body.faces:
+            evaluator = face.evaluator
+            found, parameter = evaluator.getParameterAtPoint(point)
+            if not found or not evaluator.isParameterOnFace(parameter):
+                continue
+            found, on_face = evaluator.getPointAtParameter(parameter)
+            if found and on_face.distanceTo(point) < distance:
+                nearest, distance = face, on_face.distanceTo(point)
+    if not nearest:
+        raise RuntimeError("No face is where it goes.")
+    return nearest
+
+
+def add_decal(component, decal, path):
+    with open(path, "wb") as file:
+        file.write(base64.b64decode(decal["image"]))
+    point = adsk.core.Point3D.create(*decal["point"])
+    decals = component.decals
+    options = decals.createInput(path, [face_at(component, point)], point)
+    options.isChainFaces = False
+    transform = adsk.core.Matrix3D.create()
+    transform.setWithArray(decal["transform"])
+    options.transform = transform
+    if not decals.add(options):
+        raise RuntimeError("Fusion didn't add it.")
+
+
+def add_decals(app, component, text):
+    """Puts back the decals a STEP file leaves out. Says why any are missing."""
+    problem = None
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        for index, decal in enumerate(json.loads(text)):
+            try:
+                add_decal(component, decal, os.path.join(folder, f"{index + 1}.png"))
+            except Exception as error:
+                app.log(f"{NAME}: couldn't add a decal\n{traceback.format_exc()}")
+                problem = problem or str(error)
+    return problem
+
+
 def attempt(app, what, work, *args):
     """For what a part is still worth having without."""
     try:
@@ -193,11 +240,13 @@ def select(app, occurrences):
         selections.add(occurrence)
 
 
-def insert(app, message, step):
+def insert(app, message, step, decals):
+    """Says why any of its decals are missing."""
     design = open_design(app)
     target = target_component(design)
     part = message["part"]
     existing = made_before(design, message["fileKey"])
+    decal_problem = None
     if existing:
         added = [
             target.occurrences.addExistingComponent(
@@ -214,7 +263,10 @@ def insert(app, message, step):
             component.attributes.add(
                 ATTRIBUTE_GROUP, ATTRIBUTE_NAME, message["fileKey"]
             )
+            if decals:
+                decal_problem = add_decals(app, component, decals)
     attempt(app, "select the part", select, app, added)
+    return decal_problem
 
 
 # The palette
@@ -227,9 +279,9 @@ def answer(app, reply):
 
 
 def insert_and_answer(app, message_id):
-    message, steps = arriving.pop(message_id)
+    message, steps, decals = arriving.pop(message_id)
     try:
-        insert(app, message, "".join(steps))
+        decal_problem = insert(app, message, "".join(steps), "".join(decals))
     except Problem as problem:
         answer(app, {"type": "problem", "id": message_id, "problem": str(problem)})
     except Exception as error:
@@ -244,7 +296,10 @@ def insert_and_answer(app, message_id):
             },
         )
     else:
-        answer(app, {"type": "inserted", "id": message_id})
+        reply = {"type": "inserted", "id": message_id}
+        if decal_problem:
+            reply["decalProblem"] = decal_problem
+        answer(app, reply)
 
 
 def receive(app, data):
@@ -252,9 +307,16 @@ def receive(app, data):
     message = json.loads(data)
     kind = message.get("type")
     if kind == "insert":
-        arriving[message["id"]] = (message, [None] * message["chunks"])
+        arriving[message["id"]] = (
+            message,
+            [None] * message["chunks"],
+            [""] * message.get("decalChunks", 0),
+        )
+    elif kind == "decals":
+        _, _, decals = arriving[message["id"]]
+        decals[message["index"]] = message["text"]
     elif kind == "step":
-        _, steps = arriving[message["id"]]
+        _, steps, _ = arriving[message["id"]]
         steps[message["index"]] = message["text"]
         if None not in steps:
             app.fireCustomEvent(IMPORT_EVENT_ID, message["id"])

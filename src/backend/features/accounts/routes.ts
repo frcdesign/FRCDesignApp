@@ -5,7 +5,7 @@ import { getDb } from "../../db/client";
 import { signInRequiredError } from "../../lib/api-error";
 import { type AppContext, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
-import { agentKeys } from "../agents/schema";
+import { agentCodes, agentKeys } from "../agents/schema";
 import { designCommenters } from "../aster/schema";
 import { beginAccountSession, endSession } from "../auth/session";
 import { leaveEveryTeam } from "../teams/invited";
@@ -95,6 +95,7 @@ accountRoutes.delete("/account", async (c) => {
     const db = getDb(c.env.DB);
     await leaveEveryTeam(db, id);
     await db.batch([
+        db.delete(agentCodes).where(eq(agentCodes.userId, id)),
         db.delete(agentKeys).where(eq(agentKeys.userId, id)),
         db.delete(designCommenters).where(eq(designCommenters.userId, id)),
         db.delete(accounts).where(eq(accounts.id, id))
