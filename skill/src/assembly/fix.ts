@@ -131,7 +131,10 @@ function told({ path, at, to, finding }: Edit): Fixed {
 }
 
 /** A file's text with only these fields changed. */
-function changed(text: string, edits: readonly Edit[]): string {
+export function changed(
+    text: string,
+    edits: readonly { at: JSONPath; to?: unknown }[]
+): string {
     // From the end of a list, so that taking one out doesn't move the rest
     const inOrder = [...edits].sort(
         (a, b) => Number(b.at.at(-1)) - Number(a.at.at(-1)) || 0

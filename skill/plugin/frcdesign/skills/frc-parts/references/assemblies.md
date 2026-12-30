@@ -582,6 +582,26 @@ it takes to hold still. Masses nobody knows are left out, so the load is at leas
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
 whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
 
+### Laying out a shaft
+
+`assembly shafts <file> [shaft]` lists what's on each shaft, or on a screw that something turns on, from its start to its end:
+
+- `order`: each part, and where it starts and ends along the shaft.
+- `spaces`: the `room` between two parts, the `spacers` in it, and what they leave (`left`). Less than nothing is how much too
+  long they are. Where there's no spacer and something can slide, add one: `from` is where it starts.
+- `flushLength`: how long the shaft would be to end where its parts do, and how far it goes past them now.
+
+Lay out a shaft with the person in this order, since each step decides the next:
+
+1. What has a place already: its bearings, in their plates, and each gear, pulley or sprocket that lines up with one on another shaft.
+2. The order of the rest. What carries the most load goes beside a bearing, and the bearings go far apart.
+3. The spacers. Give each one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
+   after a gear, bearing or plate changes.
+4. The shaft's length, from `flushLength`, and what stops it at each end.
+
+`--fill` needs the shaft's bearings, so use the file of the assembly that has them. `notFilled` lists spacers it left alone, such
+as two that share a room: which one to change is a choice.
+
 ### Getting to fasteners
 
 An assembly is taken to be built by itself, then put on what it's in. So for `tool-access`:

@@ -33,6 +33,7 @@ import { check, drives, sweep } from "./checks.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { fix } from "./fix.ts";
+import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { type Assembly, Loader } from "./load.ts";
 import type { Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
@@ -3116,6 +3117,112 @@ describe("driving an arm", () => {
         expect(() => load(parts, runs({ tensioner: "Idler" }))).toThrow(
             /The run Lift names Idler, which isn't a part/
         );
+    });
+});
+
+describe("a shaft's layout", () => {
+    const tube = (length: number, z: number, more: object = {}) => ({
+        shape: "shaft",
+        profile: "round",
+        across: 0.75,
+        bore: 0.64,
+        length,
+        material: "PLA",
+        on: "Shaft",
+        at: [0, 0, z],
+        ...more
+    });
+    /** A gear between two bearings, from 1 to 1.5 in along a 3 in shaft. */
+    const parts = (changes: object = {}) => ({
+        Shaft: { shape: "shaft", stock: "WCP-0914", length: 3 },
+        "First Bearing": { partNumber: "WCP-0783", on: "Shaft" },
+        "Last Bearing": {
+            partNumber: "WCP-0783",
+            on: "Shaft",
+            at: [0, 0, 3],
+            flip: true
+        },
+        Gear: {
+            shape: "gear",
+            teeth: 40,
+            pitch: 20,
+            thickness: 0.5,
+            bore: { profile: "hex", across: 0.5 },
+            material: "steel",
+            on: "Shaft",
+            at: [0, 0, 1]
+        },
+        Spacer: tube(0.3, 0.4),
+        ...changes
+    });
+    const saved = (contents: object) =>
+        save(
+            "shaft.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Test",
+                units: "in",
+                parts: contents
+            })
+        );
+    const entries = (path: string) =>
+        (
+            JSON.parse(readFileSync(path, "utf8")) as {
+                parts: Record<string, { length: number; at: number[] }>;
+            }
+        ).parts;
+
+    it("lists what's on it in order, and the room between", () => {
+        const { shafts } = shaftLayouts(load(parts()));
+        expect(shafts).toHaveLength(1);
+        const [{ order, spaces }] = shafts;
+        expect(order.map(({ part }) => part)).toEqual([
+            "First Bearing",
+            "Spacer",
+            "Gear",
+            "Last Bearing"
+        ]);
+        expect(spaces).toMatchObject([
+            { between: ["First Bearing", "Gear"], spacers: ["Spacer"] },
+            { between: ["Gear", "Last Bearing"], spacers: [] }
+        ]);
+    });
+
+    it("makes a spacer as long as its room, whichever way up it is", () => {
+        const [{ spaces }] = shaftLayouts(load(parts())).shafts;
+        const start = Number.parseFloat(spaces[0].from);
+        for (const spacer of [tube(0.3, 0.4), tube(0.3, 0.7, { flip: true })]) {
+            const path = saved(parts({ Spacer: spacer }));
+            const { resized, notFilled } = fillShaft(loader, path, "Shaft");
+            expect(resized).toMatchObject([{ spacer: "Spacer" }]);
+            expect(notFilled).toEqual([]);
+            const { length, at } = entries(path).Spacer;
+            const from = "flip" in spacer ? at[2] - length : at[2];
+            expect(length).toBeCloseTo(1 - start, 1);
+            expect(from).toBeCloseTo(start, 2);
+            expect(from + length).toBeCloseTo(1, 2);
+            // It's filled now, so there's nothing more to do
+            const text = readFileSync(path, "utf8");
+            expect(fillShaft(loader, path, "Shaft").resized).toEqual([]);
+            expect(readFileSync(path, "utf8")).toBe(text);
+        }
+    });
+
+    it("leaves two spacers that share a room to a person", () => {
+        const path = saved(parts({ "Other Spacer": tube(0.1, 0.8) }));
+        const text = readFileSync(path, "utf8");
+        const { resized, notFilled } = fillShaft(loader, path, "Shaft");
+        expect(resized).toEqual([]);
+        expect(notFilled).toEqual(["Spacer"]);
+        expect(readFileSync(path, "utf8")).toBe(text);
+    });
+
+    it("fills nothing where the bearings aren't in the file", () => {
+        const { Shaft, Gear, Spacer } = parts();
+        const path = saved({ Shaft, Gear, Spacer });
+        const text = readFileSync(path, "utf8");
+        expect(() => fillShaft(loader, path, "Shaft")).toThrow(/in a bearing/);
+        expect(readFileSync(path, "utf8")).toBe(text);
     });
 });
 

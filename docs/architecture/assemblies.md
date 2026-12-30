@@ -138,3 +138,5 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   turns on one axis. Only a gearbox has to say its `reduction`.
 - **Copies with one problem are one finding**, put together after `accept`, so a file
   that accepts a single copy still means the same.
+- **Spacers are filled by a command, not worked out as the file loads.** Their lengths stay in the file, so it says what to
+  cut, and a changed gear shows up as a gap rather than quietly changing a part that's already made.
