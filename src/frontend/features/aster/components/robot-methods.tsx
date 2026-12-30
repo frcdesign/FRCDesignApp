@@ -15,6 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import type { DesignOut } from "@backend/features/aster/contract";
+import { blueAllianceUrl } from "@backend/features/aster/methods-contract";
 import {
     SectionError,
     SectionLoading,
@@ -56,6 +57,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
             />
         );
     }
+    const blueAlliance = blueAllianceUrl(team, record);
     const add = manage && (
         <Button
             leftSection={<PlusIcon />}
@@ -87,6 +89,15 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                             onClick={() => openUrlInNewTab(cadUrl)}
                         >
                             {m.asterMethodOpenCad()}
+                        </Button>
+                    )}
+                    {blueAlliance && (
+                        <Button
+                            variant="default"
+                            leftSection={<ArrowSquareOutIcon />}
+                            onClick={() => openUrlInNewTab(blueAlliance)}
+                        >
+                            {m.asterBlueAlliance()}
                         </Button>
                     )}
                     {manage && (

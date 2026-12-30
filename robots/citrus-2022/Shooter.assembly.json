@@ -1,0 +1,3241 @@
+{
+  "format": 1,
+  "name": "Shooter",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Hood Down": {
+      "Hood": 25
+    }
+  },
+  "parts": {
+    "LimelightV2 Assembly Shrinkwrap": {
+      "step": "step/LimelightV2_Assembly_Shrinkwrap.step",
+      "color": "#999999"
+    },
+    "Robot Radio": {
+      "step": "step/Robot Radio.step"
+    },
+    "1678 22 P 0838": {
+      "step": "step/1678-22-P-0838.step",
+      "color": "#596066"
+    },
+    "FixedCase": {
+      "step": "step/FixedCase.step",
+      "color": "#363636"
+    },
+    "1678 21o P 0319": {
+      "step": "step/1678-21o-P-0319.step",
+      "color": "#707980"
+    },
+    "SDS 4in Flywheel": {
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "AM",
+            "wheelType": "FLYWHEEL",
+            "bore": "TRIANGLE_1_2"
+        },
+        "at": [
+            2.38833,
+            0.00017,
+            29.96862
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.49997988,
+            -0.86603702
+        ]
+    },
+    "2 25 In Spacer For Flywheel": {
+      "step": "step/2.25 in spacer for flywheel.step",
+      "color": "#707980",
+      "at": [
+        2.76332,
+        2.55162,
+        31.2063
+      ]
+    },
+    "1678 22 P 0835": {
+      "step": "step/1678-22-P-0835.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0834": {
+      "step": "step/1678-22-P-0834.step",
+      "color": "#e6e6e6"
+    },
+    "2 25 In Spacer For Flywheel 2": {
+      "step": "step/2.25 in spacer for flywheel.step",
+      "color": "#707980",
+      "at": [
+        -4.98667,
+        2.55162,
+        31.2063
+      ]
+    },
+    "SDS 4in Flywheel 2": {
+        "part": "wheels/wheel",
+        "choices": {
+            "vendor": "AM",
+            "wheelType": "FLYWHEEL",
+            "bore": "TRIANGLE_1_2"
+        },
+        "at": [
+            -2.36167,
+            0.00017,
+            29.96862
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.49997988,
+            0.86603702
+        ]
+    },
+    "58t 9mm HTD5": {
+      "step": "step/58t - 9mm - HTD5.step",
+      "color": "#4d4d4d"
+    },
+    "1678 22 P 0841": {
+      "step": "step/1678-22-P-0841.step",
+      "color": "#707980"
+    },
+    "Part 11": {
+      "step": "step/Part 11.step",
+      "color": "#f3f3f3"
+    },
+    "1 264 Spacer": {
+      "step": "step/1.264- Spacer.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0829": {
+      "step": "step/1678-22-P-0829.step",
+      "color": "#cfdbe5"
+    },
+    "REV 31 1154 2 Color Sensor Case Top V1": {
+      "step": "step/REV-31-1154-2 Color Sensor case top v1.step",
+      "color": "#1c1c1c"
+    },
+    "1678 22 P 0828": {
+      "step": "step/1678-22-P-0828.step",
+      "color": "#cfdbe5"
+    },
+    "223t HTD 5mm": {
+      "step": "step/223t HTD 5mm.step",
+      "color": "#4d4d4d"
+    },
+    "1678 22 P 0808": {
+      "step": "step/1678-22-P-0808.step",
+      "color": "#cfdbe5"
+    },
+    "1678 21o P 0326": {
+      "step": "step/1678-21o-P-0326.step",
+      "color": "#707980"
+    },
+    "1678 22 P 0825": {
+      "step": "step/1678-22-P-0825.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0845": {
+      "step": "step/1678-22-P-0845.step",
+      "color": "#707980"
+    },
+    "1678 22 P 0801": {
+      "step": "step/1678-22-P-0801.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0813": {
+      "step": "step/1678-22-P-0813.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0844": {
+      "step": "step/1678-22-P-0844.step",
+      "color": "#707980"
+    },
+    "70t HTD 5mm": {
+      "step": "step/70t HTD 5mm.step",
+      "color": "#4d4d4d"
+    },
+    "27t 9mm HTD5": {
+      "step": "step/27t - 9mm - HTD5.step",
+      "color": "#4d4d4d"
+    },
+    "Part 1": {
+      "step": "step/Part 1 5.step",
+      "color": "#9faab3"
+    },
+    "1678 22 P 0826": {
+      "step": "step/1678-22-P-0826.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0912": {
+      "step": "step/1678-22-P-0912.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0823": {
+      "step": "step/1678-22-P-0823.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0824": {
+      "step": "step/1678-22-P-0824.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0803": {
+      "step": "step/1678-22-P-0803.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0852": {
+      "step": "step/1678-22-P-0852.step",
+      "color": "#e6e6e6"
+    },
+    "1600t HTD 5mm": {
+      "step": "step/1600t HTD 5mm.step",
+      "color": "#4d4d4d"
+    },
+    "1678 22 P 0827": {
+      "step": "step/1678-22-P-0827.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0805": {
+      "step": "step/1678-22-P-0805.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0830": {
+      "step": "step/1678-22-P-0830.step",
+      "color": "#cfdbe5"
+    },
+    "Part 12": {
+      "step": "step/Part 12.step",
+      "color": "#f3f3f3"
+    },
+    "1678 22 P 0911": {
+      "step": "step/1678-22-P-0911.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0814": {
+      "step": "step/1678-22-P-0814.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0833": {
+      "step": "step/1678-22-P-0833.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0820": {
+      "step": "step/1678-22-P-0820.step",
+      "color": "#707980"
+    },
+    "1678 22 P 0822": {
+      "step": "step/1678-22-P-0822.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0819": {
+      "step": "step/1678-22-P-0819.step",
+      "color": "#707980"
+    },
+    "1678 22 P 0839": {
+      "step": "step/1678-22-P-0839.step",
+      "color": "#596066"
+    },
+    "Simplified Radio": {
+      "step": "step/Simplified Radio.step",
+      "color": "#9aa5af"
+    },
+    "1678 22 P 0811": {
+      "step": "step/1678-22-P-0811.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0802": {
+      "step": "step/1678-22-P-0802.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0812": {
+      "step": "step/1678-22-P-0812.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 0804": {
+      "step": "step/1678-22-P-0804.step",
+      "color": "#43484d"
+    },
+    "14T 20DP Steel Falcon Pinion 217 6922": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T14_STEEL"
+      },
+      "at": [
+        -6.07427,
+        2.39588,
+        5.15141
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.88887904,
+        0.45814195
+      ]
+    },
+    "Tread Mockup": {
+      "step": "step/Tread Mockup.step",
+      "color": "#1651b0"
+    },
+    "1678 22 P 0840": {
+      "step": "step/1678-22-P-0840.step",
+      "color": "#707980"
+    },
+    "1678 22 P 0851": {
+      "step": "step/1678-22-P-0851.step",
+      "color": "#4d4d4d"
+    },
+    "14T 20DP Steel Falcon Pinion 217 6922 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T14_STEEL"
+      },
+      "at": [
+        -5.64415,
+        5.09587,
+        5.14141
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.61130833,
+        0.79139252
+      ]
+    },
+    "140t HTD 5mm": {
+      "step": "step/140t HTD 5mm.step",
+      "color": "#4d4d4d"
+    },
+    "Color Sensor Mount Side": {
+      "step": "step/Color Sensor Mount (Side).step",
+      "color": "#707980"
+    },
+    "1678 22 P 0840 2": {
+      "step": "step/1678-22-P-0840 2.step",
+      "color": "#596066"
+    },
+    "1678 22 P 0836": {
+      "step": "step/1678-22-P-0836.step",
+      "color": "#4d4d4d"
+    },
+    "190t HTD 5mm": {
+      "step": "step/190t HTD 5mm.step",
+      "color": "#4d4d4d"
+    },
+    "43t 9mm HTD5": {
+      "step": "step/43t - 9mm - HTD5.step",
+      "color": "#4d4d4d"
+    },
+    "Color Sensor Mount": {
+      "step": "step/Color Sensor Mount.step",
+      "color": "#707980"
+    },
+    "WCP 0076 Rev1": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "KEY_8MM",
+        "teeth": "T12_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        5.87297,
+        2.34043,
+        5.14111
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.61661939,
+        0.78726141
+      ]
+    },
+    "Part 53": {
+      "step": "step/Part 53.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.11167,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 21o P 0211": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#707980",
+      "at": [
+        0.75333,
+        24.39711,
+        12.7171
+      ],
+      "zAxis": [
+        0,
+        -0.8571673,
+        0.51503807
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0815": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -8.28786,
+        53.98657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0817": {
+      "step": "step/1678-22-P-0817.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 22 P 0916": {
+      "step": "step/1678-22-P-0916.step",
+      "color": "#cfdbe5",
+      "at": [
+        6.31332,
+        0.00017,
+        0.02031
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.26307,
+        -9.53091,
+        23.17813
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.40151441,
+        -0.91585271
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.23642,
+        0.00053,
+        29.96877
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    },
+    "Shooter Pinion Spacer": {
+      "step": "step/Shooter Pinion spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.11167,
+        0.00017,
+        46.33523
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "2 Spacer": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            4.01333,
+            3.845464,
+            6.370324
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            -0.000002947
+        ]
+    },
+    "2 Spacer 2": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            -3.98667,
+            -4.152393,
+            19.782716
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.499997434,
+            -0.866026885
+        ]
+    },
+    "2 Spacer 3": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            -3.92418,
+            11.899884,
+            15.362616
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
+    },
+    "1678 22 P 0831": {
+      "step": "step/1678-22-P-0831.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        28.36548,
+        26.65342
+      ],
+      "zAxis": [
+        0,
+        -0.99801804,
+        0.06292845
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "24t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3227": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        5.96164,
+        9.00017,
+        5.14141
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.28547937,
+        -0.95838485
+      ]
+    },
+    "IR Break Beam Sensors Adafruit 2167": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        5.59298,
+        -0.82363,
+        19.54518
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "2 Spacer 4": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            -3.98667,
+            -2.493606,
+            16.559316
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
+    },
+    "1678 22 P 0807": {
+      "step": "step/1678-22-P-0807.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -0.37483,
+        -3.5011
+      ]
+    },
+    "IR Break Beam Sensors Adafruit 2167 2": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        -5.59437,
+        -0.82363,
+        19.54518
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -6.08067,
+        4.27045,
+        9.14133
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57653339,
+        0.81707359
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        -1.48667,
+        -4.15223,
+        19.78247
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50000027,
+        0.86602525
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.26307,
+        3.84559,
+        6.36995
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40151441,
+        0.91585271
+      ]
+    },
+    "56t 20dp Aluminum 1 2 Hex Bore Gear 217 5474": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T56_ALUMINUM"
+      },
+      "at": [
+        -6.11807,
+        1.77088,
+        6.81807
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.26307,
+        0.00053,
+        29.96846
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        0.40151441
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.26307,
+        -2.49316,
+        16.55969
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.40151441,
+        -0.91585271
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        1.51333,
+        -4.15223,
+        19.78247
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50000027,
+        0.86602525
+      ]
+    },
+    "1678 22 P 0815 2": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        0.69916,
+        -1.01599
+      ]
+    },
+    "9T 10T Center Distance 20DP Steel Falcon Pinion 217 6916": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T9_STEEL_CD10"
+      },
+      "at": [
+        5.92707,
+        6.07548,
+        5.14103
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81694267,
+        -0.57671888
+      ]
+    },
+    "2 Spacer 5": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            4.01333,
+            -2.493606,
+            16.559354
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            -0.000002947
+        ]
+    },
+    "4 OD 1 2 Hex ID Stealth Wheel Am 2647": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D4_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        0.51333,
+        0.00017,
+        29.96862
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 22 P 0806": {
+      "step": "step/1678-22-P-0806.step",
+      "color": "#43484d",
+      "at": [
+        0.01383,
+        -2.49943,
+        -2.30256
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        0.86598,
+        11.90017,
+        15.36263
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602525,
+        -0.50000027
+      ]
+    },
+    "1678 22 P 0815 3": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -9.3861,
+        55.00826
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0842": {
+      "step": "step/1678-22-P-0842.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        2.09017,
+        0.02031
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0806 2": {
+      "step": "step/1678-22-P-0806.step",
+      "color": "#43484d",
+      "at": [
+        -11.67918,
+        0.00017,
+        18.26157
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "4 OD 1 2 Hex ID Stealth Wheel Am 2647 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D4_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -1.48667,
+        0.00017,
+        29.96862
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 22 P 0815 4": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -9.66342,
+        49.33147
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "120t HTD 5mm": {
+      "step": "step/120t HTD 5mm.step",
+      "color": "#4d4d4d",
+      "at": [
+        -0.6413,
+        -0.15281,
+        -0.00204
+      ],
+      "zAxis": [
+        0,
+        0.00924348,
+        0.99995728
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0815 5": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        9.90045,
+        37.99045
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0338": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.51333,
+        3.84575,
+        6.37031
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 22 P 0832": {
+      "step": "step/1678-22-P-0832.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        -0.83402,
+        11.90017,
+        15.36263
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602525,
+        -0.50000027
+      ]
+    },
+    "1678 21o P 0211 2": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#707980",
+      "at": [
+        -0.85167,
+        10.16304,
+        25.28823
+      ],
+      "zAxis": [
+        0,
+        0.60181502,
+        -0.79863551
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Shooter Pinion Spacer 2": {
+      "step": "step/Shooter Pinion spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.13833,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 22 P 0837": {
+      "step": "step/1678-22-P-0837.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        -2.08983,
+        0.02031
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 68": {
+      "step": "step/Part 68.step",
+      "color": "#cfdbe5",
+      "at": [
+        -10.36167,
+        0.00017,
+        0.02031
+      ]
+    },
+    "WCP 0338 2": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.71332,
+        9.50017,
+        16.95461
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "56t 20dp Aluminum 1 2 Hex Bore Gear 217 5474 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T56_ALUMINUM"
+      },
+      "at": [
+        -5.54721,
+        3.84575,
+        6.37031
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Part 68 2": {
+      "step": "step/Part 68.step",
+      "color": "#cfdbe5",
+      "at": [
+        -0.20167,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 22 P 0832 2": {
+      "step": "step/1678-22-P-0832.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        23.91017,
+        0.02031
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1 050 Spacer": {
+      "step": "step/1.050- Spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        -7.06168,
+        0.00017,
+        0.02031
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.01358,
+        11.90001,
+        15.36299
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40151441,
+        -0.91585271
+      ]
+    },
+    "1678 21o P 0211 3": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#707980",
+      "at": [
+        0.87833,
+        1.6873,
+        25.28823
+      ],
+      "zAxis": [
+        0,
+        -0.60181502,
+        -0.79863551
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "5 Round ID 875 OD Radial Bearing 217 3337": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_2",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        5.54451,
+        7.53802,
+        6.64137
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.13528574,
+        0.99080663
+      ]
+    },
+    "IR Break Beam Sensors Adafruit 2167 3": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        5.59298,
+        5.92517,
+        11.60259
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 22 P 0810": {
+      "step": "step/1678-22-P-0810.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 2": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        4.61539,
+        11.90014,
+        15.36302
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57653339,
+        0.81707359
+      ]
+    },
+    "1678 22 P 0815 6": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -7.05155,
+        53.13713
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 2": {
+      "step": "step/1678-22-P-0834.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0815 7": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -10.32251,
+        56.18007
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0818": {
+      "step": "step/1678-22-P-0818.step",
+      "color": "#cfdbe5",
+      "at": [
+        -12.61167,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 22 P 0810 2": {
+      "step": "step/1678-22-P-0810.step",
+      "color": "#cfdbe5",
+      "at": [
+        -11.48667,
+        0.00017,
+        0.02031
+      ]
+    },
+    "56t 20dp Aluminum 1 2 Hex Bore Gear 217 5474 3": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T56_ALUMINUM"
+      },
+      "at": [
+        -5.54721,
+        4.27048,
+        9.14094
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -5.23968,
+        4.27109,
+        9.1422
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.97591988,
+        -0.21812927
+      ]
+    },
+    "WCP 0338 3": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.71332,
+        -2.49332,
+        16.55933
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Part 53 2": {
+      "step": "step/Part 53.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.13833,
+        0.00017,
+        12.72031
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1 Spacer": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1"
+        },
+        "at": [
+            2.51333,
+            -4.152393,
+            19.782716
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.499997434,
+            -0.866026885
+        ]
+    },
+    "1678 22 P 0817 2": {
+      "step": "step/1678-22-P-0817.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        26.12517,
+        0.02031
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 3": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -5.95961,
+        0.00045,
+        29.96834
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.26383791,
+        -0.96456703
+      ]
+    },
+    "2 Spacer 6": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            -3.98667,
+            9.499884,
+            16.954596
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
+    },
+    "IR Break Beam Sensors Adafruit 2167 4": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        -5.56633,
+        5.92517,
+        11.60259
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -5.23968,
+        1.77148,
+        6.81933
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.97591988,
+        -0.21812927
+      ]
+    },
+    "3 16 Rivet": {
+      "step": "step/3-16 Rivet.step",
+      "color": "#cfdbe5",
+      "at": [
+        6.01333,
+        12.18517,
+        2.28876
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "24t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3227 2": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        5.96942,
+        0.00017,
+        29.96862
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.66140836,
+        0.75002599
+      ]
+    },
+    "1678 22 P 0809": {
+      "step": "step/1678-22-P-0809.step",
+      "color": "#cfdbe5",
+      "at": [
+        -9.23667,
+        0.00017,
+        0.02031
+      ]
+    },
+    "24t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3227 3": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -5.64711,
+        -9.53107,
+        23.17777
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50000006,
+        0.86602537
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 4": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -6.17476,
+        -2.49335,
+        16.55972
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57653339,
+        0.81707359
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 5": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        0.51333,
+        -4.15223,
+        19.78247
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50000027,
+        0.86602525
+      ]
+    },
+    "1678 22 P 0818 2": {
+      "step": "step/1678-22-P-0818.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "2 Spacer 7": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            -3.98667,
+            3.845464,
+            6.370286
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            1,
+            0.000002947
+        ]
+    },
+    "1678 22 P 0831 2": {
+      "step": "step/1678-22-P-0831.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -6.4256,
+        1.77213,
+        6.81868
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.21812927,
+        0.97591988
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.23642,
+        -9.53071,
+        23.17792
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        -0.48668,
+        -4.15223,
+        19.78247
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50000027,
+        0.86602525
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.63807,
+        0.00056,
+        29.96858
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.9956611,
+        0.09305363
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.23642,
+        -2.49296,
+        16.55949
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -6.4256,
+        4.27174,
+        9.14155
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.21812927,
+        0.97591988
+      ]
+    },
+    "1 2 Spacer For Star Rollers": {
+      "step": "step/1.2- spacer for star rollers.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.07711,
+        -11.99332,
+        33.49364
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0815 8": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        4.923,
+        38.31397
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0815 9": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        7.8985,
+        38.31397
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "4 OD 1 2 Hex ID Stealth Wheel Am 2647 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D4_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        1.51333,
+        0.00017,
+        29.96862
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "24t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3227 4": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        5.96164,
+        6.07547,
+        5.14141
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98306849,
+        0.18323851
+      ]
+    },
+    "1678 22 P 0916 2": {
+      "step": "step/1678-22-P-0916.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.13833,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 22 P 0807 2": {
+      "step": "step/1678-22-P-0807.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 5": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -5.58461,
+        1.77084,
+        6.81846
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57653339,
+        0.81707359
+      ]
+    },
+    "WCP 0338 4": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.68667,
+        9.50017,
+        16.95461
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 22 P 3": {
+      "step": "step/1678-22-P-0835.step",
+      "color": "#e6e6e6"
+    },
+    "1678 22 P 0815 10": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        -1.41342,
+        64.67908
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.23642,
+        3.84611,
+        6.37046
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    },
+    "4 OD 1 2 Hex ID Stealth Wheel Am 2647 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D4_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -0.48668,
+        0.00017,
+        29.96862
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Part 65": {
+      "step": "step/Part 65.step",
+      "color": "#43484d",
+      "at": [
+        -19.46513,
+        0.00017,
+        4.99876
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "1678 21o P 0211 4": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#707980",
+      "at": [
+        0.87833,
+        -5.0615,
+        33.23082
+      ],
+      "zAxis": [
+        0,
+        -0.60181502,
+        -0.79863551
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 2 Spacer For Star Rollers 2": {
+      "step": "step/1.2- spacer for star rollers.step",
+      "color": "#e6e6e6",
+      "at": [
+        1.80376,
+        0.00017,
+        0.02031
+      ]
+    },
+    "2 Spacer 8": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_2"
+        },
+        "at": [
+            4.01333,
+            -4.152393,
+            19.782716
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.499997434,
+            -0.866026885
+        ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 7": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        2.56598,
+        11.90017,
+        15.36263
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602525,
+        -0.50000027
+      ]
+    },
+    "WCP 0338 5": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.01333,
+        -2.49332,
+        16.55933
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 22 P 0807 3": {
+      "step": "step/1678-22-P-0807.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        3.58498,
+        -1.06812
+      ]
+    },
+    "WCP 0338 6": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.01333,
+        9.50017,
+        16.95461
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 21o P 0211 5": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#707980",
+      "at": [
+        -0.72668,
+        25.25044,
+        4.11813
+      ],
+      "zAxis": [
+        0,
+        -0.73963109,
+        -0.67301251
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 54": {
+      "step": "step/Part 54.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.11167,
+        0.00017,
+        0.02031
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.26307,
+        -4.15207,
+        19.78283
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.40151441,
+        -0.91585271
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.23642,
+        9.50053,
+        16.95477
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    },
+    "1 2 Spacer For Star Rollers 3": {
+      "step": "step/1.2- spacer for star rollers.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.10376,
+        0.00017,
+        0.02031
+      ]
+    },
+    "Part 65 2": {
+      "step": "step/Part 65.step",
+      "color": "#43484d",
+      "at": [
+        7.99178,
+        0.00017,
+        13.99876
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "2 OD 1 2 Hex ID Stealth Wheel 40A Am 3155 8": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A40"
+      },
+      "at": [
+        -2.53402,
+        11.90017,
+        15.36263
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602525,
+        -0.50000027
+      ]
+    },
+    "WCP 0338 7": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.68667,
+        -2.49332,
+        16.55933
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "9T 10T Center Distance 20DP Steel Falcon Pinion 217 6916 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T9_STEEL_CD10"
+      },
+      "at": [
+        5.92707,
+        8.99986,
+        5.1412
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.94720601,
+        0.32062559
+      ]
+    },
+    "1678 22 P 0837 2": {
+      "step": "step/1678-22-P-0837.step",
+      "color": "#cfdbe5"
+    },
+    "1 2 Spacer For Star Rollers 4": {
+      "step": "step/1.2- spacer for star rollers.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.10376,
+        -11.99332,
+        -0.37497
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 13": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -4.98693,
+        11.90033,
+        15.36299
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.40151441,
+        -0.91585271
+      ]
+    },
+    "WCP 0338 8": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.48667,
+        3.84575,
+        6.37031
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1 050 Spacer 2": {
+      "step": "step/1.050- Spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.08833,
+        0.00017,
+        33.09836
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "3 16 Rivet 2": {
+      "step": "step/3-16 Rivet.step",
+      "color": "#cfdbe5",
+      "at": [
+        6.01333,
+        12.18517,
+        2.78876
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "120t HTD 5mm 2": {
+      "step": "step/120t HTD 5mm.step",
+      "color": "#4d4d4d",
+      "at": [
+        -0.64917,
+        0.00017,
+        0.02031
+      ]
+    },
+    "1678 22 P 0809 2": {
+      "step": "step/1678-22-P-0809.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0842 2": {
+      "step": "step/1678-22-P-0842.step",
+      "color": "#cfdbe5"
+    },
+    "3 16 Rivet 3": {
+      "step": "step/3-16 Rivet.step",
+      "color": "#cfdbe5",
+      "at": [
+        6.01333,
+        12.18517,
+        3.28876
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 14": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.23642,
+        -4.15187,
+        19.78263
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    },
+    "1678 22 P 0815 11": {
+      "step": "step/1678-22-P-0815.step",
+      "color": "#43484d",
+      "at": [
+        0.01333,
+        0.00017,
+        0.02031
+      ]
+    },
+    "Heat Sink": {
+      "step": "step/Heat Sink.step",
+      "color": "#404040"
+    },
+    "Clear Housing": {
+      "step": "step/Clear Housing.step"
+    },
+    "Brass Insert 94459A230": {
+      "step": "step/Brass Insert_94459A230.step",
+      "color": "#808000",
+      "at": [
+        -5.73667,
+        11.09017,
+        10.14876
+      ],
+      "zAxis": [
+        -0.50032362,
+        0,
+        0.86583848
+      ],
+      "xAxis": [
+        0.86583848,
+        0,
+        0.50032362
+      ]
+    },
+    "Grommet": {
+      "step": "step/Grommet.step",
+      "color": "#404040",
+      "at": [
+        -5.96167,
+        11.43767,
+        10.34876
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Flat Head Screw 96640A258": {
+      "step": "step/Flat Head Screw_96640A258.step",
+      "color": "#404040",
+      "at": [
+        -5.73667,
+        11.31267,
+        8.79876
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.38304901,
+        0,
+        -0.92372802
+      ]
+    },
+    "Grommet 2": {
+      "step": "step/Grommet.step",
+      "color": "#404040",
+      "at": [
+        -5.51168,
+        11.43767,
+        8.64876
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Flat Head Screw 96640A258 2": {
+      "step": "step/Flat Head Screw_96640A258.step",
+      "color": "#404040",
+      "at": [
+        -5.73667,
+        11.31267,
+        10.14876
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.38304901,
+        0,
+        -0.92372802
+      ]
+    },
+    "Grommet 3": {
+      "step": "step/Grommet.step",
+      "color": "#404040",
+      "at": [
+        -5.51168,
+        11.43767,
+        10.34876
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Grommet 4": {
+      "step": "step/Grommet.step",
+      "color": "#404040",
+      "at": [
+        -5.96167,
+        11.43767,
+        8.64876
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Brass Insert 94459A230 2": {
+      "step": "step/Brass Insert_94459A230.step",
+      "color": "#808000",
+      "at": [
+        -5.73667,
+        11.09017,
+        8.79876
+      ],
+      "zAxis": [
+        0.79235176,
+        0,
+        0.6100645
+      ],
+      "xAxis": [
+        0.6100645,
+        0,
+        -0.79235176
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 15": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.26307,
+        9.50033,
+        16.95497
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.40151441,
+        -0.91585271
+      ]
+    },
+    "1678 21o P 0211 6": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#707980",
+      "at": [
+        -0.87971,
+        3.41424,
+        33.23082
+      ],
+      "zAxis": [
+        0,
+        0.60181502,
+        -0.79863551
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0076 Rev1 2": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "KEY_8MM",
+        "teeth": "T12_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -5.69632,
+        8.5541,
+        5.14164
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78726141,
+        -0.61661939
+      ]
+    },
+    "Part 54 2": {
+      "step": "step/Part 54.step",
+      "color": "#e6e6e6",
+      "at": [
+        -1.61167,
+        0.00017,
+        0.02031
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 16": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.54892,
+        0.00002,
+        29.96898
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40151441,
+        -0.91585271
+      ]
+    },
+    "5 Round ID 875 OD Radial Bearing 217 3337 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_2",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        5.26339,
+        7.53802,
+        6.64137
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.13528574,
+        0.99080663
+      ]
+    },
+    "WCP 0338 9": {
+      "step": "step/WCP-0338.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.01333,
+        3.84575,
+        6.37031
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1 Spacer 2": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1"
+        },
+        "at": [
+            -2.48667,
+            -4.152393,
+            19.782716
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.499997434,
+            -0.866026885
+        ]
+    },
+    "Falcon 1": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        5.13832,
+        2.34017,
+        5.1414
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Falcon 2": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        -5.07919,
+        2.39588,
+        5.15143
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Falcon 3": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        5.13832,
+        6.07545,
+        5.1414
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Falcon 4": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        -5.11167,
+        8.55441,
+        5.14143
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Falcon 5": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        5.13832,
+        9.00016,
+        5.1414
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Falcon 6": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        -5.11167,
+        5.09588,
+        5.14143
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Hood": {
+      "assembly": "Hood.assembly.json",
+      "at": [
+        0,
+        0,
+        29.97
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          0,
+          25
+        ]
+      }
+    }
+  }
+}

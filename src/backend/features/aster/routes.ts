@@ -58,11 +58,15 @@ const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
 
 /** GET /api/designs — only the examples for somebody signed out. */
 asterRoutes.get("/designs", async (c) => {
-    const examples = (await getExamples(c)).map(toExampleSummary);
+    const robotsInApp = (await getExamples(c)).map(toExampleSummary);
     const robots = (await isIdentified(c))
         ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
         : { mine: [], shared: [] };
-    return c.json({ ...robots, examples } satisfies DesignsOut);
+    return c.json({
+        ...robots,
+        examples: robotsInApp.filter(({ record }) => !record),
+        library: robotsInApp.filter(({ record }) => record)
+    } satisfies DesignsOut);
 });
 
 const createType: z.ZodType<CreateDesignIn> = z.object({

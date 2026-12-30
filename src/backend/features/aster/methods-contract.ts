@@ -1,6 +1,6 @@
 /** What the frontend and the command share of past robots and their proven methods: a leaf, as `contract.ts` is. */
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
-import type { FirstTeam } from "../teams/contract";
+import { type FirstTeam, Program } from "../teams/contract";
 
 /** FIRST's first. */
 export const FIRST_SEASON = 1992;
@@ -24,6 +24,29 @@ export interface DesignRecord {
     results?: string;
     /** Where its CAD is. */
     cadUrl?: string;
+}
+
+/** Its team's season on The Blue Alliance, which has FRC alone. A robot on no team is taken as FRC's. */
+export function blueAllianceUrl(
+    team: FirstTeam | undefined,
+    { season, builtBy }: DesignRecord
+): string | undefined {
+    const number = builtBy ?? team?.number;
+    if (number === undefined || (team && team.program !== Program.FRC)) {
+        return undefined;
+    }
+    return `https://www.thebluealliance.com/team/${number}/${season}`;
+}
+
+/** Where the app shows a robot, one of its assemblies, or some parts in it. */
+export function modelPath(
+    robotId: string,
+    { file, parts }: Pick<ProvenMethod, "file" | "parts"> = {}
+): string {
+    const search = new URLSearchParams();
+    if (file) search.set("assembly", file);
+    if (parts) search.set("parts", parts.join(","));
+    return `/aster/${robotId}${search.size ? `?${search.toString()}` : ""}`;
 }
 
 /** `POST /api/designs/:designId/methods`, and `PUT` to one. */
@@ -54,6 +77,8 @@ export interface ProvenMethod extends Omit<MethodIn, "picture"> {
     id: string;
     /** Its picture's hash. */
     picture?: string;
+    /** What to point out in `file`: parts, or assemblies in it. */
+    parts?: string[];
     robot: {
         id: string;
         name: string;

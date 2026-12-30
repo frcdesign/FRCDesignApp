@@ -238,7 +238,7 @@ describe("a hosted robot", () => {
         robot: {
             id: "old",
             name: "Lockdown",
-            team: { number: 254 },
+            team: { number: 254, program: "FRC" },
             season: 2024,
             cadUrl: "https://a.com"
         }
@@ -387,12 +387,25 @@ describe("a hosted robot", () => {
             proven: expect.arrayContaining(["chain-tension"]) as unknown
         });
         await expect(run("proven", "chains")).rejects.toThrow(/chain-tension/);
-        await expect(run("proven", "chain-tension")).rejects.toThrow(/login/);
+        // The library robots' come with the plugin
+        const built = await run("proven", "chain-tension");
+        expect(built.teams).toMatch(/login/);
+        expect(built.methods).toContainEqual(
+            expect.objectContaining({
+                team: 1678,
+                readFromCadBy: "FRCDesignApp",
+                model: expect.stringContaining(
+                    `${APP}/aster/citrus-2022?assembly=Intake.assembly.json&parts=Frame%2FChain`
+                ),
+                blueAlliance: "https://www.thebluealliance.com/team/1678/2022"
+            })
+        );
 
         const { url } = await run("login");
         connected.add(new URL(url as string).searchParams.get("key")!);
         const { methods } = await run("proven", "chain-tension");
-        expect(methods).toEqual([
+        const ofLibrary = (built.methods as unknown[]).length;
+        expect((methods as unknown[]).slice(ofLibrary)).toEqual([
             {
                 title: "Sliding idler",
                 works: "It can't tilt",
@@ -402,7 +415,8 @@ describe("a hosted robot", () => {
                 robotId: "old",
                 model: `${APP}/aster/old`,
                 season: 2024,
-                cad: "https://a.com"
+                cad: "https://a.com",
+                blueAlliance: "https://www.thebluealliance.com/team/254/2024"
             },
             {
                 title: "Fixed spacing",
@@ -415,7 +429,8 @@ describe("a hosted robot", () => {
                 assembly: "Arm Drive.assembly.json",
                 model: `${APP}/aster/old?assembly=Arm+Drive.assembly.json`,
                 season: 2024,
-                cad: "https://a.com"
+                cad: "https://a.com",
+                blueAlliance: "https://www.thebluealliance.com/team/9999/2024"
             }
         ]);
     });

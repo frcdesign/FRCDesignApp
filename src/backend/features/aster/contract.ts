@@ -145,11 +145,13 @@ export interface VersionNameIn {
     name: string;
 }
 
-/** An example robot, which the build makes from the repository's own assembly. */
+/** An example or library robot, which the build makes from the repository's own assembly. */
 export interface DesignExample {
     /** Names it in its page's url, so it never changes. */
     id: string;
     name: string;
+    /** A library robot's: one a team built and played with. */
+    record?: DesignRecord;
     manifest: DesignManifest;
 }
 
@@ -180,6 +182,8 @@ export interface DesignsOut {
     mine: DesignSummary[];
     /** Robots to learn from, which come with the app. */
     examples: DesignSummary[];
+    /** Robots teams played with, which come with the app too. */
+    library: DesignSummary[];
     /** Every other team's public ones. */
     shared: DesignSummary[];
 }

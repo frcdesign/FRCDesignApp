@@ -4,10 +4,15 @@
  *
  *     npm run aster:examples
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { fork } from "node:child_process";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
+import {
+    LIBRARY_ROBOTS,
+    libraryPicturePath
+} from "../skill/src/assembly/library-robots.ts";
 import { Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/publish.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
@@ -30,24 +35,64 @@ const EXAMPLES = [
     }
 ];
 
+/** Robots teams played with, which aren't held to the checks. */
+const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
+    id,
+    name,
+    file: `robots/${id}/${file}`,
+    record
+}));
+
 const root = resolve(import.meta.dirname, "..");
 const inPublic = (path: string) => join(root, "public", path);
 const folder = dirname(inPublic(exampleFilePath("")));
 
-await Promise.all([loadGeometryKernel(), loadSandbox()]);
-const library = await partLibrary(root, "examples");
-rmSync(folder, { recursive: true, force: true });
-mkdirSync(folder, { recursive: true });
+const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
+    ...EXAMPLES,
+    ...LIBRARY
+];
 
-const examples = EXAMPLES.map(({ id, name, file }): DesignExample => {
+async function build(id: string): Promise<DesignExample> {
+    const { name, file, record } = all.find((each) => each.id === id)!;
+    await Promise.all([loadGeometryKernel(), loadSandbox()]);
     const { files, manifest } = buildRobot(
-        new Loader(library),
-        join(root, file)
+        new Loader(await partLibrary(root, "examples")),
+        join(root, file),
+        !record
     );
     for (const [hash, bytes] of files) {
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
-    return { id, name, manifest };
-});
-writeFileSync(inPublic(EXAMPLES_PATH), JSON.stringify(examples));
-console.log(`Built ${examples.length} example robots`);
+    return { id, name, record, manifest };
+}
+
+/** Each in a process of its own, since one alone takes minutes. */
+function buildApart(id: string): Promise<DesignExample> {
+    return new Promise((done, fail) => {
+        const child = fork(import.meta.filename, [id]);
+        let built: DesignExample | undefined;
+        child.on("message", (message) => (built = message as DesignExample));
+        child.on("error", fail);
+        child.on("exit", () =>
+            built ? done(built) : fail(new Error(`Couldn't build ${id}`))
+        );
+    });
+}
+
+const [only] = process.argv.slice(2);
+if (only) {
+    process.send!(await build(only), () => process.disconnect());
+} else {
+    rmSync(folder, { recursive: true, force: true });
+    mkdirSync(folder, { recursive: true });
+    const examples = await Promise.all(all.map(({ id }) => buildApart(id)));
+    for (const { id, methods } of LIBRARY_ROBOTS) {
+        for (const { picture } of methods) {
+            const served = inPublic(libraryPicturePath(id, picture));
+            mkdirSync(dirname(served), { recursive: true });
+            cpSync(join(root, "robots", id, "pictures", picture), served);
+        }
+    }
+    writeFileSync(inPublic(EXAMPLES_PATH), JSON.stringify(examples));
+    console.log(`Built ${examples.length} example robots`);
+}

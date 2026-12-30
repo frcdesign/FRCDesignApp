@@ -83,6 +83,11 @@ Each holds all that's part of it:
   screws that thread into another mechanism have nothing to thread into when `check` sees that file alone, so
   [`accept` that](#answering-what-check-finds) with `"alone": true`.
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
+- **What moves on its own** is its own assembly, even when it sits on another mechanism: a hood is apart from its shooter.
+- **What the team makes more than one of** is one file used again, such as two climber arms.
+
+Ask whether the team numbers its parts. If it does, follow that. If not, offer it: two digits for the mechanism and two for the part,
+so 0201 is the arm's first. `proven organizing` shows how a team that played on Einstein did both.
 
 Settle this with the person while the robot is still blocks. It's how the work gets shared out, too.
 

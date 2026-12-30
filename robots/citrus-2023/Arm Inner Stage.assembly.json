@@ -1,0 +1,1503 @@
+{
+  "format": 1,
+  "name": "Arm Inner Stage",
+  "units": "in",
+  "parts": {
+    "Part 79": {
+      "step": "step/Part 79.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Wrench": {
+      "step": "step/Wrench.step",
+      "color": "#dde8ff",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 2 Hex High Strength Clamping Shaft Collar 217 4106": {
+        "part": "shaftHardware/collar",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "outside": "OD_1_1_8",
+            "collarType": "SPLIT"
+        },
+        "at": [
+            0.507874,
+            0.014329,
+            -1.62419
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -1,
+            -1e-8
+        ]
+    },
+    "WCP 0039 Rev1 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.5135,
+        1.00022,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0498 Rev1 3": {
+      "step": "step/WCP-0498 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 1": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.5135,
+        0.67345,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0498 Rev1 5": {
+      "step": "step/WCP-0498 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0473 Rev1": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.007,
+        1.3896,
+        -12.12426
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.22284001,
+        -0.97485503
+      ]
+    },
+    "WCP 0039 Rev1 3": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.51355,
+        -0.65678,
+        -11.84085
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.85425535,
+        0,
+        0.51985363
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 1 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        3.00212,
+        1.38949,
+        -12.12442
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78987244,
+        0.61327117
+      ]
+    },
+    "1678 23 P 0244": {
+      "step": "step/1678-23-P-0244.step",
+      "color": "#7f7f7f",
+      "at": [
+        0,
+        -9.98317,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0498 Rev1 8": {
+      "step": "step/WCP-0498 Rev1 2.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0276": {
+      "step": "step/1678-23-P-0276.step",
+      "color": "#cfdbe5",
+      "at": [
+        2.375,
+        -9.98567,
+        4.74041
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0239": {
+      "step": "step/1678-23-P-0239.step",
+      "color": "#cfdbe5",
+      "at": [
+        3.5,
+        -9.98567,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 2 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.5135,
+        -0.98355,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0473 Rev1 1 3": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.007,
+        -1.3604,
+        -12.12411
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.34110868,
+        -0.94002387
+      ]
+    },
+    "Part 1 3": {
+      "step": "step/Part 1 3.step",
+      "color": "#7f7f7d",
+      "at": [
+        -1.375,
+        -1.65597,
+        0.26682
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0897 002 Rev1": {
+      "step": "step/WCP-0897-002 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 1 4": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        3.007,
+        1.38906,
+        -12.1241
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.34110868,
+        -0.94002387
+      ]
+    },
+    "WCP 0498 Rev1 13": {
+      "step": "step/WCP-0498 Rev1 2.step",
+      "color": "#dde8ff",
+      "at": [
+        2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0234": {
+      "step": "step/1678-23-P-0234.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -9.98567,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0897 001 Rev1 4": {
+      "step": "step/WCP-0897-001 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0276 2": {
+      "step": "step/1678-23-P-0276.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -9.98567,
+        4.74041
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 1 3": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.5135,
+        -0.64478,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 1 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -3.00212,
+        -1.36083,
+        -12.12442
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.78987244,
+        0.61327117
+      ]
+    },
+    "Part 1 4": {
+      "step": "step/Part 1 3.step",
+      "color": "#7f7f7d",
+      "at": [
+        1.375,
+        -1.65597,
+        -3.51519
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 5": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        3.007,
+        -1.36094,
+        -12.12426
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.22284001,
+        -0.97485503
+      ]
+    },
+    "1678 23 P 0218": {
+      "step": "step/1678-23-P-0218.step",
+      "color": "#e6e6e6",
+      "at": [
+        3.5,
+        -9.98567,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        3.00212,
+        -1.36057,
+        -12.12445
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.91574126,
+        0.40176852
+      ]
+    },
+    "WCP 0039 Rev1 3 8": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.51355,
+        0.68545,
+        -11.84085
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.85425535,
+        0,
+        0.51985363
+      ]
+    },
+    "WCP 0039 Rev1 7": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.5135,
+        -0.97155,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0897 001 Rev1 7": {
+      "step": "step/WCP-0897-001 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0234 2": {
+      "step": "step/1678-23-P-0234.step",
+      "color": "#43484d",
+      "at": [
+        3.5,
+        -9.98567,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -3.00212,
+        1.38923,
+        -12.12445
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91574126,
+        0.40176852
+      ]
+    },
+    "1678 23 P 0244 4": {
+      "step": "step/1678-23-P-0244.step",
+      "color": "#7f7f7f",
+      "at": [
+        0,
+        -9.98317,
+        -21.61378
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 2 9": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.5135,
+        1.01222,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "1678 23 P 0239 2": {
+      "step": "step/1678-23-P-0239.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -9.98567,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0897 002 Rev1 8": {
+      "step": "step/WCP-0897-002 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.25,
+        0.01433,
+        -12.12418
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0218 2": {
+      "step": "step/1678-23-P-0218.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        -9.98567,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 4": {
+      "step": "step/Part 4.step",
+      "color": "#9dcfed",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "10T 12T Center Distance 20DP Steel Falcon Pinion 217 6917": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T10_STEEL_CD12"
+      },
+      "at": [
+        0.69292,
+        2.97014,
+        -10.04226
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98814813,
+        -0.1535033
+      ]
+    },
+    "1678 23 P 0910": {
+      "step": "step/1678-23-P-0910.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "24T 25 Hub Sprocket 1 2 Hex REV 21 2017": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "REV",
+        "chain": "ANSI_25",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM"
+      },
+      "at": [
+        -0.686,
+        0.96433,
+        -8.37118
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78802616,
+        -0.61564176
+      ]
+    },
+    "Part 2": {
+      "step": "step/Part 2.step",
+      "color": "#9dcfed",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 6": {
+      "step": "step/Part 6.step",
+      "color": "#9dcfed",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 38": {
+      "step": "step/Part 38.step",
+      "color": "#7f7f7f",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0909": {
+      "step": "step/1678-23-P-0909.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0912": {
+      "step": "step/1678-23-P-0912.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "20t 20dp Aluminum 1 2 Hex Bore Gear 217 2702": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T20_ALUMINUM"
+      },
+      "at": [
+        -0.059,
+        0.97284,
+        -10.67538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99026313,
+        0.13920823
+      ]
+    },
+    "Part 1": {
+      "step": "step/Part 1.step",
+      "color": "#9dcfed",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0907": {
+      "step": "step/1678-23-P-0907.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0901": {
+      "step": "step/1678-23-P-0901.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 5": {
+      "step": "step/Part 5.step",
+      "color": "#9dcfed",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "5779K286": {
+      "step": "step/5779K286.step",
+      "color": "#4b4b4b",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -0.99875,
+        0.97284,
+        -10.67538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.9594302,
+        0.28194624
+      ]
+    },
+    "Part 3": {
+      "step": "step/Part 3.step",
+      "color": "#9dcfed",
+      "at": [
+        -0.8735,
+        0.83367,
+        -9.36265
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99026807,
+        0.1391731
+      ]
+    },
+    "72t 20dp Aluminum 1 2 Hex Bore Gear 217 3576": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T72_ALUMINUM"
+      },
+      "at": [
+        -0.0615,
+        0.96433,
+        -8.37118
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.3746066,
+        -0.92718385
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        1.00025,
+        0.96433,
+        -10.67418
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.37612837,
+        -0.92656756
+      ]
+    },
+    "1786 23 P 0904": {
+      "step": "step/1786-23-P-0904.step",
+      "color": "#cfdbe5",
+      "at": [
+        -14.2885,
+        -3.06914,
+        10.74518
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0911": {
+      "step": "step/1678-23-P-0911.step",
+      "color": "#43484d",
+      "at": [
+        -1.2485,
+        0.00456,
+        -12.31082
+      ],
+      "zAxis": [
+        0,
+        0.99026807,
+        -0.1391731
+      ],
+      "xAxis": [
+        0,
+        -0.1391731,
+        -0.99026807
+      ]
+    },
+    "1678 23 P 0815": {
+      "step": "step/1678-23-P-0815.step",
+      "color": "#cfdbe5",
+      "at": [
+        4.1407,
+        1.08534,
+        8.35783
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -0.37025,
+        2.57429,
+        -6.44976
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.9594302,
+        -0.28194624
+      ]
+    },
+    "1 ID X 1 125 OD Round Bushing WCP 0154": {
+      "step": "step/1- ID x 1.125- OD Round Bushing (WCP-0154).step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.186,
+        0.52284,
+        10.87462
+      ],
+      "zAxis": [
+        0,
+        0.14797188,
+        0.98899157
+      ],
+      "xAxis": [
+        0,
+        0.98899157,
+        -0.14797188
+      ]
+    },
+    "1678 23 P 0815 2": {
+      "step": "step/1678-23-P-0815.step",
+      "color": "#cfdbe5",
+      "at": [
+        -4.1392,
+        -0.92317,
+        5.3926
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -0.99875,
+        0.97284,
+        -8.37238
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.28194624,
+        -0.9594302
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -0.86975,
+        2.57429,
+        -6.44976
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99997842,
+        0.00656932
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        1.00025,
+        0.96433,
+        -8.37118
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99997842,
+        0.00656932
+      ]
+    },
+    "Part 3 2": {
+      "step": "step/Part 3.step",
+      "color": "#9dcfed",
+      "at": [
+        -0.9325,
+        3.56456,
+        -6.58893
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.1391731,
+        -0.99026807
+      ]
+    },
+    "1 ID X 1 125 OD Round Bushing WCP 0154 2": {
+      "step": "step/1- ID x 1.125- OD Round Bushing (WCP-0154).step",
+      "color": "#4c4c4c",
+      "at": [
+        1.189,
+        0.52284,
+        10.87462
+      ],
+      "zAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
+      ],
+      "xAxis": [
+        0,
+        0.98899157,
+        -0.14797188
+      ]
+    },
+    "1678 23 P 0911 2": {
+      "step": "step/1678-23-P-0911.step",
+      "color": "#43484d",
+      "at": [
+        -1.2485,
+        -0.6626,
+        -7.4041
+      ],
+      "zAxis": [
+        0,
+        -0.1391731,
+        -0.99026807
+      ],
+      "xAxis": [
+        0,
+        -0.99026807,
+        0.1391731
+      ]
+    },
+    "1786 23 P 0904 2": {
+      "step": "step/1786-23-P-0904.step",
+      "color": "#cfdbe5",
+      "at": [
+        -11.585,
+        -3.07765,
+        10.74638
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "72t 20dp Aluminum 1 2 Hex Bore Gear 217 3576 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T72_ALUMINUM"
+      },
+      "at": [
+        0.439,
+        0.97284,
+        -10.67538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.78801075,
+        0.61566148
+      ]
+    }
+  }
+}

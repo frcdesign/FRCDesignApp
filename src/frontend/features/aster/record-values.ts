@@ -3,7 +3,11 @@ import {
     FIRST_SEASON,
     MAX_TEAM_NUMBER
 } from "@backend/features/aster/methods-contract";
-import type { FirstTeam } from "@backend/features/teams/contract";
+import {
+    type FirstTeam,
+    Program,
+    teamLabel
+} from "@backend/features/teams/contract";
 import { m } from "../../paraglide/messages";
 
 /** A record as it's typed. */
@@ -57,12 +61,22 @@ export function urlProblem(text: string): string | undefined {
     return m.asterUrlInvalid();
 }
 
-/** The team that built another's robot, which plays in the same program. */
+/** The team whose robot it is: the one that built it, where that's another. */
+export function robotTeamLabel(
+    team: FirstTeam | undefined,
+    record: Pick<DesignRecord, "builtBy"> | undefined
+): string | undefined {
+    if (record?.builtBy !== undefined)
+        return builtByLabel(team, record.builtBy);
+    return team && teamLabel(team);
+}
+
+/** The team that built another's robot, which plays in the same program: FRC's, on no team. */
 export function builtByLabel(
     team: FirstTeam | undefined,
     builtBy: number
 ): string {
-    return team ? `${team.program} ${builtBy}` : String(builtBy);
+    return `${team?.program ?? Program.FRC} ${builtBy}`;
 }
 
 /** Only a robot's own team can say why something worked. */

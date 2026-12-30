@@ -90,6 +90,9 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Inside those, make an assembly of each unit you'd build, or take to a bench, by itself: a gearbox, an elevator's outer and inner stages, a roller, a claw.",
             "Give a gearbox everything from the motor to what it turns: its gears, the last chain or belt with both sprockets, the shaft or pivot, and the encoder.",
             "Keep what mounts a mechanism with it, such as its screws, plates and braces. Then it's clear what comes off with it, and who's making what.",
+            "What moves on its own is easier to work with as its own assembly, even when it sits on another mechanism, such as a hood on a shooter.",
+            "Model what you make more than one of once and use it again, such as two climber arms.",
+            "Number the parts you make so the number says the mechanism, such as 02 for the arm and 0201 for its first part. Then anyone holding a plate knows where it goes.",
             "Group by what works together, not by kind. All of the robot's bearings aren't a unit.",
             "Stop where it stops helping. A few spacers on a shaft are only a folder."
         ]

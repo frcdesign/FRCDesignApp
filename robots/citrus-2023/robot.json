@@ -1,0 +1,143 @@
+{
+    "id": "citrus-2023",
+    "name": "Citrus Circuits' Tangerine Tumbler",
+    "file": "Citrus 2023.assembly.json",
+    "record": {
+        "season": 2023,
+        "builtBy": 1678,
+        "results": "Won the Galileo Division",
+        "cadUrl": "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+    },
+    "models": [
+        {
+            "topic": "drivetrain",
+            "file": "Drivetrain.assembly.json"
+        },
+        {
+            "topic": "electronics",
+            "file": "Drivetrain.assembly.json",
+            "parts": [
+                "Simplified Roborio",
+                "Simplified PDH",
+                "Simplified Battery",
+                "Simplified Main Breaker",
+                "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module"
+            ]
+        },
+        {
+            "topic": "arm-pivot",
+            "file": "Arm Base.assembly.json"
+        },
+        {
+            "topic": "gearbox",
+            "file": "Arm Base.assembly.json"
+        },
+        {
+            "topic": "elevator",
+            "file": "Arm.assembly.json"
+        },
+        {
+            "topic": "intake",
+            "file": "Wrist.assembly.json"
+        }
+    ],
+    "methods": [
+        {
+            "id": "arm-chain-with-no-tensioner-spaced",
+            "topic": "chain-tension",
+            "title": "Arm chain with no tensioner, spaced for 72 links",
+            "works": "The arm's last stage is #35 chain, 12 teeth to 54, with no tensioner. The shafts are 6.854 in apart, which fits a 72 link loop exactly, with no half link.",
+            "change": "Nothing takes up slack as the chain wears, and slop here moves the whole arm. The plates have to be cut accurately. Slots cost little if you have the room.",
+            "file": "Arm.assembly.json",
+            "parts": [
+                "Base/Chain Mockup",
+                "Base/Chain Mockup 2",
+                "Base/12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662",
+                "Base/12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662 2",
+                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645",
+                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645 2"
+            ],
+            "picture": "arm-chain-with-no-tensioner-spaced.jpg"
+        },
+        {
+            "id": "two-flanged-bearings-as-an-idler",
+            "topic": "chain-tension",
+            "title": "Two flanged bearings as an idler, sliding in slots",
+            "works": "Two 1-1/8 in flanged bearings, side by side on a 1/2 in standoff with their flanges outward, press on the back of the wrist's long #25 chain.\n\nThe standoff goes between the gearbox's two plates, with a screw into each end through matching slots 1.5 in long. To tighten the chain, slide it along and tighten both screws.",
+            "change": "Only the screws' grip keeps it from sliding back, so mark where it goes and check it. Both screws have to be loosened together, or it tilts.",
+            "file": "Arm.assembly.json",
+            "picture": "two-flanged-bearings-as-an-idler.jpg"
+        },
+        {
+            "id": "wrist-motor-at-the-far-end",
+            "topic": "arm-pivot",
+            "title": "Wrist motor at the far end of the moving stage",
+            "works": "The wrist's Falcon 500 is at the bottom end of the arm's innermost tubes, 19.3 in from the wrist, which keeps its weight near the arm's pivot. It's geared 43.2:1: 12 to 72 teeth, 20 to 72, then a #25 chain from 24 to 48.\n\nThe motor rides on the same stage as the wrist, so the chain stays the same length as the arm extends.",
+            "change": "Whatever extends the arm has to carry the motor, and its wires have to follow it. A long chain has more slop than gears at the joint.",
+            "file": "Arm.assembly.json",
+            "parts": [
+                "Inner Stage/10T 12T Center Distance 20DP Steel Falcon Pinion 217 6917",
+                "Inner Stage/72t 20dp Aluminum 1 2 Hex Bore Gear 217 3576",
+                "Inner Stage/24T 25 Hub Sprocket 1 2 Hex REV 21 2017",
+                "Wrist/48t Plate 25 Chain Sprocket 217 2634"
+            ],
+            "picture": "wrist-motor-at-the-far-end.jpg"
+        },
+        {
+            "id": "arm-driven-at-both-sides-on",
+            "topic": "arm-pivot",
+            "title": "Arm driven at both sides, on a fixed pivot",
+            "works": "Each side of the arm has its own Falcon 500, a two-stage REV MAXPlanetary, a 30 to 64 tooth gear pair, and a #35 chain from 12 to 54. After the planetary that's 9.6:1. A hex shaft ties the two sides together.\n\nThe arm turns on large oil-filled bronze bushings, not ball bearings.",
+            "change": "It's two of every part. One side is simpler if the arm is narrow, or a large tube carries the turn across.",
+            "file": "Arm.assembly.json",
+            "parts": [
+                "Base/Falcon 1",
+                "Base/Falcon 2",
+                "Base/30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705",
+                "Base/30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705 2",
+                "Base/64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122",
+                "Base/64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122 2",
+                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645",
+                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645 2"
+            ],
+            "picture": "arm-driven-at-both-sides-on.jpg"
+        },
+        {
+            "id": "three-nested-stages-from-plain-2x1",
+            "topic": "elevator",
+            "title": "Three nested stages from plain 2x1 tube",
+            "works": "The arm extends with pairs of 2x1 tube about 25 in long, side by side: the outer pair fixed, and two inside it that slide on bearing blocks.\n\nTwo Falcon 500s drive a spool on each side by a 60 tooth belt, and cord over small pulleys pulls the stages. One tube joins the two spools, so both sides wind together.",
+            "change": "Each stage adds its own slop. Cord stretches, so leave a way to tighten it.",
+            "file": "Arm.assembly.json",
+            "parts": ["Outer Stage", "Middle Stage", "Inner Stage"],
+            "picture": "three-nested-stages-from-plain-2x1.jpg"
+        },
+        {
+            "id": "wide-rollers-that-turn-on-bearings",
+            "topic": "intake",
+            "title": "Wide rollers that turn on bearings in their ends",
+            "works": "The rollers are 2 in tubes about 23 in long, with no shaft. A plug in each end holds a small bearing that turns on a screw through the side plate.\n\nOne motor drives the nearest two, by belts to a 30 tooth pulley on the end of each. The third isn't driven.",
+            "change": "The plugs can't be allowed to turn or slide in the tube, and the side plates have to hold the rollers' ends apart by themselves.",
+            "file": "Wrist.assembly.json",
+            "picture": "wide-rollers-that-turn-on-bearings.jpg"
+        },
+        {
+            "id": "square-frame-from-four-short-tubes",
+            "topic": "drivetrain",
+            "title": "Square frame from four short tubes and one across",
+            "works": "Four 2x1 tubes, each 17-1/2 in long, run between four bought swerve modules (SDS MK4i). The modules are the corners, so no tubes meet there. A 2x2 tube 24 in long goes across the middle, held at each end by plates above and below, and the arm stands on it.\n\nThe 2022 robot, Margie, has the same tubes and modules.",
+            "change": "The modules' plates hold the frame square, so check their screws often.",
+            "file": "Drivetrain.assembly.json",
+            "picture": "square-frame-from-four-short-tubes.jpg"
+        },
+        {
+            "id": "parts-numbered-by-mechanism",
+            "topic": "organizing",
+            "title": "Part numbers that say which mechanism",
+            "works": "Each part Citrus makes is numbered with the team, the year, then four digits, such as 1678-23-P-0201. The first two digits are the mechanism: 01 is the drivetrain, 02 the arm, 10 the rollers at its end. P marks a part and B an assembly, so B-0200 holds the parts from 0201 on.\n\nBought parts keep the vendor's number.",
+            "change": "Check the numbers before parts are cut: this robot has one that starts with 1786, and one still called \"Part 2\".",
+            "file": "Citrus 2023.assembly.json",
+            "picture": "parts-numbered-by-mechanism.jpg"
+        }
+    ]
+}

@@ -1,0 +1,360 @@
+{
+  "format": 1,
+  "name": "Climber Base",
+  "units": "in",
+  "parts": {
+    "BOLT BHCS 1 4 20 1 375": {
+        "part": "fasteners/screw",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "QUARTER_20",
+            "head": "BUTTON",
+            "finish": "BLACK",
+            "length": "IN_1_375"
+        },
+        "at": [
+            7.124903,
+            -4.265,
+            2.749569
+        ],
+        "zAxis": [
+            0,
+            -1,
+            0
+        ],
+        "xAxis": [
+            0.000359389,
+            0,
+            0.999999935
+        ]
+    },
+    "1678 22 P 0608": {
+      "step": "step/1678-22-P-0608.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 4 20 Washer 90107A029": {
+        "part": "fasteners/washer",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "QUARTER_20",
+            "type": "OD_5_8_X_0_05",
+            "finish": "BLACK"
+        },
+        "at": [
+            9.000114,
+            -0.8785,
+            7.011167
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            0.968803792,
+            0,
+            -0.247828997
+        ]
+    },
+    "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing": {
+      "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
+      "color": "#eaeaea",
+      "at": [
+        7.125,
+        -1.375,
+        2.75
+      ]
+    },
+    "BOLT BHCS 1 4 20 1 375 2": {
+        "part": "fasteners/screw",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "QUARTER_20",
+            "head": "BUTTON",
+            "finish": "BLACK",
+            "length": "IN_1_375"
+        },
+        "at": [
+            7.124903,
+            4.265,
+            2.750431
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            0.000359389,
+            0,
+            -0.999999935
+        ]
+    },
+    "1 4 20 Washer 90107A029 2": {
+        "part": "fasteners/washer",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "QUARTER_20",
+            "type": "OD_5_8_X_0_05",
+            "finish": "BLACK"
+        },
+        "at": [
+            9.000114,
+            0.8285,
+            7.011167
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            0.968803792,
+            0,
+            -0.247828997
+        ]
+    },
+    "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 2": {
+      "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
+      "color": "#eaeaea",
+      "at": [
+        7.125,
+        1.375,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "4138T525 Gas Spring": {
+      "step": "step/4138T525_Gas Spring.step",
+      "color": "#43484d",
+      "at": [
+        8.75032,
+        0.37186,
+        6.47144
+      ],
+      "zAxis": [
+        -0.81259044,
+        0,
+        0.58283513
+      ],
+      "xAxis": [
+        -0.58283513,
+        0,
+        -0.81259044
+      ]
+    },
+    "1678 22 P 0627": {
+      "step": "step/1678-22-P-0627.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        2.2625,
+        0
+      ]
+    },
+    "4138T525 Gas Spring 2": {
+      "step": "step/4138T525_Gas Spring 2.step",
+      "color": "#cfdbe5",
+      "at": [
+        7.59015,
+        0.37186,
+        7.30358
+      ],
+      "zAxis": [
+        -0.81259044,
+        0,
+        0.58283513
+      ],
+      "xAxis": [
+        -0.58283513,
+        0,
+        -0.81259044
+      ]
+    },
+    "4138T525 Gas Spring 3": {
+      "step": "step/4138T525_Gas Spring.step",
+      "color": "#43484d",
+      "at": [
+        8.7472,
+        -0.37185,
+        6.46709
+      ],
+      "zAxis": [
+        -0.81343272,
+        0,
+        0.58165901
+      ],
+      "xAxis": [
+        0.58165901,
+        0,
+        0.81343272
+      ]
+    },
+    "1678 22 P 0631": {
+      "step": "step/1678-22-P-0631.step",
+      "color": "#a5a5a5"
+    },
+    "4138T525 Gas Spring 4": {
+      "step": "step/4138T525_Gas Spring 2.step",
+      "color": "#cfdbe5",
+      "at": [
+        7.59642,
+        -0.37185,
+        7.28998
+      ],
+      "zAxis": [
+        -0.81343272,
+        0,
+        0.58165901
+      ],
+      "xAxis": [
+        0.58165901,
+        0,
+        0.81343272
+      ]
+    },
+    "1678 22 P 2": {
+      "step": "step/1678-22-P-0608.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0631 2": {
+      "step": "step/1678-22-P-0631.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        2.5625,
+        0
+      ]
+    },
+    "1678 22 P 0632": {
+      "step": "step/1678-22-P-0632.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        1.825,
+        0
+      ]
+    },
+    "1678 22 P 0627 2": {
+      "step": "step/1678-22-P-0627.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0610": {
+      "step": "step/1678-22-P-0610.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0603": {
+      "step": "step/1678-22-P-0603.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 0630": {
+      "step": "step/1678-22-P-0630.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        1.75,
+        0
+      ]
+    },
+    "6338K572": {
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "MCMASTER",
+        "type": "FLANGED",
+        "size": "IN_1_2",
+        "material": "BRONZE",
+        "dimensions": "OD_0_625_X_0_5"
+      },
+      "at": [
+        8.99989,
+        -0.9375,
+        7.01119
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99666029,
+        0,
+        -0.08165949
+      ]
+    },
+    "1678 22 P 0630 2": {
+      "step": "step/1678-22-P-0630.step",
+      "color": "#a5a5a5"
+    },
+    "1678 22 P 0610 2": {
+      "step": "step/1678-22-P-0610.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        8.3425,
+        0
+      ]
+    },
+    "1678 22 P 0632 2": {
+      "step": "step/1678-22-P-0632.step",
+      "color": "#43484d"
+    },
+    "6338K572 2": {
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "MCMASTER",
+        "type": "FLANGED",
+        "size": "IN_1_2",
+        "material": "BRONZE",
+        "dimensions": "OD_0_625_X_0_5"
+      },
+      "at": [
+        8.99989,
+        0.9375,
+        7.01064
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99666029,
+        0,
+        0.08165949
+      ]
+    },
+    "1678 22 P 0603 2": {
+      "step": "step/1678-22-P-0603.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        2.25,
+        0
+      ]
+    }
+  }
+}
