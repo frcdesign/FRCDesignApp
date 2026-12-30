@@ -142,7 +142,11 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
             "https://swyftrobotics.com/motion/swyft-intake-wheels"
         ]),
         ...["4in", "72mm", "96mm"].map((size) => [`SR-FLYWHEEL-${size}`, "https://swyftrobotics.com/motion/steel-flywheels"]),
-        ...["01", "11", "12", "13"].map((size) => [`SR-TUBEBLOCK-${size}`, "https://swyftrobotics.com/structure/swyft-tube-endcaps"])
+        ...["01", "11", "12", "13"].map((size) => [`SR-TUBEBLOCK-${size}`, "https://swyftrobotics.com/structure/swyft-tube-endcaps"]),
+        ...["07", "10", "12", "15", "20", "25", "30", "35", "40"].map((size) => [
+            `SR-STANDOFF-1032-${size}`,
+            "https://swyftrobotics.com/structure/10-32-threaded-standoffs"
+        ])
     ]),
     LAI: Object.fromEntries([
         ...["240102", "240103", "240104", "240105"].map((sku) => [sku, "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"]),

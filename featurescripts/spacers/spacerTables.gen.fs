@@ -10,7 +10,9 @@ export enum SpacerVendor
     annotation { "Name" : "AndyMark" }
     ANDYMARK,
     annotation { "Name" : "REV" }
-    REV
+    REV,
+    annotation { "Name" : "Swyft" }
+    SWYFT
 }
 
 export enum SpacerMaterial
@@ -111,6 +113,8 @@ export enum StandoffOutside
 {
     annotation { "Name" : "1/4 in" }
     IN_0_25,
+    annotation { "Name" : "7 mm" }
+    MM_7,
     annotation { "Name" : "5/16 in" }
     IN_0_3125,
     annotation { "Name" : "3/8 in" }
@@ -351,6 +355,21 @@ export const STANDOFFS = {
                 StandoffLength.IN_8 : { "length" : 8 * inch, "outside" : 0.5 * inch, "roundedDiameter" : 13.75 * millimeter, "material" : "ALUMINUM_7075", "url" : "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/", "name" : "8\" L x #10-32 x 1/2\" Hex Aluminum Standoff", "vendor" : "REV Robotics", "partNumber" : "REV-21-2823" },
                 StandoffLength.IN_10 : { "length" : 10 * inch, "outside" : 0.5 * inch, "roundedDiameter" : 13.75 * millimeter, "material" : "ALUMINUM_7075", "url" : "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/", "name" : "10\" L x #10-32 x 1/2\" Hex Aluminum Standoff", "vendor" : "REV Robotics", "partNumber" : "REV-21-2824" },
                 StandoffLength.IN_12 : { "length" : 12 * inch, "outside" : 0.5 * inch, "roundedDiameter" : 13.75 * millimeter, "material" : "ALUMINUM_7075", "url" : "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/", "name" : "12\" L x #10-32 x 1/2\" Hex Aluminum Standoff", "vendor" : "REV Robotics", "partNumber" : "REV-21-2825" }
+            }
+        }
+    },
+    SpacerVendor.SWYFT : {
+        StandoffShape.ROUND : {
+            StandoffOutside.MM_7 : {
+                StandoffLength.IN_0_75 : { "length" : 0.75 * inch, "outside" : 7 * millimeter, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "3/4\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-07" },
+                StandoffLength.IN_1 : { "length" : 1 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "1\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-10" },
+                StandoffLength.IN_1_25 : { "length" : 1.25 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "1-1/4\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-12" },
+                StandoffLength.IN_1_5 : { "length" : 1.5 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "1-1/2\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-15" },
+                StandoffLength.IN_2 : { "length" : 2 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "2\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-20" },
+                StandoffLength.IN_2_5 : { "length" : 2.5 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "2-1/2\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-25" },
+                StandoffLength.IN_3 : { "length" : 3 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "3\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-30" },
+                StandoffLength.IN_3_5 : { "length" : 3.5 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "3-1/2\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-35" },
+                StandoffLength.IN_4 : { "length" : 4 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "4\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-40" }
             }
         }
     }

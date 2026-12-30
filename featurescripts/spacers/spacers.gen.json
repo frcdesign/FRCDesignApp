@@ -1214,6 +1214,105 @@
           "partNumber": "REV-21-2825",
           "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
           "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-07",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-10",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-12",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-15",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-20",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-25",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-30",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_3_5"
+          },
+          "name": "3-1/2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-35",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-40",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
         }
       ]
     }
@@ -1230,6 +1329,10 @@
     {
       "id": "REV",
       "name": "REV"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
     }
   ]
 }

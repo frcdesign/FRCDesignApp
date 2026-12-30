@@ -23,7 +23,7 @@ const CODE_FOLDER = dirname(dirname(modulePath(import.meta.url)));
 const productPage = productPages(definitionFiles(), CODE_FOLDER);
 const isDiscontinued = discontinuedParts(definitionFiles(), CODE_FOLDER);
 
-export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV"]);
+export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV", "SWYFT"]);
 
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_7075: "Aluminum - 7075", NYLON: "Nylon 6/6", STEEL: "Steel", BRASS: "Brass" };
@@ -50,12 +50,18 @@ export interface Part {
     roundedDiameter?: number;
     /** How deep each end of a standoff is tapped, where it isn't right through */
     threadDepth?: number;
+    /** Anodized black, where aluminum is otherwise bare */
+    isBlack?: boolean;
 }
 
-const idOf = (value: number): string => `IN_${String(value).replace(".", "_")}`;
+/** Swyft's standoffs' outside, 7 mm */
+const MM_7 = 7 / 25.4;
 
-/** e.g. 1/2 in, 1-1/4 in, or 1.313 in, with no fraction in 32nds near it */
+const idOf = (value: number): string => (value === MM_7 ? "MM_7" : `IN_${String(value).replace(".", "_")}`);
+
+/** e.g. 1/2 in, 1-1/4 in, 7 mm, or 1.313 in, with no fraction in 32nds near it */
 function sizeName(value: number): string {
+    if (value === MM_7) return "7 mm";
     const whole = Math.floor(value);
     const rest = value - whole;
     if (rest === 0) return `${whole} in`;
@@ -228,6 +234,14 @@ const REV_SHAFTS: [length: number, partNumber: string][] = [
     [12, "REV-21-2825"]
 ];
 
+// Its drawing: 7 mm round, and at least 3/8 in of thread in each end, but right through the shortest
+const SWYFT_STANDOFFS = [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 3.5, 4].map((length): Standoff => ({
+    ...standoff("SWYFT", `SR-STANDOFF-1032-${String(Math.floor(length * 10)).padStart(2, "0")}`, length, MM_7, false),
+    name: `${inches(length)} L x #10-32 x 7mm OD Aluminum Standoff`,
+    isBlack: true,
+    ...(length === 0.75 ? {} : { threadDepth: 3 / 8 })
+}));
+
 const STANDOFF_LIST: Standoff[] = [
     ...["WCP-0230", "WCP-0312", "WCP-0313", "WCP-0314", "WCP-0315", "WCP-0316", "WCP-0317"].map((partNumber, index) =>
         standoff("WCP", partNumber, index + 2, 3 / 8)
@@ -246,7 +260,8 @@ const STANDOFF_LIST: Standoff[] = [
     ...REV_STANDOFFS.map(([length, partNumber]) => standoff("REV", partNumber, length, 3 / 8)),
     ...REV_SHAFTS.map(
         ([length, partNumber]): Standoff => ({ ...standoff("REV", partNumber, length, 1 / 2), material: "ALUMINUM_7075", roundedDiameter: 13.75 / 25.4 })
-    )
+    ),
+    ...SWYFT_STANDOFFS
 ];
 export const StandoffOutside = sizeEnum("StandoffOutside", STANDOFF_LIST.map(({ outside }) => outside));
 export const StandoffLength = sizeEnum("StandoffLength", STANDOFF_LIST.map(({ length }) => length));
@@ -358,13 +373,14 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 function partFields(key: Key, part: Part): string {
     const { name, vendor, partNumber, url } = propertiesOf(key, part);
-    const { length, outside, bore, roundedDiameter, threadDepth, material } = part;
+    const { length, outside, bore, roundedDiameter, threadDepth, isBlack, material } = part;
     return fsFields({
         length: inch(length),
-        outside: inch(outside),
+        outside: outside === MM_7 ? mm(7) : inch(outside),
         ...(bore === undefined ? {} : { bore: inch(bore) }),
         ...(roundedDiameter === undefined ? {} : { roundedDiameter: mm(13.75) }),
         ...(threadDepth === undefined ? {} : { threadDepth: inch(threadDepth) }),
+        ...(isBlack ? { isBlack: "true" } : {}),
         material: string(material),
         url: string(url),
         name: string(name),

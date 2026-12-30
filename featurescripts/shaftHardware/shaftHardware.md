@@ -205,9 +205,9 @@ Assumed (`TODO: assumed` in the source):
 
 Left out:
 
-- AndyMark's 3/8 in round collars, am-1645 to am-1648, which it has discontinued.
-- WCP-1125, the SplineXS collar, and am-1649, the 8 mm one, which had no STEP file to measure; SWYFT's collars, whose store
-  isn't read; and AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
+- AndyMark's 3/8 in round collars, am-1645 to am-1648, and its 8 mm one, am-1649, which it has discontinued.
+- WCP-1125, the SplineXS collar, and SWYFT's collars, which have no STEP file or drawing to measure; and
+  AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
 - The collars' bores' entrance chamfers, and the reliefs beside the gap in REV's MAXSpline ones. Each one's volume is within
   8% of its STEP file's.
 - WCP-0282, the Falcon spline adapter, which WCP's store doesn't list, and am-5680, the plastic 3/8 in hex one.

@@ -104,7 +104,7 @@ function finishPart(context is Context, id is Id, body is Query, part is map)
     addEndConnectors(context, id, body, 0 * meter, 0 * meter, part.length);
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     const finish = switch (part.material) {
-                "ALUMINUM" : { "material" : ALUMINUM, "appearance" : LIGHT_GRAY },
+                "ALUMINUM" : { "material" : ALUMINUM, "appearance" : part.isBlack != undefined ? BLACK : LIGHT_GRAY },
                 "ALUMINUM_7075" : { "material" : ALUMINUM_7075, "appearance" : BLACK },
                 "NYLON" : { "material" : NYLON, "appearance" : WHITE },
                 "STEEL" : { "material" : STEEL, "appearance" : STEEL_GRAY },
